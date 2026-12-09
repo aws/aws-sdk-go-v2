@@ -7,1651 +7,1434 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCancelJob                                         smithy.SchemaExtensions
-	eCancelQuantumTask                                 smithy.SchemaExtensions
-	eCreateJob                                         smithy.SchemaExtensions
-	eCreateQuantumTask                                 smithy.SchemaExtensions
-	eCreateSpendingLimit                               smithy.SchemaExtensions
-	eDeleteSpendingLimit                               smithy.SchemaExtensions
-	eGetDevice                                         smithy.SchemaExtensions
-	eGetJob                                            smithy.SchemaExtensions
-	eGetQuantumTask                                    smithy.SchemaExtensions
-	eListTagsForResource                               smithy.SchemaExtensions
-	eSearchDevices                                     smithy.SchemaExtensions
-	eSearchJobs                                        smithy.SchemaExtensions
-	eSearchQuantumTasks                                smithy.SchemaExtensions
-	eSearchSpendingLimits                              smithy.SchemaExtensions
-	eTagResource                                       smithy.SchemaExtensions
-	eUntagResource                                     smithy.SchemaExtensions
-	eUpdateSpendingLimit                               smithy.SchemaExtensions
-	e_Braket                                           smithy.SchemaExtensions
-	eAccessDeniedException                             smithy.SchemaExtensions
-	eAccessDeniedException_message                     smithy.SchemaExtensions
-	eActionMetadata                                    smithy.SchemaExtensions
-	eActionMetadata_actionType                         smithy.SchemaExtensions
-	eActionMetadata_programCount                       smithy.SchemaExtensions
-	eActionMetadata_executableCount                    smithy.SchemaExtensions
-	eAlgorithmSpecification                            smithy.SchemaExtensions
-	eAlgorithmSpecification_scriptModeConfig           smithy.SchemaExtensions
-	eAlgorithmSpecification_containerImage             smithy.SchemaExtensions
-	eAssociation                                       smithy.SchemaExtensions
-	eAssociation_arn                                   smithy.SchemaExtensions
-	eAssociation_type                                  smithy.SchemaExtensions
-	e_Associations                                     smithy.SchemaExtensions
-	e_Associations_member                              smithy.SchemaExtensions
-	e_AssociationType                                  smithy.SchemaExtensions
-	e_BraketResourceArn                                smithy.SchemaExtensions
-	e_CancellationStatus                               smithy.SchemaExtensions
-	e_CompressionType                                  smithy.SchemaExtensions
-	eConflictException                                 smithy.SchemaExtensions
-	eConflictException_message                         smithy.SchemaExtensions
-	eContainerImage                                    smithy.SchemaExtensions
-	eContainerImage_uri                                smithy.SchemaExtensions
-	eDataSource                                        smithy.SchemaExtensions
-	eDataSource_s3DataSource                           smithy.SchemaExtensions
-	e_DeviceArn                                        smithy.SchemaExtensions
-	eDeviceConfig                                      smithy.SchemaExtensions
-	eDeviceConfig_device                               smithy.SchemaExtensions
-	eDeviceOfflineException                            smithy.SchemaExtensions
-	eDeviceOfflineException_message                    smithy.SchemaExtensions
-	eDeviceQueueInfo                                   smithy.SchemaExtensions
-	eDeviceQueueInfo_queue                             smithy.SchemaExtensions
-	eDeviceQueueInfo_queueSize                         smithy.SchemaExtensions
-	eDeviceQueueInfo_queuePriority                     smithy.SchemaExtensions
-	e_DeviceQueueInfoList                              smithy.SchemaExtensions
-	e_DeviceQueueInfoList_member                       smithy.SchemaExtensions
-	eDeviceRetiredException                            smithy.SchemaExtensions
-	eDeviceRetiredException_message                    smithy.SchemaExtensions
-	e_DeviceStatus                                     smithy.SchemaExtensions
-	eDeviceStatusReason                                smithy.SchemaExtensions
-	eDeviceStatusReason_reason                         smithy.SchemaExtensions
-	eDeviceStatusReason_startedAt                      smithy.SchemaExtensions
-	eDeviceStatusReason_estimatedEndAt                 smithy.SchemaExtensions
-	eDeviceStatusReason_updatedAt                      smithy.SchemaExtensions
-	e_DeviceStatusReasonCode                           smithy.SchemaExtensions
-	eDeviceSummary                                     smithy.SchemaExtensions
-	eDeviceSummary_deviceArn                           smithy.SchemaExtensions
-	eDeviceSummary_deviceName                          smithy.SchemaExtensions
-	eDeviceSummary_providerName                        smithy.SchemaExtensions
-	eDeviceSummary_deviceType                          smithy.SchemaExtensions
-	eDeviceSummary_deviceStatus                        smithy.SchemaExtensions
-	e_DeviceSummaryList                                smithy.SchemaExtensions
-	e_DeviceSummaryList_member                         smithy.SchemaExtensions
-	e_DeviceType                                       smithy.SchemaExtensions
-	eExperimentalCapabilities                          smithy.SchemaExtensions
-	eExperimentalCapabilities_enabled                  smithy.SchemaExtensions
-	e_ExperimentalCapabilitiesEnablementType           smithy.SchemaExtensions
-	e_HybridJobAdditionalAttributeName                 smithy.SchemaExtensions
-	e_HybridJobAdditionalAttributeNamesList            smithy.SchemaExtensions
-	e_HybridJobAdditionalAttributeNamesList_member     smithy.SchemaExtensions
-	eHybridJobQueueInfo                                smithy.SchemaExtensions
-	eHybridJobQueueInfo_queue                          smithy.SchemaExtensions
-	eHybridJobQueueInfo_position                       smithy.SchemaExtensions
-	eHybridJobQueueInfo_message                        smithy.SchemaExtensions
-	e_HyperParameters                                  smithy.SchemaExtensions
-	e_HyperParameters_key                              smithy.SchemaExtensions
-	e_HyperParameters_value                            smithy.SchemaExtensions
-	e_InputConfigList                                  smithy.SchemaExtensions
-	e_InputConfigList_member                           smithy.SchemaExtensions
-	eInputFileConfig                                   smithy.SchemaExtensions
-	eInputFileConfig_channelName                       smithy.SchemaExtensions
-	eInputFileConfig_contentType                       smithy.SchemaExtensions
-	eInputFileConfig_dataSource                        smithy.SchemaExtensions
-	eInstanceConfig                                    smithy.SchemaExtensions
-	eInstanceConfig_instanceType                       smithy.SchemaExtensions
-	eInstanceConfig_volumeSizeInGb                     smithy.SchemaExtensions
-	eInstanceConfig_instanceCount                      smithy.SchemaExtensions
-	e_InstanceType                                     smithy.SchemaExtensions
-	eInternalServiceException                          smithy.SchemaExtensions
-	eInternalServiceException_message                  smithy.SchemaExtensions
-	e_JobArn                                           smithy.SchemaExtensions
-	eJobCheckpointConfig                               smithy.SchemaExtensions
-	eJobCheckpointConfig_localPath                     smithy.SchemaExtensions
-	eJobCheckpointConfig_s3Uri                         smithy.SchemaExtensions
-	eJobEventDetails                                   smithy.SchemaExtensions
-	eJobEventDetails_eventType                         smithy.SchemaExtensions
-	eJobEventDetails_timeOfEvent                       smithy.SchemaExtensions
-	eJobEventDetails_message                           smithy.SchemaExtensions
-	e_JobEvents                                        smithy.SchemaExtensions
-	e_JobEvents_member                                 smithy.SchemaExtensions
-	e_JobEventType                                     smithy.SchemaExtensions
-	eJobOutputDataConfig                               smithy.SchemaExtensions
-	eJobOutputDataConfig_kmsKeyId                      smithy.SchemaExtensions
-	eJobOutputDataConfig_s3Path                        smithy.SchemaExtensions
-	e_JobPrimaryStatus                                 smithy.SchemaExtensions
-	eJobStoppingCondition                              smithy.SchemaExtensions
-	eJobStoppingCondition_maxRuntimeInSeconds          smithy.SchemaExtensions
-	eJobSummary                                        smithy.SchemaExtensions
-	eJobSummary_status                                 smithy.SchemaExtensions
-	eJobSummary_jobArn                                 smithy.SchemaExtensions
-	eJobSummary_jobName                                smithy.SchemaExtensions
-	eJobSummary_device                                 smithy.SchemaExtensions
-	eJobSummary_createdAt                              smithy.SchemaExtensions
-	eJobSummary_startedAt                              smithy.SchemaExtensions
-	eJobSummary_endedAt                                smithy.SchemaExtensions
-	eJobSummary_tags                                   smithy.SchemaExtensions
-	e_JobSummaryList                                   smithy.SchemaExtensions
-	e_JobSummaryList_member                            smithy.SchemaExtensions
-	e_JobToken                                         smithy.SchemaExtensions
-	e_JsonValue                                        smithy.SchemaExtensions
-	eProgramSetValidationFailure                       smithy.SchemaExtensions
-	eProgramSetValidationFailure_programIndex          smithy.SchemaExtensions
-	eProgramSetValidationFailure_inputsIndex           smithy.SchemaExtensions
-	eProgramSetValidationFailure_errors                smithy.SchemaExtensions
-	e_ProgramSetValidationFailuresList                 smithy.SchemaExtensions
-	e_ProgramSetValidationFailuresList_member          smithy.SchemaExtensions
-	e_ProgramValidationFailuresList                    smithy.SchemaExtensions
-	e_ProgramValidationFailuresList_member             smithy.SchemaExtensions
-	e_QuantumTaskAdditionalAttributeName               smithy.SchemaExtensions
-	e_QuantumTaskAdditionalAttributeNamesList          smithy.SchemaExtensions
-	e_QuantumTaskAdditionalAttributeNamesList_member   smithy.SchemaExtensions
-	e_QuantumTaskArn                                   smithy.SchemaExtensions
-	eQuantumTaskQueueInfo                              smithy.SchemaExtensions
-	eQuantumTaskQueueInfo_queue                        smithy.SchemaExtensions
-	eQuantumTaskQueueInfo_position                     smithy.SchemaExtensions
-	eQuantumTaskQueueInfo_queuePriority                smithy.SchemaExtensions
-	eQuantumTaskQueueInfo_message                      smithy.SchemaExtensions
-	e_QuantumTaskStatus                                smithy.SchemaExtensions
-	eQuantumTaskSummary                                smithy.SchemaExtensions
-	eQuantumTaskSummary_quantumTaskArn                 smithy.SchemaExtensions
-	eQuantumTaskSummary_status                         smithy.SchemaExtensions
-	eQuantumTaskSummary_deviceArn                      smithy.SchemaExtensions
-	eQuantumTaskSummary_shots                          smithy.SchemaExtensions
-	eQuantumTaskSummary_outputS3Bucket                 smithy.SchemaExtensions
-	eQuantumTaskSummary_outputS3Directory              smithy.SchemaExtensions
-	eQuantumTaskSummary_createdAt                      smithy.SchemaExtensions
-	eQuantumTaskSummary_endedAt                        smithy.SchemaExtensions
-	eQuantumTaskSummary_tags                           smithy.SchemaExtensions
-	e_QuantumTaskSummaryList                           smithy.SchemaExtensions
-	e_QuantumTaskSummaryList_member                    smithy.SchemaExtensions
-	e_QueueName                                        smithy.SchemaExtensions
-	e_QueuePriority                                    smithy.SchemaExtensions
-	eResourceNotFoundException                         smithy.SchemaExtensions
-	eResourceNotFoundException_message                 smithy.SchemaExtensions
-	e_RoleArn                                          smithy.SchemaExtensions
-	eS3DataSource                                      smithy.SchemaExtensions
-	eS3DataSource_s3Uri                                smithy.SchemaExtensions
-	e_S3Path                                           smithy.SchemaExtensions
-	eScriptModeConfig                                  smithy.SchemaExtensions
-	eScriptModeConfig_entryPoint                       smithy.SchemaExtensions
-	eScriptModeConfig_s3Uri                            smithy.SchemaExtensions
-	eScriptModeConfig_compressionType                  smithy.SchemaExtensions
-	eSearchDevicesFilter                               smithy.SchemaExtensions
-	eSearchDevicesFilter_name                          smithy.SchemaExtensions
-	eSearchDevicesFilter_values                        smithy.SchemaExtensions
-	e_SearchDevicesFilterList                          smithy.SchemaExtensions
-	e_SearchDevicesFilterList_member                   smithy.SchemaExtensions
-	eSearchJobsFilter                                  smithy.SchemaExtensions
-	eSearchJobsFilter_name                             smithy.SchemaExtensions
-	eSearchJobsFilter_values                           smithy.SchemaExtensions
-	eSearchJobsFilter_operator                         smithy.SchemaExtensions
-	e_SearchJobsFilterList                             smithy.SchemaExtensions
-	e_SearchJobsFilterList_member                      smithy.SchemaExtensions
-	e_SearchJobsFilterOperator                         smithy.SchemaExtensions
-	eSearchQuantumTasksFilter                          smithy.SchemaExtensions
-	eSearchQuantumTasksFilter_name                     smithy.SchemaExtensions
-	eSearchQuantumTasksFilter_values                   smithy.SchemaExtensions
-	eSearchQuantumTasksFilter_operator                 smithy.SchemaExtensions
-	e_SearchQuantumTasksFilterList                     smithy.SchemaExtensions
-	e_SearchQuantumTasksFilterList_member              smithy.SchemaExtensions
-	e_SearchQuantumTasksFilterOperator                 smithy.SchemaExtensions
-	eSearchSpendingLimitsFilter                        smithy.SchemaExtensions
-	eSearchSpendingLimitsFilter_name                   smithy.SchemaExtensions
-	eSearchSpendingLimitsFilter_values                 smithy.SchemaExtensions
-	eSearchSpendingLimitsFilter_operator               smithy.SchemaExtensions
-	e_SearchSpendingLimitsFilterList                   smithy.SchemaExtensions
-	e_SearchSpendingLimitsFilterList_member            smithy.SchemaExtensions
-	e_SearchSpendingLimitsFilterOperator               smithy.SchemaExtensions
-	eServiceQuotaExceededException                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_message             smithy.SchemaExtensions
-	e_SpendingLimitArn                                 smithy.SchemaExtensions
-	eSpendingLimitSummary                              smithy.SchemaExtensions
-	eSpendingLimitSummary_spendingLimitArn             smithy.SchemaExtensions
-	eSpendingLimitSummary_deviceArn                    smithy.SchemaExtensions
-	eSpendingLimitSummary_timePeriod                   smithy.SchemaExtensions
-	eSpendingLimitSummary_spendingLimit                smithy.SchemaExtensions
-	eSpendingLimitSummary_queuedSpend                  smithy.SchemaExtensions
-	eSpendingLimitSummary_totalSpend                   smithy.SchemaExtensions
-	eSpendingLimitSummary_createdAt                    smithy.SchemaExtensions
-	eSpendingLimitSummary_updatedAt                    smithy.SchemaExtensions
-	eSpendingLimitSummary_tags                         smithy.SchemaExtensions
-	e_SpendingLimitSummaryList                         smithy.SchemaExtensions
-	e_SpendingLimitSummaryList_member                  smithy.SchemaExtensions
-	e_String1024                                       smithy.SchemaExtensions
-	e_String2048                                       smithy.SchemaExtensions
-	e_String256                                        smithy.SchemaExtensions
-	e_String256List                                    smithy.SchemaExtensions
-	e_String256List_member                             smithy.SchemaExtensions
-	e_String4096                                       smithy.SchemaExtensions
-	e_String64                                         smithy.SchemaExtensions
-	e_TagKeys                                          smithy.SchemaExtensions
-	e_TagKeys_member                                   smithy.SchemaExtensions
-	e_TagsMap                                          smithy.SchemaExtensions
-	e_TagsMap_key                                      smithy.SchemaExtensions
-	e_TagsMap_value                                    smithy.SchemaExtensions
-	eThrottlingException                               smithy.SchemaExtensions
-	eThrottlingException_message                       smithy.SchemaExtensions
-	eTimePeriod                                        smithy.SchemaExtensions
-	eTimePeriod_startAt                                smithy.SchemaExtensions
-	eTimePeriod_endAt                                  smithy.SchemaExtensions
-	e_Uri                                              smithy.SchemaExtensions
-	eValidationException                               smithy.SchemaExtensions
-	eValidationException_message                       smithy.SchemaExtensions
-	eValidationException_reason                        smithy.SchemaExtensions
-	eValidationException_programSetValidationFailures  smithy.SchemaExtensions
-	e_ValidationExceptionReason                        smithy.SchemaExtensions
-	eCancelJobRequest                                  smithy.SchemaExtensions
-	eCancelJobRequest_jobArn                           smithy.SchemaExtensions
-	eCancelJobResponse                                 smithy.SchemaExtensions
-	eCancelJobResponse_jobArn                          smithy.SchemaExtensions
-	eCancelJobResponse_cancellationStatus              smithy.SchemaExtensions
-	eCancelQuantumTaskRequest                          smithy.SchemaExtensions
-	eCancelQuantumTaskRequest_quantumTaskArn           smithy.SchemaExtensions
-	eCancelQuantumTaskRequest_clientToken              smithy.SchemaExtensions
-	eCancelQuantumTaskResponse                         smithy.SchemaExtensions
-	eCancelQuantumTaskResponse_quantumTaskArn          smithy.SchemaExtensions
-	eCancelQuantumTaskResponse_cancellationStatus      smithy.SchemaExtensions
-	eCreateJobRequest                                  smithy.SchemaExtensions
-	eCreateJobRequest_clientToken                      smithy.SchemaExtensions
-	eCreateJobRequest_algorithmSpecification           smithy.SchemaExtensions
-	eCreateJobRequest_inputDataConfig                  smithy.SchemaExtensions
-	eCreateJobRequest_outputDataConfig                 smithy.SchemaExtensions
-	eCreateJobRequest_checkpointConfig                 smithy.SchemaExtensions
-	eCreateJobRequest_jobName                          smithy.SchemaExtensions
-	eCreateJobRequest_roleArn                          smithy.SchemaExtensions
-	eCreateJobRequest_stoppingCondition                smithy.SchemaExtensions
-	eCreateJobRequest_instanceConfig                   smithy.SchemaExtensions
-	eCreateJobRequest_hyperParameters                  smithy.SchemaExtensions
-	eCreateJobRequest_deviceConfig                     smithy.SchemaExtensions
-	eCreateJobRequest_tags                             smithy.SchemaExtensions
-	eCreateJobRequest_associations                     smithy.SchemaExtensions
-	eCreateJobResponse                                 smithy.SchemaExtensions
-	eCreateJobResponse_jobArn                          smithy.SchemaExtensions
-	eCreateQuantumTaskRequest                          smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_clientToken              smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_deviceArn                smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_deviceParameters         smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_shots                    smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_outputS3Bucket           smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_outputS3KeyPrefix        smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_action                   smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_tags                     smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_jobToken                 smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_associations             smithy.SchemaExtensions
-	eCreateQuantumTaskRequest_experimentalCapabilities smithy.SchemaExtensions
-	eCreateQuantumTaskResponse                         smithy.SchemaExtensions
-	eCreateQuantumTaskResponse_quantumTaskArn          smithy.SchemaExtensions
-	eCreateSpendingLimitRequest                        smithy.SchemaExtensions
-	eCreateSpendingLimitRequest_clientToken            smithy.SchemaExtensions
-	eCreateSpendingLimitRequest_deviceArn              smithy.SchemaExtensions
-	eCreateSpendingLimitRequest_spendingLimit          smithy.SchemaExtensions
-	eCreateSpendingLimitRequest_timePeriod             smithy.SchemaExtensions
-	eCreateSpendingLimitRequest_tags                   smithy.SchemaExtensions
-	eCreateSpendingLimitResponse                       smithy.SchemaExtensions
-	eCreateSpendingLimitResponse_spendingLimitArn      smithy.SchemaExtensions
-	eDeleteSpendingLimitRequest                        smithy.SchemaExtensions
-	eDeleteSpendingLimitRequest_spendingLimitArn       smithy.SchemaExtensions
-	eDeleteSpendingLimitResponse                       smithy.SchemaExtensions
-	eGetDeviceRequest                                  smithy.SchemaExtensions
-	eGetDeviceRequest_deviceArn                        smithy.SchemaExtensions
-	eGetDeviceResponse                                 smithy.SchemaExtensions
-	eGetDeviceResponse_deviceArn                       smithy.SchemaExtensions
-	eGetDeviceResponse_deviceName                      smithy.SchemaExtensions
-	eGetDeviceResponse_providerName                    smithy.SchemaExtensions
-	eGetDeviceResponse_deviceType                      smithy.SchemaExtensions
-	eGetDeviceResponse_deviceStatus                    smithy.SchemaExtensions
-	eGetDeviceResponse_deviceStatusReason              smithy.SchemaExtensions
-	eGetDeviceResponse_deviceCapabilities              smithy.SchemaExtensions
-	eGetDeviceResponse_deviceQueueInfo                 smithy.SchemaExtensions
-	eGetJobRequest                                     smithy.SchemaExtensions
-	eGetJobRequest_jobArn                              smithy.SchemaExtensions
-	eGetJobRequest_additionalAttributeNames            smithy.SchemaExtensions
-	eGetJobResponse                                    smithy.SchemaExtensions
-	eGetJobResponse_status                             smithy.SchemaExtensions
-	eGetJobResponse_jobArn                             smithy.SchemaExtensions
-	eGetJobResponse_roleArn                            smithy.SchemaExtensions
-	eGetJobResponse_failureReason                      smithy.SchemaExtensions
-	eGetJobResponse_jobName                            smithy.SchemaExtensions
-	eGetJobResponse_hyperParameters                    smithy.SchemaExtensions
-	eGetJobResponse_inputDataConfig                    smithy.SchemaExtensions
-	eGetJobResponse_outputDataConfig                   smithy.SchemaExtensions
-	eGetJobResponse_stoppingCondition                  smithy.SchemaExtensions
-	eGetJobResponse_checkpointConfig                   smithy.SchemaExtensions
-	eGetJobResponse_algorithmSpecification             smithy.SchemaExtensions
-	eGetJobResponse_instanceConfig                     smithy.SchemaExtensions
-	eGetJobResponse_createdAt                          smithy.SchemaExtensions
-	eGetJobResponse_startedAt                          smithy.SchemaExtensions
-	eGetJobResponse_endedAt                            smithy.SchemaExtensions
-	eGetJobResponse_billableDuration                   smithy.SchemaExtensions
-	eGetJobResponse_deviceConfig                       smithy.SchemaExtensions
-	eGetJobResponse_events                             smithy.SchemaExtensions
-	eGetJobResponse_tags                               smithy.SchemaExtensions
-	eGetJobResponse_queueInfo                          smithy.SchemaExtensions
-	eGetJobResponse_associations                       smithy.SchemaExtensions
-	eGetQuantumTaskRequest                             smithy.SchemaExtensions
-	eGetQuantumTaskRequest_quantumTaskArn              smithy.SchemaExtensions
-	eGetQuantumTaskRequest_additionalAttributeNames    smithy.SchemaExtensions
-	eGetQuantumTaskResponse                            smithy.SchemaExtensions
-	eGetQuantumTaskResponse_quantumTaskArn             smithy.SchemaExtensions
-	eGetQuantumTaskResponse_status                     smithy.SchemaExtensions
-	eGetQuantumTaskResponse_failureReason              smithy.SchemaExtensions
-	eGetQuantumTaskResponse_deviceArn                  smithy.SchemaExtensions
-	eGetQuantumTaskResponse_deviceParameters           smithy.SchemaExtensions
-	eGetQuantumTaskResponse_shots                      smithy.SchemaExtensions
-	eGetQuantumTaskResponse_outputS3Bucket             smithy.SchemaExtensions
-	eGetQuantumTaskResponse_outputS3Directory          smithy.SchemaExtensions
-	eGetQuantumTaskResponse_createdAt                  smithy.SchemaExtensions
-	eGetQuantumTaskResponse_endedAt                    smithy.SchemaExtensions
-	eGetQuantumTaskResponse_tags                       smithy.SchemaExtensions
-	eGetQuantumTaskResponse_jobArn                     smithy.SchemaExtensions
-	eGetQuantumTaskResponse_queueInfo                  smithy.SchemaExtensions
-	eGetQuantumTaskResponse_associations               smithy.SchemaExtensions
-	eGetQuantumTaskResponse_numSuccessfulShots         smithy.SchemaExtensions
-	eGetQuantumTaskResponse_actionMetadata             smithy.SchemaExtensions
-	eGetQuantumTaskResponse_experimentalCapabilities   smithy.SchemaExtensions
-	eListTagsForResourceRequest                        smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn            smithy.SchemaExtensions
-	eListTagsForResourceResponse                       smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                  smithy.SchemaExtensions
-	eSearchDevicesRequest                              smithy.SchemaExtensions
-	eSearchDevicesRequest_nextToken                    smithy.SchemaExtensions
-	eSearchDevicesRequest_maxResults                   smithy.SchemaExtensions
-	eSearchDevicesRequest_filters                      smithy.SchemaExtensions
-	eSearchDevicesResponse                             smithy.SchemaExtensions
-	eSearchDevicesResponse_devices                     smithy.SchemaExtensions
-	eSearchDevicesResponse_nextToken                   smithy.SchemaExtensions
-	eSearchJobsRequest                                 smithy.SchemaExtensions
-	eSearchJobsRequest_nextToken                       smithy.SchemaExtensions
-	eSearchJobsRequest_maxResults                      smithy.SchemaExtensions
-	eSearchJobsRequest_filters                         smithy.SchemaExtensions
-	eSearchJobsResponse                                smithy.SchemaExtensions
-	eSearchJobsResponse_jobs                           smithy.SchemaExtensions
-	eSearchJobsResponse_nextToken                      smithy.SchemaExtensions
-	eSearchQuantumTasksRequest                         smithy.SchemaExtensions
-	eSearchQuantumTasksRequest_nextToken               smithy.SchemaExtensions
-	eSearchQuantumTasksRequest_maxResults              smithy.SchemaExtensions
-	eSearchQuantumTasksRequest_filters                 smithy.SchemaExtensions
-	eSearchQuantumTasksResponse                        smithy.SchemaExtensions
-	eSearchQuantumTasksResponse_quantumTasks           smithy.SchemaExtensions
-	eSearchQuantumTasksResponse_nextToken              smithy.SchemaExtensions
-	eSearchSpendingLimitsRequest                       smithy.SchemaExtensions
-	eSearchSpendingLimitsRequest_nextToken             smithy.SchemaExtensions
-	eSearchSpendingLimitsRequest_maxResults            smithy.SchemaExtensions
-	eSearchSpendingLimitsRequest_filters               smithy.SchemaExtensions
-	eSearchSpendingLimitsResponse                      smithy.SchemaExtensions
-	eSearchSpendingLimitsResponse_spendingLimits       smithy.SchemaExtensions
-	eSearchSpendingLimitsResponse_nextToken            smithy.SchemaExtensions
-	eTagResourceRequest                                smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                    smithy.SchemaExtensions
-	eTagResourceRequest_tags                           smithy.SchemaExtensions
-	eTagResourceResponse                               smithy.SchemaExtensions
-	eUntagResourceRequest                              smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                  smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                      smithy.SchemaExtensions
-	eUntagResourceResponse                             smithy.SchemaExtensions
-	eUpdateSpendingLimitRequest                        smithy.SchemaExtensions
-	eUpdateSpendingLimitRequest_spendingLimitArn       smithy.SchemaExtensions
-	eUpdateSpendingLimitRequest_clientToken            smithy.SchemaExtensions
-	eUpdateSpendingLimitRequest_spendingLimit          smithy.SchemaExtensions
-	eUpdateSpendingLimitRequest_timePeriod             smithy.SchemaExtensions
-	eUpdateSpendingLimitResponse                       smithy.SchemaExtensions
+const ns = "com.amazonaws.braket"
+
+const (
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCancelJob                                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CancelJob"}
-	iCancelQuantumTask                        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CancelQuantumTask"}
-	iCreateJob                                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CreateJob"}
-	iCreateQuantumTask                        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CreateQuantumTask"}
-	iCreateSpendingLimit                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CreateSpendingLimit"}
-	iDeleteSpendingLimit                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeleteSpendingLimit"}
-	iGetDevice                                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "GetDevice"}
-	iGetJob                                   = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "GetJob"}
-	iGetQuantumTask                           = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "GetQuantumTask"}
-	iListTagsForResource                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ListTagsForResource"}
-	iSearchDevices                            = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchDevices"}
-	iSearchJobs                               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchJobs"}
-	iSearchQuantumTasks                       = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchQuantumTasks"}
-	iSearchSpendingLimits                     = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchSpendingLimits"}
-	iTagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "TagResource"}
-	iUntagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "UntagResource"}
-	iUpdateSpendingLimit                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "UpdateSpendingLimit"}
-	i_Braket                                  = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "Braket"}
-	iAccessDeniedException                    = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "AccessDeniedException"}
-	iActionMetadata                           = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ActionMetadata"}
-	iAlgorithmSpecification                   = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "AlgorithmSpecification"}
-	iAssociation                              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "Association"}
-	i_Associations                            = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "Associations"}
-	i_AssociationType                         = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "AssociationType"}
-	i_BraketResourceArn                       = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "BraketResourceArn"}
-	i_CancellationStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CancellationStatus"}
-	i_CompressionType                         = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CompressionType"}
-	iConflictException                        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ConflictException"}
-	iContainerImage                           = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ContainerImage"}
-	iDataSource                               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DataSource"}
-	i_DeviceArn                               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceArn"}
-	iDeviceConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceConfig"}
-	iDeviceOfflineException                   = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceOfflineException"}
-	iDeviceQueueInfo                          = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceQueueInfo"}
-	i_DeviceQueueInfoList                     = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceQueueInfoList"}
-	iDeviceRetiredException                   = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceRetiredException"}
-	i_DeviceStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceStatus"}
-	iDeviceStatusReason                       = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceStatusReason"}
-	i_DeviceStatusReasonCode                  = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceStatusReasonCode"}
-	iDeviceSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceSummary"}
-	i_DeviceSummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceSummaryList"}
-	i_DeviceType                              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeviceType"}
-	iExperimentalCapabilities                 = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ExperimentalCapabilities"}
-	i_ExperimentalCapabilitiesEnablementType  = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ExperimentalCapabilitiesEnablementType"}
-	i_HybridJobAdditionalAttributeName        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "HybridJobAdditionalAttributeName"}
-	i_HybridJobAdditionalAttributeNamesList   = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "HybridJobAdditionalAttributeNamesList"}
-	iHybridJobQueueInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "HybridJobQueueInfo"}
-	i_HyperParameters                         = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "HyperParameters"}
-	i_InputConfigList                         = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "InputConfigList"}
-	iInputFileConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "InputFileConfig"}
-	iInstanceConfig                           = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "InstanceConfig"}
-	i_InstanceType                            = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "InstanceType"}
-	iInternalServiceException                 = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "InternalServiceException"}
-	i_JobArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobArn"}
-	iJobCheckpointConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobCheckpointConfig"}
-	iJobEventDetails                          = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobEventDetails"}
-	i_JobEvents                               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobEvents"}
-	i_JobEventType                            = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobEventType"}
-	iJobOutputDataConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobOutputDataConfig"}
-	i_JobPrimaryStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobPrimaryStatus"}
-	iJobStoppingCondition                     = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobStoppingCondition"}
-	iJobSummary                               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobSummary"}
-	i_JobSummaryList                          = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobSummaryList"}
-	i_JobToken                                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JobToken"}
-	i_JsonValue                               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "JsonValue"}
-	iProgramSetValidationFailure              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ProgramSetValidationFailure"}
-	i_ProgramSetValidationFailuresList        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ProgramSetValidationFailuresList"}
-	i_ProgramValidationFailuresList           = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ProgramValidationFailuresList"}
-	i_QuantumTaskAdditionalAttributeName      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "QuantumTaskAdditionalAttributeName"}
-	i_QuantumTaskAdditionalAttributeNamesList = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "QuantumTaskAdditionalAttributeNamesList"}
-	i_QuantumTaskArn                          = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "QuantumTaskArn"}
-	iQuantumTaskQueueInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "QuantumTaskQueueInfo"}
-	i_QuantumTaskStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "QuantumTaskStatus"}
-	iQuantumTaskSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "QuantumTaskSummary"}
-	i_QuantumTaskSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "QuantumTaskSummaryList"}
-	i_QueueName                               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "QueueName"}
-	i_QueuePriority                           = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "QueuePriority"}
-	iResourceNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ResourceNotFoundException"}
-	i_RoleArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "RoleArn"}
-	iS3DataSource                             = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "S3DataSource"}
-	i_S3Path                                  = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "S3Path"}
-	iScriptModeConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ScriptModeConfig"}
-	iSearchDevicesFilter                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchDevicesFilter"}
-	i_SearchDevicesFilterList                 = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchDevicesFilterList"}
-	iSearchJobsFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchJobsFilter"}
-	i_SearchJobsFilterList                    = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchJobsFilterList"}
-	i_SearchJobsFilterOperator                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchJobsFilterOperator"}
-	iSearchQuantumTasksFilter                 = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchQuantumTasksFilter"}
-	i_SearchQuantumTasksFilterList            = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchQuantumTasksFilterList"}
-	i_SearchQuantumTasksFilterOperator        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchQuantumTasksFilterOperator"}
-	iSearchSpendingLimitsFilter               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchSpendingLimitsFilter"}
-	i_SearchSpendingLimitsFilterList          = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchSpendingLimitsFilterList"}
-	i_SearchSpendingLimitsFilterOperator      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchSpendingLimitsFilterOperator"}
-	iServiceQuotaExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ServiceQuotaExceededException"}
-	i_SpendingLimitArn                        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SpendingLimitArn"}
-	iSpendingLimitSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SpendingLimitSummary"}
-	i_SpendingLimitSummaryList                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SpendingLimitSummaryList"}
-	i_String1024                              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "String1024"}
-	i_String2048                              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "String2048"}
-	i_String256                               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "String256"}
-	i_String256List                           = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "String256List"}
-	i_String4096                              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "String4096"}
-	i_String64                                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "String64"}
-	i_TagKeys                                 = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "TagKeys"}
-	i_TagsMap                                 = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "TagsMap"}
-	iThrottlingException                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ThrottlingException"}
-	iTimePeriod                               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "TimePeriod"}
-	i_Uri                                     = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "Uri"}
-	iValidationException                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ValidationException"}
-	i_ValidationExceptionReason               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ValidationExceptionReason"}
-	iCancelJobRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CancelJobRequest"}
-	iCancelJobResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CancelJobResponse"}
-	iCancelQuantumTaskRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CancelQuantumTaskRequest"}
-	iCancelQuantumTaskResponse                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CancelQuantumTaskResponse"}
-	iCreateJobRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CreateJobRequest"}
-	iCreateJobResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CreateJobResponse"}
-	iCreateQuantumTaskRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CreateQuantumTaskRequest"}
-	iCreateQuantumTaskResponse                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CreateQuantumTaskResponse"}
-	iCreateSpendingLimitRequest               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CreateSpendingLimitRequest"}
-	iCreateSpendingLimitResponse              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "CreateSpendingLimitResponse"}
-	iDeleteSpendingLimitRequest               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeleteSpendingLimitRequest"}
-	iDeleteSpendingLimitResponse              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "DeleteSpendingLimitResponse"}
-	iGetDeviceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "GetDeviceRequest"}
-	iGetDeviceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "GetDeviceResponse"}
-	iGetJobRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "GetJobRequest"}
-	iGetJobResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "GetJobResponse"}
-	iGetQuantumTaskRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "GetQuantumTaskRequest"}
-	iGetQuantumTaskResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "GetQuantumTaskResponse"}
-	iListTagsForResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "ListTagsForResourceResponse"}
-	iSearchDevicesRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchDevicesRequest"}
-	iSearchDevicesResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchDevicesResponse"}
-	iSearchJobsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchJobsRequest"}
-	iSearchJobsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchJobsResponse"}
-	iSearchQuantumTasksRequest                = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchQuantumTasksRequest"}
-	iSearchQuantumTasksResponse               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchQuantumTasksResponse"}
-	iSearchSpendingLimitsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchSpendingLimitsRequest"}
-	iSearchSpendingLimitsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "SearchSpendingLimitsResponse"}
-	iTagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "TagResourceRequest"}
-	iTagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "TagResourceResponse"}
-	iUntagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "UntagResourceResponse"}
-	iUpdateSpendingLimitRequest               = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "UpdateSpendingLimitRequest"}
-	iUpdateSpendingLimitResponse              = smithy.ShapeName{Namespace: "com.amazonaws.braket", Name: "UpdateSpendingLimitResponse"}
-	pString                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pLong                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pTimestamp                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var efrtt,
+	e5hgY,
+	eXBot,
+	eQV2n,
+	e13TL,
+	emK3B,
+	eeegu,
+	ep1Pl,
+	e9rwp,
+	eM9Sf,
+	ekPQi,
+	eURBJ,
+	eCUFb,
+	eam8V,
+	eTF9d,
+	edZFM,
+	eMDwd,
+	e5ksM,
+	erhKV, eeVOu,
+	epK2V, euFGO, etL23, e6uLs,
+	eH3ug, emn4k, eaEax,
+	eYh4U, e9d8t, eBZwS,
+	eiZ0F, e4f8t,
+	edgzV,
+	e52GR,
+	e4nNQ,
+	ezAZo,
+	erXRE, eXdI4,
+	exveq, enes9,
+	eVaEN, eEkct,
+	eluBn,
+	eFxhE, ec5Ph,
+	exI8U, eHcmX,
+	eaXzV, euLJU, emz1U, e2x5P,
+	eDhfj, eWNL3,
+	ezMbt, eG0pK,
+	e2xeo,
+	erTQI, eEPDk, e4CD0, eR6uj, ejnnM,
+	e9Fht,
+	ekjqQ, eKnuB, eCZeX, ev6Un, eC8uQ, eNTQZ,
+	eqbYV, ediLq,
+	eXXs2,
+	es9cY, etsaV,
+	eGgel,
+	efddJ,
+	eD160, egI6Q,
+	e1v0G, e7e8x, eF5qn, eIjL4,
+	eO6Sd, eQ0LM, erLsw,
+	ebLVL, eNznC,
+	e8O0d, eNtuZ, emh8J, eYzTl,
+	eO2wU, esIi8, edDIP, eTJ3n,
+	enZp0,
+	eyoPS, eBxeM,
+	eEBX0,
+	eRqC5, eIjSQ, eRE5K,
+	eRrjr, ev8EW, eOcMl, eQJZH,
+	eF8hK, eR1Ae,
+	ebSS5,
+	eqtfC, eplaV, eg5r3,
+	exvoQ,
+	e1kWu, e45dY,
+	ed2x4, e6ZDF, e8kSG, eUN1b, eiAaq, eQ4dQ, exwx0, e00vl, ejKs2,
+	e0nmi, eGqzc,
+	eBowC,
+	e8mZB,
+	e57hN, eh2r0, eVOSB, esG8H,
+	eY56J, ehwDo,
+	eiZyc, eFlDT,
+	eScQI,
+	eQYOj, e2Y2n,
+	e1YbG,
+	ekf2O, eaYYC, eld3S, eaDx3, erFR9,
+	eLNG1,
+	ebiRW, ejvD9, ebTzo, eB9lV, eNVHX, e4agr, e6D9W, eQ8Ba, eAI3w, eKYED,
+	ezTAl, euzFh,
+	enNIa,
+	eRDsU,
+	evunP, ezfzD,
+	eRsV6,
+	eoQfk, eb8kH,
+	e4fsj,
+	efYQ0, erReP, ecz3B, eT3mz,
+	eJmkI, eKDTq, eutmS,
+	ebvEb, eSN6q,
+	ePYUK, eLyNa, e0t54, eVpid,
+	enQFZ, ecoRJ,
+	eehlA,
+	eEyur, eLSYR, e6SSf, ez3nR,
+	eTQ4q, exXOt,
+	eKzIZ,
+	emKT3, ewD8i, erZGa, eSZkC,
+	ei6Y9, euwiJ,
+	eeFxw,
+	e0a0b, eqpX5,
+	eassb,
+	eOerB, e6ecn, e5Gg5, e5Up2, efCB5, ebA1W, emmnG, e3ZVl, e7CPe, eFI1k,
+	eLWJi, ekePP,
+	eddLh,
+	efC9p,
+	eZhLk,
+	erV2B, ekAj5,
+	erQbc,
+	elL6k,
+	eZ7sN, eliN7,
+	eKRKN, eH8Qe, er0GT,
+	eOkKV, eJb8b,
+	e3ku2, eN1Lc, eJ5XN,
+	e2NH3,
+	eOfYK, eCVAt, epjkU, eYKAP,
+	eRTRn,
+	eC8kH, eLxCt,
+	eKmFx, eJ6e3, eF8P8,
+	eRGs5, egU3v, ep00J,
+	eLn1V, e3El1, emc3o,
+	epVoL, es35Y, eibrC, eKLri, eaVJm, ejyTW, eaBT5, edRiE, ekMru, eibpl, eIG4n, eYMfH, efEAQ, ek0bZ,
+	eqkAw, eN330,
+	eQtEc, eBcnM, esnbW, eTcQD, elYtC, edn0F, ec8up, eT1rr, eP0B9, exb4F, eLcLJ, eMRDm,
+	e2ssb, eKUgQ,
+	eZOCn, e0h2y, e64hH, e18Fb, eKXZJ, eJqtI,
+	e8xKW, evL2l,
+	euMQr, eb9yn,
+	e7whS,
+	eCkcv, e8eMo,
+	eBbyo, eQGcs, eMnUy, eBJab, eBOx7, eC8Ov, eVbkZ, evmE1, ez4fa,
+	eHXw2, eO2s9, eVTsf,
+	eLbPR, efTNf, e1sRJ, e3iqK, eXNND, ewd0M, ewLmP, ezTk1, ef5d5, etJrh, etC8u, eiKip, eehjO, edKFF, e4PaK, eQC5c, eikbS, eLGRx, eHjiD, efEux, eBkTc, eUobw,
+	etATu, exdQJ, evagY,
+	ePZrP, eVz0c, eUEoY, e51xe, eVUdj, ewSPq, epmkS, eKTyQ, eo2mw, eTPdA, efgOo, eGZEu, ed86d, eZ3Jo, eoArQ, e2Ocp, efjj0, ele61,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	ewqT0, e2e4t, eXE5C, eKICY,
+	ejIXG, eCdaX, eRYz7,
+	eLR5C, e9C60, eBQP1, ebqPX,
+	esqcX, e9Nh0, eGSh8,
+	ew54F, eOoGV, e2lOE, erISz,
+	eA3G4, ehKUV, e4t7o,
+	ej7JP, edoDk, efIdN, erZNG,
+	eKEky, eaUcy, e3rXe,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	egLQA, erPav, e9EhX, e5j9g, eRNAv,
+	efPcO smithy.SchemaExtensions
+
+var ifrtt = n("CancelJob")
+var i5hgY = n("CancelQuantumTask")
+var iXBot = n("CreateJob")
+var iQV2n = n("CreateQuantumTask")
+var i13TL = n("CreateSpendingLimit")
+var imK3B = n("DeleteSpendingLimit")
+var ieegu = n("GetDevice")
+var ip1Pl = n("GetJob")
+var i9rwp = n("GetQuantumTask")
+var iM9Sf = n("ListTagsForResource")
+var ikPQi = n("SearchDevices")
+var iURBJ = n("SearchJobs")
+var iCUFb = n("SearchQuantumTasks")
+var iam8V = n("SearchSpendingLimits")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iMDwd = n("UpdateSpendingLimit")
+var i5ksM = n("Braket")
+var irhKV = n("AccessDeniedException")
+var ipK2V = n("ActionMetadata")
+var iH3ug = n("AlgorithmSpecification")
+var iYh4U = n("Association")
+var iiZ0F = n("Associations")
+var idgzV = n("AssociationType")
+var i52GR = n("BraketResourceArn")
+var i4nNQ = n("CancellationStatus")
+var izAZo = n("CompressionType")
+var irXRE = n("ConflictException")
+var ixveq = n("ContainerImage")
+var iVaEN = n("DataSource")
+var iluBn = n("DeviceArn")
+var iFxhE = n("DeviceConfig")
+var ixI8U = n("DeviceOfflineException")
+var iaXzV = n("DeviceQueueInfo")
+var iDhfj = n("DeviceQueueInfoList")
+var izMbt = n("DeviceRetiredException")
+var i2xeo = n("DeviceStatus")
+var irTQI = n("DeviceStatusReason")
+var i9Fht = n("DeviceStatusReasonCode")
+var ikjqQ = n("DeviceSummary")
+var iqbYV = n("DeviceSummaryList")
+var iXXs2 = n("DeviceType")
+var is9cY = n("ExperimentalCapabilities")
+var iGgel = n("ExperimentalCapabilitiesEnablementType")
+var ifddJ = n("HybridJobAdditionalAttributeName")
+var iD160 = n("HybridJobAdditionalAttributeNamesList")
+var i1v0G = n("HybridJobQueueInfo")
+var iO6Sd = n("HyperParameters")
+var ibLVL = n("InputConfigList")
+var i8O0d = n("InputFileConfig")
+var iO2wU = n("InstanceConfig")
+var inZp0 = n("InstanceType")
+var iyoPS = n("InternalServiceException")
+var iEBX0 = n("JobArn")
+var iRqC5 = n("JobCheckpointConfig")
+var iRrjr = n("JobEventDetails")
+var iF8hK = n("JobEvents")
+var ibSS5 = n("JobEventType")
+var iqtfC = n("JobOutputDataConfig")
+var ixvoQ = n("JobPrimaryStatus")
+var i1kWu = n("JobStoppingCondition")
+var id2x4 = n("JobSummary")
+var i0nmi = n("JobSummaryList")
+var iBowC = n("JobToken")
+var i8mZB = n("JsonValue")
+var i57hN = n("ProgramSetValidationFailure")
+var iY56J = n("ProgramSetValidationFailuresList")
+var iiZyc = n("ProgramValidationFailuresList")
+var iScQI = n("QuantumTaskAdditionalAttributeName")
+var iQYOj = n("QuantumTaskAdditionalAttributeNamesList")
+var i1YbG = n("QuantumTaskArn")
+var ikf2O = n("QuantumTaskQueueInfo")
+var iLNG1 = n("QuantumTaskStatus")
+var ibiRW = n("QuantumTaskSummary")
+var izTAl = n("QuantumTaskSummaryList")
+var inNIa = n("QueueName")
+var iRDsU = n("QueuePriority")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var ioQfk = n("S3DataSource")
+var i4fsj = n("S3Path")
+var ifYQ0 = n("ScriptModeConfig")
+var iJmkI = n("SearchDevicesFilter")
+var ibvEb = n("SearchDevicesFilterList")
+var iPYUK = n("SearchJobsFilter")
+var inQFZ = n("SearchJobsFilterList")
+var iehlA = n("SearchJobsFilterOperator")
+var iEyur = n("SearchQuantumTasksFilter")
+var iTQ4q = n("SearchQuantumTasksFilterList")
+var iKzIZ = n("SearchQuantumTasksFilterOperator")
+var imKT3 = n("SearchSpendingLimitsFilter")
+var ii6Y9 = n("SearchSpendingLimitsFilterList")
+var ieFxw = n("SearchSpendingLimitsFilterOperator")
+var i0a0b = n("ServiceQuotaExceededException")
+var iassb = n("SpendingLimitArn")
+var iOerB = n("SpendingLimitSummary")
+var iLWJi = n("SpendingLimitSummaryList")
+var iddLh = n("String1024")
+var ifC9p = n("String2048")
+var iZhLk = n("String256")
+var irV2B = n("String256List")
+var irQbc = n("String4096")
+var ilL6k = n("String64")
+var iZ7sN = n("TagKeys")
+var iKRKN = n("TagsMap")
+var iOkKV = n("ThrottlingException")
+var i3ku2 = n("TimePeriod")
+var i2NH3 = n("Uri")
+var iOfYK = n("ValidationException")
+var iRTRn = n("ValidationExceptionReason")
+var iC8kH = n("CancelJobRequest")
+var iKmFx = n("CancelJobResponse")
+var iRGs5 = n("CancelQuantumTaskRequest")
+var iLn1V = n("CancelQuantumTaskResponse")
+var ipVoL = n("CreateJobRequest")
+var iqkAw = n("CreateJobResponse")
+var iQtEc = n("CreateQuantumTaskRequest")
+var i2ssb = n("CreateQuantumTaskResponse")
+var iZOCn = n("CreateSpendingLimitRequest")
+var i8xKW = n("CreateSpendingLimitResponse")
+var iuMQr = n("DeleteSpendingLimitRequest")
+var i7whS = n("DeleteSpendingLimitResponse")
+var iCkcv = n("GetDeviceRequest")
+var iBbyo = n("GetDeviceResponse")
+var iHXw2 = n("GetJobRequest")
+var iLbPR = n("GetJobResponse")
+var itATu = n("GetQuantumTaskRequest")
+var iPZrP = n("GetQuantumTaskResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iwqT0 = n("SearchDevicesRequest")
+var ijIXG = n("SearchDevicesResponse")
+var iLR5C = n("SearchJobsRequest")
+var isqcX = n("SearchJobsResponse")
+var iw54F = n("SearchQuantumTasksRequest")
+var iA3G4 = n("SearchQuantumTasksResponse")
+var ij7JP = n("SearchSpendingLimitsRequest")
+var iKEky = n("SearchSpendingLimitsResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var igLQA = n("UpdateSpendingLimitRequest")
+var ifPcO = n("UpdateSpendingLimitResponse")
+var pString = p("String")
+var pLong = p("Long")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/job/{jobArn}/cancel",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/quantum-task/{quantumTaskArn}/cancel",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/job",
 	Code: 201}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/quantum-task",
 	Code: 201}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/spending-limit",
 	Code: 201}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/spending-limit/{spendingLimitArn}/delete",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/device/{deviceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/job/{jobArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/quantum-task/{quantumTaskArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/devices",
 	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/jobs",
+	URI:  "/devices",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/quantum-tasks",
+	URI:  "/jobs",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/spending-limits",
+	URI:  "/quantum-tasks",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/spending-limits",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/spending-limit/{spendingLimitArn}/update",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x400}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "additionalAttributeNames"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x400}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "additionalAttributeNames"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mActionMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sActionMetadata_actionType, &sActionMetadata_programCount, &sActionMetadata_executableCount}}
-var mAlgorithmSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sAlgorithmSpecification_scriptModeConfig, &sAlgorithmSpecification_containerImage}}
-var mAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociation_arn, &sAssociation_type}}
-var m_Associations = smithy.SchemaMembers{List: []*smithy.Schema{&s_Associations_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mContainerImage = smithy.SchemaMembers{List: []*smithy.Schema{&sContainerImage_uri}}
-var mDataSource = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSource_s3DataSource}}
-var mDeviceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceConfig_device}}
-var mDeviceOfflineException = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceOfflineException_message}}
-var mDeviceQueueInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceQueueInfo_queue, &sDeviceQueueInfo_queueSize, &sDeviceQueueInfo_queuePriority}}
-var m_DeviceQueueInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceQueueInfoList_member}}
-var mDeviceRetiredException = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceRetiredException_message}}
-var mDeviceStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceStatusReason_reason, &sDeviceStatusReason_startedAt, &sDeviceStatusReason_estimatedEndAt, &sDeviceStatusReason_updatedAt}}
-var mDeviceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceSummary_deviceArn, &sDeviceSummary_deviceName, &sDeviceSummary_providerName, &sDeviceSummary_deviceType, &sDeviceSummary_deviceStatus}}
-var m_DeviceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceSummaryList_member}}
-var mExperimentalCapabilities = smithy.SchemaMembers{List: []*smithy.Schema{&sExperimentalCapabilities_enabled}}
-var m_HybridJobAdditionalAttributeNamesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HybridJobAdditionalAttributeNamesList_member}}
-var mHybridJobQueueInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sHybridJobQueueInfo_queue, &sHybridJobQueueInfo_position, &sHybridJobQueueInfo_message}}
-var m_HyperParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_HyperParameters_key, &s_HyperParameters_value}}
-var m_InputConfigList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InputConfigList_member}}
-var mInputFileConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sInputFileConfig_channelName, &sInputFileConfig_contentType, &sInputFileConfig_dataSource}}
-var mInstanceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceConfig_instanceType, &sInstanceConfig_volumeSizeInGb, &sInstanceConfig_instanceCount}}
-var mInternalServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceException_message}}
-var mJobCheckpointConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sJobCheckpointConfig_localPath, &sJobCheckpointConfig_s3Uri}}
-var mJobEventDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sJobEventDetails_eventType, &sJobEventDetails_timeOfEvent, &sJobEventDetails_message}}
-var m_JobEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobEvents_member}}
-var mJobOutputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sJobOutputDataConfig_kmsKeyId, &sJobOutputDataConfig_s3Path}}
-var mJobStoppingCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStoppingCondition_maxRuntimeInSeconds}}
-var mJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sJobSummary_status, &sJobSummary_jobArn, &sJobSummary_jobName, &sJobSummary_device, &sJobSummary_createdAt, &sJobSummary_startedAt, &sJobSummary_endedAt, &sJobSummary_tags}}
-var m_JobSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobSummaryList_member}}
-var mProgramSetValidationFailure = smithy.SchemaMembers{List: []*smithy.Schema{&sProgramSetValidationFailure_programIndex, &sProgramSetValidationFailure_inputsIndex, &sProgramSetValidationFailure_errors}}
-var m_ProgramSetValidationFailuresList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProgramSetValidationFailuresList_member}}
-var m_ProgramValidationFailuresList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProgramValidationFailuresList_member}}
-var m_QuantumTaskAdditionalAttributeNamesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QuantumTaskAdditionalAttributeNamesList_member}}
-var mQuantumTaskQueueInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sQuantumTaskQueueInfo_queue, &sQuantumTaskQueueInfo_position, &sQuantumTaskQueueInfo_queuePriority, &sQuantumTaskQueueInfo_message}}
-var mQuantumTaskSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sQuantumTaskSummary_quantumTaskArn, &sQuantumTaskSummary_status, &sQuantumTaskSummary_deviceArn, &sQuantumTaskSummary_shots, &sQuantumTaskSummary_outputS3Bucket, &sQuantumTaskSummary_outputS3Directory, &sQuantumTaskSummary_createdAt, &sQuantumTaskSummary_endedAt, &sQuantumTaskSummary_tags}, Hash: &hQuantumTaskSummary}
-var m_QuantumTaskSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QuantumTaskSummaryList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mS3DataSource = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DataSource_s3Uri}}
-var mScriptModeConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sScriptModeConfig_entryPoint, &sScriptModeConfig_s3Uri, &sScriptModeConfig_compressionType}}
-var mSearchDevicesFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchDevicesFilter_name, &sSearchDevicesFilter_values}}
-var m_SearchDevicesFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchDevicesFilterList_member}}
-var mSearchJobsFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchJobsFilter_name, &sSearchJobsFilter_values, &sSearchJobsFilter_operator}}
-var m_SearchJobsFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchJobsFilterList_member}}
-var mSearchQuantumTasksFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchQuantumTasksFilter_name, &sSearchQuantumTasksFilter_values, &sSearchQuantumTasksFilter_operator}}
-var m_SearchQuantumTasksFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchQuantumTasksFilterList_member}}
-var mSearchSpendingLimitsFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSpendingLimitsFilter_name, &sSearchSpendingLimitsFilter_values, &sSearchSpendingLimitsFilter_operator}}
-var m_SearchSpendingLimitsFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchSpendingLimitsFilterList_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mSpendingLimitSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSpendingLimitSummary_spendingLimitArn, &sSpendingLimitSummary_deviceArn, &sSpendingLimitSummary_timePeriod, &sSpendingLimitSummary_spendingLimit, &sSpendingLimitSummary_queuedSpend, &sSpendingLimitSummary_totalSpend, &sSpendingLimitSummary_createdAt, &sSpendingLimitSummary_updatedAt, &sSpendingLimitSummary_tags}, Hash: &hSpendingLimitSummary}
-var m_SpendingLimitSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SpendingLimitSummaryList_member}}
-var m_String256List = smithy.SchemaMembers{List: []*smithy.Schema{&s_String256List_member}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsMap_key, &s_TagsMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mTimePeriod = smithy.SchemaMembers{List: []*smithy.Schema{&sTimePeriod_startAt, &sTimePeriod_endAt}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_programSetValidationFailures}}
-var mCancelJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelJobRequest_jobArn}}
-var mCancelJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelJobResponse_jobArn, &sCancelJobResponse_cancellationStatus}}
-var mCancelQuantumTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelQuantumTaskRequest_quantumTaskArn, &sCancelQuantumTaskRequest_clientToken}}
-var mCancelQuantumTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelQuantumTaskResponse_quantumTaskArn, &sCancelQuantumTaskResponse_cancellationStatus}}
-var mCreateJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateJobRequest_clientToken, &sCreateJobRequest_algorithmSpecification, &sCreateJobRequest_inputDataConfig, &sCreateJobRequest_outputDataConfig, &sCreateJobRequest_checkpointConfig, &sCreateJobRequest_jobName, &sCreateJobRequest_roleArn, &sCreateJobRequest_stoppingCondition, &sCreateJobRequest_instanceConfig, &sCreateJobRequest_hyperParameters, &sCreateJobRequest_deviceConfig, &sCreateJobRequest_tags, &sCreateJobRequest_associations}, Hash: &hCreateJobRequest}
-var mCreateJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateJobResponse_jobArn}}
-var mCreateQuantumTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateQuantumTaskRequest_clientToken, &sCreateQuantumTaskRequest_deviceArn, &sCreateQuantumTaskRequest_deviceParameters, &sCreateQuantumTaskRequest_shots, &sCreateQuantumTaskRequest_outputS3Bucket, &sCreateQuantumTaskRequest_outputS3KeyPrefix, &sCreateQuantumTaskRequest_action, &sCreateQuantumTaskRequest_tags, &sCreateQuantumTaskRequest_jobToken, &sCreateQuantumTaskRequest_associations, &sCreateQuantumTaskRequest_experimentalCapabilities}, Hash: &hCreateQuantumTaskRequest}
-var mCreateQuantumTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateQuantumTaskResponse_quantumTaskArn}}
-var mCreateSpendingLimitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSpendingLimitRequest_clientToken, &sCreateSpendingLimitRequest_deviceArn, &sCreateSpendingLimitRequest_spendingLimit, &sCreateSpendingLimitRequest_timePeriod, &sCreateSpendingLimitRequest_tags}}
-var mCreateSpendingLimitResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSpendingLimitResponse_spendingLimitArn}}
-var mDeleteSpendingLimitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSpendingLimitRequest_spendingLimitArn}}
-var mGetDeviceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeviceRequest_deviceArn}}
-var mGetDeviceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeviceResponse_deviceArn, &sGetDeviceResponse_deviceName, &sGetDeviceResponse_providerName, &sGetDeviceResponse_deviceType, &sGetDeviceResponse_deviceStatus, &sGetDeviceResponse_deviceStatusReason, &sGetDeviceResponse_deviceCapabilities, &sGetDeviceResponse_deviceQueueInfo}}
-var mGetJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobRequest_jobArn, &sGetJobRequest_additionalAttributeNames}}
-var mGetJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobResponse_status, &sGetJobResponse_jobArn, &sGetJobResponse_roleArn, &sGetJobResponse_failureReason, &sGetJobResponse_jobName, &sGetJobResponse_hyperParameters, &sGetJobResponse_inputDataConfig, &sGetJobResponse_outputDataConfig, &sGetJobResponse_stoppingCondition, &sGetJobResponse_checkpointConfig, &sGetJobResponse_algorithmSpecification, &sGetJobResponse_instanceConfig, &sGetJobResponse_createdAt, &sGetJobResponse_startedAt, &sGetJobResponse_endedAt, &sGetJobResponse_billableDuration, &sGetJobResponse_deviceConfig, &sGetJobResponse_events, &sGetJobResponse_tags, &sGetJobResponse_queueInfo, &sGetJobResponse_associations}, Hash: &hGetJobResponse}
-var mGetQuantumTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQuantumTaskRequest_quantumTaskArn, &sGetQuantumTaskRequest_additionalAttributeNames}}
-var mGetQuantumTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQuantumTaskResponse_quantumTaskArn, &sGetQuantumTaskResponse_status, &sGetQuantumTaskResponse_failureReason, &sGetQuantumTaskResponse_deviceArn, &sGetQuantumTaskResponse_deviceParameters, &sGetQuantumTaskResponse_shots, &sGetQuantumTaskResponse_outputS3Bucket, &sGetQuantumTaskResponse_outputS3Directory, &sGetQuantumTaskResponse_createdAt, &sGetQuantumTaskResponse_endedAt, &sGetQuantumTaskResponse_tags, &sGetQuantumTaskResponse_jobArn, &sGetQuantumTaskResponse_queueInfo, &sGetQuantumTaskResponse_associations, &sGetQuantumTaskResponse_numSuccessfulShots, &sGetQuantumTaskResponse_actionMetadata, &sGetQuantumTaskResponse_experimentalCapabilities}, Hash: &hGetQuantumTaskResponse}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mSearchDevicesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchDevicesRequest_nextToken, &sSearchDevicesRequest_maxResults, &sSearchDevicesRequest_filters}}
-var mSearchDevicesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchDevicesResponse_devices, &sSearchDevicesResponse_nextToken}}
-var mSearchJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchJobsRequest_nextToken, &sSearchJobsRequest_maxResults, &sSearchJobsRequest_filters}}
-var mSearchJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchJobsResponse_jobs, &sSearchJobsResponse_nextToken}}
-var mSearchQuantumTasksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchQuantumTasksRequest_nextToken, &sSearchQuantumTasksRequest_maxResults, &sSearchQuantumTasksRequest_filters}}
-var mSearchQuantumTasksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchQuantumTasksResponse_quantumTasks, &sSearchQuantumTasksResponse_nextToken}}
-var mSearchSpendingLimitsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSpendingLimitsRequest_nextToken, &sSearchSpendingLimitsRequest_maxResults, &sSearchSpendingLimitsRequest_filters}}
-var mSearchSpendingLimitsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSpendingLimitsResponse_spendingLimits, &sSearchSpendingLimitsResponse_nextToken}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateSpendingLimitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSpendingLimitRequest_spendingLimitArn, &sUpdateSpendingLimitRequest_clientToken, &sUpdateSpendingLimitRequest_spendingLimit, &sUpdateSpendingLimitRequest_timePeriod}}
+var mrhKV = l(&seVOu)
+var mpK2V = l(&suFGO, &stL23, &s6uLs)
+var mH3ug = l(&smn4k, &saEax)
+var mYh4U = l(&s9d8t, &sBZwS)
+var miZ0F = l(&s4f8t)
+var mrXRE = l(&sXdI4)
+var mxveq = l(&snes9)
+var mVaEN = l(&sEkct)
+var mFxhE = l(&sc5Ph)
+var mxI8U = l(&sHcmX)
+var maXzV = l(&suLJU, &smz1U, &s2x5P)
+var mDhfj = l(&sWNL3)
+var mzMbt = l(&sG0pK)
+var mrTQI = l(&sEPDk, &s4CD0, &sR6uj, &sjnnM)
+var mkjqQ = l(&sKnuB, &sCZeX, &sv6Un, &sC8uQ, &sNTQZ)
+var mqbYV = l(&sdiLq)
+var ms9cY = l(&stsaV)
+var mD160 = l(&sgI6Q)
+var m1v0G = l(&s7e8x, &sF5qn, &sIjL4)
+var mO6Sd = l(&sQ0LM, &srLsw)
+var mbLVL = l(&sNznC)
+var m8O0d = l(&sNtuZ, &smh8J, &sYzTl)
+var mO2wU = l(&ssIi8, &sdDIP, &sTJ3n)
+var myoPS = l(&sBxeM)
+var mRqC5 = l(&sIjSQ, &sRE5K)
+var mRrjr = l(&sv8EW, &sOcMl, &sQJZH)
+var mF8hK = l(&sR1Ae)
+var mqtfC = l(&splaV, &sg5r3)
+var m1kWu = l(&s45dY)
+var md2x4 = l(&s6ZDF, &s8kSG, &sUN1b, &siAaq, &sQ4dQ, &sxwx0, &s00vl, &sjKs2)
+var m0nmi = l(&sGqzc)
+var m57hN = l(&sh2r0, &sVOSB, &ssG8H)
+var mY56J = l(&shwDo)
+var miZyc = l(&sFlDT)
+var mQYOj = l(&s2Y2n)
+var mkf2O = l(&saYYC, &sld3S, &saDx3, &srFR9)
+var mbiRW = lh(&hbiRW, &sjvD9, &sbTzo, &sB9lV, &sNVHX, &s4agr, &s6D9W, &sQ8Ba, &sAI3w, &sKYED)
+var mzTAl = l(&suzFh)
+var mvunP = l(&szfzD)
+var moQfk = l(&sb8kH)
+var mfYQ0 = l(&srReP, &scz3B, &sT3mz)
+var mJmkI = l(&sKDTq, &sutmS)
+var mbvEb = l(&sSN6q)
+var mPYUK = l(&sLyNa, &s0t54, &sVpid)
+var mnQFZ = l(&scoRJ)
+var mEyur = l(&sLSYR, &s6SSf, &sz3nR)
+var mTQ4q = l(&sxXOt)
+var mmKT3 = l(&swD8i, &srZGa, &sSZkC)
+var mi6Y9 = l(&suwiJ)
+var m0a0b = l(&sqpX5)
+var mOerB = lh(&hOerB, &s6ecn, &s5Gg5, &s5Up2, &sfCB5, &sbA1W, &smmnG, &s3ZVl, &s7CPe, &sFI1k)
+var mLWJi = l(&skePP)
+var mrV2B = l(&skAj5)
+var mZ7sN = l(&sliN7)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mOkKV = l(&sJb8b)
+var m3ku2 = l(&sN1Lc, &sJ5XN)
+var mOfYK = l(&sCVAt, &spjkU, &sYKAP)
+var mC8kH = l(&sLxCt)
+var mKmFx = l(&sJ6e3, &sF8P8)
+var mRGs5 = l(&sgU3v, &sp00J)
+var mLn1V = l(&s3El1, &smc3o)
+var mpVoL = lh(&hpVoL, &ss35Y, &sibrC, &sKLri, &saVJm, &sjyTW, &saBT5, &sdRiE, &skMru, &sibpl, &sIG4n, &sYMfH, &sfEAQ, &sk0bZ)
+var mqkAw = l(&sN330)
+var mQtEc = lh(&hQtEc, &sBcnM, &ssnbW, &sTcQD, &slYtC, &sdn0F, &sc8up, &sT1rr, &sP0B9, &sxb4F, &sLcLJ, &sMRDm)
+var m2ssb = l(&sKUgQ)
+var mZOCn = l(&s0h2y, &s64hH, &s18Fb, &sKXZJ, &sJqtI)
+var m8xKW = l(&svL2l)
+var muMQr = l(&sb9yn)
+var mCkcv = l(&s8eMo)
+var mBbyo = l(&sQGcs, &sMnUy, &sBJab, &sBOx7, &sC8Ov, &sVbkZ, &svmE1, &sz4fa)
+var mHXw2 = l(&sO2s9, &sVTsf)
+var mLbPR = lh(&hLbPR, &sfTNf, &s1sRJ, &s3iqK, &sXNND, &swd0M, &swLmP, &szTk1, &sf5d5, &stJrh, &stC8u, &siKip, &sehjO, &sdKFF, &s4PaK, &sQC5c, &sikbS, &sLGRx, &sHjiD, &sfEux, &sBkTc, &sUobw)
+var mtATu = l(&sxdQJ, &svagY)
+var mPZrP = lh(&hPZrP, &sVz0c, &sUEoY, &s51xe, &sVUdj, &swSPq, &spmkS, &sKTyQ, &so2mw, &sTPdA, &sfgOo, &sGZEu, &sd86d, &sZ3Jo, &soArQ, &s2Ocp, &sfjj0, &sle61)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mwqT0 = l(&s2e4t, &sXE5C, &sKICY)
+var mjIXG = l(&sCdaX, &sRYz7)
+var mLR5C = l(&s9C60, &sBQP1, &sbqPX)
+var msqcX = l(&s9Nh0, &sGSh8)
+var mw54F = l(&sOoGV, &s2lOE, &srISz)
+var mA3G4 = l(&shKUV, &s4t7o)
+var mj7JP = l(&sdoDk, &sfIdN, &srZNG)
+var mKEky = l(&saUcy, &s3rXe)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mgLQA = l(&srPav, &s9EhX, &s5j9g, &sRNAv)
 
-var hQuantumTaskSummary = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hbiRW = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	8, 0, 0, 1, 2, 9, 5, 6, 0, 0, 0, 0, 0, 0, 0, 3, 7, 0, 0, 0, 0, 0, 4, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hSpendingLimitSummary = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hOerB = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 0, 9, 0, 0, 5, 0, 0, 0, 0, 0, 0, 2, 7, 0, 4, 0, 0, 0, 0, 0,
 	0, 0, 0, 6, 0, 8, 1, 3,
 }}
-var hCreateJobRequest = smithy.MemberHash{Seed: 43, Slots: []uint16{
+var hpVoL = smithy.MemberHash{Seed: 43, Slots: []uint16{
 	0, 0, 4, 0, 9, 0, 8, 3, 0, 6, 0, 0, 10, 0, 0, 1, 11, 0, 2, 0, 0, 0, 0, 5,
 	0, 7, 13, 12, 0, 0, 0, 0,
 }}
-var hCreateQuantumTaskRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hQtEc = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	9, 0, 0, 0, 2, 0, 5, 0, 6, 0, 3, 4, 0, 8, 0, 1, 11, 0, 0, 0, 10, 7, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hGetJobResponse = smithy.MemberHash{Seed: 40, Slots: []uint16{
+var hLbPR = smithy.MemberHash{Seed: 40, Slots: []uint16{
 	8, 12, 0, 0, 10, 14, 6, 21, 19, 0, 0, 0, 0, 0, 5, 0, 20, 0, 0, 0, 0, 0, 16, 3,
 	4, 0, 0, 0, 11, 0, 0, 0, 9, 0, 0, 18, 0, 0, 0, 0, 0, 0, 1, 7, 0, 0, 0, 0,
 	2, 0, 17, 0, 0, 13, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0,
 }}
-var hGetQuantumTaskResponse = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hPZrP = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	4, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 5, 0, 0, 0, 0,
 	10, 0, 6, 0, 0, 0, 7, 15, 11, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 12, 14, 0,
 	0, 2, 13, 0, 9, 0, 3, 0, 0, 0, 0, 0, 0, 1, 0, 0,
 }}
 
-var sCancelJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJob, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCancelJob})
-var sCancelQuantumTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelQuantumTask, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCancelQuantumTask})
-var sCreateJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateJob, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateJob})
-var sCreateQuantumTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQuantumTask, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateQuantumTask})
-var sCreateSpendingLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSpendingLimit, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateSpendingLimit})
-var sDeleteSpendingLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSpendingLimit, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSpendingLimit})
-var sGetDevice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDevice, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetDevice})
-var sGetJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJob, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetJob})
-var sGetQuantumTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQuantumTask, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetQuantumTask})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sSearchDevices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchDevices, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eSearchDevices})
-var sSearchJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchJobs, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eSearchJobs})
-var sSearchQuantumTasks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchQuantumTasks, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eSearchQuantumTasks})
-var sSearchSpendingLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSpendingLimits, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eSearchSpendingLimits})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateSpendingLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSpendingLimit, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSpendingLimit})
-var s_Braket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Braket, Type: smithy.ShapeTypeService, Ext: &e_Braket})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sActionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionMetadata, Members: &mActionMetadata, Type: smithy.ShapeTypeStructure, Ext: &eActionMetadata})
-var sActionMetadata_actionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eActionMetadata_actionType})
-var sActionMetadata_programCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eActionMetadata_programCount})
-var sActionMetadata_executableCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executableCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eActionMetadata_executableCount})
-var sAlgorithmSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlgorithmSpecification, Members: &mAlgorithmSpecification, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmSpecification})
-var sAlgorithmSpecification_scriptModeConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptModeConfig", ID: &iScriptModeConfig, Members: &mScriptModeConfig, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmSpecification_scriptModeConfig})
-var sAlgorithmSpecification_containerImage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "containerImage", ID: &iContainerImage, Members: &mContainerImage, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmSpecification_containerImage})
-var sAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociation, Members: &mAssociation, Type: smithy.ShapeTypeStructure, Ext: &eAssociation})
-var sAssociation_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_BraketResourceArn, Type: smithy.ShapeTypeString, Ext: &eAssociation_arn})
-var sAssociation_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_AssociationType, Type: smithy.ShapeTypeString, Ext: &eAssociation_type})
-var s_Associations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Associations, Members: &m_Associations, Type: smithy.ShapeTypeList, Ext: &e_Associations})
-var s_Associations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssociation, Members: &mAssociation, Type: smithy.ShapeTypeStructure, Ext: &e_Associations_member})
-var s_AssociationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociationType, Type: smithy.ShapeTypeString, Ext: &e_AssociationType})
-var s_BraketResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BraketResourceArn, Type: smithy.ShapeTypeString, Ext: &e_BraketResourceArn})
-var s_CancellationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CancellationStatus, Type: smithy.ShapeTypeString, Ext: &e_CancellationStatus})
-var s_CompressionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CompressionType, Type: smithy.ShapeTypeString, Ext: &e_CompressionType})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sContainerImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContainerImage, Members: &mContainerImage, Type: smithy.ShapeTypeStructure, Ext: &eContainerImage})
-var sContainerImage_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eContainerImage_uri})
-var sDataSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSource, Members: &mDataSource, Type: smithy.ShapeTypeStructure, Ext: &eDataSource})
-var sDataSource_s3DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3DataSource", ID: &iS3DataSource, Members: &mS3DataSource, Type: smithy.ShapeTypeStructure, Ext: &eDataSource_s3DataSource})
-var s_DeviceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceArn, Type: smithy.ShapeTypeString, Ext: &e_DeviceArn})
-var sDeviceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceConfig, Members: &mDeviceConfig, Type: smithy.ShapeTypeStructure, Ext: &eDeviceConfig})
-var sDeviceConfig_device = smithy.NewStaticSchema(smithy.StaticSchema{Member: "device", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eDeviceConfig_device})
-var sDeviceOfflineException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceOfflineException, Members: &mDeviceOfflineException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eDeviceOfflineException})
-var sDeviceOfflineException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeviceOfflineException_message})
-var sDeviceQueueInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceQueueInfo, Members: &mDeviceQueueInfo, Type: smithy.ShapeTypeStructure, Ext: &eDeviceQueueInfo})
-var sDeviceQueueInfo_queue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queue", ID: &i_QueueName, Type: smithy.ShapeTypeString, Ext: &eDeviceQueueInfo_queue})
-var sDeviceQueueInfo_queueSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queueSize", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeviceQueueInfo_queueSize})
-var sDeviceQueueInfo_queuePriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuePriority", ID: &i_QueuePriority, Type: smithy.ShapeTypeString, Ext: &eDeviceQueueInfo_queuePriority})
-var s_DeviceQueueInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceQueueInfoList, Members: &m_DeviceQueueInfoList, Type: smithy.ShapeTypeList, Ext: &e_DeviceQueueInfoList})
-var s_DeviceQueueInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeviceQueueInfo, Members: &mDeviceQueueInfo, Type: smithy.ShapeTypeStructure, Ext: &e_DeviceQueueInfoList_member})
-var sDeviceRetiredException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceRetiredException, Members: &mDeviceRetiredException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eDeviceRetiredException})
-var sDeviceRetiredException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeviceRetiredException_message})
-var s_DeviceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceStatus, Type: smithy.ShapeTypeString, Ext: &e_DeviceStatus})
-var sDeviceStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceStatusReason, Members: &mDeviceStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eDeviceStatusReason})
-var sDeviceStatusReason_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_DeviceStatusReasonCode, Type: smithy.ShapeTypeString, Ext: &eDeviceStatusReason_reason})
-var sDeviceStatusReason_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eDeviceStatusReason_startedAt})
-var sDeviceStatusReason_estimatedEndAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedEndAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eDeviceStatusReason_estimatedEndAt})
-var sDeviceStatusReason_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eDeviceStatusReason_updatedAt})
-var s_DeviceStatusReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceStatusReasonCode, Type: smithy.ShapeTypeString, Ext: &e_DeviceStatusReasonCode})
-var sDeviceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceSummary, Members: &mDeviceSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeviceSummary})
-var sDeviceSummary_deviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceArn", ID: &i_DeviceArn, Type: smithy.ShapeTypeString, Ext: &eDeviceSummary_deviceArn})
-var sDeviceSummary_deviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeviceSummary_deviceName})
-var sDeviceSummary_providerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeviceSummary_providerName})
-var sDeviceSummary_deviceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceType", ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &eDeviceSummary_deviceType})
-var sDeviceSummary_deviceStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceStatus", ID: &i_DeviceStatus, Type: smithy.ShapeTypeString, Ext: &eDeviceSummary_deviceStatus})
-var s_DeviceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceSummaryList, Members: &m_DeviceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DeviceSummaryList})
-var s_DeviceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeviceSummary, Members: &mDeviceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DeviceSummaryList_member})
-var s_DeviceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &e_DeviceType})
-var sExperimentalCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExperimentalCapabilities, Members: &mExperimentalCapabilities, Type: smithy.ShapeTypeUnion, Ext: &eExperimentalCapabilities})
-var sExperimentalCapabilities_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &i_ExperimentalCapabilitiesEnablementType, Type: smithy.ShapeTypeString, Ext: &eExperimentalCapabilities_enabled})
-var s_ExperimentalCapabilitiesEnablementType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExperimentalCapabilitiesEnablementType, Type: smithy.ShapeTypeString, Ext: &e_ExperimentalCapabilitiesEnablementType})
-var s_HybridJobAdditionalAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HybridJobAdditionalAttributeName, Type: smithy.ShapeTypeString, Ext: &e_HybridJobAdditionalAttributeName})
-var s_HybridJobAdditionalAttributeNamesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HybridJobAdditionalAttributeNamesList, Members: &m_HybridJobAdditionalAttributeNamesList, Type: smithy.ShapeTypeList, Ext: &e_HybridJobAdditionalAttributeNamesList})
-var s_HybridJobAdditionalAttributeNamesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_HybridJobAdditionalAttributeName, Type: smithy.ShapeTypeString, Ext: &e_HybridJobAdditionalAttributeNamesList_member})
-var sHybridJobQueueInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHybridJobQueueInfo, Members: &mHybridJobQueueInfo, Type: smithy.ShapeTypeStructure, Ext: &eHybridJobQueueInfo})
-var sHybridJobQueueInfo_queue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queue", ID: &i_QueueName, Type: smithy.ShapeTypeString, Ext: &eHybridJobQueueInfo_queue})
-var sHybridJobQueueInfo_position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "position", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHybridJobQueueInfo_position})
-var sHybridJobQueueInfo_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHybridJobQueueInfo_message})
-var s_HyperParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HyperParameters, Members: &m_HyperParameters, Type: smithy.ShapeTypeMap, Ext: &e_HyperParameters})
-var s_HyperParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &e_HyperParameters_key})
-var s_HyperParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_HyperParameters_value})
-var s_InputConfigList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InputConfigList, Members: &m_InputConfigList, Type: smithy.ShapeTypeList, Ext: &e_InputConfigList})
-var s_InputConfigList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInputFileConfig, Members: &mInputFileConfig, Type: smithy.ShapeTypeStructure, Ext: &e_InputConfigList_member})
-var sInputFileConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputFileConfig, Members: &mInputFileConfig, Type: smithy.ShapeTypeStructure, Ext: &eInputFileConfig})
-var sInputFileConfig_channelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelName", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eInputFileConfig_channelName})
-var sInputFileConfig_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eInputFileConfig_contentType})
-var sInputFileConfig_dataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSource", ID: &iDataSource, Members: &mDataSource, Type: smithy.ShapeTypeStructure, Ext: &eInputFileConfig_dataSource})
-var sInstanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceConfig, Members: &mInstanceConfig, Type: smithy.ShapeTypeStructure, Ext: &eInstanceConfig})
-var sInstanceConfig_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &i_InstanceType, Type: smithy.ShapeTypeString, Ext: &eInstanceConfig_instanceType})
-var sInstanceConfig_volumeSizeInGb = smithy.NewStaticSchema(smithy.StaticSchema{Member: "volumeSizeInGb", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInstanceConfig_volumeSizeInGb})
-var sInstanceConfig_instanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInstanceConfig_instanceCount})
-var s_InstanceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceType, Type: smithy.ShapeTypeString, Ext: &e_InstanceType})
-var sInternalServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceException, Members: &mInternalServiceException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceException})
-var sInternalServiceException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServiceException_message})
-var s_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &e_JobArn})
-var sJobCheckpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobCheckpointConfig, Members: &mJobCheckpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eJobCheckpointConfig})
-var sJobCheckpointConfig_localPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localPath", ID: &i_String4096, Type: smithy.ShapeTypeString, Ext: &eJobCheckpointConfig_localPath})
-var sJobCheckpointConfig_s3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Uri", ID: &i_S3Path, Type: smithy.ShapeTypeString, Ext: &eJobCheckpointConfig_s3Uri})
-var sJobEventDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobEventDetails, Members: &mJobEventDetails, Type: smithy.ShapeTypeStructure, Ext: &eJobEventDetails})
-var sJobEventDetails_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_JobEventType, Type: smithy.ShapeTypeString, Ext: &eJobEventDetails_eventType})
-var sJobEventDetails_timeOfEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeOfEvent", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eJobEventDetails_timeOfEvent})
-var sJobEventDetails_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobEventDetails_message})
-var s_JobEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobEvents, Members: &m_JobEvents, Type: smithy.ShapeTypeList, Ext: &e_JobEvents})
-var s_JobEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobEventDetails, Members: &mJobEventDetails, Type: smithy.ShapeTypeStructure, Ext: &e_JobEvents_member})
-var s_JobEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobEventType, Type: smithy.ShapeTypeString, Ext: &e_JobEventType})
-var sJobOutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobOutputDataConfig, Members: &mJobOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eJobOutputDataConfig})
-var sJobOutputDataConfig_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_String2048, Type: smithy.ShapeTypeString, Ext: &eJobOutputDataConfig_kmsKeyId})
-var sJobOutputDataConfig_s3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Path", ID: &i_S3Path, Type: smithy.ShapeTypeString, Ext: &eJobOutputDataConfig_s3Path})
-var s_JobPrimaryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobPrimaryStatus, Type: smithy.ShapeTypeString, Ext: &e_JobPrimaryStatus})
-var sJobStoppingCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStoppingCondition, Members: &mJobStoppingCondition, Type: smithy.ShapeTypeStructure, Ext: &eJobStoppingCondition})
-var sJobStoppingCondition_maxRuntimeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxRuntimeInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eJobStoppingCondition_maxRuntimeInSeconds})
-var sJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eJobSummary})
-var sJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_JobPrimaryStatus, Type: smithy.ShapeTypeString, Ext: &eJobSummary_status})
-var sJobSummary_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eJobSummary_jobArn})
-var sJobSummary_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobSummary_jobName})
-var sJobSummary_device = smithy.NewStaticSchema(smithy.StaticSchema{Member: "device", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eJobSummary_device})
-var sJobSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eJobSummary_createdAt})
-var sJobSummary_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eJobSummary_startedAt})
-var sJobSummary_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eJobSummary_endedAt})
-var sJobSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eJobSummary_tags})
-var s_JobSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobSummaryList, Members: &m_JobSummaryList, Type: smithy.ShapeTypeList, Ext: &e_JobSummaryList})
-var s_JobSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_JobSummaryList_member})
-var s_JobToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobToken, Type: smithy.ShapeTypeString, Ext: &e_JobToken})
-var s_JsonValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JsonValue, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &e_JsonValue})
-var sProgramSetValidationFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgramSetValidationFailure, Members: &mProgramSetValidationFailure, Type: smithy.ShapeTypeStructure, Ext: &eProgramSetValidationFailure})
-var sProgramSetValidationFailure_programIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programIndex", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eProgramSetValidationFailure_programIndex})
-var sProgramSetValidationFailure_inputsIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputsIndex", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eProgramSetValidationFailure_inputsIndex})
-var sProgramSetValidationFailure_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_ProgramValidationFailuresList, Members: &m_ProgramValidationFailuresList, Type: smithy.ShapeTypeList, Ext: &eProgramSetValidationFailure_errors})
-var s_ProgramSetValidationFailuresList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProgramSetValidationFailuresList, Members: &m_ProgramSetValidationFailuresList, Type: smithy.ShapeTypeList, Ext: &e_ProgramSetValidationFailuresList})
-var s_ProgramSetValidationFailuresList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProgramSetValidationFailure, Members: &mProgramSetValidationFailure, Type: smithy.ShapeTypeStructure, Ext: &e_ProgramSetValidationFailuresList_member})
-var s_ProgramValidationFailuresList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProgramValidationFailuresList, Members: &m_ProgramValidationFailuresList, Type: smithy.ShapeTypeList, Ext: &e_ProgramValidationFailuresList})
-var s_ProgramValidationFailuresList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ProgramValidationFailuresList_member})
-var s_QuantumTaskAdditionalAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QuantumTaskAdditionalAttributeName, Type: smithy.ShapeTypeString, Ext: &e_QuantumTaskAdditionalAttributeName})
-var s_QuantumTaskAdditionalAttributeNamesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QuantumTaskAdditionalAttributeNamesList, Members: &m_QuantumTaskAdditionalAttributeNamesList, Type: smithy.ShapeTypeList, Ext: &e_QuantumTaskAdditionalAttributeNamesList})
-var s_QuantumTaskAdditionalAttributeNamesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_QuantumTaskAdditionalAttributeName, Type: smithy.ShapeTypeString, Ext: &e_QuantumTaskAdditionalAttributeNamesList_member})
-var s_QuantumTaskArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QuantumTaskArn, Type: smithy.ShapeTypeString, Ext: &e_QuantumTaskArn})
-var sQuantumTaskQueueInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQuantumTaskQueueInfo, Members: &mQuantumTaskQueueInfo, Type: smithy.ShapeTypeStructure, Ext: &eQuantumTaskQueueInfo})
-var sQuantumTaskQueueInfo_queue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queue", ID: &i_QueueName, Type: smithy.ShapeTypeString, Ext: &eQuantumTaskQueueInfo_queue})
-var sQuantumTaskQueueInfo_position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "position", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQuantumTaskQueueInfo_position})
-var sQuantumTaskQueueInfo_queuePriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuePriority", ID: &i_QueuePriority, Type: smithy.ShapeTypeString, Ext: &eQuantumTaskQueueInfo_queuePriority})
-var sQuantumTaskQueueInfo_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQuantumTaskQueueInfo_message})
-var s_QuantumTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QuantumTaskStatus, Type: smithy.ShapeTypeString, Ext: &e_QuantumTaskStatus})
-var sQuantumTaskSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQuantumTaskSummary, Members: &mQuantumTaskSummary, Type: smithy.ShapeTypeStructure, Ext: &eQuantumTaskSummary})
-var sQuantumTaskSummary_quantumTaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantumTaskArn", ID: &i_QuantumTaskArn, Type: smithy.ShapeTypeString, Ext: &eQuantumTaskSummary_quantumTaskArn})
-var sQuantumTaskSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_QuantumTaskStatus, Type: smithy.ShapeTypeString, Ext: &eQuantumTaskSummary_status})
-var sQuantumTaskSummary_deviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceArn", ID: &i_DeviceArn, Type: smithy.ShapeTypeString, Ext: &eQuantumTaskSummary_deviceArn})
-var sQuantumTaskSummary_shots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shots", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eQuantumTaskSummary_shots})
-var sQuantumTaskSummary_outputS3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Bucket", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQuantumTaskSummary_outputS3Bucket})
-var sQuantumTaskSummary_outputS3Directory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Directory", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQuantumTaskSummary_outputS3Directory})
-var sQuantumTaskSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eQuantumTaskSummary_createdAt})
-var sQuantumTaskSummary_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eQuantumTaskSummary_endedAt})
-var sQuantumTaskSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eQuantumTaskSummary_tags})
-var s_QuantumTaskSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QuantumTaskSummaryList, Members: &m_QuantumTaskSummaryList, Type: smithy.ShapeTypeList, Ext: &e_QuantumTaskSummaryList})
-var s_QuantumTaskSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQuantumTaskSummary, Members: &mQuantumTaskSummary, Type: smithy.ShapeTypeStructure, Ext: &e_QuantumTaskSummaryList_member})
-var s_QueueName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueueName, Type: smithy.ShapeTypeString, Ext: &e_QueueName})
-var s_QueuePriority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueuePriority, Type: smithy.ShapeTypeString, Ext: &e_QueuePriority})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sS3DataSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DataSource, Members: &mS3DataSource, Type: smithy.ShapeTypeStructure, Ext: &eS3DataSource})
-var sS3DataSource_s3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Uri", ID: &i_S3Path, Type: smithy.ShapeTypeString, Ext: &eS3DataSource_s3Uri})
-var s_S3Path = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Path, Type: smithy.ShapeTypeString, Ext: &e_S3Path})
-var sScriptModeConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScriptModeConfig, Members: &mScriptModeConfig, Type: smithy.ShapeTypeStructure, Ext: &eScriptModeConfig})
-var sScriptModeConfig_entryPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entryPoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eScriptModeConfig_entryPoint})
-var sScriptModeConfig_s3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Uri", ID: &i_S3Path, Type: smithy.ShapeTypeString, Ext: &eScriptModeConfig_s3Uri})
-var sScriptModeConfig_compressionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compressionType", ID: &i_CompressionType, Type: smithy.ShapeTypeString, Ext: &eScriptModeConfig_compressionType})
-var sSearchDevicesFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchDevicesFilter, Members: &mSearchDevicesFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchDevicesFilter})
-var sSearchDevicesFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchDevicesFilter_name})
-var sSearchDevicesFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_String256List, Members: &m_String256List, Type: smithy.ShapeTypeList, Ext: &eSearchDevicesFilter_values})
-var s_SearchDevicesFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchDevicesFilterList, Members: &m_SearchDevicesFilterList, Type: smithy.ShapeTypeList, Ext: &e_SearchDevicesFilterList})
-var s_SearchDevicesFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchDevicesFilter, Members: &mSearchDevicesFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SearchDevicesFilterList_member})
-var sSearchJobsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchJobsFilter, Members: &mSearchJobsFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobsFilter})
-var sSearchJobsFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eSearchJobsFilter_name})
-var sSearchJobsFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_String256List, Members: &m_String256List, Type: smithy.ShapeTypeList, Ext: &eSearchJobsFilter_values})
-var sSearchJobsFilter_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &i_SearchJobsFilterOperator, Type: smithy.ShapeTypeString, Ext: &eSearchJobsFilter_operator})
-var s_SearchJobsFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchJobsFilterList, Members: &m_SearchJobsFilterList, Type: smithy.ShapeTypeList, Ext: &e_SearchJobsFilterList})
-var s_SearchJobsFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchJobsFilter, Members: &mSearchJobsFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SearchJobsFilterList_member})
-var s_SearchJobsFilterOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchJobsFilterOperator, Type: smithy.ShapeTypeString, Ext: &e_SearchJobsFilterOperator})
-var sSearchQuantumTasksFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchQuantumTasksFilter, Members: &mSearchQuantumTasksFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchQuantumTasksFilter})
-var sSearchQuantumTasksFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eSearchQuantumTasksFilter_name})
-var sSearchQuantumTasksFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_String256List, Members: &m_String256List, Type: smithy.ShapeTypeList, Ext: &eSearchQuantumTasksFilter_values})
-var sSearchQuantumTasksFilter_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &i_SearchQuantumTasksFilterOperator, Type: smithy.ShapeTypeString, Ext: &eSearchQuantumTasksFilter_operator})
-var s_SearchQuantumTasksFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchQuantumTasksFilterList, Members: &m_SearchQuantumTasksFilterList, Type: smithy.ShapeTypeList, Ext: &e_SearchQuantumTasksFilterList})
-var s_SearchQuantumTasksFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchQuantumTasksFilter, Members: &mSearchQuantumTasksFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SearchQuantumTasksFilterList_member})
-var s_SearchQuantumTasksFilterOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchQuantumTasksFilterOperator, Type: smithy.ShapeTypeString, Ext: &e_SearchQuantumTasksFilterOperator})
-var sSearchSpendingLimitsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSpendingLimitsFilter, Members: &mSearchSpendingLimitsFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchSpendingLimitsFilter})
-var sSearchSpendingLimitsFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eSearchSpendingLimitsFilter_name})
-var sSearchSpendingLimitsFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_String256List, Members: &m_String256List, Type: smithy.ShapeTypeList, Ext: &eSearchSpendingLimitsFilter_values})
-var sSearchSpendingLimitsFilter_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &i_SearchSpendingLimitsFilterOperator, Type: smithy.ShapeTypeString, Ext: &eSearchSpendingLimitsFilter_operator})
-var s_SearchSpendingLimitsFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchSpendingLimitsFilterList, Members: &m_SearchSpendingLimitsFilterList, Type: smithy.ShapeTypeList, Ext: &e_SearchSpendingLimitsFilterList})
-var s_SearchSpendingLimitsFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchSpendingLimitsFilter, Members: &mSearchSpendingLimitsFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SearchSpendingLimitsFilterList_member})
-var s_SearchSpendingLimitsFilterOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchSpendingLimitsFilterOperator, Type: smithy.ShapeTypeString, Ext: &e_SearchSpendingLimitsFilterOperator})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_SpendingLimitArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpendingLimitArn, Type: smithy.ShapeTypeString, Ext: &e_SpendingLimitArn})
-var sSpendingLimitSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpendingLimitSummary, Members: &mSpendingLimitSummary, Type: smithy.ShapeTypeStructure, Ext: &eSpendingLimitSummary})
-var sSpendingLimitSummary_spendingLimitArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spendingLimitArn", ID: &i_SpendingLimitArn, Type: smithy.ShapeTypeString, Ext: &eSpendingLimitSummary_spendingLimitArn})
-var sSpendingLimitSummary_deviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceArn", ID: &i_DeviceArn, Type: smithy.ShapeTypeString, Ext: &eSpendingLimitSummary_deviceArn})
-var sSpendingLimitSummary_timePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timePeriod", ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eSpendingLimitSummary_timePeriod})
-var sSpendingLimitSummary_spendingLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spendingLimit", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSpendingLimitSummary_spendingLimit})
-var sSpendingLimitSummary_queuedSpend = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuedSpend", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSpendingLimitSummary_queuedSpend})
-var sSpendingLimitSummary_totalSpend = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalSpend", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSpendingLimitSummary_totalSpend})
-var sSpendingLimitSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eSpendingLimitSummary_createdAt})
-var sSpendingLimitSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eSpendingLimitSummary_updatedAt})
-var sSpendingLimitSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eSpendingLimitSummary_tags})
-var s_SpendingLimitSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpendingLimitSummaryList, Members: &m_SpendingLimitSummaryList, Type: smithy.ShapeTypeList, Ext: &e_SpendingLimitSummaryList})
-var s_SpendingLimitSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSpendingLimitSummary, Members: &mSpendingLimitSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SpendingLimitSummaryList_member})
-var s_String1024 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &e_String1024})
-var s_String2048 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String2048, Type: smithy.ShapeTypeString, Ext: &e_String2048})
-var s_String256 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &e_String256})
-var s_String256List = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String256List, Members: &m_String256List, Type: smithy.ShapeTypeList, Ext: &e_String256List})
-var s_String256List_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &e_String256List_member})
-var s_String4096 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String4096, Type: smithy.ShapeTypeString, Ext: &e_String4096})
-var s_String64 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &e_String64})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &e_TagsMap})
-var s_TagsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_key})
-var s_TagsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_value})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sTimePeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eTimePeriod})
-var sTimePeriod_startAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startAt", ID: &pTimestamp, Traits: &t27, Type: smithy.ShapeTypeTimestamp, Ext: &eTimePeriod_startAt})
-var sTimePeriod_endAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endAt", ID: &pTimestamp, Traits: &t27, Type: smithy.ShapeTypeTimestamp, Ext: &eTimePeriod_endAt})
-var s_Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &e_Uri})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_reason})
-var sValidationException_programSetValidationFailures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programSetValidationFailures", ID: &i_ProgramSetValidationFailuresList, Members: &m_ProgramSetValidationFailuresList, Type: smithy.ShapeTypeList, Ext: &eValidationException_programSetValidationFailures})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var sCancelJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJobRequest, Members: &mCancelJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelJobRequest})
-var sCancelJobRequest_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_JobArn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCancelJobRequest_jobArn})
-var sCancelJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJobResponse, Members: &mCancelJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelJobResponse})
-var sCancelJobResponse_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eCancelJobResponse_jobArn})
-var sCancelJobResponse_cancellationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancellationStatus", ID: &i_CancellationStatus, Type: smithy.ShapeTypeString, Ext: &eCancelJobResponse_cancellationStatus})
-var sCancelQuantumTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelQuantumTaskRequest, Members: &mCancelQuantumTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelQuantumTaskRequest})
-var sCancelQuantumTaskRequest_quantumTaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantumTaskArn", ID: &i_QuantumTaskArn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCancelQuantumTaskRequest_quantumTaskArn})
-var sCancelQuantumTaskRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eCancelQuantumTaskRequest_clientToken})
-var sCancelQuantumTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelQuantumTaskResponse, Members: &mCancelQuantumTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelQuantumTaskResponse})
-var sCancelQuantumTaskResponse_quantumTaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantumTaskArn", ID: &i_QuantumTaskArn, Type: smithy.ShapeTypeString, Ext: &eCancelQuantumTaskResponse_quantumTaskArn})
-var sCancelQuantumTaskResponse_cancellationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancellationStatus", ID: &i_CancellationStatus, Type: smithy.ShapeTypeString, Ext: &eCancelQuantumTaskResponse_cancellationStatus})
-var sCreateJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateJobRequest, Members: &mCreateJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobRequest})
-var sCreateJobRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eCreateJobRequest_clientToken})
-var sCreateJobRequest_algorithmSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "algorithmSpecification", ID: &iAlgorithmSpecification, Members: &mAlgorithmSpecification, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobRequest_algorithmSpecification})
-var sCreateJobRequest_inputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputDataConfig", ID: &i_InputConfigList, Members: &m_InputConfigList, Type: smithy.ShapeTypeList, Ext: &eCreateJobRequest_inputDataConfig})
-var sCreateJobRequest_outputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputDataConfig", ID: &iJobOutputDataConfig, Members: &mJobOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobRequest_outputDataConfig})
-var sCreateJobRequest_checkpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkpointConfig", ID: &iJobCheckpointConfig, Members: &mJobCheckpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobRequest_checkpointConfig})
-var sCreateJobRequest_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateJobRequest_jobName})
-var sCreateJobRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateJobRequest_roleArn})
-var sCreateJobRequest_stoppingCondition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stoppingCondition", ID: &iJobStoppingCondition, Members: &mJobStoppingCondition, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobRequest_stoppingCondition})
-var sCreateJobRequest_instanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceConfig", ID: &iInstanceConfig, Members: &mInstanceConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobRequest_instanceConfig})
-var sCreateJobRequest_hyperParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hyperParameters", ID: &i_HyperParameters, Members: &m_HyperParameters, Type: smithy.ShapeTypeMap, Ext: &eCreateJobRequest_hyperParameters})
-var sCreateJobRequest_deviceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceConfig", ID: &iDeviceConfig, Members: &mDeviceConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobRequest_deviceConfig})
-var sCreateJobRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateJobRequest_tags})
-var sCreateJobRequest_associations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associations", ID: &i_Associations, Members: &m_Associations, Type: smithy.ShapeTypeList, Ext: &eCreateJobRequest_associations})
-var sCreateJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateJobResponse, Members: &mCreateJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobResponse})
-var sCreateJobResponse_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eCreateJobResponse_jobArn})
-var sCreateQuantumTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQuantumTaskRequest, Members: &mCreateQuantumTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateQuantumTaskRequest})
-var sCreateQuantumTaskRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eCreateQuantumTaskRequest_clientToken})
-var sCreateQuantumTaskRequest_deviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceArn", ID: &i_DeviceArn, Type: smithy.ShapeTypeString, Ext: &eCreateQuantumTaskRequest_deviceArn})
-var sCreateQuantumTaskRequest_deviceParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceParameters", ID: &i_JsonValue, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eCreateQuantumTaskRequest_deviceParameters})
-var sCreateQuantumTaskRequest_shots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shots", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCreateQuantumTaskRequest_shots})
-var sCreateQuantumTaskRequest_outputS3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Bucket", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateQuantumTaskRequest_outputS3Bucket})
-var sCreateQuantumTaskRequest_outputS3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3KeyPrefix", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateQuantumTaskRequest_outputS3KeyPrefix})
-var sCreateQuantumTaskRequest_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_JsonValue, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eCreateQuantumTaskRequest_action})
-var sCreateQuantumTaskRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateQuantumTaskRequest_tags})
-var sCreateQuantumTaskRequest_jobToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobToken", ID: &i_JobToken, Type: smithy.ShapeTypeString, Ext: &eCreateQuantumTaskRequest_jobToken})
-var sCreateQuantumTaskRequest_associations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associations", ID: &i_Associations, Members: &m_Associations, Type: smithy.ShapeTypeList, Ext: &eCreateQuantumTaskRequest_associations})
-var sCreateQuantumTaskRequest_experimentalCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "experimentalCapabilities", ID: &iExperimentalCapabilities, Members: &mExperimentalCapabilities, Type: smithy.ShapeTypeUnion, Ext: &eCreateQuantumTaskRequest_experimentalCapabilities})
-var sCreateQuantumTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQuantumTaskResponse, Members: &mCreateQuantumTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateQuantumTaskResponse})
-var sCreateQuantumTaskResponse_quantumTaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantumTaskArn", ID: &i_QuantumTaskArn, Type: smithy.ShapeTypeString, Ext: &eCreateQuantumTaskResponse_quantumTaskArn})
-var sCreateSpendingLimitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSpendingLimitRequest, Members: &mCreateSpendingLimitRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSpendingLimitRequest})
-var sCreateSpendingLimitRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eCreateSpendingLimitRequest_clientToken})
-var sCreateSpendingLimitRequest_deviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceArn", ID: &i_DeviceArn, Type: smithy.ShapeTypeString, Ext: &eCreateSpendingLimitRequest_deviceArn})
-var sCreateSpendingLimitRequest_spendingLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spendingLimit", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateSpendingLimitRequest_spendingLimit})
-var sCreateSpendingLimitRequest_timePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timePeriod", ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eCreateSpendingLimitRequest_timePeriod})
-var sCreateSpendingLimitRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateSpendingLimitRequest_tags})
-var sCreateSpendingLimitResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSpendingLimitResponse, Members: &mCreateSpendingLimitResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSpendingLimitResponse})
-var sCreateSpendingLimitResponse_spendingLimitArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spendingLimitArn", ID: &i_SpendingLimitArn, Type: smithy.ShapeTypeString, Ext: &eCreateSpendingLimitResponse_spendingLimitArn})
-var sDeleteSpendingLimitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSpendingLimitRequest, Members: &mDeleteSpendingLimitRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSpendingLimitRequest})
-var sDeleteSpendingLimitRequest_spendingLimitArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spendingLimitArn", ID: &i_SpendingLimitArn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eDeleteSpendingLimitRequest_spendingLimitArn})
-var sDeleteSpendingLimitResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSpendingLimitResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSpendingLimitResponse})
-var sGetDeviceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeviceRequest, Members: &mGetDeviceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDeviceRequest})
-var sGetDeviceRequest_deviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceArn", ID: &i_DeviceArn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetDeviceRequest_deviceArn})
-var sGetDeviceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeviceResponse, Members: &mGetDeviceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDeviceResponse})
-var sGetDeviceResponse_deviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceArn", ID: &i_DeviceArn, Type: smithy.ShapeTypeString, Ext: &eGetDeviceResponse_deviceArn})
-var sGetDeviceResponse_deviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDeviceResponse_deviceName})
-var sGetDeviceResponse_providerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDeviceResponse_providerName})
-var sGetDeviceResponse_deviceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceType", ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &eGetDeviceResponse_deviceType})
-var sGetDeviceResponse_deviceStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceStatus", ID: &i_DeviceStatus, Type: smithy.ShapeTypeString, Ext: &eGetDeviceResponse_deviceStatus})
-var sGetDeviceResponse_deviceStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceStatusReason", ID: &iDeviceStatusReason, Members: &mDeviceStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eGetDeviceResponse_deviceStatusReason})
-var sGetDeviceResponse_deviceCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceCapabilities", ID: &i_JsonValue, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetDeviceResponse_deviceCapabilities})
-var sGetDeviceResponse_deviceQueueInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceQueueInfo", ID: &i_DeviceQueueInfoList, Members: &m_DeviceQueueInfoList, Type: smithy.ShapeTypeList, Ext: &eGetDeviceResponse_deviceQueueInfo})
-var sGetJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobRequest, Members: &mGetJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetJobRequest})
-var sGetJobRequest_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_JobArn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetJobRequest_jobArn})
-var sGetJobRequest_additionalAttributeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalAttributeNames", ID: &i_HybridJobAdditionalAttributeNamesList, Members: &m_HybridJobAdditionalAttributeNamesList, Traits: &t31, Type: smithy.ShapeTypeList, Ext: &eGetJobRequest_additionalAttributeNames})
-var sGetJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobResponse, Members: &mGetJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse})
-var sGetJobResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_JobPrimaryStatus, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_status})
-var sGetJobResponse_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_jobArn})
-var sGetJobResponse_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_roleArn})
-var sGetJobResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_failureReason})
-var sGetJobResponse_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_jobName})
-var sGetJobResponse_hyperParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hyperParameters", ID: &i_HyperParameters, Members: &m_HyperParameters, Type: smithy.ShapeTypeMap, Ext: &eGetJobResponse_hyperParameters})
-var sGetJobResponse_inputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputDataConfig", ID: &i_InputConfigList, Members: &m_InputConfigList, Type: smithy.ShapeTypeList, Ext: &eGetJobResponse_inputDataConfig})
-var sGetJobResponse_outputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputDataConfig", ID: &iJobOutputDataConfig, Members: &mJobOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_outputDataConfig})
-var sGetJobResponse_stoppingCondition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stoppingCondition", ID: &iJobStoppingCondition, Members: &mJobStoppingCondition, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_stoppingCondition})
-var sGetJobResponse_checkpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkpointConfig", ID: &iJobCheckpointConfig, Members: &mJobCheckpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_checkpointConfig})
-var sGetJobResponse_algorithmSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "algorithmSpecification", ID: &iAlgorithmSpecification, Members: &mAlgorithmSpecification, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_algorithmSpecification})
-var sGetJobResponse_instanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceConfig", ID: &iInstanceConfig, Members: &mInstanceConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_instanceConfig})
-var sGetJobResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetJobResponse_createdAt})
-var sGetJobResponse_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetJobResponse_startedAt})
-var sGetJobResponse_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetJobResponse_endedAt})
-var sGetJobResponse_billableDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billableDuration", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetJobResponse_billableDuration})
-var sGetJobResponse_deviceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceConfig", ID: &iDeviceConfig, Members: &mDeviceConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_deviceConfig})
-var sGetJobResponse_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_JobEvents, Members: &m_JobEvents, Type: smithy.ShapeTypeList, Ext: &eGetJobResponse_events})
-var sGetJobResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eGetJobResponse_tags})
-var sGetJobResponse_queueInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queueInfo", ID: &iHybridJobQueueInfo, Members: &mHybridJobQueueInfo, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_queueInfo})
-var sGetJobResponse_associations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associations", ID: &i_Associations, Members: &m_Associations, Type: smithy.ShapeTypeList, Ext: &eGetJobResponse_associations})
-var sGetQuantumTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQuantumTaskRequest, Members: &mGetQuantumTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetQuantumTaskRequest})
-var sGetQuantumTaskRequest_quantumTaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantumTaskArn", ID: &i_QuantumTaskArn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetQuantumTaskRequest_quantumTaskArn})
-var sGetQuantumTaskRequest_additionalAttributeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalAttributeNames", ID: &i_QuantumTaskAdditionalAttributeNamesList, Members: &m_QuantumTaskAdditionalAttributeNamesList, Traits: &t31, Type: smithy.ShapeTypeList, Ext: &eGetQuantumTaskRequest_additionalAttributeNames})
-var sGetQuantumTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQuantumTaskResponse, Members: &mGetQuantumTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetQuantumTaskResponse})
-var sGetQuantumTaskResponse_quantumTaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantumTaskArn", ID: &i_QuantumTaskArn, Type: smithy.ShapeTypeString, Ext: &eGetQuantumTaskResponse_quantumTaskArn})
-var sGetQuantumTaskResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_QuantumTaskStatus, Type: smithy.ShapeTypeString, Ext: &eGetQuantumTaskResponse_status})
-var sGetQuantumTaskResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQuantumTaskResponse_failureReason})
-var sGetQuantumTaskResponse_deviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceArn", ID: &i_DeviceArn, Type: smithy.ShapeTypeString, Ext: &eGetQuantumTaskResponse_deviceArn})
-var sGetQuantumTaskResponse_deviceParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceParameters", ID: &i_JsonValue, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetQuantumTaskResponse_deviceParameters})
-var sGetQuantumTaskResponse_shots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shots", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eGetQuantumTaskResponse_shots})
-var sGetQuantumTaskResponse_outputS3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Bucket", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQuantumTaskResponse_outputS3Bucket})
-var sGetQuantumTaskResponse_outputS3Directory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Directory", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQuantumTaskResponse_outputS3Directory})
-var sGetQuantumTaskResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetQuantumTaskResponse_createdAt})
-var sGetQuantumTaskResponse_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetQuantumTaskResponse_endedAt})
-var sGetQuantumTaskResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eGetQuantumTaskResponse_tags})
-var sGetQuantumTaskResponse_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eGetQuantumTaskResponse_jobArn})
-var sGetQuantumTaskResponse_queueInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queueInfo", ID: &iQuantumTaskQueueInfo, Members: &mQuantumTaskQueueInfo, Type: smithy.ShapeTypeStructure, Ext: &eGetQuantumTaskResponse_queueInfo})
-var sGetQuantumTaskResponse_associations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associations", ID: &i_Associations, Members: &m_Associations, Type: smithy.ShapeTypeList, Ext: &eGetQuantumTaskResponse_associations})
-var sGetQuantumTaskResponse_numSuccessfulShots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numSuccessfulShots", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eGetQuantumTaskResponse_numSuccessfulShots})
-var sGetQuantumTaskResponse_actionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionMetadata", ID: &iActionMetadata, Members: &mActionMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetQuantumTaskResponse_actionMetadata})
-var sGetQuantumTaskResponse_experimentalCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "experimentalCapabilities", ID: &iExperimentalCapabilities, Members: &mExperimentalCapabilities, Type: smithy.ShapeTypeUnion, Ext: &eGetQuantumTaskResponse_experimentalCapabilities})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sSearchDevicesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchDevicesRequest, Members: &mSearchDevicesRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchDevicesRequest})
-var sSearchDevicesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchDevicesRequest_nextToken})
-var sSearchDevicesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchDevicesRequest_maxResults})
-var sSearchDevicesRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SearchDevicesFilterList, Members: &m_SearchDevicesFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchDevicesRequest_filters})
-var sSearchDevicesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchDevicesResponse, Members: &mSearchDevicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchDevicesResponse})
-var sSearchDevicesResponse_devices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "devices", ID: &i_DeviceSummaryList, Members: &m_DeviceSummaryList, Type: smithy.ShapeTypeList, Ext: &eSearchDevicesResponse_devices})
-var sSearchDevicesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchDevicesResponse_nextToken})
-var sSearchJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchJobsRequest, Members: &mSearchJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobsRequest})
-var sSearchJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchJobsRequest_nextToken})
-var sSearchJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchJobsRequest_maxResults})
-var sSearchJobsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SearchJobsFilterList, Members: &m_SearchJobsFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchJobsRequest_filters})
-var sSearchJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchJobsResponse, Members: &mSearchJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobsResponse})
-var sSearchJobsResponse_jobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobs", ID: &i_JobSummaryList, Members: &m_JobSummaryList, Type: smithy.ShapeTypeList, Ext: &eSearchJobsResponse_jobs})
-var sSearchJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchJobsResponse_nextToken})
-var sSearchQuantumTasksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchQuantumTasksRequest, Members: &mSearchQuantumTasksRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchQuantumTasksRequest})
-var sSearchQuantumTasksRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchQuantumTasksRequest_nextToken})
-var sSearchQuantumTasksRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchQuantumTasksRequest_maxResults})
-var sSearchQuantumTasksRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SearchQuantumTasksFilterList, Members: &m_SearchQuantumTasksFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchQuantumTasksRequest_filters})
-var sSearchQuantumTasksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchQuantumTasksResponse, Members: &mSearchQuantumTasksResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchQuantumTasksResponse})
-var sSearchQuantumTasksResponse_quantumTasks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantumTasks", ID: &i_QuantumTaskSummaryList, Members: &m_QuantumTaskSummaryList, Type: smithy.ShapeTypeList, Ext: &eSearchQuantumTasksResponse_quantumTasks})
-var sSearchQuantumTasksResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchQuantumTasksResponse_nextToken})
-var sSearchSpendingLimitsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSpendingLimitsRequest, Members: &mSearchSpendingLimitsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchSpendingLimitsRequest})
-var sSearchSpendingLimitsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchSpendingLimitsRequest_nextToken})
-var sSearchSpendingLimitsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchSpendingLimitsRequest_maxResults})
-var sSearchSpendingLimitsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SearchSpendingLimitsFilterList, Members: &m_SearchSpendingLimitsFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchSpendingLimitsRequest_filters})
-var sSearchSpendingLimitsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSpendingLimitsResponse, Members: &mSearchSpendingLimitsResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchSpendingLimitsResponse})
-var sSearchSpendingLimitsResponse_spendingLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spendingLimits", ID: &i_SpendingLimitSummaryList, Members: &m_SpendingLimitSummaryList, Type: smithy.ShapeTypeList, Ext: &eSearchSpendingLimitsResponse_spendingLimits})
-var sSearchSpendingLimitsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchSpendingLimitsResponse_nextToken})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t32, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateSpendingLimitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSpendingLimitRequest, Members: &mUpdateSpendingLimitRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSpendingLimitRequest})
-var sUpdateSpendingLimitRequest_spendingLimitArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spendingLimitArn", ID: &i_SpendingLimitArn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateSpendingLimitRequest_spendingLimitArn})
-var sUpdateSpendingLimitRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eUpdateSpendingLimitRequest_clientToken})
-var sUpdateSpendingLimitRequest_spendingLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spendingLimit", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateSpendingLimitRequest_spendingLimit})
-var sUpdateSpendingLimitRequest_timePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timePeriod", ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSpendingLimitRequest_timePeriod})
-var sUpdateSpendingLimitResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSpendingLimitResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSpendingLimitResponse})
-
-var CancelJob = &sCancelJob
-
-var CancelQuantumTask = &sCancelQuantumTask
-
-var CreateJob = &sCreateJob
-
-var CreateQuantumTask = &sCreateQuantumTask
-
-var CreateSpendingLimit = &sCreateSpendingLimit
-
-var DeleteSpendingLimit = &sDeleteSpendingLimit
-
-var GetDevice = &sGetDevice
-
-var GetJob = &sGetJob
-
-var GetQuantumTask = &sGetQuantumTask
-
-var ListTagsForResource = &sListTagsForResource
-
-var SearchDevices = &sSearchDevices
-
-var SearchJobs = &sSearchJobs
-
-var SearchQuantumTasks = &sSearchQuantumTasks
-
-var SearchSpendingLimits = &sSearchSpendingLimits
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateSpendingLimit = &sUpdateSpendingLimit
-
-var _Braket = &s_Braket
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var ActionMetadata = &sActionMetadata
-var ActionMetadata_actionType = &sActionMetadata_actionType
-var ActionMetadata_programCount = &sActionMetadata_programCount
-var ActionMetadata_executableCount = &sActionMetadata_executableCount
-
-var AlgorithmSpecification = &sAlgorithmSpecification
-var AlgorithmSpecification_scriptModeConfig = &sAlgorithmSpecification_scriptModeConfig
-var AlgorithmSpecification_containerImage = &sAlgorithmSpecification_containerImage
-
-var Association = &sAssociation
-var Association_arn = &sAssociation_arn
-var Association_type = &sAssociation_type
-
-var _Associations = &s_Associations
-var _Associations_member = &s_Associations_member
-
-var _AssociationType = &s_AssociationType
-
-var _BraketResourceArn = &s_BraketResourceArn
-
-var _CancellationStatus = &s_CancellationStatus
-
-var _CompressionType = &s_CompressionType
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var ContainerImage = &sContainerImage
-var ContainerImage_uri = &sContainerImage_uri
-
-var DataSource = &sDataSource
-var DataSource_s3DataSource = &sDataSource_s3DataSource
-
-var _DeviceArn = &s_DeviceArn
-
-var DeviceConfig = &sDeviceConfig
-var DeviceConfig_device = &sDeviceConfig_device
-
-var DeviceOfflineException = &sDeviceOfflineException
-var DeviceOfflineException_message = &sDeviceOfflineException_message
-
-var DeviceQueueInfo = &sDeviceQueueInfo
-var DeviceQueueInfo_queue = &sDeviceQueueInfo_queue
-var DeviceQueueInfo_queueSize = &sDeviceQueueInfo_queueSize
-var DeviceQueueInfo_queuePriority = &sDeviceQueueInfo_queuePriority
-
-var _DeviceQueueInfoList = &s_DeviceQueueInfoList
-var _DeviceQueueInfoList_member = &s_DeviceQueueInfoList_member
-
-var DeviceRetiredException = &sDeviceRetiredException
-var DeviceRetiredException_message = &sDeviceRetiredException_message
-
-var _DeviceStatus = &s_DeviceStatus
-
-var DeviceStatusReason = &sDeviceStatusReason
-var DeviceStatusReason_reason = &sDeviceStatusReason_reason
-var DeviceStatusReason_startedAt = &sDeviceStatusReason_startedAt
-var DeviceStatusReason_estimatedEndAt = &sDeviceStatusReason_estimatedEndAt
-var DeviceStatusReason_updatedAt = &sDeviceStatusReason_updatedAt
-
-var _DeviceStatusReasonCode = &s_DeviceStatusReasonCode
-
-var DeviceSummary = &sDeviceSummary
-var DeviceSummary_deviceArn = &sDeviceSummary_deviceArn
-var DeviceSummary_deviceName = &sDeviceSummary_deviceName
-var DeviceSummary_providerName = &sDeviceSummary_providerName
-var DeviceSummary_deviceType = &sDeviceSummary_deviceType
-var DeviceSummary_deviceStatus = &sDeviceSummary_deviceStatus
-
-var _DeviceSummaryList = &s_DeviceSummaryList
-var _DeviceSummaryList_member = &s_DeviceSummaryList_member
-
-var _DeviceType = &s_DeviceType
-
-var ExperimentalCapabilities = &sExperimentalCapabilities
-var ExperimentalCapabilities_enabled = &sExperimentalCapabilities_enabled
-
-var _ExperimentalCapabilitiesEnablementType = &s_ExperimentalCapabilitiesEnablementType
-
-var _HybridJobAdditionalAttributeName = &s_HybridJobAdditionalAttributeName
-
-var _HybridJobAdditionalAttributeNamesList = &s_HybridJobAdditionalAttributeNamesList
-var _HybridJobAdditionalAttributeNamesList_member = &s_HybridJobAdditionalAttributeNamesList_member
-
-var HybridJobQueueInfo = &sHybridJobQueueInfo
-var HybridJobQueueInfo_queue = &sHybridJobQueueInfo_queue
-var HybridJobQueueInfo_position = &sHybridJobQueueInfo_position
-var HybridJobQueueInfo_message = &sHybridJobQueueInfo_message
-
-var _HyperParameters = &s_HyperParameters
-var _HyperParameters_key = &s_HyperParameters_key
-var _HyperParameters_value = &s_HyperParameters_value
-
-var _InputConfigList = &s_InputConfigList
-var _InputConfigList_member = &s_InputConfigList_member
-
-var InputFileConfig = &sInputFileConfig
-var InputFileConfig_channelName = &sInputFileConfig_channelName
-var InputFileConfig_contentType = &sInputFileConfig_contentType
-var InputFileConfig_dataSource = &sInputFileConfig_dataSource
-
-var InstanceConfig = &sInstanceConfig
-var InstanceConfig_instanceType = &sInstanceConfig_instanceType
-var InstanceConfig_volumeSizeInGb = &sInstanceConfig_volumeSizeInGb
-var InstanceConfig_instanceCount = &sInstanceConfig_instanceCount
-
-var _InstanceType = &s_InstanceType
-
-var InternalServiceException = &sInternalServiceException
-var InternalServiceException_message = &sInternalServiceException_message
-
-var _JobArn = &s_JobArn
-
-var JobCheckpointConfig = &sJobCheckpointConfig
-var JobCheckpointConfig_localPath = &sJobCheckpointConfig_localPath
-var JobCheckpointConfig_s3Uri = &sJobCheckpointConfig_s3Uri
-
-var JobEventDetails = &sJobEventDetails
-var JobEventDetails_eventType = &sJobEventDetails_eventType
-var JobEventDetails_timeOfEvent = &sJobEventDetails_timeOfEvent
-var JobEventDetails_message = &sJobEventDetails_message
-
-var _JobEvents = &s_JobEvents
-var _JobEvents_member = &s_JobEvents_member
-
-var _JobEventType = &s_JobEventType
-
-var JobOutputDataConfig = &sJobOutputDataConfig
-var JobOutputDataConfig_kmsKeyId = &sJobOutputDataConfig_kmsKeyId
-var JobOutputDataConfig_s3Path = &sJobOutputDataConfig_s3Path
-
-var _JobPrimaryStatus = &s_JobPrimaryStatus
-
-var JobStoppingCondition = &sJobStoppingCondition
-var JobStoppingCondition_maxRuntimeInSeconds = &sJobStoppingCondition_maxRuntimeInSeconds
-
-var JobSummary = &sJobSummary
-var JobSummary_status = &sJobSummary_status
-var JobSummary_jobArn = &sJobSummary_jobArn
-var JobSummary_jobName = &sJobSummary_jobName
-var JobSummary_device = &sJobSummary_device
-var JobSummary_createdAt = &sJobSummary_createdAt
-var JobSummary_startedAt = &sJobSummary_startedAt
-var JobSummary_endedAt = &sJobSummary_endedAt
-var JobSummary_tags = &sJobSummary_tags
-
-var _JobSummaryList = &s_JobSummaryList
-var _JobSummaryList_member = &s_JobSummaryList_member
-
-var _JobToken = &s_JobToken
-
-var _JsonValue = &s_JsonValue
-
-var ProgramSetValidationFailure = &sProgramSetValidationFailure
-var ProgramSetValidationFailure_programIndex = &sProgramSetValidationFailure_programIndex
-var ProgramSetValidationFailure_inputsIndex = &sProgramSetValidationFailure_inputsIndex
-var ProgramSetValidationFailure_errors = &sProgramSetValidationFailure_errors
-
-var _ProgramSetValidationFailuresList = &s_ProgramSetValidationFailuresList
-var _ProgramSetValidationFailuresList_member = &s_ProgramSetValidationFailuresList_member
-
-var _ProgramValidationFailuresList = &s_ProgramValidationFailuresList
-var _ProgramValidationFailuresList_member = &s_ProgramValidationFailuresList_member
-
-var _QuantumTaskAdditionalAttributeName = &s_QuantumTaskAdditionalAttributeName
-
-var _QuantumTaskAdditionalAttributeNamesList = &s_QuantumTaskAdditionalAttributeNamesList
-var _QuantumTaskAdditionalAttributeNamesList_member = &s_QuantumTaskAdditionalAttributeNamesList_member
-
-var _QuantumTaskArn = &s_QuantumTaskArn
-
-var QuantumTaskQueueInfo = &sQuantumTaskQueueInfo
-var QuantumTaskQueueInfo_queue = &sQuantumTaskQueueInfo_queue
-var QuantumTaskQueueInfo_position = &sQuantumTaskQueueInfo_position
-var QuantumTaskQueueInfo_queuePriority = &sQuantumTaskQueueInfo_queuePriority
-var QuantumTaskQueueInfo_message = &sQuantumTaskQueueInfo_message
-
-var _QuantumTaskStatus = &s_QuantumTaskStatus
-
-var QuantumTaskSummary = &sQuantumTaskSummary
-var QuantumTaskSummary_quantumTaskArn = &sQuantumTaskSummary_quantumTaskArn
-var QuantumTaskSummary_status = &sQuantumTaskSummary_status
-var QuantumTaskSummary_deviceArn = &sQuantumTaskSummary_deviceArn
-var QuantumTaskSummary_shots = &sQuantumTaskSummary_shots
-var QuantumTaskSummary_outputS3Bucket = &sQuantumTaskSummary_outputS3Bucket
-var QuantumTaskSummary_outputS3Directory = &sQuantumTaskSummary_outputS3Directory
-var QuantumTaskSummary_createdAt = &sQuantumTaskSummary_createdAt
-var QuantumTaskSummary_endedAt = &sQuantumTaskSummary_endedAt
-var QuantumTaskSummary_tags = &sQuantumTaskSummary_tags
-
-var _QuantumTaskSummaryList = &s_QuantumTaskSummaryList
-var _QuantumTaskSummaryList_member = &s_QuantumTaskSummaryList_member
-
-var _QueueName = &s_QueueName
-
-var _QueuePriority = &s_QueuePriority
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RoleArn = &s_RoleArn
-
-var S3DataSource = &sS3DataSource
-var S3DataSource_s3Uri = &sS3DataSource_s3Uri
-
-var _S3Path = &s_S3Path
-
-var ScriptModeConfig = &sScriptModeConfig
-var ScriptModeConfig_entryPoint = &sScriptModeConfig_entryPoint
-var ScriptModeConfig_s3Uri = &sScriptModeConfig_s3Uri
-var ScriptModeConfig_compressionType = &sScriptModeConfig_compressionType
-
-var SearchDevicesFilter = &sSearchDevicesFilter
-var SearchDevicesFilter_name = &sSearchDevicesFilter_name
-var SearchDevicesFilter_values = &sSearchDevicesFilter_values
-
-var _SearchDevicesFilterList = &s_SearchDevicesFilterList
-var _SearchDevicesFilterList_member = &s_SearchDevicesFilterList_member
-
-var SearchJobsFilter = &sSearchJobsFilter
-var SearchJobsFilter_name = &sSearchJobsFilter_name
-var SearchJobsFilter_values = &sSearchJobsFilter_values
-var SearchJobsFilter_operator = &sSearchJobsFilter_operator
-
-var _SearchJobsFilterList = &s_SearchJobsFilterList
-var _SearchJobsFilterList_member = &s_SearchJobsFilterList_member
-
-var _SearchJobsFilterOperator = &s_SearchJobsFilterOperator
-
-var SearchQuantumTasksFilter = &sSearchQuantumTasksFilter
-var SearchQuantumTasksFilter_name = &sSearchQuantumTasksFilter_name
-var SearchQuantumTasksFilter_values = &sSearchQuantumTasksFilter_values
-var SearchQuantumTasksFilter_operator = &sSearchQuantumTasksFilter_operator
-
-var _SearchQuantumTasksFilterList = &s_SearchQuantumTasksFilterList
-var _SearchQuantumTasksFilterList_member = &s_SearchQuantumTasksFilterList_member
-
-var _SearchQuantumTasksFilterOperator = &s_SearchQuantumTasksFilterOperator
-
-var SearchSpendingLimitsFilter = &sSearchSpendingLimitsFilter
-var SearchSpendingLimitsFilter_name = &sSearchSpendingLimitsFilter_name
-var SearchSpendingLimitsFilter_values = &sSearchSpendingLimitsFilter_values
-var SearchSpendingLimitsFilter_operator = &sSearchSpendingLimitsFilter_operator
-
-var _SearchSpendingLimitsFilterList = &s_SearchSpendingLimitsFilterList
-var _SearchSpendingLimitsFilterList_member = &s_SearchSpendingLimitsFilterList_member
-
-var _SearchSpendingLimitsFilterOperator = &s_SearchSpendingLimitsFilterOperator
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _SpendingLimitArn = &s_SpendingLimitArn
-
-var SpendingLimitSummary = &sSpendingLimitSummary
-var SpendingLimitSummary_spendingLimitArn = &sSpendingLimitSummary_spendingLimitArn
-var SpendingLimitSummary_deviceArn = &sSpendingLimitSummary_deviceArn
-var SpendingLimitSummary_timePeriod = &sSpendingLimitSummary_timePeriod
-var SpendingLimitSummary_spendingLimit = &sSpendingLimitSummary_spendingLimit
-var SpendingLimitSummary_queuedSpend = &sSpendingLimitSummary_queuedSpend
-var SpendingLimitSummary_totalSpend = &sSpendingLimitSummary_totalSpend
-var SpendingLimitSummary_createdAt = &sSpendingLimitSummary_createdAt
-var SpendingLimitSummary_updatedAt = &sSpendingLimitSummary_updatedAt
-var SpendingLimitSummary_tags = &sSpendingLimitSummary_tags
-
-var _SpendingLimitSummaryList = &s_SpendingLimitSummaryList
-var _SpendingLimitSummaryList_member = &s_SpendingLimitSummaryList_member
-
-var _String1024 = &s_String1024
-
-var _String2048 = &s_String2048
-
-var _String256 = &s_String256
-
-var _String256List = &s_String256List
-var _String256List_member = &s_String256List_member
-
-var _String4096 = &s_String4096
-
-var _String64 = &s_String64
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagsMap = &s_TagsMap
-var _TagsMap_key = &s_TagsMap_key
-var _TagsMap_value = &s_TagsMap_value
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var TimePeriod = &sTimePeriod
-var TimePeriod_startAt = &sTimePeriod_startAt
-var TimePeriod_endAt = &sTimePeriod_endAt
-
-var _Uri = &s_Uri
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_programSetValidationFailures = &sValidationException_programSetValidationFailures
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var CancelJobRequest = &sCancelJobRequest
-var CancelJobRequest_jobArn = &sCancelJobRequest_jobArn
-
-var CancelJobResponse = &sCancelJobResponse
-var CancelJobResponse_jobArn = &sCancelJobResponse_jobArn
-var CancelJobResponse_cancellationStatus = &sCancelJobResponse_cancellationStatus
-
-var CancelQuantumTaskRequest = &sCancelQuantumTaskRequest
-var CancelQuantumTaskRequest_quantumTaskArn = &sCancelQuantumTaskRequest_quantumTaskArn
-var CancelQuantumTaskRequest_clientToken = &sCancelQuantumTaskRequest_clientToken
-
-var CancelQuantumTaskResponse = &sCancelQuantumTaskResponse
-var CancelQuantumTaskResponse_quantumTaskArn = &sCancelQuantumTaskResponse_quantumTaskArn
-var CancelQuantumTaskResponse_cancellationStatus = &sCancelQuantumTaskResponse_cancellationStatus
-
-var CreateJobRequest = &sCreateJobRequest
-var CreateJobRequest_clientToken = &sCreateJobRequest_clientToken
-var CreateJobRequest_algorithmSpecification = &sCreateJobRequest_algorithmSpecification
-var CreateJobRequest_inputDataConfig = &sCreateJobRequest_inputDataConfig
-var CreateJobRequest_outputDataConfig = &sCreateJobRequest_outputDataConfig
-var CreateJobRequest_checkpointConfig = &sCreateJobRequest_checkpointConfig
-var CreateJobRequest_jobName = &sCreateJobRequest_jobName
-var CreateJobRequest_roleArn = &sCreateJobRequest_roleArn
-var CreateJobRequest_stoppingCondition = &sCreateJobRequest_stoppingCondition
-var CreateJobRequest_instanceConfig = &sCreateJobRequest_instanceConfig
-var CreateJobRequest_hyperParameters = &sCreateJobRequest_hyperParameters
-var CreateJobRequest_deviceConfig = &sCreateJobRequest_deviceConfig
-var CreateJobRequest_tags = &sCreateJobRequest_tags
-var CreateJobRequest_associations = &sCreateJobRequest_associations
-
-var CreateJobResponse = &sCreateJobResponse
-var CreateJobResponse_jobArn = &sCreateJobResponse_jobArn
-
-var CreateQuantumTaskRequest = &sCreateQuantumTaskRequest
-var CreateQuantumTaskRequest_clientToken = &sCreateQuantumTaskRequest_clientToken
-var CreateQuantumTaskRequest_deviceArn = &sCreateQuantumTaskRequest_deviceArn
-var CreateQuantumTaskRequest_deviceParameters = &sCreateQuantumTaskRequest_deviceParameters
-var CreateQuantumTaskRequest_shots = &sCreateQuantumTaskRequest_shots
-var CreateQuantumTaskRequest_outputS3Bucket = &sCreateQuantumTaskRequest_outputS3Bucket
-var CreateQuantumTaskRequest_outputS3KeyPrefix = &sCreateQuantumTaskRequest_outputS3KeyPrefix
-var CreateQuantumTaskRequest_action = &sCreateQuantumTaskRequest_action
-var CreateQuantumTaskRequest_tags = &sCreateQuantumTaskRequest_tags
-var CreateQuantumTaskRequest_jobToken = &sCreateQuantumTaskRequest_jobToken
-var CreateQuantumTaskRequest_associations = &sCreateQuantumTaskRequest_associations
-var CreateQuantumTaskRequest_experimentalCapabilities = &sCreateQuantumTaskRequest_experimentalCapabilities
-
-var CreateQuantumTaskResponse = &sCreateQuantumTaskResponse
-var CreateQuantumTaskResponse_quantumTaskArn = &sCreateQuantumTaskResponse_quantumTaskArn
-
-var CreateSpendingLimitRequest = &sCreateSpendingLimitRequest
-var CreateSpendingLimitRequest_clientToken = &sCreateSpendingLimitRequest_clientToken
-var CreateSpendingLimitRequest_deviceArn = &sCreateSpendingLimitRequest_deviceArn
-var CreateSpendingLimitRequest_spendingLimit = &sCreateSpendingLimitRequest_spendingLimit
-var CreateSpendingLimitRequest_timePeriod = &sCreateSpendingLimitRequest_timePeriod
-var CreateSpendingLimitRequest_tags = &sCreateSpendingLimitRequest_tags
-
-var CreateSpendingLimitResponse = &sCreateSpendingLimitResponse
-var CreateSpendingLimitResponse_spendingLimitArn = &sCreateSpendingLimitResponse_spendingLimitArn
-
-var DeleteSpendingLimitRequest = &sDeleteSpendingLimitRequest
-var DeleteSpendingLimitRequest_spendingLimitArn = &sDeleteSpendingLimitRequest_spendingLimitArn
-
-var DeleteSpendingLimitResponse = &sDeleteSpendingLimitResponse
-
-var GetDeviceRequest = &sGetDeviceRequest
-var GetDeviceRequest_deviceArn = &sGetDeviceRequest_deviceArn
-
-var GetDeviceResponse = &sGetDeviceResponse
-var GetDeviceResponse_deviceArn = &sGetDeviceResponse_deviceArn
-var GetDeviceResponse_deviceName = &sGetDeviceResponse_deviceName
-var GetDeviceResponse_providerName = &sGetDeviceResponse_providerName
-var GetDeviceResponse_deviceType = &sGetDeviceResponse_deviceType
-var GetDeviceResponse_deviceStatus = &sGetDeviceResponse_deviceStatus
-var GetDeviceResponse_deviceStatusReason = &sGetDeviceResponse_deviceStatusReason
-var GetDeviceResponse_deviceCapabilities = &sGetDeviceResponse_deviceCapabilities
-var GetDeviceResponse_deviceQueueInfo = &sGetDeviceResponse_deviceQueueInfo
-
-var GetJobRequest = &sGetJobRequest
-var GetJobRequest_jobArn = &sGetJobRequest_jobArn
-var GetJobRequest_additionalAttributeNames = &sGetJobRequest_additionalAttributeNames
-
-var GetJobResponse = &sGetJobResponse
-var GetJobResponse_status = &sGetJobResponse_status
-var GetJobResponse_jobArn = &sGetJobResponse_jobArn
-var GetJobResponse_roleArn = &sGetJobResponse_roleArn
-var GetJobResponse_failureReason = &sGetJobResponse_failureReason
-var GetJobResponse_jobName = &sGetJobResponse_jobName
-var GetJobResponse_hyperParameters = &sGetJobResponse_hyperParameters
-var GetJobResponse_inputDataConfig = &sGetJobResponse_inputDataConfig
-var GetJobResponse_outputDataConfig = &sGetJobResponse_outputDataConfig
-var GetJobResponse_stoppingCondition = &sGetJobResponse_stoppingCondition
-var GetJobResponse_checkpointConfig = &sGetJobResponse_checkpointConfig
-var GetJobResponse_algorithmSpecification = &sGetJobResponse_algorithmSpecification
-var GetJobResponse_instanceConfig = &sGetJobResponse_instanceConfig
-var GetJobResponse_createdAt = &sGetJobResponse_createdAt
-var GetJobResponse_startedAt = &sGetJobResponse_startedAt
-var GetJobResponse_endedAt = &sGetJobResponse_endedAt
-var GetJobResponse_billableDuration = &sGetJobResponse_billableDuration
-var GetJobResponse_deviceConfig = &sGetJobResponse_deviceConfig
-var GetJobResponse_events = &sGetJobResponse_events
-var GetJobResponse_tags = &sGetJobResponse_tags
-var GetJobResponse_queueInfo = &sGetJobResponse_queueInfo
-var GetJobResponse_associations = &sGetJobResponse_associations
-
-var GetQuantumTaskRequest = &sGetQuantumTaskRequest
-var GetQuantumTaskRequest_quantumTaskArn = &sGetQuantumTaskRequest_quantumTaskArn
-var GetQuantumTaskRequest_additionalAttributeNames = &sGetQuantumTaskRequest_additionalAttributeNames
-
-var GetQuantumTaskResponse = &sGetQuantumTaskResponse
-var GetQuantumTaskResponse_quantumTaskArn = &sGetQuantumTaskResponse_quantumTaskArn
-var GetQuantumTaskResponse_status = &sGetQuantumTaskResponse_status
-var GetQuantumTaskResponse_failureReason = &sGetQuantumTaskResponse_failureReason
-var GetQuantumTaskResponse_deviceArn = &sGetQuantumTaskResponse_deviceArn
-var GetQuantumTaskResponse_deviceParameters = &sGetQuantumTaskResponse_deviceParameters
-var GetQuantumTaskResponse_shots = &sGetQuantumTaskResponse_shots
-var GetQuantumTaskResponse_outputS3Bucket = &sGetQuantumTaskResponse_outputS3Bucket
-var GetQuantumTaskResponse_outputS3Directory = &sGetQuantumTaskResponse_outputS3Directory
-var GetQuantumTaskResponse_createdAt = &sGetQuantumTaskResponse_createdAt
-var GetQuantumTaskResponse_endedAt = &sGetQuantumTaskResponse_endedAt
-var GetQuantumTaskResponse_tags = &sGetQuantumTaskResponse_tags
-var GetQuantumTaskResponse_jobArn = &sGetQuantumTaskResponse_jobArn
-var GetQuantumTaskResponse_queueInfo = &sGetQuantumTaskResponse_queueInfo
-var GetQuantumTaskResponse_associations = &sGetQuantumTaskResponse_associations
-var GetQuantumTaskResponse_numSuccessfulShots = &sGetQuantumTaskResponse_numSuccessfulShots
-var GetQuantumTaskResponse_actionMetadata = &sGetQuantumTaskResponse_actionMetadata
-var GetQuantumTaskResponse_experimentalCapabilities = &sGetQuantumTaskResponse_experimentalCapabilities
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var SearchDevicesRequest = &sSearchDevicesRequest
-var SearchDevicesRequest_nextToken = &sSearchDevicesRequest_nextToken
-var SearchDevicesRequest_maxResults = &sSearchDevicesRequest_maxResults
-var SearchDevicesRequest_filters = &sSearchDevicesRequest_filters
-
-var SearchDevicesResponse = &sSearchDevicesResponse
-var SearchDevicesResponse_devices = &sSearchDevicesResponse_devices
-var SearchDevicesResponse_nextToken = &sSearchDevicesResponse_nextToken
-
-var SearchJobsRequest = &sSearchJobsRequest
-var SearchJobsRequest_nextToken = &sSearchJobsRequest_nextToken
-var SearchJobsRequest_maxResults = &sSearchJobsRequest_maxResults
-var SearchJobsRequest_filters = &sSearchJobsRequest_filters
-
-var SearchJobsResponse = &sSearchJobsResponse
-var SearchJobsResponse_jobs = &sSearchJobsResponse_jobs
-var SearchJobsResponse_nextToken = &sSearchJobsResponse_nextToken
-
-var SearchQuantumTasksRequest = &sSearchQuantumTasksRequest
-var SearchQuantumTasksRequest_nextToken = &sSearchQuantumTasksRequest_nextToken
-var SearchQuantumTasksRequest_maxResults = &sSearchQuantumTasksRequest_maxResults
-var SearchQuantumTasksRequest_filters = &sSearchQuantumTasksRequest_filters
-
-var SearchQuantumTasksResponse = &sSearchQuantumTasksResponse
-var SearchQuantumTasksResponse_quantumTasks = &sSearchQuantumTasksResponse_quantumTasks
-var SearchQuantumTasksResponse_nextToken = &sSearchQuantumTasksResponse_nextToken
-
-var SearchSpendingLimitsRequest = &sSearchSpendingLimitsRequest
-var SearchSpendingLimitsRequest_nextToken = &sSearchSpendingLimitsRequest_nextToken
-var SearchSpendingLimitsRequest_maxResults = &sSearchSpendingLimitsRequest_maxResults
-var SearchSpendingLimitsRequest_filters = &sSearchSpendingLimitsRequest_filters
-
-var SearchSpendingLimitsResponse = &sSearchSpendingLimitsResponse
-var SearchSpendingLimitsResponse_spendingLimits = &sSearchSpendingLimitsResponse_spendingLimits
-var SearchSpendingLimitsResponse_nextToken = &sSearchSpendingLimitsResponse_nextToken
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateSpendingLimitRequest = &sUpdateSpendingLimitRequest
-var UpdateSpendingLimitRequest_spendingLimitArn = &sUpdateSpendingLimitRequest_spendingLimitArn
-var UpdateSpendingLimitRequest_clientToken = &sUpdateSpendingLimitRequest_clientToken
-var UpdateSpendingLimitRequest_spendingLimit = &sUpdateSpendingLimitRequest_spendingLimit
-var UpdateSpendingLimitRequest_timePeriod = &sUpdateSpendingLimitRequest_timePeriod
-
-var UpdateSpendingLimitResponse = &sUpdateSpendingLimitResponse
-
-var Braket = &smithy.ServiceSchema{Schema: &s_Braket, Version: "2019-09-01"}
+var sfrtt = s(&ifrtt, nil, &t1, kO, &efrtt)
+var s5hgY = s(&i5hgY, nil, &t2, kO, &e5hgY)
+var sXBot = s(&iXBot, nil, &t3, kO, &eXBot)
+var sQV2n = s(&iQV2n, nil, &t4, kO, &eQV2n)
+var s13TL = s(&i13TL, nil, &t5, kO, &e13TL)
+var smK3B = s(&imK3B, nil, &t6, kO, &emK3B)
+var seegu = s(&ieegu, nil, &t7, kO, &eeegu)
+var sp1Pl = s(&ip1Pl, nil, &t8, kO, &ep1Pl)
+var s9rwp = s(&i9rwp, nil, &t9, kO, &e9rwp)
+var sM9Sf = s(&iM9Sf, nil, &t10, kO, &eM9Sf)
+var skPQi = s(&ikPQi, nil, &t11, kO, &ekPQi)
+var sURBJ = s(&iURBJ, nil, &t12, kO, &eURBJ)
+var sCUFb = s(&iCUFb, nil, &t13, kO, &eCUFb)
+var sam8V = s(&iam8V, nil, &t14, kO, &eam8V)
+var sTF9d = s(&iTF9d, nil, &t15, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t16, kO, &edZFM)
+var sMDwd = s(&iMDwd, nil, &t17, kO, &eMDwd)
+var s5ksM = s(&i5ksM, nil, nil, kV, &e5ksM)
+var srhKV = s(&irhKV, &mrhKV, &t18, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var spK2V = s(&ipK2V, &mpK2V, nil, kT, &epK2V)
+var suFGO = f("actionType", &pString, nil, nil, ks, &euFGO)
+var stL23 = f("programCount", &pLong, nil, nil, kl, &etL23)
+var s6uLs = f("executableCount", &pLong, nil, nil, kl, &e6uLs)
+var sH3ug = s(&iH3ug, &mH3ug, nil, kT, &eH3ug)
+var smn4k = f("scriptModeConfig", &ifYQ0, &mfYQ0, nil, kT, &emn4k)
+var saEax = f("containerImage", &ixveq, &mxveq, nil, kT, &eaEax)
+var sYh4U = s(&iYh4U, &mYh4U, nil, kT, &eYh4U)
+var s9d8t = f("arn", &i52GR, nil, nil, ks, &e9d8t)
+var sBZwS = f("type", &idgzV, nil, nil, ks, &eBZwS)
+var siZ0F = s(&iiZ0F, &miZ0F, nil, kL, &eiZ0F)
+var s4f8t = f("member", &iYh4U, &mYh4U, nil, kT, &e4f8t)
+var sdgzV = s(&idgzV, nil, nil, ks, &edgzV)
+var s52GR = s(&i52GR, nil, nil, ks, &e52GR)
+var s4nNQ = s(&i4nNQ, nil, nil, ks, &e4nNQ)
+var szAZo = s(&izAZo, nil, nil, ks, &ezAZo)
+var srXRE = s(&irXRE, &mrXRE, &t19, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sxveq = s(&ixveq, &mxveq, nil, kT, &exveq)
+var snes9 = f("uri", &i2NH3, nil, nil, ks, &enes9)
+var sVaEN = s(&iVaEN, &mVaEN, nil, kT, &eVaEN)
+var sEkct = f("s3DataSource", &ioQfk, &moQfk, nil, kT, &eEkct)
+var sluBn = s(&iluBn, nil, nil, ks, &eluBn)
+var sFxhE = s(&iFxhE, &mFxhE, nil, kT, &eFxhE)
+var sc5Ph = f("device", &iZhLk, nil, nil, ks, &ec5Ph)
+var sxI8U = s(&ixI8U, &mxI8U, &t20, kT, &exI8U)
+var sHcmX = f("message", &pString, nil, nil, ks, &eHcmX)
+var saXzV = s(&iaXzV, &maXzV, nil, kT, &eaXzV)
+var suLJU = f("queue", &inNIa, nil, nil, ks, &euLJU)
+var smz1U = f("queueSize", &pString, nil, nil, ks, &emz1U)
+var s2x5P = f("queuePriority", &iRDsU, nil, nil, ks, &e2x5P)
+var sDhfj = s(&iDhfj, &mDhfj, nil, kL, &eDhfj)
+var sWNL3 = f("member", &iaXzV, &maXzV, nil, kT, &eWNL3)
+var szMbt = s(&izMbt, &mzMbt, &t21, kT, &ezMbt)
+var sG0pK = f("message", &pString, nil, nil, ks, &eG0pK)
+var s2xeo = s(&i2xeo, nil, nil, ks, &e2xeo)
+var srTQI = s(&irTQI, &mrTQI, nil, kT, &erTQI)
+var sEPDk = f("reason", &i9Fht, nil, nil, ks, &eEPDk)
+var s4CD0 = f("startedAt", &pTimestamp, nil, &t22, kt, &e4CD0)
+var sR6uj = f("estimatedEndAt", &pTimestamp, nil, &t22, kt, &eR6uj)
+var sjnnM = f("updatedAt", &pTimestamp, nil, &t22, kt, &ejnnM)
+var s9Fht = s(&i9Fht, nil, nil, ks, &e9Fht)
+var skjqQ = s(&ikjqQ, &mkjqQ, nil, kT, &ekjqQ)
+var sKnuB = f("deviceArn", &iluBn, nil, nil, ks, &eKnuB)
+var sCZeX = f("deviceName", &pString, nil, nil, ks, &eCZeX)
+var sv6Un = f("providerName", &pString, nil, nil, ks, &ev6Un)
+var sC8uQ = f("deviceType", &iXXs2, nil, nil, ks, &eC8uQ)
+var sNTQZ = f("deviceStatus", &i2xeo, nil, nil, ks, &eNTQZ)
+var sqbYV = s(&iqbYV, &mqbYV, nil, kL, &eqbYV)
+var sdiLq = f("member", &ikjqQ, &mkjqQ, nil, kT, &ediLq)
+var sXXs2 = s(&iXXs2, nil, nil, ks, &eXXs2)
+var ss9cY = s(&is9cY, &ms9cY, nil, kU, &es9cY)
+var stsaV = f("enabled", &iGgel, nil, nil, ks, &etsaV)
+var sGgel = s(&iGgel, nil, nil, ks, &eGgel)
+var sfddJ = s(&ifddJ, nil, nil, ks, &efddJ)
+var sD160 = s(&iD160, &mD160, nil, kL, &eD160)
+var sgI6Q = f("member", &ifddJ, nil, nil, ks, &egI6Q)
+var s1v0G = s(&i1v0G, &m1v0G, nil, kT, &e1v0G)
+var s7e8x = f("queue", &inNIa, nil, nil, ks, &e7e8x)
+var sF5qn = f("position", &pString, nil, nil, ks, &eF5qn)
+var sIjL4 = f("message", &pString, nil, nil, ks, &eIjL4)
+var sO6Sd = s(&iO6Sd, &mO6Sd, nil, kM, &eO6Sd)
+var sQ0LM = f("key", &iZhLk, nil, nil, ks, &eQ0LM)
+var srLsw = f("value", &pString, nil, nil, ks, &erLsw)
+var sbLVL = s(&ibLVL, &mbLVL, nil, kL, &ebLVL)
+var sNznC = f("member", &i8O0d, &m8O0d, nil, kT, &eNznC)
+var s8O0d = s(&i8O0d, &m8O0d, nil, kT, &e8O0d)
+var sNtuZ = f("channelName", &ilL6k, nil, nil, ks, &eNtuZ)
+var smh8J = f("contentType", &iZhLk, nil, nil, ks, &emh8J)
+var sYzTl = f("dataSource", &iVaEN, &mVaEN, nil, kT, &eYzTl)
+var sO2wU = s(&iO2wU, &mO2wU, nil, kT, &eO2wU)
+var ssIi8 = f("instanceType", &inZp0, nil, nil, ks, &esIi8)
+var sdDIP = f("volumeSizeInGb", &pInteger, nil, nil, ki, &edDIP)
+var sTJ3n = f("instanceCount", &pInteger, nil, nil, ki, &eTJ3n)
+var snZp0 = s(&inZp0, nil, nil, ks, &enZp0)
+var syoPS = s(&iyoPS, &myoPS, &t23, kT, &eyoPS)
+var sBxeM = f("message", &pString, nil, nil, ks, &eBxeM)
+var sEBX0 = s(&iEBX0, nil, nil, ks, &eEBX0)
+var sRqC5 = s(&iRqC5, &mRqC5, nil, kT, &eRqC5)
+var sIjSQ = f("localPath", &irQbc, nil, nil, ks, &eIjSQ)
+var sRE5K = f("s3Uri", &i4fsj, nil, nil, ks, &eRE5K)
+var sRrjr = s(&iRrjr, &mRrjr, nil, kT, &eRrjr)
+var sv8EW = f("eventType", &ibSS5, nil, nil, ks, &ev8EW)
+var sOcMl = f("timeOfEvent", &pTimestamp, nil, &t22, kt, &eOcMl)
+var sQJZH = f("message", &pString, nil, nil, ks, &eQJZH)
+var sF8hK = s(&iF8hK, &mF8hK, nil, kL, &eF8hK)
+var sR1Ae = f("member", &iRrjr, &mRrjr, nil, kT, &eR1Ae)
+var sbSS5 = s(&ibSS5, nil, nil, ks, &ebSS5)
+var sqtfC = s(&iqtfC, &mqtfC, nil, kT, &eqtfC)
+var splaV = f("kmsKeyId", &ifC9p, nil, nil, ks, &eplaV)
+var sg5r3 = f("s3Path", &i4fsj, nil, nil, ks, &eg5r3)
+var sxvoQ = s(&ixvoQ, nil, nil, ks, &exvoQ)
+var s1kWu = s(&i1kWu, &m1kWu, nil, kT, &e1kWu)
+var s45dY = f("maxRuntimeInSeconds", &pInteger, nil, nil, ki, &e45dY)
+var sd2x4 = s(&id2x4, &md2x4, nil, kT, &ed2x4)
+var s6ZDF = f("status", &ixvoQ, nil, nil, ks, &e6ZDF)
+var s8kSG = f("jobArn", &iEBX0, nil, nil, ks, &e8kSG)
+var sUN1b = f("jobName", &pString, nil, nil, ks, &eUN1b)
+var siAaq = f("device", &iZhLk, nil, nil, ks, &eiAaq)
+var sQ4dQ = f("createdAt", &pTimestamp, nil, &t22, kt, &eQ4dQ)
+var sxwx0 = f("startedAt", &pTimestamp, nil, &t22, kt, &exwx0)
+var s00vl = f("endedAt", &pTimestamp, nil, &t22, kt, &e00vl)
+var sjKs2 = f("tags", &iKRKN, &mKRKN, nil, kM, &ejKs2)
+var s0nmi = s(&i0nmi, &m0nmi, nil, kL, &e0nmi)
+var sGqzc = f("member", &id2x4, &md2x4, nil, kT, &eGqzc)
+var sBowC = s(&iBowC, nil, nil, ks, &eBowC)
+var s8mZB = s(&i8mZB, nil, &t24, ks, &e8mZB)
+var s57hN = s(&i57hN, &m57hN, nil, kT, &e57hN)
+var sh2r0 = f("programIndex", &pLong, nil, nil, kl, &eh2r0)
+var sVOSB = f("inputsIndex", &pLong, nil, nil, kl, &eVOSB)
+var ssG8H = f("errors", &iiZyc, &miZyc, nil, kL, &esG8H)
+var sY56J = s(&iY56J, &mY56J, nil, kL, &eY56J)
+var shwDo = f("member", &i57hN, &m57hN, nil, kT, &ehwDo)
+var siZyc = s(&iiZyc, &miZyc, nil, kL, &eiZyc)
+var sFlDT = f("member", &pString, nil, nil, ks, &eFlDT)
+var sScQI = s(&iScQI, nil, nil, ks, &eScQI)
+var sQYOj = s(&iQYOj, &mQYOj, nil, kL, &eQYOj)
+var s2Y2n = f("member", &iScQI, nil, nil, ks, &e2Y2n)
+var s1YbG = s(&i1YbG, nil, nil, ks, &e1YbG)
+var skf2O = s(&ikf2O, &mkf2O, nil, kT, &ekf2O)
+var saYYC = f("queue", &inNIa, nil, nil, ks, &eaYYC)
+var sld3S = f("position", &pString, nil, nil, ks, &eld3S)
+var saDx3 = f("queuePriority", &iRDsU, nil, nil, ks, &eaDx3)
+var srFR9 = f("message", &pString, nil, nil, ks, &erFR9)
+var sLNG1 = s(&iLNG1, nil, nil, ks, &eLNG1)
+var sbiRW = s(&ibiRW, &mbiRW, nil, kT, &ebiRW)
+var sjvD9 = f("quantumTaskArn", &i1YbG, nil, nil, ks, &ejvD9)
+var sbTzo = f("status", &iLNG1, nil, nil, ks, &ebTzo)
+var sB9lV = f("deviceArn", &iluBn, nil, nil, ks, &eB9lV)
+var sNVHX = f("shots", &pLong, nil, nil, kl, &eNVHX)
+var s4agr = f("outputS3Bucket", &pString, nil, nil, ks, &e4agr)
+var s6D9W = f("outputS3Directory", &pString, nil, nil, ks, &e6D9W)
+var sQ8Ba = f("createdAt", &pTimestamp, nil, &t22, kt, &eQ8Ba)
+var sAI3w = f("endedAt", &pTimestamp, nil, &t22, kt, &eAI3w)
+var sKYED = f("tags", &iKRKN, &mKRKN, nil, kM, &eKYED)
+var szTAl = s(&izTAl, &mzTAl, nil, kL, &ezTAl)
+var suzFh = f("member", &ibiRW, &mbiRW, nil, kT, &euzFh)
+var snNIa = s(&inNIa, nil, nil, ks, &enNIa)
+var sRDsU = s(&iRDsU, nil, nil, ks, &eRDsU)
+var svunP = s(&ivunP, &mvunP, &t25, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var soQfk = s(&ioQfk, &moQfk, nil, kT, &eoQfk)
+var sb8kH = f("s3Uri", &i4fsj, nil, nil, ks, &eb8kH)
+var s4fsj = s(&i4fsj, nil, nil, ks, &e4fsj)
+var sfYQ0 = s(&ifYQ0, &mfYQ0, nil, kT, &efYQ0)
+var srReP = f("entryPoint", &pString, nil, nil, ks, &erReP)
+var scz3B = f("s3Uri", &i4fsj, nil, nil, ks, &ecz3B)
+var sT3mz = f("compressionType", &izAZo, nil, nil, ks, &eT3mz)
+var sJmkI = s(&iJmkI, &mJmkI, nil, kT, &eJmkI)
+var sKDTq = f("name", &pString, nil, nil, ks, &eKDTq)
+var sutmS = f("values", &irV2B, &mrV2B, nil, kL, &eutmS)
+var sbvEb = s(&ibvEb, &mbvEb, nil, kL, &ebvEb)
+var sSN6q = f("member", &iJmkI, &mJmkI, nil, kT, &eSN6q)
+var sPYUK = s(&iPYUK, &mPYUK, nil, kT, &ePYUK)
+var sLyNa = f("name", &ilL6k, nil, nil, ks, &eLyNa)
+var s0t54 = f("values", &irV2B, &mrV2B, nil, kL, &e0t54)
+var sVpid = f("operator", &iehlA, nil, nil, ks, &eVpid)
+var snQFZ = s(&inQFZ, &mnQFZ, nil, kL, &enQFZ)
+var scoRJ = f("member", &iPYUK, &mPYUK, nil, kT, &ecoRJ)
+var sehlA = s(&iehlA, nil, nil, ks, &eehlA)
+var sEyur = s(&iEyur, &mEyur, nil, kT, &eEyur)
+var sLSYR = f("name", &ilL6k, nil, nil, ks, &eLSYR)
+var s6SSf = f("values", &irV2B, &mrV2B, nil, kL, &e6SSf)
+var sz3nR = f("operator", &iKzIZ, nil, nil, ks, &ez3nR)
+var sTQ4q = s(&iTQ4q, &mTQ4q, nil, kL, &eTQ4q)
+var sxXOt = f("member", &iEyur, &mEyur, nil, kT, &exXOt)
+var sKzIZ = s(&iKzIZ, nil, nil, ks, &eKzIZ)
+var smKT3 = s(&imKT3, &mmKT3, nil, kT, &emKT3)
+var swD8i = f("name", &ilL6k, nil, nil, ks, &ewD8i)
+var srZGa = f("values", &irV2B, &mrV2B, nil, kL, &erZGa)
+var sSZkC = f("operator", &ieFxw, nil, nil, ks, &eSZkC)
+var si6Y9 = s(&ii6Y9, &mi6Y9, nil, kL, &ei6Y9)
+var suwiJ = f("member", &imKT3, &mmKT3, nil, kT, &euwiJ)
+var seFxw = s(&ieFxw, nil, nil, ks, &eeFxw)
+var s0a0b = s(&i0a0b, &m0a0b, &t26, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sassb = s(&iassb, nil, nil, ks, &eassb)
+var sOerB = s(&iOerB, &mOerB, nil, kT, &eOerB)
+var s6ecn = f("spendingLimitArn", &iassb, nil, nil, ks, &e6ecn)
+var s5Gg5 = f("deviceArn", &iluBn, nil, nil, ks, &e5Gg5)
+var s5Up2 = f("timePeriod", &i3ku2, &m3ku2, nil, kT, &e5Up2)
+var sfCB5 = f("spendingLimit", &pString, nil, nil, ks, &efCB5)
+var sbA1W = f("queuedSpend", &pString, nil, nil, ks, &ebA1W)
+var smmnG = f("totalSpend", &pString, nil, nil, ks, &emmnG)
+var s3ZVl = f("createdAt", &pTimestamp, nil, &t22, kt, &e3ZVl)
+var s7CPe = f("updatedAt", &pTimestamp, nil, &t22, kt, &e7CPe)
+var sFI1k = f("tags", &iKRKN, &mKRKN, nil, kM, &eFI1k)
+var sLWJi = s(&iLWJi, &mLWJi, nil, kL, &eLWJi)
+var skePP = f("member", &iOerB, &mOerB, nil, kT, &ekePP)
+var sddLh = s(&iddLh, nil, nil, ks, &eddLh)
+var sfC9p = s(&ifC9p, nil, nil, ks, &efC9p)
+var sZhLk = s(&iZhLk, nil, nil, ks, &eZhLk)
+var srV2B = s(&irV2B, &mrV2B, nil, kL, &erV2B)
+var skAj5 = f("member", &iZhLk, nil, nil, ks, &ekAj5)
+var srQbc = s(&irQbc, nil, nil, ks, &erQbc)
+var slL6k = s(&ilL6k, nil, nil, ks, &elL6k)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &pString, nil, nil, ks, &eliN7)
+var sKRKN = s(&iKRKN, &mKRKN, nil, kM, &eKRKN)
+var sH8Qe = f("key", &pString, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &pString, nil, nil, ks, &er0GT)
+var sOkKV = s(&iOkKV, &mOkKV, &t27, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s3ku2 = s(&i3ku2, &m3ku2, nil, kT, &e3ku2)
+var sN1Lc = f("startAt", &pTimestamp, nil, &t28, kt, &eN1Lc)
+var sJ5XN = f("endAt", &pTimestamp, nil, &t28, kt, &eJ5XN)
+var s2NH3 = s(&i2NH3, nil, nil, ks, &e2NH3)
+var sOfYK = s(&iOfYK, &mOfYK, &t29, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sYKAP = f("programSetValidationFailures", &iY56J, &mY56J, nil, kL, &eYKAP)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var sC8kH = s(&iC8kH, &mC8kH, nil, kT, &eC8kH)
+var sLxCt = f("jobArn", &iEBX0, nil, &t30, ks, &eLxCt)
+var sKmFx = s(&iKmFx, &mKmFx, nil, kT, &eKmFx)
+var sJ6e3 = f("jobArn", &iEBX0, nil, nil, ks, &eJ6e3)
+var sF8P8 = f("cancellationStatus", &i4nNQ, nil, nil, ks, &eF8P8)
+var sRGs5 = s(&iRGs5, &mRGs5, nil, kT, &eRGs5)
+var sgU3v = f("quantumTaskArn", &i1YbG, nil, &t30, ks, &egU3v)
+var sp00J = f("clientToken", &ilL6k, nil, nil, ks, &ep00J)
+var sLn1V = s(&iLn1V, &mLn1V, nil, kT, &eLn1V)
+var s3El1 = f("quantumTaskArn", &i1YbG, nil, nil, ks, &e3El1)
+var smc3o = f("cancellationStatus", &i4nNQ, nil, nil, ks, &emc3o)
+var spVoL = s(&ipVoL, &mpVoL, nil, kT, &epVoL)
+var ss35Y = f("clientToken", &ilL6k, nil, nil, ks, &es35Y)
+var sibrC = f("algorithmSpecification", &iH3ug, &mH3ug, nil, kT, &eibrC)
+var sKLri = f("inputDataConfig", &ibLVL, &mbLVL, nil, kL, &eKLri)
+var saVJm = f("outputDataConfig", &iqtfC, &mqtfC, nil, kT, &eaVJm)
+var sjyTW = f("checkpointConfig", &iRqC5, &mRqC5, nil, kT, &ejyTW)
+var saBT5 = f("jobName", &pString, nil, nil, ks, &eaBT5)
+var sdRiE = f("roleArn", &iRsV6, nil, nil, ks, &edRiE)
+var skMru = f("stoppingCondition", &i1kWu, &m1kWu, nil, kT, &ekMru)
+var sibpl = f("instanceConfig", &iO2wU, &mO2wU, nil, kT, &eibpl)
+var sIG4n = f("hyperParameters", &iO6Sd, &mO6Sd, nil, kM, &eIG4n)
+var sYMfH = f("deviceConfig", &iFxhE, &mFxhE, nil, kT, &eYMfH)
+var sfEAQ = f("tags", &iKRKN, &mKRKN, nil, kM, &efEAQ)
+var sk0bZ = f("associations", &iiZ0F, &miZ0F, nil, kL, &ek0bZ)
+var sqkAw = s(&iqkAw, &mqkAw, nil, kT, &eqkAw)
+var sN330 = f("jobArn", &iEBX0, nil, nil, ks, &eN330)
+var sQtEc = s(&iQtEc, &mQtEc, nil, kT, &eQtEc)
+var sBcnM = f("clientToken", &ilL6k, nil, nil, ks, &eBcnM)
+var ssnbW = f("deviceArn", &iluBn, nil, nil, ks, &esnbW)
+var sTcQD = f("deviceParameters", &i8mZB, nil, &t31, ks, &eTcQD)
+var slYtC = f("shots", &pLong, nil, nil, kl, &elYtC)
+var sdn0F = f("outputS3Bucket", &pString, nil, nil, ks, &edn0F)
+var sc8up = f("outputS3KeyPrefix", &pString, nil, nil, ks, &ec8up)
+var sT1rr = f("action", &i8mZB, nil, &t31, ks, &eT1rr)
+var sP0B9 = f("tags", &iKRKN, &mKRKN, nil, kM, &eP0B9)
+var sxb4F = f("jobToken", &iBowC, nil, nil, ks, &exb4F)
+var sLcLJ = f("associations", &iiZ0F, &miZ0F, nil, kL, &eLcLJ)
+var sMRDm = f("experimentalCapabilities", &is9cY, &ms9cY, nil, kU, &eMRDm)
+var s2ssb = s(&i2ssb, &m2ssb, nil, kT, &e2ssb)
+var sKUgQ = f("quantumTaskArn", &i1YbG, nil, nil, ks, &eKUgQ)
+var sZOCn = s(&iZOCn, &mZOCn, nil, kT, &eZOCn)
+var s0h2y = f("clientToken", &ilL6k, nil, nil, ks, &e0h2y)
+var s64hH = f("deviceArn", &iluBn, nil, nil, ks, &e64hH)
+var s18Fb = f("spendingLimit", &pString, nil, nil, ks, &e18Fb)
+var sKXZJ = f("timePeriod", &i3ku2, &m3ku2, nil, kT, &eKXZJ)
+var sJqtI = f("tags", &iKRKN, &mKRKN, nil, kM, &eJqtI)
+var s8xKW = s(&i8xKW, &m8xKW, nil, kT, &e8xKW)
+var svL2l = f("spendingLimitArn", &iassb, nil, nil, ks, &evL2l)
+var suMQr = s(&iuMQr, &muMQr, nil, kT, &euMQr)
+var sb9yn = f("spendingLimitArn", &iassb, nil, &t30, ks, &eb9yn)
+var s7whS = s(&i7whS, nil, nil, kT, &e7whS)
+var sCkcv = s(&iCkcv, &mCkcv, nil, kT, &eCkcv)
+var s8eMo = f("deviceArn", &iluBn, nil, &t30, ks, &e8eMo)
+var sBbyo = s(&iBbyo, &mBbyo, nil, kT, &eBbyo)
+var sQGcs = f("deviceArn", &iluBn, nil, nil, ks, &eQGcs)
+var sMnUy = f("deviceName", &pString, nil, nil, ks, &eMnUy)
+var sBJab = f("providerName", &pString, nil, nil, ks, &eBJab)
+var sBOx7 = f("deviceType", &iXXs2, nil, nil, ks, &eBOx7)
+var sC8Ov = f("deviceStatus", &i2xeo, nil, nil, ks, &eC8Ov)
+var sVbkZ = f("deviceStatusReason", &irTQI, &mrTQI, nil, kT, &eVbkZ)
+var svmE1 = f("deviceCapabilities", &i8mZB, nil, &t31, ks, &evmE1)
+var sz4fa = f("deviceQueueInfo", &iDhfj, &mDhfj, nil, kL, &ez4fa)
+var sHXw2 = s(&iHXw2, &mHXw2, nil, kT, &eHXw2)
+var sO2s9 = f("jobArn", &iEBX0, nil, &t30, ks, &eO2s9)
+var sVTsf = f("additionalAttributeNames", &iD160, &mD160, &t32, kL, &eVTsf)
+var sLbPR = s(&iLbPR, &mLbPR, nil, kT, &eLbPR)
+var sfTNf = f("status", &ixvoQ, nil, nil, ks, &efTNf)
+var s1sRJ = f("jobArn", &iEBX0, nil, nil, ks, &e1sRJ)
+var s3iqK = f("roleArn", &iRsV6, nil, nil, ks, &e3iqK)
+var sXNND = f("failureReason", &iddLh, nil, nil, ks, &eXNND)
+var swd0M = f("jobName", &pString, nil, nil, ks, &ewd0M)
+var swLmP = f("hyperParameters", &iO6Sd, &mO6Sd, nil, kM, &ewLmP)
+var szTk1 = f("inputDataConfig", &ibLVL, &mbLVL, nil, kL, &ezTk1)
+var sf5d5 = f("outputDataConfig", &iqtfC, &mqtfC, nil, kT, &ef5d5)
+var stJrh = f("stoppingCondition", &i1kWu, &m1kWu, nil, kT, &etJrh)
+var stC8u = f("checkpointConfig", &iRqC5, &mRqC5, nil, kT, &etC8u)
+var siKip = f("algorithmSpecification", &iH3ug, &mH3ug, nil, kT, &eiKip)
+var sehjO = f("instanceConfig", &iO2wU, &mO2wU, nil, kT, &eehjO)
+var sdKFF = f("createdAt", &pTimestamp, nil, &t22, kt, &edKFF)
+var s4PaK = f("startedAt", &pTimestamp, nil, &t22, kt, &e4PaK)
+var sQC5c = f("endedAt", &pTimestamp, nil, &t22, kt, &eQC5c)
+var sikbS = f("billableDuration", &pInteger, nil, nil, ki, &eikbS)
+var sLGRx = f("deviceConfig", &iFxhE, &mFxhE, nil, kT, &eLGRx)
+var sHjiD = f("events", &iF8hK, &mF8hK, nil, kL, &eHjiD)
+var sfEux = f("tags", &iKRKN, &mKRKN, nil, kM, &efEux)
+var sBkTc = f("queueInfo", &i1v0G, &m1v0G, nil, kT, &eBkTc)
+var sUobw = f("associations", &iiZ0F, &miZ0F, nil, kL, &eUobw)
+var stATu = s(&itATu, &mtATu, nil, kT, &etATu)
+var sxdQJ = f("quantumTaskArn", &i1YbG, nil, &t30, ks, &exdQJ)
+var svagY = f("additionalAttributeNames", &iQYOj, &mQYOj, &t32, kL, &evagY)
+var sPZrP = s(&iPZrP, &mPZrP, nil, kT, &ePZrP)
+var sVz0c = f("quantumTaskArn", &i1YbG, nil, nil, ks, &eVz0c)
+var sUEoY = f("status", &iLNG1, nil, nil, ks, &eUEoY)
+var s51xe = f("failureReason", &pString, nil, nil, ks, &e51xe)
+var sVUdj = f("deviceArn", &iluBn, nil, nil, ks, &eVUdj)
+var swSPq = f("deviceParameters", &i8mZB, nil, &t31, ks, &ewSPq)
+var spmkS = f("shots", &pLong, nil, nil, kl, &epmkS)
+var sKTyQ = f("outputS3Bucket", &pString, nil, nil, ks, &eKTyQ)
+var so2mw = f("outputS3Directory", &pString, nil, nil, ks, &eo2mw)
+var sTPdA = f("createdAt", &pTimestamp, nil, &t22, kt, &eTPdA)
+var sfgOo = f("endedAt", &pTimestamp, nil, &t22, kt, &efgOo)
+var sGZEu = f("tags", &iKRKN, &mKRKN, nil, kM, &eGZEu)
+var sd86d = f("jobArn", &iEBX0, nil, nil, ks, &ed86d)
+var sZ3Jo = f("queueInfo", &ikf2O, &mkf2O, nil, kT, &eZ3Jo)
+var soArQ = f("associations", &iiZ0F, &miZ0F, nil, kL, &eoArQ)
+var s2Ocp = f("numSuccessfulShots", &pLong, nil, nil, kl, &e2Ocp)
+var sfjj0 = f("actionMetadata", &ipK2V, &mpK2V, nil, kT, &efjj0)
+var sle61 = f("experimentalCapabilities", &is9cY, &ms9cY, nil, kU, &ele61)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &pString, nil, &t30, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iKRKN, &mKRKN, nil, kM, &eHWdi)
+var swqT0 = s(&iwqT0, &mwqT0, nil, kT, &ewqT0)
+var s2e4t = f("nextToken", &pString, nil, nil, ks, &e2e4t)
+var sXE5C = f("maxResults", &pInteger, nil, nil, ki, &eXE5C)
+var sKICY = f("filters", &ibvEb, &mbvEb, nil, kL, &eKICY)
+var sjIXG = s(&ijIXG, &mjIXG, nil, kT, &ejIXG)
+var sCdaX = f("devices", &iqbYV, &mqbYV, nil, kL, &eCdaX)
+var sRYz7 = f("nextToken", &pString, nil, nil, ks, &eRYz7)
+var sLR5C = s(&iLR5C, &mLR5C, nil, kT, &eLR5C)
+var s9C60 = f("nextToken", &pString, nil, nil, ks, &e9C60)
+var sBQP1 = f("maxResults", &pInteger, nil, nil, ki, &eBQP1)
+var sbqPX = f("filters", &inQFZ, &mnQFZ, nil, kL, &ebqPX)
+var ssqcX = s(&isqcX, &msqcX, nil, kT, &esqcX)
+var s9Nh0 = f("jobs", &i0nmi, &m0nmi, nil, kL, &e9Nh0)
+var sGSh8 = f("nextToken", &pString, nil, nil, ks, &eGSh8)
+var sw54F = s(&iw54F, &mw54F, nil, kT, &ew54F)
+var sOoGV = f("nextToken", &pString, nil, nil, ks, &eOoGV)
+var s2lOE = f("maxResults", &pInteger, nil, nil, ki, &e2lOE)
+var srISz = f("filters", &iTQ4q, &mTQ4q, nil, kL, &erISz)
+var sA3G4 = s(&iA3G4, &mA3G4, nil, kT, &eA3G4)
+var shKUV = f("quantumTasks", &izTAl, &mzTAl, nil, kL, &ehKUV)
+var s4t7o = f("nextToken", &pString, nil, nil, ks, &e4t7o)
+var sj7JP = s(&ij7JP, &mj7JP, nil, kT, &ej7JP)
+var sdoDk = f("nextToken", &pString, nil, nil, ks, &edoDk)
+var sfIdN = f("maxResults", &pInteger, nil, nil, ki, &efIdN)
+var srZNG = f("filters", &ii6Y9, &mi6Y9, nil, kL, &erZNG)
+var sKEky = s(&iKEky, &mKEky, nil, kT, &eKEky)
+var saUcy = f("spendingLimits", &iLWJi, &mLWJi, nil, kL, &eaUcy)
+var s3rXe = f("nextToken", &pString, nil, nil, ks, &e3rXe)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &pString, nil, &t30, ks, &eyYnI)
+var sTwZT = f("tags", &iKRKN, &mKRKN, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &pString, nil, &t30, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t33, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sgLQA = s(&igLQA, &mgLQA, nil, kT, &egLQA)
+var srPav = f("spendingLimitArn", &iassb, nil, &t30, ks, &erPav)
+var s9EhX = f("clientToken", &ilL6k, nil, nil, ks, &e9EhX)
+var s5j9g = f("spendingLimit", &pString, nil, nil, ks, &e5j9g)
+var sRNAv = f("timePeriod", &i3ku2, &m3ku2, nil, kT, &eRNAv)
+var sfPcO = s(&ifPcO, nil, nil, kT, &efPcO)
+
+var CancelJob = &sfrtt
+
+var CancelQuantumTask = &s5hgY
+
+var CreateJob = &sXBot
+
+var CreateQuantumTask = &sQV2n
+
+var CreateSpendingLimit = &s13TL
+
+var DeleteSpendingLimit = &smK3B
+
+var GetDevice = &seegu
+
+var GetJob = &sp1Pl
+
+var GetQuantumTask = &s9rwp
+
+var ListTagsForResource = &sM9Sf
+
+var SearchDevices = &skPQi
+
+var SearchJobs = &sURBJ
+
+var SearchQuantumTasks = &sCUFb
+
+var SearchSpendingLimits = &sam8V
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateSpendingLimit = &sMDwd
+
+var _Braket = &s5ksM
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var ActionMetadata = &spK2V
+var ActionMetadata_actionType = &suFGO
+var ActionMetadata_programCount = &stL23
+var ActionMetadata_executableCount = &s6uLs
+
+var AlgorithmSpecification = &sH3ug
+var AlgorithmSpecification_scriptModeConfig = &smn4k
+var AlgorithmSpecification_containerImage = &saEax
+
+var Association = &sYh4U
+var Association_arn = &s9d8t
+var Association_type = &sBZwS
+
+var _Associations = &siZ0F
+var _Associations_member = &s4f8t
+
+var _AssociationType = &sdgzV
+
+var _BraketResourceArn = &s52GR
+
+var _CancellationStatus = &s4nNQ
+
+var _CompressionType = &szAZo
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ContainerImage = &sxveq
+var ContainerImage_uri = &snes9
+
+var DataSource = &sVaEN
+var DataSource_s3DataSource = &sEkct
+
+var _DeviceArn = &sluBn
+
+var DeviceConfig = &sFxhE
+var DeviceConfig_device = &sc5Ph
+
+var DeviceOfflineException = &sxI8U
+var DeviceOfflineException_message = &sHcmX
+
+var DeviceQueueInfo = &saXzV
+var DeviceQueueInfo_queue = &suLJU
+var DeviceQueueInfo_queueSize = &smz1U
+var DeviceQueueInfo_queuePriority = &s2x5P
+
+var _DeviceQueueInfoList = &sDhfj
+var _DeviceQueueInfoList_member = &sWNL3
+
+var DeviceRetiredException = &szMbt
+var DeviceRetiredException_message = &sG0pK
+
+var _DeviceStatus = &s2xeo
+
+var DeviceStatusReason = &srTQI
+var DeviceStatusReason_reason = &sEPDk
+var DeviceStatusReason_startedAt = &s4CD0
+var DeviceStatusReason_estimatedEndAt = &sR6uj
+var DeviceStatusReason_updatedAt = &sjnnM
+
+var _DeviceStatusReasonCode = &s9Fht
+
+var DeviceSummary = &skjqQ
+var DeviceSummary_deviceArn = &sKnuB
+var DeviceSummary_deviceName = &sCZeX
+var DeviceSummary_providerName = &sv6Un
+var DeviceSummary_deviceType = &sC8uQ
+var DeviceSummary_deviceStatus = &sNTQZ
+
+var _DeviceSummaryList = &sqbYV
+var _DeviceSummaryList_member = &sdiLq
+
+var _DeviceType = &sXXs2
+
+var ExperimentalCapabilities = &ss9cY
+var ExperimentalCapabilities_enabled = &stsaV
+
+var _ExperimentalCapabilitiesEnablementType = &sGgel
+
+var _HybridJobAdditionalAttributeName = &sfddJ
+
+var _HybridJobAdditionalAttributeNamesList = &sD160
+var _HybridJobAdditionalAttributeNamesList_member = &sgI6Q
+
+var HybridJobQueueInfo = &s1v0G
+var HybridJobQueueInfo_queue = &s7e8x
+var HybridJobQueueInfo_position = &sF5qn
+var HybridJobQueueInfo_message = &sIjL4
+
+var _HyperParameters = &sO6Sd
+var _HyperParameters_key = &sQ0LM
+var _HyperParameters_value = &srLsw
+
+var _InputConfigList = &sbLVL
+var _InputConfigList_member = &sNznC
+
+var InputFileConfig = &s8O0d
+var InputFileConfig_channelName = &sNtuZ
+var InputFileConfig_contentType = &smh8J
+var InputFileConfig_dataSource = &sYzTl
+
+var InstanceConfig = &sO2wU
+var InstanceConfig_instanceType = &ssIi8
+var InstanceConfig_volumeSizeInGb = &sdDIP
+var InstanceConfig_instanceCount = &sTJ3n
+
+var _InstanceType = &snZp0
+
+var InternalServiceException = &syoPS
+var InternalServiceException_message = &sBxeM
+
+var _JobArn = &sEBX0
+
+var JobCheckpointConfig = &sRqC5
+var JobCheckpointConfig_localPath = &sIjSQ
+var JobCheckpointConfig_s3Uri = &sRE5K
+
+var JobEventDetails = &sRrjr
+var JobEventDetails_eventType = &sv8EW
+var JobEventDetails_timeOfEvent = &sOcMl
+var JobEventDetails_message = &sQJZH
+
+var _JobEvents = &sF8hK
+var _JobEvents_member = &sR1Ae
+
+var _JobEventType = &sbSS5
+
+var JobOutputDataConfig = &sqtfC
+var JobOutputDataConfig_kmsKeyId = &splaV
+var JobOutputDataConfig_s3Path = &sg5r3
+
+var _JobPrimaryStatus = &sxvoQ
+
+var JobStoppingCondition = &s1kWu
+var JobStoppingCondition_maxRuntimeInSeconds = &s45dY
+
+var JobSummary = &sd2x4
+var JobSummary_status = &s6ZDF
+var JobSummary_jobArn = &s8kSG
+var JobSummary_jobName = &sUN1b
+var JobSummary_device = &siAaq
+var JobSummary_createdAt = &sQ4dQ
+var JobSummary_startedAt = &sxwx0
+var JobSummary_endedAt = &s00vl
+var JobSummary_tags = &sjKs2
+
+var _JobSummaryList = &s0nmi
+var _JobSummaryList_member = &sGqzc
+
+var _JobToken = &sBowC
+
+var _JsonValue = &s8mZB
+
+var ProgramSetValidationFailure = &s57hN
+var ProgramSetValidationFailure_programIndex = &sh2r0
+var ProgramSetValidationFailure_inputsIndex = &sVOSB
+var ProgramSetValidationFailure_errors = &ssG8H
+
+var _ProgramSetValidationFailuresList = &sY56J
+var _ProgramSetValidationFailuresList_member = &shwDo
+
+var _ProgramValidationFailuresList = &siZyc
+var _ProgramValidationFailuresList_member = &sFlDT
+
+var _QuantumTaskAdditionalAttributeName = &sScQI
+
+var _QuantumTaskAdditionalAttributeNamesList = &sQYOj
+var _QuantumTaskAdditionalAttributeNamesList_member = &s2Y2n
+
+var _QuantumTaskArn = &s1YbG
+
+var QuantumTaskQueueInfo = &skf2O
+var QuantumTaskQueueInfo_queue = &saYYC
+var QuantumTaskQueueInfo_position = &sld3S
+var QuantumTaskQueueInfo_queuePriority = &saDx3
+var QuantumTaskQueueInfo_message = &srFR9
+
+var _QuantumTaskStatus = &sLNG1
+
+var QuantumTaskSummary = &sbiRW
+var QuantumTaskSummary_quantumTaskArn = &sjvD9
+var QuantumTaskSummary_status = &sbTzo
+var QuantumTaskSummary_deviceArn = &sB9lV
+var QuantumTaskSummary_shots = &sNVHX
+var QuantumTaskSummary_outputS3Bucket = &s4agr
+var QuantumTaskSummary_outputS3Directory = &s6D9W
+var QuantumTaskSummary_createdAt = &sQ8Ba
+var QuantumTaskSummary_endedAt = &sAI3w
+var QuantumTaskSummary_tags = &sKYED
+
+var _QuantumTaskSummaryList = &szTAl
+var _QuantumTaskSummaryList_member = &suzFh
+
+var _QueueName = &snNIa
+
+var _QueuePriority = &sRDsU
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var S3DataSource = &soQfk
+var S3DataSource_s3Uri = &sb8kH
+
+var _S3Path = &s4fsj
+
+var ScriptModeConfig = &sfYQ0
+var ScriptModeConfig_entryPoint = &srReP
+var ScriptModeConfig_s3Uri = &scz3B
+var ScriptModeConfig_compressionType = &sT3mz
+
+var SearchDevicesFilter = &sJmkI
+var SearchDevicesFilter_name = &sKDTq
+var SearchDevicesFilter_values = &sutmS
+
+var _SearchDevicesFilterList = &sbvEb
+var _SearchDevicesFilterList_member = &sSN6q
+
+var SearchJobsFilter = &sPYUK
+var SearchJobsFilter_name = &sLyNa
+var SearchJobsFilter_values = &s0t54
+var SearchJobsFilter_operator = &sVpid
+
+var _SearchJobsFilterList = &snQFZ
+var _SearchJobsFilterList_member = &scoRJ
+
+var _SearchJobsFilterOperator = &sehlA
+
+var SearchQuantumTasksFilter = &sEyur
+var SearchQuantumTasksFilter_name = &sLSYR
+var SearchQuantumTasksFilter_values = &s6SSf
+var SearchQuantumTasksFilter_operator = &sz3nR
+
+var _SearchQuantumTasksFilterList = &sTQ4q
+var _SearchQuantumTasksFilterList_member = &sxXOt
+
+var _SearchQuantumTasksFilterOperator = &sKzIZ
+
+var SearchSpendingLimitsFilter = &smKT3
+var SearchSpendingLimitsFilter_name = &swD8i
+var SearchSpendingLimitsFilter_values = &srZGa
+var SearchSpendingLimitsFilter_operator = &sSZkC
+
+var _SearchSpendingLimitsFilterList = &si6Y9
+var _SearchSpendingLimitsFilterList_member = &suwiJ
+
+var _SearchSpendingLimitsFilterOperator = &seFxw
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _SpendingLimitArn = &sassb
+
+var SpendingLimitSummary = &sOerB
+var SpendingLimitSummary_spendingLimitArn = &s6ecn
+var SpendingLimitSummary_deviceArn = &s5Gg5
+var SpendingLimitSummary_timePeriod = &s5Up2
+var SpendingLimitSummary_spendingLimit = &sfCB5
+var SpendingLimitSummary_queuedSpend = &sbA1W
+var SpendingLimitSummary_totalSpend = &smmnG
+var SpendingLimitSummary_createdAt = &s3ZVl
+var SpendingLimitSummary_updatedAt = &s7CPe
+var SpendingLimitSummary_tags = &sFI1k
+
+var _SpendingLimitSummaryList = &sLWJi
+var _SpendingLimitSummaryList_member = &skePP
+
+var _String1024 = &sddLh
+
+var _String2048 = &sfC9p
+
+var _String256 = &sZhLk
+
+var _String256List = &srV2B
+var _String256List_member = &skAj5
+
+var _String4096 = &srQbc
+
+var _String64 = &slL6k
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var TimePeriod = &s3ku2
+var TimePeriod_startAt = &sN1Lc
+var TimePeriod_endAt = &sJ5XN
+
+var _Uri = &s2NH3
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_programSetValidationFailures = &sYKAP
+
+var _ValidationExceptionReason = &sRTRn
+
+var CancelJobRequest = &sC8kH
+var CancelJobRequest_jobArn = &sLxCt
+
+var CancelJobResponse = &sKmFx
+var CancelJobResponse_jobArn = &sJ6e3
+var CancelJobResponse_cancellationStatus = &sF8P8
+
+var CancelQuantumTaskRequest = &sRGs5
+var CancelQuantumTaskRequest_quantumTaskArn = &sgU3v
+var CancelQuantumTaskRequest_clientToken = &sp00J
+
+var CancelQuantumTaskResponse = &sLn1V
+var CancelQuantumTaskResponse_quantumTaskArn = &s3El1
+var CancelQuantumTaskResponse_cancellationStatus = &smc3o
+
+var CreateJobRequest = &spVoL
+var CreateJobRequest_clientToken = &ss35Y
+var CreateJobRequest_algorithmSpecification = &sibrC
+var CreateJobRequest_inputDataConfig = &sKLri
+var CreateJobRequest_outputDataConfig = &saVJm
+var CreateJobRequest_checkpointConfig = &sjyTW
+var CreateJobRequest_jobName = &saBT5
+var CreateJobRequest_roleArn = &sdRiE
+var CreateJobRequest_stoppingCondition = &skMru
+var CreateJobRequest_instanceConfig = &sibpl
+var CreateJobRequest_hyperParameters = &sIG4n
+var CreateJobRequest_deviceConfig = &sYMfH
+var CreateJobRequest_tags = &sfEAQ
+var CreateJobRequest_associations = &sk0bZ
+
+var CreateJobResponse = &sqkAw
+var CreateJobResponse_jobArn = &sN330
+
+var CreateQuantumTaskRequest = &sQtEc
+var CreateQuantumTaskRequest_clientToken = &sBcnM
+var CreateQuantumTaskRequest_deviceArn = &ssnbW
+var CreateQuantumTaskRequest_deviceParameters = &sTcQD
+var CreateQuantumTaskRequest_shots = &slYtC
+var CreateQuantumTaskRequest_outputS3Bucket = &sdn0F
+var CreateQuantumTaskRequest_outputS3KeyPrefix = &sc8up
+var CreateQuantumTaskRequest_action = &sT1rr
+var CreateQuantumTaskRequest_tags = &sP0B9
+var CreateQuantumTaskRequest_jobToken = &sxb4F
+var CreateQuantumTaskRequest_associations = &sLcLJ
+var CreateQuantumTaskRequest_experimentalCapabilities = &sMRDm
+
+var CreateQuantumTaskResponse = &s2ssb
+var CreateQuantumTaskResponse_quantumTaskArn = &sKUgQ
+
+var CreateSpendingLimitRequest = &sZOCn
+var CreateSpendingLimitRequest_clientToken = &s0h2y
+var CreateSpendingLimitRequest_deviceArn = &s64hH
+var CreateSpendingLimitRequest_spendingLimit = &s18Fb
+var CreateSpendingLimitRequest_timePeriod = &sKXZJ
+var CreateSpendingLimitRequest_tags = &sJqtI
+
+var CreateSpendingLimitResponse = &s8xKW
+var CreateSpendingLimitResponse_spendingLimitArn = &svL2l
+
+var DeleteSpendingLimitRequest = &suMQr
+var DeleteSpendingLimitRequest_spendingLimitArn = &sb9yn
+
+var DeleteSpendingLimitResponse = &s7whS
+
+var GetDeviceRequest = &sCkcv
+var GetDeviceRequest_deviceArn = &s8eMo
+
+var GetDeviceResponse = &sBbyo
+var GetDeviceResponse_deviceArn = &sQGcs
+var GetDeviceResponse_deviceName = &sMnUy
+var GetDeviceResponse_providerName = &sBJab
+var GetDeviceResponse_deviceType = &sBOx7
+var GetDeviceResponse_deviceStatus = &sC8Ov
+var GetDeviceResponse_deviceStatusReason = &sVbkZ
+var GetDeviceResponse_deviceCapabilities = &svmE1
+var GetDeviceResponse_deviceQueueInfo = &sz4fa
+
+var GetJobRequest = &sHXw2
+var GetJobRequest_jobArn = &sO2s9
+var GetJobRequest_additionalAttributeNames = &sVTsf
+
+var GetJobResponse = &sLbPR
+var GetJobResponse_status = &sfTNf
+var GetJobResponse_jobArn = &s1sRJ
+var GetJobResponse_roleArn = &s3iqK
+var GetJobResponse_failureReason = &sXNND
+var GetJobResponse_jobName = &swd0M
+var GetJobResponse_hyperParameters = &swLmP
+var GetJobResponse_inputDataConfig = &szTk1
+var GetJobResponse_outputDataConfig = &sf5d5
+var GetJobResponse_stoppingCondition = &stJrh
+var GetJobResponse_checkpointConfig = &stC8u
+var GetJobResponse_algorithmSpecification = &siKip
+var GetJobResponse_instanceConfig = &sehjO
+var GetJobResponse_createdAt = &sdKFF
+var GetJobResponse_startedAt = &s4PaK
+var GetJobResponse_endedAt = &sQC5c
+var GetJobResponse_billableDuration = &sikbS
+var GetJobResponse_deviceConfig = &sLGRx
+var GetJobResponse_events = &sHjiD
+var GetJobResponse_tags = &sfEux
+var GetJobResponse_queueInfo = &sBkTc
+var GetJobResponse_associations = &sUobw
+
+var GetQuantumTaskRequest = &stATu
+var GetQuantumTaskRequest_quantumTaskArn = &sxdQJ
+var GetQuantumTaskRequest_additionalAttributeNames = &svagY
+
+var GetQuantumTaskResponse = &sPZrP
+var GetQuantumTaskResponse_quantumTaskArn = &sVz0c
+var GetQuantumTaskResponse_status = &sUEoY
+var GetQuantumTaskResponse_failureReason = &s51xe
+var GetQuantumTaskResponse_deviceArn = &sVUdj
+var GetQuantumTaskResponse_deviceParameters = &swSPq
+var GetQuantumTaskResponse_shots = &spmkS
+var GetQuantumTaskResponse_outputS3Bucket = &sKTyQ
+var GetQuantumTaskResponse_outputS3Directory = &so2mw
+var GetQuantumTaskResponse_createdAt = &sTPdA
+var GetQuantumTaskResponse_endedAt = &sfgOo
+var GetQuantumTaskResponse_tags = &sGZEu
+var GetQuantumTaskResponse_jobArn = &sd86d
+var GetQuantumTaskResponse_queueInfo = &sZ3Jo
+var GetQuantumTaskResponse_associations = &soArQ
+var GetQuantumTaskResponse_numSuccessfulShots = &s2Ocp
+var GetQuantumTaskResponse_actionMetadata = &sfjj0
+var GetQuantumTaskResponse_experimentalCapabilities = &sle61
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var SearchDevicesRequest = &swqT0
+var SearchDevicesRequest_nextToken = &s2e4t
+var SearchDevicesRequest_maxResults = &sXE5C
+var SearchDevicesRequest_filters = &sKICY
+
+var SearchDevicesResponse = &sjIXG
+var SearchDevicesResponse_devices = &sCdaX
+var SearchDevicesResponse_nextToken = &sRYz7
+
+var SearchJobsRequest = &sLR5C
+var SearchJobsRequest_nextToken = &s9C60
+var SearchJobsRequest_maxResults = &sBQP1
+var SearchJobsRequest_filters = &sbqPX
+
+var SearchJobsResponse = &ssqcX
+var SearchJobsResponse_jobs = &s9Nh0
+var SearchJobsResponse_nextToken = &sGSh8
+
+var SearchQuantumTasksRequest = &sw54F
+var SearchQuantumTasksRequest_nextToken = &sOoGV
+var SearchQuantumTasksRequest_maxResults = &s2lOE
+var SearchQuantumTasksRequest_filters = &srISz
+
+var SearchQuantumTasksResponse = &sA3G4
+var SearchQuantumTasksResponse_quantumTasks = &shKUV
+var SearchQuantumTasksResponse_nextToken = &s4t7o
+
+var SearchSpendingLimitsRequest = &sj7JP
+var SearchSpendingLimitsRequest_nextToken = &sdoDk
+var SearchSpendingLimitsRequest_maxResults = &sfIdN
+var SearchSpendingLimitsRequest_filters = &srZNG
+
+var SearchSpendingLimitsResponse = &sKEky
+var SearchSpendingLimitsResponse_spendingLimits = &saUcy
+var SearchSpendingLimitsResponse_nextToken = &s3rXe
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateSpendingLimitRequest = &sgLQA
+var UpdateSpendingLimitRequest_spendingLimitArn = &srPav
+var UpdateSpendingLimitRequest_clientToken = &s9EhX
+var UpdateSpendingLimitRequest_spendingLimit = &s5j9g
+var UpdateSpendingLimitRequest_timePeriod = &sRNAv
+
+var UpdateSpendingLimitResponse = &sfPcO
+
+var Braket = &smithy.ServiceSchema{Schema: &s5ksM, Version: "2019-09-01"}

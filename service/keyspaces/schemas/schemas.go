@@ -7,1515 +7,1320 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateKeyspace                                                  smithy.SchemaExtensions
-	eCreateTable                                                     smithy.SchemaExtensions
-	eCreateType                                                      smithy.SchemaExtensions
-	eDeleteKeyspace                                                  smithy.SchemaExtensions
-	eDeleteTable                                                     smithy.SchemaExtensions
-	eDeleteType                                                      smithy.SchemaExtensions
-	eGetKeyspace                                                     smithy.SchemaExtensions
-	eGetTable                                                        smithy.SchemaExtensions
-	eGetTableAutoScalingSettings                                     smithy.SchemaExtensions
-	eGetType                                                         smithy.SchemaExtensions
-	eListKeyspaces                                                   smithy.SchemaExtensions
-	eListTables                                                      smithy.SchemaExtensions
-	eListTagsForResource                                             smithy.SchemaExtensions
-	eListTypes                                                       smithy.SchemaExtensions
-	eRestoreTable                                                    smithy.SchemaExtensions
-	eTagResource                                                     smithy.SchemaExtensions
-	eUntagResource                                                   smithy.SchemaExtensions
-	eUpdateKeyspace                                                  smithy.SchemaExtensions
-	eUpdateTable                                                     smithy.SchemaExtensions
-	e_KeyspacesService                                               smithy.SchemaExtensions
-	eAccessDeniedException                                           smithy.SchemaExtensions
-	eAccessDeniedException_message                                   smithy.SchemaExtensions
-	e_ARN                                                            smithy.SchemaExtensions
-	eAutoScalingPolicy                                               smithy.SchemaExtensions
-	eAutoScalingPolicy_targetTrackingScalingPolicyConfiguration      smithy.SchemaExtensions
-	eAutoScalingSettings                                             smithy.SchemaExtensions
-	eAutoScalingSettings_autoScalingDisabled                         smithy.SchemaExtensions
-	eAutoScalingSettings_minimumUnits                                smithy.SchemaExtensions
-	eAutoScalingSettings_maximumUnits                                smithy.SchemaExtensions
-	eAutoScalingSettings_scalingPolicy                               smithy.SchemaExtensions
-	eAutoScalingSpecification                                        smithy.SchemaExtensions
-	eAutoScalingSpecification_writeCapacityAutoScaling               smithy.SchemaExtensions
-	eAutoScalingSpecification_readCapacityAutoScaling                smithy.SchemaExtensions
-	e_BooleanObject                                                  smithy.SchemaExtensions
-	eCapacitySpecification                                           smithy.SchemaExtensions
-	eCapacitySpecification_throughputMode                            smithy.SchemaExtensions
-	eCapacitySpecification_readCapacityUnits                         smithy.SchemaExtensions
-	eCapacitySpecification_writeCapacityUnits                        smithy.SchemaExtensions
-	eCapacitySpecificationSummary                                    smithy.SchemaExtensions
-	eCapacitySpecificationSummary_throughputMode                     smithy.SchemaExtensions
-	eCapacitySpecificationSummary_readCapacityUnits                  smithy.SchemaExtensions
-	eCapacitySpecificationSummary_writeCapacityUnits                 smithy.SchemaExtensions
-	eCapacitySpecificationSummary_lastUpdateToPayPerRequestTimestamp smithy.SchemaExtensions
-	e_CapacityUnits                                                  smithy.SchemaExtensions
-	e_CdcPropagateTags                                               smithy.SchemaExtensions
-	eCdcSpecification                                                smithy.SchemaExtensions
-	eCdcSpecification_status                                         smithy.SchemaExtensions
-	eCdcSpecification_viewType                                       smithy.SchemaExtensions
-	eCdcSpecification_tags                                           smithy.SchemaExtensions
-	eCdcSpecification_propagateTags                                  smithy.SchemaExtensions
-	eCdcSpecificationSummary                                         smithy.SchemaExtensions
-	eCdcSpecificationSummary_status                                  smithy.SchemaExtensions
-	eCdcSpecificationSummary_viewType                                smithy.SchemaExtensions
-	e_CdcStatus                                                      smithy.SchemaExtensions
-	eClientSideTimestamps                                            smithy.SchemaExtensions
-	eClientSideTimestamps_status                                     smithy.SchemaExtensions
-	e_ClientSideTimestampsStatus                                     smithy.SchemaExtensions
-	eClusteringKey                                                   smithy.SchemaExtensions
-	eClusteringKey_name                                              smithy.SchemaExtensions
-	eClusteringKey_orderBy                                           smithy.SchemaExtensions
-	e_ClusteringKeyList                                              smithy.SchemaExtensions
-	e_ClusteringKeyList_member                                       smithy.SchemaExtensions
-	eColumnDefinition                                                smithy.SchemaExtensions
-	eColumnDefinition_name                                           smithy.SchemaExtensions
-	eColumnDefinition_type                                           smithy.SchemaExtensions
-	e_ColumnDefinitionList                                           smithy.SchemaExtensions
-	e_ColumnDefinitionList_member                                    smithy.SchemaExtensions
-	eComment                                                         smithy.SchemaExtensions
-	eComment_message                                                 smithy.SchemaExtensions
-	eConflictException                                               smithy.SchemaExtensions
-	eConflictException_message                                       smithy.SchemaExtensions
-	e_DefaultTimeToLive                                              smithy.SchemaExtensions
-	e_Depth                                                          smithy.SchemaExtensions
-	e_DoubleObject                                                   smithy.SchemaExtensions
-	eEncryptionSpecification                                         smithy.SchemaExtensions
-	eEncryptionSpecification_type                                    smithy.SchemaExtensions
-	eEncryptionSpecification_kmsKeyIdentifier                        smithy.SchemaExtensions
-	e_EncryptionType                                                 smithy.SchemaExtensions
-	eFieldDefinition                                                 smithy.SchemaExtensions
-	eFieldDefinition_name                                            smithy.SchemaExtensions
-	eFieldDefinition_type                                            smithy.SchemaExtensions
-	e_FieldList                                                      smithy.SchemaExtensions
-	e_FieldList_member                                               smithy.SchemaExtensions
-	e_GenericString                                                  smithy.SchemaExtensions
-	e_IntegerObject                                                  smithy.SchemaExtensions
-	eInternalServerException                                         smithy.SchemaExtensions
-	eInternalServerException_message                                 smithy.SchemaExtensions
-	e_KeyspaceName                                                   smithy.SchemaExtensions
-	e_KeyspaceStatus                                                 smithy.SchemaExtensions
-	eKeyspaceSummary                                                 smithy.SchemaExtensions
-	eKeyspaceSummary_keyspaceName                                    smithy.SchemaExtensions
-	eKeyspaceSummary_resourceArn                                     smithy.SchemaExtensions
-	eKeyspaceSummary_replicationStrategy                             smithy.SchemaExtensions
-	eKeyspaceSummary_replicationRegions                              smithy.SchemaExtensions
-	e_KeyspaceSummaryList                                            smithy.SchemaExtensions
-	e_KeyspaceSummaryList_member                                     smithy.SchemaExtensions
-	e_kmsKeyARN                                                      smithy.SchemaExtensions
-	e_MaxResults                                                     smithy.SchemaExtensions
-	e_NextToken                                                      smithy.SchemaExtensions
-	ePartitionKey                                                    smithy.SchemaExtensions
-	ePartitionKey_name                                               smithy.SchemaExtensions
-	e_PartitionKeyList                                               smithy.SchemaExtensions
-	e_PartitionKeyList_member                                        smithy.SchemaExtensions
-	ePointInTimeRecovery                                             smithy.SchemaExtensions
-	ePointInTimeRecovery_status                                      smithy.SchemaExtensions
-	e_PointInTimeRecoveryStatus                                      smithy.SchemaExtensions
-	ePointInTimeRecoverySummary                                      smithy.SchemaExtensions
-	ePointInTimeRecoverySummary_status                               smithy.SchemaExtensions
-	ePointInTimeRecoverySummary_earliestRestorableTimestamp          smithy.SchemaExtensions
-	e_region                                                         smithy.SchemaExtensions
-	e_RegionList                                                     smithy.SchemaExtensions
-	e_RegionList_member                                              smithy.SchemaExtensions
-	eReplicaAutoScalingSpecification                                 smithy.SchemaExtensions
-	eReplicaAutoScalingSpecification_region                          smithy.SchemaExtensions
-	eReplicaAutoScalingSpecification_autoScalingSpecification        smithy.SchemaExtensions
-	e_ReplicaAutoScalingSpecificationList                            smithy.SchemaExtensions
-	e_ReplicaAutoScalingSpecificationList_member                     smithy.SchemaExtensions
-	eReplicaSpecification                                            smithy.SchemaExtensions
-	eReplicaSpecification_region                                     smithy.SchemaExtensions
-	eReplicaSpecification_readCapacityUnits                          smithy.SchemaExtensions
-	eReplicaSpecification_readCapacityAutoScaling                    smithy.SchemaExtensions
-	e_ReplicaSpecificationList                                       smithy.SchemaExtensions
-	e_ReplicaSpecificationList_member                                smithy.SchemaExtensions
-	eReplicaSpecificationSummary                                     smithy.SchemaExtensions
-	eReplicaSpecificationSummary_region                              smithy.SchemaExtensions
-	eReplicaSpecificationSummary_status                              smithy.SchemaExtensions
-	eReplicaSpecificationSummary_capacitySpecification               smithy.SchemaExtensions
-	eReplicaSpecificationSummary_warmThroughputSpecification         smithy.SchemaExtensions
-	e_ReplicaSpecificationSummaryList                                smithy.SchemaExtensions
-	e_ReplicaSpecificationSummaryList_member                         smithy.SchemaExtensions
-	eReplicationGroupStatus                                          smithy.SchemaExtensions
-	eReplicationGroupStatus_region                                   smithy.SchemaExtensions
-	eReplicationGroupStatus_keyspaceStatus                           smithy.SchemaExtensions
-	eReplicationGroupStatus_tablesReplicationProgress                smithy.SchemaExtensions
-	e_ReplicationGroupStatusList                                     smithy.SchemaExtensions
-	e_ReplicationGroupStatusList_member                              smithy.SchemaExtensions
-	eReplicationSpecification                                        smithy.SchemaExtensions
-	eReplicationSpecification_replicationStrategy                    smithy.SchemaExtensions
-	eReplicationSpecification_regionList                             smithy.SchemaExtensions
-	eResourceNotFoundException                                       smithy.SchemaExtensions
-	eResourceNotFoundException_message                               smithy.SchemaExtensions
-	eResourceNotFoundException_resourceArn                           smithy.SchemaExtensions
-	e_rs                                                             smithy.SchemaExtensions
-	eSchemaDefinition                                                smithy.SchemaExtensions
-	eSchemaDefinition_allColumns                                     smithy.SchemaExtensions
-	eSchemaDefinition_partitionKeys                                  smithy.SchemaExtensions
-	eSchemaDefinition_clusteringKeys                                 smithy.SchemaExtensions
-	eSchemaDefinition_staticColumns                                  smithy.SchemaExtensions
-	eServiceQuotaExceededException                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                           smithy.SchemaExtensions
-	e_SortOrder                                                      smithy.SchemaExtensions
-	eStaticColumn                                                    smithy.SchemaExtensions
-	eStaticColumn_name                                               smithy.SchemaExtensions
-	e_StaticColumnList                                               smithy.SchemaExtensions
-	e_StaticColumnList_member                                        smithy.SchemaExtensions
-	e_StreamArn                                                      smithy.SchemaExtensions
-	e_TableName                                                      smithy.SchemaExtensions
-	e_TableNameList                                                  smithy.SchemaExtensions
-	e_TableNameList_member                                           smithy.SchemaExtensions
-	e_TablesReplicationProgress                                      smithy.SchemaExtensions
-	e_TableStatus                                                    smithy.SchemaExtensions
-	eTableSummary                                                    smithy.SchemaExtensions
-	eTableSummary_keyspaceName                                       smithy.SchemaExtensions
-	eTableSummary_tableName                                          smithy.SchemaExtensions
-	eTableSummary_resourceArn                                        smithy.SchemaExtensions
-	e_TableSummaryList                                               smithy.SchemaExtensions
-	e_TableSummaryList_member                                        smithy.SchemaExtensions
-	eTag                                                             smithy.SchemaExtensions
-	eTag_key                                                         smithy.SchemaExtensions
-	eTag_value                                                       smithy.SchemaExtensions
-	e_TagKey                                                         smithy.SchemaExtensions
-	e_TagList                                                        smithy.SchemaExtensions
-	e_TagList_member                                                 smithy.SchemaExtensions
-	e_TagValue                                                       smithy.SchemaExtensions
-	eTargetTrackingScalingPolicyConfiguration                        smithy.SchemaExtensions
-	eTargetTrackingScalingPolicyConfiguration_disableScaleIn         smithy.SchemaExtensions
-	eTargetTrackingScalingPolicyConfiguration_scaleInCooldown        smithy.SchemaExtensions
-	eTargetTrackingScalingPolicyConfiguration_scaleOutCooldown       smithy.SchemaExtensions
-	eTargetTrackingScalingPolicyConfiguration_targetValue            smithy.SchemaExtensions
-	e_ThroughputMode                                                 smithy.SchemaExtensions
-	e_Timestamp                                                      smithy.SchemaExtensions
-	eTimeToLive                                                      smithy.SchemaExtensions
-	eTimeToLive_status                                               smithy.SchemaExtensions
-	e_TimeToLiveStatus                                               smithy.SchemaExtensions
-	e_TypeName                                                       smithy.SchemaExtensions
-	e_TypeNameList                                                   smithy.SchemaExtensions
-	e_TypeNameList_member                                            smithy.SchemaExtensions
-	e_TypeStatus                                                     smithy.SchemaExtensions
-	eValidationException                                             smithy.SchemaExtensions
-	eValidationException_message                                     smithy.SchemaExtensions
-	e_ViewType                                                       smithy.SchemaExtensions
-	eWarmThroughputSpecification                                     smithy.SchemaExtensions
-	eWarmThroughputSpecification_readUnitsPerSecond                  smithy.SchemaExtensions
-	eWarmThroughputSpecification_writeUnitsPerSecond                 smithy.SchemaExtensions
-	eWarmThroughputSpecificationSummary                              smithy.SchemaExtensions
-	eWarmThroughputSpecificationSummary_readUnitsPerSecond           smithy.SchemaExtensions
-	eWarmThroughputSpecificationSummary_writeUnitsPerSecond          smithy.SchemaExtensions
-	eWarmThroughputSpecificationSummary_status                       smithy.SchemaExtensions
-	e_WarmThroughputStatus                                           smithy.SchemaExtensions
-	eCreateKeyspaceRequest                                           smithy.SchemaExtensions
-	eCreateKeyspaceRequest_keyspaceName                              smithy.SchemaExtensions
-	eCreateKeyspaceRequest_tags                                      smithy.SchemaExtensions
-	eCreateKeyspaceRequest_replicationSpecification                  smithy.SchemaExtensions
-	eCreateKeyspaceResponse                                          smithy.SchemaExtensions
-	eCreateKeyspaceResponse_resourceArn                              smithy.SchemaExtensions
-	eCreateTableRequest                                              smithy.SchemaExtensions
-	eCreateTableRequest_keyspaceName                                 smithy.SchemaExtensions
-	eCreateTableRequest_tableName                                    smithy.SchemaExtensions
-	eCreateTableRequest_schemaDefinition                             smithy.SchemaExtensions
-	eCreateTableRequest_comment                                      smithy.SchemaExtensions
-	eCreateTableRequest_capacitySpecification                        smithy.SchemaExtensions
-	eCreateTableRequest_encryptionSpecification                      smithy.SchemaExtensions
-	eCreateTableRequest_pointInTimeRecovery                          smithy.SchemaExtensions
-	eCreateTableRequest_ttl                                          smithy.SchemaExtensions
-	eCreateTableRequest_defaultTimeToLive                            smithy.SchemaExtensions
-	eCreateTableRequest_tags                                         smithy.SchemaExtensions
-	eCreateTableRequest_clientSideTimestamps                         smithy.SchemaExtensions
-	eCreateTableRequest_autoScalingSpecification                     smithy.SchemaExtensions
-	eCreateTableRequest_replicaSpecifications                        smithy.SchemaExtensions
-	eCreateTableRequest_cdcSpecification                             smithy.SchemaExtensions
-	eCreateTableRequest_warmThroughputSpecification                  smithy.SchemaExtensions
-	eCreateTableResponse                                             smithy.SchemaExtensions
-	eCreateTableResponse_resourceArn                                 smithy.SchemaExtensions
-	eCreateTypeRequest                                               smithy.SchemaExtensions
-	eCreateTypeRequest_keyspaceName                                  smithy.SchemaExtensions
-	eCreateTypeRequest_typeName                                      smithy.SchemaExtensions
-	eCreateTypeRequest_fieldDefinitions                              smithy.SchemaExtensions
-	eCreateTypeResponse                                              smithy.SchemaExtensions
-	eCreateTypeResponse_keyspaceArn                                  smithy.SchemaExtensions
-	eCreateTypeResponse_typeName                                     smithy.SchemaExtensions
-	eDeleteKeyspaceRequest                                           smithy.SchemaExtensions
-	eDeleteKeyspaceRequest_keyspaceName                              smithy.SchemaExtensions
-	eDeleteKeyspaceResponse                                          smithy.SchemaExtensions
-	eDeleteTableRequest                                              smithy.SchemaExtensions
-	eDeleteTableRequest_keyspaceName                                 smithy.SchemaExtensions
-	eDeleteTableRequest_tableName                                    smithy.SchemaExtensions
-	eDeleteTableResponse                                             smithy.SchemaExtensions
-	eDeleteTypeRequest                                               smithy.SchemaExtensions
-	eDeleteTypeRequest_keyspaceName                                  smithy.SchemaExtensions
-	eDeleteTypeRequest_typeName                                      smithy.SchemaExtensions
-	eDeleteTypeResponse                                              smithy.SchemaExtensions
-	eDeleteTypeResponse_keyspaceArn                                  smithy.SchemaExtensions
-	eDeleteTypeResponse_typeName                                     smithy.SchemaExtensions
-	eGetKeyspaceRequest                                              smithy.SchemaExtensions
-	eGetKeyspaceRequest_keyspaceName                                 smithy.SchemaExtensions
-	eGetKeyspaceResponse                                             smithy.SchemaExtensions
-	eGetKeyspaceResponse_keyspaceName                                smithy.SchemaExtensions
-	eGetKeyspaceResponse_resourceArn                                 smithy.SchemaExtensions
-	eGetKeyspaceResponse_replicationStrategy                         smithy.SchemaExtensions
-	eGetKeyspaceResponse_replicationRegions                          smithy.SchemaExtensions
-	eGetKeyspaceResponse_replicationGroupStatuses                    smithy.SchemaExtensions
-	eGetTableAutoScalingSettingsRequest                              smithy.SchemaExtensions
-	eGetTableAutoScalingSettingsRequest_keyspaceName                 smithy.SchemaExtensions
-	eGetTableAutoScalingSettingsRequest_tableName                    smithy.SchemaExtensions
-	eGetTableAutoScalingSettingsResponse                             smithy.SchemaExtensions
-	eGetTableAutoScalingSettingsResponse_keyspaceName                smithy.SchemaExtensions
-	eGetTableAutoScalingSettingsResponse_tableName                   smithy.SchemaExtensions
-	eGetTableAutoScalingSettingsResponse_resourceArn                 smithy.SchemaExtensions
-	eGetTableAutoScalingSettingsResponse_autoScalingSpecification    smithy.SchemaExtensions
-	eGetTableAutoScalingSettingsResponse_replicaSpecifications       smithy.SchemaExtensions
-	eGetTableRequest                                                 smithy.SchemaExtensions
-	eGetTableRequest_keyspaceName                                    smithy.SchemaExtensions
-	eGetTableRequest_tableName                                       smithy.SchemaExtensions
-	eGetTableResponse                                                smithy.SchemaExtensions
-	eGetTableResponse_keyspaceName                                   smithy.SchemaExtensions
-	eGetTableResponse_tableName                                      smithy.SchemaExtensions
-	eGetTableResponse_resourceArn                                    smithy.SchemaExtensions
-	eGetTableResponse_creationTimestamp                              smithy.SchemaExtensions
-	eGetTableResponse_status                                         smithy.SchemaExtensions
-	eGetTableResponse_schemaDefinition                               smithy.SchemaExtensions
-	eGetTableResponse_capacitySpecification                          smithy.SchemaExtensions
-	eGetTableResponse_encryptionSpecification                        smithy.SchemaExtensions
-	eGetTableResponse_pointInTimeRecovery                            smithy.SchemaExtensions
-	eGetTableResponse_ttl                                            smithy.SchemaExtensions
-	eGetTableResponse_defaultTimeToLive                              smithy.SchemaExtensions
-	eGetTableResponse_comment                                        smithy.SchemaExtensions
-	eGetTableResponse_clientSideTimestamps                           smithy.SchemaExtensions
-	eGetTableResponse_replicaSpecifications                          smithy.SchemaExtensions
-	eGetTableResponse_latestStreamArn                                smithy.SchemaExtensions
-	eGetTableResponse_cdcSpecification                               smithy.SchemaExtensions
-	eGetTableResponse_warmThroughputSpecification                    smithy.SchemaExtensions
-	eGetTypeRequest                                                  smithy.SchemaExtensions
-	eGetTypeRequest_keyspaceName                                     smithy.SchemaExtensions
-	eGetTypeRequest_typeName                                         smithy.SchemaExtensions
-	eGetTypeResponse                                                 smithy.SchemaExtensions
-	eGetTypeResponse_keyspaceName                                    smithy.SchemaExtensions
-	eGetTypeResponse_typeName                                        smithy.SchemaExtensions
-	eGetTypeResponse_fieldDefinitions                                smithy.SchemaExtensions
-	eGetTypeResponse_lastModifiedTimestamp                           smithy.SchemaExtensions
-	eGetTypeResponse_status                                          smithy.SchemaExtensions
-	eGetTypeResponse_directReferringTables                           smithy.SchemaExtensions
-	eGetTypeResponse_directParentTypes                               smithy.SchemaExtensions
-	eGetTypeResponse_maxNestingDepth                                 smithy.SchemaExtensions
-	eGetTypeResponse_keyspaceArn                                     smithy.SchemaExtensions
-	eListKeyspacesRequest                                            smithy.SchemaExtensions
-	eListKeyspacesRequest_nextToken                                  smithy.SchemaExtensions
-	eListKeyspacesRequest_maxResults                                 smithy.SchemaExtensions
-	eListKeyspacesResponse                                           smithy.SchemaExtensions
-	eListKeyspacesResponse_nextToken                                 smithy.SchemaExtensions
-	eListKeyspacesResponse_keyspaces                                 smithy.SchemaExtensions
-	eListTablesRequest                                               smithy.SchemaExtensions
-	eListTablesRequest_nextToken                                     smithy.SchemaExtensions
-	eListTablesRequest_maxResults                                    smithy.SchemaExtensions
-	eListTablesRequest_keyspaceName                                  smithy.SchemaExtensions
-	eListTablesResponse                                              smithy.SchemaExtensions
-	eListTablesResponse_nextToken                                    smithy.SchemaExtensions
-	eListTablesResponse_tables                                       smithy.SchemaExtensions
-	eListTagsForResourceRequest                                      smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                          smithy.SchemaExtensions
-	eListTagsForResourceRequest_nextToken                            smithy.SchemaExtensions
-	eListTagsForResourceRequest_maxResults                           smithy.SchemaExtensions
-	eListTagsForResourceResponse                                     smithy.SchemaExtensions
-	eListTagsForResourceResponse_nextToken                           smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                smithy.SchemaExtensions
-	eListTypesRequest                                                smithy.SchemaExtensions
-	eListTypesRequest_nextToken                                      smithy.SchemaExtensions
-	eListTypesRequest_maxResults                                     smithy.SchemaExtensions
-	eListTypesRequest_keyspaceName                                   smithy.SchemaExtensions
-	eListTypesResponse                                               smithy.SchemaExtensions
-	eListTypesResponse_nextToken                                     smithy.SchemaExtensions
-	eListTypesResponse_types                                         smithy.SchemaExtensions
-	eRestoreTableRequest                                             smithy.SchemaExtensions
-	eRestoreTableRequest_sourceKeyspaceName                          smithy.SchemaExtensions
-	eRestoreTableRequest_sourceTableName                             smithy.SchemaExtensions
-	eRestoreTableRequest_targetKeyspaceName                          smithy.SchemaExtensions
-	eRestoreTableRequest_targetTableName                             smithy.SchemaExtensions
-	eRestoreTableRequest_restoreTimestamp                            smithy.SchemaExtensions
-	eRestoreTableRequest_capacitySpecificationOverride               smithy.SchemaExtensions
-	eRestoreTableRequest_encryptionSpecificationOverride             smithy.SchemaExtensions
-	eRestoreTableRequest_pointInTimeRecoveryOverride                 smithy.SchemaExtensions
-	eRestoreTableRequest_tagsOverride                                smithy.SchemaExtensions
-	eRestoreTableRequest_autoScalingSpecification                    smithy.SchemaExtensions
-	eRestoreTableRequest_replicaSpecifications                       smithy.SchemaExtensions
-	eRestoreTableResponse                                            smithy.SchemaExtensions
-	eRestoreTableResponse_restoredTableARN                           smithy.SchemaExtensions
-	eTagResourceRequest                                              smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                  smithy.SchemaExtensions
-	eTagResourceRequest_tags                                         smithy.SchemaExtensions
-	eTagResourceResponse                                             smithy.SchemaExtensions
-	eUntagResourceRequest                                            smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                smithy.SchemaExtensions
-	eUntagResourceRequest_tags                                       smithy.SchemaExtensions
-	eUntagResourceResponse                                           smithy.SchemaExtensions
-	eUpdateKeyspaceRequest                                           smithy.SchemaExtensions
-	eUpdateKeyspaceRequest_keyspaceName                              smithy.SchemaExtensions
-	eUpdateKeyspaceRequest_replicationSpecification                  smithy.SchemaExtensions
-	eUpdateKeyspaceRequest_clientSideTimestamps                      smithy.SchemaExtensions
-	eUpdateKeyspaceResponse                                          smithy.SchemaExtensions
-	eUpdateKeyspaceResponse_resourceArn                              smithy.SchemaExtensions
-	eUpdateTableRequest                                              smithy.SchemaExtensions
-	eUpdateTableRequest_keyspaceName                                 smithy.SchemaExtensions
-	eUpdateTableRequest_tableName                                    smithy.SchemaExtensions
-	eUpdateTableRequest_addColumns                                   smithy.SchemaExtensions
-	eUpdateTableRequest_capacitySpecification                        smithy.SchemaExtensions
-	eUpdateTableRequest_encryptionSpecification                      smithy.SchemaExtensions
-	eUpdateTableRequest_pointInTimeRecovery                          smithy.SchemaExtensions
-	eUpdateTableRequest_ttl                                          smithy.SchemaExtensions
-	eUpdateTableRequest_defaultTimeToLive                            smithy.SchemaExtensions
-	eUpdateTableRequest_clientSideTimestamps                         smithy.SchemaExtensions
-	eUpdateTableRequest_autoScalingSpecification                     smithy.SchemaExtensions
-	eUpdateTableRequest_replicaSpecifications                        smithy.SchemaExtensions
-	eUpdateTableRequest_cdcSpecification                             smithy.SchemaExtensions
-	eUpdateTableRequest_warmThroughputSpecification                  smithy.SchemaExtensions
-	eUpdateTableResponse                                             smithy.SchemaExtensions
-	eUpdateTableResponse_resourceArn                                 smithy.SchemaExtensions
+const ns = "com.amazonaws.keyspaces"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateKeyspace                           = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CreateKeyspace"}
-	iCreateTable                              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CreateTable"}
-	iCreateType                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CreateType"}
-	iDeleteKeyspace                           = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DeleteKeyspace"}
-	iDeleteTable                              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DeleteTable"}
-	iDeleteType                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DeleteType"}
-	iGetKeyspace                              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetKeyspace"}
-	iGetTable                                 = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetTable"}
-	iGetTableAutoScalingSettings              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetTableAutoScalingSettings"}
-	iGetType                                  = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetType"}
-	iListKeyspaces                            = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListKeyspaces"}
-	iListTables                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListTables"}
-	iListTagsForResource                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListTagsForResource"}
-	iListTypes                                = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListTypes"}
-	iRestoreTable                             = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "RestoreTable"}
-	iTagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TagResource"}
-	iUntagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "UntagResource"}
-	iUpdateKeyspace                           = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "UpdateKeyspace"}
-	iUpdateTable                              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "UpdateTable"}
-	i_KeyspacesService                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "KeyspacesService"}
-	iAccessDeniedException                    = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "AccessDeniedException"}
-	i_ARN                                     = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ARN"}
-	iAutoScalingPolicy                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "AutoScalingPolicy"}
-	iAutoScalingSettings                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "AutoScalingSettings"}
-	iAutoScalingSpecification                 = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "AutoScalingSpecification"}
-	i_BooleanObject                           = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "BooleanObject"}
-	iCapacitySpecification                    = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CapacitySpecification"}
-	iCapacitySpecificationSummary             = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CapacitySpecificationSummary"}
-	i_CapacityUnits                           = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CapacityUnits"}
-	i_CdcPropagateTags                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CdcPropagateTags"}
-	iCdcSpecification                         = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CdcSpecification"}
-	iCdcSpecificationSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CdcSpecificationSummary"}
-	i_CdcStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CdcStatus"}
-	iClientSideTimestamps                     = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ClientSideTimestamps"}
-	i_ClientSideTimestampsStatus              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ClientSideTimestampsStatus"}
-	iClusteringKey                            = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ClusteringKey"}
-	i_ClusteringKeyList                       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ClusteringKeyList"}
-	iColumnDefinition                         = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ColumnDefinition"}
-	i_ColumnDefinitionList                    = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ColumnDefinitionList"}
-	iComment                                  = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "Comment"}
-	iConflictException                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ConflictException"}
-	i_DefaultTimeToLive                       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DefaultTimeToLive"}
-	i_Depth                                   = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "Depth"}
-	i_DoubleObject                            = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DoubleObject"}
-	iEncryptionSpecification                  = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "EncryptionSpecification"}
-	i_EncryptionType                          = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "EncryptionType"}
-	iFieldDefinition                          = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "FieldDefinition"}
-	i_FieldList                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "FieldList"}
-	i_GenericString                           = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GenericString"}
-	i_IntegerObject                           = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "IntegerObject"}
-	iInternalServerException                  = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "InternalServerException"}
-	i_KeyspaceName                            = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "KeyspaceName"}
-	i_KeyspaceStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "KeyspaceStatus"}
-	iKeyspaceSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "KeyspaceSummary"}
-	i_KeyspaceSummaryList                     = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "KeyspaceSummaryList"}
-	i_kmsKeyARN                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "kmsKeyARN"}
-	i_MaxResults                              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "MaxResults"}
-	i_NextToken                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "NextToken"}
-	iPartitionKey                             = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "PartitionKey"}
-	i_PartitionKeyList                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "PartitionKeyList"}
-	iPointInTimeRecovery                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "PointInTimeRecovery"}
-	i_PointInTimeRecoveryStatus               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "PointInTimeRecoveryStatus"}
-	iPointInTimeRecoverySummary               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "PointInTimeRecoverySummary"}
-	i_region                                  = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "region"}
-	i_RegionList                              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "RegionList"}
-	iReplicaAutoScalingSpecification          = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ReplicaAutoScalingSpecification"}
-	i_ReplicaAutoScalingSpecificationList     = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ReplicaAutoScalingSpecificationList"}
-	iReplicaSpecification                     = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ReplicaSpecification"}
-	i_ReplicaSpecificationList                = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ReplicaSpecificationList"}
-	iReplicaSpecificationSummary              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ReplicaSpecificationSummary"}
-	i_ReplicaSpecificationSummaryList         = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ReplicaSpecificationSummaryList"}
-	iReplicationGroupStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ReplicationGroupStatus"}
-	i_ReplicationGroupStatusList              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ReplicationGroupStatusList"}
-	iReplicationSpecification                 = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ReplicationSpecification"}
-	iResourceNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ResourceNotFoundException"}
-	i_rs                                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "rs"}
-	iSchemaDefinition                         = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "SchemaDefinition"}
-	iServiceQuotaExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ServiceQuotaExceededException"}
-	i_SortOrder                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "SortOrder"}
-	iStaticColumn                             = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "StaticColumn"}
-	i_StaticColumnList                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "StaticColumnList"}
-	i_StreamArn                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "StreamArn"}
-	i_TableName                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TableName"}
-	i_TableNameList                           = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TableNameList"}
-	i_TablesReplicationProgress               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TablesReplicationProgress"}
-	i_TableStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TableStatus"}
-	iTableSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TableSummary"}
-	i_TableSummaryList                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TableSummaryList"}
-	iTag                                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "Tag"}
-	i_TagKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TagKey"}
-	i_TagList                                 = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TagList"}
-	i_TagValue                                = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TagValue"}
-	iTargetTrackingScalingPolicyConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TargetTrackingScalingPolicyConfiguration"}
-	i_ThroughputMode                          = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ThroughputMode"}
-	i_Timestamp                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "Timestamp"}
-	iTimeToLive                               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TimeToLive"}
-	i_TimeToLiveStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TimeToLiveStatus"}
-	i_TypeName                                = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TypeName"}
-	i_TypeNameList                            = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TypeNameList"}
-	i_TypeStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TypeStatus"}
-	iValidationException                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ValidationException"}
-	i_ViewType                                = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ViewType"}
-	iWarmThroughputSpecification              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "WarmThroughputSpecification"}
-	iWarmThroughputSpecificationSummary       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "WarmThroughputSpecificationSummary"}
-	i_WarmThroughputStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "WarmThroughputStatus"}
-	iCreateKeyspaceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CreateKeyspaceRequest"}
-	iCreateKeyspaceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CreateKeyspaceResponse"}
-	iCreateTableRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CreateTableRequest"}
-	iCreateTableResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CreateTableResponse"}
-	iCreateTypeRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CreateTypeRequest"}
-	iCreateTypeResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "CreateTypeResponse"}
-	iDeleteKeyspaceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DeleteKeyspaceRequest"}
-	iDeleteKeyspaceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DeleteKeyspaceResponse"}
-	iDeleteTableRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DeleteTableRequest"}
-	iDeleteTableResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DeleteTableResponse"}
-	iDeleteTypeRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DeleteTypeRequest"}
-	iDeleteTypeResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "DeleteTypeResponse"}
-	iGetKeyspaceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetKeyspaceRequest"}
-	iGetKeyspaceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetKeyspaceResponse"}
-	iGetTableAutoScalingSettingsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetTableAutoScalingSettingsRequest"}
-	iGetTableAutoScalingSettingsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetTableAutoScalingSettingsResponse"}
-	iGetTableRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetTableRequest"}
-	iGetTableResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetTableResponse"}
-	iGetTypeRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetTypeRequest"}
-	iGetTypeResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "GetTypeResponse"}
-	iListKeyspacesRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListKeyspacesRequest"}
-	iListKeyspacesResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListKeyspacesResponse"}
-	iListTablesRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListTablesRequest"}
-	iListTablesResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListTablesResponse"}
-	iListTagsForResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListTagsForResourceResponse"}
-	iListTypesRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListTypesRequest"}
-	iListTypesResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "ListTypesResponse"}
-	iRestoreTableRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "RestoreTableRequest"}
-	iRestoreTableResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "RestoreTableResponse"}
-	iTagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TagResourceRequest"}
-	iTagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "TagResourceResponse"}
-	iUntagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "UntagResourceResponse"}
-	iUpdateKeyspaceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "UpdateKeyspaceRequest"}
-	iUpdateKeyspaceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "UpdateKeyspaceResponse"}
-	iUpdateTableRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "UpdateTableRequest"}
-	iUpdateTableResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.keyspaces", Name: "UpdateTableResponse"}
-	pString                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pLong                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccessDeniedException",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eoalN,
+	eNef8,
+	eTw72,
+	eUGKS,
+	eCotr,
+	ecT9g,
+	ezHYe,
+	elKzl,
+	ezPUE,
+	ekQ1d,
+	eSwF1,
+	e5URR,
+	eM9Sf,
+	eQEaq,
+	euVCu,
+	eTF9d,
+	edZFM,
+	edqXf,
+	e7iWG,
+	eKyCg,
+	erhKV, eeVOu,
+	ev8pW,
+	eHInX, eynpI,
+	ebCXX, eaDtt, ePHX5, ejHWL, e9s0K,
+	eFmNC, epv0f, egJdb,
+	e3f4g,
+	exKqc, encFm, eq67Q, e50Qx,
+	evoYh, efLjS, e8hjN, e0jit, ewiOY,
+	eimcU,
+	eZXec,
+	ey3M7, e0Evw, eUck7, eMMbp, e4Ye1,
+	eacn4, e90Ca, eGrdH,
+	eKpMA,
+	eB5mx, e8EOc,
+	eJhwX,
+	exAMO, eSu9e, ehEfx,
+	eYtfP, eNvPE,
+	enPAu, eqmDG, eSN0W,
+	e0ZGH, eEPwh,
+	edToh, em9Yy,
+	erXRE, eXdI4,
+	erO5f,
+	eZ5S1,
+	eS5Cm,
+	eZJBM, eIj35, ei2E0,
+	eW71I,
+	eHFvG, eDoe4, e9wuV,
+	e2bHu, eCK4G,
+	eLQh6,
+	eTJcy,
+	ew1MU, eFXmQ,
+	eRyQS,
+	en57W,
+	eOnFR, enu62, egcNy, enci4, exUmu,
+	eeMQp, e3auG,
+	ecjXD,
+	eXYwW,
+	eEW8R,
+	eiDS4, evzeR,
+	ee0w1, eEmUs,
+	eaPGB, eIhd8,
+	e8fgS,
+	eG6wd, e0DdG, eLQ4u,
+	eWQlm,
+	esdQy, eUvp0,
+	eWxU7, ePEdp, e7w5U,
+	eKCub, eMQme,
+	eL5f3, eqmmc, eM46G, eJ3Uj,
+	e9c55, ep07V,
+	e5yDN, eKqHd, efCHu, ePZHq, eMF6d,
+	eImZg, e86Nc,
+	eZPra, eppjl, elnwr, eljqJ,
+	eL87H, enOcG,
+	e8GgI, ey2YD, ewSrN,
+	evunP, ezfzD, eempq,
+	e2lFE,
+	eGstC, ecomB, ejQdn, eYh4A, e4qmU,
+	e0a0b, eqpX5,
+	eUl7Y,
+	eUPCM, eHZrl,
+	e5dbj, eJWad,
+	eUMww,
+	eOEXD,
+	eUExf, e8h7e,
+	eRnFA,
+	eUzqM,
+	eonwP, eAxC0, eJA6S, eTP9L,
+	eDI5t, eGeAh,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	evT8A, euvtv,
+	eH8rv,
+	eIYGk, e5G2t, ezI6h, eO4Se, e0sQU,
+	e8hDy,
+	enIVj,
+	eItNr, eUorl,
+	eebel,
+	eBrYd,
+	eVqSC, ey6LB,
+	eFs1x,
+	eOfYK, eCVAt,
+	eVNIG,
+	eptcs, eWu20, eiCYT,
+	eRv03, eT9iB, ehLaY, eMZC9,
+	eg8DE,
+	eUzzX, eMwHe, ezzPr, e25jE,
+	ei9jA, ewCgE,
+	e2g1J, e345q, eEmvX, eKDOZ, eyNUZ, eGySn, eGLmu, eO2Bh, eqKLI, esrMk, eNI2l, eS8Uu, e4Sh0, eEXr1, e4drY, ee3jU,
+	exTH4, eagT4,
+	eQEWQ, eBrZK, eAGB2, eJXOt,
+	eUKoV, exW8Q, efVUD,
+	eYuGH, eOTq1,
+	ebe0O,
+	eNRts, ekZD2, ePsGL,
+	ekWOc,
+	ehHn6, eWcSz, ebatp,
+	euK7j, eskDK, eBZ1P,
+	edIqV, eOewH,
+	eXEp6, eQHrL, ey7P0, e9eC7, eG8dM, eoqe3,
+	ezFd8, e4mdd, eO5TS,
+	e42Eq, ew6Gn, e2WgJ, ezz8R, emIdb, eoLly,
+	eWmQf, e02YE, ecnPs,
+	e9OwR, ed43G, eO2yY, eZeoo, eTWgJ, eY6LY, eEb6D, eoa32, eJlS6, eI8FG, eCwi5, eBz6I, eFJ8q, eYrtm, ezUDf, eldJV, eWK3c, eXsGf,
+	ewpQg, eJZcr, eqWlw,
+	eYqT1, eONoh, e65Mc, e9RpZ, eL8hX, eT9Nd, eRCbF, eiy5D, evbEJ, eIFc9,
+	eFY8s, eXX00, ehAx9,
+	evMLe, epTlW, ewkSS,
+	eWriL, egbqy, ea1Uu, exuj1,
+	enhC4, e5KH0, ejNr5,
+	ehTxW, er9js, eIE1J, eWiXI,
+	eafXZ, eMg7Z, eHWdi,
+	e9Qwo, epwao, eMeSK, e1PTn,
+	erxKq, eg6ie, eiv5p,
+	exUCt, eNJkk, edLBd, e6LNK, eG9F7, e4kxr, eNcQW, e0qV1, e0SLn, eqWqp, eR0WG, eHQwX,
+	eNmS7, ej5ir,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, eJlWj,
+	eR4oi,
+	eEogU, eJT4r, eqPlq, eNfvj,
+	eIPs1, e2bAa,
+	eiBQV, e0PvQ, eAPuU, eLiUn, e9o8x, eH2FX, es6U0, e0uYU, ekgC3, eNcau, eLfwb, egi3F, eqAcd, eeebn,
+	egaIz, erLNZ smithy.SchemaExtensions
+
+var ioalN = n("CreateKeyspace")
+var iNef8 = n("CreateTable")
+var iTw72 = n("CreateType")
+var iUGKS = n("DeleteKeyspace")
+var iCotr = n("DeleteTable")
+var icT9g = n("DeleteType")
+var izHYe = n("GetKeyspace")
+var ilKzl = n("GetTable")
+var izPUE = n("GetTableAutoScalingSettings")
+var ikQ1d = n("GetType")
+var iSwF1 = n("ListKeyspaces")
+var i5URR = n("ListTables")
+var iM9Sf = n("ListTagsForResource")
+var iQEaq = n("ListTypes")
+var iuVCu = n("RestoreTable")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var idqXf = n("UpdateKeyspace")
+var i7iWG = n("UpdateTable")
+var iKyCg = n("KeyspacesService")
+var irhKV = n("AccessDeniedException")
+var iv8pW = n("ARN")
+var iHInX = n("AutoScalingPolicy")
+var ibCXX = n("AutoScalingSettings")
+var iFmNC = n("AutoScalingSpecification")
+var i3f4g = n("BooleanObject")
+var ixKqc = n("CapacitySpecification")
+var ivoYh = n("CapacitySpecificationSummary")
+var iimcU = n("CapacityUnits")
+var iZXec = n("CdcPropagateTags")
+var iy3M7 = n("CdcSpecification")
+var iacn4 = n("CdcSpecificationSummary")
+var iKpMA = n("CdcStatus")
+var iB5mx = n("ClientSideTimestamps")
+var iJhwX = n("ClientSideTimestampsStatus")
+var ixAMO = n("ClusteringKey")
+var iYtfP = n("ClusteringKeyList")
+var inPAu = n("ColumnDefinition")
+var i0ZGH = n("ColumnDefinitionList")
+var idToh = n("Comment")
+var irXRE = n("ConflictException")
+var irO5f = n("DefaultTimeToLive")
+var iZ5S1 = n("Depth")
+var iS5Cm = n("DoubleObject")
+var iZJBM = n("EncryptionSpecification")
+var iW71I = n("EncryptionType")
+var iHFvG = n("FieldDefinition")
+var i2bHu = n("FieldList")
+var iLQh6 = n("GenericString")
+var iTJcy = n("IntegerObject")
+var iw1MU = n("InternalServerException")
+var iRyQS = n("KeyspaceName")
+var in57W = n("KeyspaceStatus")
+var iOnFR = n("KeyspaceSummary")
+var ieMQp = n("KeyspaceSummaryList")
+var icjXD = n("kmsKeyARN")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iiDS4 = n("PartitionKey")
+var ie0w1 = n("PartitionKeyList")
+var iaPGB = n("PointInTimeRecovery")
+var i8fgS = n("PointInTimeRecoveryStatus")
+var iG6wd = n("PointInTimeRecoverySummary")
+var iWQlm = n("region")
+var isdQy = n("RegionList")
+var iWxU7 = n("ReplicaAutoScalingSpecification")
+var iKCub = n("ReplicaAutoScalingSpecificationList")
+var iL5f3 = n("ReplicaSpecification")
+var i9c55 = n("ReplicaSpecificationList")
+var i5yDN = n("ReplicaSpecificationSummary")
+var iImZg = n("ReplicaSpecificationSummaryList")
+var iZPra = n("ReplicationGroupStatus")
+var iL87H = n("ReplicationGroupStatusList")
+var i8GgI = n("ReplicationSpecification")
+var ivunP = n("ResourceNotFoundException")
+var i2lFE = n("rs")
+var iGstC = n("SchemaDefinition")
+var i0a0b = n("ServiceQuotaExceededException")
+var iUl7Y = n("SortOrder")
+var iUPCM = n("StaticColumn")
+var i5dbj = n("StaticColumnList")
+var iUMww = n("StreamArn")
+var iOEXD = n("TableName")
+var iUExf = n("TableNameList")
+var iRnFA = n("TablesReplicationProgress")
+var iUzqM = n("TableStatus")
+var ionwP = n("TableSummary")
+var iDI5t = n("TableSummaryList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iIYGk = n("TargetTrackingScalingPolicyConfiguration")
+var i8hDy = n("ThroughputMode")
+var inIVj = n("Timestamp")
+var iItNr = n("TimeToLive")
+var iebel = n("TimeToLiveStatus")
+var iBrYd = n("TypeName")
+var iVqSC = n("TypeNameList")
+var iFs1x = n("TypeStatus")
+var iOfYK = n("ValidationException")
+var iVNIG = n("ViewType")
+var iptcs = n("WarmThroughputSpecification")
+var iRv03 = n("WarmThroughputSpecificationSummary")
+var ig8DE = n("WarmThroughputStatus")
+var iUzzX = n("CreateKeyspaceRequest")
+var ii9jA = n("CreateKeyspaceResponse")
+var i2g1J = n("CreateTableRequest")
+var ixTH4 = n("CreateTableResponse")
+var iQEWQ = n("CreateTypeRequest")
+var iUKoV = n("CreateTypeResponse")
+var iYuGH = n("DeleteKeyspaceRequest")
+var ibe0O = n("DeleteKeyspaceResponse")
+var iNRts = n("DeleteTableRequest")
+var ikWOc = n("DeleteTableResponse")
+var ihHn6 = n("DeleteTypeRequest")
+var iuK7j = n("DeleteTypeResponse")
+var idIqV = n("GetKeyspaceRequest")
+var iXEp6 = n("GetKeyspaceResponse")
+var izFd8 = n("GetTableAutoScalingSettingsRequest")
+var i42Eq = n("GetTableAutoScalingSettingsResponse")
+var iWmQf = n("GetTableRequest")
+var i9OwR = n("GetTableResponse")
+var iwpQg = n("GetTypeRequest")
+var iYqT1 = n("GetTypeResponse")
+var iFY8s = n("ListKeyspacesRequest")
+var ivMLe = n("ListKeyspacesResponse")
+var iWriL = n("ListTablesRequest")
+var inhC4 = n("ListTablesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i9Qwo = n("ListTypesRequest")
+var irxKq = n("ListTypesResponse")
+var ixUCt = n("RestoreTableRequest")
+var iNmS7 = n("RestoreTableResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iEogU = n("UpdateKeyspaceRequest")
+var iIPs1 = n("UpdateKeyspaceResponse")
+var iiBQV = n("UpdateTableRequest")
+var igaIz = n("UpdateTableResponse")
+var pString = p("String")
+var pLong = p("Long")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccessDeniedException",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConflictException",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConflictException",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServerException",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServerException",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceededException",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceededException",
 	StatusCode: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x200}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAutoScalingPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoScalingPolicy_targetTrackingScalingPolicyConfiguration}}
-var mAutoScalingSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoScalingSettings_autoScalingDisabled, &sAutoScalingSettings_minimumUnits, &sAutoScalingSettings_maximumUnits, &sAutoScalingSettings_scalingPolicy}}
-var mAutoScalingSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoScalingSpecification_writeCapacityAutoScaling, &sAutoScalingSpecification_readCapacityAutoScaling}}
-var mCapacitySpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacitySpecification_throughputMode, &sCapacitySpecification_readCapacityUnits, &sCapacitySpecification_writeCapacityUnits}}
-var mCapacitySpecificationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacitySpecificationSummary_throughputMode, &sCapacitySpecificationSummary_readCapacityUnits, &sCapacitySpecificationSummary_writeCapacityUnits, &sCapacitySpecificationSummary_lastUpdateToPayPerRequestTimestamp}}
-var mCdcSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sCdcSpecification_status, &sCdcSpecification_viewType, &sCdcSpecification_tags, &sCdcSpecification_propagateTags}}
-var mCdcSpecificationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCdcSpecificationSummary_status, &sCdcSpecificationSummary_viewType}}
-var mClientSideTimestamps = smithy.SchemaMembers{List: []*smithy.Schema{&sClientSideTimestamps_status}}
-var mClusteringKey = smithy.SchemaMembers{List: []*smithy.Schema{&sClusteringKey_name, &sClusteringKey_orderBy}}
-var m_ClusteringKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ClusteringKeyList_member}}
-var mColumnDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sColumnDefinition_name, &sColumnDefinition_type}}
-var m_ColumnDefinitionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ColumnDefinitionList_member}}
-var mComment = smithy.SchemaMembers{List: []*smithy.Schema{&sComment_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mEncryptionSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionSpecification_type, &sEncryptionSpecification_kmsKeyIdentifier}}
-var mFieldDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldDefinition_name, &sFieldDefinition_type}}
-var m_FieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FieldList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mKeyspaceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyspaceSummary_keyspaceName, &sKeyspaceSummary_resourceArn, &sKeyspaceSummary_replicationStrategy, &sKeyspaceSummary_replicationRegions}}
-var m_KeyspaceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_KeyspaceSummaryList_member}}
-var mPartitionKey = smithy.SchemaMembers{List: []*smithy.Schema{&sPartitionKey_name}}
-var m_PartitionKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PartitionKeyList_member}}
-var mPointInTimeRecovery = smithy.SchemaMembers{List: []*smithy.Schema{&sPointInTimeRecovery_status}}
-var mPointInTimeRecoverySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPointInTimeRecoverySummary_status, &sPointInTimeRecoverySummary_earliestRestorableTimestamp}}
-var m_RegionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionList_member}}
-var mReplicaAutoScalingSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicaAutoScalingSpecification_region, &sReplicaAutoScalingSpecification_autoScalingSpecification}}
-var m_ReplicaAutoScalingSpecificationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicaAutoScalingSpecificationList_member}}
-var mReplicaSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicaSpecification_region, &sReplicaSpecification_readCapacityUnits, &sReplicaSpecification_readCapacityAutoScaling}}
-var m_ReplicaSpecificationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicaSpecificationList_member}}
-var mReplicaSpecificationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicaSpecificationSummary_region, &sReplicaSpecificationSummary_status, &sReplicaSpecificationSummary_capacitySpecification, &sReplicaSpecificationSummary_warmThroughputSpecification}}
-var m_ReplicaSpecificationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicaSpecificationSummaryList_member}}
-var mReplicationGroupStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationGroupStatus_region, &sReplicationGroupStatus_keyspaceStatus, &sReplicationGroupStatus_tablesReplicationProgress}}
-var m_ReplicationGroupStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationGroupStatusList_member}}
-var mReplicationSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationSpecification_replicationStrategy, &sReplicationSpecification_regionList}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceArn}}
-var mSchemaDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaDefinition_allColumns, &sSchemaDefinition_partitionKeys, &sSchemaDefinition_clusteringKeys, &sSchemaDefinition_staticColumns}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mStaticColumn = smithy.SchemaMembers{List: []*smithy.Schema{&sStaticColumn_name}}
-var m_StaticColumnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StaticColumnList_member}}
-var m_TableNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TableNameList_member}}
-var mTableSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTableSummary_keyspaceName, &sTableSummary_tableName, &sTableSummary_resourceArn}}
-var m_TableSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TableSummaryList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTargetTrackingScalingPolicyConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetTrackingScalingPolicyConfiguration_disableScaleIn, &sTargetTrackingScalingPolicyConfiguration_scaleInCooldown, &sTargetTrackingScalingPolicyConfiguration_scaleOutCooldown, &sTargetTrackingScalingPolicyConfiguration_targetValue}}
-var mTimeToLive = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeToLive_status}}
-var m_TypeNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TypeNameList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mWarmThroughputSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sWarmThroughputSpecification_readUnitsPerSecond, &sWarmThroughputSpecification_writeUnitsPerSecond}}
-var mWarmThroughputSpecificationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sWarmThroughputSpecificationSummary_readUnitsPerSecond, &sWarmThroughputSpecificationSummary_writeUnitsPerSecond, &sWarmThroughputSpecificationSummary_status}}
-var mCreateKeyspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateKeyspaceRequest_keyspaceName, &sCreateKeyspaceRequest_tags, &sCreateKeyspaceRequest_replicationSpecification}}
-var mCreateKeyspaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateKeyspaceResponse_resourceArn}}
-var mCreateTableRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTableRequest_keyspaceName, &sCreateTableRequest_tableName, &sCreateTableRequest_schemaDefinition, &sCreateTableRequest_comment, &sCreateTableRequest_capacitySpecification, &sCreateTableRequest_encryptionSpecification, &sCreateTableRequest_pointInTimeRecovery, &sCreateTableRequest_ttl, &sCreateTableRequest_defaultTimeToLive, &sCreateTableRequest_tags, &sCreateTableRequest_clientSideTimestamps, &sCreateTableRequest_autoScalingSpecification, &sCreateTableRequest_replicaSpecifications, &sCreateTableRequest_cdcSpecification, &sCreateTableRequest_warmThroughputSpecification}, Hash: &hCreateTableRequest}
-var mCreateTableResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTableResponse_resourceArn}}
-var mCreateTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTypeRequest_keyspaceName, &sCreateTypeRequest_typeName, &sCreateTypeRequest_fieldDefinitions}}
-var mCreateTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTypeResponse_keyspaceArn, &sCreateTypeResponse_typeName}}
-var mDeleteKeyspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteKeyspaceRequest_keyspaceName}}
-var mDeleteTableRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTableRequest_keyspaceName, &sDeleteTableRequest_tableName}}
-var mDeleteTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTypeRequest_keyspaceName, &sDeleteTypeRequest_typeName}}
-var mDeleteTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTypeResponse_keyspaceArn, &sDeleteTypeResponse_typeName}}
-var mGetKeyspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetKeyspaceRequest_keyspaceName}}
-var mGetKeyspaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetKeyspaceResponse_keyspaceName, &sGetKeyspaceResponse_resourceArn, &sGetKeyspaceResponse_replicationStrategy, &sGetKeyspaceResponse_replicationRegions, &sGetKeyspaceResponse_replicationGroupStatuses}}
-var mGetTableAutoScalingSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTableAutoScalingSettingsRequest_keyspaceName, &sGetTableAutoScalingSettingsRequest_tableName}}
-var mGetTableAutoScalingSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTableAutoScalingSettingsResponse_keyspaceName, &sGetTableAutoScalingSettingsResponse_tableName, &sGetTableAutoScalingSettingsResponse_resourceArn, &sGetTableAutoScalingSettingsResponse_autoScalingSpecification, &sGetTableAutoScalingSettingsResponse_replicaSpecifications}}
-var mGetTableRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTableRequest_keyspaceName, &sGetTableRequest_tableName}}
-var mGetTableResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTableResponse_keyspaceName, &sGetTableResponse_tableName, &sGetTableResponse_resourceArn, &sGetTableResponse_creationTimestamp, &sGetTableResponse_status, &sGetTableResponse_schemaDefinition, &sGetTableResponse_capacitySpecification, &sGetTableResponse_encryptionSpecification, &sGetTableResponse_pointInTimeRecovery, &sGetTableResponse_ttl, &sGetTableResponse_defaultTimeToLive, &sGetTableResponse_comment, &sGetTableResponse_clientSideTimestamps, &sGetTableResponse_replicaSpecifications, &sGetTableResponse_latestStreamArn, &sGetTableResponse_cdcSpecification, &sGetTableResponse_warmThroughputSpecification}, Hash: &hGetTableResponse}
-var mGetTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTypeRequest_keyspaceName, &sGetTypeRequest_typeName}}
-var mGetTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTypeResponse_keyspaceName, &sGetTypeResponse_typeName, &sGetTypeResponse_fieldDefinitions, &sGetTypeResponse_lastModifiedTimestamp, &sGetTypeResponse_status, &sGetTypeResponse_directReferringTables, &sGetTypeResponse_directParentTypes, &sGetTypeResponse_maxNestingDepth, &sGetTypeResponse_keyspaceArn}, Hash: &hGetTypeResponse}
-var mListKeyspacesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeyspacesRequest_nextToken, &sListKeyspacesRequest_maxResults}}
-var mListKeyspacesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeyspacesResponse_nextToken, &sListKeyspacesResponse_keyspaces}}
-var mListTablesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTablesRequest_nextToken, &sListTablesRequest_maxResults, &sListTablesRequest_keyspaceName}}
-var mListTablesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTablesResponse_nextToken, &sListTablesResponse_tables}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn, &sListTagsForResourceRequest_nextToken, &sListTagsForResourceRequest_maxResults}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_nextToken, &sListTagsForResourceResponse_tags}}
-var mListTypesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTypesRequest_nextToken, &sListTypesRequest_maxResults, &sListTypesRequest_keyspaceName}}
-var mListTypesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTypesResponse_nextToken, &sListTypesResponse_types}}
-var mRestoreTableRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreTableRequest_sourceKeyspaceName, &sRestoreTableRequest_sourceTableName, &sRestoreTableRequest_targetKeyspaceName, &sRestoreTableRequest_targetTableName, &sRestoreTableRequest_restoreTimestamp, &sRestoreTableRequest_capacitySpecificationOverride, &sRestoreTableRequest_encryptionSpecificationOverride, &sRestoreTableRequest_pointInTimeRecoveryOverride, &sRestoreTableRequest_tagsOverride, &sRestoreTableRequest_autoScalingSpecification, &sRestoreTableRequest_replicaSpecifications}, Hash: &hRestoreTableRequest}
-var mRestoreTableResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreTableResponse_restoredTableARN}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tags}}
-var mUpdateKeyspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateKeyspaceRequest_keyspaceName, &sUpdateKeyspaceRequest_replicationSpecification, &sUpdateKeyspaceRequest_clientSideTimestamps}}
-var mUpdateKeyspaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateKeyspaceResponse_resourceArn}}
-var mUpdateTableRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTableRequest_keyspaceName, &sUpdateTableRequest_tableName, &sUpdateTableRequest_addColumns, &sUpdateTableRequest_capacitySpecification, &sUpdateTableRequest_encryptionSpecification, &sUpdateTableRequest_pointInTimeRecovery, &sUpdateTableRequest_ttl, &sUpdateTableRequest_defaultTimeToLive, &sUpdateTableRequest_clientSideTimestamps, &sUpdateTableRequest_autoScalingSpecification, &sUpdateTableRequest_replicaSpecifications, &sUpdateTableRequest_cdcSpecification, &sUpdateTableRequest_warmThroughputSpecification}, Hash: &hUpdateTableRequest}
-var mUpdateTableResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTableResponse_resourceArn}}
+var mrhKV = l(&seVOu)
+var mHInX = l(&synpI)
+var mbCXX = l(&saDtt, &sPHX5, &sjHWL, &s9s0K)
+var mFmNC = l(&spv0f, &sgJdb)
+var mxKqc = l(&sncFm, &sq67Q, &s50Qx)
+var mvoYh = l(&sfLjS, &s8hjN, &s0jit, &swiOY)
+var my3M7 = l(&s0Evw, &sUck7, &sMMbp, &s4Ye1)
+var macn4 = l(&s90Ca, &sGrdH)
+var mB5mx = l(&s8EOc)
+var mxAMO = l(&sSu9e, &shEfx)
+var mYtfP = l(&sNvPE)
+var mnPAu = l(&sqmDG, &sSN0W)
+var m0ZGH = l(&sEPwh)
+var mdToh = l(&sm9Yy)
+var mrXRE = l(&sXdI4)
+var mZJBM = l(&sIj35, &si2E0)
+var mHFvG = l(&sDoe4, &s9wuV)
+var m2bHu = l(&sCK4G)
+var mw1MU = l(&sFXmQ)
+var mOnFR = l(&snu62, &sgcNy, &snci4, &sxUmu)
+var meMQp = l(&s3auG)
+var miDS4 = l(&svzeR)
+var me0w1 = l(&sEmUs)
+var maPGB = l(&sIhd8)
+var mG6wd = l(&s0DdG, &sLQ4u)
+var msdQy = l(&sUvp0)
+var mWxU7 = l(&sPEdp, &s7w5U)
+var mKCub = l(&sMQme)
+var mL5f3 = l(&sqmmc, &sM46G, &sJ3Uj)
+var m9c55 = l(&sp07V)
+var m5yDN = l(&sKqHd, &sfCHu, &sPZHq, &sMF6d)
+var mImZg = l(&s86Nc)
+var mZPra = l(&sppjl, &slnwr, &sljqJ)
+var mL87H = l(&snOcG)
+var m8GgI = l(&sy2YD, &swSrN)
+var mvunP = l(&szfzD, &sempq)
+var mGstC = l(&scomB, &sjQdn, &sYh4A, &s4qmU)
+var m0a0b = l(&sqpX5)
+var mUPCM = l(&sHZrl)
+var m5dbj = l(&sJWad)
+var mUExf = l(&s8h7e)
+var monwP = l(&sAxC0, &sJA6S, &sTP9L)
+var mDI5t = l(&sGeAh)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mvT8A = l(&suvtv)
+var mIYGk = l(&s5G2t, &szI6h, &sO4Se, &s0sQU)
+var mItNr = l(&sUorl)
+var mVqSC = l(&sy6LB)
+var mOfYK = l(&sCVAt)
+var mptcs = l(&sWu20, &siCYT)
+var mRv03 = l(&sT9iB, &shLaY, &sMZC9)
+var mUzzX = l(&sMwHe, &szzPr, &s25jE)
+var mi9jA = l(&swCgE)
+var m2g1J = lh(&h2g1J, &s345q, &sEmvX, &sKDOZ, &syNUZ, &sGySn, &sGLmu, &sO2Bh, &sqKLI, &ssrMk, &sNI2l, &sS8Uu, &s4Sh0, &sEXr1, &s4drY, &se3jU)
+var mxTH4 = l(&sagT4)
+var mQEWQ = l(&sBrZK, &sAGB2, &sJXOt)
+var mUKoV = l(&sxW8Q, &sfVUD)
+var mYuGH = l(&sOTq1)
+var mNRts = l(&skZD2, &sPsGL)
+var mhHn6 = l(&sWcSz, &sbatp)
+var muK7j = l(&sskDK, &sBZ1P)
+var mdIqV = l(&sOewH)
+var mXEp6 = l(&sQHrL, &sy7P0, &s9eC7, &sG8dM, &soqe3)
+var mzFd8 = l(&s4mdd, &sO5TS)
+var m42Eq = l(&sw6Gn, &s2WgJ, &szz8R, &smIdb, &soLly)
+var mWmQf = l(&s02YE, &scnPs)
+var m9OwR = lh(&h9OwR, &sd43G, &sO2yY, &sZeoo, &sTWgJ, &sY6LY, &sEb6D, &soa32, &sJlS6, &sI8FG, &sCwi5, &sBz6I, &sFJ8q, &sYrtm, &szUDf, &sldJV, &sWK3c, &sXsGf)
+var mwpQg = l(&sJZcr, &sqWlw)
+var mYqT1 = lh(&hYqT1, &sONoh, &s65Mc, &s9RpZ, &sL8hX, &sT9Nd, &sRCbF, &siy5D, &svbEJ, &sIFc9)
+var mFY8s = l(&sXX00, &shAx9)
+var mvMLe = l(&spTlW, &swkSS)
+var mWriL = l(&sgbqy, &sa1Uu, &sxuj1)
+var mnhC4 = l(&s5KH0, &sjNr5)
+var mhTxW = l(&sr9js, &sIE1J, &sWiXI)
+var mafXZ = l(&sMg7Z, &sHWdi)
+var m9Qwo = l(&spwao, &sMeSK, &s1PTn)
+var mrxKq = l(&sg6ie, &siv5p)
+var mxUCt = lh(&hxUCt, &sNJkk, &sdLBd, &s6LNK, &sG9F7, &s4kxr, &sNcQW, &s0qV1, &s0SLn, &sqWqp, &sR0WG, &sHQwX)
+var mNmS7 = l(&sj5ir)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &sJlWj)
+var mEogU = l(&sJT4r, &sqPlq, &sNfvj)
+var mIPs1 = l(&s2bAa)
+var miBQV = lh(&hiBQV, &s0PvQ, &sAPuU, &sLiUn, &s9o8x, &sH2FX, &ss6U0, &s0uYU, &skgC3, &sNcau, &sLfwb, &sgi3F, &sqAcd, &seebn)
+var mgaIz = l(&srLNZ)
 
-var hCreateTableRequest = smithy.MemberHash{Seed: 74, Slots: []uint16{
+var h2g1J = smithy.MemberHash{Seed: 74, Slots: []uint16{
 	15, 4, 0, 10, 0, 7, 0, 0, 6, 0, 0, 0, 0, 0, 0, 14, 0, 2, 1, 0, 13, 5, 12, 8,
 	0, 0, 9, 0, 3, 0, 0, 11,
 }}
-var hGetTableResponse = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var h9OwR = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	13, 0, 9, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 15, 0, 6, 5,
 	0, 14, 0, 17, 0, 0, 7, 0, 0, 2, 8, 0, 12, 0, 0, 11,
 }}
-var hGetTypeResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hYqT1 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 2, 7, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 8, 0, 0, 3, 0, 0, 0, 9, 5, 0,
 	0, 0, 0, 0, 0, 6, 0, 0,
 }}
-var hRestoreTableRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hxUCt = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	10, 0, 0, 1, 11, 9, 3, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0,
 	0, 4, 2, 0, 0, 6, 0, 8,
 }}
-var hUpdateTableRequest = smithy.MemberHash{Seed: 65, Slots: []uint16{
+var hiBQV = smithy.MemberHash{Seed: 65, Slots: []uint16{
 	8, 0, 0, 4, 0, 9, 2, 13, 0, 0, 0, 5, 0, 11, 0, 12, 3, 0, 0, 0, 7, 0, 0, 0,
 	6, 0, 0, 1, 0, 10, 0, 0,
 }}
 
-var sCreateKeyspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateKeyspace, Type: smithy.ShapeTypeOperation, Ext: &eCreateKeyspace})
-var sCreateTable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTable, Type: smithy.ShapeTypeOperation, Ext: &eCreateTable})
-var sCreateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateType, Type: smithy.ShapeTypeOperation, Ext: &eCreateType})
-var sDeleteKeyspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteKeyspace, Type: smithy.ShapeTypeOperation, Ext: &eDeleteKeyspace})
-var sDeleteTable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTable, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTable})
-var sDeleteType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteType, Type: smithy.ShapeTypeOperation, Ext: &eDeleteType})
-var sGetKeyspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyspace, Type: smithy.ShapeTypeOperation, Ext: &eGetKeyspace})
-var sGetTable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTable, Type: smithy.ShapeTypeOperation, Ext: &eGetTable})
-var sGetTableAutoScalingSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTableAutoScalingSettings, Type: smithy.ShapeTypeOperation, Ext: &eGetTableAutoScalingSettings})
-var sGetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetType, Type: smithy.ShapeTypeOperation, Ext: &eGetType})
-var sListKeyspaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeyspaces, Type: smithy.ShapeTypeOperation, Ext: &eListKeyspaces})
-var sListTables = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTables, Type: smithy.ShapeTypeOperation, Ext: &eListTables})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTypes, Type: smithy.ShapeTypeOperation, Ext: &eListTypes})
-var sRestoreTable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreTable, Type: smithy.ShapeTypeOperation, Ext: &eRestoreTable})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateKeyspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateKeyspace, Type: smithy.ShapeTypeOperation, Ext: &eUpdateKeyspace})
-var sUpdateTable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTable, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTable})
-var s_KeyspacesService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyspacesService, Type: smithy.ShapeTypeService, Ext: &e_KeyspacesService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_ARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &e_ARN})
-var sAutoScalingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoScalingPolicy, Members: &mAutoScalingPolicy, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingPolicy})
-var sAutoScalingPolicy_targetTrackingScalingPolicyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetTrackingScalingPolicyConfiguration", ID: &iTargetTrackingScalingPolicyConfiguration, Members: &mTargetTrackingScalingPolicyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingPolicy_targetTrackingScalingPolicyConfiguration})
-var sAutoScalingSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoScalingSettings, Members: &mAutoScalingSettings, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingSettings})
-var sAutoScalingSettings_autoScalingDisabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoScalingDisabled", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eAutoScalingSettings_autoScalingDisabled})
-var sAutoScalingSettings_minimumUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minimumUnits", ID: &i_CapacityUnits, Type: smithy.ShapeTypeLong, Ext: &eAutoScalingSettings_minimumUnits})
-var sAutoScalingSettings_maximumUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumUnits", ID: &i_CapacityUnits, Type: smithy.ShapeTypeLong, Ext: &eAutoScalingSettings_maximumUnits})
-var sAutoScalingSettings_scalingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingPolicy", ID: &iAutoScalingPolicy, Members: &mAutoScalingPolicy, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingSettings_scalingPolicy})
-var sAutoScalingSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoScalingSpecification, Members: &mAutoScalingSpecification, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingSpecification})
-var sAutoScalingSpecification_writeCapacityAutoScaling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "writeCapacityAutoScaling", ID: &iAutoScalingSettings, Members: &mAutoScalingSettings, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingSpecification_writeCapacityAutoScaling})
-var sAutoScalingSpecification_readCapacityAutoScaling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readCapacityAutoScaling", ID: &iAutoScalingSettings, Members: &mAutoScalingSettings, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingSpecification_readCapacityAutoScaling})
-var s_BooleanObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &e_BooleanObject})
-var sCapacitySpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacitySpecification, Members: &mCapacitySpecification, Type: smithy.ShapeTypeStructure, Ext: &eCapacitySpecification})
-var sCapacitySpecification_throughputMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throughputMode", ID: &i_ThroughputMode, Type: smithy.ShapeTypeString, Ext: &eCapacitySpecification_throughputMode})
-var sCapacitySpecification_readCapacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readCapacityUnits", ID: &i_CapacityUnits, Type: smithy.ShapeTypeLong, Ext: &eCapacitySpecification_readCapacityUnits})
-var sCapacitySpecification_writeCapacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "writeCapacityUnits", ID: &i_CapacityUnits, Type: smithy.ShapeTypeLong, Ext: &eCapacitySpecification_writeCapacityUnits})
-var sCapacitySpecificationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacitySpecificationSummary, Members: &mCapacitySpecificationSummary, Type: smithy.ShapeTypeStructure, Ext: &eCapacitySpecificationSummary})
-var sCapacitySpecificationSummary_throughputMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throughputMode", ID: &i_ThroughputMode, Type: smithy.ShapeTypeString, Ext: &eCapacitySpecificationSummary_throughputMode})
-var sCapacitySpecificationSummary_readCapacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readCapacityUnits", ID: &i_CapacityUnits, Type: smithy.ShapeTypeLong, Ext: &eCapacitySpecificationSummary_readCapacityUnits})
-var sCapacitySpecificationSummary_writeCapacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "writeCapacityUnits", ID: &i_CapacityUnits, Type: smithy.ShapeTypeLong, Ext: &eCapacitySpecificationSummary_writeCapacityUnits})
-var sCapacitySpecificationSummary_lastUpdateToPayPerRequestTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdateToPayPerRequestTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCapacitySpecificationSummary_lastUpdateToPayPerRequestTimestamp})
-var s_CapacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityUnits, Type: smithy.ShapeTypeLong, Ext: &e_CapacityUnits})
-var s_CdcPropagateTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CdcPropagateTags, Type: smithy.ShapeTypeString, Ext: &e_CdcPropagateTags})
-var sCdcSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCdcSpecification, Members: &mCdcSpecification, Type: smithy.ShapeTypeStructure, Ext: &eCdcSpecification})
-var sCdcSpecification_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_CdcStatus, Type: smithy.ShapeTypeString, Ext: &eCdcSpecification_status})
-var sCdcSpecification_viewType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "viewType", ID: &i_ViewType, Type: smithy.ShapeTypeString, Ext: &eCdcSpecification_viewType})
-var sCdcSpecification_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCdcSpecification_tags})
-var sCdcSpecification_propagateTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "propagateTags", ID: &i_CdcPropagateTags, Type: smithy.ShapeTypeString, Ext: &eCdcSpecification_propagateTags})
-var sCdcSpecificationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCdcSpecificationSummary, Members: &mCdcSpecificationSummary, Type: smithy.ShapeTypeStructure, Ext: &eCdcSpecificationSummary})
-var sCdcSpecificationSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_CdcStatus, Type: smithy.ShapeTypeString, Ext: &eCdcSpecificationSummary_status})
-var sCdcSpecificationSummary_viewType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "viewType", ID: &i_ViewType, Type: smithy.ShapeTypeString, Ext: &eCdcSpecificationSummary_viewType})
-var s_CdcStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CdcStatus, Type: smithy.ShapeTypeString, Ext: &e_CdcStatus})
-var sClientSideTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientSideTimestamps, Members: &mClientSideTimestamps, Type: smithy.ShapeTypeStructure, Ext: &eClientSideTimestamps})
-var sClientSideTimestamps_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ClientSideTimestampsStatus, Type: smithy.ShapeTypeString, Ext: &eClientSideTimestamps_status})
-var s_ClientSideTimestampsStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientSideTimestampsStatus, Type: smithy.ShapeTypeString, Ext: &e_ClientSideTimestampsStatus})
-var sClusteringKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusteringKey, Members: &mClusteringKey, Type: smithy.ShapeTypeStructure, Ext: &eClusteringKey})
-var sClusteringKey_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eClusteringKey_name})
-var sClusteringKey_orderBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "orderBy", ID: &i_SortOrder, Type: smithy.ShapeTypeString, Ext: &eClusteringKey_orderBy})
-var s_ClusteringKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusteringKeyList, Members: &m_ClusteringKeyList, Type: smithy.ShapeTypeList, Ext: &e_ClusteringKeyList})
-var s_ClusteringKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iClusteringKey, Members: &mClusteringKey, Type: smithy.ShapeTypeStructure, Ext: &e_ClusteringKeyList_member})
-var sColumnDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iColumnDefinition, Members: &mColumnDefinition, Type: smithy.ShapeTypeStructure, Ext: &eColumnDefinition})
-var sColumnDefinition_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eColumnDefinition_name})
-var sColumnDefinition_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eColumnDefinition_type})
-var s_ColumnDefinitionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColumnDefinitionList, Members: &m_ColumnDefinitionList, Type: smithy.ShapeTypeList, Ext: &e_ColumnDefinitionList})
-var s_ColumnDefinitionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iColumnDefinition, Members: &mColumnDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_ColumnDefinitionList_member})
-var sComment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComment, Members: &mComment, Type: smithy.ShapeTypeStructure, Ext: &eComment})
-var sComment_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComment_message})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_DefaultTimeToLive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultTimeToLive, Type: smithy.ShapeTypeInteger, Ext: &e_DefaultTimeToLive})
-var s_Depth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Depth, Type: smithy.ShapeTypeInteger, Ext: &e_Depth})
-var s_DoubleObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DoubleObject, Type: smithy.ShapeTypeDouble, Ext: &e_DoubleObject})
-var sEncryptionSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionSpecification, Members: &mEncryptionSpecification, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionSpecification})
-var sEncryptionSpecification_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_EncryptionType, Type: smithy.ShapeTypeString, Ext: &eEncryptionSpecification_type})
-var sEncryptionSpecification_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_kmsKeyARN, Type: smithy.ShapeTypeString, Ext: &eEncryptionSpecification_kmsKeyIdentifier})
-var s_EncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionType, Type: smithy.ShapeTypeString, Ext: &e_EncryptionType})
-var sFieldDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldDefinition, Members: &mFieldDefinition, Type: smithy.ShapeTypeStructure, Ext: &eFieldDefinition})
-var sFieldDefinition_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eFieldDefinition_name})
-var sFieldDefinition_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eFieldDefinition_type})
-var s_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldList, Members: &m_FieldList, Type: smithy.ShapeTypeList, Ext: &e_FieldList})
-var s_FieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFieldDefinition, Members: &mFieldDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_FieldList_member})
-var s_GenericString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &e_GenericString})
-var s_IntegerObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerObject, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerObject})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_KeyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &e_KeyspaceName})
-var s_KeyspaceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyspaceStatus, Type: smithy.ShapeTypeString, Ext: &e_KeyspaceStatus})
-var sKeyspaceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyspaceSummary, Members: &mKeyspaceSummary, Type: smithy.ShapeTypeStructure, Ext: &eKeyspaceSummary})
-var sKeyspaceSummary_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eKeyspaceSummary_keyspaceName})
-var sKeyspaceSummary_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eKeyspaceSummary_resourceArn})
-var sKeyspaceSummary_replicationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationStrategy", ID: &i_rs, Type: smithy.ShapeTypeString, Ext: &eKeyspaceSummary_replicationStrategy})
-var sKeyspaceSummary_replicationRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationRegions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eKeyspaceSummary_replicationRegions})
-var s_KeyspaceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyspaceSummaryList, Members: &m_KeyspaceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_KeyspaceSummaryList})
-var s_KeyspaceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iKeyspaceSummary, Members: &mKeyspaceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_KeyspaceSummaryList_member})
-var s_kmsKeyARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_kmsKeyARN, Type: smithy.ShapeTypeString, Ext: &e_kmsKeyARN})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sPartitionKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartitionKey, Members: &mPartitionKey, Type: smithy.ShapeTypeStructure, Ext: &ePartitionKey})
-var sPartitionKey_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &ePartitionKey_name})
-var s_PartitionKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartitionKeyList, Members: &m_PartitionKeyList, Type: smithy.ShapeTypeList, Ext: &e_PartitionKeyList})
-var s_PartitionKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPartitionKey, Members: &mPartitionKey, Type: smithy.ShapeTypeStructure, Ext: &e_PartitionKeyList_member})
-var sPointInTimeRecovery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPointInTimeRecovery, Members: &mPointInTimeRecovery, Type: smithy.ShapeTypeStructure, Ext: &ePointInTimeRecovery})
-var sPointInTimeRecovery_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_PointInTimeRecoveryStatus, Type: smithy.ShapeTypeString, Ext: &ePointInTimeRecovery_status})
-var s_PointInTimeRecoveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PointInTimeRecoveryStatus, Type: smithy.ShapeTypeString, Ext: &e_PointInTimeRecoveryStatus})
-var sPointInTimeRecoverySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPointInTimeRecoverySummary, Members: &mPointInTimeRecoverySummary, Type: smithy.ShapeTypeStructure, Ext: &ePointInTimeRecoverySummary})
-var sPointInTimeRecoverySummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_PointInTimeRecoveryStatus, Type: smithy.ShapeTypeString, Ext: &ePointInTimeRecoverySummary_status})
-var sPointInTimeRecoverySummary_earliestRestorableTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "earliestRestorableTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePointInTimeRecoverySummary_earliestRestorableTimestamp})
-var s_region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_region, Type: smithy.ShapeTypeString, Ext: &e_region})
-var s_RegionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &e_RegionList})
-var s_RegionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_region, Type: smithy.ShapeTypeString, Ext: &e_RegionList_member})
-var sReplicaAutoScalingSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicaAutoScalingSpecification, Members: &mReplicaAutoScalingSpecification, Type: smithy.ShapeTypeStructure, Ext: &eReplicaAutoScalingSpecification})
-var sReplicaAutoScalingSpecification_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_region, Type: smithy.ShapeTypeString, Ext: &eReplicaAutoScalingSpecification_region})
-var sReplicaAutoScalingSpecification_autoScalingSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoScalingSpecification", ID: &iAutoScalingSpecification, Members: &mAutoScalingSpecification, Type: smithy.ShapeTypeStructure, Ext: &eReplicaAutoScalingSpecification_autoScalingSpecification})
-var s_ReplicaAutoScalingSpecificationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicaAutoScalingSpecificationList, Members: &m_ReplicaAutoScalingSpecificationList, Type: smithy.ShapeTypeList, Ext: &e_ReplicaAutoScalingSpecificationList})
-var s_ReplicaAutoScalingSpecificationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicaAutoScalingSpecification, Members: &mReplicaAutoScalingSpecification, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicaAutoScalingSpecificationList_member})
-var sReplicaSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicaSpecification, Members: &mReplicaSpecification, Type: smithy.ShapeTypeStructure, Ext: &eReplicaSpecification})
-var sReplicaSpecification_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_region, Type: smithy.ShapeTypeString, Ext: &eReplicaSpecification_region})
-var sReplicaSpecification_readCapacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readCapacityUnits", ID: &i_CapacityUnits, Type: smithy.ShapeTypeLong, Ext: &eReplicaSpecification_readCapacityUnits})
-var sReplicaSpecification_readCapacityAutoScaling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readCapacityAutoScaling", ID: &iAutoScalingSettings, Members: &mAutoScalingSettings, Type: smithy.ShapeTypeStructure, Ext: &eReplicaSpecification_readCapacityAutoScaling})
-var s_ReplicaSpecificationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicaSpecificationList, Members: &m_ReplicaSpecificationList, Type: smithy.ShapeTypeList, Ext: &e_ReplicaSpecificationList})
-var s_ReplicaSpecificationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicaSpecification, Members: &mReplicaSpecification, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicaSpecificationList_member})
-var sReplicaSpecificationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicaSpecificationSummary, Members: &mReplicaSpecificationSummary, Type: smithy.ShapeTypeStructure, Ext: &eReplicaSpecificationSummary})
-var sReplicaSpecificationSummary_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_region, Type: smithy.ShapeTypeString, Ext: &eReplicaSpecificationSummary_region})
-var sReplicaSpecificationSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TableStatus, Type: smithy.ShapeTypeString, Ext: &eReplicaSpecificationSummary_status})
-var sReplicaSpecificationSummary_capacitySpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacitySpecification", ID: &iCapacitySpecificationSummary, Members: &mCapacitySpecificationSummary, Type: smithy.ShapeTypeStructure, Ext: &eReplicaSpecificationSummary_capacitySpecification})
-var sReplicaSpecificationSummary_warmThroughputSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "warmThroughputSpecification", ID: &iWarmThroughputSpecificationSummary, Members: &mWarmThroughputSpecificationSummary, Type: smithy.ShapeTypeStructure, Ext: &eReplicaSpecificationSummary_warmThroughputSpecification})
-var s_ReplicaSpecificationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicaSpecificationSummaryList, Members: &m_ReplicaSpecificationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ReplicaSpecificationSummaryList})
-var s_ReplicaSpecificationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicaSpecificationSummary, Members: &mReplicaSpecificationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicaSpecificationSummaryList_member})
-var sReplicationGroupStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationGroupStatus, Members: &mReplicationGroupStatus, Type: smithy.ShapeTypeStructure, Ext: &eReplicationGroupStatus})
-var sReplicationGroupStatus_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_region, Type: smithy.ShapeTypeString, Ext: &eReplicationGroupStatus_region})
-var sReplicationGroupStatus_keyspaceStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceStatus", ID: &i_KeyspaceStatus, Type: smithy.ShapeTypeString, Ext: &eReplicationGroupStatus_keyspaceStatus})
-var sReplicationGroupStatus_tablesReplicationProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tablesReplicationProgress", ID: &i_TablesReplicationProgress, Type: smithy.ShapeTypeString, Ext: &eReplicationGroupStatus_tablesReplicationProgress})
-var s_ReplicationGroupStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationGroupStatusList, Members: &m_ReplicationGroupStatusList, Type: smithy.ShapeTypeList, Ext: &e_ReplicationGroupStatusList})
-var s_ReplicationGroupStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicationGroupStatus, Members: &mReplicationGroupStatus, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicationGroupStatusList_member})
-var sReplicationSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationSpecification, Members: &mReplicationSpecification, Type: smithy.ShapeTypeStructure, Ext: &eReplicationSpecification})
-var sReplicationSpecification_replicationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationStrategy", ID: &i_rs, Type: smithy.ShapeTypeString, Ext: &eReplicationSpecification_replicationStrategy})
-var sReplicationSpecification_regionList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionList", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eReplicationSpecification_regionList})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceArn})
-var s_rs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_rs, Type: smithy.ShapeTypeString, Ext: &e_rs})
-var sSchemaDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaDefinition, Members: &mSchemaDefinition, Type: smithy.ShapeTypeStructure, Ext: &eSchemaDefinition})
-var sSchemaDefinition_allColumns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allColumns", ID: &i_ColumnDefinitionList, Members: &m_ColumnDefinitionList, Type: smithy.ShapeTypeList, Ext: &eSchemaDefinition_allColumns})
-var sSchemaDefinition_partitionKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partitionKeys", ID: &i_PartitionKeyList, Members: &m_PartitionKeyList, Type: smithy.ShapeTypeList, Ext: &eSchemaDefinition_partitionKeys})
-var sSchemaDefinition_clusteringKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusteringKeys", ID: &i_ClusteringKeyList, Members: &m_ClusteringKeyList, Type: smithy.ShapeTypeList, Ext: &eSchemaDefinition_clusteringKeys})
-var sSchemaDefinition_staticColumns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "staticColumns", ID: &i_StaticColumnList, Members: &m_StaticColumnList, Type: smithy.ShapeTypeList, Ext: &eSchemaDefinition_staticColumns})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SortOrder, Type: smithy.ShapeTypeString, Ext: &e_SortOrder})
-var sStaticColumn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStaticColumn, Members: &mStaticColumn, Type: smithy.ShapeTypeStructure, Ext: &eStaticColumn})
-var sStaticColumn_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eStaticColumn_name})
-var s_StaticColumnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StaticColumnList, Members: &m_StaticColumnList, Type: smithy.ShapeTypeList, Ext: &e_StaticColumnList})
-var s_StaticColumnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStaticColumn, Members: &mStaticColumn, Type: smithy.ShapeTypeStructure, Ext: &e_StaticColumnList_member})
-var s_StreamArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamArn, Type: smithy.ShapeTypeString, Ext: &e_StreamArn})
-var s_TableName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &e_TableName})
-var s_TableNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TableNameList, Members: &m_TableNameList, Type: smithy.ShapeTypeList, Ext: &e_TableNameList})
-var s_TableNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &e_TableNameList_member})
-var s_TablesReplicationProgress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TablesReplicationProgress, Type: smithy.ShapeTypeString, Ext: &e_TablesReplicationProgress})
-var s_TableStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TableStatus, Type: smithy.ShapeTypeString, Ext: &e_TableStatus})
-var sTableSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTableSummary, Members: &mTableSummary, Type: smithy.ShapeTypeStructure, Ext: &eTableSummary})
-var sTableSummary_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eTableSummary_keyspaceName})
-var sTableSummary_tableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableName", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &eTableSummary_tableName})
-var sTableSummary_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eTableSummary_resourceArn})
-var s_TableSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TableSummaryList, Members: &m_TableSummaryList, Type: smithy.ShapeTypeList, Ext: &e_TableSummaryList})
-var s_TableSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTableSummary, Members: &mTableSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TableSummaryList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTargetTrackingScalingPolicyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetTrackingScalingPolicyConfiguration, Members: &mTargetTrackingScalingPolicyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTargetTrackingScalingPolicyConfiguration})
-var sTargetTrackingScalingPolicyConfiguration_disableScaleIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disableScaleIn", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eTargetTrackingScalingPolicyConfiguration_disableScaleIn})
-var sTargetTrackingScalingPolicyConfiguration_scaleInCooldown = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scaleInCooldown", ID: &i_IntegerObject, Type: smithy.ShapeTypeInteger, Ext: &eTargetTrackingScalingPolicyConfiguration_scaleInCooldown})
-var sTargetTrackingScalingPolicyConfiguration_scaleOutCooldown = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scaleOutCooldown", ID: &i_IntegerObject, Type: smithy.ShapeTypeInteger, Ext: &eTargetTrackingScalingPolicyConfiguration_scaleOutCooldown})
-var sTargetTrackingScalingPolicyConfiguration_targetValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetValue", ID: &i_DoubleObject, Type: smithy.ShapeTypeDouble, Ext: &eTargetTrackingScalingPolicyConfiguration_targetValue})
-var s_ThroughputMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThroughputMode, Type: smithy.ShapeTypeString, Ext: &e_ThroughputMode})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTimeToLive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeToLive, Members: &mTimeToLive, Type: smithy.ShapeTypeStructure, Ext: &eTimeToLive})
-var sTimeToLive_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TimeToLiveStatus, Type: smithy.ShapeTypeString, Ext: &eTimeToLive_status})
-var s_TimeToLiveStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeToLiveStatus, Type: smithy.ShapeTypeString, Ext: &e_TimeToLiveStatus})
-var s_TypeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypeName, Type: smithy.ShapeTypeString, Ext: &e_TypeName})
-var s_TypeNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypeNameList, Members: &m_TypeNameList, Type: smithy.ShapeTypeList, Ext: &e_TypeNameList})
-var s_TypeNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TypeName, Type: smithy.ShapeTypeString, Ext: &e_TypeNameList_member})
-var s_TypeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypeStatus, Type: smithy.ShapeTypeString, Ext: &e_TypeStatus})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_ViewType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ViewType, Type: smithy.ShapeTypeString, Ext: &e_ViewType})
-var sWarmThroughputSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWarmThroughputSpecification, Members: &mWarmThroughputSpecification, Type: smithy.ShapeTypeStructure, Ext: &eWarmThroughputSpecification})
-var sWarmThroughputSpecification_readUnitsPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readUnitsPerSecond", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eWarmThroughputSpecification_readUnitsPerSecond})
-var sWarmThroughputSpecification_writeUnitsPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "writeUnitsPerSecond", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eWarmThroughputSpecification_writeUnitsPerSecond})
-var sWarmThroughputSpecificationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWarmThroughputSpecificationSummary, Members: &mWarmThroughputSpecificationSummary, Type: smithy.ShapeTypeStructure, Ext: &eWarmThroughputSpecificationSummary})
-var sWarmThroughputSpecificationSummary_readUnitsPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readUnitsPerSecond", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eWarmThroughputSpecificationSummary_readUnitsPerSecond})
-var sWarmThroughputSpecificationSummary_writeUnitsPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "writeUnitsPerSecond", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eWarmThroughputSpecificationSummary_writeUnitsPerSecond})
-var sWarmThroughputSpecificationSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_WarmThroughputStatus, Type: smithy.ShapeTypeString, Ext: &eWarmThroughputSpecificationSummary_status})
-var s_WarmThroughputStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WarmThroughputStatus, Type: smithy.ShapeTypeString, Ext: &e_WarmThroughputStatus})
-var sCreateKeyspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateKeyspaceRequest, Members: &mCreateKeyspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateKeyspaceRequest})
-var sCreateKeyspaceRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eCreateKeyspaceRequest_keyspaceName})
-var sCreateKeyspaceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateKeyspaceRequest_tags})
-var sCreateKeyspaceRequest_replicationSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationSpecification", ID: &iReplicationSpecification, Members: &mReplicationSpecification, Type: smithy.ShapeTypeStructure, Ext: &eCreateKeyspaceRequest_replicationSpecification})
-var sCreateKeyspaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateKeyspaceResponse, Members: &mCreateKeyspaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateKeyspaceResponse})
-var sCreateKeyspaceResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eCreateKeyspaceResponse_resourceArn})
-var sCreateTableRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTableRequest, Members: &mCreateTableRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest})
-var sCreateTableRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eCreateTableRequest_keyspaceName})
-var sCreateTableRequest_tableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableName", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &eCreateTableRequest_tableName})
-var sCreateTableRequest_schemaDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaDefinition", ID: &iSchemaDefinition, Members: &mSchemaDefinition, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest_schemaDefinition})
-var sCreateTableRequest_comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comment", ID: &iComment, Members: &mComment, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest_comment})
-var sCreateTableRequest_capacitySpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacitySpecification", ID: &iCapacitySpecification, Members: &mCapacitySpecification, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest_capacitySpecification})
-var sCreateTableRequest_encryptionSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionSpecification", ID: &iEncryptionSpecification, Members: &mEncryptionSpecification, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest_encryptionSpecification})
-var sCreateTableRequest_pointInTimeRecovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pointInTimeRecovery", ID: &iPointInTimeRecovery, Members: &mPointInTimeRecovery, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest_pointInTimeRecovery})
-var sCreateTableRequest_ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ttl", ID: &iTimeToLive, Members: &mTimeToLive, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest_ttl})
-var sCreateTableRequest_defaultTimeToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTimeToLive", ID: &i_DefaultTimeToLive, Type: smithy.ShapeTypeInteger, Ext: &eCreateTableRequest_defaultTimeToLive})
-var sCreateTableRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateTableRequest_tags})
-var sCreateTableRequest_clientSideTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSideTimestamps", ID: &iClientSideTimestamps, Members: &mClientSideTimestamps, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest_clientSideTimestamps})
-var sCreateTableRequest_autoScalingSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoScalingSpecification", ID: &iAutoScalingSpecification, Members: &mAutoScalingSpecification, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest_autoScalingSpecification})
-var sCreateTableRequest_replicaSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicaSpecifications", ID: &i_ReplicaSpecificationList, Members: &m_ReplicaSpecificationList, Type: smithy.ShapeTypeList, Ext: &eCreateTableRequest_replicaSpecifications})
-var sCreateTableRequest_cdcSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cdcSpecification", ID: &iCdcSpecification, Members: &mCdcSpecification, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest_cdcSpecification})
-var sCreateTableRequest_warmThroughputSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "warmThroughputSpecification", ID: &iWarmThroughputSpecification, Members: &mWarmThroughputSpecification, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableRequest_warmThroughputSpecification})
-var sCreateTableResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTableResponse, Members: &mCreateTableResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTableResponse})
-var sCreateTableResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eCreateTableResponse_resourceArn})
-var sCreateTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTypeRequest, Members: &mCreateTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTypeRequest})
-var sCreateTypeRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eCreateTypeRequest_keyspaceName})
-var sCreateTypeRequest_typeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeName", ID: &i_TypeName, Type: smithy.ShapeTypeString, Ext: &eCreateTypeRequest_typeName})
-var sCreateTypeRequest_fieldDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldDefinitions", ID: &i_FieldList, Members: &m_FieldList, Type: smithy.ShapeTypeList, Ext: &eCreateTypeRequest_fieldDefinitions})
-var sCreateTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTypeResponse, Members: &mCreateTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTypeResponse})
-var sCreateTypeResponse_keyspaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eCreateTypeResponse_keyspaceArn})
-var sCreateTypeResponse_typeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeName", ID: &i_TypeName, Type: smithy.ShapeTypeString, Ext: &eCreateTypeResponse_typeName})
-var sDeleteKeyspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteKeyspaceRequest, Members: &mDeleteKeyspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteKeyspaceRequest})
-var sDeleteKeyspaceRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eDeleteKeyspaceRequest_keyspaceName})
-var sDeleteKeyspaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteKeyspaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteKeyspaceResponse})
-var sDeleteTableRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTableRequest, Members: &mDeleteTableRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTableRequest})
-var sDeleteTableRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eDeleteTableRequest_keyspaceName})
-var sDeleteTableRequest_tableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableName", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &eDeleteTableRequest_tableName})
-var sDeleteTableResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTableResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTableResponse})
-var sDeleteTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTypeRequest, Members: &mDeleteTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTypeRequest})
-var sDeleteTypeRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eDeleteTypeRequest_keyspaceName})
-var sDeleteTypeRequest_typeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeName", ID: &i_TypeName, Type: smithy.ShapeTypeString, Ext: &eDeleteTypeRequest_typeName})
-var sDeleteTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTypeResponse, Members: &mDeleteTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTypeResponse})
-var sDeleteTypeResponse_keyspaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eDeleteTypeResponse_keyspaceArn})
-var sDeleteTypeResponse_typeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeName", ID: &i_TypeName, Type: smithy.ShapeTypeString, Ext: &eDeleteTypeResponse_typeName})
-var sGetKeyspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyspaceRequest, Members: &mGetKeyspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetKeyspaceRequest})
-var sGetKeyspaceRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eGetKeyspaceRequest_keyspaceName})
-var sGetKeyspaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyspaceResponse, Members: &mGetKeyspaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetKeyspaceResponse})
-var sGetKeyspaceResponse_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eGetKeyspaceResponse_keyspaceName})
-var sGetKeyspaceResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eGetKeyspaceResponse_resourceArn})
-var sGetKeyspaceResponse_replicationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationStrategy", ID: &i_rs, Type: smithy.ShapeTypeString, Ext: &eGetKeyspaceResponse_replicationStrategy})
-var sGetKeyspaceResponse_replicationRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationRegions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eGetKeyspaceResponse_replicationRegions})
-var sGetKeyspaceResponse_replicationGroupStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationGroupStatuses", ID: &i_ReplicationGroupStatusList, Members: &m_ReplicationGroupStatusList, Type: smithy.ShapeTypeList, Ext: &eGetKeyspaceResponse_replicationGroupStatuses})
-var sGetTableAutoScalingSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTableAutoScalingSettingsRequest, Members: &mGetTableAutoScalingSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTableAutoScalingSettingsRequest})
-var sGetTableAutoScalingSettingsRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eGetTableAutoScalingSettingsRequest_keyspaceName})
-var sGetTableAutoScalingSettingsRequest_tableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableName", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &eGetTableAutoScalingSettingsRequest_tableName})
-var sGetTableAutoScalingSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTableAutoScalingSettingsResponse, Members: &mGetTableAutoScalingSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTableAutoScalingSettingsResponse})
-var sGetTableAutoScalingSettingsResponse_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eGetTableAutoScalingSettingsResponse_keyspaceName})
-var sGetTableAutoScalingSettingsResponse_tableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableName", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &eGetTableAutoScalingSettingsResponse_tableName})
-var sGetTableAutoScalingSettingsResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eGetTableAutoScalingSettingsResponse_resourceArn})
-var sGetTableAutoScalingSettingsResponse_autoScalingSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoScalingSpecification", ID: &iAutoScalingSpecification, Members: &mAutoScalingSpecification, Type: smithy.ShapeTypeStructure, Ext: &eGetTableAutoScalingSettingsResponse_autoScalingSpecification})
-var sGetTableAutoScalingSettingsResponse_replicaSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicaSpecifications", ID: &i_ReplicaAutoScalingSpecificationList, Members: &m_ReplicaAutoScalingSpecificationList, Type: smithy.ShapeTypeList, Ext: &eGetTableAutoScalingSettingsResponse_replicaSpecifications})
-var sGetTableRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTableRequest, Members: &mGetTableRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTableRequest})
-var sGetTableRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eGetTableRequest_keyspaceName})
-var sGetTableRequest_tableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableName", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &eGetTableRequest_tableName})
-var sGetTableResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTableResponse, Members: &mGetTableResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTableResponse})
-var sGetTableResponse_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eGetTableResponse_keyspaceName})
-var sGetTableResponse_tableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableName", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &eGetTableResponse_tableName})
-var sGetTableResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eGetTableResponse_resourceArn})
-var sGetTableResponse_creationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTableResponse_creationTimestamp})
-var sGetTableResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TableStatus, Type: smithy.ShapeTypeString, Ext: &eGetTableResponse_status})
-var sGetTableResponse_schemaDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaDefinition", ID: &iSchemaDefinition, Members: &mSchemaDefinition, Type: smithy.ShapeTypeStructure, Ext: &eGetTableResponse_schemaDefinition})
-var sGetTableResponse_capacitySpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacitySpecification", ID: &iCapacitySpecificationSummary, Members: &mCapacitySpecificationSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetTableResponse_capacitySpecification})
-var sGetTableResponse_encryptionSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionSpecification", ID: &iEncryptionSpecification, Members: &mEncryptionSpecification, Type: smithy.ShapeTypeStructure, Ext: &eGetTableResponse_encryptionSpecification})
-var sGetTableResponse_pointInTimeRecovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pointInTimeRecovery", ID: &iPointInTimeRecoverySummary, Members: &mPointInTimeRecoverySummary, Type: smithy.ShapeTypeStructure, Ext: &eGetTableResponse_pointInTimeRecovery})
-var sGetTableResponse_ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ttl", ID: &iTimeToLive, Members: &mTimeToLive, Type: smithy.ShapeTypeStructure, Ext: &eGetTableResponse_ttl})
-var sGetTableResponse_defaultTimeToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTimeToLive", ID: &i_DefaultTimeToLive, Type: smithy.ShapeTypeInteger, Ext: &eGetTableResponse_defaultTimeToLive})
-var sGetTableResponse_comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comment", ID: &iComment, Members: &mComment, Type: smithy.ShapeTypeStructure, Ext: &eGetTableResponse_comment})
-var sGetTableResponse_clientSideTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSideTimestamps", ID: &iClientSideTimestamps, Members: &mClientSideTimestamps, Type: smithy.ShapeTypeStructure, Ext: &eGetTableResponse_clientSideTimestamps})
-var sGetTableResponse_replicaSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicaSpecifications", ID: &i_ReplicaSpecificationSummaryList, Members: &m_ReplicaSpecificationSummaryList, Type: smithy.ShapeTypeList, Ext: &eGetTableResponse_replicaSpecifications})
-var sGetTableResponse_latestStreamArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestStreamArn", ID: &i_StreamArn, Type: smithy.ShapeTypeString, Ext: &eGetTableResponse_latestStreamArn})
-var sGetTableResponse_cdcSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cdcSpecification", ID: &iCdcSpecificationSummary, Members: &mCdcSpecificationSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetTableResponse_cdcSpecification})
-var sGetTableResponse_warmThroughputSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "warmThroughputSpecification", ID: &iWarmThroughputSpecificationSummary, Members: &mWarmThroughputSpecificationSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetTableResponse_warmThroughputSpecification})
-var sGetTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTypeRequest, Members: &mGetTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTypeRequest})
-var sGetTypeRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eGetTypeRequest_keyspaceName})
-var sGetTypeRequest_typeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeName", ID: &i_TypeName, Type: smithy.ShapeTypeString, Ext: &eGetTypeRequest_typeName})
-var sGetTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTypeResponse, Members: &mGetTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTypeResponse})
-var sGetTypeResponse_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eGetTypeResponse_keyspaceName})
-var sGetTypeResponse_typeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeName", ID: &i_TypeName, Type: smithy.ShapeTypeString, Ext: &eGetTypeResponse_typeName})
-var sGetTypeResponse_fieldDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldDefinitions", ID: &i_FieldList, Members: &m_FieldList, Type: smithy.ShapeTypeList, Ext: &eGetTypeResponse_fieldDefinitions})
-var sGetTypeResponse_lastModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTypeResponse_lastModifiedTimestamp})
-var sGetTypeResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TypeStatus, Type: smithy.ShapeTypeString, Ext: &eGetTypeResponse_status})
-var sGetTypeResponse_directReferringTables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "directReferringTables", ID: &i_TableNameList, Members: &m_TableNameList, Type: smithy.ShapeTypeList, Ext: &eGetTypeResponse_directReferringTables})
-var sGetTypeResponse_directParentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "directParentTypes", ID: &i_TypeNameList, Members: &m_TypeNameList, Type: smithy.ShapeTypeList, Ext: &eGetTypeResponse_directParentTypes})
-var sGetTypeResponse_maxNestingDepth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxNestingDepth", ID: &i_Depth, Type: smithy.ShapeTypeInteger, Ext: &eGetTypeResponse_maxNestingDepth})
-var sGetTypeResponse_keyspaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eGetTypeResponse_keyspaceArn})
-var sListKeyspacesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeyspacesRequest, Members: &mListKeyspacesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListKeyspacesRequest})
-var sListKeyspacesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListKeyspacesRequest_nextToken})
-var sListKeyspacesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListKeyspacesRequest_maxResults})
-var sListKeyspacesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeyspacesResponse, Members: &mListKeyspacesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListKeyspacesResponse})
-var sListKeyspacesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListKeyspacesResponse_nextToken})
-var sListKeyspacesResponse_keyspaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaces", ID: &i_KeyspaceSummaryList, Members: &m_KeyspaceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListKeyspacesResponse_keyspaces})
-var sListTablesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTablesRequest, Members: &mListTablesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTablesRequest})
-var sListTablesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_nextToken})
-var sListTablesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTablesRequest_maxResults})
-var sListTablesRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_keyspaceName})
-var sListTablesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTablesResponse, Members: &mListTablesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTablesResponse})
-var sListTablesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTablesResponse_nextToken})
-var sListTablesResponse_tables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tables", ID: &i_TableSummaryList, Members: &m_TableSummaryList, Type: smithy.ShapeTypeList, Ext: &eListTablesResponse_tables})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_nextToken})
-var sListTagsForResourceRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceRequest_maxResults})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_nextToken})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sListTypesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTypesRequest, Members: &mListTypesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTypesRequest})
-var sListTypesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTypesRequest_nextToken})
-var sListTypesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTypesRequest_maxResults})
-var sListTypesRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eListTypesRequest_keyspaceName})
-var sListTypesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTypesResponse, Members: &mListTypesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTypesResponse})
-var sListTypesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTypesResponse_nextToken})
-var sListTypesResponse_types = smithy.NewStaticSchema(smithy.StaticSchema{Member: "types", ID: &i_TypeNameList, Members: &m_TypeNameList, Type: smithy.ShapeTypeList, Ext: &eListTypesResponse_types})
-var sRestoreTableRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreTableRequest, Members: &mRestoreTableRequest, Type: smithy.ShapeTypeStructure, Ext: &eRestoreTableRequest})
-var sRestoreTableRequest_sourceKeyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceKeyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eRestoreTableRequest_sourceKeyspaceName})
-var sRestoreTableRequest_sourceTableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceTableName", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &eRestoreTableRequest_sourceTableName})
-var sRestoreTableRequest_targetKeyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetKeyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eRestoreTableRequest_targetKeyspaceName})
-var sRestoreTableRequest_targetTableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetTableName", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &eRestoreTableRequest_targetTableName})
-var sRestoreTableRequest_restoreTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restoreTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRestoreTableRequest_restoreTimestamp})
-var sRestoreTableRequest_capacitySpecificationOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacitySpecificationOverride", ID: &iCapacitySpecification, Members: &mCapacitySpecification, Type: smithy.ShapeTypeStructure, Ext: &eRestoreTableRequest_capacitySpecificationOverride})
-var sRestoreTableRequest_encryptionSpecificationOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionSpecificationOverride", ID: &iEncryptionSpecification, Members: &mEncryptionSpecification, Type: smithy.ShapeTypeStructure, Ext: &eRestoreTableRequest_encryptionSpecificationOverride})
-var sRestoreTableRequest_pointInTimeRecoveryOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pointInTimeRecoveryOverride", ID: &iPointInTimeRecovery, Members: &mPointInTimeRecovery, Type: smithy.ShapeTypeStructure, Ext: &eRestoreTableRequest_pointInTimeRecoveryOverride})
-var sRestoreTableRequest_tagsOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagsOverride", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eRestoreTableRequest_tagsOverride})
-var sRestoreTableRequest_autoScalingSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoScalingSpecification", ID: &iAutoScalingSpecification, Members: &mAutoScalingSpecification, Type: smithy.ShapeTypeStructure, Ext: &eRestoreTableRequest_autoScalingSpecification})
-var sRestoreTableRequest_replicaSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicaSpecifications", ID: &i_ReplicaSpecificationList, Members: &m_ReplicaSpecificationList, Type: smithy.ShapeTypeList, Ext: &eRestoreTableRequest_replicaSpecifications})
-var sRestoreTableResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreTableResponse, Members: &mRestoreTableResponse, Type: smithy.ShapeTypeStructure, Ext: &eRestoreTableResponse})
-var sRestoreTableResponse_restoredTableARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restoredTableARN", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eRestoreTableResponse_restoredTableARN})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tags})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateKeyspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateKeyspaceRequest, Members: &mUpdateKeyspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateKeyspaceRequest})
-var sUpdateKeyspaceRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eUpdateKeyspaceRequest_keyspaceName})
-var sUpdateKeyspaceRequest_replicationSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationSpecification", ID: &iReplicationSpecification, Members: &mReplicationSpecification, Type: smithy.ShapeTypeStructure, Ext: &eUpdateKeyspaceRequest_replicationSpecification})
-var sUpdateKeyspaceRequest_clientSideTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSideTimestamps", ID: &iClientSideTimestamps, Members: &mClientSideTimestamps, Type: smithy.ShapeTypeStructure, Ext: &eUpdateKeyspaceRequest_clientSideTimestamps})
-var sUpdateKeyspaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateKeyspaceResponse, Members: &mUpdateKeyspaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateKeyspaceResponse})
-var sUpdateKeyspaceResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eUpdateKeyspaceResponse_resourceArn})
-var sUpdateTableRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTableRequest, Members: &mUpdateTableRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTableRequest})
-var sUpdateTableRequest_keyspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyspaceName", ID: &i_KeyspaceName, Type: smithy.ShapeTypeString, Ext: &eUpdateTableRequest_keyspaceName})
-var sUpdateTableRequest_tableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableName", ID: &i_TableName, Type: smithy.ShapeTypeString, Ext: &eUpdateTableRequest_tableName})
-var sUpdateTableRequest_addColumns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addColumns", ID: &i_ColumnDefinitionList, Members: &m_ColumnDefinitionList, Type: smithy.ShapeTypeList, Ext: &eUpdateTableRequest_addColumns})
-var sUpdateTableRequest_capacitySpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacitySpecification", ID: &iCapacitySpecification, Members: &mCapacitySpecification, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTableRequest_capacitySpecification})
-var sUpdateTableRequest_encryptionSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionSpecification", ID: &iEncryptionSpecification, Members: &mEncryptionSpecification, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTableRequest_encryptionSpecification})
-var sUpdateTableRequest_pointInTimeRecovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pointInTimeRecovery", ID: &iPointInTimeRecovery, Members: &mPointInTimeRecovery, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTableRequest_pointInTimeRecovery})
-var sUpdateTableRequest_ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ttl", ID: &iTimeToLive, Members: &mTimeToLive, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTableRequest_ttl})
-var sUpdateTableRequest_defaultTimeToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTimeToLive", ID: &i_DefaultTimeToLive, Type: smithy.ShapeTypeInteger, Ext: &eUpdateTableRequest_defaultTimeToLive})
-var sUpdateTableRequest_clientSideTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSideTimestamps", ID: &iClientSideTimestamps, Members: &mClientSideTimestamps, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTableRequest_clientSideTimestamps})
-var sUpdateTableRequest_autoScalingSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoScalingSpecification", ID: &iAutoScalingSpecification, Members: &mAutoScalingSpecification, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTableRequest_autoScalingSpecification})
-var sUpdateTableRequest_replicaSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicaSpecifications", ID: &i_ReplicaSpecificationList, Members: &m_ReplicaSpecificationList, Type: smithy.ShapeTypeList, Ext: &eUpdateTableRequest_replicaSpecifications})
-var sUpdateTableRequest_cdcSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cdcSpecification", ID: &iCdcSpecification, Members: &mCdcSpecification, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTableRequest_cdcSpecification})
-var sUpdateTableRequest_warmThroughputSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "warmThroughputSpecification", ID: &iWarmThroughputSpecification, Members: &mWarmThroughputSpecification, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTableRequest_warmThroughputSpecification})
-var sUpdateTableResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTableResponse, Members: &mUpdateTableResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTableResponse})
-var sUpdateTableResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eUpdateTableResponse_resourceArn})
-
-var CreateKeyspace = &sCreateKeyspace
-
-var CreateTable = &sCreateTable
-
-var CreateType = &sCreateType
-
-var DeleteKeyspace = &sDeleteKeyspace
-
-var DeleteTable = &sDeleteTable
-
-var DeleteType = &sDeleteType
-
-var GetKeyspace = &sGetKeyspace
-
-var GetTable = &sGetTable
-
-var GetTableAutoScalingSettings = &sGetTableAutoScalingSettings
-
-var GetType = &sGetType
-
-var ListKeyspaces = &sListKeyspaces
-
-var ListTables = &sListTables
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTypes = &sListTypes
-
-var RestoreTable = &sRestoreTable
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateKeyspace = &sUpdateKeyspace
-
-var UpdateTable = &sUpdateTable
-
-var _KeyspacesService = &s_KeyspacesService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _ARN = &s_ARN
-
-var AutoScalingPolicy = &sAutoScalingPolicy
-var AutoScalingPolicy_targetTrackingScalingPolicyConfiguration = &sAutoScalingPolicy_targetTrackingScalingPolicyConfiguration
-
-var AutoScalingSettings = &sAutoScalingSettings
-var AutoScalingSettings_autoScalingDisabled = &sAutoScalingSettings_autoScalingDisabled
-var AutoScalingSettings_minimumUnits = &sAutoScalingSettings_minimumUnits
-var AutoScalingSettings_maximumUnits = &sAutoScalingSettings_maximumUnits
-var AutoScalingSettings_scalingPolicy = &sAutoScalingSettings_scalingPolicy
-
-var AutoScalingSpecification = &sAutoScalingSpecification
-var AutoScalingSpecification_writeCapacityAutoScaling = &sAutoScalingSpecification_writeCapacityAutoScaling
-var AutoScalingSpecification_readCapacityAutoScaling = &sAutoScalingSpecification_readCapacityAutoScaling
-
-var _BooleanObject = &s_BooleanObject
-
-var CapacitySpecification = &sCapacitySpecification
-var CapacitySpecification_throughputMode = &sCapacitySpecification_throughputMode
-var CapacitySpecification_readCapacityUnits = &sCapacitySpecification_readCapacityUnits
-var CapacitySpecification_writeCapacityUnits = &sCapacitySpecification_writeCapacityUnits
-
-var CapacitySpecificationSummary = &sCapacitySpecificationSummary
-var CapacitySpecificationSummary_throughputMode = &sCapacitySpecificationSummary_throughputMode
-var CapacitySpecificationSummary_readCapacityUnits = &sCapacitySpecificationSummary_readCapacityUnits
-var CapacitySpecificationSummary_writeCapacityUnits = &sCapacitySpecificationSummary_writeCapacityUnits
-var CapacitySpecificationSummary_lastUpdateToPayPerRequestTimestamp = &sCapacitySpecificationSummary_lastUpdateToPayPerRequestTimestamp
-
-var _CapacityUnits = &s_CapacityUnits
-
-var _CdcPropagateTags = &s_CdcPropagateTags
-
-var CdcSpecification = &sCdcSpecification
-var CdcSpecification_status = &sCdcSpecification_status
-var CdcSpecification_viewType = &sCdcSpecification_viewType
-var CdcSpecification_tags = &sCdcSpecification_tags
-var CdcSpecification_propagateTags = &sCdcSpecification_propagateTags
-
-var CdcSpecificationSummary = &sCdcSpecificationSummary
-var CdcSpecificationSummary_status = &sCdcSpecificationSummary_status
-var CdcSpecificationSummary_viewType = &sCdcSpecificationSummary_viewType
-
-var _CdcStatus = &s_CdcStatus
-
-var ClientSideTimestamps = &sClientSideTimestamps
-var ClientSideTimestamps_status = &sClientSideTimestamps_status
-
-var _ClientSideTimestampsStatus = &s_ClientSideTimestampsStatus
-
-var ClusteringKey = &sClusteringKey
-var ClusteringKey_name = &sClusteringKey_name
-var ClusteringKey_orderBy = &sClusteringKey_orderBy
-
-var _ClusteringKeyList = &s_ClusteringKeyList
-var _ClusteringKeyList_member = &s_ClusteringKeyList_member
-
-var ColumnDefinition = &sColumnDefinition
-var ColumnDefinition_name = &sColumnDefinition_name
-var ColumnDefinition_type = &sColumnDefinition_type
-
-var _ColumnDefinitionList = &s_ColumnDefinitionList
-var _ColumnDefinitionList_member = &s_ColumnDefinitionList_member
-
-var Comment = &sComment
-var Comment_message = &sComment_message
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _DefaultTimeToLive = &s_DefaultTimeToLive
-
-var _Depth = &s_Depth
-
-var _DoubleObject = &s_DoubleObject
-
-var EncryptionSpecification = &sEncryptionSpecification
-var EncryptionSpecification_type = &sEncryptionSpecification_type
-var EncryptionSpecification_kmsKeyIdentifier = &sEncryptionSpecification_kmsKeyIdentifier
-
-var _EncryptionType = &s_EncryptionType
-
-var FieldDefinition = &sFieldDefinition
-var FieldDefinition_name = &sFieldDefinition_name
-var FieldDefinition_type = &sFieldDefinition_type
-
-var _FieldList = &s_FieldList
-var _FieldList_member = &s_FieldList_member
-
-var _GenericString = &s_GenericString
-
-var _IntegerObject = &s_IntegerObject
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _KeyspaceName = &s_KeyspaceName
-
-var _KeyspaceStatus = &s_KeyspaceStatus
-
-var KeyspaceSummary = &sKeyspaceSummary
-var KeyspaceSummary_keyspaceName = &sKeyspaceSummary_keyspaceName
-var KeyspaceSummary_resourceArn = &sKeyspaceSummary_resourceArn
-var KeyspaceSummary_replicationStrategy = &sKeyspaceSummary_replicationStrategy
-var KeyspaceSummary_replicationRegions = &sKeyspaceSummary_replicationRegions
-
-var _KeyspaceSummaryList = &s_KeyspaceSummaryList
-var _KeyspaceSummaryList_member = &s_KeyspaceSummaryList_member
-
-var _kmsKeyARN = &s_kmsKeyARN
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var PartitionKey = &sPartitionKey
-var PartitionKey_name = &sPartitionKey_name
-
-var _PartitionKeyList = &s_PartitionKeyList
-var _PartitionKeyList_member = &s_PartitionKeyList_member
-
-var PointInTimeRecovery = &sPointInTimeRecovery
-var PointInTimeRecovery_status = &sPointInTimeRecovery_status
-
-var _PointInTimeRecoveryStatus = &s_PointInTimeRecoveryStatus
-
-var PointInTimeRecoverySummary = &sPointInTimeRecoverySummary
-var PointInTimeRecoverySummary_status = &sPointInTimeRecoverySummary_status
-var PointInTimeRecoverySummary_earliestRestorableTimestamp = &sPointInTimeRecoverySummary_earliestRestorableTimestamp
-
-var _region = &s_region
-
-var _RegionList = &s_RegionList
-var _RegionList_member = &s_RegionList_member
-
-var ReplicaAutoScalingSpecification = &sReplicaAutoScalingSpecification
-var ReplicaAutoScalingSpecification_region = &sReplicaAutoScalingSpecification_region
-var ReplicaAutoScalingSpecification_autoScalingSpecification = &sReplicaAutoScalingSpecification_autoScalingSpecification
-
-var _ReplicaAutoScalingSpecificationList = &s_ReplicaAutoScalingSpecificationList
-var _ReplicaAutoScalingSpecificationList_member = &s_ReplicaAutoScalingSpecificationList_member
-
-var ReplicaSpecification = &sReplicaSpecification
-var ReplicaSpecification_region = &sReplicaSpecification_region
-var ReplicaSpecification_readCapacityUnits = &sReplicaSpecification_readCapacityUnits
-var ReplicaSpecification_readCapacityAutoScaling = &sReplicaSpecification_readCapacityAutoScaling
-
-var _ReplicaSpecificationList = &s_ReplicaSpecificationList
-var _ReplicaSpecificationList_member = &s_ReplicaSpecificationList_member
-
-var ReplicaSpecificationSummary = &sReplicaSpecificationSummary
-var ReplicaSpecificationSummary_region = &sReplicaSpecificationSummary_region
-var ReplicaSpecificationSummary_status = &sReplicaSpecificationSummary_status
-var ReplicaSpecificationSummary_capacitySpecification = &sReplicaSpecificationSummary_capacitySpecification
-var ReplicaSpecificationSummary_warmThroughputSpecification = &sReplicaSpecificationSummary_warmThroughputSpecification
-
-var _ReplicaSpecificationSummaryList = &s_ReplicaSpecificationSummaryList
-var _ReplicaSpecificationSummaryList_member = &s_ReplicaSpecificationSummaryList_member
-
-var ReplicationGroupStatus = &sReplicationGroupStatus
-var ReplicationGroupStatus_region = &sReplicationGroupStatus_region
-var ReplicationGroupStatus_keyspaceStatus = &sReplicationGroupStatus_keyspaceStatus
-var ReplicationGroupStatus_tablesReplicationProgress = &sReplicationGroupStatus_tablesReplicationProgress
-
-var _ReplicationGroupStatusList = &s_ReplicationGroupStatusList
-var _ReplicationGroupStatusList_member = &s_ReplicationGroupStatusList_member
-
-var ReplicationSpecification = &sReplicationSpecification
-var ReplicationSpecification_replicationStrategy = &sReplicationSpecification_replicationStrategy
-var ReplicationSpecification_regionList = &sReplicationSpecification_regionList
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceArn = &sResourceNotFoundException_resourceArn
-
-var _rs = &s_rs
-
-var SchemaDefinition = &sSchemaDefinition
-var SchemaDefinition_allColumns = &sSchemaDefinition_allColumns
-var SchemaDefinition_partitionKeys = &sSchemaDefinition_partitionKeys
-var SchemaDefinition_clusteringKeys = &sSchemaDefinition_clusteringKeys
-var SchemaDefinition_staticColumns = &sSchemaDefinition_staticColumns
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _SortOrder = &s_SortOrder
-
-var StaticColumn = &sStaticColumn
-var StaticColumn_name = &sStaticColumn_name
-
-var _StaticColumnList = &s_StaticColumnList
-var _StaticColumnList_member = &s_StaticColumnList_member
-
-var _StreamArn = &s_StreamArn
-
-var _TableName = &s_TableName
-
-var _TableNameList = &s_TableNameList
-var _TableNameList_member = &s_TableNameList_member
-
-var _TablesReplicationProgress = &s_TablesReplicationProgress
-
-var _TableStatus = &s_TableStatus
-
-var TableSummary = &sTableSummary
-var TableSummary_keyspaceName = &sTableSummary_keyspaceName
-var TableSummary_tableName = &sTableSummary_tableName
-var TableSummary_resourceArn = &sTableSummary_resourceArn
-
-var _TableSummaryList = &s_TableSummaryList
-var _TableSummaryList_member = &s_TableSummaryList_member
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var TargetTrackingScalingPolicyConfiguration = &sTargetTrackingScalingPolicyConfiguration
-var TargetTrackingScalingPolicyConfiguration_disableScaleIn = &sTargetTrackingScalingPolicyConfiguration_disableScaleIn
-var TargetTrackingScalingPolicyConfiguration_scaleInCooldown = &sTargetTrackingScalingPolicyConfiguration_scaleInCooldown
-var TargetTrackingScalingPolicyConfiguration_scaleOutCooldown = &sTargetTrackingScalingPolicyConfiguration_scaleOutCooldown
-var TargetTrackingScalingPolicyConfiguration_targetValue = &sTargetTrackingScalingPolicyConfiguration_targetValue
-
-var _ThroughputMode = &s_ThroughputMode
-
-var _Timestamp = &s_Timestamp
-
-var TimeToLive = &sTimeToLive
-var TimeToLive_status = &sTimeToLive_status
-
-var _TimeToLiveStatus = &s_TimeToLiveStatus
-
-var _TypeName = &s_TypeName
-
-var _TypeNameList = &s_TypeNameList
-var _TypeNameList_member = &s_TypeNameList_member
-
-var _TypeStatus = &s_TypeStatus
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _ViewType = &s_ViewType
-
-var WarmThroughputSpecification = &sWarmThroughputSpecification
-var WarmThroughputSpecification_readUnitsPerSecond = &sWarmThroughputSpecification_readUnitsPerSecond
-var WarmThroughputSpecification_writeUnitsPerSecond = &sWarmThroughputSpecification_writeUnitsPerSecond
-
-var WarmThroughputSpecificationSummary = &sWarmThroughputSpecificationSummary
-var WarmThroughputSpecificationSummary_readUnitsPerSecond = &sWarmThroughputSpecificationSummary_readUnitsPerSecond
-var WarmThroughputSpecificationSummary_writeUnitsPerSecond = &sWarmThroughputSpecificationSummary_writeUnitsPerSecond
-var WarmThroughputSpecificationSummary_status = &sWarmThroughputSpecificationSummary_status
-
-var _WarmThroughputStatus = &s_WarmThroughputStatus
-
-var CreateKeyspaceRequest = &sCreateKeyspaceRequest
-var CreateKeyspaceRequest_keyspaceName = &sCreateKeyspaceRequest_keyspaceName
-var CreateKeyspaceRequest_tags = &sCreateKeyspaceRequest_tags
-var CreateKeyspaceRequest_replicationSpecification = &sCreateKeyspaceRequest_replicationSpecification
-
-var CreateKeyspaceResponse = &sCreateKeyspaceResponse
-var CreateKeyspaceResponse_resourceArn = &sCreateKeyspaceResponse_resourceArn
-
-var CreateTableRequest = &sCreateTableRequest
-var CreateTableRequest_keyspaceName = &sCreateTableRequest_keyspaceName
-var CreateTableRequest_tableName = &sCreateTableRequest_tableName
-var CreateTableRequest_schemaDefinition = &sCreateTableRequest_schemaDefinition
-var CreateTableRequest_comment = &sCreateTableRequest_comment
-var CreateTableRequest_capacitySpecification = &sCreateTableRequest_capacitySpecification
-var CreateTableRequest_encryptionSpecification = &sCreateTableRequest_encryptionSpecification
-var CreateTableRequest_pointInTimeRecovery = &sCreateTableRequest_pointInTimeRecovery
-var CreateTableRequest_ttl = &sCreateTableRequest_ttl
-var CreateTableRequest_defaultTimeToLive = &sCreateTableRequest_defaultTimeToLive
-var CreateTableRequest_tags = &sCreateTableRequest_tags
-var CreateTableRequest_clientSideTimestamps = &sCreateTableRequest_clientSideTimestamps
-var CreateTableRequest_autoScalingSpecification = &sCreateTableRequest_autoScalingSpecification
-var CreateTableRequest_replicaSpecifications = &sCreateTableRequest_replicaSpecifications
-var CreateTableRequest_cdcSpecification = &sCreateTableRequest_cdcSpecification
-var CreateTableRequest_warmThroughputSpecification = &sCreateTableRequest_warmThroughputSpecification
-
-var CreateTableResponse = &sCreateTableResponse
-var CreateTableResponse_resourceArn = &sCreateTableResponse_resourceArn
-
-var CreateTypeRequest = &sCreateTypeRequest
-var CreateTypeRequest_keyspaceName = &sCreateTypeRequest_keyspaceName
-var CreateTypeRequest_typeName = &sCreateTypeRequest_typeName
-var CreateTypeRequest_fieldDefinitions = &sCreateTypeRequest_fieldDefinitions
-
-var CreateTypeResponse = &sCreateTypeResponse
-var CreateTypeResponse_keyspaceArn = &sCreateTypeResponse_keyspaceArn
-var CreateTypeResponse_typeName = &sCreateTypeResponse_typeName
-
-var DeleteKeyspaceRequest = &sDeleteKeyspaceRequest
-var DeleteKeyspaceRequest_keyspaceName = &sDeleteKeyspaceRequest_keyspaceName
-
-var DeleteKeyspaceResponse = &sDeleteKeyspaceResponse
-
-var DeleteTableRequest = &sDeleteTableRequest
-var DeleteTableRequest_keyspaceName = &sDeleteTableRequest_keyspaceName
-var DeleteTableRequest_tableName = &sDeleteTableRequest_tableName
-
-var DeleteTableResponse = &sDeleteTableResponse
-
-var DeleteTypeRequest = &sDeleteTypeRequest
-var DeleteTypeRequest_keyspaceName = &sDeleteTypeRequest_keyspaceName
-var DeleteTypeRequest_typeName = &sDeleteTypeRequest_typeName
-
-var DeleteTypeResponse = &sDeleteTypeResponse
-var DeleteTypeResponse_keyspaceArn = &sDeleteTypeResponse_keyspaceArn
-var DeleteTypeResponse_typeName = &sDeleteTypeResponse_typeName
-
-var GetKeyspaceRequest = &sGetKeyspaceRequest
-var GetKeyspaceRequest_keyspaceName = &sGetKeyspaceRequest_keyspaceName
-
-var GetKeyspaceResponse = &sGetKeyspaceResponse
-var GetKeyspaceResponse_keyspaceName = &sGetKeyspaceResponse_keyspaceName
-var GetKeyspaceResponse_resourceArn = &sGetKeyspaceResponse_resourceArn
-var GetKeyspaceResponse_replicationStrategy = &sGetKeyspaceResponse_replicationStrategy
-var GetKeyspaceResponse_replicationRegions = &sGetKeyspaceResponse_replicationRegions
-var GetKeyspaceResponse_replicationGroupStatuses = &sGetKeyspaceResponse_replicationGroupStatuses
-
-var GetTableAutoScalingSettingsRequest = &sGetTableAutoScalingSettingsRequest
-var GetTableAutoScalingSettingsRequest_keyspaceName = &sGetTableAutoScalingSettingsRequest_keyspaceName
-var GetTableAutoScalingSettingsRequest_tableName = &sGetTableAutoScalingSettingsRequest_tableName
-
-var GetTableAutoScalingSettingsResponse = &sGetTableAutoScalingSettingsResponse
-var GetTableAutoScalingSettingsResponse_keyspaceName = &sGetTableAutoScalingSettingsResponse_keyspaceName
-var GetTableAutoScalingSettingsResponse_tableName = &sGetTableAutoScalingSettingsResponse_tableName
-var GetTableAutoScalingSettingsResponse_resourceArn = &sGetTableAutoScalingSettingsResponse_resourceArn
-var GetTableAutoScalingSettingsResponse_autoScalingSpecification = &sGetTableAutoScalingSettingsResponse_autoScalingSpecification
-var GetTableAutoScalingSettingsResponse_replicaSpecifications = &sGetTableAutoScalingSettingsResponse_replicaSpecifications
-
-var GetTableRequest = &sGetTableRequest
-var GetTableRequest_keyspaceName = &sGetTableRequest_keyspaceName
-var GetTableRequest_tableName = &sGetTableRequest_tableName
-
-var GetTableResponse = &sGetTableResponse
-var GetTableResponse_keyspaceName = &sGetTableResponse_keyspaceName
-var GetTableResponse_tableName = &sGetTableResponse_tableName
-var GetTableResponse_resourceArn = &sGetTableResponse_resourceArn
-var GetTableResponse_creationTimestamp = &sGetTableResponse_creationTimestamp
-var GetTableResponse_status = &sGetTableResponse_status
-var GetTableResponse_schemaDefinition = &sGetTableResponse_schemaDefinition
-var GetTableResponse_capacitySpecification = &sGetTableResponse_capacitySpecification
-var GetTableResponse_encryptionSpecification = &sGetTableResponse_encryptionSpecification
-var GetTableResponse_pointInTimeRecovery = &sGetTableResponse_pointInTimeRecovery
-var GetTableResponse_ttl = &sGetTableResponse_ttl
-var GetTableResponse_defaultTimeToLive = &sGetTableResponse_defaultTimeToLive
-var GetTableResponse_comment = &sGetTableResponse_comment
-var GetTableResponse_clientSideTimestamps = &sGetTableResponse_clientSideTimestamps
-var GetTableResponse_replicaSpecifications = &sGetTableResponse_replicaSpecifications
-var GetTableResponse_latestStreamArn = &sGetTableResponse_latestStreamArn
-var GetTableResponse_cdcSpecification = &sGetTableResponse_cdcSpecification
-var GetTableResponse_warmThroughputSpecification = &sGetTableResponse_warmThroughputSpecification
-
-var GetTypeRequest = &sGetTypeRequest
-var GetTypeRequest_keyspaceName = &sGetTypeRequest_keyspaceName
-var GetTypeRequest_typeName = &sGetTypeRequest_typeName
-
-var GetTypeResponse = &sGetTypeResponse
-var GetTypeResponse_keyspaceName = &sGetTypeResponse_keyspaceName
-var GetTypeResponse_typeName = &sGetTypeResponse_typeName
-var GetTypeResponse_fieldDefinitions = &sGetTypeResponse_fieldDefinitions
-var GetTypeResponse_lastModifiedTimestamp = &sGetTypeResponse_lastModifiedTimestamp
-var GetTypeResponse_status = &sGetTypeResponse_status
-var GetTypeResponse_directReferringTables = &sGetTypeResponse_directReferringTables
-var GetTypeResponse_directParentTypes = &sGetTypeResponse_directParentTypes
-var GetTypeResponse_maxNestingDepth = &sGetTypeResponse_maxNestingDepth
-var GetTypeResponse_keyspaceArn = &sGetTypeResponse_keyspaceArn
-
-var ListKeyspacesRequest = &sListKeyspacesRequest
-var ListKeyspacesRequest_nextToken = &sListKeyspacesRequest_nextToken
-var ListKeyspacesRequest_maxResults = &sListKeyspacesRequest_maxResults
-
-var ListKeyspacesResponse = &sListKeyspacesResponse
-var ListKeyspacesResponse_nextToken = &sListKeyspacesResponse_nextToken
-var ListKeyspacesResponse_keyspaces = &sListKeyspacesResponse_keyspaces
-
-var ListTablesRequest = &sListTablesRequest
-var ListTablesRequest_nextToken = &sListTablesRequest_nextToken
-var ListTablesRequest_maxResults = &sListTablesRequest_maxResults
-var ListTablesRequest_keyspaceName = &sListTablesRequest_keyspaceName
-
-var ListTablesResponse = &sListTablesResponse
-var ListTablesResponse_nextToken = &sListTablesResponse_nextToken
-var ListTablesResponse_tables = &sListTablesResponse_tables
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-var ListTagsForResourceRequest_nextToken = &sListTagsForResourceRequest_nextToken
-var ListTagsForResourceRequest_maxResults = &sListTagsForResourceRequest_maxResults
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_nextToken = &sListTagsForResourceResponse_nextToken
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var ListTypesRequest = &sListTypesRequest
-var ListTypesRequest_nextToken = &sListTypesRequest_nextToken
-var ListTypesRequest_maxResults = &sListTypesRequest_maxResults
-var ListTypesRequest_keyspaceName = &sListTypesRequest_keyspaceName
-
-var ListTypesResponse = &sListTypesResponse
-var ListTypesResponse_nextToken = &sListTypesResponse_nextToken
-var ListTypesResponse_types = &sListTypesResponse_types
-
-var RestoreTableRequest = &sRestoreTableRequest
-var RestoreTableRequest_sourceKeyspaceName = &sRestoreTableRequest_sourceKeyspaceName
-var RestoreTableRequest_sourceTableName = &sRestoreTableRequest_sourceTableName
-var RestoreTableRequest_targetKeyspaceName = &sRestoreTableRequest_targetKeyspaceName
-var RestoreTableRequest_targetTableName = &sRestoreTableRequest_targetTableName
-var RestoreTableRequest_restoreTimestamp = &sRestoreTableRequest_restoreTimestamp
-var RestoreTableRequest_capacitySpecificationOverride = &sRestoreTableRequest_capacitySpecificationOverride
-var RestoreTableRequest_encryptionSpecificationOverride = &sRestoreTableRequest_encryptionSpecificationOverride
-var RestoreTableRequest_pointInTimeRecoveryOverride = &sRestoreTableRequest_pointInTimeRecoveryOverride
-var RestoreTableRequest_tagsOverride = &sRestoreTableRequest_tagsOverride
-var RestoreTableRequest_autoScalingSpecification = &sRestoreTableRequest_autoScalingSpecification
-var RestoreTableRequest_replicaSpecifications = &sRestoreTableRequest_replicaSpecifications
-
-var RestoreTableResponse = &sRestoreTableResponse
-var RestoreTableResponse_restoredTableARN = &sRestoreTableResponse_restoredTableARN
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tags = &sUntagResourceRequest_tags
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateKeyspaceRequest = &sUpdateKeyspaceRequest
-var UpdateKeyspaceRequest_keyspaceName = &sUpdateKeyspaceRequest_keyspaceName
-var UpdateKeyspaceRequest_replicationSpecification = &sUpdateKeyspaceRequest_replicationSpecification
-var UpdateKeyspaceRequest_clientSideTimestamps = &sUpdateKeyspaceRequest_clientSideTimestamps
-
-var UpdateKeyspaceResponse = &sUpdateKeyspaceResponse
-var UpdateKeyspaceResponse_resourceArn = &sUpdateKeyspaceResponse_resourceArn
-
-var UpdateTableRequest = &sUpdateTableRequest
-var UpdateTableRequest_keyspaceName = &sUpdateTableRequest_keyspaceName
-var UpdateTableRequest_tableName = &sUpdateTableRequest_tableName
-var UpdateTableRequest_addColumns = &sUpdateTableRequest_addColumns
-var UpdateTableRequest_capacitySpecification = &sUpdateTableRequest_capacitySpecification
-var UpdateTableRequest_encryptionSpecification = &sUpdateTableRequest_encryptionSpecification
-var UpdateTableRequest_pointInTimeRecovery = &sUpdateTableRequest_pointInTimeRecovery
-var UpdateTableRequest_ttl = &sUpdateTableRequest_ttl
-var UpdateTableRequest_defaultTimeToLive = &sUpdateTableRequest_defaultTimeToLive
-var UpdateTableRequest_clientSideTimestamps = &sUpdateTableRequest_clientSideTimestamps
-var UpdateTableRequest_autoScalingSpecification = &sUpdateTableRequest_autoScalingSpecification
-var UpdateTableRequest_replicaSpecifications = &sUpdateTableRequest_replicaSpecifications
-var UpdateTableRequest_cdcSpecification = &sUpdateTableRequest_cdcSpecification
-var UpdateTableRequest_warmThroughputSpecification = &sUpdateTableRequest_warmThroughputSpecification
-
-var UpdateTableResponse = &sUpdateTableResponse
-var UpdateTableResponse_resourceArn = &sUpdateTableResponse_resourceArn
-
-var KeyspacesService = &smithy.ServiceSchema{Schema: &s_KeyspacesService, Version: "2022-02-10"}
+var soalN = s(&ioalN, nil, nil, kO, &eoalN)
+var sNef8 = s(&iNef8, nil, nil, kO, &eNef8)
+var sTw72 = s(&iTw72, nil, nil, kO, &eTw72)
+var sUGKS = s(&iUGKS, nil, nil, kO, &eUGKS)
+var sCotr = s(&iCotr, nil, nil, kO, &eCotr)
+var scT9g = s(&icT9g, nil, nil, kO, &ecT9g)
+var szHYe = s(&izHYe, nil, nil, kO, &ezHYe)
+var slKzl = s(&ilKzl, nil, nil, kO, &elKzl)
+var szPUE = s(&izPUE, nil, nil, kO, &ezPUE)
+var skQ1d = s(&ikQ1d, nil, nil, kO, &ekQ1d)
+var sSwF1 = s(&iSwF1, nil, nil, kO, &eSwF1)
+var s5URR = s(&i5URR, nil, nil, kO, &e5URR)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sQEaq = s(&iQEaq, nil, nil, kO, &eQEaq)
+var suVCu = s(&iuVCu, nil, nil, kO, &euVCu)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sdqXf = s(&idqXf, nil, nil, kO, &edqXf)
+var s7iWG = s(&i7iWG, nil, nil, kO, &e7iWG)
+var sKyCg = s(&iKyCg, nil, nil, kV, &eKyCg)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sv8pW = s(&iv8pW, nil, nil, ks, &ev8pW)
+var sHInX = s(&iHInX, &mHInX, nil, kT, &eHInX)
+var synpI = f("targetTrackingScalingPolicyConfiguration", &iIYGk, &mIYGk, nil, kT, &eynpI)
+var sbCXX = s(&ibCXX, &mbCXX, nil, kT, &ebCXX)
+var saDtt = f("autoScalingDisabled", &i3f4g, nil, nil, kz, &eaDtt)
+var sPHX5 = f("minimumUnits", &iimcU, nil, nil, kl, &ePHX5)
+var sjHWL = f("maximumUnits", &iimcU, nil, nil, kl, &ejHWL)
+var s9s0K = f("scalingPolicy", &iHInX, &mHInX, nil, kT, &e9s0K)
+var sFmNC = s(&iFmNC, &mFmNC, nil, kT, &eFmNC)
+var spv0f = f("writeCapacityAutoScaling", &ibCXX, &mbCXX, nil, kT, &epv0f)
+var sgJdb = f("readCapacityAutoScaling", &ibCXX, &mbCXX, nil, kT, &egJdb)
+var s3f4g = s(&i3f4g, nil, nil, kz, &e3f4g)
+var sxKqc = s(&ixKqc, &mxKqc, nil, kT, &exKqc)
+var sncFm = f("throughputMode", &i8hDy, nil, nil, ks, &encFm)
+var sq67Q = f("readCapacityUnits", &iimcU, nil, nil, kl, &eq67Q)
+var s50Qx = f("writeCapacityUnits", &iimcU, nil, nil, kl, &e50Qx)
+var svoYh = s(&ivoYh, &mvoYh, nil, kT, &evoYh)
+var sfLjS = f("throughputMode", &i8hDy, nil, nil, ks, &efLjS)
+var s8hjN = f("readCapacityUnits", &iimcU, nil, nil, kl, &e8hjN)
+var s0jit = f("writeCapacityUnits", &iimcU, nil, nil, kl, &e0jit)
+var swiOY = f("lastUpdateToPayPerRequestTimestamp", &inIVj, nil, nil, kt, &ewiOY)
+var simcU = s(&iimcU, nil, nil, kl, &eimcU)
+var sZXec = s(&iZXec, nil, nil, ks, &eZXec)
+var sy3M7 = s(&iy3M7, &my3M7, nil, kT, &ey3M7)
+var s0Evw = f("status", &iKpMA, nil, nil, ks, &e0Evw)
+var sUck7 = f("viewType", &iVNIG, nil, nil, ks, &eUck7)
+var sMMbp = f("tags", &ivT8A, &mvT8A, nil, kL, &eMMbp)
+var s4Ye1 = f("propagateTags", &iZXec, nil, nil, ks, &e4Ye1)
+var sacn4 = s(&iacn4, &macn4, nil, kT, &eacn4)
+var s90Ca = f("status", &iKpMA, nil, nil, ks, &e90Ca)
+var sGrdH = f("viewType", &iVNIG, nil, nil, ks, &eGrdH)
+var sKpMA = s(&iKpMA, nil, nil, ks, &eKpMA)
+var sB5mx = s(&iB5mx, &mB5mx, nil, kT, &eB5mx)
+var s8EOc = f("status", &iJhwX, nil, nil, ks, &e8EOc)
+var sJhwX = s(&iJhwX, nil, nil, ks, &eJhwX)
+var sxAMO = s(&ixAMO, &mxAMO, nil, kT, &exAMO)
+var sSu9e = f("name", &iLQh6, nil, nil, ks, &eSu9e)
+var shEfx = f("orderBy", &iUl7Y, nil, nil, ks, &ehEfx)
+var sYtfP = s(&iYtfP, &mYtfP, nil, kL, &eYtfP)
+var sNvPE = f("member", &ixAMO, &mxAMO, nil, kT, &eNvPE)
+var snPAu = s(&inPAu, &mnPAu, nil, kT, &enPAu)
+var sqmDG = f("name", &iLQh6, nil, nil, ks, &eqmDG)
+var sSN0W = f("type", &iLQh6, nil, nil, ks, &eSN0W)
+var s0ZGH = s(&i0ZGH, &m0ZGH, nil, kL, &e0ZGH)
+var sEPwh = f("member", &inPAu, &mnPAu, nil, kT, &eEPwh)
+var sdToh = s(&idToh, &mdToh, nil, kT, &edToh)
+var sm9Yy = f("message", &pString, nil, nil, ks, &em9Yy)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var srO5f = s(&irO5f, nil, nil, ki, &erO5f)
+var sZ5S1 = s(&iZ5S1, nil, nil, ki, &eZ5S1)
+var sS5Cm = s(&iS5Cm, nil, nil, kx, &eS5Cm)
+var sZJBM = s(&iZJBM, &mZJBM, nil, kT, &eZJBM)
+var sIj35 = f("type", &iW71I, nil, nil, ks, &eIj35)
+var si2E0 = f("kmsKeyIdentifier", &icjXD, nil, nil, ks, &ei2E0)
+var sW71I = s(&iW71I, nil, nil, ks, &eW71I)
+var sHFvG = s(&iHFvG, &mHFvG, nil, kT, &eHFvG)
+var sDoe4 = f("name", &iLQh6, nil, nil, ks, &eDoe4)
+var s9wuV = f("type", &iLQh6, nil, nil, ks, &e9wuV)
+var s2bHu = s(&i2bHu, &m2bHu, nil, kL, &e2bHu)
+var sCK4G = f("member", &iHFvG, &mHFvG, nil, kT, &eCK4G)
+var sLQh6 = s(&iLQh6, nil, nil, ks, &eLQh6)
+var sTJcy = s(&iTJcy, nil, nil, ki, &eTJcy)
+var sw1MU = s(&iw1MU, &mw1MU, &t3, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sRyQS = s(&iRyQS, nil, nil, ks, &eRyQS)
+var sn57W = s(&in57W, nil, nil, ks, &en57W)
+var sOnFR = s(&iOnFR, &mOnFR, nil, kT, &eOnFR)
+var snu62 = f("keyspaceName", &iRyQS, nil, nil, ks, &enu62)
+var sgcNy = f("resourceArn", &iv8pW, nil, nil, ks, &egcNy)
+var snci4 = f("replicationStrategy", &i2lFE, nil, nil, ks, &enci4)
+var sxUmu = f("replicationRegions", &isdQy, &msdQy, nil, kL, &exUmu)
+var seMQp = s(&ieMQp, &meMQp, nil, kL, &eeMQp)
+var s3auG = f("member", &iOnFR, &mOnFR, nil, kT, &e3auG)
+var scjXD = s(&icjXD, nil, nil, ks, &ecjXD)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var siDS4 = s(&iiDS4, &miDS4, nil, kT, &eiDS4)
+var svzeR = f("name", &iLQh6, nil, nil, ks, &evzeR)
+var se0w1 = s(&ie0w1, &me0w1, nil, kL, &ee0w1)
+var sEmUs = f("member", &iiDS4, &miDS4, nil, kT, &eEmUs)
+var saPGB = s(&iaPGB, &maPGB, nil, kT, &eaPGB)
+var sIhd8 = f("status", &i8fgS, nil, nil, ks, &eIhd8)
+var s8fgS = s(&i8fgS, nil, nil, ks, &e8fgS)
+var sG6wd = s(&iG6wd, &mG6wd, nil, kT, &eG6wd)
+var s0DdG = f("status", &i8fgS, nil, nil, ks, &e0DdG)
+var sLQ4u = f("earliestRestorableTimestamp", &inIVj, nil, nil, kt, &eLQ4u)
+var sWQlm = s(&iWQlm, nil, nil, ks, &eWQlm)
+var ssdQy = s(&isdQy, &msdQy, nil, kL, &esdQy)
+var sUvp0 = f("member", &iWQlm, nil, nil, ks, &eUvp0)
+var sWxU7 = s(&iWxU7, &mWxU7, nil, kT, &eWxU7)
+var sPEdp = f("region", &iWQlm, nil, nil, ks, &ePEdp)
+var s7w5U = f("autoScalingSpecification", &iFmNC, &mFmNC, nil, kT, &e7w5U)
+var sKCub = s(&iKCub, &mKCub, nil, kL, &eKCub)
+var sMQme = f("member", &iWxU7, &mWxU7, nil, kT, &eMQme)
+var sL5f3 = s(&iL5f3, &mL5f3, nil, kT, &eL5f3)
+var sqmmc = f("region", &iWQlm, nil, nil, ks, &eqmmc)
+var sM46G = f("readCapacityUnits", &iimcU, nil, nil, kl, &eM46G)
+var sJ3Uj = f("readCapacityAutoScaling", &ibCXX, &mbCXX, nil, kT, &eJ3Uj)
+var s9c55 = s(&i9c55, &m9c55, nil, kL, &e9c55)
+var sp07V = f("member", &iL5f3, &mL5f3, nil, kT, &ep07V)
+var s5yDN = s(&i5yDN, &m5yDN, nil, kT, &e5yDN)
+var sKqHd = f("region", &iWQlm, nil, nil, ks, &eKqHd)
+var sfCHu = f("status", &iUzqM, nil, nil, ks, &efCHu)
+var sPZHq = f("capacitySpecification", &ivoYh, &mvoYh, nil, kT, &ePZHq)
+var sMF6d = f("warmThroughputSpecification", &iRv03, &mRv03, nil, kT, &eMF6d)
+var sImZg = s(&iImZg, &mImZg, nil, kL, &eImZg)
+var s86Nc = f("member", &i5yDN, &m5yDN, nil, kT, &e86Nc)
+var sZPra = s(&iZPra, &mZPra, nil, kT, &eZPra)
+var sppjl = f("region", &iWQlm, nil, nil, ks, &eppjl)
+var slnwr = f("keyspaceStatus", &in57W, nil, nil, ks, &elnwr)
+var sljqJ = f("tablesReplicationProgress", &iRnFA, nil, nil, ks, &eljqJ)
+var sL87H = s(&iL87H, &mL87H, nil, kL, &eL87H)
+var snOcG = f("member", &iZPra, &mZPra, nil, kT, &enOcG)
+var s8GgI = s(&i8GgI, &m8GgI, nil, kT, &e8GgI)
+var sy2YD = f("replicationStrategy", &i2lFE, nil, nil, ks, &ey2YD)
+var swSrN = f("regionList", &isdQy, &msdQy, nil, kL, &ewSrN)
+var svunP = s(&ivunP, &mvunP, &t4, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sempq = f("resourceArn", &iv8pW, nil, nil, ks, &eempq)
+var s2lFE = s(&i2lFE, nil, nil, ks, &e2lFE)
+var sGstC = s(&iGstC, &mGstC, nil, kT, &eGstC)
+var scomB = f("allColumns", &i0ZGH, &m0ZGH, nil, kL, &ecomB)
+var sjQdn = f("partitionKeys", &ie0w1, &me0w1, nil, kL, &ejQdn)
+var sYh4A = f("clusteringKeys", &iYtfP, &mYtfP, nil, kL, &eYh4A)
+var s4qmU = f("staticColumns", &i5dbj, &m5dbj, nil, kL, &e4qmU)
+var s0a0b = s(&i0a0b, &m0a0b, &t5, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sUl7Y = s(&iUl7Y, nil, nil, ks, &eUl7Y)
+var sUPCM = s(&iUPCM, &mUPCM, nil, kT, &eUPCM)
+var sHZrl = f("name", &iLQh6, nil, nil, ks, &eHZrl)
+var s5dbj = s(&i5dbj, &m5dbj, nil, kL, &e5dbj)
+var sJWad = f("member", &iUPCM, &mUPCM, nil, kT, &eJWad)
+var sUMww = s(&iUMww, nil, nil, ks, &eUMww)
+var sOEXD = s(&iOEXD, nil, nil, ks, &eOEXD)
+var sUExf = s(&iUExf, &mUExf, nil, kL, &eUExf)
+var s8h7e = f("member", &iOEXD, nil, nil, ks, &e8h7e)
+var sRnFA = s(&iRnFA, nil, nil, ks, &eRnFA)
+var sUzqM = s(&iUzqM, nil, nil, ks, &eUzqM)
+var sonwP = s(&ionwP, &monwP, nil, kT, &eonwP)
+var sAxC0 = f("keyspaceName", &iRyQS, nil, nil, ks, &eAxC0)
+var sJA6S = f("tableName", &iOEXD, nil, nil, ks, &eJA6S)
+var sTP9L = f("resourceArn", &iv8pW, nil, nil, ks, &eTP9L)
+var sDI5t = s(&iDI5t, &mDI5t, nil, kL, &eDI5t)
+var sGeAh = f("member", &ionwP, &monwP, nil, kT, &eGeAh)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sIYGk = s(&iIYGk, &mIYGk, nil, kT, &eIYGk)
+var s5G2t = f("disableScaleIn", &i3f4g, nil, nil, kz, &e5G2t)
+var szI6h = f("scaleInCooldown", &iTJcy, nil, nil, ki, &ezI6h)
+var sO4Se = f("scaleOutCooldown", &iTJcy, nil, nil, ki, &eO4Se)
+var s0sQU = f("targetValue", &iS5Cm, nil, nil, kx, &e0sQU)
+var s8hDy = s(&i8hDy, nil, nil, ks, &e8hDy)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sItNr = s(&iItNr, &mItNr, nil, kT, &eItNr)
+var sUorl = f("status", &iebel, nil, nil, ks, &eUorl)
+var sebel = s(&iebel, nil, nil, ks, &eebel)
+var sBrYd = s(&iBrYd, nil, nil, ks, &eBrYd)
+var sVqSC = s(&iVqSC, &mVqSC, nil, kL, &eVqSC)
+var sy6LB = f("member", &iBrYd, nil, nil, ks, &ey6LB)
+var sFs1x = s(&iFs1x, nil, nil, ks, &eFs1x)
+var sOfYK = s(&iOfYK, &mOfYK, &t6, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sVNIG = s(&iVNIG, nil, nil, ks, &eVNIG)
+var sptcs = s(&iptcs, &mptcs, nil, kT, &eptcs)
+var sWu20 = f("readUnitsPerSecond", &pLong, nil, nil, kl, &eWu20)
+var siCYT = f("writeUnitsPerSecond", &pLong, nil, nil, kl, &eiCYT)
+var sRv03 = s(&iRv03, &mRv03, nil, kT, &eRv03)
+var sT9iB = f("readUnitsPerSecond", &pLong, nil, nil, kl, &eT9iB)
+var shLaY = f("writeUnitsPerSecond", &pLong, nil, nil, kl, &ehLaY)
+var sMZC9 = f("status", &ig8DE, nil, nil, ks, &eMZC9)
+var sg8DE = s(&ig8DE, nil, nil, ks, &eg8DE)
+var sUzzX = s(&iUzzX, &mUzzX, nil, kT, &eUzzX)
+var sMwHe = f("keyspaceName", &iRyQS, nil, nil, ks, &eMwHe)
+var szzPr = f("tags", &ivT8A, &mvT8A, nil, kL, &ezzPr)
+var s25jE = f("replicationSpecification", &i8GgI, &m8GgI, nil, kT, &e25jE)
+var si9jA = s(&ii9jA, &mi9jA, nil, kT, &ei9jA)
+var swCgE = f("resourceArn", &iv8pW, nil, nil, ks, &ewCgE)
+var s2g1J = s(&i2g1J, &m2g1J, nil, kT, &e2g1J)
+var s345q = f("keyspaceName", &iRyQS, nil, nil, ks, &e345q)
+var sEmvX = f("tableName", &iOEXD, nil, nil, ks, &eEmvX)
+var sKDOZ = f("schemaDefinition", &iGstC, &mGstC, nil, kT, &eKDOZ)
+var syNUZ = f("comment", &idToh, &mdToh, nil, kT, &eyNUZ)
+var sGySn = f("capacitySpecification", &ixKqc, &mxKqc, nil, kT, &eGySn)
+var sGLmu = f("encryptionSpecification", &iZJBM, &mZJBM, nil, kT, &eGLmu)
+var sO2Bh = f("pointInTimeRecovery", &iaPGB, &maPGB, nil, kT, &eO2Bh)
+var sqKLI = f("ttl", &iItNr, &mItNr, nil, kT, &eqKLI)
+var ssrMk = f("defaultTimeToLive", &irO5f, nil, nil, ki, &esrMk)
+var sNI2l = f("tags", &ivT8A, &mvT8A, nil, kL, &eNI2l)
+var sS8Uu = f("clientSideTimestamps", &iB5mx, &mB5mx, nil, kT, &eS8Uu)
+var s4Sh0 = f("autoScalingSpecification", &iFmNC, &mFmNC, nil, kT, &e4Sh0)
+var sEXr1 = f("replicaSpecifications", &i9c55, &m9c55, nil, kL, &eEXr1)
+var s4drY = f("cdcSpecification", &iy3M7, &my3M7, nil, kT, &e4drY)
+var se3jU = f("warmThroughputSpecification", &iptcs, &mptcs, nil, kT, &ee3jU)
+var sxTH4 = s(&ixTH4, &mxTH4, nil, kT, &exTH4)
+var sagT4 = f("resourceArn", &iv8pW, nil, nil, ks, &eagT4)
+var sQEWQ = s(&iQEWQ, &mQEWQ, nil, kT, &eQEWQ)
+var sBrZK = f("keyspaceName", &iRyQS, nil, nil, ks, &eBrZK)
+var sAGB2 = f("typeName", &iBrYd, nil, nil, ks, &eAGB2)
+var sJXOt = f("fieldDefinitions", &i2bHu, &m2bHu, nil, kL, &eJXOt)
+var sUKoV = s(&iUKoV, &mUKoV, nil, kT, &eUKoV)
+var sxW8Q = f("keyspaceArn", &iv8pW, nil, nil, ks, &exW8Q)
+var sfVUD = f("typeName", &iBrYd, nil, nil, ks, &efVUD)
+var sYuGH = s(&iYuGH, &mYuGH, nil, kT, &eYuGH)
+var sOTq1 = f("keyspaceName", &iRyQS, nil, nil, ks, &eOTq1)
+var sbe0O = s(&ibe0O, nil, nil, kT, &ebe0O)
+var sNRts = s(&iNRts, &mNRts, nil, kT, &eNRts)
+var skZD2 = f("keyspaceName", &iRyQS, nil, nil, ks, &ekZD2)
+var sPsGL = f("tableName", &iOEXD, nil, nil, ks, &ePsGL)
+var skWOc = s(&ikWOc, nil, nil, kT, &ekWOc)
+var shHn6 = s(&ihHn6, &mhHn6, nil, kT, &ehHn6)
+var sWcSz = f("keyspaceName", &iRyQS, nil, nil, ks, &eWcSz)
+var sbatp = f("typeName", &iBrYd, nil, nil, ks, &ebatp)
+var suK7j = s(&iuK7j, &muK7j, nil, kT, &euK7j)
+var sskDK = f("keyspaceArn", &iv8pW, nil, nil, ks, &eskDK)
+var sBZ1P = f("typeName", &iBrYd, nil, nil, ks, &eBZ1P)
+var sdIqV = s(&idIqV, &mdIqV, nil, kT, &edIqV)
+var sOewH = f("keyspaceName", &iRyQS, nil, nil, ks, &eOewH)
+var sXEp6 = s(&iXEp6, &mXEp6, nil, kT, &eXEp6)
+var sQHrL = f("keyspaceName", &iRyQS, nil, nil, ks, &eQHrL)
+var sy7P0 = f("resourceArn", &iv8pW, nil, nil, ks, &ey7P0)
+var s9eC7 = f("replicationStrategy", &i2lFE, nil, nil, ks, &e9eC7)
+var sG8dM = f("replicationRegions", &isdQy, &msdQy, nil, kL, &eG8dM)
+var soqe3 = f("replicationGroupStatuses", &iL87H, &mL87H, nil, kL, &eoqe3)
+var szFd8 = s(&izFd8, &mzFd8, nil, kT, &ezFd8)
+var s4mdd = f("keyspaceName", &iRyQS, nil, nil, ks, &e4mdd)
+var sO5TS = f("tableName", &iOEXD, nil, nil, ks, &eO5TS)
+var s42Eq = s(&i42Eq, &m42Eq, nil, kT, &e42Eq)
+var sw6Gn = f("keyspaceName", &iRyQS, nil, nil, ks, &ew6Gn)
+var s2WgJ = f("tableName", &iOEXD, nil, nil, ks, &e2WgJ)
+var szz8R = f("resourceArn", &iv8pW, nil, nil, ks, &ezz8R)
+var smIdb = f("autoScalingSpecification", &iFmNC, &mFmNC, nil, kT, &emIdb)
+var soLly = f("replicaSpecifications", &iKCub, &mKCub, nil, kL, &eoLly)
+var sWmQf = s(&iWmQf, &mWmQf, nil, kT, &eWmQf)
+var s02YE = f("keyspaceName", &iRyQS, nil, nil, ks, &e02YE)
+var scnPs = f("tableName", &iOEXD, nil, nil, ks, &ecnPs)
+var s9OwR = s(&i9OwR, &m9OwR, nil, kT, &e9OwR)
+var sd43G = f("keyspaceName", &iRyQS, nil, nil, ks, &ed43G)
+var sO2yY = f("tableName", &iOEXD, nil, nil, ks, &eO2yY)
+var sZeoo = f("resourceArn", &iv8pW, nil, nil, ks, &eZeoo)
+var sTWgJ = f("creationTimestamp", &inIVj, nil, nil, kt, &eTWgJ)
+var sY6LY = f("status", &iUzqM, nil, nil, ks, &eY6LY)
+var sEb6D = f("schemaDefinition", &iGstC, &mGstC, nil, kT, &eEb6D)
+var soa32 = f("capacitySpecification", &ivoYh, &mvoYh, nil, kT, &eoa32)
+var sJlS6 = f("encryptionSpecification", &iZJBM, &mZJBM, nil, kT, &eJlS6)
+var sI8FG = f("pointInTimeRecovery", &iG6wd, &mG6wd, nil, kT, &eI8FG)
+var sCwi5 = f("ttl", &iItNr, &mItNr, nil, kT, &eCwi5)
+var sBz6I = f("defaultTimeToLive", &irO5f, nil, nil, ki, &eBz6I)
+var sFJ8q = f("comment", &idToh, &mdToh, nil, kT, &eFJ8q)
+var sYrtm = f("clientSideTimestamps", &iB5mx, &mB5mx, nil, kT, &eYrtm)
+var szUDf = f("replicaSpecifications", &iImZg, &mImZg, nil, kL, &ezUDf)
+var sldJV = f("latestStreamArn", &iUMww, nil, nil, ks, &eldJV)
+var sWK3c = f("cdcSpecification", &iacn4, &macn4, nil, kT, &eWK3c)
+var sXsGf = f("warmThroughputSpecification", &iRv03, &mRv03, nil, kT, &eXsGf)
+var swpQg = s(&iwpQg, &mwpQg, nil, kT, &ewpQg)
+var sJZcr = f("keyspaceName", &iRyQS, nil, nil, ks, &eJZcr)
+var sqWlw = f("typeName", &iBrYd, nil, nil, ks, &eqWlw)
+var sYqT1 = s(&iYqT1, &mYqT1, nil, kT, &eYqT1)
+var sONoh = f("keyspaceName", &iRyQS, nil, nil, ks, &eONoh)
+var s65Mc = f("typeName", &iBrYd, nil, nil, ks, &e65Mc)
+var s9RpZ = f("fieldDefinitions", &i2bHu, &m2bHu, nil, kL, &e9RpZ)
+var sL8hX = f("lastModifiedTimestamp", &inIVj, nil, nil, kt, &eL8hX)
+var sT9Nd = f("status", &iFs1x, nil, nil, ks, &eT9Nd)
+var sRCbF = f("directReferringTables", &iUExf, &mUExf, nil, kL, &eRCbF)
+var siy5D = f("directParentTypes", &iVqSC, &mVqSC, nil, kL, &eiy5D)
+var svbEJ = f("maxNestingDepth", &iZ5S1, nil, nil, ki, &evbEJ)
+var sIFc9 = f("keyspaceArn", &iv8pW, nil, nil, ks, &eIFc9)
+var sFY8s = s(&iFY8s, &mFY8s, nil, kT, &eFY8s)
+var sXX00 = f("nextToken", &iEW8R, nil, nil, ks, &eXX00)
+var shAx9 = f("maxResults", &iXYwW, nil, nil, ki, &ehAx9)
+var svMLe = s(&ivMLe, &mvMLe, nil, kT, &evMLe)
+var spTlW = f("nextToken", &iEW8R, nil, nil, ks, &epTlW)
+var swkSS = f("keyspaces", &ieMQp, &meMQp, nil, kL, &ewkSS)
+var sWriL = s(&iWriL, &mWriL, nil, kT, &eWriL)
+var sgbqy = f("nextToken", &iEW8R, nil, nil, ks, &egbqy)
+var sa1Uu = f("maxResults", &iXYwW, nil, nil, ki, &ea1Uu)
+var sxuj1 = f("keyspaceName", &iRyQS, nil, nil, ks, &exuj1)
+var snhC4 = s(&inhC4, &mnhC4, nil, kT, &enhC4)
+var s5KH0 = f("nextToken", &iEW8R, nil, nil, ks, &e5KH0)
+var sjNr5 = f("tables", &iDI5t, &mDI5t, nil, kL, &ejNr5)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iv8pW, nil, nil, ks, &er9js)
+var sIE1J = f("nextToken", &iEW8R, nil, nil, ks, &eIE1J)
+var sWiXI = f("maxResults", &iXYwW, nil, nil, ki, &eWiXI)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sMg7Z = f("nextToken", &iEW8R, nil, nil, ks, &eMg7Z)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var s9Qwo = s(&i9Qwo, &m9Qwo, nil, kT, &e9Qwo)
+var spwao = f("nextToken", &iEW8R, nil, nil, ks, &epwao)
+var sMeSK = f("maxResults", &iXYwW, nil, nil, ki, &eMeSK)
+var s1PTn = f("keyspaceName", &iRyQS, nil, nil, ks, &e1PTn)
+var srxKq = s(&irxKq, &mrxKq, nil, kT, &erxKq)
+var sg6ie = f("nextToken", &iEW8R, nil, nil, ks, &eg6ie)
+var siv5p = f("types", &iVqSC, &mVqSC, nil, kL, &eiv5p)
+var sxUCt = s(&ixUCt, &mxUCt, nil, kT, &exUCt)
+var sNJkk = f("sourceKeyspaceName", &iRyQS, nil, nil, ks, &eNJkk)
+var sdLBd = f("sourceTableName", &iOEXD, nil, nil, ks, &edLBd)
+var s6LNK = f("targetKeyspaceName", &iRyQS, nil, nil, ks, &e6LNK)
+var sG9F7 = f("targetTableName", &iOEXD, nil, nil, ks, &eG9F7)
+var s4kxr = f("restoreTimestamp", &inIVj, nil, nil, kt, &e4kxr)
+var sNcQW = f("capacitySpecificationOverride", &ixKqc, &mxKqc, nil, kT, &eNcQW)
+var s0qV1 = f("encryptionSpecificationOverride", &iZJBM, &mZJBM, nil, kT, &e0qV1)
+var s0SLn = f("pointInTimeRecoveryOverride", &iaPGB, &maPGB, nil, kT, &e0SLn)
+var sqWqp = f("tagsOverride", &ivT8A, &mvT8A, nil, kL, &eqWqp)
+var sR0WG = f("autoScalingSpecification", &iFmNC, &mFmNC, nil, kT, &eR0WG)
+var sHQwX = f("replicaSpecifications", &i9c55, &m9c55, nil, kL, &eHQwX)
+var sNmS7 = s(&iNmS7, &mNmS7, nil, kT, &eNmS7)
+var sj5ir = f("restoredTableARN", &iv8pW, nil, nil, ks, &ej5ir)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iv8pW, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iv8pW, nil, nil, ks, &e0qZ7)
+var sJlWj = f("tags", &ivT8A, &mvT8A, nil, kL, &eJlWj)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sEogU = s(&iEogU, &mEogU, nil, kT, &eEogU)
+var sJT4r = f("keyspaceName", &iRyQS, nil, nil, ks, &eJT4r)
+var sqPlq = f("replicationSpecification", &i8GgI, &m8GgI, nil, kT, &eqPlq)
+var sNfvj = f("clientSideTimestamps", &iB5mx, &mB5mx, nil, kT, &eNfvj)
+var sIPs1 = s(&iIPs1, &mIPs1, nil, kT, &eIPs1)
+var s2bAa = f("resourceArn", &iv8pW, nil, nil, ks, &e2bAa)
+var siBQV = s(&iiBQV, &miBQV, nil, kT, &eiBQV)
+var s0PvQ = f("keyspaceName", &iRyQS, nil, nil, ks, &e0PvQ)
+var sAPuU = f("tableName", &iOEXD, nil, nil, ks, &eAPuU)
+var sLiUn = f("addColumns", &i0ZGH, &m0ZGH, nil, kL, &eLiUn)
+var s9o8x = f("capacitySpecification", &ixKqc, &mxKqc, nil, kT, &e9o8x)
+var sH2FX = f("encryptionSpecification", &iZJBM, &mZJBM, nil, kT, &eH2FX)
+var ss6U0 = f("pointInTimeRecovery", &iaPGB, &maPGB, nil, kT, &es6U0)
+var s0uYU = f("ttl", &iItNr, &mItNr, nil, kT, &e0uYU)
+var skgC3 = f("defaultTimeToLive", &irO5f, nil, nil, ki, &ekgC3)
+var sNcau = f("clientSideTimestamps", &iB5mx, &mB5mx, nil, kT, &eNcau)
+var sLfwb = f("autoScalingSpecification", &iFmNC, &mFmNC, nil, kT, &eLfwb)
+var sgi3F = f("replicaSpecifications", &i9c55, &m9c55, nil, kL, &egi3F)
+var sqAcd = f("cdcSpecification", &iy3M7, &my3M7, nil, kT, &eqAcd)
+var seebn = f("warmThroughputSpecification", &iptcs, &mptcs, nil, kT, &eeebn)
+var sgaIz = s(&igaIz, &mgaIz, nil, kT, &egaIz)
+var srLNZ = f("resourceArn", &iv8pW, nil, nil, ks, &erLNZ)
+
+var CreateKeyspace = &soalN
+
+var CreateTable = &sNef8
+
+var CreateType = &sTw72
+
+var DeleteKeyspace = &sUGKS
+
+var DeleteTable = &sCotr
+
+var DeleteType = &scT9g
+
+var GetKeyspace = &szHYe
+
+var GetTable = &slKzl
+
+var GetTableAutoScalingSettings = &szPUE
+
+var GetType = &skQ1d
+
+var ListKeyspaces = &sSwF1
+
+var ListTables = &s5URR
+
+var ListTagsForResource = &sM9Sf
+
+var ListTypes = &sQEaq
+
+var RestoreTable = &suVCu
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateKeyspace = &sdqXf
+
+var UpdateTable = &s7iWG
+
+var _KeyspacesService = &sKyCg
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _ARN = &sv8pW
+
+var AutoScalingPolicy = &sHInX
+var AutoScalingPolicy_targetTrackingScalingPolicyConfiguration = &synpI
+
+var AutoScalingSettings = &sbCXX
+var AutoScalingSettings_autoScalingDisabled = &saDtt
+var AutoScalingSettings_minimumUnits = &sPHX5
+var AutoScalingSettings_maximumUnits = &sjHWL
+var AutoScalingSettings_scalingPolicy = &s9s0K
+
+var AutoScalingSpecification = &sFmNC
+var AutoScalingSpecification_writeCapacityAutoScaling = &spv0f
+var AutoScalingSpecification_readCapacityAutoScaling = &sgJdb
+
+var _BooleanObject = &s3f4g
+
+var CapacitySpecification = &sxKqc
+var CapacitySpecification_throughputMode = &sncFm
+var CapacitySpecification_readCapacityUnits = &sq67Q
+var CapacitySpecification_writeCapacityUnits = &s50Qx
+
+var CapacitySpecificationSummary = &svoYh
+var CapacitySpecificationSummary_throughputMode = &sfLjS
+var CapacitySpecificationSummary_readCapacityUnits = &s8hjN
+var CapacitySpecificationSummary_writeCapacityUnits = &s0jit
+var CapacitySpecificationSummary_lastUpdateToPayPerRequestTimestamp = &swiOY
+
+var _CapacityUnits = &simcU
+
+var _CdcPropagateTags = &sZXec
+
+var CdcSpecification = &sy3M7
+var CdcSpecification_status = &s0Evw
+var CdcSpecification_viewType = &sUck7
+var CdcSpecification_tags = &sMMbp
+var CdcSpecification_propagateTags = &s4Ye1
+
+var CdcSpecificationSummary = &sacn4
+var CdcSpecificationSummary_status = &s90Ca
+var CdcSpecificationSummary_viewType = &sGrdH
+
+var _CdcStatus = &sKpMA
+
+var ClientSideTimestamps = &sB5mx
+var ClientSideTimestamps_status = &s8EOc
+
+var _ClientSideTimestampsStatus = &sJhwX
+
+var ClusteringKey = &sxAMO
+var ClusteringKey_name = &sSu9e
+var ClusteringKey_orderBy = &shEfx
+
+var _ClusteringKeyList = &sYtfP
+var _ClusteringKeyList_member = &sNvPE
+
+var ColumnDefinition = &snPAu
+var ColumnDefinition_name = &sqmDG
+var ColumnDefinition_type = &sSN0W
+
+var _ColumnDefinitionList = &s0ZGH
+var _ColumnDefinitionList_member = &sEPwh
+
+var Comment = &sdToh
+var Comment_message = &sm9Yy
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _DefaultTimeToLive = &srO5f
+
+var _Depth = &sZ5S1
+
+var _DoubleObject = &sS5Cm
+
+var EncryptionSpecification = &sZJBM
+var EncryptionSpecification_type = &sIj35
+var EncryptionSpecification_kmsKeyIdentifier = &si2E0
+
+var _EncryptionType = &sW71I
+
+var FieldDefinition = &sHFvG
+var FieldDefinition_name = &sDoe4
+var FieldDefinition_type = &s9wuV
+
+var _FieldList = &s2bHu
+var _FieldList_member = &sCK4G
+
+var _GenericString = &sLQh6
+
+var _IntegerObject = &sTJcy
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _KeyspaceName = &sRyQS
+
+var _KeyspaceStatus = &sn57W
+
+var KeyspaceSummary = &sOnFR
+var KeyspaceSummary_keyspaceName = &snu62
+var KeyspaceSummary_resourceArn = &sgcNy
+var KeyspaceSummary_replicationStrategy = &snci4
+var KeyspaceSummary_replicationRegions = &sxUmu
+
+var _KeyspaceSummaryList = &seMQp
+var _KeyspaceSummaryList_member = &s3auG
+
+var _kmsKeyARN = &scjXD
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var PartitionKey = &siDS4
+var PartitionKey_name = &svzeR
+
+var _PartitionKeyList = &se0w1
+var _PartitionKeyList_member = &sEmUs
+
+var PointInTimeRecovery = &saPGB
+var PointInTimeRecovery_status = &sIhd8
+
+var _PointInTimeRecoveryStatus = &s8fgS
+
+var PointInTimeRecoverySummary = &sG6wd
+var PointInTimeRecoverySummary_status = &s0DdG
+var PointInTimeRecoverySummary_earliestRestorableTimestamp = &sLQ4u
+
+var _region = &sWQlm
+
+var _RegionList = &ssdQy
+var _RegionList_member = &sUvp0
+
+var ReplicaAutoScalingSpecification = &sWxU7
+var ReplicaAutoScalingSpecification_region = &sPEdp
+var ReplicaAutoScalingSpecification_autoScalingSpecification = &s7w5U
+
+var _ReplicaAutoScalingSpecificationList = &sKCub
+var _ReplicaAutoScalingSpecificationList_member = &sMQme
+
+var ReplicaSpecification = &sL5f3
+var ReplicaSpecification_region = &sqmmc
+var ReplicaSpecification_readCapacityUnits = &sM46G
+var ReplicaSpecification_readCapacityAutoScaling = &sJ3Uj
+
+var _ReplicaSpecificationList = &s9c55
+var _ReplicaSpecificationList_member = &sp07V
+
+var ReplicaSpecificationSummary = &s5yDN
+var ReplicaSpecificationSummary_region = &sKqHd
+var ReplicaSpecificationSummary_status = &sfCHu
+var ReplicaSpecificationSummary_capacitySpecification = &sPZHq
+var ReplicaSpecificationSummary_warmThroughputSpecification = &sMF6d
+
+var _ReplicaSpecificationSummaryList = &sImZg
+var _ReplicaSpecificationSummaryList_member = &s86Nc
+
+var ReplicationGroupStatus = &sZPra
+var ReplicationGroupStatus_region = &sppjl
+var ReplicationGroupStatus_keyspaceStatus = &slnwr
+var ReplicationGroupStatus_tablesReplicationProgress = &sljqJ
+
+var _ReplicationGroupStatusList = &sL87H
+var _ReplicationGroupStatusList_member = &snOcG
+
+var ReplicationSpecification = &s8GgI
+var ReplicationSpecification_replicationStrategy = &sy2YD
+var ReplicationSpecification_regionList = &swSrN
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceArn = &sempq
+
+var _rs = &s2lFE
+
+var SchemaDefinition = &sGstC
+var SchemaDefinition_allColumns = &scomB
+var SchemaDefinition_partitionKeys = &sjQdn
+var SchemaDefinition_clusteringKeys = &sYh4A
+var SchemaDefinition_staticColumns = &s4qmU
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _SortOrder = &sUl7Y
+
+var StaticColumn = &sUPCM
+var StaticColumn_name = &sHZrl
+
+var _StaticColumnList = &s5dbj
+var _StaticColumnList_member = &sJWad
+
+var _StreamArn = &sUMww
+
+var _TableName = &sOEXD
+
+var _TableNameList = &sUExf
+var _TableNameList_member = &s8h7e
+
+var _TablesReplicationProgress = &sRnFA
+
+var _TableStatus = &sUzqM
+
+var TableSummary = &sonwP
+var TableSummary_keyspaceName = &sAxC0
+var TableSummary_tableName = &sJA6S
+var TableSummary_resourceArn = &sTP9L
+
+var _TableSummaryList = &sDI5t
+var _TableSummaryList_member = &sGeAh
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TargetTrackingScalingPolicyConfiguration = &sIYGk
+var TargetTrackingScalingPolicyConfiguration_disableScaleIn = &s5G2t
+var TargetTrackingScalingPolicyConfiguration_scaleInCooldown = &szI6h
+var TargetTrackingScalingPolicyConfiguration_scaleOutCooldown = &sO4Se
+var TargetTrackingScalingPolicyConfiguration_targetValue = &s0sQU
+
+var _ThroughputMode = &s8hDy
+
+var _Timestamp = &snIVj
+
+var TimeToLive = &sItNr
+var TimeToLive_status = &sUorl
+
+var _TimeToLiveStatus = &sebel
+
+var _TypeName = &sBrYd
+
+var _TypeNameList = &sVqSC
+var _TypeNameList_member = &sy6LB
+
+var _TypeStatus = &sFs1x
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _ViewType = &sVNIG
+
+var WarmThroughputSpecification = &sptcs
+var WarmThroughputSpecification_readUnitsPerSecond = &sWu20
+var WarmThroughputSpecification_writeUnitsPerSecond = &siCYT
+
+var WarmThroughputSpecificationSummary = &sRv03
+var WarmThroughputSpecificationSummary_readUnitsPerSecond = &sT9iB
+var WarmThroughputSpecificationSummary_writeUnitsPerSecond = &shLaY
+var WarmThroughputSpecificationSummary_status = &sMZC9
+
+var _WarmThroughputStatus = &sg8DE
+
+var CreateKeyspaceRequest = &sUzzX
+var CreateKeyspaceRequest_keyspaceName = &sMwHe
+var CreateKeyspaceRequest_tags = &szzPr
+var CreateKeyspaceRequest_replicationSpecification = &s25jE
+
+var CreateKeyspaceResponse = &si9jA
+var CreateKeyspaceResponse_resourceArn = &swCgE
+
+var CreateTableRequest = &s2g1J
+var CreateTableRequest_keyspaceName = &s345q
+var CreateTableRequest_tableName = &sEmvX
+var CreateTableRequest_schemaDefinition = &sKDOZ
+var CreateTableRequest_comment = &syNUZ
+var CreateTableRequest_capacitySpecification = &sGySn
+var CreateTableRequest_encryptionSpecification = &sGLmu
+var CreateTableRequest_pointInTimeRecovery = &sO2Bh
+var CreateTableRequest_ttl = &sqKLI
+var CreateTableRequest_defaultTimeToLive = &ssrMk
+var CreateTableRequest_tags = &sNI2l
+var CreateTableRequest_clientSideTimestamps = &sS8Uu
+var CreateTableRequest_autoScalingSpecification = &s4Sh0
+var CreateTableRequest_replicaSpecifications = &sEXr1
+var CreateTableRequest_cdcSpecification = &s4drY
+var CreateTableRequest_warmThroughputSpecification = &se3jU
+
+var CreateTableResponse = &sxTH4
+var CreateTableResponse_resourceArn = &sagT4
+
+var CreateTypeRequest = &sQEWQ
+var CreateTypeRequest_keyspaceName = &sBrZK
+var CreateTypeRequest_typeName = &sAGB2
+var CreateTypeRequest_fieldDefinitions = &sJXOt
+
+var CreateTypeResponse = &sUKoV
+var CreateTypeResponse_keyspaceArn = &sxW8Q
+var CreateTypeResponse_typeName = &sfVUD
+
+var DeleteKeyspaceRequest = &sYuGH
+var DeleteKeyspaceRequest_keyspaceName = &sOTq1
+
+var DeleteKeyspaceResponse = &sbe0O
+
+var DeleteTableRequest = &sNRts
+var DeleteTableRequest_keyspaceName = &skZD2
+var DeleteTableRequest_tableName = &sPsGL
+
+var DeleteTableResponse = &skWOc
+
+var DeleteTypeRequest = &shHn6
+var DeleteTypeRequest_keyspaceName = &sWcSz
+var DeleteTypeRequest_typeName = &sbatp
+
+var DeleteTypeResponse = &suK7j
+var DeleteTypeResponse_keyspaceArn = &sskDK
+var DeleteTypeResponse_typeName = &sBZ1P
+
+var GetKeyspaceRequest = &sdIqV
+var GetKeyspaceRequest_keyspaceName = &sOewH
+
+var GetKeyspaceResponse = &sXEp6
+var GetKeyspaceResponse_keyspaceName = &sQHrL
+var GetKeyspaceResponse_resourceArn = &sy7P0
+var GetKeyspaceResponse_replicationStrategy = &s9eC7
+var GetKeyspaceResponse_replicationRegions = &sG8dM
+var GetKeyspaceResponse_replicationGroupStatuses = &soqe3
+
+var GetTableAutoScalingSettingsRequest = &szFd8
+var GetTableAutoScalingSettingsRequest_keyspaceName = &s4mdd
+var GetTableAutoScalingSettingsRequest_tableName = &sO5TS
+
+var GetTableAutoScalingSettingsResponse = &s42Eq
+var GetTableAutoScalingSettingsResponse_keyspaceName = &sw6Gn
+var GetTableAutoScalingSettingsResponse_tableName = &s2WgJ
+var GetTableAutoScalingSettingsResponse_resourceArn = &szz8R
+var GetTableAutoScalingSettingsResponse_autoScalingSpecification = &smIdb
+var GetTableAutoScalingSettingsResponse_replicaSpecifications = &soLly
+
+var GetTableRequest = &sWmQf
+var GetTableRequest_keyspaceName = &s02YE
+var GetTableRequest_tableName = &scnPs
+
+var GetTableResponse = &s9OwR
+var GetTableResponse_keyspaceName = &sd43G
+var GetTableResponse_tableName = &sO2yY
+var GetTableResponse_resourceArn = &sZeoo
+var GetTableResponse_creationTimestamp = &sTWgJ
+var GetTableResponse_status = &sY6LY
+var GetTableResponse_schemaDefinition = &sEb6D
+var GetTableResponse_capacitySpecification = &soa32
+var GetTableResponse_encryptionSpecification = &sJlS6
+var GetTableResponse_pointInTimeRecovery = &sI8FG
+var GetTableResponse_ttl = &sCwi5
+var GetTableResponse_defaultTimeToLive = &sBz6I
+var GetTableResponse_comment = &sFJ8q
+var GetTableResponse_clientSideTimestamps = &sYrtm
+var GetTableResponse_replicaSpecifications = &szUDf
+var GetTableResponse_latestStreamArn = &sldJV
+var GetTableResponse_cdcSpecification = &sWK3c
+var GetTableResponse_warmThroughputSpecification = &sXsGf
+
+var GetTypeRequest = &swpQg
+var GetTypeRequest_keyspaceName = &sJZcr
+var GetTypeRequest_typeName = &sqWlw
+
+var GetTypeResponse = &sYqT1
+var GetTypeResponse_keyspaceName = &sONoh
+var GetTypeResponse_typeName = &s65Mc
+var GetTypeResponse_fieldDefinitions = &s9RpZ
+var GetTypeResponse_lastModifiedTimestamp = &sL8hX
+var GetTypeResponse_status = &sT9Nd
+var GetTypeResponse_directReferringTables = &sRCbF
+var GetTypeResponse_directParentTypes = &siy5D
+var GetTypeResponse_maxNestingDepth = &svbEJ
+var GetTypeResponse_keyspaceArn = &sIFc9
+
+var ListKeyspacesRequest = &sFY8s
+var ListKeyspacesRequest_nextToken = &sXX00
+var ListKeyspacesRequest_maxResults = &shAx9
+
+var ListKeyspacesResponse = &svMLe
+var ListKeyspacesResponse_nextToken = &spTlW
+var ListKeyspacesResponse_keyspaces = &swkSS
+
+var ListTablesRequest = &sWriL
+var ListTablesRequest_nextToken = &sgbqy
+var ListTablesRequest_maxResults = &sa1Uu
+var ListTablesRequest_keyspaceName = &sxuj1
+
+var ListTablesResponse = &snhC4
+var ListTablesResponse_nextToken = &s5KH0
+var ListTablesResponse_tables = &sjNr5
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+var ListTagsForResourceRequest_nextToken = &sIE1J
+var ListTagsForResourceRequest_maxResults = &sWiXI
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_nextToken = &sMg7Z
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListTypesRequest = &s9Qwo
+var ListTypesRequest_nextToken = &spwao
+var ListTypesRequest_maxResults = &sMeSK
+var ListTypesRequest_keyspaceName = &s1PTn
+
+var ListTypesResponse = &srxKq
+var ListTypesResponse_nextToken = &sg6ie
+var ListTypesResponse_types = &siv5p
+
+var RestoreTableRequest = &sxUCt
+var RestoreTableRequest_sourceKeyspaceName = &sNJkk
+var RestoreTableRequest_sourceTableName = &sdLBd
+var RestoreTableRequest_targetKeyspaceName = &s6LNK
+var RestoreTableRequest_targetTableName = &sG9F7
+var RestoreTableRequest_restoreTimestamp = &s4kxr
+var RestoreTableRequest_capacitySpecificationOverride = &sNcQW
+var RestoreTableRequest_encryptionSpecificationOverride = &s0qV1
+var RestoreTableRequest_pointInTimeRecoveryOverride = &s0SLn
+var RestoreTableRequest_tagsOverride = &sqWqp
+var RestoreTableRequest_autoScalingSpecification = &sR0WG
+var RestoreTableRequest_replicaSpecifications = &sHQwX
+
+var RestoreTableResponse = &sNmS7
+var RestoreTableResponse_restoredTableARN = &sj5ir
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tags = &sJlWj
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateKeyspaceRequest = &sEogU
+var UpdateKeyspaceRequest_keyspaceName = &sJT4r
+var UpdateKeyspaceRequest_replicationSpecification = &sqPlq
+var UpdateKeyspaceRequest_clientSideTimestamps = &sNfvj
+
+var UpdateKeyspaceResponse = &sIPs1
+var UpdateKeyspaceResponse_resourceArn = &s2bAa
+
+var UpdateTableRequest = &siBQV
+var UpdateTableRequest_keyspaceName = &s0PvQ
+var UpdateTableRequest_tableName = &sAPuU
+var UpdateTableRequest_addColumns = &sLiUn
+var UpdateTableRequest_capacitySpecification = &s9o8x
+var UpdateTableRequest_encryptionSpecification = &sH2FX
+var UpdateTableRequest_pointInTimeRecovery = &ss6U0
+var UpdateTableRequest_ttl = &s0uYU
+var UpdateTableRequest_defaultTimeToLive = &skgC3
+var UpdateTableRequest_clientSideTimestamps = &sNcau
+var UpdateTableRequest_autoScalingSpecification = &sLfwb
+var UpdateTableRequest_replicaSpecifications = &sgi3F
+var UpdateTableRequest_cdcSpecification = &sqAcd
+var UpdateTableRequest_warmThroughputSpecification = &seebn
+
+var UpdateTableResponse = &sgaIz
+var UpdateTableResponse_resourceArn = &srLNZ
+
+var KeyspacesService = &smithy.ServiceSchema{Schema: &sKyCg, Version: "2022-02-10"}

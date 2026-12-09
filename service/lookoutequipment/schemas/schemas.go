@@ -7,1410 +7,805 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateDataset                                                      smithy.SchemaExtensions
-	eCreateInferenceScheduler                                           smithy.SchemaExtensions
-	eCreateLabel                                                        smithy.SchemaExtensions
-	eCreateLabelGroup                                                   smithy.SchemaExtensions
-	eCreateModel                                                        smithy.SchemaExtensions
-	eCreateRetrainingScheduler                                          smithy.SchemaExtensions
-	eDeleteDataset                                                      smithy.SchemaExtensions
-	eDeleteInferenceScheduler                                           smithy.SchemaExtensions
-	eDeleteLabel                                                        smithy.SchemaExtensions
-	eDeleteLabelGroup                                                   smithy.SchemaExtensions
-	eDeleteModel                                                        smithy.SchemaExtensions
-	eDeleteResourcePolicy                                               smithy.SchemaExtensions
-	eDeleteRetrainingScheduler                                          smithy.SchemaExtensions
-	eDescribeDataIngestionJob                                           smithy.SchemaExtensions
-	eDescribeDataset                                                    smithy.SchemaExtensions
-	eDescribeInferenceScheduler                                         smithy.SchemaExtensions
-	eDescribeLabel                                                      smithy.SchemaExtensions
-	eDescribeLabelGroup                                                 smithy.SchemaExtensions
-	eDescribeModel                                                      smithy.SchemaExtensions
-	eDescribeModelVersion                                               smithy.SchemaExtensions
-	eDescribeResourcePolicy                                             smithy.SchemaExtensions
-	eDescribeRetrainingScheduler                                        smithy.SchemaExtensions
-	eImportDataset                                                      smithy.SchemaExtensions
-	eImportModelVersion                                                 smithy.SchemaExtensions
-	eListDataIngestionJobs                                              smithy.SchemaExtensions
-	eListDatasets                                                       smithy.SchemaExtensions
-	eListInferenceEvents                                                smithy.SchemaExtensions
-	eListInferenceExecutions                                            smithy.SchemaExtensions
-	eListInferenceSchedulers                                            smithy.SchemaExtensions
-	eListLabelGroups                                                    smithy.SchemaExtensions
-	eListLabels                                                         smithy.SchemaExtensions
-	eListModels                                                         smithy.SchemaExtensions
-	eListModelVersions                                                  smithy.SchemaExtensions
-	eListRetrainingSchedulers                                           smithy.SchemaExtensions
-	eListSensorStatistics                                               smithy.SchemaExtensions
-	eListTagsForResource                                                smithy.SchemaExtensions
-	ePutResourcePolicy                                                  smithy.SchemaExtensions
-	eStartDataIngestionJob                                              smithy.SchemaExtensions
-	eStartInferenceScheduler                                            smithy.SchemaExtensions
-	eStartRetrainingScheduler                                           smithy.SchemaExtensions
-	eStopInferenceScheduler                                             smithy.SchemaExtensions
-	eStopRetrainingScheduler                                            smithy.SchemaExtensions
-	eTagResource                                                        smithy.SchemaExtensions
-	eUntagResource                                                      smithy.SchemaExtensions
-	eUpdateActiveModelVersion                                           smithy.SchemaExtensions
-	eUpdateInferenceScheduler                                           smithy.SchemaExtensions
-	eUpdateLabelGroup                                                   smithy.SchemaExtensions
-	eUpdateModel                                                        smithy.SchemaExtensions
-	eUpdateRetrainingScheduler                                          smithy.SchemaExtensions
-	e_AWSLookoutEquipmentFrontendService                                smithy.SchemaExtensions
-	eAccessDeniedException                                              smithy.SchemaExtensions
-	eAccessDeniedException_Message                                      smithy.SchemaExtensions
-	e_AmazonResourceArn                                                 smithy.SchemaExtensions
-	eAutoPromotionResult                                                smithy.SchemaExtensions
-	eAutoPromotionResult_MODEL_PROMOTED                                 smithy.SchemaExtensions
-	eAutoPromotionResult_MODEL_NOT_PROMOTED                             smithy.SchemaExtensions
-	eAutoPromotionResult_RETRAINING_INTERNAL_ERROR                      smithy.SchemaExtensions
-	eAutoPromotionResult_RETRAINING_CUSTOMER_ERROR                      smithy.SchemaExtensions
-	eAutoPromotionResult_RETRAINING_CANCELLED                           smithy.SchemaExtensions
-	e_AutoPromotionResultReason                                         smithy.SchemaExtensions
-	e_Boolean                                                           smithy.SchemaExtensions
-	e_BoundedLengthString                                               smithy.SchemaExtensions
-	eCategoricalValues                                                  smithy.SchemaExtensions
-	eCategoricalValues_Status                                           smithy.SchemaExtensions
-	eCategoricalValues_NumberOfCategory                                 smithy.SchemaExtensions
-	e_Comments                                                          smithy.SchemaExtensions
-	e_ComponentName                                                     smithy.SchemaExtensions
-	e_ComponentTimestampDelimiter                                       smithy.SchemaExtensions
-	eConflictException                                                  smithy.SchemaExtensions
-	eConflictException_Message                                          smithy.SchemaExtensions
-	eCountPercent                                                       smithy.SchemaExtensions
-	eCountPercent_Count                                                 smithy.SchemaExtensions
-	eCountPercent_Percentage                                            smithy.SchemaExtensions
-	e_DataDelayOffsetInMinutes                                          smithy.SchemaExtensions
-	e_DataIngestionJobSummaries                                         smithy.SchemaExtensions
-	e_DataIngestionJobSummaries_member                                  smithy.SchemaExtensions
-	eDataIngestionJobSummary                                            smithy.SchemaExtensions
-	eDataIngestionJobSummary_JobId                                      smithy.SchemaExtensions
-	eDataIngestionJobSummary_DatasetName                                smithy.SchemaExtensions
-	eDataIngestionJobSummary_DatasetArn                                 smithy.SchemaExtensions
-	eDataIngestionJobSummary_IngestionInputConfiguration                smithy.SchemaExtensions
-	eDataIngestionJobSummary_Status                                     smithy.SchemaExtensions
-	eDataPreProcessingConfiguration                                     smithy.SchemaExtensions
-	eDataPreProcessingConfiguration_TargetSamplingRate                  smithy.SchemaExtensions
-	eDataQualitySummary                                                 smithy.SchemaExtensions
-	eDataQualitySummary_InsufficientSensorData                          smithy.SchemaExtensions
-	eDataQualitySummary_MissingSensorData                               smithy.SchemaExtensions
-	eDataQualitySummary_InvalidSensorData                               smithy.SchemaExtensions
-	eDataQualitySummary_UnsupportedTimestamps                           smithy.SchemaExtensions
-	eDataQualitySummary_DuplicateTimestamps                             smithy.SchemaExtensions
-	e_DatasetArn                                                        smithy.SchemaExtensions
-	e_DatasetIdentifier                                                 smithy.SchemaExtensions
-	e_DatasetName                                                       smithy.SchemaExtensions
-	eDatasetSchema                                                      smithy.SchemaExtensions
-	eDatasetSchema_InlineDataSchema                                     smithy.SchemaExtensions
-	eDatasetStatus                                                      smithy.SchemaExtensions
-	eDatasetStatus_CREATED                                              smithy.SchemaExtensions
-	eDatasetStatus_INGESTION_IN_PROGRESS                                smithy.SchemaExtensions
-	eDatasetStatus_ACTIVE                                               smithy.SchemaExtensions
-	eDatasetStatus_IMPORT_IN_PROGRESS                                   smithy.SchemaExtensions
-	e_DatasetSummaries                                                  smithy.SchemaExtensions
-	e_DatasetSummaries_member                                           smithy.SchemaExtensions
-	eDatasetSummary                                                     smithy.SchemaExtensions
-	eDatasetSummary_DatasetName                                         smithy.SchemaExtensions
-	eDatasetSummary_DatasetArn                                          smithy.SchemaExtensions
-	eDatasetSummary_Status                                              smithy.SchemaExtensions
-	eDatasetSummary_CreatedAt                                           smithy.SchemaExtensions
-	e_DataSizeInBytes                                                   smithy.SchemaExtensions
-	eDataUploadFrequency                                                smithy.SchemaExtensions
-	eDataUploadFrequency_PT5M                                           smithy.SchemaExtensions
-	eDataUploadFrequency_PT10M                                          smithy.SchemaExtensions
-	eDataUploadFrequency_PT15M                                          smithy.SchemaExtensions
-	eDataUploadFrequency_PT30M                                          smithy.SchemaExtensions
-	eDataUploadFrequency_PT1H                                           smithy.SchemaExtensions
-	eDuplicateTimestamps                                                smithy.SchemaExtensions
-	eDuplicateTimestamps_TotalNumberOfDuplicateTimestamps               smithy.SchemaExtensions
-	e_Equipment                                                         smithy.SchemaExtensions
-	e_EventDurationInSeconds                                            smithy.SchemaExtensions
-	e_FaultCode                                                         smithy.SchemaExtensions
-	e_FaultCodes                                                        smithy.SchemaExtensions
-	e_FaultCodes_member                                                 smithy.SchemaExtensions
-	e_FileNameTimestampFormat                                           smithy.SchemaExtensions
-	e_Float                                                             smithy.SchemaExtensions
-	e_IamRoleArn                                                        smithy.SchemaExtensions
-	e_IdempotenceToken                                                  smithy.SchemaExtensions
-	eInferenceDataImportStrategy                                        smithy.SchemaExtensions
-	eInferenceDataImportStrategy_NO_IMPORT                              smithy.SchemaExtensions
-	eInferenceDataImportStrategy_ADD_WHEN_EMPTY                         smithy.SchemaExtensions
-	eInferenceDataImportStrategy_OVERWRITE                              smithy.SchemaExtensions
-	e_InferenceEventSummaries                                           smithy.SchemaExtensions
-	e_InferenceEventSummaries_member                                    smithy.SchemaExtensions
-	eInferenceEventSummary                                              smithy.SchemaExtensions
-	eInferenceEventSummary_InferenceSchedulerArn                        smithy.SchemaExtensions
-	eInferenceEventSummary_InferenceSchedulerName                       smithy.SchemaExtensions
-	eInferenceEventSummary_EventStartTime                               smithy.SchemaExtensions
-	eInferenceEventSummary_EventEndTime                                 smithy.SchemaExtensions
-	eInferenceEventSummary_Diagnostics                                  smithy.SchemaExtensions
-	eInferenceEventSummary_EventDurationInSeconds                       smithy.SchemaExtensions
-	eInferenceExecutionStatus                                           smithy.SchemaExtensions
-	eInferenceExecutionStatus_IN_PROGRESS                               smithy.SchemaExtensions
-	eInferenceExecutionStatus_SUCCESS                                   smithy.SchemaExtensions
-	eInferenceExecutionStatus_FAILED                                    smithy.SchemaExtensions
-	e_InferenceExecutionSummaries                                       smithy.SchemaExtensions
-	e_InferenceExecutionSummaries_member                                smithy.SchemaExtensions
-	eInferenceExecutionSummary                                          smithy.SchemaExtensions
-	eInferenceExecutionSummary_ModelName                                smithy.SchemaExtensions
-	eInferenceExecutionSummary_ModelArn                                 smithy.SchemaExtensions
-	eInferenceExecutionSummary_InferenceSchedulerName                   smithy.SchemaExtensions
-	eInferenceExecutionSummary_InferenceSchedulerArn                    smithy.SchemaExtensions
-	eInferenceExecutionSummary_ScheduledStartTime                       smithy.SchemaExtensions
-	eInferenceExecutionSummary_DataStartTime                            smithy.SchemaExtensions
-	eInferenceExecutionSummary_DataEndTime                              smithy.SchemaExtensions
-	eInferenceExecutionSummary_DataInputConfiguration                   smithy.SchemaExtensions
-	eInferenceExecutionSummary_DataOutputConfiguration                  smithy.SchemaExtensions
-	eInferenceExecutionSummary_CustomerResultObject                     smithy.SchemaExtensions
-	eInferenceExecutionSummary_Status                                   smithy.SchemaExtensions
-	eInferenceExecutionSummary_FailedReason                             smithy.SchemaExtensions
-	eInferenceExecutionSummary_ModelVersion                             smithy.SchemaExtensions
-	eInferenceExecutionSummary_ModelVersionArn                          smithy.SchemaExtensions
-	eInferenceInputConfiguration                                        smithy.SchemaExtensions
-	eInferenceInputConfiguration_S3InputConfiguration                   smithy.SchemaExtensions
-	eInferenceInputConfiguration_InputTimeZoneOffset                    smithy.SchemaExtensions
-	eInferenceInputConfiguration_InferenceInputNameConfiguration        smithy.SchemaExtensions
-	eInferenceInputNameConfiguration                                    smithy.SchemaExtensions
-	eInferenceInputNameConfiguration_TimestampFormat                    smithy.SchemaExtensions
-	eInferenceInputNameConfiguration_ComponentTimestampDelimiter        smithy.SchemaExtensions
-	eInferenceOutputConfiguration                                       smithy.SchemaExtensions
-	eInferenceOutputConfiguration_S3OutputConfiguration                 smithy.SchemaExtensions
-	eInferenceOutputConfiguration_KmsKeyId                              smithy.SchemaExtensions
-	eInferenceS3InputConfiguration                                      smithy.SchemaExtensions
-	eInferenceS3InputConfiguration_Bucket                               smithy.SchemaExtensions
-	eInferenceS3InputConfiguration_Prefix                               smithy.SchemaExtensions
-	eInferenceS3OutputConfiguration                                     smithy.SchemaExtensions
-	eInferenceS3OutputConfiguration_Bucket                              smithy.SchemaExtensions
-	eInferenceS3OutputConfiguration_Prefix                              smithy.SchemaExtensions
-	e_InferenceSchedulerArn                                             smithy.SchemaExtensions
-	e_InferenceSchedulerIdentifier                                      smithy.SchemaExtensions
-	e_InferenceSchedulerName                                            smithy.SchemaExtensions
-	eInferenceSchedulerStatus                                           smithy.SchemaExtensions
-	eInferenceSchedulerStatus_PENDING                                   smithy.SchemaExtensions
-	eInferenceSchedulerStatus_RUNNING                                   smithy.SchemaExtensions
-	eInferenceSchedulerStatus_STOPPING                                  smithy.SchemaExtensions
-	eInferenceSchedulerStatus_STOPPED                                   smithy.SchemaExtensions
-	e_InferenceSchedulerSummaries                                       smithy.SchemaExtensions
-	e_InferenceSchedulerSummaries_member                                smithy.SchemaExtensions
-	eInferenceSchedulerSummary                                          smithy.SchemaExtensions
-	eInferenceSchedulerSummary_ModelName                                smithy.SchemaExtensions
-	eInferenceSchedulerSummary_ModelArn                                 smithy.SchemaExtensions
-	eInferenceSchedulerSummary_InferenceSchedulerName                   smithy.SchemaExtensions
-	eInferenceSchedulerSummary_InferenceSchedulerArn                    smithy.SchemaExtensions
-	eInferenceSchedulerSummary_Status                                   smithy.SchemaExtensions
-	eInferenceSchedulerSummary_DataDelayOffsetInMinutes                 smithy.SchemaExtensions
-	eInferenceSchedulerSummary_DataUploadFrequency                      smithy.SchemaExtensions
-	eInferenceSchedulerSummary_LatestInferenceResult                    smithy.SchemaExtensions
-	eIngestedFilesSummary                                               smithy.SchemaExtensions
-	eIngestedFilesSummary_TotalNumberOfFiles                            smithy.SchemaExtensions
-	eIngestedFilesSummary_IngestedNumberOfFiles                         smithy.SchemaExtensions
-	eIngestedFilesSummary_DiscardedFiles                                smithy.SchemaExtensions
-	eIngestionInputConfiguration                                        smithy.SchemaExtensions
-	eIngestionInputConfiguration_S3InputConfiguration                   smithy.SchemaExtensions
-	e_IngestionJobId                                                    smithy.SchemaExtensions
-	eIngestionJobStatus                                                 smithy.SchemaExtensions
-	eIngestionJobStatus_IN_PROGRESS                                     smithy.SchemaExtensions
-	eIngestionJobStatus_SUCCESS                                         smithy.SchemaExtensions
-	eIngestionJobStatus_FAILED                                          smithy.SchemaExtensions
-	eIngestionJobStatus_IMPORT_IN_PROGRESS                              smithy.SchemaExtensions
-	eIngestionS3InputConfiguration                                      smithy.SchemaExtensions
-	eIngestionS3InputConfiguration_Bucket                               smithy.SchemaExtensions
-	eIngestionS3InputConfiguration_Prefix                               smithy.SchemaExtensions
-	eIngestionS3InputConfiguration_KeyPattern                           smithy.SchemaExtensions
-	e_InlineDataSchema                                                  smithy.SchemaExtensions
-	eInsufficientSensorData                                             smithy.SchemaExtensions
-	eInsufficientSensorData_MissingCompleteSensorData                   smithy.SchemaExtensions
-	eInsufficientSensorData_SensorsWithShortDateRange                   smithy.SchemaExtensions
-	e_Integer                                                           smithy.SchemaExtensions
-	eInternalServerException                                            smithy.SchemaExtensions
-	eInternalServerException_Message                                    smithy.SchemaExtensions
-	eInvalidSensorData                                                  smithy.SchemaExtensions
-	eInvalidSensorData_AffectedSensorCount                              smithy.SchemaExtensions
-	eInvalidSensorData_TotalNumberOfInvalidValues                       smithy.SchemaExtensions
-	e_KeyPattern                                                        smithy.SchemaExtensions
-	e_KmsKeyArn                                                         smithy.SchemaExtensions
-	e_LabelGroupArn                                                     smithy.SchemaExtensions
-	e_LabelGroupName                                                    smithy.SchemaExtensions
-	e_LabelGroupSummaries                                               smithy.SchemaExtensions
-	e_LabelGroupSummaries_member                                        smithy.SchemaExtensions
-	eLabelGroupSummary                                                  smithy.SchemaExtensions
-	eLabelGroupSummary_LabelGroupName                                   smithy.SchemaExtensions
-	eLabelGroupSummary_LabelGroupArn                                    smithy.SchemaExtensions
-	eLabelGroupSummary_CreatedAt                                        smithy.SchemaExtensions
-	eLabelGroupSummary_UpdatedAt                                        smithy.SchemaExtensions
-	e_LabelId                                                           smithy.SchemaExtensions
-	eLabelRating                                                        smithy.SchemaExtensions
-	eLabelRating_ANOMALY                                                smithy.SchemaExtensions
-	eLabelRating_NO_ANOMALY                                             smithy.SchemaExtensions
-	eLabelRating_NEUTRAL                                                smithy.SchemaExtensions
-	eLabelsInputConfiguration                                           smithy.SchemaExtensions
-	eLabelsInputConfiguration_S3InputConfiguration                      smithy.SchemaExtensions
-	eLabelsInputConfiguration_LabelGroupName                            smithy.SchemaExtensions
-	eLabelsS3InputConfiguration                                         smithy.SchemaExtensions
-	eLabelsS3InputConfiguration_Bucket                                  smithy.SchemaExtensions
-	eLabelsS3InputConfiguration_Prefix                                  smithy.SchemaExtensions
-	e_LabelSummaries                                                    smithy.SchemaExtensions
-	e_LabelSummaries_member                                             smithy.SchemaExtensions
-	eLabelSummary                                                       smithy.SchemaExtensions
-	eLabelSummary_LabelGroupName                                        smithy.SchemaExtensions
-	eLabelSummary_LabelId                                               smithy.SchemaExtensions
-	eLabelSummary_LabelGroupArn                                         smithy.SchemaExtensions
-	eLabelSummary_StartTime                                             smithy.SchemaExtensions
-	eLabelSummary_EndTime                                               smithy.SchemaExtensions
-	eLabelSummary_Rating                                                smithy.SchemaExtensions
-	eLabelSummary_FaultCode                                             smithy.SchemaExtensions
-	eLabelSummary_Equipment                                             smithy.SchemaExtensions
-	eLabelSummary_CreatedAt                                             smithy.SchemaExtensions
-	eLargeTimestampGaps                                                 smithy.SchemaExtensions
-	eLargeTimestampGaps_Status                                          smithy.SchemaExtensions
-	eLargeTimestampGaps_NumberOfLargeTimestampGaps                      smithy.SchemaExtensions
-	eLargeTimestampGaps_MaxTimestampGapInDays                           smithy.SchemaExtensions
-	eLatestInferenceResult                                              smithy.SchemaExtensions
-	eLatestInferenceResult_ANOMALOUS                                    smithy.SchemaExtensions
-	eLatestInferenceResult_NORMAL                                       smithy.SchemaExtensions
-	e_ListOfDiscardedFiles                                              smithy.SchemaExtensions
-	e_ListOfDiscardedFiles_member                                       smithy.SchemaExtensions
-	e_LookbackWindow                                                    smithy.SchemaExtensions
-	e_MaxResults                                                        smithy.SchemaExtensions
-	eMissingCompleteSensorData                                          smithy.SchemaExtensions
-	eMissingCompleteSensorData_AffectedSensorCount                      smithy.SchemaExtensions
-	eMissingSensorData                                                  smithy.SchemaExtensions
-	eMissingSensorData_AffectedSensorCount                              smithy.SchemaExtensions
-	eMissingSensorData_TotalNumberOfMissingValues                       smithy.SchemaExtensions
-	e_ModelArn                                                          smithy.SchemaExtensions
-	eModelDiagnosticsOutputConfiguration                                smithy.SchemaExtensions
-	eModelDiagnosticsOutputConfiguration_S3OutputConfiguration          smithy.SchemaExtensions
-	eModelDiagnosticsOutputConfiguration_KmsKeyId                       smithy.SchemaExtensions
-	eModelDiagnosticsS3OutputConfiguration                              smithy.SchemaExtensions
-	eModelDiagnosticsS3OutputConfiguration_Bucket                       smithy.SchemaExtensions
-	eModelDiagnosticsS3OutputConfiguration_Prefix                       smithy.SchemaExtensions
-	e_ModelMetrics                                                      smithy.SchemaExtensions
-	e_ModelName                                                         smithy.SchemaExtensions
-	eModelPromoteMode                                                   smithy.SchemaExtensions
-	eModelPromoteMode_MANAGED                                           smithy.SchemaExtensions
-	eModelPromoteMode_MANUAL                                            smithy.SchemaExtensions
-	eModelQuality                                                       smithy.SchemaExtensions
-	eModelQuality_QUALITY_THRESHOLD_MET                                 smithy.SchemaExtensions
-	eModelQuality_CANNOT_DETERMINE_QUALITY                              smithy.SchemaExtensions
-	eModelQuality_POOR_QUALITY_DETECTED                                 smithy.SchemaExtensions
-	eModelStatus                                                        smithy.SchemaExtensions
-	eModelStatus_IN_PROGRESS                                            smithy.SchemaExtensions
-	eModelStatus_SUCCESS                                                smithy.SchemaExtensions
-	eModelStatus_FAILED                                                 smithy.SchemaExtensions
-	eModelStatus_IMPORT_IN_PROGRESS                                     smithy.SchemaExtensions
-	e_ModelSummaries                                                    smithy.SchemaExtensions
-	e_ModelSummaries_member                                             smithy.SchemaExtensions
-	eModelSummary                                                       smithy.SchemaExtensions
-	eModelSummary_ModelName                                             smithy.SchemaExtensions
-	eModelSummary_ModelArn                                              smithy.SchemaExtensions
-	eModelSummary_DatasetName                                           smithy.SchemaExtensions
-	eModelSummary_DatasetArn                                            smithy.SchemaExtensions
-	eModelSummary_Status                                                smithy.SchemaExtensions
-	eModelSummary_CreatedAt                                             smithy.SchemaExtensions
-	eModelSummary_ActiveModelVersion                                    smithy.SchemaExtensions
-	eModelSummary_ActiveModelVersionArn                                 smithy.SchemaExtensions
-	eModelSummary_LatestScheduledRetrainingStatus                       smithy.SchemaExtensions
-	eModelSummary_LatestScheduledRetrainingModelVersion                 smithy.SchemaExtensions
-	eModelSummary_LatestScheduledRetrainingStartTime                    smithy.SchemaExtensions
-	eModelSummary_NextScheduledRetrainingStartDate                      smithy.SchemaExtensions
-	eModelSummary_RetrainingSchedulerStatus                             smithy.SchemaExtensions
-	eModelSummary_ModelDiagnosticsOutputConfiguration                   smithy.SchemaExtensions
-	eModelSummary_ModelQuality                                          smithy.SchemaExtensions
-	e_ModelVersion                                                      smithy.SchemaExtensions
-	e_ModelVersionArn                                                   smithy.SchemaExtensions
-	eModelVersionSourceType                                             smithy.SchemaExtensions
-	eModelVersionSourceType_TRAINING                                    smithy.SchemaExtensions
-	eModelVersionSourceType_RETRAINING                                  smithy.SchemaExtensions
-	eModelVersionSourceType_IMPORT                                      smithy.SchemaExtensions
-	eModelVersionStatus                                                 smithy.SchemaExtensions
-	eModelVersionStatus_IN_PROGRESS                                     smithy.SchemaExtensions
-	eModelVersionStatus_SUCCESS                                         smithy.SchemaExtensions
-	eModelVersionStatus_FAILED                                          smithy.SchemaExtensions
-	eModelVersionStatus_IMPORT_IN_PROGRESS                              smithy.SchemaExtensions
-	eModelVersionStatus_CANCELED                                        smithy.SchemaExtensions
-	e_ModelVersionSummaries                                             smithy.SchemaExtensions
-	e_ModelVersionSummaries_member                                      smithy.SchemaExtensions
-	eModelVersionSummary                                                smithy.SchemaExtensions
-	eModelVersionSummary_ModelName                                      smithy.SchemaExtensions
-	eModelVersionSummary_ModelArn                                       smithy.SchemaExtensions
-	eModelVersionSummary_ModelVersion                                   smithy.SchemaExtensions
-	eModelVersionSummary_ModelVersionArn                                smithy.SchemaExtensions
-	eModelVersionSummary_CreatedAt                                      smithy.SchemaExtensions
-	eModelVersionSummary_Status                                         smithy.SchemaExtensions
-	eModelVersionSummary_SourceType                                     smithy.SchemaExtensions
-	eModelVersionSummary_ModelQuality                                   smithy.SchemaExtensions
-	eMonotonicity                                                       smithy.SchemaExtensions
-	eMonotonicity_DECREASING                                            smithy.SchemaExtensions
-	eMonotonicity_INCREASING                                            smithy.SchemaExtensions
-	eMonotonicity_STATIC                                                smithy.SchemaExtensions
-	eMonotonicValues                                                    smithy.SchemaExtensions
-	eMonotonicValues_Status                                             smithy.SchemaExtensions
-	eMonotonicValues_Monotonicity                                       smithy.SchemaExtensions
-	eMultipleOperatingModes                                             smithy.SchemaExtensions
-	eMultipleOperatingModes_Status                                      smithy.SchemaExtensions
-	e_NameOrArn                                                         smithy.SchemaExtensions
-	e_NextToken                                                         smithy.SchemaExtensions
-	e_OffCondition                                                      smithy.SchemaExtensions
-	e_Policy                                                            smithy.SchemaExtensions
-	e_PolicyRevisionId                                                  smithy.SchemaExtensions
-	e_ResourceArn                                                       smithy.SchemaExtensions
-	eResourceNotFoundException                                          smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                  smithy.SchemaExtensions
-	e_RetrainingFrequency                                               smithy.SchemaExtensions
-	eRetrainingSchedulerStatus                                          smithy.SchemaExtensions
-	eRetrainingSchedulerStatus_PENDING                                  smithy.SchemaExtensions
-	eRetrainingSchedulerStatus_RUNNING                                  smithy.SchemaExtensions
-	eRetrainingSchedulerStatus_STOPPING                                 smithy.SchemaExtensions
-	eRetrainingSchedulerStatus_STOPPED                                  smithy.SchemaExtensions
-	e_RetrainingSchedulerSummaries                                      smithy.SchemaExtensions
-	e_RetrainingSchedulerSummaries_member                               smithy.SchemaExtensions
-	eRetrainingSchedulerSummary                                         smithy.SchemaExtensions
-	eRetrainingSchedulerSummary_ModelName                               smithy.SchemaExtensions
-	eRetrainingSchedulerSummary_ModelArn                                smithy.SchemaExtensions
-	eRetrainingSchedulerSummary_Status                                  smithy.SchemaExtensions
-	eRetrainingSchedulerSummary_RetrainingStartDate                     smithy.SchemaExtensions
-	eRetrainingSchedulerSummary_RetrainingFrequency                     smithy.SchemaExtensions
-	eRetrainingSchedulerSummary_LookbackWindow                          smithy.SchemaExtensions
-	e_S3Bucket                                                          smithy.SchemaExtensions
-	e_S3Key                                                             smithy.SchemaExtensions
-	eS3Object                                                           smithy.SchemaExtensions
-	eS3Object_Bucket                                                    smithy.SchemaExtensions
-	eS3Object_Key                                                       smithy.SchemaExtensions
-	e_S3Prefix                                                          smithy.SchemaExtensions
-	e_SensorName                                                        smithy.SchemaExtensions
-	e_SensorStatisticsSummaries                                         smithy.SchemaExtensions
-	e_SensorStatisticsSummaries_member                                  smithy.SchemaExtensions
-	eSensorStatisticsSummary                                            smithy.SchemaExtensions
-	eSensorStatisticsSummary_ComponentName                              smithy.SchemaExtensions
-	eSensorStatisticsSummary_SensorName                                 smithy.SchemaExtensions
-	eSensorStatisticsSummary_DataExists                                 smithy.SchemaExtensions
-	eSensorStatisticsSummary_MissingValues                              smithy.SchemaExtensions
-	eSensorStatisticsSummary_InvalidValues                              smithy.SchemaExtensions
-	eSensorStatisticsSummary_InvalidDateEntries                         smithy.SchemaExtensions
-	eSensorStatisticsSummary_DuplicateTimestamps                        smithy.SchemaExtensions
-	eSensorStatisticsSummary_CategoricalValues                          smithy.SchemaExtensions
-	eSensorStatisticsSummary_MultipleOperatingModes                     smithy.SchemaExtensions
-	eSensorStatisticsSummary_LargeTimestampGaps                         smithy.SchemaExtensions
-	eSensorStatisticsSummary_MonotonicValues                            smithy.SchemaExtensions
-	eSensorStatisticsSummary_DataStartTime                              smithy.SchemaExtensions
-	eSensorStatisticsSummary_DataEndTime                                smithy.SchemaExtensions
-	eSensorsWithShortDateRange                                          smithy.SchemaExtensions
-	eSensorsWithShortDateRange_AffectedSensorCount                      smithy.SchemaExtensions
-	eServiceQuotaExceededException                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                              smithy.SchemaExtensions
-	eStatisticalIssueStatus                                             smithy.SchemaExtensions
-	eStatisticalIssueStatus_POTENTIAL_ISSUE_DETECTED                    smithy.SchemaExtensions
-	eStatisticalIssueStatus_NO_ISSUE_DETECTED                           smithy.SchemaExtensions
-	e_SynthesizedJsonInlineDataSchema                                   smithy.SchemaExtensions
-	e_SynthesizedJsonModelMetrics                                       smithy.SchemaExtensions
-	eTag                                                                smithy.SchemaExtensions
-	eTag_Key                                                            smithy.SchemaExtensions
-	eTag_Value                                                          smithy.SchemaExtensions
-	e_TagKey                                                            smithy.SchemaExtensions
-	e_TagKeyList                                                        smithy.SchemaExtensions
-	e_TagKeyList_member                                                 smithy.SchemaExtensions
-	e_TagList                                                           smithy.SchemaExtensions
-	e_TagList_member                                                    smithy.SchemaExtensions
-	e_TagValue                                                          smithy.SchemaExtensions
-	eTargetSamplingRate                                                 smithy.SchemaExtensions
-	eTargetSamplingRate_PT1S                                            smithy.SchemaExtensions
-	eTargetSamplingRate_PT5S                                            smithy.SchemaExtensions
-	eTargetSamplingRate_PT10S                                           smithy.SchemaExtensions
-	eTargetSamplingRate_PT15S                                           smithy.SchemaExtensions
-	eTargetSamplingRate_PT30S                                           smithy.SchemaExtensions
-	eTargetSamplingRate_PT1M                                            smithy.SchemaExtensions
-	eTargetSamplingRate_PT5M                                            smithy.SchemaExtensions
-	eTargetSamplingRate_PT10M                                           smithy.SchemaExtensions
-	eTargetSamplingRate_PT15M                                           smithy.SchemaExtensions
-	eTargetSamplingRate_PT30M                                           smithy.SchemaExtensions
-	eTargetSamplingRate_PT1H                                            smithy.SchemaExtensions
-	eThrottlingException                                                smithy.SchemaExtensions
-	eThrottlingException_Message                                        smithy.SchemaExtensions
-	e_Timestamp                                                         smithy.SchemaExtensions
-	e_TimeZoneOffset                                                    smithy.SchemaExtensions
-	eUnsupportedTimestamps                                              smithy.SchemaExtensions
-	eUnsupportedTimestamps_TotalNumberOfUnsupportedTimestamps           smithy.SchemaExtensions
-	eValidationException                                                smithy.SchemaExtensions
-	eValidationException_Message                                        smithy.SchemaExtensions
-	eCreateDatasetRequest                                               smithy.SchemaExtensions
-	eCreateDatasetRequest_DatasetName                                   smithy.SchemaExtensions
-	eCreateDatasetRequest_DatasetSchema                                 smithy.SchemaExtensions
-	eCreateDatasetRequest_ServerSideKmsKeyId                            smithy.SchemaExtensions
-	eCreateDatasetRequest_ClientToken                                   smithy.SchemaExtensions
-	eCreateDatasetRequest_Tags                                          smithy.SchemaExtensions
-	eCreateDatasetResponse                                              smithy.SchemaExtensions
-	eCreateDatasetResponse_DatasetName                                  smithy.SchemaExtensions
-	eCreateDatasetResponse_DatasetArn                                   smithy.SchemaExtensions
-	eCreateDatasetResponse_Status                                       smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest                                    smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest_ModelName                          smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest_InferenceSchedulerName             smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest_DataDelayOffsetInMinutes           smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest_DataUploadFrequency                smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest_DataInputConfiguration             smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest_DataOutputConfiguration            smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest_RoleArn                            smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest_ServerSideKmsKeyId                 smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest_ClientToken                        smithy.SchemaExtensions
-	eCreateInferenceSchedulerRequest_Tags                               smithy.SchemaExtensions
-	eCreateInferenceSchedulerResponse                                   smithy.SchemaExtensions
-	eCreateInferenceSchedulerResponse_InferenceSchedulerArn             smithy.SchemaExtensions
-	eCreateInferenceSchedulerResponse_InferenceSchedulerName            smithy.SchemaExtensions
-	eCreateInferenceSchedulerResponse_Status                            smithy.SchemaExtensions
-	eCreateInferenceSchedulerResponse_ModelQuality                      smithy.SchemaExtensions
-	eCreateLabelGroupRequest                                            smithy.SchemaExtensions
-	eCreateLabelGroupRequest_LabelGroupName                             smithy.SchemaExtensions
-	eCreateLabelGroupRequest_FaultCodes                                 smithy.SchemaExtensions
-	eCreateLabelGroupRequest_ClientToken                                smithy.SchemaExtensions
-	eCreateLabelGroupRequest_Tags                                       smithy.SchemaExtensions
-	eCreateLabelGroupResponse                                           smithy.SchemaExtensions
-	eCreateLabelGroupResponse_LabelGroupName                            smithy.SchemaExtensions
-	eCreateLabelGroupResponse_LabelGroupArn                             smithy.SchemaExtensions
-	eCreateLabelRequest                                                 smithy.SchemaExtensions
-	eCreateLabelRequest_LabelGroupName                                  smithy.SchemaExtensions
-	eCreateLabelRequest_StartTime                                       smithy.SchemaExtensions
-	eCreateLabelRequest_EndTime                                         smithy.SchemaExtensions
-	eCreateLabelRequest_Rating                                          smithy.SchemaExtensions
-	eCreateLabelRequest_FaultCode                                       smithy.SchemaExtensions
-	eCreateLabelRequest_Notes                                           smithy.SchemaExtensions
-	eCreateLabelRequest_Equipment                                       smithy.SchemaExtensions
-	eCreateLabelRequest_ClientToken                                     smithy.SchemaExtensions
-	eCreateLabelResponse                                                smithy.SchemaExtensions
-	eCreateLabelResponse_LabelId                                        smithy.SchemaExtensions
-	eCreateModelRequest                                                 smithy.SchemaExtensions
-	eCreateModelRequest_ModelName                                       smithy.SchemaExtensions
-	eCreateModelRequest_DatasetName                                     smithy.SchemaExtensions
-	eCreateModelRequest_DatasetSchema                                   smithy.SchemaExtensions
-	eCreateModelRequest_LabelsInputConfiguration                        smithy.SchemaExtensions
-	eCreateModelRequest_ClientToken                                     smithy.SchemaExtensions
-	eCreateModelRequest_TrainingDataStartTime                           smithy.SchemaExtensions
-	eCreateModelRequest_TrainingDataEndTime                             smithy.SchemaExtensions
-	eCreateModelRequest_EvaluationDataStartTime                         smithy.SchemaExtensions
-	eCreateModelRequest_EvaluationDataEndTime                           smithy.SchemaExtensions
-	eCreateModelRequest_RoleArn                                         smithy.SchemaExtensions
-	eCreateModelRequest_DataPreProcessingConfiguration                  smithy.SchemaExtensions
-	eCreateModelRequest_ServerSideKmsKeyId                              smithy.SchemaExtensions
-	eCreateModelRequest_Tags                                            smithy.SchemaExtensions
-	eCreateModelRequest_OffCondition                                    smithy.SchemaExtensions
-	eCreateModelRequest_ModelDiagnosticsOutputConfiguration             smithy.SchemaExtensions
-	eCreateModelResponse                                                smithy.SchemaExtensions
-	eCreateModelResponse_ModelArn                                       smithy.SchemaExtensions
-	eCreateModelResponse_Status                                         smithy.SchemaExtensions
-	eCreateRetrainingSchedulerRequest                                   smithy.SchemaExtensions
-	eCreateRetrainingSchedulerRequest_ModelName                         smithy.SchemaExtensions
-	eCreateRetrainingSchedulerRequest_RetrainingStartDate               smithy.SchemaExtensions
-	eCreateRetrainingSchedulerRequest_RetrainingFrequency               smithy.SchemaExtensions
-	eCreateRetrainingSchedulerRequest_LookbackWindow                    smithy.SchemaExtensions
-	eCreateRetrainingSchedulerRequest_PromoteMode                       smithy.SchemaExtensions
-	eCreateRetrainingSchedulerRequest_ClientToken                       smithy.SchemaExtensions
-	eCreateRetrainingSchedulerResponse                                  smithy.SchemaExtensions
-	eCreateRetrainingSchedulerResponse_ModelName                        smithy.SchemaExtensions
-	eCreateRetrainingSchedulerResponse_ModelArn                         smithy.SchemaExtensions
-	eCreateRetrainingSchedulerResponse_Status                           smithy.SchemaExtensions
-	eDeleteDatasetRequest                                               smithy.SchemaExtensions
-	eDeleteDatasetRequest_DatasetName                                   smithy.SchemaExtensions
-	eDeleteInferenceSchedulerRequest                                    smithy.SchemaExtensions
-	eDeleteInferenceSchedulerRequest_InferenceSchedulerName             smithy.SchemaExtensions
-	eDeleteLabelGroupRequest                                            smithy.SchemaExtensions
-	eDeleteLabelGroupRequest_LabelGroupName                             smithy.SchemaExtensions
-	eDeleteLabelRequest                                                 smithy.SchemaExtensions
-	eDeleteLabelRequest_LabelGroupName                                  smithy.SchemaExtensions
-	eDeleteLabelRequest_LabelId                                         smithy.SchemaExtensions
-	eDeleteModelRequest                                                 smithy.SchemaExtensions
-	eDeleteModelRequest_ModelName                                       smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest                                        smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_ResourceArn                            smithy.SchemaExtensions
-	eDeleteRetrainingSchedulerRequest                                   smithy.SchemaExtensions
-	eDeleteRetrainingSchedulerRequest_ModelName                         smithy.SchemaExtensions
-	eDescribeDataIngestionJobRequest                                    smithy.SchemaExtensions
-	eDescribeDataIngestionJobRequest_JobId                              smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse                                   smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_JobId                             smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_DatasetArn                        smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_IngestionInputConfiguration       smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_RoleArn                           smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_CreatedAt                         smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_Status                            smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_FailedReason                      smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_DataQualitySummary                smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_IngestedFilesSummary              smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_StatusDetail                      smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_IngestedDataSize                  smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_DataStartTime                     smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_DataEndTime                       smithy.SchemaExtensions
-	eDescribeDataIngestionJobResponse_SourceDatasetArn                  smithy.SchemaExtensions
-	eDescribeDatasetRequest                                             smithy.SchemaExtensions
-	eDescribeDatasetRequest_DatasetName                                 smithy.SchemaExtensions
-	eDescribeDatasetResponse                                            smithy.SchemaExtensions
-	eDescribeDatasetResponse_DatasetName                                smithy.SchemaExtensions
-	eDescribeDatasetResponse_DatasetArn                                 smithy.SchemaExtensions
-	eDescribeDatasetResponse_CreatedAt                                  smithy.SchemaExtensions
-	eDescribeDatasetResponse_LastUpdatedAt                              smithy.SchemaExtensions
-	eDescribeDatasetResponse_Status                                     smithy.SchemaExtensions
-	eDescribeDatasetResponse_Schema                                     smithy.SchemaExtensions
-	eDescribeDatasetResponse_ServerSideKmsKeyId                         smithy.SchemaExtensions
-	eDescribeDatasetResponse_IngestionInputConfiguration                smithy.SchemaExtensions
-	eDescribeDatasetResponse_DataQualitySummary                         smithy.SchemaExtensions
-	eDescribeDatasetResponse_IngestedFilesSummary                       smithy.SchemaExtensions
-	eDescribeDatasetResponse_RoleArn                                    smithy.SchemaExtensions
-	eDescribeDatasetResponse_DataStartTime                              smithy.SchemaExtensions
-	eDescribeDatasetResponse_DataEndTime                                smithy.SchemaExtensions
-	eDescribeDatasetResponse_SourceDatasetArn                           smithy.SchemaExtensions
-	eDescribeInferenceSchedulerRequest                                  smithy.SchemaExtensions
-	eDescribeInferenceSchedulerRequest_InferenceSchedulerName           smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse                                 smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_ModelArn                        smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_ModelName                       smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_InferenceSchedulerName          smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_InferenceSchedulerArn           smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_Status                          smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_DataDelayOffsetInMinutes        smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_DataUploadFrequency             smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_CreatedAt                       smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_UpdatedAt                       smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_DataInputConfiguration          smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_DataOutputConfiguration         smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_RoleArn                         smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_ServerSideKmsKeyId              smithy.SchemaExtensions
-	eDescribeInferenceSchedulerResponse_LatestInferenceResult           smithy.SchemaExtensions
-	eDescribeLabelGroupRequest                                          smithy.SchemaExtensions
-	eDescribeLabelGroupRequest_LabelGroupName                           smithy.SchemaExtensions
-	eDescribeLabelGroupResponse                                         smithy.SchemaExtensions
-	eDescribeLabelGroupResponse_LabelGroupName                          smithy.SchemaExtensions
-	eDescribeLabelGroupResponse_LabelGroupArn                           smithy.SchemaExtensions
-	eDescribeLabelGroupResponse_FaultCodes                              smithy.SchemaExtensions
-	eDescribeLabelGroupResponse_CreatedAt                               smithy.SchemaExtensions
-	eDescribeLabelGroupResponse_UpdatedAt                               smithy.SchemaExtensions
-	eDescribeLabelRequest                                               smithy.SchemaExtensions
-	eDescribeLabelRequest_LabelGroupName                                smithy.SchemaExtensions
-	eDescribeLabelRequest_LabelId                                       smithy.SchemaExtensions
-	eDescribeLabelResponse                                              smithy.SchemaExtensions
-	eDescribeLabelResponse_LabelGroupName                               smithy.SchemaExtensions
-	eDescribeLabelResponse_LabelGroupArn                                smithy.SchemaExtensions
-	eDescribeLabelResponse_LabelId                                      smithy.SchemaExtensions
-	eDescribeLabelResponse_StartTime                                    smithy.SchemaExtensions
-	eDescribeLabelResponse_EndTime                                      smithy.SchemaExtensions
-	eDescribeLabelResponse_Rating                                       smithy.SchemaExtensions
-	eDescribeLabelResponse_FaultCode                                    smithy.SchemaExtensions
-	eDescribeLabelResponse_Notes                                        smithy.SchemaExtensions
-	eDescribeLabelResponse_Equipment                                    smithy.SchemaExtensions
-	eDescribeLabelResponse_CreatedAt                                    smithy.SchemaExtensions
-	eDescribeModelRequest                                               smithy.SchemaExtensions
-	eDescribeModelRequest_ModelName                                     smithy.SchemaExtensions
-	eDescribeModelResponse                                              smithy.SchemaExtensions
-	eDescribeModelResponse_ModelName                                    smithy.SchemaExtensions
-	eDescribeModelResponse_ModelArn                                     smithy.SchemaExtensions
-	eDescribeModelResponse_DatasetName                                  smithy.SchemaExtensions
-	eDescribeModelResponse_DatasetArn                                   smithy.SchemaExtensions
-	eDescribeModelResponse_Schema                                       smithy.SchemaExtensions
-	eDescribeModelResponse_LabelsInputConfiguration                     smithy.SchemaExtensions
-	eDescribeModelResponse_TrainingDataStartTime                        smithy.SchemaExtensions
-	eDescribeModelResponse_TrainingDataEndTime                          smithy.SchemaExtensions
-	eDescribeModelResponse_EvaluationDataStartTime                      smithy.SchemaExtensions
-	eDescribeModelResponse_EvaluationDataEndTime                        smithy.SchemaExtensions
-	eDescribeModelResponse_RoleArn                                      smithy.SchemaExtensions
-	eDescribeModelResponse_DataPreProcessingConfiguration               smithy.SchemaExtensions
-	eDescribeModelResponse_Status                                       smithy.SchemaExtensions
-	eDescribeModelResponse_TrainingExecutionStartTime                   smithy.SchemaExtensions
-	eDescribeModelResponse_TrainingExecutionEndTime                     smithy.SchemaExtensions
-	eDescribeModelResponse_FailedReason                                 smithy.SchemaExtensions
-	eDescribeModelResponse_ModelMetrics                                 smithy.SchemaExtensions
-	eDescribeModelResponse_LastUpdatedTime                              smithy.SchemaExtensions
-	eDescribeModelResponse_CreatedAt                                    smithy.SchemaExtensions
-	eDescribeModelResponse_ServerSideKmsKeyId                           smithy.SchemaExtensions
-	eDescribeModelResponse_OffCondition                                 smithy.SchemaExtensions
-	eDescribeModelResponse_SourceModelVersionArn                        smithy.SchemaExtensions
-	eDescribeModelResponse_ImportJobStartTime                           smithy.SchemaExtensions
-	eDescribeModelResponse_ImportJobEndTime                             smithy.SchemaExtensions
-	eDescribeModelResponse_ActiveModelVersion                           smithy.SchemaExtensions
-	eDescribeModelResponse_ActiveModelVersionArn                        smithy.SchemaExtensions
-	eDescribeModelResponse_ModelVersionActivatedAt                      smithy.SchemaExtensions
-	eDescribeModelResponse_PreviousActiveModelVersion                   smithy.SchemaExtensions
-	eDescribeModelResponse_PreviousActiveModelVersionArn                smithy.SchemaExtensions
-	eDescribeModelResponse_PreviousModelVersionActivatedAt              smithy.SchemaExtensions
-	eDescribeModelResponse_PriorModelMetrics                            smithy.SchemaExtensions
-	eDescribeModelResponse_LatestScheduledRetrainingFailedReason        smithy.SchemaExtensions
-	eDescribeModelResponse_LatestScheduledRetrainingStatus              smithy.SchemaExtensions
-	eDescribeModelResponse_LatestScheduledRetrainingModelVersion        smithy.SchemaExtensions
-	eDescribeModelResponse_LatestScheduledRetrainingStartTime           smithy.SchemaExtensions
-	eDescribeModelResponse_LatestScheduledRetrainingAvailableDataInDays smithy.SchemaExtensions
-	eDescribeModelResponse_NextScheduledRetrainingStartDate             smithy.SchemaExtensions
-	eDescribeModelResponse_AccumulatedInferenceDataStartTime            smithy.SchemaExtensions
-	eDescribeModelResponse_AccumulatedInferenceDataEndTime              smithy.SchemaExtensions
-	eDescribeModelResponse_RetrainingSchedulerStatus                    smithy.SchemaExtensions
-	eDescribeModelResponse_ModelDiagnosticsOutputConfiguration          smithy.SchemaExtensions
-	eDescribeModelResponse_ModelQuality                                 smithy.SchemaExtensions
-	eDescribeModelVersionRequest                                        smithy.SchemaExtensions
-	eDescribeModelVersionRequest_ModelName                              smithy.SchemaExtensions
-	eDescribeModelVersionRequest_ModelVersion                           smithy.SchemaExtensions
-	eDescribeModelVersionResponse                                       smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ModelName                             smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ModelArn                              smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ModelVersion                          smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ModelVersionArn                       smithy.SchemaExtensions
-	eDescribeModelVersionResponse_Status                                smithy.SchemaExtensions
-	eDescribeModelVersionResponse_SourceType                            smithy.SchemaExtensions
-	eDescribeModelVersionResponse_DatasetName                           smithy.SchemaExtensions
-	eDescribeModelVersionResponse_DatasetArn                            smithy.SchemaExtensions
-	eDescribeModelVersionResponse_Schema                                smithy.SchemaExtensions
-	eDescribeModelVersionResponse_LabelsInputConfiguration              smithy.SchemaExtensions
-	eDescribeModelVersionResponse_TrainingDataStartTime                 smithy.SchemaExtensions
-	eDescribeModelVersionResponse_TrainingDataEndTime                   smithy.SchemaExtensions
-	eDescribeModelVersionResponse_EvaluationDataStartTime               smithy.SchemaExtensions
-	eDescribeModelVersionResponse_EvaluationDataEndTime                 smithy.SchemaExtensions
-	eDescribeModelVersionResponse_RoleArn                               smithy.SchemaExtensions
-	eDescribeModelVersionResponse_DataPreProcessingConfiguration        smithy.SchemaExtensions
-	eDescribeModelVersionResponse_TrainingExecutionStartTime            smithy.SchemaExtensions
-	eDescribeModelVersionResponse_TrainingExecutionEndTime              smithy.SchemaExtensions
-	eDescribeModelVersionResponse_FailedReason                          smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ModelMetrics                          smithy.SchemaExtensions
-	eDescribeModelVersionResponse_LastUpdatedTime                       smithy.SchemaExtensions
-	eDescribeModelVersionResponse_CreatedAt                             smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ServerSideKmsKeyId                    smithy.SchemaExtensions
-	eDescribeModelVersionResponse_OffCondition                          smithy.SchemaExtensions
-	eDescribeModelVersionResponse_SourceModelVersionArn                 smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ImportJobStartTime                    smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ImportJobEndTime                      smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ImportedDataSizeInBytes               smithy.SchemaExtensions
-	eDescribeModelVersionResponse_PriorModelMetrics                     smithy.SchemaExtensions
-	eDescribeModelVersionResponse_RetrainingAvailableDataInDays         smithy.SchemaExtensions
-	eDescribeModelVersionResponse_AutoPromotionResult                   smithy.SchemaExtensions
-	eDescribeModelVersionResponse_AutoPromotionResultReason             smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ModelDiagnosticsOutputConfiguration   smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ModelDiagnosticsResultsObject         smithy.SchemaExtensions
-	eDescribeModelVersionResponse_ModelQuality                          smithy.SchemaExtensions
-	eDescribeResourcePolicyRequest                                      smithy.SchemaExtensions
-	eDescribeResourcePolicyRequest_ResourceArn                          smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse                                     smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse_PolicyRevisionId                    smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse_ResourcePolicy                      smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse_CreationTime                        smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse_LastModifiedTime                    smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerRequest                                 smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerRequest_ModelName                       smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerResponse                                smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerResponse_ModelName                      smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerResponse_ModelArn                       smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerResponse_RetrainingStartDate            smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerResponse_RetrainingFrequency            smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerResponse_LookbackWindow                 smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerResponse_Status                         smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerResponse_PromoteMode                    smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerResponse_CreatedAt                      smithy.SchemaExtensions
-	eDescribeRetrainingSchedulerResponse_UpdatedAt                      smithy.SchemaExtensions
-	eImportDatasetRequest                                               smithy.SchemaExtensions
-	eImportDatasetRequest_SourceDatasetArn                              smithy.SchemaExtensions
-	eImportDatasetRequest_DatasetName                                   smithy.SchemaExtensions
-	eImportDatasetRequest_ClientToken                                   smithy.SchemaExtensions
-	eImportDatasetRequest_ServerSideKmsKeyId                            smithy.SchemaExtensions
-	eImportDatasetRequest_Tags                                          smithy.SchemaExtensions
-	eImportDatasetResponse                                              smithy.SchemaExtensions
-	eImportDatasetResponse_DatasetName                                  smithy.SchemaExtensions
-	eImportDatasetResponse_DatasetArn                                   smithy.SchemaExtensions
-	eImportDatasetResponse_Status                                       smithy.SchemaExtensions
-	eImportDatasetResponse_JobId                                        smithy.SchemaExtensions
-	eImportModelVersionRequest                                          smithy.SchemaExtensions
-	eImportModelVersionRequest_SourceModelVersionArn                    smithy.SchemaExtensions
-	eImportModelVersionRequest_ModelName                                smithy.SchemaExtensions
-	eImportModelVersionRequest_DatasetName                              smithy.SchemaExtensions
-	eImportModelVersionRequest_LabelsInputConfiguration                 smithy.SchemaExtensions
-	eImportModelVersionRequest_ClientToken                              smithy.SchemaExtensions
-	eImportModelVersionRequest_RoleArn                                  smithy.SchemaExtensions
-	eImportModelVersionRequest_ServerSideKmsKeyId                       smithy.SchemaExtensions
-	eImportModelVersionRequest_Tags                                     smithy.SchemaExtensions
-	eImportModelVersionRequest_InferenceDataImportStrategy              smithy.SchemaExtensions
-	eImportModelVersionResponse                                         smithy.SchemaExtensions
-	eImportModelVersionResponse_ModelName                               smithy.SchemaExtensions
-	eImportModelVersionResponse_ModelArn                                smithy.SchemaExtensions
-	eImportModelVersionResponse_ModelVersionArn                         smithy.SchemaExtensions
-	eImportModelVersionResponse_ModelVersion                            smithy.SchemaExtensions
-	eImportModelVersionResponse_Status                                  smithy.SchemaExtensions
-	eListDataIngestionJobsRequest                                       smithy.SchemaExtensions
-	eListDataIngestionJobsRequest_DatasetName                           smithy.SchemaExtensions
-	eListDataIngestionJobsRequest_NextToken                             smithy.SchemaExtensions
-	eListDataIngestionJobsRequest_MaxResults                            smithy.SchemaExtensions
-	eListDataIngestionJobsRequest_Status                                smithy.SchemaExtensions
-	eListDataIngestionJobsResponse                                      smithy.SchemaExtensions
-	eListDataIngestionJobsResponse_NextToken                            smithy.SchemaExtensions
-	eListDataIngestionJobsResponse_DataIngestionJobSummaries            smithy.SchemaExtensions
-	eListDatasetsRequest                                                smithy.SchemaExtensions
-	eListDatasetsRequest_NextToken                                      smithy.SchemaExtensions
-	eListDatasetsRequest_MaxResults                                     smithy.SchemaExtensions
-	eListDatasetsRequest_DatasetNameBeginsWith                          smithy.SchemaExtensions
-	eListDatasetsResponse                                               smithy.SchemaExtensions
-	eListDatasetsResponse_NextToken                                     smithy.SchemaExtensions
-	eListDatasetsResponse_DatasetSummaries                              smithy.SchemaExtensions
-	eListInferenceEventsRequest                                         smithy.SchemaExtensions
-	eListInferenceEventsRequest_NextToken                               smithy.SchemaExtensions
-	eListInferenceEventsRequest_MaxResults                              smithy.SchemaExtensions
-	eListInferenceEventsRequest_InferenceSchedulerName                  smithy.SchemaExtensions
-	eListInferenceEventsRequest_IntervalStartTime                       smithy.SchemaExtensions
-	eListInferenceEventsRequest_IntervalEndTime                         smithy.SchemaExtensions
-	eListInferenceEventsResponse                                        smithy.SchemaExtensions
-	eListInferenceEventsResponse_NextToken                              smithy.SchemaExtensions
-	eListInferenceEventsResponse_InferenceEventSummaries                smithy.SchemaExtensions
-	eListInferenceExecutionsRequest                                     smithy.SchemaExtensions
-	eListInferenceExecutionsRequest_NextToken                           smithy.SchemaExtensions
-	eListInferenceExecutionsRequest_MaxResults                          smithy.SchemaExtensions
-	eListInferenceExecutionsRequest_InferenceSchedulerName              smithy.SchemaExtensions
-	eListInferenceExecutionsRequest_DataStartTimeAfter                  smithy.SchemaExtensions
-	eListInferenceExecutionsRequest_DataEndTimeBefore                   smithy.SchemaExtensions
-	eListInferenceExecutionsRequest_Status                              smithy.SchemaExtensions
-	eListInferenceExecutionsResponse                                    smithy.SchemaExtensions
-	eListInferenceExecutionsResponse_NextToken                          smithy.SchemaExtensions
-	eListInferenceExecutionsResponse_InferenceExecutionSummaries        smithy.SchemaExtensions
-	eListInferenceSchedulersRequest                                     smithy.SchemaExtensions
-	eListInferenceSchedulersRequest_NextToken                           smithy.SchemaExtensions
-	eListInferenceSchedulersRequest_MaxResults                          smithy.SchemaExtensions
-	eListInferenceSchedulersRequest_InferenceSchedulerNameBeginsWith    smithy.SchemaExtensions
-	eListInferenceSchedulersRequest_ModelName                           smithy.SchemaExtensions
-	eListInferenceSchedulersRequest_Status                              smithy.SchemaExtensions
-	eListInferenceSchedulersResponse                                    smithy.SchemaExtensions
-	eListInferenceSchedulersResponse_NextToken                          smithy.SchemaExtensions
-	eListInferenceSchedulersResponse_InferenceSchedulerSummaries        smithy.SchemaExtensions
-	eListLabelGroupsRequest                                             smithy.SchemaExtensions
-	eListLabelGroupsRequest_LabelGroupNameBeginsWith                    smithy.SchemaExtensions
-	eListLabelGroupsRequest_NextToken                                   smithy.SchemaExtensions
-	eListLabelGroupsRequest_MaxResults                                  smithy.SchemaExtensions
-	eListLabelGroupsResponse                                            smithy.SchemaExtensions
-	eListLabelGroupsResponse_NextToken                                  smithy.SchemaExtensions
-	eListLabelGroupsResponse_LabelGroupSummaries                        smithy.SchemaExtensions
-	eListLabelsRequest                                                  smithy.SchemaExtensions
-	eListLabelsRequest_LabelGroupName                                   smithy.SchemaExtensions
-	eListLabelsRequest_IntervalStartTime                                smithy.SchemaExtensions
-	eListLabelsRequest_IntervalEndTime                                  smithy.SchemaExtensions
-	eListLabelsRequest_FaultCode                                        smithy.SchemaExtensions
-	eListLabelsRequest_Equipment                                        smithy.SchemaExtensions
-	eListLabelsRequest_NextToken                                        smithy.SchemaExtensions
-	eListLabelsRequest_MaxResults                                       smithy.SchemaExtensions
-	eListLabelsResponse                                                 smithy.SchemaExtensions
-	eListLabelsResponse_NextToken                                       smithy.SchemaExtensions
-	eListLabelsResponse_LabelSummaries                                  smithy.SchemaExtensions
-	eListModelsRequest                                                  smithy.SchemaExtensions
-	eListModelsRequest_NextToken                                        smithy.SchemaExtensions
-	eListModelsRequest_MaxResults                                       smithy.SchemaExtensions
-	eListModelsRequest_Status                                           smithy.SchemaExtensions
-	eListModelsRequest_ModelNameBeginsWith                              smithy.SchemaExtensions
-	eListModelsRequest_DatasetNameBeginsWith                            smithy.SchemaExtensions
-	eListModelsResponse                                                 smithy.SchemaExtensions
-	eListModelsResponse_NextToken                                       smithy.SchemaExtensions
-	eListModelsResponse_ModelSummaries                                  smithy.SchemaExtensions
-	eListModelVersionsRequest                                           smithy.SchemaExtensions
-	eListModelVersionsRequest_ModelName                                 smithy.SchemaExtensions
-	eListModelVersionsRequest_NextToken                                 smithy.SchemaExtensions
-	eListModelVersionsRequest_MaxResults                                smithy.SchemaExtensions
-	eListModelVersionsRequest_Status                                    smithy.SchemaExtensions
-	eListModelVersionsRequest_SourceType                                smithy.SchemaExtensions
-	eListModelVersionsRequest_CreatedAtEndTime                          smithy.SchemaExtensions
-	eListModelVersionsRequest_CreatedAtStartTime                        smithy.SchemaExtensions
-	eListModelVersionsRequest_MaxModelVersion                           smithy.SchemaExtensions
-	eListModelVersionsRequest_MinModelVersion                           smithy.SchemaExtensions
-	eListModelVersionsResponse                                          smithy.SchemaExtensions
-	eListModelVersionsResponse_NextToken                                smithy.SchemaExtensions
-	eListModelVersionsResponse_ModelVersionSummaries                    smithy.SchemaExtensions
-	eListRetrainingSchedulersRequest                                    smithy.SchemaExtensions
-	eListRetrainingSchedulersRequest_ModelNameBeginsWith                smithy.SchemaExtensions
-	eListRetrainingSchedulersRequest_Status                             smithy.SchemaExtensions
-	eListRetrainingSchedulersRequest_NextToken                          smithy.SchemaExtensions
-	eListRetrainingSchedulersRequest_MaxResults                         smithy.SchemaExtensions
-	eListRetrainingSchedulersResponse                                   smithy.SchemaExtensions
-	eListRetrainingSchedulersResponse_RetrainingSchedulerSummaries      smithy.SchemaExtensions
-	eListRetrainingSchedulersResponse_NextToken                         smithy.SchemaExtensions
-	eListSensorStatisticsRequest                                        smithy.SchemaExtensions
-	eListSensorStatisticsRequest_DatasetName                            smithy.SchemaExtensions
-	eListSensorStatisticsRequest_IngestionJobId                         smithy.SchemaExtensions
-	eListSensorStatisticsRequest_MaxResults                             smithy.SchemaExtensions
-	eListSensorStatisticsRequest_NextToken                              smithy.SchemaExtensions
-	eListSensorStatisticsResponse                                       smithy.SchemaExtensions
-	eListSensorStatisticsResponse_SensorStatisticsSummaries             smithy.SchemaExtensions
-	eListSensorStatisticsResponse_NextToken                             smithy.SchemaExtensions
-	eListTagsForResourceRequest                                         smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                             smithy.SchemaExtensions
-	eListTagsForResourceResponse                                        smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                   smithy.SchemaExtensions
-	ePutResourcePolicyRequest                                           smithy.SchemaExtensions
-	ePutResourcePolicyRequest_ResourceArn                               smithy.SchemaExtensions
-	ePutResourcePolicyRequest_ResourcePolicy                            smithy.SchemaExtensions
-	ePutResourcePolicyRequest_PolicyRevisionId                          smithy.SchemaExtensions
-	ePutResourcePolicyRequest_ClientToken                               smithy.SchemaExtensions
-	ePutResourcePolicyResponse                                          smithy.SchemaExtensions
-	ePutResourcePolicyResponse_ResourceArn                              smithy.SchemaExtensions
-	ePutResourcePolicyResponse_PolicyRevisionId                         smithy.SchemaExtensions
-	eStartDataIngestionJobRequest                                       smithy.SchemaExtensions
-	eStartDataIngestionJobRequest_DatasetName                           smithy.SchemaExtensions
-	eStartDataIngestionJobRequest_IngestionInputConfiguration           smithy.SchemaExtensions
-	eStartDataIngestionJobRequest_RoleArn                               smithy.SchemaExtensions
-	eStartDataIngestionJobRequest_ClientToken                           smithy.SchemaExtensions
-	eStartDataIngestionJobResponse                                      smithy.SchemaExtensions
-	eStartDataIngestionJobResponse_JobId                                smithy.SchemaExtensions
-	eStartDataIngestionJobResponse_Status                               smithy.SchemaExtensions
-	eStartInferenceSchedulerRequest                                     smithy.SchemaExtensions
-	eStartInferenceSchedulerRequest_InferenceSchedulerName              smithy.SchemaExtensions
-	eStartInferenceSchedulerResponse                                    smithy.SchemaExtensions
-	eStartInferenceSchedulerResponse_ModelArn                           smithy.SchemaExtensions
-	eStartInferenceSchedulerResponse_ModelName                          smithy.SchemaExtensions
-	eStartInferenceSchedulerResponse_InferenceSchedulerName             smithy.SchemaExtensions
-	eStartInferenceSchedulerResponse_InferenceSchedulerArn              smithy.SchemaExtensions
-	eStartInferenceSchedulerResponse_Status                             smithy.SchemaExtensions
-	eStartRetrainingSchedulerRequest                                    smithy.SchemaExtensions
-	eStartRetrainingSchedulerRequest_ModelName                          smithy.SchemaExtensions
-	eStartRetrainingSchedulerResponse                                   smithy.SchemaExtensions
-	eStartRetrainingSchedulerResponse_ModelName                         smithy.SchemaExtensions
-	eStartRetrainingSchedulerResponse_ModelArn                          smithy.SchemaExtensions
-	eStartRetrainingSchedulerResponse_Status                            smithy.SchemaExtensions
-	eStopInferenceSchedulerRequest                                      smithy.SchemaExtensions
-	eStopInferenceSchedulerRequest_InferenceSchedulerName               smithy.SchemaExtensions
-	eStopInferenceSchedulerResponse                                     smithy.SchemaExtensions
-	eStopInferenceSchedulerResponse_ModelArn                            smithy.SchemaExtensions
-	eStopInferenceSchedulerResponse_ModelName                           smithy.SchemaExtensions
-	eStopInferenceSchedulerResponse_InferenceSchedulerName              smithy.SchemaExtensions
-	eStopInferenceSchedulerResponse_InferenceSchedulerArn               smithy.SchemaExtensions
-	eStopInferenceSchedulerResponse_Status                              smithy.SchemaExtensions
-	eStopRetrainingSchedulerRequest                                     smithy.SchemaExtensions
-	eStopRetrainingSchedulerRequest_ModelName                           smithy.SchemaExtensions
-	eStopRetrainingSchedulerResponse                                    smithy.SchemaExtensions
-	eStopRetrainingSchedulerResponse_ModelName                          smithy.SchemaExtensions
-	eStopRetrainingSchedulerResponse_ModelArn                           smithy.SchemaExtensions
-	eStopRetrainingSchedulerResponse_Status                             smithy.SchemaExtensions
-	eTagResourceRequest                                                 smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                     smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                            smithy.SchemaExtensions
-	eTagResourceResponse                                                smithy.SchemaExtensions
-	eUntagResourceRequest                                               smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                   smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                       smithy.SchemaExtensions
-	eUntagResourceResponse                                              smithy.SchemaExtensions
-	eUpdateActiveModelVersionRequest                                    smithy.SchemaExtensions
-	eUpdateActiveModelVersionRequest_ModelName                          smithy.SchemaExtensions
-	eUpdateActiveModelVersionRequest_ModelVersion                       smithy.SchemaExtensions
-	eUpdateActiveModelVersionResponse                                   smithy.SchemaExtensions
-	eUpdateActiveModelVersionResponse_ModelName                         smithy.SchemaExtensions
-	eUpdateActiveModelVersionResponse_ModelArn                          smithy.SchemaExtensions
-	eUpdateActiveModelVersionResponse_CurrentActiveVersion              smithy.SchemaExtensions
-	eUpdateActiveModelVersionResponse_PreviousActiveVersion             smithy.SchemaExtensions
-	eUpdateActiveModelVersionResponse_CurrentActiveVersionArn           smithy.SchemaExtensions
-	eUpdateActiveModelVersionResponse_PreviousActiveVersionArn          smithy.SchemaExtensions
-	eUpdateInferenceSchedulerRequest                                    smithy.SchemaExtensions
-	eUpdateInferenceSchedulerRequest_InferenceSchedulerName             smithy.SchemaExtensions
-	eUpdateInferenceSchedulerRequest_DataDelayOffsetInMinutes           smithy.SchemaExtensions
-	eUpdateInferenceSchedulerRequest_DataUploadFrequency                smithy.SchemaExtensions
-	eUpdateInferenceSchedulerRequest_DataInputConfiguration             smithy.SchemaExtensions
-	eUpdateInferenceSchedulerRequest_DataOutputConfiguration            smithy.SchemaExtensions
-	eUpdateInferenceSchedulerRequest_RoleArn                            smithy.SchemaExtensions
-	eUpdateLabelGroupRequest                                            smithy.SchemaExtensions
-	eUpdateLabelGroupRequest_LabelGroupName                             smithy.SchemaExtensions
-	eUpdateLabelGroupRequest_FaultCodes                                 smithy.SchemaExtensions
-	eUpdateModelRequest                                                 smithy.SchemaExtensions
-	eUpdateModelRequest_ModelName                                       smithy.SchemaExtensions
-	eUpdateModelRequest_LabelsInputConfiguration                        smithy.SchemaExtensions
-	eUpdateModelRequest_RoleArn                                         smithy.SchemaExtensions
-	eUpdateModelRequest_ModelDiagnosticsOutputConfiguration             smithy.SchemaExtensions
-	eUpdateRetrainingSchedulerRequest                                   smithy.SchemaExtensions
-	eUpdateRetrainingSchedulerRequest_ModelName                         smithy.SchemaExtensions
-	eUpdateRetrainingSchedulerRequest_RetrainingStartDate               smithy.SchemaExtensions
-	eUpdateRetrainingSchedulerRequest_RetrainingFrequency               smithy.SchemaExtensions
-	eUpdateRetrainingSchedulerRequest_LookbackWindow                    smithy.SchemaExtensions
-	eUpdateRetrainingSchedulerRequest_PromoteMode                       smithy.SchemaExtensions
+const ns = "com.amazonaws.lookoutequipment"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateDataset                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateDataset"}
-	iCreateInferenceScheduler              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateInferenceScheduler"}
-	iCreateLabel                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateLabel"}
-	iCreateLabelGroup                      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateLabelGroup"}
-	iCreateModel                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateModel"}
-	iCreateRetrainingScheduler             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateRetrainingScheduler"}
-	iDeleteDataset                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteDataset"}
-	iDeleteInferenceScheduler              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteInferenceScheduler"}
-	iDeleteLabel                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteLabel"}
-	iDeleteLabelGroup                      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteLabelGroup"}
-	iDeleteModel                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteModel"}
-	iDeleteResourcePolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteResourcePolicy"}
-	iDeleteRetrainingScheduler             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteRetrainingScheduler"}
-	iDescribeDataIngestionJob              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeDataIngestionJob"}
-	iDescribeDataset                       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeDataset"}
-	iDescribeInferenceScheduler            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeInferenceScheduler"}
-	iDescribeLabel                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeLabel"}
-	iDescribeLabelGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeLabelGroup"}
-	iDescribeModel                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeModel"}
-	iDescribeModelVersion                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeModelVersion"}
-	iDescribeResourcePolicy                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeResourcePolicy"}
-	iDescribeRetrainingScheduler           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeRetrainingScheduler"}
-	iImportDataset                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ImportDataset"}
-	iImportModelVersion                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ImportModelVersion"}
-	iListDataIngestionJobs                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListDataIngestionJobs"}
-	iListDatasets                          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListDatasets"}
-	iListInferenceEvents                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListInferenceEvents"}
-	iListInferenceExecutions               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListInferenceExecutions"}
-	iListInferenceSchedulers               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListInferenceSchedulers"}
-	iListLabelGroups                       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListLabelGroups"}
-	iListLabels                            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListLabels"}
-	iListModels                            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListModels"}
-	iListModelVersions                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListModelVersions"}
-	iListRetrainingSchedulers              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListRetrainingSchedulers"}
-	iListSensorStatistics                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListSensorStatistics"}
-	iListTagsForResource                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListTagsForResource"}
-	iPutResourcePolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "PutResourcePolicy"}
-	iStartDataIngestionJob                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StartDataIngestionJob"}
-	iStartInferenceScheduler               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StartInferenceScheduler"}
-	iStartRetrainingScheduler              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StartRetrainingScheduler"}
-	iStopInferenceScheduler                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StopInferenceScheduler"}
-	iStopRetrainingScheduler               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StopRetrainingScheduler"}
-	iTagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "TagResource"}
-	iUntagResource                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UntagResource"}
-	iUpdateActiveModelVersion              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateActiveModelVersion"}
-	iUpdateInferenceScheduler              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateInferenceScheduler"}
-	iUpdateLabelGroup                      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateLabelGroup"}
-	iUpdateModel                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateModel"}
-	iUpdateRetrainingScheduler             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateRetrainingScheduler"}
-	i_AWSLookoutEquipmentFrontendService   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "AWSLookoutEquipmentFrontendService"}
-	iAccessDeniedException                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "AccessDeniedException"}
-	i_AmazonResourceArn                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "AmazonResourceArn"}
-	iAutoPromotionResult                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "AutoPromotionResult"}
-	i_AutoPromotionResultReason            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "AutoPromotionResultReason"}
-	i_Boolean                              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "Boolean"}
-	i_BoundedLengthString                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "BoundedLengthString"}
-	iCategoricalValues                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CategoricalValues"}
-	i_Comments                             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "Comments"}
-	i_ComponentName                        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ComponentName"}
-	i_ComponentTimestampDelimiter          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ComponentTimestampDelimiter"}
-	iConflictException                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ConflictException"}
-	iCountPercent                          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CountPercent"}
-	i_DataDelayOffsetInMinutes             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DataDelayOffsetInMinutes"}
-	i_DataIngestionJobSummaries            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DataIngestionJobSummaries"}
-	iDataIngestionJobSummary               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DataIngestionJobSummary"}
-	iDataPreProcessingConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DataPreProcessingConfiguration"}
-	iDataQualitySummary                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DataQualitySummary"}
-	i_DatasetArn                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DatasetArn"}
-	i_DatasetIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DatasetIdentifier"}
-	i_DatasetName                          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DatasetName"}
-	iDatasetSchema                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DatasetSchema"}
-	iDatasetStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DatasetStatus"}
-	i_DatasetSummaries                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DatasetSummaries"}
-	iDatasetSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DatasetSummary"}
-	i_DataSizeInBytes                      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DataSizeInBytes"}
-	iDataUploadFrequency                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DataUploadFrequency"}
-	iDuplicateTimestamps                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DuplicateTimestamps"}
-	i_Equipment                            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "Equipment"}
-	i_EventDurationInSeconds               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "EventDurationInSeconds"}
-	i_FaultCode                            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "FaultCode"}
-	i_FaultCodes                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "FaultCodes"}
-	i_FileNameTimestampFormat              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "FileNameTimestampFormat"}
-	i_Float                                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "Float"}
-	i_IamRoleArn                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "IamRoleArn"}
-	i_IdempotenceToken                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "IdempotenceToken"}
-	iInferenceDataImportStrategy           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceDataImportStrategy"}
-	i_InferenceEventSummaries              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceEventSummaries"}
-	iInferenceEventSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceEventSummary"}
-	iInferenceExecutionStatus              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceExecutionStatus"}
-	i_InferenceExecutionSummaries          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceExecutionSummaries"}
-	iInferenceExecutionSummary             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceExecutionSummary"}
-	iInferenceInputConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceInputConfiguration"}
-	iInferenceInputNameConfiguration       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceInputNameConfiguration"}
-	iInferenceOutputConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceOutputConfiguration"}
-	iInferenceS3InputConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceS3InputConfiguration"}
-	iInferenceS3OutputConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceS3OutputConfiguration"}
-	i_InferenceSchedulerArn                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceSchedulerArn"}
-	i_InferenceSchedulerIdentifier         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceSchedulerIdentifier"}
-	i_InferenceSchedulerName               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceSchedulerName"}
-	iInferenceSchedulerStatus              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceSchedulerStatus"}
-	i_InferenceSchedulerSummaries          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceSchedulerSummaries"}
-	iInferenceSchedulerSummary             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InferenceSchedulerSummary"}
-	iIngestedFilesSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "IngestedFilesSummary"}
-	iIngestionInputConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "IngestionInputConfiguration"}
-	i_IngestionJobId                       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "IngestionJobId"}
-	iIngestionJobStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "IngestionJobStatus"}
-	iIngestionS3InputConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "IngestionS3InputConfiguration"}
-	i_InlineDataSchema                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InlineDataSchema"}
-	iInsufficientSensorData                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InsufficientSensorData"}
-	i_Integer                              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "Integer"}
-	iInternalServerException               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InternalServerException"}
-	iInvalidSensorData                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "InvalidSensorData"}
-	i_KeyPattern                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "KeyPattern"}
-	i_KmsKeyArn                            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "KmsKeyArn"}
-	i_LabelGroupArn                        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LabelGroupArn"}
-	i_LabelGroupName                       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LabelGroupName"}
-	i_LabelGroupSummaries                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LabelGroupSummaries"}
-	iLabelGroupSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LabelGroupSummary"}
-	i_LabelId                              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LabelId"}
-	iLabelRating                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LabelRating"}
-	iLabelsInputConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LabelsInputConfiguration"}
-	iLabelsS3InputConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LabelsS3InputConfiguration"}
-	i_LabelSummaries                       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LabelSummaries"}
-	iLabelSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LabelSummary"}
-	iLargeTimestampGaps                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LargeTimestampGaps"}
-	iLatestInferenceResult                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LatestInferenceResult"}
-	i_ListOfDiscardedFiles                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListOfDiscardedFiles"}
-	i_LookbackWindow                       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "LookbackWindow"}
-	i_MaxResults                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "MaxResults"}
-	iMissingCompleteSensorData             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "MissingCompleteSensorData"}
-	iMissingSensorData                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "MissingSensorData"}
-	i_ModelArn                             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelArn"}
-	iModelDiagnosticsOutputConfiguration   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelDiagnosticsOutputConfiguration"}
-	iModelDiagnosticsS3OutputConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelDiagnosticsS3OutputConfiguration"}
-	i_ModelMetrics                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelMetrics"}
-	i_ModelName                            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelName"}
-	iModelPromoteMode                      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelPromoteMode"}
-	iModelQuality                          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelQuality"}
-	iModelStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelStatus"}
-	i_ModelSummaries                       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelSummaries"}
-	iModelSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelSummary"}
-	i_ModelVersion                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelVersion"}
-	i_ModelVersionArn                      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelVersionArn"}
-	iModelVersionSourceType                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelVersionSourceType"}
-	iModelVersionStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelVersionStatus"}
-	i_ModelVersionSummaries                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelVersionSummaries"}
-	iModelVersionSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ModelVersionSummary"}
-	iMonotonicity                          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "Monotonicity"}
-	iMonotonicValues                       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "MonotonicValues"}
-	iMultipleOperatingModes                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "MultipleOperatingModes"}
-	i_NameOrArn                            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "NameOrArn"}
-	i_NextToken                            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "NextToken"}
-	i_OffCondition                         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "OffCondition"}
-	i_Policy                               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "Policy"}
-	i_PolicyRevisionId                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "PolicyRevisionId"}
-	i_ResourceArn                          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ResourceArn"}
-	iResourceNotFoundException             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ResourceNotFoundException"}
-	i_RetrainingFrequency                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "RetrainingFrequency"}
-	iRetrainingSchedulerStatus             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "RetrainingSchedulerStatus"}
-	i_RetrainingSchedulerSummaries         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "RetrainingSchedulerSummaries"}
-	iRetrainingSchedulerSummary            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "RetrainingSchedulerSummary"}
-	i_S3Bucket                             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "S3Bucket"}
-	i_S3Key                                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "S3Key"}
-	iS3Object                              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "S3Object"}
-	i_S3Prefix                             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "S3Prefix"}
-	i_SensorName                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "SensorName"}
-	i_SensorStatisticsSummaries            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "SensorStatisticsSummaries"}
-	iSensorStatisticsSummary               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "SensorStatisticsSummary"}
-	iSensorsWithShortDateRange             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "SensorsWithShortDateRange"}
-	iServiceQuotaExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ServiceQuotaExceededException"}
-	iStatisticalIssueStatus                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StatisticalIssueStatus"}
-	i_SynthesizedJsonInlineDataSchema      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "SynthesizedJsonInlineDataSchema"}
-	i_SynthesizedJsonModelMetrics          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "SynthesizedJsonModelMetrics"}
-	iTag                                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "Tag"}
-	i_TagKey                               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "TagKey"}
-	i_TagKeyList                           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "TagKeyList"}
-	i_TagList                              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "TagList"}
-	i_TagValue                             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "TagValue"}
-	iTargetSamplingRate                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "TargetSamplingRate"}
-	iThrottlingException                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ThrottlingException"}
-	i_Timestamp                            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "Timestamp"}
-	i_TimeZoneOffset                       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "TimeZoneOffset"}
-	iUnsupportedTimestamps                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UnsupportedTimestamps"}
-	iValidationException                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ValidationException"}
-	iCreateDatasetRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateDatasetRequest"}
-	iCreateDatasetResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateDatasetResponse"}
-	iCreateInferenceSchedulerRequest       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateInferenceSchedulerRequest"}
-	iCreateInferenceSchedulerResponse      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateInferenceSchedulerResponse"}
-	iCreateLabelGroupRequest               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateLabelGroupRequest"}
-	iCreateLabelGroupResponse              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateLabelGroupResponse"}
-	iCreateLabelRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateLabelRequest"}
-	iCreateLabelResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateLabelResponse"}
-	iCreateModelRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateModelRequest"}
-	iCreateModelResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateModelResponse"}
-	iCreateRetrainingSchedulerRequest      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateRetrainingSchedulerRequest"}
-	iCreateRetrainingSchedulerResponse     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "CreateRetrainingSchedulerResponse"}
-	iDeleteDatasetRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteDatasetRequest"}
-	iDeleteInferenceSchedulerRequest       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteInferenceSchedulerRequest"}
-	iDeleteLabelGroupRequest               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteLabelGroupRequest"}
-	iDeleteLabelRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteLabelRequest"}
-	iDeleteModelRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteModelRequest"}
-	iDeleteResourcePolicyRequest           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteResourcePolicyRequest"}
-	iDeleteRetrainingSchedulerRequest      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DeleteRetrainingSchedulerRequest"}
-	iDescribeDataIngestionJobRequest       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeDataIngestionJobRequest"}
-	iDescribeDataIngestionJobResponse      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeDataIngestionJobResponse"}
-	iDescribeDatasetRequest                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeDatasetRequest"}
-	iDescribeDatasetResponse               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeDatasetResponse"}
-	iDescribeInferenceSchedulerRequest     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeInferenceSchedulerRequest"}
-	iDescribeInferenceSchedulerResponse    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeInferenceSchedulerResponse"}
-	iDescribeLabelGroupRequest             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeLabelGroupRequest"}
-	iDescribeLabelGroupResponse            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeLabelGroupResponse"}
-	iDescribeLabelRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeLabelRequest"}
-	iDescribeLabelResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeLabelResponse"}
-	iDescribeModelRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeModelRequest"}
-	iDescribeModelResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeModelResponse"}
-	iDescribeModelVersionRequest           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeModelVersionRequest"}
-	iDescribeModelVersionResponse          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeModelVersionResponse"}
-	iDescribeResourcePolicyRequest         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeResourcePolicyRequest"}
-	iDescribeResourcePolicyResponse        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeResourcePolicyResponse"}
-	iDescribeRetrainingSchedulerRequest    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeRetrainingSchedulerRequest"}
-	iDescribeRetrainingSchedulerResponse   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "DescribeRetrainingSchedulerResponse"}
-	iImportDatasetRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ImportDatasetRequest"}
-	iImportDatasetResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ImportDatasetResponse"}
-	iImportModelVersionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ImportModelVersionRequest"}
-	iImportModelVersionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ImportModelVersionResponse"}
-	iListDataIngestionJobsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListDataIngestionJobsRequest"}
-	iListDataIngestionJobsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListDataIngestionJobsResponse"}
-	iListDatasetsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListDatasetsRequest"}
-	iListDatasetsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListDatasetsResponse"}
-	iListInferenceEventsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListInferenceEventsRequest"}
-	iListInferenceEventsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListInferenceEventsResponse"}
-	iListInferenceExecutionsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListInferenceExecutionsRequest"}
-	iListInferenceExecutionsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListInferenceExecutionsResponse"}
-	iListInferenceSchedulersRequest        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListInferenceSchedulersRequest"}
-	iListInferenceSchedulersResponse       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListInferenceSchedulersResponse"}
-	iListLabelGroupsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListLabelGroupsRequest"}
-	iListLabelGroupsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListLabelGroupsResponse"}
-	iListLabelsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListLabelsRequest"}
-	iListLabelsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListLabelsResponse"}
-	iListModelsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListModelsRequest"}
-	iListModelsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListModelsResponse"}
-	iListModelVersionsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListModelVersionsRequest"}
-	iListModelVersionsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListModelVersionsResponse"}
-	iListRetrainingSchedulersRequest       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListRetrainingSchedulersRequest"}
-	iListRetrainingSchedulersResponse      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListRetrainingSchedulersResponse"}
-	iListSensorStatisticsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListSensorStatisticsRequest"}
-	iListSensorStatisticsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListSensorStatisticsResponse"}
-	iListTagsForResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "ListTagsForResourceResponse"}
-	iPutResourcePolicyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "PutResourcePolicyRequest"}
-	iPutResourcePolicyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "PutResourcePolicyResponse"}
-	iStartDataIngestionJobRequest          = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StartDataIngestionJobRequest"}
-	iStartDataIngestionJobResponse         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StartDataIngestionJobResponse"}
-	iStartInferenceSchedulerRequest        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StartInferenceSchedulerRequest"}
-	iStartInferenceSchedulerResponse       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StartInferenceSchedulerResponse"}
-	iStartRetrainingSchedulerRequest       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StartRetrainingSchedulerRequest"}
-	iStartRetrainingSchedulerResponse      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StartRetrainingSchedulerResponse"}
-	iStopInferenceSchedulerRequest         = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StopInferenceSchedulerRequest"}
-	iStopInferenceSchedulerResponse        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StopInferenceSchedulerResponse"}
-	iStopRetrainingSchedulerRequest        = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StopRetrainingSchedulerRequest"}
-	iStopRetrainingSchedulerResponse       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "StopRetrainingSchedulerResponse"}
-	iTagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "TagResourceRequest"}
-	iTagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "TagResourceResponse"}
-	iUntagResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UntagResourceResponse"}
-	iUpdateActiveModelVersionRequest       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateActiveModelVersionRequest"}
-	iUpdateActiveModelVersionResponse      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateActiveModelVersionResponse"}
-	iUpdateInferenceSchedulerRequest       = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateInferenceSchedulerRequest"}
-	iUpdateLabelGroupRequest               = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateLabelGroupRequest"}
-	iUpdateModelRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateModelRequest"}
-	iUpdateRetrainingSchedulerRequest      = smithy.ShapeName{Namespace: "com.amazonaws.lookoutequipment", Name: "UpdateRetrainingSchedulerRequest"}
-	pUnit                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAutoPromotionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoPromotionResult_MODEL_PROMOTED, &sAutoPromotionResult_MODEL_NOT_PROMOTED, &sAutoPromotionResult_RETRAINING_INTERNAL_ERROR, &sAutoPromotionResult_RETRAINING_CUSTOMER_ERROR, &sAutoPromotionResult_RETRAINING_CANCELLED}}
-var mCategoricalValues = smithy.SchemaMembers{List: []*smithy.Schema{&sCategoricalValues_Status, &sCategoricalValues_NumberOfCategory}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mCountPercent = smithy.SchemaMembers{List: []*smithy.Schema{&sCountPercent_Count, &sCountPercent_Percentage}}
-var m_DataIngestionJobSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataIngestionJobSummaries_member}}
-var mDataIngestionJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIngestionJobSummary_JobId, &sDataIngestionJobSummary_DatasetName, &sDataIngestionJobSummary_DatasetArn, &sDataIngestionJobSummary_IngestionInputConfiguration, &sDataIngestionJobSummary_Status}}
-var mDataPreProcessingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataPreProcessingConfiguration_TargetSamplingRate}}
-var mDataQualitySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDataQualitySummary_InsufficientSensorData, &sDataQualitySummary_MissingSensorData, &sDataQualitySummary_InvalidSensorData, &sDataQualitySummary_UnsupportedTimestamps, &sDataQualitySummary_DuplicateTimestamps}}
-var mDatasetSchema = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetSchema_InlineDataSchema}}
-var mDatasetStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetStatus_CREATED, &sDatasetStatus_INGESTION_IN_PROGRESS, &sDatasetStatus_ACTIVE, &sDatasetStatus_IMPORT_IN_PROGRESS}}
-var m_DatasetSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatasetSummaries_member}}
-var mDatasetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetSummary_DatasetName, &sDatasetSummary_DatasetArn, &sDatasetSummary_Status, &sDatasetSummary_CreatedAt}}
-var mDataUploadFrequency = smithy.SchemaMembers{List: []*smithy.Schema{&sDataUploadFrequency_PT5M, &sDataUploadFrequency_PT10M, &sDataUploadFrequency_PT15M, &sDataUploadFrequency_PT30M, &sDataUploadFrequency_PT1H}}
-var mDuplicateTimestamps = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateTimestamps_TotalNumberOfDuplicateTimestamps}}
-var m_FaultCodes = smithy.SchemaMembers{List: []*smithy.Schema{&s_FaultCodes_member}}
-var mInferenceDataImportStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceDataImportStrategy_NO_IMPORT, &sInferenceDataImportStrategy_ADD_WHEN_EMPTY, &sInferenceDataImportStrategy_OVERWRITE}}
-var m_InferenceEventSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_InferenceEventSummaries_member}}
-var mInferenceEventSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceEventSummary_InferenceSchedulerArn, &sInferenceEventSummary_InferenceSchedulerName, &sInferenceEventSummary_EventStartTime, &sInferenceEventSummary_EventEndTime, &sInferenceEventSummary_Diagnostics, &sInferenceEventSummary_EventDurationInSeconds}}
-var mInferenceExecutionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceExecutionStatus_IN_PROGRESS, &sInferenceExecutionStatus_SUCCESS, &sInferenceExecutionStatus_FAILED}}
-var m_InferenceExecutionSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_InferenceExecutionSummaries_member}}
-var mInferenceExecutionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceExecutionSummary_ModelName, &sInferenceExecutionSummary_ModelArn, &sInferenceExecutionSummary_InferenceSchedulerName, &sInferenceExecutionSummary_InferenceSchedulerArn, &sInferenceExecutionSummary_ScheduledStartTime, &sInferenceExecutionSummary_DataStartTime, &sInferenceExecutionSummary_DataEndTime, &sInferenceExecutionSummary_DataInputConfiguration, &sInferenceExecutionSummary_DataOutputConfiguration, &sInferenceExecutionSummary_CustomerResultObject, &sInferenceExecutionSummary_Status, &sInferenceExecutionSummary_FailedReason, &sInferenceExecutionSummary_ModelVersion, &sInferenceExecutionSummary_ModelVersionArn}, Hash: &hInferenceExecutionSummary}
-var mInferenceInputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceInputConfiguration_S3InputConfiguration, &sInferenceInputConfiguration_InputTimeZoneOffset, &sInferenceInputConfiguration_InferenceInputNameConfiguration}}
-var mInferenceInputNameConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceInputNameConfiguration_TimestampFormat, &sInferenceInputNameConfiguration_ComponentTimestampDelimiter}}
-var mInferenceOutputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceOutputConfiguration_S3OutputConfiguration, &sInferenceOutputConfiguration_KmsKeyId}}
-var mInferenceS3InputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceS3InputConfiguration_Bucket, &sInferenceS3InputConfiguration_Prefix}}
-var mInferenceS3OutputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceS3OutputConfiguration_Bucket, &sInferenceS3OutputConfiguration_Prefix}}
-var mInferenceSchedulerStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceSchedulerStatus_PENDING, &sInferenceSchedulerStatus_RUNNING, &sInferenceSchedulerStatus_STOPPING, &sInferenceSchedulerStatus_STOPPED}}
-var m_InferenceSchedulerSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_InferenceSchedulerSummaries_member}}
-var mInferenceSchedulerSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceSchedulerSummary_ModelName, &sInferenceSchedulerSummary_ModelArn, &sInferenceSchedulerSummary_InferenceSchedulerName, &sInferenceSchedulerSummary_InferenceSchedulerArn, &sInferenceSchedulerSummary_Status, &sInferenceSchedulerSummary_DataDelayOffsetInMinutes, &sInferenceSchedulerSummary_DataUploadFrequency, &sInferenceSchedulerSummary_LatestInferenceResult}}
-var mIngestedFilesSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestedFilesSummary_TotalNumberOfFiles, &sIngestedFilesSummary_IngestedNumberOfFiles, &sIngestedFilesSummary_DiscardedFiles}}
-var mIngestionInputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionInputConfiguration_S3InputConfiguration}}
-var mIngestionJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionJobStatus_IN_PROGRESS, &sIngestionJobStatus_SUCCESS, &sIngestionJobStatus_FAILED, &sIngestionJobStatus_IMPORT_IN_PROGRESS}}
-var mIngestionS3InputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionS3InputConfiguration_Bucket, &sIngestionS3InputConfiguration_Prefix, &sIngestionS3InputConfiguration_KeyPattern}}
-var mInsufficientSensorData = smithy.SchemaMembers{List: []*smithy.Schema{&sInsufficientSensorData_MissingCompleteSensorData, &sInsufficientSensorData_SensorsWithShortDateRange}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mInvalidSensorData = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSensorData_AffectedSensorCount, &sInvalidSensorData_TotalNumberOfInvalidValues}}
-var m_LabelGroupSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_LabelGroupSummaries_member}}
-var mLabelGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLabelGroupSummary_LabelGroupName, &sLabelGroupSummary_LabelGroupArn, &sLabelGroupSummary_CreatedAt, &sLabelGroupSummary_UpdatedAt}}
-var mLabelRating = smithy.SchemaMembers{List: []*smithy.Schema{&sLabelRating_ANOMALY, &sLabelRating_NO_ANOMALY, &sLabelRating_NEUTRAL}}
-var mLabelsInputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLabelsInputConfiguration_S3InputConfiguration, &sLabelsInputConfiguration_LabelGroupName}}
-var mLabelsS3InputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLabelsS3InputConfiguration_Bucket, &sLabelsS3InputConfiguration_Prefix}}
-var m_LabelSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_LabelSummaries_member}}
-var mLabelSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLabelSummary_LabelGroupName, &sLabelSummary_LabelId, &sLabelSummary_LabelGroupArn, &sLabelSummary_StartTime, &sLabelSummary_EndTime, &sLabelSummary_Rating, &sLabelSummary_FaultCode, &sLabelSummary_Equipment, &sLabelSummary_CreatedAt}, Hash: &hLabelSummary}
-var mLargeTimestampGaps = smithy.SchemaMembers{List: []*smithy.Schema{&sLargeTimestampGaps_Status, &sLargeTimestampGaps_NumberOfLargeTimestampGaps, &sLargeTimestampGaps_MaxTimestampGapInDays}}
-var mLatestInferenceResult = smithy.SchemaMembers{List: []*smithy.Schema{&sLatestInferenceResult_ANOMALOUS, &sLatestInferenceResult_NORMAL}}
-var m_ListOfDiscardedFiles = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfDiscardedFiles_member}}
-var mMissingCompleteSensorData = smithy.SchemaMembers{List: []*smithy.Schema{&sMissingCompleteSensorData_AffectedSensorCount}}
-var mMissingSensorData = smithy.SchemaMembers{List: []*smithy.Schema{&sMissingSensorData_AffectedSensorCount, &sMissingSensorData_TotalNumberOfMissingValues}}
-var mModelDiagnosticsOutputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sModelDiagnosticsOutputConfiguration_S3OutputConfiguration, &sModelDiagnosticsOutputConfiguration_KmsKeyId}}
-var mModelDiagnosticsS3OutputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sModelDiagnosticsS3OutputConfiguration_Bucket, &sModelDiagnosticsS3OutputConfiguration_Prefix}}
-var mModelPromoteMode = smithy.SchemaMembers{List: []*smithy.Schema{&sModelPromoteMode_MANAGED, &sModelPromoteMode_MANUAL}}
-var mModelQuality = smithy.SchemaMembers{List: []*smithy.Schema{&sModelQuality_QUALITY_THRESHOLD_MET, &sModelQuality_CANNOT_DETERMINE_QUALITY, &sModelQuality_POOR_QUALITY_DETECTED}}
-var mModelStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sModelStatus_IN_PROGRESS, &sModelStatus_SUCCESS, &sModelStatus_FAILED, &sModelStatus_IMPORT_IN_PROGRESS}}
-var m_ModelSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ModelSummaries_member}}
-var mModelSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sModelSummary_ModelName, &sModelSummary_ModelArn, &sModelSummary_DatasetName, &sModelSummary_DatasetArn, &sModelSummary_Status, &sModelSummary_CreatedAt, &sModelSummary_ActiveModelVersion, &sModelSummary_ActiveModelVersionArn, &sModelSummary_LatestScheduledRetrainingStatus, &sModelSummary_LatestScheduledRetrainingModelVersion, &sModelSummary_LatestScheduledRetrainingStartTime, &sModelSummary_NextScheduledRetrainingStartDate, &sModelSummary_RetrainingSchedulerStatus, &sModelSummary_ModelDiagnosticsOutputConfiguration, &sModelSummary_ModelQuality}, Hash: &hModelSummary}
-var mModelVersionSourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sModelVersionSourceType_TRAINING, &sModelVersionSourceType_RETRAINING, &sModelVersionSourceType_IMPORT}}
-var mModelVersionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sModelVersionStatus_IN_PROGRESS, &sModelVersionStatus_SUCCESS, &sModelVersionStatus_FAILED, &sModelVersionStatus_IMPORT_IN_PROGRESS, &sModelVersionStatus_CANCELED}}
-var m_ModelVersionSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ModelVersionSummaries_member}}
-var mModelVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sModelVersionSummary_ModelName, &sModelVersionSummary_ModelArn, &sModelVersionSummary_ModelVersion, &sModelVersionSummary_ModelVersionArn, &sModelVersionSummary_CreatedAt, &sModelVersionSummary_Status, &sModelVersionSummary_SourceType, &sModelVersionSummary_ModelQuality}}
-var mMonotonicity = smithy.SchemaMembers{List: []*smithy.Schema{&sMonotonicity_DECREASING, &sMonotonicity_INCREASING, &sMonotonicity_STATIC}}
-var mMonotonicValues = smithy.SchemaMembers{List: []*smithy.Schema{&sMonotonicValues_Status, &sMonotonicValues_Monotonicity}}
-var mMultipleOperatingModes = smithy.SchemaMembers{List: []*smithy.Schema{&sMultipleOperatingModes_Status}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mRetrainingSchedulerStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRetrainingSchedulerStatus_PENDING, &sRetrainingSchedulerStatus_RUNNING, &sRetrainingSchedulerStatus_STOPPING, &sRetrainingSchedulerStatus_STOPPED}}
-var m_RetrainingSchedulerSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RetrainingSchedulerSummaries_member}}
-var mRetrainingSchedulerSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRetrainingSchedulerSummary_ModelName, &sRetrainingSchedulerSummary_ModelArn, &sRetrainingSchedulerSummary_Status, &sRetrainingSchedulerSummary_RetrainingStartDate, &sRetrainingSchedulerSummary_RetrainingFrequency, &sRetrainingSchedulerSummary_LookbackWindow}}
-var mS3Object = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Object_Bucket, &sS3Object_Key}}
-var m_SensorStatisticsSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SensorStatisticsSummaries_member}}
-var mSensorStatisticsSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSensorStatisticsSummary_ComponentName, &sSensorStatisticsSummary_SensorName, &sSensorStatisticsSummary_DataExists, &sSensorStatisticsSummary_MissingValues, &sSensorStatisticsSummary_InvalidValues, &sSensorStatisticsSummary_InvalidDateEntries, &sSensorStatisticsSummary_DuplicateTimestamps, &sSensorStatisticsSummary_CategoricalValues, &sSensorStatisticsSummary_MultipleOperatingModes, &sSensorStatisticsSummary_LargeTimestampGaps, &sSensorStatisticsSummary_MonotonicValues, &sSensorStatisticsSummary_DataStartTime, &sSensorStatisticsSummary_DataEndTime}, Hash: &hSensorStatisticsSummary}
-var mSensorsWithShortDateRange = smithy.SchemaMembers{List: []*smithy.Schema{&sSensorsWithShortDateRange_AffectedSensorCount}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mStatisticalIssueStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatisticalIssueStatus_POTENTIAL_ISSUE_DETECTED, &sStatisticalIssueStatus_NO_ISSUE_DETECTED}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTargetSamplingRate = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetSamplingRate_PT1S, &sTargetSamplingRate_PT5S, &sTargetSamplingRate_PT10S, &sTargetSamplingRate_PT15S, &sTargetSamplingRate_PT30S, &sTargetSamplingRate_PT1M, &sTargetSamplingRate_PT5M, &sTargetSamplingRate_PT10M, &sTargetSamplingRate_PT15M, &sTargetSamplingRate_PT30M, &sTargetSamplingRate_PT1H}, Hash: &hTargetSamplingRate}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mUnsupportedTimestamps = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedTimestamps_TotalNumberOfUnsupportedTimestamps}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCreateDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetRequest_DatasetName, &sCreateDatasetRequest_DatasetSchema, &sCreateDatasetRequest_ServerSideKmsKeyId, &sCreateDatasetRequest_ClientToken, &sCreateDatasetRequest_Tags}}
-var mCreateDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetResponse_DatasetName, &sCreateDatasetResponse_DatasetArn, &sCreateDatasetResponse_Status}}
-var mCreateInferenceSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateInferenceSchedulerRequest_ModelName, &sCreateInferenceSchedulerRequest_InferenceSchedulerName, &sCreateInferenceSchedulerRequest_DataDelayOffsetInMinutes, &sCreateInferenceSchedulerRequest_DataUploadFrequency, &sCreateInferenceSchedulerRequest_DataInputConfiguration, &sCreateInferenceSchedulerRequest_DataOutputConfiguration, &sCreateInferenceSchedulerRequest_RoleArn, &sCreateInferenceSchedulerRequest_ServerSideKmsKeyId, &sCreateInferenceSchedulerRequest_ClientToken, &sCreateInferenceSchedulerRequest_Tags}, Hash: &hCreateInferenceSchedulerRequest}
-var mCreateInferenceSchedulerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateInferenceSchedulerResponse_InferenceSchedulerArn, &sCreateInferenceSchedulerResponse_InferenceSchedulerName, &sCreateInferenceSchedulerResponse_Status, &sCreateInferenceSchedulerResponse_ModelQuality}}
-var mCreateLabelGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLabelGroupRequest_LabelGroupName, &sCreateLabelGroupRequest_FaultCodes, &sCreateLabelGroupRequest_ClientToken, &sCreateLabelGroupRequest_Tags}}
-var mCreateLabelGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLabelGroupResponse_LabelGroupName, &sCreateLabelGroupResponse_LabelGroupArn}}
-var mCreateLabelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLabelRequest_LabelGroupName, &sCreateLabelRequest_StartTime, &sCreateLabelRequest_EndTime, &sCreateLabelRequest_Rating, &sCreateLabelRequest_FaultCode, &sCreateLabelRequest_Notes, &sCreateLabelRequest_Equipment, &sCreateLabelRequest_ClientToken}}
-var mCreateLabelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLabelResponse_LabelId}}
-var mCreateModelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateModelRequest_ModelName, &sCreateModelRequest_DatasetName, &sCreateModelRequest_DatasetSchema, &sCreateModelRequest_LabelsInputConfiguration, &sCreateModelRequest_ClientToken, &sCreateModelRequest_TrainingDataStartTime, &sCreateModelRequest_TrainingDataEndTime, &sCreateModelRequest_EvaluationDataStartTime, &sCreateModelRequest_EvaluationDataEndTime, &sCreateModelRequest_RoleArn, &sCreateModelRequest_DataPreProcessingConfiguration, &sCreateModelRequest_ServerSideKmsKeyId, &sCreateModelRequest_Tags, &sCreateModelRequest_OffCondition, &sCreateModelRequest_ModelDiagnosticsOutputConfiguration}, Hash: &hCreateModelRequest}
-var mCreateModelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateModelResponse_ModelArn, &sCreateModelResponse_Status}}
-var mCreateRetrainingSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRetrainingSchedulerRequest_ModelName, &sCreateRetrainingSchedulerRequest_RetrainingStartDate, &sCreateRetrainingSchedulerRequest_RetrainingFrequency, &sCreateRetrainingSchedulerRequest_LookbackWindow, &sCreateRetrainingSchedulerRequest_PromoteMode, &sCreateRetrainingSchedulerRequest_ClientToken}}
-var mCreateRetrainingSchedulerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRetrainingSchedulerResponse_ModelName, &sCreateRetrainingSchedulerResponse_ModelArn, &sCreateRetrainingSchedulerResponse_Status}}
-var mDeleteDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDatasetRequest_DatasetName}}
-var mDeleteInferenceSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInferenceSchedulerRequest_InferenceSchedulerName}}
-var mDeleteLabelGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLabelGroupRequest_LabelGroupName}}
-var mDeleteLabelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLabelRequest_LabelGroupName, &sDeleteLabelRequest_LabelId}}
-var mDeleteModelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteModelRequest_ModelName}}
-var mDeleteResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyRequest_ResourceArn}}
-var mDeleteRetrainingSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRetrainingSchedulerRequest_ModelName}}
-var mDescribeDataIngestionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDataIngestionJobRequest_JobId}}
-var mDescribeDataIngestionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDataIngestionJobResponse_JobId, &sDescribeDataIngestionJobResponse_DatasetArn, &sDescribeDataIngestionJobResponse_IngestionInputConfiguration, &sDescribeDataIngestionJobResponse_RoleArn, &sDescribeDataIngestionJobResponse_CreatedAt, &sDescribeDataIngestionJobResponse_Status, &sDescribeDataIngestionJobResponse_FailedReason, &sDescribeDataIngestionJobResponse_DataQualitySummary, &sDescribeDataIngestionJobResponse_IngestedFilesSummary, &sDescribeDataIngestionJobResponse_StatusDetail, &sDescribeDataIngestionJobResponse_IngestedDataSize, &sDescribeDataIngestionJobResponse_DataStartTime, &sDescribeDataIngestionJobResponse_DataEndTime, &sDescribeDataIngestionJobResponse_SourceDatasetArn}, Hash: &hDescribeDataIngestionJobResponse}
-var mDescribeDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetRequest_DatasetName}}
-var mDescribeDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetResponse_DatasetName, &sDescribeDatasetResponse_DatasetArn, &sDescribeDatasetResponse_CreatedAt, &sDescribeDatasetResponse_LastUpdatedAt, &sDescribeDatasetResponse_Status, &sDescribeDatasetResponse_Schema, &sDescribeDatasetResponse_ServerSideKmsKeyId, &sDescribeDatasetResponse_IngestionInputConfiguration, &sDescribeDatasetResponse_DataQualitySummary, &sDescribeDatasetResponse_IngestedFilesSummary, &sDescribeDatasetResponse_RoleArn, &sDescribeDatasetResponse_DataStartTime, &sDescribeDatasetResponse_DataEndTime, &sDescribeDatasetResponse_SourceDatasetArn}, Hash: &hDescribeDatasetResponse}
-var mDescribeInferenceSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInferenceSchedulerRequest_InferenceSchedulerName}}
-var mDescribeInferenceSchedulerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInferenceSchedulerResponse_ModelArn, &sDescribeInferenceSchedulerResponse_ModelName, &sDescribeInferenceSchedulerResponse_InferenceSchedulerName, &sDescribeInferenceSchedulerResponse_InferenceSchedulerArn, &sDescribeInferenceSchedulerResponse_Status, &sDescribeInferenceSchedulerResponse_DataDelayOffsetInMinutes, &sDescribeInferenceSchedulerResponse_DataUploadFrequency, &sDescribeInferenceSchedulerResponse_CreatedAt, &sDescribeInferenceSchedulerResponse_UpdatedAt, &sDescribeInferenceSchedulerResponse_DataInputConfiguration, &sDescribeInferenceSchedulerResponse_DataOutputConfiguration, &sDescribeInferenceSchedulerResponse_RoleArn, &sDescribeInferenceSchedulerResponse_ServerSideKmsKeyId, &sDescribeInferenceSchedulerResponse_LatestInferenceResult}, Hash: &hDescribeInferenceSchedulerResponse}
-var mDescribeLabelGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLabelGroupRequest_LabelGroupName}}
-var mDescribeLabelGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLabelGroupResponse_LabelGroupName, &sDescribeLabelGroupResponse_LabelGroupArn, &sDescribeLabelGroupResponse_FaultCodes, &sDescribeLabelGroupResponse_CreatedAt, &sDescribeLabelGroupResponse_UpdatedAt}}
-var mDescribeLabelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLabelRequest_LabelGroupName, &sDescribeLabelRequest_LabelId}}
-var mDescribeLabelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLabelResponse_LabelGroupName, &sDescribeLabelResponse_LabelGroupArn, &sDescribeLabelResponse_LabelId, &sDescribeLabelResponse_StartTime, &sDescribeLabelResponse_EndTime, &sDescribeLabelResponse_Rating, &sDescribeLabelResponse_FaultCode, &sDescribeLabelResponse_Notes, &sDescribeLabelResponse_Equipment, &sDescribeLabelResponse_CreatedAt}, Hash: &hDescribeLabelResponse}
-var mDescribeModelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeModelRequest_ModelName}}
-var mDescribeModelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeModelResponse_ModelName, &sDescribeModelResponse_ModelArn, &sDescribeModelResponse_DatasetName, &sDescribeModelResponse_DatasetArn, &sDescribeModelResponse_Schema, &sDescribeModelResponse_LabelsInputConfiguration, &sDescribeModelResponse_TrainingDataStartTime, &sDescribeModelResponse_TrainingDataEndTime, &sDescribeModelResponse_EvaluationDataStartTime, &sDescribeModelResponse_EvaluationDataEndTime, &sDescribeModelResponse_RoleArn, &sDescribeModelResponse_DataPreProcessingConfiguration, &sDescribeModelResponse_Status, &sDescribeModelResponse_TrainingExecutionStartTime, &sDescribeModelResponse_TrainingExecutionEndTime, &sDescribeModelResponse_FailedReason, &sDescribeModelResponse_ModelMetrics, &sDescribeModelResponse_LastUpdatedTime, &sDescribeModelResponse_CreatedAt, &sDescribeModelResponse_ServerSideKmsKeyId, &sDescribeModelResponse_OffCondition, &sDescribeModelResponse_SourceModelVersionArn, &sDescribeModelResponse_ImportJobStartTime, &sDescribeModelResponse_ImportJobEndTime, &sDescribeModelResponse_ActiveModelVersion, &sDescribeModelResponse_ActiveModelVersionArn, &sDescribeModelResponse_ModelVersionActivatedAt, &sDescribeModelResponse_PreviousActiveModelVersion, &sDescribeModelResponse_PreviousActiveModelVersionArn, &sDescribeModelResponse_PreviousModelVersionActivatedAt, &sDescribeModelResponse_PriorModelMetrics, &sDescribeModelResponse_LatestScheduledRetrainingFailedReason, &sDescribeModelResponse_LatestScheduledRetrainingStatus, &sDescribeModelResponse_LatestScheduledRetrainingModelVersion, &sDescribeModelResponse_LatestScheduledRetrainingStartTime, &sDescribeModelResponse_LatestScheduledRetrainingAvailableDataInDays, &sDescribeModelResponse_NextScheduledRetrainingStartDate, &sDescribeModelResponse_AccumulatedInferenceDataStartTime, &sDescribeModelResponse_AccumulatedInferenceDataEndTime, &sDescribeModelResponse_RetrainingSchedulerStatus, &sDescribeModelResponse_ModelDiagnosticsOutputConfiguration, &sDescribeModelResponse_ModelQuality}, Hash: &hDescribeModelResponse}
-var mDescribeModelVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeModelVersionRequest_ModelName, &sDescribeModelVersionRequest_ModelVersion}}
-var mDescribeModelVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeModelVersionResponse_ModelName, &sDescribeModelVersionResponse_ModelArn, &sDescribeModelVersionResponse_ModelVersion, &sDescribeModelVersionResponse_ModelVersionArn, &sDescribeModelVersionResponse_Status, &sDescribeModelVersionResponse_SourceType, &sDescribeModelVersionResponse_DatasetName, &sDescribeModelVersionResponse_DatasetArn, &sDescribeModelVersionResponse_Schema, &sDescribeModelVersionResponse_LabelsInputConfiguration, &sDescribeModelVersionResponse_TrainingDataStartTime, &sDescribeModelVersionResponse_TrainingDataEndTime, &sDescribeModelVersionResponse_EvaluationDataStartTime, &sDescribeModelVersionResponse_EvaluationDataEndTime, &sDescribeModelVersionResponse_RoleArn, &sDescribeModelVersionResponse_DataPreProcessingConfiguration, &sDescribeModelVersionResponse_TrainingExecutionStartTime, &sDescribeModelVersionResponse_TrainingExecutionEndTime, &sDescribeModelVersionResponse_FailedReason, &sDescribeModelVersionResponse_ModelMetrics, &sDescribeModelVersionResponse_LastUpdatedTime, &sDescribeModelVersionResponse_CreatedAt, &sDescribeModelVersionResponse_ServerSideKmsKeyId, &sDescribeModelVersionResponse_OffCondition, &sDescribeModelVersionResponse_SourceModelVersionArn, &sDescribeModelVersionResponse_ImportJobStartTime, &sDescribeModelVersionResponse_ImportJobEndTime, &sDescribeModelVersionResponse_ImportedDataSizeInBytes, &sDescribeModelVersionResponse_PriorModelMetrics, &sDescribeModelVersionResponse_RetrainingAvailableDataInDays, &sDescribeModelVersionResponse_AutoPromotionResult, &sDescribeModelVersionResponse_AutoPromotionResultReason, &sDescribeModelVersionResponse_ModelDiagnosticsOutputConfiguration, &sDescribeModelVersionResponse_ModelDiagnosticsResultsObject, &sDescribeModelVersionResponse_ModelQuality}, Hash: &hDescribeModelVersionResponse}
-var mDescribeResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourcePolicyRequest_ResourceArn}}
-var mDescribeResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourcePolicyResponse_PolicyRevisionId, &sDescribeResourcePolicyResponse_ResourcePolicy, &sDescribeResourcePolicyResponse_CreationTime, &sDescribeResourcePolicyResponse_LastModifiedTime}}
-var mDescribeRetrainingSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRetrainingSchedulerRequest_ModelName}}
-var mDescribeRetrainingSchedulerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRetrainingSchedulerResponse_ModelName, &sDescribeRetrainingSchedulerResponse_ModelArn, &sDescribeRetrainingSchedulerResponse_RetrainingStartDate, &sDescribeRetrainingSchedulerResponse_RetrainingFrequency, &sDescribeRetrainingSchedulerResponse_LookbackWindow, &sDescribeRetrainingSchedulerResponse_Status, &sDescribeRetrainingSchedulerResponse_PromoteMode, &sDescribeRetrainingSchedulerResponse_CreatedAt, &sDescribeRetrainingSchedulerResponse_UpdatedAt}, Hash: &hDescribeRetrainingSchedulerResponse}
-var mImportDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sImportDatasetRequest_SourceDatasetArn, &sImportDatasetRequest_DatasetName, &sImportDatasetRequest_ClientToken, &sImportDatasetRequest_ServerSideKmsKeyId, &sImportDatasetRequest_Tags}}
-var mImportDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sImportDatasetResponse_DatasetName, &sImportDatasetResponse_DatasetArn, &sImportDatasetResponse_Status, &sImportDatasetResponse_JobId}}
-var mImportModelVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sImportModelVersionRequest_SourceModelVersionArn, &sImportModelVersionRequest_ModelName, &sImportModelVersionRequest_DatasetName, &sImportModelVersionRequest_LabelsInputConfiguration, &sImportModelVersionRequest_ClientToken, &sImportModelVersionRequest_RoleArn, &sImportModelVersionRequest_ServerSideKmsKeyId, &sImportModelVersionRequest_Tags, &sImportModelVersionRequest_InferenceDataImportStrategy}, Hash: &hImportModelVersionRequest}
-var mImportModelVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sImportModelVersionResponse_ModelName, &sImportModelVersionResponse_ModelArn, &sImportModelVersionResponse_ModelVersionArn, &sImportModelVersionResponse_ModelVersion, &sImportModelVersionResponse_Status}}
-var mListDataIngestionJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataIngestionJobsRequest_DatasetName, &sListDataIngestionJobsRequest_NextToken, &sListDataIngestionJobsRequest_MaxResults, &sListDataIngestionJobsRequest_Status}}
-var mListDataIngestionJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataIngestionJobsResponse_NextToken, &sListDataIngestionJobsResponse_DataIngestionJobSummaries}}
-var mListDatasetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetsRequest_NextToken, &sListDatasetsRequest_MaxResults, &sListDatasetsRequest_DatasetNameBeginsWith}}
-var mListDatasetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetsResponse_NextToken, &sListDatasetsResponse_DatasetSummaries}}
-var mListInferenceEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInferenceEventsRequest_NextToken, &sListInferenceEventsRequest_MaxResults, &sListInferenceEventsRequest_InferenceSchedulerName, &sListInferenceEventsRequest_IntervalStartTime, &sListInferenceEventsRequest_IntervalEndTime}}
-var mListInferenceEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInferenceEventsResponse_NextToken, &sListInferenceEventsResponse_InferenceEventSummaries}}
-var mListInferenceExecutionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInferenceExecutionsRequest_NextToken, &sListInferenceExecutionsRequest_MaxResults, &sListInferenceExecutionsRequest_InferenceSchedulerName, &sListInferenceExecutionsRequest_DataStartTimeAfter, &sListInferenceExecutionsRequest_DataEndTimeBefore, &sListInferenceExecutionsRequest_Status}}
-var mListInferenceExecutionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInferenceExecutionsResponse_NextToken, &sListInferenceExecutionsResponse_InferenceExecutionSummaries}}
-var mListInferenceSchedulersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInferenceSchedulersRequest_NextToken, &sListInferenceSchedulersRequest_MaxResults, &sListInferenceSchedulersRequest_InferenceSchedulerNameBeginsWith, &sListInferenceSchedulersRequest_ModelName, &sListInferenceSchedulersRequest_Status}}
-var mListInferenceSchedulersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInferenceSchedulersResponse_NextToken, &sListInferenceSchedulersResponse_InferenceSchedulerSummaries}}
-var mListLabelGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLabelGroupsRequest_LabelGroupNameBeginsWith, &sListLabelGroupsRequest_NextToken, &sListLabelGroupsRequest_MaxResults}}
-var mListLabelGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLabelGroupsResponse_NextToken, &sListLabelGroupsResponse_LabelGroupSummaries}}
-var mListLabelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLabelsRequest_LabelGroupName, &sListLabelsRequest_IntervalStartTime, &sListLabelsRequest_IntervalEndTime, &sListLabelsRequest_FaultCode, &sListLabelsRequest_Equipment, &sListLabelsRequest_NextToken, &sListLabelsRequest_MaxResults}}
-var mListLabelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLabelsResponse_NextToken, &sListLabelsResponse_LabelSummaries}}
-var mListModelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListModelsRequest_NextToken, &sListModelsRequest_MaxResults, &sListModelsRequest_Status, &sListModelsRequest_ModelNameBeginsWith, &sListModelsRequest_DatasetNameBeginsWith}}
-var mListModelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListModelsResponse_NextToken, &sListModelsResponse_ModelSummaries}}
-var mListModelVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListModelVersionsRequest_ModelName, &sListModelVersionsRequest_NextToken, &sListModelVersionsRequest_MaxResults, &sListModelVersionsRequest_Status, &sListModelVersionsRequest_SourceType, &sListModelVersionsRequest_CreatedAtEndTime, &sListModelVersionsRequest_CreatedAtStartTime, &sListModelVersionsRequest_MaxModelVersion, &sListModelVersionsRequest_MinModelVersion}, Hash: &hListModelVersionsRequest}
-var mListModelVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListModelVersionsResponse_NextToken, &sListModelVersionsResponse_ModelVersionSummaries}}
-var mListRetrainingSchedulersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRetrainingSchedulersRequest_ModelNameBeginsWith, &sListRetrainingSchedulersRequest_Status, &sListRetrainingSchedulersRequest_NextToken, &sListRetrainingSchedulersRequest_MaxResults}}
-var mListRetrainingSchedulersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRetrainingSchedulersResponse_RetrainingSchedulerSummaries, &sListRetrainingSchedulersResponse_NextToken}}
-var mListSensorStatisticsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSensorStatisticsRequest_DatasetName, &sListSensorStatisticsRequest_IngestionJobId, &sListSensorStatisticsRequest_MaxResults, &sListSensorStatisticsRequest_NextToken}}
-var mListSensorStatisticsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSensorStatisticsResponse_SensorStatisticsSummaries, &sListSensorStatisticsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mPutResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyRequest_ResourceArn, &sPutResourcePolicyRequest_ResourcePolicy, &sPutResourcePolicyRequest_PolicyRevisionId, &sPutResourcePolicyRequest_ClientToken}}
-var mPutResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyResponse_ResourceArn, &sPutResourcePolicyResponse_PolicyRevisionId}}
-var mStartDataIngestionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDataIngestionJobRequest_DatasetName, &sStartDataIngestionJobRequest_IngestionInputConfiguration, &sStartDataIngestionJobRequest_RoleArn, &sStartDataIngestionJobRequest_ClientToken}}
-var mStartDataIngestionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDataIngestionJobResponse_JobId, &sStartDataIngestionJobResponse_Status}}
-var mStartInferenceSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartInferenceSchedulerRequest_InferenceSchedulerName}}
-var mStartInferenceSchedulerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartInferenceSchedulerResponse_ModelArn, &sStartInferenceSchedulerResponse_ModelName, &sStartInferenceSchedulerResponse_InferenceSchedulerName, &sStartInferenceSchedulerResponse_InferenceSchedulerArn, &sStartInferenceSchedulerResponse_Status}}
-var mStartRetrainingSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRetrainingSchedulerRequest_ModelName}}
-var mStartRetrainingSchedulerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRetrainingSchedulerResponse_ModelName, &sStartRetrainingSchedulerResponse_ModelArn, &sStartRetrainingSchedulerResponse_Status}}
-var mStopInferenceSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopInferenceSchedulerRequest_InferenceSchedulerName}}
-var mStopInferenceSchedulerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStopInferenceSchedulerResponse_ModelArn, &sStopInferenceSchedulerResponse_ModelName, &sStopInferenceSchedulerResponse_InferenceSchedulerName, &sStopInferenceSchedulerResponse_InferenceSchedulerArn, &sStopInferenceSchedulerResponse_Status}}
-var mStopRetrainingSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopRetrainingSchedulerRequest_ModelName}}
-var mStopRetrainingSchedulerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStopRetrainingSchedulerResponse_ModelName, &sStopRetrainingSchedulerResponse_ModelArn, &sStopRetrainingSchedulerResponse_Status}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateActiveModelVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateActiveModelVersionRequest_ModelName, &sUpdateActiveModelVersionRequest_ModelVersion}}
-var mUpdateActiveModelVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateActiveModelVersionResponse_ModelName, &sUpdateActiveModelVersionResponse_ModelArn, &sUpdateActiveModelVersionResponse_CurrentActiveVersion, &sUpdateActiveModelVersionResponse_PreviousActiveVersion, &sUpdateActiveModelVersionResponse_CurrentActiveVersionArn, &sUpdateActiveModelVersionResponse_PreviousActiveVersionArn}}
-var mUpdateInferenceSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateInferenceSchedulerRequest_InferenceSchedulerName, &sUpdateInferenceSchedulerRequest_DataDelayOffsetInMinutes, &sUpdateInferenceSchedulerRequest_DataUploadFrequency, &sUpdateInferenceSchedulerRequest_DataInputConfiguration, &sUpdateInferenceSchedulerRequest_DataOutputConfiguration, &sUpdateInferenceSchedulerRequest_RoleArn}}
-var mUpdateLabelGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLabelGroupRequest_LabelGroupName, &sUpdateLabelGroupRequest_FaultCodes}}
-var mUpdateModelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateModelRequest_ModelName, &sUpdateModelRequest_LabelsInputConfiguration, &sUpdateModelRequest_RoleArn, &sUpdateModelRequest_ModelDiagnosticsOutputConfiguration}}
-var mUpdateRetrainingSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRetrainingSchedulerRequest_ModelName, &sUpdateRetrainingSchedulerRequest_RetrainingStartDate, &sUpdateRetrainingSchedulerRequest_RetrainingFrequency, &sUpdateRetrainingSchedulerRequest_LookbackWindow, &sUpdateRetrainingSchedulerRequest_PromoteMode}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hInferenceExecutionSummary = smithy.MemberHash{Seed: 78, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eFAbL,
+	e6Fi9,
+	eQ2S8,
+	ewFO8,
+	eZ0ck,
+	efKZh,
+	ewXFO,
+	et4eT,
+	eE0CD,
+	elLio,
+	eGRMu,
+	e3kzo,
+	eGqBL,
+	eKjlE,
+	eaShK,
+	e5r40,
+	eflNY,
+	edigW,
+	eDqCS,
+	eIhqV,
+	eThXo,
+	ensVN,
+	eJq7p,
+	eDzAi,
+	eHPS2,
+	eVarM,
+	e2UgH,
+	ev8D5,
+	evw9Z,
+	exoqk,
+	eNQdZ,
+	e0Tpz,
+	e3NEf,
+	eMVEd,
+	ePSHo,
+	eM9Sf,
+	eoTjO,
+	eQWLO,
+	e6kEy,
+	eDk5I,
+	eXlxF,
+	e7OnB,
+	eTF9d,
+	edZFM,
+	epWGW,
+	ew4n9,
+	eWd2J,
+	exTDo,
+	epOo0,
+	eK8Zd,
+	erhKV, exSnA,
+	erb0l,
+	eE7ta, ei9X7, e0PJk, enCjR, eDpn8, eq8C5,
+	eK6Hj,
+	eQ92R,
+	edj65,
+	en1mE, e5LM6, eR32f,
+	erkDD,
+	ehWiB,
+	eqrSf,
+	erXRE, eNc7w,
+	eq35A, ePont, ekNrm,
+	eraXx,
+	evfxU, egeJa,
+	eZQWI, eM9d1, eYZ6Y, eE9dC, eBQAu, eqhKy,
+	eAN9Y, ejlqy,
+	e7VxM, eOcFk, echyz, eA4nD, ed0bo, eOeiJ,
+	eyabk,
+	efay4,
+	eP0jA,
+	etbEu, eVSkj,
+	eTdsX, e2TIt, euaF0, efXa3, ewPqI,
+	eI8A2, eH1Cz,
+	e5Xbx, eK366, e2lCt, eJpkg, ecT0j,
+	erVxe,
+	exvxv, e1yV2, eegza, eigpz, eKute, ePHcD,
+	eyLNp, eJove,
+	erCtw,
+	eeWUS,
+	eOTTg,
+	eSquf, eepXF,
+	eUWTX,
+	eCA4B,
+	eXW48,
+	eN02S,
+	e6p7r, eelKh, eYWvs, eiQsj,
+	etTRI, e3ZDw,
+	el4pa, eLt8E, eF3Es, e4saP, ezJw7, e6wyd, elbF5,
+	eZKCi, eG8in, eX84a, eWBfc,
+	esBuK, eG3bu,
+	e9H2i, eSx2M, eMbTX, eKZhk, e3BNI, eFhnd, eUK0k, ed1oA, ev3v0, eH9QQ, eyNFH, etwcf, e4NNA, ebCbd, eYQxl,
+	eiNbr, eEgkT, eunP2, eJR9x,
+	e0apo, eVT18, e6cwQ,
+	ey7Su, eFDgX, eM2NA,
+	eqooc, eXjDu, eASVs,
+	evato, ekQQ2, eHpE3,
+	ehYu6,
+	eoeZN,
+	eBEjJ,
+	eYjAH, evBSI, eV7f1, eg30C, e4CuI,
+	ehICO, e1ULG,
+	e73d2, eKiuh, eafcQ, eLHNp, e5Zxp, exXUl, eOp2f, eZB8Q, ecFpb,
+	exLYp, eqEHn, erhNE, eh3K1,
+	eo9H2, e9P5v,
+	euf87,
+	ewYgG, eMJ3V, eL77O, eAP1t, eTRDP,
+	e8m58, eJsC2, efHag, eDgJ6,
+	eeSEt,
+	eruV4, eFqWs, ea3rr,
+	eaffA,
+	ew1MU, evx6u,
+	eaLht, e7RiR, ewgyd,
+	e9HzV,
+	eNyb9,
+	eP7nK,
+	eZ1wi,
+	enkWX, e2fy0,
+	ee87C, eCyuE, e0YxD, eN10B, eqJtc,
+	eZPFk,
+	eGjDO, ejtJi, eRRUc, em1XY,
+	eXoTa, e4Sxg, e0mRm,
+	eao3h, eCQ77, eVeiQ,
+	e5xZw, el7VL,
+	eUvN2, eiFHx, epNzt, eRNih, eVAdP, eGvVM, eS5Hd, eBU8k, ehmZs, eQpWw,
+	eUIbU, eBoiG, eTS6g, eOeEK,
+	e2nb8, emlzd, ejkaQ,
+	e5f6k, eZtYg,
+	egWrc,
+	eXYwW,
+	eGYJP, eL4RQ,
+	eYxOc, e9NEd, ekFLq,
+	ejVUv,
+	eAm5w, eAYpA, exgRO,
+	e1stp, exRiB, e0Jhw,
+	esN8X,
+	esi64,
+	e8xaB, evU5n, ejl3x,
+	eTfHb, eL9fd, e9wu0, eQ5bC,
+	eqCM2, eaAwi, eghOs, eStHO, egG4K,
+	eu2ry, e5OaY,
+	er1ww, e9bdr, ei86y, eksjc, e92qJ, eMora, ezqJh, eJPLa, eHVUg, evzsu, eqq2D, eAZf0, eB8zy, eK8ef, ef3Ul, eUo8i,
+	eo6Di,
+	ejRH0,
+	e21xY, eOpaA, ekHZ0, e7TKr,
+	eJjUD, emBoP, emRCD, ezM69, eiN7K, eBrDg,
+	egkhE, elLut,
+	edc8y, etkHE, e68hj, ekbKi, e75jN, esvjK, e6g5z, eqVjs, ezxMK,
+	emBCH, ejoGT, eMWSb, epqkM,
+	eK7Ln, ey3Mb, e74zi,
+	evCUL, eC2mR,
+	eJtWu,
+	eEW8R,
+	eLOly,
+	eSqGL,
+	evNMf,
+	eL3Ec,
+	evunP, eYgrR,
+	eIXky,
+	enTY6, eX07S, eZ6eg, eIeEb, ekBLS,
+	eEgqW, eSTFh,
+	erfPw, eYQbJ, eHeG5, eXHNd, e45Xf, em5r6, eDWkL,
+	eQbiU,
+	ey6pM,
+	e7fW7, eDI5c, ehx26,
+	eHwmy,
+	e20ll,
+	eL0JB, ed0sU,
+	eppIT, edtaG, e8y8J, e8Ufz, ep4yH, eA7pJ, etiZg, e7rL0, eOwcr, eRtB4, en1cb, eCBW8, ed17h, eCPgq,
+	efaHE, ehDGN,
+	e0a0b, eCqnO,
+	eeD3H, eiChw, e8XPq,
+	e608E,
+	ed2gp,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eqPJK, e3PSP, eHUN8, eVUwE, edZQC, eDDTs, edliU, eAv9l, eRM8b, epjqJ, epBl5, ePIdu,
+	eOkKV, emGb8,
+	enIVj,
+	evdt4,
+	eFqfX, eIVDE,
+	eOfYK, ed9Ix,
+	etErr, eis8S, eH9Kr, edGvh, eTBGS, e0gu4,
+	eeqKe, ekWUz, eX1s9, ejCMU,
+	eFxH2, ebYEo, en84G, eIph7, eKbFP, eo9x8, e0P5n, ec8rI, ewIxf, eWJEq, e2moE,
+	eGAHI, eqvtj, e8ekU, e3fKd, ei8Dp,
+	ekMZs, ehv2I, eyY9c, ezHb3, ev8Y0,
+	eVYkn, eaN0v, es2QP,
+	eE9gN, eFXV9, eQBfQ, eqmih, esV6K, eLpG7, eJEbQ, eG1g7, ej4Gl,
+	egoqA, efN8m,
+	ewMMi, exrT1, e7eZp, e65RW, eIdb4, e4Nco, eaLE0, eU9PJ, ebz4Z, eOwnG, e0qEO, eewqv, erqRj, ei53Z, eFSYK, eRFln,
+	ex7Xx, eQ6xw, eeM0i,
+	e88t5, enQvX, eWx9t, ebko9, ecvDR, eaQWD, exgAP,
+	e4fmb, eANNU, eUFUq, eDVQl,
+	e9MlC, ewYGZ,
+	eMPv6, evGmG,
+	evBtZ, e8xyF,
+	ea1L2, eZkMa, eIdt3,
+	eGeyo, egTg7,
+	egsIJ, ehmXI,
+	eThBM, ez2nG,
+	eNwdK, eIssE,
+	erkEK, ebIYk, e32jC, eoBcX, ewtv6, etDBQ, eg71f, e8wGg, emNOZ, eNxiZ, eoZNI, e1JTV, eXSZq, edL4j, ek7Zv,
+	eahkt, eTZjd,
+	e9Ofd, eNbyy, e9Kwf, ewter, eHVRf, e5lDZ, eXoyP, evlCr, ebMy1, ePK7M, e1jLF, ep3oP, etyqj, e3t5C, eW5gH,
+	eEcWX, el3CB,
+	eL5BR, eREdF, elVCk, eS53N, eTHxH, e2vnH, eYnnR, eeVzP, eFI3z, eA7sk, eOQbj, eVEW6, ejSn8, elSoj, eASl2,
+	eN6FB, ekzS6,
+	eQYUe, eo2LL, eJgUB, eWDlc, eZ56w, ewV1B,
+	e7ViP, eYE9K, ekbUQ,
+	eZJBW, epxpT, eGuk2, e2YAx, e6Fpt, epzhk, e0JrS, eWZOD, eDgXW, etG0s, ezgmX,
+	eYRLf, eqasa,
+	eteBr, eSjAN, esVTX, eHS6J, e27Gk, emipD, ectx0, emQE1, e6CXB, esgcW, eqAIf, ewFGS, evlKw, eF4qO, eXQjW, e6zU8, ezDQm, eun5H, e1RrP, el7LZ, eYzUi, etWp2, eDaAC, e1Juk, eTo4Y, eB7At, epSE4, eJpS4, ei86d, ebwNI, eOzY6, eemYX, efnx0, eQMwE, eXQDD, eXj2e, eAlah, e6VdX, eLHai, e1oeq, eN5t4, ewW38, egjFI,
+	eO6VI, eMA33, ejtXN,
+	eHASm, eDF6S, eGgSX, eAZVS, ejdZa, eClNm, eRo9u, eStHh, eYRP6, em6sW, ecpit, eJhvu, eF5ad, eyBcn, eXBHf, e8oQS, ebIRw, e6oJk, edhJP, ezcaO, ecXqF, ejKCf, e0k6E, eWR1F, eYbLR, eVero, e9aVU, ewxwQ, ejNL2, e5umD, ey1Ep, en0Tn, ejoiW, e2ikL, eB1zR, eteal,
+	e9o0J, eDH7S,
+	eZtWV, ez0US, eCjmX, egrg7, enaiu,
+	empW4, euXFL,
+	eYNN4, eMJh5, eYWSg, eFtuC, eX2r9, e8qB3, ehW4k, evGJv, egAXe, ePevx,
+	eHbuZ, e7WPg, elOkx, egiUC, eJlqS, eEXvw,
+	eXMSx, e0yzR, eCVdI, ehkKb, eY7O7,
+	eZlWG, eGte3, eJ3Tm, eBzbW, e7jwH, ebW5j, eWE8T, eQFaL, eackq, eXbCT,
+	eAxA7, eiHmN, er5US, elOYI, ebJ48, enoSy,
+	ecC1H, eIzRo, eSzLG, e0cgA, eNaBT,
+	eUxdX, e4EjG, e3ANQ,
+	eZ32p, eTSf2, ew2SY, exmUQ,
+	eZljo, eenpG, eOHTb,
+	edKAp, e43Dh, eOJqG, eJUQF, ebuJY, eOIAz,
+	erD0m, eMA1E, elhD7,
+	e98Hk, efywh, ebslq, eIIZZ, eK34K, etzMg, eac2C,
+	e49YF, eV0P7, euz9q,
+	eI68d, eP6F9, e27BN, e0W1c, exSlm, eOa7v,
+	e3UbH, e65c2, e2b00,
+	eSbSx, eQ155, efCEX, eppt4,
+	e6eVZ, eRaqf, e5GfN,
+	exndh, eefw4, eO5Ol, eQe8x, eQEpT, e4Hxn, eMRQK, eohYe,
+	ehSII, etGHR, edr6g,
+	eYQFn, ey8js, euvcf, eUIhs, eq9Ak, e2BOu,
+	e1H7G, es5Ia, eN4fM,
+	eJ3Bo, ewl4x, e09rZ, e9Dfp, ekdFr, e9Xzj, e5eoB, eiPkW, eyIiH, eZsOd,
+	eoAe3, ecQ7g, eljkc,
+	e75pB, ebYCQ, eml9K, etg2B, eMzac,
+	e8FDg, e9x3R, erIro,
+	ebkkI, exsEz, eVrlT, esHbW, eqWcg,
+	ep3Ky, eOl4I, eMmTt,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	ehSGw, eInC0, e8w9t, e5wSH, ecG22,
+	eV188, eI1am, eYstL,
+	eO3K0, epiFa, eKXiv, eNZj2, ek5NJ,
+	eAAGS, eSLeO, eNXw3,
+	ev9Mf, eujiw,
+	elha5, edoFN, e3ymU, edxEE, eDlD2, efbqc,
+	eRepf, eVQFb,
+	eeMPX, eRHOH, e8T0T, eK92A,
+	ekzoy, ea7yA,
+	e8a6U, epp9k, epv8w, ekTa7, eSmnE, eA6w6,
+	e9ee6, esQo0,
+	exytC, eLlUc, e1eFp, eUKAK,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eicQv, eLmiS, eBcSs,
+	et8Js, eJWSc, exuf9, ePI5y, ez69j, eOQuF, e4Nmu,
+	e6W3s, ekD3a, eBlTT, ezJLl, es00Y, eaaoW, eiRtd,
+	ehJ4W, ejT9d, e6M26,
+	ecFzG, eNKAX, eeQti, ei2S2, e5CVw,
+	emid6, e0xIl, ebPYa, eC64T, eQVRv, eYE87 smithy.SchemaExtensions
+
+var iFAbL = n("CreateDataset")
+var i6Fi9 = n("CreateInferenceScheduler")
+var iQ2S8 = n("CreateLabel")
+var iwFO8 = n("CreateLabelGroup")
+var iZ0ck = n("CreateModel")
+var ifKZh = n("CreateRetrainingScheduler")
+var iwXFO = n("DeleteDataset")
+var it4eT = n("DeleteInferenceScheduler")
+var iE0CD = n("DeleteLabel")
+var ilLio = n("DeleteLabelGroup")
+var iGRMu = n("DeleteModel")
+var i3kzo = n("DeleteResourcePolicy")
+var iGqBL = n("DeleteRetrainingScheduler")
+var iKjlE = n("DescribeDataIngestionJob")
+var iaShK = n("DescribeDataset")
+var i5r40 = n("DescribeInferenceScheduler")
+var iflNY = n("DescribeLabel")
+var idigW = n("DescribeLabelGroup")
+var iDqCS = n("DescribeModel")
+var iIhqV = n("DescribeModelVersion")
+var iThXo = n("DescribeResourcePolicy")
+var insVN = n("DescribeRetrainingScheduler")
+var iJq7p = n("ImportDataset")
+var iDzAi = n("ImportModelVersion")
+var iHPS2 = n("ListDataIngestionJobs")
+var iVarM = n("ListDatasets")
+var i2UgH = n("ListInferenceEvents")
+var iv8D5 = n("ListInferenceExecutions")
+var ivw9Z = n("ListInferenceSchedulers")
+var ixoqk = n("ListLabelGroups")
+var iNQdZ = n("ListLabels")
+var i0Tpz = n("ListModels")
+var i3NEf = n("ListModelVersions")
+var iMVEd = n("ListRetrainingSchedulers")
+var iPSHo = n("ListSensorStatistics")
+var iM9Sf = n("ListTagsForResource")
+var ioTjO = n("PutResourcePolicy")
+var iQWLO = n("StartDataIngestionJob")
+var i6kEy = n("StartInferenceScheduler")
+var iDk5I = n("StartRetrainingScheduler")
+var iXlxF = n("StopInferenceScheduler")
+var i7OnB = n("StopRetrainingScheduler")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ipWGW = n("UpdateActiveModelVersion")
+var iw4n9 = n("UpdateInferenceScheduler")
+var iWd2J = n("UpdateLabelGroup")
+var ixTDo = n("UpdateModel")
+var ipOo0 = n("UpdateRetrainingScheduler")
+var iK8Zd = n("AWSLookoutEquipmentFrontendService")
+var irhKV = n("AccessDeniedException")
+var irb0l = n("AmazonResourceArn")
+var iE7ta = n("AutoPromotionResult")
+var iK6Hj = n("AutoPromotionResultReason")
+var iQ92R = n("Boolean")
+var idj65 = n("BoundedLengthString")
+var in1mE = n("CategoricalValues")
+var irkDD = n("Comments")
+var ihWiB = n("ComponentName")
+var iqrSf = n("ComponentTimestampDelimiter")
+var irXRE = n("ConflictException")
+var iq35A = n("CountPercent")
+var iraXx = n("DataDelayOffsetInMinutes")
+var ivfxU = n("DataIngestionJobSummaries")
+var iZQWI = n("DataIngestionJobSummary")
+var iAN9Y = n("DataPreProcessingConfiguration")
+var i7VxM = n("DataQualitySummary")
+var iyabk = n("DatasetArn")
+var ifay4 = n("DatasetIdentifier")
+var iP0jA = n("DatasetName")
+var itbEu = n("DatasetSchema")
+var iTdsX = n("DatasetStatus")
+var iI8A2 = n("DatasetSummaries")
+var i5Xbx = n("DatasetSummary")
+var irVxe = n("DataSizeInBytes")
+var ixvxv = n("DataUploadFrequency")
+var iyLNp = n("DuplicateTimestamps")
+var irCtw = n("Equipment")
+var ieWUS = n("EventDurationInSeconds")
+var iOTTg = n("FaultCode")
+var iSquf = n("FaultCodes")
+var iUWTX = n("FileNameTimestampFormat")
+var iCA4B = n("Float")
+var iXW48 = n("IamRoleArn")
+var iN02S = n("IdempotenceToken")
+var i6p7r = n("InferenceDataImportStrategy")
+var itTRI = n("InferenceEventSummaries")
+var il4pa = n("InferenceEventSummary")
+var iZKCi = n("InferenceExecutionStatus")
+var isBuK = n("InferenceExecutionSummaries")
+var i9H2i = n("InferenceExecutionSummary")
+var iiNbr = n("InferenceInputConfiguration")
+var i0apo = n("InferenceInputNameConfiguration")
+var iy7Su = n("InferenceOutputConfiguration")
+var iqooc = n("InferenceS3InputConfiguration")
+var ivato = n("InferenceS3OutputConfiguration")
+var ihYu6 = n("InferenceSchedulerArn")
+var ioeZN = n("InferenceSchedulerIdentifier")
+var iBEjJ = n("InferenceSchedulerName")
+var iYjAH = n("InferenceSchedulerStatus")
+var ihICO = n("InferenceSchedulerSummaries")
+var i73d2 = n("InferenceSchedulerSummary")
+var ixLYp = n("IngestedFilesSummary")
+var io9H2 = n("IngestionInputConfiguration")
+var iuf87 = n("IngestionJobId")
+var iwYgG = n("IngestionJobStatus")
+var i8m58 = n("IngestionS3InputConfiguration")
+var ieSEt = n("InlineDataSchema")
+var iruV4 = n("InsufficientSensorData")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var iaLht = n("InvalidSensorData")
+var i9HzV = n("KeyPattern")
+var iNyb9 = n("KmsKeyArn")
+var iP7nK = n("LabelGroupArn")
+var iZ1wi = n("LabelGroupName")
+var inkWX = n("LabelGroupSummaries")
+var ie87C = n("LabelGroupSummary")
+var iZPFk = n("LabelId")
+var iGjDO = n("LabelRating")
+var iXoTa = n("LabelsInputConfiguration")
+var iao3h = n("LabelsS3InputConfiguration")
+var i5xZw = n("LabelSummaries")
+var iUvN2 = n("LabelSummary")
+var iUIbU = n("LargeTimestampGaps")
+var i2nb8 = n("LatestInferenceResult")
+var i5f6k = n("ListOfDiscardedFiles")
+var igWrc = n("LookbackWindow")
+var iXYwW = n("MaxResults")
+var iGYJP = n("MissingCompleteSensorData")
+var iYxOc = n("MissingSensorData")
+var ijVUv = n("ModelArn")
+var iAm5w = n("ModelDiagnosticsOutputConfiguration")
+var i1stp = n("ModelDiagnosticsS3OutputConfiguration")
+var isN8X = n("ModelMetrics")
+var isi64 = n("ModelName")
+var i8xaB = n("ModelPromoteMode")
+var iTfHb = n("ModelQuality")
+var iqCM2 = n("ModelStatus")
+var iu2ry = n("ModelSummaries")
+var ir1ww = n("ModelSummary")
+var io6Di = n("ModelVersion")
+var ijRH0 = n("ModelVersionArn")
+var i21xY = n("ModelVersionSourceType")
+var iJjUD = n("ModelVersionStatus")
+var igkhE = n("ModelVersionSummaries")
+var idc8y = n("ModelVersionSummary")
+var imBCH = n("Monotonicity")
+var iK7Ln = n("MonotonicValues")
+var ivCUL = n("MultipleOperatingModes")
+var iJtWu = n("NameOrArn")
+var iEW8R = n("NextToken")
+var iLOly = n("OffCondition")
+var iSqGL = n("Policy")
+var ivNMf = n("PolicyRevisionId")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var iIXky = n("RetrainingFrequency")
+var inTY6 = n("RetrainingSchedulerStatus")
+var iEgqW = n("RetrainingSchedulerSummaries")
+var irfPw = n("RetrainingSchedulerSummary")
+var iQbiU = n("S3Bucket")
+var iy6pM = n("S3Key")
+var i7fW7 = n("S3Object")
+var iHwmy = n("S3Prefix")
+var i20ll = n("SensorName")
+var iL0JB = n("SensorStatisticsSummaries")
+var ippIT = n("SensorStatisticsSummary")
+var ifaHE = n("SensorsWithShortDateRange")
+var i0a0b = n("ServiceQuotaExceededException")
+var ieD3H = n("StatisticalIssueStatus")
+var i608E = n("SynthesizedJsonInlineDataSchema")
+var id2gp = n("SynthesizedJsonModelMetrics")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iqPJK = n("TargetSamplingRate")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var ivdt4 = n("TimeZoneOffset")
+var iFqfX = n("UnsupportedTimestamps")
+var iOfYK = n("ValidationException")
+var itErr = n("CreateDatasetRequest")
+var ieqKe = n("CreateDatasetResponse")
+var iFxH2 = n("CreateInferenceSchedulerRequest")
+var iGAHI = n("CreateInferenceSchedulerResponse")
+var ikMZs = n("CreateLabelGroupRequest")
+var iVYkn = n("CreateLabelGroupResponse")
+var iE9gN = n("CreateLabelRequest")
+var igoqA = n("CreateLabelResponse")
+var iwMMi = n("CreateModelRequest")
+var ix7Xx = n("CreateModelResponse")
+var i88t5 = n("CreateRetrainingSchedulerRequest")
+var i4fmb = n("CreateRetrainingSchedulerResponse")
+var i9MlC = n("DeleteDatasetRequest")
+var iMPv6 = n("DeleteInferenceSchedulerRequest")
+var ivBtZ = n("DeleteLabelGroupRequest")
+var ia1L2 = n("DeleteLabelRequest")
+var iGeyo = n("DeleteModelRequest")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var iThBM = n("DeleteRetrainingSchedulerRequest")
+var iNwdK = n("DescribeDataIngestionJobRequest")
+var irkEK = n("DescribeDataIngestionJobResponse")
+var iahkt = n("DescribeDatasetRequest")
+var i9Ofd = n("DescribeDatasetResponse")
+var iEcWX = n("DescribeInferenceSchedulerRequest")
+var iL5BR = n("DescribeInferenceSchedulerResponse")
+var iN6FB = n("DescribeLabelGroupRequest")
+var iQYUe = n("DescribeLabelGroupResponse")
+var i7ViP = n("DescribeLabelRequest")
+var iZJBW = n("DescribeLabelResponse")
+var iYRLf = n("DescribeModelRequest")
+var iteBr = n("DescribeModelResponse")
+var iO6VI = n("DescribeModelVersionRequest")
+var iHASm = n("DescribeModelVersionResponse")
+var i9o0J = n("DescribeResourcePolicyRequest")
+var iZtWV = n("DescribeResourcePolicyResponse")
+var impW4 = n("DescribeRetrainingSchedulerRequest")
+var iYNN4 = n("DescribeRetrainingSchedulerResponse")
+var iHbuZ = n("ImportDatasetRequest")
+var iXMSx = n("ImportDatasetResponse")
+var iZlWG = n("ImportModelVersionRequest")
+var iAxA7 = n("ImportModelVersionResponse")
+var icC1H = n("ListDataIngestionJobsRequest")
+var iUxdX = n("ListDataIngestionJobsResponse")
+var iZ32p = n("ListDatasetsRequest")
+var iZljo = n("ListDatasetsResponse")
+var idKAp = n("ListInferenceEventsRequest")
+var irD0m = n("ListInferenceEventsResponse")
+var i98Hk = n("ListInferenceExecutionsRequest")
+var i49YF = n("ListInferenceExecutionsResponse")
+var iI68d = n("ListInferenceSchedulersRequest")
+var i3UbH = n("ListInferenceSchedulersResponse")
+var iSbSx = n("ListLabelGroupsRequest")
+var i6eVZ = n("ListLabelGroupsResponse")
+var ixndh = n("ListLabelsRequest")
+var ihSII = n("ListLabelsResponse")
+var iYQFn = n("ListModelsRequest")
+var i1H7G = n("ListModelsResponse")
+var iJ3Bo = n("ListModelVersionsRequest")
+var ioAe3 = n("ListModelVersionsResponse")
+var i75pB = n("ListRetrainingSchedulersRequest")
+var i8FDg = n("ListRetrainingSchedulersResponse")
+var ibkkI = n("ListSensorStatisticsRequest")
+var ip3Ky = n("ListSensorStatisticsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var iO3K0 = n("StartDataIngestionJobRequest")
+var iAAGS = n("StartDataIngestionJobResponse")
+var iv9Mf = n("StartInferenceSchedulerRequest")
+var ilha5 = n("StartInferenceSchedulerResponse")
+var iRepf = n("StartRetrainingSchedulerRequest")
+var ieMPX = n("StartRetrainingSchedulerResponse")
+var ikzoy = n("StopInferenceSchedulerRequest")
+var i8a6U = n("StopInferenceSchedulerResponse")
+var i9ee6 = n("StopRetrainingSchedulerRequest")
+var ixytC = n("StopRetrainingSchedulerResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iicQv = n("UpdateActiveModelVersionRequest")
+var it8Js = n("UpdateActiveModelVersionResponse")
+var i6W3s = n("UpdateInferenceSchedulerRequest")
+var ihJ4W = n("UpdateLabelGroupRequest")
+var icFzG = n("UpdateModelRequest")
+var imid6 = n("UpdateRetrainingSchedulerRequest")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&sxSnA)
+var mE7ta = l(&si9X7, &s0PJk, &snCjR, &sDpn8, &sq8C5)
+var mn1mE = l(&s5LM6, &sR32f)
+var mrXRE = l(&sNc7w)
+var mq35A = l(&sPont, &skNrm)
+var mvfxU = l(&sgeJa)
+var mZQWI = l(&sM9d1, &sYZ6Y, &sE9dC, &sBQAu, &sqhKy)
+var mAN9Y = l(&sjlqy)
+var m7VxM = l(&sOcFk, &schyz, &sA4nD, &sd0bo, &sOeiJ)
+var mtbEu = l(&sVSkj)
+var mTdsX = l(&s2TIt, &suaF0, &sfXa3, &swPqI)
+var mI8A2 = l(&sH1Cz)
+var m5Xbx = l(&sK366, &s2lCt, &sJpkg, &scT0j)
+var mxvxv = l(&s1yV2, &segza, &sigpz, &sKute, &sPHcD)
+var myLNp = l(&sJove)
+var mSquf = l(&sepXF)
+var m6p7r = l(&selKh, &sYWvs, &siQsj)
+var mtTRI = l(&s3ZDw)
+var ml4pa = l(&sLt8E, &sF3Es, &s4saP, &szJw7, &s6wyd, &slbF5)
+var mZKCi = l(&sG8in, &sX84a, &sWBfc)
+var msBuK = l(&sG3bu)
+var m9H2i = lh(&h9H2i, &sSx2M, &sMbTX, &sKZhk, &s3BNI, &sFhnd, &sUK0k, &sd1oA, &sv3v0, &sH9QQ, &syNFH, &stwcf, &s4NNA, &sbCbd, &sYQxl)
+var miNbr = l(&sEgkT, &sunP2, &sJR9x)
+var m0apo = l(&sVT18, &s6cwQ)
+var my7Su = l(&sFDgX, &sM2NA)
+var mqooc = l(&sXjDu, &sASVs)
+var mvato = l(&skQQ2, &sHpE3)
+var mYjAH = l(&svBSI, &sV7f1, &sg30C, &s4CuI)
+var mhICO = l(&s1ULG)
+var m73d2 = l(&sKiuh, &safcQ, &sLHNp, &s5Zxp, &sxXUl, &sOp2f, &sZB8Q, &scFpb)
+var mxLYp = l(&sqEHn, &srhNE, &sh3K1)
+var mo9H2 = l(&s9P5v)
+var mwYgG = l(&sMJ3V, &sL77O, &sAP1t, &sTRDP)
+var m8m58 = l(&sJsC2, &sfHag, &sDgJ6)
+var mruV4 = l(&sFqWs, &sa3rr)
+var mw1MU = l(&svx6u)
+var maLht = l(&s7RiR, &swgyd)
+var mnkWX = l(&s2fy0)
+var me87C = l(&sCyuE, &s0YxD, &sN10B, &sqJtc)
+var mGjDO = l(&sjtJi, &sRRUc, &sm1XY)
+var mXoTa = l(&s4Sxg, &s0mRm)
+var mao3h = l(&sCQ77, &sVeiQ)
+var m5xZw = l(&sl7VL)
+var mUvN2 = lh(&hUvN2, &siFHx, &spNzt, &sRNih, &sVAdP, &sGvVM, &sS5Hd, &sBU8k, &shmZs, &sQpWw)
+var mUIbU = l(&sBoiG, &sTS6g, &sOeEK)
+var m2nb8 = l(&smlzd, &sjkaQ)
+var m5f6k = l(&sZtYg)
+var mGYJP = l(&sL4RQ)
+var mYxOc = l(&s9NEd, &skFLq)
+var mAm5w = l(&sAYpA, &sxgRO)
+var m1stp = l(&sxRiB, &s0Jhw)
+var m8xaB = l(&svU5n, &sjl3x)
+var mTfHb = l(&sL9fd, &s9wu0, &sQ5bC)
+var mqCM2 = l(&saAwi, &sghOs, &sStHO, &sgG4K)
+var mu2ry = l(&s5OaY)
+var mr1ww = lh(&hr1ww, &s9bdr, &si86y, &sksjc, &s92qJ, &sMora, &szqJh, &sJPLa, &sHVUg, &svzsu, &sqq2D, &sAZf0, &sB8zy, &sK8ef, &sf3Ul, &sUo8i)
+var m21xY = l(&sOpaA, &skHZ0, &s7TKr)
+var mJjUD = l(&smBoP, &smRCD, &szM69, &siN7K, &sBrDg)
+var mgkhE = l(&slLut)
+var mdc8y = l(&stkHE, &s68hj, &skbKi, &s75jN, &ssvjK, &s6g5z, &sqVjs, &szxMK)
+var mmBCH = l(&sjoGT, &sMWSb, &spqkM)
+var mK7Ln = l(&sy3Mb, &s74zi)
+var mvCUL = l(&sC2mR)
+var mvunP = l(&sYgrR)
+var mnTY6 = l(&sX07S, &sZ6eg, &sIeEb, &skBLS)
+var mEgqW = l(&sSTFh)
+var mrfPw = l(&sYQbJ, &sHeG5, &sXHNd, &s45Xf, &sm5r6, &sDWkL)
+var m7fW7 = l(&sDI5c, &shx26)
+var mL0JB = l(&sd0sU)
+var mppIT = lh(&hppIT, &sdtaG, &s8y8J, &s8Ufz, &sp4yH, &sA7pJ, &stiZg, &s7rL0, &sOwcr, &sRtB4, &sn1cb, &sCBW8, &sd17h, &sCPgq)
+var mfaHE = l(&shDGN)
+var m0a0b = l(&sCqnO)
+var meD3H = l(&siChw, &s8XPq)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mqPJK = lh(&hqPJK, &s3PSP, &sHUN8, &sVUwE, &sdZQC, &sDDTs, &sdliU, &sAv9l, &sRM8b, &spjqJ, &spBl5, &sPIdu)
+var mOkKV = l(&smGb8)
+var mFqfX = l(&sIVDE)
+var mOfYK = l(&sd9Ix)
+var mtErr = l(&sis8S, &sH9Kr, &sdGvh, &sTBGS, &s0gu4)
+var meqKe = l(&skWUz, &sX1s9, &sjCMU)
+var mFxH2 = lh(&hFxH2, &sbYEo, &sn84G, &sIph7, &sKbFP, &so9x8, &s0P5n, &sc8rI, &swIxf, &sWJEq, &s2moE)
+var mGAHI = l(&sqvtj, &s8ekU, &s3fKd, &si8Dp)
+var mkMZs = l(&shv2I, &syY9c, &szHb3, &sv8Y0)
+var mVYkn = l(&saN0v, &ss2QP)
+var mE9gN = l(&sFXV9, &sQBfQ, &sqmih, &ssV6K, &sLpG7, &sJEbQ, &sG1g7, &sj4Gl)
+var mgoqA = l(&sfN8m)
+var mwMMi = lh(&hwMMi, &sxrT1, &s7eZp, &s65RW, &sIdb4, &s4Nco, &saLE0, &sU9PJ, &sbz4Z, &sOwnG, &s0qEO, &sewqv, &srqRj, &si53Z, &sFSYK, &sRFln)
+var mx7Xx = l(&sQ6xw, &seM0i)
+var m88t5 = l(&snQvX, &sWx9t, &sbko9, &scvDR, &saQWD, &sxgAP)
+var m4fmb = l(&sANNU, &sUFUq, &sDVQl)
+var m9MlC = l(&swYGZ)
+var mMPv6 = l(&svGmG)
+var mvBtZ = l(&s8xyF)
+var ma1L2 = l(&sZkMa, &sIdt3)
+var mGeyo = l(&sgTg7)
+var mgsIJ = l(&shmXI)
+var mThBM = l(&sz2nG)
+var mNwdK = l(&sIssE)
+var mrkEK = lh(&hrkEK, &sbIYk, &s32jC, &soBcX, &swtv6, &stDBQ, &sg71f, &s8wGg, &smNOZ, &sNxiZ, &soZNI, &s1JTV, &sXSZq, &sdL4j, &sk7Zv)
+var mahkt = l(&sTZjd)
+var m9Ofd = lh(&h9Ofd, &sNbyy, &s9Kwf, &swter, &sHVRf, &s5lDZ, &sXoyP, &svlCr, &sbMy1, &sPK7M, &s1jLF, &sp3oP, &styqj, &s3t5C, &sW5gH)
+var mEcWX = l(&sl3CB)
+var mL5BR = lh(&hL5BR, &sREdF, &slVCk, &sS53N, &sTHxH, &s2vnH, &sYnnR, &seVzP, &sFI3z, &sA7sk, &sOQbj, &sVEW6, &sjSn8, &slSoj, &sASl2)
+var mN6FB = l(&skzS6)
+var mQYUe = l(&so2LL, &sJgUB, &sWDlc, &sZ56w, &swV1B)
+var m7ViP = l(&sYE9K, &skbUQ)
+var mZJBW = lh(&hZJBW, &spxpT, &sGuk2, &s2YAx, &s6Fpt, &spzhk, &s0JrS, &sWZOD, &sDgXW, &stG0s, &szgmX)
+var mYRLf = l(&sqasa)
+var mteBr = lh(&hteBr, &sSjAN, &ssVTX, &sHS6J, &s27Gk, &smipD, &sctx0, &smQE1, &s6CXB, &ssgcW, &sqAIf, &swFGS, &svlKw, &sF4qO, &sXQjW, &s6zU8, &szDQm, &sun5H, &s1RrP, &sl7LZ, &sYzUi, &stWp2, &sDaAC, &s1Juk, &sTo4Y, &sB7At, &spSE4, &sJpS4, &si86d, &sbwNI, &sOzY6, &semYX, &sfnx0, &sQMwE, &sXQDD, &sXj2e, &sAlah, &s6VdX, &sLHai, &s1oeq, &sN5t4, &swW38, &sgjFI)
+var mO6VI = l(&sMA33, &sjtXN)
+var mHASm = lh(&hHASm, &sDF6S, &sGgSX, &sAZVS, &sjdZa, &sClNm, &sRo9u, &sStHh, &sYRP6, &sm6sW, &scpit, &sJhvu, &sF5ad, &syBcn, &sXBHf, &s8oQS, &sbIRw, &s6oJk, &sdhJP, &szcaO, &scXqF, &sjKCf, &s0k6E, &sWR1F, &sYbLR, &sVero, &s9aVU, &swxwQ, &sjNL2, &s5umD, &sy1Ep, &sn0Tn, &sjoiW, &s2ikL, &sB1zR, &steal)
+var m9o0J = l(&sDH7S)
+var mZtWV = l(&sz0US, &sCjmX, &sgrg7, &snaiu)
+var mmpW4 = l(&suXFL)
+var mYNN4 = lh(&hYNN4, &sMJh5, &sYWSg, &sFtuC, &sX2r9, &s8qB3, &shW4k, &svGJv, &sgAXe, &sPevx)
+var mHbuZ = l(&s7WPg, &slOkx, &sgiUC, &sJlqS, &sEXvw)
+var mXMSx = l(&s0yzR, &sCVdI, &shkKb, &sY7O7)
+var mZlWG = lh(&hZlWG, &sGte3, &sJ3Tm, &sBzbW, &s7jwH, &sbW5j, &sWE8T, &sQFaL, &sackq, &sXbCT)
+var mAxA7 = l(&siHmN, &sr5US, &slOYI, &sbJ48, &snoSy)
+var mcC1H = l(&sIzRo, &sSzLG, &s0cgA, &sNaBT)
+var mUxdX = l(&s4EjG, &s3ANQ)
+var mZ32p = l(&sTSf2, &sw2SY, &sxmUQ)
+var mZljo = l(&senpG, &sOHTb)
+var mdKAp = l(&s43Dh, &sOJqG, &sJUQF, &sbuJY, &sOIAz)
+var mrD0m = l(&sMA1E, &slhD7)
+var m98Hk = l(&sfywh, &sbslq, &sIIZZ, &sK34K, &stzMg, &sac2C)
+var m49YF = l(&sV0P7, &suz9q)
+var mI68d = l(&sP6F9, &s27BN, &s0W1c, &sxSlm, &sOa7v)
+var m3UbH = l(&s65c2, &s2b00)
+var mSbSx = l(&sQ155, &sfCEX, &sppt4)
+var m6eVZ = l(&sRaqf, &s5GfN)
+var mxndh = l(&sefw4, &sO5Ol, &sQe8x, &sQEpT, &s4Hxn, &sMRQK, &sohYe)
+var mhSII = l(&stGHR, &sdr6g)
+var mYQFn = l(&sy8js, &suvcf, &sUIhs, &sq9Ak, &s2BOu)
+var m1H7G = l(&ss5Ia, &sN4fM)
+var mJ3Bo = lh(&hJ3Bo, &swl4x, &s09rZ, &s9Dfp, &skdFr, &s9Xzj, &s5eoB, &siPkW, &syIiH, &sZsOd)
+var moAe3 = l(&scQ7g, &sljkc)
+var m75pB = l(&sbYCQ, &sml9K, &stg2B, &sMzac)
+var m8FDg = l(&s9x3R, &srIro)
+var mbkkI = l(&sxsEz, &sVrlT, &ssHbW, &sqWcg)
+var mp3Ky = l(&sOl4I, &sMmTt)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mhSGw = l(&sInC0, &s8w9t, &s5wSH, &scG22)
+var mV188 = l(&sI1am, &sYstL)
+var mO3K0 = l(&spiFa, &sKXiv, &sNZj2, &sk5NJ)
+var mAAGS = l(&sSLeO, &sNXw3)
+var mv9Mf = l(&sujiw)
+var mlha5 = l(&sdoFN, &s3ymU, &sdxEE, &sDlD2, &sfbqc)
+var mRepf = l(&sVQFb)
+var meMPX = l(&sRHOH, &s8T0T, &sK92A)
+var mkzoy = l(&sa7yA)
+var m8a6U = l(&spp9k, &spv8w, &skTa7, &sSmnE, &sA6w6)
+var m9ee6 = l(&ssQo0)
+var mxytC = l(&sLlUc, &s1eFp, &sUKAK)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var micQv = l(&sLmiS, &sBcSs)
+var mt8Js = l(&sJWSc, &sxuf9, &sPI5y, &sz69j, &sOQuF, &s4Nmu)
+var m6W3s = l(&skD3a, &sBlTT, &szJLl, &ss00Y, &saaoW, &siRtd)
+var mhJ4W = l(&sjT9d, &s6M26)
+var mcFzG = l(&sNKAX, &seQti, &si2S2, &s5CVw)
+var mmid6 = l(&s0xIl, &sbPYa, &sC64T, &sQVRv, &sYE87)
+
+var h9H2i = smithy.MemberHash{Seed: 78, Slots: []uint16{
 	5, 6, 0, 13, 0, 9, 2, 0, 0, 11, 0, 7, 10, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0,
 	0, 8, 1, 0, 3, 14, 0, 4,
 }}
-var hLabelSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hUvN2 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 6, 9, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0,
 	0, 0, 8, 1, 0, 4, 0, 5,
 }}
-var hModelSummary = smithy.MemberHash{Seed: 42, Slots: []uint16{
+var hr1ww = smithy.MemberHash{Seed: 42, Slots: []uint16{
 	0, 0, 9, 6, 10, 4, 0, 12, 5, 13, 0, 0, 0, 3, 0, 8, 0, 0, 7, 2, 0, 0, 0, 15,
 	0, 0, 0, 0, 1, 0, 11, 14,
 }}
-var hSensorStatisticsSummary = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hppIT = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 0, 2, 6, 7, 9, 0, 0, 0, 0, 0, 11, 0, 4, 0, 10, 0, 3, 0, 13, 12, 0, 0,
 	1, 0, 0, 0, 5, 0, 0, 8,
 }}
-var hTargetSamplingRate = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hqPJK = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 0, 0, 0, 0, 0, 0, 8, 9, 4, 0, 0, 3,
 	0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 7, 0, 0, 2, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0,
 }}
-var hCreateInferenceSchedulerRequest = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hFxH2 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 4, 0, 0, 0, 0, 0, 9, 0, 0, 0, 2, 0, 0, 7, 0, 0, 0, 0, 0, 8, 5, 3,
 	0, 0, 10, 0, 0, 6, 0, 1,
 }}
-var hCreateModelRequest = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hwMMi = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	5, 0, 14, 0, 10, 0, 0, 0, 1, 0, 0, 0, 6, 8, 9, 15, 0, 0, 0, 0, 0, 0, 11, 2,
 	12, 4, 13, 3, 0, 0, 0, 7,
 }}
-var hDescribeDataIngestionJobResponse = smithy.MemberHash{Seed: 26, Slots: []uint16{
+var hrkEK = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	7, 8, 0, 0, 0, 0, 0, 0, 12, 6, 0, 0, 3, 5, 0, 0, 10, 0, 0, 1, 9, 0, 14, 0,
 	4, 0, 0, 11, 0, 13, 0, 2,
 }}
-var hDescribeDatasetResponse = smithy.MemberHash{Seed: 25, Slots: []uint16{
+var h9Ofd = smithy.MemberHash{Seed: 25, Slots: []uint16{
 	0, 0, 0, 0, 4, 0, 0, 0, 1, 6, 0, 7, 9, 0, 5, 12, 0, 14, 0, 0, 0, 11, 10, 0,
 	0, 13, 3, 2, 0, 0, 8, 0,
 }}
-var hDescribeInferenceSchedulerResponse = smithy.MemberHash{Seed: 115, Slots: []uint16{
+var hL5BR = smithy.MemberHash{Seed: 115, Slots: []uint16{
 	0, 3, 0, 0, 2, 0, 0, 13, 9, 0, 11, 8, 0, 0, 0, 10, 0, 0, 12, 1, 6, 0, 5, 14,
 	0, 0, 0, 0, 4, 7, 0, 0,
 }}
-var hDescribeLabelResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hZJBW = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 0, 0, 10, 4, 0, 0, 1, 3, 0, 7, 0, 0, 0, 0,
 	8, 0, 0, 2, 0, 0, 0, 5,
 }}
-var hDescribeModelResponse = smithy.MemberHash{Seed: 103, Slots: []uint16{
+var hteBr = smithy.MemberHash{Seed: 103, Slots: []uint16{
 	0, 30, 0, 0, 0, 0, 10, 25, 0, 0, 38, 0, 0, 0, 13, 0, 0, 9, 0, 0, 0, 0, 40, 15,
 	21, 0, 0, 0, 1, 14, 0, 0, 41, 0, 33, 6, 0, 0, 0, 0, 0, 23, 17, 0, 0, 0, 36, 0,
 	0, 0, 0, 0, 28, 0, 5, 31, 7, 32, 0, 12, 0, 0, 0, 42, 0, 0, 0, 0, 4, 0, 11, 0,
@@ -1418,7 +813,7 @@ var hDescribeModelResponse = smithy.MemberHash{Seed: 103, Slots: []uint16{
 	0, 0, 0, 24, 0, 26, 0, 0, 0, 19, 0, 2, 8, 0, 0, 0, 20, 3, 0, 0, 0, 0, 0, 0,
 	22, 0, 0, 0, 0, 0, 29, 0,
 }}
-var hDescribeModelVersionResponse = smithy.MemberHash{Seed: 217, Slots: []uint16{
+var hHASm = smithy.MemberHash{Seed: 217, Slots: []uint16{
 	0, 9, 0, 0, 0, 0, 0, 16, 0, 17, 0, 0, 0, 25, 0, 2, 0, 0, 0, 0, 27, 0, 30, 0,
 	0, 0, 0, 0, 0, 0, 0, 13, 8, 0, 0, 0, 21, 0, 0, 33, 19, 0, 0, 0, 0, 0, 31, 0,
 	0, 0, 0, 0, 7, 0, 5, 0, 0, 0, 26, 0, 0, 15, 0, 0, 14, 22, 6, 4, 0, 0, 0, 0,
@@ -1426,2097 +821,2097 @@ var hDescribeModelVersionResponse = smithy.MemberHash{Seed: 217, Slots: []uint16
 	0, 0, 10, 0, 0, 0, 20, 34, 0, 0, 29, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	1, 0, 0, 28, 0, 23, 12, 0,
 }}
-var hDescribeRetrainingSchedulerResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hYNN4 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 5, 1, 0, 0, 2, 0, 0, 0, 0, 0, 9, 8, 0,
 	6, 0, 3, 0, 0, 7, 0, 0,
 }}
-var hImportModelVersionRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hZlWG = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 8, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 9, 4, 1, 0, 6, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 5, 0, 0, 7,
 }}
-var hListModelVersionsRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hJ3Bo = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 4, 0, 9, 0, 0, 7, 0, 0, 0, 0, 3, 0, 6, 0, 0, 0, 0,
 	0, 8, 0, 0, 2, 1, 5, 0,
 }}
 
-var sCreateDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataset, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataset})
-var sCreateInferenceScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInferenceScheduler, Type: smithy.ShapeTypeOperation, Ext: &eCreateInferenceScheduler})
-var sCreateLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLabel, Type: smithy.ShapeTypeOperation, Ext: &eCreateLabel})
-var sCreateLabelGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLabelGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateLabelGroup})
-var sCreateModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateModel, Type: smithy.ShapeTypeOperation, Ext: &eCreateModel})
-var sCreateRetrainingScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRetrainingScheduler, Type: smithy.ShapeTypeOperation, Ext: &eCreateRetrainingScheduler})
-var sDeleteDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataset, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataset})
-var sDeleteInferenceScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInferenceScheduler, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInferenceScheduler})
-var sDeleteLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLabel, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLabel})
-var sDeleteLabelGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLabelGroup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLabelGroup})
-var sDeleteModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteModel, Type: smithy.ShapeTypeOperation, Ext: &eDeleteModel})
-var sDeleteResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourcePolicy})
-var sDeleteRetrainingScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRetrainingScheduler, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRetrainingScheduler})
-var sDescribeDataIngestionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataIngestionJob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDataIngestionJob})
-var sDescribeDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataset, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDataset})
-var sDescribeInferenceScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInferenceScheduler, Type: smithy.ShapeTypeOperation, Ext: &eDescribeInferenceScheduler})
-var sDescribeLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLabel, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLabel})
-var sDescribeLabelGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLabelGroup, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLabelGroup})
-var sDescribeModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeModel, Type: smithy.ShapeTypeOperation, Ext: &eDescribeModel})
-var sDescribeModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeModelVersion, Type: smithy.ShapeTypeOperation, Ext: &eDescribeModelVersion})
-var sDescribeResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDescribeResourcePolicy})
-var sDescribeRetrainingScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRetrainingScheduler, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRetrainingScheduler})
-var sImportDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportDataset, Type: smithy.ShapeTypeOperation, Ext: &eImportDataset})
-var sImportModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportModelVersion, Type: smithy.ShapeTypeOperation, Ext: &eImportModelVersion})
-var sListDataIngestionJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIngestionJobs, Type: smithy.ShapeTypeOperation, Ext: &eListDataIngestionJobs})
-var sListDatasets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasets, Type: smithy.ShapeTypeOperation, Ext: &eListDatasets})
-var sListInferenceEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInferenceEvents, Type: smithy.ShapeTypeOperation, Ext: &eListInferenceEvents})
-var sListInferenceExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInferenceExecutions, Type: smithy.ShapeTypeOperation, Ext: &eListInferenceExecutions})
-var sListInferenceSchedulers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInferenceSchedulers, Type: smithy.ShapeTypeOperation, Ext: &eListInferenceSchedulers})
-var sListLabelGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLabelGroups, Type: smithy.ShapeTypeOperation, Ext: &eListLabelGroups})
-var sListLabels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLabels, Type: smithy.ShapeTypeOperation, Ext: &eListLabels})
-var sListModels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListModels, Type: smithy.ShapeTypeOperation, Ext: &eListModels})
-var sListModelVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListModelVersions, Type: smithy.ShapeTypeOperation, Ext: &eListModelVersions})
-var sListRetrainingSchedulers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRetrainingSchedulers, Type: smithy.ShapeTypeOperation, Ext: &eListRetrainingSchedulers})
-var sListSensorStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSensorStatistics, Type: smithy.ShapeTypeOperation, Ext: &eListSensorStatistics})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutResourcePolicy})
-var sStartDataIngestionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDataIngestionJob, Type: smithy.ShapeTypeOperation, Ext: &eStartDataIngestionJob})
-var sStartInferenceScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartInferenceScheduler, Type: smithy.ShapeTypeOperation, Ext: &eStartInferenceScheduler})
-var sStartRetrainingScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRetrainingScheduler, Type: smithy.ShapeTypeOperation, Ext: &eStartRetrainingScheduler})
-var sStopInferenceScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopInferenceScheduler, Type: smithy.ShapeTypeOperation, Ext: &eStopInferenceScheduler})
-var sStopRetrainingScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopRetrainingScheduler, Type: smithy.ShapeTypeOperation, Ext: &eStopRetrainingScheduler})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateActiveModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateActiveModelVersion, Type: smithy.ShapeTypeOperation, Ext: &eUpdateActiveModelVersion})
-var sUpdateInferenceScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInferenceScheduler, Type: smithy.ShapeTypeOperation, Ext: &eUpdateInferenceScheduler})
-var sUpdateLabelGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLabelGroup, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLabelGroup})
-var sUpdateModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateModel, Type: smithy.ShapeTypeOperation, Ext: &eUpdateModel})
-var sUpdateRetrainingScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRetrainingScheduler, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRetrainingScheduler})
-var s_AWSLookoutEquipmentFrontendService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSLookoutEquipmentFrontendService, Type: smithy.ShapeTypeService, Ext: &e_AWSLookoutEquipmentFrontendService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AmazonResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceArn, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceArn})
-var sAutoPromotionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoPromotionResult, Members: &mAutoPromotionResult, Type: smithy.ShapeTypeEnum, Ext: &eAutoPromotionResult})
-var sAutoPromotionResult_MODEL_PROMOTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODEL_PROMOTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoPromotionResult_MODEL_PROMOTED})
-var sAutoPromotionResult_MODEL_NOT_PROMOTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODEL_NOT_PROMOTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoPromotionResult_MODEL_NOT_PROMOTED})
-var sAutoPromotionResult_RETRAINING_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRAINING_INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoPromotionResult_RETRAINING_INTERNAL_ERROR})
-var sAutoPromotionResult_RETRAINING_CUSTOMER_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRAINING_CUSTOMER_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoPromotionResult_RETRAINING_CUSTOMER_ERROR})
-var sAutoPromotionResult_RETRAINING_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRAINING_CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoPromotionResult_RETRAINING_CANCELLED})
-var s_AutoPromotionResultReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoPromotionResultReason, Type: smithy.ShapeTypeString, Ext: &e_AutoPromotionResultReason})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_BoundedLengthString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &e_BoundedLengthString})
-var sCategoricalValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategoricalValues, Members: &mCategoricalValues, Type: smithy.ShapeTypeStructure, Ext: &eCategoricalValues})
-var sCategoricalValues_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatisticalIssueStatus, Members: &mStatisticalIssueStatus, Type: smithy.ShapeTypeEnum, Ext: &eCategoricalValues_Status})
-var sCategoricalValues_NumberOfCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfCategory", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eCategoricalValues_NumberOfCategory})
-var s_Comments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Comments, Type: smithy.ShapeTypeString, Ext: &e_Comments})
-var s_ComponentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentName, Type: smithy.ShapeTypeString, Ext: &e_ComponentName})
-var s_ComponentTimestampDelimiter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentTimestampDelimiter, Type: smithy.ShapeTypeString, Ext: &e_ComponentTimestampDelimiter})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sCountPercent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountPercent, Members: &mCountPercent, Type: smithy.ShapeTypeStructure, Ext: &eCountPercent})
-var sCountPercent_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eCountPercent_Count})
-var sCountPercent_Percentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Percentage", ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &eCountPercent_Percentage})
-var s_DataDelayOffsetInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataDelayOffsetInMinutes, Type: smithy.ShapeTypeLong, Ext: &e_DataDelayOffsetInMinutes})
-var s_DataIngestionJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIngestionJobSummaries, Members: &m_DataIngestionJobSummaries, Type: smithy.ShapeTypeList, Ext: &e_DataIngestionJobSummaries})
-var s_DataIngestionJobSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataIngestionJobSummary, Members: &mDataIngestionJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DataIngestionJobSummaries_member})
-var sDataIngestionJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIngestionJobSummary, Members: &mDataIngestionJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataIngestionJobSummary})
-var sDataIngestionJobSummary_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eDataIngestionJobSummary_JobId})
-var sDataIngestionJobSummary_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eDataIngestionJobSummary_DatasetName})
-var sDataIngestionJobSummary_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eDataIngestionJobSummary_DatasetArn})
-var sDataIngestionJobSummary_IngestionInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestionInputConfiguration", ID: &iIngestionInputConfiguration, Members: &mIngestionInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIngestionJobSummary_IngestionInputConfiguration})
-var sDataIngestionJobSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iIngestionJobStatus, Members: &mIngestionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataIngestionJobSummary_Status})
-var sDataPreProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataPreProcessingConfiguration, Members: &mDataPreProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataPreProcessingConfiguration})
-var sDataPreProcessingConfiguration_TargetSamplingRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetSamplingRate", ID: &iTargetSamplingRate, Members: &mTargetSamplingRate, Type: smithy.ShapeTypeEnum, Ext: &eDataPreProcessingConfiguration_TargetSamplingRate})
-var sDataQualitySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataQualitySummary, Members: &mDataQualitySummary, Type: smithy.ShapeTypeStructure, Ext: &eDataQualitySummary})
-var sDataQualitySummary_InsufficientSensorData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsufficientSensorData", ID: &iInsufficientSensorData, Members: &mInsufficientSensorData, Type: smithy.ShapeTypeStructure, Ext: &eDataQualitySummary_InsufficientSensorData})
-var sDataQualitySummary_MissingSensorData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MissingSensorData", ID: &iMissingSensorData, Members: &mMissingSensorData, Type: smithy.ShapeTypeStructure, Ext: &eDataQualitySummary_MissingSensorData})
-var sDataQualitySummary_InvalidSensorData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidSensorData", ID: &iInvalidSensorData, Members: &mInvalidSensorData, Type: smithy.ShapeTypeStructure, Ext: &eDataQualitySummary_InvalidSensorData})
-var sDataQualitySummary_UnsupportedTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnsupportedTimestamps", ID: &iUnsupportedTimestamps, Members: &mUnsupportedTimestamps, Type: smithy.ShapeTypeStructure, Ext: &eDataQualitySummary_UnsupportedTimestamps})
-var sDataQualitySummary_DuplicateTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DuplicateTimestamps", ID: &iDuplicateTimestamps, Members: &mDuplicateTimestamps, Type: smithy.ShapeTypeStructure, Ext: &eDataQualitySummary_DuplicateTimestamps})
-var s_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &e_DatasetArn})
-var s_DatasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &e_DatasetIdentifier})
-var s_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &e_DatasetName})
-var sDatasetSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetSchema, Members: &mDatasetSchema, Type: smithy.ShapeTypeStructure, Ext: &eDatasetSchema})
-var sDatasetSchema_InlineDataSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InlineDataSchema", ID: &i_SynthesizedJsonInlineDataSchema, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eDatasetSchema_InlineDataSchema})
-var sDatasetStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetStatus, Members: &mDatasetStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatasetStatus})
-var sDatasetStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetStatus_CREATED})
-var sDatasetStatus_INGESTION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INGESTION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetStatus_INGESTION_IN_PROGRESS})
-var sDatasetStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetStatus_ACTIVE})
-var sDatasetStatus_IMPORT_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORT_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetStatus_IMPORT_IN_PROGRESS})
-var s_DatasetSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetSummaries, Members: &m_DatasetSummaries, Type: smithy.ShapeTypeList, Ext: &e_DatasetSummaries})
-var s_DatasetSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatasetSummary, Members: &mDatasetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DatasetSummaries_member})
-var sDatasetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetSummary, Members: &mDatasetSummary, Type: smithy.ShapeTypeStructure, Ext: &eDatasetSummary})
-var sDatasetSummary_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eDatasetSummary_DatasetName})
-var sDatasetSummary_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eDatasetSummary_DatasetArn})
-var sDatasetSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDatasetStatus, Members: &mDatasetStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatasetSummary_Status})
-var sDatasetSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetSummary_CreatedAt})
-var s_DataSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSizeInBytes, Type: smithy.ShapeTypeLong, Ext: &e_DataSizeInBytes})
-var sDataUploadFrequency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataUploadFrequency, Members: &mDataUploadFrequency, Type: smithy.ShapeTypeEnum, Ext: &eDataUploadFrequency})
-var sDataUploadFrequency_PT5M = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT5M", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataUploadFrequency_PT5M})
-var sDataUploadFrequency_PT10M = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT10M", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataUploadFrequency_PT10M})
-var sDataUploadFrequency_PT15M = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT15M", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataUploadFrequency_PT15M})
-var sDataUploadFrequency_PT30M = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT30M", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataUploadFrequency_PT30M})
-var sDataUploadFrequency_PT1H = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT1H", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataUploadFrequency_PT1H})
-var sDuplicateTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateTimestamps, Members: &mDuplicateTimestamps, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateTimestamps})
-var sDuplicateTimestamps_TotalNumberOfDuplicateTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfDuplicateTimestamps", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDuplicateTimestamps_TotalNumberOfDuplicateTimestamps})
-var s_Equipment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Equipment, Type: smithy.ShapeTypeString, Ext: &e_Equipment})
-var s_EventDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDurationInSeconds, Type: smithy.ShapeTypeLong, Ext: &e_EventDurationInSeconds})
-var s_FaultCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FaultCode, Type: smithy.ShapeTypeString, Ext: &e_FaultCode})
-var s_FaultCodes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FaultCodes, Members: &m_FaultCodes, Type: smithy.ShapeTypeList, Ext: &e_FaultCodes})
-var s_FaultCodes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FaultCode, Type: smithy.ShapeTypeString, Ext: &e_FaultCodes_member})
-var s_FileNameTimestampFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileNameTimestampFormat, Type: smithy.ShapeTypeString, Ext: &e_FileNameTimestampFormat})
-var s_Float = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &e_Float})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var s_IdempotenceToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotenceToken})
-var sInferenceDataImportStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceDataImportStrategy, Members: &mInferenceDataImportStrategy, Type: smithy.ShapeTypeEnum, Ext: &eInferenceDataImportStrategy})
-var sInferenceDataImportStrategy_NO_IMPORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_IMPORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInferenceDataImportStrategy_NO_IMPORT})
-var sInferenceDataImportStrategy_ADD_WHEN_EMPTY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADD_WHEN_EMPTY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInferenceDataImportStrategy_ADD_WHEN_EMPTY})
-var sInferenceDataImportStrategy_OVERWRITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OVERWRITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInferenceDataImportStrategy_OVERWRITE})
-var s_InferenceEventSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceEventSummaries, Members: &m_InferenceEventSummaries, Type: smithy.ShapeTypeList, Ext: &e_InferenceEventSummaries})
-var s_InferenceEventSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInferenceEventSummary, Members: &mInferenceEventSummary, Type: smithy.ShapeTypeStructure, Ext: &e_InferenceEventSummaries_member})
-var sInferenceEventSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceEventSummary, Members: &mInferenceEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eInferenceEventSummary})
-var sInferenceEventSummary_InferenceSchedulerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerArn", ID: &i_InferenceSchedulerArn, Type: smithy.ShapeTypeString, Ext: &eInferenceEventSummary_InferenceSchedulerArn})
-var sInferenceEventSummary_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerName, Type: smithy.ShapeTypeString, Ext: &eInferenceEventSummary_InferenceSchedulerName})
-var sInferenceEventSummary_EventStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInferenceEventSummary_EventStartTime})
-var sInferenceEventSummary_EventEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInferenceEventSummary_EventEndTime})
-var sInferenceEventSummary_Diagnostics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Diagnostics", ID: &i_ModelMetrics, Type: smithy.ShapeTypeString, Ext: &eInferenceEventSummary_Diagnostics})
-var sInferenceEventSummary_EventDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDurationInSeconds", ID: &i_EventDurationInSeconds, Type: smithy.ShapeTypeLong, Ext: &eInferenceEventSummary_EventDurationInSeconds})
-var sInferenceExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceExecutionStatus, Members: &mInferenceExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eInferenceExecutionStatus})
-var sInferenceExecutionStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInferenceExecutionStatus_IN_PROGRESS})
-var sInferenceExecutionStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInferenceExecutionStatus_SUCCESS})
-var sInferenceExecutionStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInferenceExecutionStatus_FAILED})
-var s_InferenceExecutionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceExecutionSummaries, Members: &m_InferenceExecutionSummaries, Type: smithy.ShapeTypeList, Ext: &e_InferenceExecutionSummaries})
-var s_InferenceExecutionSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInferenceExecutionSummary, Members: &mInferenceExecutionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_InferenceExecutionSummaries_member})
-var sInferenceExecutionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceExecutionSummary, Members: &mInferenceExecutionSummary, Type: smithy.ShapeTypeStructure, Ext: &eInferenceExecutionSummary})
-var sInferenceExecutionSummary_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eInferenceExecutionSummary_ModelName})
-var sInferenceExecutionSummary_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eInferenceExecutionSummary_ModelArn})
-var sInferenceExecutionSummary_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerName, Type: smithy.ShapeTypeString, Ext: &eInferenceExecutionSummary_InferenceSchedulerName})
-var sInferenceExecutionSummary_InferenceSchedulerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerArn", ID: &i_InferenceSchedulerArn, Type: smithy.ShapeTypeString, Ext: &eInferenceExecutionSummary_InferenceSchedulerArn})
-var sInferenceExecutionSummary_ScheduledStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInferenceExecutionSummary_ScheduledStartTime})
-var sInferenceExecutionSummary_DataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInferenceExecutionSummary_DataStartTime})
-var sInferenceExecutionSummary_DataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInferenceExecutionSummary_DataEndTime})
-var sInferenceExecutionSummary_DataInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataInputConfiguration", ID: &iInferenceInputConfiguration, Members: &mInferenceInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceExecutionSummary_DataInputConfiguration})
-var sInferenceExecutionSummary_DataOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataOutputConfiguration", ID: &iInferenceOutputConfiguration, Members: &mInferenceOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceExecutionSummary_DataOutputConfiguration})
-var sInferenceExecutionSummary_CustomerResultObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerResultObject", ID: &iS3Object, Members: &mS3Object, Type: smithy.ShapeTypeStructure, Ext: &eInferenceExecutionSummary_CustomerResultObject})
-var sInferenceExecutionSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInferenceExecutionStatus, Members: &mInferenceExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eInferenceExecutionSummary_Status})
-var sInferenceExecutionSummary_FailedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedReason", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eInferenceExecutionSummary_FailedReason})
-var sInferenceExecutionSummary_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eInferenceExecutionSummary_ModelVersion})
-var sInferenceExecutionSummary_ModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eInferenceExecutionSummary_ModelVersionArn})
-var sInferenceInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceInputConfiguration, Members: &mInferenceInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceInputConfiguration})
-var sInferenceInputConfiguration_S3InputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3InputConfiguration", ID: &iInferenceS3InputConfiguration, Members: &mInferenceS3InputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceInputConfiguration_S3InputConfiguration})
-var sInferenceInputConfiguration_InputTimeZoneOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputTimeZoneOffset", ID: &i_TimeZoneOffset, Type: smithy.ShapeTypeString, Ext: &eInferenceInputConfiguration_InputTimeZoneOffset})
-var sInferenceInputConfiguration_InferenceInputNameConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceInputNameConfiguration", ID: &iInferenceInputNameConfiguration, Members: &mInferenceInputNameConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceInputConfiguration_InferenceInputNameConfiguration})
-var sInferenceInputNameConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceInputNameConfiguration, Members: &mInferenceInputNameConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceInputNameConfiguration})
-var sInferenceInputNameConfiguration_TimestampFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimestampFormat", ID: &i_FileNameTimestampFormat, Type: smithy.ShapeTypeString, Ext: &eInferenceInputNameConfiguration_TimestampFormat})
-var sInferenceInputNameConfiguration_ComponentTimestampDelimiter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComponentTimestampDelimiter", ID: &i_ComponentTimestampDelimiter, Type: smithy.ShapeTypeString, Ext: &eInferenceInputNameConfiguration_ComponentTimestampDelimiter})
-var sInferenceOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceOutputConfiguration, Members: &mInferenceOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceOutputConfiguration})
-var sInferenceOutputConfiguration_S3OutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3OutputConfiguration", ID: &iInferenceS3OutputConfiguration, Members: &mInferenceS3OutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceOutputConfiguration_S3OutputConfiguration})
-var sInferenceOutputConfiguration_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &eInferenceOutputConfiguration_KmsKeyId})
-var sInferenceS3InputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceS3InputConfiguration, Members: &mInferenceS3InputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceS3InputConfiguration})
-var sInferenceS3InputConfiguration_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eInferenceS3InputConfiguration_Bucket})
-var sInferenceS3InputConfiguration_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &eInferenceS3InputConfiguration_Prefix})
-var sInferenceS3OutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceS3OutputConfiguration, Members: &mInferenceS3OutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceS3OutputConfiguration})
-var sInferenceS3OutputConfiguration_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eInferenceS3OutputConfiguration_Bucket})
-var sInferenceS3OutputConfiguration_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &eInferenceS3OutputConfiguration_Prefix})
-var s_InferenceSchedulerArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceSchedulerArn, Type: smithy.ShapeTypeString, Ext: &e_InferenceSchedulerArn})
-var s_InferenceSchedulerIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceSchedulerIdentifier, Type: smithy.ShapeTypeString, Ext: &e_InferenceSchedulerIdentifier})
-var s_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceSchedulerName, Type: smithy.ShapeTypeString, Ext: &e_InferenceSchedulerName})
-var sInferenceSchedulerStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceSchedulerStatus, Members: &mInferenceSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eInferenceSchedulerStatus})
-var sInferenceSchedulerStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInferenceSchedulerStatus_PENDING})
-var sInferenceSchedulerStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInferenceSchedulerStatus_RUNNING})
-var sInferenceSchedulerStatus_STOPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInferenceSchedulerStatus_STOPPING})
-var sInferenceSchedulerStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInferenceSchedulerStatus_STOPPED})
-var s_InferenceSchedulerSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceSchedulerSummaries, Members: &m_InferenceSchedulerSummaries, Type: smithy.ShapeTypeList, Ext: &e_InferenceSchedulerSummaries})
-var s_InferenceSchedulerSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInferenceSchedulerSummary, Members: &mInferenceSchedulerSummary, Type: smithy.ShapeTypeStructure, Ext: &e_InferenceSchedulerSummaries_member})
-var sInferenceSchedulerSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceSchedulerSummary, Members: &mInferenceSchedulerSummary, Type: smithy.ShapeTypeStructure, Ext: &eInferenceSchedulerSummary})
-var sInferenceSchedulerSummary_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eInferenceSchedulerSummary_ModelName})
-var sInferenceSchedulerSummary_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eInferenceSchedulerSummary_ModelArn})
-var sInferenceSchedulerSummary_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerName, Type: smithy.ShapeTypeString, Ext: &eInferenceSchedulerSummary_InferenceSchedulerName})
-var sInferenceSchedulerSummary_InferenceSchedulerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerArn", ID: &i_InferenceSchedulerArn, Type: smithy.ShapeTypeString, Ext: &eInferenceSchedulerSummary_InferenceSchedulerArn})
-var sInferenceSchedulerSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInferenceSchedulerStatus, Members: &mInferenceSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eInferenceSchedulerSummary_Status})
-var sInferenceSchedulerSummary_DataDelayOffsetInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataDelayOffsetInMinutes", ID: &i_DataDelayOffsetInMinutes, Type: smithy.ShapeTypeLong, Ext: &eInferenceSchedulerSummary_DataDelayOffsetInMinutes})
-var sInferenceSchedulerSummary_DataUploadFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataUploadFrequency", ID: &iDataUploadFrequency, Members: &mDataUploadFrequency, Type: smithy.ShapeTypeEnum, Ext: &eInferenceSchedulerSummary_DataUploadFrequency})
-var sInferenceSchedulerSummary_LatestInferenceResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestInferenceResult", ID: &iLatestInferenceResult, Members: &mLatestInferenceResult, Type: smithy.ShapeTypeEnum, Ext: &eInferenceSchedulerSummary_LatestInferenceResult})
-var sIngestedFilesSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestedFilesSummary, Members: &mIngestedFilesSummary, Type: smithy.ShapeTypeStructure, Ext: &eIngestedFilesSummary})
-var sIngestedFilesSummary_TotalNumberOfFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfFiles", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eIngestedFilesSummary_TotalNumberOfFiles})
-var sIngestedFilesSummary_IngestedNumberOfFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestedNumberOfFiles", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eIngestedFilesSummary_IngestedNumberOfFiles})
-var sIngestedFilesSummary_DiscardedFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiscardedFiles", ID: &i_ListOfDiscardedFiles, Members: &m_ListOfDiscardedFiles, Type: smithy.ShapeTypeList, Ext: &eIngestedFilesSummary_DiscardedFiles})
-var sIngestionInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionInputConfiguration, Members: &mIngestionInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngestionInputConfiguration})
-var sIngestionInputConfiguration_S3InputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3InputConfiguration", ID: &iIngestionS3InputConfiguration, Members: &mIngestionS3InputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngestionInputConfiguration_S3InputConfiguration})
-var s_IngestionJobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &e_IngestionJobId})
-var sIngestionJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionJobStatus, Members: &mIngestionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eIngestionJobStatus})
-var sIngestionJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobStatus_IN_PROGRESS})
-var sIngestionJobStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobStatus_SUCCESS})
-var sIngestionJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobStatus_FAILED})
-var sIngestionJobStatus_IMPORT_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORT_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobStatus_IMPORT_IN_PROGRESS})
-var sIngestionS3InputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionS3InputConfiguration, Members: &mIngestionS3InputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngestionS3InputConfiguration})
-var sIngestionS3InputConfiguration_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eIngestionS3InputConfiguration_Bucket})
-var sIngestionS3InputConfiguration_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &eIngestionS3InputConfiguration_Prefix})
-var sIngestionS3InputConfiguration_KeyPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPattern", ID: &i_KeyPattern, Type: smithy.ShapeTypeString, Ext: &eIngestionS3InputConfiguration_KeyPattern})
-var s_InlineDataSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InlineDataSchema, Type: smithy.ShapeTypeString, Ext: &e_InlineDataSchema})
-var sInsufficientSensorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsufficientSensorData, Members: &mInsufficientSensorData, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientSensorData})
-var sInsufficientSensorData_MissingCompleteSensorData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MissingCompleteSensorData", ID: &iMissingCompleteSensorData, Members: &mMissingCompleteSensorData, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientSensorData_MissingCompleteSensorData})
-var sInsufficientSensorData_SensorsWithShortDateRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SensorsWithShortDateRange", ID: &iSensorsWithShortDateRange, Members: &mSensorsWithShortDateRange, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientSensorData_SensorsWithShortDateRange})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sInvalidSensorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSensorData, Members: &mInvalidSensorData, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSensorData})
-var sInvalidSensorData_AffectedSensorCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AffectedSensorCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eInvalidSensorData_AffectedSensorCount})
-var sInvalidSensorData_TotalNumberOfInvalidValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfInvalidValues", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eInvalidSensorData_TotalNumberOfInvalidValues})
-var s_KeyPattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyPattern, Type: smithy.ShapeTypeString, Ext: &e_KeyPattern})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_LabelGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LabelGroupArn, Type: smithy.ShapeTypeString, Ext: &e_LabelGroupArn})
-var s_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &e_LabelGroupName})
-var s_LabelGroupSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LabelGroupSummaries, Members: &m_LabelGroupSummaries, Type: smithy.ShapeTypeList, Ext: &e_LabelGroupSummaries})
-var s_LabelGroupSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLabelGroupSummary, Members: &mLabelGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_LabelGroupSummaries_member})
-var sLabelGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLabelGroupSummary, Members: &mLabelGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eLabelGroupSummary})
-var sLabelGroupSummary_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eLabelGroupSummary_LabelGroupName})
-var sLabelGroupSummary_LabelGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupArn", ID: &i_LabelGroupArn, Type: smithy.ShapeTypeString, Ext: &eLabelGroupSummary_LabelGroupArn})
-var sLabelGroupSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLabelGroupSummary_CreatedAt})
-var sLabelGroupSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLabelGroupSummary_UpdatedAt})
-var s_LabelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LabelId, Type: smithy.ShapeTypeString, Ext: &e_LabelId})
-var sLabelRating = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLabelRating, Members: &mLabelRating, Type: smithy.ShapeTypeEnum, Ext: &eLabelRating})
-var sLabelRating_ANOMALY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANOMALY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLabelRating_ANOMALY})
-var sLabelRating_NO_ANOMALY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_ANOMALY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLabelRating_NO_ANOMALY})
-var sLabelRating_NEUTRAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEUTRAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLabelRating_NEUTRAL})
-var sLabelsInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLabelsInputConfiguration, Members: &mLabelsInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLabelsInputConfiguration})
-var sLabelsInputConfiguration_S3InputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3InputConfiguration", ID: &iLabelsS3InputConfiguration, Members: &mLabelsS3InputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLabelsInputConfiguration_S3InputConfiguration})
-var sLabelsInputConfiguration_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eLabelsInputConfiguration_LabelGroupName})
-var sLabelsS3InputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLabelsS3InputConfiguration, Members: &mLabelsS3InputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLabelsS3InputConfiguration})
-var sLabelsS3InputConfiguration_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eLabelsS3InputConfiguration_Bucket})
-var sLabelsS3InputConfiguration_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &eLabelsS3InputConfiguration_Prefix})
-var s_LabelSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LabelSummaries, Members: &m_LabelSummaries, Type: smithy.ShapeTypeList, Ext: &e_LabelSummaries})
-var s_LabelSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLabelSummary, Members: &mLabelSummary, Type: smithy.ShapeTypeStructure, Ext: &e_LabelSummaries_member})
-var sLabelSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLabelSummary, Members: &mLabelSummary, Type: smithy.ShapeTypeStructure, Ext: &eLabelSummary})
-var sLabelSummary_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eLabelSummary_LabelGroupName})
-var sLabelSummary_LabelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelId", ID: &i_LabelId, Type: smithy.ShapeTypeString, Ext: &eLabelSummary_LabelId})
-var sLabelSummary_LabelGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupArn", ID: &i_LabelGroupArn, Type: smithy.ShapeTypeString, Ext: &eLabelSummary_LabelGroupArn})
-var sLabelSummary_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLabelSummary_StartTime})
-var sLabelSummary_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLabelSummary_EndTime})
-var sLabelSummary_Rating = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rating", ID: &iLabelRating, Members: &mLabelRating, Type: smithy.ShapeTypeEnum, Ext: &eLabelSummary_Rating})
-var sLabelSummary_FaultCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FaultCode", ID: &i_FaultCode, Type: smithy.ShapeTypeString, Ext: &eLabelSummary_FaultCode})
-var sLabelSummary_Equipment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Equipment", ID: &i_Equipment, Type: smithy.ShapeTypeString, Ext: &eLabelSummary_Equipment})
-var sLabelSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLabelSummary_CreatedAt})
-var sLargeTimestampGaps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLargeTimestampGaps, Members: &mLargeTimestampGaps, Type: smithy.ShapeTypeStructure, Ext: &eLargeTimestampGaps})
-var sLargeTimestampGaps_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatisticalIssueStatus, Members: &mStatisticalIssueStatus, Type: smithy.ShapeTypeEnum, Ext: &eLargeTimestampGaps_Status})
-var sLargeTimestampGaps_NumberOfLargeTimestampGaps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfLargeTimestampGaps", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eLargeTimestampGaps_NumberOfLargeTimestampGaps})
-var sLargeTimestampGaps_MaxTimestampGapInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxTimestampGapInDays", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eLargeTimestampGaps_MaxTimestampGapInDays})
-var sLatestInferenceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLatestInferenceResult, Members: &mLatestInferenceResult, Type: smithy.ShapeTypeEnum, Ext: &eLatestInferenceResult})
-var sLatestInferenceResult_ANOMALOUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANOMALOUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLatestInferenceResult_ANOMALOUS})
-var sLatestInferenceResult_NORMAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NORMAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLatestInferenceResult_NORMAL})
-var s_ListOfDiscardedFiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfDiscardedFiles, Members: &m_ListOfDiscardedFiles, Type: smithy.ShapeTypeList, Ext: &e_ListOfDiscardedFiles})
-var s_ListOfDiscardedFiles_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iS3Object, Members: &mS3Object, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfDiscardedFiles_member})
-var s_LookbackWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LookbackWindow, Type: smithy.ShapeTypeString, Ext: &e_LookbackWindow})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMissingCompleteSensorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMissingCompleteSensorData, Members: &mMissingCompleteSensorData, Type: smithy.ShapeTypeStructure, Ext: &eMissingCompleteSensorData})
-var sMissingCompleteSensorData_AffectedSensorCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AffectedSensorCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eMissingCompleteSensorData_AffectedSensorCount})
-var sMissingSensorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMissingSensorData, Members: &mMissingSensorData, Type: smithy.ShapeTypeStructure, Ext: &eMissingSensorData})
-var sMissingSensorData_AffectedSensorCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AffectedSensorCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eMissingSensorData_AffectedSensorCount})
-var sMissingSensorData_TotalNumberOfMissingValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfMissingValues", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eMissingSensorData_TotalNumberOfMissingValues})
-var s_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &e_ModelArn})
-var sModelDiagnosticsOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelDiagnosticsOutputConfiguration, Members: &mModelDiagnosticsOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eModelDiagnosticsOutputConfiguration})
-var sModelDiagnosticsOutputConfiguration_S3OutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3OutputConfiguration", ID: &iModelDiagnosticsS3OutputConfiguration, Members: &mModelDiagnosticsS3OutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eModelDiagnosticsOutputConfiguration_S3OutputConfiguration})
-var sModelDiagnosticsOutputConfiguration_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &eModelDiagnosticsOutputConfiguration_KmsKeyId})
-var sModelDiagnosticsS3OutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelDiagnosticsS3OutputConfiguration, Members: &mModelDiagnosticsS3OutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eModelDiagnosticsS3OutputConfiguration})
-var sModelDiagnosticsS3OutputConfiguration_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eModelDiagnosticsS3OutputConfiguration_Bucket})
-var sModelDiagnosticsS3OutputConfiguration_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &eModelDiagnosticsS3OutputConfiguration_Prefix})
-var s_ModelMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelMetrics, Type: smithy.ShapeTypeString, Ext: &e_ModelMetrics})
-var s_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &e_ModelName})
-var sModelPromoteMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelPromoteMode, Members: &mModelPromoteMode, Type: smithy.ShapeTypeEnum, Ext: &eModelPromoteMode})
-var sModelPromoteMode_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelPromoteMode_MANAGED})
-var sModelPromoteMode_MANUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelPromoteMode_MANUAL})
-var sModelQuality = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelQuality, Members: &mModelQuality, Type: smithy.ShapeTypeEnum, Ext: &eModelQuality})
-var sModelQuality_QUALITY_THRESHOLD_MET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUALITY_THRESHOLD_MET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelQuality_QUALITY_THRESHOLD_MET})
-var sModelQuality_CANNOT_DETERMINE_QUALITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_DETERMINE_QUALITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelQuality_CANNOT_DETERMINE_QUALITY})
-var sModelQuality_POOR_QUALITY_DETECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POOR_QUALITY_DETECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelQuality_POOR_QUALITY_DETECTED})
-var sModelStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eModelStatus})
-var sModelStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_IN_PROGRESS})
-var sModelStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_SUCCESS})
-var sModelStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_FAILED})
-var sModelStatus_IMPORT_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORT_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_IMPORT_IN_PROGRESS})
-var s_ModelSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelSummaries, Members: &m_ModelSummaries, Type: smithy.ShapeTypeList, Ext: &e_ModelSummaries})
-var s_ModelSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iModelSummary, Members: &mModelSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ModelSummaries_member})
-var sModelSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelSummary, Members: &mModelSummary, Type: smithy.ShapeTypeStructure, Ext: &eModelSummary})
-var sModelSummary_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eModelSummary_ModelName})
-var sModelSummary_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eModelSummary_ModelArn})
-var sModelSummary_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eModelSummary_DatasetName})
-var sModelSummary_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eModelSummary_DatasetArn})
-var sModelSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eModelSummary_Status})
-var sModelSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eModelSummary_CreatedAt})
-var sModelSummary_ActiveModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eModelSummary_ActiveModelVersion})
-var sModelSummary_ActiveModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveModelVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eModelSummary_ActiveModelVersionArn})
-var sModelSummary_LatestScheduledRetrainingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestScheduledRetrainingStatus", ID: &iModelVersionStatus, Members: &mModelVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eModelSummary_LatestScheduledRetrainingStatus})
-var sModelSummary_LatestScheduledRetrainingModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestScheduledRetrainingModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eModelSummary_LatestScheduledRetrainingModelVersion})
-var sModelSummary_LatestScheduledRetrainingStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestScheduledRetrainingStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eModelSummary_LatestScheduledRetrainingStartTime})
-var sModelSummary_NextScheduledRetrainingStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextScheduledRetrainingStartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eModelSummary_NextScheduledRetrainingStartDate})
-var sModelSummary_RetrainingSchedulerStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingSchedulerStatus", ID: &iRetrainingSchedulerStatus, Members: &mRetrainingSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eModelSummary_RetrainingSchedulerStatus})
-var sModelSummary_ModelDiagnosticsOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelDiagnosticsOutputConfiguration", ID: &iModelDiagnosticsOutputConfiguration, Members: &mModelDiagnosticsOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eModelSummary_ModelDiagnosticsOutputConfiguration})
-var sModelSummary_ModelQuality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelQuality", ID: &iModelQuality, Members: &mModelQuality, Type: smithy.ShapeTypeEnum, Ext: &eModelSummary_ModelQuality})
-var s_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &e_ModelVersion})
-var s_ModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &e_ModelVersionArn})
-var sModelVersionSourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelVersionSourceType, Members: &mModelVersionSourceType, Type: smithy.ShapeTypeEnum, Ext: &eModelVersionSourceType})
-var sModelVersionSourceType_TRAINING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRAINING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelVersionSourceType_TRAINING})
-var sModelVersionSourceType_RETRAINING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRAINING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelVersionSourceType_RETRAINING})
-var sModelVersionSourceType_IMPORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelVersionSourceType_IMPORT})
-var sModelVersionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelVersionStatus, Members: &mModelVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eModelVersionStatus})
-var sModelVersionStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelVersionStatus_IN_PROGRESS})
-var sModelVersionStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelVersionStatus_SUCCESS})
-var sModelVersionStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelVersionStatus_FAILED})
-var sModelVersionStatus_IMPORT_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORT_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelVersionStatus_IMPORT_IN_PROGRESS})
-var sModelVersionStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelVersionStatus_CANCELED})
-var s_ModelVersionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelVersionSummaries, Members: &m_ModelVersionSummaries, Type: smithy.ShapeTypeList, Ext: &e_ModelVersionSummaries})
-var s_ModelVersionSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iModelVersionSummary, Members: &mModelVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ModelVersionSummaries_member})
-var sModelVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelVersionSummary, Members: &mModelVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eModelVersionSummary})
-var sModelVersionSummary_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eModelVersionSummary_ModelName})
-var sModelVersionSummary_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eModelVersionSummary_ModelArn})
-var sModelVersionSummary_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eModelVersionSummary_ModelVersion})
-var sModelVersionSummary_ModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eModelVersionSummary_ModelVersionArn})
-var sModelVersionSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eModelVersionSummary_CreatedAt})
-var sModelVersionSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iModelVersionStatus, Members: &mModelVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eModelVersionSummary_Status})
-var sModelVersionSummary_SourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceType", ID: &iModelVersionSourceType, Members: &mModelVersionSourceType, Type: smithy.ShapeTypeEnum, Ext: &eModelVersionSummary_SourceType})
-var sModelVersionSummary_ModelQuality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelQuality", ID: &iModelQuality, Members: &mModelQuality, Type: smithy.ShapeTypeEnum, Ext: &eModelVersionSummary_ModelQuality})
-var sMonotonicity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonotonicity, Members: &mMonotonicity, Type: smithy.ShapeTypeEnum, Ext: &eMonotonicity})
-var sMonotonicity_DECREASING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DECREASING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonotonicity_DECREASING})
-var sMonotonicity_INCREASING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCREASING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonotonicity_INCREASING})
-var sMonotonicity_STATIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonotonicity_STATIC})
-var sMonotonicValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonotonicValues, Members: &mMonotonicValues, Type: smithy.ShapeTypeStructure, Ext: &eMonotonicValues})
-var sMonotonicValues_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatisticalIssueStatus, Members: &mStatisticalIssueStatus, Type: smithy.ShapeTypeEnum, Ext: &eMonotonicValues_Status})
-var sMonotonicValues_Monotonicity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Monotonicity", ID: &iMonotonicity, Members: &mMonotonicity, Type: smithy.ShapeTypeEnum, Ext: &eMonotonicValues_Monotonicity})
-var sMultipleOperatingModes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultipleOperatingModes, Members: &mMultipleOperatingModes, Type: smithy.ShapeTypeStructure, Ext: &eMultipleOperatingModes})
-var sMultipleOperatingModes_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatisticalIssueStatus, Members: &mStatisticalIssueStatus, Type: smithy.ShapeTypeEnum, Ext: &eMultipleOperatingModes_Status})
-var s_NameOrArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &e_NameOrArn})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_OffCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OffCondition, Type: smithy.ShapeTypeString, Ext: &e_OffCondition})
-var s_Policy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Policy, Type: smithy.ShapeTypeString, Ext: &e_Policy})
-var s_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyRevisionId, Type: smithy.ShapeTypeString, Ext: &e_PolicyRevisionId})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_RetrainingFrequency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetrainingFrequency, Type: smithy.ShapeTypeString, Ext: &e_RetrainingFrequency})
-var sRetrainingSchedulerStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrainingSchedulerStatus, Members: &mRetrainingSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eRetrainingSchedulerStatus})
-var sRetrainingSchedulerStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetrainingSchedulerStatus_PENDING})
-var sRetrainingSchedulerStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetrainingSchedulerStatus_RUNNING})
-var sRetrainingSchedulerStatus_STOPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetrainingSchedulerStatus_STOPPING})
-var sRetrainingSchedulerStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetrainingSchedulerStatus_STOPPED})
-var s_RetrainingSchedulerSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetrainingSchedulerSummaries, Members: &m_RetrainingSchedulerSummaries, Type: smithy.ShapeTypeList, Ext: &e_RetrainingSchedulerSummaries})
-var s_RetrainingSchedulerSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRetrainingSchedulerSummary, Members: &mRetrainingSchedulerSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RetrainingSchedulerSummaries_member})
-var sRetrainingSchedulerSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrainingSchedulerSummary, Members: &mRetrainingSchedulerSummary, Type: smithy.ShapeTypeStructure, Ext: &eRetrainingSchedulerSummary})
-var sRetrainingSchedulerSummary_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eRetrainingSchedulerSummary_ModelName})
-var sRetrainingSchedulerSummary_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eRetrainingSchedulerSummary_ModelArn})
-var sRetrainingSchedulerSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRetrainingSchedulerStatus, Members: &mRetrainingSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eRetrainingSchedulerSummary_Status})
-var sRetrainingSchedulerSummary_RetrainingStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingStartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRetrainingSchedulerSummary_RetrainingStartDate})
-var sRetrainingSchedulerSummary_RetrainingFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingFrequency", ID: &i_RetrainingFrequency, Type: smithy.ShapeTypeString, Ext: &eRetrainingSchedulerSummary_RetrainingFrequency})
-var sRetrainingSchedulerSummary_LookbackWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LookbackWindow", ID: &i_LookbackWindow, Type: smithy.ShapeTypeString, Ext: &eRetrainingSchedulerSummary_LookbackWindow})
-var s_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &e_S3Bucket})
-var s_S3Key = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &e_S3Key})
-var sS3Object = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Object, Members: &mS3Object, Type: smithy.ShapeTypeStructure, Ext: &eS3Object})
-var sS3Object_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eS3Object_Bucket})
-var sS3Object_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &eS3Object_Key})
-var s_S3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &e_S3Prefix})
-var s_SensorName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensorName, Type: smithy.ShapeTypeString, Ext: &e_SensorName})
-var s_SensorStatisticsSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensorStatisticsSummaries, Members: &m_SensorStatisticsSummaries, Type: smithy.ShapeTypeList, Ext: &e_SensorStatisticsSummaries})
-var s_SensorStatisticsSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSensorStatisticsSummary, Members: &mSensorStatisticsSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SensorStatisticsSummaries_member})
-var sSensorStatisticsSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSensorStatisticsSummary, Members: &mSensorStatisticsSummary, Type: smithy.ShapeTypeStructure, Ext: &eSensorStatisticsSummary})
-var sSensorStatisticsSummary_ComponentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComponentName", ID: &i_ComponentName, Type: smithy.ShapeTypeString, Ext: &eSensorStatisticsSummary_ComponentName})
-var sSensorStatisticsSummary_SensorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SensorName", ID: &i_SensorName, Type: smithy.ShapeTypeString, Ext: &eSensorStatisticsSummary_SensorName})
-var sSensorStatisticsSummary_DataExists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataExists", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSensorStatisticsSummary_DataExists})
-var sSensorStatisticsSummary_MissingValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MissingValues", ID: &iCountPercent, Members: &mCountPercent, Type: smithy.ShapeTypeStructure, Ext: &eSensorStatisticsSummary_MissingValues})
-var sSensorStatisticsSummary_InvalidValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidValues", ID: &iCountPercent, Members: &mCountPercent, Type: smithy.ShapeTypeStructure, Ext: &eSensorStatisticsSummary_InvalidValues})
-var sSensorStatisticsSummary_InvalidDateEntries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidDateEntries", ID: &iCountPercent, Members: &mCountPercent, Type: smithy.ShapeTypeStructure, Ext: &eSensorStatisticsSummary_InvalidDateEntries})
-var sSensorStatisticsSummary_DuplicateTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DuplicateTimestamps", ID: &iCountPercent, Members: &mCountPercent, Type: smithy.ShapeTypeStructure, Ext: &eSensorStatisticsSummary_DuplicateTimestamps})
-var sSensorStatisticsSummary_CategoricalValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CategoricalValues", ID: &iCategoricalValues, Members: &mCategoricalValues, Type: smithy.ShapeTypeStructure, Ext: &eSensorStatisticsSummary_CategoricalValues})
-var sSensorStatisticsSummary_MultipleOperatingModes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultipleOperatingModes", ID: &iMultipleOperatingModes, Members: &mMultipleOperatingModes, Type: smithy.ShapeTypeStructure, Ext: &eSensorStatisticsSummary_MultipleOperatingModes})
-var sSensorStatisticsSummary_LargeTimestampGaps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LargeTimestampGaps", ID: &iLargeTimestampGaps, Members: &mLargeTimestampGaps, Type: smithy.ShapeTypeStructure, Ext: &eSensorStatisticsSummary_LargeTimestampGaps})
-var sSensorStatisticsSummary_MonotonicValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonotonicValues", ID: &iMonotonicValues, Members: &mMonotonicValues, Type: smithy.ShapeTypeStructure, Ext: &eSensorStatisticsSummary_MonotonicValues})
-var sSensorStatisticsSummary_DataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSensorStatisticsSummary_DataStartTime})
-var sSensorStatisticsSummary_DataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSensorStatisticsSummary_DataEndTime})
-var sSensorsWithShortDateRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSensorsWithShortDateRange, Members: &mSensorsWithShortDateRange, Type: smithy.ShapeTypeStructure, Ext: &eSensorsWithShortDateRange})
-var sSensorsWithShortDateRange_AffectedSensorCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AffectedSensorCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eSensorsWithShortDateRange_AffectedSensorCount})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sStatisticalIssueStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatisticalIssueStatus, Members: &mStatisticalIssueStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatisticalIssueStatus})
-var sStatisticalIssueStatus_POTENTIAL_ISSUE_DETECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POTENTIAL_ISSUE_DETECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatisticalIssueStatus_POTENTIAL_ISSUE_DETECTED})
-var sStatisticalIssueStatus_NO_ISSUE_DETECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_ISSUE_DETECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatisticalIssueStatus_NO_ISSUE_DETECTED})
-var s_SynthesizedJsonInlineDataSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SynthesizedJsonInlineDataSchema, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &e_SynthesizedJsonInlineDataSchema})
-var s_SynthesizedJsonModelMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SynthesizedJsonModelMetrics, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &e_SynthesizedJsonModelMetrics})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTargetSamplingRate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetSamplingRate, Members: &mTargetSamplingRate, Type: smithy.ShapeTypeEnum, Ext: &eTargetSamplingRate})
-var sTargetSamplingRate_PT1S = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT1S", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT1S})
-var sTargetSamplingRate_PT5S = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT5S", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT5S})
-var sTargetSamplingRate_PT10S = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT10S", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT10S})
-var sTargetSamplingRate_PT15S = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT15S", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT15S})
-var sTargetSamplingRate_PT30S = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT30S", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT30S})
-var sTargetSamplingRate_PT1M = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT1M", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT1M})
-var sTargetSamplingRate_PT5M = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT5M", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT5M})
-var sTargetSamplingRate_PT10M = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT10M", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT10M})
-var sTargetSamplingRate_PT15M = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT15M", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT15M})
-var sTargetSamplingRate_PT30M = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT30M", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT30M})
-var sTargetSamplingRate_PT1H = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT1H", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetSamplingRate_PT1H})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_TimeZoneOffset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeZoneOffset, Type: smithy.ShapeTypeString, Ext: &e_TimeZoneOffset})
-var sUnsupportedTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedTimestamps, Members: &mUnsupportedTimestamps, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedTimestamps})
-var sUnsupportedTimestamps_TotalNumberOfUnsupportedTimestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfUnsupportedTimestamps", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eUnsupportedTimestamps_TotalNumberOfUnsupportedTimestamps})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sCreateDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetRequest, Members: &mCreateDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetRequest})
-var sCreateDatasetRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetRequest_DatasetName})
-var sCreateDatasetRequest_DatasetSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetSchema", ID: &iDatasetSchema, Members: &mDatasetSchema, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetRequest_DatasetSchema})
-var sCreateDatasetRequest_ServerSideKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideKmsKeyId", ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetRequest_ServerSideKmsKeyId})
-var sCreateDatasetRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetRequest_ClientToken})
-var sCreateDatasetRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateDatasetRequest_Tags})
-var sCreateDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetResponse, Members: &mCreateDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetResponse})
-var sCreateDatasetResponse_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetResponse_DatasetName})
-var sCreateDatasetResponse_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetResponse_DatasetArn})
-var sCreateDatasetResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDatasetStatus, Members: &mDatasetStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateDatasetResponse_Status})
-var sCreateInferenceSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInferenceSchedulerRequest, Members: &mCreateInferenceSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateInferenceSchedulerRequest})
-var sCreateInferenceSchedulerRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eCreateInferenceSchedulerRequest_ModelName})
-var sCreateInferenceSchedulerRequest_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerName, Type: smithy.ShapeTypeString, Ext: &eCreateInferenceSchedulerRequest_InferenceSchedulerName})
-var sCreateInferenceSchedulerRequest_DataDelayOffsetInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataDelayOffsetInMinutes", ID: &i_DataDelayOffsetInMinutes, Type: smithy.ShapeTypeLong, Ext: &eCreateInferenceSchedulerRequest_DataDelayOffsetInMinutes})
-var sCreateInferenceSchedulerRequest_DataUploadFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataUploadFrequency", ID: &iDataUploadFrequency, Members: &mDataUploadFrequency, Type: smithy.ShapeTypeEnum, Ext: &eCreateInferenceSchedulerRequest_DataUploadFrequency})
-var sCreateInferenceSchedulerRequest_DataInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataInputConfiguration", ID: &iInferenceInputConfiguration, Members: &mInferenceInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateInferenceSchedulerRequest_DataInputConfiguration})
-var sCreateInferenceSchedulerRequest_DataOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataOutputConfiguration", ID: &iInferenceOutputConfiguration, Members: &mInferenceOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateInferenceSchedulerRequest_DataOutputConfiguration})
-var sCreateInferenceSchedulerRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateInferenceSchedulerRequest_RoleArn})
-var sCreateInferenceSchedulerRequest_ServerSideKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideKmsKeyId", ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &eCreateInferenceSchedulerRequest_ServerSideKmsKeyId})
-var sCreateInferenceSchedulerRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &eCreateInferenceSchedulerRequest_ClientToken})
-var sCreateInferenceSchedulerRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateInferenceSchedulerRequest_Tags})
-var sCreateInferenceSchedulerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInferenceSchedulerResponse, Members: &mCreateInferenceSchedulerResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateInferenceSchedulerResponse})
-var sCreateInferenceSchedulerResponse_InferenceSchedulerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerArn", ID: &i_InferenceSchedulerArn, Type: smithy.ShapeTypeString, Ext: &eCreateInferenceSchedulerResponse_InferenceSchedulerArn})
-var sCreateInferenceSchedulerResponse_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerName, Type: smithy.ShapeTypeString, Ext: &eCreateInferenceSchedulerResponse_InferenceSchedulerName})
-var sCreateInferenceSchedulerResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInferenceSchedulerStatus, Members: &mInferenceSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateInferenceSchedulerResponse_Status})
-var sCreateInferenceSchedulerResponse_ModelQuality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelQuality", ID: &iModelQuality, Members: &mModelQuality, Type: smithy.ShapeTypeEnum, Ext: &eCreateInferenceSchedulerResponse_ModelQuality})
-var sCreateLabelGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLabelGroupRequest, Members: &mCreateLabelGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLabelGroupRequest})
-var sCreateLabelGroupRequest_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateLabelGroupRequest_LabelGroupName})
-var sCreateLabelGroupRequest_FaultCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FaultCodes", ID: &i_FaultCodes, Members: &m_FaultCodes, Type: smithy.ShapeTypeList, Ext: &eCreateLabelGroupRequest_FaultCodes})
-var sCreateLabelGroupRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &eCreateLabelGroupRequest_ClientToken})
-var sCreateLabelGroupRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateLabelGroupRequest_Tags})
-var sCreateLabelGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLabelGroupResponse, Members: &mCreateLabelGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLabelGroupResponse})
-var sCreateLabelGroupResponse_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateLabelGroupResponse_LabelGroupName})
-var sCreateLabelGroupResponse_LabelGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupArn", ID: &i_LabelGroupArn, Type: smithy.ShapeTypeString, Ext: &eCreateLabelGroupResponse_LabelGroupArn})
-var sCreateLabelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLabelRequest, Members: &mCreateLabelRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLabelRequest})
-var sCreateLabelRequest_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateLabelRequest_LabelGroupName})
-var sCreateLabelRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateLabelRequest_StartTime})
-var sCreateLabelRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateLabelRequest_EndTime})
-var sCreateLabelRequest_Rating = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rating", ID: &iLabelRating, Members: &mLabelRating, Type: smithy.ShapeTypeEnum, Ext: &eCreateLabelRequest_Rating})
-var sCreateLabelRequest_FaultCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FaultCode", ID: &i_FaultCode, Type: smithy.ShapeTypeString, Ext: &eCreateLabelRequest_FaultCode})
-var sCreateLabelRequest_Notes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Notes", ID: &i_Comments, Type: smithy.ShapeTypeString, Ext: &eCreateLabelRequest_Notes})
-var sCreateLabelRequest_Equipment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Equipment", ID: &i_Equipment, Type: smithy.ShapeTypeString, Ext: &eCreateLabelRequest_Equipment})
-var sCreateLabelRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &eCreateLabelRequest_ClientToken})
-var sCreateLabelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLabelResponse, Members: &mCreateLabelResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLabelResponse})
-var sCreateLabelResponse_LabelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelId", ID: &i_LabelId, Type: smithy.ShapeTypeString, Ext: &eCreateLabelResponse_LabelId})
-var sCreateModelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateModelRequest, Members: &mCreateModelRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateModelRequest})
-var sCreateModelRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eCreateModelRequest_ModelName})
-var sCreateModelRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateModelRequest_DatasetName})
-var sCreateModelRequest_DatasetSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetSchema", ID: &iDatasetSchema, Members: &mDatasetSchema, Type: smithy.ShapeTypeStructure, Ext: &eCreateModelRequest_DatasetSchema})
-var sCreateModelRequest_LabelsInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelsInputConfiguration", ID: &iLabelsInputConfiguration, Members: &mLabelsInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateModelRequest_LabelsInputConfiguration})
-var sCreateModelRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &eCreateModelRequest_ClientToken})
-var sCreateModelRequest_TrainingDataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateModelRequest_TrainingDataStartTime})
-var sCreateModelRequest_TrainingDataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateModelRequest_TrainingDataEndTime})
-var sCreateModelRequest_EvaluationDataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationDataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateModelRequest_EvaluationDataStartTime})
-var sCreateModelRequest_EvaluationDataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationDataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateModelRequest_EvaluationDataEndTime})
-var sCreateModelRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateModelRequest_RoleArn})
-var sCreateModelRequest_DataPreProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataPreProcessingConfiguration", ID: &iDataPreProcessingConfiguration, Members: &mDataPreProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateModelRequest_DataPreProcessingConfiguration})
-var sCreateModelRequest_ServerSideKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideKmsKeyId", ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &eCreateModelRequest_ServerSideKmsKeyId})
-var sCreateModelRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateModelRequest_Tags})
-var sCreateModelRequest_OffCondition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OffCondition", ID: &i_OffCondition, Type: smithy.ShapeTypeString, Ext: &eCreateModelRequest_OffCondition})
-var sCreateModelRequest_ModelDiagnosticsOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelDiagnosticsOutputConfiguration", ID: &iModelDiagnosticsOutputConfiguration, Members: &mModelDiagnosticsOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateModelRequest_ModelDiagnosticsOutputConfiguration})
-var sCreateModelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateModelResponse, Members: &mCreateModelResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateModelResponse})
-var sCreateModelResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eCreateModelResponse_ModelArn})
-var sCreateModelResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateModelResponse_Status})
-var sCreateRetrainingSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRetrainingSchedulerRequest, Members: &mCreateRetrainingSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRetrainingSchedulerRequest})
-var sCreateRetrainingSchedulerRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eCreateRetrainingSchedulerRequest_ModelName})
-var sCreateRetrainingSchedulerRequest_RetrainingStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingStartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRetrainingSchedulerRequest_RetrainingStartDate})
-var sCreateRetrainingSchedulerRequest_RetrainingFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingFrequency", ID: &i_RetrainingFrequency, Type: smithy.ShapeTypeString, Ext: &eCreateRetrainingSchedulerRequest_RetrainingFrequency})
-var sCreateRetrainingSchedulerRequest_LookbackWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LookbackWindow", ID: &i_LookbackWindow, Type: smithy.ShapeTypeString, Ext: &eCreateRetrainingSchedulerRequest_LookbackWindow})
-var sCreateRetrainingSchedulerRequest_PromoteMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PromoteMode", ID: &iModelPromoteMode, Members: &mModelPromoteMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateRetrainingSchedulerRequest_PromoteMode})
-var sCreateRetrainingSchedulerRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &eCreateRetrainingSchedulerRequest_ClientToken})
-var sCreateRetrainingSchedulerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRetrainingSchedulerResponse, Members: &mCreateRetrainingSchedulerResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRetrainingSchedulerResponse})
-var sCreateRetrainingSchedulerResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eCreateRetrainingSchedulerResponse_ModelName})
-var sCreateRetrainingSchedulerResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eCreateRetrainingSchedulerResponse_ModelArn})
-var sCreateRetrainingSchedulerResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRetrainingSchedulerStatus, Members: &mRetrainingSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateRetrainingSchedulerResponse_Status})
-var sDeleteDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatasetRequest, Members: &mDeleteDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDatasetRequest})
-var sDeleteDatasetRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteDatasetRequest_DatasetName})
-var sDeleteInferenceSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInferenceSchedulerRequest, Members: &mDeleteInferenceSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInferenceSchedulerRequest})
-var sDeleteInferenceSchedulerRequest_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteInferenceSchedulerRequest_InferenceSchedulerName})
-var sDeleteLabelGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLabelGroupRequest, Members: &mDeleteLabelGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLabelGroupRequest})
-var sDeleteLabelGroupRequest_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eDeleteLabelGroupRequest_LabelGroupName})
-var sDeleteLabelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLabelRequest, Members: &mDeleteLabelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLabelRequest})
-var sDeleteLabelRequest_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eDeleteLabelRequest_LabelGroupName})
-var sDeleteLabelRequest_LabelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelId", ID: &i_LabelId, Type: smithy.ShapeTypeString, Ext: &eDeleteLabelRequest_LabelId})
-var sDeleteModelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteModelRequest, Members: &mDeleteModelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteModelRequest})
-var sDeleteModelRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eDeleteModelRequest_ModelName})
-var sDeleteResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyRequest, Members: &mDeleteResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyRequest})
-var sDeleteResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_ResourceArn})
-var sDeleteRetrainingSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRetrainingSchedulerRequest, Members: &mDeleteRetrainingSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRetrainingSchedulerRequest})
-var sDeleteRetrainingSchedulerRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eDeleteRetrainingSchedulerRequest_ModelName})
-var sDescribeDataIngestionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataIngestionJobRequest, Members: &mDescribeDataIngestionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataIngestionJobRequest})
-var sDescribeDataIngestionJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eDescribeDataIngestionJobRequest_JobId})
-var sDescribeDataIngestionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataIngestionJobResponse, Members: &mDescribeDataIngestionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataIngestionJobResponse})
-var sDescribeDataIngestionJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eDescribeDataIngestionJobResponse_JobId})
-var sDescribeDataIngestionJobResponse_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eDescribeDataIngestionJobResponse_DatasetArn})
-var sDescribeDataIngestionJobResponse_IngestionInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestionInputConfiguration", ID: &iIngestionInputConfiguration, Members: &mIngestionInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataIngestionJobResponse_IngestionInputConfiguration})
-var sDescribeDataIngestionJobResponse_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeDataIngestionJobResponse_RoleArn})
-var sDescribeDataIngestionJobResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeDataIngestionJobResponse_CreatedAt})
-var sDescribeDataIngestionJobResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iIngestionJobStatus, Members: &mIngestionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeDataIngestionJobResponse_Status})
-var sDescribeDataIngestionJobResponse_FailedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedReason", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eDescribeDataIngestionJobResponse_FailedReason})
-var sDescribeDataIngestionJobResponse_DataQualitySummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataQualitySummary", ID: &iDataQualitySummary, Members: &mDataQualitySummary, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataIngestionJobResponse_DataQualitySummary})
-var sDescribeDataIngestionJobResponse_IngestedFilesSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestedFilesSummary", ID: &iIngestedFilesSummary, Members: &mIngestedFilesSummary, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataIngestionJobResponse_IngestedFilesSummary})
-var sDescribeDataIngestionJobResponse_StatusDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusDetail", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eDescribeDataIngestionJobResponse_StatusDetail})
-var sDescribeDataIngestionJobResponse_IngestedDataSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestedDataSize", ID: &i_DataSizeInBytes, Type: smithy.ShapeTypeLong, Ext: &eDescribeDataIngestionJobResponse_IngestedDataSize})
-var sDescribeDataIngestionJobResponse_DataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeDataIngestionJobResponse_DataStartTime})
-var sDescribeDataIngestionJobResponse_DataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeDataIngestionJobResponse_DataEndTime})
-var sDescribeDataIngestionJobResponse_SourceDatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eDescribeDataIngestionJobResponse_SourceDatasetArn})
-var sDescribeDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetRequest, Members: &mDescribeDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetRequest})
-var sDescribeDatasetRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetRequest_DatasetName})
-var sDescribeDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetResponse, Members: &mDescribeDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetResponse})
-var sDescribeDatasetResponse_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetResponse_DatasetName})
-var sDescribeDatasetResponse_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetResponse_DatasetArn})
-var sDescribeDatasetResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeDatasetResponse_CreatedAt})
-var sDescribeDatasetResponse_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeDatasetResponse_LastUpdatedAt})
-var sDescribeDatasetResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDatasetStatus, Members: &mDatasetStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeDatasetResponse_Status})
-var sDescribeDatasetResponse_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_SynthesizedJsonInlineDataSchema, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetResponse_Schema})
-var sDescribeDatasetResponse_ServerSideKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideKmsKeyId", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetResponse_ServerSideKmsKeyId})
-var sDescribeDatasetResponse_IngestionInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestionInputConfiguration", ID: &iIngestionInputConfiguration, Members: &mIngestionInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetResponse_IngestionInputConfiguration})
-var sDescribeDatasetResponse_DataQualitySummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataQualitySummary", ID: &iDataQualitySummary, Members: &mDataQualitySummary, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetResponse_DataQualitySummary})
-var sDescribeDatasetResponse_IngestedFilesSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestedFilesSummary", ID: &iIngestedFilesSummary, Members: &mIngestedFilesSummary, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetResponse_IngestedFilesSummary})
-var sDescribeDatasetResponse_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetResponse_RoleArn})
-var sDescribeDatasetResponse_DataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeDatasetResponse_DataStartTime})
-var sDescribeDatasetResponse_DataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeDatasetResponse_DataEndTime})
-var sDescribeDatasetResponse_SourceDatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetResponse_SourceDatasetArn})
-var sDescribeInferenceSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInferenceSchedulerRequest, Members: &mDescribeInferenceSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInferenceSchedulerRequest})
-var sDescribeInferenceSchedulerRequest_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerIdentifier, Type: smithy.ShapeTypeString, Ext: &eDescribeInferenceSchedulerRequest_InferenceSchedulerName})
-var sDescribeInferenceSchedulerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInferenceSchedulerResponse, Members: &mDescribeInferenceSchedulerResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInferenceSchedulerResponse})
-var sDescribeInferenceSchedulerResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eDescribeInferenceSchedulerResponse_ModelArn})
-var sDescribeInferenceSchedulerResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eDescribeInferenceSchedulerResponse_ModelName})
-var sDescribeInferenceSchedulerResponse_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerName, Type: smithy.ShapeTypeString, Ext: &eDescribeInferenceSchedulerResponse_InferenceSchedulerName})
-var sDescribeInferenceSchedulerResponse_InferenceSchedulerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerArn", ID: &i_InferenceSchedulerArn, Type: smithy.ShapeTypeString, Ext: &eDescribeInferenceSchedulerResponse_InferenceSchedulerArn})
-var sDescribeInferenceSchedulerResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInferenceSchedulerStatus, Members: &mInferenceSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeInferenceSchedulerResponse_Status})
-var sDescribeInferenceSchedulerResponse_DataDelayOffsetInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataDelayOffsetInMinutes", ID: &i_DataDelayOffsetInMinutes, Type: smithy.ShapeTypeLong, Ext: &eDescribeInferenceSchedulerResponse_DataDelayOffsetInMinutes})
-var sDescribeInferenceSchedulerResponse_DataUploadFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataUploadFrequency", ID: &iDataUploadFrequency, Members: &mDataUploadFrequency, Type: smithy.ShapeTypeEnum, Ext: &eDescribeInferenceSchedulerResponse_DataUploadFrequency})
-var sDescribeInferenceSchedulerResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeInferenceSchedulerResponse_CreatedAt})
-var sDescribeInferenceSchedulerResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeInferenceSchedulerResponse_UpdatedAt})
-var sDescribeInferenceSchedulerResponse_DataInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataInputConfiguration", ID: &iInferenceInputConfiguration, Members: &mInferenceInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInferenceSchedulerResponse_DataInputConfiguration})
-var sDescribeInferenceSchedulerResponse_DataOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataOutputConfiguration", ID: &iInferenceOutputConfiguration, Members: &mInferenceOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInferenceSchedulerResponse_DataOutputConfiguration})
-var sDescribeInferenceSchedulerResponse_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeInferenceSchedulerResponse_RoleArn})
-var sDescribeInferenceSchedulerResponse_ServerSideKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideKmsKeyId", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eDescribeInferenceSchedulerResponse_ServerSideKmsKeyId})
-var sDescribeInferenceSchedulerResponse_LatestInferenceResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestInferenceResult", ID: &iLatestInferenceResult, Members: &mLatestInferenceResult, Type: smithy.ShapeTypeEnum, Ext: &eDescribeInferenceSchedulerResponse_LatestInferenceResult})
-var sDescribeLabelGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLabelGroupRequest, Members: &mDescribeLabelGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLabelGroupRequest})
-var sDescribeLabelGroupRequest_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelGroupRequest_LabelGroupName})
-var sDescribeLabelGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLabelGroupResponse, Members: &mDescribeLabelGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLabelGroupResponse})
-var sDescribeLabelGroupResponse_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelGroupResponse_LabelGroupName})
-var sDescribeLabelGroupResponse_LabelGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupArn", ID: &i_LabelGroupArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelGroupResponse_LabelGroupArn})
-var sDescribeLabelGroupResponse_FaultCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FaultCodes", ID: &i_FaultCodes, Members: &m_FaultCodes, Type: smithy.ShapeTypeList, Ext: &eDescribeLabelGroupResponse_FaultCodes})
-var sDescribeLabelGroupResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLabelGroupResponse_CreatedAt})
-var sDescribeLabelGroupResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLabelGroupResponse_UpdatedAt})
-var sDescribeLabelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLabelRequest, Members: &mDescribeLabelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLabelRequest})
-var sDescribeLabelRequest_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelRequest_LabelGroupName})
-var sDescribeLabelRequest_LabelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelId", ID: &i_LabelId, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelRequest_LabelId})
-var sDescribeLabelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLabelResponse, Members: &mDescribeLabelResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLabelResponse})
-var sDescribeLabelResponse_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelResponse_LabelGroupName})
-var sDescribeLabelResponse_LabelGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupArn", ID: &i_LabelGroupArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelResponse_LabelGroupArn})
-var sDescribeLabelResponse_LabelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelId", ID: &i_LabelId, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelResponse_LabelId})
-var sDescribeLabelResponse_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLabelResponse_StartTime})
-var sDescribeLabelResponse_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLabelResponse_EndTime})
-var sDescribeLabelResponse_Rating = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rating", ID: &iLabelRating, Members: &mLabelRating, Type: smithy.ShapeTypeEnum, Ext: &eDescribeLabelResponse_Rating})
-var sDescribeLabelResponse_FaultCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FaultCode", ID: &i_FaultCode, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelResponse_FaultCode})
-var sDescribeLabelResponse_Notes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Notes", ID: &i_Comments, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelResponse_Notes})
-var sDescribeLabelResponse_Equipment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Equipment", ID: &i_Equipment, Type: smithy.ShapeTypeString, Ext: &eDescribeLabelResponse_Equipment})
-var sDescribeLabelResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLabelResponse_CreatedAt})
-var sDescribeModelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeModelRequest, Members: &mDescribeModelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelRequest})
-var sDescribeModelRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eDescribeModelRequest_ModelName})
-var sDescribeModelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeModelResponse, Members: &mDescribeModelResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelResponse})
-var sDescribeModelResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_ModelName})
-var sDescribeModelResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_ModelArn})
-var sDescribeModelResponse_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_DatasetName})
-var sDescribeModelResponse_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_DatasetArn})
-var sDescribeModelResponse_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_SynthesizedJsonInlineDataSchema, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_Schema})
-var sDescribeModelResponse_LabelsInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelsInputConfiguration", ID: &iLabelsInputConfiguration, Members: &mLabelsInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelResponse_LabelsInputConfiguration})
-var sDescribeModelResponse_TrainingDataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_TrainingDataStartTime})
-var sDescribeModelResponse_TrainingDataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_TrainingDataEndTime})
-var sDescribeModelResponse_EvaluationDataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationDataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_EvaluationDataStartTime})
-var sDescribeModelResponse_EvaluationDataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationDataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_EvaluationDataEndTime})
-var sDescribeModelResponse_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_RoleArn})
-var sDescribeModelResponse_DataPreProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataPreProcessingConfiguration", ID: &iDataPreProcessingConfiguration, Members: &mDataPreProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelResponse_DataPreProcessingConfiguration})
-var sDescribeModelResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeModelResponse_Status})
-var sDescribeModelResponse_TrainingExecutionStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingExecutionStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_TrainingExecutionStartTime})
-var sDescribeModelResponse_TrainingExecutionEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingExecutionEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_TrainingExecutionEndTime})
-var sDescribeModelResponse_FailedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedReason", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_FailedReason})
-var sDescribeModelResponse_ModelMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelMetrics", ID: &i_SynthesizedJsonModelMetrics, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_ModelMetrics})
-var sDescribeModelResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_LastUpdatedTime})
-var sDescribeModelResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_CreatedAt})
-var sDescribeModelResponse_ServerSideKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideKmsKeyId", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_ServerSideKmsKeyId})
-var sDescribeModelResponse_OffCondition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OffCondition", ID: &i_OffCondition, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_OffCondition})
-var sDescribeModelResponse_SourceModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceModelVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_SourceModelVersionArn})
-var sDescribeModelResponse_ImportJobStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportJobStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_ImportJobStartTime})
-var sDescribeModelResponse_ImportJobEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportJobEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_ImportJobEndTime})
-var sDescribeModelResponse_ActiveModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eDescribeModelResponse_ActiveModelVersion})
-var sDescribeModelResponse_ActiveModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveModelVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_ActiveModelVersionArn})
-var sDescribeModelResponse_ModelVersionActivatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersionActivatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_ModelVersionActivatedAt})
-var sDescribeModelResponse_PreviousActiveModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousActiveModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eDescribeModelResponse_PreviousActiveModelVersion})
-var sDescribeModelResponse_PreviousActiveModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousActiveModelVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_PreviousActiveModelVersionArn})
-var sDescribeModelResponse_PreviousModelVersionActivatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousModelVersionActivatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_PreviousModelVersionActivatedAt})
-var sDescribeModelResponse_PriorModelMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PriorModelMetrics", ID: &i_SynthesizedJsonModelMetrics, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_PriorModelMetrics})
-var sDescribeModelResponse_LatestScheduledRetrainingFailedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestScheduledRetrainingFailedReason", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eDescribeModelResponse_LatestScheduledRetrainingFailedReason})
-var sDescribeModelResponse_LatestScheduledRetrainingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestScheduledRetrainingStatus", ID: &iModelVersionStatus, Members: &mModelVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeModelResponse_LatestScheduledRetrainingStatus})
-var sDescribeModelResponse_LatestScheduledRetrainingModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestScheduledRetrainingModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eDescribeModelResponse_LatestScheduledRetrainingModelVersion})
-var sDescribeModelResponse_LatestScheduledRetrainingStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestScheduledRetrainingStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_LatestScheduledRetrainingStartTime})
-var sDescribeModelResponse_LatestScheduledRetrainingAvailableDataInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestScheduledRetrainingAvailableDataInDays", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDescribeModelResponse_LatestScheduledRetrainingAvailableDataInDays})
-var sDescribeModelResponse_NextScheduledRetrainingStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextScheduledRetrainingStartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_NextScheduledRetrainingStartDate})
-var sDescribeModelResponse_AccumulatedInferenceDataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccumulatedInferenceDataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_AccumulatedInferenceDataStartTime})
-var sDescribeModelResponse_AccumulatedInferenceDataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccumulatedInferenceDataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelResponse_AccumulatedInferenceDataEndTime})
-var sDescribeModelResponse_RetrainingSchedulerStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingSchedulerStatus", ID: &iRetrainingSchedulerStatus, Members: &mRetrainingSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeModelResponse_RetrainingSchedulerStatus})
-var sDescribeModelResponse_ModelDiagnosticsOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelDiagnosticsOutputConfiguration", ID: &iModelDiagnosticsOutputConfiguration, Members: &mModelDiagnosticsOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelResponse_ModelDiagnosticsOutputConfiguration})
-var sDescribeModelResponse_ModelQuality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelQuality", ID: &iModelQuality, Members: &mModelQuality, Type: smithy.ShapeTypeEnum, Ext: &eDescribeModelResponse_ModelQuality})
-var sDescribeModelVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeModelVersionRequest, Members: &mDescribeModelVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelVersionRequest})
-var sDescribeModelVersionRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionRequest_ModelName})
-var sDescribeModelVersionRequest_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eDescribeModelVersionRequest_ModelVersion})
-var sDescribeModelVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeModelVersionResponse, Members: &mDescribeModelVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelVersionResponse})
-var sDescribeModelVersionResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_ModelName})
-var sDescribeModelVersionResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_ModelArn})
-var sDescribeModelVersionResponse_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eDescribeModelVersionResponse_ModelVersion})
-var sDescribeModelVersionResponse_ModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_ModelVersionArn})
-var sDescribeModelVersionResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iModelVersionStatus, Members: &mModelVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeModelVersionResponse_Status})
-var sDescribeModelVersionResponse_SourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceType", ID: &iModelVersionSourceType, Members: &mModelVersionSourceType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeModelVersionResponse_SourceType})
-var sDescribeModelVersionResponse_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_DatasetName})
-var sDescribeModelVersionResponse_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_DatasetArn})
-var sDescribeModelVersionResponse_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_InlineDataSchema, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_Schema})
-var sDescribeModelVersionResponse_LabelsInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelsInputConfiguration", ID: &iLabelsInputConfiguration, Members: &mLabelsInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelVersionResponse_LabelsInputConfiguration})
-var sDescribeModelVersionResponse_TrainingDataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelVersionResponse_TrainingDataStartTime})
-var sDescribeModelVersionResponse_TrainingDataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelVersionResponse_TrainingDataEndTime})
-var sDescribeModelVersionResponse_EvaluationDataStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationDataStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelVersionResponse_EvaluationDataStartTime})
-var sDescribeModelVersionResponse_EvaluationDataEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationDataEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelVersionResponse_EvaluationDataEndTime})
-var sDescribeModelVersionResponse_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_RoleArn})
-var sDescribeModelVersionResponse_DataPreProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataPreProcessingConfiguration", ID: &iDataPreProcessingConfiguration, Members: &mDataPreProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelVersionResponse_DataPreProcessingConfiguration})
-var sDescribeModelVersionResponse_TrainingExecutionStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingExecutionStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelVersionResponse_TrainingExecutionStartTime})
-var sDescribeModelVersionResponse_TrainingExecutionEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingExecutionEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelVersionResponse_TrainingExecutionEndTime})
-var sDescribeModelVersionResponse_FailedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedReason", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_FailedReason})
-var sDescribeModelVersionResponse_ModelMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelMetrics", ID: &i_ModelMetrics, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_ModelMetrics})
-var sDescribeModelVersionResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelVersionResponse_LastUpdatedTime})
-var sDescribeModelVersionResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelVersionResponse_CreatedAt})
-var sDescribeModelVersionResponse_ServerSideKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideKmsKeyId", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_ServerSideKmsKeyId})
-var sDescribeModelVersionResponse_OffCondition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OffCondition", ID: &i_OffCondition, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_OffCondition})
-var sDescribeModelVersionResponse_SourceModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceModelVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_SourceModelVersionArn})
-var sDescribeModelVersionResponse_ImportJobStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportJobStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelVersionResponse_ImportJobStartTime})
-var sDescribeModelVersionResponse_ImportJobEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportJobEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeModelVersionResponse_ImportJobEndTime})
-var sDescribeModelVersionResponse_ImportedDataSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportedDataSizeInBytes", ID: &i_DataSizeInBytes, Type: smithy.ShapeTypeLong, Ext: &eDescribeModelVersionResponse_ImportedDataSizeInBytes})
-var sDescribeModelVersionResponse_PriorModelMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PriorModelMetrics", ID: &i_ModelMetrics, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_PriorModelMetrics})
-var sDescribeModelVersionResponse_RetrainingAvailableDataInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingAvailableDataInDays", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDescribeModelVersionResponse_RetrainingAvailableDataInDays})
-var sDescribeModelVersionResponse_AutoPromotionResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoPromotionResult", ID: &iAutoPromotionResult, Members: &mAutoPromotionResult, Type: smithy.ShapeTypeEnum, Ext: &eDescribeModelVersionResponse_AutoPromotionResult})
-var sDescribeModelVersionResponse_AutoPromotionResultReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoPromotionResultReason", ID: &i_AutoPromotionResultReason, Type: smithy.ShapeTypeString, Ext: &eDescribeModelVersionResponse_AutoPromotionResultReason})
-var sDescribeModelVersionResponse_ModelDiagnosticsOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelDiagnosticsOutputConfiguration", ID: &iModelDiagnosticsOutputConfiguration, Members: &mModelDiagnosticsOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelVersionResponse_ModelDiagnosticsOutputConfiguration})
-var sDescribeModelVersionResponse_ModelDiagnosticsResultsObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelDiagnosticsResultsObject", ID: &iS3Object, Members: &mS3Object, Type: smithy.ShapeTypeStructure, Ext: &eDescribeModelVersionResponse_ModelDiagnosticsResultsObject})
-var sDescribeModelVersionResponse_ModelQuality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelQuality", ID: &iModelQuality, Members: &mModelQuality, Type: smithy.ShapeTypeEnum, Ext: &eDescribeModelVersionResponse_ModelQuality})
-var sDescribeResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePolicyRequest, Members: &mDescribeResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourcePolicyRequest})
-var sDescribeResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePolicyRequest_ResourceArn})
-var sDescribeResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePolicyResponse, Members: &mDescribeResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourcePolicyResponse})
-var sDescribeResourcePolicyResponse_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyRevisionId", ID: &i_PolicyRevisionId, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePolicyResponse_PolicyRevisionId})
-var sDescribeResourcePolicyResponse_ResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePolicy", ID: &i_Policy, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePolicyResponse_ResourcePolicy})
-var sDescribeResourcePolicyResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeResourcePolicyResponse_CreationTime})
-var sDescribeResourcePolicyResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeResourcePolicyResponse_LastModifiedTime})
-var sDescribeRetrainingSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRetrainingSchedulerRequest, Members: &mDescribeRetrainingSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRetrainingSchedulerRequest})
-var sDescribeRetrainingSchedulerRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eDescribeRetrainingSchedulerRequest_ModelName})
-var sDescribeRetrainingSchedulerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRetrainingSchedulerResponse, Members: &mDescribeRetrainingSchedulerResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRetrainingSchedulerResponse})
-var sDescribeRetrainingSchedulerResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eDescribeRetrainingSchedulerResponse_ModelName})
-var sDescribeRetrainingSchedulerResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eDescribeRetrainingSchedulerResponse_ModelArn})
-var sDescribeRetrainingSchedulerResponse_RetrainingStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingStartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeRetrainingSchedulerResponse_RetrainingStartDate})
-var sDescribeRetrainingSchedulerResponse_RetrainingFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingFrequency", ID: &i_RetrainingFrequency, Type: smithy.ShapeTypeString, Ext: &eDescribeRetrainingSchedulerResponse_RetrainingFrequency})
-var sDescribeRetrainingSchedulerResponse_LookbackWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LookbackWindow", ID: &i_LookbackWindow, Type: smithy.ShapeTypeString, Ext: &eDescribeRetrainingSchedulerResponse_LookbackWindow})
-var sDescribeRetrainingSchedulerResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRetrainingSchedulerStatus, Members: &mRetrainingSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeRetrainingSchedulerResponse_Status})
-var sDescribeRetrainingSchedulerResponse_PromoteMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PromoteMode", ID: &iModelPromoteMode, Members: &mModelPromoteMode, Type: smithy.ShapeTypeEnum, Ext: &eDescribeRetrainingSchedulerResponse_PromoteMode})
-var sDescribeRetrainingSchedulerResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeRetrainingSchedulerResponse_CreatedAt})
-var sDescribeRetrainingSchedulerResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeRetrainingSchedulerResponse_UpdatedAt})
-var sImportDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportDatasetRequest, Members: &mImportDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportDatasetRequest})
-var sImportDatasetRequest_SourceDatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eImportDatasetRequest_SourceDatasetArn})
-var sImportDatasetRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eImportDatasetRequest_DatasetName})
-var sImportDatasetRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &eImportDatasetRequest_ClientToken})
-var sImportDatasetRequest_ServerSideKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideKmsKeyId", ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &eImportDatasetRequest_ServerSideKmsKeyId})
-var sImportDatasetRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eImportDatasetRequest_Tags})
-var sImportDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportDatasetResponse, Members: &mImportDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eImportDatasetResponse})
-var sImportDatasetResponse_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eImportDatasetResponse_DatasetName})
-var sImportDatasetResponse_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetArn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eImportDatasetResponse_DatasetArn})
-var sImportDatasetResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDatasetStatus, Members: &mDatasetStatus, Type: smithy.ShapeTypeEnum, Ext: &eImportDatasetResponse_Status})
-var sImportDatasetResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eImportDatasetResponse_JobId})
-var sImportModelVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportModelVersionRequest, Members: &mImportModelVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportModelVersionRequest})
-var sImportModelVersionRequest_SourceModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceModelVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eImportModelVersionRequest_SourceModelVersionArn})
-var sImportModelVersionRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eImportModelVersionRequest_ModelName})
-var sImportModelVersionRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eImportModelVersionRequest_DatasetName})
-var sImportModelVersionRequest_LabelsInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelsInputConfiguration", ID: &iLabelsInputConfiguration, Members: &mLabelsInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eImportModelVersionRequest_LabelsInputConfiguration})
-var sImportModelVersionRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &eImportModelVersionRequest_ClientToken})
-var sImportModelVersionRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eImportModelVersionRequest_RoleArn})
-var sImportModelVersionRequest_ServerSideKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideKmsKeyId", ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &eImportModelVersionRequest_ServerSideKmsKeyId})
-var sImportModelVersionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eImportModelVersionRequest_Tags})
-var sImportModelVersionRequest_InferenceDataImportStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceDataImportStrategy", ID: &iInferenceDataImportStrategy, Members: &mInferenceDataImportStrategy, Type: smithy.ShapeTypeEnum, Ext: &eImportModelVersionRequest_InferenceDataImportStrategy})
-var sImportModelVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportModelVersionResponse, Members: &mImportModelVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eImportModelVersionResponse})
-var sImportModelVersionResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eImportModelVersionResponse_ModelName})
-var sImportModelVersionResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eImportModelVersionResponse_ModelArn})
-var sImportModelVersionResponse_ModelVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eImportModelVersionResponse_ModelVersionArn})
-var sImportModelVersionResponse_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eImportModelVersionResponse_ModelVersion})
-var sImportModelVersionResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iModelVersionStatus, Members: &mModelVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eImportModelVersionResponse_Status})
-var sListDataIngestionJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIngestionJobsRequest, Members: &mListDataIngestionJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataIngestionJobsRequest})
-var sListDataIngestionJobsRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eListDataIngestionJobsRequest_DatasetName})
-var sListDataIngestionJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataIngestionJobsRequest_NextToken})
-var sListDataIngestionJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDataIngestionJobsRequest_MaxResults})
-var sListDataIngestionJobsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iIngestionJobStatus, Members: &mIngestionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eListDataIngestionJobsRequest_Status})
-var sListDataIngestionJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIngestionJobsResponse, Members: &mListDataIngestionJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataIngestionJobsResponse})
-var sListDataIngestionJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataIngestionJobsResponse_NextToken})
-var sListDataIngestionJobsResponse_DataIngestionJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataIngestionJobSummaries", ID: &i_DataIngestionJobSummaries, Members: &m_DataIngestionJobSummaries, Type: smithy.ShapeTypeList, Ext: &eListDataIngestionJobsResponse_DataIngestionJobSummaries})
-var sListDatasetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetsRequest, Members: &mListDatasetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetsRequest})
-var sListDatasetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatasetsRequest_NextToken})
-var sListDatasetsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDatasetsRequest_MaxResults})
-var sListDatasetsRequest_DatasetNameBeginsWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetNameBeginsWith", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eListDatasetsRequest_DatasetNameBeginsWith})
-var sListDatasetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetsResponse, Members: &mListDatasetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetsResponse})
-var sListDatasetsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatasetsResponse_NextToken})
-var sListDatasetsResponse_DatasetSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetSummaries", ID: &i_DatasetSummaries, Members: &m_DatasetSummaries, Type: smithy.ShapeTypeList, Ext: &eListDatasetsResponse_DatasetSummaries})
-var sListInferenceEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInferenceEventsRequest, Members: &mListInferenceEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInferenceEventsRequest})
-var sListInferenceEventsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInferenceEventsRequest_NextToken})
-var sListInferenceEventsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListInferenceEventsRequest_MaxResults})
-var sListInferenceEventsRequest_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerIdentifier, Type: smithy.ShapeTypeString, Ext: &eListInferenceEventsRequest_InferenceSchedulerName})
-var sListInferenceEventsRequest_IntervalStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListInferenceEventsRequest_IntervalStartTime})
-var sListInferenceEventsRequest_IntervalEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListInferenceEventsRequest_IntervalEndTime})
-var sListInferenceEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInferenceEventsResponse, Members: &mListInferenceEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInferenceEventsResponse})
-var sListInferenceEventsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInferenceEventsResponse_NextToken})
-var sListInferenceEventsResponse_InferenceEventSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceEventSummaries", ID: &i_InferenceEventSummaries, Members: &m_InferenceEventSummaries, Type: smithy.ShapeTypeList, Ext: &eListInferenceEventsResponse_InferenceEventSummaries})
-var sListInferenceExecutionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInferenceExecutionsRequest, Members: &mListInferenceExecutionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInferenceExecutionsRequest})
-var sListInferenceExecutionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInferenceExecutionsRequest_NextToken})
-var sListInferenceExecutionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListInferenceExecutionsRequest_MaxResults})
-var sListInferenceExecutionsRequest_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerIdentifier, Type: smithy.ShapeTypeString, Ext: &eListInferenceExecutionsRequest_InferenceSchedulerName})
-var sListInferenceExecutionsRequest_DataStartTimeAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataStartTimeAfter", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListInferenceExecutionsRequest_DataStartTimeAfter})
-var sListInferenceExecutionsRequest_DataEndTimeBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataEndTimeBefore", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListInferenceExecutionsRequest_DataEndTimeBefore})
-var sListInferenceExecutionsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInferenceExecutionStatus, Members: &mInferenceExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eListInferenceExecutionsRequest_Status})
-var sListInferenceExecutionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInferenceExecutionsResponse, Members: &mListInferenceExecutionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInferenceExecutionsResponse})
-var sListInferenceExecutionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInferenceExecutionsResponse_NextToken})
-var sListInferenceExecutionsResponse_InferenceExecutionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceExecutionSummaries", ID: &i_InferenceExecutionSummaries, Members: &m_InferenceExecutionSummaries, Type: smithy.ShapeTypeList, Ext: &eListInferenceExecutionsResponse_InferenceExecutionSummaries})
-var sListInferenceSchedulersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInferenceSchedulersRequest, Members: &mListInferenceSchedulersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInferenceSchedulersRequest})
-var sListInferenceSchedulersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInferenceSchedulersRequest_NextToken})
-var sListInferenceSchedulersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListInferenceSchedulersRequest_MaxResults})
-var sListInferenceSchedulersRequest_InferenceSchedulerNameBeginsWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerNameBeginsWith", ID: &i_InferenceSchedulerIdentifier, Type: smithy.ShapeTypeString, Ext: &eListInferenceSchedulersRequest_InferenceSchedulerNameBeginsWith})
-var sListInferenceSchedulersRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eListInferenceSchedulersRequest_ModelName})
-var sListInferenceSchedulersRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInferenceSchedulerStatus, Members: &mInferenceSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eListInferenceSchedulersRequest_Status})
-var sListInferenceSchedulersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInferenceSchedulersResponse, Members: &mListInferenceSchedulersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInferenceSchedulersResponse})
-var sListInferenceSchedulersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInferenceSchedulersResponse_NextToken})
-var sListInferenceSchedulersResponse_InferenceSchedulerSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerSummaries", ID: &i_InferenceSchedulerSummaries, Members: &m_InferenceSchedulerSummaries, Type: smithy.ShapeTypeList, Ext: &eListInferenceSchedulersResponse_InferenceSchedulerSummaries})
-var sListLabelGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLabelGroupsRequest, Members: &mListLabelGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLabelGroupsRequest})
-var sListLabelGroupsRequest_LabelGroupNameBeginsWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupNameBeginsWith", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eListLabelGroupsRequest_LabelGroupNameBeginsWith})
-var sListLabelGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLabelGroupsRequest_NextToken})
-var sListLabelGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListLabelGroupsRequest_MaxResults})
-var sListLabelGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLabelGroupsResponse, Members: &mListLabelGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLabelGroupsResponse})
-var sListLabelGroupsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLabelGroupsResponse_NextToken})
-var sListLabelGroupsResponse_LabelGroupSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupSummaries", ID: &i_LabelGroupSummaries, Members: &m_LabelGroupSummaries, Type: smithy.ShapeTypeList, Ext: &eListLabelGroupsResponse_LabelGroupSummaries})
-var sListLabelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLabelsRequest, Members: &mListLabelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLabelsRequest})
-var sListLabelsRequest_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eListLabelsRequest_LabelGroupName})
-var sListLabelsRequest_IntervalStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListLabelsRequest_IntervalStartTime})
-var sListLabelsRequest_IntervalEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListLabelsRequest_IntervalEndTime})
-var sListLabelsRequest_FaultCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FaultCode", ID: &i_FaultCode, Type: smithy.ShapeTypeString, Ext: &eListLabelsRequest_FaultCode})
-var sListLabelsRequest_Equipment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Equipment", ID: &i_Equipment, Type: smithy.ShapeTypeString, Ext: &eListLabelsRequest_Equipment})
-var sListLabelsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLabelsRequest_NextToken})
-var sListLabelsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListLabelsRequest_MaxResults})
-var sListLabelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLabelsResponse, Members: &mListLabelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLabelsResponse})
-var sListLabelsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLabelsResponse_NextToken})
-var sListLabelsResponse_LabelSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelSummaries", ID: &i_LabelSummaries, Members: &m_LabelSummaries, Type: smithy.ShapeTypeList, Ext: &eListLabelsResponse_LabelSummaries})
-var sListModelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListModelsRequest, Members: &mListModelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListModelsRequest})
-var sListModelsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListModelsRequest_NextToken})
-var sListModelsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListModelsRequest_MaxResults})
-var sListModelsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eListModelsRequest_Status})
-var sListModelsRequest_ModelNameBeginsWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelNameBeginsWith", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eListModelsRequest_ModelNameBeginsWith})
-var sListModelsRequest_DatasetNameBeginsWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetNameBeginsWith", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eListModelsRequest_DatasetNameBeginsWith})
-var sListModelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListModelsResponse, Members: &mListModelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListModelsResponse})
-var sListModelsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListModelsResponse_NextToken})
-var sListModelsResponse_ModelSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelSummaries", ID: &i_ModelSummaries, Members: &m_ModelSummaries, Type: smithy.ShapeTypeList, Ext: &eListModelsResponse_ModelSummaries})
-var sListModelVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListModelVersionsRequest, Members: &mListModelVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListModelVersionsRequest})
-var sListModelVersionsRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eListModelVersionsRequest_ModelName})
-var sListModelVersionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListModelVersionsRequest_NextToken})
-var sListModelVersionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListModelVersionsRequest_MaxResults})
-var sListModelVersionsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iModelVersionStatus, Members: &mModelVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eListModelVersionsRequest_Status})
-var sListModelVersionsRequest_SourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceType", ID: &iModelVersionSourceType, Members: &mModelVersionSourceType, Type: smithy.ShapeTypeEnum, Ext: &eListModelVersionsRequest_SourceType})
-var sListModelVersionsRequest_CreatedAtEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAtEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListModelVersionsRequest_CreatedAtEndTime})
-var sListModelVersionsRequest_CreatedAtStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAtStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListModelVersionsRequest_CreatedAtStartTime})
-var sListModelVersionsRequest_MaxModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eListModelVersionsRequest_MaxModelVersion})
-var sListModelVersionsRequest_MinModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eListModelVersionsRequest_MinModelVersion})
-var sListModelVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListModelVersionsResponse, Members: &mListModelVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListModelVersionsResponse})
-var sListModelVersionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListModelVersionsResponse_NextToken})
-var sListModelVersionsResponse_ModelVersionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersionSummaries", ID: &i_ModelVersionSummaries, Members: &m_ModelVersionSummaries, Type: smithy.ShapeTypeList, Ext: &eListModelVersionsResponse_ModelVersionSummaries})
-var sListRetrainingSchedulersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRetrainingSchedulersRequest, Members: &mListRetrainingSchedulersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRetrainingSchedulersRequest})
-var sListRetrainingSchedulersRequest_ModelNameBeginsWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelNameBeginsWith", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eListRetrainingSchedulersRequest_ModelNameBeginsWith})
-var sListRetrainingSchedulersRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRetrainingSchedulerStatus, Members: &mRetrainingSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eListRetrainingSchedulersRequest_Status})
-var sListRetrainingSchedulersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRetrainingSchedulersRequest_NextToken})
-var sListRetrainingSchedulersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRetrainingSchedulersRequest_MaxResults})
-var sListRetrainingSchedulersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRetrainingSchedulersResponse, Members: &mListRetrainingSchedulersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRetrainingSchedulersResponse})
-var sListRetrainingSchedulersResponse_RetrainingSchedulerSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingSchedulerSummaries", ID: &i_RetrainingSchedulerSummaries, Members: &m_RetrainingSchedulerSummaries, Type: smithy.ShapeTypeList, Ext: &eListRetrainingSchedulersResponse_RetrainingSchedulerSummaries})
-var sListRetrainingSchedulersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRetrainingSchedulersResponse_NextToken})
-var sListSensorStatisticsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSensorStatisticsRequest, Members: &mListSensorStatisticsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSensorStatisticsRequest})
-var sListSensorStatisticsRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eListSensorStatisticsRequest_DatasetName})
-var sListSensorStatisticsRequest_IngestionJobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestionJobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eListSensorStatisticsRequest_IngestionJobId})
-var sListSensorStatisticsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListSensorStatisticsRequest_MaxResults})
-var sListSensorStatisticsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSensorStatisticsRequest_NextToken})
-var sListSensorStatisticsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSensorStatisticsResponse, Members: &mListSensorStatisticsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSensorStatisticsResponse})
-var sListSensorStatisticsResponse_SensorStatisticsSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SensorStatisticsSummaries", ID: &i_SensorStatisticsSummaries, Members: &m_SensorStatisticsSummaries, Type: smithy.ShapeTypeList, Ext: &eListSensorStatisticsResponse_SensorStatisticsSummaries})
-var sListSensorStatisticsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSensorStatisticsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sPutResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyRequest, Members: &mPutResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyRequest})
-var sPutResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_ResourceArn})
-var sPutResourcePolicyRequest_ResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePolicy", ID: &i_Policy, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_ResourcePolicy})
-var sPutResourcePolicyRequest_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyRevisionId", ID: &i_PolicyRevisionId, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_PolicyRevisionId})
-var sPutResourcePolicyRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_ClientToken})
-var sPutResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyResponse, Members: &mPutResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyResponse})
-var sPutResourcePolicyResponse_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_ResourceArn})
-var sPutResourcePolicyResponse_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyRevisionId", ID: &i_PolicyRevisionId, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_PolicyRevisionId})
-var sStartDataIngestionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDataIngestionJobRequest, Members: &mStartDataIngestionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDataIngestionJobRequest})
-var sStartDataIngestionJobRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartDataIngestionJobRequest_DatasetName})
-var sStartDataIngestionJobRequest_IngestionInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestionInputConfiguration", ID: &iIngestionInputConfiguration, Members: &mIngestionInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartDataIngestionJobRequest_IngestionInputConfiguration})
-var sStartDataIngestionJobRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartDataIngestionJobRequest_RoleArn})
-var sStartDataIngestionJobRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotenceToken, Type: smithy.ShapeTypeString, Ext: &eStartDataIngestionJobRequest_ClientToken})
-var sStartDataIngestionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDataIngestionJobResponse, Members: &mStartDataIngestionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDataIngestionJobResponse})
-var sStartDataIngestionJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eStartDataIngestionJobResponse_JobId})
-var sStartDataIngestionJobResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iIngestionJobStatus, Members: &mIngestionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartDataIngestionJobResponse_Status})
-var sStartInferenceSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartInferenceSchedulerRequest, Members: &mStartInferenceSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartInferenceSchedulerRequest})
-var sStartInferenceSchedulerRequest_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartInferenceSchedulerRequest_InferenceSchedulerName})
-var sStartInferenceSchedulerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartInferenceSchedulerResponse, Members: &mStartInferenceSchedulerResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartInferenceSchedulerResponse})
-var sStartInferenceSchedulerResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eStartInferenceSchedulerResponse_ModelArn})
-var sStartInferenceSchedulerResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eStartInferenceSchedulerResponse_ModelName})
-var sStartInferenceSchedulerResponse_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerName, Type: smithy.ShapeTypeString, Ext: &eStartInferenceSchedulerResponse_InferenceSchedulerName})
-var sStartInferenceSchedulerResponse_InferenceSchedulerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerArn", ID: &i_InferenceSchedulerArn, Type: smithy.ShapeTypeString, Ext: &eStartInferenceSchedulerResponse_InferenceSchedulerArn})
-var sStartInferenceSchedulerResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInferenceSchedulerStatus, Members: &mInferenceSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartInferenceSchedulerResponse_Status})
-var sStartRetrainingSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRetrainingSchedulerRequest, Members: &mStartRetrainingSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartRetrainingSchedulerRequest})
-var sStartRetrainingSchedulerRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eStartRetrainingSchedulerRequest_ModelName})
-var sStartRetrainingSchedulerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRetrainingSchedulerResponse, Members: &mStartRetrainingSchedulerResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartRetrainingSchedulerResponse})
-var sStartRetrainingSchedulerResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eStartRetrainingSchedulerResponse_ModelName})
-var sStartRetrainingSchedulerResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eStartRetrainingSchedulerResponse_ModelArn})
-var sStartRetrainingSchedulerResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRetrainingSchedulerStatus, Members: &mRetrainingSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartRetrainingSchedulerResponse_Status})
-var sStopInferenceSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopInferenceSchedulerRequest, Members: &mStopInferenceSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopInferenceSchedulerRequest})
-var sStopInferenceSchedulerRequest_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerIdentifier, Type: smithy.ShapeTypeString, Ext: &eStopInferenceSchedulerRequest_InferenceSchedulerName})
-var sStopInferenceSchedulerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopInferenceSchedulerResponse, Members: &mStopInferenceSchedulerResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopInferenceSchedulerResponse})
-var sStopInferenceSchedulerResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eStopInferenceSchedulerResponse_ModelArn})
-var sStopInferenceSchedulerResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eStopInferenceSchedulerResponse_ModelName})
-var sStopInferenceSchedulerResponse_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerName, Type: smithy.ShapeTypeString, Ext: &eStopInferenceSchedulerResponse_InferenceSchedulerName})
-var sStopInferenceSchedulerResponse_InferenceSchedulerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerArn", ID: &i_InferenceSchedulerArn, Type: smithy.ShapeTypeString, Ext: &eStopInferenceSchedulerResponse_InferenceSchedulerArn})
-var sStopInferenceSchedulerResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInferenceSchedulerStatus, Members: &mInferenceSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eStopInferenceSchedulerResponse_Status})
-var sStopRetrainingSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopRetrainingSchedulerRequest, Members: &mStopRetrainingSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopRetrainingSchedulerRequest})
-var sStopRetrainingSchedulerRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eStopRetrainingSchedulerRequest_ModelName})
-var sStopRetrainingSchedulerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopRetrainingSchedulerResponse, Members: &mStopRetrainingSchedulerResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopRetrainingSchedulerResponse})
-var sStopRetrainingSchedulerResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eStopRetrainingSchedulerResponse_ModelName})
-var sStopRetrainingSchedulerResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eStopRetrainingSchedulerResponse_ModelArn})
-var sStopRetrainingSchedulerResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRetrainingSchedulerStatus, Members: &mRetrainingSchedulerStatus, Type: smithy.ShapeTypeEnum, Ext: &eStopRetrainingSchedulerResponse_Status})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateActiveModelVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateActiveModelVersionRequest, Members: &mUpdateActiveModelVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateActiveModelVersionRequest})
-var sUpdateActiveModelVersionRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eUpdateActiveModelVersionRequest_ModelName})
-var sUpdateActiveModelVersionRequest_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eUpdateActiveModelVersionRequest_ModelVersion})
-var sUpdateActiveModelVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateActiveModelVersionResponse, Members: &mUpdateActiveModelVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateActiveModelVersionResponse})
-var sUpdateActiveModelVersionResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eUpdateActiveModelVersionResponse_ModelName})
-var sUpdateActiveModelVersionResponse_ModelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelArn", ID: &i_ModelArn, Type: smithy.ShapeTypeString, Ext: &eUpdateActiveModelVersionResponse_ModelArn})
-var sUpdateActiveModelVersionResponse_CurrentActiveVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentActiveVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eUpdateActiveModelVersionResponse_CurrentActiveVersion})
-var sUpdateActiveModelVersionResponse_PreviousActiveVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousActiveVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeLong, Ext: &eUpdateActiveModelVersionResponse_PreviousActiveVersion})
-var sUpdateActiveModelVersionResponse_CurrentActiveVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentActiveVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eUpdateActiveModelVersionResponse_CurrentActiveVersionArn})
-var sUpdateActiveModelVersionResponse_PreviousActiveVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousActiveVersionArn", ID: &i_ModelVersionArn, Type: smithy.ShapeTypeString, Ext: &eUpdateActiveModelVersionResponse_PreviousActiveVersionArn})
-var sUpdateInferenceSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInferenceSchedulerRequest, Members: &mUpdateInferenceSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInferenceSchedulerRequest})
-var sUpdateInferenceSchedulerRequest_InferenceSchedulerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceSchedulerName", ID: &i_InferenceSchedulerIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateInferenceSchedulerRequest_InferenceSchedulerName})
-var sUpdateInferenceSchedulerRequest_DataDelayOffsetInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataDelayOffsetInMinutes", ID: &i_DataDelayOffsetInMinutes, Type: smithy.ShapeTypeLong, Ext: &eUpdateInferenceSchedulerRequest_DataDelayOffsetInMinutes})
-var sUpdateInferenceSchedulerRequest_DataUploadFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataUploadFrequency", ID: &iDataUploadFrequency, Members: &mDataUploadFrequency, Type: smithy.ShapeTypeEnum, Ext: &eUpdateInferenceSchedulerRequest_DataUploadFrequency})
-var sUpdateInferenceSchedulerRequest_DataInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataInputConfiguration", ID: &iInferenceInputConfiguration, Members: &mInferenceInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInferenceSchedulerRequest_DataInputConfiguration})
-var sUpdateInferenceSchedulerRequest_DataOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataOutputConfiguration", ID: &iInferenceOutputConfiguration, Members: &mInferenceOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInferenceSchedulerRequest_DataOutputConfiguration})
-var sUpdateInferenceSchedulerRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateInferenceSchedulerRequest_RoleArn})
-var sUpdateLabelGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLabelGroupRequest, Members: &mUpdateLabelGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLabelGroupRequest})
-var sUpdateLabelGroupRequest_LabelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelGroupName", ID: &i_LabelGroupName, Type: smithy.ShapeTypeString, Ext: &eUpdateLabelGroupRequest_LabelGroupName})
-var sUpdateLabelGroupRequest_FaultCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FaultCodes", ID: &i_FaultCodes, Members: &m_FaultCodes, Type: smithy.ShapeTypeList, Ext: &eUpdateLabelGroupRequest_FaultCodes})
-var sUpdateModelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateModelRequest, Members: &mUpdateModelRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateModelRequest})
-var sUpdateModelRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eUpdateModelRequest_ModelName})
-var sUpdateModelRequest_LabelsInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelsInputConfiguration", ID: &iLabelsInputConfiguration, Members: &mLabelsInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateModelRequest_LabelsInputConfiguration})
-var sUpdateModelRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateModelRequest_RoleArn})
-var sUpdateModelRequest_ModelDiagnosticsOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelDiagnosticsOutputConfiguration", ID: &iModelDiagnosticsOutputConfiguration, Members: &mModelDiagnosticsOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateModelRequest_ModelDiagnosticsOutputConfiguration})
-var sUpdateRetrainingSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRetrainingSchedulerRequest, Members: &mUpdateRetrainingSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRetrainingSchedulerRequest})
-var sUpdateRetrainingSchedulerRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eUpdateRetrainingSchedulerRequest_ModelName})
-var sUpdateRetrainingSchedulerRequest_RetrainingStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingStartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRetrainingSchedulerRequest_RetrainingStartDate})
-var sUpdateRetrainingSchedulerRequest_RetrainingFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrainingFrequency", ID: &i_RetrainingFrequency, Type: smithy.ShapeTypeString, Ext: &eUpdateRetrainingSchedulerRequest_RetrainingFrequency})
-var sUpdateRetrainingSchedulerRequest_LookbackWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LookbackWindow", ID: &i_LookbackWindow, Type: smithy.ShapeTypeString, Ext: &eUpdateRetrainingSchedulerRequest_LookbackWindow})
-var sUpdateRetrainingSchedulerRequest_PromoteMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PromoteMode", ID: &iModelPromoteMode, Members: &mModelPromoteMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRetrainingSchedulerRequest_PromoteMode})
-
-var CreateDataset = &sCreateDataset
-
-var CreateInferenceScheduler = &sCreateInferenceScheduler
-
-var CreateLabel = &sCreateLabel
-
-var CreateLabelGroup = &sCreateLabelGroup
-
-var CreateModel = &sCreateModel
-
-var CreateRetrainingScheduler = &sCreateRetrainingScheduler
-
-var DeleteDataset = &sDeleteDataset
-
-var DeleteInferenceScheduler = &sDeleteInferenceScheduler
-
-var DeleteLabel = &sDeleteLabel
-
-var DeleteLabelGroup = &sDeleteLabelGroup
-
-var DeleteModel = &sDeleteModel
-
-var DeleteResourcePolicy = &sDeleteResourcePolicy
-
-var DeleteRetrainingScheduler = &sDeleteRetrainingScheduler
-
-var DescribeDataIngestionJob = &sDescribeDataIngestionJob
-
-var DescribeDataset = &sDescribeDataset
-
-var DescribeInferenceScheduler = &sDescribeInferenceScheduler
-
-var DescribeLabel = &sDescribeLabel
-
-var DescribeLabelGroup = &sDescribeLabelGroup
-
-var DescribeModel = &sDescribeModel
-
-var DescribeModelVersion = &sDescribeModelVersion
-
-var DescribeResourcePolicy = &sDescribeResourcePolicy
-
-var DescribeRetrainingScheduler = &sDescribeRetrainingScheduler
-
-var ImportDataset = &sImportDataset
-
-var ImportModelVersion = &sImportModelVersion
-
-var ListDataIngestionJobs = &sListDataIngestionJobs
-
-var ListDatasets = &sListDatasets
-
-var ListInferenceEvents = &sListInferenceEvents
-
-var ListInferenceExecutions = &sListInferenceExecutions
-
-var ListInferenceSchedulers = &sListInferenceSchedulers
-
-var ListLabelGroups = &sListLabelGroups
-
-var ListLabels = &sListLabels
-
-var ListModels = &sListModels
-
-var ListModelVersions = &sListModelVersions
-
-var ListRetrainingSchedulers = &sListRetrainingSchedulers
-
-var ListSensorStatistics = &sListSensorStatistics
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutResourcePolicy = &sPutResourcePolicy
-
-var StartDataIngestionJob = &sStartDataIngestionJob
-
-var StartInferenceScheduler = &sStartInferenceScheduler
-
-var StartRetrainingScheduler = &sStartRetrainingScheduler
-
-var StopInferenceScheduler = &sStopInferenceScheduler
-
-var StopRetrainingScheduler = &sStopRetrainingScheduler
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateActiveModelVersion = &sUpdateActiveModelVersion
-
-var UpdateInferenceScheduler = &sUpdateInferenceScheduler
-
-var UpdateLabelGroup = &sUpdateLabelGroup
-
-var UpdateModel = &sUpdateModel
-
-var UpdateRetrainingScheduler = &sUpdateRetrainingScheduler
-
-var _AWSLookoutEquipmentFrontendService = &s_AWSLookoutEquipmentFrontendService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _AmazonResourceArn = &s_AmazonResourceArn
-
-var AutoPromotionResult = &sAutoPromotionResult
-var AutoPromotionResult_MODEL_PROMOTED = &sAutoPromotionResult_MODEL_PROMOTED
-var AutoPromotionResult_MODEL_NOT_PROMOTED = &sAutoPromotionResult_MODEL_NOT_PROMOTED
-var AutoPromotionResult_RETRAINING_INTERNAL_ERROR = &sAutoPromotionResult_RETRAINING_INTERNAL_ERROR
-var AutoPromotionResult_RETRAINING_CUSTOMER_ERROR = &sAutoPromotionResult_RETRAINING_CUSTOMER_ERROR
-var AutoPromotionResult_RETRAINING_CANCELLED = &sAutoPromotionResult_RETRAINING_CANCELLED
-
-var _AutoPromotionResultReason = &s_AutoPromotionResultReason
-
-var _Boolean = &s_Boolean
-
-var _BoundedLengthString = &s_BoundedLengthString
-
-var CategoricalValues = &sCategoricalValues
-var CategoricalValues_Status = &sCategoricalValues_Status
-var CategoricalValues_NumberOfCategory = &sCategoricalValues_NumberOfCategory
-
-var _Comments = &s_Comments
-
-var _ComponentName = &s_ComponentName
-
-var _ComponentTimestampDelimiter = &s_ComponentTimestampDelimiter
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var CountPercent = &sCountPercent
-var CountPercent_Count = &sCountPercent_Count
-var CountPercent_Percentage = &sCountPercent_Percentage
-
-var _DataDelayOffsetInMinutes = &s_DataDelayOffsetInMinutes
-
-var _DataIngestionJobSummaries = &s_DataIngestionJobSummaries
-var _DataIngestionJobSummaries_member = &s_DataIngestionJobSummaries_member
-
-var DataIngestionJobSummary = &sDataIngestionJobSummary
-var DataIngestionJobSummary_JobId = &sDataIngestionJobSummary_JobId
-var DataIngestionJobSummary_DatasetName = &sDataIngestionJobSummary_DatasetName
-var DataIngestionJobSummary_DatasetArn = &sDataIngestionJobSummary_DatasetArn
-var DataIngestionJobSummary_IngestionInputConfiguration = &sDataIngestionJobSummary_IngestionInputConfiguration
-var DataIngestionJobSummary_Status = &sDataIngestionJobSummary_Status
-
-var DataPreProcessingConfiguration = &sDataPreProcessingConfiguration
-var DataPreProcessingConfiguration_TargetSamplingRate = &sDataPreProcessingConfiguration_TargetSamplingRate
-
-var DataQualitySummary = &sDataQualitySummary
-var DataQualitySummary_InsufficientSensorData = &sDataQualitySummary_InsufficientSensorData
-var DataQualitySummary_MissingSensorData = &sDataQualitySummary_MissingSensorData
-var DataQualitySummary_InvalidSensorData = &sDataQualitySummary_InvalidSensorData
-var DataQualitySummary_UnsupportedTimestamps = &sDataQualitySummary_UnsupportedTimestamps
-var DataQualitySummary_DuplicateTimestamps = &sDataQualitySummary_DuplicateTimestamps
-
-var _DatasetArn = &s_DatasetArn
-
-var _DatasetIdentifier = &s_DatasetIdentifier
-
-var _DatasetName = &s_DatasetName
-
-var DatasetSchema = &sDatasetSchema
-var DatasetSchema_InlineDataSchema = &sDatasetSchema_InlineDataSchema
-
-var DatasetStatus = &sDatasetStatus
-var DatasetStatus_CREATED = &sDatasetStatus_CREATED
-var DatasetStatus_INGESTION_IN_PROGRESS = &sDatasetStatus_INGESTION_IN_PROGRESS
-var DatasetStatus_ACTIVE = &sDatasetStatus_ACTIVE
-var DatasetStatus_IMPORT_IN_PROGRESS = &sDatasetStatus_IMPORT_IN_PROGRESS
-
-var _DatasetSummaries = &s_DatasetSummaries
-var _DatasetSummaries_member = &s_DatasetSummaries_member
-
-var DatasetSummary = &sDatasetSummary
-var DatasetSummary_DatasetName = &sDatasetSummary_DatasetName
-var DatasetSummary_DatasetArn = &sDatasetSummary_DatasetArn
-var DatasetSummary_Status = &sDatasetSummary_Status
-var DatasetSummary_CreatedAt = &sDatasetSummary_CreatedAt
-
-var _DataSizeInBytes = &s_DataSizeInBytes
-
-var DataUploadFrequency = &sDataUploadFrequency
-var DataUploadFrequency_PT5M = &sDataUploadFrequency_PT5M
-var DataUploadFrequency_PT10M = &sDataUploadFrequency_PT10M
-var DataUploadFrequency_PT15M = &sDataUploadFrequency_PT15M
-var DataUploadFrequency_PT30M = &sDataUploadFrequency_PT30M
-var DataUploadFrequency_PT1H = &sDataUploadFrequency_PT1H
-
-var DuplicateTimestamps = &sDuplicateTimestamps
-var DuplicateTimestamps_TotalNumberOfDuplicateTimestamps = &sDuplicateTimestamps_TotalNumberOfDuplicateTimestamps
-
-var _Equipment = &s_Equipment
-
-var _EventDurationInSeconds = &s_EventDurationInSeconds
-
-var _FaultCode = &s_FaultCode
-
-var _FaultCodes = &s_FaultCodes
-var _FaultCodes_member = &s_FaultCodes_member
-
-var _FileNameTimestampFormat = &s_FileNameTimestampFormat
-
-var _Float = &s_Float
-
-var _IamRoleArn = &s_IamRoleArn
-
-var _IdempotenceToken = &s_IdempotenceToken
-
-var InferenceDataImportStrategy = &sInferenceDataImportStrategy
-var InferenceDataImportStrategy_NO_IMPORT = &sInferenceDataImportStrategy_NO_IMPORT
-var InferenceDataImportStrategy_ADD_WHEN_EMPTY = &sInferenceDataImportStrategy_ADD_WHEN_EMPTY
-var InferenceDataImportStrategy_OVERWRITE = &sInferenceDataImportStrategy_OVERWRITE
-
-var _InferenceEventSummaries = &s_InferenceEventSummaries
-var _InferenceEventSummaries_member = &s_InferenceEventSummaries_member
-
-var InferenceEventSummary = &sInferenceEventSummary
-var InferenceEventSummary_InferenceSchedulerArn = &sInferenceEventSummary_InferenceSchedulerArn
-var InferenceEventSummary_InferenceSchedulerName = &sInferenceEventSummary_InferenceSchedulerName
-var InferenceEventSummary_EventStartTime = &sInferenceEventSummary_EventStartTime
-var InferenceEventSummary_EventEndTime = &sInferenceEventSummary_EventEndTime
-var InferenceEventSummary_Diagnostics = &sInferenceEventSummary_Diagnostics
-var InferenceEventSummary_EventDurationInSeconds = &sInferenceEventSummary_EventDurationInSeconds
-
-var InferenceExecutionStatus = &sInferenceExecutionStatus
-var InferenceExecutionStatus_IN_PROGRESS = &sInferenceExecutionStatus_IN_PROGRESS
-var InferenceExecutionStatus_SUCCESS = &sInferenceExecutionStatus_SUCCESS
-var InferenceExecutionStatus_FAILED = &sInferenceExecutionStatus_FAILED
-
-var _InferenceExecutionSummaries = &s_InferenceExecutionSummaries
-var _InferenceExecutionSummaries_member = &s_InferenceExecutionSummaries_member
-
-var InferenceExecutionSummary = &sInferenceExecutionSummary
-var InferenceExecutionSummary_ModelName = &sInferenceExecutionSummary_ModelName
-var InferenceExecutionSummary_ModelArn = &sInferenceExecutionSummary_ModelArn
-var InferenceExecutionSummary_InferenceSchedulerName = &sInferenceExecutionSummary_InferenceSchedulerName
-var InferenceExecutionSummary_InferenceSchedulerArn = &sInferenceExecutionSummary_InferenceSchedulerArn
-var InferenceExecutionSummary_ScheduledStartTime = &sInferenceExecutionSummary_ScheduledStartTime
-var InferenceExecutionSummary_DataStartTime = &sInferenceExecutionSummary_DataStartTime
-var InferenceExecutionSummary_DataEndTime = &sInferenceExecutionSummary_DataEndTime
-var InferenceExecutionSummary_DataInputConfiguration = &sInferenceExecutionSummary_DataInputConfiguration
-var InferenceExecutionSummary_DataOutputConfiguration = &sInferenceExecutionSummary_DataOutputConfiguration
-var InferenceExecutionSummary_CustomerResultObject = &sInferenceExecutionSummary_CustomerResultObject
-var InferenceExecutionSummary_Status = &sInferenceExecutionSummary_Status
-var InferenceExecutionSummary_FailedReason = &sInferenceExecutionSummary_FailedReason
-var InferenceExecutionSummary_ModelVersion = &sInferenceExecutionSummary_ModelVersion
-var InferenceExecutionSummary_ModelVersionArn = &sInferenceExecutionSummary_ModelVersionArn
-
-var InferenceInputConfiguration = &sInferenceInputConfiguration
-var InferenceInputConfiguration_S3InputConfiguration = &sInferenceInputConfiguration_S3InputConfiguration
-var InferenceInputConfiguration_InputTimeZoneOffset = &sInferenceInputConfiguration_InputTimeZoneOffset
-var InferenceInputConfiguration_InferenceInputNameConfiguration = &sInferenceInputConfiguration_InferenceInputNameConfiguration
-
-var InferenceInputNameConfiguration = &sInferenceInputNameConfiguration
-var InferenceInputNameConfiguration_TimestampFormat = &sInferenceInputNameConfiguration_TimestampFormat
-var InferenceInputNameConfiguration_ComponentTimestampDelimiter = &sInferenceInputNameConfiguration_ComponentTimestampDelimiter
-
-var InferenceOutputConfiguration = &sInferenceOutputConfiguration
-var InferenceOutputConfiguration_S3OutputConfiguration = &sInferenceOutputConfiguration_S3OutputConfiguration
-var InferenceOutputConfiguration_KmsKeyId = &sInferenceOutputConfiguration_KmsKeyId
-
-var InferenceS3InputConfiguration = &sInferenceS3InputConfiguration
-var InferenceS3InputConfiguration_Bucket = &sInferenceS3InputConfiguration_Bucket
-var InferenceS3InputConfiguration_Prefix = &sInferenceS3InputConfiguration_Prefix
-
-var InferenceS3OutputConfiguration = &sInferenceS3OutputConfiguration
-var InferenceS3OutputConfiguration_Bucket = &sInferenceS3OutputConfiguration_Bucket
-var InferenceS3OutputConfiguration_Prefix = &sInferenceS3OutputConfiguration_Prefix
-
-var _InferenceSchedulerArn = &s_InferenceSchedulerArn
-
-var _InferenceSchedulerIdentifier = &s_InferenceSchedulerIdentifier
-
-var _InferenceSchedulerName = &s_InferenceSchedulerName
-
-var InferenceSchedulerStatus = &sInferenceSchedulerStatus
-var InferenceSchedulerStatus_PENDING = &sInferenceSchedulerStatus_PENDING
-var InferenceSchedulerStatus_RUNNING = &sInferenceSchedulerStatus_RUNNING
-var InferenceSchedulerStatus_STOPPING = &sInferenceSchedulerStatus_STOPPING
-var InferenceSchedulerStatus_STOPPED = &sInferenceSchedulerStatus_STOPPED
-
-var _InferenceSchedulerSummaries = &s_InferenceSchedulerSummaries
-var _InferenceSchedulerSummaries_member = &s_InferenceSchedulerSummaries_member
-
-var InferenceSchedulerSummary = &sInferenceSchedulerSummary
-var InferenceSchedulerSummary_ModelName = &sInferenceSchedulerSummary_ModelName
-var InferenceSchedulerSummary_ModelArn = &sInferenceSchedulerSummary_ModelArn
-var InferenceSchedulerSummary_InferenceSchedulerName = &sInferenceSchedulerSummary_InferenceSchedulerName
-var InferenceSchedulerSummary_InferenceSchedulerArn = &sInferenceSchedulerSummary_InferenceSchedulerArn
-var InferenceSchedulerSummary_Status = &sInferenceSchedulerSummary_Status
-var InferenceSchedulerSummary_DataDelayOffsetInMinutes = &sInferenceSchedulerSummary_DataDelayOffsetInMinutes
-var InferenceSchedulerSummary_DataUploadFrequency = &sInferenceSchedulerSummary_DataUploadFrequency
-var InferenceSchedulerSummary_LatestInferenceResult = &sInferenceSchedulerSummary_LatestInferenceResult
-
-var IngestedFilesSummary = &sIngestedFilesSummary
-var IngestedFilesSummary_TotalNumberOfFiles = &sIngestedFilesSummary_TotalNumberOfFiles
-var IngestedFilesSummary_IngestedNumberOfFiles = &sIngestedFilesSummary_IngestedNumberOfFiles
-var IngestedFilesSummary_DiscardedFiles = &sIngestedFilesSummary_DiscardedFiles
-
-var IngestionInputConfiguration = &sIngestionInputConfiguration
-var IngestionInputConfiguration_S3InputConfiguration = &sIngestionInputConfiguration_S3InputConfiguration
-
-var _IngestionJobId = &s_IngestionJobId
-
-var IngestionJobStatus = &sIngestionJobStatus
-var IngestionJobStatus_IN_PROGRESS = &sIngestionJobStatus_IN_PROGRESS
-var IngestionJobStatus_SUCCESS = &sIngestionJobStatus_SUCCESS
-var IngestionJobStatus_FAILED = &sIngestionJobStatus_FAILED
-var IngestionJobStatus_IMPORT_IN_PROGRESS = &sIngestionJobStatus_IMPORT_IN_PROGRESS
-
-var IngestionS3InputConfiguration = &sIngestionS3InputConfiguration
-var IngestionS3InputConfiguration_Bucket = &sIngestionS3InputConfiguration_Bucket
-var IngestionS3InputConfiguration_Prefix = &sIngestionS3InputConfiguration_Prefix
-var IngestionS3InputConfiguration_KeyPattern = &sIngestionS3InputConfiguration_KeyPattern
-
-var _InlineDataSchema = &s_InlineDataSchema
-
-var InsufficientSensorData = &sInsufficientSensorData
-var InsufficientSensorData_MissingCompleteSensorData = &sInsufficientSensorData_MissingCompleteSensorData
-var InsufficientSensorData_SensorsWithShortDateRange = &sInsufficientSensorData_SensorsWithShortDateRange
-
-var _Integer = &s_Integer
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var InvalidSensorData = &sInvalidSensorData
-var InvalidSensorData_AffectedSensorCount = &sInvalidSensorData_AffectedSensorCount
-var InvalidSensorData_TotalNumberOfInvalidValues = &sInvalidSensorData_TotalNumberOfInvalidValues
-
-var _KeyPattern = &s_KeyPattern
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _LabelGroupArn = &s_LabelGroupArn
-
-var _LabelGroupName = &s_LabelGroupName
-
-var _LabelGroupSummaries = &s_LabelGroupSummaries
-var _LabelGroupSummaries_member = &s_LabelGroupSummaries_member
-
-var LabelGroupSummary = &sLabelGroupSummary
-var LabelGroupSummary_LabelGroupName = &sLabelGroupSummary_LabelGroupName
-var LabelGroupSummary_LabelGroupArn = &sLabelGroupSummary_LabelGroupArn
-var LabelGroupSummary_CreatedAt = &sLabelGroupSummary_CreatedAt
-var LabelGroupSummary_UpdatedAt = &sLabelGroupSummary_UpdatedAt
-
-var _LabelId = &s_LabelId
-
-var LabelRating = &sLabelRating
-var LabelRating_ANOMALY = &sLabelRating_ANOMALY
-var LabelRating_NO_ANOMALY = &sLabelRating_NO_ANOMALY
-var LabelRating_NEUTRAL = &sLabelRating_NEUTRAL
-
-var LabelsInputConfiguration = &sLabelsInputConfiguration
-var LabelsInputConfiguration_S3InputConfiguration = &sLabelsInputConfiguration_S3InputConfiguration
-var LabelsInputConfiguration_LabelGroupName = &sLabelsInputConfiguration_LabelGroupName
-
-var LabelsS3InputConfiguration = &sLabelsS3InputConfiguration
-var LabelsS3InputConfiguration_Bucket = &sLabelsS3InputConfiguration_Bucket
-var LabelsS3InputConfiguration_Prefix = &sLabelsS3InputConfiguration_Prefix
-
-var _LabelSummaries = &s_LabelSummaries
-var _LabelSummaries_member = &s_LabelSummaries_member
-
-var LabelSummary = &sLabelSummary
-var LabelSummary_LabelGroupName = &sLabelSummary_LabelGroupName
-var LabelSummary_LabelId = &sLabelSummary_LabelId
-var LabelSummary_LabelGroupArn = &sLabelSummary_LabelGroupArn
-var LabelSummary_StartTime = &sLabelSummary_StartTime
-var LabelSummary_EndTime = &sLabelSummary_EndTime
-var LabelSummary_Rating = &sLabelSummary_Rating
-var LabelSummary_FaultCode = &sLabelSummary_FaultCode
-var LabelSummary_Equipment = &sLabelSummary_Equipment
-var LabelSummary_CreatedAt = &sLabelSummary_CreatedAt
-
-var LargeTimestampGaps = &sLargeTimestampGaps
-var LargeTimestampGaps_Status = &sLargeTimestampGaps_Status
-var LargeTimestampGaps_NumberOfLargeTimestampGaps = &sLargeTimestampGaps_NumberOfLargeTimestampGaps
-var LargeTimestampGaps_MaxTimestampGapInDays = &sLargeTimestampGaps_MaxTimestampGapInDays
-
-var LatestInferenceResult = &sLatestInferenceResult
-var LatestInferenceResult_ANOMALOUS = &sLatestInferenceResult_ANOMALOUS
-var LatestInferenceResult_NORMAL = &sLatestInferenceResult_NORMAL
-
-var _ListOfDiscardedFiles = &s_ListOfDiscardedFiles
-var _ListOfDiscardedFiles_member = &s_ListOfDiscardedFiles_member
-
-var _LookbackWindow = &s_LookbackWindow
-
-var _MaxResults = &s_MaxResults
-
-var MissingCompleteSensorData = &sMissingCompleteSensorData
-var MissingCompleteSensorData_AffectedSensorCount = &sMissingCompleteSensorData_AffectedSensorCount
-
-var MissingSensorData = &sMissingSensorData
-var MissingSensorData_AffectedSensorCount = &sMissingSensorData_AffectedSensorCount
-var MissingSensorData_TotalNumberOfMissingValues = &sMissingSensorData_TotalNumberOfMissingValues
-
-var _ModelArn = &s_ModelArn
-
-var ModelDiagnosticsOutputConfiguration = &sModelDiagnosticsOutputConfiguration
-var ModelDiagnosticsOutputConfiguration_S3OutputConfiguration = &sModelDiagnosticsOutputConfiguration_S3OutputConfiguration
-var ModelDiagnosticsOutputConfiguration_KmsKeyId = &sModelDiagnosticsOutputConfiguration_KmsKeyId
-
-var ModelDiagnosticsS3OutputConfiguration = &sModelDiagnosticsS3OutputConfiguration
-var ModelDiagnosticsS3OutputConfiguration_Bucket = &sModelDiagnosticsS3OutputConfiguration_Bucket
-var ModelDiagnosticsS3OutputConfiguration_Prefix = &sModelDiagnosticsS3OutputConfiguration_Prefix
-
-var _ModelMetrics = &s_ModelMetrics
-
-var _ModelName = &s_ModelName
-
-var ModelPromoteMode = &sModelPromoteMode
-var ModelPromoteMode_MANAGED = &sModelPromoteMode_MANAGED
-var ModelPromoteMode_MANUAL = &sModelPromoteMode_MANUAL
-
-var ModelQuality = &sModelQuality
-var ModelQuality_QUALITY_THRESHOLD_MET = &sModelQuality_QUALITY_THRESHOLD_MET
-var ModelQuality_CANNOT_DETERMINE_QUALITY = &sModelQuality_CANNOT_DETERMINE_QUALITY
-var ModelQuality_POOR_QUALITY_DETECTED = &sModelQuality_POOR_QUALITY_DETECTED
-
-var ModelStatus = &sModelStatus
-var ModelStatus_IN_PROGRESS = &sModelStatus_IN_PROGRESS
-var ModelStatus_SUCCESS = &sModelStatus_SUCCESS
-var ModelStatus_FAILED = &sModelStatus_FAILED
-var ModelStatus_IMPORT_IN_PROGRESS = &sModelStatus_IMPORT_IN_PROGRESS
-
-var _ModelSummaries = &s_ModelSummaries
-var _ModelSummaries_member = &s_ModelSummaries_member
-
-var ModelSummary = &sModelSummary
-var ModelSummary_ModelName = &sModelSummary_ModelName
-var ModelSummary_ModelArn = &sModelSummary_ModelArn
-var ModelSummary_DatasetName = &sModelSummary_DatasetName
-var ModelSummary_DatasetArn = &sModelSummary_DatasetArn
-var ModelSummary_Status = &sModelSummary_Status
-var ModelSummary_CreatedAt = &sModelSummary_CreatedAt
-var ModelSummary_ActiveModelVersion = &sModelSummary_ActiveModelVersion
-var ModelSummary_ActiveModelVersionArn = &sModelSummary_ActiveModelVersionArn
-var ModelSummary_LatestScheduledRetrainingStatus = &sModelSummary_LatestScheduledRetrainingStatus
-var ModelSummary_LatestScheduledRetrainingModelVersion = &sModelSummary_LatestScheduledRetrainingModelVersion
-var ModelSummary_LatestScheduledRetrainingStartTime = &sModelSummary_LatestScheduledRetrainingStartTime
-var ModelSummary_NextScheduledRetrainingStartDate = &sModelSummary_NextScheduledRetrainingStartDate
-var ModelSummary_RetrainingSchedulerStatus = &sModelSummary_RetrainingSchedulerStatus
-var ModelSummary_ModelDiagnosticsOutputConfiguration = &sModelSummary_ModelDiagnosticsOutputConfiguration
-var ModelSummary_ModelQuality = &sModelSummary_ModelQuality
-
-var _ModelVersion = &s_ModelVersion
-
-var _ModelVersionArn = &s_ModelVersionArn
-
-var ModelVersionSourceType = &sModelVersionSourceType
-var ModelVersionSourceType_TRAINING = &sModelVersionSourceType_TRAINING
-var ModelVersionSourceType_RETRAINING = &sModelVersionSourceType_RETRAINING
-var ModelVersionSourceType_IMPORT = &sModelVersionSourceType_IMPORT
-
-var ModelVersionStatus = &sModelVersionStatus
-var ModelVersionStatus_IN_PROGRESS = &sModelVersionStatus_IN_PROGRESS
-var ModelVersionStatus_SUCCESS = &sModelVersionStatus_SUCCESS
-var ModelVersionStatus_FAILED = &sModelVersionStatus_FAILED
-var ModelVersionStatus_IMPORT_IN_PROGRESS = &sModelVersionStatus_IMPORT_IN_PROGRESS
-var ModelVersionStatus_CANCELED = &sModelVersionStatus_CANCELED
-
-var _ModelVersionSummaries = &s_ModelVersionSummaries
-var _ModelVersionSummaries_member = &s_ModelVersionSummaries_member
-
-var ModelVersionSummary = &sModelVersionSummary
-var ModelVersionSummary_ModelName = &sModelVersionSummary_ModelName
-var ModelVersionSummary_ModelArn = &sModelVersionSummary_ModelArn
-var ModelVersionSummary_ModelVersion = &sModelVersionSummary_ModelVersion
-var ModelVersionSummary_ModelVersionArn = &sModelVersionSummary_ModelVersionArn
-var ModelVersionSummary_CreatedAt = &sModelVersionSummary_CreatedAt
-var ModelVersionSummary_Status = &sModelVersionSummary_Status
-var ModelVersionSummary_SourceType = &sModelVersionSummary_SourceType
-var ModelVersionSummary_ModelQuality = &sModelVersionSummary_ModelQuality
-
-var Monotonicity = &sMonotonicity
-var Monotonicity_DECREASING = &sMonotonicity_DECREASING
-var Monotonicity_INCREASING = &sMonotonicity_INCREASING
-var Monotonicity_STATIC = &sMonotonicity_STATIC
-
-var MonotonicValues = &sMonotonicValues
-var MonotonicValues_Status = &sMonotonicValues_Status
-var MonotonicValues_Monotonicity = &sMonotonicValues_Monotonicity
-
-var MultipleOperatingModes = &sMultipleOperatingModes
-var MultipleOperatingModes_Status = &sMultipleOperatingModes_Status
-
-var _NameOrArn = &s_NameOrArn
-
-var _NextToken = &s_NextToken
-
-var _OffCondition = &s_OffCondition
-
-var _Policy = &s_Policy
-
-var _PolicyRevisionId = &s_PolicyRevisionId
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _RetrainingFrequency = &s_RetrainingFrequency
-
-var RetrainingSchedulerStatus = &sRetrainingSchedulerStatus
-var RetrainingSchedulerStatus_PENDING = &sRetrainingSchedulerStatus_PENDING
-var RetrainingSchedulerStatus_RUNNING = &sRetrainingSchedulerStatus_RUNNING
-var RetrainingSchedulerStatus_STOPPING = &sRetrainingSchedulerStatus_STOPPING
-var RetrainingSchedulerStatus_STOPPED = &sRetrainingSchedulerStatus_STOPPED
-
-var _RetrainingSchedulerSummaries = &s_RetrainingSchedulerSummaries
-var _RetrainingSchedulerSummaries_member = &s_RetrainingSchedulerSummaries_member
-
-var RetrainingSchedulerSummary = &sRetrainingSchedulerSummary
-var RetrainingSchedulerSummary_ModelName = &sRetrainingSchedulerSummary_ModelName
-var RetrainingSchedulerSummary_ModelArn = &sRetrainingSchedulerSummary_ModelArn
-var RetrainingSchedulerSummary_Status = &sRetrainingSchedulerSummary_Status
-var RetrainingSchedulerSummary_RetrainingStartDate = &sRetrainingSchedulerSummary_RetrainingStartDate
-var RetrainingSchedulerSummary_RetrainingFrequency = &sRetrainingSchedulerSummary_RetrainingFrequency
-var RetrainingSchedulerSummary_LookbackWindow = &sRetrainingSchedulerSummary_LookbackWindow
-
-var _S3Bucket = &s_S3Bucket
-
-var _S3Key = &s_S3Key
-
-var S3Object = &sS3Object
-var S3Object_Bucket = &sS3Object_Bucket
-var S3Object_Key = &sS3Object_Key
-
-var _S3Prefix = &s_S3Prefix
-
-var _SensorName = &s_SensorName
-
-var _SensorStatisticsSummaries = &s_SensorStatisticsSummaries
-var _SensorStatisticsSummaries_member = &s_SensorStatisticsSummaries_member
-
-var SensorStatisticsSummary = &sSensorStatisticsSummary
-var SensorStatisticsSummary_ComponentName = &sSensorStatisticsSummary_ComponentName
-var SensorStatisticsSummary_SensorName = &sSensorStatisticsSummary_SensorName
-var SensorStatisticsSummary_DataExists = &sSensorStatisticsSummary_DataExists
-var SensorStatisticsSummary_MissingValues = &sSensorStatisticsSummary_MissingValues
-var SensorStatisticsSummary_InvalidValues = &sSensorStatisticsSummary_InvalidValues
-var SensorStatisticsSummary_InvalidDateEntries = &sSensorStatisticsSummary_InvalidDateEntries
-var SensorStatisticsSummary_DuplicateTimestamps = &sSensorStatisticsSummary_DuplicateTimestamps
-var SensorStatisticsSummary_CategoricalValues = &sSensorStatisticsSummary_CategoricalValues
-var SensorStatisticsSummary_MultipleOperatingModes = &sSensorStatisticsSummary_MultipleOperatingModes
-var SensorStatisticsSummary_LargeTimestampGaps = &sSensorStatisticsSummary_LargeTimestampGaps
-var SensorStatisticsSummary_MonotonicValues = &sSensorStatisticsSummary_MonotonicValues
-var SensorStatisticsSummary_DataStartTime = &sSensorStatisticsSummary_DataStartTime
-var SensorStatisticsSummary_DataEndTime = &sSensorStatisticsSummary_DataEndTime
-
-var SensorsWithShortDateRange = &sSensorsWithShortDateRange
-var SensorsWithShortDateRange_AffectedSensorCount = &sSensorsWithShortDateRange_AffectedSensorCount
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var StatisticalIssueStatus = &sStatisticalIssueStatus
-var StatisticalIssueStatus_POTENTIAL_ISSUE_DETECTED = &sStatisticalIssueStatus_POTENTIAL_ISSUE_DETECTED
-var StatisticalIssueStatus_NO_ISSUE_DETECTED = &sStatisticalIssueStatus_NO_ISSUE_DETECTED
-
-var _SynthesizedJsonInlineDataSchema = &s_SynthesizedJsonInlineDataSchema
-
-var _SynthesizedJsonModelMetrics = &s_SynthesizedJsonModelMetrics
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var TargetSamplingRate = &sTargetSamplingRate
-var TargetSamplingRate_PT1S = &sTargetSamplingRate_PT1S
-var TargetSamplingRate_PT5S = &sTargetSamplingRate_PT5S
-var TargetSamplingRate_PT10S = &sTargetSamplingRate_PT10S
-var TargetSamplingRate_PT15S = &sTargetSamplingRate_PT15S
-var TargetSamplingRate_PT30S = &sTargetSamplingRate_PT30S
-var TargetSamplingRate_PT1M = &sTargetSamplingRate_PT1M
-var TargetSamplingRate_PT5M = &sTargetSamplingRate_PT5M
-var TargetSamplingRate_PT10M = &sTargetSamplingRate_PT10M
-var TargetSamplingRate_PT15M = &sTargetSamplingRate_PT15M
-var TargetSamplingRate_PT30M = &sTargetSamplingRate_PT30M
-var TargetSamplingRate_PT1H = &sTargetSamplingRate_PT1H
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _Timestamp = &s_Timestamp
-
-var _TimeZoneOffset = &s_TimeZoneOffset
-
-var UnsupportedTimestamps = &sUnsupportedTimestamps
-var UnsupportedTimestamps_TotalNumberOfUnsupportedTimestamps = &sUnsupportedTimestamps_TotalNumberOfUnsupportedTimestamps
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var CreateDatasetRequest = &sCreateDatasetRequest
-var CreateDatasetRequest_DatasetName = &sCreateDatasetRequest_DatasetName
-var CreateDatasetRequest_DatasetSchema = &sCreateDatasetRequest_DatasetSchema
-var CreateDatasetRequest_ServerSideKmsKeyId = &sCreateDatasetRequest_ServerSideKmsKeyId
-var CreateDatasetRequest_ClientToken = &sCreateDatasetRequest_ClientToken
-var CreateDatasetRequest_Tags = &sCreateDatasetRequest_Tags
-
-var CreateDatasetResponse = &sCreateDatasetResponse
-var CreateDatasetResponse_DatasetName = &sCreateDatasetResponse_DatasetName
-var CreateDatasetResponse_DatasetArn = &sCreateDatasetResponse_DatasetArn
-var CreateDatasetResponse_Status = &sCreateDatasetResponse_Status
-
-var CreateInferenceSchedulerRequest = &sCreateInferenceSchedulerRequest
-var CreateInferenceSchedulerRequest_ModelName = &sCreateInferenceSchedulerRequest_ModelName
-var CreateInferenceSchedulerRequest_InferenceSchedulerName = &sCreateInferenceSchedulerRequest_InferenceSchedulerName
-var CreateInferenceSchedulerRequest_DataDelayOffsetInMinutes = &sCreateInferenceSchedulerRequest_DataDelayOffsetInMinutes
-var CreateInferenceSchedulerRequest_DataUploadFrequency = &sCreateInferenceSchedulerRequest_DataUploadFrequency
-var CreateInferenceSchedulerRequest_DataInputConfiguration = &sCreateInferenceSchedulerRequest_DataInputConfiguration
-var CreateInferenceSchedulerRequest_DataOutputConfiguration = &sCreateInferenceSchedulerRequest_DataOutputConfiguration
-var CreateInferenceSchedulerRequest_RoleArn = &sCreateInferenceSchedulerRequest_RoleArn
-var CreateInferenceSchedulerRequest_ServerSideKmsKeyId = &sCreateInferenceSchedulerRequest_ServerSideKmsKeyId
-var CreateInferenceSchedulerRequest_ClientToken = &sCreateInferenceSchedulerRequest_ClientToken
-var CreateInferenceSchedulerRequest_Tags = &sCreateInferenceSchedulerRequest_Tags
-
-var CreateInferenceSchedulerResponse = &sCreateInferenceSchedulerResponse
-var CreateInferenceSchedulerResponse_InferenceSchedulerArn = &sCreateInferenceSchedulerResponse_InferenceSchedulerArn
-var CreateInferenceSchedulerResponse_InferenceSchedulerName = &sCreateInferenceSchedulerResponse_InferenceSchedulerName
-var CreateInferenceSchedulerResponse_Status = &sCreateInferenceSchedulerResponse_Status
-var CreateInferenceSchedulerResponse_ModelQuality = &sCreateInferenceSchedulerResponse_ModelQuality
-
-var CreateLabelGroupRequest = &sCreateLabelGroupRequest
-var CreateLabelGroupRequest_LabelGroupName = &sCreateLabelGroupRequest_LabelGroupName
-var CreateLabelGroupRequest_FaultCodes = &sCreateLabelGroupRequest_FaultCodes
-var CreateLabelGroupRequest_ClientToken = &sCreateLabelGroupRequest_ClientToken
-var CreateLabelGroupRequest_Tags = &sCreateLabelGroupRequest_Tags
-
-var CreateLabelGroupResponse = &sCreateLabelGroupResponse
-var CreateLabelGroupResponse_LabelGroupName = &sCreateLabelGroupResponse_LabelGroupName
-var CreateLabelGroupResponse_LabelGroupArn = &sCreateLabelGroupResponse_LabelGroupArn
-
-var CreateLabelRequest = &sCreateLabelRequest
-var CreateLabelRequest_LabelGroupName = &sCreateLabelRequest_LabelGroupName
-var CreateLabelRequest_StartTime = &sCreateLabelRequest_StartTime
-var CreateLabelRequest_EndTime = &sCreateLabelRequest_EndTime
-var CreateLabelRequest_Rating = &sCreateLabelRequest_Rating
-var CreateLabelRequest_FaultCode = &sCreateLabelRequest_FaultCode
-var CreateLabelRequest_Notes = &sCreateLabelRequest_Notes
-var CreateLabelRequest_Equipment = &sCreateLabelRequest_Equipment
-var CreateLabelRequest_ClientToken = &sCreateLabelRequest_ClientToken
-
-var CreateLabelResponse = &sCreateLabelResponse
-var CreateLabelResponse_LabelId = &sCreateLabelResponse_LabelId
-
-var CreateModelRequest = &sCreateModelRequest
-var CreateModelRequest_ModelName = &sCreateModelRequest_ModelName
-var CreateModelRequest_DatasetName = &sCreateModelRequest_DatasetName
-var CreateModelRequest_DatasetSchema = &sCreateModelRequest_DatasetSchema
-var CreateModelRequest_LabelsInputConfiguration = &sCreateModelRequest_LabelsInputConfiguration
-var CreateModelRequest_ClientToken = &sCreateModelRequest_ClientToken
-var CreateModelRequest_TrainingDataStartTime = &sCreateModelRequest_TrainingDataStartTime
-var CreateModelRequest_TrainingDataEndTime = &sCreateModelRequest_TrainingDataEndTime
-var CreateModelRequest_EvaluationDataStartTime = &sCreateModelRequest_EvaluationDataStartTime
-var CreateModelRequest_EvaluationDataEndTime = &sCreateModelRequest_EvaluationDataEndTime
-var CreateModelRequest_RoleArn = &sCreateModelRequest_RoleArn
-var CreateModelRequest_DataPreProcessingConfiguration = &sCreateModelRequest_DataPreProcessingConfiguration
-var CreateModelRequest_ServerSideKmsKeyId = &sCreateModelRequest_ServerSideKmsKeyId
-var CreateModelRequest_Tags = &sCreateModelRequest_Tags
-var CreateModelRequest_OffCondition = &sCreateModelRequest_OffCondition
-var CreateModelRequest_ModelDiagnosticsOutputConfiguration = &sCreateModelRequest_ModelDiagnosticsOutputConfiguration
-
-var CreateModelResponse = &sCreateModelResponse
-var CreateModelResponse_ModelArn = &sCreateModelResponse_ModelArn
-var CreateModelResponse_Status = &sCreateModelResponse_Status
-
-var CreateRetrainingSchedulerRequest = &sCreateRetrainingSchedulerRequest
-var CreateRetrainingSchedulerRequest_ModelName = &sCreateRetrainingSchedulerRequest_ModelName
-var CreateRetrainingSchedulerRequest_RetrainingStartDate = &sCreateRetrainingSchedulerRequest_RetrainingStartDate
-var CreateRetrainingSchedulerRequest_RetrainingFrequency = &sCreateRetrainingSchedulerRequest_RetrainingFrequency
-var CreateRetrainingSchedulerRequest_LookbackWindow = &sCreateRetrainingSchedulerRequest_LookbackWindow
-var CreateRetrainingSchedulerRequest_PromoteMode = &sCreateRetrainingSchedulerRequest_PromoteMode
-var CreateRetrainingSchedulerRequest_ClientToken = &sCreateRetrainingSchedulerRequest_ClientToken
-
-var CreateRetrainingSchedulerResponse = &sCreateRetrainingSchedulerResponse
-var CreateRetrainingSchedulerResponse_ModelName = &sCreateRetrainingSchedulerResponse_ModelName
-var CreateRetrainingSchedulerResponse_ModelArn = &sCreateRetrainingSchedulerResponse_ModelArn
-var CreateRetrainingSchedulerResponse_Status = &sCreateRetrainingSchedulerResponse_Status
-
-var DeleteDatasetRequest = &sDeleteDatasetRequest
-var DeleteDatasetRequest_DatasetName = &sDeleteDatasetRequest_DatasetName
-
-var DeleteInferenceSchedulerRequest = &sDeleteInferenceSchedulerRequest
-var DeleteInferenceSchedulerRequest_InferenceSchedulerName = &sDeleteInferenceSchedulerRequest_InferenceSchedulerName
-
-var DeleteLabelGroupRequest = &sDeleteLabelGroupRequest
-var DeleteLabelGroupRequest_LabelGroupName = &sDeleteLabelGroupRequest_LabelGroupName
-
-var DeleteLabelRequest = &sDeleteLabelRequest
-var DeleteLabelRequest_LabelGroupName = &sDeleteLabelRequest_LabelGroupName
-var DeleteLabelRequest_LabelId = &sDeleteLabelRequest_LabelId
-
-var DeleteModelRequest = &sDeleteModelRequest
-var DeleteModelRequest_ModelName = &sDeleteModelRequest_ModelName
-
-var DeleteResourcePolicyRequest = &sDeleteResourcePolicyRequest
-var DeleteResourcePolicyRequest_ResourceArn = &sDeleteResourcePolicyRequest_ResourceArn
-
-var DeleteRetrainingSchedulerRequest = &sDeleteRetrainingSchedulerRequest
-var DeleteRetrainingSchedulerRequest_ModelName = &sDeleteRetrainingSchedulerRequest_ModelName
-
-var DescribeDataIngestionJobRequest = &sDescribeDataIngestionJobRequest
-var DescribeDataIngestionJobRequest_JobId = &sDescribeDataIngestionJobRequest_JobId
-
-var DescribeDataIngestionJobResponse = &sDescribeDataIngestionJobResponse
-var DescribeDataIngestionJobResponse_JobId = &sDescribeDataIngestionJobResponse_JobId
-var DescribeDataIngestionJobResponse_DatasetArn = &sDescribeDataIngestionJobResponse_DatasetArn
-var DescribeDataIngestionJobResponse_IngestionInputConfiguration = &sDescribeDataIngestionJobResponse_IngestionInputConfiguration
-var DescribeDataIngestionJobResponse_RoleArn = &sDescribeDataIngestionJobResponse_RoleArn
-var DescribeDataIngestionJobResponse_CreatedAt = &sDescribeDataIngestionJobResponse_CreatedAt
-var DescribeDataIngestionJobResponse_Status = &sDescribeDataIngestionJobResponse_Status
-var DescribeDataIngestionJobResponse_FailedReason = &sDescribeDataIngestionJobResponse_FailedReason
-var DescribeDataIngestionJobResponse_DataQualitySummary = &sDescribeDataIngestionJobResponse_DataQualitySummary
-var DescribeDataIngestionJobResponse_IngestedFilesSummary = &sDescribeDataIngestionJobResponse_IngestedFilesSummary
-var DescribeDataIngestionJobResponse_StatusDetail = &sDescribeDataIngestionJobResponse_StatusDetail
-var DescribeDataIngestionJobResponse_IngestedDataSize = &sDescribeDataIngestionJobResponse_IngestedDataSize
-var DescribeDataIngestionJobResponse_DataStartTime = &sDescribeDataIngestionJobResponse_DataStartTime
-var DescribeDataIngestionJobResponse_DataEndTime = &sDescribeDataIngestionJobResponse_DataEndTime
-var DescribeDataIngestionJobResponse_SourceDatasetArn = &sDescribeDataIngestionJobResponse_SourceDatasetArn
-
-var DescribeDatasetRequest = &sDescribeDatasetRequest
-var DescribeDatasetRequest_DatasetName = &sDescribeDatasetRequest_DatasetName
-
-var DescribeDatasetResponse = &sDescribeDatasetResponse
-var DescribeDatasetResponse_DatasetName = &sDescribeDatasetResponse_DatasetName
-var DescribeDatasetResponse_DatasetArn = &sDescribeDatasetResponse_DatasetArn
-var DescribeDatasetResponse_CreatedAt = &sDescribeDatasetResponse_CreatedAt
-var DescribeDatasetResponse_LastUpdatedAt = &sDescribeDatasetResponse_LastUpdatedAt
-var DescribeDatasetResponse_Status = &sDescribeDatasetResponse_Status
-var DescribeDatasetResponse_Schema = &sDescribeDatasetResponse_Schema
-var DescribeDatasetResponse_ServerSideKmsKeyId = &sDescribeDatasetResponse_ServerSideKmsKeyId
-var DescribeDatasetResponse_IngestionInputConfiguration = &sDescribeDatasetResponse_IngestionInputConfiguration
-var DescribeDatasetResponse_DataQualitySummary = &sDescribeDatasetResponse_DataQualitySummary
-var DescribeDatasetResponse_IngestedFilesSummary = &sDescribeDatasetResponse_IngestedFilesSummary
-var DescribeDatasetResponse_RoleArn = &sDescribeDatasetResponse_RoleArn
-var DescribeDatasetResponse_DataStartTime = &sDescribeDatasetResponse_DataStartTime
-var DescribeDatasetResponse_DataEndTime = &sDescribeDatasetResponse_DataEndTime
-var DescribeDatasetResponse_SourceDatasetArn = &sDescribeDatasetResponse_SourceDatasetArn
-
-var DescribeInferenceSchedulerRequest = &sDescribeInferenceSchedulerRequest
-var DescribeInferenceSchedulerRequest_InferenceSchedulerName = &sDescribeInferenceSchedulerRequest_InferenceSchedulerName
-
-var DescribeInferenceSchedulerResponse = &sDescribeInferenceSchedulerResponse
-var DescribeInferenceSchedulerResponse_ModelArn = &sDescribeInferenceSchedulerResponse_ModelArn
-var DescribeInferenceSchedulerResponse_ModelName = &sDescribeInferenceSchedulerResponse_ModelName
-var DescribeInferenceSchedulerResponse_InferenceSchedulerName = &sDescribeInferenceSchedulerResponse_InferenceSchedulerName
-var DescribeInferenceSchedulerResponse_InferenceSchedulerArn = &sDescribeInferenceSchedulerResponse_InferenceSchedulerArn
-var DescribeInferenceSchedulerResponse_Status = &sDescribeInferenceSchedulerResponse_Status
-var DescribeInferenceSchedulerResponse_DataDelayOffsetInMinutes = &sDescribeInferenceSchedulerResponse_DataDelayOffsetInMinutes
-var DescribeInferenceSchedulerResponse_DataUploadFrequency = &sDescribeInferenceSchedulerResponse_DataUploadFrequency
-var DescribeInferenceSchedulerResponse_CreatedAt = &sDescribeInferenceSchedulerResponse_CreatedAt
-var DescribeInferenceSchedulerResponse_UpdatedAt = &sDescribeInferenceSchedulerResponse_UpdatedAt
-var DescribeInferenceSchedulerResponse_DataInputConfiguration = &sDescribeInferenceSchedulerResponse_DataInputConfiguration
-var DescribeInferenceSchedulerResponse_DataOutputConfiguration = &sDescribeInferenceSchedulerResponse_DataOutputConfiguration
-var DescribeInferenceSchedulerResponse_RoleArn = &sDescribeInferenceSchedulerResponse_RoleArn
-var DescribeInferenceSchedulerResponse_ServerSideKmsKeyId = &sDescribeInferenceSchedulerResponse_ServerSideKmsKeyId
-var DescribeInferenceSchedulerResponse_LatestInferenceResult = &sDescribeInferenceSchedulerResponse_LatestInferenceResult
-
-var DescribeLabelGroupRequest = &sDescribeLabelGroupRequest
-var DescribeLabelGroupRequest_LabelGroupName = &sDescribeLabelGroupRequest_LabelGroupName
-
-var DescribeLabelGroupResponse = &sDescribeLabelGroupResponse
-var DescribeLabelGroupResponse_LabelGroupName = &sDescribeLabelGroupResponse_LabelGroupName
-var DescribeLabelGroupResponse_LabelGroupArn = &sDescribeLabelGroupResponse_LabelGroupArn
-var DescribeLabelGroupResponse_FaultCodes = &sDescribeLabelGroupResponse_FaultCodes
-var DescribeLabelGroupResponse_CreatedAt = &sDescribeLabelGroupResponse_CreatedAt
-var DescribeLabelGroupResponse_UpdatedAt = &sDescribeLabelGroupResponse_UpdatedAt
-
-var DescribeLabelRequest = &sDescribeLabelRequest
-var DescribeLabelRequest_LabelGroupName = &sDescribeLabelRequest_LabelGroupName
-var DescribeLabelRequest_LabelId = &sDescribeLabelRequest_LabelId
-
-var DescribeLabelResponse = &sDescribeLabelResponse
-var DescribeLabelResponse_LabelGroupName = &sDescribeLabelResponse_LabelGroupName
-var DescribeLabelResponse_LabelGroupArn = &sDescribeLabelResponse_LabelGroupArn
-var DescribeLabelResponse_LabelId = &sDescribeLabelResponse_LabelId
-var DescribeLabelResponse_StartTime = &sDescribeLabelResponse_StartTime
-var DescribeLabelResponse_EndTime = &sDescribeLabelResponse_EndTime
-var DescribeLabelResponse_Rating = &sDescribeLabelResponse_Rating
-var DescribeLabelResponse_FaultCode = &sDescribeLabelResponse_FaultCode
-var DescribeLabelResponse_Notes = &sDescribeLabelResponse_Notes
-var DescribeLabelResponse_Equipment = &sDescribeLabelResponse_Equipment
-var DescribeLabelResponse_CreatedAt = &sDescribeLabelResponse_CreatedAt
-
-var DescribeModelRequest = &sDescribeModelRequest
-var DescribeModelRequest_ModelName = &sDescribeModelRequest_ModelName
-
-var DescribeModelResponse = &sDescribeModelResponse
-var DescribeModelResponse_ModelName = &sDescribeModelResponse_ModelName
-var DescribeModelResponse_ModelArn = &sDescribeModelResponse_ModelArn
-var DescribeModelResponse_DatasetName = &sDescribeModelResponse_DatasetName
-var DescribeModelResponse_DatasetArn = &sDescribeModelResponse_DatasetArn
-var DescribeModelResponse_Schema = &sDescribeModelResponse_Schema
-var DescribeModelResponse_LabelsInputConfiguration = &sDescribeModelResponse_LabelsInputConfiguration
-var DescribeModelResponse_TrainingDataStartTime = &sDescribeModelResponse_TrainingDataStartTime
-var DescribeModelResponse_TrainingDataEndTime = &sDescribeModelResponse_TrainingDataEndTime
-var DescribeModelResponse_EvaluationDataStartTime = &sDescribeModelResponse_EvaluationDataStartTime
-var DescribeModelResponse_EvaluationDataEndTime = &sDescribeModelResponse_EvaluationDataEndTime
-var DescribeModelResponse_RoleArn = &sDescribeModelResponse_RoleArn
-var DescribeModelResponse_DataPreProcessingConfiguration = &sDescribeModelResponse_DataPreProcessingConfiguration
-var DescribeModelResponse_Status = &sDescribeModelResponse_Status
-var DescribeModelResponse_TrainingExecutionStartTime = &sDescribeModelResponse_TrainingExecutionStartTime
-var DescribeModelResponse_TrainingExecutionEndTime = &sDescribeModelResponse_TrainingExecutionEndTime
-var DescribeModelResponse_FailedReason = &sDescribeModelResponse_FailedReason
-var DescribeModelResponse_ModelMetrics = &sDescribeModelResponse_ModelMetrics
-var DescribeModelResponse_LastUpdatedTime = &sDescribeModelResponse_LastUpdatedTime
-var DescribeModelResponse_CreatedAt = &sDescribeModelResponse_CreatedAt
-var DescribeModelResponse_ServerSideKmsKeyId = &sDescribeModelResponse_ServerSideKmsKeyId
-var DescribeModelResponse_OffCondition = &sDescribeModelResponse_OffCondition
-var DescribeModelResponse_SourceModelVersionArn = &sDescribeModelResponse_SourceModelVersionArn
-var DescribeModelResponse_ImportJobStartTime = &sDescribeModelResponse_ImportJobStartTime
-var DescribeModelResponse_ImportJobEndTime = &sDescribeModelResponse_ImportJobEndTime
-var DescribeModelResponse_ActiveModelVersion = &sDescribeModelResponse_ActiveModelVersion
-var DescribeModelResponse_ActiveModelVersionArn = &sDescribeModelResponse_ActiveModelVersionArn
-var DescribeModelResponse_ModelVersionActivatedAt = &sDescribeModelResponse_ModelVersionActivatedAt
-var DescribeModelResponse_PreviousActiveModelVersion = &sDescribeModelResponse_PreviousActiveModelVersion
-var DescribeModelResponse_PreviousActiveModelVersionArn = &sDescribeModelResponse_PreviousActiveModelVersionArn
-var DescribeModelResponse_PreviousModelVersionActivatedAt = &sDescribeModelResponse_PreviousModelVersionActivatedAt
-var DescribeModelResponse_PriorModelMetrics = &sDescribeModelResponse_PriorModelMetrics
-var DescribeModelResponse_LatestScheduledRetrainingFailedReason = &sDescribeModelResponse_LatestScheduledRetrainingFailedReason
-var DescribeModelResponse_LatestScheduledRetrainingStatus = &sDescribeModelResponse_LatestScheduledRetrainingStatus
-var DescribeModelResponse_LatestScheduledRetrainingModelVersion = &sDescribeModelResponse_LatestScheduledRetrainingModelVersion
-var DescribeModelResponse_LatestScheduledRetrainingStartTime = &sDescribeModelResponse_LatestScheduledRetrainingStartTime
-var DescribeModelResponse_LatestScheduledRetrainingAvailableDataInDays = &sDescribeModelResponse_LatestScheduledRetrainingAvailableDataInDays
-var DescribeModelResponse_NextScheduledRetrainingStartDate = &sDescribeModelResponse_NextScheduledRetrainingStartDate
-var DescribeModelResponse_AccumulatedInferenceDataStartTime = &sDescribeModelResponse_AccumulatedInferenceDataStartTime
-var DescribeModelResponse_AccumulatedInferenceDataEndTime = &sDescribeModelResponse_AccumulatedInferenceDataEndTime
-var DescribeModelResponse_RetrainingSchedulerStatus = &sDescribeModelResponse_RetrainingSchedulerStatus
-var DescribeModelResponse_ModelDiagnosticsOutputConfiguration = &sDescribeModelResponse_ModelDiagnosticsOutputConfiguration
-var DescribeModelResponse_ModelQuality = &sDescribeModelResponse_ModelQuality
-
-var DescribeModelVersionRequest = &sDescribeModelVersionRequest
-var DescribeModelVersionRequest_ModelName = &sDescribeModelVersionRequest_ModelName
-var DescribeModelVersionRequest_ModelVersion = &sDescribeModelVersionRequest_ModelVersion
-
-var DescribeModelVersionResponse = &sDescribeModelVersionResponse
-var DescribeModelVersionResponse_ModelName = &sDescribeModelVersionResponse_ModelName
-var DescribeModelVersionResponse_ModelArn = &sDescribeModelVersionResponse_ModelArn
-var DescribeModelVersionResponse_ModelVersion = &sDescribeModelVersionResponse_ModelVersion
-var DescribeModelVersionResponse_ModelVersionArn = &sDescribeModelVersionResponse_ModelVersionArn
-var DescribeModelVersionResponse_Status = &sDescribeModelVersionResponse_Status
-var DescribeModelVersionResponse_SourceType = &sDescribeModelVersionResponse_SourceType
-var DescribeModelVersionResponse_DatasetName = &sDescribeModelVersionResponse_DatasetName
-var DescribeModelVersionResponse_DatasetArn = &sDescribeModelVersionResponse_DatasetArn
-var DescribeModelVersionResponse_Schema = &sDescribeModelVersionResponse_Schema
-var DescribeModelVersionResponse_LabelsInputConfiguration = &sDescribeModelVersionResponse_LabelsInputConfiguration
-var DescribeModelVersionResponse_TrainingDataStartTime = &sDescribeModelVersionResponse_TrainingDataStartTime
-var DescribeModelVersionResponse_TrainingDataEndTime = &sDescribeModelVersionResponse_TrainingDataEndTime
-var DescribeModelVersionResponse_EvaluationDataStartTime = &sDescribeModelVersionResponse_EvaluationDataStartTime
-var DescribeModelVersionResponse_EvaluationDataEndTime = &sDescribeModelVersionResponse_EvaluationDataEndTime
-var DescribeModelVersionResponse_RoleArn = &sDescribeModelVersionResponse_RoleArn
-var DescribeModelVersionResponse_DataPreProcessingConfiguration = &sDescribeModelVersionResponse_DataPreProcessingConfiguration
-var DescribeModelVersionResponse_TrainingExecutionStartTime = &sDescribeModelVersionResponse_TrainingExecutionStartTime
-var DescribeModelVersionResponse_TrainingExecutionEndTime = &sDescribeModelVersionResponse_TrainingExecutionEndTime
-var DescribeModelVersionResponse_FailedReason = &sDescribeModelVersionResponse_FailedReason
-var DescribeModelVersionResponse_ModelMetrics = &sDescribeModelVersionResponse_ModelMetrics
-var DescribeModelVersionResponse_LastUpdatedTime = &sDescribeModelVersionResponse_LastUpdatedTime
-var DescribeModelVersionResponse_CreatedAt = &sDescribeModelVersionResponse_CreatedAt
-var DescribeModelVersionResponse_ServerSideKmsKeyId = &sDescribeModelVersionResponse_ServerSideKmsKeyId
-var DescribeModelVersionResponse_OffCondition = &sDescribeModelVersionResponse_OffCondition
-var DescribeModelVersionResponse_SourceModelVersionArn = &sDescribeModelVersionResponse_SourceModelVersionArn
-var DescribeModelVersionResponse_ImportJobStartTime = &sDescribeModelVersionResponse_ImportJobStartTime
-var DescribeModelVersionResponse_ImportJobEndTime = &sDescribeModelVersionResponse_ImportJobEndTime
-var DescribeModelVersionResponse_ImportedDataSizeInBytes = &sDescribeModelVersionResponse_ImportedDataSizeInBytes
-var DescribeModelVersionResponse_PriorModelMetrics = &sDescribeModelVersionResponse_PriorModelMetrics
-var DescribeModelVersionResponse_RetrainingAvailableDataInDays = &sDescribeModelVersionResponse_RetrainingAvailableDataInDays
-var DescribeModelVersionResponse_AutoPromotionResult = &sDescribeModelVersionResponse_AutoPromotionResult
-var DescribeModelVersionResponse_AutoPromotionResultReason = &sDescribeModelVersionResponse_AutoPromotionResultReason
-var DescribeModelVersionResponse_ModelDiagnosticsOutputConfiguration = &sDescribeModelVersionResponse_ModelDiagnosticsOutputConfiguration
-var DescribeModelVersionResponse_ModelDiagnosticsResultsObject = &sDescribeModelVersionResponse_ModelDiagnosticsResultsObject
-var DescribeModelVersionResponse_ModelQuality = &sDescribeModelVersionResponse_ModelQuality
-
-var DescribeResourcePolicyRequest = &sDescribeResourcePolicyRequest
-var DescribeResourcePolicyRequest_ResourceArn = &sDescribeResourcePolicyRequest_ResourceArn
-
-var DescribeResourcePolicyResponse = &sDescribeResourcePolicyResponse
-var DescribeResourcePolicyResponse_PolicyRevisionId = &sDescribeResourcePolicyResponse_PolicyRevisionId
-var DescribeResourcePolicyResponse_ResourcePolicy = &sDescribeResourcePolicyResponse_ResourcePolicy
-var DescribeResourcePolicyResponse_CreationTime = &sDescribeResourcePolicyResponse_CreationTime
-var DescribeResourcePolicyResponse_LastModifiedTime = &sDescribeResourcePolicyResponse_LastModifiedTime
-
-var DescribeRetrainingSchedulerRequest = &sDescribeRetrainingSchedulerRequest
-var DescribeRetrainingSchedulerRequest_ModelName = &sDescribeRetrainingSchedulerRequest_ModelName
-
-var DescribeRetrainingSchedulerResponse = &sDescribeRetrainingSchedulerResponse
-var DescribeRetrainingSchedulerResponse_ModelName = &sDescribeRetrainingSchedulerResponse_ModelName
-var DescribeRetrainingSchedulerResponse_ModelArn = &sDescribeRetrainingSchedulerResponse_ModelArn
-var DescribeRetrainingSchedulerResponse_RetrainingStartDate = &sDescribeRetrainingSchedulerResponse_RetrainingStartDate
-var DescribeRetrainingSchedulerResponse_RetrainingFrequency = &sDescribeRetrainingSchedulerResponse_RetrainingFrequency
-var DescribeRetrainingSchedulerResponse_LookbackWindow = &sDescribeRetrainingSchedulerResponse_LookbackWindow
-var DescribeRetrainingSchedulerResponse_Status = &sDescribeRetrainingSchedulerResponse_Status
-var DescribeRetrainingSchedulerResponse_PromoteMode = &sDescribeRetrainingSchedulerResponse_PromoteMode
-var DescribeRetrainingSchedulerResponse_CreatedAt = &sDescribeRetrainingSchedulerResponse_CreatedAt
-var DescribeRetrainingSchedulerResponse_UpdatedAt = &sDescribeRetrainingSchedulerResponse_UpdatedAt
-
-var ImportDatasetRequest = &sImportDatasetRequest
-var ImportDatasetRequest_SourceDatasetArn = &sImportDatasetRequest_SourceDatasetArn
-var ImportDatasetRequest_DatasetName = &sImportDatasetRequest_DatasetName
-var ImportDatasetRequest_ClientToken = &sImportDatasetRequest_ClientToken
-var ImportDatasetRequest_ServerSideKmsKeyId = &sImportDatasetRequest_ServerSideKmsKeyId
-var ImportDatasetRequest_Tags = &sImportDatasetRequest_Tags
-
-var ImportDatasetResponse = &sImportDatasetResponse
-var ImportDatasetResponse_DatasetName = &sImportDatasetResponse_DatasetName
-var ImportDatasetResponse_DatasetArn = &sImportDatasetResponse_DatasetArn
-var ImportDatasetResponse_Status = &sImportDatasetResponse_Status
-var ImportDatasetResponse_JobId = &sImportDatasetResponse_JobId
-
-var ImportModelVersionRequest = &sImportModelVersionRequest
-var ImportModelVersionRequest_SourceModelVersionArn = &sImportModelVersionRequest_SourceModelVersionArn
-var ImportModelVersionRequest_ModelName = &sImportModelVersionRequest_ModelName
-var ImportModelVersionRequest_DatasetName = &sImportModelVersionRequest_DatasetName
-var ImportModelVersionRequest_LabelsInputConfiguration = &sImportModelVersionRequest_LabelsInputConfiguration
-var ImportModelVersionRequest_ClientToken = &sImportModelVersionRequest_ClientToken
-var ImportModelVersionRequest_RoleArn = &sImportModelVersionRequest_RoleArn
-var ImportModelVersionRequest_ServerSideKmsKeyId = &sImportModelVersionRequest_ServerSideKmsKeyId
-var ImportModelVersionRequest_Tags = &sImportModelVersionRequest_Tags
-var ImportModelVersionRequest_InferenceDataImportStrategy = &sImportModelVersionRequest_InferenceDataImportStrategy
-
-var ImportModelVersionResponse = &sImportModelVersionResponse
-var ImportModelVersionResponse_ModelName = &sImportModelVersionResponse_ModelName
-var ImportModelVersionResponse_ModelArn = &sImportModelVersionResponse_ModelArn
-var ImportModelVersionResponse_ModelVersionArn = &sImportModelVersionResponse_ModelVersionArn
-var ImportModelVersionResponse_ModelVersion = &sImportModelVersionResponse_ModelVersion
-var ImportModelVersionResponse_Status = &sImportModelVersionResponse_Status
-
-var ListDataIngestionJobsRequest = &sListDataIngestionJobsRequest
-var ListDataIngestionJobsRequest_DatasetName = &sListDataIngestionJobsRequest_DatasetName
-var ListDataIngestionJobsRequest_NextToken = &sListDataIngestionJobsRequest_NextToken
-var ListDataIngestionJobsRequest_MaxResults = &sListDataIngestionJobsRequest_MaxResults
-var ListDataIngestionJobsRequest_Status = &sListDataIngestionJobsRequest_Status
-
-var ListDataIngestionJobsResponse = &sListDataIngestionJobsResponse
-var ListDataIngestionJobsResponse_NextToken = &sListDataIngestionJobsResponse_NextToken
-var ListDataIngestionJobsResponse_DataIngestionJobSummaries = &sListDataIngestionJobsResponse_DataIngestionJobSummaries
-
-var ListDatasetsRequest = &sListDatasetsRequest
-var ListDatasetsRequest_NextToken = &sListDatasetsRequest_NextToken
-var ListDatasetsRequest_MaxResults = &sListDatasetsRequest_MaxResults
-var ListDatasetsRequest_DatasetNameBeginsWith = &sListDatasetsRequest_DatasetNameBeginsWith
-
-var ListDatasetsResponse = &sListDatasetsResponse
-var ListDatasetsResponse_NextToken = &sListDatasetsResponse_NextToken
-var ListDatasetsResponse_DatasetSummaries = &sListDatasetsResponse_DatasetSummaries
-
-var ListInferenceEventsRequest = &sListInferenceEventsRequest
-var ListInferenceEventsRequest_NextToken = &sListInferenceEventsRequest_NextToken
-var ListInferenceEventsRequest_MaxResults = &sListInferenceEventsRequest_MaxResults
-var ListInferenceEventsRequest_InferenceSchedulerName = &sListInferenceEventsRequest_InferenceSchedulerName
-var ListInferenceEventsRequest_IntervalStartTime = &sListInferenceEventsRequest_IntervalStartTime
-var ListInferenceEventsRequest_IntervalEndTime = &sListInferenceEventsRequest_IntervalEndTime
-
-var ListInferenceEventsResponse = &sListInferenceEventsResponse
-var ListInferenceEventsResponse_NextToken = &sListInferenceEventsResponse_NextToken
-var ListInferenceEventsResponse_InferenceEventSummaries = &sListInferenceEventsResponse_InferenceEventSummaries
-
-var ListInferenceExecutionsRequest = &sListInferenceExecutionsRequest
-var ListInferenceExecutionsRequest_NextToken = &sListInferenceExecutionsRequest_NextToken
-var ListInferenceExecutionsRequest_MaxResults = &sListInferenceExecutionsRequest_MaxResults
-var ListInferenceExecutionsRequest_InferenceSchedulerName = &sListInferenceExecutionsRequest_InferenceSchedulerName
-var ListInferenceExecutionsRequest_DataStartTimeAfter = &sListInferenceExecutionsRequest_DataStartTimeAfter
-var ListInferenceExecutionsRequest_DataEndTimeBefore = &sListInferenceExecutionsRequest_DataEndTimeBefore
-var ListInferenceExecutionsRequest_Status = &sListInferenceExecutionsRequest_Status
-
-var ListInferenceExecutionsResponse = &sListInferenceExecutionsResponse
-var ListInferenceExecutionsResponse_NextToken = &sListInferenceExecutionsResponse_NextToken
-var ListInferenceExecutionsResponse_InferenceExecutionSummaries = &sListInferenceExecutionsResponse_InferenceExecutionSummaries
-
-var ListInferenceSchedulersRequest = &sListInferenceSchedulersRequest
-var ListInferenceSchedulersRequest_NextToken = &sListInferenceSchedulersRequest_NextToken
-var ListInferenceSchedulersRequest_MaxResults = &sListInferenceSchedulersRequest_MaxResults
-var ListInferenceSchedulersRequest_InferenceSchedulerNameBeginsWith = &sListInferenceSchedulersRequest_InferenceSchedulerNameBeginsWith
-var ListInferenceSchedulersRequest_ModelName = &sListInferenceSchedulersRequest_ModelName
-var ListInferenceSchedulersRequest_Status = &sListInferenceSchedulersRequest_Status
-
-var ListInferenceSchedulersResponse = &sListInferenceSchedulersResponse
-var ListInferenceSchedulersResponse_NextToken = &sListInferenceSchedulersResponse_NextToken
-var ListInferenceSchedulersResponse_InferenceSchedulerSummaries = &sListInferenceSchedulersResponse_InferenceSchedulerSummaries
-
-var ListLabelGroupsRequest = &sListLabelGroupsRequest
-var ListLabelGroupsRequest_LabelGroupNameBeginsWith = &sListLabelGroupsRequest_LabelGroupNameBeginsWith
-var ListLabelGroupsRequest_NextToken = &sListLabelGroupsRequest_NextToken
-var ListLabelGroupsRequest_MaxResults = &sListLabelGroupsRequest_MaxResults
-
-var ListLabelGroupsResponse = &sListLabelGroupsResponse
-var ListLabelGroupsResponse_NextToken = &sListLabelGroupsResponse_NextToken
-var ListLabelGroupsResponse_LabelGroupSummaries = &sListLabelGroupsResponse_LabelGroupSummaries
-
-var ListLabelsRequest = &sListLabelsRequest
-var ListLabelsRequest_LabelGroupName = &sListLabelsRequest_LabelGroupName
-var ListLabelsRequest_IntervalStartTime = &sListLabelsRequest_IntervalStartTime
-var ListLabelsRequest_IntervalEndTime = &sListLabelsRequest_IntervalEndTime
-var ListLabelsRequest_FaultCode = &sListLabelsRequest_FaultCode
-var ListLabelsRequest_Equipment = &sListLabelsRequest_Equipment
-var ListLabelsRequest_NextToken = &sListLabelsRequest_NextToken
-var ListLabelsRequest_MaxResults = &sListLabelsRequest_MaxResults
-
-var ListLabelsResponse = &sListLabelsResponse
-var ListLabelsResponse_NextToken = &sListLabelsResponse_NextToken
-var ListLabelsResponse_LabelSummaries = &sListLabelsResponse_LabelSummaries
-
-var ListModelsRequest = &sListModelsRequest
-var ListModelsRequest_NextToken = &sListModelsRequest_NextToken
-var ListModelsRequest_MaxResults = &sListModelsRequest_MaxResults
-var ListModelsRequest_Status = &sListModelsRequest_Status
-var ListModelsRequest_ModelNameBeginsWith = &sListModelsRequest_ModelNameBeginsWith
-var ListModelsRequest_DatasetNameBeginsWith = &sListModelsRequest_DatasetNameBeginsWith
-
-var ListModelsResponse = &sListModelsResponse
-var ListModelsResponse_NextToken = &sListModelsResponse_NextToken
-var ListModelsResponse_ModelSummaries = &sListModelsResponse_ModelSummaries
-
-var ListModelVersionsRequest = &sListModelVersionsRequest
-var ListModelVersionsRequest_ModelName = &sListModelVersionsRequest_ModelName
-var ListModelVersionsRequest_NextToken = &sListModelVersionsRequest_NextToken
-var ListModelVersionsRequest_MaxResults = &sListModelVersionsRequest_MaxResults
-var ListModelVersionsRequest_Status = &sListModelVersionsRequest_Status
-var ListModelVersionsRequest_SourceType = &sListModelVersionsRequest_SourceType
-var ListModelVersionsRequest_CreatedAtEndTime = &sListModelVersionsRequest_CreatedAtEndTime
-var ListModelVersionsRequest_CreatedAtStartTime = &sListModelVersionsRequest_CreatedAtStartTime
-var ListModelVersionsRequest_MaxModelVersion = &sListModelVersionsRequest_MaxModelVersion
-var ListModelVersionsRequest_MinModelVersion = &sListModelVersionsRequest_MinModelVersion
-
-var ListModelVersionsResponse = &sListModelVersionsResponse
-var ListModelVersionsResponse_NextToken = &sListModelVersionsResponse_NextToken
-var ListModelVersionsResponse_ModelVersionSummaries = &sListModelVersionsResponse_ModelVersionSummaries
-
-var ListRetrainingSchedulersRequest = &sListRetrainingSchedulersRequest
-var ListRetrainingSchedulersRequest_ModelNameBeginsWith = &sListRetrainingSchedulersRequest_ModelNameBeginsWith
-var ListRetrainingSchedulersRequest_Status = &sListRetrainingSchedulersRequest_Status
-var ListRetrainingSchedulersRequest_NextToken = &sListRetrainingSchedulersRequest_NextToken
-var ListRetrainingSchedulersRequest_MaxResults = &sListRetrainingSchedulersRequest_MaxResults
-
-var ListRetrainingSchedulersResponse = &sListRetrainingSchedulersResponse
-var ListRetrainingSchedulersResponse_RetrainingSchedulerSummaries = &sListRetrainingSchedulersResponse_RetrainingSchedulerSummaries
-var ListRetrainingSchedulersResponse_NextToken = &sListRetrainingSchedulersResponse_NextToken
-
-var ListSensorStatisticsRequest = &sListSensorStatisticsRequest
-var ListSensorStatisticsRequest_DatasetName = &sListSensorStatisticsRequest_DatasetName
-var ListSensorStatisticsRequest_IngestionJobId = &sListSensorStatisticsRequest_IngestionJobId
-var ListSensorStatisticsRequest_MaxResults = &sListSensorStatisticsRequest_MaxResults
-var ListSensorStatisticsRequest_NextToken = &sListSensorStatisticsRequest_NextToken
-
-var ListSensorStatisticsResponse = &sListSensorStatisticsResponse
-var ListSensorStatisticsResponse_SensorStatisticsSummaries = &sListSensorStatisticsResponse_SensorStatisticsSummaries
-var ListSensorStatisticsResponse_NextToken = &sListSensorStatisticsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var PutResourcePolicyRequest = &sPutResourcePolicyRequest
-var PutResourcePolicyRequest_ResourceArn = &sPutResourcePolicyRequest_ResourceArn
-var PutResourcePolicyRequest_ResourcePolicy = &sPutResourcePolicyRequest_ResourcePolicy
-var PutResourcePolicyRequest_PolicyRevisionId = &sPutResourcePolicyRequest_PolicyRevisionId
-var PutResourcePolicyRequest_ClientToken = &sPutResourcePolicyRequest_ClientToken
-
-var PutResourcePolicyResponse = &sPutResourcePolicyResponse
-var PutResourcePolicyResponse_ResourceArn = &sPutResourcePolicyResponse_ResourceArn
-var PutResourcePolicyResponse_PolicyRevisionId = &sPutResourcePolicyResponse_PolicyRevisionId
-
-var StartDataIngestionJobRequest = &sStartDataIngestionJobRequest
-var StartDataIngestionJobRequest_DatasetName = &sStartDataIngestionJobRequest_DatasetName
-var StartDataIngestionJobRequest_IngestionInputConfiguration = &sStartDataIngestionJobRequest_IngestionInputConfiguration
-var StartDataIngestionJobRequest_RoleArn = &sStartDataIngestionJobRequest_RoleArn
-var StartDataIngestionJobRequest_ClientToken = &sStartDataIngestionJobRequest_ClientToken
-
-var StartDataIngestionJobResponse = &sStartDataIngestionJobResponse
-var StartDataIngestionJobResponse_JobId = &sStartDataIngestionJobResponse_JobId
-var StartDataIngestionJobResponse_Status = &sStartDataIngestionJobResponse_Status
-
-var StartInferenceSchedulerRequest = &sStartInferenceSchedulerRequest
-var StartInferenceSchedulerRequest_InferenceSchedulerName = &sStartInferenceSchedulerRequest_InferenceSchedulerName
-
-var StartInferenceSchedulerResponse = &sStartInferenceSchedulerResponse
-var StartInferenceSchedulerResponse_ModelArn = &sStartInferenceSchedulerResponse_ModelArn
-var StartInferenceSchedulerResponse_ModelName = &sStartInferenceSchedulerResponse_ModelName
-var StartInferenceSchedulerResponse_InferenceSchedulerName = &sStartInferenceSchedulerResponse_InferenceSchedulerName
-var StartInferenceSchedulerResponse_InferenceSchedulerArn = &sStartInferenceSchedulerResponse_InferenceSchedulerArn
-var StartInferenceSchedulerResponse_Status = &sStartInferenceSchedulerResponse_Status
-
-var StartRetrainingSchedulerRequest = &sStartRetrainingSchedulerRequest
-var StartRetrainingSchedulerRequest_ModelName = &sStartRetrainingSchedulerRequest_ModelName
-
-var StartRetrainingSchedulerResponse = &sStartRetrainingSchedulerResponse
-var StartRetrainingSchedulerResponse_ModelName = &sStartRetrainingSchedulerResponse_ModelName
-var StartRetrainingSchedulerResponse_ModelArn = &sStartRetrainingSchedulerResponse_ModelArn
-var StartRetrainingSchedulerResponse_Status = &sStartRetrainingSchedulerResponse_Status
-
-var StopInferenceSchedulerRequest = &sStopInferenceSchedulerRequest
-var StopInferenceSchedulerRequest_InferenceSchedulerName = &sStopInferenceSchedulerRequest_InferenceSchedulerName
-
-var StopInferenceSchedulerResponse = &sStopInferenceSchedulerResponse
-var StopInferenceSchedulerResponse_ModelArn = &sStopInferenceSchedulerResponse_ModelArn
-var StopInferenceSchedulerResponse_ModelName = &sStopInferenceSchedulerResponse_ModelName
-var StopInferenceSchedulerResponse_InferenceSchedulerName = &sStopInferenceSchedulerResponse_InferenceSchedulerName
-var StopInferenceSchedulerResponse_InferenceSchedulerArn = &sStopInferenceSchedulerResponse_InferenceSchedulerArn
-var StopInferenceSchedulerResponse_Status = &sStopInferenceSchedulerResponse_Status
-
-var StopRetrainingSchedulerRequest = &sStopRetrainingSchedulerRequest
-var StopRetrainingSchedulerRequest_ModelName = &sStopRetrainingSchedulerRequest_ModelName
-
-var StopRetrainingSchedulerResponse = &sStopRetrainingSchedulerResponse
-var StopRetrainingSchedulerResponse_ModelName = &sStopRetrainingSchedulerResponse_ModelName
-var StopRetrainingSchedulerResponse_ModelArn = &sStopRetrainingSchedulerResponse_ModelArn
-var StopRetrainingSchedulerResponse_Status = &sStopRetrainingSchedulerResponse_Status
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateActiveModelVersionRequest = &sUpdateActiveModelVersionRequest
-var UpdateActiveModelVersionRequest_ModelName = &sUpdateActiveModelVersionRequest_ModelName
-var UpdateActiveModelVersionRequest_ModelVersion = &sUpdateActiveModelVersionRequest_ModelVersion
-
-var UpdateActiveModelVersionResponse = &sUpdateActiveModelVersionResponse
-var UpdateActiveModelVersionResponse_ModelName = &sUpdateActiveModelVersionResponse_ModelName
-var UpdateActiveModelVersionResponse_ModelArn = &sUpdateActiveModelVersionResponse_ModelArn
-var UpdateActiveModelVersionResponse_CurrentActiveVersion = &sUpdateActiveModelVersionResponse_CurrentActiveVersion
-var UpdateActiveModelVersionResponse_PreviousActiveVersion = &sUpdateActiveModelVersionResponse_PreviousActiveVersion
-var UpdateActiveModelVersionResponse_CurrentActiveVersionArn = &sUpdateActiveModelVersionResponse_CurrentActiveVersionArn
-var UpdateActiveModelVersionResponse_PreviousActiveVersionArn = &sUpdateActiveModelVersionResponse_PreviousActiveVersionArn
-
-var UpdateInferenceSchedulerRequest = &sUpdateInferenceSchedulerRequest
-var UpdateInferenceSchedulerRequest_InferenceSchedulerName = &sUpdateInferenceSchedulerRequest_InferenceSchedulerName
-var UpdateInferenceSchedulerRequest_DataDelayOffsetInMinutes = &sUpdateInferenceSchedulerRequest_DataDelayOffsetInMinutes
-var UpdateInferenceSchedulerRequest_DataUploadFrequency = &sUpdateInferenceSchedulerRequest_DataUploadFrequency
-var UpdateInferenceSchedulerRequest_DataInputConfiguration = &sUpdateInferenceSchedulerRequest_DataInputConfiguration
-var UpdateInferenceSchedulerRequest_DataOutputConfiguration = &sUpdateInferenceSchedulerRequest_DataOutputConfiguration
-var UpdateInferenceSchedulerRequest_RoleArn = &sUpdateInferenceSchedulerRequest_RoleArn
-
-var UpdateLabelGroupRequest = &sUpdateLabelGroupRequest
-var UpdateLabelGroupRequest_LabelGroupName = &sUpdateLabelGroupRequest_LabelGroupName
-var UpdateLabelGroupRequest_FaultCodes = &sUpdateLabelGroupRequest_FaultCodes
-
-var UpdateModelRequest = &sUpdateModelRequest
-var UpdateModelRequest_ModelName = &sUpdateModelRequest_ModelName
-var UpdateModelRequest_LabelsInputConfiguration = &sUpdateModelRequest_LabelsInputConfiguration
-var UpdateModelRequest_RoleArn = &sUpdateModelRequest_RoleArn
-var UpdateModelRequest_ModelDiagnosticsOutputConfiguration = &sUpdateModelRequest_ModelDiagnosticsOutputConfiguration
-
-var UpdateRetrainingSchedulerRequest = &sUpdateRetrainingSchedulerRequest
-var UpdateRetrainingSchedulerRequest_ModelName = &sUpdateRetrainingSchedulerRequest_ModelName
-var UpdateRetrainingSchedulerRequest_RetrainingStartDate = &sUpdateRetrainingSchedulerRequest_RetrainingStartDate
-var UpdateRetrainingSchedulerRequest_RetrainingFrequency = &sUpdateRetrainingSchedulerRequest_RetrainingFrequency
-var UpdateRetrainingSchedulerRequest_LookbackWindow = &sUpdateRetrainingSchedulerRequest_LookbackWindow
-var UpdateRetrainingSchedulerRequest_PromoteMode = &sUpdateRetrainingSchedulerRequest_PromoteMode
-
-var AWSLookoutEquipmentFrontendService = &smithy.ServiceSchema{Schema: &s_AWSLookoutEquipmentFrontendService, Version: "2020-12-15"}
+var sFAbL = s(&iFAbL, nil, nil, kO, &eFAbL)
+var s6Fi9 = s(&i6Fi9, nil, nil, kO, &e6Fi9)
+var sQ2S8 = s(&iQ2S8, nil, nil, kO, &eQ2S8)
+var swFO8 = s(&iwFO8, nil, nil, kO, &ewFO8)
+var sZ0ck = s(&iZ0ck, nil, nil, kO, &eZ0ck)
+var sfKZh = s(&ifKZh, nil, nil, kO, &efKZh)
+var swXFO = s(&iwXFO, nil, nil, kO, &ewXFO)
+var st4eT = s(&it4eT, nil, nil, kO, &et4eT)
+var sE0CD = s(&iE0CD, nil, nil, kO, &eE0CD)
+var slLio = s(&ilLio, nil, nil, kO, &elLio)
+var sGRMu = s(&iGRMu, nil, nil, kO, &eGRMu)
+var s3kzo = s(&i3kzo, nil, nil, kO, &e3kzo)
+var sGqBL = s(&iGqBL, nil, nil, kO, &eGqBL)
+var sKjlE = s(&iKjlE, nil, nil, kO, &eKjlE)
+var saShK = s(&iaShK, nil, nil, kO, &eaShK)
+var s5r40 = s(&i5r40, nil, nil, kO, &e5r40)
+var sflNY = s(&iflNY, nil, nil, kO, &eflNY)
+var sdigW = s(&idigW, nil, nil, kO, &edigW)
+var sDqCS = s(&iDqCS, nil, nil, kO, &eDqCS)
+var sIhqV = s(&iIhqV, nil, nil, kO, &eIhqV)
+var sThXo = s(&iThXo, nil, nil, kO, &eThXo)
+var snsVN = s(&insVN, nil, nil, kO, &ensVN)
+var sJq7p = s(&iJq7p, nil, nil, kO, &eJq7p)
+var sDzAi = s(&iDzAi, nil, nil, kO, &eDzAi)
+var sHPS2 = s(&iHPS2, nil, nil, kO, &eHPS2)
+var sVarM = s(&iVarM, nil, nil, kO, &eVarM)
+var s2UgH = s(&i2UgH, nil, nil, kO, &e2UgH)
+var sv8D5 = s(&iv8D5, nil, nil, kO, &ev8D5)
+var svw9Z = s(&ivw9Z, nil, nil, kO, &evw9Z)
+var sxoqk = s(&ixoqk, nil, nil, kO, &exoqk)
+var sNQdZ = s(&iNQdZ, nil, nil, kO, &eNQdZ)
+var s0Tpz = s(&i0Tpz, nil, nil, kO, &e0Tpz)
+var s3NEf = s(&i3NEf, nil, nil, kO, &e3NEf)
+var sMVEd = s(&iMVEd, nil, nil, kO, &eMVEd)
+var sPSHo = s(&iPSHo, nil, nil, kO, &ePSHo)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var soTjO = s(&ioTjO, nil, nil, kO, &eoTjO)
+var sQWLO = s(&iQWLO, nil, nil, kO, &eQWLO)
+var s6kEy = s(&i6kEy, nil, nil, kO, &e6kEy)
+var sDk5I = s(&iDk5I, nil, nil, kO, &eDk5I)
+var sXlxF = s(&iXlxF, nil, nil, kO, &eXlxF)
+var s7OnB = s(&i7OnB, nil, nil, kO, &e7OnB)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var spWGW = s(&ipWGW, nil, nil, kO, &epWGW)
+var sw4n9 = s(&iw4n9, nil, nil, kO, &ew4n9)
+var sWd2J = s(&iWd2J, nil, nil, kO, &eWd2J)
+var sxTDo = s(&ixTDo, nil, nil, kO, &exTDo)
+var spOo0 = s(&ipOo0, nil, nil, kO, &epOo0)
+var sK8Zd = s(&iK8Zd, nil, nil, kV, &eK8Zd)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &idj65, nil, nil, ks, &exSnA)
+var srb0l = s(&irb0l, nil, nil, ks, &erb0l)
+var sE7ta = s(&iE7ta, &mE7ta, nil, ke, &eE7ta)
+var si9X7 = f("MODEL_PROMOTED", &pUnit, nil, nil, kT, &ei9X7)
+var s0PJk = f("MODEL_NOT_PROMOTED", &pUnit, nil, nil, kT, &e0PJk)
+var snCjR = f("RETRAINING_INTERNAL_ERROR", &pUnit, nil, nil, kT, &enCjR)
+var sDpn8 = f("RETRAINING_CUSTOMER_ERROR", &pUnit, nil, nil, kT, &eDpn8)
+var sq8C5 = f("RETRAINING_CANCELLED", &pUnit, nil, nil, kT, &eq8C5)
+var sK6Hj = s(&iK6Hj, nil, nil, ks, &eK6Hj)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sdj65 = s(&idj65, nil, nil, ks, &edj65)
+var sn1mE = s(&in1mE, &mn1mE, nil, kT, &en1mE)
+var s5LM6 = f("Status", &ieD3H, &meD3H, nil, ke, &e5LM6)
+var sR32f = f("NumberOfCategory", &iaffA, nil, nil, ki, &eR32f)
+var srkDD = s(&irkDD, nil, nil, ks, &erkDD)
+var shWiB = s(&ihWiB, nil, nil, ks, &ehWiB)
+var sqrSf = s(&iqrSf, nil, nil, ks, &eqrSf)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sNc7w = f("Message", &idj65, nil, nil, ks, &eNc7w)
+var sq35A = s(&iq35A, &mq35A, nil, kT, &eq35A)
+var sPont = f("Count", &iaffA, nil, nil, ki, &ePont)
+var skNrm = f("Percentage", &iCA4B, nil, nil, kf, &ekNrm)
+var sraXx = s(&iraXx, nil, nil, kl, &eraXx)
+var svfxU = s(&ivfxU, &mvfxU, nil, kL, &evfxU)
+var sgeJa = f("member", &iZQWI, &mZQWI, nil, kT, &egeJa)
+var sZQWI = s(&iZQWI, &mZQWI, nil, kT, &eZQWI)
+var sM9d1 = f("JobId", &iuf87, nil, nil, ks, &eM9d1)
+var sYZ6Y = f("DatasetName", &iP0jA, nil, nil, ks, &eYZ6Y)
+var sE9dC = f("DatasetArn", &iyabk, nil, nil, ks, &eE9dC)
+var sBQAu = f("IngestionInputConfiguration", &io9H2, &mo9H2, nil, kT, &eBQAu)
+var sqhKy = f("Status", &iwYgG, &mwYgG, nil, ke, &eqhKy)
+var sAN9Y = s(&iAN9Y, &mAN9Y, nil, kT, &eAN9Y)
+var sjlqy = f("TargetSamplingRate", &iqPJK, &mqPJK, nil, ke, &ejlqy)
+var s7VxM = s(&i7VxM, &m7VxM, nil, kT, &e7VxM)
+var sOcFk = f("InsufficientSensorData", &iruV4, &mruV4, nil, kT, &eOcFk)
+var schyz = f("MissingSensorData", &iYxOc, &mYxOc, nil, kT, &echyz)
+var sA4nD = f("InvalidSensorData", &iaLht, &maLht, nil, kT, &eA4nD)
+var sd0bo = f("UnsupportedTimestamps", &iFqfX, &mFqfX, nil, kT, &ed0bo)
+var sOeiJ = f("DuplicateTimestamps", &iyLNp, &myLNp, nil, kT, &eOeiJ)
+var syabk = s(&iyabk, nil, nil, ks, &eyabk)
+var sfay4 = s(&ifay4, nil, nil, ks, &efay4)
+var sP0jA = s(&iP0jA, nil, nil, ks, &eP0jA)
+var stbEu = s(&itbEu, &mtbEu, nil, kT, &etbEu)
+var sVSkj = f("InlineDataSchema", &i608E, nil, &t3, ks, &eVSkj)
+var sTdsX = s(&iTdsX, &mTdsX, nil, ke, &eTdsX)
+var s2TIt = f("CREATED", &pUnit, nil, nil, kT, &e2TIt)
+var suaF0 = f("INGESTION_IN_PROGRESS", &pUnit, nil, nil, kT, &euaF0)
+var sfXa3 = f("ACTIVE", &pUnit, nil, nil, kT, &efXa3)
+var swPqI = f("IMPORT_IN_PROGRESS", &pUnit, nil, nil, kT, &ewPqI)
+var sI8A2 = s(&iI8A2, &mI8A2, nil, kL, &eI8A2)
+var sH1Cz = f("member", &i5Xbx, &m5Xbx, nil, kT, &eH1Cz)
+var s5Xbx = s(&i5Xbx, &m5Xbx, nil, kT, &e5Xbx)
+var sK366 = f("DatasetName", &iP0jA, nil, nil, ks, &eK366)
+var s2lCt = f("DatasetArn", &iyabk, nil, nil, ks, &e2lCt)
+var sJpkg = f("Status", &iTdsX, &mTdsX, nil, ke, &eJpkg)
+var scT0j = f("CreatedAt", &inIVj, nil, nil, kt, &ecT0j)
+var srVxe = s(&irVxe, nil, nil, kl, &erVxe)
+var sxvxv = s(&ixvxv, &mxvxv, nil, ke, &exvxv)
+var s1yV2 = f("PT5M", &pUnit, nil, nil, kT, &e1yV2)
+var segza = f("PT10M", &pUnit, nil, nil, kT, &eegza)
+var sigpz = f("PT15M", &pUnit, nil, nil, kT, &eigpz)
+var sKute = f("PT30M", &pUnit, nil, nil, kT, &eKute)
+var sPHcD = f("PT1H", &pUnit, nil, nil, kT, &ePHcD)
+var syLNp = s(&iyLNp, &myLNp, nil, kT, &eyLNp)
+var sJove = f("TotalNumberOfDuplicateTimestamps", &iaffA, nil, nil, ki, &eJove)
+var srCtw = s(&irCtw, nil, nil, ks, &erCtw)
+var seWUS = s(&ieWUS, nil, nil, kl, &eeWUS)
+var sOTTg = s(&iOTTg, nil, nil, ks, &eOTTg)
+var sSquf = s(&iSquf, &mSquf, nil, kL, &eSquf)
+var sepXF = f("member", &iOTTg, nil, nil, ks, &eepXF)
+var sUWTX = s(&iUWTX, nil, nil, ks, &eUWTX)
+var sCA4B = s(&iCA4B, nil, nil, kf, &eCA4B)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sN02S = s(&iN02S, nil, nil, ks, &eN02S)
+var s6p7r = s(&i6p7r, &m6p7r, nil, ke, &e6p7r)
+var selKh = f("NO_IMPORT", &pUnit, nil, nil, kT, &eelKh)
+var sYWvs = f("ADD_WHEN_EMPTY", &pUnit, nil, nil, kT, &eYWvs)
+var siQsj = f("OVERWRITE", &pUnit, nil, nil, kT, &eiQsj)
+var stTRI = s(&itTRI, &mtTRI, nil, kL, &etTRI)
+var s3ZDw = f("member", &il4pa, &ml4pa, nil, kT, &e3ZDw)
+var sl4pa = s(&il4pa, &ml4pa, nil, kT, &el4pa)
+var sLt8E = f("InferenceSchedulerArn", &ihYu6, nil, nil, ks, &eLt8E)
+var sF3Es = f("InferenceSchedulerName", &iBEjJ, nil, nil, ks, &eF3Es)
+var s4saP = f("EventStartTime", &inIVj, nil, nil, kt, &e4saP)
+var szJw7 = f("EventEndTime", &inIVj, nil, nil, kt, &ezJw7)
+var s6wyd = f("Diagnostics", &isN8X, nil, nil, ks, &e6wyd)
+var slbF5 = f("EventDurationInSeconds", &ieWUS, nil, nil, kl, &elbF5)
+var sZKCi = s(&iZKCi, &mZKCi, nil, ke, &eZKCi)
+var sG8in = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eG8in)
+var sX84a = f("SUCCESS", &pUnit, nil, nil, kT, &eX84a)
+var sWBfc = f("FAILED", &pUnit, nil, nil, kT, &eWBfc)
+var ssBuK = s(&isBuK, &msBuK, nil, kL, &esBuK)
+var sG3bu = f("member", &i9H2i, &m9H2i, nil, kT, &eG3bu)
+var s9H2i = s(&i9H2i, &m9H2i, nil, kT, &e9H2i)
+var sSx2M = f("ModelName", &isi64, nil, nil, ks, &eSx2M)
+var sMbTX = f("ModelArn", &ijVUv, nil, nil, ks, &eMbTX)
+var sKZhk = f("InferenceSchedulerName", &iBEjJ, nil, nil, ks, &eKZhk)
+var s3BNI = f("InferenceSchedulerArn", &ihYu6, nil, nil, ks, &e3BNI)
+var sFhnd = f("ScheduledStartTime", &inIVj, nil, nil, kt, &eFhnd)
+var sUK0k = f("DataStartTime", &inIVj, nil, nil, kt, &eUK0k)
+var sd1oA = f("DataEndTime", &inIVj, nil, nil, kt, &ed1oA)
+var sv3v0 = f("DataInputConfiguration", &iiNbr, &miNbr, nil, kT, &ev3v0)
+var sH9QQ = f("DataOutputConfiguration", &iy7Su, &my7Su, nil, kT, &eH9QQ)
+var syNFH = f("CustomerResultObject", &i7fW7, &m7fW7, nil, kT, &eyNFH)
+var stwcf = f("Status", &iZKCi, &mZKCi, nil, ke, &etwcf)
+var s4NNA = f("FailedReason", &idj65, nil, nil, ks, &e4NNA)
+var sbCbd = f("ModelVersion", &io6Di, nil, nil, kl, &ebCbd)
+var sYQxl = f("ModelVersionArn", &ijRH0, nil, nil, ks, &eYQxl)
+var siNbr = s(&iiNbr, &miNbr, nil, kT, &eiNbr)
+var sEgkT = f("S3InputConfiguration", &iqooc, &mqooc, nil, kT, &eEgkT)
+var sunP2 = f("InputTimeZoneOffset", &ivdt4, nil, nil, ks, &eunP2)
+var sJR9x = f("InferenceInputNameConfiguration", &i0apo, &m0apo, nil, kT, &eJR9x)
+var s0apo = s(&i0apo, &m0apo, nil, kT, &e0apo)
+var sVT18 = f("TimestampFormat", &iUWTX, nil, nil, ks, &eVT18)
+var s6cwQ = f("ComponentTimestampDelimiter", &iqrSf, nil, nil, ks, &e6cwQ)
+var sy7Su = s(&iy7Su, &my7Su, nil, kT, &ey7Su)
+var sFDgX = f("S3OutputConfiguration", &ivato, &mvato, nil, kT, &eFDgX)
+var sM2NA = f("KmsKeyId", &iJtWu, nil, nil, ks, &eM2NA)
+var sqooc = s(&iqooc, &mqooc, nil, kT, &eqooc)
+var sXjDu = f("Bucket", &iQbiU, nil, nil, ks, &eXjDu)
+var sASVs = f("Prefix", &iHwmy, nil, nil, ks, &eASVs)
+var svato = s(&ivato, &mvato, nil, kT, &evato)
+var skQQ2 = f("Bucket", &iQbiU, nil, nil, ks, &ekQQ2)
+var sHpE3 = f("Prefix", &iHwmy, nil, nil, ks, &eHpE3)
+var shYu6 = s(&ihYu6, nil, nil, ks, &ehYu6)
+var soeZN = s(&ioeZN, nil, nil, ks, &eoeZN)
+var sBEjJ = s(&iBEjJ, nil, nil, ks, &eBEjJ)
+var sYjAH = s(&iYjAH, &mYjAH, nil, ke, &eYjAH)
+var svBSI = f("PENDING", &pUnit, nil, nil, kT, &evBSI)
+var sV7f1 = f("RUNNING", &pUnit, nil, nil, kT, &eV7f1)
+var sg30C = f("STOPPING", &pUnit, nil, nil, kT, &eg30C)
+var s4CuI = f("STOPPED", &pUnit, nil, nil, kT, &e4CuI)
+var shICO = s(&ihICO, &mhICO, nil, kL, &ehICO)
+var s1ULG = f("member", &i73d2, &m73d2, nil, kT, &e1ULG)
+var s73d2 = s(&i73d2, &m73d2, nil, kT, &e73d2)
+var sKiuh = f("ModelName", &isi64, nil, nil, ks, &eKiuh)
+var safcQ = f("ModelArn", &ijVUv, nil, nil, ks, &eafcQ)
+var sLHNp = f("InferenceSchedulerName", &iBEjJ, nil, nil, ks, &eLHNp)
+var s5Zxp = f("InferenceSchedulerArn", &ihYu6, nil, nil, ks, &e5Zxp)
+var sxXUl = f("Status", &iYjAH, &mYjAH, nil, ke, &exXUl)
+var sOp2f = f("DataDelayOffsetInMinutes", &iraXx, nil, nil, kl, &eOp2f)
+var sZB8Q = f("DataUploadFrequency", &ixvxv, &mxvxv, nil, ke, &eZB8Q)
+var scFpb = f("LatestInferenceResult", &i2nb8, &m2nb8, nil, ke, &ecFpb)
+var sxLYp = s(&ixLYp, &mxLYp, nil, kT, &exLYp)
+var sqEHn = f("TotalNumberOfFiles", &iaffA, nil, nil, ki, &eqEHn)
+var srhNE = f("IngestedNumberOfFiles", &iaffA, nil, nil, ki, &erhNE)
+var sh3K1 = f("DiscardedFiles", &i5f6k, &m5f6k, nil, kL, &eh3K1)
+var so9H2 = s(&io9H2, &mo9H2, nil, kT, &eo9H2)
+var s9P5v = f("S3InputConfiguration", &i8m58, &m8m58, nil, kT, &e9P5v)
+var suf87 = s(&iuf87, nil, nil, ks, &euf87)
+var swYgG = s(&iwYgG, &mwYgG, nil, ke, &ewYgG)
+var sMJ3V = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eMJ3V)
+var sL77O = f("SUCCESS", &pUnit, nil, nil, kT, &eL77O)
+var sAP1t = f("FAILED", &pUnit, nil, nil, kT, &eAP1t)
+var sTRDP = f("IMPORT_IN_PROGRESS", &pUnit, nil, nil, kT, &eTRDP)
+var s8m58 = s(&i8m58, &m8m58, nil, kT, &e8m58)
+var sJsC2 = f("Bucket", &iQbiU, nil, nil, ks, &eJsC2)
+var sfHag = f("Prefix", &iHwmy, nil, nil, ks, &efHag)
+var sDgJ6 = f("KeyPattern", &i9HzV, nil, nil, ks, &eDgJ6)
+var seSEt = s(&ieSEt, nil, nil, ks, &eeSEt)
+var sruV4 = s(&iruV4, &mruV4, nil, kT, &eruV4)
+var sFqWs = f("MissingCompleteSensorData", &iGYJP, &mGYJP, nil, kT, &eFqWs)
+var sa3rr = f("SensorsWithShortDateRange", &ifaHE, &mfaHE, nil, kT, &ea3rr)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var svx6u = f("Message", &idj65, nil, nil, ks, &evx6u)
+var saLht = s(&iaLht, &maLht, nil, kT, &eaLht)
+var s7RiR = f("AffectedSensorCount", &iaffA, nil, nil, ki, &e7RiR)
+var swgyd = f("TotalNumberOfInvalidValues", &iaffA, nil, nil, ki, &ewgyd)
+var s9HzV = s(&i9HzV, nil, nil, ks, &e9HzV)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sP7nK = s(&iP7nK, nil, nil, ks, &eP7nK)
+var sZ1wi = s(&iZ1wi, nil, nil, ks, &eZ1wi)
+var snkWX = s(&inkWX, &mnkWX, nil, kL, &enkWX)
+var s2fy0 = f("member", &ie87C, &me87C, nil, kT, &e2fy0)
+var se87C = s(&ie87C, &me87C, nil, kT, &ee87C)
+var sCyuE = f("LabelGroupName", &iZ1wi, nil, nil, ks, &eCyuE)
+var s0YxD = f("LabelGroupArn", &iP7nK, nil, nil, ks, &e0YxD)
+var sN10B = f("CreatedAt", &inIVj, nil, nil, kt, &eN10B)
+var sqJtc = f("UpdatedAt", &inIVj, nil, nil, kt, &eqJtc)
+var sZPFk = s(&iZPFk, nil, nil, ks, &eZPFk)
+var sGjDO = s(&iGjDO, &mGjDO, nil, ke, &eGjDO)
+var sjtJi = f("ANOMALY", &pUnit, nil, nil, kT, &ejtJi)
+var sRRUc = f("NO_ANOMALY", &pUnit, nil, nil, kT, &eRRUc)
+var sm1XY = f("NEUTRAL", &pUnit, nil, nil, kT, &em1XY)
+var sXoTa = s(&iXoTa, &mXoTa, nil, kT, &eXoTa)
+var s4Sxg = f("S3InputConfiguration", &iao3h, &mao3h, nil, kT, &e4Sxg)
+var s0mRm = f("LabelGroupName", &iZ1wi, nil, nil, ks, &e0mRm)
+var sao3h = s(&iao3h, &mao3h, nil, kT, &eao3h)
+var sCQ77 = f("Bucket", &iQbiU, nil, nil, ks, &eCQ77)
+var sVeiQ = f("Prefix", &iHwmy, nil, nil, ks, &eVeiQ)
+var s5xZw = s(&i5xZw, &m5xZw, nil, kL, &e5xZw)
+var sl7VL = f("member", &iUvN2, &mUvN2, nil, kT, &el7VL)
+var sUvN2 = s(&iUvN2, &mUvN2, nil, kT, &eUvN2)
+var siFHx = f("LabelGroupName", &iZ1wi, nil, nil, ks, &eiFHx)
+var spNzt = f("LabelId", &iZPFk, nil, nil, ks, &epNzt)
+var sRNih = f("LabelGroupArn", &iP7nK, nil, nil, ks, &eRNih)
+var sVAdP = f("StartTime", &inIVj, nil, nil, kt, &eVAdP)
+var sGvVM = f("EndTime", &inIVj, nil, nil, kt, &eGvVM)
+var sS5Hd = f("Rating", &iGjDO, &mGjDO, nil, ke, &eS5Hd)
+var sBU8k = f("FaultCode", &iOTTg, nil, nil, ks, &eBU8k)
+var shmZs = f("Equipment", &irCtw, nil, nil, ks, &ehmZs)
+var sQpWw = f("CreatedAt", &inIVj, nil, nil, kt, &eQpWw)
+var sUIbU = s(&iUIbU, &mUIbU, nil, kT, &eUIbU)
+var sBoiG = f("Status", &ieD3H, &meD3H, nil, ke, &eBoiG)
+var sTS6g = f("NumberOfLargeTimestampGaps", &iaffA, nil, nil, ki, &eTS6g)
+var sOeEK = f("MaxTimestampGapInDays", &iaffA, nil, nil, ki, &eOeEK)
+var s2nb8 = s(&i2nb8, &m2nb8, nil, ke, &e2nb8)
+var smlzd = f("ANOMALOUS", &pUnit, nil, nil, kT, &emlzd)
+var sjkaQ = f("NORMAL", &pUnit, nil, nil, kT, &ejkaQ)
+var s5f6k = s(&i5f6k, &m5f6k, nil, kL, &e5f6k)
+var sZtYg = f("member", &i7fW7, &m7fW7, nil, kT, &eZtYg)
+var sgWrc = s(&igWrc, nil, nil, ks, &egWrc)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sGYJP = s(&iGYJP, &mGYJP, nil, kT, &eGYJP)
+var sL4RQ = f("AffectedSensorCount", &iaffA, nil, nil, ki, &eL4RQ)
+var sYxOc = s(&iYxOc, &mYxOc, nil, kT, &eYxOc)
+var s9NEd = f("AffectedSensorCount", &iaffA, nil, nil, ki, &e9NEd)
+var skFLq = f("TotalNumberOfMissingValues", &iaffA, nil, nil, ki, &ekFLq)
+var sjVUv = s(&ijVUv, nil, nil, ks, &ejVUv)
+var sAm5w = s(&iAm5w, &mAm5w, nil, kT, &eAm5w)
+var sAYpA = f("S3OutputConfiguration", &i1stp, &m1stp, nil, kT, &eAYpA)
+var sxgRO = f("KmsKeyId", &iJtWu, nil, nil, ks, &exgRO)
+var s1stp = s(&i1stp, &m1stp, nil, kT, &e1stp)
+var sxRiB = f("Bucket", &iQbiU, nil, nil, ks, &exRiB)
+var s0Jhw = f("Prefix", &iHwmy, nil, nil, ks, &e0Jhw)
+var ssN8X = s(&isN8X, nil, nil, ks, &esN8X)
+var ssi64 = s(&isi64, nil, nil, ks, &esi64)
+var s8xaB = s(&i8xaB, &m8xaB, nil, ke, &e8xaB)
+var svU5n = f("MANAGED", &pUnit, nil, nil, kT, &evU5n)
+var sjl3x = f("MANUAL", &pUnit, nil, nil, kT, &ejl3x)
+var sTfHb = s(&iTfHb, &mTfHb, nil, ke, &eTfHb)
+var sL9fd = f("QUALITY_THRESHOLD_MET", &pUnit, nil, nil, kT, &eL9fd)
+var s9wu0 = f("CANNOT_DETERMINE_QUALITY", &pUnit, nil, nil, kT, &e9wu0)
+var sQ5bC = f("POOR_QUALITY_DETECTED", &pUnit, nil, nil, kT, &eQ5bC)
+var sqCM2 = s(&iqCM2, &mqCM2, nil, ke, &eqCM2)
+var saAwi = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eaAwi)
+var sghOs = f("SUCCESS", &pUnit, nil, nil, kT, &eghOs)
+var sStHO = f("FAILED", &pUnit, nil, nil, kT, &eStHO)
+var sgG4K = f("IMPORT_IN_PROGRESS", &pUnit, nil, nil, kT, &egG4K)
+var su2ry = s(&iu2ry, &mu2ry, nil, kL, &eu2ry)
+var s5OaY = f("member", &ir1ww, &mr1ww, nil, kT, &e5OaY)
+var sr1ww = s(&ir1ww, &mr1ww, nil, kT, &er1ww)
+var s9bdr = f("ModelName", &isi64, nil, nil, ks, &e9bdr)
+var si86y = f("ModelArn", &ijVUv, nil, nil, ks, &ei86y)
+var sksjc = f("DatasetName", &iP0jA, nil, nil, ks, &eksjc)
+var s92qJ = f("DatasetArn", &iyabk, nil, nil, ks, &e92qJ)
+var sMora = f("Status", &iqCM2, &mqCM2, nil, ke, &eMora)
+var szqJh = f("CreatedAt", &inIVj, nil, nil, kt, &ezqJh)
+var sJPLa = f("ActiveModelVersion", &io6Di, nil, nil, kl, &eJPLa)
+var sHVUg = f("ActiveModelVersionArn", &ijRH0, nil, nil, ks, &eHVUg)
+var svzsu = f("LatestScheduledRetrainingStatus", &iJjUD, &mJjUD, nil, ke, &evzsu)
+var sqq2D = f("LatestScheduledRetrainingModelVersion", &io6Di, nil, nil, kl, &eqq2D)
+var sAZf0 = f("LatestScheduledRetrainingStartTime", &inIVj, nil, nil, kt, &eAZf0)
+var sB8zy = f("NextScheduledRetrainingStartDate", &inIVj, nil, nil, kt, &eB8zy)
+var sK8ef = f("RetrainingSchedulerStatus", &inTY6, &mnTY6, nil, ke, &eK8ef)
+var sf3Ul = f("ModelDiagnosticsOutputConfiguration", &iAm5w, &mAm5w, nil, kT, &ef3Ul)
+var sUo8i = f("ModelQuality", &iTfHb, &mTfHb, nil, ke, &eUo8i)
+var so6Di = s(&io6Di, nil, nil, kl, &eo6Di)
+var sjRH0 = s(&ijRH0, nil, nil, ks, &ejRH0)
+var s21xY = s(&i21xY, &m21xY, nil, ke, &e21xY)
+var sOpaA = f("TRAINING", &pUnit, nil, nil, kT, &eOpaA)
+var skHZ0 = f("RETRAINING", &pUnit, nil, nil, kT, &ekHZ0)
+var s7TKr = f("IMPORT", &pUnit, nil, nil, kT, &e7TKr)
+var sJjUD = s(&iJjUD, &mJjUD, nil, ke, &eJjUD)
+var smBoP = f("IN_PROGRESS", &pUnit, nil, nil, kT, &emBoP)
+var smRCD = f("SUCCESS", &pUnit, nil, nil, kT, &emRCD)
+var szM69 = f("FAILED", &pUnit, nil, nil, kT, &ezM69)
+var siN7K = f("IMPORT_IN_PROGRESS", &pUnit, nil, nil, kT, &eiN7K)
+var sBrDg = f("CANCELED", &pUnit, nil, nil, kT, &eBrDg)
+var sgkhE = s(&igkhE, &mgkhE, nil, kL, &egkhE)
+var slLut = f("member", &idc8y, &mdc8y, nil, kT, &elLut)
+var sdc8y = s(&idc8y, &mdc8y, nil, kT, &edc8y)
+var stkHE = f("ModelName", &isi64, nil, nil, ks, &etkHE)
+var s68hj = f("ModelArn", &ijVUv, nil, nil, ks, &e68hj)
+var skbKi = f("ModelVersion", &io6Di, nil, nil, kl, &ekbKi)
+var s75jN = f("ModelVersionArn", &ijRH0, nil, nil, ks, &e75jN)
+var ssvjK = f("CreatedAt", &inIVj, nil, nil, kt, &esvjK)
+var s6g5z = f("Status", &iJjUD, &mJjUD, nil, ke, &e6g5z)
+var sqVjs = f("SourceType", &i21xY, &m21xY, nil, ke, &eqVjs)
+var szxMK = f("ModelQuality", &iTfHb, &mTfHb, nil, ke, &ezxMK)
+var smBCH = s(&imBCH, &mmBCH, nil, ke, &emBCH)
+var sjoGT = f("DECREASING", &pUnit, nil, nil, kT, &ejoGT)
+var sMWSb = f("INCREASING", &pUnit, nil, nil, kT, &eMWSb)
+var spqkM = f("STATIC", &pUnit, nil, nil, kT, &epqkM)
+var sK7Ln = s(&iK7Ln, &mK7Ln, nil, kT, &eK7Ln)
+var sy3Mb = f("Status", &ieD3H, &meD3H, nil, ke, &ey3Mb)
+var s74zi = f("Monotonicity", &imBCH, &mmBCH, nil, ke, &e74zi)
+var svCUL = s(&ivCUL, &mvCUL, nil, kT, &evCUL)
+var sC2mR = f("Status", &ieD3H, &meD3H, nil, ke, &eC2mR)
+var sJtWu = s(&iJtWu, nil, nil, ks, &eJtWu)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sLOly = s(&iLOly, nil, nil, ks, &eLOly)
+var sSqGL = s(&iSqGL, nil, nil, ks, &eSqGL)
+var svNMf = s(&ivNMf, nil, nil, ks, &evNMf)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &idj65, nil, nil, ks, &eYgrR)
+var sIXky = s(&iIXky, nil, nil, ks, &eIXky)
+var snTY6 = s(&inTY6, &mnTY6, nil, ke, &enTY6)
+var sX07S = f("PENDING", &pUnit, nil, nil, kT, &eX07S)
+var sZ6eg = f("RUNNING", &pUnit, nil, nil, kT, &eZ6eg)
+var sIeEb = f("STOPPING", &pUnit, nil, nil, kT, &eIeEb)
+var skBLS = f("STOPPED", &pUnit, nil, nil, kT, &ekBLS)
+var sEgqW = s(&iEgqW, &mEgqW, nil, kL, &eEgqW)
+var sSTFh = f("member", &irfPw, &mrfPw, nil, kT, &eSTFh)
+var srfPw = s(&irfPw, &mrfPw, nil, kT, &erfPw)
+var sYQbJ = f("ModelName", &isi64, nil, nil, ks, &eYQbJ)
+var sHeG5 = f("ModelArn", &ijVUv, nil, nil, ks, &eHeG5)
+var sXHNd = f("Status", &inTY6, &mnTY6, nil, ke, &eXHNd)
+var s45Xf = f("RetrainingStartDate", &inIVj, nil, nil, kt, &e45Xf)
+var sm5r6 = f("RetrainingFrequency", &iIXky, nil, nil, ks, &em5r6)
+var sDWkL = f("LookbackWindow", &igWrc, nil, nil, ks, &eDWkL)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var s7fW7 = s(&i7fW7, &m7fW7, nil, kT, &e7fW7)
+var sDI5c = f("Bucket", &iQbiU, nil, nil, ks, &eDI5c)
+var shx26 = f("Key", &iy6pM, nil, nil, ks, &ehx26)
+var sHwmy = s(&iHwmy, nil, nil, ks, &eHwmy)
+var s20ll = s(&i20ll, nil, nil, ks, &e20ll)
+var sL0JB = s(&iL0JB, &mL0JB, nil, kL, &eL0JB)
+var sd0sU = f("member", &ippIT, &mppIT, nil, kT, &ed0sU)
+var sppIT = s(&ippIT, &mppIT, nil, kT, &eppIT)
+var sdtaG = f("ComponentName", &ihWiB, nil, nil, ks, &edtaG)
+var s8y8J = f("SensorName", &i20ll, nil, nil, ks, &e8y8J)
+var s8Ufz = f("DataExists", &iQ92R, nil, nil, kz, &e8Ufz)
+var sp4yH = f("MissingValues", &iq35A, &mq35A, nil, kT, &ep4yH)
+var sA7pJ = f("InvalidValues", &iq35A, &mq35A, nil, kT, &eA7pJ)
+var stiZg = f("InvalidDateEntries", &iq35A, &mq35A, nil, kT, &etiZg)
+var s7rL0 = f("DuplicateTimestamps", &iq35A, &mq35A, nil, kT, &e7rL0)
+var sOwcr = f("CategoricalValues", &in1mE, &mn1mE, nil, kT, &eOwcr)
+var sRtB4 = f("MultipleOperatingModes", &ivCUL, &mvCUL, nil, kT, &eRtB4)
+var sn1cb = f("LargeTimestampGaps", &iUIbU, &mUIbU, nil, kT, &en1cb)
+var sCBW8 = f("MonotonicValues", &iK7Ln, &mK7Ln, nil, kT, &eCBW8)
+var sd17h = f("DataStartTime", &inIVj, nil, nil, kt, &ed17h)
+var sCPgq = f("DataEndTime", &inIVj, nil, nil, kt, &eCPgq)
+var sfaHE = s(&ifaHE, &mfaHE, nil, kT, &efaHE)
+var shDGN = f("AffectedSensorCount", &iaffA, nil, nil, ki, &ehDGN)
+var s0a0b = s(&i0a0b, &m0a0b, &t6, kT, &e0a0b)
+var sCqnO = f("Message", &idj65, nil, nil, ks, &eCqnO)
+var seD3H = s(&ieD3H, &meD3H, nil, ke, &eeD3H)
+var siChw = f("POTENTIAL_ISSUE_DETECTED", &pUnit, nil, nil, kT, &eiChw)
+var s8XPq = f("NO_ISSUE_DETECTED", &pUnit, nil, nil, kT, &e8XPq)
+var s608E = s(&i608E, nil, &t7, ks, &e608E)
+var sd2gp = s(&id2gp, nil, &t7, ks, &ed2gp)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sqPJK = s(&iqPJK, &mqPJK, nil, ke, &eqPJK)
+var s3PSP = f("PT1S", &pUnit, nil, nil, kT, &e3PSP)
+var sHUN8 = f("PT5S", &pUnit, nil, nil, kT, &eHUN8)
+var sVUwE = f("PT10S", &pUnit, nil, nil, kT, &eVUwE)
+var sdZQC = f("PT15S", &pUnit, nil, nil, kT, &edZQC)
+var sDDTs = f("PT30S", &pUnit, nil, nil, kT, &eDDTs)
+var sdliU = f("PT1M", &pUnit, nil, nil, kT, &edliU)
+var sAv9l = f("PT5M", &pUnit, nil, nil, kT, &eAv9l)
+var sRM8b = f("PT10M", &pUnit, nil, nil, kT, &eRM8b)
+var spjqJ = f("PT15M", &pUnit, nil, nil, kT, &epjqJ)
+var spBl5 = f("PT30M", &pUnit, nil, nil, kT, &epBl5)
+var sPIdu = f("PT1H", &pUnit, nil, nil, kT, &ePIdu)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var smGb8 = f("Message", &idj65, nil, nil, ks, &emGb8)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var svdt4 = s(&ivdt4, nil, nil, ks, &evdt4)
+var sFqfX = s(&iFqfX, &mFqfX, nil, kT, &eFqfX)
+var sIVDE = f("TotalNumberOfUnsupportedTimestamps", &iaffA, nil, nil, ki, &eIVDE)
+var sOfYK = s(&iOfYK, &mOfYK, &t9, kT, &eOfYK)
+var sd9Ix = f("Message", &idj65, nil, nil, ks, &ed9Ix)
+var stErr = s(&itErr, &mtErr, nil, kT, &etErr)
+var sis8S = f("DatasetName", &iP0jA, nil, nil, ks, &eis8S)
+var sH9Kr = f("DatasetSchema", &itbEu, &mtbEu, nil, kT, &eH9Kr)
+var sdGvh = f("ServerSideKmsKeyId", &iJtWu, nil, nil, ks, &edGvh)
+var sTBGS = f("ClientToken", &iN02S, nil, nil, ks, &eTBGS)
+var s0gu4 = f("Tags", &ivT8A, &mvT8A, nil, kL, &e0gu4)
+var seqKe = s(&ieqKe, &meqKe, nil, kT, &eeqKe)
+var skWUz = f("DatasetName", &iP0jA, nil, nil, ks, &ekWUz)
+var sX1s9 = f("DatasetArn", &iyabk, nil, nil, ks, &eX1s9)
+var sjCMU = f("Status", &iTdsX, &mTdsX, nil, ke, &ejCMU)
+var sFxH2 = s(&iFxH2, &mFxH2, nil, kT, &eFxH2)
+var sbYEo = f("ModelName", &isi64, nil, nil, ks, &ebYEo)
+var sn84G = f("InferenceSchedulerName", &iBEjJ, nil, nil, ks, &en84G)
+var sIph7 = f("DataDelayOffsetInMinutes", &iraXx, nil, nil, kl, &eIph7)
+var sKbFP = f("DataUploadFrequency", &ixvxv, &mxvxv, nil, ke, &eKbFP)
+var so9x8 = f("DataInputConfiguration", &iiNbr, &miNbr, nil, kT, &eo9x8)
+var s0P5n = f("DataOutputConfiguration", &iy7Su, &my7Su, nil, kT, &e0P5n)
+var sc8rI = f("RoleArn", &iXW48, nil, nil, ks, &ec8rI)
+var swIxf = f("ServerSideKmsKeyId", &iJtWu, nil, nil, ks, &ewIxf)
+var sWJEq = f("ClientToken", &iN02S, nil, nil, ks, &eWJEq)
+var s2moE = f("Tags", &ivT8A, &mvT8A, nil, kL, &e2moE)
+var sGAHI = s(&iGAHI, &mGAHI, nil, kT, &eGAHI)
+var sqvtj = f("InferenceSchedulerArn", &ihYu6, nil, nil, ks, &eqvtj)
+var s8ekU = f("InferenceSchedulerName", &iBEjJ, nil, nil, ks, &e8ekU)
+var s3fKd = f("Status", &iYjAH, &mYjAH, nil, ke, &e3fKd)
+var si8Dp = f("ModelQuality", &iTfHb, &mTfHb, nil, ke, &ei8Dp)
+var skMZs = s(&ikMZs, &mkMZs, nil, kT, &ekMZs)
+var shv2I = f("LabelGroupName", &iZ1wi, nil, nil, ks, &ehv2I)
+var syY9c = f("FaultCodes", &iSquf, &mSquf, nil, kL, &eyY9c)
+var szHb3 = f("ClientToken", &iN02S, nil, nil, ks, &ezHb3)
+var sv8Y0 = f("Tags", &ivT8A, &mvT8A, nil, kL, &ev8Y0)
+var sVYkn = s(&iVYkn, &mVYkn, nil, kT, &eVYkn)
+var saN0v = f("LabelGroupName", &iZ1wi, nil, nil, ks, &eaN0v)
+var ss2QP = f("LabelGroupArn", &iP7nK, nil, nil, ks, &es2QP)
+var sE9gN = s(&iE9gN, &mE9gN, nil, kT, &eE9gN)
+var sFXV9 = f("LabelGroupName", &iZ1wi, nil, nil, ks, &eFXV9)
+var sQBfQ = f("StartTime", &inIVj, nil, nil, kt, &eQBfQ)
+var sqmih = f("EndTime", &inIVj, nil, nil, kt, &eqmih)
+var ssV6K = f("Rating", &iGjDO, &mGjDO, nil, ke, &esV6K)
+var sLpG7 = f("FaultCode", &iOTTg, nil, nil, ks, &eLpG7)
+var sJEbQ = f("Notes", &irkDD, nil, nil, ks, &eJEbQ)
+var sG1g7 = f("Equipment", &irCtw, nil, nil, ks, &eG1g7)
+var sj4Gl = f("ClientToken", &iN02S, nil, nil, ks, &ej4Gl)
+var sgoqA = s(&igoqA, &mgoqA, nil, kT, &egoqA)
+var sfN8m = f("LabelId", &iZPFk, nil, nil, ks, &efN8m)
+var swMMi = s(&iwMMi, &mwMMi, nil, kT, &ewMMi)
+var sxrT1 = f("ModelName", &isi64, nil, nil, ks, &exrT1)
+var s7eZp = f("DatasetName", &ifay4, nil, nil, ks, &e7eZp)
+var s65RW = f("DatasetSchema", &itbEu, &mtbEu, nil, kT, &e65RW)
+var sIdb4 = f("LabelsInputConfiguration", &iXoTa, &mXoTa, nil, kT, &eIdb4)
+var s4Nco = f("ClientToken", &iN02S, nil, nil, ks, &e4Nco)
+var saLE0 = f("TrainingDataStartTime", &inIVj, nil, nil, kt, &eaLE0)
+var sU9PJ = f("TrainingDataEndTime", &inIVj, nil, nil, kt, &eU9PJ)
+var sbz4Z = f("EvaluationDataStartTime", &inIVj, nil, nil, kt, &ebz4Z)
+var sOwnG = f("EvaluationDataEndTime", &inIVj, nil, nil, kt, &eOwnG)
+var s0qEO = f("RoleArn", &iXW48, nil, nil, ks, &e0qEO)
+var sewqv = f("DataPreProcessingConfiguration", &iAN9Y, &mAN9Y, nil, kT, &eewqv)
+var srqRj = f("ServerSideKmsKeyId", &iJtWu, nil, nil, ks, &erqRj)
+var si53Z = f("Tags", &ivT8A, &mvT8A, nil, kL, &ei53Z)
+var sFSYK = f("OffCondition", &iLOly, nil, nil, ks, &eFSYK)
+var sRFln = f("ModelDiagnosticsOutputConfiguration", &iAm5w, &mAm5w, nil, kT, &eRFln)
+var sx7Xx = s(&ix7Xx, &mx7Xx, nil, kT, &ex7Xx)
+var sQ6xw = f("ModelArn", &ijVUv, nil, nil, ks, &eQ6xw)
+var seM0i = f("Status", &iqCM2, &mqCM2, nil, ke, &eeM0i)
+var s88t5 = s(&i88t5, &m88t5, nil, kT, &e88t5)
+var snQvX = f("ModelName", &isi64, nil, nil, ks, &enQvX)
+var sWx9t = f("RetrainingStartDate", &inIVj, nil, nil, kt, &eWx9t)
+var sbko9 = f("RetrainingFrequency", &iIXky, nil, nil, ks, &ebko9)
+var scvDR = f("LookbackWindow", &igWrc, nil, nil, ks, &ecvDR)
+var saQWD = f("PromoteMode", &i8xaB, &m8xaB, nil, ke, &eaQWD)
+var sxgAP = f("ClientToken", &iN02S, nil, nil, ks, &exgAP)
+var s4fmb = s(&i4fmb, &m4fmb, nil, kT, &e4fmb)
+var sANNU = f("ModelName", &isi64, nil, nil, ks, &eANNU)
+var sUFUq = f("ModelArn", &ijVUv, nil, nil, ks, &eUFUq)
+var sDVQl = f("Status", &inTY6, &mnTY6, nil, ke, &eDVQl)
+var s9MlC = s(&i9MlC, &m9MlC, nil, kT, &e9MlC)
+var swYGZ = f("DatasetName", &ifay4, nil, nil, ks, &ewYGZ)
+var sMPv6 = s(&iMPv6, &mMPv6, nil, kT, &eMPv6)
+var svGmG = f("InferenceSchedulerName", &ioeZN, nil, nil, ks, &evGmG)
+var svBtZ = s(&ivBtZ, &mvBtZ, nil, kT, &evBtZ)
+var s8xyF = f("LabelGroupName", &iZ1wi, nil, nil, ks, &e8xyF)
+var sa1L2 = s(&ia1L2, &ma1L2, nil, kT, &ea1L2)
+var sZkMa = f("LabelGroupName", &iZ1wi, nil, nil, ks, &eZkMa)
+var sIdt3 = f("LabelId", &iZPFk, nil, nil, ks, &eIdt3)
+var sGeyo = s(&iGeyo, &mGeyo, nil, kT, &eGeyo)
+var sgTg7 = f("ModelName", &isi64, nil, nil, ks, &egTg7)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var shmXI = f("ResourceArn", &iL3Ec, nil, nil, ks, &ehmXI)
+var sThBM = s(&iThBM, &mThBM, nil, kT, &eThBM)
+var sz2nG = f("ModelName", &isi64, nil, nil, ks, &ez2nG)
+var sNwdK = s(&iNwdK, &mNwdK, nil, kT, &eNwdK)
+var sIssE = f("JobId", &iuf87, nil, nil, ks, &eIssE)
+var srkEK = s(&irkEK, &mrkEK, nil, kT, &erkEK)
+var sbIYk = f("JobId", &iuf87, nil, nil, ks, &ebIYk)
+var s32jC = f("DatasetArn", &iyabk, nil, nil, ks, &e32jC)
+var soBcX = f("IngestionInputConfiguration", &io9H2, &mo9H2, nil, kT, &eoBcX)
+var swtv6 = f("RoleArn", &iXW48, nil, nil, ks, &ewtv6)
+var stDBQ = f("CreatedAt", &inIVj, nil, nil, kt, &etDBQ)
+var sg71f = f("Status", &iwYgG, &mwYgG, nil, ke, &eg71f)
+var s8wGg = f("FailedReason", &idj65, nil, nil, ks, &e8wGg)
+var smNOZ = f("DataQualitySummary", &i7VxM, &m7VxM, nil, kT, &emNOZ)
+var sNxiZ = f("IngestedFilesSummary", &ixLYp, &mxLYp, nil, kT, &eNxiZ)
+var soZNI = f("StatusDetail", &idj65, nil, nil, ks, &eoZNI)
+var s1JTV = f("IngestedDataSize", &irVxe, nil, nil, kl, &e1JTV)
+var sXSZq = f("DataStartTime", &inIVj, nil, nil, kt, &eXSZq)
+var sdL4j = f("DataEndTime", &inIVj, nil, nil, kt, &edL4j)
+var sk7Zv = f("SourceDatasetArn", &iyabk, nil, nil, ks, &ek7Zv)
+var sahkt = s(&iahkt, &mahkt, nil, kT, &eahkt)
+var sTZjd = f("DatasetName", &ifay4, nil, nil, ks, &eTZjd)
+var s9Ofd = s(&i9Ofd, &m9Ofd, nil, kT, &e9Ofd)
+var sNbyy = f("DatasetName", &iP0jA, nil, nil, ks, &eNbyy)
+var s9Kwf = f("DatasetArn", &iyabk, nil, nil, ks, &e9Kwf)
+var swter = f("CreatedAt", &inIVj, nil, nil, kt, &ewter)
+var sHVRf = f("LastUpdatedAt", &inIVj, nil, nil, kt, &eHVRf)
+var s5lDZ = f("Status", &iTdsX, &mTdsX, nil, ke, &e5lDZ)
+var sXoyP = f("Schema", &i608E, nil, &t3, ks, &eXoyP)
+var svlCr = f("ServerSideKmsKeyId", &iNyb9, nil, nil, ks, &evlCr)
+var sbMy1 = f("IngestionInputConfiguration", &io9H2, &mo9H2, nil, kT, &ebMy1)
+var sPK7M = f("DataQualitySummary", &i7VxM, &m7VxM, nil, kT, &ePK7M)
+var s1jLF = f("IngestedFilesSummary", &ixLYp, &mxLYp, nil, kT, &e1jLF)
+var sp3oP = f("RoleArn", &iXW48, nil, nil, ks, &ep3oP)
+var styqj = f("DataStartTime", &inIVj, nil, nil, kt, &etyqj)
+var s3t5C = f("DataEndTime", &inIVj, nil, nil, kt, &e3t5C)
+var sW5gH = f("SourceDatasetArn", &iyabk, nil, nil, ks, &eW5gH)
+var sEcWX = s(&iEcWX, &mEcWX, nil, kT, &eEcWX)
+var sl3CB = f("InferenceSchedulerName", &ioeZN, nil, nil, ks, &el3CB)
+var sL5BR = s(&iL5BR, &mL5BR, nil, kT, &eL5BR)
+var sREdF = f("ModelArn", &ijVUv, nil, nil, ks, &eREdF)
+var slVCk = f("ModelName", &isi64, nil, nil, ks, &elVCk)
+var sS53N = f("InferenceSchedulerName", &iBEjJ, nil, nil, ks, &eS53N)
+var sTHxH = f("InferenceSchedulerArn", &ihYu6, nil, nil, ks, &eTHxH)
+var s2vnH = f("Status", &iYjAH, &mYjAH, nil, ke, &e2vnH)
+var sYnnR = f("DataDelayOffsetInMinutes", &iraXx, nil, nil, kl, &eYnnR)
+var seVzP = f("DataUploadFrequency", &ixvxv, &mxvxv, nil, ke, &eeVzP)
+var sFI3z = f("CreatedAt", &inIVj, nil, nil, kt, &eFI3z)
+var sA7sk = f("UpdatedAt", &inIVj, nil, nil, kt, &eA7sk)
+var sOQbj = f("DataInputConfiguration", &iiNbr, &miNbr, nil, kT, &eOQbj)
+var sVEW6 = f("DataOutputConfiguration", &iy7Su, &my7Su, nil, kT, &eVEW6)
+var sjSn8 = f("RoleArn", &iXW48, nil, nil, ks, &ejSn8)
+var slSoj = f("ServerSideKmsKeyId", &iNyb9, nil, nil, ks, &elSoj)
+var sASl2 = f("LatestInferenceResult", &i2nb8, &m2nb8, nil, ke, &eASl2)
+var sN6FB = s(&iN6FB, &mN6FB, nil, kT, &eN6FB)
+var skzS6 = f("LabelGroupName", &iZ1wi, nil, nil, ks, &ekzS6)
+var sQYUe = s(&iQYUe, &mQYUe, nil, kT, &eQYUe)
+var so2LL = f("LabelGroupName", &iZ1wi, nil, nil, ks, &eo2LL)
+var sJgUB = f("LabelGroupArn", &iP7nK, nil, nil, ks, &eJgUB)
+var sWDlc = f("FaultCodes", &iSquf, &mSquf, nil, kL, &eWDlc)
+var sZ56w = f("CreatedAt", &inIVj, nil, nil, kt, &eZ56w)
+var swV1B = f("UpdatedAt", &inIVj, nil, nil, kt, &ewV1B)
+var s7ViP = s(&i7ViP, &m7ViP, nil, kT, &e7ViP)
+var sYE9K = f("LabelGroupName", &iZ1wi, nil, nil, ks, &eYE9K)
+var skbUQ = f("LabelId", &iZPFk, nil, nil, ks, &ekbUQ)
+var sZJBW = s(&iZJBW, &mZJBW, nil, kT, &eZJBW)
+var spxpT = f("LabelGroupName", &iZ1wi, nil, nil, ks, &epxpT)
+var sGuk2 = f("LabelGroupArn", &iP7nK, nil, nil, ks, &eGuk2)
+var s2YAx = f("LabelId", &iZPFk, nil, nil, ks, &e2YAx)
+var s6Fpt = f("StartTime", &inIVj, nil, nil, kt, &e6Fpt)
+var spzhk = f("EndTime", &inIVj, nil, nil, kt, &epzhk)
+var s0JrS = f("Rating", &iGjDO, &mGjDO, nil, ke, &e0JrS)
+var sWZOD = f("FaultCode", &iOTTg, nil, nil, ks, &eWZOD)
+var sDgXW = f("Notes", &irkDD, nil, nil, ks, &eDgXW)
+var stG0s = f("Equipment", &irCtw, nil, nil, ks, &etG0s)
+var szgmX = f("CreatedAt", &inIVj, nil, nil, kt, &ezgmX)
+var sYRLf = s(&iYRLf, &mYRLf, nil, kT, &eYRLf)
+var sqasa = f("ModelName", &isi64, nil, nil, ks, &eqasa)
+var steBr = s(&iteBr, &mteBr, nil, kT, &eteBr)
+var sSjAN = f("ModelName", &isi64, nil, nil, ks, &eSjAN)
+var ssVTX = f("ModelArn", &ijVUv, nil, nil, ks, &esVTX)
+var sHS6J = f("DatasetName", &iP0jA, nil, nil, ks, &eHS6J)
+var s27Gk = f("DatasetArn", &iyabk, nil, nil, ks, &e27Gk)
+var smipD = f("Schema", &i608E, nil, &t3, ks, &emipD)
+var sctx0 = f("LabelsInputConfiguration", &iXoTa, &mXoTa, nil, kT, &ectx0)
+var smQE1 = f("TrainingDataStartTime", &inIVj, nil, nil, kt, &emQE1)
+var s6CXB = f("TrainingDataEndTime", &inIVj, nil, nil, kt, &e6CXB)
+var ssgcW = f("EvaluationDataStartTime", &inIVj, nil, nil, kt, &esgcW)
+var sqAIf = f("EvaluationDataEndTime", &inIVj, nil, nil, kt, &eqAIf)
+var swFGS = f("RoleArn", &iXW48, nil, nil, ks, &ewFGS)
+var svlKw = f("DataPreProcessingConfiguration", &iAN9Y, &mAN9Y, nil, kT, &evlKw)
+var sF4qO = f("Status", &iqCM2, &mqCM2, nil, ke, &eF4qO)
+var sXQjW = f("TrainingExecutionStartTime", &inIVj, nil, nil, kt, &eXQjW)
+var s6zU8 = f("TrainingExecutionEndTime", &inIVj, nil, nil, kt, &e6zU8)
+var szDQm = f("FailedReason", &idj65, nil, nil, ks, &ezDQm)
+var sun5H = f("ModelMetrics", &id2gp, nil, &t3, ks, &eun5H)
+var s1RrP = f("LastUpdatedTime", &inIVj, nil, nil, kt, &e1RrP)
+var sl7LZ = f("CreatedAt", &inIVj, nil, nil, kt, &el7LZ)
+var sYzUi = f("ServerSideKmsKeyId", &iNyb9, nil, nil, ks, &eYzUi)
+var stWp2 = f("OffCondition", &iLOly, nil, nil, ks, &etWp2)
+var sDaAC = f("SourceModelVersionArn", &ijRH0, nil, nil, ks, &eDaAC)
+var s1Juk = f("ImportJobStartTime", &inIVj, nil, nil, kt, &e1Juk)
+var sTo4Y = f("ImportJobEndTime", &inIVj, nil, nil, kt, &eTo4Y)
+var sB7At = f("ActiveModelVersion", &io6Di, nil, nil, kl, &eB7At)
+var spSE4 = f("ActiveModelVersionArn", &ijRH0, nil, nil, ks, &epSE4)
+var sJpS4 = f("ModelVersionActivatedAt", &inIVj, nil, nil, kt, &eJpS4)
+var si86d = f("PreviousActiveModelVersion", &io6Di, nil, nil, kl, &ei86d)
+var sbwNI = f("PreviousActiveModelVersionArn", &ijRH0, nil, nil, ks, &ebwNI)
+var sOzY6 = f("PreviousModelVersionActivatedAt", &inIVj, nil, nil, kt, &eOzY6)
+var semYX = f("PriorModelMetrics", &id2gp, nil, &t3, ks, &eemYX)
+var sfnx0 = f("LatestScheduledRetrainingFailedReason", &idj65, nil, nil, ks, &efnx0)
+var sQMwE = f("LatestScheduledRetrainingStatus", &iJjUD, &mJjUD, nil, ke, &eQMwE)
+var sXQDD = f("LatestScheduledRetrainingModelVersion", &io6Di, nil, nil, kl, &eXQDD)
+var sXj2e = f("LatestScheduledRetrainingStartTime", &inIVj, nil, nil, kt, &eXj2e)
+var sAlah = f("LatestScheduledRetrainingAvailableDataInDays", &iaffA, nil, nil, ki, &eAlah)
+var s6VdX = f("NextScheduledRetrainingStartDate", &inIVj, nil, nil, kt, &e6VdX)
+var sLHai = f("AccumulatedInferenceDataStartTime", &inIVj, nil, nil, kt, &eLHai)
+var s1oeq = f("AccumulatedInferenceDataEndTime", &inIVj, nil, nil, kt, &e1oeq)
+var sN5t4 = f("RetrainingSchedulerStatus", &inTY6, &mnTY6, nil, ke, &eN5t4)
+var swW38 = f("ModelDiagnosticsOutputConfiguration", &iAm5w, &mAm5w, nil, kT, &ewW38)
+var sgjFI = f("ModelQuality", &iTfHb, &mTfHb, nil, ke, &egjFI)
+var sO6VI = s(&iO6VI, &mO6VI, nil, kT, &eO6VI)
+var sMA33 = f("ModelName", &isi64, nil, nil, ks, &eMA33)
+var sjtXN = f("ModelVersion", &io6Di, nil, nil, kl, &ejtXN)
+var sHASm = s(&iHASm, &mHASm, nil, kT, &eHASm)
+var sDF6S = f("ModelName", &isi64, nil, nil, ks, &eDF6S)
+var sGgSX = f("ModelArn", &ijVUv, nil, nil, ks, &eGgSX)
+var sAZVS = f("ModelVersion", &io6Di, nil, nil, kl, &eAZVS)
+var sjdZa = f("ModelVersionArn", &ijRH0, nil, nil, ks, &ejdZa)
+var sClNm = f("Status", &iJjUD, &mJjUD, nil, ke, &eClNm)
+var sRo9u = f("SourceType", &i21xY, &m21xY, nil, ke, &eRo9u)
+var sStHh = f("DatasetName", &iP0jA, nil, nil, ks, &eStHh)
+var sYRP6 = f("DatasetArn", &iyabk, nil, nil, ks, &eYRP6)
+var sm6sW = f("Schema", &ieSEt, nil, nil, ks, &em6sW)
+var scpit = f("LabelsInputConfiguration", &iXoTa, &mXoTa, nil, kT, &ecpit)
+var sJhvu = f("TrainingDataStartTime", &inIVj, nil, nil, kt, &eJhvu)
+var sF5ad = f("TrainingDataEndTime", &inIVj, nil, nil, kt, &eF5ad)
+var syBcn = f("EvaluationDataStartTime", &inIVj, nil, nil, kt, &eyBcn)
+var sXBHf = f("EvaluationDataEndTime", &inIVj, nil, nil, kt, &eXBHf)
+var s8oQS = f("RoleArn", &iXW48, nil, nil, ks, &e8oQS)
+var sbIRw = f("DataPreProcessingConfiguration", &iAN9Y, &mAN9Y, nil, kT, &ebIRw)
+var s6oJk = f("TrainingExecutionStartTime", &inIVj, nil, nil, kt, &e6oJk)
+var sdhJP = f("TrainingExecutionEndTime", &inIVj, nil, nil, kt, &edhJP)
+var szcaO = f("FailedReason", &idj65, nil, nil, ks, &ezcaO)
+var scXqF = f("ModelMetrics", &isN8X, nil, nil, ks, &ecXqF)
+var sjKCf = f("LastUpdatedTime", &inIVj, nil, nil, kt, &ejKCf)
+var s0k6E = f("CreatedAt", &inIVj, nil, nil, kt, &e0k6E)
+var sWR1F = f("ServerSideKmsKeyId", &iNyb9, nil, nil, ks, &eWR1F)
+var sYbLR = f("OffCondition", &iLOly, nil, nil, ks, &eYbLR)
+var sVero = f("SourceModelVersionArn", &ijRH0, nil, nil, ks, &eVero)
+var s9aVU = f("ImportJobStartTime", &inIVj, nil, nil, kt, &e9aVU)
+var swxwQ = f("ImportJobEndTime", &inIVj, nil, nil, kt, &ewxwQ)
+var sjNL2 = f("ImportedDataSizeInBytes", &irVxe, nil, nil, kl, &ejNL2)
+var s5umD = f("PriorModelMetrics", &isN8X, nil, nil, ks, &e5umD)
+var sy1Ep = f("RetrainingAvailableDataInDays", &iaffA, nil, nil, ki, &ey1Ep)
+var sn0Tn = f("AutoPromotionResult", &iE7ta, &mE7ta, nil, ke, &en0Tn)
+var sjoiW = f("AutoPromotionResultReason", &iK6Hj, nil, nil, ks, &ejoiW)
+var s2ikL = f("ModelDiagnosticsOutputConfiguration", &iAm5w, &mAm5w, nil, kT, &e2ikL)
+var sB1zR = f("ModelDiagnosticsResultsObject", &i7fW7, &m7fW7, nil, kT, &eB1zR)
+var steal = f("ModelQuality", &iTfHb, &mTfHb, nil, ke, &eteal)
+var s9o0J = s(&i9o0J, &m9o0J, nil, kT, &e9o0J)
+var sDH7S = f("ResourceArn", &iL3Ec, nil, nil, ks, &eDH7S)
+var sZtWV = s(&iZtWV, &mZtWV, nil, kT, &eZtWV)
+var sz0US = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &ez0US)
+var sCjmX = f("ResourcePolicy", &iSqGL, nil, nil, ks, &eCjmX)
+var sgrg7 = f("CreationTime", &inIVj, nil, nil, kt, &egrg7)
+var snaiu = f("LastModifiedTime", &inIVj, nil, nil, kt, &enaiu)
+var smpW4 = s(&impW4, &mmpW4, nil, kT, &empW4)
+var suXFL = f("ModelName", &isi64, nil, nil, ks, &euXFL)
+var sYNN4 = s(&iYNN4, &mYNN4, nil, kT, &eYNN4)
+var sMJh5 = f("ModelName", &isi64, nil, nil, ks, &eMJh5)
+var sYWSg = f("ModelArn", &ijVUv, nil, nil, ks, &eYWSg)
+var sFtuC = f("RetrainingStartDate", &inIVj, nil, nil, kt, &eFtuC)
+var sX2r9 = f("RetrainingFrequency", &iIXky, nil, nil, ks, &eX2r9)
+var s8qB3 = f("LookbackWindow", &igWrc, nil, nil, ks, &e8qB3)
+var shW4k = f("Status", &inTY6, &mnTY6, nil, ke, &ehW4k)
+var svGJv = f("PromoteMode", &i8xaB, &m8xaB, nil, ke, &evGJv)
+var sgAXe = f("CreatedAt", &inIVj, nil, nil, kt, &egAXe)
+var sPevx = f("UpdatedAt", &inIVj, nil, nil, kt, &ePevx)
+var sHbuZ = s(&iHbuZ, &mHbuZ, nil, kT, &eHbuZ)
+var s7WPg = f("SourceDatasetArn", &iyabk, nil, nil, ks, &e7WPg)
+var slOkx = f("DatasetName", &iP0jA, nil, nil, ks, &elOkx)
+var sgiUC = f("ClientToken", &iN02S, nil, nil, ks, &egiUC)
+var sJlqS = f("ServerSideKmsKeyId", &iJtWu, nil, nil, ks, &eJlqS)
+var sEXvw = f("Tags", &ivT8A, &mvT8A, nil, kL, &eEXvw)
+var sXMSx = s(&iXMSx, &mXMSx, nil, kT, &eXMSx)
+var s0yzR = f("DatasetName", &iP0jA, nil, nil, ks, &e0yzR)
+var sCVdI = f("DatasetArn", &iyabk, nil, nil, ks, &eCVdI)
+var shkKb = f("Status", &iTdsX, &mTdsX, nil, ke, &ehkKb)
+var sY7O7 = f("JobId", &iuf87, nil, nil, ks, &eY7O7)
+var sZlWG = s(&iZlWG, &mZlWG, nil, kT, &eZlWG)
+var sGte3 = f("SourceModelVersionArn", &ijRH0, nil, nil, ks, &eGte3)
+var sJ3Tm = f("ModelName", &isi64, nil, nil, ks, &eJ3Tm)
+var sBzbW = f("DatasetName", &ifay4, nil, nil, ks, &eBzbW)
+var s7jwH = f("LabelsInputConfiguration", &iXoTa, &mXoTa, nil, kT, &e7jwH)
+var sbW5j = f("ClientToken", &iN02S, nil, nil, ks, &ebW5j)
+var sWE8T = f("RoleArn", &iXW48, nil, nil, ks, &eWE8T)
+var sQFaL = f("ServerSideKmsKeyId", &iJtWu, nil, nil, ks, &eQFaL)
+var sackq = f("Tags", &ivT8A, &mvT8A, nil, kL, &eackq)
+var sXbCT = f("InferenceDataImportStrategy", &i6p7r, &m6p7r, nil, ke, &eXbCT)
+var sAxA7 = s(&iAxA7, &mAxA7, nil, kT, &eAxA7)
+var siHmN = f("ModelName", &isi64, nil, nil, ks, &eiHmN)
+var sr5US = f("ModelArn", &ijVUv, nil, nil, ks, &er5US)
+var slOYI = f("ModelVersionArn", &ijRH0, nil, nil, ks, &elOYI)
+var sbJ48 = f("ModelVersion", &io6Di, nil, nil, kl, &ebJ48)
+var snoSy = f("Status", &iJjUD, &mJjUD, nil, ke, &enoSy)
+var scC1H = s(&icC1H, &mcC1H, nil, kT, &ecC1H)
+var sIzRo = f("DatasetName", &iP0jA, nil, nil, ks, &eIzRo)
+var sSzLG = f("NextToken", &iEW8R, nil, nil, ks, &eSzLG)
+var s0cgA = f("MaxResults", &iXYwW, nil, nil, ki, &e0cgA)
+var sNaBT = f("Status", &iwYgG, &mwYgG, nil, ke, &eNaBT)
+var sUxdX = s(&iUxdX, &mUxdX, nil, kT, &eUxdX)
+var s4EjG = f("NextToken", &iEW8R, nil, nil, ks, &e4EjG)
+var s3ANQ = f("DataIngestionJobSummaries", &ivfxU, &mvfxU, nil, kL, &e3ANQ)
+var sZ32p = s(&iZ32p, &mZ32p, nil, kT, &eZ32p)
+var sTSf2 = f("NextToken", &iEW8R, nil, nil, ks, &eTSf2)
+var sw2SY = f("MaxResults", &iXYwW, nil, nil, ki, &ew2SY)
+var sxmUQ = f("DatasetNameBeginsWith", &iP0jA, nil, nil, ks, &exmUQ)
+var sZljo = s(&iZljo, &mZljo, nil, kT, &eZljo)
+var senpG = f("NextToken", &iEW8R, nil, nil, ks, &eenpG)
+var sOHTb = f("DatasetSummaries", &iI8A2, &mI8A2, nil, kL, &eOHTb)
+var sdKAp = s(&idKAp, &mdKAp, nil, kT, &edKAp)
+var s43Dh = f("NextToken", &iEW8R, nil, nil, ks, &e43Dh)
+var sOJqG = f("MaxResults", &iXYwW, nil, nil, ki, &eOJqG)
+var sJUQF = f("InferenceSchedulerName", &ioeZN, nil, nil, ks, &eJUQF)
+var sbuJY = f("IntervalStartTime", &inIVj, nil, nil, kt, &ebuJY)
+var sOIAz = f("IntervalEndTime", &inIVj, nil, nil, kt, &eOIAz)
+var srD0m = s(&irD0m, &mrD0m, nil, kT, &erD0m)
+var sMA1E = f("NextToken", &iEW8R, nil, nil, ks, &eMA1E)
+var slhD7 = f("InferenceEventSummaries", &itTRI, &mtTRI, nil, kL, &elhD7)
+var s98Hk = s(&i98Hk, &m98Hk, nil, kT, &e98Hk)
+var sfywh = f("NextToken", &iEW8R, nil, nil, ks, &efywh)
+var sbslq = f("MaxResults", &iXYwW, nil, nil, ki, &ebslq)
+var sIIZZ = f("InferenceSchedulerName", &ioeZN, nil, nil, ks, &eIIZZ)
+var sK34K = f("DataStartTimeAfter", &inIVj, nil, nil, kt, &eK34K)
+var stzMg = f("DataEndTimeBefore", &inIVj, nil, nil, kt, &etzMg)
+var sac2C = f("Status", &iZKCi, &mZKCi, nil, ke, &eac2C)
+var s49YF = s(&i49YF, &m49YF, nil, kT, &e49YF)
+var sV0P7 = f("NextToken", &iEW8R, nil, nil, ks, &eV0P7)
+var suz9q = f("InferenceExecutionSummaries", &isBuK, &msBuK, nil, kL, &euz9q)
+var sI68d = s(&iI68d, &mI68d, nil, kT, &eI68d)
+var sP6F9 = f("NextToken", &iEW8R, nil, nil, ks, &eP6F9)
+var s27BN = f("MaxResults", &iXYwW, nil, nil, ki, &e27BN)
+var s0W1c = f("InferenceSchedulerNameBeginsWith", &ioeZN, nil, nil, ks, &e0W1c)
+var sxSlm = f("ModelName", &isi64, nil, nil, ks, &exSlm)
+var sOa7v = f("Status", &iYjAH, &mYjAH, nil, ke, &eOa7v)
+var s3UbH = s(&i3UbH, &m3UbH, nil, kT, &e3UbH)
+var s65c2 = f("NextToken", &iEW8R, nil, nil, ks, &e65c2)
+var s2b00 = f("InferenceSchedulerSummaries", &ihICO, &mhICO, nil, kL, &e2b00)
+var sSbSx = s(&iSbSx, &mSbSx, nil, kT, &eSbSx)
+var sQ155 = f("LabelGroupNameBeginsWith", &iZ1wi, nil, nil, ks, &eQ155)
+var sfCEX = f("NextToken", &iEW8R, nil, nil, ks, &efCEX)
+var sppt4 = f("MaxResults", &iXYwW, nil, nil, ki, &eppt4)
+var s6eVZ = s(&i6eVZ, &m6eVZ, nil, kT, &e6eVZ)
+var sRaqf = f("NextToken", &iEW8R, nil, nil, ks, &eRaqf)
+var s5GfN = f("LabelGroupSummaries", &inkWX, &mnkWX, nil, kL, &e5GfN)
+var sxndh = s(&ixndh, &mxndh, nil, kT, &exndh)
+var sefw4 = f("LabelGroupName", &iZ1wi, nil, nil, ks, &eefw4)
+var sO5Ol = f("IntervalStartTime", &inIVj, nil, nil, kt, &eO5Ol)
+var sQe8x = f("IntervalEndTime", &inIVj, nil, nil, kt, &eQe8x)
+var sQEpT = f("FaultCode", &iOTTg, nil, nil, ks, &eQEpT)
+var s4Hxn = f("Equipment", &irCtw, nil, nil, ks, &e4Hxn)
+var sMRQK = f("NextToken", &iEW8R, nil, nil, ks, &eMRQK)
+var sohYe = f("MaxResults", &iXYwW, nil, nil, ki, &eohYe)
+var shSII = s(&ihSII, &mhSII, nil, kT, &ehSII)
+var stGHR = f("NextToken", &iEW8R, nil, nil, ks, &etGHR)
+var sdr6g = f("LabelSummaries", &i5xZw, &m5xZw, nil, kL, &edr6g)
+var sYQFn = s(&iYQFn, &mYQFn, nil, kT, &eYQFn)
+var sy8js = f("NextToken", &iEW8R, nil, nil, ks, &ey8js)
+var suvcf = f("MaxResults", &iXYwW, nil, nil, ki, &euvcf)
+var sUIhs = f("Status", &iqCM2, &mqCM2, nil, ke, &eUIhs)
+var sq9Ak = f("ModelNameBeginsWith", &isi64, nil, nil, ks, &eq9Ak)
+var s2BOu = f("DatasetNameBeginsWith", &iP0jA, nil, nil, ks, &e2BOu)
+var s1H7G = s(&i1H7G, &m1H7G, nil, kT, &e1H7G)
+var ss5Ia = f("NextToken", &iEW8R, nil, nil, ks, &es5Ia)
+var sN4fM = f("ModelSummaries", &iu2ry, &mu2ry, nil, kL, &eN4fM)
+var sJ3Bo = s(&iJ3Bo, &mJ3Bo, nil, kT, &eJ3Bo)
+var swl4x = f("ModelName", &isi64, nil, nil, ks, &ewl4x)
+var s09rZ = f("NextToken", &iEW8R, nil, nil, ks, &e09rZ)
+var s9Dfp = f("MaxResults", &iXYwW, nil, nil, ki, &e9Dfp)
+var skdFr = f("Status", &iJjUD, &mJjUD, nil, ke, &ekdFr)
+var s9Xzj = f("SourceType", &i21xY, &m21xY, nil, ke, &e9Xzj)
+var s5eoB = f("CreatedAtEndTime", &inIVj, nil, nil, kt, &e5eoB)
+var siPkW = f("CreatedAtStartTime", &inIVj, nil, nil, kt, &eiPkW)
+var syIiH = f("MaxModelVersion", &io6Di, nil, nil, kl, &eyIiH)
+var sZsOd = f("MinModelVersion", &io6Di, nil, nil, kl, &eZsOd)
+var soAe3 = s(&ioAe3, &moAe3, nil, kT, &eoAe3)
+var scQ7g = f("NextToken", &iEW8R, nil, nil, ks, &ecQ7g)
+var sljkc = f("ModelVersionSummaries", &igkhE, &mgkhE, nil, kL, &eljkc)
+var s75pB = s(&i75pB, &m75pB, nil, kT, &e75pB)
+var sbYCQ = f("ModelNameBeginsWith", &isi64, nil, nil, ks, &ebYCQ)
+var sml9K = f("Status", &inTY6, &mnTY6, nil, ke, &eml9K)
+var stg2B = f("NextToken", &iEW8R, nil, nil, ks, &etg2B)
+var sMzac = f("MaxResults", &iXYwW, nil, nil, ki, &eMzac)
+var s8FDg = s(&i8FDg, &m8FDg, nil, kT, &e8FDg)
+var s9x3R = f("RetrainingSchedulerSummaries", &iEgqW, &mEgqW, nil, kL, &e9x3R)
+var srIro = f("NextToken", &iEW8R, nil, nil, ks, &erIro)
+var sbkkI = s(&ibkkI, &mbkkI, nil, kT, &ebkkI)
+var sxsEz = f("DatasetName", &iP0jA, nil, nil, ks, &exsEz)
+var sVrlT = f("IngestionJobId", &iuf87, nil, nil, ks, &eVrlT)
+var ssHbW = f("MaxResults", &iXYwW, nil, nil, ki, &esHbW)
+var sqWcg = f("NextToken", &iEW8R, nil, nil, ks, &eqWcg)
+var sp3Ky = s(&ip3Ky, &mp3Ky, nil, kT, &ep3Ky)
+var sOl4I = f("SensorStatisticsSummaries", &iL0JB, &mL0JB, nil, kL, &eOl4I)
+var sMmTt = f("NextToken", &iEW8R, nil, nil, ks, &eMmTt)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &irb0l, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sInC0 = f("ResourceArn", &iL3Ec, nil, nil, ks, &eInC0)
+var s8w9t = f("ResourcePolicy", &iSqGL, nil, nil, ks, &e8w9t)
+var s5wSH = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &e5wSH)
+var scG22 = f("ClientToken", &iN02S, nil, nil, ks, &ecG22)
+var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
+var sI1am = f("ResourceArn", &iL3Ec, nil, nil, ks, &eI1am)
+var sYstL = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &eYstL)
+var sO3K0 = s(&iO3K0, &mO3K0, nil, kT, &eO3K0)
+var spiFa = f("DatasetName", &ifay4, nil, nil, ks, &epiFa)
+var sKXiv = f("IngestionInputConfiguration", &io9H2, &mo9H2, nil, kT, &eKXiv)
+var sNZj2 = f("RoleArn", &iXW48, nil, nil, ks, &eNZj2)
+var sk5NJ = f("ClientToken", &iN02S, nil, nil, ks, &ek5NJ)
+var sAAGS = s(&iAAGS, &mAAGS, nil, kT, &eAAGS)
+var sSLeO = f("JobId", &iuf87, nil, nil, ks, &eSLeO)
+var sNXw3 = f("Status", &iwYgG, &mwYgG, nil, ke, &eNXw3)
+var sv9Mf = s(&iv9Mf, &mv9Mf, nil, kT, &ev9Mf)
+var sujiw = f("InferenceSchedulerName", &ioeZN, nil, nil, ks, &eujiw)
+var slha5 = s(&ilha5, &mlha5, nil, kT, &elha5)
+var sdoFN = f("ModelArn", &ijVUv, nil, nil, ks, &edoFN)
+var s3ymU = f("ModelName", &isi64, nil, nil, ks, &e3ymU)
+var sdxEE = f("InferenceSchedulerName", &iBEjJ, nil, nil, ks, &edxEE)
+var sDlD2 = f("InferenceSchedulerArn", &ihYu6, nil, nil, ks, &eDlD2)
+var sfbqc = f("Status", &iYjAH, &mYjAH, nil, ke, &efbqc)
+var sRepf = s(&iRepf, &mRepf, nil, kT, &eRepf)
+var sVQFb = f("ModelName", &isi64, nil, nil, ks, &eVQFb)
+var seMPX = s(&ieMPX, &meMPX, nil, kT, &eeMPX)
+var sRHOH = f("ModelName", &isi64, nil, nil, ks, &eRHOH)
+var s8T0T = f("ModelArn", &ijVUv, nil, nil, ks, &e8T0T)
+var sK92A = f("Status", &inTY6, &mnTY6, nil, ke, &eK92A)
+var skzoy = s(&ikzoy, &mkzoy, nil, kT, &ekzoy)
+var sa7yA = f("InferenceSchedulerName", &ioeZN, nil, nil, ks, &ea7yA)
+var s8a6U = s(&i8a6U, &m8a6U, nil, kT, &e8a6U)
+var spp9k = f("ModelArn", &ijVUv, nil, nil, ks, &epp9k)
+var spv8w = f("ModelName", &isi64, nil, nil, ks, &epv8w)
+var skTa7 = f("InferenceSchedulerName", &iBEjJ, nil, nil, ks, &ekTa7)
+var sSmnE = f("InferenceSchedulerArn", &ihYu6, nil, nil, ks, &eSmnE)
+var sA6w6 = f("Status", &iYjAH, &mYjAH, nil, ke, &eA6w6)
+var s9ee6 = s(&i9ee6, &m9ee6, nil, kT, &e9ee6)
+var ssQo0 = f("ModelName", &isi64, nil, nil, ks, &esQo0)
+var sxytC = s(&ixytC, &mxytC, nil, kT, &exytC)
+var sLlUc = f("ModelName", &isi64, nil, nil, ks, &eLlUc)
+var s1eFp = f("ModelArn", &ijVUv, nil, nil, ks, &e1eFp)
+var sUKAK = f("Status", &inTY6, &mnTY6, nil, ke, &eUKAK)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &irb0l, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &irb0l, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sicQv = s(&iicQv, &micQv, nil, kT, &eicQv)
+var sLmiS = f("ModelName", &isi64, nil, nil, ks, &eLmiS)
+var sBcSs = f("ModelVersion", &io6Di, nil, nil, kl, &eBcSs)
+var st8Js = s(&it8Js, &mt8Js, nil, kT, &et8Js)
+var sJWSc = f("ModelName", &isi64, nil, nil, ks, &eJWSc)
+var sxuf9 = f("ModelArn", &ijVUv, nil, nil, ks, &exuf9)
+var sPI5y = f("CurrentActiveVersion", &io6Di, nil, nil, kl, &ePI5y)
+var sz69j = f("PreviousActiveVersion", &io6Di, nil, nil, kl, &ez69j)
+var sOQuF = f("CurrentActiveVersionArn", &ijRH0, nil, nil, ks, &eOQuF)
+var s4Nmu = f("PreviousActiveVersionArn", &ijRH0, nil, nil, ks, &e4Nmu)
+var s6W3s = s(&i6W3s, &m6W3s, nil, kT, &e6W3s)
+var skD3a = f("InferenceSchedulerName", &ioeZN, nil, nil, ks, &ekD3a)
+var sBlTT = f("DataDelayOffsetInMinutes", &iraXx, nil, nil, kl, &eBlTT)
+var szJLl = f("DataUploadFrequency", &ixvxv, &mxvxv, nil, ke, &ezJLl)
+var ss00Y = f("DataInputConfiguration", &iiNbr, &miNbr, nil, kT, &es00Y)
+var saaoW = f("DataOutputConfiguration", &iy7Su, &my7Su, nil, kT, &eaaoW)
+var siRtd = f("RoleArn", &iXW48, nil, nil, ks, &eiRtd)
+var shJ4W = s(&ihJ4W, &mhJ4W, nil, kT, &ehJ4W)
+var sjT9d = f("LabelGroupName", &iZ1wi, nil, nil, ks, &ejT9d)
+var s6M26 = f("FaultCodes", &iSquf, &mSquf, nil, kL, &e6M26)
+var scFzG = s(&icFzG, &mcFzG, nil, kT, &ecFzG)
+var sNKAX = f("ModelName", &isi64, nil, nil, ks, &eNKAX)
+var seQti = f("LabelsInputConfiguration", &iXoTa, &mXoTa, nil, kT, &eeQti)
+var si2S2 = f("RoleArn", &iXW48, nil, nil, ks, &ei2S2)
+var s5CVw = f("ModelDiagnosticsOutputConfiguration", &iAm5w, &mAm5w, nil, kT, &e5CVw)
+var smid6 = s(&imid6, &mmid6, nil, kT, &emid6)
+var s0xIl = f("ModelName", &isi64, nil, nil, ks, &e0xIl)
+var sbPYa = f("RetrainingStartDate", &inIVj, nil, nil, kt, &ebPYa)
+var sC64T = f("RetrainingFrequency", &iIXky, nil, nil, ks, &eC64T)
+var sQVRv = f("LookbackWindow", &igWrc, nil, nil, ks, &eQVRv)
+var sYE87 = f("PromoteMode", &i8xaB, &m8xaB, nil, ke, &eYE87)
+
+var CreateDataset = &sFAbL
+
+var CreateInferenceScheduler = &s6Fi9
+
+var CreateLabel = &sQ2S8
+
+var CreateLabelGroup = &swFO8
+
+var CreateModel = &sZ0ck
+
+var CreateRetrainingScheduler = &sfKZh
+
+var DeleteDataset = &swXFO
+
+var DeleteInferenceScheduler = &st4eT
+
+var DeleteLabel = &sE0CD
+
+var DeleteLabelGroup = &slLio
+
+var DeleteModel = &sGRMu
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteRetrainingScheduler = &sGqBL
+
+var DescribeDataIngestionJob = &sKjlE
+
+var DescribeDataset = &saShK
+
+var DescribeInferenceScheduler = &s5r40
+
+var DescribeLabel = &sflNY
+
+var DescribeLabelGroup = &sdigW
+
+var DescribeModel = &sDqCS
+
+var DescribeModelVersion = &sIhqV
+
+var DescribeResourcePolicy = &sThXo
+
+var DescribeRetrainingScheduler = &snsVN
+
+var ImportDataset = &sJq7p
+
+var ImportModelVersion = &sDzAi
+
+var ListDataIngestionJobs = &sHPS2
+
+var ListDatasets = &sVarM
+
+var ListInferenceEvents = &s2UgH
+
+var ListInferenceExecutions = &sv8D5
+
+var ListInferenceSchedulers = &svw9Z
+
+var ListLabelGroups = &sxoqk
+
+var ListLabels = &sNQdZ
+
+var ListModels = &s0Tpz
+
+var ListModelVersions = &s3NEf
+
+var ListRetrainingSchedulers = &sMVEd
+
+var ListSensorStatistics = &sPSHo
+
+var ListTagsForResource = &sM9Sf
+
+var PutResourcePolicy = &soTjO
+
+var StartDataIngestionJob = &sQWLO
+
+var StartInferenceScheduler = &s6kEy
+
+var StartRetrainingScheduler = &sDk5I
+
+var StopInferenceScheduler = &sXlxF
+
+var StopRetrainingScheduler = &s7OnB
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateActiveModelVersion = &spWGW
+
+var UpdateInferenceScheduler = &sw4n9
+
+var UpdateLabelGroup = &sWd2J
+
+var UpdateModel = &sxTDo
+
+var UpdateRetrainingScheduler = &spOo0
+
+var _AWSLookoutEquipmentFrontendService = &sK8Zd
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AmazonResourceArn = &srb0l
+
+var AutoPromotionResult = &sE7ta
+var AutoPromotionResult_MODEL_PROMOTED = &si9X7
+var AutoPromotionResult_MODEL_NOT_PROMOTED = &s0PJk
+var AutoPromotionResult_RETRAINING_INTERNAL_ERROR = &snCjR
+var AutoPromotionResult_RETRAINING_CUSTOMER_ERROR = &sDpn8
+var AutoPromotionResult_RETRAINING_CANCELLED = &sq8C5
+
+var _AutoPromotionResultReason = &sK6Hj
+
+var _Boolean = &sQ92R
+
+var _BoundedLengthString = &sdj65
+
+var CategoricalValues = &sn1mE
+var CategoricalValues_Status = &s5LM6
+var CategoricalValues_NumberOfCategory = &sR32f
+
+var _Comments = &srkDD
+
+var _ComponentName = &shWiB
+
+var _ComponentTimestampDelimiter = &sqrSf
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var CountPercent = &sq35A
+var CountPercent_Count = &sPont
+var CountPercent_Percentage = &skNrm
+
+var _DataDelayOffsetInMinutes = &sraXx
+
+var _DataIngestionJobSummaries = &svfxU
+var _DataIngestionJobSummaries_member = &sgeJa
+
+var DataIngestionJobSummary = &sZQWI
+var DataIngestionJobSummary_JobId = &sM9d1
+var DataIngestionJobSummary_DatasetName = &sYZ6Y
+var DataIngestionJobSummary_DatasetArn = &sE9dC
+var DataIngestionJobSummary_IngestionInputConfiguration = &sBQAu
+var DataIngestionJobSummary_Status = &sqhKy
+
+var DataPreProcessingConfiguration = &sAN9Y
+var DataPreProcessingConfiguration_TargetSamplingRate = &sjlqy
+
+var DataQualitySummary = &s7VxM
+var DataQualitySummary_InsufficientSensorData = &sOcFk
+var DataQualitySummary_MissingSensorData = &schyz
+var DataQualitySummary_InvalidSensorData = &sA4nD
+var DataQualitySummary_UnsupportedTimestamps = &sd0bo
+var DataQualitySummary_DuplicateTimestamps = &sOeiJ
+
+var _DatasetArn = &syabk
+
+var _DatasetIdentifier = &sfay4
+
+var _DatasetName = &sP0jA
+
+var DatasetSchema = &stbEu
+var DatasetSchema_InlineDataSchema = &sVSkj
+
+var DatasetStatus = &sTdsX
+var DatasetStatus_CREATED = &s2TIt
+var DatasetStatus_INGESTION_IN_PROGRESS = &suaF0
+var DatasetStatus_ACTIVE = &sfXa3
+var DatasetStatus_IMPORT_IN_PROGRESS = &swPqI
+
+var _DatasetSummaries = &sI8A2
+var _DatasetSummaries_member = &sH1Cz
+
+var DatasetSummary = &s5Xbx
+var DatasetSummary_DatasetName = &sK366
+var DatasetSummary_DatasetArn = &s2lCt
+var DatasetSummary_Status = &sJpkg
+var DatasetSummary_CreatedAt = &scT0j
+
+var _DataSizeInBytes = &srVxe
+
+var DataUploadFrequency = &sxvxv
+var DataUploadFrequency_PT5M = &s1yV2
+var DataUploadFrequency_PT10M = &segza
+var DataUploadFrequency_PT15M = &sigpz
+var DataUploadFrequency_PT30M = &sKute
+var DataUploadFrequency_PT1H = &sPHcD
+
+var DuplicateTimestamps = &syLNp
+var DuplicateTimestamps_TotalNumberOfDuplicateTimestamps = &sJove
+
+var _Equipment = &srCtw
+
+var _EventDurationInSeconds = &seWUS
+
+var _FaultCode = &sOTTg
+
+var _FaultCodes = &sSquf
+var _FaultCodes_member = &sepXF
+
+var _FileNameTimestampFormat = &sUWTX
+
+var _Float = &sCA4B
+
+var _IamRoleArn = &sXW48
+
+var _IdempotenceToken = &sN02S
+
+var InferenceDataImportStrategy = &s6p7r
+var InferenceDataImportStrategy_NO_IMPORT = &selKh
+var InferenceDataImportStrategy_ADD_WHEN_EMPTY = &sYWvs
+var InferenceDataImportStrategy_OVERWRITE = &siQsj
+
+var _InferenceEventSummaries = &stTRI
+var _InferenceEventSummaries_member = &s3ZDw
+
+var InferenceEventSummary = &sl4pa
+var InferenceEventSummary_InferenceSchedulerArn = &sLt8E
+var InferenceEventSummary_InferenceSchedulerName = &sF3Es
+var InferenceEventSummary_EventStartTime = &s4saP
+var InferenceEventSummary_EventEndTime = &szJw7
+var InferenceEventSummary_Diagnostics = &s6wyd
+var InferenceEventSummary_EventDurationInSeconds = &slbF5
+
+var InferenceExecutionStatus = &sZKCi
+var InferenceExecutionStatus_IN_PROGRESS = &sG8in
+var InferenceExecutionStatus_SUCCESS = &sX84a
+var InferenceExecutionStatus_FAILED = &sWBfc
+
+var _InferenceExecutionSummaries = &ssBuK
+var _InferenceExecutionSummaries_member = &sG3bu
+
+var InferenceExecutionSummary = &s9H2i
+var InferenceExecutionSummary_ModelName = &sSx2M
+var InferenceExecutionSummary_ModelArn = &sMbTX
+var InferenceExecutionSummary_InferenceSchedulerName = &sKZhk
+var InferenceExecutionSummary_InferenceSchedulerArn = &s3BNI
+var InferenceExecutionSummary_ScheduledStartTime = &sFhnd
+var InferenceExecutionSummary_DataStartTime = &sUK0k
+var InferenceExecutionSummary_DataEndTime = &sd1oA
+var InferenceExecutionSummary_DataInputConfiguration = &sv3v0
+var InferenceExecutionSummary_DataOutputConfiguration = &sH9QQ
+var InferenceExecutionSummary_CustomerResultObject = &syNFH
+var InferenceExecutionSummary_Status = &stwcf
+var InferenceExecutionSummary_FailedReason = &s4NNA
+var InferenceExecutionSummary_ModelVersion = &sbCbd
+var InferenceExecutionSummary_ModelVersionArn = &sYQxl
+
+var InferenceInputConfiguration = &siNbr
+var InferenceInputConfiguration_S3InputConfiguration = &sEgkT
+var InferenceInputConfiguration_InputTimeZoneOffset = &sunP2
+var InferenceInputConfiguration_InferenceInputNameConfiguration = &sJR9x
+
+var InferenceInputNameConfiguration = &s0apo
+var InferenceInputNameConfiguration_TimestampFormat = &sVT18
+var InferenceInputNameConfiguration_ComponentTimestampDelimiter = &s6cwQ
+
+var InferenceOutputConfiguration = &sy7Su
+var InferenceOutputConfiguration_S3OutputConfiguration = &sFDgX
+var InferenceOutputConfiguration_KmsKeyId = &sM2NA
+
+var InferenceS3InputConfiguration = &sqooc
+var InferenceS3InputConfiguration_Bucket = &sXjDu
+var InferenceS3InputConfiguration_Prefix = &sASVs
+
+var InferenceS3OutputConfiguration = &svato
+var InferenceS3OutputConfiguration_Bucket = &skQQ2
+var InferenceS3OutputConfiguration_Prefix = &sHpE3
+
+var _InferenceSchedulerArn = &shYu6
+
+var _InferenceSchedulerIdentifier = &soeZN
+
+var _InferenceSchedulerName = &sBEjJ
+
+var InferenceSchedulerStatus = &sYjAH
+var InferenceSchedulerStatus_PENDING = &svBSI
+var InferenceSchedulerStatus_RUNNING = &sV7f1
+var InferenceSchedulerStatus_STOPPING = &sg30C
+var InferenceSchedulerStatus_STOPPED = &s4CuI
+
+var _InferenceSchedulerSummaries = &shICO
+var _InferenceSchedulerSummaries_member = &s1ULG
+
+var InferenceSchedulerSummary = &s73d2
+var InferenceSchedulerSummary_ModelName = &sKiuh
+var InferenceSchedulerSummary_ModelArn = &safcQ
+var InferenceSchedulerSummary_InferenceSchedulerName = &sLHNp
+var InferenceSchedulerSummary_InferenceSchedulerArn = &s5Zxp
+var InferenceSchedulerSummary_Status = &sxXUl
+var InferenceSchedulerSummary_DataDelayOffsetInMinutes = &sOp2f
+var InferenceSchedulerSummary_DataUploadFrequency = &sZB8Q
+var InferenceSchedulerSummary_LatestInferenceResult = &scFpb
+
+var IngestedFilesSummary = &sxLYp
+var IngestedFilesSummary_TotalNumberOfFiles = &sqEHn
+var IngestedFilesSummary_IngestedNumberOfFiles = &srhNE
+var IngestedFilesSummary_DiscardedFiles = &sh3K1
+
+var IngestionInputConfiguration = &so9H2
+var IngestionInputConfiguration_S3InputConfiguration = &s9P5v
+
+var _IngestionJobId = &suf87
+
+var IngestionJobStatus = &swYgG
+var IngestionJobStatus_IN_PROGRESS = &sMJ3V
+var IngestionJobStatus_SUCCESS = &sL77O
+var IngestionJobStatus_FAILED = &sAP1t
+var IngestionJobStatus_IMPORT_IN_PROGRESS = &sTRDP
+
+var IngestionS3InputConfiguration = &s8m58
+var IngestionS3InputConfiguration_Bucket = &sJsC2
+var IngestionS3InputConfiguration_Prefix = &sfHag
+var IngestionS3InputConfiguration_KeyPattern = &sDgJ6
+
+var _InlineDataSchema = &seSEt
+
+var InsufficientSensorData = &sruV4
+var InsufficientSensorData_MissingCompleteSensorData = &sFqWs
+var InsufficientSensorData_SensorsWithShortDateRange = &sa3rr
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvalidSensorData = &saLht
+var InvalidSensorData_AffectedSensorCount = &s7RiR
+var InvalidSensorData_TotalNumberOfInvalidValues = &swgyd
+
+var _KeyPattern = &s9HzV
+
+var _KmsKeyArn = &sNyb9
+
+var _LabelGroupArn = &sP7nK
+
+var _LabelGroupName = &sZ1wi
+
+var _LabelGroupSummaries = &snkWX
+var _LabelGroupSummaries_member = &s2fy0
+
+var LabelGroupSummary = &se87C
+var LabelGroupSummary_LabelGroupName = &sCyuE
+var LabelGroupSummary_LabelGroupArn = &s0YxD
+var LabelGroupSummary_CreatedAt = &sN10B
+var LabelGroupSummary_UpdatedAt = &sqJtc
+
+var _LabelId = &sZPFk
+
+var LabelRating = &sGjDO
+var LabelRating_ANOMALY = &sjtJi
+var LabelRating_NO_ANOMALY = &sRRUc
+var LabelRating_NEUTRAL = &sm1XY
+
+var LabelsInputConfiguration = &sXoTa
+var LabelsInputConfiguration_S3InputConfiguration = &s4Sxg
+var LabelsInputConfiguration_LabelGroupName = &s0mRm
+
+var LabelsS3InputConfiguration = &sao3h
+var LabelsS3InputConfiguration_Bucket = &sCQ77
+var LabelsS3InputConfiguration_Prefix = &sVeiQ
+
+var _LabelSummaries = &s5xZw
+var _LabelSummaries_member = &sl7VL
+
+var LabelSummary = &sUvN2
+var LabelSummary_LabelGroupName = &siFHx
+var LabelSummary_LabelId = &spNzt
+var LabelSummary_LabelGroupArn = &sRNih
+var LabelSummary_StartTime = &sVAdP
+var LabelSummary_EndTime = &sGvVM
+var LabelSummary_Rating = &sS5Hd
+var LabelSummary_FaultCode = &sBU8k
+var LabelSummary_Equipment = &shmZs
+var LabelSummary_CreatedAt = &sQpWw
+
+var LargeTimestampGaps = &sUIbU
+var LargeTimestampGaps_Status = &sBoiG
+var LargeTimestampGaps_NumberOfLargeTimestampGaps = &sTS6g
+var LargeTimestampGaps_MaxTimestampGapInDays = &sOeEK
+
+var LatestInferenceResult = &s2nb8
+var LatestInferenceResult_ANOMALOUS = &smlzd
+var LatestInferenceResult_NORMAL = &sjkaQ
+
+var _ListOfDiscardedFiles = &s5f6k
+var _ListOfDiscardedFiles_member = &sZtYg
+
+var _LookbackWindow = &sgWrc
+
+var _MaxResults = &sXYwW
+
+var MissingCompleteSensorData = &sGYJP
+var MissingCompleteSensorData_AffectedSensorCount = &sL4RQ
+
+var MissingSensorData = &sYxOc
+var MissingSensorData_AffectedSensorCount = &s9NEd
+var MissingSensorData_TotalNumberOfMissingValues = &skFLq
+
+var _ModelArn = &sjVUv
+
+var ModelDiagnosticsOutputConfiguration = &sAm5w
+var ModelDiagnosticsOutputConfiguration_S3OutputConfiguration = &sAYpA
+var ModelDiagnosticsOutputConfiguration_KmsKeyId = &sxgRO
+
+var ModelDiagnosticsS3OutputConfiguration = &s1stp
+var ModelDiagnosticsS3OutputConfiguration_Bucket = &sxRiB
+var ModelDiagnosticsS3OutputConfiguration_Prefix = &s0Jhw
+
+var _ModelMetrics = &ssN8X
+
+var _ModelName = &ssi64
+
+var ModelPromoteMode = &s8xaB
+var ModelPromoteMode_MANAGED = &svU5n
+var ModelPromoteMode_MANUAL = &sjl3x
+
+var ModelQuality = &sTfHb
+var ModelQuality_QUALITY_THRESHOLD_MET = &sL9fd
+var ModelQuality_CANNOT_DETERMINE_QUALITY = &s9wu0
+var ModelQuality_POOR_QUALITY_DETECTED = &sQ5bC
+
+var ModelStatus = &sqCM2
+var ModelStatus_IN_PROGRESS = &saAwi
+var ModelStatus_SUCCESS = &sghOs
+var ModelStatus_FAILED = &sStHO
+var ModelStatus_IMPORT_IN_PROGRESS = &sgG4K
+
+var _ModelSummaries = &su2ry
+var _ModelSummaries_member = &s5OaY
+
+var ModelSummary = &sr1ww
+var ModelSummary_ModelName = &s9bdr
+var ModelSummary_ModelArn = &si86y
+var ModelSummary_DatasetName = &sksjc
+var ModelSummary_DatasetArn = &s92qJ
+var ModelSummary_Status = &sMora
+var ModelSummary_CreatedAt = &szqJh
+var ModelSummary_ActiveModelVersion = &sJPLa
+var ModelSummary_ActiveModelVersionArn = &sHVUg
+var ModelSummary_LatestScheduledRetrainingStatus = &svzsu
+var ModelSummary_LatestScheduledRetrainingModelVersion = &sqq2D
+var ModelSummary_LatestScheduledRetrainingStartTime = &sAZf0
+var ModelSummary_NextScheduledRetrainingStartDate = &sB8zy
+var ModelSummary_RetrainingSchedulerStatus = &sK8ef
+var ModelSummary_ModelDiagnosticsOutputConfiguration = &sf3Ul
+var ModelSummary_ModelQuality = &sUo8i
+
+var _ModelVersion = &so6Di
+
+var _ModelVersionArn = &sjRH0
+
+var ModelVersionSourceType = &s21xY
+var ModelVersionSourceType_TRAINING = &sOpaA
+var ModelVersionSourceType_RETRAINING = &skHZ0
+var ModelVersionSourceType_IMPORT = &s7TKr
+
+var ModelVersionStatus = &sJjUD
+var ModelVersionStatus_IN_PROGRESS = &smBoP
+var ModelVersionStatus_SUCCESS = &smRCD
+var ModelVersionStatus_FAILED = &szM69
+var ModelVersionStatus_IMPORT_IN_PROGRESS = &siN7K
+var ModelVersionStatus_CANCELED = &sBrDg
+
+var _ModelVersionSummaries = &sgkhE
+var _ModelVersionSummaries_member = &slLut
+
+var ModelVersionSummary = &sdc8y
+var ModelVersionSummary_ModelName = &stkHE
+var ModelVersionSummary_ModelArn = &s68hj
+var ModelVersionSummary_ModelVersion = &skbKi
+var ModelVersionSummary_ModelVersionArn = &s75jN
+var ModelVersionSummary_CreatedAt = &ssvjK
+var ModelVersionSummary_Status = &s6g5z
+var ModelVersionSummary_SourceType = &sqVjs
+var ModelVersionSummary_ModelQuality = &szxMK
+
+var Monotonicity = &smBCH
+var Monotonicity_DECREASING = &sjoGT
+var Monotonicity_INCREASING = &sMWSb
+var Monotonicity_STATIC = &spqkM
+
+var MonotonicValues = &sK7Ln
+var MonotonicValues_Status = &sy3Mb
+var MonotonicValues_Monotonicity = &s74zi
+
+var MultipleOperatingModes = &svCUL
+var MultipleOperatingModes_Status = &sC2mR
+
+var _NameOrArn = &sJtWu
+
+var _NextToken = &sEW8R
+
+var _OffCondition = &sLOly
+
+var _Policy = &sSqGL
+
+var _PolicyRevisionId = &svNMf
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _RetrainingFrequency = &sIXky
+
+var RetrainingSchedulerStatus = &snTY6
+var RetrainingSchedulerStatus_PENDING = &sX07S
+var RetrainingSchedulerStatus_RUNNING = &sZ6eg
+var RetrainingSchedulerStatus_STOPPING = &sIeEb
+var RetrainingSchedulerStatus_STOPPED = &skBLS
+
+var _RetrainingSchedulerSummaries = &sEgqW
+var _RetrainingSchedulerSummaries_member = &sSTFh
+
+var RetrainingSchedulerSummary = &srfPw
+var RetrainingSchedulerSummary_ModelName = &sYQbJ
+var RetrainingSchedulerSummary_ModelArn = &sHeG5
+var RetrainingSchedulerSummary_Status = &sXHNd
+var RetrainingSchedulerSummary_RetrainingStartDate = &s45Xf
+var RetrainingSchedulerSummary_RetrainingFrequency = &sm5r6
+var RetrainingSchedulerSummary_LookbackWindow = &sDWkL
+
+var _S3Bucket = &sQbiU
+
+var _S3Key = &sy6pM
+
+var S3Object = &s7fW7
+var S3Object_Bucket = &sDI5c
+var S3Object_Key = &shx26
+
+var _S3Prefix = &sHwmy
+
+var _SensorName = &s20ll
+
+var _SensorStatisticsSummaries = &sL0JB
+var _SensorStatisticsSummaries_member = &sd0sU
+
+var SensorStatisticsSummary = &sppIT
+var SensorStatisticsSummary_ComponentName = &sdtaG
+var SensorStatisticsSummary_SensorName = &s8y8J
+var SensorStatisticsSummary_DataExists = &s8Ufz
+var SensorStatisticsSummary_MissingValues = &sp4yH
+var SensorStatisticsSummary_InvalidValues = &sA7pJ
+var SensorStatisticsSummary_InvalidDateEntries = &stiZg
+var SensorStatisticsSummary_DuplicateTimestamps = &s7rL0
+var SensorStatisticsSummary_CategoricalValues = &sOwcr
+var SensorStatisticsSummary_MultipleOperatingModes = &sRtB4
+var SensorStatisticsSummary_LargeTimestampGaps = &sn1cb
+var SensorStatisticsSummary_MonotonicValues = &sCBW8
+var SensorStatisticsSummary_DataStartTime = &sd17h
+var SensorStatisticsSummary_DataEndTime = &sCPgq
+
+var SensorsWithShortDateRange = &sfaHE
+var SensorsWithShortDateRange_AffectedSensorCount = &shDGN
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var StatisticalIssueStatus = &seD3H
+var StatisticalIssueStatus_POTENTIAL_ISSUE_DETECTED = &siChw
+var StatisticalIssueStatus_NO_ISSUE_DETECTED = &s8XPq
+
+var _SynthesizedJsonInlineDataSchema = &s608E
+
+var _SynthesizedJsonModelMetrics = &sd2gp
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TargetSamplingRate = &sqPJK
+var TargetSamplingRate_PT1S = &s3PSP
+var TargetSamplingRate_PT5S = &sHUN8
+var TargetSamplingRate_PT10S = &sVUwE
+var TargetSamplingRate_PT15S = &sdZQC
+var TargetSamplingRate_PT30S = &sDDTs
+var TargetSamplingRate_PT1M = &sdliU
+var TargetSamplingRate_PT5M = &sAv9l
+var TargetSamplingRate_PT10M = &sRM8b
+var TargetSamplingRate_PT15M = &spjqJ
+var TargetSamplingRate_PT30M = &spBl5
+var TargetSamplingRate_PT1H = &sPIdu
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Timestamp = &snIVj
+
+var _TimeZoneOffset = &svdt4
+
+var UnsupportedTimestamps = &sFqfX
+var UnsupportedTimestamps_TotalNumberOfUnsupportedTimestamps = &sIVDE
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var CreateDatasetRequest = &stErr
+var CreateDatasetRequest_DatasetName = &sis8S
+var CreateDatasetRequest_DatasetSchema = &sH9Kr
+var CreateDatasetRequest_ServerSideKmsKeyId = &sdGvh
+var CreateDatasetRequest_ClientToken = &sTBGS
+var CreateDatasetRequest_Tags = &s0gu4
+
+var CreateDatasetResponse = &seqKe
+var CreateDatasetResponse_DatasetName = &skWUz
+var CreateDatasetResponse_DatasetArn = &sX1s9
+var CreateDatasetResponse_Status = &sjCMU
+
+var CreateInferenceSchedulerRequest = &sFxH2
+var CreateInferenceSchedulerRequest_ModelName = &sbYEo
+var CreateInferenceSchedulerRequest_InferenceSchedulerName = &sn84G
+var CreateInferenceSchedulerRequest_DataDelayOffsetInMinutes = &sIph7
+var CreateInferenceSchedulerRequest_DataUploadFrequency = &sKbFP
+var CreateInferenceSchedulerRequest_DataInputConfiguration = &so9x8
+var CreateInferenceSchedulerRequest_DataOutputConfiguration = &s0P5n
+var CreateInferenceSchedulerRequest_RoleArn = &sc8rI
+var CreateInferenceSchedulerRequest_ServerSideKmsKeyId = &swIxf
+var CreateInferenceSchedulerRequest_ClientToken = &sWJEq
+var CreateInferenceSchedulerRequest_Tags = &s2moE
+
+var CreateInferenceSchedulerResponse = &sGAHI
+var CreateInferenceSchedulerResponse_InferenceSchedulerArn = &sqvtj
+var CreateInferenceSchedulerResponse_InferenceSchedulerName = &s8ekU
+var CreateInferenceSchedulerResponse_Status = &s3fKd
+var CreateInferenceSchedulerResponse_ModelQuality = &si8Dp
+
+var CreateLabelGroupRequest = &skMZs
+var CreateLabelGroupRequest_LabelGroupName = &shv2I
+var CreateLabelGroupRequest_FaultCodes = &syY9c
+var CreateLabelGroupRequest_ClientToken = &szHb3
+var CreateLabelGroupRequest_Tags = &sv8Y0
+
+var CreateLabelGroupResponse = &sVYkn
+var CreateLabelGroupResponse_LabelGroupName = &saN0v
+var CreateLabelGroupResponse_LabelGroupArn = &ss2QP
+
+var CreateLabelRequest = &sE9gN
+var CreateLabelRequest_LabelGroupName = &sFXV9
+var CreateLabelRequest_StartTime = &sQBfQ
+var CreateLabelRequest_EndTime = &sqmih
+var CreateLabelRequest_Rating = &ssV6K
+var CreateLabelRequest_FaultCode = &sLpG7
+var CreateLabelRequest_Notes = &sJEbQ
+var CreateLabelRequest_Equipment = &sG1g7
+var CreateLabelRequest_ClientToken = &sj4Gl
+
+var CreateLabelResponse = &sgoqA
+var CreateLabelResponse_LabelId = &sfN8m
+
+var CreateModelRequest = &swMMi
+var CreateModelRequest_ModelName = &sxrT1
+var CreateModelRequest_DatasetName = &s7eZp
+var CreateModelRequest_DatasetSchema = &s65RW
+var CreateModelRequest_LabelsInputConfiguration = &sIdb4
+var CreateModelRequest_ClientToken = &s4Nco
+var CreateModelRequest_TrainingDataStartTime = &saLE0
+var CreateModelRequest_TrainingDataEndTime = &sU9PJ
+var CreateModelRequest_EvaluationDataStartTime = &sbz4Z
+var CreateModelRequest_EvaluationDataEndTime = &sOwnG
+var CreateModelRequest_RoleArn = &s0qEO
+var CreateModelRequest_DataPreProcessingConfiguration = &sewqv
+var CreateModelRequest_ServerSideKmsKeyId = &srqRj
+var CreateModelRequest_Tags = &si53Z
+var CreateModelRequest_OffCondition = &sFSYK
+var CreateModelRequest_ModelDiagnosticsOutputConfiguration = &sRFln
+
+var CreateModelResponse = &sx7Xx
+var CreateModelResponse_ModelArn = &sQ6xw
+var CreateModelResponse_Status = &seM0i
+
+var CreateRetrainingSchedulerRequest = &s88t5
+var CreateRetrainingSchedulerRequest_ModelName = &snQvX
+var CreateRetrainingSchedulerRequest_RetrainingStartDate = &sWx9t
+var CreateRetrainingSchedulerRequest_RetrainingFrequency = &sbko9
+var CreateRetrainingSchedulerRequest_LookbackWindow = &scvDR
+var CreateRetrainingSchedulerRequest_PromoteMode = &saQWD
+var CreateRetrainingSchedulerRequest_ClientToken = &sxgAP
+
+var CreateRetrainingSchedulerResponse = &s4fmb
+var CreateRetrainingSchedulerResponse_ModelName = &sANNU
+var CreateRetrainingSchedulerResponse_ModelArn = &sUFUq
+var CreateRetrainingSchedulerResponse_Status = &sDVQl
+
+var DeleteDatasetRequest = &s9MlC
+var DeleteDatasetRequest_DatasetName = &swYGZ
+
+var DeleteInferenceSchedulerRequest = &sMPv6
+var DeleteInferenceSchedulerRequest_InferenceSchedulerName = &svGmG
+
+var DeleteLabelGroupRequest = &svBtZ
+var DeleteLabelGroupRequest_LabelGroupName = &s8xyF
+
+var DeleteLabelRequest = &sa1L2
+var DeleteLabelRequest_LabelGroupName = &sZkMa
+var DeleteLabelRequest_LabelId = &sIdt3
+
+var DeleteModelRequest = &sGeyo
+var DeleteModelRequest_ModelName = &sgTg7
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_ResourceArn = &shmXI
+
+var DeleteRetrainingSchedulerRequest = &sThBM
+var DeleteRetrainingSchedulerRequest_ModelName = &sz2nG
+
+var DescribeDataIngestionJobRequest = &sNwdK
+var DescribeDataIngestionJobRequest_JobId = &sIssE
+
+var DescribeDataIngestionJobResponse = &srkEK
+var DescribeDataIngestionJobResponse_JobId = &sbIYk
+var DescribeDataIngestionJobResponse_DatasetArn = &s32jC
+var DescribeDataIngestionJobResponse_IngestionInputConfiguration = &soBcX
+var DescribeDataIngestionJobResponse_RoleArn = &swtv6
+var DescribeDataIngestionJobResponse_CreatedAt = &stDBQ
+var DescribeDataIngestionJobResponse_Status = &sg71f
+var DescribeDataIngestionJobResponse_FailedReason = &s8wGg
+var DescribeDataIngestionJobResponse_DataQualitySummary = &smNOZ
+var DescribeDataIngestionJobResponse_IngestedFilesSummary = &sNxiZ
+var DescribeDataIngestionJobResponse_StatusDetail = &soZNI
+var DescribeDataIngestionJobResponse_IngestedDataSize = &s1JTV
+var DescribeDataIngestionJobResponse_DataStartTime = &sXSZq
+var DescribeDataIngestionJobResponse_DataEndTime = &sdL4j
+var DescribeDataIngestionJobResponse_SourceDatasetArn = &sk7Zv
+
+var DescribeDatasetRequest = &sahkt
+var DescribeDatasetRequest_DatasetName = &sTZjd
+
+var DescribeDatasetResponse = &s9Ofd
+var DescribeDatasetResponse_DatasetName = &sNbyy
+var DescribeDatasetResponse_DatasetArn = &s9Kwf
+var DescribeDatasetResponse_CreatedAt = &swter
+var DescribeDatasetResponse_LastUpdatedAt = &sHVRf
+var DescribeDatasetResponse_Status = &s5lDZ
+var DescribeDatasetResponse_Schema = &sXoyP
+var DescribeDatasetResponse_ServerSideKmsKeyId = &svlCr
+var DescribeDatasetResponse_IngestionInputConfiguration = &sbMy1
+var DescribeDatasetResponse_DataQualitySummary = &sPK7M
+var DescribeDatasetResponse_IngestedFilesSummary = &s1jLF
+var DescribeDatasetResponse_RoleArn = &sp3oP
+var DescribeDatasetResponse_DataStartTime = &styqj
+var DescribeDatasetResponse_DataEndTime = &s3t5C
+var DescribeDatasetResponse_SourceDatasetArn = &sW5gH
+
+var DescribeInferenceSchedulerRequest = &sEcWX
+var DescribeInferenceSchedulerRequest_InferenceSchedulerName = &sl3CB
+
+var DescribeInferenceSchedulerResponse = &sL5BR
+var DescribeInferenceSchedulerResponse_ModelArn = &sREdF
+var DescribeInferenceSchedulerResponse_ModelName = &slVCk
+var DescribeInferenceSchedulerResponse_InferenceSchedulerName = &sS53N
+var DescribeInferenceSchedulerResponse_InferenceSchedulerArn = &sTHxH
+var DescribeInferenceSchedulerResponse_Status = &s2vnH
+var DescribeInferenceSchedulerResponse_DataDelayOffsetInMinutes = &sYnnR
+var DescribeInferenceSchedulerResponse_DataUploadFrequency = &seVzP
+var DescribeInferenceSchedulerResponse_CreatedAt = &sFI3z
+var DescribeInferenceSchedulerResponse_UpdatedAt = &sA7sk
+var DescribeInferenceSchedulerResponse_DataInputConfiguration = &sOQbj
+var DescribeInferenceSchedulerResponse_DataOutputConfiguration = &sVEW6
+var DescribeInferenceSchedulerResponse_RoleArn = &sjSn8
+var DescribeInferenceSchedulerResponse_ServerSideKmsKeyId = &slSoj
+var DescribeInferenceSchedulerResponse_LatestInferenceResult = &sASl2
+
+var DescribeLabelGroupRequest = &sN6FB
+var DescribeLabelGroupRequest_LabelGroupName = &skzS6
+
+var DescribeLabelGroupResponse = &sQYUe
+var DescribeLabelGroupResponse_LabelGroupName = &so2LL
+var DescribeLabelGroupResponse_LabelGroupArn = &sJgUB
+var DescribeLabelGroupResponse_FaultCodes = &sWDlc
+var DescribeLabelGroupResponse_CreatedAt = &sZ56w
+var DescribeLabelGroupResponse_UpdatedAt = &swV1B
+
+var DescribeLabelRequest = &s7ViP
+var DescribeLabelRequest_LabelGroupName = &sYE9K
+var DescribeLabelRequest_LabelId = &skbUQ
+
+var DescribeLabelResponse = &sZJBW
+var DescribeLabelResponse_LabelGroupName = &spxpT
+var DescribeLabelResponse_LabelGroupArn = &sGuk2
+var DescribeLabelResponse_LabelId = &s2YAx
+var DescribeLabelResponse_StartTime = &s6Fpt
+var DescribeLabelResponse_EndTime = &spzhk
+var DescribeLabelResponse_Rating = &s0JrS
+var DescribeLabelResponse_FaultCode = &sWZOD
+var DescribeLabelResponse_Notes = &sDgXW
+var DescribeLabelResponse_Equipment = &stG0s
+var DescribeLabelResponse_CreatedAt = &szgmX
+
+var DescribeModelRequest = &sYRLf
+var DescribeModelRequest_ModelName = &sqasa
+
+var DescribeModelResponse = &steBr
+var DescribeModelResponse_ModelName = &sSjAN
+var DescribeModelResponse_ModelArn = &ssVTX
+var DescribeModelResponse_DatasetName = &sHS6J
+var DescribeModelResponse_DatasetArn = &s27Gk
+var DescribeModelResponse_Schema = &smipD
+var DescribeModelResponse_LabelsInputConfiguration = &sctx0
+var DescribeModelResponse_TrainingDataStartTime = &smQE1
+var DescribeModelResponse_TrainingDataEndTime = &s6CXB
+var DescribeModelResponse_EvaluationDataStartTime = &ssgcW
+var DescribeModelResponse_EvaluationDataEndTime = &sqAIf
+var DescribeModelResponse_RoleArn = &swFGS
+var DescribeModelResponse_DataPreProcessingConfiguration = &svlKw
+var DescribeModelResponse_Status = &sF4qO
+var DescribeModelResponse_TrainingExecutionStartTime = &sXQjW
+var DescribeModelResponse_TrainingExecutionEndTime = &s6zU8
+var DescribeModelResponse_FailedReason = &szDQm
+var DescribeModelResponse_ModelMetrics = &sun5H
+var DescribeModelResponse_LastUpdatedTime = &s1RrP
+var DescribeModelResponse_CreatedAt = &sl7LZ
+var DescribeModelResponse_ServerSideKmsKeyId = &sYzUi
+var DescribeModelResponse_OffCondition = &stWp2
+var DescribeModelResponse_SourceModelVersionArn = &sDaAC
+var DescribeModelResponse_ImportJobStartTime = &s1Juk
+var DescribeModelResponse_ImportJobEndTime = &sTo4Y
+var DescribeModelResponse_ActiveModelVersion = &sB7At
+var DescribeModelResponse_ActiveModelVersionArn = &spSE4
+var DescribeModelResponse_ModelVersionActivatedAt = &sJpS4
+var DescribeModelResponse_PreviousActiveModelVersion = &si86d
+var DescribeModelResponse_PreviousActiveModelVersionArn = &sbwNI
+var DescribeModelResponse_PreviousModelVersionActivatedAt = &sOzY6
+var DescribeModelResponse_PriorModelMetrics = &semYX
+var DescribeModelResponse_LatestScheduledRetrainingFailedReason = &sfnx0
+var DescribeModelResponse_LatestScheduledRetrainingStatus = &sQMwE
+var DescribeModelResponse_LatestScheduledRetrainingModelVersion = &sXQDD
+var DescribeModelResponse_LatestScheduledRetrainingStartTime = &sXj2e
+var DescribeModelResponse_LatestScheduledRetrainingAvailableDataInDays = &sAlah
+var DescribeModelResponse_NextScheduledRetrainingStartDate = &s6VdX
+var DescribeModelResponse_AccumulatedInferenceDataStartTime = &sLHai
+var DescribeModelResponse_AccumulatedInferenceDataEndTime = &s1oeq
+var DescribeModelResponse_RetrainingSchedulerStatus = &sN5t4
+var DescribeModelResponse_ModelDiagnosticsOutputConfiguration = &swW38
+var DescribeModelResponse_ModelQuality = &sgjFI
+
+var DescribeModelVersionRequest = &sO6VI
+var DescribeModelVersionRequest_ModelName = &sMA33
+var DescribeModelVersionRequest_ModelVersion = &sjtXN
+
+var DescribeModelVersionResponse = &sHASm
+var DescribeModelVersionResponse_ModelName = &sDF6S
+var DescribeModelVersionResponse_ModelArn = &sGgSX
+var DescribeModelVersionResponse_ModelVersion = &sAZVS
+var DescribeModelVersionResponse_ModelVersionArn = &sjdZa
+var DescribeModelVersionResponse_Status = &sClNm
+var DescribeModelVersionResponse_SourceType = &sRo9u
+var DescribeModelVersionResponse_DatasetName = &sStHh
+var DescribeModelVersionResponse_DatasetArn = &sYRP6
+var DescribeModelVersionResponse_Schema = &sm6sW
+var DescribeModelVersionResponse_LabelsInputConfiguration = &scpit
+var DescribeModelVersionResponse_TrainingDataStartTime = &sJhvu
+var DescribeModelVersionResponse_TrainingDataEndTime = &sF5ad
+var DescribeModelVersionResponse_EvaluationDataStartTime = &syBcn
+var DescribeModelVersionResponse_EvaluationDataEndTime = &sXBHf
+var DescribeModelVersionResponse_RoleArn = &s8oQS
+var DescribeModelVersionResponse_DataPreProcessingConfiguration = &sbIRw
+var DescribeModelVersionResponse_TrainingExecutionStartTime = &s6oJk
+var DescribeModelVersionResponse_TrainingExecutionEndTime = &sdhJP
+var DescribeModelVersionResponse_FailedReason = &szcaO
+var DescribeModelVersionResponse_ModelMetrics = &scXqF
+var DescribeModelVersionResponse_LastUpdatedTime = &sjKCf
+var DescribeModelVersionResponse_CreatedAt = &s0k6E
+var DescribeModelVersionResponse_ServerSideKmsKeyId = &sWR1F
+var DescribeModelVersionResponse_OffCondition = &sYbLR
+var DescribeModelVersionResponse_SourceModelVersionArn = &sVero
+var DescribeModelVersionResponse_ImportJobStartTime = &s9aVU
+var DescribeModelVersionResponse_ImportJobEndTime = &swxwQ
+var DescribeModelVersionResponse_ImportedDataSizeInBytes = &sjNL2
+var DescribeModelVersionResponse_PriorModelMetrics = &s5umD
+var DescribeModelVersionResponse_RetrainingAvailableDataInDays = &sy1Ep
+var DescribeModelVersionResponse_AutoPromotionResult = &sn0Tn
+var DescribeModelVersionResponse_AutoPromotionResultReason = &sjoiW
+var DescribeModelVersionResponse_ModelDiagnosticsOutputConfiguration = &s2ikL
+var DescribeModelVersionResponse_ModelDiagnosticsResultsObject = &sB1zR
+var DescribeModelVersionResponse_ModelQuality = &steal
+
+var DescribeResourcePolicyRequest = &s9o0J
+var DescribeResourcePolicyRequest_ResourceArn = &sDH7S
+
+var DescribeResourcePolicyResponse = &sZtWV
+var DescribeResourcePolicyResponse_PolicyRevisionId = &sz0US
+var DescribeResourcePolicyResponse_ResourcePolicy = &sCjmX
+var DescribeResourcePolicyResponse_CreationTime = &sgrg7
+var DescribeResourcePolicyResponse_LastModifiedTime = &snaiu
+
+var DescribeRetrainingSchedulerRequest = &smpW4
+var DescribeRetrainingSchedulerRequest_ModelName = &suXFL
+
+var DescribeRetrainingSchedulerResponse = &sYNN4
+var DescribeRetrainingSchedulerResponse_ModelName = &sMJh5
+var DescribeRetrainingSchedulerResponse_ModelArn = &sYWSg
+var DescribeRetrainingSchedulerResponse_RetrainingStartDate = &sFtuC
+var DescribeRetrainingSchedulerResponse_RetrainingFrequency = &sX2r9
+var DescribeRetrainingSchedulerResponse_LookbackWindow = &s8qB3
+var DescribeRetrainingSchedulerResponse_Status = &shW4k
+var DescribeRetrainingSchedulerResponse_PromoteMode = &svGJv
+var DescribeRetrainingSchedulerResponse_CreatedAt = &sgAXe
+var DescribeRetrainingSchedulerResponse_UpdatedAt = &sPevx
+
+var ImportDatasetRequest = &sHbuZ
+var ImportDatasetRequest_SourceDatasetArn = &s7WPg
+var ImportDatasetRequest_DatasetName = &slOkx
+var ImportDatasetRequest_ClientToken = &sgiUC
+var ImportDatasetRequest_ServerSideKmsKeyId = &sJlqS
+var ImportDatasetRequest_Tags = &sEXvw
+
+var ImportDatasetResponse = &sXMSx
+var ImportDatasetResponse_DatasetName = &s0yzR
+var ImportDatasetResponse_DatasetArn = &sCVdI
+var ImportDatasetResponse_Status = &shkKb
+var ImportDatasetResponse_JobId = &sY7O7
+
+var ImportModelVersionRequest = &sZlWG
+var ImportModelVersionRequest_SourceModelVersionArn = &sGte3
+var ImportModelVersionRequest_ModelName = &sJ3Tm
+var ImportModelVersionRequest_DatasetName = &sBzbW
+var ImportModelVersionRequest_LabelsInputConfiguration = &s7jwH
+var ImportModelVersionRequest_ClientToken = &sbW5j
+var ImportModelVersionRequest_RoleArn = &sWE8T
+var ImportModelVersionRequest_ServerSideKmsKeyId = &sQFaL
+var ImportModelVersionRequest_Tags = &sackq
+var ImportModelVersionRequest_InferenceDataImportStrategy = &sXbCT
+
+var ImportModelVersionResponse = &sAxA7
+var ImportModelVersionResponse_ModelName = &siHmN
+var ImportModelVersionResponse_ModelArn = &sr5US
+var ImportModelVersionResponse_ModelVersionArn = &slOYI
+var ImportModelVersionResponse_ModelVersion = &sbJ48
+var ImportModelVersionResponse_Status = &snoSy
+
+var ListDataIngestionJobsRequest = &scC1H
+var ListDataIngestionJobsRequest_DatasetName = &sIzRo
+var ListDataIngestionJobsRequest_NextToken = &sSzLG
+var ListDataIngestionJobsRequest_MaxResults = &s0cgA
+var ListDataIngestionJobsRequest_Status = &sNaBT
+
+var ListDataIngestionJobsResponse = &sUxdX
+var ListDataIngestionJobsResponse_NextToken = &s4EjG
+var ListDataIngestionJobsResponse_DataIngestionJobSummaries = &s3ANQ
+
+var ListDatasetsRequest = &sZ32p
+var ListDatasetsRequest_NextToken = &sTSf2
+var ListDatasetsRequest_MaxResults = &sw2SY
+var ListDatasetsRequest_DatasetNameBeginsWith = &sxmUQ
+
+var ListDatasetsResponse = &sZljo
+var ListDatasetsResponse_NextToken = &senpG
+var ListDatasetsResponse_DatasetSummaries = &sOHTb
+
+var ListInferenceEventsRequest = &sdKAp
+var ListInferenceEventsRequest_NextToken = &s43Dh
+var ListInferenceEventsRequest_MaxResults = &sOJqG
+var ListInferenceEventsRequest_InferenceSchedulerName = &sJUQF
+var ListInferenceEventsRequest_IntervalStartTime = &sbuJY
+var ListInferenceEventsRequest_IntervalEndTime = &sOIAz
+
+var ListInferenceEventsResponse = &srD0m
+var ListInferenceEventsResponse_NextToken = &sMA1E
+var ListInferenceEventsResponse_InferenceEventSummaries = &slhD7
+
+var ListInferenceExecutionsRequest = &s98Hk
+var ListInferenceExecutionsRequest_NextToken = &sfywh
+var ListInferenceExecutionsRequest_MaxResults = &sbslq
+var ListInferenceExecutionsRequest_InferenceSchedulerName = &sIIZZ
+var ListInferenceExecutionsRequest_DataStartTimeAfter = &sK34K
+var ListInferenceExecutionsRequest_DataEndTimeBefore = &stzMg
+var ListInferenceExecutionsRequest_Status = &sac2C
+
+var ListInferenceExecutionsResponse = &s49YF
+var ListInferenceExecutionsResponse_NextToken = &sV0P7
+var ListInferenceExecutionsResponse_InferenceExecutionSummaries = &suz9q
+
+var ListInferenceSchedulersRequest = &sI68d
+var ListInferenceSchedulersRequest_NextToken = &sP6F9
+var ListInferenceSchedulersRequest_MaxResults = &s27BN
+var ListInferenceSchedulersRequest_InferenceSchedulerNameBeginsWith = &s0W1c
+var ListInferenceSchedulersRequest_ModelName = &sxSlm
+var ListInferenceSchedulersRequest_Status = &sOa7v
+
+var ListInferenceSchedulersResponse = &s3UbH
+var ListInferenceSchedulersResponse_NextToken = &s65c2
+var ListInferenceSchedulersResponse_InferenceSchedulerSummaries = &s2b00
+
+var ListLabelGroupsRequest = &sSbSx
+var ListLabelGroupsRequest_LabelGroupNameBeginsWith = &sQ155
+var ListLabelGroupsRequest_NextToken = &sfCEX
+var ListLabelGroupsRequest_MaxResults = &sppt4
+
+var ListLabelGroupsResponse = &s6eVZ
+var ListLabelGroupsResponse_NextToken = &sRaqf
+var ListLabelGroupsResponse_LabelGroupSummaries = &s5GfN
+
+var ListLabelsRequest = &sxndh
+var ListLabelsRequest_LabelGroupName = &sefw4
+var ListLabelsRequest_IntervalStartTime = &sO5Ol
+var ListLabelsRequest_IntervalEndTime = &sQe8x
+var ListLabelsRequest_FaultCode = &sQEpT
+var ListLabelsRequest_Equipment = &s4Hxn
+var ListLabelsRequest_NextToken = &sMRQK
+var ListLabelsRequest_MaxResults = &sohYe
+
+var ListLabelsResponse = &shSII
+var ListLabelsResponse_NextToken = &stGHR
+var ListLabelsResponse_LabelSummaries = &sdr6g
+
+var ListModelsRequest = &sYQFn
+var ListModelsRequest_NextToken = &sy8js
+var ListModelsRequest_MaxResults = &suvcf
+var ListModelsRequest_Status = &sUIhs
+var ListModelsRequest_ModelNameBeginsWith = &sq9Ak
+var ListModelsRequest_DatasetNameBeginsWith = &s2BOu
+
+var ListModelsResponse = &s1H7G
+var ListModelsResponse_NextToken = &ss5Ia
+var ListModelsResponse_ModelSummaries = &sN4fM
+
+var ListModelVersionsRequest = &sJ3Bo
+var ListModelVersionsRequest_ModelName = &swl4x
+var ListModelVersionsRequest_NextToken = &s09rZ
+var ListModelVersionsRequest_MaxResults = &s9Dfp
+var ListModelVersionsRequest_Status = &skdFr
+var ListModelVersionsRequest_SourceType = &s9Xzj
+var ListModelVersionsRequest_CreatedAtEndTime = &s5eoB
+var ListModelVersionsRequest_CreatedAtStartTime = &siPkW
+var ListModelVersionsRequest_MaxModelVersion = &syIiH
+var ListModelVersionsRequest_MinModelVersion = &sZsOd
+
+var ListModelVersionsResponse = &soAe3
+var ListModelVersionsResponse_NextToken = &scQ7g
+var ListModelVersionsResponse_ModelVersionSummaries = &sljkc
+
+var ListRetrainingSchedulersRequest = &s75pB
+var ListRetrainingSchedulersRequest_ModelNameBeginsWith = &sbYCQ
+var ListRetrainingSchedulersRequest_Status = &sml9K
+var ListRetrainingSchedulersRequest_NextToken = &stg2B
+var ListRetrainingSchedulersRequest_MaxResults = &sMzac
+
+var ListRetrainingSchedulersResponse = &s8FDg
+var ListRetrainingSchedulersResponse_RetrainingSchedulerSummaries = &s9x3R
+var ListRetrainingSchedulersResponse_NextToken = &srIro
+
+var ListSensorStatisticsRequest = &sbkkI
+var ListSensorStatisticsRequest_DatasetName = &sxsEz
+var ListSensorStatisticsRequest_IngestionJobId = &sVrlT
+var ListSensorStatisticsRequest_MaxResults = &ssHbW
+var ListSensorStatisticsRequest_NextToken = &sqWcg
+
+var ListSensorStatisticsResponse = &sp3Ky
+var ListSensorStatisticsResponse_SensorStatisticsSummaries = &sOl4I
+var ListSensorStatisticsResponse_NextToken = &sMmTt
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_ResourceArn = &sInC0
+var PutResourcePolicyRequest_ResourcePolicy = &s8w9t
+var PutResourcePolicyRequest_PolicyRevisionId = &s5wSH
+var PutResourcePolicyRequest_ClientToken = &scG22
+
+var PutResourcePolicyResponse = &sV188
+var PutResourcePolicyResponse_ResourceArn = &sI1am
+var PutResourcePolicyResponse_PolicyRevisionId = &sYstL
+
+var StartDataIngestionJobRequest = &sO3K0
+var StartDataIngestionJobRequest_DatasetName = &spiFa
+var StartDataIngestionJobRequest_IngestionInputConfiguration = &sKXiv
+var StartDataIngestionJobRequest_RoleArn = &sNZj2
+var StartDataIngestionJobRequest_ClientToken = &sk5NJ
+
+var StartDataIngestionJobResponse = &sAAGS
+var StartDataIngestionJobResponse_JobId = &sSLeO
+var StartDataIngestionJobResponse_Status = &sNXw3
+
+var StartInferenceSchedulerRequest = &sv9Mf
+var StartInferenceSchedulerRequest_InferenceSchedulerName = &sujiw
+
+var StartInferenceSchedulerResponse = &slha5
+var StartInferenceSchedulerResponse_ModelArn = &sdoFN
+var StartInferenceSchedulerResponse_ModelName = &s3ymU
+var StartInferenceSchedulerResponse_InferenceSchedulerName = &sdxEE
+var StartInferenceSchedulerResponse_InferenceSchedulerArn = &sDlD2
+var StartInferenceSchedulerResponse_Status = &sfbqc
+
+var StartRetrainingSchedulerRequest = &sRepf
+var StartRetrainingSchedulerRequest_ModelName = &sVQFb
+
+var StartRetrainingSchedulerResponse = &seMPX
+var StartRetrainingSchedulerResponse_ModelName = &sRHOH
+var StartRetrainingSchedulerResponse_ModelArn = &s8T0T
+var StartRetrainingSchedulerResponse_Status = &sK92A
+
+var StopInferenceSchedulerRequest = &skzoy
+var StopInferenceSchedulerRequest_InferenceSchedulerName = &sa7yA
+
+var StopInferenceSchedulerResponse = &s8a6U
+var StopInferenceSchedulerResponse_ModelArn = &spp9k
+var StopInferenceSchedulerResponse_ModelName = &spv8w
+var StopInferenceSchedulerResponse_InferenceSchedulerName = &skTa7
+var StopInferenceSchedulerResponse_InferenceSchedulerArn = &sSmnE
+var StopInferenceSchedulerResponse_Status = &sA6w6
+
+var StopRetrainingSchedulerRequest = &s9ee6
+var StopRetrainingSchedulerRequest_ModelName = &ssQo0
+
+var StopRetrainingSchedulerResponse = &sxytC
+var StopRetrainingSchedulerResponse_ModelName = &sLlUc
+var StopRetrainingSchedulerResponse_ModelArn = &s1eFp
+var StopRetrainingSchedulerResponse_Status = &sUKAK
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateActiveModelVersionRequest = &sicQv
+var UpdateActiveModelVersionRequest_ModelName = &sLmiS
+var UpdateActiveModelVersionRequest_ModelVersion = &sBcSs
+
+var UpdateActiveModelVersionResponse = &st8Js
+var UpdateActiveModelVersionResponse_ModelName = &sJWSc
+var UpdateActiveModelVersionResponse_ModelArn = &sxuf9
+var UpdateActiveModelVersionResponse_CurrentActiveVersion = &sPI5y
+var UpdateActiveModelVersionResponse_PreviousActiveVersion = &sz69j
+var UpdateActiveModelVersionResponse_CurrentActiveVersionArn = &sOQuF
+var UpdateActiveModelVersionResponse_PreviousActiveVersionArn = &s4Nmu
+
+var UpdateInferenceSchedulerRequest = &s6W3s
+var UpdateInferenceSchedulerRequest_InferenceSchedulerName = &skD3a
+var UpdateInferenceSchedulerRequest_DataDelayOffsetInMinutes = &sBlTT
+var UpdateInferenceSchedulerRequest_DataUploadFrequency = &szJLl
+var UpdateInferenceSchedulerRequest_DataInputConfiguration = &ss00Y
+var UpdateInferenceSchedulerRequest_DataOutputConfiguration = &saaoW
+var UpdateInferenceSchedulerRequest_RoleArn = &siRtd
+
+var UpdateLabelGroupRequest = &shJ4W
+var UpdateLabelGroupRequest_LabelGroupName = &sjT9d
+var UpdateLabelGroupRequest_FaultCodes = &s6M26
+
+var UpdateModelRequest = &scFzG
+var UpdateModelRequest_ModelName = &sNKAX
+var UpdateModelRequest_LabelsInputConfiguration = &seQti
+var UpdateModelRequest_RoleArn = &si2S2
+var UpdateModelRequest_ModelDiagnosticsOutputConfiguration = &s5CVw
+
+var UpdateRetrainingSchedulerRequest = &smid6
+var UpdateRetrainingSchedulerRequest_ModelName = &s0xIl
+var UpdateRetrainingSchedulerRequest_RetrainingStartDate = &sbPYa
+var UpdateRetrainingSchedulerRequest_RetrainingFrequency = &sC64T
+var UpdateRetrainingSchedulerRequest_LookbackWindow = &sQVRv
+var UpdateRetrainingSchedulerRequest_PromoteMode = &sYE87
+
+var AWSLookoutEquipmentFrontendService = &smithy.ServiceSchema{Schema: &sK8Zd, Version: "2020-12-15"}

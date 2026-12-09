@@ -7,257 +7,253 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eSendSerialConsoleSSHPublicKey                      smithy.SchemaExtensions
-	eSendSSHPublicKey                                   smithy.SchemaExtensions
-	e_AWSEC2InstanceConnectService                      smithy.SchemaExtensions
-	eAuthException                                      smithy.SchemaExtensions
-	eAuthException_Message                              smithy.SchemaExtensions
-	e_AvailabilityZone                                  smithy.SchemaExtensions
-	eEC2InstanceNotFoundException                       smithy.SchemaExtensions
-	eEC2InstanceNotFoundException_Message               smithy.SchemaExtensions
-	eEC2InstanceStateInvalidException                   smithy.SchemaExtensions
-	eEC2InstanceStateInvalidException_Message           smithy.SchemaExtensions
-	eEC2InstanceTypeInvalidException                    smithy.SchemaExtensions
-	eEC2InstanceTypeInvalidException_Message            smithy.SchemaExtensions
-	eEC2InstanceUnavailableException                    smithy.SchemaExtensions
-	eEC2InstanceUnavailableException_Message            smithy.SchemaExtensions
-	e_InstanceId                                        smithy.SchemaExtensions
-	e_InstanceOSUser                                    smithy.SchemaExtensions
-	eInvalidArgsException                               smithy.SchemaExtensions
-	eInvalidArgsException_Message                       smithy.SchemaExtensions
-	e_RequestId                                         smithy.SchemaExtensions
-	eSerialConsoleAccessDisabledException               smithy.SchemaExtensions
-	eSerialConsoleAccessDisabledException_Message       smithy.SchemaExtensions
-	eSerialConsoleSessionLimitExceededException         smithy.SchemaExtensions
-	eSerialConsoleSessionLimitExceededException_Message smithy.SchemaExtensions
-	eSerialConsoleSessionUnavailableException           smithy.SchemaExtensions
-	eSerialConsoleSessionUnavailableException_Message   smithy.SchemaExtensions
-	eSerialConsoleSessionUnsupportedException           smithy.SchemaExtensions
-	eSerialConsoleSessionUnsupportedException_Message   smithy.SchemaExtensions
-	e_SerialPort                                        smithy.SchemaExtensions
-	eServiceException                                   smithy.SchemaExtensions
-	eServiceException_Message                           smithy.SchemaExtensions
-	e_SSHPublicKey                                      smithy.SchemaExtensions
-	e_String                                            smithy.SchemaExtensions
-	e_Success                                           smithy.SchemaExtensions
-	eThrottlingException                                smithy.SchemaExtensions
-	eThrottlingException_Message                        smithy.SchemaExtensions
-	eSendSerialConsoleSSHPublicKeyRequest               smithy.SchemaExtensions
-	eSendSerialConsoleSSHPublicKeyRequest_InstanceId    smithy.SchemaExtensions
-	eSendSerialConsoleSSHPublicKeyRequest_SerialPort    smithy.SchemaExtensions
-	eSendSerialConsoleSSHPublicKeyRequest_SSHPublicKey  smithy.SchemaExtensions
-	eSendSerialConsoleSSHPublicKeyResponse              smithy.SchemaExtensions
-	eSendSerialConsoleSSHPublicKeyResponse_RequestId    smithy.SchemaExtensions
-	eSendSerialConsoleSSHPublicKeyResponse_Success      smithy.SchemaExtensions
-	eSendSSHPublicKeyRequest                            smithy.SchemaExtensions
-	eSendSSHPublicKeyRequest_InstanceId                 smithy.SchemaExtensions
-	eSendSSHPublicKeyRequest_InstanceOSUser             smithy.SchemaExtensions
-	eSendSSHPublicKeyRequest_SSHPublicKey               smithy.SchemaExtensions
-	eSendSSHPublicKeyRequest_AvailabilityZone           smithy.SchemaExtensions
-	eSendSSHPublicKeyResponse                           smithy.SchemaExtensions
-	eSendSSHPublicKeyResponse_RequestId                 smithy.SchemaExtensions
-	eSendSSHPublicKeyResponse_Success                   smithy.SchemaExtensions
+const ns = "com.amazonaws.ec2instanceconnect"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iSendSerialConsoleSSHPublicKey              = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SendSerialConsoleSSHPublicKey"}
-	iSendSSHPublicKey                           = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SendSSHPublicKey"}
-	i_AWSEC2InstanceConnectService              = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "AWSEC2InstanceConnectService"}
-	iAuthException                              = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "AuthException"}
-	i_AvailabilityZone                          = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "AvailabilityZone"}
-	iEC2InstanceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "EC2InstanceNotFoundException"}
-	iEC2InstanceStateInvalidException           = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "EC2InstanceStateInvalidException"}
-	iEC2InstanceTypeInvalidException            = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "EC2InstanceTypeInvalidException"}
-	iEC2InstanceUnavailableException            = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "EC2InstanceUnavailableException"}
-	i_InstanceId                                = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "InstanceId"}
-	i_InstanceOSUser                            = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "InstanceOSUser"}
-	iInvalidArgsException                       = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "InvalidArgsException"}
-	i_RequestId                                 = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "RequestId"}
-	iSerialConsoleAccessDisabledException       = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SerialConsoleAccessDisabledException"}
-	iSerialConsoleSessionLimitExceededException = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SerialConsoleSessionLimitExceededException"}
-	iSerialConsoleSessionUnavailableException   = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SerialConsoleSessionUnavailableException"}
-	iSerialConsoleSessionUnsupportedException   = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SerialConsoleSessionUnsupportedException"}
-	i_SerialPort                                = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SerialPort"}
-	iServiceException                           = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "ServiceException"}
-	i_SSHPublicKey                              = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SSHPublicKey"}
-	i_String                                    = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "String"}
-	i_Success                                   = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "Success"}
-	iThrottlingException                        = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "ThrottlingException"}
-	iSendSerialConsoleSSHPublicKeyRequest       = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SendSerialConsoleSSHPublicKeyRequest"}
-	iSendSerialConsoleSSHPublicKeyResponse      = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SendSerialConsoleSSHPublicKeyResponse"}
-	iSendSSHPublicKeyRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SendSSHPublicKeyRequest"}
-	iSendSSHPublicKeyResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ec2instanceconnect", Name: "SendSSHPublicKeyResponse"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Forbidden",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eTbFi,
+	eAM6a,
+	eDWVR,
+	ePsbj, emd3v,
+	e9WlG,
+	ebxXt, eFXA6,
+	eARXR, e1hoT,
+	ejJfq, eC3Ui,
+	euocw, eteOe,
+	eIBhK,
+	ekyok,
+	eouR0, ezh2Y,
+	eq0Uy,
+	eyOfe, et80b,
+	etY2F, ecA5n,
+	ejN02, eSrJ8,
+	eTPCy, e4gIP,
+	eljpl,
+	efXoh, eWK5v,
+	eYTYF,
+	eLdlk,
+	e1luF,
+	eOkKV, emGb8,
+	eAaTI, ehpWo, eTrW8, eBZGJ,
+	euslN, eUPFw, ehCod,
+	eAIPB, eg9Jq, eXgeu, eQOlq, ebSBg,
+	eKkaU, eaXyU, eCQS1 smithy.SchemaExtensions
+
+var iTbFi = n("SendSerialConsoleSSHPublicKey")
+var iAM6a = n("SendSSHPublicKey")
+var iDWVR = n("AWSEC2InstanceConnectService")
+var iPsbj = n("AuthException")
+var i9WlG = n("AvailabilityZone")
+var ibxXt = n("EC2InstanceNotFoundException")
+var iARXR = n("EC2InstanceStateInvalidException")
+var ijJfq = n("EC2InstanceTypeInvalidException")
+var iuocw = n("EC2InstanceUnavailableException")
+var iIBhK = n("InstanceId")
+var ikyok = n("InstanceOSUser")
+var iouR0 = n("InvalidArgsException")
+var iq0Uy = n("RequestId")
+var iyOfe = n("SerialConsoleAccessDisabledException")
+var itY2F = n("SerialConsoleSessionLimitExceededException")
+var ijN02 = n("SerialConsoleSessionUnavailableException")
+var iTPCy = n("SerialConsoleSessionUnsupportedException")
+var iljpl = n("SerialPort")
+var ifXoh = n("ServiceException")
+var iYTYF = n("SSHPublicKey")
+var iLdlk = n("String")
+var i1luF = n("Success")
+var iOkKV = n("ThrottlingException")
+var iAaTI = n("SendSerialConsoleSSHPublicKeyRequest")
+var iuslN = n("SendSerialConsoleSSHPublicKeyResponse")
+var iAIPB = n("SendSSHPublicKeyRequest")
+var iKkaU = n("SendSSHPublicKeyResponse")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Forbidden",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EC2InstanceNotFound",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EC2InstanceNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EC2InstanceStateInvalid",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EC2InstanceStateInvalid",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EC2InstanceTypeInvalid",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EC2InstanceTypeInvalid",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EC2InstanceUnavailable",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EC2InstanceUnavailable",
 	StatusCode: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidArguments",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidArguments",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SerialConsoleAccessDisabled",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SerialConsoleAccessDisabled",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SerialConsoleSessionLimitExceeded",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SerialConsoleSessionLimitExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SerialConsoleSessionUnavailable",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SerialConsoleSessionUnavailable",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SerialConsoleSessionUnsupported",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SerialConsoleSessionUnsupported",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServerError",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServerError",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyRequests",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyRequests",
 	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mAuthException = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthException_Message}}
-var mEC2InstanceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sEC2InstanceNotFoundException_Message}}
-var mEC2InstanceStateInvalidException = smithy.SchemaMembers{List: []*smithy.Schema{&sEC2InstanceStateInvalidException_Message}}
-var mEC2InstanceTypeInvalidException = smithy.SchemaMembers{List: []*smithy.Schema{&sEC2InstanceTypeInvalidException_Message}}
-var mEC2InstanceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sEC2InstanceUnavailableException_Message}}
-var mInvalidArgsException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArgsException_Message}}
-var mSerialConsoleAccessDisabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sSerialConsoleAccessDisabledException_Message}}
-var mSerialConsoleSessionLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sSerialConsoleSessionLimitExceededException_Message}}
-var mSerialConsoleSessionUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sSerialConsoleSessionUnavailableException_Message}}
-var mSerialConsoleSessionUnsupportedException = smithy.SchemaMembers{List: []*smithy.Schema{&sSerialConsoleSessionUnsupportedException_Message}}
-var mServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceException_Message}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mSendSerialConsoleSSHPublicKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendSerialConsoleSSHPublicKeyRequest_InstanceId, &sSendSerialConsoleSSHPublicKeyRequest_SerialPort, &sSendSerialConsoleSSHPublicKeyRequest_SSHPublicKey}}
-var mSendSerialConsoleSSHPublicKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendSerialConsoleSSHPublicKeyResponse_RequestId, &sSendSerialConsoleSSHPublicKeyResponse_Success}}
-var mSendSSHPublicKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendSSHPublicKeyRequest_InstanceId, &sSendSSHPublicKeyRequest_InstanceOSUser, &sSendSSHPublicKeyRequest_SSHPublicKey, &sSendSSHPublicKeyRequest_AvailabilityZone}}
-var mSendSSHPublicKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendSSHPublicKeyResponse_RequestId, &sSendSSHPublicKeyResponse_Success}}
+var mPsbj = l(&smd3v)
+var mbxXt = l(&sFXA6)
+var mARXR = l(&s1hoT)
+var mjJfq = l(&sC3Ui)
+var muocw = l(&steOe)
+var mouR0 = l(&szh2Y)
+var myOfe = l(&st80b)
+var mtY2F = l(&scA5n)
+var mjN02 = l(&sSrJ8)
+var mTPCy = l(&s4gIP)
+var mfXoh = l(&sWK5v)
+var mOkKV = l(&smGb8)
+var mAaTI = l(&shpWo, &sTrW8, &sBZGJ)
+var muslN = l(&sUPFw, &shCod)
+var mAIPB = l(&sg9Jq, &sXgeu, &sQOlq, &sbSBg)
+var mKkaU = l(&saXyU, &sCQS1)
 
-var sSendSerialConsoleSSHPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendSerialConsoleSSHPublicKey, Type: smithy.ShapeTypeOperation, Ext: &eSendSerialConsoleSSHPublicKey})
-var sSendSSHPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendSSHPublicKey, Type: smithy.ShapeTypeOperation, Ext: &eSendSSHPublicKey})
-var s_AWSEC2InstanceConnectService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSEC2InstanceConnectService, Type: smithy.ShapeTypeService, Ext: &e_AWSEC2InstanceConnectService})
-var sAuthException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthException, Members: &mAuthException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAuthException})
-var sAuthException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAuthException_Message})
-var s_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZone})
-var sEC2InstanceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEC2InstanceNotFoundException, Members: &mEC2InstanceNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eEC2InstanceNotFoundException})
-var sEC2InstanceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEC2InstanceNotFoundException_Message})
-var sEC2InstanceStateInvalidException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEC2InstanceStateInvalidException, Members: &mEC2InstanceStateInvalidException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eEC2InstanceStateInvalidException})
-var sEC2InstanceStateInvalidException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEC2InstanceStateInvalidException_Message})
-var sEC2InstanceTypeInvalidException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEC2InstanceTypeInvalidException, Members: &mEC2InstanceTypeInvalidException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eEC2InstanceTypeInvalidException})
-var sEC2InstanceTypeInvalidException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEC2InstanceTypeInvalidException_Message})
-var sEC2InstanceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEC2InstanceUnavailableException, Members: &mEC2InstanceUnavailableException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eEC2InstanceUnavailableException})
-var sEC2InstanceUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEC2InstanceUnavailableException_Message})
-var s_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &e_InstanceId})
-var s_InstanceOSUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceOSUser, Type: smithy.ShapeTypeString, Ext: &e_InstanceOSUser})
-var sInvalidArgsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArgsException, Members: &mInvalidArgsException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArgsException})
-var sInvalidArgsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidArgsException_Message})
-var s_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &e_RequestId})
-var sSerialConsoleAccessDisabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSerialConsoleAccessDisabledException, Members: &mSerialConsoleAccessDisabledException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eSerialConsoleAccessDisabledException})
-var sSerialConsoleAccessDisabledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSerialConsoleAccessDisabledException_Message})
-var sSerialConsoleSessionLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSerialConsoleSessionLimitExceededException, Members: &mSerialConsoleSessionLimitExceededException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eSerialConsoleSessionLimitExceededException})
-var sSerialConsoleSessionLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSerialConsoleSessionLimitExceededException_Message})
-var sSerialConsoleSessionUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSerialConsoleSessionUnavailableException, Members: &mSerialConsoleSessionUnavailableException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eSerialConsoleSessionUnavailableException})
-var sSerialConsoleSessionUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSerialConsoleSessionUnavailableException_Message})
-var sSerialConsoleSessionUnsupportedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSerialConsoleSessionUnsupportedException, Members: &mSerialConsoleSessionUnsupportedException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eSerialConsoleSessionUnsupportedException})
-var sSerialConsoleSessionUnsupportedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSerialConsoleSessionUnsupportedException_Message})
-var s_SerialPort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SerialPort, Type: smithy.ShapeTypeInteger, Ext: &e_SerialPort})
-var sServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceException, Members: &mServiceException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eServiceException})
-var sServiceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceException_Message})
-var s_SSHPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SSHPublicKey, Type: smithy.ShapeTypeString, Ext: &e_SSHPublicKey})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_Success = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Success, Type: smithy.ShapeTypeBoolean, Ext: &e_Success})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sSendSerialConsoleSSHPublicKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendSerialConsoleSSHPublicKeyRequest, Members: &mSendSerialConsoleSSHPublicKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendSerialConsoleSSHPublicKeyRequest})
-var sSendSerialConsoleSSHPublicKeyRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eSendSerialConsoleSSHPublicKeyRequest_InstanceId})
-var sSendSerialConsoleSSHPublicKeyRequest_SerialPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SerialPort", ID: &i_SerialPort, Type: smithy.ShapeTypeInteger, Ext: &eSendSerialConsoleSSHPublicKeyRequest_SerialPort})
-var sSendSerialConsoleSSHPublicKeyRequest_SSHPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSHPublicKey", ID: &i_SSHPublicKey, Type: smithy.ShapeTypeString, Ext: &eSendSerialConsoleSSHPublicKeyRequest_SSHPublicKey})
-var sSendSerialConsoleSSHPublicKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendSerialConsoleSSHPublicKeyResponse, Members: &mSendSerialConsoleSSHPublicKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendSerialConsoleSSHPublicKeyResponse})
-var sSendSerialConsoleSSHPublicKeyResponse_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eSendSerialConsoleSSHPublicKeyResponse_RequestId})
-var sSendSerialConsoleSSHPublicKeyResponse_Success = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Success", ID: &i_Success, Type: smithy.ShapeTypeBoolean, Ext: &eSendSerialConsoleSSHPublicKeyResponse_Success})
-var sSendSSHPublicKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendSSHPublicKeyRequest, Members: &mSendSSHPublicKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendSSHPublicKeyRequest})
-var sSendSSHPublicKeyRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eSendSSHPublicKeyRequest_InstanceId})
-var sSendSSHPublicKeyRequest_InstanceOSUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceOSUser", ID: &i_InstanceOSUser, Type: smithy.ShapeTypeString, Ext: &eSendSSHPublicKeyRequest_InstanceOSUser})
-var sSendSSHPublicKeyRequest_SSHPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSHPublicKey", ID: &i_SSHPublicKey, Type: smithy.ShapeTypeString, Ext: &eSendSSHPublicKeyRequest_SSHPublicKey})
-var sSendSSHPublicKeyRequest_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZone", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eSendSSHPublicKeyRequest_AvailabilityZone})
-var sSendSSHPublicKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendSSHPublicKeyResponse, Members: &mSendSSHPublicKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendSSHPublicKeyResponse})
-var sSendSSHPublicKeyResponse_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eSendSSHPublicKeyResponse_RequestId})
-var sSendSSHPublicKeyResponse_Success = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Success", ID: &i_Success, Type: smithy.ShapeTypeBoolean, Ext: &eSendSSHPublicKeyResponse_Success})
+var sTbFi = s(&iTbFi, nil, nil, kO, &eTbFi)
+var sAM6a = s(&iAM6a, nil, nil, kO, &eAM6a)
+var sDWVR = s(&iDWVR, nil, nil, kV, &eDWVR)
+var sPsbj = s(&iPsbj, &mPsbj, &t1, kT, &ePsbj)
+var smd3v = f("Message", &iLdlk, nil, nil, ks, &emd3v)
+var s9WlG = s(&i9WlG, nil, nil, ks, &e9WlG)
+var sbxXt = s(&ibxXt, &mbxXt, &t2, kT, &ebxXt)
+var sFXA6 = f("Message", &iLdlk, nil, nil, ks, &eFXA6)
+var sARXR = s(&iARXR, &mARXR, &t3, kT, &eARXR)
+var s1hoT = f("Message", &iLdlk, nil, nil, ks, &e1hoT)
+var sjJfq = s(&ijJfq, &mjJfq, &t4, kT, &ejJfq)
+var sC3Ui = f("Message", &iLdlk, nil, nil, ks, &eC3Ui)
+var suocw = s(&iuocw, &muocw, &t5, kT, &euocw)
+var steOe = f("Message", &iLdlk, nil, nil, ks, &eteOe)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var skyok = s(&ikyok, nil, nil, ks, &ekyok)
+var souR0 = s(&iouR0, &mouR0, &t6, kT, &eouR0)
+var szh2Y = f("Message", &iLdlk, nil, nil, ks, &ezh2Y)
+var sq0Uy = s(&iq0Uy, nil, nil, ks, &eq0Uy)
+var syOfe = s(&iyOfe, &myOfe, &t7, kT, &eyOfe)
+var st80b = f("Message", &iLdlk, nil, nil, ks, &et80b)
+var stY2F = s(&itY2F, &mtY2F, &t8, kT, &etY2F)
+var scA5n = f("Message", &iLdlk, nil, nil, ks, &ecA5n)
+var sjN02 = s(&ijN02, &mjN02, &t9, kT, &ejN02)
+var sSrJ8 = f("Message", &iLdlk, nil, nil, ks, &eSrJ8)
+var sTPCy = s(&iTPCy, &mTPCy, &t10, kT, &eTPCy)
+var s4gIP = f("Message", &iLdlk, nil, nil, ks, &e4gIP)
+var sljpl = s(&iljpl, nil, nil, ki, &eljpl)
+var sfXoh = s(&ifXoh, &mfXoh, &t11, kT, &efXoh)
+var sWK5v = f("Message", &iLdlk, nil, nil, ks, &eWK5v)
+var sYTYF = s(&iYTYF, nil, nil, ks, &eYTYF)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s1luF = s(&i1luF, nil, nil, kz, &e1luF)
+var sOkKV = s(&iOkKV, &mOkKV, &t12, kT, &eOkKV)
+var smGb8 = f("Message", &iLdlk, nil, nil, ks, &emGb8)
+var sAaTI = s(&iAaTI, &mAaTI, nil, kT, &eAaTI)
+var shpWo = f("InstanceId", &iIBhK, nil, nil, ks, &ehpWo)
+var sTrW8 = f("SerialPort", &iljpl, nil, nil, ki, &eTrW8)
+var sBZGJ = f("SSHPublicKey", &iYTYF, nil, nil, ks, &eBZGJ)
+var suslN = s(&iuslN, &muslN, nil, kT, &euslN)
+var sUPFw = f("RequestId", &iq0Uy, nil, nil, ks, &eUPFw)
+var shCod = f("Success", &i1luF, nil, nil, kz, &ehCod)
+var sAIPB = s(&iAIPB, &mAIPB, nil, kT, &eAIPB)
+var sg9Jq = f("InstanceId", &iIBhK, nil, nil, ks, &eg9Jq)
+var sXgeu = f("InstanceOSUser", &ikyok, nil, nil, ks, &eXgeu)
+var sQOlq = f("SSHPublicKey", &iYTYF, nil, nil, ks, &eQOlq)
+var sbSBg = f("AvailabilityZone", &i9WlG, nil, nil, ks, &ebSBg)
+var sKkaU = s(&iKkaU, &mKkaU, nil, kT, &eKkaU)
+var saXyU = f("RequestId", &iq0Uy, nil, nil, ks, &eaXyU)
+var sCQS1 = f("Success", &i1luF, nil, nil, kz, &eCQS1)
 
-var SendSerialConsoleSSHPublicKey = &sSendSerialConsoleSSHPublicKey
+var SendSerialConsoleSSHPublicKey = &sTbFi
 
-var SendSSHPublicKey = &sSendSSHPublicKey
+var SendSSHPublicKey = &sAM6a
 
-var _AWSEC2InstanceConnectService = &s_AWSEC2InstanceConnectService
+var _AWSEC2InstanceConnectService = &sDWVR
 
-var AuthException = &sAuthException
-var AuthException_Message = &sAuthException_Message
+var AuthException = &sPsbj
+var AuthException_Message = &smd3v
 
-var _AvailabilityZone = &s_AvailabilityZone
+var _AvailabilityZone = &s9WlG
 
-var EC2InstanceNotFoundException = &sEC2InstanceNotFoundException
-var EC2InstanceNotFoundException_Message = &sEC2InstanceNotFoundException_Message
+var EC2InstanceNotFoundException = &sbxXt
+var EC2InstanceNotFoundException_Message = &sFXA6
 
-var EC2InstanceStateInvalidException = &sEC2InstanceStateInvalidException
-var EC2InstanceStateInvalidException_Message = &sEC2InstanceStateInvalidException_Message
+var EC2InstanceStateInvalidException = &sARXR
+var EC2InstanceStateInvalidException_Message = &s1hoT
 
-var EC2InstanceTypeInvalidException = &sEC2InstanceTypeInvalidException
-var EC2InstanceTypeInvalidException_Message = &sEC2InstanceTypeInvalidException_Message
+var EC2InstanceTypeInvalidException = &sjJfq
+var EC2InstanceTypeInvalidException_Message = &sC3Ui
 
-var EC2InstanceUnavailableException = &sEC2InstanceUnavailableException
-var EC2InstanceUnavailableException_Message = &sEC2InstanceUnavailableException_Message
+var EC2InstanceUnavailableException = &suocw
+var EC2InstanceUnavailableException_Message = &steOe
 
-var _InstanceId = &s_InstanceId
+var _InstanceId = &sIBhK
 
-var _InstanceOSUser = &s_InstanceOSUser
+var _InstanceOSUser = &skyok
 
-var InvalidArgsException = &sInvalidArgsException
-var InvalidArgsException_Message = &sInvalidArgsException_Message
+var InvalidArgsException = &souR0
+var InvalidArgsException_Message = &szh2Y
 
-var _RequestId = &s_RequestId
+var _RequestId = &sq0Uy
 
-var SerialConsoleAccessDisabledException = &sSerialConsoleAccessDisabledException
-var SerialConsoleAccessDisabledException_Message = &sSerialConsoleAccessDisabledException_Message
+var SerialConsoleAccessDisabledException = &syOfe
+var SerialConsoleAccessDisabledException_Message = &st80b
 
-var SerialConsoleSessionLimitExceededException = &sSerialConsoleSessionLimitExceededException
-var SerialConsoleSessionLimitExceededException_Message = &sSerialConsoleSessionLimitExceededException_Message
+var SerialConsoleSessionLimitExceededException = &stY2F
+var SerialConsoleSessionLimitExceededException_Message = &scA5n
 
-var SerialConsoleSessionUnavailableException = &sSerialConsoleSessionUnavailableException
-var SerialConsoleSessionUnavailableException_Message = &sSerialConsoleSessionUnavailableException_Message
+var SerialConsoleSessionUnavailableException = &sjN02
+var SerialConsoleSessionUnavailableException_Message = &sSrJ8
 
-var SerialConsoleSessionUnsupportedException = &sSerialConsoleSessionUnsupportedException
-var SerialConsoleSessionUnsupportedException_Message = &sSerialConsoleSessionUnsupportedException_Message
+var SerialConsoleSessionUnsupportedException = &sTPCy
+var SerialConsoleSessionUnsupportedException_Message = &s4gIP
 
-var _SerialPort = &s_SerialPort
+var _SerialPort = &sljpl
 
-var ServiceException = &sServiceException
-var ServiceException_Message = &sServiceException_Message
+var ServiceException = &sfXoh
+var ServiceException_Message = &sWK5v
 
-var _SSHPublicKey = &s_SSHPublicKey
+var _SSHPublicKey = &sYTYF
 
-var _String = &s_String
+var _String = &sLdlk
 
-var _Success = &s_Success
+var _Success = &s1luF
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
 
-var SendSerialConsoleSSHPublicKeyRequest = &sSendSerialConsoleSSHPublicKeyRequest
-var SendSerialConsoleSSHPublicKeyRequest_InstanceId = &sSendSerialConsoleSSHPublicKeyRequest_InstanceId
-var SendSerialConsoleSSHPublicKeyRequest_SerialPort = &sSendSerialConsoleSSHPublicKeyRequest_SerialPort
-var SendSerialConsoleSSHPublicKeyRequest_SSHPublicKey = &sSendSerialConsoleSSHPublicKeyRequest_SSHPublicKey
+var SendSerialConsoleSSHPublicKeyRequest = &sAaTI
+var SendSerialConsoleSSHPublicKeyRequest_InstanceId = &shpWo
+var SendSerialConsoleSSHPublicKeyRequest_SerialPort = &sTrW8
+var SendSerialConsoleSSHPublicKeyRequest_SSHPublicKey = &sBZGJ
 
-var SendSerialConsoleSSHPublicKeyResponse = &sSendSerialConsoleSSHPublicKeyResponse
-var SendSerialConsoleSSHPublicKeyResponse_RequestId = &sSendSerialConsoleSSHPublicKeyResponse_RequestId
-var SendSerialConsoleSSHPublicKeyResponse_Success = &sSendSerialConsoleSSHPublicKeyResponse_Success
+var SendSerialConsoleSSHPublicKeyResponse = &suslN
+var SendSerialConsoleSSHPublicKeyResponse_RequestId = &sUPFw
+var SendSerialConsoleSSHPublicKeyResponse_Success = &shCod
 
-var SendSSHPublicKeyRequest = &sSendSSHPublicKeyRequest
-var SendSSHPublicKeyRequest_InstanceId = &sSendSSHPublicKeyRequest_InstanceId
-var SendSSHPublicKeyRequest_InstanceOSUser = &sSendSSHPublicKeyRequest_InstanceOSUser
-var SendSSHPublicKeyRequest_SSHPublicKey = &sSendSSHPublicKeyRequest_SSHPublicKey
-var SendSSHPublicKeyRequest_AvailabilityZone = &sSendSSHPublicKeyRequest_AvailabilityZone
+var SendSSHPublicKeyRequest = &sAIPB
+var SendSSHPublicKeyRequest_InstanceId = &sg9Jq
+var SendSSHPublicKeyRequest_InstanceOSUser = &sXgeu
+var SendSSHPublicKeyRequest_SSHPublicKey = &sQOlq
+var SendSSHPublicKeyRequest_AvailabilityZone = &sbSBg
 
-var SendSSHPublicKeyResponse = &sSendSSHPublicKeyResponse
-var SendSSHPublicKeyResponse_RequestId = &sSendSSHPublicKeyResponse_RequestId
-var SendSSHPublicKeyResponse_Success = &sSendSSHPublicKeyResponse_Success
+var SendSSHPublicKeyResponse = &sKkaU
+var SendSSHPublicKeyResponse_RequestId = &saXyU
+var SendSSHPublicKeyResponse_Success = &sCQS1
 
-var AWSEC2InstanceConnectService = &smithy.ServiceSchema{Schema: &s_AWSEC2InstanceConnectService, Version: "2018-04-02"}
+var AWSEC2InstanceConnectService = &smithy.ServiceSchema{Schema: &sDWVR, Version: "2018-04-02"}

@@ -7,1485 +7,733 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateCapability                                                           smithy.SchemaExtensions
-	eCreatePartnership                                                          smithy.SchemaExtensions
-	eCreateProfile                                                              smithy.SchemaExtensions
-	eCreateStarterMappingTemplate                                               smithy.SchemaExtensions
-	eCreateTransformer                                                          smithy.SchemaExtensions
-	eDeleteCapability                                                           smithy.SchemaExtensions
-	eDeletePartnership                                                          smithy.SchemaExtensions
-	eDeleteProfile                                                              smithy.SchemaExtensions
-	eDeleteTransformer                                                          smithy.SchemaExtensions
-	eGenerateMapping                                                            smithy.SchemaExtensions
-	eGetCapability                                                              smithy.SchemaExtensions
-	eGetPartnership                                                             smithy.SchemaExtensions
-	eGetProfile                                                                 smithy.SchemaExtensions
-	eGetTransformer                                                             smithy.SchemaExtensions
-	eGetTransformerJob                                                          smithy.SchemaExtensions
-	eListCapabilities                                                           smithy.SchemaExtensions
-	eListPartnerships                                                           smithy.SchemaExtensions
-	eListProfiles                                                               smithy.SchemaExtensions
-	eListTagsForResource                                                        smithy.SchemaExtensions
-	eListTransformers                                                           smithy.SchemaExtensions
-	eStartTransformerJob                                                        smithy.SchemaExtensions
-	eTagResource                                                                smithy.SchemaExtensions
-	eTestConversion                                                             smithy.SchemaExtensions
-	eTestMapping                                                                smithy.SchemaExtensions
-	eTestParsing                                                                smithy.SchemaExtensions
-	eUntagResource                                                              smithy.SchemaExtensions
-	eUpdateCapability                                                           smithy.SchemaExtensions
-	eUpdatePartnership                                                          smithy.SchemaExtensions
-	eUpdateProfile                                                              smithy.SchemaExtensions
-	eUpdateTransformer                                                          smithy.SchemaExtensions
-	e_B2BI                                                                      smithy.SchemaExtensions
-	eAccessDeniedException                                                      smithy.SchemaExtensions
-	eAccessDeniedException_message                                              smithy.SchemaExtensions
-	eAdvancedOptions                                                            smithy.SchemaExtensions
-	eAdvancedOptions_x12                                                        smithy.SchemaExtensions
-	e_AmazonResourceName                                                        smithy.SchemaExtensions
-	e_BucketName                                                                smithy.SchemaExtensions
-	e_BusinessName                                                              smithy.SchemaExtensions
-	eCapabilityConfiguration                                                    smithy.SchemaExtensions
-	eCapabilityConfiguration_edi                                                smithy.SchemaExtensions
-	eCapabilityDirection                                                        smithy.SchemaExtensions
-	eCapabilityDirection_INBOUND                                                smithy.SchemaExtensions
-	eCapabilityDirection_OUTBOUND                                               smithy.SchemaExtensions
-	e_CapabilityId                                                              smithy.SchemaExtensions
-	e_CapabilityList                                                            smithy.SchemaExtensions
-	e_CapabilityList_member                                                     smithy.SchemaExtensions
-	e_CapabilityName                                                            smithy.SchemaExtensions
-	eCapabilityOptions                                                          smithy.SchemaExtensions
-	eCapabilityOptions_outboundEdi                                              smithy.SchemaExtensions
-	eCapabilityOptions_inboundEdi                                               smithy.SchemaExtensions
-	eCapabilitySummary                                                          smithy.SchemaExtensions
-	eCapabilitySummary_capabilityId                                             smithy.SchemaExtensions
-	eCapabilitySummary_name                                                     smithy.SchemaExtensions
-	eCapabilitySummary_type                                                     smithy.SchemaExtensions
-	eCapabilitySummary_createdAt                                                smithy.SchemaExtensions
-	eCapabilitySummary_modifiedAt                                               smithy.SchemaExtensions
-	eCapabilityType                                                             smithy.SchemaExtensions
-	eCapabilityType_EDI                                                         smithy.SchemaExtensions
-	e_CodeList                                                                  smithy.SchemaExtensions
-	e_CodeList_member                                                           smithy.SchemaExtensions
-	eConflictException                                                          smithy.SchemaExtensions
-	eConflictException_message                                                  smithy.SchemaExtensions
-	eConversionSource                                                           smithy.SchemaExtensions
-	eConversionSource_fileFormat                                                smithy.SchemaExtensions
-	eConversionSource_inputFile                                                 smithy.SchemaExtensions
-	eConversionSourceFormat                                                     smithy.SchemaExtensions
-	eConversionSourceFormat_JSON                                                smithy.SchemaExtensions
-	eConversionSourceFormat_XML                                                 smithy.SchemaExtensions
-	eConversionTarget                                                           smithy.SchemaExtensions
-	eConversionTarget_fileFormat                                                smithy.SchemaExtensions
-	eConversionTarget_formatDetails                                             smithy.SchemaExtensions
-	eConversionTarget_outputSampleFile                                          smithy.SchemaExtensions
-	eConversionTarget_advancedOptions                                           smithy.SchemaExtensions
-	eConversionTargetFormat                                                     smithy.SchemaExtensions
-	eConversionTargetFormat_X12                                                 smithy.SchemaExtensions
-	eConversionTargetFormatDetails                                              smithy.SchemaExtensions
-	eConversionTargetFormatDetails_x12                                          smithy.SchemaExtensions
-	e_CreatedDate                                                               smithy.SchemaExtensions
-	eEdiConfiguration                                                           smithy.SchemaExtensions
-	eEdiConfiguration_capabilityDirection                                       smithy.SchemaExtensions
-	eEdiConfiguration_type                                                      smithy.SchemaExtensions
-	eEdiConfiguration_inputLocation                                             smithy.SchemaExtensions
-	eEdiConfiguration_outputLocation                                            smithy.SchemaExtensions
-	eEdiConfiguration_transformerId                                             smithy.SchemaExtensions
-	eEdiType                                                                    smithy.SchemaExtensions
-	eEdiType_x12Details                                                         smithy.SchemaExtensions
-	e_ElementId                                                                 smithy.SchemaExtensions
-	e_ElementPosition                                                           smithy.SchemaExtensions
-	eElementRequirement                                                         smithy.SchemaExtensions
-	eElementRequirement_OPTIONAL                                                smithy.SchemaExtensions
-	eElementRequirement_MANDATORY                                               smithy.SchemaExtensions
-	e_Email                                                                     smithy.SchemaExtensions
-	e_ErrorMessage                                                              smithy.SchemaExtensions
-	eFileFormat                                                                 smithy.SchemaExtensions
-	eFileFormat_XML                                                             smithy.SchemaExtensions
-	eFileFormat_JSON                                                            smithy.SchemaExtensions
-	eFileFormat_NOT_USED                                                        smithy.SchemaExtensions
-	e_FileLocation                                                              smithy.SchemaExtensions
-	eFormatOptions                                                              smithy.SchemaExtensions
-	eFormatOptions_x12                                                          smithy.SchemaExtensions
-	eFromFormat                                                                 smithy.SchemaExtensions
-	eFromFormat_X12                                                             smithy.SchemaExtensions
-	e_GenerateMappingInputFileContent                                           smithy.SchemaExtensions
-	e_GenerateMappingOutputFileContent                                          smithy.SchemaExtensions
-	eInboundEdiOptions                                                          smithy.SchemaExtensions
-	eInboundEdiOptions_x12                                                      smithy.SchemaExtensions
-	eInputConversion                                                            smithy.SchemaExtensions
-	eInputConversion_fromFormat                                                 smithy.SchemaExtensions
-	eInputConversion_formatOptions                                              smithy.SchemaExtensions
-	eInputConversion_advancedOptions                                            smithy.SchemaExtensions
-	eInputFileSource                                                            smithy.SchemaExtensions
-	eInputFileSource_fileContent                                                smithy.SchemaExtensions
-	e_InstructionsDocuments                                                     smithy.SchemaExtensions
-	e_InstructionsDocuments_member                                              smithy.SchemaExtensions
-	eInternalServerException                                                    smithy.SchemaExtensions
-	eInternalServerException_message                                            smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                                  smithy.SchemaExtensions
-	e_KeyList                                                                   smithy.SchemaExtensions
-	e_KeyList_member                                                            smithy.SchemaExtensions
-	e_LineLength                                                                smithy.SchemaExtensions
-	eLineTerminator                                                             smithy.SchemaExtensions
-	eLineTerminator_CRLF                                                        smithy.SchemaExtensions
-	eLineTerminator_LF                                                          smithy.SchemaExtensions
-	eLineTerminator_CR                                                          smithy.SchemaExtensions
-	eLogging                                                                    smithy.SchemaExtensions
-	eLogging_ENABLED                                                            smithy.SchemaExtensions
-	eLogging_DISABLED                                                           smithy.SchemaExtensions
-	e_LogGroupName                                                              smithy.SchemaExtensions
-	eMapping                                                                    smithy.SchemaExtensions
-	eMapping_templateLanguage                                                   smithy.SchemaExtensions
-	eMapping_template                                                           smithy.SchemaExtensions
-	e_MappingTemplate                                                           smithy.SchemaExtensions
-	eMappingTemplateLanguage                                                    smithy.SchemaExtensions
-	eMappingTemplateLanguage_XSLT                                               smithy.SchemaExtensions
-	eMappingTemplateLanguage_JSONATA                                            smithy.SchemaExtensions
-	eMappingType                                                                smithy.SchemaExtensions
-	eMappingType_JSONATA                                                        smithy.SchemaExtensions
-	eMappingType_XSLT                                                           smithy.SchemaExtensions
-	e_MaxResults                                                                smithy.SchemaExtensions
-	e_ModifiedDate                                                              smithy.SchemaExtensions
-	eOutboundEdiOptions                                                         smithy.SchemaExtensions
-	eOutboundEdiOptions_x12                                                     smithy.SchemaExtensions
-	eOutputConversion                                                           smithy.SchemaExtensions
-	eOutputConversion_toFormat                                                  smithy.SchemaExtensions
-	eOutputConversion_formatOptions                                             smithy.SchemaExtensions
-	eOutputConversion_advancedOptions                                           smithy.SchemaExtensions
-	eOutputSampleFileSource                                                     smithy.SchemaExtensions
-	eOutputSampleFileSource_fileLocation                                        smithy.SchemaExtensions
-	e_PageToken                                                                 smithy.SchemaExtensions
-	e_ParsedSplitFileContentsList                                               smithy.SchemaExtensions
-	e_ParsedSplitFileContentsList_member                                        smithy.SchemaExtensions
-	e_PartnerName                                                               smithy.SchemaExtensions
-	e_PartnershipCapabilities                                                   smithy.SchemaExtensions
-	e_PartnershipCapabilities_member                                            smithy.SchemaExtensions
-	e_PartnershipId                                                             smithy.SchemaExtensions
-	e_PartnershipList                                                           smithy.SchemaExtensions
-	e_PartnershipList_member                                                    smithy.SchemaExtensions
-	ePartnershipSummary                                                         smithy.SchemaExtensions
-	ePartnershipSummary_profileId                                               smithy.SchemaExtensions
-	ePartnershipSummary_partnershipId                                           smithy.SchemaExtensions
-	ePartnershipSummary_name                                                    smithy.SchemaExtensions
-	ePartnershipSummary_capabilities                                            smithy.SchemaExtensions
-	ePartnershipSummary_capabilityOptions                                       smithy.SchemaExtensions
-	ePartnershipSummary_tradingPartnerId                                        smithy.SchemaExtensions
-	ePartnershipSummary_createdAt                                               smithy.SchemaExtensions
-	ePartnershipSummary_modifiedAt                                              smithy.SchemaExtensions
-	e_Phone                                                                     smithy.SchemaExtensions
-	e_ProfileId                                                                 smithy.SchemaExtensions
-	e_ProfileList                                                               smithy.SchemaExtensions
-	e_ProfileList_member                                                        smithy.SchemaExtensions
-	e_ProfileName                                                               smithy.SchemaExtensions
-	eProfileSummary                                                             smithy.SchemaExtensions
-	eProfileSummary_profileId                                                   smithy.SchemaExtensions
-	eProfileSummary_name                                                        smithy.SchemaExtensions
-	eProfileSummary_businessName                                                smithy.SchemaExtensions
-	eProfileSummary_logging                                                     smithy.SchemaExtensions
-	eProfileSummary_logGroupName                                                smithy.SchemaExtensions
-	eProfileSummary_createdAt                                                   smithy.SchemaExtensions
-	eProfileSummary_modifiedAt                                                  smithy.SchemaExtensions
-	e_ResourceArn                                                               smithy.SchemaExtensions
-	eResourceNotFoundException                                                  smithy.SchemaExtensions
-	eResourceNotFoundException_message                                          smithy.SchemaExtensions
-	e_S3Key                                                                     smithy.SchemaExtensions
-	eS3Location                                                                 smithy.SchemaExtensions
-	eS3Location_bucketName                                                      smithy.SchemaExtensions
-	eS3Location_key                                                             smithy.SchemaExtensions
-	e_S3LocationList                                                            smithy.SchemaExtensions
-	e_S3LocationList_member                                                     smithy.SchemaExtensions
-	eSampleDocumentKeys                                                         smithy.SchemaExtensions
-	eSampleDocumentKeys_input                                                   smithy.SchemaExtensions
-	eSampleDocumentKeys_output                                                  smithy.SchemaExtensions
-	eSampleDocuments                                                            smithy.SchemaExtensions
-	eSampleDocuments_bucketName                                                 smithy.SchemaExtensions
-	eSampleDocuments_keys                                                       smithy.SchemaExtensions
-	eServiceQuotaExceededException                                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                                    smithy.SchemaExtensions
-	e_StartingFunctionalGroupControlNumber                                      smithy.SchemaExtensions
-	e_StartingInterchangeControlNumber                                          smithy.SchemaExtensions
-	e_StartingTransactionSetControlNumber                                       smithy.SchemaExtensions
-	eTag                                                                        smithy.SchemaExtensions
-	eTag_Key                                                                    smithy.SchemaExtensions
-	eTag_Value                                                                  smithy.SchemaExtensions
-	e_TagKey                                                                    smithy.SchemaExtensions
-	e_TagKeyList                                                                smithy.SchemaExtensions
-	e_TagKeyList_member                                                         smithy.SchemaExtensions
-	e_TagList                                                                   smithy.SchemaExtensions
-	e_TagList_member                                                            smithy.SchemaExtensions
-	e_TagValue                                                                  smithy.SchemaExtensions
-	eTemplateDetails                                                            smithy.SchemaExtensions
-	eTemplateDetails_x12                                                        smithy.SchemaExtensions
-	e_TestMappingInputFileContent                                               smithy.SchemaExtensions
-	eThrottlingException                                                        smithy.SchemaExtensions
-	eThrottlingException_message                                                smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                                      smithy.SchemaExtensions
-	eToFormat                                                                   smithy.SchemaExtensions
-	eToFormat_X12                                                               smithy.SchemaExtensions
-	e_TradingPartnerId                                                          smithy.SchemaExtensions
-	e_TransformerId                                                             smithy.SchemaExtensions
-	e_TransformerJobId                                                          smithy.SchemaExtensions
-	eTransformerJobStatus                                                       smithy.SchemaExtensions
-	eTransformerJobStatus_RUNNING                                               smithy.SchemaExtensions
-	eTransformerJobStatus_SUCCEEDED                                             smithy.SchemaExtensions
-	eTransformerJobStatus_FAILED                                                smithy.SchemaExtensions
-	e_TransformerList                                                           smithy.SchemaExtensions
-	e_TransformerList_member                                                    smithy.SchemaExtensions
-	e_TransformerName                                                           smithy.SchemaExtensions
-	eTransformerStatus                                                          smithy.SchemaExtensions
-	eTransformerStatus_ACTIVE                                                   smithy.SchemaExtensions
-	eTransformerStatus_INACTIVE                                                 smithy.SchemaExtensions
-	eTransformerSummary                                                         smithy.SchemaExtensions
-	eTransformerSummary_transformerId                                           smithy.SchemaExtensions
-	eTransformerSummary_name                                                    smithy.SchemaExtensions
-	eTransformerSummary_status                                                  smithy.SchemaExtensions
-	eTransformerSummary_createdAt                                               smithy.SchemaExtensions
-	eTransformerSummary_modifiedAt                                              smithy.SchemaExtensions
-	eTransformerSummary_fileFormat                                              smithy.SchemaExtensions
-	eTransformerSummary_mappingTemplate                                         smithy.SchemaExtensions
-	eTransformerSummary_ediType                                                 smithy.SchemaExtensions
-	eTransformerSummary_sampleDocument                                          smithy.SchemaExtensions
-	eTransformerSummary_inputConversion                                         smithy.SchemaExtensions
-	eTransformerSummary_mapping                                                 smithy.SchemaExtensions
-	eTransformerSummary_outputConversion                                        smithy.SchemaExtensions
-	eTransformerSummary_sampleDocuments                                         smithy.SchemaExtensions
-	eValidationException                                                        smithy.SchemaExtensions
-	eValidationException_Message                                                smithy.SchemaExtensions
-	e_ValidationMessages                                                        smithy.SchemaExtensions
-	e_ValidationMessages_member                                                 smithy.SchemaExtensions
-	eWrapFormat                                                                 smithy.SchemaExtensions
-	eWrapFormat_SEGMENT                                                         smithy.SchemaExtensions
-	eWrapFormat_ONE_LINE                                                        smithy.SchemaExtensions
-	eWrapFormat_LINE_LENGTH                                                     smithy.SchemaExtensions
-	eWrapOptions                                                                smithy.SchemaExtensions
-	eWrapOptions_wrapBy                                                         smithy.SchemaExtensions
-	eWrapOptions_lineTerminator                                                 smithy.SchemaExtensions
-	eWrapOptions_lineLength                                                     smithy.SchemaExtensions
-	eX12AcknowledgmentOptions                                                   smithy.SchemaExtensions
-	eX12AcknowledgmentOptions_functionalAcknowledgment                          smithy.SchemaExtensions
-	eX12AcknowledgmentOptions_technicalAcknowledgment                           smithy.SchemaExtensions
-	e_X12AcknowledgmentRequestedCode                                            smithy.SchemaExtensions
-	eX12AdvancedOptions                                                         smithy.SchemaExtensions
-	eX12AdvancedOptions_splitOptions                                            smithy.SchemaExtensions
-	eX12AdvancedOptions_validationOptions                                       smithy.SchemaExtensions
-	e_X12ApplicationReceiverCode                                                smithy.SchemaExtensions
-	e_X12ApplicationSenderCode                                                  smithy.SchemaExtensions
-	eX12CodeListValidationRule                                                  smithy.SchemaExtensions
-	eX12CodeListValidationRule_elementId                                        smithy.SchemaExtensions
-	eX12CodeListValidationRule_codesToAdd                                       smithy.SchemaExtensions
-	eX12CodeListValidationRule_codesToRemove                                    smithy.SchemaExtensions
-	e_X12ComponentSeparator                                                     smithy.SchemaExtensions
-	eX12ControlNumbers                                                          smithy.SchemaExtensions
-	eX12ControlNumbers_startingInterchangeControlNumber                         smithy.SchemaExtensions
-	eX12ControlNumbers_startingFunctionalGroupControlNumber                     smithy.SchemaExtensions
-	eX12ControlNumbers_startingTransactionSetControlNumber                      smithy.SchemaExtensions
-	e_X12DataElementSeparator                                                   smithy.SchemaExtensions
-	eX12Delimiters                                                              smithy.SchemaExtensions
-	eX12Delimiters_componentSeparator                                           smithy.SchemaExtensions
-	eX12Delimiters_dataElementSeparator                                         smithy.SchemaExtensions
-	eX12Delimiters_segmentTerminator                                            smithy.SchemaExtensions
-	eX12Details                                                                 smithy.SchemaExtensions
-	eX12Details_transactionSet                                                  smithy.SchemaExtensions
-	eX12Details_version                                                         smithy.SchemaExtensions
-	eX12ElementLengthValidationRule                                             smithy.SchemaExtensions
-	eX12ElementLengthValidationRule_elementId                                   smithy.SchemaExtensions
-	eX12ElementLengthValidationRule_maxLength                                   smithy.SchemaExtensions
-	eX12ElementLengthValidationRule_minLength                                   smithy.SchemaExtensions
-	eX12ElementRequirementValidationRule                                        smithy.SchemaExtensions
-	eX12ElementRequirementValidationRule_elementPosition                        smithy.SchemaExtensions
-	eX12ElementRequirementValidationRule_requirement                            smithy.SchemaExtensions
-	eX12Envelope                                                                smithy.SchemaExtensions
-	eX12Envelope_common                                                         smithy.SchemaExtensions
-	eX12Envelope_wrapOptions                                                    smithy.SchemaExtensions
-	eX12FunctionalAcknowledgment                                                smithy.SchemaExtensions
-	eX12FunctionalAcknowledgment_DO_NOT_GENERATE                                smithy.SchemaExtensions
-	eX12FunctionalAcknowledgment_GENERATE_ALL_SEGMENTS                          smithy.SchemaExtensions
-	eX12FunctionalAcknowledgment_GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP smithy.SchemaExtensions
-	eX12FunctionalGroupHeaders                                                  smithy.SchemaExtensions
-	eX12FunctionalGroupHeaders_applicationSenderCode                            smithy.SchemaExtensions
-	eX12FunctionalGroupHeaders_applicationReceiverCode                          smithy.SchemaExtensions
-	eX12FunctionalGroupHeaders_responsibleAgencyCode                            smithy.SchemaExtensions
-	eX12GS05TimeFormat                                                          smithy.SchemaExtensions
-	eX12GS05TimeFormat_HHMM                                                     smithy.SchemaExtensions
-	eX12GS05TimeFormat_HHMMSS                                                   smithy.SchemaExtensions
-	eX12GS05TimeFormat_HHMMSSDD                                                 smithy.SchemaExtensions
-	e_X12IdQualifier                                                            smithy.SchemaExtensions
-	eX12InboundEdiOptions                                                       smithy.SchemaExtensions
-	eX12InboundEdiOptions_acknowledgmentOptions                                 smithy.SchemaExtensions
-	eX12InterchangeControlHeaders                                               smithy.SchemaExtensions
-	eX12InterchangeControlHeaders_senderIdQualifier                             smithy.SchemaExtensions
-	eX12InterchangeControlHeaders_senderId                                      smithy.SchemaExtensions
-	eX12InterchangeControlHeaders_receiverIdQualifier                           smithy.SchemaExtensions
-	eX12InterchangeControlHeaders_receiverId                                    smithy.SchemaExtensions
-	eX12InterchangeControlHeaders_repetitionSeparator                           smithy.SchemaExtensions
-	eX12InterchangeControlHeaders_acknowledgmentRequestedCode                   smithy.SchemaExtensions
-	eX12InterchangeControlHeaders_usageIndicatorCode                            smithy.SchemaExtensions
-	eX12OutboundEdiHeaders                                                      smithy.SchemaExtensions
-	eX12OutboundEdiHeaders_interchangeControlHeaders                            smithy.SchemaExtensions
-	eX12OutboundEdiHeaders_functionalGroupHeaders                               smithy.SchemaExtensions
-	eX12OutboundEdiHeaders_delimiters                                           smithy.SchemaExtensions
-	eX12OutboundEdiHeaders_validateEdi                                          smithy.SchemaExtensions
-	eX12OutboundEdiHeaders_controlNumbers                                       smithy.SchemaExtensions
-	eX12OutboundEdiHeaders_gs05TimeFormat                                       smithy.SchemaExtensions
-	e_X12ReceiverId                                                             smithy.SchemaExtensions
-	e_X12RepetitionSeparator                                                    smithy.SchemaExtensions
-	e_X12ResponsibleAgencyCode                                                  smithy.SchemaExtensions
-	e_X12SegmentTerminator                                                      smithy.SchemaExtensions
-	e_X12SenderId                                                               smithy.SchemaExtensions
-	eX12SplitBy                                                                 smithy.SchemaExtensions
-	eX12SplitBy_NONE                                                            smithy.SchemaExtensions
-	eX12SplitBy_TRANSACTION                                                     smithy.SchemaExtensions
-	eX12SplitOptions                                                            smithy.SchemaExtensions
-	eX12SplitOptions_splitBy                                                    smithy.SchemaExtensions
-	eX12TechnicalAcknowledgment                                                 smithy.SchemaExtensions
-	eX12TechnicalAcknowledgment_DO_NOT_GENERATE                                 smithy.SchemaExtensions
-	eX12TechnicalAcknowledgment_GENERATE_ALL_SEGMENTS                           smithy.SchemaExtensions
-	eX12TransactionSet                                                          smithy.SchemaExtensions
-	eX12TransactionSet_X12_100                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_101                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_102                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_103                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_104                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_105                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_106                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_107                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_108                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_109                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_110                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_111                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_112                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_113                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_120                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_121                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_124                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_125                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_126                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_127                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_128                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_129                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_130                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_131                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_132                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_133                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_135                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_138                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_139                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_140                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_141                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_142                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_143                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_144                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_146                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_147                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_148                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_149                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_150                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_151                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_152                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_153                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_154                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_155                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_157                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_158                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_159                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_160                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_161                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_163                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_170                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_175                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_176                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_179                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_180                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_185                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_186                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_187                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_188                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_189                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_190                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_191                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_194                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_195                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_196                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_197                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_198                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_199                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_200                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_201                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_202                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_203                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_204                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_205                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_206                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_210                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_211                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_212                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_213                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_214                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_215                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_216                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_217                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_218                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_219                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_220                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_222                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_223                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_224                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_225                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_227                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_228                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_240                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_242                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_244                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_245                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_248                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_249                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_250                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_251                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_252                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_255                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_256                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_259                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_260                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_261                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_262                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_263                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_264                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_265                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_266                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_267                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_268                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_269                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_270                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_271                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_272                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_273                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_274                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_275                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_276                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_277                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_278                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_280                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_283                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_284                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_285                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_286                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_288                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_290                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_300                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_301                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_303                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_304                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_309                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_310                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_311                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_312                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_313                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_315                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_317                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_319                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_322                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_323                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_324                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_325                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_326                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_350                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_352                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_353                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_354                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_355                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_356                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_357                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_358                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_361                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_362                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_404                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_410                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_412                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_414                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_417                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_418                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_419                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_420                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_421                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_422                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_423                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_424                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_425                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_426                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_429                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_431                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_432                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_433                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_434                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_435                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_436                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_437                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_440                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_451                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_452                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_453                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_455                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_456                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_460                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_463                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_466                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_468                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_470                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_475                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_485                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_486                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_490                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_492                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_494                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_500                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_501                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_503                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_504                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_511                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_517                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_521                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_527                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_536                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_540                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_561                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_567                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_568                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_601                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_602                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_620                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_625                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_650                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_715                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_753                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_754                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_805                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_806                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_810                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_811                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_812                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_813                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_814                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_815                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_816                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_818                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_819                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_820                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_821                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_822                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_823                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_824                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_826                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_827                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_828                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_829                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_830                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_831                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_832                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_833                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_834                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_835                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_836                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_837                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_838                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_839                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_840                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_841                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_842                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_843                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_844                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_845                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_846                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_847                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_848                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_849                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_850                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_851                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_852                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_853                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_854                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_855                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_856                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_857                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_858                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_859                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_860                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_861                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_862                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_863                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_864                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_865                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_866                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_867                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_868                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_869                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_870                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_871                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_872                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_873                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_874                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_875                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_876                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_877                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_878                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_879                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_880                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_881                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_882                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_883                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_884                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_885                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_886                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_887                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_888                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_889                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_891                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_893                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_894                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_895                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_896                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_920                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_924                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_925                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_926                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_928                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_940                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_943                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_944                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_945                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_947                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_980                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_990                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_993                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_996                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_997                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_998                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_999                                                  smithy.SchemaExtensions
-	eX12TransactionSet_X12_270_X279                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_271_X279                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_275_X210                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_275_X211                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_276_X212                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_277_X212                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_277_X214                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_277_X364                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_278_X217                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_820_X218                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_820_X306                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_824_X186                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_834_X220                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_834_X307                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_834_X318                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_835_X221                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_837_X222                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_837_X223                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_837_X224                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_837_X291                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_837_X292                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_837_X298                                             smithy.SchemaExtensions
-	eX12TransactionSet_X12_999_X231                                             smithy.SchemaExtensions
-	e_X12UsageIndicatorCode                                                     smithy.SchemaExtensions
-	e_X12ValidateEdi                                                            smithy.SchemaExtensions
-	eX12ValidationOptions                                                       smithy.SchemaExtensions
-	eX12ValidationOptions_validationRules                                       smithy.SchemaExtensions
-	eX12ValidationRule                                                          smithy.SchemaExtensions
-	eX12ValidationRule_codeListValidationRule                                   smithy.SchemaExtensions
-	eX12ValidationRule_elementLengthValidationRule                              smithy.SchemaExtensions
-	eX12ValidationRule_elementRequirementValidationRule                         smithy.SchemaExtensions
-	e_X12ValidationRules                                                        smithy.SchemaExtensions
-	e_X12ValidationRules_member                                                 smithy.SchemaExtensions
-	eX12Version                                                                 smithy.SchemaExtensions
-	eX12Version_VERSION_4010                                                    smithy.SchemaExtensions
-	eX12Version_VERSION_4030                                                    smithy.SchemaExtensions
-	eX12Version_VERSION_4050                                                    smithy.SchemaExtensions
-	eX12Version_VERSION_4060                                                    smithy.SchemaExtensions
-	eX12Version_VERSION_5010                                                    smithy.SchemaExtensions
-	eX12Version_VERSION_5010_HIPAA                                              smithy.SchemaExtensions
-	eCreateCapabilityRequest                                                    smithy.SchemaExtensions
-	eCreateCapabilityRequest_name                                               smithy.SchemaExtensions
-	eCreateCapabilityRequest_type                                               smithy.SchemaExtensions
-	eCreateCapabilityRequest_configuration                                      smithy.SchemaExtensions
-	eCreateCapabilityRequest_instructionsDocuments                              smithy.SchemaExtensions
-	eCreateCapabilityRequest_clientToken                                        smithy.SchemaExtensions
-	eCreateCapabilityRequest_tags                                               smithy.SchemaExtensions
-	eCreateCapabilityResponse                                                   smithy.SchemaExtensions
-	eCreateCapabilityResponse_capabilityId                                      smithy.SchemaExtensions
-	eCreateCapabilityResponse_capabilityArn                                     smithy.SchemaExtensions
-	eCreateCapabilityResponse_name                                              smithy.SchemaExtensions
-	eCreateCapabilityResponse_type                                              smithy.SchemaExtensions
-	eCreateCapabilityResponse_configuration                                     smithy.SchemaExtensions
-	eCreateCapabilityResponse_instructionsDocuments                             smithy.SchemaExtensions
-	eCreateCapabilityResponse_createdAt                                         smithy.SchemaExtensions
-	eCreatePartnershipRequest                                                   smithy.SchemaExtensions
-	eCreatePartnershipRequest_profileId                                         smithy.SchemaExtensions
-	eCreatePartnershipRequest_name                                              smithy.SchemaExtensions
-	eCreatePartnershipRequest_email                                             smithy.SchemaExtensions
-	eCreatePartnershipRequest_phone                                             smithy.SchemaExtensions
-	eCreatePartnershipRequest_capabilities                                      smithy.SchemaExtensions
-	eCreatePartnershipRequest_capabilityOptions                                 smithy.SchemaExtensions
-	eCreatePartnershipRequest_clientToken                                       smithy.SchemaExtensions
-	eCreatePartnershipRequest_tags                                              smithy.SchemaExtensions
-	eCreatePartnershipResponse                                                  smithy.SchemaExtensions
-	eCreatePartnershipResponse_profileId                                        smithy.SchemaExtensions
-	eCreatePartnershipResponse_partnershipId                                    smithy.SchemaExtensions
-	eCreatePartnershipResponse_partnershipArn                                   smithy.SchemaExtensions
-	eCreatePartnershipResponse_name                                             smithy.SchemaExtensions
-	eCreatePartnershipResponse_email                                            smithy.SchemaExtensions
-	eCreatePartnershipResponse_phone                                            smithy.SchemaExtensions
-	eCreatePartnershipResponse_capabilities                                     smithy.SchemaExtensions
-	eCreatePartnershipResponse_capabilityOptions                                smithy.SchemaExtensions
-	eCreatePartnershipResponse_tradingPartnerId                                 smithy.SchemaExtensions
-	eCreatePartnershipResponse_createdAt                                        smithy.SchemaExtensions
-	eCreateProfileRequest                                                       smithy.SchemaExtensions
-	eCreateProfileRequest_name                                                  smithy.SchemaExtensions
-	eCreateProfileRequest_email                                                 smithy.SchemaExtensions
-	eCreateProfileRequest_phone                                                 smithy.SchemaExtensions
-	eCreateProfileRequest_businessName                                          smithy.SchemaExtensions
-	eCreateProfileRequest_logging                                               smithy.SchemaExtensions
-	eCreateProfileRequest_clientToken                                           smithy.SchemaExtensions
-	eCreateProfileRequest_tags                                                  smithy.SchemaExtensions
-	eCreateProfileResponse                                                      smithy.SchemaExtensions
-	eCreateProfileResponse_profileId                                            smithy.SchemaExtensions
-	eCreateProfileResponse_profileArn                                           smithy.SchemaExtensions
-	eCreateProfileResponse_name                                                 smithy.SchemaExtensions
-	eCreateProfileResponse_businessName                                         smithy.SchemaExtensions
-	eCreateProfileResponse_phone                                                smithy.SchemaExtensions
-	eCreateProfileResponse_email                                                smithy.SchemaExtensions
-	eCreateProfileResponse_logging                                              smithy.SchemaExtensions
-	eCreateProfileResponse_logGroupName                                         smithy.SchemaExtensions
-	eCreateProfileResponse_createdAt                                            smithy.SchemaExtensions
-	eCreateStarterMappingTemplateRequest                                        smithy.SchemaExtensions
-	eCreateStarterMappingTemplateRequest_outputSampleLocation                   smithy.SchemaExtensions
-	eCreateStarterMappingTemplateRequest_mappingType                            smithy.SchemaExtensions
-	eCreateStarterMappingTemplateRequest_templateDetails                        smithy.SchemaExtensions
-	eCreateStarterMappingTemplateResponse                                       smithy.SchemaExtensions
-	eCreateStarterMappingTemplateResponse_mappingTemplate                       smithy.SchemaExtensions
-	eCreateTransformerRequest                                                   smithy.SchemaExtensions
-	eCreateTransformerRequest_name                                              smithy.SchemaExtensions
-	eCreateTransformerRequest_clientToken                                       smithy.SchemaExtensions
-	eCreateTransformerRequest_tags                                              smithy.SchemaExtensions
-	eCreateTransformerRequest_fileFormat                                        smithy.SchemaExtensions
-	eCreateTransformerRequest_mappingTemplate                                   smithy.SchemaExtensions
-	eCreateTransformerRequest_ediType                                           smithy.SchemaExtensions
-	eCreateTransformerRequest_sampleDocument                                    smithy.SchemaExtensions
-	eCreateTransformerRequest_inputConversion                                   smithy.SchemaExtensions
-	eCreateTransformerRequest_mapping                                           smithy.SchemaExtensions
-	eCreateTransformerRequest_outputConversion                                  smithy.SchemaExtensions
-	eCreateTransformerRequest_sampleDocuments                                   smithy.SchemaExtensions
-	eCreateTransformerResponse                                                  smithy.SchemaExtensions
-	eCreateTransformerResponse_transformerId                                    smithy.SchemaExtensions
-	eCreateTransformerResponse_transformerArn                                   smithy.SchemaExtensions
-	eCreateTransformerResponse_name                                             smithy.SchemaExtensions
-	eCreateTransformerResponse_status                                           smithy.SchemaExtensions
-	eCreateTransformerResponse_createdAt                                        smithy.SchemaExtensions
-	eCreateTransformerResponse_fileFormat                                       smithy.SchemaExtensions
-	eCreateTransformerResponse_mappingTemplate                                  smithy.SchemaExtensions
-	eCreateTransformerResponse_ediType                                          smithy.SchemaExtensions
-	eCreateTransformerResponse_sampleDocument                                   smithy.SchemaExtensions
-	eCreateTransformerResponse_inputConversion                                  smithy.SchemaExtensions
-	eCreateTransformerResponse_mapping                                          smithy.SchemaExtensions
-	eCreateTransformerResponse_outputConversion                                 smithy.SchemaExtensions
-	eCreateTransformerResponse_sampleDocuments                                  smithy.SchemaExtensions
-	eDeleteCapabilityRequest                                                    smithy.SchemaExtensions
-	eDeleteCapabilityRequest_capabilityId                                       smithy.SchemaExtensions
-	eDeletePartnershipRequest                                                   smithy.SchemaExtensions
-	eDeletePartnershipRequest_partnershipId                                     smithy.SchemaExtensions
-	eDeleteProfileRequest                                                       smithy.SchemaExtensions
-	eDeleteProfileRequest_profileId                                             smithy.SchemaExtensions
-	eDeleteTransformerRequest                                                   smithy.SchemaExtensions
-	eDeleteTransformerRequest_transformerId                                     smithy.SchemaExtensions
-	eGenerateMappingRequest                                                     smithy.SchemaExtensions
-	eGenerateMappingRequest_inputFileContent                                    smithy.SchemaExtensions
-	eGenerateMappingRequest_outputFileContent                                   smithy.SchemaExtensions
-	eGenerateMappingRequest_mappingType                                         smithy.SchemaExtensions
-	eGenerateMappingResponse                                                    smithy.SchemaExtensions
-	eGenerateMappingResponse_mappingTemplate                                    smithy.SchemaExtensions
-	eGenerateMappingResponse_mappingAccuracy                                    smithy.SchemaExtensions
-	eGetCapabilityRequest                                                       smithy.SchemaExtensions
-	eGetCapabilityRequest_capabilityId                                          smithy.SchemaExtensions
-	eGetCapabilityResponse                                                      smithy.SchemaExtensions
-	eGetCapabilityResponse_capabilityId                                         smithy.SchemaExtensions
-	eGetCapabilityResponse_capabilityArn                                        smithy.SchemaExtensions
-	eGetCapabilityResponse_name                                                 smithy.SchemaExtensions
-	eGetCapabilityResponse_type                                                 smithy.SchemaExtensions
-	eGetCapabilityResponse_configuration                                        smithy.SchemaExtensions
-	eGetCapabilityResponse_instructionsDocuments                                smithy.SchemaExtensions
-	eGetCapabilityResponse_createdAt                                            smithy.SchemaExtensions
-	eGetCapabilityResponse_modifiedAt                                           smithy.SchemaExtensions
-	eGetPartnershipRequest                                                      smithy.SchemaExtensions
-	eGetPartnershipRequest_partnershipId                                        smithy.SchemaExtensions
-	eGetPartnershipResponse                                                     smithy.SchemaExtensions
-	eGetPartnershipResponse_profileId                                           smithy.SchemaExtensions
-	eGetPartnershipResponse_partnershipId                                       smithy.SchemaExtensions
-	eGetPartnershipResponse_partnershipArn                                      smithy.SchemaExtensions
-	eGetPartnershipResponse_name                                                smithy.SchemaExtensions
-	eGetPartnershipResponse_email                                               smithy.SchemaExtensions
-	eGetPartnershipResponse_phone                                               smithy.SchemaExtensions
-	eGetPartnershipResponse_capabilities                                        smithy.SchemaExtensions
-	eGetPartnershipResponse_capabilityOptions                                   smithy.SchemaExtensions
-	eGetPartnershipResponse_tradingPartnerId                                    smithy.SchemaExtensions
-	eGetPartnershipResponse_createdAt                                           smithy.SchemaExtensions
-	eGetPartnershipResponse_modifiedAt                                          smithy.SchemaExtensions
-	eGetProfileRequest                                                          smithy.SchemaExtensions
-	eGetProfileRequest_profileId                                                smithy.SchemaExtensions
-	eGetProfileResponse                                                         smithy.SchemaExtensions
-	eGetProfileResponse_profileId                                               smithy.SchemaExtensions
-	eGetProfileResponse_profileArn                                              smithy.SchemaExtensions
-	eGetProfileResponse_name                                                    smithy.SchemaExtensions
-	eGetProfileResponse_email                                                   smithy.SchemaExtensions
-	eGetProfileResponse_phone                                                   smithy.SchemaExtensions
-	eGetProfileResponse_businessName                                            smithy.SchemaExtensions
-	eGetProfileResponse_logging                                                 smithy.SchemaExtensions
-	eGetProfileResponse_logGroupName                                            smithy.SchemaExtensions
-	eGetProfileResponse_createdAt                                               smithy.SchemaExtensions
-	eGetProfileResponse_modifiedAt                                              smithy.SchemaExtensions
-	eGetTransformerRequest                                                      smithy.SchemaExtensions
-	eGetTransformerRequest_transformerId                                        smithy.SchemaExtensions
-	eGetTransformerJobRequest                                                   smithy.SchemaExtensions
-	eGetTransformerJobRequest_transformerJobId                                  smithy.SchemaExtensions
-	eGetTransformerJobRequest_transformerId                                     smithy.SchemaExtensions
-	eGetTransformerJobResponse                                                  smithy.SchemaExtensions
-	eGetTransformerJobResponse_status                                           smithy.SchemaExtensions
-	eGetTransformerJobResponse_outputFiles                                      smithy.SchemaExtensions
-	eGetTransformerJobResponse_message                                          smithy.SchemaExtensions
-	eGetTransformerResponse                                                     smithy.SchemaExtensions
-	eGetTransformerResponse_transformerId                                       smithy.SchemaExtensions
-	eGetTransformerResponse_transformerArn                                      smithy.SchemaExtensions
-	eGetTransformerResponse_name                                                smithy.SchemaExtensions
-	eGetTransformerResponse_status                                              smithy.SchemaExtensions
-	eGetTransformerResponse_createdAt                                           smithy.SchemaExtensions
-	eGetTransformerResponse_modifiedAt                                          smithy.SchemaExtensions
-	eGetTransformerResponse_fileFormat                                          smithy.SchemaExtensions
-	eGetTransformerResponse_mappingTemplate                                     smithy.SchemaExtensions
-	eGetTransformerResponse_ediType                                             smithy.SchemaExtensions
-	eGetTransformerResponse_sampleDocument                                      smithy.SchemaExtensions
-	eGetTransformerResponse_inputConversion                                     smithy.SchemaExtensions
-	eGetTransformerResponse_mapping                                             smithy.SchemaExtensions
-	eGetTransformerResponse_outputConversion                                    smithy.SchemaExtensions
-	eGetTransformerResponse_sampleDocuments                                     smithy.SchemaExtensions
-	eListCapabilitiesRequest                                                    smithy.SchemaExtensions
-	eListCapabilitiesRequest_nextToken                                          smithy.SchemaExtensions
-	eListCapabilitiesRequest_maxResults                                         smithy.SchemaExtensions
-	eListCapabilitiesResponse                                                   smithy.SchemaExtensions
-	eListCapabilitiesResponse_capabilities                                      smithy.SchemaExtensions
-	eListCapabilitiesResponse_nextToken                                         smithy.SchemaExtensions
-	eListPartnershipsRequest                                                    smithy.SchemaExtensions
-	eListPartnershipsRequest_profileId                                          smithy.SchemaExtensions
-	eListPartnershipsRequest_nextToken                                          smithy.SchemaExtensions
-	eListPartnershipsRequest_maxResults                                         smithy.SchemaExtensions
-	eListPartnershipsResponse                                                   smithy.SchemaExtensions
-	eListPartnershipsResponse_partnerships                                      smithy.SchemaExtensions
-	eListPartnershipsResponse_nextToken                                         smithy.SchemaExtensions
-	eListProfilesRequest                                                        smithy.SchemaExtensions
-	eListProfilesRequest_nextToken                                              smithy.SchemaExtensions
-	eListProfilesRequest_maxResults                                             smithy.SchemaExtensions
-	eListProfilesResponse                                                       smithy.SchemaExtensions
-	eListProfilesResponse_profiles                                              smithy.SchemaExtensions
-	eListProfilesResponse_nextToken                                             smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceARN                                     smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                           smithy.SchemaExtensions
-	eListTransformersRequest                                                    smithy.SchemaExtensions
-	eListTransformersRequest_nextToken                                          smithy.SchemaExtensions
-	eListTransformersRequest_maxResults                                         smithy.SchemaExtensions
-	eListTransformersResponse                                                   smithy.SchemaExtensions
-	eListTransformersResponse_transformers                                      smithy.SchemaExtensions
-	eListTransformersResponse_nextToken                                         smithy.SchemaExtensions
-	eStartTransformerJobRequest                                                 smithy.SchemaExtensions
-	eStartTransformerJobRequest_inputFile                                       smithy.SchemaExtensions
-	eStartTransformerJobRequest_outputLocation                                  smithy.SchemaExtensions
-	eStartTransformerJobRequest_transformerId                                   smithy.SchemaExtensions
-	eStartTransformerJobRequest_clientToken                                     smithy.SchemaExtensions
-	eStartTransformerJobResponse                                                smithy.SchemaExtensions
-	eStartTransformerJobResponse_transformerJobId                               smithy.SchemaExtensions
-	eTagResourceRequest                                                         smithy.SchemaExtensions
-	eTagResourceRequest_ResourceARN                                             smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                    smithy.SchemaExtensions
-	eTestConversionRequest                                                      smithy.SchemaExtensions
-	eTestConversionRequest_source                                               smithy.SchemaExtensions
-	eTestConversionRequest_target                                               smithy.SchemaExtensions
-	eTestConversionResponse                                                     smithy.SchemaExtensions
-	eTestConversionResponse_convertedFileContent                                smithy.SchemaExtensions
-	eTestConversionResponse_validationMessages                                  smithy.SchemaExtensions
-	eTestMappingRequest                                                         smithy.SchemaExtensions
-	eTestMappingRequest_inputFileContent                                        smithy.SchemaExtensions
-	eTestMappingRequest_mappingTemplate                                         smithy.SchemaExtensions
-	eTestMappingRequest_fileFormat                                              smithy.SchemaExtensions
-	eTestMappingResponse                                                        smithy.SchemaExtensions
-	eTestMappingResponse_mappedFileContent                                      smithy.SchemaExtensions
-	eTestParsingRequest                                                         smithy.SchemaExtensions
-	eTestParsingRequest_inputFile                                               smithy.SchemaExtensions
-	eTestParsingRequest_fileFormat                                              smithy.SchemaExtensions
-	eTestParsingRequest_ediType                                                 smithy.SchemaExtensions
-	eTestParsingRequest_advancedOptions                                         smithy.SchemaExtensions
-	eTestParsingResponse                                                        smithy.SchemaExtensions
-	eTestParsingResponse_parsedFileContent                                      smithy.SchemaExtensions
-	eTestParsingResponse_parsedSplitFileContents                                smithy.SchemaExtensions
-	eTestParsingResponse_validationMessages                                     smithy.SchemaExtensions
-	eUntagResourceRequest                                                       smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceARN                                           smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                               smithy.SchemaExtensions
-	eUpdateCapabilityRequest                                                    smithy.SchemaExtensions
-	eUpdateCapabilityRequest_capabilityId                                       smithy.SchemaExtensions
-	eUpdateCapabilityRequest_name                                               smithy.SchemaExtensions
-	eUpdateCapabilityRequest_configuration                                      smithy.SchemaExtensions
-	eUpdateCapabilityRequest_instructionsDocuments                              smithy.SchemaExtensions
-	eUpdateCapabilityResponse                                                   smithy.SchemaExtensions
-	eUpdateCapabilityResponse_capabilityId                                      smithy.SchemaExtensions
-	eUpdateCapabilityResponse_capabilityArn                                     smithy.SchemaExtensions
-	eUpdateCapabilityResponse_name                                              smithy.SchemaExtensions
-	eUpdateCapabilityResponse_type                                              smithy.SchemaExtensions
-	eUpdateCapabilityResponse_configuration                                     smithy.SchemaExtensions
-	eUpdateCapabilityResponse_instructionsDocuments                             smithy.SchemaExtensions
-	eUpdateCapabilityResponse_createdAt                                         smithy.SchemaExtensions
-	eUpdateCapabilityResponse_modifiedAt                                        smithy.SchemaExtensions
-	eUpdatePartnershipRequest                                                   smithy.SchemaExtensions
-	eUpdatePartnershipRequest_partnershipId                                     smithy.SchemaExtensions
-	eUpdatePartnershipRequest_name                                              smithy.SchemaExtensions
-	eUpdatePartnershipRequest_capabilities                                      smithy.SchemaExtensions
-	eUpdatePartnershipRequest_capabilityOptions                                 smithy.SchemaExtensions
-	eUpdatePartnershipResponse                                                  smithy.SchemaExtensions
-	eUpdatePartnershipResponse_profileId                                        smithy.SchemaExtensions
-	eUpdatePartnershipResponse_partnershipId                                    smithy.SchemaExtensions
-	eUpdatePartnershipResponse_partnershipArn                                   smithy.SchemaExtensions
-	eUpdatePartnershipResponse_name                                             smithy.SchemaExtensions
-	eUpdatePartnershipResponse_email                                            smithy.SchemaExtensions
-	eUpdatePartnershipResponse_phone                                            smithy.SchemaExtensions
-	eUpdatePartnershipResponse_capabilities                                     smithy.SchemaExtensions
-	eUpdatePartnershipResponse_capabilityOptions                                smithy.SchemaExtensions
-	eUpdatePartnershipResponse_tradingPartnerId                                 smithy.SchemaExtensions
-	eUpdatePartnershipResponse_createdAt                                        smithy.SchemaExtensions
-	eUpdatePartnershipResponse_modifiedAt                                       smithy.SchemaExtensions
-	eUpdateProfileRequest                                                       smithy.SchemaExtensions
-	eUpdateProfileRequest_profileId                                             smithy.SchemaExtensions
-	eUpdateProfileRequest_name                                                  smithy.SchemaExtensions
-	eUpdateProfileRequest_email                                                 smithy.SchemaExtensions
-	eUpdateProfileRequest_phone                                                 smithy.SchemaExtensions
-	eUpdateProfileRequest_businessName                                          smithy.SchemaExtensions
-	eUpdateProfileResponse                                                      smithy.SchemaExtensions
-	eUpdateProfileResponse_profileId                                            smithy.SchemaExtensions
-	eUpdateProfileResponse_profileArn                                           smithy.SchemaExtensions
-	eUpdateProfileResponse_name                                                 smithy.SchemaExtensions
-	eUpdateProfileResponse_email                                                smithy.SchemaExtensions
-	eUpdateProfileResponse_phone                                                smithy.SchemaExtensions
-	eUpdateProfileResponse_businessName                                         smithy.SchemaExtensions
-	eUpdateProfileResponse_logging                                              smithy.SchemaExtensions
-	eUpdateProfileResponse_logGroupName                                         smithy.SchemaExtensions
-	eUpdateProfileResponse_createdAt                                            smithy.SchemaExtensions
-	eUpdateProfileResponse_modifiedAt                                           smithy.SchemaExtensions
-	eUpdateTransformerRequest                                                   smithy.SchemaExtensions
-	eUpdateTransformerRequest_transformerId                                     smithy.SchemaExtensions
-	eUpdateTransformerRequest_name                                              smithy.SchemaExtensions
-	eUpdateTransformerRequest_status                                            smithy.SchemaExtensions
-	eUpdateTransformerRequest_fileFormat                                        smithy.SchemaExtensions
-	eUpdateTransformerRequest_mappingTemplate                                   smithy.SchemaExtensions
-	eUpdateTransformerRequest_ediType                                           smithy.SchemaExtensions
-	eUpdateTransformerRequest_sampleDocument                                    smithy.SchemaExtensions
-	eUpdateTransformerRequest_inputConversion                                   smithy.SchemaExtensions
-	eUpdateTransformerRequest_mapping                                           smithy.SchemaExtensions
-	eUpdateTransformerRequest_outputConversion                                  smithy.SchemaExtensions
-	eUpdateTransformerRequest_sampleDocuments                                   smithy.SchemaExtensions
-	eUpdateTransformerResponse                                                  smithy.SchemaExtensions
-	eUpdateTransformerResponse_transformerId                                    smithy.SchemaExtensions
-	eUpdateTransformerResponse_transformerArn                                   smithy.SchemaExtensions
-	eUpdateTransformerResponse_name                                             smithy.SchemaExtensions
-	eUpdateTransformerResponse_status                                           smithy.SchemaExtensions
-	eUpdateTransformerResponse_createdAt                                        smithy.SchemaExtensions
-	eUpdateTransformerResponse_modifiedAt                                       smithy.SchemaExtensions
-	eUpdateTransformerResponse_fileFormat                                       smithy.SchemaExtensions
-	eUpdateTransformerResponse_mappingTemplate                                  smithy.SchemaExtensions
-	eUpdateTransformerResponse_ediType                                          smithy.SchemaExtensions
-	eUpdateTransformerResponse_sampleDocument                                   smithy.SchemaExtensions
-	eUpdateTransformerResponse_inputConversion                                  smithy.SchemaExtensions
-	eUpdateTransformerResponse_mapping                                          smithy.SchemaExtensions
-	eUpdateTransformerResponse_outputConversion                                 smithy.SchemaExtensions
-	eUpdateTransformerResponse_sampleDocuments                                  smithy.SchemaExtensions
+const ns = "com.amazonaws.b2bi"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateCapability                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateCapability"}
-	iCreatePartnership                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreatePartnership"}
-	iCreateProfile                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateProfile"}
-	iCreateStarterMappingTemplate          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateStarterMappingTemplate"}
-	iCreateTransformer                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateTransformer"}
-	iDeleteCapability                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "DeleteCapability"}
-	iDeletePartnership                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "DeletePartnership"}
-	iDeleteProfile                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "DeleteProfile"}
-	iDeleteTransformer                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "DeleteTransformer"}
-	iGenerateMapping                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GenerateMapping"}
-	iGetCapability                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetCapability"}
-	iGetPartnership                        = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetPartnership"}
-	iGetProfile                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetProfile"}
-	iGetTransformer                        = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetTransformer"}
-	iGetTransformerJob                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetTransformerJob"}
-	iListCapabilities                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListCapabilities"}
-	iListPartnerships                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListPartnerships"}
-	iListProfiles                          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListProfiles"}
-	iListTagsForResource                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListTagsForResource"}
-	iListTransformers                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListTransformers"}
-	iStartTransformerJob                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "StartTransformerJob"}
-	iTagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TagResource"}
-	iTestConversion                        = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TestConversion"}
-	iTestMapping                           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TestMapping"}
-	iTestParsing                           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TestParsing"}
-	iUntagResource                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UntagResource"}
-	iUpdateCapability                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdateCapability"}
-	iUpdatePartnership                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdatePartnership"}
-	iUpdateProfile                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdateProfile"}
-	iUpdateTransformer                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdateTransformer"}
-	i_B2BI                                 = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "B2BI"}
-	iAccessDeniedException                 = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "AccessDeniedException"}
-	iAdvancedOptions                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "AdvancedOptions"}
-	i_AmazonResourceName                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "AmazonResourceName"}
-	i_BucketName                           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "BucketName"}
-	i_BusinessName                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "BusinessName"}
-	iCapabilityConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CapabilityConfiguration"}
-	iCapabilityDirection                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CapabilityDirection"}
-	i_CapabilityId                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CapabilityId"}
-	i_CapabilityList                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CapabilityList"}
-	i_CapabilityName                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CapabilityName"}
-	iCapabilityOptions                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CapabilityOptions"}
-	iCapabilitySummary                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CapabilitySummary"}
-	iCapabilityType                        = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CapabilityType"}
-	i_CodeList                             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CodeList"}
-	iConflictException                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ConflictException"}
-	iConversionSource                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ConversionSource"}
-	iConversionSourceFormat                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ConversionSourceFormat"}
-	iConversionTarget                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ConversionTarget"}
-	iConversionTargetFormat                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ConversionTargetFormat"}
-	iConversionTargetFormatDetails         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ConversionTargetFormatDetails"}
-	i_CreatedDate                          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreatedDate"}
-	iEdiConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "EdiConfiguration"}
-	iEdiType                               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "EdiType"}
-	i_ElementId                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ElementId"}
-	i_ElementPosition                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ElementPosition"}
-	iElementRequirement                    = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ElementRequirement"}
-	i_Email                                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "Email"}
-	i_ErrorMessage                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ErrorMessage"}
-	iFileFormat                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "FileFormat"}
-	i_FileLocation                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "FileLocation"}
-	iFormatOptions                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "FormatOptions"}
-	iFromFormat                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "FromFormat"}
-	i_GenerateMappingInputFileContent      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GenerateMappingInputFileContent"}
-	i_GenerateMappingOutputFileContent     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GenerateMappingOutputFileContent"}
-	iInboundEdiOptions                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "InboundEdiOptions"}
-	iInputConversion                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "InputConversion"}
-	iInputFileSource                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "InputFileSource"}
-	i_InstructionsDocuments                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "InstructionsDocuments"}
-	iInternalServerException               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "InternalServerException"}
-	i_KeyList                              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "KeyList"}
-	i_LineLength                           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "LineLength"}
-	iLineTerminator                        = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "LineTerminator"}
-	iLogging                               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "Logging"}
-	i_LogGroupName                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "LogGroupName"}
-	iMapping                               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "Mapping"}
-	i_MappingTemplate                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "MappingTemplate"}
-	iMappingTemplateLanguage               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "MappingTemplateLanguage"}
-	iMappingType                           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "MappingType"}
-	i_MaxResults                           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "MaxResults"}
-	i_ModifiedDate                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ModifiedDate"}
-	iOutboundEdiOptions                    = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "OutboundEdiOptions"}
-	iOutputConversion                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "OutputConversion"}
-	iOutputSampleFileSource                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "OutputSampleFileSource"}
-	i_PageToken                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "PageToken"}
-	i_ParsedSplitFileContentsList          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ParsedSplitFileContentsList"}
-	i_PartnerName                          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "PartnerName"}
-	i_PartnershipCapabilities              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "PartnershipCapabilities"}
-	i_PartnershipId                        = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "PartnershipId"}
-	i_PartnershipList                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "PartnershipList"}
-	iPartnershipSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "PartnershipSummary"}
-	i_Phone                                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "Phone"}
-	i_ProfileId                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ProfileId"}
-	i_ProfileList                          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ProfileList"}
-	i_ProfileName                          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ProfileName"}
-	iProfileSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ProfileSummary"}
-	i_ResourceArn                          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ResourceArn"}
-	iResourceNotFoundException             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ResourceNotFoundException"}
-	i_S3Key                                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "S3Key"}
-	iS3Location                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "S3Location"}
-	i_S3LocationList                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "S3LocationList"}
-	iSampleDocumentKeys                    = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "SampleDocumentKeys"}
-	iSampleDocuments                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "SampleDocuments"}
-	iServiceQuotaExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ServiceQuotaExceededException"}
-	i_StartingFunctionalGroupControlNumber = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "StartingFunctionalGroupControlNumber"}
-	i_StartingInterchangeControlNumber     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "StartingInterchangeControlNumber"}
-	i_StartingTransactionSetControlNumber  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "StartingTransactionSetControlNumber"}
-	iTag                                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "Tag"}
-	i_TagKey                               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TagKey"}
-	i_TagKeyList                           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TagKeyList"}
-	i_TagList                              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TagList"}
-	i_TagValue                             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TagValue"}
-	iTemplateDetails                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TemplateDetails"}
-	i_TestMappingInputFileContent          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TestMappingInputFileContent"}
-	iThrottlingException                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ThrottlingException"}
-	iToFormat                              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ToFormat"}
-	i_TradingPartnerId                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TradingPartnerId"}
-	i_TransformerId                        = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TransformerId"}
-	i_TransformerJobId                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TransformerJobId"}
-	iTransformerJobStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TransformerJobStatus"}
-	i_TransformerList                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TransformerList"}
-	i_TransformerName                      = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TransformerName"}
-	iTransformerStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TransformerStatus"}
-	iTransformerSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TransformerSummary"}
-	iValidationException                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ValidationException"}
-	i_ValidationMessages                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ValidationMessages"}
-	iWrapFormat                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "WrapFormat"}
-	iWrapOptions                           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "WrapOptions"}
-	iX12AcknowledgmentOptions              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12AcknowledgmentOptions"}
-	i_X12AcknowledgmentRequestedCode       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12AcknowledgmentRequestedCode"}
-	iX12AdvancedOptions                    = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12AdvancedOptions"}
-	i_X12ApplicationReceiverCode           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ApplicationReceiverCode"}
-	i_X12ApplicationSenderCode             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ApplicationSenderCode"}
-	iX12CodeListValidationRule             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12CodeListValidationRule"}
-	i_X12ComponentSeparator                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ComponentSeparator"}
-	iX12ControlNumbers                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ControlNumbers"}
-	i_X12DataElementSeparator              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12DataElementSeparator"}
-	iX12Delimiters                         = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12Delimiters"}
-	iX12Details                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12Details"}
-	iX12ElementLengthValidationRule        = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ElementLengthValidationRule"}
-	iX12ElementRequirementValidationRule   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ElementRequirementValidationRule"}
-	iX12Envelope                           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12Envelope"}
-	iX12FunctionalAcknowledgment           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12FunctionalAcknowledgment"}
-	iX12FunctionalGroupHeaders             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12FunctionalGroupHeaders"}
-	iX12GS05TimeFormat                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12GS05TimeFormat"}
-	i_X12IdQualifier                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12IdQualifier"}
-	iX12InboundEdiOptions                  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12InboundEdiOptions"}
-	iX12InterchangeControlHeaders          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12InterchangeControlHeaders"}
-	iX12OutboundEdiHeaders                 = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12OutboundEdiHeaders"}
-	i_X12ReceiverId                        = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ReceiverId"}
-	i_X12RepetitionSeparator               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12RepetitionSeparator"}
-	i_X12ResponsibleAgencyCode             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ResponsibleAgencyCode"}
-	i_X12SegmentTerminator                 = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12SegmentTerminator"}
-	i_X12SenderId                          = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12SenderId"}
-	iX12SplitBy                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12SplitBy"}
-	iX12SplitOptions                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12SplitOptions"}
-	iX12TechnicalAcknowledgment            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12TechnicalAcknowledgment"}
-	iX12TransactionSet                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12TransactionSet"}
-	i_X12UsageIndicatorCode                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12UsageIndicatorCode"}
-	i_X12ValidateEdi                       = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ValidateEdi"}
-	iX12ValidationOptions                  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ValidationOptions"}
-	iX12ValidationRule                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ValidationRule"}
-	i_X12ValidationRules                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12ValidationRules"}
-	iX12Version                            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "X12Version"}
-	iCreateCapabilityRequest               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateCapabilityRequest"}
-	iCreateCapabilityResponse              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateCapabilityResponse"}
-	iCreatePartnershipRequest              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreatePartnershipRequest"}
-	iCreatePartnershipResponse             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreatePartnershipResponse"}
-	iCreateProfileRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateProfileRequest"}
-	iCreateProfileResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateProfileResponse"}
-	iCreateStarterMappingTemplateRequest   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateStarterMappingTemplateRequest"}
-	iCreateStarterMappingTemplateResponse  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateStarterMappingTemplateResponse"}
-	iCreateTransformerRequest              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateTransformerRequest"}
-	iCreateTransformerResponse             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "CreateTransformerResponse"}
-	iDeleteCapabilityRequest               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "DeleteCapabilityRequest"}
-	iDeletePartnershipRequest              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "DeletePartnershipRequest"}
-	iDeleteProfileRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "DeleteProfileRequest"}
-	iDeleteTransformerRequest              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "DeleteTransformerRequest"}
-	iGenerateMappingRequest                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GenerateMappingRequest"}
-	iGenerateMappingResponse               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GenerateMappingResponse"}
-	iGetCapabilityRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetCapabilityRequest"}
-	iGetCapabilityResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetCapabilityResponse"}
-	iGetPartnershipRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetPartnershipRequest"}
-	iGetPartnershipResponse                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetPartnershipResponse"}
-	iGetProfileRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetProfileRequest"}
-	iGetProfileResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetProfileResponse"}
-	iGetTransformerRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetTransformerRequest"}
-	iGetTransformerJobRequest              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetTransformerJobRequest"}
-	iGetTransformerJobResponse             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetTransformerJobResponse"}
-	iGetTransformerResponse                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "GetTransformerResponse"}
-	iListCapabilitiesRequest               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListCapabilitiesRequest"}
-	iListCapabilitiesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListCapabilitiesResponse"}
-	iListPartnershipsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListPartnershipsRequest"}
-	iListPartnershipsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListPartnershipsResponse"}
-	iListProfilesRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListProfilesRequest"}
-	iListProfilesResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListProfilesResponse"}
-	iListTagsForResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListTagsForResourceResponse"}
-	iListTransformersRequest               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListTransformersRequest"}
-	iListTransformersResponse              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "ListTransformersResponse"}
-	iStartTransformerJobRequest            = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "StartTransformerJobRequest"}
-	iStartTransformerJobResponse           = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "StartTransformerJobResponse"}
-	iTagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TagResourceRequest"}
-	iTestConversionRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TestConversionRequest"}
-	iTestConversionResponse                = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TestConversionResponse"}
-	iTestMappingRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TestMappingRequest"}
-	iTestMappingResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TestMappingResponse"}
-	iTestParsingRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TestParsingRequest"}
-	iTestParsingResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "TestParsingResponse"}
-	iUntagResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UntagResourceRequest"}
-	iUpdateCapabilityRequest               = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdateCapabilityRequest"}
-	iUpdateCapabilityResponse              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdateCapabilityResponse"}
-	iUpdatePartnershipRequest              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdatePartnershipRequest"}
-	iUpdatePartnershipResponse             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdatePartnershipResponse"}
-	iUpdateProfileRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdateProfileRequest"}
-	iUpdateProfileResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdateProfileResponse"}
-	iUpdateTransformerRequest              = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdateTransformerRequest"}
-	iUpdateTransformerResponse             = smithy.ShapeName{Namespace: "com.amazonaws.b2bi", Name: "UpdateTransformerResponse"}
-	pUnit                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pString                                = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pFloat                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Float"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/capabilities",
-	Code: 201}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e9cIo,
+	eOukP,
+	ewyJI,
+	eCliR,
+	ewxvZ,
+	eBVsE,
+	e37lG,
+	e8Q9I,
+	ey1qN,
+	eoYoZ,
+	eE7NK,
+	ewfl9,
+	ey7JX,
+	e5l67,
+	eMXiV,
+	eUFYY,
+	e9rMO,
+	eTAly,
+	eM9Sf,
+	eDn8z,
+	elIZH,
+	eTF9d,
+	eJPbX,
+	eHtDz,
+	ewj1j,
+	edZFM,
+	eBD2y,
+	eM2h6,
+	ePGkJ,
+	e9B83,
+	e6iTi,
+	erhKV, eeVOu,
+	eLteq, e4eXo,
+	e5dau,
+	eaVgw,
+	enNBy,
+	eOcCL, etLCV,
+	eqrxL, exHXq, eMmV0,
+	eLrWF,
+	eThpl, ebB2v,
+	eVBIA,
+	eoboa, e3uH2, exbP5,
+	el6JH, e5Enk, edkbG, eRrur, eM3IK, e19hv,
+	eocnl, e7eIw,
+	ey92S, e3civ,
+	erXRE, eXdI4,
+	eaTV3, e9lmI, epUvy,
+	eS1uP, edJV0, eUA32,
+	eck0z, eSgo2, exLn5, emL9z, e43aQ,
+	e1ctR, e7wBB,
+	eNxv9, e7ZzK,
+	ec7AD,
+	eHIfw, e8ENV, e4yct, ea3iB, eGH3x, eQi4l,
+	eqEgk, ew12r,
+	ermyG,
+	e8BlL,
+	eupE8, eRd56, eDex8,
+	eBLO0,
+	euPT3,
+	eLZtt, eBBPF, eBqku, esvc5,
+	enJjS,
+	e2SCr, eCryP,
+	eN5dX, eqa5V,
+	eITrG,
+	eswtw,
+	ewg2e, es11I,
+	emc7e, e4KRc, eGI6E, eKo9N,
+	etKpG, ezV1c,
+	e9Dlg, eK3QE,
+	ew1MU, eFXmQ, eYgVK,
+	e7tu7, ejgF5,
+	eb3Gi,
+	eXStc, eZbl4, e5HrR, eaHWF,
+	e2R4D, ebumd, eWuMV,
+	eVpG3,
+	eY2JM, ePnxv, eTLht,
+	etrNE,
+	eD6N4, euZV9, eARbi,
+	eBU5k, euh2X, erMCm,
+	eXYwW,
+	euj1R,
+	ej2jl, eZmHX,
+	eveTz, eRoKj, eNsfZ, ej73S,
+	eXTx2, eqgFd,
+	eYH1Y,
+	eZvfN, envHt,
+	eUxCK,
+	eV9o6, ettCY,
+	eNEFi,
+	eeuv1, e6c0n,
+	evlRF, eUTbL, e57NM, eB3vr, eIMWi, estXN, eIOBq, eo7w8, ebqJe,
+	eqayO,
+	eR666,
+	e2a3j, eDWhv,
+	eqlIA,
+	elLEG, e1Sjj, ev0ck, e7722, e99LD, e7F71, eQvPO, eBu2E,
+	eL3Ec,
+	evunP, ezfzD,
+	ey6pM,
+	eKK2D, el9Vm, ejvSC,
+	eemCp, egLoH,
+	eVl2e, emMoK, eq4lN,
+	eIlWw, ehTja, eUBZN,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	epIJS,
+	e6KFg,
+	eNMRK,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eu4J1, eXzyU,
+	ebrwC,
+	eOkKV, eJb8b, ezMF9,
+	e9ink, ew3Nj,
+	eT7b8,
+	e0l2T,
+	eWxMD,
+	eRMCK, eTwKH, edYQP, e7yXh,
+	ezK6k, e621D,
+	elb8m,
+	efHqz, eQN06, e6WWz,
+	eCQKp, eNaGD, eud90, eVhEZ, ejXOM, emLZU, eXkfw, eJ4oG, eN71R, eg0Gr, eZQLm, e3FtD, eS7VV, eeLds,
+	eOfYK, ed9Ix,
+	ejhtz, epyfW,
+	eV6j5, eBSmP, epJik, ea0T2,
+	eGLfI, eFSe3, eBurG, e3G8t,
+	edgmK, emN92, evkB4,
+	e06pJ,
+	ejuoB, eG48O, egAy4,
+	eRF5d,
+	ebdSh,
+	e3QrC, eP4vM, edh4j, eHRED,
+	ehaZO,
+	eB42r, etKYF, eHuky, evFpq,
+	ewodg,
+	eCYsh, ei3aK, e7kbl, eLvg2,
+	ett1U, eTPgR, eiGyD,
+	eqcUS, eSuQR, eYCjL, eiVwn,
+	e1feC, e0brH, eUEmQ,
+	eJa7V, elbIs, eZpPY,
+	eSwtQ, eeq6f, ei10X, eeUbZ,
+	exhNa, ex0X6, eVtAX, ekfDe,
+	eztK6, eAoMg, ejZj4, eoDqC,
+	eU4YB,
+	eETon, eIRqh,
+	eR2BH, eITSd, efwsJ, efalt, egoKx, eA6qS, eCmOo, eaTUA,
+	eTL7u, ej40x, eN9am, eYc99, eRYdi, eRN1n, e1Euc,
+	eR6vU,
+	eOiXe,
+	ekcoR,
+	emL37,
+	eHj0M,
+	eco1c, eB9Yi, er6uY,
+	evn8L, eOHTu,
+	e261y, eCCu2, ejcKj,
+	efFCp, eOU3Z, eU9Ra, e1TNE, eFVih, eYBN4, eiro4, e58DS, eJTZe, etvUU, efXSf, elNGB, emOJq, ensut, eeBN1, eE3I1, eXhlw, eJZhA, eTz5A, e8CEu, eACYq, e3owr, evuJP, eqZZV, e7706, eiZRO, e96Nl, eRh3o, exKo5, eLT5C, e0oJA, eI4FJ, ezLGm, evtxI, eyTvn, eRCYV, eRu4V, ex9DL, eR7CG, eHRqH, eq7CJ, e5qeP, e8lKO, eqqoa, e9vg7, ek8Yc, eYaOg, eonep, euXGm, eQ85e, e6pZ8, e3hVr, eRABA, eAS1T, eHLId, ecG7i, erAaG, ekP0f, eFjgh, eFNy3, egBqI, eswiC, e8H2X, e5h5O, eydTc, eFRYv, eGmwT, eaqFn, e23lQ, eSTzD, ebkaf, eq7E2, e19AZ, e09Hg, e83vy, eTuoy, eSwth, eUnu1, elAj0, eSaFm, eBca9, eknA1, eYc5C, e8hBx, eYRqy, e0zT1, eDZ3U, eocCa, eZnnA, emTNA, evXqJ, ec6th, e06oA, eG5P7, eyEQH, eYdQ6, egnU3, eDZfw, eJWly, eiQAq, eYKZS, em8xd, eOH9x, eyBoG, eYLyb, eXmgW, eZBjx, eW2Lo, efv1J, eu2Ah, erSqy, eQyrp, eKkMS, eTJwq, eaTgW, e7Ewr, e2rJ4, et0XF, efqyj, eSbvI, ehYQ7, eXdf7, eyNg4, eKSag, ePy9T, eU8aE, eIIa7, edfyb, ez22i, eGwgq, eUJDn, eUjaK, eSRzS, eKJnI, e3epD, eORqH, er40I, e5nMa, ev2HJ, eJl1c, eX0Zf, eKXOg, eEA20, ezD9P, ezWxv, ecmE6, eTsr2, ePH3Q, efN0U, ev7vr, eADUd, efG8X, edFIs, e2jG2, ej8pE, enPGg, e4xQH, eaLHd, edRKD, eey3S, eRJyM, eMLVU, eJVVl, e4uVB, eu15q, e0FPc, eOIbQ, eg4CU, e3oKM, e2681, ewxu5, eLgUU, el8rY, eUSsW, ebZJv, eFT4K, eae0f, efTIY, eZ6i4, eX7Rj, e6svO, e8X3o, ehVXG, evsdJ, eLqUC, eJyOm, e30oE, egoYO, eIfFa, eRj97, eznsR, e93eK, e5IPn, e95tb, exwEk, eMMCI, e9mi0, ev2TI, elwep, ep53W, e9YxW, eUuyz, edaXq, ezWUj, e25GL, eVuXG, eoI6C, eWk8x, eeDgA, eaM62, e1j2H, exms9, eMNxI, e3M9N, e7omh, eelko, eHCKI, eaJOp, eYs05, ec6Jq, efSTh, eZ2US, efDIO, eRynt, eyrBP, eGALD, eRgMU, e3BzJ, eHWM3, eoH4v, eLhZ5, eYVdn, esGi5, eEVD6, erjcx, eq6Yf, eeWkh, eKtLV, e57Ds, eCeB9, eb1G3, efvu0, e2nfM, eFPmn, er33g, egffW, egxEy, eE2lv, eBxSK, ejIRY, emTm0, eO1rN, ecHHz, eYSBy, em8a9, eonAc, euamU, em0lG, e6XVK, e3M2n, eUwFS, eZT0u, eLhbw, eMHTV, e3uil, ej9o7, e3xlA, eyXxG, eSRkQ, eEVHb, erbTf, e8HAb, eiBqn, eEnyB, etr6n, eSX6a, ecIb7, eDgg0, eTmro, eRWaP, etZJF, esPfw, emCps, e0T0e, eeQQl, eqI6f, eadDr, eDMbe, eokCf, eqcid, eUUah, eorM3, efvHN, eIGgx, etl0j, eloo7, e4YAB, etrVv, eUpeG, eTwhu, e87U6, eLls8, eLqw3, eFuFC, eoBrN, eAG2v, e48AF, eQUou, eJS9m, evrfk, ecXQm, eh3cu, ezdQz, egp9j, eMl24, eRFVx, ehLTh, eUKf0, eeosP, ejrJs, eFL2h, e2tcs, eFiXT, ewPQf, eIa4o, eWy6S, eqWNr, et8lj, e4EwJ, ei1dl, ebRri, eYmLd, ekf9A, exIdS, ec1Pd, eww0X, epJ79, edTRy, el09E, ezugc, eoT8X, esM1P, e3BRG,
+	eU4eG,
+	eyei0,
+	e2jdV, eJvD3,
+	euryj, eEKFg, e1VNC, ek0Gh,
+	eC1jQ, eWOQz,
+	eAMnA, egyaG, eSizL, ewyF9, edm7Z, e9BPD, eeVmD,
+	e0R9k, e2wKc, efk4p, eEOHm, epvej, e8vX6, ejiZq,
+	ezjJt, eLHJZ, eue2d, ectr0, eSDGw, ewNDP, ebCXA, eADwu,
+	eCwVR, e5SBd, ePXmE, eqoga, eIARU, eIsMj, e6snP, eBErd, exinz,
+	eVTpN, evxwp, eokOD, eb8R8, e7eQy, eStpP, e0lDm, etj1K, eNDZ8, e5MnN, erQv7,
+	eNDyq, e1FBk, eWEQW, er8US, eifna, eIZPA, e7TCe, eNhEY,
+	eccHd, etYNv, ePh5P, ePwtz, ehbkb, ed6cC, eZLuw, erwja, e9PwB, etMYA,
+	eWmvh, ezdah, eCiBT, expcX,
+	e5WR1, ekZOX,
+	exzWb, ekOn1, e54Ek, eOMbV, efcak, ekMvN, eix66, e59SA, eEO3E, elqfx, eh1s6, eXrFu,
+	eQkld, e07ck, eHyQP, eijrV, e6N8a, enNiD, ezcRf, eV4Jf, eXTEN, exBd8, eg0TN, euweS, eFWXa, eMURf,
+	eiAzU, eP1UP,
+	eiRu1, entKN,
+	eADPp, eF5aQ,
+	eNDKh, edDSN,
+	eA2PT, enDhQ, eidlY, e1GFl,
+	e1kAd, eaW25, eO6Lq,
+	e8xw3, eJ3Ek,
+	eTp83, ewSFN, e1E0U, ePVgt, eoFDA, eZ5FG, egcGT, e2kr1, egYDm,
+	eI4h3, epeyK,
+	eXYrk, es5GQ, eszNa, eErLH, e1aht, eDdA1, eUrpR, eKPVq, eAMNE, ekFoo, e9Ga2, e4P47,
+	e4heX, eYSVW,
+	epkye, e2L3t, eyP9A, ecjii, eSBbF, erOVI, eGSm1, e17tk, eXa7m, eKKWn, eiZ1v,
+	eUeCW, eKwv1,
+	eKM5d, e2uUE, et2es,
+	e9nho, eyuCV, eW915, eja2D,
+	eNXkz, eXLzp, eN0a9, eXgME, eNQzn, eJ827, exfSl, eLtWn, eOwdB, e90o4, enxuH, erF7P, ekcgZ, ei7KS, eVy74,
+	eplp6, e1lvg, eGDjT,
+	eLHpz, enIM4, eDnx8,
+	ep0qg, e3KbT, eF6Fl, eSfmL,
+	eJZJH, ejDQk, edfQS,
+	eXaun, eiqHn, e5YDv,
+	e3YKp, eOUZE, eJv66,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	ePCdd, e5Uv5, e0hwG,
+	es43o, ef4Iu, ekVQ0,
+	eopit, evKqX, epll8, ecW3B, eIdeb,
+	esUA3, eLwzD,
+	eHpCO, edysU, eeLaW,
+	e4WpP, ep0gN, e1kzS,
+	eNBJo, eSyoH, edVMB,
+	elJmv, ep6fj, eXgE2, eSaVB,
+	eClrf, eAAts,
+	e8fyL, eSgIB, eXNjM, eKvao, eXXZe,
+	eynJB, emHqO, efYQ8, ebgyl,
+	eHL0K, eELzD, eK3Vp,
+	e5uwf, eaccF, eqVoE, e91Tm, ek8rZ,
+	eiZDj, ehasP, enfD2, eLYZt, eV56i, eLjs3, eHPk4, eviCf, ewpBB,
+	e2UDZ, e84MO, eKz5v, ettjs, er0ea,
+	ePqEM, eF642, eYfzt, e5Pbu, eKlEO, ejOZl, e7jVT, ePzic, ewnZs, e0JYE, ewkfY, eKhiz,
+	ecXrn, eHxpo, e8KIc, e8uIJ, exeQd, edF0o,
+	eeale, eWSvO, eGb3e, eCbMN, e9eOU, efSzF, e3vMd, eCkEA, eRjou, eseAk, ewDwc,
+	e8Ngy, ereCx, e53Nk, eFT8U, eEBvg, e7XjM, ecybW, e2cGq, edz8C, e35wY, erWKF, e7A4h,
+	ejw8y, eUiZ3, eLIVf, eKd4o, eQ1Jx, ePTa6, eqWgY, eBFpg, eORgl, e9vjN, eUUJq, e75Mu, ehmnB, eRK3q, eEFUw smithy.SchemaExtensions
+
+var i9cIo = n("CreateCapability")
+var iOukP = n("CreatePartnership")
+var iwyJI = n("CreateProfile")
+var iCliR = n("CreateStarterMappingTemplate")
+var iwxvZ = n("CreateTransformer")
+var iBVsE = n("DeleteCapability")
+var i37lG = n("DeletePartnership")
+var i8Q9I = n("DeleteProfile")
+var iy1qN = n("DeleteTransformer")
+var ioYoZ = n("GenerateMapping")
+var iE7NK = n("GetCapability")
+var iwfl9 = n("GetPartnership")
+var iy7JX = n("GetProfile")
+var i5l67 = n("GetTransformer")
+var iMXiV = n("GetTransformerJob")
+var iUFYY = n("ListCapabilities")
+var i9rMO = n("ListPartnerships")
+var iTAly = n("ListProfiles")
+var iM9Sf = n("ListTagsForResource")
+var iDn8z = n("ListTransformers")
+var ilIZH = n("StartTransformerJob")
+var iTF9d = n("TagResource")
+var iJPbX = n("TestConversion")
+var iHtDz = n("TestMapping")
+var iwj1j = n("TestParsing")
+var idZFM = n("UntagResource")
+var iBD2y = n("UpdateCapability")
+var iM2h6 = n("UpdatePartnership")
+var iPGkJ = n("UpdateProfile")
+var i9B83 = n("UpdateTransformer")
+var i6iTi = n("B2BI")
+var irhKV = n("AccessDeniedException")
+var iLteq = n("AdvancedOptions")
+var i5dau = n("AmazonResourceName")
+var iaVgw = n("BucketName")
+var inNBy = n("BusinessName")
+var iOcCL = n("CapabilityConfiguration")
+var iqrxL = n("CapabilityDirection")
+var iLrWF = n("CapabilityId")
+var iThpl = n("CapabilityList")
+var iVBIA = n("CapabilityName")
+var ioboa = n("CapabilityOptions")
+var il6JH = n("CapabilitySummary")
+var iocnl = n("CapabilityType")
+var iy92S = n("CodeList")
+var irXRE = n("ConflictException")
+var iaTV3 = n("ConversionSource")
+var iS1uP = n("ConversionSourceFormat")
+var ick0z = n("ConversionTarget")
+var i1ctR = n("ConversionTargetFormat")
+var iNxv9 = n("ConversionTargetFormatDetails")
+var ic7AD = n("CreatedDate")
+var iHIfw = n("EdiConfiguration")
+var iqEgk = n("EdiType")
+var irmyG = n("ElementId")
+var i8BlL = n("ElementPosition")
+var iupE8 = n("ElementRequirement")
+var iBLO0 = n("Email")
+var iuPT3 = n("ErrorMessage")
+var iLZtt = n("FileFormat")
+var inJjS = n("FileLocation")
+var i2SCr = n("FormatOptions")
+var iN5dX = n("FromFormat")
+var iITrG = n("GenerateMappingInputFileContent")
+var iswtw = n("GenerateMappingOutputFileContent")
+var iwg2e = n("InboundEdiOptions")
+var imc7e = n("InputConversion")
+var itKpG = n("InputFileSource")
+var i9Dlg = n("InstructionsDocuments")
+var iw1MU = n("InternalServerException")
+var i7tu7 = n("KeyList")
+var ib3Gi = n("LineLength")
+var iXStc = n("LineTerminator")
+var i2R4D = n("Logging")
+var iVpG3 = n("LogGroupName")
+var iY2JM = n("Mapping")
+var itrNE = n("MappingTemplate")
+var iD6N4 = n("MappingTemplateLanguage")
+var iBU5k = n("MappingType")
+var iXYwW = n("MaxResults")
+var iuj1R = n("ModifiedDate")
+var ij2jl = n("OutboundEdiOptions")
+var iveTz = n("OutputConversion")
+var iXTx2 = n("OutputSampleFileSource")
+var iYH1Y = n("PageToken")
+var iZvfN = n("ParsedSplitFileContentsList")
+var iUxCK = n("PartnerName")
+var iV9o6 = n("PartnershipCapabilities")
+var iNEFi = n("PartnershipId")
+var ieuv1 = n("PartnershipList")
+var ivlRF = n("PartnershipSummary")
+var iqayO = n("Phone")
+var iR666 = n("ProfileId")
+var i2a3j = n("ProfileList")
+var iqlIA = n("ProfileName")
+var ilLEG = n("ProfileSummary")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var iy6pM = n("S3Key")
+var iKK2D = n("S3Location")
+var iemCp = n("S3LocationList")
+var iVl2e = n("SampleDocumentKeys")
+var iIlWw = n("SampleDocuments")
+var i0a0b = n("ServiceQuotaExceededException")
+var ipIJS = n("StartingFunctionalGroupControlNumber")
+var i6KFg = n("StartingInterchangeControlNumber")
+var iNMRK = n("StartingTransactionSetControlNumber")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iu4J1 = n("TemplateDetails")
+var ibrwC = n("TestMappingInputFileContent")
+var iOkKV = n("ThrottlingException")
+var i9ink = n("ToFormat")
+var iT7b8 = n("TradingPartnerId")
+var i0l2T = n("TransformerId")
+var iWxMD = n("TransformerJobId")
+var iRMCK = n("TransformerJobStatus")
+var izK6k = n("TransformerList")
+var ilb8m = n("TransformerName")
+var ifHqz = n("TransformerStatus")
+var iCQKp = n("TransformerSummary")
+var iOfYK = n("ValidationException")
+var ijhtz = n("ValidationMessages")
+var iV6j5 = n("WrapFormat")
+var iGLfI = n("WrapOptions")
+var idgmK = n("X12AcknowledgmentOptions")
+var i06pJ = n("X12AcknowledgmentRequestedCode")
+var ijuoB = n("X12AdvancedOptions")
+var iRF5d = n("X12ApplicationReceiverCode")
+var ibdSh = n("X12ApplicationSenderCode")
+var i3QrC = n("X12CodeListValidationRule")
+var ihaZO = n("X12ComponentSeparator")
+var iB42r = n("X12ControlNumbers")
+var iwodg = n("X12DataElementSeparator")
+var iCYsh = n("X12Delimiters")
+var itt1U = n("X12Details")
+var iqcUS = n("X12ElementLengthValidationRule")
+var i1feC = n("X12ElementRequirementValidationRule")
+var iJa7V = n("X12Envelope")
+var iSwtQ = n("X12FunctionalAcknowledgment")
+var ixhNa = n("X12FunctionalGroupHeaders")
+var iztK6 = n("X12GS05TimeFormat")
+var iU4YB = n("X12IdQualifier")
+var iETon = n("X12InboundEdiOptions")
+var iR2BH = n("X12InterchangeControlHeaders")
+var iTL7u = n("X12OutboundEdiHeaders")
+var iR6vU = n("X12ReceiverId")
+var iOiXe = n("X12RepetitionSeparator")
+var ikcoR = n("X12ResponsibleAgencyCode")
+var imL37 = n("X12SegmentTerminator")
+var iHj0M = n("X12SenderId")
+var ico1c = n("X12SplitBy")
+var ivn8L = n("X12SplitOptions")
+var i261y = n("X12TechnicalAcknowledgment")
+var ifFCp = n("X12TransactionSet")
+var iU4eG = n("X12UsageIndicatorCode")
+var iyei0 = n("X12ValidateEdi")
+var i2jdV = n("X12ValidationOptions")
+var iuryj = n("X12ValidationRule")
+var iC1jQ = n("X12ValidationRules")
+var iAMnA = n("X12Version")
+var i0R9k = n("CreateCapabilityRequest")
+var izjJt = n("CreateCapabilityResponse")
+var iCwVR = n("CreatePartnershipRequest")
+var iVTpN = n("CreatePartnershipResponse")
+var iNDyq = n("CreateProfileRequest")
+var iccHd = n("CreateProfileResponse")
+var iWmvh = n("CreateStarterMappingTemplateRequest")
+var i5WR1 = n("CreateStarterMappingTemplateResponse")
+var ixzWb = n("CreateTransformerRequest")
+var iQkld = n("CreateTransformerResponse")
+var iiAzU = n("DeleteCapabilityRequest")
+var iiRu1 = n("DeletePartnershipRequest")
+var iADPp = n("DeleteProfileRequest")
+var iNDKh = n("DeleteTransformerRequest")
+var iA2PT = n("GenerateMappingRequest")
+var i1kAd = n("GenerateMappingResponse")
+var i8xw3 = n("GetCapabilityRequest")
+var iTp83 = n("GetCapabilityResponse")
+var iI4h3 = n("GetPartnershipRequest")
+var iXYrk = n("GetPartnershipResponse")
+var i4heX = n("GetProfileRequest")
+var ipkye = n("GetProfileResponse")
+var iUeCW = n("GetTransformerRequest")
+var iKM5d = n("GetTransformerJobRequest")
+var i9nho = n("GetTransformerJobResponse")
+var iNXkz = n("GetTransformerResponse")
+var iplp6 = n("ListCapabilitiesRequest")
+var iLHpz = n("ListCapabilitiesResponse")
+var ip0qg = n("ListPartnershipsRequest")
+var iJZJH = n("ListPartnershipsResponse")
+var iXaun = n("ListProfilesRequest")
+var i3YKp = n("ListProfilesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iPCdd = n("ListTransformersRequest")
+var is43o = n("ListTransformersResponse")
+var iopit = n("StartTransformerJobRequest")
+var isUA3 = n("StartTransformerJobResponse")
+var iHpCO = n("TagResourceRequest")
+var i4WpP = n("TestConversionRequest")
+var iNBJo = n("TestConversionResponse")
+var ilJmv = n("TestMappingRequest")
+var iClrf = n("TestMappingResponse")
+var i8fyL = n("TestParsingRequest")
+var iynJB = n("TestParsingResponse")
+var iHL0K = n("UntagResourceRequest")
+var i5uwf = n("UpdateCapabilityRequest")
+var iiZDj = n("UpdateCapabilityResponse")
+var i2UDZ = n("UpdatePartnershipRequest")
+var iPqEM = n("UpdatePartnershipResponse")
+var icXrn = n("UpdateProfileRequest")
+var ieale = n("UpdateProfileResponse")
+var i8Ngy = n("UpdateTransformerRequest")
+var ijw8y = n("UpdateTransformerResponse")
+var pUnit = p("Unit")
+var pString = p("String")
+var pInteger = p("Integer")
+var pFloat = p("Float")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/partnerships",
+	URI:  "/capabilities",
 	Code: 201}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/profiles",
+	URI:  "/partnerships",
 	Code: 201}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/profiles",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/createmappingstarttemplate",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/transformers",
 	Code: 201}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/capabilities/{capabilityId}",
-	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/partnerships/{partnershipId}",
+	URI:  "/capabilities/{capabilityId}",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/profiles/{profileId}",
+	URI:  "/partnerships/{partnershipId}",
 	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/profiles/{profileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/transformers/{transformerId}",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/generate-mapping",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/capabilities/{capabilityId}",
-	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/partnerships/{partnershipId}",
+	URI:  "/capabilities/{capabilityId}",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profiles/{profileId}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/transformers/{transformerId}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/transformer-jobs/{transformerJobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/capabilities",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/partnerships",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profiles",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceARN}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/transformers",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/transformer-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceARN}",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/testconversion",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/testmapping",
-	Code: 201}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/testparsing",
-	Code: 201}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceARN}",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/capabilities/{capabilityId}",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/partnerships/{partnershipId}",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/profiles/{profileId}",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/transformers/{transformerId}",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "transformerId"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileId"}}, DirectMask: 0x10}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/transformer-jobs/{transformerJobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/capabilities",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/partnerships",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/transformers",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/transformer-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/testconversion",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/testmapping",
+	Code: 201}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/testparsing",
+	Code: 201}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/capabilities/{capabilityId}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/partnerships/{partnershipId}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/profiles/{profileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/transformers/{transformerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "transformerId"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileId"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAdvancedOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sAdvancedOptions_x12}}
-var mCapabilityConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCapabilityConfiguration_edi}}
-var mCapabilityDirection = smithy.SchemaMembers{List: []*smithy.Schema{&sCapabilityDirection_INBOUND, &sCapabilityDirection_OUTBOUND}}
-var m_CapabilityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapabilityList_member}}
-var mCapabilityOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sCapabilityOptions_outboundEdi, &sCapabilityOptions_inboundEdi}}
-var mCapabilitySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCapabilitySummary_capabilityId, &sCapabilitySummary_name, &sCapabilitySummary_type, &sCapabilitySummary_createdAt, &sCapabilitySummary_modifiedAt}}
-var mCapabilityType = smithy.SchemaMembers{List: []*smithy.Schema{&sCapabilityType_EDI}}
-var m_CodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodeList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mConversionSource = smithy.SchemaMembers{List: []*smithy.Schema{&sConversionSource_fileFormat, &sConversionSource_inputFile}}
-var mConversionSourceFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sConversionSourceFormat_JSON, &sConversionSourceFormat_XML}}
-var mConversionTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sConversionTarget_fileFormat, &sConversionTarget_formatDetails, &sConversionTarget_outputSampleFile, &sConversionTarget_advancedOptions}}
-var mConversionTargetFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sConversionTargetFormat_X12}}
-var mConversionTargetFormatDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sConversionTargetFormatDetails_x12}}
-var mEdiConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEdiConfiguration_capabilityDirection, &sEdiConfiguration_type, &sEdiConfiguration_inputLocation, &sEdiConfiguration_outputLocation, &sEdiConfiguration_transformerId}}
-var mEdiType = smithy.SchemaMembers{List: []*smithy.Schema{&sEdiType_x12Details}}
-var mElementRequirement = smithy.SchemaMembers{List: []*smithy.Schema{&sElementRequirement_OPTIONAL, &sElementRequirement_MANDATORY}}
-var mFileFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sFileFormat_XML, &sFileFormat_JSON, &sFileFormat_NOT_USED}}
-var mFormatOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sFormatOptions_x12}}
-var mFromFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sFromFormat_X12}}
-var mInboundEdiOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sInboundEdiOptions_x12}}
-var mInputConversion = smithy.SchemaMembers{List: []*smithy.Schema{&sInputConversion_fromFormat, &sInputConversion_formatOptions, &sInputConversion_advancedOptions}}
-var mInputFileSource = smithy.SchemaMembers{List: []*smithy.Schema{&sInputFileSource_fileContent}}
-var m_InstructionsDocuments = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstructionsDocuments_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var m_KeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_KeyList_member}}
-var mLineTerminator = smithy.SchemaMembers{List: []*smithy.Schema{&sLineTerminator_CRLF, &sLineTerminator_LF, &sLineTerminator_CR}}
-var mLogging = smithy.SchemaMembers{List: []*smithy.Schema{&sLogging_ENABLED, &sLogging_DISABLED}}
-var mMapping = smithy.SchemaMembers{List: []*smithy.Schema{&sMapping_templateLanguage, &sMapping_template}}
-var mMappingTemplateLanguage = smithy.SchemaMembers{List: []*smithy.Schema{&sMappingTemplateLanguage_XSLT, &sMappingTemplateLanguage_JSONATA}}
-var mMappingType = smithy.SchemaMembers{List: []*smithy.Schema{&sMappingType_JSONATA, &sMappingType_XSLT}}
-var mOutboundEdiOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sOutboundEdiOptions_x12}}
-var mOutputConversion = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputConversion_toFormat, &sOutputConversion_formatOptions, &sOutputConversion_advancedOptions}}
-var mOutputSampleFileSource = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputSampleFileSource_fileLocation}}
-var m_ParsedSplitFileContentsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParsedSplitFileContentsList_member}}
-var m_PartnershipCapabilities = smithy.SchemaMembers{List: []*smithy.Schema{&s_PartnershipCapabilities_member}}
-var m_PartnershipList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PartnershipList_member}}
-var mPartnershipSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPartnershipSummary_profileId, &sPartnershipSummary_partnershipId, &sPartnershipSummary_name, &sPartnershipSummary_capabilities, &sPartnershipSummary_capabilityOptions, &sPartnershipSummary_tradingPartnerId, &sPartnershipSummary_createdAt, &sPartnershipSummary_modifiedAt}}
-var m_ProfileList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProfileList_member}}
-var mProfileSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProfileSummary_profileId, &sProfileSummary_name, &sProfileSummary_businessName, &sProfileSummary_logging, &sProfileSummary_logGroupName, &sProfileSummary_createdAt, &sProfileSummary_modifiedAt}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mS3Location = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Location_bucketName, &sS3Location_key}}
-var m_S3LocationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_S3LocationList_member}}
-var mSampleDocumentKeys = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleDocumentKeys_input, &sSampleDocumentKeys_output}}
-var mSampleDocuments = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleDocuments_bucketName, &sSampleDocuments_keys}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTemplateDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateDetails_x12}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mToFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sToFormat_X12}}
-var mTransformerJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTransformerJobStatus_RUNNING, &sTransformerJobStatus_SUCCEEDED, &sTransformerJobStatus_FAILED}}
-var m_TransformerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TransformerList_member}}
-var mTransformerStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTransformerStatus_ACTIVE, &sTransformerStatus_INACTIVE}}
-var mTransformerSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTransformerSummary_transformerId, &sTransformerSummary_name, &sTransformerSummary_status, &sTransformerSummary_createdAt, &sTransformerSummary_modifiedAt, &sTransformerSummary_fileFormat, &sTransformerSummary_mappingTemplate, &sTransformerSummary_ediType, &sTransformerSummary_sampleDocument, &sTransformerSummary_inputConversion, &sTransformerSummary_mapping, &sTransformerSummary_outputConversion, &sTransformerSummary_sampleDocuments}, Hash: &hTransformerSummary}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var m_ValidationMessages = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationMessages_member}}
-var mWrapFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sWrapFormat_SEGMENT, &sWrapFormat_ONE_LINE, &sWrapFormat_LINE_LENGTH}}
-var mWrapOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sWrapOptions_wrapBy, &sWrapOptions_lineTerminator, &sWrapOptions_lineLength}}
-var mX12AcknowledgmentOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sX12AcknowledgmentOptions_functionalAcknowledgment, &sX12AcknowledgmentOptions_technicalAcknowledgment}}
-var mX12AdvancedOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sX12AdvancedOptions_splitOptions, &sX12AdvancedOptions_validationOptions}}
-var mX12CodeListValidationRule = smithy.SchemaMembers{List: []*smithy.Schema{&sX12CodeListValidationRule_elementId, &sX12CodeListValidationRule_codesToAdd, &sX12CodeListValidationRule_codesToRemove}}
-var mX12ControlNumbers = smithy.SchemaMembers{List: []*smithy.Schema{&sX12ControlNumbers_startingInterchangeControlNumber, &sX12ControlNumbers_startingFunctionalGroupControlNumber, &sX12ControlNumbers_startingTransactionSetControlNumber}}
-var mX12Delimiters = smithy.SchemaMembers{List: []*smithy.Schema{&sX12Delimiters_componentSeparator, &sX12Delimiters_dataElementSeparator, &sX12Delimiters_segmentTerminator}}
-var mX12Details = smithy.SchemaMembers{List: []*smithy.Schema{&sX12Details_transactionSet, &sX12Details_version}}
-var mX12ElementLengthValidationRule = smithy.SchemaMembers{List: []*smithy.Schema{&sX12ElementLengthValidationRule_elementId, &sX12ElementLengthValidationRule_maxLength, &sX12ElementLengthValidationRule_minLength}}
-var mX12ElementRequirementValidationRule = smithy.SchemaMembers{List: []*smithy.Schema{&sX12ElementRequirementValidationRule_elementPosition, &sX12ElementRequirementValidationRule_requirement}}
-var mX12Envelope = smithy.SchemaMembers{List: []*smithy.Schema{&sX12Envelope_common, &sX12Envelope_wrapOptions}}
-var mX12FunctionalAcknowledgment = smithy.SchemaMembers{List: []*smithy.Schema{&sX12FunctionalAcknowledgment_DO_NOT_GENERATE, &sX12FunctionalAcknowledgment_GENERATE_ALL_SEGMENTS, &sX12FunctionalAcknowledgment_GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP}}
-var mX12FunctionalGroupHeaders = smithy.SchemaMembers{List: []*smithy.Schema{&sX12FunctionalGroupHeaders_applicationSenderCode, &sX12FunctionalGroupHeaders_applicationReceiverCode, &sX12FunctionalGroupHeaders_responsibleAgencyCode}}
-var mX12GS05TimeFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sX12GS05TimeFormat_HHMM, &sX12GS05TimeFormat_HHMMSS, &sX12GS05TimeFormat_HHMMSSDD}}
-var mX12InboundEdiOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sX12InboundEdiOptions_acknowledgmentOptions}}
-var mX12InterchangeControlHeaders = smithy.SchemaMembers{List: []*smithy.Schema{&sX12InterchangeControlHeaders_senderIdQualifier, &sX12InterchangeControlHeaders_senderId, &sX12InterchangeControlHeaders_receiverIdQualifier, &sX12InterchangeControlHeaders_receiverId, &sX12InterchangeControlHeaders_repetitionSeparator, &sX12InterchangeControlHeaders_acknowledgmentRequestedCode, &sX12InterchangeControlHeaders_usageIndicatorCode}}
-var mX12OutboundEdiHeaders = smithy.SchemaMembers{List: []*smithy.Schema{&sX12OutboundEdiHeaders_interchangeControlHeaders, &sX12OutboundEdiHeaders_functionalGroupHeaders, &sX12OutboundEdiHeaders_delimiters, &sX12OutboundEdiHeaders_validateEdi, &sX12OutboundEdiHeaders_controlNumbers, &sX12OutboundEdiHeaders_gs05TimeFormat}}
-var mX12SplitBy = smithy.SchemaMembers{List: []*smithy.Schema{&sX12SplitBy_NONE, &sX12SplitBy_TRANSACTION}}
-var mX12SplitOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sX12SplitOptions_splitBy}}
-var mX12TechnicalAcknowledgment = smithy.SchemaMembers{List: []*smithy.Schema{&sX12TechnicalAcknowledgment_DO_NOT_GENERATE, &sX12TechnicalAcknowledgment_GENERATE_ALL_SEGMENTS}}
-var mX12TransactionSet = smithy.SchemaMembers{List: []*smithy.Schema{&sX12TransactionSet_X12_100, &sX12TransactionSet_X12_101, &sX12TransactionSet_X12_102, &sX12TransactionSet_X12_103, &sX12TransactionSet_X12_104, &sX12TransactionSet_X12_105, &sX12TransactionSet_X12_106, &sX12TransactionSet_X12_107, &sX12TransactionSet_X12_108, &sX12TransactionSet_X12_109, &sX12TransactionSet_X12_110, &sX12TransactionSet_X12_111, &sX12TransactionSet_X12_112, &sX12TransactionSet_X12_113, &sX12TransactionSet_X12_120, &sX12TransactionSet_X12_121, &sX12TransactionSet_X12_124, &sX12TransactionSet_X12_125, &sX12TransactionSet_X12_126, &sX12TransactionSet_X12_127, &sX12TransactionSet_X12_128, &sX12TransactionSet_X12_129, &sX12TransactionSet_X12_130, &sX12TransactionSet_X12_131, &sX12TransactionSet_X12_132, &sX12TransactionSet_X12_133, &sX12TransactionSet_X12_135, &sX12TransactionSet_X12_138, &sX12TransactionSet_X12_139, &sX12TransactionSet_X12_140, &sX12TransactionSet_X12_141, &sX12TransactionSet_X12_142, &sX12TransactionSet_X12_143, &sX12TransactionSet_X12_144, &sX12TransactionSet_X12_146, &sX12TransactionSet_X12_147, &sX12TransactionSet_X12_148, &sX12TransactionSet_X12_149, &sX12TransactionSet_X12_150, &sX12TransactionSet_X12_151, &sX12TransactionSet_X12_152, &sX12TransactionSet_X12_153, &sX12TransactionSet_X12_154, &sX12TransactionSet_X12_155, &sX12TransactionSet_X12_157, &sX12TransactionSet_X12_158, &sX12TransactionSet_X12_159, &sX12TransactionSet_X12_160, &sX12TransactionSet_X12_161, &sX12TransactionSet_X12_163, &sX12TransactionSet_X12_170, &sX12TransactionSet_X12_175, &sX12TransactionSet_X12_176, &sX12TransactionSet_X12_179, &sX12TransactionSet_X12_180, &sX12TransactionSet_X12_185, &sX12TransactionSet_X12_186, &sX12TransactionSet_X12_187, &sX12TransactionSet_X12_188, &sX12TransactionSet_X12_189, &sX12TransactionSet_X12_190, &sX12TransactionSet_X12_191, &sX12TransactionSet_X12_194, &sX12TransactionSet_X12_195, &sX12TransactionSet_X12_196, &sX12TransactionSet_X12_197, &sX12TransactionSet_X12_198, &sX12TransactionSet_X12_199, &sX12TransactionSet_X12_200, &sX12TransactionSet_X12_201, &sX12TransactionSet_X12_202, &sX12TransactionSet_X12_203, &sX12TransactionSet_X12_204, &sX12TransactionSet_X12_205, &sX12TransactionSet_X12_206, &sX12TransactionSet_X12_210, &sX12TransactionSet_X12_211, &sX12TransactionSet_X12_212, &sX12TransactionSet_X12_213, &sX12TransactionSet_X12_214, &sX12TransactionSet_X12_215, &sX12TransactionSet_X12_216, &sX12TransactionSet_X12_217, &sX12TransactionSet_X12_218, &sX12TransactionSet_X12_219, &sX12TransactionSet_X12_220, &sX12TransactionSet_X12_222, &sX12TransactionSet_X12_223, &sX12TransactionSet_X12_224, &sX12TransactionSet_X12_225, &sX12TransactionSet_X12_227, &sX12TransactionSet_X12_228, &sX12TransactionSet_X12_240, &sX12TransactionSet_X12_242, &sX12TransactionSet_X12_244, &sX12TransactionSet_X12_245, &sX12TransactionSet_X12_248, &sX12TransactionSet_X12_249, &sX12TransactionSet_X12_250, &sX12TransactionSet_X12_251, &sX12TransactionSet_X12_252, &sX12TransactionSet_X12_255, &sX12TransactionSet_X12_256, &sX12TransactionSet_X12_259, &sX12TransactionSet_X12_260, &sX12TransactionSet_X12_261, &sX12TransactionSet_X12_262, &sX12TransactionSet_X12_263, &sX12TransactionSet_X12_264, &sX12TransactionSet_X12_265, &sX12TransactionSet_X12_266, &sX12TransactionSet_X12_267, &sX12TransactionSet_X12_268, &sX12TransactionSet_X12_269, &sX12TransactionSet_X12_270, &sX12TransactionSet_X12_271, &sX12TransactionSet_X12_272, &sX12TransactionSet_X12_273, &sX12TransactionSet_X12_274, &sX12TransactionSet_X12_275, &sX12TransactionSet_X12_276, &sX12TransactionSet_X12_277, &sX12TransactionSet_X12_278, &sX12TransactionSet_X12_280, &sX12TransactionSet_X12_283, &sX12TransactionSet_X12_284, &sX12TransactionSet_X12_285, &sX12TransactionSet_X12_286, &sX12TransactionSet_X12_288, &sX12TransactionSet_X12_290, &sX12TransactionSet_X12_300, &sX12TransactionSet_X12_301, &sX12TransactionSet_X12_303, &sX12TransactionSet_X12_304, &sX12TransactionSet_X12_309, &sX12TransactionSet_X12_310, &sX12TransactionSet_X12_311, &sX12TransactionSet_X12_312, &sX12TransactionSet_X12_313, &sX12TransactionSet_X12_315, &sX12TransactionSet_X12_317, &sX12TransactionSet_X12_319, &sX12TransactionSet_X12_322, &sX12TransactionSet_X12_323, &sX12TransactionSet_X12_324, &sX12TransactionSet_X12_325, &sX12TransactionSet_X12_326, &sX12TransactionSet_X12_350, &sX12TransactionSet_X12_352, &sX12TransactionSet_X12_353, &sX12TransactionSet_X12_354, &sX12TransactionSet_X12_355, &sX12TransactionSet_X12_356, &sX12TransactionSet_X12_357, &sX12TransactionSet_X12_358, &sX12TransactionSet_X12_361, &sX12TransactionSet_X12_362, &sX12TransactionSet_X12_404, &sX12TransactionSet_X12_410, &sX12TransactionSet_X12_412, &sX12TransactionSet_X12_414, &sX12TransactionSet_X12_417, &sX12TransactionSet_X12_418, &sX12TransactionSet_X12_419, &sX12TransactionSet_X12_420, &sX12TransactionSet_X12_421, &sX12TransactionSet_X12_422, &sX12TransactionSet_X12_423, &sX12TransactionSet_X12_424, &sX12TransactionSet_X12_425, &sX12TransactionSet_X12_426, &sX12TransactionSet_X12_429, &sX12TransactionSet_X12_431, &sX12TransactionSet_X12_432, &sX12TransactionSet_X12_433, &sX12TransactionSet_X12_434, &sX12TransactionSet_X12_435, &sX12TransactionSet_X12_436, &sX12TransactionSet_X12_437, &sX12TransactionSet_X12_440, &sX12TransactionSet_X12_451, &sX12TransactionSet_X12_452, &sX12TransactionSet_X12_453, &sX12TransactionSet_X12_455, &sX12TransactionSet_X12_456, &sX12TransactionSet_X12_460, &sX12TransactionSet_X12_463, &sX12TransactionSet_X12_466, &sX12TransactionSet_X12_468, &sX12TransactionSet_X12_470, &sX12TransactionSet_X12_475, &sX12TransactionSet_X12_485, &sX12TransactionSet_X12_486, &sX12TransactionSet_X12_490, &sX12TransactionSet_X12_492, &sX12TransactionSet_X12_494, &sX12TransactionSet_X12_500, &sX12TransactionSet_X12_501, &sX12TransactionSet_X12_503, &sX12TransactionSet_X12_504, &sX12TransactionSet_X12_511, &sX12TransactionSet_X12_517, &sX12TransactionSet_X12_521, &sX12TransactionSet_X12_527, &sX12TransactionSet_X12_536, &sX12TransactionSet_X12_540, &sX12TransactionSet_X12_561, &sX12TransactionSet_X12_567, &sX12TransactionSet_X12_568, &sX12TransactionSet_X12_601, &sX12TransactionSet_X12_602, &sX12TransactionSet_X12_620, &sX12TransactionSet_X12_625, &sX12TransactionSet_X12_650, &sX12TransactionSet_X12_715, &sX12TransactionSet_X12_753, &sX12TransactionSet_X12_754, &sX12TransactionSet_X12_805, &sX12TransactionSet_X12_806, &sX12TransactionSet_X12_810, &sX12TransactionSet_X12_811, &sX12TransactionSet_X12_812, &sX12TransactionSet_X12_813, &sX12TransactionSet_X12_814, &sX12TransactionSet_X12_815, &sX12TransactionSet_X12_816, &sX12TransactionSet_X12_818, &sX12TransactionSet_X12_819, &sX12TransactionSet_X12_820, &sX12TransactionSet_X12_821, &sX12TransactionSet_X12_822, &sX12TransactionSet_X12_823, &sX12TransactionSet_X12_824, &sX12TransactionSet_X12_826, &sX12TransactionSet_X12_827, &sX12TransactionSet_X12_828, &sX12TransactionSet_X12_829, &sX12TransactionSet_X12_830, &sX12TransactionSet_X12_831, &sX12TransactionSet_X12_832, &sX12TransactionSet_X12_833, &sX12TransactionSet_X12_834, &sX12TransactionSet_X12_835, &sX12TransactionSet_X12_836, &sX12TransactionSet_X12_837, &sX12TransactionSet_X12_838, &sX12TransactionSet_X12_839, &sX12TransactionSet_X12_840, &sX12TransactionSet_X12_841, &sX12TransactionSet_X12_842, &sX12TransactionSet_X12_843, &sX12TransactionSet_X12_844, &sX12TransactionSet_X12_845, &sX12TransactionSet_X12_846, &sX12TransactionSet_X12_847, &sX12TransactionSet_X12_848, &sX12TransactionSet_X12_849, &sX12TransactionSet_X12_850, &sX12TransactionSet_X12_851, &sX12TransactionSet_X12_852, &sX12TransactionSet_X12_853, &sX12TransactionSet_X12_854, &sX12TransactionSet_X12_855, &sX12TransactionSet_X12_856, &sX12TransactionSet_X12_857, &sX12TransactionSet_X12_858, &sX12TransactionSet_X12_859, &sX12TransactionSet_X12_860, &sX12TransactionSet_X12_861, &sX12TransactionSet_X12_862, &sX12TransactionSet_X12_863, &sX12TransactionSet_X12_864, &sX12TransactionSet_X12_865, &sX12TransactionSet_X12_866, &sX12TransactionSet_X12_867, &sX12TransactionSet_X12_868, &sX12TransactionSet_X12_869, &sX12TransactionSet_X12_870, &sX12TransactionSet_X12_871, &sX12TransactionSet_X12_872, &sX12TransactionSet_X12_873, &sX12TransactionSet_X12_874, &sX12TransactionSet_X12_875, &sX12TransactionSet_X12_876, &sX12TransactionSet_X12_877, &sX12TransactionSet_X12_878, &sX12TransactionSet_X12_879, &sX12TransactionSet_X12_880, &sX12TransactionSet_X12_881, &sX12TransactionSet_X12_882, &sX12TransactionSet_X12_883, &sX12TransactionSet_X12_884, &sX12TransactionSet_X12_885, &sX12TransactionSet_X12_886, &sX12TransactionSet_X12_887, &sX12TransactionSet_X12_888, &sX12TransactionSet_X12_889, &sX12TransactionSet_X12_891, &sX12TransactionSet_X12_893, &sX12TransactionSet_X12_894, &sX12TransactionSet_X12_895, &sX12TransactionSet_X12_896, &sX12TransactionSet_X12_920, &sX12TransactionSet_X12_924, &sX12TransactionSet_X12_925, &sX12TransactionSet_X12_926, &sX12TransactionSet_X12_928, &sX12TransactionSet_X12_940, &sX12TransactionSet_X12_943, &sX12TransactionSet_X12_944, &sX12TransactionSet_X12_945, &sX12TransactionSet_X12_947, &sX12TransactionSet_X12_980, &sX12TransactionSet_X12_990, &sX12TransactionSet_X12_993, &sX12TransactionSet_X12_996, &sX12TransactionSet_X12_997, &sX12TransactionSet_X12_998, &sX12TransactionSet_X12_999, &sX12TransactionSet_X12_270_X279, &sX12TransactionSet_X12_271_X279, &sX12TransactionSet_X12_275_X210, &sX12TransactionSet_X12_275_X211, &sX12TransactionSet_X12_276_X212, &sX12TransactionSet_X12_277_X212, &sX12TransactionSet_X12_277_X214, &sX12TransactionSet_X12_277_X364, &sX12TransactionSet_X12_278_X217, &sX12TransactionSet_X12_820_X218, &sX12TransactionSet_X12_820_X306, &sX12TransactionSet_X12_824_X186, &sX12TransactionSet_X12_834_X220, &sX12TransactionSet_X12_834_X307, &sX12TransactionSet_X12_834_X318, &sX12TransactionSet_X12_835_X221, &sX12TransactionSet_X12_837_X222, &sX12TransactionSet_X12_837_X223, &sX12TransactionSet_X12_837_X224, &sX12TransactionSet_X12_837_X291, &sX12TransactionSet_X12_837_X292, &sX12TransactionSet_X12_837_X298, &sX12TransactionSet_X12_999_X231}, Hash: &hX12TransactionSet}
-var mX12ValidationOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sX12ValidationOptions_validationRules}}
-var mX12ValidationRule = smithy.SchemaMembers{List: []*smithy.Schema{&sX12ValidationRule_codeListValidationRule, &sX12ValidationRule_elementLengthValidationRule, &sX12ValidationRule_elementRequirementValidationRule}}
-var m_X12ValidationRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_X12ValidationRules_member}}
-var mX12Version = smithy.SchemaMembers{List: []*smithy.Schema{&sX12Version_VERSION_4010, &sX12Version_VERSION_4030, &sX12Version_VERSION_4050, &sX12Version_VERSION_4060, &sX12Version_VERSION_5010, &sX12Version_VERSION_5010_HIPAA}}
-var mCreateCapabilityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCapabilityRequest_name, &sCreateCapabilityRequest_type, &sCreateCapabilityRequest_configuration, &sCreateCapabilityRequest_instructionsDocuments, &sCreateCapabilityRequest_clientToken, &sCreateCapabilityRequest_tags}}
-var mCreateCapabilityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCapabilityResponse_capabilityId, &sCreateCapabilityResponse_capabilityArn, &sCreateCapabilityResponse_name, &sCreateCapabilityResponse_type, &sCreateCapabilityResponse_configuration, &sCreateCapabilityResponse_instructionsDocuments, &sCreateCapabilityResponse_createdAt}}
-var mCreatePartnershipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePartnershipRequest_profileId, &sCreatePartnershipRequest_name, &sCreatePartnershipRequest_email, &sCreatePartnershipRequest_phone, &sCreatePartnershipRequest_capabilities, &sCreatePartnershipRequest_capabilityOptions, &sCreatePartnershipRequest_clientToken, &sCreatePartnershipRequest_tags}}
-var mCreatePartnershipResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePartnershipResponse_profileId, &sCreatePartnershipResponse_partnershipId, &sCreatePartnershipResponse_partnershipArn, &sCreatePartnershipResponse_name, &sCreatePartnershipResponse_email, &sCreatePartnershipResponse_phone, &sCreatePartnershipResponse_capabilities, &sCreatePartnershipResponse_capabilityOptions, &sCreatePartnershipResponse_tradingPartnerId, &sCreatePartnershipResponse_createdAt}, Hash: &hCreatePartnershipResponse}
-var mCreateProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProfileRequest_name, &sCreateProfileRequest_email, &sCreateProfileRequest_phone, &sCreateProfileRequest_businessName, &sCreateProfileRequest_logging, &sCreateProfileRequest_clientToken, &sCreateProfileRequest_tags}}
-var mCreateProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProfileResponse_profileId, &sCreateProfileResponse_profileArn, &sCreateProfileResponse_name, &sCreateProfileResponse_businessName, &sCreateProfileResponse_phone, &sCreateProfileResponse_email, &sCreateProfileResponse_logging, &sCreateProfileResponse_logGroupName, &sCreateProfileResponse_createdAt}, Hash: &hCreateProfileResponse}
-var mCreateStarterMappingTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStarterMappingTemplateRequest_outputSampleLocation, &sCreateStarterMappingTemplateRequest_mappingType, &sCreateStarterMappingTemplateRequest_templateDetails}}
-var mCreateStarterMappingTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStarterMappingTemplateResponse_mappingTemplate}}
-var mCreateTransformerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTransformerRequest_name, &sCreateTransformerRequest_clientToken, &sCreateTransformerRequest_tags, &sCreateTransformerRequest_fileFormat, &sCreateTransformerRequest_mappingTemplate, &sCreateTransformerRequest_ediType, &sCreateTransformerRequest_sampleDocument, &sCreateTransformerRequest_inputConversion, &sCreateTransformerRequest_mapping, &sCreateTransformerRequest_outputConversion, &sCreateTransformerRequest_sampleDocuments}, Hash: &hCreateTransformerRequest}
-var mCreateTransformerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTransformerResponse_transformerId, &sCreateTransformerResponse_transformerArn, &sCreateTransformerResponse_name, &sCreateTransformerResponse_status, &sCreateTransformerResponse_createdAt, &sCreateTransformerResponse_fileFormat, &sCreateTransformerResponse_mappingTemplate, &sCreateTransformerResponse_ediType, &sCreateTransformerResponse_sampleDocument, &sCreateTransformerResponse_inputConversion, &sCreateTransformerResponse_mapping, &sCreateTransformerResponse_outputConversion, &sCreateTransformerResponse_sampleDocuments}, Hash: &hCreateTransformerResponse}
-var mDeleteCapabilityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCapabilityRequest_capabilityId}}
-var mDeletePartnershipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePartnershipRequest_partnershipId}}
-var mDeleteProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProfileRequest_profileId}}
-var mDeleteTransformerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTransformerRequest_transformerId}}
-var mGenerateMappingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateMappingRequest_inputFileContent, &sGenerateMappingRequest_outputFileContent, &sGenerateMappingRequest_mappingType}}
-var mGenerateMappingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateMappingResponse_mappingTemplate, &sGenerateMappingResponse_mappingAccuracy}}
-var mGetCapabilityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCapabilityRequest_capabilityId}}
-var mGetCapabilityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCapabilityResponse_capabilityId, &sGetCapabilityResponse_capabilityArn, &sGetCapabilityResponse_name, &sGetCapabilityResponse_type, &sGetCapabilityResponse_configuration, &sGetCapabilityResponse_instructionsDocuments, &sGetCapabilityResponse_createdAt, &sGetCapabilityResponse_modifiedAt}}
-var mGetPartnershipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPartnershipRequest_partnershipId}}
-var mGetPartnershipResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPartnershipResponse_profileId, &sGetPartnershipResponse_partnershipId, &sGetPartnershipResponse_partnershipArn, &sGetPartnershipResponse_name, &sGetPartnershipResponse_email, &sGetPartnershipResponse_phone, &sGetPartnershipResponse_capabilities, &sGetPartnershipResponse_capabilityOptions, &sGetPartnershipResponse_tradingPartnerId, &sGetPartnershipResponse_createdAt, &sGetPartnershipResponse_modifiedAt}, Hash: &hGetPartnershipResponse}
-var mGetProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProfileRequest_profileId}}
-var mGetProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProfileResponse_profileId, &sGetProfileResponse_profileArn, &sGetProfileResponse_name, &sGetProfileResponse_email, &sGetProfileResponse_phone, &sGetProfileResponse_businessName, &sGetProfileResponse_logging, &sGetProfileResponse_logGroupName, &sGetProfileResponse_createdAt, &sGetProfileResponse_modifiedAt}, Hash: &hGetProfileResponse}
-var mGetTransformerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTransformerRequest_transformerId}}
-var mGetTransformerJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTransformerJobRequest_transformerJobId, &sGetTransformerJobRequest_transformerId}}
-var mGetTransformerJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTransformerJobResponse_status, &sGetTransformerJobResponse_outputFiles, &sGetTransformerJobResponse_message}}
-var mGetTransformerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTransformerResponse_transformerId, &sGetTransformerResponse_transformerArn, &sGetTransformerResponse_name, &sGetTransformerResponse_status, &sGetTransformerResponse_createdAt, &sGetTransformerResponse_modifiedAt, &sGetTransformerResponse_fileFormat, &sGetTransformerResponse_mappingTemplate, &sGetTransformerResponse_ediType, &sGetTransformerResponse_sampleDocument, &sGetTransformerResponse_inputConversion, &sGetTransformerResponse_mapping, &sGetTransformerResponse_outputConversion, &sGetTransformerResponse_sampleDocuments}, Hash: &hGetTransformerResponse}
-var mListCapabilitiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCapabilitiesRequest_nextToken, &sListCapabilitiesRequest_maxResults}}
-var mListCapabilitiesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCapabilitiesResponse_capabilities, &sListCapabilitiesResponse_nextToken}}
-var mListPartnershipsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPartnershipsRequest_profileId, &sListPartnershipsRequest_nextToken, &sListPartnershipsRequest_maxResults}}
-var mListPartnershipsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPartnershipsResponse_partnerships, &sListPartnershipsResponse_nextToken}}
-var mListProfilesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfilesRequest_nextToken, &sListProfilesRequest_maxResults}}
-var mListProfilesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfilesResponse_profiles, &sListProfilesResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceARN}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListTransformersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTransformersRequest_nextToken, &sListTransformersRequest_maxResults}}
-var mListTransformersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTransformersResponse_transformers, &sListTransformersResponse_nextToken}}
-var mStartTransformerJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTransformerJobRequest_inputFile, &sStartTransformerJobRequest_outputLocation, &sStartTransformerJobRequest_transformerId, &sStartTransformerJobRequest_clientToken}}
-var mStartTransformerJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTransformerJobResponse_transformerJobId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceARN, &sTagResourceRequest_Tags}}
-var mTestConversionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTestConversionRequest_source, &sTestConversionRequest_target}}
-var mTestConversionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTestConversionResponse_convertedFileContent, &sTestConversionResponse_validationMessages}}
-var mTestMappingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTestMappingRequest_inputFileContent, &sTestMappingRequest_mappingTemplate, &sTestMappingRequest_fileFormat}}
-var mTestMappingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTestMappingResponse_mappedFileContent}}
-var mTestParsingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTestParsingRequest_inputFile, &sTestParsingRequest_fileFormat, &sTestParsingRequest_ediType, &sTestParsingRequest_advancedOptions}}
-var mTestParsingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTestParsingResponse_parsedFileContent, &sTestParsingResponse_parsedSplitFileContents, &sTestParsingResponse_validationMessages}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceARN, &sUntagResourceRequest_TagKeys}}
-var mUpdateCapabilityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCapabilityRequest_capabilityId, &sUpdateCapabilityRequest_name, &sUpdateCapabilityRequest_configuration, &sUpdateCapabilityRequest_instructionsDocuments}}
-var mUpdateCapabilityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCapabilityResponse_capabilityId, &sUpdateCapabilityResponse_capabilityArn, &sUpdateCapabilityResponse_name, &sUpdateCapabilityResponse_type, &sUpdateCapabilityResponse_configuration, &sUpdateCapabilityResponse_instructionsDocuments, &sUpdateCapabilityResponse_createdAt, &sUpdateCapabilityResponse_modifiedAt}}
-var mUpdatePartnershipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePartnershipRequest_partnershipId, &sUpdatePartnershipRequest_name, &sUpdatePartnershipRequest_capabilities, &sUpdatePartnershipRequest_capabilityOptions}}
-var mUpdatePartnershipResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePartnershipResponse_profileId, &sUpdatePartnershipResponse_partnershipId, &sUpdatePartnershipResponse_partnershipArn, &sUpdatePartnershipResponse_name, &sUpdatePartnershipResponse_email, &sUpdatePartnershipResponse_phone, &sUpdatePartnershipResponse_capabilities, &sUpdatePartnershipResponse_capabilityOptions, &sUpdatePartnershipResponse_tradingPartnerId, &sUpdatePartnershipResponse_createdAt, &sUpdatePartnershipResponse_modifiedAt}, Hash: &hUpdatePartnershipResponse}
-var mUpdateProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProfileRequest_profileId, &sUpdateProfileRequest_name, &sUpdateProfileRequest_email, &sUpdateProfileRequest_phone, &sUpdateProfileRequest_businessName}}
-var mUpdateProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProfileResponse_profileId, &sUpdateProfileResponse_profileArn, &sUpdateProfileResponse_name, &sUpdateProfileResponse_email, &sUpdateProfileResponse_phone, &sUpdateProfileResponse_businessName, &sUpdateProfileResponse_logging, &sUpdateProfileResponse_logGroupName, &sUpdateProfileResponse_createdAt, &sUpdateProfileResponse_modifiedAt}, Hash: &hUpdateProfileResponse}
-var mUpdateTransformerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTransformerRequest_transformerId, &sUpdateTransformerRequest_name, &sUpdateTransformerRequest_status, &sUpdateTransformerRequest_fileFormat, &sUpdateTransformerRequest_mappingTemplate, &sUpdateTransformerRequest_ediType, &sUpdateTransformerRequest_sampleDocument, &sUpdateTransformerRequest_inputConversion, &sUpdateTransformerRequest_mapping, &sUpdateTransformerRequest_outputConversion, &sUpdateTransformerRequest_sampleDocuments}, Hash: &hUpdateTransformerRequest}
-var mUpdateTransformerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTransformerResponse_transformerId, &sUpdateTransformerResponse_transformerArn, &sUpdateTransformerResponse_name, &sUpdateTransformerResponse_status, &sUpdateTransformerResponse_createdAt, &sUpdateTransformerResponse_modifiedAt, &sUpdateTransformerResponse_fileFormat, &sUpdateTransformerResponse_mappingTemplate, &sUpdateTransformerResponse_ediType, &sUpdateTransformerResponse_sampleDocument, &sUpdateTransformerResponse_inputConversion, &sUpdateTransformerResponse_mapping, &sUpdateTransformerResponse_outputConversion, &sUpdateTransformerResponse_sampleDocuments}, Hash: &hUpdateTransformerResponse}
+var mrhKV = l(&seVOu)
+var mLteq = l(&s4eXo)
+var mOcCL = l(&stLCV)
+var mqrxL = l(&sxHXq, &sMmV0)
+var mThpl = l(&sbB2v)
+var moboa = l(&s3uH2, &sxbP5)
+var ml6JH = l(&s5Enk, &sdkbG, &sRrur, &sM3IK, &s19hv)
+var mocnl = l(&s7eIw)
+var my92S = l(&s3civ)
+var mrXRE = l(&sXdI4)
+var maTV3 = l(&s9lmI, &spUvy)
+var mS1uP = l(&sdJV0, &sUA32)
+var mck0z = l(&sSgo2, &sxLn5, &smL9z, &s43aQ)
+var m1ctR = l(&s7wBB)
+var mNxv9 = l(&s7ZzK)
+var mHIfw = l(&s8ENV, &s4yct, &sa3iB, &sGH3x, &sQi4l)
+var mqEgk = l(&sw12r)
+var mupE8 = l(&sRd56, &sDex8)
+var mLZtt = l(&sBBPF, &sBqku, &ssvc5)
+var m2SCr = l(&sCryP)
+var mN5dX = l(&sqa5V)
+var mwg2e = l(&ss11I)
+var mmc7e = l(&s4KRc, &sGI6E, &sKo9N)
+var mtKpG = l(&szV1c)
+var m9Dlg = l(&sK3QE)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var m7tu7 = l(&sjgF5)
+var mXStc = l(&sZbl4, &s5HrR, &saHWF)
+var m2R4D = l(&sbumd, &sWuMV)
+var mY2JM = l(&sPnxv, &sTLht)
+var mD6N4 = l(&suZV9, &sARbi)
+var mBU5k = l(&suh2X, &srMCm)
+var mj2jl = l(&sZmHX)
+var mveTz = l(&sRoKj, &sNsfZ, &sj73S)
+var mXTx2 = l(&sqgFd)
+var mZvfN = l(&snvHt)
+var mV9o6 = l(&sttCY)
+var meuv1 = l(&s6c0n)
+var mvlRF = l(&sUTbL, &s57NM, &sB3vr, &sIMWi, &sstXN, &sIOBq, &so7w8, &sbqJe)
+var m2a3j = l(&sDWhv)
+var mlLEG = l(&s1Sjj, &sv0ck, &s7722, &s99LD, &s7F71, &sQvPO, &sBu2E)
+var mvunP = l(&szfzD)
+var mKK2D = l(&sl9Vm, &sjvSC)
+var memCp = l(&sgLoH)
+var mVl2e = l(&smMoK, &sq4lN)
+var mIlWw = l(&shTja, &sUBZN)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mu4J1 = l(&sXzyU)
+var mOkKV = l(&sJb8b, &szMF9)
+var m9ink = l(&sw3Nj)
+var mRMCK = l(&sTwKH, &sdYQP, &s7yXh)
+var mzK6k = l(&s621D)
+var mfHqz = l(&sQN06, &s6WWz)
+var mCQKp = lh(&hCQKp, &sNaGD, &sud90, &sVhEZ, &sjXOM, &smLZU, &sXkfw, &sJ4oG, &sN71R, &sg0Gr, &sZQLm, &s3FtD, &sS7VV, &seLds)
+var mOfYK = l(&sd9Ix)
+var mjhtz = l(&spyfW)
+var mV6j5 = l(&sBSmP, &spJik, &sa0T2)
+var mGLfI = l(&sFSe3, &sBurG, &s3G8t)
+var mdgmK = l(&smN92, &svkB4)
+var mjuoB = l(&sG48O, &sgAy4)
+var m3QrC = l(&sP4vM, &sdh4j, &sHRED)
+var mB42r = l(&stKYF, &sHuky, &svFpq)
+var mCYsh = l(&si3aK, &s7kbl, &sLvg2)
+var mtt1U = l(&sTPgR, &siGyD)
+var mqcUS = l(&sSuQR, &sYCjL, &siVwn)
+var m1feC = l(&s0brH, &sUEmQ)
+var mJa7V = l(&slbIs, &sZpPY)
+var mSwtQ = l(&seq6f, &si10X, &seUbZ)
+var mxhNa = l(&sx0X6, &sVtAX, &skfDe)
+var mztK6 = l(&sAoMg, &sjZj4, &soDqC)
+var mETon = l(&sIRqh)
+var mR2BH = l(&sITSd, &sfwsJ, &sfalt, &sgoKx, &sA6qS, &sCmOo, &saTUA)
+var mTL7u = l(&sj40x, &sN9am, &sYc99, &sRYdi, &sRN1n, &s1Euc)
+var mco1c = l(&sB9Yi, &sr6uY)
+var mvn8L = l(&sOHTu)
+var m261y = l(&sCCu2, &sjcKj)
+var mfFCp = lh(&hfFCp, &sOU3Z, &sU9Ra, &s1TNE, &sFVih, &sYBN4, &siro4, &s58DS, &sJTZe, &stvUU, &sfXSf, &slNGB, &smOJq, &snsut, &seBN1, &sE3I1, &sXhlw, &sJZhA, &sTz5A, &s8CEu, &sACYq, &s3owr, &svuJP, &sqZZV, &s7706, &siZRO, &s96Nl, &sRh3o, &sxKo5, &sLT5C, &s0oJA, &sI4FJ, &szLGm, &svtxI, &syTvn, &sRCYV, &sRu4V, &sx9DL, &sR7CG, &sHRqH, &sq7CJ, &s5qeP, &s8lKO, &sqqoa, &s9vg7, &sk8Yc, &sYaOg, &sonep, &suXGm, &sQ85e, &s6pZ8, &s3hVr, &sRABA, &sAS1T, &sHLId, &scG7i, &srAaG, &skP0f, &sFjgh, &sFNy3, &sgBqI, &sswiC, &s8H2X, &s5h5O, &sydTc, &sFRYv, &sGmwT, &saqFn, &s23lQ, &sSTzD, &sbkaf, &sq7E2, &s19AZ, &s09Hg, &s83vy, &sTuoy, &sSwth, &sUnu1, &slAj0, &sSaFm, &sBca9, &sknA1, &sYc5C, &s8hBx, &sYRqy, &s0zT1, &sDZ3U, &socCa, &sZnnA, &smTNA, &svXqJ, &sc6th, &s06oA, &sG5P7, &syEQH, &sYdQ6, &sgnU3, &sDZfw, &sJWly, &siQAq, &sYKZS, &sm8xd, &sOH9x, &syBoG, &sYLyb, &sXmgW, &sZBjx, &sW2Lo, &sfv1J, &su2Ah, &srSqy, &sQyrp, &sKkMS, &sTJwq, &saTgW, &s7Ewr, &s2rJ4, &st0XF, &sfqyj, &sSbvI, &shYQ7, &sXdf7, &syNg4, &sKSag, &sPy9T, &sU8aE, &sIIa7, &sdfyb, &sz22i, &sGwgq, &sUJDn, &sUjaK, &sSRzS, &sKJnI, &s3epD, &sORqH, &sr40I, &s5nMa, &sv2HJ, &sJl1c, &sX0Zf, &sKXOg, &sEA20, &szD9P, &szWxv, &scmE6, &sTsr2, &sPH3Q, &sfN0U, &sv7vr, &sADUd, &sfG8X, &sdFIs, &s2jG2, &sj8pE, &snPGg, &s4xQH, &saLHd, &sdRKD, &sey3S, &sRJyM, &sMLVU, &sJVVl, &s4uVB, &su15q, &s0FPc, &sOIbQ, &sg4CU, &s3oKM, &s2681, &swxu5, &sLgUU, &sl8rY, &sUSsW, &sbZJv, &sFT4K, &sae0f, &sfTIY, &sZ6i4, &sX7Rj, &s6svO, &s8X3o, &shVXG, &svsdJ, &sLqUC, &sJyOm, &s30oE, &sgoYO, &sIfFa, &sRj97, &sznsR, &s93eK, &s5IPn, &s95tb, &sxwEk, &sMMCI, &s9mi0, &sv2TI, &slwep, &sp53W, &s9YxW, &sUuyz, &sdaXq, &szWUj, &s25GL, &sVuXG, &soI6C, &sWk8x, &seDgA, &saM62, &s1j2H, &sxms9, &sMNxI, &s3M9N, &s7omh, &selko, &sHCKI, &saJOp, &sYs05, &sc6Jq, &sfSTh, &sZ2US, &sfDIO, &sRynt, &syrBP, &sGALD, &sRgMU, &s3BzJ, &sHWM3, &soH4v, &sLhZ5, &sYVdn, &ssGi5, &sEVD6, &srjcx, &sq6Yf, &seWkh, &sKtLV, &s57Ds, &sCeB9, &sb1G3, &sfvu0, &s2nfM, &sFPmn, &sr33g, &sgffW, &sgxEy, &sE2lv, &sBxSK, &sjIRY, &smTm0, &sO1rN, &scHHz, &sYSBy, &sm8a9, &sonAc, &suamU, &sm0lG, &s6XVK, &s3M2n, &sUwFS, &sZT0u, &sLhbw, &sMHTV, &s3uil, &sj9o7, &s3xlA, &syXxG, &sSRkQ, &sEVHb, &srbTf, &s8HAb, &siBqn, &sEnyB, &str6n, &sSX6a, &scIb7, &sDgg0, &sTmro, &sRWaP, &stZJF, &ssPfw, &smCps, &s0T0e, &seQQl, &sqI6f, &sadDr, &sDMbe, &sokCf, &sqcid, &sUUah, &sorM3, &sfvHN, &sIGgx, &stl0j, &sloo7, &s4YAB, &strVv, &sUpeG, &sTwhu, &s87U6, &sLls8, &sLqw3, &sFuFC, &soBrN, &sAG2v, &s48AF, &sQUou, &sJS9m, &svrfk, &scXQm, &sh3cu, &szdQz, &sgp9j, &sMl24, &sRFVx, &shLTh, &sUKf0, &seosP, &sjrJs, &sFL2h, &s2tcs, &sFiXT, &swPQf, &sIa4o, &sWy6S, &sqWNr, &st8lj, &s4EwJ, &si1dl, &sbRri, &sYmLd, &skf9A, &sxIdS, &sc1Pd, &sww0X, &spJ79, &sdTRy, &sl09E, &szugc, &soT8X, &ssM1P, &s3BRG)
+var m2jdV = l(&sJvD3)
+var muryj = l(&sEKFg, &s1VNC, &sk0Gh)
+var mC1jQ = l(&sWOQz)
+var mAMnA = l(&sgyaG, &sSizL, &swyF9, &sdm7Z, &s9BPD, &seVmD)
+var m0R9k = l(&s2wKc, &sfk4p, &sEOHm, &spvej, &s8vX6, &sjiZq)
+var mzjJt = l(&sLHJZ, &sue2d, &sctr0, &sSDGw, &swNDP, &sbCXA, &sADwu)
+var mCwVR = l(&s5SBd, &sPXmE, &sqoga, &sIARU, &sIsMj, &s6snP, &sBErd, &sxinz)
+var mVTpN = lh(&hVTpN, &svxwp, &sokOD, &sb8R8, &s7eQy, &sStpP, &s0lDm, &stj1K, &sNDZ8, &s5MnN, &srQv7)
+var mNDyq = l(&s1FBk, &sWEQW, &sr8US, &sifna, &sIZPA, &s7TCe, &sNhEY)
+var mccHd = lh(&hccHd, &stYNv, &sPh5P, &sPwtz, &shbkb, &sd6cC, &sZLuw, &srwja, &s9PwB, &stMYA)
+var mWmvh = l(&szdah, &sCiBT, &sxpcX)
+var m5WR1 = l(&skZOX)
+var mxzWb = lh(&hxzWb, &skOn1, &s54Ek, &sOMbV, &sfcak, &skMvN, &six66, &s59SA, &sEO3E, &slqfx, &sh1s6, &sXrFu)
+var mQkld = lh(&hQkld, &s07ck, &sHyQP, &sijrV, &s6N8a, &snNiD, &szcRf, &sV4Jf, &sXTEN, &sxBd8, &sg0TN, &suweS, &sFWXa, &sMURf)
+var miAzU = l(&sP1UP)
+var miRu1 = l(&sntKN)
+var mADPp = l(&sF5aQ)
+var mNDKh = l(&sdDSN)
+var mA2PT = l(&snDhQ, &sidlY, &s1GFl)
+var m1kAd = l(&saW25, &sO6Lq)
+var m8xw3 = l(&sJ3Ek)
+var mTp83 = l(&swSFN, &s1E0U, &sPVgt, &soFDA, &sZ5FG, &sgcGT, &s2kr1, &sgYDm)
+var mI4h3 = l(&speyK)
+var mXYrk = lh(&hXYrk, &ss5GQ, &sszNa, &sErLH, &s1aht, &sDdA1, &sUrpR, &sKPVq, &sAMNE, &skFoo, &s9Ga2, &s4P47)
+var m4heX = l(&sYSVW)
+var mpkye = lh(&hpkye, &s2L3t, &syP9A, &scjii, &sSBbF, &srOVI, &sGSm1, &s17tk, &sXa7m, &sKKWn, &siZ1v)
+var mUeCW = l(&sKwv1)
+var mKM5d = l(&s2uUE, &st2es)
+var m9nho = l(&syuCV, &sW915, &sja2D)
+var mNXkz = lh(&hNXkz, &sXLzp, &sN0a9, &sXgME, &sNQzn, &sJ827, &sxfSl, &sLtWn, &sOwdB, &s90o4, &snxuH, &srF7P, &skcgZ, &si7KS, &sVy74)
+var mplp6 = l(&s1lvg, &sGDjT)
+var mLHpz = l(&snIM4, &sDnx8)
+var mp0qg = l(&s3KbT, &sF6Fl, &sSfmL)
+var mJZJH = l(&sjDQk, &sdfQS)
+var mXaun = l(&siqHn, &s5YDv)
+var m3YKp = l(&sOUZE, &sJv66)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mPCdd = l(&s5Uv5, &s0hwG)
+var ms43o = l(&sf4Iu, &skVQ0)
+var mopit = l(&svKqX, &spll8, &scW3B, &sIdeb)
+var msUA3 = l(&sLwzD)
+var mHpCO = l(&sdysU, &seLaW)
+var m4WpP = l(&sp0gN, &s1kzS)
+var mNBJo = l(&sSyoH, &sdVMB)
+var mlJmv = l(&sp6fj, &sXgE2, &sSaVB)
+var mClrf = l(&sAAts)
+var m8fyL = l(&sSgIB, &sXNjM, &sKvao, &sXXZe)
+var mynJB = l(&smHqO, &sfYQ8, &sbgyl)
+var mHL0K = l(&sELzD, &sK3Vp)
+var m5uwf = l(&saccF, &sqVoE, &s91Tm, &sk8rZ)
+var miZDj = l(&shasP, &snfD2, &sLYZt, &sV56i, &sLjs3, &sHPk4, &sviCf, &swpBB)
+var m2UDZ = l(&s84MO, &sKz5v, &sttjs, &sr0ea)
+var mPqEM = lh(&hPqEM, &sF642, &sYfzt, &s5Pbu, &sKlEO, &sjOZl, &s7jVT, &sPzic, &swnZs, &s0JYE, &swkfY, &sKhiz)
+var mcXrn = l(&sHxpo, &s8KIc, &s8uIJ, &sxeQd, &sdF0o)
+var meale = lh(&heale, &sWSvO, &sGb3e, &sCbMN, &s9eOU, &sfSzF, &s3vMd, &sCkEA, &sRjou, &sseAk, &swDwc)
+var m8Ngy = lh(&h8Ngy, &sreCx, &s53Nk, &sFT8U, &sEBvg, &s7XjM, &scybW, &s2cGq, &sdz8C, &s35wY, &srWKF, &s7A4h)
+var mjw8y = lh(&hjw8y, &sUiZ3, &sLIVf, &sKd4o, &sQ1Jx, &sPTa6, &sqWgY, &sBFpg, &sORgl, &s9vjN, &sUUJq, &s75Mu, &shmnB, &sRK3q, &sEFUw)
 
-var hTransformerSummary = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hCQKp = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 2, 4, 0, 0, 0, 8, 3, 0, 5, 7, 6, 0, 12,
 	11, 10, 0, 0, 0, 0, 9, 0,
 }}
-var hX12TransactionSet = smithy.MemberHash{Seed: 1195, Slots: []uint16{
+var hfFCp = smithy.MemberHash{Seed: 1195, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 158, 0, 0, 0, 0, 0, 0, 114, 0, 0, 0, 0, 164, 0, 82, 0,
 	0, 321, 0, 0, 193, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 248, 0, 276, 0,
 	0, 0, 0, 0, 0, 0, 225, 0, 0, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -1658,2264 +906,2264 @@ var hX12TransactionSet = smithy.MemberHash{Seed: 1195, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hCreatePartnershipResponse = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hVTpN = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 0, 0, 0, 1, 0, 0, 0, 6, 8, 9, 0, 10, 4, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0,
 	2, 3, 0, 5, 0, 0, 0, 0,
 }}
-var hCreateProfileResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hccHd = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 9, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 6, 5, 0, 7, 0, 0, 0, 1, 4, 0,
 	0, 0, 0, 0, 8, 0, 0, 2,
 }}
-var hCreateTransformerRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hxzWb = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 0, 0, 9, 3, 0, 1, 0, 0, 0, 0, 6, 0, 0, 11, 0, 7, 0, 0, 8, 0, 0, 0, 4,
 	0, 0, 0, 0, 5, 0, 10, 0,
 }}
-var hCreateTransformerResponse = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hQkld = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	11, 0, 0, 3, 0, 10, 5, 0, 1, 9, 7, 0, 0, 0, 0, 0, 0, 2, 0, 0, 8, 13, 0, 0,
 	0, 12, 0, 4, 0, 6, 0, 0,
 }}
-var hGetPartnershipResponse = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hXYrk = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 7, 0, 0, 1, 6, 3, 2, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 8, 4, 10,
 	0, 0, 9, 0, 0, 0, 0, 0,
 }}
-var hGetProfileResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hpkye = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 9, 0, 0, 3, 0, 0, 10, 0, 0, 0, 0, 4, 5, 0, 7, 0, 0, 0, 1, 6, 0,
 	0, 0, 0, 0, 8, 0, 0, 2,
 }}
-var hGetTransformerResponse = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hNXkz = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 0, 0, 0, 14, 0, 0, 0, 1, 0, 3, 5, 0, 0, 0, 9, 4, 0, 6, 8, 7, 0, 13,
 	12, 11, 0, 0, 0, 0, 10, 2,
 }}
-var hUpdatePartnershipResponse = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hPqEM = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 7, 0, 0, 1, 6, 3, 2, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 8, 4, 10,
 	0, 0, 9, 0, 0, 0, 0, 0,
 }}
-var hUpdateProfileResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var heale = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 9, 0, 0, 3, 0, 0, 10, 0, 0, 0, 0, 4, 5, 0, 7, 0, 0, 0, 1, 6, 0,
 	0, 0, 0, 0, 8, 0, 0, 2,
 }}
-var hUpdateTransformerRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h8Ngy = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 9, 0, 0, 2, 0, 0, 0, 0, 6, 0, 0, 11, 1, 7, 0, 0, 8, 0, 0, 3, 4,
 	0, 0, 0, 0, 5, 0, 10, 0,
 }}
-var hUpdateTransformerResponse = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hjw8y = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 0, 0, 0, 14, 0, 0, 0, 1, 0, 3, 5, 0, 0, 0, 9, 4, 0, 6, 8, 7, 0, 13,
 	12, 11, 0, 0, 0, 0, 10, 2,
 }}
 
-var sCreateCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCapability, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateCapability})
-var sCreatePartnership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePartnership, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreatePartnership})
-var sCreateProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProfile, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateProfile})
-var sCreateStarterMappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStarterMappingTemplate, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateStarterMappingTemplate})
-var sCreateTransformer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTransformer, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateTransformer})
-var sDeleteCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCapability, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCapability})
-var sDeletePartnership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePartnership, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeletePartnership})
-var sDeleteProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProfile, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProfile})
-var sDeleteTransformer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTransformer, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTransformer})
-var sGenerateMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMapping, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGenerateMapping})
-var sGetCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCapability, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetCapability})
-var sGetPartnership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPartnership, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetPartnership})
-var sGetProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfile, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetProfile})
-var sGetTransformer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTransformer, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetTransformer})
-var sGetTransformerJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTransformerJob, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetTransformerJob})
-var sListCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCapabilities, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListCapabilities})
-var sListPartnerships = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPartnerships, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListPartnerships})
-var sListProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfiles, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListProfiles})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTransformers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTransformers, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListTransformers})
-var sStartTransformerJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTransformerJob, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eStartTransformerJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTestConversion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestConversion, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eTestConversion})
-var sTestMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestMapping, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eTestMapping})
-var sTestParsing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestParsing, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eTestParsing})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCapability, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCapability})
-var sUpdatePartnership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePartnership, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePartnership})
-var sUpdateProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfile, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProfile})
-var sUpdateTransformer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTransformer, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTransformer})
-var s_B2BI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_B2BI, Type: smithy.ShapeTypeService, Ext: &e_B2BI})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAdvancedOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdvancedOptions, Members: &mAdvancedOptions, Type: smithy.ShapeTypeStructure, Ext: &eAdvancedOptions})
-var sAdvancedOptions_x12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x12", ID: &iX12AdvancedOptions, Members: &mX12AdvancedOptions, Type: smithy.ShapeTypeStructure, Ext: &eAdvancedOptions_x12})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &e_BucketName})
-var s_BusinessName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BusinessName, Type: smithy.ShapeTypeString, Ext: &e_BusinessName})
-var sCapabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapabilityConfiguration, Members: &mCapabilityConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCapabilityConfiguration})
-var sCapabilityConfiguration_edi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "edi", ID: &iEdiConfiguration, Members: &mEdiConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCapabilityConfiguration_edi})
-var sCapabilityDirection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapabilityDirection, Members: &mCapabilityDirection, Type: smithy.ShapeTypeEnum, Ext: &eCapabilityDirection})
-var sCapabilityDirection_INBOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INBOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapabilityDirection_INBOUND})
-var sCapabilityDirection_OUTBOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTBOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapabilityDirection_OUTBOUND})
-var s_CapabilityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityId, Type: smithy.ShapeTypeString, Ext: &e_CapabilityId})
-var s_CapabilityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &e_CapabilityList})
-var s_CapabilityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCapabilitySummary, Members: &mCapabilitySummary, Type: smithy.ShapeTypeStructure, Ext: &e_CapabilityList_member})
-var s_CapabilityName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &e_CapabilityName})
-var sCapabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapabilityOptions, Members: &mCapabilityOptions, Type: smithy.ShapeTypeStructure, Ext: &eCapabilityOptions})
-var sCapabilityOptions_outboundEdi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outboundEdi", ID: &iOutboundEdiOptions, Members: &mOutboundEdiOptions, Type: smithy.ShapeTypeUnion, Ext: &eCapabilityOptions_outboundEdi})
-var sCapabilityOptions_inboundEdi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inboundEdi", ID: &iInboundEdiOptions, Members: &mInboundEdiOptions, Type: smithy.ShapeTypeStructure, Ext: &eCapabilityOptions_inboundEdi})
-var sCapabilitySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapabilitySummary, Members: &mCapabilitySummary, Type: smithy.ShapeTypeStructure, Ext: &eCapabilitySummary})
-var sCapabilitySummary_capabilityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityId", ID: &i_CapabilityId, Type: smithy.ShapeTypeString, Ext: &eCapabilitySummary_capabilityId})
-var sCapabilitySummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &eCapabilitySummary_name})
-var sCapabilitySummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCapabilityType, Members: &mCapabilityType, Type: smithy.ShapeTypeEnum, Ext: &eCapabilitySummary_type})
-var sCapabilitySummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eCapabilitySummary_createdAt})
-var sCapabilitySummary_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eCapabilitySummary_modifiedAt})
-var sCapabilityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapabilityType, Members: &mCapabilityType, Type: smithy.ShapeTypeEnum, Ext: &eCapabilityType})
-var sCapabilityType_EDI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EDI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapabilityType_EDI})
-var s_CodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodeList, Members: &m_CodeList, Type: smithy.ShapeTypeList, Ext: &e_CodeList})
-var s_CodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_CodeList_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConversionSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversionSource, Members: &mConversionSource, Type: smithy.ShapeTypeStructure, Ext: &eConversionSource})
-var sConversionSource_fileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileFormat", ID: &iConversionSourceFormat, Members: &mConversionSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eConversionSource_fileFormat})
-var sConversionSource_inputFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputFile", ID: &iInputFileSource, Members: &mInputFileSource, Type: smithy.ShapeTypeUnion, Ext: &eConversionSource_inputFile})
-var sConversionSourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversionSourceFormat, Members: &mConversionSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eConversionSourceFormat})
-var sConversionSourceFormat_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConversionSourceFormat_JSON})
-var sConversionSourceFormat_XML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConversionSourceFormat_XML})
-var sConversionTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversionTarget, Members: &mConversionTarget, Type: smithy.ShapeTypeStructure, Ext: &eConversionTarget})
-var sConversionTarget_fileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileFormat", ID: &iConversionTargetFormat, Members: &mConversionTargetFormat, Type: smithy.ShapeTypeEnum, Ext: &eConversionTarget_fileFormat})
-var sConversionTarget_formatDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formatDetails", ID: &iConversionTargetFormatDetails, Members: &mConversionTargetFormatDetails, Type: smithy.ShapeTypeUnion, Ext: &eConversionTarget_formatDetails})
-var sConversionTarget_outputSampleFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSampleFile", ID: &iOutputSampleFileSource, Members: &mOutputSampleFileSource, Type: smithy.ShapeTypeUnion, Ext: &eConversionTarget_outputSampleFile})
-var sConversionTarget_advancedOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "advancedOptions", ID: &iAdvancedOptions, Members: &mAdvancedOptions, Type: smithy.ShapeTypeStructure, Ext: &eConversionTarget_advancedOptions})
-var sConversionTargetFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversionTargetFormat, Members: &mConversionTargetFormat, Type: smithy.ShapeTypeEnum, Ext: &eConversionTargetFormat})
-var sConversionTargetFormat_X12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConversionTargetFormat_X12})
-var sConversionTargetFormatDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversionTargetFormatDetails, Members: &mConversionTargetFormatDetails, Type: smithy.ShapeTypeUnion, Ext: &eConversionTargetFormatDetails})
-var sConversionTargetFormatDetails_x12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x12", ID: &iX12Details, Members: &mX12Details, Type: smithy.ShapeTypeStructure, Ext: &eConversionTargetFormatDetails_x12})
-var s_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreatedDate, Traits: &t33, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreatedDate})
-var sEdiConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEdiConfiguration, Members: &mEdiConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEdiConfiguration})
-var sEdiConfiguration_capabilityDirection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityDirection", ID: &iCapabilityDirection, Members: &mCapabilityDirection, Type: smithy.ShapeTypeEnum, Ext: &eEdiConfiguration_capabilityDirection})
-var sEdiConfiguration_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iEdiType, Members: &mEdiType, Type: smithy.ShapeTypeUnion, Ext: &eEdiConfiguration_type})
-var sEdiConfiguration_inputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputLocation", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eEdiConfiguration_inputLocation})
-var sEdiConfiguration_outputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputLocation", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eEdiConfiguration_outputLocation})
-var sEdiConfiguration_transformerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerId", ID: &i_TransformerId, Type: smithy.ShapeTypeString, Ext: &eEdiConfiguration_transformerId})
-var sEdiType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEdiType, Members: &mEdiType, Type: smithy.ShapeTypeUnion, Ext: &eEdiType})
-var sEdiType_x12Details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x12Details", ID: &iX12Details, Members: &mX12Details, Type: smithy.ShapeTypeStructure, Ext: &eEdiType_x12Details})
-var s_ElementId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElementId, Type: smithy.ShapeTypeString, Ext: &e_ElementId})
-var s_ElementPosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElementPosition, Type: smithy.ShapeTypeString, Ext: &e_ElementPosition})
-var sElementRequirement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElementRequirement, Members: &mElementRequirement, Type: smithy.ShapeTypeEnum, Ext: &eElementRequirement})
-var sElementRequirement_OPTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElementRequirement_OPTIONAL})
-var sElementRequirement_MANDATORY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANDATORY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElementRequirement_MANDATORY})
-var s_Email = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Email, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &e_Email})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sFileFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eFileFormat})
-var sFileFormat_XML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileFormat_XML})
-var sFileFormat_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileFormat_JSON})
-var sFileFormat_NOT_USED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_USED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileFormat_NOT_USED})
-var s_FileLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileLocation, Type: smithy.ShapeTypeString, Ext: &e_FileLocation})
-var sFormatOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormatOptions, Members: &mFormatOptions, Type: smithy.ShapeTypeUnion, Ext: &eFormatOptions})
-var sFormatOptions_x12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x12", ID: &iX12Details, Members: &mX12Details, Type: smithy.ShapeTypeStructure, Ext: &eFormatOptions_x12})
-var sFromFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFromFormat, Members: &mFromFormat, Type: smithy.ShapeTypeEnum, Ext: &eFromFormat})
-var sFromFormat_X12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFromFormat_X12})
-var s_GenerateMappingInputFileContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GenerateMappingInputFileContent, Type: smithy.ShapeTypeString, Ext: &e_GenerateMappingInputFileContent})
-var s_GenerateMappingOutputFileContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GenerateMappingOutputFileContent, Type: smithy.ShapeTypeString, Ext: &e_GenerateMappingOutputFileContent})
-var sInboundEdiOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInboundEdiOptions, Members: &mInboundEdiOptions, Type: smithy.ShapeTypeStructure, Ext: &eInboundEdiOptions})
-var sInboundEdiOptions_x12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x12", ID: &iX12InboundEdiOptions, Members: &mX12InboundEdiOptions, Type: smithy.ShapeTypeStructure, Ext: &eInboundEdiOptions_x12})
-var sInputConversion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputConversion, Members: &mInputConversion, Type: smithy.ShapeTypeStructure, Ext: &eInputConversion})
-var sInputConversion_fromFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fromFormat", ID: &iFromFormat, Members: &mFromFormat, Type: smithy.ShapeTypeEnum, Ext: &eInputConversion_fromFormat})
-var sInputConversion_formatOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formatOptions", ID: &iFormatOptions, Members: &mFormatOptions, Type: smithy.ShapeTypeUnion, Ext: &eInputConversion_formatOptions})
-var sInputConversion_advancedOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "advancedOptions", ID: &iAdvancedOptions, Members: &mAdvancedOptions, Type: smithy.ShapeTypeStructure, Ext: &eInputConversion_advancedOptions})
-var sInputFileSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputFileSource, Members: &mInputFileSource, Type: smithy.ShapeTypeUnion, Ext: &eInputFileSource})
-var sInputFileSource_fileContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileContent", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInputFileSource_fileContent})
-var s_InstructionsDocuments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstructionsDocuments, Members: &m_InstructionsDocuments, Type: smithy.ShapeTypeList, Ext: &e_InstructionsDocuments})
-var s_InstructionsDocuments_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &e_InstructionsDocuments_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var s_KeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyList, Members: &m_KeyList, Type: smithy.ShapeTypeList, Ext: &e_KeyList})
-var s_KeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSampleDocumentKeys, Members: &mSampleDocumentKeys, Type: smithy.ShapeTypeStructure, Ext: &e_KeyList_member})
-var s_LineLength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LineLength, Type: smithy.ShapeTypeInteger, Ext: &e_LineLength})
-var sLineTerminator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLineTerminator, Members: &mLineTerminator, Type: smithy.ShapeTypeEnum, Ext: &eLineTerminator})
-var sLineTerminator_CRLF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRLF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLineTerminator_CRLF})
-var sLineTerminator_LF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLineTerminator_LF})
-var sLineTerminator_CR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLineTerminator_CR})
-var sLogging = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeEnum, Ext: &eLogging})
-var sLogging_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogging_ENABLED})
-var sLogging_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogging_DISABLED})
-var s_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &e_LogGroupName})
-var sMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMapping, Members: &mMapping, Type: smithy.ShapeTypeStructure, Ext: &eMapping})
-var sMapping_templateLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateLanguage", ID: &iMappingTemplateLanguage, Members: &mMappingTemplateLanguage, Type: smithy.ShapeTypeEnum, Ext: &eMapping_templateLanguage})
-var sMapping_template = smithy.NewStaticSchema(smithy.StaticSchema{Member: "template", ID: &i_MappingTemplate, Type: smithy.ShapeTypeString, Ext: &eMapping_template})
-var s_MappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MappingTemplate, Type: smithy.ShapeTypeString, Ext: &e_MappingTemplate})
-var sMappingTemplateLanguage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMappingTemplateLanguage, Members: &mMappingTemplateLanguage, Type: smithy.ShapeTypeEnum, Ext: &eMappingTemplateLanguage})
-var sMappingTemplateLanguage_XSLT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XSLT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMappingTemplateLanguage_XSLT})
-var sMappingTemplateLanguage_JSONATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSONATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMappingTemplateLanguage_JSONATA})
-var sMappingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMappingType, Members: &mMappingType, Type: smithy.ShapeTypeEnum, Ext: &eMappingType})
-var sMappingType_JSONATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSONATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMappingType_JSONATA})
-var sMappingType_XSLT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XSLT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMappingType_XSLT})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_ModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModifiedDate, Traits: &t33, Type: smithy.ShapeTypeTimestamp, Ext: &e_ModifiedDate})
-var sOutboundEdiOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutboundEdiOptions, Members: &mOutboundEdiOptions, Type: smithy.ShapeTypeUnion, Ext: &eOutboundEdiOptions})
-var sOutboundEdiOptions_x12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x12", ID: &iX12Envelope, Members: &mX12Envelope, Type: smithy.ShapeTypeStructure, Ext: &eOutboundEdiOptions_x12})
-var sOutputConversion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputConversion, Members: &mOutputConversion, Type: smithy.ShapeTypeStructure, Ext: &eOutputConversion})
-var sOutputConversion_toFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toFormat", ID: &iToFormat, Members: &mToFormat, Type: smithy.ShapeTypeEnum, Ext: &eOutputConversion_toFormat})
-var sOutputConversion_formatOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formatOptions", ID: &iFormatOptions, Members: &mFormatOptions, Type: smithy.ShapeTypeUnion, Ext: &eOutputConversion_formatOptions})
-var sOutputConversion_advancedOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "advancedOptions", ID: &iAdvancedOptions, Members: &mAdvancedOptions, Type: smithy.ShapeTypeStructure, Ext: &eOutputConversion_advancedOptions})
-var sOutputSampleFileSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputSampleFileSource, Members: &mOutputSampleFileSource, Type: smithy.ShapeTypeUnion, Ext: &eOutputSampleFileSource})
-var sOutputSampleFileSource_fileLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileLocation", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eOutputSampleFileSource_fileLocation})
-var s_PageToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &e_PageToken})
-var s_ParsedSplitFileContentsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParsedSplitFileContentsList, Members: &m_ParsedSplitFileContentsList, Type: smithy.ShapeTypeList, Ext: &e_ParsedSplitFileContentsList})
-var s_ParsedSplitFileContentsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ParsedSplitFileContentsList_member})
-var s_PartnerName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartnerName, Type: smithy.ShapeTypeString, Ext: &e_PartnerName})
-var s_PartnershipCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartnershipCapabilities, Members: &m_PartnershipCapabilities, Type: smithy.ShapeTypeList, Ext: &e_PartnershipCapabilities})
-var s_PartnershipCapabilities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CapabilityId, Type: smithy.ShapeTypeString, Ext: &e_PartnershipCapabilities_member})
-var s_PartnershipId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartnershipId, Type: smithy.ShapeTypeString, Ext: &e_PartnershipId})
-var s_PartnershipList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartnershipList, Members: &m_PartnershipList, Type: smithy.ShapeTypeList, Ext: &e_PartnershipList})
-var s_PartnershipList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPartnershipSummary, Members: &mPartnershipSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PartnershipList_member})
-var sPartnershipSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartnershipSummary, Members: &mPartnershipSummary, Type: smithy.ShapeTypeStructure, Ext: &ePartnershipSummary})
-var sPartnershipSummary_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Type: smithy.ShapeTypeString, Ext: &ePartnershipSummary_profileId})
-var sPartnershipSummary_partnershipId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnershipId", ID: &i_PartnershipId, Type: smithy.ShapeTypeString, Ext: &ePartnershipSummary_partnershipId})
-var sPartnershipSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PartnerName, Type: smithy.ShapeTypeString, Ext: &ePartnershipSummary_name})
-var sPartnershipSummary_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_PartnershipCapabilities, Members: &m_PartnershipCapabilities, Type: smithy.ShapeTypeList, Ext: &ePartnershipSummary_capabilities})
-var sPartnershipSummary_capabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityOptions", ID: &iCapabilityOptions, Members: &mCapabilityOptions, Type: smithy.ShapeTypeStructure, Ext: &ePartnershipSummary_capabilityOptions})
-var sPartnershipSummary_tradingPartnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tradingPartnerId", ID: &i_TradingPartnerId, Type: smithy.ShapeTypeString, Ext: &ePartnershipSummary_tradingPartnerId})
-var sPartnershipSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &ePartnershipSummary_createdAt})
-var sPartnershipSummary_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &ePartnershipSummary_modifiedAt})
-var s_Phone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Phone, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &e_Phone})
-var s_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileId, Type: smithy.ShapeTypeString, Ext: &e_ProfileId})
-var s_ProfileList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileList, Members: &m_ProfileList, Type: smithy.ShapeTypeList, Ext: &e_ProfileList})
-var s_ProfileList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProfileSummary, Members: &mProfileSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProfileList_member})
-var s_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &e_ProfileName})
-var sProfileSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfileSummary, Members: &mProfileSummary, Type: smithy.ShapeTypeStructure, Ext: &eProfileSummary})
-var sProfileSummary_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Type: smithy.ShapeTypeString, Ext: &eProfileSummary_profileId})
-var sProfileSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eProfileSummary_name})
-var sProfileSummary_businessName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessName", ID: &i_BusinessName, Type: smithy.ShapeTypeString, Ext: &eProfileSummary_businessName})
-var sProfileSummary_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeEnum, Ext: &eProfileSummary_logging})
-var sProfileSummary_logGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupName", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eProfileSummary_logGroupName})
-var sProfileSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eProfileSummary_createdAt})
-var sProfileSummary_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eProfileSummary_modifiedAt})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_S3Key = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &e_S3Key})
-var sS3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eS3Location})
-var sS3Location_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &eS3Location_bucketName})
-var sS3Location_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &eS3Location_key})
-var s_S3LocationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3LocationList, Members: &m_S3LocationList, Type: smithy.ShapeTypeList, Ext: &e_S3LocationList})
-var s_S3LocationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &e_S3LocationList_member})
-var sSampleDocumentKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleDocumentKeys, Members: &mSampleDocumentKeys, Type: smithy.ShapeTypeStructure, Ext: &eSampleDocumentKeys})
-var sSampleDocumentKeys_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &eSampleDocumentKeys_input})
-var sSampleDocumentKeys_output = smithy.NewStaticSchema(smithy.StaticSchema{Member: "output", ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &eSampleDocumentKeys_output})
-var sSampleDocuments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleDocuments, Members: &mSampleDocuments, Type: smithy.ShapeTypeStructure, Ext: &eSampleDocuments})
-var sSampleDocuments_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &eSampleDocuments_bucketName})
-var sSampleDocuments_keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keys", ID: &i_KeyList, Members: &m_KeyList, Type: smithy.ShapeTypeList, Ext: &eSampleDocuments_keys})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_StartingFunctionalGroupControlNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartingFunctionalGroupControlNumber, Type: smithy.ShapeTypeInteger, Ext: &e_StartingFunctionalGroupControlNumber})
-var s_StartingInterchangeControlNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartingInterchangeControlNumber, Type: smithy.ShapeTypeInteger, Ext: &e_StartingInterchangeControlNumber})
-var s_StartingTransactionSetControlNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartingTransactionSetControlNumber, Type: smithy.ShapeTypeInteger, Ext: &e_StartingTransactionSetControlNumber})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTemplateDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateDetails, Members: &mTemplateDetails, Type: smithy.ShapeTypeUnion, Ext: &eTemplateDetails})
-var sTemplateDetails_x12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x12", ID: &iX12Details, Members: &mX12Details, Type: smithy.ShapeTypeStructure, Ext: &eTemplateDetails_x12})
-var s_TestMappingInputFileContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestMappingInputFileContent, Type: smithy.ShapeTypeString, Ext: &e_TestMappingInputFileContent})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sToFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToFormat, Members: &mToFormat, Type: smithy.ShapeTypeEnum, Ext: &eToFormat})
-var sToFormat_X12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eToFormat_X12})
-var s_TradingPartnerId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TradingPartnerId, Type: smithy.ShapeTypeString, Ext: &e_TradingPartnerId})
-var s_TransformerId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransformerId, Type: smithy.ShapeTypeString, Ext: &e_TransformerId})
-var s_TransformerJobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransformerJobId, Type: smithy.ShapeTypeString, Ext: &e_TransformerJobId})
-var sTransformerJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransformerJobStatus, Members: &mTransformerJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eTransformerJobStatus})
-var sTransformerJobStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformerJobStatus_RUNNING})
-var sTransformerJobStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformerJobStatus_SUCCEEDED})
-var sTransformerJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformerJobStatus_FAILED})
-var s_TransformerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransformerList, Members: &m_TransformerList, Type: smithy.ShapeTypeList, Ext: &e_TransformerList})
-var s_TransformerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTransformerSummary, Members: &mTransformerSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TransformerList_member})
-var s_TransformerName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransformerName, Type: smithy.ShapeTypeString, Ext: &e_TransformerName})
-var sTransformerStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransformerStatus, Members: &mTransformerStatus, Type: smithy.ShapeTypeEnum, Ext: &eTransformerStatus})
-var sTransformerStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformerStatus_ACTIVE})
-var sTransformerStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformerStatus_INACTIVE})
-var sTransformerSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransformerSummary, Members: &mTransformerSummary, Type: smithy.ShapeTypeStructure, Ext: &eTransformerSummary})
-var sTransformerSummary_transformerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerId", ID: &i_TransformerId, Type: smithy.ShapeTypeString, Ext: &eTransformerSummary_transformerId})
-var sTransformerSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TransformerName, Type: smithy.ShapeTypeString, Ext: &eTransformerSummary_name})
-var sTransformerSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTransformerStatus, Members: &mTransformerStatus, Type: smithy.ShapeTypeEnum, Ext: &eTransformerSummary_status})
-var sTransformerSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eTransformerSummary_createdAt})
-var sTransformerSummary_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eTransformerSummary_modifiedAt})
-var sTransformerSummary_fileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileFormat", ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eTransformerSummary_fileFormat})
-var sTransformerSummary_mappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingTemplate", ID: &i_MappingTemplate, Type: smithy.ShapeTypeString, Ext: &eTransformerSummary_mappingTemplate})
-var sTransformerSummary_ediType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ediType", ID: &iEdiType, Members: &mEdiType, Type: smithy.ShapeTypeUnion, Ext: &eTransformerSummary_ediType})
-var sTransformerSummary_sampleDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocument", ID: &i_FileLocation, Type: smithy.ShapeTypeString, Ext: &eTransformerSummary_sampleDocument})
-var sTransformerSummary_inputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputConversion", ID: &iInputConversion, Members: &mInputConversion, Type: smithy.ShapeTypeStructure, Ext: &eTransformerSummary_inputConversion})
-var sTransformerSummary_mapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mapping", ID: &iMapping, Members: &mMapping, Type: smithy.ShapeTypeStructure, Ext: &eTransformerSummary_mapping})
-var sTransformerSummary_outputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConversion", ID: &iOutputConversion, Members: &mOutputConversion, Type: smithy.ShapeTypeStructure, Ext: &eTransformerSummary_outputConversion})
-var sTransformerSummary_sampleDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocuments", ID: &iSampleDocuments, Members: &mSampleDocuments, Type: smithy.ShapeTypeStructure, Ext: &eTransformerSummary_sampleDocuments})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var s_ValidationMessages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationMessages, Members: &m_ValidationMessages, Type: smithy.ShapeTypeList, Ext: &e_ValidationMessages})
-var s_ValidationMessages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ValidationMessages_member})
-var sWrapFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWrapFormat, Members: &mWrapFormat, Type: smithy.ShapeTypeEnum, Ext: &eWrapFormat})
-var sWrapFormat_SEGMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEGMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWrapFormat_SEGMENT})
-var sWrapFormat_ONE_LINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_LINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWrapFormat_ONE_LINE})
-var sWrapFormat_LINE_LENGTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINE_LENGTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWrapFormat_LINE_LENGTH})
-var sWrapOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWrapOptions, Members: &mWrapOptions, Type: smithy.ShapeTypeStructure, Ext: &eWrapOptions})
-var sWrapOptions_wrapBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wrapBy", ID: &iWrapFormat, Members: &mWrapFormat, Type: smithy.ShapeTypeEnum, Ext: &eWrapOptions_wrapBy})
-var sWrapOptions_lineTerminator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lineTerminator", ID: &iLineTerminator, Members: &mLineTerminator, Type: smithy.ShapeTypeEnum, Ext: &eWrapOptions_lineTerminator})
-var sWrapOptions_lineLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lineLength", ID: &i_LineLength, Type: smithy.ShapeTypeInteger, Ext: &eWrapOptions_lineLength})
-var sX12AcknowledgmentOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12AcknowledgmentOptions, Members: &mX12AcknowledgmentOptions, Type: smithy.ShapeTypeStructure, Ext: &eX12AcknowledgmentOptions})
-var sX12AcknowledgmentOptions_functionalAcknowledgment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionalAcknowledgment", ID: &iX12FunctionalAcknowledgment, Members: &mX12FunctionalAcknowledgment, Type: smithy.ShapeTypeEnum, Ext: &eX12AcknowledgmentOptions_functionalAcknowledgment})
-var sX12AcknowledgmentOptions_technicalAcknowledgment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "technicalAcknowledgment", ID: &iX12TechnicalAcknowledgment, Members: &mX12TechnicalAcknowledgment, Type: smithy.ShapeTypeEnum, Ext: &eX12AcknowledgmentOptions_technicalAcknowledgment})
-var s_X12AcknowledgmentRequestedCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12AcknowledgmentRequestedCode, Type: smithy.ShapeTypeString, Ext: &e_X12AcknowledgmentRequestedCode})
-var sX12AdvancedOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12AdvancedOptions, Members: &mX12AdvancedOptions, Type: smithy.ShapeTypeStructure, Ext: &eX12AdvancedOptions})
-var sX12AdvancedOptions_splitOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "splitOptions", ID: &iX12SplitOptions, Members: &mX12SplitOptions, Type: smithy.ShapeTypeStructure, Ext: &eX12AdvancedOptions_splitOptions})
-var sX12AdvancedOptions_validationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationOptions", ID: &iX12ValidationOptions, Members: &mX12ValidationOptions, Type: smithy.ShapeTypeStructure, Ext: &eX12AdvancedOptions_validationOptions})
-var s_X12ApplicationReceiverCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12ApplicationReceiverCode, Type: smithy.ShapeTypeString, Ext: &e_X12ApplicationReceiverCode})
-var s_X12ApplicationSenderCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12ApplicationSenderCode, Type: smithy.ShapeTypeString, Ext: &e_X12ApplicationSenderCode})
-var sX12CodeListValidationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12CodeListValidationRule, Members: &mX12CodeListValidationRule, Type: smithy.ShapeTypeStructure, Ext: &eX12CodeListValidationRule})
-var sX12CodeListValidationRule_elementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "elementId", ID: &i_ElementId, Type: smithy.ShapeTypeString, Ext: &eX12CodeListValidationRule_elementId})
-var sX12CodeListValidationRule_codesToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codesToAdd", ID: &i_CodeList, Members: &m_CodeList, Type: smithy.ShapeTypeList, Ext: &eX12CodeListValidationRule_codesToAdd})
-var sX12CodeListValidationRule_codesToRemove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codesToRemove", ID: &i_CodeList, Members: &m_CodeList, Type: smithy.ShapeTypeList, Ext: &eX12CodeListValidationRule_codesToRemove})
-var s_X12ComponentSeparator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12ComponentSeparator, Type: smithy.ShapeTypeString, Ext: &e_X12ComponentSeparator})
-var sX12ControlNumbers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12ControlNumbers, Members: &mX12ControlNumbers, Type: smithy.ShapeTypeStructure, Ext: &eX12ControlNumbers})
-var sX12ControlNumbers_startingInterchangeControlNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startingInterchangeControlNumber", ID: &i_StartingInterchangeControlNumber, Type: smithy.ShapeTypeInteger, Ext: &eX12ControlNumbers_startingInterchangeControlNumber})
-var sX12ControlNumbers_startingFunctionalGroupControlNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startingFunctionalGroupControlNumber", ID: &i_StartingFunctionalGroupControlNumber, Type: smithy.ShapeTypeInteger, Ext: &eX12ControlNumbers_startingFunctionalGroupControlNumber})
-var sX12ControlNumbers_startingTransactionSetControlNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startingTransactionSetControlNumber", ID: &i_StartingTransactionSetControlNumber, Type: smithy.ShapeTypeInteger, Ext: &eX12ControlNumbers_startingTransactionSetControlNumber})
-var s_X12DataElementSeparator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12DataElementSeparator, Type: smithy.ShapeTypeString, Ext: &e_X12DataElementSeparator})
-var sX12Delimiters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12Delimiters, Members: &mX12Delimiters, Type: smithy.ShapeTypeStructure, Ext: &eX12Delimiters})
-var sX12Delimiters_componentSeparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentSeparator", ID: &i_X12ComponentSeparator, Type: smithy.ShapeTypeString, Ext: &eX12Delimiters_componentSeparator})
-var sX12Delimiters_dataElementSeparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataElementSeparator", ID: &i_X12DataElementSeparator, Type: smithy.ShapeTypeString, Ext: &eX12Delimiters_dataElementSeparator})
-var sX12Delimiters_segmentTerminator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "segmentTerminator", ID: &i_X12SegmentTerminator, Type: smithy.ShapeTypeString, Ext: &eX12Delimiters_segmentTerminator})
-var sX12Details = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12Details, Members: &mX12Details, Type: smithy.ShapeTypeStructure, Ext: &eX12Details})
-var sX12Details_transactionSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transactionSet", ID: &iX12TransactionSet, Members: &mX12TransactionSet, Type: smithy.ShapeTypeEnum, Ext: &eX12Details_transactionSet})
-var sX12Details_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &iX12Version, Members: &mX12Version, Type: smithy.ShapeTypeEnum, Ext: &eX12Details_version})
-var sX12ElementLengthValidationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12ElementLengthValidationRule, Members: &mX12ElementLengthValidationRule, Type: smithy.ShapeTypeStructure, Ext: &eX12ElementLengthValidationRule})
-var sX12ElementLengthValidationRule_elementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "elementId", ID: &i_ElementId, Type: smithy.ShapeTypeString, Ext: &eX12ElementLengthValidationRule_elementId})
-var sX12ElementLengthValidationRule_maxLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxLength", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eX12ElementLengthValidationRule_maxLength})
-var sX12ElementLengthValidationRule_minLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minLength", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eX12ElementLengthValidationRule_minLength})
-var sX12ElementRequirementValidationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12ElementRequirementValidationRule, Members: &mX12ElementRequirementValidationRule, Type: smithy.ShapeTypeStructure, Ext: &eX12ElementRequirementValidationRule})
-var sX12ElementRequirementValidationRule_elementPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "elementPosition", ID: &i_ElementPosition, Type: smithy.ShapeTypeString, Ext: &eX12ElementRequirementValidationRule_elementPosition})
-var sX12ElementRequirementValidationRule_requirement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requirement", ID: &iElementRequirement, Members: &mElementRequirement, Type: smithy.ShapeTypeEnum, Ext: &eX12ElementRequirementValidationRule_requirement})
-var sX12Envelope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12Envelope, Members: &mX12Envelope, Type: smithy.ShapeTypeStructure, Ext: &eX12Envelope})
-var sX12Envelope_common = smithy.NewStaticSchema(smithy.StaticSchema{Member: "common", ID: &iX12OutboundEdiHeaders, Members: &mX12OutboundEdiHeaders, Type: smithy.ShapeTypeStructure, Ext: &eX12Envelope_common})
-var sX12Envelope_wrapOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wrapOptions", ID: &iWrapOptions, Members: &mWrapOptions, Type: smithy.ShapeTypeStructure, Ext: &eX12Envelope_wrapOptions})
-var sX12FunctionalAcknowledgment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12FunctionalAcknowledgment, Members: &mX12FunctionalAcknowledgment, Type: smithy.ShapeTypeEnum, Ext: &eX12FunctionalAcknowledgment})
-var sX12FunctionalAcknowledgment_DO_NOT_GENERATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DO_NOT_GENERATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12FunctionalAcknowledgment_DO_NOT_GENERATE})
-var sX12FunctionalAcknowledgment_GENERATE_ALL_SEGMENTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERATE_ALL_SEGMENTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12FunctionalAcknowledgment_GENERATE_ALL_SEGMENTS})
-var sX12FunctionalAcknowledgment_GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12FunctionalAcknowledgment_GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP})
-var sX12FunctionalGroupHeaders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12FunctionalGroupHeaders, Members: &mX12FunctionalGroupHeaders, Type: smithy.ShapeTypeStructure, Ext: &eX12FunctionalGroupHeaders})
-var sX12FunctionalGroupHeaders_applicationSenderCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationSenderCode", ID: &i_X12ApplicationSenderCode, Type: smithy.ShapeTypeString, Ext: &eX12FunctionalGroupHeaders_applicationSenderCode})
-var sX12FunctionalGroupHeaders_applicationReceiverCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationReceiverCode", ID: &i_X12ApplicationReceiverCode, Type: smithy.ShapeTypeString, Ext: &eX12FunctionalGroupHeaders_applicationReceiverCode})
-var sX12FunctionalGroupHeaders_responsibleAgencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responsibleAgencyCode", ID: &i_X12ResponsibleAgencyCode, Type: smithy.ShapeTypeString, Ext: &eX12FunctionalGroupHeaders_responsibleAgencyCode})
-var sX12GS05TimeFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12GS05TimeFormat, Members: &mX12GS05TimeFormat, Type: smithy.ShapeTypeEnum, Ext: &eX12GS05TimeFormat})
-var sX12GS05TimeFormat_HHMM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HHMM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12GS05TimeFormat_HHMM})
-var sX12GS05TimeFormat_HHMMSS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HHMMSS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12GS05TimeFormat_HHMMSS})
-var sX12GS05TimeFormat_HHMMSSDD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HHMMSSDD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12GS05TimeFormat_HHMMSSDD})
-var s_X12IdQualifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12IdQualifier, Type: smithy.ShapeTypeString, Ext: &e_X12IdQualifier})
-var sX12InboundEdiOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12InboundEdiOptions, Members: &mX12InboundEdiOptions, Type: smithy.ShapeTypeStructure, Ext: &eX12InboundEdiOptions})
-var sX12InboundEdiOptions_acknowledgmentOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acknowledgmentOptions", ID: &iX12AcknowledgmentOptions, Members: &mX12AcknowledgmentOptions, Type: smithy.ShapeTypeStructure, Ext: &eX12InboundEdiOptions_acknowledgmentOptions})
-var sX12InterchangeControlHeaders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12InterchangeControlHeaders, Members: &mX12InterchangeControlHeaders, Type: smithy.ShapeTypeStructure, Ext: &eX12InterchangeControlHeaders})
-var sX12InterchangeControlHeaders_senderIdQualifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "senderIdQualifier", ID: &i_X12IdQualifier, Type: smithy.ShapeTypeString, Ext: &eX12InterchangeControlHeaders_senderIdQualifier})
-var sX12InterchangeControlHeaders_senderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "senderId", ID: &i_X12SenderId, Type: smithy.ShapeTypeString, Ext: &eX12InterchangeControlHeaders_senderId})
-var sX12InterchangeControlHeaders_receiverIdQualifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "receiverIdQualifier", ID: &i_X12IdQualifier, Type: smithy.ShapeTypeString, Ext: &eX12InterchangeControlHeaders_receiverIdQualifier})
-var sX12InterchangeControlHeaders_receiverId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "receiverId", ID: &i_X12ReceiverId, Type: smithy.ShapeTypeString, Ext: &eX12InterchangeControlHeaders_receiverId})
-var sX12InterchangeControlHeaders_repetitionSeparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repetitionSeparator", ID: &i_X12RepetitionSeparator, Type: smithy.ShapeTypeString, Ext: &eX12InterchangeControlHeaders_repetitionSeparator})
-var sX12InterchangeControlHeaders_acknowledgmentRequestedCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acknowledgmentRequestedCode", ID: &i_X12AcknowledgmentRequestedCode, Type: smithy.ShapeTypeString, Ext: &eX12InterchangeControlHeaders_acknowledgmentRequestedCode})
-var sX12InterchangeControlHeaders_usageIndicatorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageIndicatorCode", ID: &i_X12UsageIndicatorCode, Type: smithy.ShapeTypeString, Ext: &eX12InterchangeControlHeaders_usageIndicatorCode})
-var sX12OutboundEdiHeaders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12OutboundEdiHeaders, Members: &mX12OutboundEdiHeaders, Type: smithy.ShapeTypeStructure, Ext: &eX12OutboundEdiHeaders})
-var sX12OutboundEdiHeaders_interchangeControlHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "interchangeControlHeaders", ID: &iX12InterchangeControlHeaders, Members: &mX12InterchangeControlHeaders, Type: smithy.ShapeTypeStructure, Ext: &eX12OutboundEdiHeaders_interchangeControlHeaders})
-var sX12OutboundEdiHeaders_functionalGroupHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionalGroupHeaders", ID: &iX12FunctionalGroupHeaders, Members: &mX12FunctionalGroupHeaders, Type: smithy.ShapeTypeStructure, Ext: &eX12OutboundEdiHeaders_functionalGroupHeaders})
-var sX12OutboundEdiHeaders_delimiters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "delimiters", ID: &iX12Delimiters, Members: &mX12Delimiters, Type: smithy.ShapeTypeStructure, Ext: &eX12OutboundEdiHeaders_delimiters})
-var sX12OutboundEdiHeaders_validateEdi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validateEdi", ID: &i_X12ValidateEdi, Type: smithy.ShapeTypeBoolean, Ext: &eX12OutboundEdiHeaders_validateEdi})
-var sX12OutboundEdiHeaders_controlNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlNumbers", ID: &iX12ControlNumbers, Members: &mX12ControlNumbers, Type: smithy.ShapeTypeStructure, Ext: &eX12OutboundEdiHeaders_controlNumbers})
-var sX12OutboundEdiHeaders_gs05TimeFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gs05TimeFormat", ID: &iX12GS05TimeFormat, Members: &mX12GS05TimeFormat, Type: smithy.ShapeTypeEnum, Ext: &eX12OutboundEdiHeaders_gs05TimeFormat})
-var s_X12ReceiverId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12ReceiverId, Type: smithy.ShapeTypeString, Ext: &e_X12ReceiverId})
-var s_X12RepetitionSeparator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12RepetitionSeparator, Type: smithy.ShapeTypeString, Ext: &e_X12RepetitionSeparator})
-var s_X12ResponsibleAgencyCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12ResponsibleAgencyCode, Type: smithy.ShapeTypeString, Ext: &e_X12ResponsibleAgencyCode})
-var s_X12SegmentTerminator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12SegmentTerminator, Type: smithy.ShapeTypeString, Ext: &e_X12SegmentTerminator})
-var s_X12SenderId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12SenderId, Type: smithy.ShapeTypeString, Ext: &e_X12SenderId})
-var sX12SplitBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12SplitBy, Members: &mX12SplitBy, Type: smithy.ShapeTypeEnum, Ext: &eX12SplitBy})
-var sX12SplitBy_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12SplitBy_NONE})
-var sX12SplitBy_TRANSACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12SplitBy_TRANSACTION})
-var sX12SplitOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12SplitOptions, Members: &mX12SplitOptions, Type: smithy.ShapeTypeStructure, Ext: &eX12SplitOptions})
-var sX12SplitOptions_splitBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "splitBy", ID: &iX12SplitBy, Members: &mX12SplitBy, Type: smithy.ShapeTypeEnum, Ext: &eX12SplitOptions_splitBy})
-var sX12TechnicalAcknowledgment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12TechnicalAcknowledgment, Members: &mX12TechnicalAcknowledgment, Type: smithy.ShapeTypeEnum, Ext: &eX12TechnicalAcknowledgment})
-var sX12TechnicalAcknowledgment_DO_NOT_GENERATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DO_NOT_GENERATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TechnicalAcknowledgment_DO_NOT_GENERATE})
-var sX12TechnicalAcknowledgment_GENERATE_ALL_SEGMENTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERATE_ALL_SEGMENTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TechnicalAcknowledgment_GENERATE_ALL_SEGMENTS})
-var sX12TransactionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12TransactionSet, Members: &mX12TransactionSet, Type: smithy.ShapeTypeEnum, Ext: &eX12TransactionSet})
-var sX12TransactionSet_X12_100 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_100", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_100})
-var sX12TransactionSet_X12_101 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_101", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_101})
-var sX12TransactionSet_X12_102 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_102", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_102})
-var sX12TransactionSet_X12_103 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_103", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_103})
-var sX12TransactionSet_X12_104 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_104", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_104})
-var sX12TransactionSet_X12_105 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_105", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_105})
-var sX12TransactionSet_X12_106 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_106", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_106})
-var sX12TransactionSet_X12_107 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_107", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_107})
-var sX12TransactionSet_X12_108 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_108", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_108})
-var sX12TransactionSet_X12_109 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_109", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_109})
-var sX12TransactionSet_X12_110 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_110", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_110})
-var sX12TransactionSet_X12_111 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_111", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_111})
-var sX12TransactionSet_X12_112 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_112", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_112})
-var sX12TransactionSet_X12_113 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_113", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_113})
-var sX12TransactionSet_X12_120 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_120", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_120})
-var sX12TransactionSet_X12_121 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_121", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_121})
-var sX12TransactionSet_X12_124 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_124", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_124})
-var sX12TransactionSet_X12_125 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_125", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_125})
-var sX12TransactionSet_X12_126 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_126", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_126})
-var sX12TransactionSet_X12_127 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_127", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_127})
-var sX12TransactionSet_X12_128 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_128", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_128})
-var sX12TransactionSet_X12_129 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_129", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_129})
-var sX12TransactionSet_X12_130 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_130", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_130})
-var sX12TransactionSet_X12_131 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_131", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_131})
-var sX12TransactionSet_X12_132 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_132", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_132})
-var sX12TransactionSet_X12_133 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_133", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_133})
-var sX12TransactionSet_X12_135 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_135", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_135})
-var sX12TransactionSet_X12_138 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_138", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_138})
-var sX12TransactionSet_X12_139 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_139", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_139})
-var sX12TransactionSet_X12_140 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_140", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_140})
-var sX12TransactionSet_X12_141 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_141", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_141})
-var sX12TransactionSet_X12_142 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_142", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_142})
-var sX12TransactionSet_X12_143 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_143", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_143})
-var sX12TransactionSet_X12_144 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_144", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_144})
-var sX12TransactionSet_X12_146 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_146", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_146})
-var sX12TransactionSet_X12_147 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_147", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_147})
-var sX12TransactionSet_X12_148 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_148", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_148})
-var sX12TransactionSet_X12_149 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_149", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_149})
-var sX12TransactionSet_X12_150 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_150", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_150})
-var sX12TransactionSet_X12_151 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_151", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_151})
-var sX12TransactionSet_X12_152 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_152", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_152})
-var sX12TransactionSet_X12_153 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_153", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_153})
-var sX12TransactionSet_X12_154 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_154", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_154})
-var sX12TransactionSet_X12_155 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_155", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_155})
-var sX12TransactionSet_X12_157 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_157", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_157})
-var sX12TransactionSet_X12_158 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_158", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_158})
-var sX12TransactionSet_X12_159 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_159", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_159})
-var sX12TransactionSet_X12_160 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_160", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_160})
-var sX12TransactionSet_X12_161 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_161", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_161})
-var sX12TransactionSet_X12_163 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_163", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_163})
-var sX12TransactionSet_X12_170 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_170", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_170})
-var sX12TransactionSet_X12_175 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_175", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_175})
-var sX12TransactionSet_X12_176 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_176", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_176})
-var sX12TransactionSet_X12_179 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_179", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_179})
-var sX12TransactionSet_X12_180 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_180", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_180})
-var sX12TransactionSet_X12_185 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_185", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_185})
-var sX12TransactionSet_X12_186 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_186", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_186})
-var sX12TransactionSet_X12_187 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_187", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_187})
-var sX12TransactionSet_X12_188 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_188", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_188})
-var sX12TransactionSet_X12_189 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_189", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_189})
-var sX12TransactionSet_X12_190 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_190", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_190})
-var sX12TransactionSet_X12_191 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_191", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_191})
-var sX12TransactionSet_X12_194 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_194", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_194})
-var sX12TransactionSet_X12_195 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_195", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_195})
-var sX12TransactionSet_X12_196 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_196", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_196})
-var sX12TransactionSet_X12_197 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_197", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_197})
-var sX12TransactionSet_X12_198 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_198", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_198})
-var sX12TransactionSet_X12_199 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_199", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_199})
-var sX12TransactionSet_X12_200 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_200", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_200})
-var sX12TransactionSet_X12_201 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_201", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_201})
-var sX12TransactionSet_X12_202 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_202", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_202})
-var sX12TransactionSet_X12_203 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_203", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_203})
-var sX12TransactionSet_X12_204 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_204", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_204})
-var sX12TransactionSet_X12_205 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_205", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_205})
-var sX12TransactionSet_X12_206 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_206", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_206})
-var sX12TransactionSet_X12_210 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_210", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_210})
-var sX12TransactionSet_X12_211 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_211", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_211})
-var sX12TransactionSet_X12_212 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_212", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_212})
-var sX12TransactionSet_X12_213 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_213", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_213})
-var sX12TransactionSet_X12_214 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_214", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_214})
-var sX12TransactionSet_X12_215 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_215", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_215})
-var sX12TransactionSet_X12_216 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_216", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_216})
-var sX12TransactionSet_X12_217 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_217", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_217})
-var sX12TransactionSet_X12_218 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_218", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_218})
-var sX12TransactionSet_X12_219 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_219", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_219})
-var sX12TransactionSet_X12_220 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_220", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_220})
-var sX12TransactionSet_X12_222 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_222", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_222})
-var sX12TransactionSet_X12_223 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_223", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_223})
-var sX12TransactionSet_X12_224 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_224", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_224})
-var sX12TransactionSet_X12_225 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_225", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_225})
-var sX12TransactionSet_X12_227 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_227", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_227})
-var sX12TransactionSet_X12_228 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_228", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_228})
-var sX12TransactionSet_X12_240 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_240", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_240})
-var sX12TransactionSet_X12_242 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_242", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_242})
-var sX12TransactionSet_X12_244 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_244", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_244})
-var sX12TransactionSet_X12_245 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_245", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_245})
-var sX12TransactionSet_X12_248 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_248", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_248})
-var sX12TransactionSet_X12_249 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_249", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_249})
-var sX12TransactionSet_X12_250 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_250", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_250})
-var sX12TransactionSet_X12_251 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_251", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_251})
-var sX12TransactionSet_X12_252 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_252", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_252})
-var sX12TransactionSet_X12_255 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_255", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_255})
-var sX12TransactionSet_X12_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_256})
-var sX12TransactionSet_X12_259 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_259", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_259})
-var sX12TransactionSet_X12_260 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_260", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_260})
-var sX12TransactionSet_X12_261 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_261", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_261})
-var sX12TransactionSet_X12_262 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_262", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_262})
-var sX12TransactionSet_X12_263 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_263", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_263})
-var sX12TransactionSet_X12_264 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_264", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_264})
-var sX12TransactionSet_X12_265 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_265", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_265})
-var sX12TransactionSet_X12_266 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_266", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_266})
-var sX12TransactionSet_X12_267 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_267", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_267})
-var sX12TransactionSet_X12_268 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_268", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_268})
-var sX12TransactionSet_X12_269 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_269", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_269})
-var sX12TransactionSet_X12_270 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_270", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_270})
-var sX12TransactionSet_X12_271 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_271", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_271})
-var sX12TransactionSet_X12_272 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_272", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_272})
-var sX12TransactionSet_X12_273 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_273", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_273})
-var sX12TransactionSet_X12_274 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_274", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_274})
-var sX12TransactionSet_X12_275 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_275", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_275})
-var sX12TransactionSet_X12_276 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_276", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_276})
-var sX12TransactionSet_X12_277 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_277", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_277})
-var sX12TransactionSet_X12_278 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_278", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_278})
-var sX12TransactionSet_X12_280 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_280", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_280})
-var sX12TransactionSet_X12_283 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_283", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_283})
-var sX12TransactionSet_X12_284 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_284", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_284})
-var sX12TransactionSet_X12_285 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_285", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_285})
-var sX12TransactionSet_X12_286 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_286", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_286})
-var sX12TransactionSet_X12_288 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_288", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_288})
-var sX12TransactionSet_X12_290 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_290", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_290})
-var sX12TransactionSet_X12_300 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_300", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_300})
-var sX12TransactionSet_X12_301 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_301", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_301})
-var sX12TransactionSet_X12_303 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_303", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_303})
-var sX12TransactionSet_X12_304 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_304", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_304})
-var sX12TransactionSet_X12_309 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_309", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_309})
-var sX12TransactionSet_X12_310 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_310", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_310})
-var sX12TransactionSet_X12_311 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_311", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_311})
-var sX12TransactionSet_X12_312 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_312", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_312})
-var sX12TransactionSet_X12_313 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_313", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_313})
-var sX12TransactionSet_X12_315 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_315", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_315})
-var sX12TransactionSet_X12_317 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_317", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_317})
-var sX12TransactionSet_X12_319 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_319", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_319})
-var sX12TransactionSet_X12_322 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_322", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_322})
-var sX12TransactionSet_X12_323 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_323", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_323})
-var sX12TransactionSet_X12_324 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_324", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_324})
-var sX12TransactionSet_X12_325 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_325", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_325})
-var sX12TransactionSet_X12_326 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_326", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_326})
-var sX12TransactionSet_X12_350 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_350", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_350})
-var sX12TransactionSet_X12_352 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_352", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_352})
-var sX12TransactionSet_X12_353 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_353", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_353})
-var sX12TransactionSet_X12_354 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_354", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_354})
-var sX12TransactionSet_X12_355 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_355", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_355})
-var sX12TransactionSet_X12_356 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_356", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_356})
-var sX12TransactionSet_X12_357 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_357", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_357})
-var sX12TransactionSet_X12_358 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_358", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_358})
-var sX12TransactionSet_X12_361 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_361", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_361})
-var sX12TransactionSet_X12_362 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_362", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_362})
-var sX12TransactionSet_X12_404 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_404", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_404})
-var sX12TransactionSet_X12_410 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_410", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_410})
-var sX12TransactionSet_X12_412 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_412", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_412})
-var sX12TransactionSet_X12_414 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_414", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_414})
-var sX12TransactionSet_X12_417 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_417", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_417})
-var sX12TransactionSet_X12_418 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_418", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_418})
-var sX12TransactionSet_X12_419 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_419", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_419})
-var sX12TransactionSet_X12_420 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_420", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_420})
-var sX12TransactionSet_X12_421 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_421", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_421})
-var sX12TransactionSet_X12_422 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_422", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_422})
-var sX12TransactionSet_X12_423 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_423", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_423})
-var sX12TransactionSet_X12_424 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_424", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_424})
-var sX12TransactionSet_X12_425 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_425", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_425})
-var sX12TransactionSet_X12_426 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_426", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_426})
-var sX12TransactionSet_X12_429 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_429", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_429})
-var sX12TransactionSet_X12_431 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_431", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_431})
-var sX12TransactionSet_X12_432 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_432", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_432})
-var sX12TransactionSet_X12_433 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_433", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_433})
-var sX12TransactionSet_X12_434 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_434", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_434})
-var sX12TransactionSet_X12_435 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_435", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_435})
-var sX12TransactionSet_X12_436 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_436", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_436})
-var sX12TransactionSet_X12_437 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_437", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_437})
-var sX12TransactionSet_X12_440 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_440", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_440})
-var sX12TransactionSet_X12_451 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_451", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_451})
-var sX12TransactionSet_X12_452 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_452", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_452})
-var sX12TransactionSet_X12_453 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_453", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_453})
-var sX12TransactionSet_X12_455 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_455", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_455})
-var sX12TransactionSet_X12_456 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_456", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_456})
-var sX12TransactionSet_X12_460 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_460", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_460})
-var sX12TransactionSet_X12_463 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_463", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_463})
-var sX12TransactionSet_X12_466 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_466", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_466})
-var sX12TransactionSet_X12_468 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_468", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_468})
-var sX12TransactionSet_X12_470 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_470", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_470})
-var sX12TransactionSet_X12_475 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_475", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_475})
-var sX12TransactionSet_X12_485 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_485", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_485})
-var sX12TransactionSet_X12_486 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_486", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_486})
-var sX12TransactionSet_X12_490 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_490", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_490})
-var sX12TransactionSet_X12_492 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_492", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_492})
-var sX12TransactionSet_X12_494 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_494", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_494})
-var sX12TransactionSet_X12_500 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_500", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_500})
-var sX12TransactionSet_X12_501 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_501", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_501})
-var sX12TransactionSet_X12_503 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_503", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_503})
-var sX12TransactionSet_X12_504 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_504", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_504})
-var sX12TransactionSet_X12_511 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_511", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_511})
-var sX12TransactionSet_X12_517 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_517", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_517})
-var sX12TransactionSet_X12_521 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_521", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_521})
-var sX12TransactionSet_X12_527 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_527", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_527})
-var sX12TransactionSet_X12_536 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_536", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_536})
-var sX12TransactionSet_X12_540 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_540", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_540})
-var sX12TransactionSet_X12_561 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_561", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_561})
-var sX12TransactionSet_X12_567 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_567", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_567})
-var sX12TransactionSet_X12_568 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_568", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_568})
-var sX12TransactionSet_X12_601 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_601", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_601})
-var sX12TransactionSet_X12_602 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_602", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_602})
-var sX12TransactionSet_X12_620 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_620", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_620})
-var sX12TransactionSet_X12_625 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_625", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_625})
-var sX12TransactionSet_X12_650 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_650", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_650})
-var sX12TransactionSet_X12_715 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_715", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_715})
-var sX12TransactionSet_X12_753 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_753", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_753})
-var sX12TransactionSet_X12_754 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_754", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_754})
-var sX12TransactionSet_X12_805 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_805", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_805})
-var sX12TransactionSet_X12_806 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_806", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_806})
-var sX12TransactionSet_X12_810 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_810", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_810})
-var sX12TransactionSet_X12_811 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_811", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_811})
-var sX12TransactionSet_X12_812 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_812", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_812})
-var sX12TransactionSet_X12_813 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_813", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_813})
-var sX12TransactionSet_X12_814 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_814", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_814})
-var sX12TransactionSet_X12_815 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_815", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_815})
-var sX12TransactionSet_X12_816 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_816", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_816})
-var sX12TransactionSet_X12_818 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_818", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_818})
-var sX12TransactionSet_X12_819 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_819", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_819})
-var sX12TransactionSet_X12_820 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_820", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_820})
-var sX12TransactionSet_X12_821 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_821", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_821})
-var sX12TransactionSet_X12_822 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_822", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_822})
-var sX12TransactionSet_X12_823 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_823", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_823})
-var sX12TransactionSet_X12_824 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_824", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_824})
-var sX12TransactionSet_X12_826 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_826", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_826})
-var sX12TransactionSet_X12_827 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_827", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_827})
-var sX12TransactionSet_X12_828 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_828", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_828})
-var sX12TransactionSet_X12_829 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_829", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_829})
-var sX12TransactionSet_X12_830 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_830", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_830})
-var sX12TransactionSet_X12_831 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_831", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_831})
-var sX12TransactionSet_X12_832 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_832", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_832})
-var sX12TransactionSet_X12_833 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_833", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_833})
-var sX12TransactionSet_X12_834 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_834", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_834})
-var sX12TransactionSet_X12_835 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_835", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_835})
-var sX12TransactionSet_X12_836 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_836", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_836})
-var sX12TransactionSet_X12_837 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_837", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_837})
-var sX12TransactionSet_X12_838 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_838", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_838})
-var sX12TransactionSet_X12_839 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_839", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_839})
-var sX12TransactionSet_X12_840 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_840", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_840})
-var sX12TransactionSet_X12_841 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_841", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_841})
-var sX12TransactionSet_X12_842 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_842", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_842})
-var sX12TransactionSet_X12_843 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_843", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_843})
-var sX12TransactionSet_X12_844 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_844", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_844})
-var sX12TransactionSet_X12_845 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_845", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_845})
-var sX12TransactionSet_X12_846 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_846", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_846})
-var sX12TransactionSet_X12_847 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_847", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_847})
-var sX12TransactionSet_X12_848 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_848", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_848})
-var sX12TransactionSet_X12_849 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_849", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_849})
-var sX12TransactionSet_X12_850 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_850", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_850})
-var sX12TransactionSet_X12_851 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_851", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_851})
-var sX12TransactionSet_X12_852 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_852", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_852})
-var sX12TransactionSet_X12_853 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_853", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_853})
-var sX12TransactionSet_X12_854 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_854", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_854})
-var sX12TransactionSet_X12_855 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_855", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_855})
-var sX12TransactionSet_X12_856 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_856", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_856})
-var sX12TransactionSet_X12_857 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_857", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_857})
-var sX12TransactionSet_X12_858 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_858", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_858})
-var sX12TransactionSet_X12_859 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_859", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_859})
-var sX12TransactionSet_X12_860 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_860", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_860})
-var sX12TransactionSet_X12_861 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_861", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_861})
-var sX12TransactionSet_X12_862 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_862", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_862})
-var sX12TransactionSet_X12_863 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_863", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_863})
-var sX12TransactionSet_X12_864 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_864", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_864})
-var sX12TransactionSet_X12_865 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_865", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_865})
-var sX12TransactionSet_X12_866 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_866", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_866})
-var sX12TransactionSet_X12_867 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_867", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_867})
-var sX12TransactionSet_X12_868 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_868", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_868})
-var sX12TransactionSet_X12_869 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_869", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_869})
-var sX12TransactionSet_X12_870 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_870", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_870})
-var sX12TransactionSet_X12_871 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_871", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_871})
-var sX12TransactionSet_X12_872 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_872", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_872})
-var sX12TransactionSet_X12_873 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_873", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_873})
-var sX12TransactionSet_X12_874 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_874", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_874})
-var sX12TransactionSet_X12_875 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_875", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_875})
-var sX12TransactionSet_X12_876 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_876", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_876})
-var sX12TransactionSet_X12_877 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_877", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_877})
-var sX12TransactionSet_X12_878 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_878", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_878})
-var sX12TransactionSet_X12_879 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_879", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_879})
-var sX12TransactionSet_X12_880 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_880", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_880})
-var sX12TransactionSet_X12_881 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_881", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_881})
-var sX12TransactionSet_X12_882 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_882", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_882})
-var sX12TransactionSet_X12_883 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_883", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_883})
-var sX12TransactionSet_X12_884 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_884", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_884})
-var sX12TransactionSet_X12_885 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_885", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_885})
-var sX12TransactionSet_X12_886 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_886", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_886})
-var sX12TransactionSet_X12_887 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_887", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_887})
-var sX12TransactionSet_X12_888 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_888", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_888})
-var sX12TransactionSet_X12_889 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_889", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_889})
-var sX12TransactionSet_X12_891 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_891", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_891})
-var sX12TransactionSet_X12_893 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_893", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_893})
-var sX12TransactionSet_X12_894 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_894", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_894})
-var sX12TransactionSet_X12_895 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_895", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_895})
-var sX12TransactionSet_X12_896 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_896", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_896})
-var sX12TransactionSet_X12_920 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_920", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_920})
-var sX12TransactionSet_X12_924 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_924", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_924})
-var sX12TransactionSet_X12_925 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_925", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_925})
-var sX12TransactionSet_X12_926 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_926", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_926})
-var sX12TransactionSet_X12_928 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_928", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_928})
-var sX12TransactionSet_X12_940 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_940", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_940})
-var sX12TransactionSet_X12_943 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_943", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_943})
-var sX12TransactionSet_X12_944 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_944", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_944})
-var sX12TransactionSet_X12_945 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_945", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_945})
-var sX12TransactionSet_X12_947 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_947", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_947})
-var sX12TransactionSet_X12_980 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_980", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_980})
-var sX12TransactionSet_X12_990 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_990", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_990})
-var sX12TransactionSet_X12_993 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_993", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_993})
-var sX12TransactionSet_X12_996 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_996", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_996})
-var sX12TransactionSet_X12_997 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_997", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_997})
-var sX12TransactionSet_X12_998 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_998", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_998})
-var sX12TransactionSet_X12_999 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_999", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_999})
-var sX12TransactionSet_X12_270_X279 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_270_X279", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_270_X279})
-var sX12TransactionSet_X12_271_X279 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_271_X279", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_271_X279})
-var sX12TransactionSet_X12_275_X210 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_275_X210", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_275_X210})
-var sX12TransactionSet_X12_275_X211 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_275_X211", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_275_X211})
-var sX12TransactionSet_X12_276_X212 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_276_X212", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_276_X212})
-var sX12TransactionSet_X12_277_X212 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_277_X212", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_277_X212})
-var sX12TransactionSet_X12_277_X214 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_277_X214", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_277_X214})
-var sX12TransactionSet_X12_277_X364 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_277_X364", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_277_X364})
-var sX12TransactionSet_X12_278_X217 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_278_X217", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_278_X217})
-var sX12TransactionSet_X12_820_X218 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_820_X218", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_820_X218})
-var sX12TransactionSet_X12_820_X306 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_820_X306", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_820_X306})
-var sX12TransactionSet_X12_824_X186 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_824_X186", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_824_X186})
-var sX12TransactionSet_X12_834_X220 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_834_X220", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_834_X220})
-var sX12TransactionSet_X12_834_X307 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_834_X307", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_834_X307})
-var sX12TransactionSet_X12_834_X318 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_834_X318", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_834_X318})
-var sX12TransactionSet_X12_835_X221 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_835_X221", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_835_X221})
-var sX12TransactionSet_X12_837_X222 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_837_X222", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_837_X222})
-var sX12TransactionSet_X12_837_X223 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_837_X223", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_837_X223})
-var sX12TransactionSet_X12_837_X224 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_837_X224", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_837_X224})
-var sX12TransactionSet_X12_837_X291 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_837_X291", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_837_X291})
-var sX12TransactionSet_X12_837_X292 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_837_X292", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_837_X292})
-var sX12TransactionSet_X12_837_X298 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_837_X298", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_837_X298})
-var sX12TransactionSet_X12_999_X231 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X12_999_X231", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12TransactionSet_X12_999_X231})
-var s_X12UsageIndicatorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12UsageIndicatorCode, Type: smithy.ShapeTypeString, Ext: &e_X12UsageIndicatorCode})
-var s_X12ValidateEdi = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12ValidateEdi, Type: smithy.ShapeTypeBoolean, Ext: &e_X12ValidateEdi})
-var sX12ValidationOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12ValidationOptions, Members: &mX12ValidationOptions, Type: smithy.ShapeTypeStructure, Ext: &eX12ValidationOptions})
-var sX12ValidationOptions_validationRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationRules", ID: &i_X12ValidationRules, Members: &m_X12ValidationRules, Type: smithy.ShapeTypeList, Ext: &eX12ValidationOptions_validationRules})
-var sX12ValidationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12ValidationRule, Members: &mX12ValidationRule, Type: smithy.ShapeTypeUnion, Ext: &eX12ValidationRule})
-var sX12ValidationRule_codeListValidationRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeListValidationRule", ID: &iX12CodeListValidationRule, Members: &mX12CodeListValidationRule, Type: smithy.ShapeTypeStructure, Ext: &eX12ValidationRule_codeListValidationRule})
-var sX12ValidationRule_elementLengthValidationRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "elementLengthValidationRule", ID: &iX12ElementLengthValidationRule, Members: &mX12ElementLengthValidationRule, Type: smithy.ShapeTypeStructure, Ext: &eX12ValidationRule_elementLengthValidationRule})
-var sX12ValidationRule_elementRequirementValidationRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "elementRequirementValidationRule", ID: &iX12ElementRequirementValidationRule, Members: &mX12ElementRequirementValidationRule, Type: smithy.ShapeTypeStructure, Ext: &eX12ValidationRule_elementRequirementValidationRule})
-var s_X12ValidationRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_X12ValidationRules, Members: &m_X12ValidationRules, Type: smithy.ShapeTypeList, Ext: &e_X12ValidationRules})
-var s_X12ValidationRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iX12ValidationRule, Members: &mX12ValidationRule, Type: smithy.ShapeTypeUnion, Ext: &e_X12ValidationRules_member})
-var sX12Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX12Version, Members: &mX12Version, Type: smithy.ShapeTypeEnum, Ext: &eX12Version})
-var sX12Version_VERSION_4010 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERSION_4010", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12Version_VERSION_4010})
-var sX12Version_VERSION_4030 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERSION_4030", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12Version_VERSION_4030})
-var sX12Version_VERSION_4050 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERSION_4050", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12Version_VERSION_4050})
-var sX12Version_VERSION_4060 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERSION_4060", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12Version_VERSION_4060})
-var sX12Version_VERSION_5010 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERSION_5010", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12Version_VERSION_5010})
-var sX12Version_VERSION_5010_HIPAA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERSION_5010_HIPAA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eX12Version_VERSION_5010_HIPAA})
-var sCreateCapabilityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCapabilityRequest, Members: &mCreateCapabilityRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCapabilityRequest})
-var sCreateCapabilityRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &eCreateCapabilityRequest_name})
-var sCreateCapabilityRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCapabilityType, Members: &mCapabilityType, Type: smithy.ShapeTypeEnum, Ext: &eCreateCapabilityRequest_type})
-var sCreateCapabilityRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iCapabilityConfiguration, Members: &mCapabilityConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateCapabilityRequest_configuration})
-var sCreateCapabilityRequest_instructionsDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instructionsDocuments", ID: &i_InstructionsDocuments, Members: &m_InstructionsDocuments, Type: smithy.ShapeTypeList, Ext: &eCreateCapabilityRequest_instructionsDocuments})
-var sCreateCapabilityRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateCapabilityRequest_clientToken})
-var sCreateCapabilityRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateCapabilityRequest_tags})
-var sCreateCapabilityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCapabilityResponse, Members: &mCreateCapabilityResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCapabilityResponse})
-var sCreateCapabilityResponse_capabilityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityId", ID: &i_CapabilityId, Type: smithy.ShapeTypeString, Ext: &eCreateCapabilityResponse_capabilityId})
-var sCreateCapabilityResponse_capabilityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateCapabilityResponse_capabilityArn})
-var sCreateCapabilityResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &eCreateCapabilityResponse_name})
-var sCreateCapabilityResponse_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCapabilityType, Members: &mCapabilityType, Type: smithy.ShapeTypeEnum, Ext: &eCreateCapabilityResponse_type})
-var sCreateCapabilityResponse_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iCapabilityConfiguration, Members: &mCapabilityConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateCapabilityResponse_configuration})
-var sCreateCapabilityResponse_instructionsDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instructionsDocuments", ID: &i_InstructionsDocuments, Members: &m_InstructionsDocuments, Type: smithy.ShapeTypeList, Ext: &eCreateCapabilityResponse_instructionsDocuments})
-var sCreateCapabilityResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateCapabilityResponse_createdAt})
-var sCreatePartnershipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePartnershipRequest, Members: &mCreatePartnershipRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePartnershipRequest})
-var sCreatePartnershipRequest_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipRequest_profileId})
-var sCreatePartnershipRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PartnerName, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipRequest_name})
-var sCreatePartnershipRequest_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipRequest_email})
-var sCreatePartnershipRequest_phone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phone", ID: &i_Phone, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipRequest_phone})
-var sCreatePartnershipRequest_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_PartnershipCapabilities, Members: &m_PartnershipCapabilities, Type: smithy.ShapeTypeList, Ext: &eCreatePartnershipRequest_capabilities})
-var sCreatePartnershipRequest_capabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityOptions", ID: &iCapabilityOptions, Members: &mCapabilityOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreatePartnershipRequest_capabilityOptions})
-var sCreatePartnershipRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipRequest_clientToken})
-var sCreatePartnershipRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreatePartnershipRequest_tags})
-var sCreatePartnershipResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePartnershipResponse, Members: &mCreatePartnershipResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePartnershipResponse})
-var sCreatePartnershipResponse_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipResponse_profileId})
-var sCreatePartnershipResponse_partnershipId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnershipId", ID: &i_PartnershipId, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipResponse_partnershipId})
-var sCreatePartnershipResponse_partnershipArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnershipArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipResponse_partnershipArn})
-var sCreatePartnershipResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PartnerName, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipResponse_name})
-var sCreatePartnershipResponse_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipResponse_email})
-var sCreatePartnershipResponse_phone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phone", ID: &i_Phone, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipResponse_phone})
-var sCreatePartnershipResponse_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_PartnershipCapabilities, Members: &m_PartnershipCapabilities, Type: smithy.ShapeTypeList, Ext: &eCreatePartnershipResponse_capabilities})
-var sCreatePartnershipResponse_capabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityOptions", ID: &iCapabilityOptions, Members: &mCapabilityOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreatePartnershipResponse_capabilityOptions})
-var sCreatePartnershipResponse_tradingPartnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tradingPartnerId", ID: &i_TradingPartnerId, Type: smithy.ShapeTypeString, Ext: &eCreatePartnershipResponse_tradingPartnerId})
-var sCreatePartnershipResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eCreatePartnershipResponse_createdAt})
-var sCreateProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProfileRequest, Members: &mCreateProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProfileRequest})
-var sCreateProfileRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eCreateProfileRequest_name})
-var sCreateProfileRequest_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCreateProfileRequest_email})
-var sCreateProfileRequest_phone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phone", ID: &i_Phone, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCreateProfileRequest_phone})
-var sCreateProfileRequest_businessName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessName", ID: &i_BusinessName, Type: smithy.ShapeTypeString, Ext: &eCreateProfileRequest_businessName})
-var sCreateProfileRequest_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeEnum, Ext: &eCreateProfileRequest_logging})
-var sCreateProfileRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateProfileRequest_clientToken})
-var sCreateProfileRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateProfileRequest_tags})
-var sCreateProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProfileResponse, Members: &mCreateProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProfileResponse})
-var sCreateProfileResponse_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Type: smithy.ShapeTypeString, Ext: &eCreateProfileResponse_profileId})
-var sCreateProfileResponse_profileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateProfileResponse_profileArn})
-var sCreateProfileResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eCreateProfileResponse_name})
-var sCreateProfileResponse_businessName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessName", ID: &i_BusinessName, Type: smithy.ShapeTypeString, Ext: &eCreateProfileResponse_businessName})
-var sCreateProfileResponse_phone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phone", ID: &i_Phone, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCreateProfileResponse_phone})
-var sCreateProfileResponse_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCreateProfileResponse_email})
-var sCreateProfileResponse_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeEnum, Ext: &eCreateProfileResponse_logging})
-var sCreateProfileResponse_logGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupName", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateProfileResponse_logGroupName})
-var sCreateProfileResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateProfileResponse_createdAt})
-var sCreateStarterMappingTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStarterMappingTemplateRequest, Members: &mCreateStarterMappingTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateStarterMappingTemplateRequest})
-var sCreateStarterMappingTemplateRequest_outputSampleLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSampleLocation", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eCreateStarterMappingTemplateRequest_outputSampleLocation})
-var sCreateStarterMappingTemplateRequest_mappingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingType", ID: &iMappingType, Members: &mMappingType, Type: smithy.ShapeTypeEnum, Ext: &eCreateStarterMappingTemplateRequest_mappingType})
-var sCreateStarterMappingTemplateRequest_templateDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateDetails", ID: &iTemplateDetails, Members: &mTemplateDetails, Type: smithy.ShapeTypeUnion, Ext: &eCreateStarterMappingTemplateRequest_templateDetails})
-var sCreateStarterMappingTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStarterMappingTemplateResponse, Members: &mCreateStarterMappingTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateStarterMappingTemplateResponse})
-var sCreateStarterMappingTemplateResponse_mappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingTemplate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateStarterMappingTemplateResponse_mappingTemplate})
-var sCreateTransformerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTransformerRequest, Members: &mCreateTransformerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTransformerRequest})
-var sCreateTransformerRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TransformerName, Type: smithy.ShapeTypeString, Ext: &eCreateTransformerRequest_name})
-var sCreateTransformerRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateTransformerRequest_clientToken})
-var sCreateTransformerRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateTransformerRequest_tags})
-var sCreateTransformerRequest_fileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileFormat", ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eCreateTransformerRequest_fileFormat})
-var sCreateTransformerRequest_mappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingTemplate", ID: &i_MappingTemplate, Type: smithy.ShapeTypeString, Ext: &eCreateTransformerRequest_mappingTemplate})
-var sCreateTransformerRequest_ediType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ediType", ID: &iEdiType, Members: &mEdiType, Type: smithy.ShapeTypeUnion, Ext: &eCreateTransformerRequest_ediType})
-var sCreateTransformerRequest_sampleDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocument", ID: &i_FileLocation, Type: smithy.ShapeTypeString, Ext: &eCreateTransformerRequest_sampleDocument})
-var sCreateTransformerRequest_inputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputConversion", ID: &iInputConversion, Members: &mInputConversion, Type: smithy.ShapeTypeStructure, Ext: &eCreateTransformerRequest_inputConversion})
-var sCreateTransformerRequest_mapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mapping", ID: &iMapping, Members: &mMapping, Type: smithy.ShapeTypeStructure, Ext: &eCreateTransformerRequest_mapping})
-var sCreateTransformerRequest_outputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConversion", ID: &iOutputConversion, Members: &mOutputConversion, Type: smithy.ShapeTypeStructure, Ext: &eCreateTransformerRequest_outputConversion})
-var sCreateTransformerRequest_sampleDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocuments", ID: &iSampleDocuments, Members: &mSampleDocuments, Type: smithy.ShapeTypeStructure, Ext: &eCreateTransformerRequest_sampleDocuments})
-var sCreateTransformerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTransformerResponse, Members: &mCreateTransformerResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTransformerResponse})
-var sCreateTransformerResponse_transformerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerId", ID: &i_TransformerId, Type: smithy.ShapeTypeString, Ext: &eCreateTransformerResponse_transformerId})
-var sCreateTransformerResponse_transformerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateTransformerResponse_transformerArn})
-var sCreateTransformerResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TransformerName, Type: smithy.ShapeTypeString, Ext: &eCreateTransformerResponse_name})
-var sCreateTransformerResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTransformerStatus, Members: &mTransformerStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateTransformerResponse_status})
-var sCreateTransformerResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateTransformerResponse_createdAt})
-var sCreateTransformerResponse_fileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileFormat", ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eCreateTransformerResponse_fileFormat})
-var sCreateTransformerResponse_mappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingTemplate", ID: &i_MappingTemplate, Type: smithy.ShapeTypeString, Ext: &eCreateTransformerResponse_mappingTemplate})
-var sCreateTransformerResponse_ediType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ediType", ID: &iEdiType, Members: &mEdiType, Type: smithy.ShapeTypeUnion, Ext: &eCreateTransformerResponse_ediType})
-var sCreateTransformerResponse_sampleDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocument", ID: &i_FileLocation, Type: smithy.ShapeTypeString, Ext: &eCreateTransformerResponse_sampleDocument})
-var sCreateTransformerResponse_inputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputConversion", ID: &iInputConversion, Members: &mInputConversion, Type: smithy.ShapeTypeStructure, Ext: &eCreateTransformerResponse_inputConversion})
-var sCreateTransformerResponse_mapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mapping", ID: &iMapping, Members: &mMapping, Type: smithy.ShapeTypeStructure, Ext: &eCreateTransformerResponse_mapping})
-var sCreateTransformerResponse_outputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConversion", ID: &iOutputConversion, Members: &mOutputConversion, Type: smithy.ShapeTypeStructure, Ext: &eCreateTransformerResponse_outputConversion})
-var sCreateTransformerResponse_sampleDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocuments", ID: &iSampleDocuments, Members: &mSampleDocuments, Type: smithy.ShapeTypeStructure, Ext: &eCreateTransformerResponse_sampleDocuments})
-var sDeleteCapabilityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCapabilityRequest, Members: &mDeleteCapabilityRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCapabilityRequest})
-var sDeleteCapabilityRequest_capabilityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityId", ID: &i_CapabilityId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eDeleteCapabilityRequest_capabilityId})
-var sDeletePartnershipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePartnershipRequest, Members: &mDeletePartnershipRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePartnershipRequest})
-var sDeletePartnershipRequest_partnershipId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnershipId", ID: &i_PartnershipId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eDeletePartnershipRequest_partnershipId})
-var sDeleteProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProfileRequest, Members: &mDeleteProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProfileRequest})
-var sDeleteProfileRequest_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eDeleteProfileRequest_profileId})
-var sDeleteTransformerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTransformerRequest, Members: &mDeleteTransformerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTransformerRequest})
-var sDeleteTransformerRequest_transformerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerId", ID: &i_TransformerId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eDeleteTransformerRequest_transformerId})
-var sGenerateMappingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMappingRequest, Members: &mGenerateMappingRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMappingRequest})
-var sGenerateMappingRequest_inputFileContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputFileContent", ID: &i_GenerateMappingInputFileContent, Type: smithy.ShapeTypeString, Ext: &eGenerateMappingRequest_inputFileContent})
-var sGenerateMappingRequest_outputFileContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputFileContent", ID: &i_GenerateMappingOutputFileContent, Type: smithy.ShapeTypeString, Ext: &eGenerateMappingRequest_outputFileContent})
-var sGenerateMappingRequest_mappingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingType", ID: &iMappingType, Members: &mMappingType, Type: smithy.ShapeTypeEnum, Ext: &eGenerateMappingRequest_mappingType})
-var sGenerateMappingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMappingResponse, Members: &mGenerateMappingResponse, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMappingResponse})
-var sGenerateMappingResponse_mappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingTemplate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGenerateMappingResponse_mappingTemplate})
-var sGenerateMappingResponse_mappingAccuracy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingAccuracy", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eGenerateMappingResponse_mappingAccuracy})
-var sGetCapabilityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCapabilityRequest, Members: &mGetCapabilityRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCapabilityRequest})
-var sGetCapabilityRequest_capabilityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityId", ID: &i_CapabilityId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eGetCapabilityRequest_capabilityId})
-var sGetCapabilityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCapabilityResponse, Members: &mGetCapabilityResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCapabilityResponse})
-var sGetCapabilityResponse_capabilityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityId", ID: &i_CapabilityId, Type: smithy.ShapeTypeString, Ext: &eGetCapabilityResponse_capabilityId})
-var sGetCapabilityResponse_capabilityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetCapabilityResponse_capabilityArn})
-var sGetCapabilityResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &eGetCapabilityResponse_name})
-var sGetCapabilityResponse_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCapabilityType, Members: &mCapabilityType, Type: smithy.ShapeTypeEnum, Ext: &eGetCapabilityResponse_type})
-var sGetCapabilityResponse_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iCapabilityConfiguration, Members: &mCapabilityConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetCapabilityResponse_configuration})
-var sGetCapabilityResponse_instructionsDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instructionsDocuments", ID: &i_InstructionsDocuments, Members: &m_InstructionsDocuments, Type: smithy.ShapeTypeList, Ext: &eGetCapabilityResponse_instructionsDocuments})
-var sGetCapabilityResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCapabilityResponse_createdAt})
-var sGetCapabilityResponse_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCapabilityResponse_modifiedAt})
-var sGetPartnershipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPartnershipRequest, Members: &mGetPartnershipRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPartnershipRequest})
-var sGetPartnershipRequest_partnershipId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnershipId", ID: &i_PartnershipId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eGetPartnershipRequest_partnershipId})
-var sGetPartnershipResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPartnershipResponse, Members: &mGetPartnershipResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPartnershipResponse})
-var sGetPartnershipResponse_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Type: smithy.ShapeTypeString, Ext: &eGetPartnershipResponse_profileId})
-var sGetPartnershipResponse_partnershipId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnershipId", ID: &i_PartnershipId, Type: smithy.ShapeTypeString, Ext: &eGetPartnershipResponse_partnershipId})
-var sGetPartnershipResponse_partnershipArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnershipArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetPartnershipResponse_partnershipArn})
-var sGetPartnershipResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PartnerName, Type: smithy.ShapeTypeString, Ext: &eGetPartnershipResponse_name})
-var sGetPartnershipResponse_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eGetPartnershipResponse_email})
-var sGetPartnershipResponse_phone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phone", ID: &i_Phone, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eGetPartnershipResponse_phone})
-var sGetPartnershipResponse_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_PartnershipCapabilities, Members: &m_PartnershipCapabilities, Type: smithy.ShapeTypeList, Ext: &eGetPartnershipResponse_capabilities})
-var sGetPartnershipResponse_capabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityOptions", ID: &iCapabilityOptions, Members: &mCapabilityOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetPartnershipResponse_capabilityOptions})
-var sGetPartnershipResponse_tradingPartnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tradingPartnerId", ID: &i_TradingPartnerId, Type: smithy.ShapeTypeString, Ext: &eGetPartnershipResponse_tradingPartnerId})
-var sGetPartnershipResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPartnershipResponse_createdAt})
-var sGetPartnershipResponse_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPartnershipResponse_modifiedAt})
-var sGetProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfileRequest, Members: &mGetProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileRequest})
-var sGetProfileRequest_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eGetProfileRequest_profileId})
-var sGetProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfileResponse, Members: &mGetProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileResponse})
-var sGetProfileResponse_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Type: smithy.ShapeTypeString, Ext: &eGetProfileResponse_profileId})
-var sGetProfileResponse_profileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetProfileResponse_profileArn})
-var sGetProfileResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eGetProfileResponse_name})
-var sGetProfileResponse_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eGetProfileResponse_email})
-var sGetProfileResponse_phone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phone", ID: &i_Phone, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eGetProfileResponse_phone})
-var sGetProfileResponse_businessName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessName", ID: &i_BusinessName, Type: smithy.ShapeTypeString, Ext: &eGetProfileResponse_businessName})
-var sGetProfileResponse_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeEnum, Ext: &eGetProfileResponse_logging})
-var sGetProfileResponse_logGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupName", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eGetProfileResponse_logGroupName})
-var sGetProfileResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProfileResponse_createdAt})
-var sGetProfileResponse_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProfileResponse_modifiedAt})
-var sGetTransformerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTransformerRequest, Members: &mGetTransformerRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTransformerRequest})
-var sGetTransformerRequest_transformerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerId", ID: &i_TransformerId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eGetTransformerRequest_transformerId})
-var sGetTransformerJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTransformerJobRequest, Members: &mGetTransformerJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTransformerJobRequest})
-var sGetTransformerJobRequest_transformerJobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerJobId", ID: &i_TransformerJobId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eGetTransformerJobRequest_transformerJobId})
-var sGetTransformerJobRequest_transformerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerId", ID: &i_TransformerId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetTransformerJobRequest_transformerId})
-var sGetTransformerJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTransformerJobResponse, Members: &mGetTransformerJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTransformerJobResponse})
-var sGetTransformerJobResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTransformerJobStatus, Members: &mTransformerJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetTransformerJobResponse_status})
-var sGetTransformerJobResponse_outputFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputFiles", ID: &i_S3LocationList, Members: &m_S3LocationList, Type: smithy.ShapeTypeList, Ext: &eGetTransformerJobResponse_outputFiles})
-var sGetTransformerJobResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetTransformerJobResponse_message})
-var sGetTransformerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTransformerResponse, Members: &mGetTransformerResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTransformerResponse})
-var sGetTransformerResponse_transformerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerId", ID: &i_TransformerId, Type: smithy.ShapeTypeString, Ext: &eGetTransformerResponse_transformerId})
-var sGetTransformerResponse_transformerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetTransformerResponse_transformerArn})
-var sGetTransformerResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TransformerName, Type: smithy.ShapeTypeString, Ext: &eGetTransformerResponse_name})
-var sGetTransformerResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTransformerStatus, Members: &mTransformerStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetTransformerResponse_status})
-var sGetTransformerResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTransformerResponse_createdAt})
-var sGetTransformerResponse_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTransformerResponse_modifiedAt})
-var sGetTransformerResponse_fileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileFormat", ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetTransformerResponse_fileFormat})
-var sGetTransformerResponse_mappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingTemplate", ID: &i_MappingTemplate, Type: smithy.ShapeTypeString, Ext: &eGetTransformerResponse_mappingTemplate})
-var sGetTransformerResponse_ediType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ediType", ID: &iEdiType, Members: &mEdiType, Type: smithy.ShapeTypeUnion, Ext: &eGetTransformerResponse_ediType})
-var sGetTransformerResponse_sampleDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocument", ID: &i_FileLocation, Type: smithy.ShapeTypeString, Ext: &eGetTransformerResponse_sampleDocument})
-var sGetTransformerResponse_inputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputConversion", ID: &iInputConversion, Members: &mInputConversion, Type: smithy.ShapeTypeStructure, Ext: &eGetTransformerResponse_inputConversion})
-var sGetTransformerResponse_mapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mapping", ID: &iMapping, Members: &mMapping, Type: smithy.ShapeTypeStructure, Ext: &eGetTransformerResponse_mapping})
-var sGetTransformerResponse_outputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConversion", ID: &iOutputConversion, Members: &mOutputConversion, Type: smithy.ShapeTypeStructure, Ext: &eGetTransformerResponse_outputConversion})
-var sGetTransformerResponse_sampleDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocuments", ID: &iSampleDocuments, Members: &mSampleDocuments, Type: smithy.ShapeTypeStructure, Ext: &eGetTransformerResponse_sampleDocuments})
-var sListCapabilitiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCapabilitiesRequest, Members: &mListCapabilitiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCapabilitiesRequest})
-var sListCapabilitiesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PageToken, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListCapabilitiesRequest_nextToken})
-var sListCapabilitiesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eListCapabilitiesRequest_maxResults})
-var sListCapabilitiesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCapabilitiesResponse, Members: &mListCapabilitiesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCapabilitiesResponse})
-var sListCapabilitiesResponse_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eListCapabilitiesResponse_capabilities})
-var sListCapabilitiesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListCapabilitiesResponse_nextToken})
-var sListPartnershipsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPartnershipsRequest, Members: &mListPartnershipsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPartnershipsRequest})
-var sListPartnershipsRequest_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListPartnershipsRequest_profileId})
-var sListPartnershipsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PageToken, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListPartnershipsRequest_nextToken})
-var sListPartnershipsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eListPartnershipsRequest_maxResults})
-var sListPartnershipsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPartnershipsResponse, Members: &mListPartnershipsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPartnershipsResponse})
-var sListPartnershipsResponse_partnerships = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnerships", ID: &i_PartnershipList, Members: &m_PartnershipList, Type: smithy.ShapeTypeList, Ext: &eListPartnershipsResponse_partnerships})
-var sListPartnershipsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListPartnershipsResponse_nextToken})
-var sListProfilesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfilesRequest, Members: &mListProfilesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProfilesRequest})
-var sListProfilesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PageToken, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListProfilesRequest_nextToken})
-var sListProfilesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eListProfilesRequest_maxResults})
-var sListProfilesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfilesResponse, Members: &mListProfilesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProfilesResponse})
-var sListProfilesResponse_profiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profiles", ID: &i_ProfileList, Members: &m_ProfileList, Type: smithy.ShapeTypeList, Ext: &eListProfilesResponse_profiles})
-var sListProfilesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListProfilesResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceARN})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListTransformersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTransformersRequest, Members: &mListTransformersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTransformersRequest})
-var sListTransformersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PageToken, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListTransformersRequest_nextToken})
-var sListTransformersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eListTransformersRequest_maxResults})
-var sListTransformersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTransformersResponse, Members: &mListTransformersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTransformersResponse})
-var sListTransformersResponse_transformers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformers", ID: &i_TransformerList, Members: &m_TransformerList, Type: smithy.ShapeTypeList, Ext: &eListTransformersResponse_transformers})
-var sListTransformersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListTransformersResponse_nextToken})
-var sStartTransformerJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTransformerJobRequest, Members: &mStartTransformerJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartTransformerJobRequest})
-var sStartTransformerJobRequest_inputFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputFile", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eStartTransformerJobRequest_inputFile})
-var sStartTransformerJobRequest_outputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputLocation", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eStartTransformerJobRequest_outputLocation})
-var sStartTransformerJobRequest_transformerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerId", ID: &i_TransformerId, Type: smithy.ShapeTypeString, Ext: &eStartTransformerJobRequest_transformerId})
-var sStartTransformerJobRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartTransformerJobRequest_clientToken})
-var sStartTransformerJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTransformerJobResponse, Members: &mStartTransformerJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartTransformerJobResponse})
-var sStartTransformerJobResponse_transformerJobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerJobId", ID: &i_TransformerJobId, Type: smithy.ShapeTypeString, Ext: &eStartTransformerJobResponse_transformerJobId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceARN})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTestConversionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestConversionRequest, Members: &mTestConversionRequest, Type: smithy.ShapeTypeStructure, Ext: &eTestConversionRequest})
-var sTestConversionRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iConversionSource, Members: &mConversionSource, Type: smithy.ShapeTypeStructure, Ext: &eTestConversionRequest_source})
-var sTestConversionRequest_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &iConversionTarget, Members: &mConversionTarget, Type: smithy.ShapeTypeStructure, Ext: &eTestConversionRequest_target})
-var sTestConversionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestConversionResponse, Members: &mTestConversionResponse, Type: smithy.ShapeTypeStructure, Ext: &eTestConversionResponse})
-var sTestConversionResponse_convertedFileContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "convertedFileContent", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTestConversionResponse_convertedFileContent})
-var sTestConversionResponse_validationMessages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationMessages", ID: &i_ValidationMessages, Members: &m_ValidationMessages, Type: smithy.ShapeTypeList, Ext: &eTestConversionResponse_validationMessages})
-var sTestMappingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestMappingRequest, Members: &mTestMappingRequest, Type: smithy.ShapeTypeStructure, Ext: &eTestMappingRequest})
-var sTestMappingRequest_inputFileContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputFileContent", ID: &i_TestMappingInputFileContent, Type: smithy.ShapeTypeString, Ext: &eTestMappingRequest_inputFileContent})
-var sTestMappingRequest_mappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingTemplate", ID: &i_MappingTemplate, Type: smithy.ShapeTypeString, Ext: &eTestMappingRequest_mappingTemplate})
-var sTestMappingRequest_fileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileFormat", ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eTestMappingRequest_fileFormat})
-var sTestMappingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestMappingResponse, Members: &mTestMappingResponse, Type: smithy.ShapeTypeStructure, Ext: &eTestMappingResponse})
-var sTestMappingResponse_mappedFileContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappedFileContent", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTestMappingResponse_mappedFileContent})
-var sTestParsingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestParsingRequest, Members: &mTestParsingRequest, Type: smithy.ShapeTypeStructure, Ext: &eTestParsingRequest})
-var sTestParsingRequest_inputFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputFile", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eTestParsingRequest_inputFile})
-var sTestParsingRequest_fileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileFormat", ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eTestParsingRequest_fileFormat})
-var sTestParsingRequest_ediType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ediType", ID: &iEdiType, Members: &mEdiType, Type: smithy.ShapeTypeUnion, Ext: &eTestParsingRequest_ediType})
-var sTestParsingRequest_advancedOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "advancedOptions", ID: &iAdvancedOptions, Members: &mAdvancedOptions, Type: smithy.ShapeTypeStructure, Ext: &eTestParsingRequest_advancedOptions})
-var sTestParsingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestParsingResponse, Members: &mTestParsingResponse, Type: smithy.ShapeTypeStructure, Ext: &eTestParsingResponse})
-var sTestParsingResponse_parsedFileContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parsedFileContent", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTestParsingResponse_parsedFileContent})
-var sTestParsingResponse_parsedSplitFileContents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parsedSplitFileContents", ID: &i_ParsedSplitFileContentsList, Members: &m_ParsedSplitFileContentsList, Type: smithy.ShapeTypeList, Ext: &eTestParsingResponse_parsedSplitFileContents})
-var sTestParsingResponse_validationMessages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationMessages", ID: &i_ValidationMessages, Members: &m_ValidationMessages, Type: smithy.ShapeTypeList, Ext: &eTestParsingResponse_validationMessages})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceARN})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t47, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUpdateCapabilityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCapabilityRequest, Members: &mUpdateCapabilityRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCapabilityRequest})
-var sUpdateCapabilityRequest_capabilityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityId", ID: &i_CapabilityId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eUpdateCapabilityRequest_capabilityId})
-var sUpdateCapabilityRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &eUpdateCapabilityRequest_name})
-var sUpdateCapabilityRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iCapabilityConfiguration, Members: &mCapabilityConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateCapabilityRequest_configuration})
-var sUpdateCapabilityRequest_instructionsDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instructionsDocuments", ID: &i_InstructionsDocuments, Members: &m_InstructionsDocuments, Type: smithy.ShapeTypeList, Ext: &eUpdateCapabilityRequest_instructionsDocuments})
-var sUpdateCapabilityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCapabilityResponse, Members: &mUpdateCapabilityResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCapabilityResponse})
-var sUpdateCapabilityResponse_capabilityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityId", ID: &i_CapabilityId, Type: smithy.ShapeTypeString, Ext: &eUpdateCapabilityResponse_capabilityId})
-var sUpdateCapabilityResponse_capabilityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateCapabilityResponse_capabilityArn})
-var sUpdateCapabilityResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &eUpdateCapabilityResponse_name})
-var sUpdateCapabilityResponse_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCapabilityType, Members: &mCapabilityType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCapabilityResponse_type})
-var sUpdateCapabilityResponse_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iCapabilityConfiguration, Members: &mCapabilityConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateCapabilityResponse_configuration})
-var sUpdateCapabilityResponse_instructionsDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instructionsDocuments", ID: &i_InstructionsDocuments, Members: &m_InstructionsDocuments, Type: smithy.ShapeTypeList, Ext: &eUpdateCapabilityResponse_instructionsDocuments})
-var sUpdateCapabilityResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateCapabilityResponse_createdAt})
-var sUpdateCapabilityResponse_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateCapabilityResponse_modifiedAt})
-var sUpdatePartnershipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePartnershipRequest, Members: &mUpdatePartnershipRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePartnershipRequest})
-var sUpdatePartnershipRequest_partnershipId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnershipId", ID: &i_PartnershipId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eUpdatePartnershipRequest_partnershipId})
-var sUpdatePartnershipRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PartnerName, Type: smithy.ShapeTypeString, Ext: &eUpdatePartnershipRequest_name})
-var sUpdatePartnershipRequest_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_PartnershipCapabilities, Members: &m_PartnershipCapabilities, Type: smithy.ShapeTypeList, Ext: &eUpdatePartnershipRequest_capabilities})
-var sUpdatePartnershipRequest_capabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityOptions", ID: &iCapabilityOptions, Members: &mCapabilityOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePartnershipRequest_capabilityOptions})
-var sUpdatePartnershipResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePartnershipResponse, Members: &mUpdatePartnershipResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePartnershipResponse})
-var sUpdatePartnershipResponse_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Type: smithy.ShapeTypeString, Ext: &eUpdatePartnershipResponse_profileId})
-var sUpdatePartnershipResponse_partnershipId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnershipId", ID: &i_PartnershipId, Type: smithy.ShapeTypeString, Ext: &eUpdatePartnershipResponse_partnershipId})
-var sUpdatePartnershipResponse_partnershipArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnershipArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePartnershipResponse_partnershipArn})
-var sUpdatePartnershipResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PartnerName, Type: smithy.ShapeTypeString, Ext: &eUpdatePartnershipResponse_name})
-var sUpdatePartnershipResponse_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eUpdatePartnershipResponse_email})
-var sUpdatePartnershipResponse_phone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phone", ID: &i_Phone, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eUpdatePartnershipResponse_phone})
-var sUpdatePartnershipResponse_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_PartnershipCapabilities, Members: &m_PartnershipCapabilities, Type: smithy.ShapeTypeList, Ext: &eUpdatePartnershipResponse_capabilities})
-var sUpdatePartnershipResponse_capabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilityOptions", ID: &iCapabilityOptions, Members: &mCapabilityOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePartnershipResponse_capabilityOptions})
-var sUpdatePartnershipResponse_tradingPartnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tradingPartnerId", ID: &i_TradingPartnerId, Type: smithy.ShapeTypeString, Ext: &eUpdatePartnershipResponse_tradingPartnerId})
-var sUpdatePartnershipResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdatePartnershipResponse_createdAt})
-var sUpdatePartnershipResponse_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdatePartnershipResponse_modifiedAt})
-var sUpdateProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileRequest, Members: &mUpdateProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileRequest})
-var sUpdateProfileRequest_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileRequest_profileId})
-var sUpdateProfileRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileRequest_name})
-var sUpdateProfileRequest_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileRequest_email})
-var sUpdateProfileRequest_phone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phone", ID: &i_Phone, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileRequest_phone})
-var sUpdateProfileRequest_businessName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessName", ID: &i_BusinessName, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileRequest_businessName})
-var sUpdateProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileResponse, Members: &mUpdateProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileResponse})
-var sUpdateProfileResponse_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileId, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileResponse_profileId})
-var sUpdateProfileResponse_profileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileResponse_profileArn})
-var sUpdateProfileResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileResponse_name})
-var sUpdateProfileResponse_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileResponse_email})
-var sUpdateProfileResponse_phone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phone", ID: &i_Phone, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileResponse_phone})
-var sUpdateProfileResponse_businessName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessName", ID: &i_BusinessName, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileResponse_businessName})
-var sUpdateProfileResponse_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProfileResponse_logging})
-var sUpdateProfileResponse_logGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupName", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileResponse_logGroupName})
-var sUpdateProfileResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateProfileResponse_createdAt})
-var sUpdateProfileResponse_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateProfileResponse_modifiedAt})
-var sUpdateTransformerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTransformerRequest, Members: &mUpdateTransformerRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTransformerRequest})
-var sUpdateTransformerRequest_transformerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerId", ID: &i_TransformerId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eUpdateTransformerRequest_transformerId})
-var sUpdateTransformerRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TransformerName, Type: smithy.ShapeTypeString, Ext: &eUpdateTransformerRequest_name})
-var sUpdateTransformerRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTransformerStatus, Members: &mTransformerStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateTransformerRequest_status})
-var sUpdateTransformerRequest_fileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileFormat", ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eUpdateTransformerRequest_fileFormat})
-var sUpdateTransformerRequest_mappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingTemplate", ID: &i_MappingTemplate, Type: smithy.ShapeTypeString, Ext: &eUpdateTransformerRequest_mappingTemplate})
-var sUpdateTransformerRequest_ediType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ediType", ID: &iEdiType, Members: &mEdiType, Type: smithy.ShapeTypeUnion, Ext: &eUpdateTransformerRequest_ediType})
-var sUpdateTransformerRequest_sampleDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocument", ID: &i_FileLocation, Type: smithy.ShapeTypeString, Ext: &eUpdateTransformerRequest_sampleDocument})
-var sUpdateTransformerRequest_inputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputConversion", ID: &iInputConversion, Members: &mInputConversion, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTransformerRequest_inputConversion})
-var sUpdateTransformerRequest_mapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mapping", ID: &iMapping, Members: &mMapping, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTransformerRequest_mapping})
-var sUpdateTransformerRequest_outputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConversion", ID: &iOutputConversion, Members: &mOutputConversion, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTransformerRequest_outputConversion})
-var sUpdateTransformerRequest_sampleDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocuments", ID: &iSampleDocuments, Members: &mSampleDocuments, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTransformerRequest_sampleDocuments})
-var sUpdateTransformerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTransformerResponse, Members: &mUpdateTransformerResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTransformerResponse})
-var sUpdateTransformerResponse_transformerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerId", ID: &i_TransformerId, Type: smithy.ShapeTypeString, Ext: &eUpdateTransformerResponse_transformerId})
-var sUpdateTransformerResponse_transformerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformerArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateTransformerResponse_transformerArn})
-var sUpdateTransformerResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TransformerName, Type: smithy.ShapeTypeString, Ext: &eUpdateTransformerResponse_name})
-var sUpdateTransformerResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTransformerStatus, Members: &mTransformerStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateTransformerResponse_status})
-var sUpdateTransformerResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreatedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateTransformerResponse_createdAt})
-var sUpdateTransformerResponse_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_ModifiedDate, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateTransformerResponse_modifiedAt})
-var sUpdateTransformerResponse_fileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileFormat", ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eUpdateTransformerResponse_fileFormat})
-var sUpdateTransformerResponse_mappingTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingTemplate", ID: &i_MappingTemplate, Type: smithy.ShapeTypeString, Ext: &eUpdateTransformerResponse_mappingTemplate})
-var sUpdateTransformerResponse_ediType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ediType", ID: &iEdiType, Members: &mEdiType, Type: smithy.ShapeTypeUnion, Ext: &eUpdateTransformerResponse_ediType})
-var sUpdateTransformerResponse_sampleDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocument", ID: &i_FileLocation, Type: smithy.ShapeTypeString, Ext: &eUpdateTransformerResponse_sampleDocument})
-var sUpdateTransformerResponse_inputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputConversion", ID: &iInputConversion, Members: &mInputConversion, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTransformerResponse_inputConversion})
-var sUpdateTransformerResponse_mapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mapping", ID: &iMapping, Members: &mMapping, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTransformerResponse_mapping})
-var sUpdateTransformerResponse_outputConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConversion", ID: &iOutputConversion, Members: &mOutputConversion, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTransformerResponse_outputConversion})
-var sUpdateTransformerResponse_sampleDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleDocuments", ID: &iSampleDocuments, Members: &mSampleDocuments, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTransformerResponse_sampleDocuments})
-
-var CreateCapability = &sCreateCapability
-
-var CreatePartnership = &sCreatePartnership
-
-var CreateProfile = &sCreateProfile
-
-var CreateStarterMappingTemplate = &sCreateStarterMappingTemplate
-
-var CreateTransformer = &sCreateTransformer
-
-var DeleteCapability = &sDeleteCapability
-
-var DeletePartnership = &sDeletePartnership
-
-var DeleteProfile = &sDeleteProfile
-
-var DeleteTransformer = &sDeleteTransformer
-
-var GenerateMapping = &sGenerateMapping
-
-var GetCapability = &sGetCapability
-
-var GetPartnership = &sGetPartnership
-
-var GetProfile = &sGetProfile
-
-var GetTransformer = &sGetTransformer
-
-var GetTransformerJob = &sGetTransformerJob
-
-var ListCapabilities = &sListCapabilities
-
-var ListPartnerships = &sListPartnerships
-
-var ListProfiles = &sListProfiles
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTransformers = &sListTransformers
-
-var StartTransformerJob = &sStartTransformerJob
-
-var TagResource = &sTagResource
-
-var TestConversion = &sTestConversion
-
-var TestMapping = &sTestMapping
-
-var TestParsing = &sTestParsing
-
-var UntagResource = &sUntagResource
-
-var UpdateCapability = &sUpdateCapability
-
-var UpdatePartnership = &sUpdatePartnership
-
-var UpdateProfile = &sUpdateProfile
-
-var UpdateTransformer = &sUpdateTransformer
-
-var _B2BI = &s_B2BI
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AdvancedOptions = &sAdvancedOptions
-var AdvancedOptions_x12 = &sAdvancedOptions_x12
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var _BucketName = &s_BucketName
-
-var _BusinessName = &s_BusinessName
-
-var CapabilityConfiguration = &sCapabilityConfiguration
-var CapabilityConfiguration_edi = &sCapabilityConfiguration_edi
-
-var CapabilityDirection = &sCapabilityDirection
-var CapabilityDirection_INBOUND = &sCapabilityDirection_INBOUND
-var CapabilityDirection_OUTBOUND = &sCapabilityDirection_OUTBOUND
-
-var _CapabilityId = &s_CapabilityId
-
-var _CapabilityList = &s_CapabilityList
-var _CapabilityList_member = &s_CapabilityList_member
-
-var _CapabilityName = &s_CapabilityName
-
-var CapabilityOptions = &sCapabilityOptions
-var CapabilityOptions_outboundEdi = &sCapabilityOptions_outboundEdi
-var CapabilityOptions_inboundEdi = &sCapabilityOptions_inboundEdi
-
-var CapabilitySummary = &sCapabilitySummary
-var CapabilitySummary_capabilityId = &sCapabilitySummary_capabilityId
-var CapabilitySummary_name = &sCapabilitySummary_name
-var CapabilitySummary_type = &sCapabilitySummary_type
-var CapabilitySummary_createdAt = &sCapabilitySummary_createdAt
-var CapabilitySummary_modifiedAt = &sCapabilitySummary_modifiedAt
-
-var CapabilityType = &sCapabilityType
-var CapabilityType_EDI = &sCapabilityType_EDI
-
-var _CodeList = &s_CodeList
-var _CodeList_member = &s_CodeList_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var ConversionSource = &sConversionSource
-var ConversionSource_fileFormat = &sConversionSource_fileFormat
-var ConversionSource_inputFile = &sConversionSource_inputFile
-
-var ConversionSourceFormat = &sConversionSourceFormat
-var ConversionSourceFormat_JSON = &sConversionSourceFormat_JSON
-var ConversionSourceFormat_XML = &sConversionSourceFormat_XML
-
-var ConversionTarget = &sConversionTarget
-var ConversionTarget_fileFormat = &sConversionTarget_fileFormat
-var ConversionTarget_formatDetails = &sConversionTarget_formatDetails
-var ConversionTarget_outputSampleFile = &sConversionTarget_outputSampleFile
-var ConversionTarget_advancedOptions = &sConversionTarget_advancedOptions
-
-var ConversionTargetFormat = &sConversionTargetFormat
-var ConversionTargetFormat_X12 = &sConversionTargetFormat_X12
-
-var ConversionTargetFormatDetails = &sConversionTargetFormatDetails
-var ConversionTargetFormatDetails_x12 = &sConversionTargetFormatDetails_x12
-
-var _CreatedDate = &s_CreatedDate
-
-var EdiConfiguration = &sEdiConfiguration
-var EdiConfiguration_capabilityDirection = &sEdiConfiguration_capabilityDirection
-var EdiConfiguration_type = &sEdiConfiguration_type
-var EdiConfiguration_inputLocation = &sEdiConfiguration_inputLocation
-var EdiConfiguration_outputLocation = &sEdiConfiguration_outputLocation
-var EdiConfiguration_transformerId = &sEdiConfiguration_transformerId
-
-var EdiType = &sEdiType
-var EdiType_x12Details = &sEdiType_x12Details
-
-var _ElementId = &s_ElementId
-
-var _ElementPosition = &s_ElementPosition
-
-var ElementRequirement = &sElementRequirement
-var ElementRequirement_OPTIONAL = &sElementRequirement_OPTIONAL
-var ElementRequirement_MANDATORY = &sElementRequirement_MANDATORY
-
-var _Email = &s_Email
-
-var _ErrorMessage = &s_ErrorMessage
-
-var FileFormat = &sFileFormat
-var FileFormat_XML = &sFileFormat_XML
-var FileFormat_JSON = &sFileFormat_JSON
-var FileFormat_NOT_USED = &sFileFormat_NOT_USED
-
-var _FileLocation = &s_FileLocation
-
-var FormatOptions = &sFormatOptions
-var FormatOptions_x12 = &sFormatOptions_x12
-
-var FromFormat = &sFromFormat
-var FromFormat_X12 = &sFromFormat_X12
-
-var _GenerateMappingInputFileContent = &s_GenerateMappingInputFileContent
-
-var _GenerateMappingOutputFileContent = &s_GenerateMappingOutputFileContent
-
-var InboundEdiOptions = &sInboundEdiOptions
-var InboundEdiOptions_x12 = &sInboundEdiOptions_x12
-
-var InputConversion = &sInputConversion
-var InputConversion_fromFormat = &sInputConversion_fromFormat
-var InputConversion_formatOptions = &sInputConversion_formatOptions
-var InputConversion_advancedOptions = &sInputConversion_advancedOptions
-
-var InputFileSource = &sInputFileSource
-var InputFileSource_fileContent = &sInputFileSource_fileContent
-
-var _InstructionsDocuments = &s_InstructionsDocuments
-var _InstructionsDocuments_member = &s_InstructionsDocuments_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var _KeyList = &s_KeyList
-var _KeyList_member = &s_KeyList_member
-
-var _LineLength = &s_LineLength
-
-var LineTerminator = &sLineTerminator
-var LineTerminator_CRLF = &sLineTerminator_CRLF
-var LineTerminator_LF = &sLineTerminator_LF
-var LineTerminator_CR = &sLineTerminator_CR
-
-var Logging = &sLogging
-var Logging_ENABLED = &sLogging_ENABLED
-var Logging_DISABLED = &sLogging_DISABLED
-
-var _LogGroupName = &s_LogGroupName
-
-var Mapping = &sMapping
-var Mapping_templateLanguage = &sMapping_templateLanguage
-var Mapping_template = &sMapping_template
-
-var _MappingTemplate = &s_MappingTemplate
-
-var MappingTemplateLanguage = &sMappingTemplateLanguage
-var MappingTemplateLanguage_XSLT = &sMappingTemplateLanguage_XSLT
-var MappingTemplateLanguage_JSONATA = &sMappingTemplateLanguage_JSONATA
-
-var MappingType = &sMappingType
-var MappingType_JSONATA = &sMappingType_JSONATA
-var MappingType_XSLT = &sMappingType_XSLT
-
-var _MaxResults = &s_MaxResults
-
-var _ModifiedDate = &s_ModifiedDate
-
-var OutboundEdiOptions = &sOutboundEdiOptions
-var OutboundEdiOptions_x12 = &sOutboundEdiOptions_x12
-
-var OutputConversion = &sOutputConversion
-var OutputConversion_toFormat = &sOutputConversion_toFormat
-var OutputConversion_formatOptions = &sOutputConversion_formatOptions
-var OutputConversion_advancedOptions = &sOutputConversion_advancedOptions
-
-var OutputSampleFileSource = &sOutputSampleFileSource
-var OutputSampleFileSource_fileLocation = &sOutputSampleFileSource_fileLocation
-
-var _PageToken = &s_PageToken
-
-var _ParsedSplitFileContentsList = &s_ParsedSplitFileContentsList
-var _ParsedSplitFileContentsList_member = &s_ParsedSplitFileContentsList_member
-
-var _PartnerName = &s_PartnerName
-
-var _PartnershipCapabilities = &s_PartnershipCapabilities
-var _PartnershipCapabilities_member = &s_PartnershipCapabilities_member
-
-var _PartnershipId = &s_PartnershipId
-
-var _PartnershipList = &s_PartnershipList
-var _PartnershipList_member = &s_PartnershipList_member
-
-var PartnershipSummary = &sPartnershipSummary
-var PartnershipSummary_profileId = &sPartnershipSummary_profileId
-var PartnershipSummary_partnershipId = &sPartnershipSummary_partnershipId
-var PartnershipSummary_name = &sPartnershipSummary_name
-var PartnershipSummary_capabilities = &sPartnershipSummary_capabilities
-var PartnershipSummary_capabilityOptions = &sPartnershipSummary_capabilityOptions
-var PartnershipSummary_tradingPartnerId = &sPartnershipSummary_tradingPartnerId
-var PartnershipSummary_createdAt = &sPartnershipSummary_createdAt
-var PartnershipSummary_modifiedAt = &sPartnershipSummary_modifiedAt
-
-var _Phone = &s_Phone
-
-var _ProfileId = &s_ProfileId
-
-var _ProfileList = &s_ProfileList
-var _ProfileList_member = &s_ProfileList_member
-
-var _ProfileName = &s_ProfileName
-
-var ProfileSummary = &sProfileSummary
-var ProfileSummary_profileId = &sProfileSummary_profileId
-var ProfileSummary_name = &sProfileSummary_name
-var ProfileSummary_businessName = &sProfileSummary_businessName
-var ProfileSummary_logging = &sProfileSummary_logging
-var ProfileSummary_logGroupName = &sProfileSummary_logGroupName
-var ProfileSummary_createdAt = &sProfileSummary_createdAt
-var ProfileSummary_modifiedAt = &sProfileSummary_modifiedAt
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _S3Key = &s_S3Key
-
-var S3Location = &sS3Location
-var S3Location_bucketName = &sS3Location_bucketName
-var S3Location_key = &sS3Location_key
-
-var _S3LocationList = &s_S3LocationList
-var _S3LocationList_member = &s_S3LocationList_member
-
-var SampleDocumentKeys = &sSampleDocumentKeys
-var SampleDocumentKeys_input = &sSampleDocumentKeys_input
-var SampleDocumentKeys_output = &sSampleDocumentKeys_output
-
-var SampleDocuments = &sSampleDocuments
-var SampleDocuments_bucketName = &sSampleDocuments_bucketName
-var SampleDocuments_keys = &sSampleDocuments_keys
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _StartingFunctionalGroupControlNumber = &s_StartingFunctionalGroupControlNumber
-
-var _StartingInterchangeControlNumber = &s_StartingInterchangeControlNumber
-
-var _StartingTransactionSetControlNumber = &s_StartingTransactionSetControlNumber
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var TemplateDetails = &sTemplateDetails
-var TemplateDetails_x12 = &sTemplateDetails_x12
-
-var _TestMappingInputFileContent = &s_TestMappingInputFileContent
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var ToFormat = &sToFormat
-var ToFormat_X12 = &sToFormat_X12
-
-var _TradingPartnerId = &s_TradingPartnerId
-
-var _TransformerId = &s_TransformerId
-
-var _TransformerJobId = &s_TransformerJobId
-
-var TransformerJobStatus = &sTransformerJobStatus
-var TransformerJobStatus_RUNNING = &sTransformerJobStatus_RUNNING
-var TransformerJobStatus_SUCCEEDED = &sTransformerJobStatus_SUCCEEDED
-var TransformerJobStatus_FAILED = &sTransformerJobStatus_FAILED
-
-var _TransformerList = &s_TransformerList
-var _TransformerList_member = &s_TransformerList_member
-
-var _TransformerName = &s_TransformerName
-
-var TransformerStatus = &sTransformerStatus
-var TransformerStatus_ACTIVE = &sTransformerStatus_ACTIVE
-var TransformerStatus_INACTIVE = &sTransformerStatus_INACTIVE
-
-var TransformerSummary = &sTransformerSummary
-var TransformerSummary_transformerId = &sTransformerSummary_transformerId
-var TransformerSummary_name = &sTransformerSummary_name
-var TransformerSummary_status = &sTransformerSummary_status
-var TransformerSummary_createdAt = &sTransformerSummary_createdAt
-var TransformerSummary_modifiedAt = &sTransformerSummary_modifiedAt
-var TransformerSummary_fileFormat = &sTransformerSummary_fileFormat
-var TransformerSummary_mappingTemplate = &sTransformerSummary_mappingTemplate
-var TransformerSummary_ediType = &sTransformerSummary_ediType
-var TransformerSummary_sampleDocument = &sTransformerSummary_sampleDocument
-var TransformerSummary_inputConversion = &sTransformerSummary_inputConversion
-var TransformerSummary_mapping = &sTransformerSummary_mapping
-var TransformerSummary_outputConversion = &sTransformerSummary_outputConversion
-var TransformerSummary_sampleDocuments = &sTransformerSummary_sampleDocuments
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var _ValidationMessages = &s_ValidationMessages
-var _ValidationMessages_member = &s_ValidationMessages_member
-
-var WrapFormat = &sWrapFormat
-var WrapFormat_SEGMENT = &sWrapFormat_SEGMENT
-var WrapFormat_ONE_LINE = &sWrapFormat_ONE_LINE
-var WrapFormat_LINE_LENGTH = &sWrapFormat_LINE_LENGTH
-
-var WrapOptions = &sWrapOptions
-var WrapOptions_wrapBy = &sWrapOptions_wrapBy
-var WrapOptions_lineTerminator = &sWrapOptions_lineTerminator
-var WrapOptions_lineLength = &sWrapOptions_lineLength
-
-var X12AcknowledgmentOptions = &sX12AcknowledgmentOptions
-var X12AcknowledgmentOptions_functionalAcknowledgment = &sX12AcknowledgmentOptions_functionalAcknowledgment
-var X12AcknowledgmentOptions_technicalAcknowledgment = &sX12AcknowledgmentOptions_technicalAcknowledgment
-
-var _X12AcknowledgmentRequestedCode = &s_X12AcknowledgmentRequestedCode
-
-var X12AdvancedOptions = &sX12AdvancedOptions
-var X12AdvancedOptions_splitOptions = &sX12AdvancedOptions_splitOptions
-var X12AdvancedOptions_validationOptions = &sX12AdvancedOptions_validationOptions
-
-var _X12ApplicationReceiverCode = &s_X12ApplicationReceiverCode
-
-var _X12ApplicationSenderCode = &s_X12ApplicationSenderCode
-
-var X12CodeListValidationRule = &sX12CodeListValidationRule
-var X12CodeListValidationRule_elementId = &sX12CodeListValidationRule_elementId
-var X12CodeListValidationRule_codesToAdd = &sX12CodeListValidationRule_codesToAdd
-var X12CodeListValidationRule_codesToRemove = &sX12CodeListValidationRule_codesToRemove
-
-var _X12ComponentSeparator = &s_X12ComponentSeparator
-
-var X12ControlNumbers = &sX12ControlNumbers
-var X12ControlNumbers_startingInterchangeControlNumber = &sX12ControlNumbers_startingInterchangeControlNumber
-var X12ControlNumbers_startingFunctionalGroupControlNumber = &sX12ControlNumbers_startingFunctionalGroupControlNumber
-var X12ControlNumbers_startingTransactionSetControlNumber = &sX12ControlNumbers_startingTransactionSetControlNumber
-
-var _X12DataElementSeparator = &s_X12DataElementSeparator
-
-var X12Delimiters = &sX12Delimiters
-var X12Delimiters_componentSeparator = &sX12Delimiters_componentSeparator
-var X12Delimiters_dataElementSeparator = &sX12Delimiters_dataElementSeparator
-var X12Delimiters_segmentTerminator = &sX12Delimiters_segmentTerminator
-
-var X12Details = &sX12Details
-var X12Details_transactionSet = &sX12Details_transactionSet
-var X12Details_version = &sX12Details_version
-
-var X12ElementLengthValidationRule = &sX12ElementLengthValidationRule
-var X12ElementLengthValidationRule_elementId = &sX12ElementLengthValidationRule_elementId
-var X12ElementLengthValidationRule_maxLength = &sX12ElementLengthValidationRule_maxLength
-var X12ElementLengthValidationRule_minLength = &sX12ElementLengthValidationRule_minLength
-
-var X12ElementRequirementValidationRule = &sX12ElementRequirementValidationRule
-var X12ElementRequirementValidationRule_elementPosition = &sX12ElementRequirementValidationRule_elementPosition
-var X12ElementRequirementValidationRule_requirement = &sX12ElementRequirementValidationRule_requirement
-
-var X12Envelope = &sX12Envelope
-var X12Envelope_common = &sX12Envelope_common
-var X12Envelope_wrapOptions = &sX12Envelope_wrapOptions
-
-var X12FunctionalAcknowledgment = &sX12FunctionalAcknowledgment
-var X12FunctionalAcknowledgment_DO_NOT_GENERATE = &sX12FunctionalAcknowledgment_DO_NOT_GENERATE
-var X12FunctionalAcknowledgment_GENERATE_ALL_SEGMENTS = &sX12FunctionalAcknowledgment_GENERATE_ALL_SEGMENTS
-var X12FunctionalAcknowledgment_GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP = &sX12FunctionalAcknowledgment_GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP
-
-var X12FunctionalGroupHeaders = &sX12FunctionalGroupHeaders
-var X12FunctionalGroupHeaders_applicationSenderCode = &sX12FunctionalGroupHeaders_applicationSenderCode
-var X12FunctionalGroupHeaders_applicationReceiverCode = &sX12FunctionalGroupHeaders_applicationReceiverCode
-var X12FunctionalGroupHeaders_responsibleAgencyCode = &sX12FunctionalGroupHeaders_responsibleAgencyCode
-
-var X12GS05TimeFormat = &sX12GS05TimeFormat
-var X12GS05TimeFormat_HHMM = &sX12GS05TimeFormat_HHMM
-var X12GS05TimeFormat_HHMMSS = &sX12GS05TimeFormat_HHMMSS
-var X12GS05TimeFormat_HHMMSSDD = &sX12GS05TimeFormat_HHMMSSDD
-
-var _X12IdQualifier = &s_X12IdQualifier
-
-var X12InboundEdiOptions = &sX12InboundEdiOptions
-var X12InboundEdiOptions_acknowledgmentOptions = &sX12InboundEdiOptions_acknowledgmentOptions
-
-var X12InterchangeControlHeaders = &sX12InterchangeControlHeaders
-var X12InterchangeControlHeaders_senderIdQualifier = &sX12InterchangeControlHeaders_senderIdQualifier
-var X12InterchangeControlHeaders_senderId = &sX12InterchangeControlHeaders_senderId
-var X12InterchangeControlHeaders_receiverIdQualifier = &sX12InterchangeControlHeaders_receiverIdQualifier
-var X12InterchangeControlHeaders_receiverId = &sX12InterchangeControlHeaders_receiverId
-var X12InterchangeControlHeaders_repetitionSeparator = &sX12InterchangeControlHeaders_repetitionSeparator
-var X12InterchangeControlHeaders_acknowledgmentRequestedCode = &sX12InterchangeControlHeaders_acknowledgmentRequestedCode
-var X12InterchangeControlHeaders_usageIndicatorCode = &sX12InterchangeControlHeaders_usageIndicatorCode
-
-var X12OutboundEdiHeaders = &sX12OutboundEdiHeaders
-var X12OutboundEdiHeaders_interchangeControlHeaders = &sX12OutboundEdiHeaders_interchangeControlHeaders
-var X12OutboundEdiHeaders_functionalGroupHeaders = &sX12OutboundEdiHeaders_functionalGroupHeaders
-var X12OutboundEdiHeaders_delimiters = &sX12OutboundEdiHeaders_delimiters
-var X12OutboundEdiHeaders_validateEdi = &sX12OutboundEdiHeaders_validateEdi
-var X12OutboundEdiHeaders_controlNumbers = &sX12OutboundEdiHeaders_controlNumbers
-var X12OutboundEdiHeaders_gs05TimeFormat = &sX12OutboundEdiHeaders_gs05TimeFormat
-
-var _X12ReceiverId = &s_X12ReceiverId
-
-var _X12RepetitionSeparator = &s_X12RepetitionSeparator
-
-var _X12ResponsibleAgencyCode = &s_X12ResponsibleAgencyCode
-
-var _X12SegmentTerminator = &s_X12SegmentTerminator
-
-var _X12SenderId = &s_X12SenderId
-
-var X12SplitBy = &sX12SplitBy
-var X12SplitBy_NONE = &sX12SplitBy_NONE
-var X12SplitBy_TRANSACTION = &sX12SplitBy_TRANSACTION
-
-var X12SplitOptions = &sX12SplitOptions
-var X12SplitOptions_splitBy = &sX12SplitOptions_splitBy
-
-var X12TechnicalAcknowledgment = &sX12TechnicalAcknowledgment
-var X12TechnicalAcknowledgment_DO_NOT_GENERATE = &sX12TechnicalAcknowledgment_DO_NOT_GENERATE
-var X12TechnicalAcknowledgment_GENERATE_ALL_SEGMENTS = &sX12TechnicalAcknowledgment_GENERATE_ALL_SEGMENTS
-
-var X12TransactionSet = &sX12TransactionSet
-var X12TransactionSet_X12_100 = &sX12TransactionSet_X12_100
-var X12TransactionSet_X12_101 = &sX12TransactionSet_X12_101
-var X12TransactionSet_X12_102 = &sX12TransactionSet_X12_102
-var X12TransactionSet_X12_103 = &sX12TransactionSet_X12_103
-var X12TransactionSet_X12_104 = &sX12TransactionSet_X12_104
-var X12TransactionSet_X12_105 = &sX12TransactionSet_X12_105
-var X12TransactionSet_X12_106 = &sX12TransactionSet_X12_106
-var X12TransactionSet_X12_107 = &sX12TransactionSet_X12_107
-var X12TransactionSet_X12_108 = &sX12TransactionSet_X12_108
-var X12TransactionSet_X12_109 = &sX12TransactionSet_X12_109
-var X12TransactionSet_X12_110 = &sX12TransactionSet_X12_110
-var X12TransactionSet_X12_111 = &sX12TransactionSet_X12_111
-var X12TransactionSet_X12_112 = &sX12TransactionSet_X12_112
-var X12TransactionSet_X12_113 = &sX12TransactionSet_X12_113
-var X12TransactionSet_X12_120 = &sX12TransactionSet_X12_120
-var X12TransactionSet_X12_121 = &sX12TransactionSet_X12_121
-var X12TransactionSet_X12_124 = &sX12TransactionSet_X12_124
-var X12TransactionSet_X12_125 = &sX12TransactionSet_X12_125
-var X12TransactionSet_X12_126 = &sX12TransactionSet_X12_126
-var X12TransactionSet_X12_127 = &sX12TransactionSet_X12_127
-var X12TransactionSet_X12_128 = &sX12TransactionSet_X12_128
-var X12TransactionSet_X12_129 = &sX12TransactionSet_X12_129
-var X12TransactionSet_X12_130 = &sX12TransactionSet_X12_130
-var X12TransactionSet_X12_131 = &sX12TransactionSet_X12_131
-var X12TransactionSet_X12_132 = &sX12TransactionSet_X12_132
-var X12TransactionSet_X12_133 = &sX12TransactionSet_X12_133
-var X12TransactionSet_X12_135 = &sX12TransactionSet_X12_135
-var X12TransactionSet_X12_138 = &sX12TransactionSet_X12_138
-var X12TransactionSet_X12_139 = &sX12TransactionSet_X12_139
-var X12TransactionSet_X12_140 = &sX12TransactionSet_X12_140
-var X12TransactionSet_X12_141 = &sX12TransactionSet_X12_141
-var X12TransactionSet_X12_142 = &sX12TransactionSet_X12_142
-var X12TransactionSet_X12_143 = &sX12TransactionSet_X12_143
-var X12TransactionSet_X12_144 = &sX12TransactionSet_X12_144
-var X12TransactionSet_X12_146 = &sX12TransactionSet_X12_146
-var X12TransactionSet_X12_147 = &sX12TransactionSet_X12_147
-var X12TransactionSet_X12_148 = &sX12TransactionSet_X12_148
-var X12TransactionSet_X12_149 = &sX12TransactionSet_X12_149
-var X12TransactionSet_X12_150 = &sX12TransactionSet_X12_150
-var X12TransactionSet_X12_151 = &sX12TransactionSet_X12_151
-var X12TransactionSet_X12_152 = &sX12TransactionSet_X12_152
-var X12TransactionSet_X12_153 = &sX12TransactionSet_X12_153
-var X12TransactionSet_X12_154 = &sX12TransactionSet_X12_154
-var X12TransactionSet_X12_155 = &sX12TransactionSet_X12_155
-var X12TransactionSet_X12_157 = &sX12TransactionSet_X12_157
-var X12TransactionSet_X12_158 = &sX12TransactionSet_X12_158
-var X12TransactionSet_X12_159 = &sX12TransactionSet_X12_159
-var X12TransactionSet_X12_160 = &sX12TransactionSet_X12_160
-var X12TransactionSet_X12_161 = &sX12TransactionSet_X12_161
-var X12TransactionSet_X12_163 = &sX12TransactionSet_X12_163
-var X12TransactionSet_X12_170 = &sX12TransactionSet_X12_170
-var X12TransactionSet_X12_175 = &sX12TransactionSet_X12_175
-var X12TransactionSet_X12_176 = &sX12TransactionSet_X12_176
-var X12TransactionSet_X12_179 = &sX12TransactionSet_X12_179
-var X12TransactionSet_X12_180 = &sX12TransactionSet_X12_180
-var X12TransactionSet_X12_185 = &sX12TransactionSet_X12_185
-var X12TransactionSet_X12_186 = &sX12TransactionSet_X12_186
-var X12TransactionSet_X12_187 = &sX12TransactionSet_X12_187
-var X12TransactionSet_X12_188 = &sX12TransactionSet_X12_188
-var X12TransactionSet_X12_189 = &sX12TransactionSet_X12_189
-var X12TransactionSet_X12_190 = &sX12TransactionSet_X12_190
-var X12TransactionSet_X12_191 = &sX12TransactionSet_X12_191
-var X12TransactionSet_X12_194 = &sX12TransactionSet_X12_194
-var X12TransactionSet_X12_195 = &sX12TransactionSet_X12_195
-var X12TransactionSet_X12_196 = &sX12TransactionSet_X12_196
-var X12TransactionSet_X12_197 = &sX12TransactionSet_X12_197
-var X12TransactionSet_X12_198 = &sX12TransactionSet_X12_198
-var X12TransactionSet_X12_199 = &sX12TransactionSet_X12_199
-var X12TransactionSet_X12_200 = &sX12TransactionSet_X12_200
-var X12TransactionSet_X12_201 = &sX12TransactionSet_X12_201
-var X12TransactionSet_X12_202 = &sX12TransactionSet_X12_202
-var X12TransactionSet_X12_203 = &sX12TransactionSet_X12_203
-var X12TransactionSet_X12_204 = &sX12TransactionSet_X12_204
-var X12TransactionSet_X12_205 = &sX12TransactionSet_X12_205
-var X12TransactionSet_X12_206 = &sX12TransactionSet_X12_206
-var X12TransactionSet_X12_210 = &sX12TransactionSet_X12_210
-var X12TransactionSet_X12_211 = &sX12TransactionSet_X12_211
-var X12TransactionSet_X12_212 = &sX12TransactionSet_X12_212
-var X12TransactionSet_X12_213 = &sX12TransactionSet_X12_213
-var X12TransactionSet_X12_214 = &sX12TransactionSet_X12_214
-var X12TransactionSet_X12_215 = &sX12TransactionSet_X12_215
-var X12TransactionSet_X12_216 = &sX12TransactionSet_X12_216
-var X12TransactionSet_X12_217 = &sX12TransactionSet_X12_217
-var X12TransactionSet_X12_218 = &sX12TransactionSet_X12_218
-var X12TransactionSet_X12_219 = &sX12TransactionSet_X12_219
-var X12TransactionSet_X12_220 = &sX12TransactionSet_X12_220
-var X12TransactionSet_X12_222 = &sX12TransactionSet_X12_222
-var X12TransactionSet_X12_223 = &sX12TransactionSet_X12_223
-var X12TransactionSet_X12_224 = &sX12TransactionSet_X12_224
-var X12TransactionSet_X12_225 = &sX12TransactionSet_X12_225
-var X12TransactionSet_X12_227 = &sX12TransactionSet_X12_227
-var X12TransactionSet_X12_228 = &sX12TransactionSet_X12_228
-var X12TransactionSet_X12_240 = &sX12TransactionSet_X12_240
-var X12TransactionSet_X12_242 = &sX12TransactionSet_X12_242
-var X12TransactionSet_X12_244 = &sX12TransactionSet_X12_244
-var X12TransactionSet_X12_245 = &sX12TransactionSet_X12_245
-var X12TransactionSet_X12_248 = &sX12TransactionSet_X12_248
-var X12TransactionSet_X12_249 = &sX12TransactionSet_X12_249
-var X12TransactionSet_X12_250 = &sX12TransactionSet_X12_250
-var X12TransactionSet_X12_251 = &sX12TransactionSet_X12_251
-var X12TransactionSet_X12_252 = &sX12TransactionSet_X12_252
-var X12TransactionSet_X12_255 = &sX12TransactionSet_X12_255
-var X12TransactionSet_X12_256 = &sX12TransactionSet_X12_256
-var X12TransactionSet_X12_259 = &sX12TransactionSet_X12_259
-var X12TransactionSet_X12_260 = &sX12TransactionSet_X12_260
-var X12TransactionSet_X12_261 = &sX12TransactionSet_X12_261
-var X12TransactionSet_X12_262 = &sX12TransactionSet_X12_262
-var X12TransactionSet_X12_263 = &sX12TransactionSet_X12_263
-var X12TransactionSet_X12_264 = &sX12TransactionSet_X12_264
-var X12TransactionSet_X12_265 = &sX12TransactionSet_X12_265
-var X12TransactionSet_X12_266 = &sX12TransactionSet_X12_266
-var X12TransactionSet_X12_267 = &sX12TransactionSet_X12_267
-var X12TransactionSet_X12_268 = &sX12TransactionSet_X12_268
-var X12TransactionSet_X12_269 = &sX12TransactionSet_X12_269
-var X12TransactionSet_X12_270 = &sX12TransactionSet_X12_270
-var X12TransactionSet_X12_271 = &sX12TransactionSet_X12_271
-var X12TransactionSet_X12_272 = &sX12TransactionSet_X12_272
-var X12TransactionSet_X12_273 = &sX12TransactionSet_X12_273
-var X12TransactionSet_X12_274 = &sX12TransactionSet_X12_274
-var X12TransactionSet_X12_275 = &sX12TransactionSet_X12_275
-var X12TransactionSet_X12_276 = &sX12TransactionSet_X12_276
-var X12TransactionSet_X12_277 = &sX12TransactionSet_X12_277
-var X12TransactionSet_X12_278 = &sX12TransactionSet_X12_278
-var X12TransactionSet_X12_280 = &sX12TransactionSet_X12_280
-var X12TransactionSet_X12_283 = &sX12TransactionSet_X12_283
-var X12TransactionSet_X12_284 = &sX12TransactionSet_X12_284
-var X12TransactionSet_X12_285 = &sX12TransactionSet_X12_285
-var X12TransactionSet_X12_286 = &sX12TransactionSet_X12_286
-var X12TransactionSet_X12_288 = &sX12TransactionSet_X12_288
-var X12TransactionSet_X12_290 = &sX12TransactionSet_X12_290
-var X12TransactionSet_X12_300 = &sX12TransactionSet_X12_300
-var X12TransactionSet_X12_301 = &sX12TransactionSet_X12_301
-var X12TransactionSet_X12_303 = &sX12TransactionSet_X12_303
-var X12TransactionSet_X12_304 = &sX12TransactionSet_X12_304
-var X12TransactionSet_X12_309 = &sX12TransactionSet_X12_309
-var X12TransactionSet_X12_310 = &sX12TransactionSet_X12_310
-var X12TransactionSet_X12_311 = &sX12TransactionSet_X12_311
-var X12TransactionSet_X12_312 = &sX12TransactionSet_X12_312
-var X12TransactionSet_X12_313 = &sX12TransactionSet_X12_313
-var X12TransactionSet_X12_315 = &sX12TransactionSet_X12_315
-var X12TransactionSet_X12_317 = &sX12TransactionSet_X12_317
-var X12TransactionSet_X12_319 = &sX12TransactionSet_X12_319
-var X12TransactionSet_X12_322 = &sX12TransactionSet_X12_322
-var X12TransactionSet_X12_323 = &sX12TransactionSet_X12_323
-var X12TransactionSet_X12_324 = &sX12TransactionSet_X12_324
-var X12TransactionSet_X12_325 = &sX12TransactionSet_X12_325
-var X12TransactionSet_X12_326 = &sX12TransactionSet_X12_326
-var X12TransactionSet_X12_350 = &sX12TransactionSet_X12_350
-var X12TransactionSet_X12_352 = &sX12TransactionSet_X12_352
-var X12TransactionSet_X12_353 = &sX12TransactionSet_X12_353
-var X12TransactionSet_X12_354 = &sX12TransactionSet_X12_354
-var X12TransactionSet_X12_355 = &sX12TransactionSet_X12_355
-var X12TransactionSet_X12_356 = &sX12TransactionSet_X12_356
-var X12TransactionSet_X12_357 = &sX12TransactionSet_X12_357
-var X12TransactionSet_X12_358 = &sX12TransactionSet_X12_358
-var X12TransactionSet_X12_361 = &sX12TransactionSet_X12_361
-var X12TransactionSet_X12_362 = &sX12TransactionSet_X12_362
-var X12TransactionSet_X12_404 = &sX12TransactionSet_X12_404
-var X12TransactionSet_X12_410 = &sX12TransactionSet_X12_410
-var X12TransactionSet_X12_412 = &sX12TransactionSet_X12_412
-var X12TransactionSet_X12_414 = &sX12TransactionSet_X12_414
-var X12TransactionSet_X12_417 = &sX12TransactionSet_X12_417
-var X12TransactionSet_X12_418 = &sX12TransactionSet_X12_418
-var X12TransactionSet_X12_419 = &sX12TransactionSet_X12_419
-var X12TransactionSet_X12_420 = &sX12TransactionSet_X12_420
-var X12TransactionSet_X12_421 = &sX12TransactionSet_X12_421
-var X12TransactionSet_X12_422 = &sX12TransactionSet_X12_422
-var X12TransactionSet_X12_423 = &sX12TransactionSet_X12_423
-var X12TransactionSet_X12_424 = &sX12TransactionSet_X12_424
-var X12TransactionSet_X12_425 = &sX12TransactionSet_X12_425
-var X12TransactionSet_X12_426 = &sX12TransactionSet_X12_426
-var X12TransactionSet_X12_429 = &sX12TransactionSet_X12_429
-var X12TransactionSet_X12_431 = &sX12TransactionSet_X12_431
-var X12TransactionSet_X12_432 = &sX12TransactionSet_X12_432
-var X12TransactionSet_X12_433 = &sX12TransactionSet_X12_433
-var X12TransactionSet_X12_434 = &sX12TransactionSet_X12_434
-var X12TransactionSet_X12_435 = &sX12TransactionSet_X12_435
-var X12TransactionSet_X12_436 = &sX12TransactionSet_X12_436
-var X12TransactionSet_X12_437 = &sX12TransactionSet_X12_437
-var X12TransactionSet_X12_440 = &sX12TransactionSet_X12_440
-var X12TransactionSet_X12_451 = &sX12TransactionSet_X12_451
-var X12TransactionSet_X12_452 = &sX12TransactionSet_X12_452
-var X12TransactionSet_X12_453 = &sX12TransactionSet_X12_453
-var X12TransactionSet_X12_455 = &sX12TransactionSet_X12_455
-var X12TransactionSet_X12_456 = &sX12TransactionSet_X12_456
-var X12TransactionSet_X12_460 = &sX12TransactionSet_X12_460
-var X12TransactionSet_X12_463 = &sX12TransactionSet_X12_463
-var X12TransactionSet_X12_466 = &sX12TransactionSet_X12_466
-var X12TransactionSet_X12_468 = &sX12TransactionSet_X12_468
-var X12TransactionSet_X12_470 = &sX12TransactionSet_X12_470
-var X12TransactionSet_X12_475 = &sX12TransactionSet_X12_475
-var X12TransactionSet_X12_485 = &sX12TransactionSet_X12_485
-var X12TransactionSet_X12_486 = &sX12TransactionSet_X12_486
-var X12TransactionSet_X12_490 = &sX12TransactionSet_X12_490
-var X12TransactionSet_X12_492 = &sX12TransactionSet_X12_492
-var X12TransactionSet_X12_494 = &sX12TransactionSet_X12_494
-var X12TransactionSet_X12_500 = &sX12TransactionSet_X12_500
-var X12TransactionSet_X12_501 = &sX12TransactionSet_X12_501
-var X12TransactionSet_X12_503 = &sX12TransactionSet_X12_503
-var X12TransactionSet_X12_504 = &sX12TransactionSet_X12_504
-var X12TransactionSet_X12_511 = &sX12TransactionSet_X12_511
-var X12TransactionSet_X12_517 = &sX12TransactionSet_X12_517
-var X12TransactionSet_X12_521 = &sX12TransactionSet_X12_521
-var X12TransactionSet_X12_527 = &sX12TransactionSet_X12_527
-var X12TransactionSet_X12_536 = &sX12TransactionSet_X12_536
-var X12TransactionSet_X12_540 = &sX12TransactionSet_X12_540
-var X12TransactionSet_X12_561 = &sX12TransactionSet_X12_561
-var X12TransactionSet_X12_567 = &sX12TransactionSet_X12_567
-var X12TransactionSet_X12_568 = &sX12TransactionSet_X12_568
-var X12TransactionSet_X12_601 = &sX12TransactionSet_X12_601
-var X12TransactionSet_X12_602 = &sX12TransactionSet_X12_602
-var X12TransactionSet_X12_620 = &sX12TransactionSet_X12_620
-var X12TransactionSet_X12_625 = &sX12TransactionSet_X12_625
-var X12TransactionSet_X12_650 = &sX12TransactionSet_X12_650
-var X12TransactionSet_X12_715 = &sX12TransactionSet_X12_715
-var X12TransactionSet_X12_753 = &sX12TransactionSet_X12_753
-var X12TransactionSet_X12_754 = &sX12TransactionSet_X12_754
-var X12TransactionSet_X12_805 = &sX12TransactionSet_X12_805
-var X12TransactionSet_X12_806 = &sX12TransactionSet_X12_806
-var X12TransactionSet_X12_810 = &sX12TransactionSet_X12_810
-var X12TransactionSet_X12_811 = &sX12TransactionSet_X12_811
-var X12TransactionSet_X12_812 = &sX12TransactionSet_X12_812
-var X12TransactionSet_X12_813 = &sX12TransactionSet_X12_813
-var X12TransactionSet_X12_814 = &sX12TransactionSet_X12_814
-var X12TransactionSet_X12_815 = &sX12TransactionSet_X12_815
-var X12TransactionSet_X12_816 = &sX12TransactionSet_X12_816
-var X12TransactionSet_X12_818 = &sX12TransactionSet_X12_818
-var X12TransactionSet_X12_819 = &sX12TransactionSet_X12_819
-var X12TransactionSet_X12_820 = &sX12TransactionSet_X12_820
-var X12TransactionSet_X12_821 = &sX12TransactionSet_X12_821
-var X12TransactionSet_X12_822 = &sX12TransactionSet_X12_822
-var X12TransactionSet_X12_823 = &sX12TransactionSet_X12_823
-var X12TransactionSet_X12_824 = &sX12TransactionSet_X12_824
-var X12TransactionSet_X12_826 = &sX12TransactionSet_X12_826
-var X12TransactionSet_X12_827 = &sX12TransactionSet_X12_827
-var X12TransactionSet_X12_828 = &sX12TransactionSet_X12_828
-var X12TransactionSet_X12_829 = &sX12TransactionSet_X12_829
-var X12TransactionSet_X12_830 = &sX12TransactionSet_X12_830
-var X12TransactionSet_X12_831 = &sX12TransactionSet_X12_831
-var X12TransactionSet_X12_832 = &sX12TransactionSet_X12_832
-var X12TransactionSet_X12_833 = &sX12TransactionSet_X12_833
-var X12TransactionSet_X12_834 = &sX12TransactionSet_X12_834
-var X12TransactionSet_X12_835 = &sX12TransactionSet_X12_835
-var X12TransactionSet_X12_836 = &sX12TransactionSet_X12_836
-var X12TransactionSet_X12_837 = &sX12TransactionSet_X12_837
-var X12TransactionSet_X12_838 = &sX12TransactionSet_X12_838
-var X12TransactionSet_X12_839 = &sX12TransactionSet_X12_839
-var X12TransactionSet_X12_840 = &sX12TransactionSet_X12_840
-var X12TransactionSet_X12_841 = &sX12TransactionSet_X12_841
-var X12TransactionSet_X12_842 = &sX12TransactionSet_X12_842
-var X12TransactionSet_X12_843 = &sX12TransactionSet_X12_843
-var X12TransactionSet_X12_844 = &sX12TransactionSet_X12_844
-var X12TransactionSet_X12_845 = &sX12TransactionSet_X12_845
-var X12TransactionSet_X12_846 = &sX12TransactionSet_X12_846
-var X12TransactionSet_X12_847 = &sX12TransactionSet_X12_847
-var X12TransactionSet_X12_848 = &sX12TransactionSet_X12_848
-var X12TransactionSet_X12_849 = &sX12TransactionSet_X12_849
-var X12TransactionSet_X12_850 = &sX12TransactionSet_X12_850
-var X12TransactionSet_X12_851 = &sX12TransactionSet_X12_851
-var X12TransactionSet_X12_852 = &sX12TransactionSet_X12_852
-var X12TransactionSet_X12_853 = &sX12TransactionSet_X12_853
-var X12TransactionSet_X12_854 = &sX12TransactionSet_X12_854
-var X12TransactionSet_X12_855 = &sX12TransactionSet_X12_855
-var X12TransactionSet_X12_856 = &sX12TransactionSet_X12_856
-var X12TransactionSet_X12_857 = &sX12TransactionSet_X12_857
-var X12TransactionSet_X12_858 = &sX12TransactionSet_X12_858
-var X12TransactionSet_X12_859 = &sX12TransactionSet_X12_859
-var X12TransactionSet_X12_860 = &sX12TransactionSet_X12_860
-var X12TransactionSet_X12_861 = &sX12TransactionSet_X12_861
-var X12TransactionSet_X12_862 = &sX12TransactionSet_X12_862
-var X12TransactionSet_X12_863 = &sX12TransactionSet_X12_863
-var X12TransactionSet_X12_864 = &sX12TransactionSet_X12_864
-var X12TransactionSet_X12_865 = &sX12TransactionSet_X12_865
-var X12TransactionSet_X12_866 = &sX12TransactionSet_X12_866
-var X12TransactionSet_X12_867 = &sX12TransactionSet_X12_867
-var X12TransactionSet_X12_868 = &sX12TransactionSet_X12_868
-var X12TransactionSet_X12_869 = &sX12TransactionSet_X12_869
-var X12TransactionSet_X12_870 = &sX12TransactionSet_X12_870
-var X12TransactionSet_X12_871 = &sX12TransactionSet_X12_871
-var X12TransactionSet_X12_872 = &sX12TransactionSet_X12_872
-var X12TransactionSet_X12_873 = &sX12TransactionSet_X12_873
-var X12TransactionSet_X12_874 = &sX12TransactionSet_X12_874
-var X12TransactionSet_X12_875 = &sX12TransactionSet_X12_875
-var X12TransactionSet_X12_876 = &sX12TransactionSet_X12_876
-var X12TransactionSet_X12_877 = &sX12TransactionSet_X12_877
-var X12TransactionSet_X12_878 = &sX12TransactionSet_X12_878
-var X12TransactionSet_X12_879 = &sX12TransactionSet_X12_879
-var X12TransactionSet_X12_880 = &sX12TransactionSet_X12_880
-var X12TransactionSet_X12_881 = &sX12TransactionSet_X12_881
-var X12TransactionSet_X12_882 = &sX12TransactionSet_X12_882
-var X12TransactionSet_X12_883 = &sX12TransactionSet_X12_883
-var X12TransactionSet_X12_884 = &sX12TransactionSet_X12_884
-var X12TransactionSet_X12_885 = &sX12TransactionSet_X12_885
-var X12TransactionSet_X12_886 = &sX12TransactionSet_X12_886
-var X12TransactionSet_X12_887 = &sX12TransactionSet_X12_887
-var X12TransactionSet_X12_888 = &sX12TransactionSet_X12_888
-var X12TransactionSet_X12_889 = &sX12TransactionSet_X12_889
-var X12TransactionSet_X12_891 = &sX12TransactionSet_X12_891
-var X12TransactionSet_X12_893 = &sX12TransactionSet_X12_893
-var X12TransactionSet_X12_894 = &sX12TransactionSet_X12_894
-var X12TransactionSet_X12_895 = &sX12TransactionSet_X12_895
-var X12TransactionSet_X12_896 = &sX12TransactionSet_X12_896
-var X12TransactionSet_X12_920 = &sX12TransactionSet_X12_920
-var X12TransactionSet_X12_924 = &sX12TransactionSet_X12_924
-var X12TransactionSet_X12_925 = &sX12TransactionSet_X12_925
-var X12TransactionSet_X12_926 = &sX12TransactionSet_X12_926
-var X12TransactionSet_X12_928 = &sX12TransactionSet_X12_928
-var X12TransactionSet_X12_940 = &sX12TransactionSet_X12_940
-var X12TransactionSet_X12_943 = &sX12TransactionSet_X12_943
-var X12TransactionSet_X12_944 = &sX12TransactionSet_X12_944
-var X12TransactionSet_X12_945 = &sX12TransactionSet_X12_945
-var X12TransactionSet_X12_947 = &sX12TransactionSet_X12_947
-var X12TransactionSet_X12_980 = &sX12TransactionSet_X12_980
-var X12TransactionSet_X12_990 = &sX12TransactionSet_X12_990
-var X12TransactionSet_X12_993 = &sX12TransactionSet_X12_993
-var X12TransactionSet_X12_996 = &sX12TransactionSet_X12_996
-var X12TransactionSet_X12_997 = &sX12TransactionSet_X12_997
-var X12TransactionSet_X12_998 = &sX12TransactionSet_X12_998
-var X12TransactionSet_X12_999 = &sX12TransactionSet_X12_999
-var X12TransactionSet_X12_270_X279 = &sX12TransactionSet_X12_270_X279
-var X12TransactionSet_X12_271_X279 = &sX12TransactionSet_X12_271_X279
-var X12TransactionSet_X12_275_X210 = &sX12TransactionSet_X12_275_X210
-var X12TransactionSet_X12_275_X211 = &sX12TransactionSet_X12_275_X211
-var X12TransactionSet_X12_276_X212 = &sX12TransactionSet_X12_276_X212
-var X12TransactionSet_X12_277_X212 = &sX12TransactionSet_X12_277_X212
-var X12TransactionSet_X12_277_X214 = &sX12TransactionSet_X12_277_X214
-var X12TransactionSet_X12_277_X364 = &sX12TransactionSet_X12_277_X364
-var X12TransactionSet_X12_278_X217 = &sX12TransactionSet_X12_278_X217
-var X12TransactionSet_X12_820_X218 = &sX12TransactionSet_X12_820_X218
-var X12TransactionSet_X12_820_X306 = &sX12TransactionSet_X12_820_X306
-var X12TransactionSet_X12_824_X186 = &sX12TransactionSet_X12_824_X186
-var X12TransactionSet_X12_834_X220 = &sX12TransactionSet_X12_834_X220
-var X12TransactionSet_X12_834_X307 = &sX12TransactionSet_X12_834_X307
-var X12TransactionSet_X12_834_X318 = &sX12TransactionSet_X12_834_X318
-var X12TransactionSet_X12_835_X221 = &sX12TransactionSet_X12_835_X221
-var X12TransactionSet_X12_837_X222 = &sX12TransactionSet_X12_837_X222
-var X12TransactionSet_X12_837_X223 = &sX12TransactionSet_X12_837_X223
-var X12TransactionSet_X12_837_X224 = &sX12TransactionSet_X12_837_X224
-var X12TransactionSet_X12_837_X291 = &sX12TransactionSet_X12_837_X291
-var X12TransactionSet_X12_837_X292 = &sX12TransactionSet_X12_837_X292
-var X12TransactionSet_X12_837_X298 = &sX12TransactionSet_X12_837_X298
-var X12TransactionSet_X12_999_X231 = &sX12TransactionSet_X12_999_X231
-
-var _X12UsageIndicatorCode = &s_X12UsageIndicatorCode
-
-var _X12ValidateEdi = &s_X12ValidateEdi
-
-var X12ValidationOptions = &sX12ValidationOptions
-var X12ValidationOptions_validationRules = &sX12ValidationOptions_validationRules
-
-var X12ValidationRule = &sX12ValidationRule
-var X12ValidationRule_codeListValidationRule = &sX12ValidationRule_codeListValidationRule
-var X12ValidationRule_elementLengthValidationRule = &sX12ValidationRule_elementLengthValidationRule
-var X12ValidationRule_elementRequirementValidationRule = &sX12ValidationRule_elementRequirementValidationRule
-
-var _X12ValidationRules = &s_X12ValidationRules
-var _X12ValidationRules_member = &s_X12ValidationRules_member
-
-var X12Version = &sX12Version
-var X12Version_VERSION_4010 = &sX12Version_VERSION_4010
-var X12Version_VERSION_4030 = &sX12Version_VERSION_4030
-var X12Version_VERSION_4050 = &sX12Version_VERSION_4050
-var X12Version_VERSION_4060 = &sX12Version_VERSION_4060
-var X12Version_VERSION_5010 = &sX12Version_VERSION_5010
-var X12Version_VERSION_5010_HIPAA = &sX12Version_VERSION_5010_HIPAA
-
-var CreateCapabilityRequest = &sCreateCapabilityRequest
-var CreateCapabilityRequest_name = &sCreateCapabilityRequest_name
-var CreateCapabilityRequest_type = &sCreateCapabilityRequest_type
-var CreateCapabilityRequest_configuration = &sCreateCapabilityRequest_configuration
-var CreateCapabilityRequest_instructionsDocuments = &sCreateCapabilityRequest_instructionsDocuments
-var CreateCapabilityRequest_clientToken = &sCreateCapabilityRequest_clientToken
-var CreateCapabilityRequest_tags = &sCreateCapabilityRequest_tags
-
-var CreateCapabilityResponse = &sCreateCapabilityResponse
-var CreateCapabilityResponse_capabilityId = &sCreateCapabilityResponse_capabilityId
-var CreateCapabilityResponse_capabilityArn = &sCreateCapabilityResponse_capabilityArn
-var CreateCapabilityResponse_name = &sCreateCapabilityResponse_name
-var CreateCapabilityResponse_type = &sCreateCapabilityResponse_type
-var CreateCapabilityResponse_configuration = &sCreateCapabilityResponse_configuration
-var CreateCapabilityResponse_instructionsDocuments = &sCreateCapabilityResponse_instructionsDocuments
-var CreateCapabilityResponse_createdAt = &sCreateCapabilityResponse_createdAt
-
-var CreatePartnershipRequest = &sCreatePartnershipRequest
-var CreatePartnershipRequest_profileId = &sCreatePartnershipRequest_profileId
-var CreatePartnershipRequest_name = &sCreatePartnershipRequest_name
-var CreatePartnershipRequest_email = &sCreatePartnershipRequest_email
-var CreatePartnershipRequest_phone = &sCreatePartnershipRequest_phone
-var CreatePartnershipRequest_capabilities = &sCreatePartnershipRequest_capabilities
-var CreatePartnershipRequest_capabilityOptions = &sCreatePartnershipRequest_capabilityOptions
-var CreatePartnershipRequest_clientToken = &sCreatePartnershipRequest_clientToken
-var CreatePartnershipRequest_tags = &sCreatePartnershipRequest_tags
-
-var CreatePartnershipResponse = &sCreatePartnershipResponse
-var CreatePartnershipResponse_profileId = &sCreatePartnershipResponse_profileId
-var CreatePartnershipResponse_partnershipId = &sCreatePartnershipResponse_partnershipId
-var CreatePartnershipResponse_partnershipArn = &sCreatePartnershipResponse_partnershipArn
-var CreatePartnershipResponse_name = &sCreatePartnershipResponse_name
-var CreatePartnershipResponse_email = &sCreatePartnershipResponse_email
-var CreatePartnershipResponse_phone = &sCreatePartnershipResponse_phone
-var CreatePartnershipResponse_capabilities = &sCreatePartnershipResponse_capabilities
-var CreatePartnershipResponse_capabilityOptions = &sCreatePartnershipResponse_capabilityOptions
-var CreatePartnershipResponse_tradingPartnerId = &sCreatePartnershipResponse_tradingPartnerId
-var CreatePartnershipResponse_createdAt = &sCreatePartnershipResponse_createdAt
-
-var CreateProfileRequest = &sCreateProfileRequest
-var CreateProfileRequest_name = &sCreateProfileRequest_name
-var CreateProfileRequest_email = &sCreateProfileRequest_email
-var CreateProfileRequest_phone = &sCreateProfileRequest_phone
-var CreateProfileRequest_businessName = &sCreateProfileRequest_businessName
-var CreateProfileRequest_logging = &sCreateProfileRequest_logging
-var CreateProfileRequest_clientToken = &sCreateProfileRequest_clientToken
-var CreateProfileRequest_tags = &sCreateProfileRequest_tags
-
-var CreateProfileResponse = &sCreateProfileResponse
-var CreateProfileResponse_profileId = &sCreateProfileResponse_profileId
-var CreateProfileResponse_profileArn = &sCreateProfileResponse_profileArn
-var CreateProfileResponse_name = &sCreateProfileResponse_name
-var CreateProfileResponse_businessName = &sCreateProfileResponse_businessName
-var CreateProfileResponse_phone = &sCreateProfileResponse_phone
-var CreateProfileResponse_email = &sCreateProfileResponse_email
-var CreateProfileResponse_logging = &sCreateProfileResponse_logging
-var CreateProfileResponse_logGroupName = &sCreateProfileResponse_logGroupName
-var CreateProfileResponse_createdAt = &sCreateProfileResponse_createdAt
-
-var CreateStarterMappingTemplateRequest = &sCreateStarterMappingTemplateRequest
-var CreateStarterMappingTemplateRequest_outputSampleLocation = &sCreateStarterMappingTemplateRequest_outputSampleLocation
-var CreateStarterMappingTemplateRequest_mappingType = &sCreateStarterMappingTemplateRequest_mappingType
-var CreateStarterMappingTemplateRequest_templateDetails = &sCreateStarterMappingTemplateRequest_templateDetails
-
-var CreateStarterMappingTemplateResponse = &sCreateStarterMappingTemplateResponse
-var CreateStarterMappingTemplateResponse_mappingTemplate = &sCreateStarterMappingTemplateResponse_mappingTemplate
-
-var CreateTransformerRequest = &sCreateTransformerRequest
-var CreateTransformerRequest_name = &sCreateTransformerRequest_name
-var CreateTransformerRequest_clientToken = &sCreateTransformerRequest_clientToken
-var CreateTransformerRequest_tags = &sCreateTransformerRequest_tags
-var CreateTransformerRequest_fileFormat = &sCreateTransformerRequest_fileFormat
-var CreateTransformerRequest_mappingTemplate = &sCreateTransformerRequest_mappingTemplate
-var CreateTransformerRequest_ediType = &sCreateTransformerRequest_ediType
-var CreateTransformerRequest_sampleDocument = &sCreateTransformerRequest_sampleDocument
-var CreateTransformerRequest_inputConversion = &sCreateTransformerRequest_inputConversion
-var CreateTransformerRequest_mapping = &sCreateTransformerRequest_mapping
-var CreateTransformerRequest_outputConversion = &sCreateTransformerRequest_outputConversion
-var CreateTransformerRequest_sampleDocuments = &sCreateTransformerRequest_sampleDocuments
-
-var CreateTransformerResponse = &sCreateTransformerResponse
-var CreateTransformerResponse_transformerId = &sCreateTransformerResponse_transformerId
-var CreateTransformerResponse_transformerArn = &sCreateTransformerResponse_transformerArn
-var CreateTransformerResponse_name = &sCreateTransformerResponse_name
-var CreateTransformerResponse_status = &sCreateTransformerResponse_status
-var CreateTransformerResponse_createdAt = &sCreateTransformerResponse_createdAt
-var CreateTransformerResponse_fileFormat = &sCreateTransformerResponse_fileFormat
-var CreateTransformerResponse_mappingTemplate = &sCreateTransformerResponse_mappingTemplate
-var CreateTransformerResponse_ediType = &sCreateTransformerResponse_ediType
-var CreateTransformerResponse_sampleDocument = &sCreateTransformerResponse_sampleDocument
-var CreateTransformerResponse_inputConversion = &sCreateTransformerResponse_inputConversion
-var CreateTransformerResponse_mapping = &sCreateTransformerResponse_mapping
-var CreateTransformerResponse_outputConversion = &sCreateTransformerResponse_outputConversion
-var CreateTransformerResponse_sampleDocuments = &sCreateTransformerResponse_sampleDocuments
-
-var DeleteCapabilityRequest = &sDeleteCapabilityRequest
-var DeleteCapabilityRequest_capabilityId = &sDeleteCapabilityRequest_capabilityId
-
-var DeletePartnershipRequest = &sDeletePartnershipRequest
-var DeletePartnershipRequest_partnershipId = &sDeletePartnershipRequest_partnershipId
-
-var DeleteProfileRequest = &sDeleteProfileRequest
-var DeleteProfileRequest_profileId = &sDeleteProfileRequest_profileId
-
-var DeleteTransformerRequest = &sDeleteTransformerRequest
-var DeleteTransformerRequest_transformerId = &sDeleteTransformerRequest_transformerId
-
-var GenerateMappingRequest = &sGenerateMappingRequest
-var GenerateMappingRequest_inputFileContent = &sGenerateMappingRequest_inputFileContent
-var GenerateMappingRequest_outputFileContent = &sGenerateMappingRequest_outputFileContent
-var GenerateMappingRequest_mappingType = &sGenerateMappingRequest_mappingType
-
-var GenerateMappingResponse = &sGenerateMappingResponse
-var GenerateMappingResponse_mappingTemplate = &sGenerateMappingResponse_mappingTemplate
-var GenerateMappingResponse_mappingAccuracy = &sGenerateMappingResponse_mappingAccuracy
-
-var GetCapabilityRequest = &sGetCapabilityRequest
-var GetCapabilityRequest_capabilityId = &sGetCapabilityRequest_capabilityId
-
-var GetCapabilityResponse = &sGetCapabilityResponse
-var GetCapabilityResponse_capabilityId = &sGetCapabilityResponse_capabilityId
-var GetCapabilityResponse_capabilityArn = &sGetCapabilityResponse_capabilityArn
-var GetCapabilityResponse_name = &sGetCapabilityResponse_name
-var GetCapabilityResponse_type = &sGetCapabilityResponse_type
-var GetCapabilityResponse_configuration = &sGetCapabilityResponse_configuration
-var GetCapabilityResponse_instructionsDocuments = &sGetCapabilityResponse_instructionsDocuments
-var GetCapabilityResponse_createdAt = &sGetCapabilityResponse_createdAt
-var GetCapabilityResponse_modifiedAt = &sGetCapabilityResponse_modifiedAt
-
-var GetPartnershipRequest = &sGetPartnershipRequest
-var GetPartnershipRequest_partnershipId = &sGetPartnershipRequest_partnershipId
-
-var GetPartnershipResponse = &sGetPartnershipResponse
-var GetPartnershipResponse_profileId = &sGetPartnershipResponse_profileId
-var GetPartnershipResponse_partnershipId = &sGetPartnershipResponse_partnershipId
-var GetPartnershipResponse_partnershipArn = &sGetPartnershipResponse_partnershipArn
-var GetPartnershipResponse_name = &sGetPartnershipResponse_name
-var GetPartnershipResponse_email = &sGetPartnershipResponse_email
-var GetPartnershipResponse_phone = &sGetPartnershipResponse_phone
-var GetPartnershipResponse_capabilities = &sGetPartnershipResponse_capabilities
-var GetPartnershipResponse_capabilityOptions = &sGetPartnershipResponse_capabilityOptions
-var GetPartnershipResponse_tradingPartnerId = &sGetPartnershipResponse_tradingPartnerId
-var GetPartnershipResponse_createdAt = &sGetPartnershipResponse_createdAt
-var GetPartnershipResponse_modifiedAt = &sGetPartnershipResponse_modifiedAt
-
-var GetProfileRequest = &sGetProfileRequest
-var GetProfileRequest_profileId = &sGetProfileRequest_profileId
-
-var GetProfileResponse = &sGetProfileResponse
-var GetProfileResponse_profileId = &sGetProfileResponse_profileId
-var GetProfileResponse_profileArn = &sGetProfileResponse_profileArn
-var GetProfileResponse_name = &sGetProfileResponse_name
-var GetProfileResponse_email = &sGetProfileResponse_email
-var GetProfileResponse_phone = &sGetProfileResponse_phone
-var GetProfileResponse_businessName = &sGetProfileResponse_businessName
-var GetProfileResponse_logging = &sGetProfileResponse_logging
-var GetProfileResponse_logGroupName = &sGetProfileResponse_logGroupName
-var GetProfileResponse_createdAt = &sGetProfileResponse_createdAt
-var GetProfileResponse_modifiedAt = &sGetProfileResponse_modifiedAt
-
-var GetTransformerRequest = &sGetTransformerRequest
-var GetTransformerRequest_transformerId = &sGetTransformerRequest_transformerId
-
-var GetTransformerJobRequest = &sGetTransformerJobRequest
-var GetTransformerJobRequest_transformerJobId = &sGetTransformerJobRequest_transformerJobId
-var GetTransformerJobRequest_transformerId = &sGetTransformerJobRequest_transformerId
-
-var GetTransformerJobResponse = &sGetTransformerJobResponse
-var GetTransformerJobResponse_status = &sGetTransformerJobResponse_status
-var GetTransformerJobResponse_outputFiles = &sGetTransformerJobResponse_outputFiles
-var GetTransformerJobResponse_message = &sGetTransformerJobResponse_message
-
-var GetTransformerResponse = &sGetTransformerResponse
-var GetTransformerResponse_transformerId = &sGetTransformerResponse_transformerId
-var GetTransformerResponse_transformerArn = &sGetTransformerResponse_transformerArn
-var GetTransformerResponse_name = &sGetTransformerResponse_name
-var GetTransformerResponse_status = &sGetTransformerResponse_status
-var GetTransformerResponse_createdAt = &sGetTransformerResponse_createdAt
-var GetTransformerResponse_modifiedAt = &sGetTransformerResponse_modifiedAt
-var GetTransformerResponse_fileFormat = &sGetTransformerResponse_fileFormat
-var GetTransformerResponse_mappingTemplate = &sGetTransformerResponse_mappingTemplate
-var GetTransformerResponse_ediType = &sGetTransformerResponse_ediType
-var GetTransformerResponse_sampleDocument = &sGetTransformerResponse_sampleDocument
-var GetTransformerResponse_inputConversion = &sGetTransformerResponse_inputConversion
-var GetTransformerResponse_mapping = &sGetTransformerResponse_mapping
-var GetTransformerResponse_outputConversion = &sGetTransformerResponse_outputConversion
-var GetTransformerResponse_sampleDocuments = &sGetTransformerResponse_sampleDocuments
-
-var ListCapabilitiesRequest = &sListCapabilitiesRequest
-var ListCapabilitiesRequest_nextToken = &sListCapabilitiesRequest_nextToken
-var ListCapabilitiesRequest_maxResults = &sListCapabilitiesRequest_maxResults
-
-var ListCapabilitiesResponse = &sListCapabilitiesResponse
-var ListCapabilitiesResponse_capabilities = &sListCapabilitiesResponse_capabilities
-var ListCapabilitiesResponse_nextToken = &sListCapabilitiesResponse_nextToken
-
-var ListPartnershipsRequest = &sListPartnershipsRequest
-var ListPartnershipsRequest_profileId = &sListPartnershipsRequest_profileId
-var ListPartnershipsRequest_nextToken = &sListPartnershipsRequest_nextToken
-var ListPartnershipsRequest_maxResults = &sListPartnershipsRequest_maxResults
-
-var ListPartnershipsResponse = &sListPartnershipsResponse
-var ListPartnershipsResponse_partnerships = &sListPartnershipsResponse_partnerships
-var ListPartnershipsResponse_nextToken = &sListPartnershipsResponse_nextToken
-
-var ListProfilesRequest = &sListProfilesRequest
-var ListProfilesRequest_nextToken = &sListProfilesRequest_nextToken
-var ListProfilesRequest_maxResults = &sListProfilesRequest_maxResults
-
-var ListProfilesResponse = &sListProfilesResponse
-var ListProfilesResponse_profiles = &sListProfilesResponse_profiles
-var ListProfilesResponse_nextToken = &sListProfilesResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceARN = &sListTagsForResourceRequest_ResourceARN
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListTransformersRequest = &sListTransformersRequest
-var ListTransformersRequest_nextToken = &sListTransformersRequest_nextToken
-var ListTransformersRequest_maxResults = &sListTransformersRequest_maxResults
-
-var ListTransformersResponse = &sListTransformersResponse
-var ListTransformersResponse_transformers = &sListTransformersResponse_transformers
-var ListTransformersResponse_nextToken = &sListTransformersResponse_nextToken
-
-var StartTransformerJobRequest = &sStartTransformerJobRequest
-var StartTransformerJobRequest_inputFile = &sStartTransformerJobRequest_inputFile
-var StartTransformerJobRequest_outputLocation = &sStartTransformerJobRequest_outputLocation
-var StartTransformerJobRequest_transformerId = &sStartTransformerJobRequest_transformerId
-var StartTransformerJobRequest_clientToken = &sStartTransformerJobRequest_clientToken
-
-var StartTransformerJobResponse = &sStartTransformerJobResponse
-var StartTransformerJobResponse_transformerJobId = &sStartTransformerJobResponse_transformerJobId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceARN = &sTagResourceRequest_ResourceARN
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TestConversionRequest = &sTestConversionRequest
-var TestConversionRequest_source = &sTestConversionRequest_source
-var TestConversionRequest_target = &sTestConversionRequest_target
-
-var TestConversionResponse = &sTestConversionResponse
-var TestConversionResponse_convertedFileContent = &sTestConversionResponse_convertedFileContent
-var TestConversionResponse_validationMessages = &sTestConversionResponse_validationMessages
-
-var TestMappingRequest = &sTestMappingRequest
-var TestMappingRequest_inputFileContent = &sTestMappingRequest_inputFileContent
-var TestMappingRequest_mappingTemplate = &sTestMappingRequest_mappingTemplate
-var TestMappingRequest_fileFormat = &sTestMappingRequest_fileFormat
-
-var TestMappingResponse = &sTestMappingResponse
-var TestMappingResponse_mappedFileContent = &sTestMappingResponse_mappedFileContent
-
-var TestParsingRequest = &sTestParsingRequest
-var TestParsingRequest_inputFile = &sTestParsingRequest_inputFile
-var TestParsingRequest_fileFormat = &sTestParsingRequest_fileFormat
-var TestParsingRequest_ediType = &sTestParsingRequest_ediType
-var TestParsingRequest_advancedOptions = &sTestParsingRequest_advancedOptions
-
-var TestParsingResponse = &sTestParsingResponse
-var TestParsingResponse_parsedFileContent = &sTestParsingResponse_parsedFileContent
-var TestParsingResponse_parsedSplitFileContents = &sTestParsingResponse_parsedSplitFileContents
-var TestParsingResponse_validationMessages = &sTestParsingResponse_validationMessages
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceARN = &sUntagResourceRequest_ResourceARN
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UpdateCapabilityRequest = &sUpdateCapabilityRequest
-var UpdateCapabilityRequest_capabilityId = &sUpdateCapabilityRequest_capabilityId
-var UpdateCapabilityRequest_name = &sUpdateCapabilityRequest_name
-var UpdateCapabilityRequest_configuration = &sUpdateCapabilityRequest_configuration
-var UpdateCapabilityRequest_instructionsDocuments = &sUpdateCapabilityRequest_instructionsDocuments
-
-var UpdateCapabilityResponse = &sUpdateCapabilityResponse
-var UpdateCapabilityResponse_capabilityId = &sUpdateCapabilityResponse_capabilityId
-var UpdateCapabilityResponse_capabilityArn = &sUpdateCapabilityResponse_capabilityArn
-var UpdateCapabilityResponse_name = &sUpdateCapabilityResponse_name
-var UpdateCapabilityResponse_type = &sUpdateCapabilityResponse_type
-var UpdateCapabilityResponse_configuration = &sUpdateCapabilityResponse_configuration
-var UpdateCapabilityResponse_instructionsDocuments = &sUpdateCapabilityResponse_instructionsDocuments
-var UpdateCapabilityResponse_createdAt = &sUpdateCapabilityResponse_createdAt
-var UpdateCapabilityResponse_modifiedAt = &sUpdateCapabilityResponse_modifiedAt
-
-var UpdatePartnershipRequest = &sUpdatePartnershipRequest
-var UpdatePartnershipRequest_partnershipId = &sUpdatePartnershipRequest_partnershipId
-var UpdatePartnershipRequest_name = &sUpdatePartnershipRequest_name
-var UpdatePartnershipRequest_capabilities = &sUpdatePartnershipRequest_capabilities
-var UpdatePartnershipRequest_capabilityOptions = &sUpdatePartnershipRequest_capabilityOptions
-
-var UpdatePartnershipResponse = &sUpdatePartnershipResponse
-var UpdatePartnershipResponse_profileId = &sUpdatePartnershipResponse_profileId
-var UpdatePartnershipResponse_partnershipId = &sUpdatePartnershipResponse_partnershipId
-var UpdatePartnershipResponse_partnershipArn = &sUpdatePartnershipResponse_partnershipArn
-var UpdatePartnershipResponse_name = &sUpdatePartnershipResponse_name
-var UpdatePartnershipResponse_email = &sUpdatePartnershipResponse_email
-var UpdatePartnershipResponse_phone = &sUpdatePartnershipResponse_phone
-var UpdatePartnershipResponse_capabilities = &sUpdatePartnershipResponse_capabilities
-var UpdatePartnershipResponse_capabilityOptions = &sUpdatePartnershipResponse_capabilityOptions
-var UpdatePartnershipResponse_tradingPartnerId = &sUpdatePartnershipResponse_tradingPartnerId
-var UpdatePartnershipResponse_createdAt = &sUpdatePartnershipResponse_createdAt
-var UpdatePartnershipResponse_modifiedAt = &sUpdatePartnershipResponse_modifiedAt
-
-var UpdateProfileRequest = &sUpdateProfileRequest
-var UpdateProfileRequest_profileId = &sUpdateProfileRequest_profileId
-var UpdateProfileRequest_name = &sUpdateProfileRequest_name
-var UpdateProfileRequest_email = &sUpdateProfileRequest_email
-var UpdateProfileRequest_phone = &sUpdateProfileRequest_phone
-var UpdateProfileRequest_businessName = &sUpdateProfileRequest_businessName
-
-var UpdateProfileResponse = &sUpdateProfileResponse
-var UpdateProfileResponse_profileId = &sUpdateProfileResponse_profileId
-var UpdateProfileResponse_profileArn = &sUpdateProfileResponse_profileArn
-var UpdateProfileResponse_name = &sUpdateProfileResponse_name
-var UpdateProfileResponse_email = &sUpdateProfileResponse_email
-var UpdateProfileResponse_phone = &sUpdateProfileResponse_phone
-var UpdateProfileResponse_businessName = &sUpdateProfileResponse_businessName
-var UpdateProfileResponse_logging = &sUpdateProfileResponse_logging
-var UpdateProfileResponse_logGroupName = &sUpdateProfileResponse_logGroupName
-var UpdateProfileResponse_createdAt = &sUpdateProfileResponse_createdAt
-var UpdateProfileResponse_modifiedAt = &sUpdateProfileResponse_modifiedAt
-
-var UpdateTransformerRequest = &sUpdateTransformerRequest
-var UpdateTransformerRequest_transformerId = &sUpdateTransformerRequest_transformerId
-var UpdateTransformerRequest_name = &sUpdateTransformerRequest_name
-var UpdateTransformerRequest_status = &sUpdateTransformerRequest_status
-var UpdateTransformerRequest_fileFormat = &sUpdateTransformerRequest_fileFormat
-var UpdateTransformerRequest_mappingTemplate = &sUpdateTransformerRequest_mappingTemplate
-var UpdateTransformerRequest_ediType = &sUpdateTransformerRequest_ediType
-var UpdateTransformerRequest_sampleDocument = &sUpdateTransformerRequest_sampleDocument
-var UpdateTransformerRequest_inputConversion = &sUpdateTransformerRequest_inputConversion
-var UpdateTransformerRequest_mapping = &sUpdateTransformerRequest_mapping
-var UpdateTransformerRequest_outputConversion = &sUpdateTransformerRequest_outputConversion
-var UpdateTransformerRequest_sampleDocuments = &sUpdateTransformerRequest_sampleDocuments
-
-var UpdateTransformerResponse = &sUpdateTransformerResponse
-var UpdateTransformerResponse_transformerId = &sUpdateTransformerResponse_transformerId
-var UpdateTransformerResponse_transformerArn = &sUpdateTransformerResponse_transformerArn
-var UpdateTransformerResponse_name = &sUpdateTransformerResponse_name
-var UpdateTransformerResponse_status = &sUpdateTransformerResponse_status
-var UpdateTransformerResponse_createdAt = &sUpdateTransformerResponse_createdAt
-var UpdateTransformerResponse_modifiedAt = &sUpdateTransformerResponse_modifiedAt
-var UpdateTransformerResponse_fileFormat = &sUpdateTransformerResponse_fileFormat
-var UpdateTransformerResponse_mappingTemplate = &sUpdateTransformerResponse_mappingTemplate
-var UpdateTransformerResponse_ediType = &sUpdateTransformerResponse_ediType
-var UpdateTransformerResponse_sampleDocument = &sUpdateTransformerResponse_sampleDocument
-var UpdateTransformerResponse_inputConversion = &sUpdateTransformerResponse_inputConversion
-var UpdateTransformerResponse_mapping = &sUpdateTransformerResponse_mapping
-var UpdateTransformerResponse_outputConversion = &sUpdateTransformerResponse_outputConversion
-var UpdateTransformerResponse_sampleDocuments = &sUpdateTransformerResponse_sampleDocuments
-
-var B2BI = &smithy.ServiceSchema{Schema: &s_B2BI, Version: "2022-06-23"}
+var s9cIo = s(&i9cIo, nil, &t1, kO, &e9cIo)
+var sOukP = s(&iOukP, nil, &t2, kO, &eOukP)
+var swyJI = s(&iwyJI, nil, &t3, kO, &ewyJI)
+var sCliR = s(&iCliR, nil, &t4, kO, &eCliR)
+var swxvZ = s(&iwxvZ, nil, &t5, kO, &ewxvZ)
+var sBVsE = s(&iBVsE, nil, &t6, kO, &eBVsE)
+var s37lG = s(&i37lG, nil, &t7, kO, &e37lG)
+var s8Q9I = s(&i8Q9I, nil, &t8, kO, &e8Q9I)
+var sy1qN = s(&iy1qN, nil, &t9, kO, &ey1qN)
+var soYoZ = s(&ioYoZ, nil, &t10, kO, &eoYoZ)
+var sE7NK = s(&iE7NK, nil, &t11, kO, &eE7NK)
+var swfl9 = s(&iwfl9, nil, &t12, kO, &ewfl9)
+var sy7JX = s(&iy7JX, nil, &t13, kO, &ey7JX)
+var s5l67 = s(&i5l67, nil, &t14, kO, &e5l67)
+var sMXiV = s(&iMXiV, nil, &t15, kO, &eMXiV)
+var sUFYY = s(&iUFYY, nil, &t16, kO, &eUFYY)
+var s9rMO = s(&i9rMO, nil, &t17, kO, &e9rMO)
+var sTAly = s(&iTAly, nil, &t18, kO, &eTAly)
+var sM9Sf = s(&iM9Sf, nil, &t19, kO, &eM9Sf)
+var sDn8z = s(&iDn8z, nil, &t20, kO, &eDn8z)
+var slIZH = s(&ilIZH, nil, &t21, kO, &elIZH)
+var sTF9d = s(&iTF9d, nil, &t22, kO, &eTF9d)
+var sJPbX = s(&iJPbX, nil, &t23, kO, &eJPbX)
+var sHtDz = s(&iHtDz, nil, &t24, kO, &eHtDz)
+var swj1j = s(&iwj1j, nil, &t25, kO, &ewj1j)
+var sdZFM = s(&idZFM, nil, &t26, kO, &edZFM)
+var sBD2y = s(&iBD2y, nil, &t27, kO, &eBD2y)
+var sM2h6 = s(&iM2h6, nil, &t28, kO, &eM2h6)
+var sPGkJ = s(&iPGkJ, nil, &t29, kO, &ePGkJ)
+var s9B83 = s(&i9B83, nil, &t30, kO, &e9B83)
+var s6iTi = s(&i6iTi, nil, nil, kV, &e6iTi)
+var srhKV = s(&irhKV, &mrhKV, &t31, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sLteq = s(&iLteq, &mLteq, nil, kT, &eLteq)
+var s4eXo = f("x12", &ijuoB, &mjuoB, nil, kT, &e4eXo)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var saVgw = s(&iaVgw, nil, nil, ks, &eaVgw)
+var snNBy = s(&inNBy, nil, nil, ks, &enNBy)
+var sOcCL = s(&iOcCL, &mOcCL, nil, kU, &eOcCL)
+var stLCV = f("edi", &iHIfw, &mHIfw, nil, kT, &etLCV)
+var sqrxL = s(&iqrxL, &mqrxL, nil, ke, &eqrxL)
+var sxHXq = f("INBOUND", &pUnit, nil, nil, kT, &exHXq)
+var sMmV0 = f("OUTBOUND", &pUnit, nil, nil, kT, &eMmV0)
+var sLrWF = s(&iLrWF, nil, nil, ks, &eLrWF)
+var sThpl = s(&iThpl, &mThpl, nil, kL, &eThpl)
+var sbB2v = f("member", &il6JH, &ml6JH, nil, kT, &ebB2v)
+var sVBIA = s(&iVBIA, nil, nil, ks, &eVBIA)
+var soboa = s(&ioboa, &moboa, nil, kT, &eoboa)
+var s3uH2 = f("outboundEdi", &ij2jl, &mj2jl, nil, kU, &e3uH2)
+var sxbP5 = f("inboundEdi", &iwg2e, &mwg2e, nil, kT, &exbP5)
+var sl6JH = s(&il6JH, &ml6JH, nil, kT, &el6JH)
+var s5Enk = f("capabilityId", &iLrWF, nil, nil, ks, &e5Enk)
+var sdkbG = f("name", &iVBIA, nil, nil, ks, &edkbG)
+var sRrur = f("type", &iocnl, &mocnl, nil, ke, &eRrur)
+var sM3IK = f("createdAt", &ic7AD, nil, &t32, kt, &eM3IK)
+var s19hv = f("modifiedAt", &iuj1R, nil, &t32, kt, &e19hv)
+var socnl = s(&iocnl, &mocnl, nil, ke, &eocnl)
+var s7eIw = f("EDI", &pUnit, nil, nil, kT, &e7eIw)
+var sy92S = s(&iy92S, &my92S, nil, kL, &ey92S)
+var s3civ = f("member", &pString, nil, nil, ks, &e3civ)
+var srXRE = s(&irXRE, &mrXRE, &t33, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var saTV3 = s(&iaTV3, &maTV3, nil, kT, &eaTV3)
+var s9lmI = f("fileFormat", &iS1uP, &mS1uP, nil, ke, &e9lmI)
+var spUvy = f("inputFile", &itKpG, &mtKpG, nil, kU, &epUvy)
+var sS1uP = s(&iS1uP, &mS1uP, nil, ke, &eS1uP)
+var sdJV0 = f("JSON", &pUnit, nil, nil, kT, &edJV0)
+var sUA32 = f("XML", &pUnit, nil, nil, kT, &eUA32)
+var sck0z = s(&ick0z, &mck0z, nil, kT, &eck0z)
+var sSgo2 = f("fileFormat", &i1ctR, &m1ctR, nil, ke, &eSgo2)
+var sxLn5 = f("formatDetails", &iNxv9, &mNxv9, nil, kU, &exLn5)
+var smL9z = f("outputSampleFile", &iXTx2, &mXTx2, nil, kU, &emL9z)
+var s43aQ = f("advancedOptions", &iLteq, &mLteq, nil, kT, &e43aQ)
+var s1ctR = s(&i1ctR, &m1ctR, nil, ke, &e1ctR)
+var s7wBB = f("X12", &pUnit, nil, nil, kT, &e7wBB)
+var sNxv9 = s(&iNxv9, &mNxv9, nil, kU, &eNxv9)
+var s7ZzK = f("x12", &itt1U, &mtt1U, nil, kT, &e7ZzK)
+var sc7AD = s(&ic7AD, nil, &t34, kt, &ec7AD)
+var sHIfw = s(&iHIfw, &mHIfw, nil, kT, &eHIfw)
+var s8ENV = f("capabilityDirection", &iqrxL, &mqrxL, nil, ke, &e8ENV)
+var s4yct = f("type", &iqEgk, &mqEgk, nil, kU, &e4yct)
+var sa3iB = f("inputLocation", &iKK2D, &mKK2D, nil, kT, &ea3iB)
+var sGH3x = f("outputLocation", &iKK2D, &mKK2D, nil, kT, &eGH3x)
+var sQi4l = f("transformerId", &i0l2T, nil, nil, ks, &eQi4l)
+var sqEgk = s(&iqEgk, &mqEgk, nil, kU, &eqEgk)
+var sw12r = f("x12Details", &itt1U, &mtt1U, nil, kT, &ew12r)
+var srmyG = s(&irmyG, nil, nil, ks, &ermyG)
+var s8BlL = s(&i8BlL, nil, nil, ks, &e8BlL)
+var supE8 = s(&iupE8, &mupE8, nil, ke, &eupE8)
+var sRd56 = f("OPTIONAL", &pUnit, nil, nil, kT, &eRd56)
+var sDex8 = f("MANDATORY", &pUnit, nil, nil, kT, &eDex8)
+var sBLO0 = s(&iBLO0, nil, &t35, ks, &eBLO0)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sLZtt = s(&iLZtt, &mLZtt, nil, ke, &eLZtt)
+var sBBPF = f("XML", &pUnit, nil, nil, kT, &eBBPF)
+var sBqku = f("JSON", &pUnit, nil, nil, kT, &eBqku)
+var ssvc5 = f("NOT_USED", &pUnit, nil, nil, kT, &esvc5)
+var snJjS = s(&inJjS, nil, nil, ks, &enJjS)
+var s2SCr = s(&i2SCr, &m2SCr, nil, kU, &e2SCr)
+var sCryP = f("x12", &itt1U, &mtt1U, nil, kT, &eCryP)
+var sN5dX = s(&iN5dX, &mN5dX, nil, ke, &eN5dX)
+var sqa5V = f("X12", &pUnit, nil, nil, kT, &eqa5V)
+var sITrG = s(&iITrG, nil, nil, ks, &eITrG)
+var sswtw = s(&iswtw, nil, nil, ks, &eswtw)
+var swg2e = s(&iwg2e, &mwg2e, nil, kT, &ewg2e)
+var ss11I = f("x12", &iETon, &mETon, nil, kT, &es11I)
+var smc7e = s(&imc7e, &mmc7e, nil, kT, &emc7e)
+var s4KRc = f("fromFormat", &iN5dX, &mN5dX, nil, ke, &e4KRc)
+var sGI6E = f("formatOptions", &i2SCr, &m2SCr, nil, kU, &eGI6E)
+var sKo9N = f("advancedOptions", &iLteq, &mLteq, nil, kT, &eKo9N)
+var stKpG = s(&itKpG, &mtKpG, nil, kU, &etKpG)
+var szV1c = f("fileContent", &pString, nil, nil, ks, &ezV1c)
+var s9Dlg = s(&i9Dlg, &m9Dlg, nil, kL, &e9Dlg)
+var sK3QE = f("member", &iKK2D, &mKK2D, nil, kT, &eK3QE)
+var sw1MU = s(&iw1MU, &mw1MU, &t36, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t37, ki, &eYgVK)
+var s7tu7 = s(&i7tu7, &m7tu7, nil, kL, &e7tu7)
+var sjgF5 = f("member", &iVl2e, &mVl2e, nil, kT, &ejgF5)
+var sb3Gi = s(&ib3Gi, nil, nil, ki, &eb3Gi)
+var sXStc = s(&iXStc, &mXStc, nil, ke, &eXStc)
+var sZbl4 = f("CRLF", &pUnit, nil, nil, kT, &eZbl4)
+var s5HrR = f("LF", &pUnit, nil, nil, kT, &e5HrR)
+var saHWF = f("CR", &pUnit, nil, nil, kT, &eaHWF)
+var s2R4D = s(&i2R4D, &m2R4D, nil, ke, &e2R4D)
+var sbumd = f("ENABLED", &pUnit, nil, nil, kT, &ebumd)
+var sWuMV = f("DISABLED", &pUnit, nil, nil, kT, &eWuMV)
+var sVpG3 = s(&iVpG3, nil, nil, ks, &eVpG3)
+var sY2JM = s(&iY2JM, &mY2JM, nil, kT, &eY2JM)
+var sPnxv = f("templateLanguage", &iD6N4, &mD6N4, nil, ke, &ePnxv)
+var sTLht = f("template", &itrNE, nil, nil, ks, &eTLht)
+var strNE = s(&itrNE, nil, nil, ks, &etrNE)
+var sD6N4 = s(&iD6N4, &mD6N4, nil, ke, &eD6N4)
+var suZV9 = f("XSLT", &pUnit, nil, nil, kT, &euZV9)
+var sARbi = f("JSONATA", &pUnit, nil, nil, kT, &eARbi)
+var sBU5k = s(&iBU5k, &mBU5k, nil, ke, &eBU5k)
+var suh2X = f("JSONATA", &pUnit, nil, nil, kT, &euh2X)
+var srMCm = f("XSLT", &pUnit, nil, nil, kT, &erMCm)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var suj1R = s(&iuj1R, nil, &t34, kt, &euj1R)
+var sj2jl = s(&ij2jl, &mj2jl, nil, kU, &ej2jl)
+var sZmHX = f("x12", &iJa7V, &mJa7V, nil, kT, &eZmHX)
+var sveTz = s(&iveTz, &mveTz, nil, kT, &eveTz)
+var sRoKj = f("toFormat", &i9ink, &m9ink, nil, ke, &eRoKj)
+var sNsfZ = f("formatOptions", &i2SCr, &m2SCr, nil, kU, &eNsfZ)
+var sj73S = f("advancedOptions", &iLteq, &mLteq, nil, kT, &ej73S)
+var sXTx2 = s(&iXTx2, &mXTx2, nil, kU, &eXTx2)
+var sqgFd = f("fileLocation", &iKK2D, &mKK2D, nil, kT, &eqgFd)
+var sYH1Y = s(&iYH1Y, nil, nil, ks, &eYH1Y)
+var sZvfN = s(&iZvfN, &mZvfN, nil, kL, &eZvfN)
+var snvHt = f("member", &pString, nil, nil, ks, &envHt)
+var sUxCK = s(&iUxCK, nil, nil, ks, &eUxCK)
+var sV9o6 = s(&iV9o6, &mV9o6, nil, kL, &eV9o6)
+var sttCY = f("member", &iLrWF, nil, nil, ks, &ettCY)
+var sNEFi = s(&iNEFi, nil, nil, ks, &eNEFi)
+var seuv1 = s(&ieuv1, &meuv1, nil, kL, &eeuv1)
+var s6c0n = f("member", &ivlRF, &mvlRF, nil, kT, &e6c0n)
+var svlRF = s(&ivlRF, &mvlRF, nil, kT, &evlRF)
+var sUTbL = f("profileId", &iR666, nil, nil, ks, &eUTbL)
+var s57NM = f("partnershipId", &iNEFi, nil, nil, ks, &e57NM)
+var sB3vr = f("name", &iUxCK, nil, nil, ks, &eB3vr)
+var sIMWi = f("capabilities", &iV9o6, &mV9o6, nil, kL, &eIMWi)
+var sstXN = f("capabilityOptions", &ioboa, &moboa, nil, kT, &estXN)
+var sIOBq = f("tradingPartnerId", &iT7b8, nil, nil, ks, &eIOBq)
+var so7w8 = f("createdAt", &ic7AD, nil, &t32, kt, &eo7w8)
+var sbqJe = f("modifiedAt", &iuj1R, nil, &t32, kt, &ebqJe)
+var sqayO = s(&iqayO, nil, &t35, ks, &eqayO)
+var sR666 = s(&iR666, nil, nil, ks, &eR666)
+var s2a3j = s(&i2a3j, &m2a3j, nil, kL, &e2a3j)
+var sDWhv = f("member", &ilLEG, &mlLEG, nil, kT, &eDWhv)
+var sqlIA = s(&iqlIA, nil, nil, ks, &eqlIA)
+var slLEG = s(&ilLEG, &mlLEG, nil, kT, &elLEG)
+var s1Sjj = f("profileId", &iR666, nil, nil, ks, &e1Sjj)
+var sv0ck = f("name", &iqlIA, nil, nil, ks, &ev0ck)
+var s7722 = f("businessName", &inNBy, nil, nil, ks, &e7722)
+var s99LD = f("logging", &i2R4D, &m2R4D, nil, ke, &e99LD)
+var s7F71 = f("logGroupName", &iVpG3, nil, nil, ks, &e7F71)
+var sQvPO = f("createdAt", &ic7AD, nil, &t32, kt, &eQvPO)
+var sBu2E = f("modifiedAt", &iuj1R, nil, &t32, kt, &eBu2E)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t38, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var sl9Vm = f("bucketName", &iaVgw, nil, nil, ks, &el9Vm)
+var sjvSC = f("key", &iy6pM, nil, nil, ks, &ejvSC)
+var semCp = s(&iemCp, &memCp, nil, kL, &eemCp)
+var sgLoH = f("member", &iKK2D, &mKK2D, nil, kT, &egLoH)
+var sVl2e = s(&iVl2e, &mVl2e, nil, kT, &eVl2e)
+var smMoK = f("input", &iy6pM, nil, nil, ks, &emMoK)
+var sq4lN = f("output", &iy6pM, nil, nil, ks, &eq4lN)
+var sIlWw = s(&iIlWw, &mIlWw, nil, kT, &eIlWw)
+var shTja = f("bucketName", &iaVgw, nil, nil, ks, &ehTja)
+var sUBZN = f("keys", &i7tu7, &m7tu7, nil, kL, &eUBZN)
+var s0a0b = s(&i0a0b, &m0a0b, &t39, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var spIJS = s(&ipIJS, nil, nil, ki, &epIJS)
+var s6KFg = s(&i6KFg, nil, nil, ki, &e6KFg)
+var sNMRK = s(&iNMRK, nil, nil, ki, &eNMRK)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var su4J1 = s(&iu4J1, &mu4J1, nil, kU, &eu4J1)
+var sXzyU = f("x12", &itt1U, &mtt1U, nil, kT, &eXzyU)
+var sbrwC = s(&ibrwC, nil, nil, ks, &ebrwC)
+var sOkKV = s(&iOkKV, &mOkKV, &t40, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t37, ki, &ezMF9)
+var s9ink = s(&i9ink, &m9ink, nil, ke, &e9ink)
+var sw3Nj = f("X12", &pUnit, nil, nil, kT, &ew3Nj)
+var sT7b8 = s(&iT7b8, nil, nil, ks, &eT7b8)
+var s0l2T = s(&i0l2T, nil, nil, ks, &e0l2T)
+var sWxMD = s(&iWxMD, nil, nil, ks, &eWxMD)
+var sRMCK = s(&iRMCK, &mRMCK, nil, ke, &eRMCK)
+var sTwKH = f("RUNNING", &pUnit, nil, nil, kT, &eTwKH)
+var sdYQP = f("SUCCEEDED", &pUnit, nil, nil, kT, &edYQP)
+var s7yXh = f("FAILED", &pUnit, nil, nil, kT, &e7yXh)
+var szK6k = s(&izK6k, &mzK6k, nil, kL, &ezK6k)
+var s621D = f("member", &iCQKp, &mCQKp, nil, kT, &e621D)
+var slb8m = s(&ilb8m, nil, nil, ks, &elb8m)
+var sfHqz = s(&ifHqz, &mfHqz, nil, ke, &efHqz)
+var sQN06 = f("ACTIVE", &pUnit, nil, nil, kT, &eQN06)
+var s6WWz = f("INACTIVE", &pUnit, nil, nil, kT, &e6WWz)
+var sCQKp = s(&iCQKp, &mCQKp, nil, kT, &eCQKp)
+var sNaGD = f("transformerId", &i0l2T, nil, nil, ks, &eNaGD)
+var sud90 = f("name", &ilb8m, nil, nil, ks, &eud90)
+var sVhEZ = f("status", &ifHqz, &mfHqz, nil, ke, &eVhEZ)
+var sjXOM = f("createdAt", &ic7AD, nil, &t32, kt, &ejXOM)
+var smLZU = f("modifiedAt", &iuj1R, nil, &t32, kt, &emLZU)
+var sXkfw = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eXkfw)
+var sJ4oG = f("mappingTemplate", &itrNE, nil, nil, ks, &eJ4oG)
+var sN71R = f("ediType", &iqEgk, &mqEgk, nil, kU, &eN71R)
+var sg0Gr = f("sampleDocument", &inJjS, nil, nil, ks, &eg0Gr)
+var sZQLm = f("inputConversion", &imc7e, &mmc7e, nil, kT, &eZQLm)
+var s3FtD = f("mapping", &iY2JM, &mY2JM, nil, kT, &e3FtD)
+var sS7VV = f("outputConversion", &iveTz, &mveTz, nil, kT, &eS7VV)
+var seLds = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &eeLds)
+var sOfYK = s(&iOfYK, &mOfYK, &t41, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sjhtz = s(&ijhtz, &mjhtz, nil, kL, &ejhtz)
+var spyfW = f("member", &pString, nil, nil, ks, &epyfW)
+var sV6j5 = s(&iV6j5, &mV6j5, nil, ke, &eV6j5)
+var sBSmP = f("SEGMENT", &pUnit, nil, nil, kT, &eBSmP)
+var spJik = f("ONE_LINE", &pUnit, nil, nil, kT, &epJik)
+var sa0T2 = f("LINE_LENGTH", &pUnit, nil, nil, kT, &ea0T2)
+var sGLfI = s(&iGLfI, &mGLfI, nil, kT, &eGLfI)
+var sFSe3 = f("wrapBy", &iV6j5, &mV6j5, nil, ke, &eFSe3)
+var sBurG = f("lineTerminator", &iXStc, &mXStc, nil, ke, &eBurG)
+var s3G8t = f("lineLength", &ib3Gi, nil, nil, ki, &e3G8t)
+var sdgmK = s(&idgmK, &mdgmK, nil, kT, &edgmK)
+var smN92 = f("functionalAcknowledgment", &iSwtQ, &mSwtQ, nil, ke, &emN92)
+var svkB4 = f("technicalAcknowledgment", &i261y, &m261y, nil, ke, &evkB4)
+var s06pJ = s(&i06pJ, nil, nil, ks, &e06pJ)
+var sjuoB = s(&ijuoB, &mjuoB, nil, kT, &ejuoB)
+var sG48O = f("splitOptions", &ivn8L, &mvn8L, nil, kT, &eG48O)
+var sgAy4 = f("validationOptions", &i2jdV, &m2jdV, nil, kT, &egAy4)
+var sRF5d = s(&iRF5d, nil, nil, ks, &eRF5d)
+var sbdSh = s(&ibdSh, nil, nil, ks, &ebdSh)
+var s3QrC = s(&i3QrC, &m3QrC, nil, kT, &e3QrC)
+var sP4vM = f("elementId", &irmyG, nil, nil, ks, &eP4vM)
+var sdh4j = f("codesToAdd", &iy92S, &my92S, nil, kL, &edh4j)
+var sHRED = f("codesToRemove", &iy92S, &my92S, nil, kL, &eHRED)
+var shaZO = s(&ihaZO, nil, nil, ks, &ehaZO)
+var sB42r = s(&iB42r, &mB42r, nil, kT, &eB42r)
+var stKYF = f("startingInterchangeControlNumber", &i6KFg, nil, nil, ki, &etKYF)
+var sHuky = f("startingFunctionalGroupControlNumber", &ipIJS, nil, nil, ki, &eHuky)
+var svFpq = f("startingTransactionSetControlNumber", &iNMRK, nil, nil, ki, &evFpq)
+var swodg = s(&iwodg, nil, nil, ks, &ewodg)
+var sCYsh = s(&iCYsh, &mCYsh, nil, kT, &eCYsh)
+var si3aK = f("componentSeparator", &ihaZO, nil, nil, ks, &ei3aK)
+var s7kbl = f("dataElementSeparator", &iwodg, nil, nil, ks, &e7kbl)
+var sLvg2 = f("segmentTerminator", &imL37, nil, nil, ks, &eLvg2)
+var stt1U = s(&itt1U, &mtt1U, nil, kT, &ett1U)
+var sTPgR = f("transactionSet", &ifFCp, &mfFCp, nil, ke, &eTPgR)
+var siGyD = f("version", &iAMnA, &mAMnA, nil, ke, &eiGyD)
+var sqcUS = s(&iqcUS, &mqcUS, nil, kT, &eqcUS)
+var sSuQR = f("elementId", &irmyG, nil, nil, ks, &eSuQR)
+var sYCjL = f("maxLength", &pInteger, nil, nil, ki, &eYCjL)
+var siVwn = f("minLength", &pInteger, nil, nil, ki, &eiVwn)
+var s1feC = s(&i1feC, &m1feC, nil, kT, &e1feC)
+var s0brH = f("elementPosition", &i8BlL, nil, nil, ks, &e0brH)
+var sUEmQ = f("requirement", &iupE8, &mupE8, nil, ke, &eUEmQ)
+var sJa7V = s(&iJa7V, &mJa7V, nil, kT, &eJa7V)
+var slbIs = f("common", &iTL7u, &mTL7u, nil, kT, &elbIs)
+var sZpPY = f("wrapOptions", &iGLfI, &mGLfI, nil, kT, &eZpPY)
+var sSwtQ = s(&iSwtQ, &mSwtQ, nil, ke, &eSwtQ)
+var seq6f = f("DO_NOT_GENERATE", &pUnit, nil, nil, kT, &eeq6f)
+var si10X = f("GENERATE_ALL_SEGMENTS", &pUnit, nil, nil, kT, &ei10X)
+var seUbZ = f("GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP", &pUnit, nil, nil, kT, &eeUbZ)
+var sxhNa = s(&ixhNa, &mxhNa, nil, kT, &exhNa)
+var sx0X6 = f("applicationSenderCode", &ibdSh, nil, nil, ks, &ex0X6)
+var sVtAX = f("applicationReceiverCode", &iRF5d, nil, nil, ks, &eVtAX)
+var skfDe = f("responsibleAgencyCode", &ikcoR, nil, nil, ks, &ekfDe)
+var sztK6 = s(&iztK6, &mztK6, nil, ke, &eztK6)
+var sAoMg = f("HHMM", &pUnit, nil, nil, kT, &eAoMg)
+var sjZj4 = f("HHMMSS", &pUnit, nil, nil, kT, &ejZj4)
+var soDqC = f("HHMMSSDD", &pUnit, nil, nil, kT, &eoDqC)
+var sU4YB = s(&iU4YB, nil, nil, ks, &eU4YB)
+var sETon = s(&iETon, &mETon, nil, kT, &eETon)
+var sIRqh = f("acknowledgmentOptions", &idgmK, &mdgmK, nil, kT, &eIRqh)
+var sR2BH = s(&iR2BH, &mR2BH, nil, kT, &eR2BH)
+var sITSd = f("senderIdQualifier", &iU4YB, nil, nil, ks, &eITSd)
+var sfwsJ = f("senderId", &iHj0M, nil, nil, ks, &efwsJ)
+var sfalt = f("receiverIdQualifier", &iU4YB, nil, nil, ks, &efalt)
+var sgoKx = f("receiverId", &iR6vU, nil, nil, ks, &egoKx)
+var sA6qS = f("repetitionSeparator", &iOiXe, nil, nil, ks, &eA6qS)
+var sCmOo = f("acknowledgmentRequestedCode", &i06pJ, nil, nil, ks, &eCmOo)
+var saTUA = f("usageIndicatorCode", &iU4eG, nil, nil, ks, &eaTUA)
+var sTL7u = s(&iTL7u, &mTL7u, nil, kT, &eTL7u)
+var sj40x = f("interchangeControlHeaders", &iR2BH, &mR2BH, nil, kT, &ej40x)
+var sN9am = f("functionalGroupHeaders", &ixhNa, &mxhNa, nil, kT, &eN9am)
+var sYc99 = f("delimiters", &iCYsh, &mCYsh, nil, kT, &eYc99)
+var sRYdi = f("validateEdi", &iyei0, nil, nil, kz, &eRYdi)
+var sRN1n = f("controlNumbers", &iB42r, &mB42r, nil, kT, &eRN1n)
+var s1Euc = f("gs05TimeFormat", &iztK6, &mztK6, nil, ke, &e1Euc)
+var sR6vU = s(&iR6vU, nil, nil, ks, &eR6vU)
+var sOiXe = s(&iOiXe, nil, nil, ks, &eOiXe)
+var skcoR = s(&ikcoR, nil, nil, ks, &ekcoR)
+var smL37 = s(&imL37, nil, nil, ks, &emL37)
+var sHj0M = s(&iHj0M, nil, nil, ks, &eHj0M)
+var sco1c = s(&ico1c, &mco1c, nil, ke, &eco1c)
+var sB9Yi = f("NONE", &pUnit, nil, nil, kT, &eB9Yi)
+var sr6uY = f("TRANSACTION", &pUnit, nil, nil, kT, &er6uY)
+var svn8L = s(&ivn8L, &mvn8L, nil, kT, &evn8L)
+var sOHTu = f("splitBy", &ico1c, &mco1c, nil, ke, &eOHTu)
+var s261y = s(&i261y, &m261y, nil, ke, &e261y)
+var sCCu2 = f("DO_NOT_GENERATE", &pUnit, nil, nil, kT, &eCCu2)
+var sjcKj = f("GENERATE_ALL_SEGMENTS", &pUnit, nil, nil, kT, &ejcKj)
+var sfFCp = s(&ifFCp, &mfFCp, nil, ke, &efFCp)
+var sOU3Z = f("X12_100", &pUnit, nil, nil, kT, &eOU3Z)
+var sU9Ra = f("X12_101", &pUnit, nil, nil, kT, &eU9Ra)
+var s1TNE = f("X12_102", &pUnit, nil, nil, kT, &e1TNE)
+var sFVih = f("X12_103", &pUnit, nil, nil, kT, &eFVih)
+var sYBN4 = f("X12_104", &pUnit, nil, nil, kT, &eYBN4)
+var siro4 = f("X12_105", &pUnit, nil, nil, kT, &eiro4)
+var s58DS = f("X12_106", &pUnit, nil, nil, kT, &e58DS)
+var sJTZe = f("X12_107", &pUnit, nil, nil, kT, &eJTZe)
+var stvUU = f("X12_108", &pUnit, nil, nil, kT, &etvUU)
+var sfXSf = f("X12_109", &pUnit, nil, nil, kT, &efXSf)
+var slNGB = f("X12_110", &pUnit, nil, nil, kT, &elNGB)
+var smOJq = f("X12_111", &pUnit, nil, nil, kT, &emOJq)
+var snsut = f("X12_112", &pUnit, nil, nil, kT, &ensut)
+var seBN1 = f("X12_113", &pUnit, nil, nil, kT, &eeBN1)
+var sE3I1 = f("X12_120", &pUnit, nil, nil, kT, &eE3I1)
+var sXhlw = f("X12_121", &pUnit, nil, nil, kT, &eXhlw)
+var sJZhA = f("X12_124", &pUnit, nil, nil, kT, &eJZhA)
+var sTz5A = f("X12_125", &pUnit, nil, nil, kT, &eTz5A)
+var s8CEu = f("X12_126", &pUnit, nil, nil, kT, &e8CEu)
+var sACYq = f("X12_127", &pUnit, nil, nil, kT, &eACYq)
+var s3owr = f("X12_128", &pUnit, nil, nil, kT, &e3owr)
+var svuJP = f("X12_129", &pUnit, nil, nil, kT, &evuJP)
+var sqZZV = f("X12_130", &pUnit, nil, nil, kT, &eqZZV)
+var s7706 = f("X12_131", &pUnit, nil, nil, kT, &e7706)
+var siZRO = f("X12_132", &pUnit, nil, nil, kT, &eiZRO)
+var s96Nl = f("X12_133", &pUnit, nil, nil, kT, &e96Nl)
+var sRh3o = f("X12_135", &pUnit, nil, nil, kT, &eRh3o)
+var sxKo5 = f("X12_138", &pUnit, nil, nil, kT, &exKo5)
+var sLT5C = f("X12_139", &pUnit, nil, nil, kT, &eLT5C)
+var s0oJA = f("X12_140", &pUnit, nil, nil, kT, &e0oJA)
+var sI4FJ = f("X12_141", &pUnit, nil, nil, kT, &eI4FJ)
+var szLGm = f("X12_142", &pUnit, nil, nil, kT, &ezLGm)
+var svtxI = f("X12_143", &pUnit, nil, nil, kT, &evtxI)
+var syTvn = f("X12_144", &pUnit, nil, nil, kT, &eyTvn)
+var sRCYV = f("X12_146", &pUnit, nil, nil, kT, &eRCYV)
+var sRu4V = f("X12_147", &pUnit, nil, nil, kT, &eRu4V)
+var sx9DL = f("X12_148", &pUnit, nil, nil, kT, &ex9DL)
+var sR7CG = f("X12_149", &pUnit, nil, nil, kT, &eR7CG)
+var sHRqH = f("X12_150", &pUnit, nil, nil, kT, &eHRqH)
+var sq7CJ = f("X12_151", &pUnit, nil, nil, kT, &eq7CJ)
+var s5qeP = f("X12_152", &pUnit, nil, nil, kT, &e5qeP)
+var s8lKO = f("X12_153", &pUnit, nil, nil, kT, &e8lKO)
+var sqqoa = f("X12_154", &pUnit, nil, nil, kT, &eqqoa)
+var s9vg7 = f("X12_155", &pUnit, nil, nil, kT, &e9vg7)
+var sk8Yc = f("X12_157", &pUnit, nil, nil, kT, &ek8Yc)
+var sYaOg = f("X12_158", &pUnit, nil, nil, kT, &eYaOg)
+var sonep = f("X12_159", &pUnit, nil, nil, kT, &eonep)
+var suXGm = f("X12_160", &pUnit, nil, nil, kT, &euXGm)
+var sQ85e = f("X12_161", &pUnit, nil, nil, kT, &eQ85e)
+var s6pZ8 = f("X12_163", &pUnit, nil, nil, kT, &e6pZ8)
+var s3hVr = f("X12_170", &pUnit, nil, nil, kT, &e3hVr)
+var sRABA = f("X12_175", &pUnit, nil, nil, kT, &eRABA)
+var sAS1T = f("X12_176", &pUnit, nil, nil, kT, &eAS1T)
+var sHLId = f("X12_179", &pUnit, nil, nil, kT, &eHLId)
+var scG7i = f("X12_180", &pUnit, nil, nil, kT, &ecG7i)
+var srAaG = f("X12_185", &pUnit, nil, nil, kT, &erAaG)
+var skP0f = f("X12_186", &pUnit, nil, nil, kT, &ekP0f)
+var sFjgh = f("X12_187", &pUnit, nil, nil, kT, &eFjgh)
+var sFNy3 = f("X12_188", &pUnit, nil, nil, kT, &eFNy3)
+var sgBqI = f("X12_189", &pUnit, nil, nil, kT, &egBqI)
+var sswiC = f("X12_190", &pUnit, nil, nil, kT, &eswiC)
+var s8H2X = f("X12_191", &pUnit, nil, nil, kT, &e8H2X)
+var s5h5O = f("X12_194", &pUnit, nil, nil, kT, &e5h5O)
+var sydTc = f("X12_195", &pUnit, nil, nil, kT, &eydTc)
+var sFRYv = f("X12_196", &pUnit, nil, nil, kT, &eFRYv)
+var sGmwT = f("X12_197", &pUnit, nil, nil, kT, &eGmwT)
+var saqFn = f("X12_198", &pUnit, nil, nil, kT, &eaqFn)
+var s23lQ = f("X12_199", &pUnit, nil, nil, kT, &e23lQ)
+var sSTzD = f("X12_200", &pUnit, nil, nil, kT, &eSTzD)
+var sbkaf = f("X12_201", &pUnit, nil, nil, kT, &ebkaf)
+var sq7E2 = f("X12_202", &pUnit, nil, nil, kT, &eq7E2)
+var s19AZ = f("X12_203", &pUnit, nil, nil, kT, &e19AZ)
+var s09Hg = f("X12_204", &pUnit, nil, nil, kT, &e09Hg)
+var s83vy = f("X12_205", &pUnit, nil, nil, kT, &e83vy)
+var sTuoy = f("X12_206", &pUnit, nil, nil, kT, &eTuoy)
+var sSwth = f("X12_210", &pUnit, nil, nil, kT, &eSwth)
+var sUnu1 = f("X12_211", &pUnit, nil, nil, kT, &eUnu1)
+var slAj0 = f("X12_212", &pUnit, nil, nil, kT, &elAj0)
+var sSaFm = f("X12_213", &pUnit, nil, nil, kT, &eSaFm)
+var sBca9 = f("X12_214", &pUnit, nil, nil, kT, &eBca9)
+var sknA1 = f("X12_215", &pUnit, nil, nil, kT, &eknA1)
+var sYc5C = f("X12_216", &pUnit, nil, nil, kT, &eYc5C)
+var s8hBx = f("X12_217", &pUnit, nil, nil, kT, &e8hBx)
+var sYRqy = f("X12_218", &pUnit, nil, nil, kT, &eYRqy)
+var s0zT1 = f("X12_219", &pUnit, nil, nil, kT, &e0zT1)
+var sDZ3U = f("X12_220", &pUnit, nil, nil, kT, &eDZ3U)
+var socCa = f("X12_222", &pUnit, nil, nil, kT, &eocCa)
+var sZnnA = f("X12_223", &pUnit, nil, nil, kT, &eZnnA)
+var smTNA = f("X12_224", &pUnit, nil, nil, kT, &emTNA)
+var svXqJ = f("X12_225", &pUnit, nil, nil, kT, &evXqJ)
+var sc6th = f("X12_227", &pUnit, nil, nil, kT, &ec6th)
+var s06oA = f("X12_228", &pUnit, nil, nil, kT, &e06oA)
+var sG5P7 = f("X12_240", &pUnit, nil, nil, kT, &eG5P7)
+var syEQH = f("X12_242", &pUnit, nil, nil, kT, &eyEQH)
+var sYdQ6 = f("X12_244", &pUnit, nil, nil, kT, &eYdQ6)
+var sgnU3 = f("X12_245", &pUnit, nil, nil, kT, &egnU3)
+var sDZfw = f("X12_248", &pUnit, nil, nil, kT, &eDZfw)
+var sJWly = f("X12_249", &pUnit, nil, nil, kT, &eJWly)
+var siQAq = f("X12_250", &pUnit, nil, nil, kT, &eiQAq)
+var sYKZS = f("X12_251", &pUnit, nil, nil, kT, &eYKZS)
+var sm8xd = f("X12_252", &pUnit, nil, nil, kT, &em8xd)
+var sOH9x = f("X12_255", &pUnit, nil, nil, kT, &eOH9x)
+var syBoG = f("X12_256", &pUnit, nil, nil, kT, &eyBoG)
+var sYLyb = f("X12_259", &pUnit, nil, nil, kT, &eYLyb)
+var sXmgW = f("X12_260", &pUnit, nil, nil, kT, &eXmgW)
+var sZBjx = f("X12_261", &pUnit, nil, nil, kT, &eZBjx)
+var sW2Lo = f("X12_262", &pUnit, nil, nil, kT, &eW2Lo)
+var sfv1J = f("X12_263", &pUnit, nil, nil, kT, &efv1J)
+var su2Ah = f("X12_264", &pUnit, nil, nil, kT, &eu2Ah)
+var srSqy = f("X12_265", &pUnit, nil, nil, kT, &erSqy)
+var sQyrp = f("X12_266", &pUnit, nil, nil, kT, &eQyrp)
+var sKkMS = f("X12_267", &pUnit, nil, nil, kT, &eKkMS)
+var sTJwq = f("X12_268", &pUnit, nil, nil, kT, &eTJwq)
+var saTgW = f("X12_269", &pUnit, nil, nil, kT, &eaTgW)
+var s7Ewr = f("X12_270", &pUnit, nil, nil, kT, &e7Ewr)
+var s2rJ4 = f("X12_271", &pUnit, nil, nil, kT, &e2rJ4)
+var st0XF = f("X12_272", &pUnit, nil, nil, kT, &et0XF)
+var sfqyj = f("X12_273", &pUnit, nil, nil, kT, &efqyj)
+var sSbvI = f("X12_274", &pUnit, nil, nil, kT, &eSbvI)
+var shYQ7 = f("X12_275", &pUnit, nil, nil, kT, &ehYQ7)
+var sXdf7 = f("X12_276", &pUnit, nil, nil, kT, &eXdf7)
+var syNg4 = f("X12_277", &pUnit, nil, nil, kT, &eyNg4)
+var sKSag = f("X12_278", &pUnit, nil, nil, kT, &eKSag)
+var sPy9T = f("X12_280", &pUnit, nil, nil, kT, &ePy9T)
+var sU8aE = f("X12_283", &pUnit, nil, nil, kT, &eU8aE)
+var sIIa7 = f("X12_284", &pUnit, nil, nil, kT, &eIIa7)
+var sdfyb = f("X12_285", &pUnit, nil, nil, kT, &edfyb)
+var sz22i = f("X12_286", &pUnit, nil, nil, kT, &ez22i)
+var sGwgq = f("X12_288", &pUnit, nil, nil, kT, &eGwgq)
+var sUJDn = f("X12_290", &pUnit, nil, nil, kT, &eUJDn)
+var sUjaK = f("X12_300", &pUnit, nil, nil, kT, &eUjaK)
+var sSRzS = f("X12_301", &pUnit, nil, nil, kT, &eSRzS)
+var sKJnI = f("X12_303", &pUnit, nil, nil, kT, &eKJnI)
+var s3epD = f("X12_304", &pUnit, nil, nil, kT, &e3epD)
+var sORqH = f("X12_309", &pUnit, nil, nil, kT, &eORqH)
+var sr40I = f("X12_310", &pUnit, nil, nil, kT, &er40I)
+var s5nMa = f("X12_311", &pUnit, nil, nil, kT, &e5nMa)
+var sv2HJ = f("X12_312", &pUnit, nil, nil, kT, &ev2HJ)
+var sJl1c = f("X12_313", &pUnit, nil, nil, kT, &eJl1c)
+var sX0Zf = f("X12_315", &pUnit, nil, nil, kT, &eX0Zf)
+var sKXOg = f("X12_317", &pUnit, nil, nil, kT, &eKXOg)
+var sEA20 = f("X12_319", &pUnit, nil, nil, kT, &eEA20)
+var szD9P = f("X12_322", &pUnit, nil, nil, kT, &ezD9P)
+var szWxv = f("X12_323", &pUnit, nil, nil, kT, &ezWxv)
+var scmE6 = f("X12_324", &pUnit, nil, nil, kT, &ecmE6)
+var sTsr2 = f("X12_325", &pUnit, nil, nil, kT, &eTsr2)
+var sPH3Q = f("X12_326", &pUnit, nil, nil, kT, &ePH3Q)
+var sfN0U = f("X12_350", &pUnit, nil, nil, kT, &efN0U)
+var sv7vr = f("X12_352", &pUnit, nil, nil, kT, &ev7vr)
+var sADUd = f("X12_353", &pUnit, nil, nil, kT, &eADUd)
+var sfG8X = f("X12_354", &pUnit, nil, nil, kT, &efG8X)
+var sdFIs = f("X12_355", &pUnit, nil, nil, kT, &edFIs)
+var s2jG2 = f("X12_356", &pUnit, nil, nil, kT, &e2jG2)
+var sj8pE = f("X12_357", &pUnit, nil, nil, kT, &ej8pE)
+var snPGg = f("X12_358", &pUnit, nil, nil, kT, &enPGg)
+var s4xQH = f("X12_361", &pUnit, nil, nil, kT, &e4xQH)
+var saLHd = f("X12_362", &pUnit, nil, nil, kT, &eaLHd)
+var sdRKD = f("X12_404", &pUnit, nil, nil, kT, &edRKD)
+var sey3S = f("X12_410", &pUnit, nil, nil, kT, &eey3S)
+var sRJyM = f("X12_412", &pUnit, nil, nil, kT, &eRJyM)
+var sMLVU = f("X12_414", &pUnit, nil, nil, kT, &eMLVU)
+var sJVVl = f("X12_417", &pUnit, nil, nil, kT, &eJVVl)
+var s4uVB = f("X12_418", &pUnit, nil, nil, kT, &e4uVB)
+var su15q = f("X12_419", &pUnit, nil, nil, kT, &eu15q)
+var s0FPc = f("X12_420", &pUnit, nil, nil, kT, &e0FPc)
+var sOIbQ = f("X12_421", &pUnit, nil, nil, kT, &eOIbQ)
+var sg4CU = f("X12_422", &pUnit, nil, nil, kT, &eg4CU)
+var s3oKM = f("X12_423", &pUnit, nil, nil, kT, &e3oKM)
+var s2681 = f("X12_424", &pUnit, nil, nil, kT, &e2681)
+var swxu5 = f("X12_425", &pUnit, nil, nil, kT, &ewxu5)
+var sLgUU = f("X12_426", &pUnit, nil, nil, kT, &eLgUU)
+var sl8rY = f("X12_429", &pUnit, nil, nil, kT, &el8rY)
+var sUSsW = f("X12_431", &pUnit, nil, nil, kT, &eUSsW)
+var sbZJv = f("X12_432", &pUnit, nil, nil, kT, &ebZJv)
+var sFT4K = f("X12_433", &pUnit, nil, nil, kT, &eFT4K)
+var sae0f = f("X12_434", &pUnit, nil, nil, kT, &eae0f)
+var sfTIY = f("X12_435", &pUnit, nil, nil, kT, &efTIY)
+var sZ6i4 = f("X12_436", &pUnit, nil, nil, kT, &eZ6i4)
+var sX7Rj = f("X12_437", &pUnit, nil, nil, kT, &eX7Rj)
+var s6svO = f("X12_440", &pUnit, nil, nil, kT, &e6svO)
+var s8X3o = f("X12_451", &pUnit, nil, nil, kT, &e8X3o)
+var shVXG = f("X12_452", &pUnit, nil, nil, kT, &ehVXG)
+var svsdJ = f("X12_453", &pUnit, nil, nil, kT, &evsdJ)
+var sLqUC = f("X12_455", &pUnit, nil, nil, kT, &eLqUC)
+var sJyOm = f("X12_456", &pUnit, nil, nil, kT, &eJyOm)
+var s30oE = f("X12_460", &pUnit, nil, nil, kT, &e30oE)
+var sgoYO = f("X12_463", &pUnit, nil, nil, kT, &egoYO)
+var sIfFa = f("X12_466", &pUnit, nil, nil, kT, &eIfFa)
+var sRj97 = f("X12_468", &pUnit, nil, nil, kT, &eRj97)
+var sznsR = f("X12_470", &pUnit, nil, nil, kT, &eznsR)
+var s93eK = f("X12_475", &pUnit, nil, nil, kT, &e93eK)
+var s5IPn = f("X12_485", &pUnit, nil, nil, kT, &e5IPn)
+var s95tb = f("X12_486", &pUnit, nil, nil, kT, &e95tb)
+var sxwEk = f("X12_490", &pUnit, nil, nil, kT, &exwEk)
+var sMMCI = f("X12_492", &pUnit, nil, nil, kT, &eMMCI)
+var s9mi0 = f("X12_494", &pUnit, nil, nil, kT, &e9mi0)
+var sv2TI = f("X12_500", &pUnit, nil, nil, kT, &ev2TI)
+var slwep = f("X12_501", &pUnit, nil, nil, kT, &elwep)
+var sp53W = f("X12_503", &pUnit, nil, nil, kT, &ep53W)
+var s9YxW = f("X12_504", &pUnit, nil, nil, kT, &e9YxW)
+var sUuyz = f("X12_511", &pUnit, nil, nil, kT, &eUuyz)
+var sdaXq = f("X12_517", &pUnit, nil, nil, kT, &edaXq)
+var szWUj = f("X12_521", &pUnit, nil, nil, kT, &ezWUj)
+var s25GL = f("X12_527", &pUnit, nil, nil, kT, &e25GL)
+var sVuXG = f("X12_536", &pUnit, nil, nil, kT, &eVuXG)
+var soI6C = f("X12_540", &pUnit, nil, nil, kT, &eoI6C)
+var sWk8x = f("X12_561", &pUnit, nil, nil, kT, &eWk8x)
+var seDgA = f("X12_567", &pUnit, nil, nil, kT, &eeDgA)
+var saM62 = f("X12_568", &pUnit, nil, nil, kT, &eaM62)
+var s1j2H = f("X12_601", &pUnit, nil, nil, kT, &e1j2H)
+var sxms9 = f("X12_602", &pUnit, nil, nil, kT, &exms9)
+var sMNxI = f("X12_620", &pUnit, nil, nil, kT, &eMNxI)
+var s3M9N = f("X12_625", &pUnit, nil, nil, kT, &e3M9N)
+var s7omh = f("X12_650", &pUnit, nil, nil, kT, &e7omh)
+var selko = f("X12_715", &pUnit, nil, nil, kT, &eelko)
+var sHCKI = f("X12_753", &pUnit, nil, nil, kT, &eHCKI)
+var saJOp = f("X12_754", &pUnit, nil, nil, kT, &eaJOp)
+var sYs05 = f("X12_805", &pUnit, nil, nil, kT, &eYs05)
+var sc6Jq = f("X12_806", &pUnit, nil, nil, kT, &ec6Jq)
+var sfSTh = f("X12_810", &pUnit, nil, nil, kT, &efSTh)
+var sZ2US = f("X12_811", &pUnit, nil, nil, kT, &eZ2US)
+var sfDIO = f("X12_812", &pUnit, nil, nil, kT, &efDIO)
+var sRynt = f("X12_813", &pUnit, nil, nil, kT, &eRynt)
+var syrBP = f("X12_814", &pUnit, nil, nil, kT, &eyrBP)
+var sGALD = f("X12_815", &pUnit, nil, nil, kT, &eGALD)
+var sRgMU = f("X12_816", &pUnit, nil, nil, kT, &eRgMU)
+var s3BzJ = f("X12_818", &pUnit, nil, nil, kT, &e3BzJ)
+var sHWM3 = f("X12_819", &pUnit, nil, nil, kT, &eHWM3)
+var soH4v = f("X12_820", &pUnit, nil, nil, kT, &eoH4v)
+var sLhZ5 = f("X12_821", &pUnit, nil, nil, kT, &eLhZ5)
+var sYVdn = f("X12_822", &pUnit, nil, nil, kT, &eYVdn)
+var ssGi5 = f("X12_823", &pUnit, nil, nil, kT, &esGi5)
+var sEVD6 = f("X12_824", &pUnit, nil, nil, kT, &eEVD6)
+var srjcx = f("X12_826", &pUnit, nil, nil, kT, &erjcx)
+var sq6Yf = f("X12_827", &pUnit, nil, nil, kT, &eq6Yf)
+var seWkh = f("X12_828", &pUnit, nil, nil, kT, &eeWkh)
+var sKtLV = f("X12_829", &pUnit, nil, nil, kT, &eKtLV)
+var s57Ds = f("X12_830", &pUnit, nil, nil, kT, &e57Ds)
+var sCeB9 = f("X12_831", &pUnit, nil, nil, kT, &eCeB9)
+var sb1G3 = f("X12_832", &pUnit, nil, nil, kT, &eb1G3)
+var sfvu0 = f("X12_833", &pUnit, nil, nil, kT, &efvu0)
+var s2nfM = f("X12_834", &pUnit, nil, nil, kT, &e2nfM)
+var sFPmn = f("X12_835", &pUnit, nil, nil, kT, &eFPmn)
+var sr33g = f("X12_836", &pUnit, nil, nil, kT, &er33g)
+var sgffW = f("X12_837", &pUnit, nil, nil, kT, &egffW)
+var sgxEy = f("X12_838", &pUnit, nil, nil, kT, &egxEy)
+var sE2lv = f("X12_839", &pUnit, nil, nil, kT, &eE2lv)
+var sBxSK = f("X12_840", &pUnit, nil, nil, kT, &eBxSK)
+var sjIRY = f("X12_841", &pUnit, nil, nil, kT, &ejIRY)
+var smTm0 = f("X12_842", &pUnit, nil, nil, kT, &emTm0)
+var sO1rN = f("X12_843", &pUnit, nil, nil, kT, &eO1rN)
+var scHHz = f("X12_844", &pUnit, nil, nil, kT, &ecHHz)
+var sYSBy = f("X12_845", &pUnit, nil, nil, kT, &eYSBy)
+var sm8a9 = f("X12_846", &pUnit, nil, nil, kT, &em8a9)
+var sonAc = f("X12_847", &pUnit, nil, nil, kT, &eonAc)
+var suamU = f("X12_848", &pUnit, nil, nil, kT, &euamU)
+var sm0lG = f("X12_849", &pUnit, nil, nil, kT, &em0lG)
+var s6XVK = f("X12_850", &pUnit, nil, nil, kT, &e6XVK)
+var s3M2n = f("X12_851", &pUnit, nil, nil, kT, &e3M2n)
+var sUwFS = f("X12_852", &pUnit, nil, nil, kT, &eUwFS)
+var sZT0u = f("X12_853", &pUnit, nil, nil, kT, &eZT0u)
+var sLhbw = f("X12_854", &pUnit, nil, nil, kT, &eLhbw)
+var sMHTV = f("X12_855", &pUnit, nil, nil, kT, &eMHTV)
+var s3uil = f("X12_856", &pUnit, nil, nil, kT, &e3uil)
+var sj9o7 = f("X12_857", &pUnit, nil, nil, kT, &ej9o7)
+var s3xlA = f("X12_858", &pUnit, nil, nil, kT, &e3xlA)
+var syXxG = f("X12_859", &pUnit, nil, nil, kT, &eyXxG)
+var sSRkQ = f("X12_860", &pUnit, nil, nil, kT, &eSRkQ)
+var sEVHb = f("X12_861", &pUnit, nil, nil, kT, &eEVHb)
+var srbTf = f("X12_862", &pUnit, nil, nil, kT, &erbTf)
+var s8HAb = f("X12_863", &pUnit, nil, nil, kT, &e8HAb)
+var siBqn = f("X12_864", &pUnit, nil, nil, kT, &eiBqn)
+var sEnyB = f("X12_865", &pUnit, nil, nil, kT, &eEnyB)
+var str6n = f("X12_866", &pUnit, nil, nil, kT, &etr6n)
+var sSX6a = f("X12_867", &pUnit, nil, nil, kT, &eSX6a)
+var scIb7 = f("X12_868", &pUnit, nil, nil, kT, &ecIb7)
+var sDgg0 = f("X12_869", &pUnit, nil, nil, kT, &eDgg0)
+var sTmro = f("X12_870", &pUnit, nil, nil, kT, &eTmro)
+var sRWaP = f("X12_871", &pUnit, nil, nil, kT, &eRWaP)
+var stZJF = f("X12_872", &pUnit, nil, nil, kT, &etZJF)
+var ssPfw = f("X12_873", &pUnit, nil, nil, kT, &esPfw)
+var smCps = f("X12_874", &pUnit, nil, nil, kT, &emCps)
+var s0T0e = f("X12_875", &pUnit, nil, nil, kT, &e0T0e)
+var seQQl = f("X12_876", &pUnit, nil, nil, kT, &eeQQl)
+var sqI6f = f("X12_877", &pUnit, nil, nil, kT, &eqI6f)
+var sadDr = f("X12_878", &pUnit, nil, nil, kT, &eadDr)
+var sDMbe = f("X12_879", &pUnit, nil, nil, kT, &eDMbe)
+var sokCf = f("X12_880", &pUnit, nil, nil, kT, &eokCf)
+var sqcid = f("X12_881", &pUnit, nil, nil, kT, &eqcid)
+var sUUah = f("X12_882", &pUnit, nil, nil, kT, &eUUah)
+var sorM3 = f("X12_883", &pUnit, nil, nil, kT, &eorM3)
+var sfvHN = f("X12_884", &pUnit, nil, nil, kT, &efvHN)
+var sIGgx = f("X12_885", &pUnit, nil, nil, kT, &eIGgx)
+var stl0j = f("X12_886", &pUnit, nil, nil, kT, &etl0j)
+var sloo7 = f("X12_887", &pUnit, nil, nil, kT, &eloo7)
+var s4YAB = f("X12_888", &pUnit, nil, nil, kT, &e4YAB)
+var strVv = f("X12_889", &pUnit, nil, nil, kT, &etrVv)
+var sUpeG = f("X12_891", &pUnit, nil, nil, kT, &eUpeG)
+var sTwhu = f("X12_893", &pUnit, nil, nil, kT, &eTwhu)
+var s87U6 = f("X12_894", &pUnit, nil, nil, kT, &e87U6)
+var sLls8 = f("X12_895", &pUnit, nil, nil, kT, &eLls8)
+var sLqw3 = f("X12_896", &pUnit, nil, nil, kT, &eLqw3)
+var sFuFC = f("X12_920", &pUnit, nil, nil, kT, &eFuFC)
+var soBrN = f("X12_924", &pUnit, nil, nil, kT, &eoBrN)
+var sAG2v = f("X12_925", &pUnit, nil, nil, kT, &eAG2v)
+var s48AF = f("X12_926", &pUnit, nil, nil, kT, &e48AF)
+var sQUou = f("X12_928", &pUnit, nil, nil, kT, &eQUou)
+var sJS9m = f("X12_940", &pUnit, nil, nil, kT, &eJS9m)
+var svrfk = f("X12_943", &pUnit, nil, nil, kT, &evrfk)
+var scXQm = f("X12_944", &pUnit, nil, nil, kT, &ecXQm)
+var sh3cu = f("X12_945", &pUnit, nil, nil, kT, &eh3cu)
+var szdQz = f("X12_947", &pUnit, nil, nil, kT, &ezdQz)
+var sgp9j = f("X12_980", &pUnit, nil, nil, kT, &egp9j)
+var sMl24 = f("X12_990", &pUnit, nil, nil, kT, &eMl24)
+var sRFVx = f("X12_993", &pUnit, nil, nil, kT, &eRFVx)
+var shLTh = f("X12_996", &pUnit, nil, nil, kT, &ehLTh)
+var sUKf0 = f("X12_997", &pUnit, nil, nil, kT, &eUKf0)
+var seosP = f("X12_998", &pUnit, nil, nil, kT, &eeosP)
+var sjrJs = f("X12_999", &pUnit, nil, nil, kT, &ejrJs)
+var sFL2h = f("X12_270_X279", &pUnit, nil, nil, kT, &eFL2h)
+var s2tcs = f("X12_271_X279", &pUnit, nil, nil, kT, &e2tcs)
+var sFiXT = f("X12_275_X210", &pUnit, nil, nil, kT, &eFiXT)
+var swPQf = f("X12_275_X211", &pUnit, nil, nil, kT, &ewPQf)
+var sIa4o = f("X12_276_X212", &pUnit, nil, nil, kT, &eIa4o)
+var sWy6S = f("X12_277_X212", &pUnit, nil, nil, kT, &eWy6S)
+var sqWNr = f("X12_277_X214", &pUnit, nil, nil, kT, &eqWNr)
+var st8lj = f("X12_277_X364", &pUnit, nil, nil, kT, &et8lj)
+var s4EwJ = f("X12_278_X217", &pUnit, nil, nil, kT, &e4EwJ)
+var si1dl = f("X12_820_X218", &pUnit, nil, nil, kT, &ei1dl)
+var sbRri = f("X12_820_X306", &pUnit, nil, nil, kT, &ebRri)
+var sYmLd = f("X12_824_X186", &pUnit, nil, nil, kT, &eYmLd)
+var skf9A = f("X12_834_X220", &pUnit, nil, nil, kT, &ekf9A)
+var sxIdS = f("X12_834_X307", &pUnit, nil, nil, kT, &exIdS)
+var sc1Pd = f("X12_834_X318", &pUnit, nil, nil, kT, &ec1Pd)
+var sww0X = f("X12_835_X221", &pUnit, nil, nil, kT, &eww0X)
+var spJ79 = f("X12_837_X222", &pUnit, nil, nil, kT, &epJ79)
+var sdTRy = f("X12_837_X223", &pUnit, nil, nil, kT, &edTRy)
+var sl09E = f("X12_837_X224", &pUnit, nil, nil, kT, &el09E)
+var szugc = f("X12_837_X291", &pUnit, nil, nil, kT, &ezugc)
+var soT8X = f("X12_837_X292", &pUnit, nil, nil, kT, &eoT8X)
+var ssM1P = f("X12_837_X298", &pUnit, nil, nil, kT, &esM1P)
+var s3BRG = f("X12_999_X231", &pUnit, nil, nil, kT, &e3BRG)
+var sU4eG = s(&iU4eG, nil, nil, ks, &eU4eG)
+var syei0 = s(&iyei0, nil, nil, kz, &eyei0)
+var s2jdV = s(&i2jdV, &m2jdV, nil, kT, &e2jdV)
+var sJvD3 = f("validationRules", &iC1jQ, &mC1jQ, nil, kL, &eJvD3)
+var suryj = s(&iuryj, &muryj, nil, kU, &euryj)
+var sEKFg = f("codeListValidationRule", &i3QrC, &m3QrC, nil, kT, &eEKFg)
+var s1VNC = f("elementLengthValidationRule", &iqcUS, &mqcUS, nil, kT, &e1VNC)
+var sk0Gh = f("elementRequirementValidationRule", &i1feC, &m1feC, nil, kT, &ek0Gh)
+var sC1jQ = s(&iC1jQ, &mC1jQ, nil, kL, &eC1jQ)
+var sWOQz = f("member", &iuryj, &muryj, nil, kU, &eWOQz)
+var sAMnA = s(&iAMnA, &mAMnA, nil, ke, &eAMnA)
+var sgyaG = f("VERSION_4010", &pUnit, nil, nil, kT, &egyaG)
+var sSizL = f("VERSION_4030", &pUnit, nil, nil, kT, &eSizL)
+var swyF9 = f("VERSION_4050", &pUnit, nil, nil, kT, &ewyF9)
+var sdm7Z = f("VERSION_4060", &pUnit, nil, nil, kT, &edm7Z)
+var s9BPD = f("VERSION_5010", &pUnit, nil, nil, kT, &e9BPD)
+var seVmD = f("VERSION_5010_HIPAA", &pUnit, nil, nil, kT, &eeVmD)
+var s0R9k = s(&i0R9k, &m0R9k, nil, kT, &e0R9k)
+var s2wKc = f("name", &iVBIA, nil, nil, ks, &e2wKc)
+var sfk4p = f("type", &iocnl, &mocnl, nil, ke, &efk4p)
+var sEOHm = f("configuration", &iOcCL, &mOcCL, nil, kU, &eEOHm)
+var spvej = f("instructionsDocuments", &i9Dlg, &m9Dlg, nil, kL, &epvej)
+var s8vX6 = f("clientToken", &pString, nil, nil, ks, &e8vX6)
+var sjiZq = f("tags", &ivT8A, &mvT8A, nil, kL, &ejiZq)
+var szjJt = s(&izjJt, &mzjJt, nil, kT, &ezjJt)
+var sLHJZ = f("capabilityId", &iLrWF, nil, nil, ks, &eLHJZ)
+var sue2d = f("capabilityArn", &iL3Ec, nil, nil, ks, &eue2d)
+var sctr0 = f("name", &iVBIA, nil, nil, ks, &ectr0)
+var sSDGw = f("type", &iocnl, &mocnl, nil, ke, &eSDGw)
+var swNDP = f("configuration", &iOcCL, &mOcCL, nil, kU, &ewNDP)
+var sbCXA = f("instructionsDocuments", &i9Dlg, &m9Dlg, nil, kL, &ebCXA)
+var sADwu = f("createdAt", &ic7AD, nil, &t32, kt, &eADwu)
+var sCwVR = s(&iCwVR, &mCwVR, nil, kT, &eCwVR)
+var s5SBd = f("profileId", &iR666, nil, nil, ks, &e5SBd)
+var sPXmE = f("name", &iUxCK, nil, nil, ks, &ePXmE)
+var sqoga = f("email", &iBLO0, nil, &t42, ks, &eqoga)
+var sIARU = f("phone", &iqayO, nil, &t42, ks, &eIARU)
+var sIsMj = f("capabilities", &iV9o6, &mV9o6, nil, kL, &eIsMj)
+var s6snP = f("capabilityOptions", &ioboa, &moboa, nil, kT, &e6snP)
+var sBErd = f("clientToken", &pString, nil, nil, ks, &eBErd)
+var sxinz = f("tags", &ivT8A, &mvT8A, nil, kL, &exinz)
+var sVTpN = s(&iVTpN, &mVTpN, nil, kT, &eVTpN)
+var svxwp = f("profileId", &iR666, nil, nil, ks, &evxwp)
+var sokOD = f("partnershipId", &iNEFi, nil, nil, ks, &eokOD)
+var sb8R8 = f("partnershipArn", &iL3Ec, nil, nil, ks, &eb8R8)
+var s7eQy = f("name", &iUxCK, nil, nil, ks, &e7eQy)
+var sStpP = f("email", &iBLO0, nil, &t42, ks, &eStpP)
+var s0lDm = f("phone", &iqayO, nil, &t42, ks, &e0lDm)
+var stj1K = f("capabilities", &iV9o6, &mV9o6, nil, kL, &etj1K)
+var sNDZ8 = f("capabilityOptions", &ioboa, &moboa, nil, kT, &eNDZ8)
+var s5MnN = f("tradingPartnerId", &iT7b8, nil, nil, ks, &e5MnN)
+var srQv7 = f("createdAt", &ic7AD, nil, &t32, kt, &erQv7)
+var sNDyq = s(&iNDyq, &mNDyq, nil, kT, &eNDyq)
+var s1FBk = f("name", &iqlIA, nil, nil, ks, &e1FBk)
+var sWEQW = f("email", &iBLO0, nil, &t42, ks, &eWEQW)
+var sr8US = f("phone", &iqayO, nil, &t42, ks, &er8US)
+var sifna = f("businessName", &inNBy, nil, nil, ks, &eifna)
+var sIZPA = f("logging", &i2R4D, &m2R4D, nil, ke, &eIZPA)
+var s7TCe = f("clientToken", &pString, nil, nil, ks, &e7TCe)
+var sNhEY = f("tags", &ivT8A, &mvT8A, nil, kL, &eNhEY)
+var sccHd = s(&iccHd, &mccHd, nil, kT, &eccHd)
+var stYNv = f("profileId", &iR666, nil, nil, ks, &etYNv)
+var sPh5P = f("profileArn", &iL3Ec, nil, nil, ks, &ePh5P)
+var sPwtz = f("name", &iqlIA, nil, nil, ks, &ePwtz)
+var shbkb = f("businessName", &inNBy, nil, nil, ks, &ehbkb)
+var sd6cC = f("phone", &iqayO, nil, &t42, ks, &ed6cC)
+var sZLuw = f("email", &iBLO0, nil, &t42, ks, &eZLuw)
+var srwja = f("logging", &i2R4D, &m2R4D, nil, ke, &erwja)
+var s9PwB = f("logGroupName", &iVpG3, nil, nil, ks, &e9PwB)
+var stMYA = f("createdAt", &ic7AD, nil, &t32, kt, &etMYA)
+var sWmvh = s(&iWmvh, &mWmvh, nil, kT, &eWmvh)
+var szdah = f("outputSampleLocation", &iKK2D, &mKK2D, nil, kT, &ezdah)
+var sCiBT = f("mappingType", &iBU5k, &mBU5k, nil, ke, &eCiBT)
+var sxpcX = f("templateDetails", &iu4J1, &mu4J1, nil, kU, &expcX)
+var s5WR1 = s(&i5WR1, &m5WR1, nil, kT, &e5WR1)
+var skZOX = f("mappingTemplate", &pString, nil, nil, ks, &ekZOX)
+var sxzWb = s(&ixzWb, &mxzWb, nil, kT, &exzWb)
+var skOn1 = f("name", &ilb8m, nil, nil, ks, &ekOn1)
+var s54Ek = f("clientToken", &pString, nil, nil, ks, &e54Ek)
+var sOMbV = f("tags", &ivT8A, &mvT8A, nil, kL, &eOMbV)
+var sfcak = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &efcak)
+var skMvN = f("mappingTemplate", &itrNE, nil, nil, ks, &ekMvN)
+var six66 = f("ediType", &iqEgk, &mqEgk, nil, kU, &eix66)
+var s59SA = f("sampleDocument", &inJjS, nil, nil, ks, &e59SA)
+var sEO3E = f("inputConversion", &imc7e, &mmc7e, nil, kT, &eEO3E)
+var slqfx = f("mapping", &iY2JM, &mY2JM, nil, kT, &elqfx)
+var sh1s6 = f("outputConversion", &iveTz, &mveTz, nil, kT, &eh1s6)
+var sXrFu = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &eXrFu)
+var sQkld = s(&iQkld, &mQkld, nil, kT, &eQkld)
+var s07ck = f("transformerId", &i0l2T, nil, nil, ks, &e07ck)
+var sHyQP = f("transformerArn", &iL3Ec, nil, nil, ks, &eHyQP)
+var sijrV = f("name", &ilb8m, nil, nil, ks, &eijrV)
+var s6N8a = f("status", &ifHqz, &mfHqz, nil, ke, &e6N8a)
+var snNiD = f("createdAt", &ic7AD, nil, &t32, kt, &enNiD)
+var szcRf = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &ezcRf)
+var sV4Jf = f("mappingTemplate", &itrNE, nil, nil, ks, &eV4Jf)
+var sXTEN = f("ediType", &iqEgk, &mqEgk, nil, kU, &eXTEN)
+var sxBd8 = f("sampleDocument", &inJjS, nil, nil, ks, &exBd8)
+var sg0TN = f("inputConversion", &imc7e, &mmc7e, nil, kT, &eg0TN)
+var suweS = f("mapping", &iY2JM, &mY2JM, nil, kT, &euweS)
+var sFWXa = f("outputConversion", &iveTz, &mveTz, nil, kT, &eFWXa)
+var sMURf = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &eMURf)
+var siAzU = s(&iiAzU, &miAzU, nil, kT, &eiAzU)
+var sP1UP = f("capabilityId", &iLrWF, nil, &t43, ks, &eP1UP)
+var siRu1 = s(&iiRu1, &miRu1, nil, kT, &eiRu1)
+var sntKN = f("partnershipId", &iNEFi, nil, &t43, ks, &entKN)
+var sADPp = s(&iADPp, &mADPp, nil, kT, &eADPp)
+var sF5aQ = f("profileId", &iR666, nil, &t43, ks, &eF5aQ)
+var sNDKh = s(&iNDKh, &mNDKh, nil, kT, &eNDKh)
+var sdDSN = f("transformerId", &i0l2T, nil, &t43, ks, &edDSN)
+var sA2PT = s(&iA2PT, &mA2PT, nil, kT, &eA2PT)
+var snDhQ = f("inputFileContent", &iITrG, nil, nil, ks, &enDhQ)
+var sidlY = f("outputFileContent", &iswtw, nil, nil, ks, &eidlY)
+var s1GFl = f("mappingType", &iBU5k, &mBU5k, nil, ke, &e1GFl)
+var s1kAd = s(&i1kAd, &m1kAd, nil, kT, &e1kAd)
+var saW25 = f("mappingTemplate", &pString, nil, nil, ks, &eaW25)
+var sO6Lq = f("mappingAccuracy", &pFloat, nil, nil, kf, &eO6Lq)
+var s8xw3 = s(&i8xw3, &m8xw3, nil, kT, &e8xw3)
+var sJ3Ek = f("capabilityId", &iLrWF, nil, &t43, ks, &eJ3Ek)
+var sTp83 = s(&iTp83, &mTp83, nil, kT, &eTp83)
+var swSFN = f("capabilityId", &iLrWF, nil, nil, ks, &ewSFN)
+var s1E0U = f("capabilityArn", &iL3Ec, nil, nil, ks, &e1E0U)
+var sPVgt = f("name", &iVBIA, nil, nil, ks, &ePVgt)
+var soFDA = f("type", &iocnl, &mocnl, nil, ke, &eoFDA)
+var sZ5FG = f("configuration", &iOcCL, &mOcCL, nil, kU, &eZ5FG)
+var sgcGT = f("instructionsDocuments", &i9Dlg, &m9Dlg, nil, kL, &egcGT)
+var s2kr1 = f("createdAt", &ic7AD, nil, &t32, kt, &e2kr1)
+var sgYDm = f("modifiedAt", &iuj1R, nil, &t32, kt, &egYDm)
+var sI4h3 = s(&iI4h3, &mI4h3, nil, kT, &eI4h3)
+var speyK = f("partnershipId", &iNEFi, nil, &t43, ks, &epeyK)
+var sXYrk = s(&iXYrk, &mXYrk, nil, kT, &eXYrk)
+var ss5GQ = f("profileId", &iR666, nil, nil, ks, &es5GQ)
+var sszNa = f("partnershipId", &iNEFi, nil, nil, ks, &eszNa)
+var sErLH = f("partnershipArn", &iL3Ec, nil, nil, ks, &eErLH)
+var s1aht = f("name", &iUxCK, nil, nil, ks, &e1aht)
+var sDdA1 = f("email", &iBLO0, nil, &t42, ks, &eDdA1)
+var sUrpR = f("phone", &iqayO, nil, &t42, ks, &eUrpR)
+var sKPVq = f("capabilities", &iV9o6, &mV9o6, nil, kL, &eKPVq)
+var sAMNE = f("capabilityOptions", &ioboa, &moboa, nil, kT, &eAMNE)
+var skFoo = f("tradingPartnerId", &iT7b8, nil, nil, ks, &ekFoo)
+var s9Ga2 = f("createdAt", &ic7AD, nil, &t32, kt, &e9Ga2)
+var s4P47 = f("modifiedAt", &iuj1R, nil, &t32, kt, &e4P47)
+var s4heX = s(&i4heX, &m4heX, nil, kT, &e4heX)
+var sYSVW = f("profileId", &iR666, nil, &t43, ks, &eYSVW)
+var spkye = s(&ipkye, &mpkye, nil, kT, &epkye)
+var s2L3t = f("profileId", &iR666, nil, nil, ks, &e2L3t)
+var syP9A = f("profileArn", &iL3Ec, nil, nil, ks, &eyP9A)
+var scjii = f("name", &iqlIA, nil, nil, ks, &ecjii)
+var sSBbF = f("email", &iBLO0, nil, &t42, ks, &eSBbF)
+var srOVI = f("phone", &iqayO, nil, &t42, ks, &erOVI)
+var sGSm1 = f("businessName", &inNBy, nil, nil, ks, &eGSm1)
+var s17tk = f("logging", &i2R4D, &m2R4D, nil, ke, &e17tk)
+var sXa7m = f("logGroupName", &iVpG3, nil, nil, ks, &eXa7m)
+var sKKWn = f("createdAt", &ic7AD, nil, &t32, kt, &eKKWn)
+var siZ1v = f("modifiedAt", &iuj1R, nil, &t32, kt, &eiZ1v)
+var sUeCW = s(&iUeCW, &mUeCW, nil, kT, &eUeCW)
+var sKwv1 = f("transformerId", &i0l2T, nil, &t43, ks, &eKwv1)
+var sKM5d = s(&iKM5d, &mKM5d, nil, kT, &eKM5d)
+var s2uUE = f("transformerJobId", &iWxMD, nil, &t43, ks, &e2uUE)
+var st2es = f("transformerId", &i0l2T, nil, &t44, ks, &et2es)
+var s9nho = s(&i9nho, &m9nho, nil, kT, &e9nho)
+var syuCV = f("status", &iRMCK, &mRMCK, nil, ke, &eyuCV)
+var sW915 = f("outputFiles", &iemCp, &memCp, nil, kL, &eW915)
+var sja2D = f("message", &pString, nil, nil, ks, &eja2D)
+var sNXkz = s(&iNXkz, &mNXkz, nil, kT, &eNXkz)
+var sXLzp = f("transformerId", &i0l2T, nil, nil, ks, &eXLzp)
+var sN0a9 = f("transformerArn", &iL3Ec, nil, nil, ks, &eN0a9)
+var sXgME = f("name", &ilb8m, nil, nil, ks, &eXgME)
+var sNQzn = f("status", &ifHqz, &mfHqz, nil, ke, &eNQzn)
+var sJ827 = f("createdAt", &ic7AD, nil, &t32, kt, &eJ827)
+var sxfSl = f("modifiedAt", &iuj1R, nil, &t32, kt, &exfSl)
+var sLtWn = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eLtWn)
+var sOwdB = f("mappingTemplate", &itrNE, nil, nil, ks, &eOwdB)
+var s90o4 = f("ediType", &iqEgk, &mqEgk, nil, kU, &e90o4)
+var snxuH = f("sampleDocument", &inJjS, nil, nil, ks, &enxuH)
+var srF7P = f("inputConversion", &imc7e, &mmc7e, nil, kT, &erF7P)
+var skcgZ = f("mapping", &iY2JM, &mY2JM, nil, kT, &ekcgZ)
+var si7KS = f("outputConversion", &iveTz, &mveTz, nil, kT, &ei7KS)
+var sVy74 = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &eVy74)
+var splp6 = s(&iplp6, &mplp6, nil, kT, &eplp6)
+var s1lvg = f("nextToken", &iYH1Y, nil, &t45, ks, &e1lvg)
+var sGDjT = f("maxResults", &iXYwW, nil, &t46, ki, &eGDjT)
+var sLHpz = s(&iLHpz, &mLHpz, nil, kT, &eLHpz)
+var snIM4 = f("capabilities", &iThpl, &mThpl, nil, kL, &enIM4)
+var sDnx8 = f("nextToken", &iYH1Y, nil, nil, ks, &eDnx8)
+var sp0qg = s(&ip0qg, &mp0qg, nil, kT, &ep0qg)
+var s3KbT = f("profileId", &iR666, nil, &t47, ks, &e3KbT)
+var sF6Fl = f("nextToken", &iYH1Y, nil, &t45, ks, &eF6Fl)
+var sSfmL = f("maxResults", &iXYwW, nil, &t46, ki, &eSfmL)
+var sJZJH = s(&iJZJH, &mJZJH, nil, kT, &eJZJH)
+var sjDQk = f("partnerships", &ieuv1, &meuv1, nil, kL, &ejDQk)
+var sdfQS = f("nextToken", &iYH1Y, nil, nil, ks, &edfQS)
+var sXaun = s(&iXaun, &mXaun, nil, kT, &eXaun)
+var siqHn = f("nextToken", &iYH1Y, nil, &t45, ks, &eiqHn)
+var s5YDv = f("maxResults", &iXYwW, nil, &t46, ki, &e5YDv)
+var s3YKp = s(&i3YKp, &m3YKp, nil, kT, &e3YKp)
+var sOUZE = f("profiles", &i2a3j, &m2a3j, nil, kL, &eOUZE)
+var sJv66 = f("nextToken", &iYH1Y, nil, nil, ks, &eJv66)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, &t43, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sPCdd = s(&iPCdd, &mPCdd, nil, kT, &ePCdd)
+var s5Uv5 = f("nextToken", &iYH1Y, nil, &t45, ks, &e5Uv5)
+var s0hwG = f("maxResults", &iXYwW, nil, &t46, ki, &e0hwG)
+var ss43o = s(&is43o, &ms43o, nil, kT, &es43o)
+var sf4Iu = f("transformers", &izK6k, &mzK6k, nil, kL, &ef4Iu)
+var skVQ0 = f("nextToken", &iYH1Y, nil, nil, ks, &ekVQ0)
+var sopit = s(&iopit, &mopit, nil, kT, &eopit)
+var svKqX = f("inputFile", &iKK2D, &mKK2D, nil, kT, &evKqX)
+var spll8 = f("outputLocation", &iKK2D, &mKK2D, nil, kT, &epll8)
+var scW3B = f("transformerId", &i0l2T, nil, nil, ks, &ecW3B)
+var sIdeb = f("clientToken", &pString, nil, nil, ks, &eIdeb)
+var ssUA3 = s(&isUA3, &msUA3, nil, kT, &esUA3)
+var sLwzD = f("transformerJobId", &iWxMD, nil, nil, ks, &eLwzD)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, &t43, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var s4WpP = s(&i4WpP, &m4WpP, nil, kT, &e4WpP)
+var sp0gN = f("source", &iaTV3, &maTV3, nil, kT, &ep0gN)
+var s1kzS = f("target", &ick0z, &mck0z, nil, kT, &e1kzS)
+var sNBJo = s(&iNBJo, &mNBJo, nil, kT, &eNBJo)
+var sSyoH = f("convertedFileContent", &pString, nil, nil, ks, &eSyoH)
+var sdVMB = f("validationMessages", &ijhtz, &mjhtz, nil, kL, &edVMB)
+var slJmv = s(&ilJmv, &mlJmv, nil, kT, &elJmv)
+var sp6fj = f("inputFileContent", &ibrwC, nil, nil, ks, &ep6fj)
+var sXgE2 = f("mappingTemplate", &itrNE, nil, nil, ks, &eXgE2)
+var sSaVB = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eSaVB)
+var sClrf = s(&iClrf, &mClrf, nil, kT, &eClrf)
+var sAAts = f("mappedFileContent", &pString, nil, nil, ks, &eAAts)
+var s8fyL = s(&i8fyL, &m8fyL, nil, kT, &e8fyL)
+var sSgIB = f("inputFile", &iKK2D, &mKK2D, nil, kT, &eSgIB)
+var sXNjM = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eXNjM)
+var sKvao = f("ediType", &iqEgk, &mqEgk, nil, kU, &eKvao)
+var sXXZe = f("advancedOptions", &iLteq, &mLteq, nil, kT, &eXXZe)
+var synJB = s(&iynJB, &mynJB, nil, kT, &eynJB)
+var smHqO = f("parsedFileContent", &pString, nil, nil, ks, &emHqO)
+var sfYQ8 = f("parsedSplitFileContents", &iZvfN, &mZvfN, nil, kL, &efYQ8)
+var sbgyl = f("validationMessages", &ijhtz, &mjhtz, nil, kL, &ebgyl)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, &t43, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t48, kL, &eK3Vp)
+var s5uwf = s(&i5uwf, &m5uwf, nil, kT, &e5uwf)
+var saccF = f("capabilityId", &iLrWF, nil, &t43, ks, &eaccF)
+var sqVoE = f("name", &iVBIA, nil, nil, ks, &eqVoE)
+var s91Tm = f("configuration", &iOcCL, &mOcCL, nil, kU, &e91Tm)
+var sk8rZ = f("instructionsDocuments", &i9Dlg, &m9Dlg, nil, kL, &ek8rZ)
+var siZDj = s(&iiZDj, &miZDj, nil, kT, &eiZDj)
+var shasP = f("capabilityId", &iLrWF, nil, nil, ks, &ehasP)
+var snfD2 = f("capabilityArn", &iL3Ec, nil, nil, ks, &enfD2)
+var sLYZt = f("name", &iVBIA, nil, nil, ks, &eLYZt)
+var sV56i = f("type", &iocnl, &mocnl, nil, ke, &eV56i)
+var sLjs3 = f("configuration", &iOcCL, &mOcCL, nil, kU, &eLjs3)
+var sHPk4 = f("instructionsDocuments", &i9Dlg, &m9Dlg, nil, kL, &eHPk4)
+var sviCf = f("createdAt", &ic7AD, nil, &t32, kt, &eviCf)
+var swpBB = f("modifiedAt", &iuj1R, nil, &t32, kt, &ewpBB)
+var s2UDZ = s(&i2UDZ, &m2UDZ, nil, kT, &e2UDZ)
+var s84MO = f("partnershipId", &iNEFi, nil, &t43, ks, &e84MO)
+var sKz5v = f("name", &iUxCK, nil, nil, ks, &eKz5v)
+var sttjs = f("capabilities", &iV9o6, &mV9o6, nil, kL, &ettjs)
+var sr0ea = f("capabilityOptions", &ioboa, &moboa, nil, kT, &er0ea)
+var sPqEM = s(&iPqEM, &mPqEM, nil, kT, &ePqEM)
+var sF642 = f("profileId", &iR666, nil, nil, ks, &eF642)
+var sYfzt = f("partnershipId", &iNEFi, nil, nil, ks, &eYfzt)
+var s5Pbu = f("partnershipArn", &iL3Ec, nil, nil, ks, &e5Pbu)
+var sKlEO = f("name", &iUxCK, nil, nil, ks, &eKlEO)
+var sjOZl = f("email", &iBLO0, nil, &t42, ks, &ejOZl)
+var s7jVT = f("phone", &iqayO, nil, &t42, ks, &e7jVT)
+var sPzic = f("capabilities", &iV9o6, &mV9o6, nil, kL, &ePzic)
+var swnZs = f("capabilityOptions", &ioboa, &moboa, nil, kT, &ewnZs)
+var s0JYE = f("tradingPartnerId", &iT7b8, nil, nil, ks, &e0JYE)
+var swkfY = f("createdAt", &ic7AD, nil, &t32, kt, &ewkfY)
+var sKhiz = f("modifiedAt", &iuj1R, nil, &t32, kt, &eKhiz)
+var scXrn = s(&icXrn, &mcXrn, nil, kT, &ecXrn)
+var sHxpo = f("profileId", &iR666, nil, &t43, ks, &eHxpo)
+var s8KIc = f("name", &iqlIA, nil, nil, ks, &e8KIc)
+var s8uIJ = f("email", &iBLO0, nil, &t42, ks, &e8uIJ)
+var sxeQd = f("phone", &iqayO, nil, &t42, ks, &exeQd)
+var sdF0o = f("businessName", &inNBy, nil, nil, ks, &edF0o)
+var seale = s(&ieale, &meale, nil, kT, &eeale)
+var sWSvO = f("profileId", &iR666, nil, nil, ks, &eWSvO)
+var sGb3e = f("profileArn", &iL3Ec, nil, nil, ks, &eGb3e)
+var sCbMN = f("name", &iqlIA, nil, nil, ks, &eCbMN)
+var s9eOU = f("email", &iBLO0, nil, &t42, ks, &e9eOU)
+var sfSzF = f("phone", &iqayO, nil, &t42, ks, &efSzF)
+var s3vMd = f("businessName", &inNBy, nil, nil, ks, &e3vMd)
+var sCkEA = f("logging", &i2R4D, &m2R4D, nil, ke, &eCkEA)
+var sRjou = f("logGroupName", &iVpG3, nil, nil, ks, &eRjou)
+var sseAk = f("createdAt", &ic7AD, nil, &t32, kt, &eseAk)
+var swDwc = f("modifiedAt", &iuj1R, nil, &t32, kt, &ewDwc)
+var s8Ngy = s(&i8Ngy, &m8Ngy, nil, kT, &e8Ngy)
+var sreCx = f("transformerId", &i0l2T, nil, &t43, ks, &ereCx)
+var s53Nk = f("name", &ilb8m, nil, nil, ks, &e53Nk)
+var sFT8U = f("status", &ifHqz, &mfHqz, nil, ke, &eFT8U)
+var sEBvg = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eEBvg)
+var s7XjM = f("mappingTemplate", &itrNE, nil, nil, ks, &e7XjM)
+var scybW = f("ediType", &iqEgk, &mqEgk, nil, kU, &ecybW)
+var s2cGq = f("sampleDocument", &inJjS, nil, nil, ks, &e2cGq)
+var sdz8C = f("inputConversion", &imc7e, &mmc7e, nil, kT, &edz8C)
+var s35wY = f("mapping", &iY2JM, &mY2JM, nil, kT, &e35wY)
+var srWKF = f("outputConversion", &iveTz, &mveTz, nil, kT, &erWKF)
+var s7A4h = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &e7A4h)
+var sjw8y = s(&ijw8y, &mjw8y, nil, kT, &ejw8y)
+var sUiZ3 = f("transformerId", &i0l2T, nil, nil, ks, &eUiZ3)
+var sLIVf = f("transformerArn", &iL3Ec, nil, nil, ks, &eLIVf)
+var sKd4o = f("name", &ilb8m, nil, nil, ks, &eKd4o)
+var sQ1Jx = f("status", &ifHqz, &mfHqz, nil, ke, &eQ1Jx)
+var sPTa6 = f("createdAt", &ic7AD, nil, &t32, kt, &ePTa6)
+var sqWgY = f("modifiedAt", &iuj1R, nil, &t32, kt, &eqWgY)
+var sBFpg = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eBFpg)
+var sORgl = f("mappingTemplate", &itrNE, nil, nil, ks, &eORgl)
+var s9vjN = f("ediType", &iqEgk, &mqEgk, nil, kU, &e9vjN)
+var sUUJq = f("sampleDocument", &inJjS, nil, nil, ks, &eUUJq)
+var s75Mu = f("inputConversion", &imc7e, &mmc7e, nil, kT, &e75Mu)
+var shmnB = f("mapping", &iY2JM, &mY2JM, nil, kT, &ehmnB)
+var sRK3q = f("outputConversion", &iveTz, &mveTz, nil, kT, &eRK3q)
+var sEFUw = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &eEFUw)
+
+var CreateCapability = &s9cIo
+
+var CreatePartnership = &sOukP
+
+var CreateProfile = &swyJI
+
+var CreateStarterMappingTemplate = &sCliR
+
+var CreateTransformer = &swxvZ
+
+var DeleteCapability = &sBVsE
+
+var DeletePartnership = &s37lG
+
+var DeleteProfile = &s8Q9I
+
+var DeleteTransformer = &sy1qN
+
+var GenerateMapping = &soYoZ
+
+var GetCapability = &sE7NK
+
+var GetPartnership = &swfl9
+
+var GetProfile = &sy7JX
+
+var GetTransformer = &s5l67
+
+var GetTransformerJob = &sMXiV
+
+var ListCapabilities = &sUFYY
+
+var ListPartnerships = &s9rMO
+
+var ListProfiles = &sTAly
+
+var ListTagsForResource = &sM9Sf
+
+var ListTransformers = &sDn8z
+
+var StartTransformerJob = &slIZH
+
+var TagResource = &sTF9d
+
+var TestConversion = &sJPbX
+
+var TestMapping = &sHtDz
+
+var TestParsing = &swj1j
+
+var UntagResource = &sdZFM
+
+var UpdateCapability = &sBD2y
+
+var UpdatePartnership = &sM2h6
+
+var UpdateProfile = &sPGkJ
+
+var UpdateTransformer = &s9B83
+
+var _B2BI = &s6iTi
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AdvancedOptions = &sLteq
+var AdvancedOptions_x12 = &s4eXo
+
+var _AmazonResourceName = &s5dau
+
+var _BucketName = &saVgw
+
+var _BusinessName = &snNBy
+
+var CapabilityConfiguration = &sOcCL
+var CapabilityConfiguration_edi = &stLCV
+
+var CapabilityDirection = &sqrxL
+var CapabilityDirection_INBOUND = &sxHXq
+var CapabilityDirection_OUTBOUND = &sMmV0
+
+var _CapabilityId = &sLrWF
+
+var _CapabilityList = &sThpl
+var _CapabilityList_member = &sbB2v
+
+var _CapabilityName = &sVBIA
+
+var CapabilityOptions = &soboa
+var CapabilityOptions_outboundEdi = &s3uH2
+var CapabilityOptions_inboundEdi = &sxbP5
+
+var CapabilitySummary = &sl6JH
+var CapabilitySummary_capabilityId = &s5Enk
+var CapabilitySummary_name = &sdkbG
+var CapabilitySummary_type = &sRrur
+var CapabilitySummary_createdAt = &sM3IK
+var CapabilitySummary_modifiedAt = &s19hv
+
+var CapabilityType = &socnl
+var CapabilityType_EDI = &s7eIw
+
+var _CodeList = &sy92S
+var _CodeList_member = &s3civ
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ConversionSource = &saTV3
+var ConversionSource_fileFormat = &s9lmI
+var ConversionSource_inputFile = &spUvy
+
+var ConversionSourceFormat = &sS1uP
+var ConversionSourceFormat_JSON = &sdJV0
+var ConversionSourceFormat_XML = &sUA32
+
+var ConversionTarget = &sck0z
+var ConversionTarget_fileFormat = &sSgo2
+var ConversionTarget_formatDetails = &sxLn5
+var ConversionTarget_outputSampleFile = &smL9z
+var ConversionTarget_advancedOptions = &s43aQ
+
+var ConversionTargetFormat = &s1ctR
+var ConversionTargetFormat_X12 = &s7wBB
+
+var ConversionTargetFormatDetails = &sNxv9
+var ConversionTargetFormatDetails_x12 = &s7ZzK
+
+var _CreatedDate = &sc7AD
+
+var EdiConfiguration = &sHIfw
+var EdiConfiguration_capabilityDirection = &s8ENV
+var EdiConfiguration_type = &s4yct
+var EdiConfiguration_inputLocation = &sa3iB
+var EdiConfiguration_outputLocation = &sGH3x
+var EdiConfiguration_transformerId = &sQi4l
+
+var EdiType = &sqEgk
+var EdiType_x12Details = &sw12r
+
+var _ElementId = &srmyG
+
+var _ElementPosition = &s8BlL
+
+var ElementRequirement = &supE8
+var ElementRequirement_OPTIONAL = &sRd56
+var ElementRequirement_MANDATORY = &sDex8
+
+var _Email = &sBLO0
+
+var _ErrorMessage = &suPT3
+
+var FileFormat = &sLZtt
+var FileFormat_XML = &sBBPF
+var FileFormat_JSON = &sBqku
+var FileFormat_NOT_USED = &ssvc5
+
+var _FileLocation = &snJjS
+
+var FormatOptions = &s2SCr
+var FormatOptions_x12 = &sCryP
+
+var FromFormat = &sN5dX
+var FromFormat_X12 = &sqa5V
+
+var _GenerateMappingInputFileContent = &sITrG
+
+var _GenerateMappingOutputFileContent = &sswtw
+
+var InboundEdiOptions = &swg2e
+var InboundEdiOptions_x12 = &ss11I
+
+var InputConversion = &smc7e
+var InputConversion_fromFormat = &s4KRc
+var InputConversion_formatOptions = &sGI6E
+var InputConversion_advancedOptions = &sKo9N
+
+var InputFileSource = &stKpG
+var InputFileSource_fileContent = &szV1c
+
+var _InstructionsDocuments = &s9Dlg
+var _InstructionsDocuments_member = &sK3QE
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _KeyList = &s7tu7
+var _KeyList_member = &sjgF5
+
+var _LineLength = &sb3Gi
+
+var LineTerminator = &sXStc
+var LineTerminator_CRLF = &sZbl4
+var LineTerminator_LF = &s5HrR
+var LineTerminator_CR = &saHWF
+
+var Logging = &s2R4D
+var Logging_ENABLED = &sbumd
+var Logging_DISABLED = &sWuMV
+
+var _LogGroupName = &sVpG3
+
+var Mapping = &sY2JM
+var Mapping_templateLanguage = &sPnxv
+var Mapping_template = &sTLht
+
+var _MappingTemplate = &strNE
+
+var MappingTemplateLanguage = &sD6N4
+var MappingTemplateLanguage_XSLT = &suZV9
+var MappingTemplateLanguage_JSONATA = &sARbi
+
+var MappingType = &sBU5k
+var MappingType_JSONATA = &suh2X
+var MappingType_XSLT = &srMCm
+
+var _MaxResults = &sXYwW
+
+var _ModifiedDate = &suj1R
+
+var OutboundEdiOptions = &sj2jl
+var OutboundEdiOptions_x12 = &sZmHX
+
+var OutputConversion = &sveTz
+var OutputConversion_toFormat = &sRoKj
+var OutputConversion_formatOptions = &sNsfZ
+var OutputConversion_advancedOptions = &sj73S
+
+var OutputSampleFileSource = &sXTx2
+var OutputSampleFileSource_fileLocation = &sqgFd
+
+var _PageToken = &sYH1Y
+
+var _ParsedSplitFileContentsList = &sZvfN
+var _ParsedSplitFileContentsList_member = &snvHt
+
+var _PartnerName = &sUxCK
+
+var _PartnershipCapabilities = &sV9o6
+var _PartnershipCapabilities_member = &sttCY
+
+var _PartnershipId = &sNEFi
+
+var _PartnershipList = &seuv1
+var _PartnershipList_member = &s6c0n
+
+var PartnershipSummary = &svlRF
+var PartnershipSummary_profileId = &sUTbL
+var PartnershipSummary_partnershipId = &s57NM
+var PartnershipSummary_name = &sB3vr
+var PartnershipSummary_capabilities = &sIMWi
+var PartnershipSummary_capabilityOptions = &sstXN
+var PartnershipSummary_tradingPartnerId = &sIOBq
+var PartnershipSummary_createdAt = &so7w8
+var PartnershipSummary_modifiedAt = &sbqJe
+
+var _Phone = &sqayO
+
+var _ProfileId = &sR666
+
+var _ProfileList = &s2a3j
+var _ProfileList_member = &sDWhv
+
+var _ProfileName = &sqlIA
+
+var ProfileSummary = &slLEG
+var ProfileSummary_profileId = &s1Sjj
+var ProfileSummary_name = &sv0ck
+var ProfileSummary_businessName = &s7722
+var ProfileSummary_logging = &s99LD
+var ProfileSummary_logGroupName = &s7F71
+var ProfileSummary_createdAt = &sQvPO
+var ProfileSummary_modifiedAt = &sBu2E
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _S3Key = &sy6pM
+
+var S3Location = &sKK2D
+var S3Location_bucketName = &sl9Vm
+var S3Location_key = &sjvSC
+
+var _S3LocationList = &semCp
+var _S3LocationList_member = &sgLoH
+
+var SampleDocumentKeys = &sVl2e
+var SampleDocumentKeys_input = &smMoK
+var SampleDocumentKeys_output = &sq4lN
+
+var SampleDocuments = &sIlWw
+var SampleDocuments_bucketName = &shTja
+var SampleDocuments_keys = &sUBZN
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _StartingFunctionalGroupControlNumber = &spIJS
+
+var _StartingInterchangeControlNumber = &s6KFg
+
+var _StartingTransactionSetControlNumber = &sNMRK
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TemplateDetails = &su4J1
+var TemplateDetails_x12 = &sXzyU
+
+var _TestMappingInputFileContent = &sbrwC
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var ToFormat = &s9ink
+var ToFormat_X12 = &sw3Nj
+
+var _TradingPartnerId = &sT7b8
+
+var _TransformerId = &s0l2T
+
+var _TransformerJobId = &sWxMD
+
+var TransformerJobStatus = &sRMCK
+var TransformerJobStatus_RUNNING = &sTwKH
+var TransformerJobStatus_SUCCEEDED = &sdYQP
+var TransformerJobStatus_FAILED = &s7yXh
+
+var _TransformerList = &szK6k
+var _TransformerList_member = &s621D
+
+var _TransformerName = &slb8m
+
+var TransformerStatus = &sfHqz
+var TransformerStatus_ACTIVE = &sQN06
+var TransformerStatus_INACTIVE = &s6WWz
+
+var TransformerSummary = &sCQKp
+var TransformerSummary_transformerId = &sNaGD
+var TransformerSummary_name = &sud90
+var TransformerSummary_status = &sVhEZ
+var TransformerSummary_createdAt = &sjXOM
+var TransformerSummary_modifiedAt = &smLZU
+var TransformerSummary_fileFormat = &sXkfw
+var TransformerSummary_mappingTemplate = &sJ4oG
+var TransformerSummary_ediType = &sN71R
+var TransformerSummary_sampleDocument = &sg0Gr
+var TransformerSummary_inputConversion = &sZQLm
+var TransformerSummary_mapping = &s3FtD
+var TransformerSummary_outputConversion = &sS7VV
+var TransformerSummary_sampleDocuments = &seLds
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _ValidationMessages = &sjhtz
+var _ValidationMessages_member = &spyfW
+
+var WrapFormat = &sV6j5
+var WrapFormat_SEGMENT = &sBSmP
+var WrapFormat_ONE_LINE = &spJik
+var WrapFormat_LINE_LENGTH = &sa0T2
+
+var WrapOptions = &sGLfI
+var WrapOptions_wrapBy = &sFSe3
+var WrapOptions_lineTerminator = &sBurG
+var WrapOptions_lineLength = &s3G8t
+
+var X12AcknowledgmentOptions = &sdgmK
+var X12AcknowledgmentOptions_functionalAcknowledgment = &smN92
+var X12AcknowledgmentOptions_technicalAcknowledgment = &svkB4
+
+var _X12AcknowledgmentRequestedCode = &s06pJ
+
+var X12AdvancedOptions = &sjuoB
+var X12AdvancedOptions_splitOptions = &sG48O
+var X12AdvancedOptions_validationOptions = &sgAy4
+
+var _X12ApplicationReceiverCode = &sRF5d
+
+var _X12ApplicationSenderCode = &sbdSh
+
+var X12CodeListValidationRule = &s3QrC
+var X12CodeListValidationRule_elementId = &sP4vM
+var X12CodeListValidationRule_codesToAdd = &sdh4j
+var X12CodeListValidationRule_codesToRemove = &sHRED
+
+var _X12ComponentSeparator = &shaZO
+
+var X12ControlNumbers = &sB42r
+var X12ControlNumbers_startingInterchangeControlNumber = &stKYF
+var X12ControlNumbers_startingFunctionalGroupControlNumber = &sHuky
+var X12ControlNumbers_startingTransactionSetControlNumber = &svFpq
+
+var _X12DataElementSeparator = &swodg
+
+var X12Delimiters = &sCYsh
+var X12Delimiters_componentSeparator = &si3aK
+var X12Delimiters_dataElementSeparator = &s7kbl
+var X12Delimiters_segmentTerminator = &sLvg2
+
+var X12Details = &stt1U
+var X12Details_transactionSet = &sTPgR
+var X12Details_version = &siGyD
+
+var X12ElementLengthValidationRule = &sqcUS
+var X12ElementLengthValidationRule_elementId = &sSuQR
+var X12ElementLengthValidationRule_maxLength = &sYCjL
+var X12ElementLengthValidationRule_minLength = &siVwn
+
+var X12ElementRequirementValidationRule = &s1feC
+var X12ElementRequirementValidationRule_elementPosition = &s0brH
+var X12ElementRequirementValidationRule_requirement = &sUEmQ
+
+var X12Envelope = &sJa7V
+var X12Envelope_common = &slbIs
+var X12Envelope_wrapOptions = &sZpPY
+
+var X12FunctionalAcknowledgment = &sSwtQ
+var X12FunctionalAcknowledgment_DO_NOT_GENERATE = &seq6f
+var X12FunctionalAcknowledgment_GENERATE_ALL_SEGMENTS = &si10X
+var X12FunctionalAcknowledgment_GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP = &seUbZ
+
+var X12FunctionalGroupHeaders = &sxhNa
+var X12FunctionalGroupHeaders_applicationSenderCode = &sx0X6
+var X12FunctionalGroupHeaders_applicationReceiverCode = &sVtAX
+var X12FunctionalGroupHeaders_responsibleAgencyCode = &skfDe
+
+var X12GS05TimeFormat = &sztK6
+var X12GS05TimeFormat_HHMM = &sAoMg
+var X12GS05TimeFormat_HHMMSS = &sjZj4
+var X12GS05TimeFormat_HHMMSSDD = &soDqC
+
+var _X12IdQualifier = &sU4YB
+
+var X12InboundEdiOptions = &sETon
+var X12InboundEdiOptions_acknowledgmentOptions = &sIRqh
+
+var X12InterchangeControlHeaders = &sR2BH
+var X12InterchangeControlHeaders_senderIdQualifier = &sITSd
+var X12InterchangeControlHeaders_senderId = &sfwsJ
+var X12InterchangeControlHeaders_receiverIdQualifier = &sfalt
+var X12InterchangeControlHeaders_receiverId = &sgoKx
+var X12InterchangeControlHeaders_repetitionSeparator = &sA6qS
+var X12InterchangeControlHeaders_acknowledgmentRequestedCode = &sCmOo
+var X12InterchangeControlHeaders_usageIndicatorCode = &saTUA
+
+var X12OutboundEdiHeaders = &sTL7u
+var X12OutboundEdiHeaders_interchangeControlHeaders = &sj40x
+var X12OutboundEdiHeaders_functionalGroupHeaders = &sN9am
+var X12OutboundEdiHeaders_delimiters = &sYc99
+var X12OutboundEdiHeaders_validateEdi = &sRYdi
+var X12OutboundEdiHeaders_controlNumbers = &sRN1n
+var X12OutboundEdiHeaders_gs05TimeFormat = &s1Euc
+
+var _X12ReceiverId = &sR6vU
+
+var _X12RepetitionSeparator = &sOiXe
+
+var _X12ResponsibleAgencyCode = &skcoR
+
+var _X12SegmentTerminator = &smL37
+
+var _X12SenderId = &sHj0M
+
+var X12SplitBy = &sco1c
+var X12SplitBy_NONE = &sB9Yi
+var X12SplitBy_TRANSACTION = &sr6uY
+
+var X12SplitOptions = &svn8L
+var X12SplitOptions_splitBy = &sOHTu
+
+var X12TechnicalAcknowledgment = &s261y
+var X12TechnicalAcknowledgment_DO_NOT_GENERATE = &sCCu2
+var X12TechnicalAcknowledgment_GENERATE_ALL_SEGMENTS = &sjcKj
+
+var X12TransactionSet = &sfFCp
+var X12TransactionSet_X12_100 = &sOU3Z
+var X12TransactionSet_X12_101 = &sU9Ra
+var X12TransactionSet_X12_102 = &s1TNE
+var X12TransactionSet_X12_103 = &sFVih
+var X12TransactionSet_X12_104 = &sYBN4
+var X12TransactionSet_X12_105 = &siro4
+var X12TransactionSet_X12_106 = &s58DS
+var X12TransactionSet_X12_107 = &sJTZe
+var X12TransactionSet_X12_108 = &stvUU
+var X12TransactionSet_X12_109 = &sfXSf
+var X12TransactionSet_X12_110 = &slNGB
+var X12TransactionSet_X12_111 = &smOJq
+var X12TransactionSet_X12_112 = &snsut
+var X12TransactionSet_X12_113 = &seBN1
+var X12TransactionSet_X12_120 = &sE3I1
+var X12TransactionSet_X12_121 = &sXhlw
+var X12TransactionSet_X12_124 = &sJZhA
+var X12TransactionSet_X12_125 = &sTz5A
+var X12TransactionSet_X12_126 = &s8CEu
+var X12TransactionSet_X12_127 = &sACYq
+var X12TransactionSet_X12_128 = &s3owr
+var X12TransactionSet_X12_129 = &svuJP
+var X12TransactionSet_X12_130 = &sqZZV
+var X12TransactionSet_X12_131 = &s7706
+var X12TransactionSet_X12_132 = &siZRO
+var X12TransactionSet_X12_133 = &s96Nl
+var X12TransactionSet_X12_135 = &sRh3o
+var X12TransactionSet_X12_138 = &sxKo5
+var X12TransactionSet_X12_139 = &sLT5C
+var X12TransactionSet_X12_140 = &s0oJA
+var X12TransactionSet_X12_141 = &sI4FJ
+var X12TransactionSet_X12_142 = &szLGm
+var X12TransactionSet_X12_143 = &svtxI
+var X12TransactionSet_X12_144 = &syTvn
+var X12TransactionSet_X12_146 = &sRCYV
+var X12TransactionSet_X12_147 = &sRu4V
+var X12TransactionSet_X12_148 = &sx9DL
+var X12TransactionSet_X12_149 = &sR7CG
+var X12TransactionSet_X12_150 = &sHRqH
+var X12TransactionSet_X12_151 = &sq7CJ
+var X12TransactionSet_X12_152 = &s5qeP
+var X12TransactionSet_X12_153 = &s8lKO
+var X12TransactionSet_X12_154 = &sqqoa
+var X12TransactionSet_X12_155 = &s9vg7
+var X12TransactionSet_X12_157 = &sk8Yc
+var X12TransactionSet_X12_158 = &sYaOg
+var X12TransactionSet_X12_159 = &sonep
+var X12TransactionSet_X12_160 = &suXGm
+var X12TransactionSet_X12_161 = &sQ85e
+var X12TransactionSet_X12_163 = &s6pZ8
+var X12TransactionSet_X12_170 = &s3hVr
+var X12TransactionSet_X12_175 = &sRABA
+var X12TransactionSet_X12_176 = &sAS1T
+var X12TransactionSet_X12_179 = &sHLId
+var X12TransactionSet_X12_180 = &scG7i
+var X12TransactionSet_X12_185 = &srAaG
+var X12TransactionSet_X12_186 = &skP0f
+var X12TransactionSet_X12_187 = &sFjgh
+var X12TransactionSet_X12_188 = &sFNy3
+var X12TransactionSet_X12_189 = &sgBqI
+var X12TransactionSet_X12_190 = &sswiC
+var X12TransactionSet_X12_191 = &s8H2X
+var X12TransactionSet_X12_194 = &s5h5O
+var X12TransactionSet_X12_195 = &sydTc
+var X12TransactionSet_X12_196 = &sFRYv
+var X12TransactionSet_X12_197 = &sGmwT
+var X12TransactionSet_X12_198 = &saqFn
+var X12TransactionSet_X12_199 = &s23lQ
+var X12TransactionSet_X12_200 = &sSTzD
+var X12TransactionSet_X12_201 = &sbkaf
+var X12TransactionSet_X12_202 = &sq7E2
+var X12TransactionSet_X12_203 = &s19AZ
+var X12TransactionSet_X12_204 = &s09Hg
+var X12TransactionSet_X12_205 = &s83vy
+var X12TransactionSet_X12_206 = &sTuoy
+var X12TransactionSet_X12_210 = &sSwth
+var X12TransactionSet_X12_211 = &sUnu1
+var X12TransactionSet_X12_212 = &slAj0
+var X12TransactionSet_X12_213 = &sSaFm
+var X12TransactionSet_X12_214 = &sBca9
+var X12TransactionSet_X12_215 = &sknA1
+var X12TransactionSet_X12_216 = &sYc5C
+var X12TransactionSet_X12_217 = &s8hBx
+var X12TransactionSet_X12_218 = &sYRqy
+var X12TransactionSet_X12_219 = &s0zT1
+var X12TransactionSet_X12_220 = &sDZ3U
+var X12TransactionSet_X12_222 = &socCa
+var X12TransactionSet_X12_223 = &sZnnA
+var X12TransactionSet_X12_224 = &smTNA
+var X12TransactionSet_X12_225 = &svXqJ
+var X12TransactionSet_X12_227 = &sc6th
+var X12TransactionSet_X12_228 = &s06oA
+var X12TransactionSet_X12_240 = &sG5P7
+var X12TransactionSet_X12_242 = &syEQH
+var X12TransactionSet_X12_244 = &sYdQ6
+var X12TransactionSet_X12_245 = &sgnU3
+var X12TransactionSet_X12_248 = &sDZfw
+var X12TransactionSet_X12_249 = &sJWly
+var X12TransactionSet_X12_250 = &siQAq
+var X12TransactionSet_X12_251 = &sYKZS
+var X12TransactionSet_X12_252 = &sm8xd
+var X12TransactionSet_X12_255 = &sOH9x
+var X12TransactionSet_X12_256 = &syBoG
+var X12TransactionSet_X12_259 = &sYLyb
+var X12TransactionSet_X12_260 = &sXmgW
+var X12TransactionSet_X12_261 = &sZBjx
+var X12TransactionSet_X12_262 = &sW2Lo
+var X12TransactionSet_X12_263 = &sfv1J
+var X12TransactionSet_X12_264 = &su2Ah
+var X12TransactionSet_X12_265 = &srSqy
+var X12TransactionSet_X12_266 = &sQyrp
+var X12TransactionSet_X12_267 = &sKkMS
+var X12TransactionSet_X12_268 = &sTJwq
+var X12TransactionSet_X12_269 = &saTgW
+var X12TransactionSet_X12_270 = &s7Ewr
+var X12TransactionSet_X12_271 = &s2rJ4
+var X12TransactionSet_X12_272 = &st0XF
+var X12TransactionSet_X12_273 = &sfqyj
+var X12TransactionSet_X12_274 = &sSbvI
+var X12TransactionSet_X12_275 = &shYQ7
+var X12TransactionSet_X12_276 = &sXdf7
+var X12TransactionSet_X12_277 = &syNg4
+var X12TransactionSet_X12_278 = &sKSag
+var X12TransactionSet_X12_280 = &sPy9T
+var X12TransactionSet_X12_283 = &sU8aE
+var X12TransactionSet_X12_284 = &sIIa7
+var X12TransactionSet_X12_285 = &sdfyb
+var X12TransactionSet_X12_286 = &sz22i
+var X12TransactionSet_X12_288 = &sGwgq
+var X12TransactionSet_X12_290 = &sUJDn
+var X12TransactionSet_X12_300 = &sUjaK
+var X12TransactionSet_X12_301 = &sSRzS
+var X12TransactionSet_X12_303 = &sKJnI
+var X12TransactionSet_X12_304 = &s3epD
+var X12TransactionSet_X12_309 = &sORqH
+var X12TransactionSet_X12_310 = &sr40I
+var X12TransactionSet_X12_311 = &s5nMa
+var X12TransactionSet_X12_312 = &sv2HJ
+var X12TransactionSet_X12_313 = &sJl1c
+var X12TransactionSet_X12_315 = &sX0Zf
+var X12TransactionSet_X12_317 = &sKXOg
+var X12TransactionSet_X12_319 = &sEA20
+var X12TransactionSet_X12_322 = &szD9P
+var X12TransactionSet_X12_323 = &szWxv
+var X12TransactionSet_X12_324 = &scmE6
+var X12TransactionSet_X12_325 = &sTsr2
+var X12TransactionSet_X12_326 = &sPH3Q
+var X12TransactionSet_X12_350 = &sfN0U
+var X12TransactionSet_X12_352 = &sv7vr
+var X12TransactionSet_X12_353 = &sADUd
+var X12TransactionSet_X12_354 = &sfG8X
+var X12TransactionSet_X12_355 = &sdFIs
+var X12TransactionSet_X12_356 = &s2jG2
+var X12TransactionSet_X12_357 = &sj8pE
+var X12TransactionSet_X12_358 = &snPGg
+var X12TransactionSet_X12_361 = &s4xQH
+var X12TransactionSet_X12_362 = &saLHd
+var X12TransactionSet_X12_404 = &sdRKD
+var X12TransactionSet_X12_410 = &sey3S
+var X12TransactionSet_X12_412 = &sRJyM
+var X12TransactionSet_X12_414 = &sMLVU
+var X12TransactionSet_X12_417 = &sJVVl
+var X12TransactionSet_X12_418 = &s4uVB
+var X12TransactionSet_X12_419 = &su15q
+var X12TransactionSet_X12_420 = &s0FPc
+var X12TransactionSet_X12_421 = &sOIbQ
+var X12TransactionSet_X12_422 = &sg4CU
+var X12TransactionSet_X12_423 = &s3oKM
+var X12TransactionSet_X12_424 = &s2681
+var X12TransactionSet_X12_425 = &swxu5
+var X12TransactionSet_X12_426 = &sLgUU
+var X12TransactionSet_X12_429 = &sl8rY
+var X12TransactionSet_X12_431 = &sUSsW
+var X12TransactionSet_X12_432 = &sbZJv
+var X12TransactionSet_X12_433 = &sFT4K
+var X12TransactionSet_X12_434 = &sae0f
+var X12TransactionSet_X12_435 = &sfTIY
+var X12TransactionSet_X12_436 = &sZ6i4
+var X12TransactionSet_X12_437 = &sX7Rj
+var X12TransactionSet_X12_440 = &s6svO
+var X12TransactionSet_X12_451 = &s8X3o
+var X12TransactionSet_X12_452 = &shVXG
+var X12TransactionSet_X12_453 = &svsdJ
+var X12TransactionSet_X12_455 = &sLqUC
+var X12TransactionSet_X12_456 = &sJyOm
+var X12TransactionSet_X12_460 = &s30oE
+var X12TransactionSet_X12_463 = &sgoYO
+var X12TransactionSet_X12_466 = &sIfFa
+var X12TransactionSet_X12_468 = &sRj97
+var X12TransactionSet_X12_470 = &sznsR
+var X12TransactionSet_X12_475 = &s93eK
+var X12TransactionSet_X12_485 = &s5IPn
+var X12TransactionSet_X12_486 = &s95tb
+var X12TransactionSet_X12_490 = &sxwEk
+var X12TransactionSet_X12_492 = &sMMCI
+var X12TransactionSet_X12_494 = &s9mi0
+var X12TransactionSet_X12_500 = &sv2TI
+var X12TransactionSet_X12_501 = &slwep
+var X12TransactionSet_X12_503 = &sp53W
+var X12TransactionSet_X12_504 = &s9YxW
+var X12TransactionSet_X12_511 = &sUuyz
+var X12TransactionSet_X12_517 = &sdaXq
+var X12TransactionSet_X12_521 = &szWUj
+var X12TransactionSet_X12_527 = &s25GL
+var X12TransactionSet_X12_536 = &sVuXG
+var X12TransactionSet_X12_540 = &soI6C
+var X12TransactionSet_X12_561 = &sWk8x
+var X12TransactionSet_X12_567 = &seDgA
+var X12TransactionSet_X12_568 = &saM62
+var X12TransactionSet_X12_601 = &s1j2H
+var X12TransactionSet_X12_602 = &sxms9
+var X12TransactionSet_X12_620 = &sMNxI
+var X12TransactionSet_X12_625 = &s3M9N
+var X12TransactionSet_X12_650 = &s7omh
+var X12TransactionSet_X12_715 = &selko
+var X12TransactionSet_X12_753 = &sHCKI
+var X12TransactionSet_X12_754 = &saJOp
+var X12TransactionSet_X12_805 = &sYs05
+var X12TransactionSet_X12_806 = &sc6Jq
+var X12TransactionSet_X12_810 = &sfSTh
+var X12TransactionSet_X12_811 = &sZ2US
+var X12TransactionSet_X12_812 = &sfDIO
+var X12TransactionSet_X12_813 = &sRynt
+var X12TransactionSet_X12_814 = &syrBP
+var X12TransactionSet_X12_815 = &sGALD
+var X12TransactionSet_X12_816 = &sRgMU
+var X12TransactionSet_X12_818 = &s3BzJ
+var X12TransactionSet_X12_819 = &sHWM3
+var X12TransactionSet_X12_820 = &soH4v
+var X12TransactionSet_X12_821 = &sLhZ5
+var X12TransactionSet_X12_822 = &sYVdn
+var X12TransactionSet_X12_823 = &ssGi5
+var X12TransactionSet_X12_824 = &sEVD6
+var X12TransactionSet_X12_826 = &srjcx
+var X12TransactionSet_X12_827 = &sq6Yf
+var X12TransactionSet_X12_828 = &seWkh
+var X12TransactionSet_X12_829 = &sKtLV
+var X12TransactionSet_X12_830 = &s57Ds
+var X12TransactionSet_X12_831 = &sCeB9
+var X12TransactionSet_X12_832 = &sb1G3
+var X12TransactionSet_X12_833 = &sfvu0
+var X12TransactionSet_X12_834 = &s2nfM
+var X12TransactionSet_X12_835 = &sFPmn
+var X12TransactionSet_X12_836 = &sr33g
+var X12TransactionSet_X12_837 = &sgffW
+var X12TransactionSet_X12_838 = &sgxEy
+var X12TransactionSet_X12_839 = &sE2lv
+var X12TransactionSet_X12_840 = &sBxSK
+var X12TransactionSet_X12_841 = &sjIRY
+var X12TransactionSet_X12_842 = &smTm0
+var X12TransactionSet_X12_843 = &sO1rN
+var X12TransactionSet_X12_844 = &scHHz
+var X12TransactionSet_X12_845 = &sYSBy
+var X12TransactionSet_X12_846 = &sm8a9
+var X12TransactionSet_X12_847 = &sonAc
+var X12TransactionSet_X12_848 = &suamU
+var X12TransactionSet_X12_849 = &sm0lG
+var X12TransactionSet_X12_850 = &s6XVK
+var X12TransactionSet_X12_851 = &s3M2n
+var X12TransactionSet_X12_852 = &sUwFS
+var X12TransactionSet_X12_853 = &sZT0u
+var X12TransactionSet_X12_854 = &sLhbw
+var X12TransactionSet_X12_855 = &sMHTV
+var X12TransactionSet_X12_856 = &s3uil
+var X12TransactionSet_X12_857 = &sj9o7
+var X12TransactionSet_X12_858 = &s3xlA
+var X12TransactionSet_X12_859 = &syXxG
+var X12TransactionSet_X12_860 = &sSRkQ
+var X12TransactionSet_X12_861 = &sEVHb
+var X12TransactionSet_X12_862 = &srbTf
+var X12TransactionSet_X12_863 = &s8HAb
+var X12TransactionSet_X12_864 = &siBqn
+var X12TransactionSet_X12_865 = &sEnyB
+var X12TransactionSet_X12_866 = &str6n
+var X12TransactionSet_X12_867 = &sSX6a
+var X12TransactionSet_X12_868 = &scIb7
+var X12TransactionSet_X12_869 = &sDgg0
+var X12TransactionSet_X12_870 = &sTmro
+var X12TransactionSet_X12_871 = &sRWaP
+var X12TransactionSet_X12_872 = &stZJF
+var X12TransactionSet_X12_873 = &ssPfw
+var X12TransactionSet_X12_874 = &smCps
+var X12TransactionSet_X12_875 = &s0T0e
+var X12TransactionSet_X12_876 = &seQQl
+var X12TransactionSet_X12_877 = &sqI6f
+var X12TransactionSet_X12_878 = &sadDr
+var X12TransactionSet_X12_879 = &sDMbe
+var X12TransactionSet_X12_880 = &sokCf
+var X12TransactionSet_X12_881 = &sqcid
+var X12TransactionSet_X12_882 = &sUUah
+var X12TransactionSet_X12_883 = &sorM3
+var X12TransactionSet_X12_884 = &sfvHN
+var X12TransactionSet_X12_885 = &sIGgx
+var X12TransactionSet_X12_886 = &stl0j
+var X12TransactionSet_X12_887 = &sloo7
+var X12TransactionSet_X12_888 = &s4YAB
+var X12TransactionSet_X12_889 = &strVv
+var X12TransactionSet_X12_891 = &sUpeG
+var X12TransactionSet_X12_893 = &sTwhu
+var X12TransactionSet_X12_894 = &s87U6
+var X12TransactionSet_X12_895 = &sLls8
+var X12TransactionSet_X12_896 = &sLqw3
+var X12TransactionSet_X12_920 = &sFuFC
+var X12TransactionSet_X12_924 = &soBrN
+var X12TransactionSet_X12_925 = &sAG2v
+var X12TransactionSet_X12_926 = &s48AF
+var X12TransactionSet_X12_928 = &sQUou
+var X12TransactionSet_X12_940 = &sJS9m
+var X12TransactionSet_X12_943 = &svrfk
+var X12TransactionSet_X12_944 = &scXQm
+var X12TransactionSet_X12_945 = &sh3cu
+var X12TransactionSet_X12_947 = &szdQz
+var X12TransactionSet_X12_980 = &sgp9j
+var X12TransactionSet_X12_990 = &sMl24
+var X12TransactionSet_X12_993 = &sRFVx
+var X12TransactionSet_X12_996 = &shLTh
+var X12TransactionSet_X12_997 = &sUKf0
+var X12TransactionSet_X12_998 = &seosP
+var X12TransactionSet_X12_999 = &sjrJs
+var X12TransactionSet_X12_270_X279 = &sFL2h
+var X12TransactionSet_X12_271_X279 = &s2tcs
+var X12TransactionSet_X12_275_X210 = &sFiXT
+var X12TransactionSet_X12_275_X211 = &swPQf
+var X12TransactionSet_X12_276_X212 = &sIa4o
+var X12TransactionSet_X12_277_X212 = &sWy6S
+var X12TransactionSet_X12_277_X214 = &sqWNr
+var X12TransactionSet_X12_277_X364 = &st8lj
+var X12TransactionSet_X12_278_X217 = &s4EwJ
+var X12TransactionSet_X12_820_X218 = &si1dl
+var X12TransactionSet_X12_820_X306 = &sbRri
+var X12TransactionSet_X12_824_X186 = &sYmLd
+var X12TransactionSet_X12_834_X220 = &skf9A
+var X12TransactionSet_X12_834_X307 = &sxIdS
+var X12TransactionSet_X12_834_X318 = &sc1Pd
+var X12TransactionSet_X12_835_X221 = &sww0X
+var X12TransactionSet_X12_837_X222 = &spJ79
+var X12TransactionSet_X12_837_X223 = &sdTRy
+var X12TransactionSet_X12_837_X224 = &sl09E
+var X12TransactionSet_X12_837_X291 = &szugc
+var X12TransactionSet_X12_837_X292 = &soT8X
+var X12TransactionSet_X12_837_X298 = &ssM1P
+var X12TransactionSet_X12_999_X231 = &s3BRG
+
+var _X12UsageIndicatorCode = &sU4eG
+
+var _X12ValidateEdi = &syei0
+
+var X12ValidationOptions = &s2jdV
+var X12ValidationOptions_validationRules = &sJvD3
+
+var X12ValidationRule = &suryj
+var X12ValidationRule_codeListValidationRule = &sEKFg
+var X12ValidationRule_elementLengthValidationRule = &s1VNC
+var X12ValidationRule_elementRequirementValidationRule = &sk0Gh
+
+var _X12ValidationRules = &sC1jQ
+var _X12ValidationRules_member = &sWOQz
+
+var X12Version = &sAMnA
+var X12Version_VERSION_4010 = &sgyaG
+var X12Version_VERSION_4030 = &sSizL
+var X12Version_VERSION_4050 = &swyF9
+var X12Version_VERSION_4060 = &sdm7Z
+var X12Version_VERSION_5010 = &s9BPD
+var X12Version_VERSION_5010_HIPAA = &seVmD
+
+var CreateCapabilityRequest = &s0R9k
+var CreateCapabilityRequest_name = &s2wKc
+var CreateCapabilityRequest_type = &sfk4p
+var CreateCapabilityRequest_configuration = &sEOHm
+var CreateCapabilityRequest_instructionsDocuments = &spvej
+var CreateCapabilityRequest_clientToken = &s8vX6
+var CreateCapabilityRequest_tags = &sjiZq
+
+var CreateCapabilityResponse = &szjJt
+var CreateCapabilityResponse_capabilityId = &sLHJZ
+var CreateCapabilityResponse_capabilityArn = &sue2d
+var CreateCapabilityResponse_name = &sctr0
+var CreateCapabilityResponse_type = &sSDGw
+var CreateCapabilityResponse_configuration = &swNDP
+var CreateCapabilityResponse_instructionsDocuments = &sbCXA
+var CreateCapabilityResponse_createdAt = &sADwu
+
+var CreatePartnershipRequest = &sCwVR
+var CreatePartnershipRequest_profileId = &s5SBd
+var CreatePartnershipRequest_name = &sPXmE
+var CreatePartnershipRequest_email = &sqoga
+var CreatePartnershipRequest_phone = &sIARU
+var CreatePartnershipRequest_capabilities = &sIsMj
+var CreatePartnershipRequest_capabilityOptions = &s6snP
+var CreatePartnershipRequest_clientToken = &sBErd
+var CreatePartnershipRequest_tags = &sxinz
+
+var CreatePartnershipResponse = &sVTpN
+var CreatePartnershipResponse_profileId = &svxwp
+var CreatePartnershipResponse_partnershipId = &sokOD
+var CreatePartnershipResponse_partnershipArn = &sb8R8
+var CreatePartnershipResponse_name = &s7eQy
+var CreatePartnershipResponse_email = &sStpP
+var CreatePartnershipResponse_phone = &s0lDm
+var CreatePartnershipResponse_capabilities = &stj1K
+var CreatePartnershipResponse_capabilityOptions = &sNDZ8
+var CreatePartnershipResponse_tradingPartnerId = &s5MnN
+var CreatePartnershipResponse_createdAt = &srQv7
+
+var CreateProfileRequest = &sNDyq
+var CreateProfileRequest_name = &s1FBk
+var CreateProfileRequest_email = &sWEQW
+var CreateProfileRequest_phone = &sr8US
+var CreateProfileRequest_businessName = &sifna
+var CreateProfileRequest_logging = &sIZPA
+var CreateProfileRequest_clientToken = &s7TCe
+var CreateProfileRequest_tags = &sNhEY
+
+var CreateProfileResponse = &sccHd
+var CreateProfileResponse_profileId = &stYNv
+var CreateProfileResponse_profileArn = &sPh5P
+var CreateProfileResponse_name = &sPwtz
+var CreateProfileResponse_businessName = &shbkb
+var CreateProfileResponse_phone = &sd6cC
+var CreateProfileResponse_email = &sZLuw
+var CreateProfileResponse_logging = &srwja
+var CreateProfileResponse_logGroupName = &s9PwB
+var CreateProfileResponse_createdAt = &stMYA
+
+var CreateStarterMappingTemplateRequest = &sWmvh
+var CreateStarterMappingTemplateRequest_outputSampleLocation = &szdah
+var CreateStarterMappingTemplateRequest_mappingType = &sCiBT
+var CreateStarterMappingTemplateRequest_templateDetails = &sxpcX
+
+var CreateStarterMappingTemplateResponse = &s5WR1
+var CreateStarterMappingTemplateResponse_mappingTemplate = &skZOX
+
+var CreateTransformerRequest = &sxzWb
+var CreateTransformerRequest_name = &skOn1
+var CreateTransformerRequest_clientToken = &s54Ek
+var CreateTransformerRequest_tags = &sOMbV
+var CreateTransformerRequest_fileFormat = &sfcak
+var CreateTransformerRequest_mappingTemplate = &skMvN
+var CreateTransformerRequest_ediType = &six66
+var CreateTransformerRequest_sampleDocument = &s59SA
+var CreateTransformerRequest_inputConversion = &sEO3E
+var CreateTransformerRequest_mapping = &slqfx
+var CreateTransformerRequest_outputConversion = &sh1s6
+var CreateTransformerRequest_sampleDocuments = &sXrFu
+
+var CreateTransformerResponse = &sQkld
+var CreateTransformerResponse_transformerId = &s07ck
+var CreateTransformerResponse_transformerArn = &sHyQP
+var CreateTransformerResponse_name = &sijrV
+var CreateTransformerResponse_status = &s6N8a
+var CreateTransformerResponse_createdAt = &snNiD
+var CreateTransformerResponse_fileFormat = &szcRf
+var CreateTransformerResponse_mappingTemplate = &sV4Jf
+var CreateTransformerResponse_ediType = &sXTEN
+var CreateTransformerResponse_sampleDocument = &sxBd8
+var CreateTransformerResponse_inputConversion = &sg0TN
+var CreateTransformerResponse_mapping = &suweS
+var CreateTransformerResponse_outputConversion = &sFWXa
+var CreateTransformerResponse_sampleDocuments = &sMURf
+
+var DeleteCapabilityRequest = &siAzU
+var DeleteCapabilityRequest_capabilityId = &sP1UP
+
+var DeletePartnershipRequest = &siRu1
+var DeletePartnershipRequest_partnershipId = &sntKN
+
+var DeleteProfileRequest = &sADPp
+var DeleteProfileRequest_profileId = &sF5aQ
+
+var DeleteTransformerRequest = &sNDKh
+var DeleteTransformerRequest_transformerId = &sdDSN
+
+var GenerateMappingRequest = &sA2PT
+var GenerateMappingRequest_inputFileContent = &snDhQ
+var GenerateMappingRequest_outputFileContent = &sidlY
+var GenerateMappingRequest_mappingType = &s1GFl
+
+var GenerateMappingResponse = &s1kAd
+var GenerateMappingResponse_mappingTemplate = &saW25
+var GenerateMappingResponse_mappingAccuracy = &sO6Lq
+
+var GetCapabilityRequest = &s8xw3
+var GetCapabilityRequest_capabilityId = &sJ3Ek
+
+var GetCapabilityResponse = &sTp83
+var GetCapabilityResponse_capabilityId = &swSFN
+var GetCapabilityResponse_capabilityArn = &s1E0U
+var GetCapabilityResponse_name = &sPVgt
+var GetCapabilityResponse_type = &soFDA
+var GetCapabilityResponse_configuration = &sZ5FG
+var GetCapabilityResponse_instructionsDocuments = &sgcGT
+var GetCapabilityResponse_createdAt = &s2kr1
+var GetCapabilityResponse_modifiedAt = &sgYDm
+
+var GetPartnershipRequest = &sI4h3
+var GetPartnershipRequest_partnershipId = &speyK
+
+var GetPartnershipResponse = &sXYrk
+var GetPartnershipResponse_profileId = &ss5GQ
+var GetPartnershipResponse_partnershipId = &sszNa
+var GetPartnershipResponse_partnershipArn = &sErLH
+var GetPartnershipResponse_name = &s1aht
+var GetPartnershipResponse_email = &sDdA1
+var GetPartnershipResponse_phone = &sUrpR
+var GetPartnershipResponse_capabilities = &sKPVq
+var GetPartnershipResponse_capabilityOptions = &sAMNE
+var GetPartnershipResponse_tradingPartnerId = &skFoo
+var GetPartnershipResponse_createdAt = &s9Ga2
+var GetPartnershipResponse_modifiedAt = &s4P47
+
+var GetProfileRequest = &s4heX
+var GetProfileRequest_profileId = &sYSVW
+
+var GetProfileResponse = &spkye
+var GetProfileResponse_profileId = &s2L3t
+var GetProfileResponse_profileArn = &syP9A
+var GetProfileResponse_name = &scjii
+var GetProfileResponse_email = &sSBbF
+var GetProfileResponse_phone = &srOVI
+var GetProfileResponse_businessName = &sGSm1
+var GetProfileResponse_logging = &s17tk
+var GetProfileResponse_logGroupName = &sXa7m
+var GetProfileResponse_createdAt = &sKKWn
+var GetProfileResponse_modifiedAt = &siZ1v
+
+var GetTransformerRequest = &sUeCW
+var GetTransformerRequest_transformerId = &sKwv1
+
+var GetTransformerJobRequest = &sKM5d
+var GetTransformerJobRequest_transformerJobId = &s2uUE
+var GetTransformerJobRequest_transformerId = &st2es
+
+var GetTransformerJobResponse = &s9nho
+var GetTransformerJobResponse_status = &syuCV
+var GetTransformerJobResponse_outputFiles = &sW915
+var GetTransformerJobResponse_message = &sja2D
+
+var GetTransformerResponse = &sNXkz
+var GetTransformerResponse_transformerId = &sXLzp
+var GetTransformerResponse_transformerArn = &sN0a9
+var GetTransformerResponse_name = &sXgME
+var GetTransformerResponse_status = &sNQzn
+var GetTransformerResponse_createdAt = &sJ827
+var GetTransformerResponse_modifiedAt = &sxfSl
+var GetTransformerResponse_fileFormat = &sLtWn
+var GetTransformerResponse_mappingTemplate = &sOwdB
+var GetTransformerResponse_ediType = &s90o4
+var GetTransformerResponse_sampleDocument = &snxuH
+var GetTransformerResponse_inputConversion = &srF7P
+var GetTransformerResponse_mapping = &skcgZ
+var GetTransformerResponse_outputConversion = &si7KS
+var GetTransformerResponse_sampleDocuments = &sVy74
+
+var ListCapabilitiesRequest = &splp6
+var ListCapabilitiesRequest_nextToken = &s1lvg
+var ListCapabilitiesRequest_maxResults = &sGDjT
+
+var ListCapabilitiesResponse = &sLHpz
+var ListCapabilitiesResponse_capabilities = &snIM4
+var ListCapabilitiesResponse_nextToken = &sDnx8
+
+var ListPartnershipsRequest = &sp0qg
+var ListPartnershipsRequest_profileId = &s3KbT
+var ListPartnershipsRequest_nextToken = &sF6Fl
+var ListPartnershipsRequest_maxResults = &sSfmL
+
+var ListPartnershipsResponse = &sJZJH
+var ListPartnershipsResponse_partnerships = &sjDQk
+var ListPartnershipsResponse_nextToken = &sdfQS
+
+var ListProfilesRequest = &sXaun
+var ListProfilesRequest_nextToken = &siqHn
+var ListProfilesRequest_maxResults = &s5YDv
+
+var ListProfilesResponse = &s3YKp
+var ListProfilesResponse_profiles = &sOUZE
+var ListProfilesResponse_nextToken = &sJv66
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTransformersRequest = &sPCdd
+var ListTransformersRequest_nextToken = &s5Uv5
+var ListTransformersRequest_maxResults = &s0hwG
+
+var ListTransformersResponse = &ss43o
+var ListTransformersResponse_transformers = &sf4Iu
+var ListTransformersResponse_nextToken = &skVQ0
+
+var StartTransformerJobRequest = &sopit
+var StartTransformerJobRequest_inputFile = &svKqX
+var StartTransformerJobRequest_outputLocation = &spll8
+var StartTransformerJobRequest_transformerId = &scW3B
+var StartTransformerJobRequest_clientToken = &sIdeb
+
+var StartTransformerJobResponse = &ssUA3
+var StartTransformerJobResponse_transformerJobId = &sLwzD
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TestConversionRequest = &s4WpP
+var TestConversionRequest_source = &sp0gN
+var TestConversionRequest_target = &s1kzS
+
+var TestConversionResponse = &sNBJo
+var TestConversionResponse_convertedFileContent = &sSyoH
+var TestConversionResponse_validationMessages = &sdVMB
+
+var TestMappingRequest = &slJmv
+var TestMappingRequest_inputFileContent = &sp6fj
+var TestMappingRequest_mappingTemplate = &sXgE2
+var TestMappingRequest_fileFormat = &sSaVB
+
+var TestMappingResponse = &sClrf
+var TestMappingResponse_mappedFileContent = &sAAts
+
+var TestParsingRequest = &s8fyL
+var TestParsingRequest_inputFile = &sSgIB
+var TestParsingRequest_fileFormat = &sXNjM
+var TestParsingRequest_ediType = &sKvao
+var TestParsingRequest_advancedOptions = &sXXZe
+
+var TestParsingResponse = &synJB
+var TestParsingResponse_parsedFileContent = &smHqO
+var TestParsingResponse_parsedSplitFileContents = &sfYQ8
+var TestParsingResponse_validationMessages = &sbgyl
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateCapabilityRequest = &s5uwf
+var UpdateCapabilityRequest_capabilityId = &saccF
+var UpdateCapabilityRequest_name = &sqVoE
+var UpdateCapabilityRequest_configuration = &s91Tm
+var UpdateCapabilityRequest_instructionsDocuments = &sk8rZ
+
+var UpdateCapabilityResponse = &siZDj
+var UpdateCapabilityResponse_capabilityId = &shasP
+var UpdateCapabilityResponse_capabilityArn = &snfD2
+var UpdateCapabilityResponse_name = &sLYZt
+var UpdateCapabilityResponse_type = &sV56i
+var UpdateCapabilityResponse_configuration = &sLjs3
+var UpdateCapabilityResponse_instructionsDocuments = &sHPk4
+var UpdateCapabilityResponse_createdAt = &sviCf
+var UpdateCapabilityResponse_modifiedAt = &swpBB
+
+var UpdatePartnershipRequest = &s2UDZ
+var UpdatePartnershipRequest_partnershipId = &s84MO
+var UpdatePartnershipRequest_name = &sKz5v
+var UpdatePartnershipRequest_capabilities = &sttjs
+var UpdatePartnershipRequest_capabilityOptions = &sr0ea
+
+var UpdatePartnershipResponse = &sPqEM
+var UpdatePartnershipResponse_profileId = &sF642
+var UpdatePartnershipResponse_partnershipId = &sYfzt
+var UpdatePartnershipResponse_partnershipArn = &s5Pbu
+var UpdatePartnershipResponse_name = &sKlEO
+var UpdatePartnershipResponse_email = &sjOZl
+var UpdatePartnershipResponse_phone = &s7jVT
+var UpdatePartnershipResponse_capabilities = &sPzic
+var UpdatePartnershipResponse_capabilityOptions = &swnZs
+var UpdatePartnershipResponse_tradingPartnerId = &s0JYE
+var UpdatePartnershipResponse_createdAt = &swkfY
+var UpdatePartnershipResponse_modifiedAt = &sKhiz
+
+var UpdateProfileRequest = &scXrn
+var UpdateProfileRequest_profileId = &sHxpo
+var UpdateProfileRequest_name = &s8KIc
+var UpdateProfileRequest_email = &s8uIJ
+var UpdateProfileRequest_phone = &sxeQd
+var UpdateProfileRequest_businessName = &sdF0o
+
+var UpdateProfileResponse = &seale
+var UpdateProfileResponse_profileId = &sWSvO
+var UpdateProfileResponse_profileArn = &sGb3e
+var UpdateProfileResponse_name = &sCbMN
+var UpdateProfileResponse_email = &s9eOU
+var UpdateProfileResponse_phone = &sfSzF
+var UpdateProfileResponse_businessName = &s3vMd
+var UpdateProfileResponse_logging = &sCkEA
+var UpdateProfileResponse_logGroupName = &sRjou
+var UpdateProfileResponse_createdAt = &sseAk
+var UpdateProfileResponse_modifiedAt = &swDwc
+
+var UpdateTransformerRequest = &s8Ngy
+var UpdateTransformerRequest_transformerId = &sreCx
+var UpdateTransformerRequest_name = &s53Nk
+var UpdateTransformerRequest_status = &sFT8U
+var UpdateTransformerRequest_fileFormat = &sEBvg
+var UpdateTransformerRequest_mappingTemplate = &s7XjM
+var UpdateTransformerRequest_ediType = &scybW
+var UpdateTransformerRequest_sampleDocument = &s2cGq
+var UpdateTransformerRequest_inputConversion = &sdz8C
+var UpdateTransformerRequest_mapping = &s35wY
+var UpdateTransformerRequest_outputConversion = &srWKF
+var UpdateTransformerRequest_sampleDocuments = &s7A4h
+
+var UpdateTransformerResponse = &sjw8y
+var UpdateTransformerResponse_transformerId = &sUiZ3
+var UpdateTransformerResponse_transformerArn = &sLIVf
+var UpdateTransformerResponse_name = &sKd4o
+var UpdateTransformerResponse_status = &sQ1Jx
+var UpdateTransformerResponse_createdAt = &sPTa6
+var UpdateTransformerResponse_modifiedAt = &sqWgY
+var UpdateTransformerResponse_fileFormat = &sBFpg
+var UpdateTransformerResponse_mappingTemplate = &sORgl
+var UpdateTransformerResponse_ediType = &s9vjN
+var UpdateTransformerResponse_sampleDocument = &sUUJq
+var UpdateTransformerResponse_inputConversion = &s75Mu
+var UpdateTransformerResponse_mapping = &shmnB
+var UpdateTransformerResponse_outputConversion = &sRK3q
+var UpdateTransformerResponse_sampleDocuments = &sEFUw
+
+var B2BI = &smithy.ServiceSchema{Schema: &s6iTi, Version: "2022-06-23"}

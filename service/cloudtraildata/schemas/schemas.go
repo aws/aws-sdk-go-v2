@@ -7,205 +7,202 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	ePutAuditEvents                        smithy.SchemaExtensions
-	e_CloudTrailDataService                smithy.SchemaExtensions
-	eAuditEvent                            smithy.SchemaExtensions
-	eAuditEvent_id                         smithy.SchemaExtensions
-	eAuditEvent_eventData                  smithy.SchemaExtensions
-	eAuditEvent_eventDataChecksum          smithy.SchemaExtensions
-	e_AuditEventResultEntries              smithy.SchemaExtensions
-	e_AuditEventResultEntries_member       smithy.SchemaExtensions
-	eAuditEventResultEntry                 smithy.SchemaExtensions
-	eAuditEventResultEntry_id              smithy.SchemaExtensions
-	eAuditEventResultEntry_eventID         smithy.SchemaExtensions
-	e_AuditEvents                          smithy.SchemaExtensions
-	e_AuditEvents_member                   smithy.SchemaExtensions
-	e_ChannelArn                           smithy.SchemaExtensions
-	eChannelInsufficientPermission         smithy.SchemaExtensions
-	eChannelInsufficientPermission_message smithy.SchemaExtensions
-	eChannelNotFound                       smithy.SchemaExtensions
-	eChannelNotFound_message               smithy.SchemaExtensions
-	eChannelUnsupportedSchema              smithy.SchemaExtensions
-	eChannelUnsupportedSchema_message      smithy.SchemaExtensions
-	eDuplicatedAuditEventId                smithy.SchemaExtensions
-	eDuplicatedAuditEventId_message        smithy.SchemaExtensions
-	e_ErrorCode                            smithy.SchemaExtensions
-	e_ErrorMessage                         smithy.SchemaExtensions
-	e_ExternalId                           smithy.SchemaExtensions
-	eInvalidChannelARN                     smithy.SchemaExtensions
-	eInvalidChannelARN_message             smithy.SchemaExtensions
-	e_ResultErrorEntries                   smithy.SchemaExtensions
-	e_ResultErrorEntries_member            smithy.SchemaExtensions
-	eResultErrorEntry                      smithy.SchemaExtensions
-	eResultErrorEntry_id                   smithy.SchemaExtensions
-	eResultErrorEntry_errorCode            smithy.SchemaExtensions
-	eResultErrorEntry_errorMessage         smithy.SchemaExtensions
-	eUnsupportedOperationException         smithy.SchemaExtensions
-	eUnsupportedOperationException_message smithy.SchemaExtensions
-	e_Uuid                                 smithy.SchemaExtensions
-	ePutAuditEventsRequest                 smithy.SchemaExtensions
-	ePutAuditEventsRequest_auditEvents     smithy.SchemaExtensions
-	ePutAuditEventsRequest_channelArn      smithy.SchemaExtensions
-	ePutAuditEventsRequest_externalId      smithy.SchemaExtensions
-	ePutAuditEventsResponse                smithy.SchemaExtensions
-	ePutAuditEventsResponse_successful     smithy.SchemaExtensions
-	ePutAuditEventsResponse_failed         smithy.SchemaExtensions
+const ns = "com.amazonaws.cloudtraildata"
+
+const (
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iPutAuditEvents                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "PutAuditEvents"}
-	i_CloudTrailDataService        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "CloudTrailDataService"}
-	iAuditEvent                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "AuditEvent"}
-	i_AuditEventResultEntries      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "AuditEventResultEntries"}
-	iAuditEventResultEntry         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "AuditEventResultEntry"}
-	i_AuditEvents                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "AuditEvents"}
-	i_ChannelArn                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "ChannelArn"}
-	iChannelInsufficientPermission = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "ChannelInsufficientPermission"}
-	iChannelNotFound               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "ChannelNotFound"}
-	iChannelUnsupportedSchema      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "ChannelUnsupportedSchema"}
-	iDuplicatedAuditEventId        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "DuplicatedAuditEventId"}
-	i_ErrorCode                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "ErrorCode"}
-	i_ErrorMessage                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "ErrorMessage"}
-	i_ExternalId                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "ExternalId"}
-	iInvalidChannelARN             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "InvalidChannelARN"}
-	i_ResultErrorEntries           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "ResultErrorEntries"}
-	iResultErrorEntry              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "ResultErrorEntry"}
-	iUnsupportedOperationException = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "UnsupportedOperationException"}
-	i_Uuid                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "Uuid"}
-	iPutAuditEventsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "PutAuditEventsRequest"}
-	iPutAuditEventsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtraildata", Name: "PutAuditEventsResponse"}
-	pString                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eBbm0,
+	e8C1K,
+	eGio0, eeeMD, eooX2, eKP9m,
+	ecQ2y, euab4,
+	eFcmk, eDdNb, eQ9km,
+	edjPr, eBF4C,
+	ejmCI,
+	e7Aiz, e0Y93,
+	euTOT, eODDD,
+	e4uaj, ebbjw,
+	eICPq, esPOi,
+	ew8IN,
+	euPT3,
+	eAbOw,
+	e6Znr, eACQu,
+	eVUDh, e98xu,
+	ekEE8, eD6FK, e99C4, eS23R,
+	e1xfn, eCawu,
+	eSyfD,
+	eGeQq, eF4MT, eZtyF, e7GlU,
+	exwp8, eL7rB, eT8dS smithy.SchemaExtensions
+
+var iBbm0 = n("PutAuditEvents")
+var i8C1K = n("CloudTrailDataService")
+var iGio0 = n("AuditEvent")
+var icQ2y = n("AuditEventResultEntries")
+var iFcmk = n("AuditEventResultEntry")
+var idjPr = n("AuditEvents")
+var ijmCI = n("ChannelArn")
+var i7Aiz = n("ChannelInsufficientPermission")
+var iuTOT = n("ChannelNotFound")
+var i4uaj = n("ChannelUnsupportedSchema")
+var iICPq = n("DuplicatedAuditEventId")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iAbOw = n("ExternalId")
+var i6Znr = n("InvalidChannelARN")
+var iVUDh = n("ResultErrorEntries")
+var ikEE8 = n("ResultErrorEntry")
+var i1xfn = n("UnsupportedOperationException")
+var iSyfD = n("Uuid")
+var iGeQq = n("PutAuditEventsRequest")
+var ixwp8 = n("PutAuditEventsResponse")
+var pString = p("String")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/PutAuditEvents",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "channelArn"}}, DirectMask: 0x10}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "externalId"}}, DirectMask: 0x10}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "channelArn"}}, DirectMask: 0x10}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "externalId"}}, DirectMask: 0x10}
 
-var mAuditEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sAuditEvent_id, &sAuditEvent_eventData, &sAuditEvent_eventDataChecksum}}
-var m_AuditEventResultEntries = smithy.SchemaMembers{List: []*smithy.Schema{&s_AuditEventResultEntries_member}}
-var mAuditEventResultEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sAuditEventResultEntry_id, &sAuditEventResultEntry_eventID}}
-var m_AuditEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_AuditEvents_member}}
-var mChannelInsufficientPermission = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelInsufficientPermission_message}}
-var mChannelNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelNotFound_message}}
-var mChannelUnsupportedSchema = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelUnsupportedSchema_message}}
-var mDuplicatedAuditEventId = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicatedAuditEventId_message}}
-var mInvalidChannelARN = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidChannelARN_message}}
-var m_ResultErrorEntries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResultErrorEntries_member}}
-var mResultErrorEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sResultErrorEntry_id, &sResultErrorEntry_errorCode, &sResultErrorEntry_errorMessage}}
-var mUnsupportedOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedOperationException_message}}
-var mPutAuditEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAuditEventsRequest_auditEvents, &sPutAuditEventsRequest_channelArn, &sPutAuditEventsRequest_externalId}}
-var mPutAuditEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAuditEventsResponse_successful, &sPutAuditEventsResponse_failed}}
+var mGio0 = l(&seeMD, &sooX2, &sKP9m)
+var mcQ2y = l(&suab4)
+var mFcmk = l(&sDdNb, &sQ9km)
+var mdjPr = l(&sBF4C)
+var m7Aiz = l(&s0Y93)
+var muTOT = l(&sODDD)
+var m4uaj = l(&sbbjw)
+var mICPq = l(&ssPOi)
+var m6Znr = l(&sACQu)
+var mVUDh = l(&s98xu)
+var mkEE8 = l(&sD6FK, &s99C4, &sS23R)
+var m1xfn = l(&sCawu)
+var mGeQq = l(&sF4MT, &sZtyF, &s7GlU)
+var mxwp8 = l(&sL7rB, &sT8dS)
 
-var sPutAuditEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAuditEvents, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &ePutAuditEvents})
-var s_CloudTrailDataService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudTrailDataService, Type: smithy.ShapeTypeService, Ext: &e_CloudTrailDataService})
-var sAuditEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuditEvent, Members: &mAuditEvent, Type: smithy.ShapeTypeStructure, Ext: &eAuditEvent})
-var sAuditEvent_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eAuditEvent_id})
-var sAuditEvent_eventData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventData", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAuditEvent_eventData})
-var sAuditEvent_eventDataChecksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventDataChecksum", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAuditEvent_eventDataChecksum})
-var s_AuditEventResultEntries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuditEventResultEntries, Members: &m_AuditEventResultEntries, Type: smithy.ShapeTypeList, Ext: &e_AuditEventResultEntries})
-var s_AuditEventResultEntries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAuditEventResultEntry, Members: &mAuditEventResultEntry, Type: smithy.ShapeTypeStructure, Ext: &e_AuditEventResultEntries_member})
-var sAuditEventResultEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuditEventResultEntry, Members: &mAuditEventResultEntry, Type: smithy.ShapeTypeStructure, Ext: &eAuditEventResultEntry})
-var sAuditEventResultEntry_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eAuditEventResultEntry_id})
-var sAuditEventResultEntry_eventID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventID", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eAuditEventResultEntry_eventID})
-var s_AuditEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuditEvents, Members: &m_AuditEvents, Type: smithy.ShapeTypeList, Ext: &e_AuditEvents})
-var s_AuditEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAuditEvent, Members: &mAuditEvent, Type: smithy.ShapeTypeStructure, Ext: &e_AuditEvents_member})
-var s_ChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &e_ChannelArn})
-var sChannelInsufficientPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelInsufficientPermission, Members: &mChannelInsufficientPermission, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eChannelInsufficientPermission})
-var sChannelInsufficientPermission_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eChannelInsufficientPermission_message})
-var sChannelNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelNotFound, Members: &mChannelNotFound, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eChannelNotFound})
-var sChannelNotFound_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eChannelNotFound_message})
-var sChannelUnsupportedSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelUnsupportedSchema, Members: &mChannelUnsupportedSchema, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eChannelUnsupportedSchema})
-var sChannelUnsupportedSchema_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eChannelUnsupportedSchema_message})
-var sDuplicatedAuditEventId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicatedAuditEventId, Members: &mDuplicatedAuditEventId, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDuplicatedAuditEventId})
-var sDuplicatedAuditEventId_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDuplicatedAuditEventId_message})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ExternalId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExternalId, Type: smithy.ShapeTypeString, Ext: &e_ExternalId})
-var sInvalidChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidChannelARN, Members: &mInvalidChannelARN, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidChannelARN})
-var sInvalidChannelARN_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidChannelARN_message})
-var s_ResultErrorEntries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResultErrorEntries, Members: &m_ResultErrorEntries, Type: smithy.ShapeTypeList, Ext: &e_ResultErrorEntries})
-var s_ResultErrorEntries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResultErrorEntry, Members: &mResultErrorEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ResultErrorEntries_member})
-var sResultErrorEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultErrorEntry, Members: &mResultErrorEntry, Type: smithy.ShapeTypeStructure, Ext: &eResultErrorEntry})
-var sResultErrorEntry_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eResultErrorEntry_id})
-var sResultErrorEntry_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eResultErrorEntry_errorCode})
-var sResultErrorEntry_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResultErrorEntry_errorMessage})
-var sUnsupportedOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedOperationException, Members: &mUnsupportedOperationException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedOperationException})
-var sUnsupportedOperationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnsupportedOperationException_message})
-var s_Uuid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &e_Uuid})
-var sPutAuditEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAuditEventsRequest, Members: &mPutAuditEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAuditEventsRequest})
-var sPutAuditEventsRequest_auditEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "auditEvents", ID: &i_AuditEvents, Members: &m_AuditEvents, Type: smithy.ShapeTypeList, Ext: &ePutAuditEventsRequest_auditEvents})
-var sPutAuditEventsRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &ePutAuditEventsRequest_channelArn})
-var sPutAuditEventsRequest_externalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalId", ID: &i_ExternalId, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &ePutAuditEventsRequest_externalId})
-var sPutAuditEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAuditEventsResponse, Members: &mPutAuditEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutAuditEventsResponse})
-var sPutAuditEventsResponse_successful = smithy.NewStaticSchema(smithy.StaticSchema{Member: "successful", ID: &i_AuditEventResultEntries, Members: &m_AuditEventResultEntries, Type: smithy.ShapeTypeList, Ext: &ePutAuditEventsResponse_successful})
-var sPutAuditEventsResponse_failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failed", ID: &i_ResultErrorEntries, Members: &m_ResultErrorEntries, Type: smithy.ShapeTypeList, Ext: &ePutAuditEventsResponse_failed})
+var sBbm0 = s(&iBbm0, nil, &t1, kO, &eBbm0)
+var s8C1K = s(&i8C1K, nil, nil, kV, &e8C1K)
+var sGio0 = s(&iGio0, &mGio0, nil, kT, &eGio0)
+var seeMD = f("id", &iSyfD, nil, nil, ks, &eeeMD)
+var sooX2 = f("eventData", &pString, nil, nil, ks, &eooX2)
+var sKP9m = f("eventDataChecksum", &pString, nil, nil, ks, &eKP9m)
+var scQ2y = s(&icQ2y, &mcQ2y, nil, kL, &ecQ2y)
+var suab4 = f("member", &iFcmk, &mFcmk, nil, kT, &euab4)
+var sFcmk = s(&iFcmk, &mFcmk, nil, kT, &eFcmk)
+var sDdNb = f("id", &iSyfD, nil, nil, ks, &eDdNb)
+var sQ9km = f("eventID", &iSyfD, nil, nil, ks, &eQ9km)
+var sdjPr = s(&idjPr, &mdjPr, nil, kL, &edjPr)
+var sBF4C = f("member", &iGio0, &mGio0, nil, kT, &eBF4C)
+var sjmCI = s(&ijmCI, nil, nil, ks, &ejmCI)
+var s7Aiz = s(&i7Aiz, &m7Aiz, &t2, kT, &e7Aiz)
+var s0Y93 = f("message", &pString, nil, nil, ks, &e0Y93)
+var suTOT = s(&iuTOT, &muTOT, &t2, kT, &euTOT)
+var sODDD = f("message", &pString, nil, nil, ks, &eODDD)
+var s4uaj = s(&i4uaj, &m4uaj, &t2, kT, &e4uaj)
+var sbbjw = f("message", &pString, nil, nil, ks, &ebbjw)
+var sICPq = s(&iICPq, &mICPq, &t2, kT, &eICPq)
+var ssPOi = f("message", &pString, nil, nil, ks, &esPOi)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sAbOw = s(&iAbOw, nil, nil, ks, &eAbOw)
+var s6Znr = s(&i6Znr, &m6Znr, &t2, kT, &e6Znr)
+var sACQu = f("message", &pString, nil, nil, ks, &eACQu)
+var sVUDh = s(&iVUDh, &mVUDh, nil, kL, &eVUDh)
+var s98xu = f("member", &ikEE8, &mkEE8, nil, kT, &e98xu)
+var skEE8 = s(&ikEE8, &mkEE8, nil, kT, &ekEE8)
+var sD6FK = f("id", &iSyfD, nil, nil, ks, &eD6FK)
+var s99C4 = f("errorCode", &iw8IN, nil, nil, ks, &e99C4)
+var sS23R = f("errorMessage", &iuPT3, nil, nil, ks, &eS23R)
+var s1xfn = s(&i1xfn, &m1xfn, &t2, kT, &e1xfn)
+var sCawu = f("message", &pString, nil, nil, ks, &eCawu)
+var sSyfD = s(&iSyfD, nil, nil, ks, &eSyfD)
+var sGeQq = s(&iGeQq, &mGeQq, nil, kT, &eGeQq)
+var sF4MT = f("auditEvents", &idjPr, &mdjPr, nil, kL, &eF4MT)
+var sZtyF = f("channelArn", &ijmCI, nil, &t3, ks, &eZtyF)
+var s7GlU = f("externalId", &iAbOw, nil, &t4, ks, &e7GlU)
+var sxwp8 = s(&ixwp8, &mxwp8, nil, kT, &exwp8)
+var sL7rB = f("successful", &icQ2y, &mcQ2y, nil, kL, &eL7rB)
+var sT8dS = f("failed", &iVUDh, &mVUDh, nil, kL, &eT8dS)
 
-var PutAuditEvents = &sPutAuditEvents
+var PutAuditEvents = &sBbm0
 
-var _CloudTrailDataService = &s_CloudTrailDataService
+var _CloudTrailDataService = &s8C1K
 
-var AuditEvent = &sAuditEvent
-var AuditEvent_id = &sAuditEvent_id
-var AuditEvent_eventData = &sAuditEvent_eventData
-var AuditEvent_eventDataChecksum = &sAuditEvent_eventDataChecksum
+var AuditEvent = &sGio0
+var AuditEvent_id = &seeMD
+var AuditEvent_eventData = &sooX2
+var AuditEvent_eventDataChecksum = &sKP9m
 
-var _AuditEventResultEntries = &s_AuditEventResultEntries
-var _AuditEventResultEntries_member = &s_AuditEventResultEntries_member
+var _AuditEventResultEntries = &scQ2y
+var _AuditEventResultEntries_member = &suab4
 
-var AuditEventResultEntry = &sAuditEventResultEntry
-var AuditEventResultEntry_id = &sAuditEventResultEntry_id
-var AuditEventResultEntry_eventID = &sAuditEventResultEntry_eventID
+var AuditEventResultEntry = &sFcmk
+var AuditEventResultEntry_id = &sDdNb
+var AuditEventResultEntry_eventID = &sQ9km
 
-var _AuditEvents = &s_AuditEvents
-var _AuditEvents_member = &s_AuditEvents_member
+var _AuditEvents = &sdjPr
+var _AuditEvents_member = &sBF4C
 
-var _ChannelArn = &s_ChannelArn
+var _ChannelArn = &sjmCI
 
-var ChannelInsufficientPermission = &sChannelInsufficientPermission
-var ChannelInsufficientPermission_message = &sChannelInsufficientPermission_message
+var ChannelInsufficientPermission = &s7Aiz
+var ChannelInsufficientPermission_message = &s0Y93
 
-var ChannelNotFound = &sChannelNotFound
-var ChannelNotFound_message = &sChannelNotFound_message
+var ChannelNotFound = &suTOT
+var ChannelNotFound_message = &sODDD
 
-var ChannelUnsupportedSchema = &sChannelUnsupportedSchema
-var ChannelUnsupportedSchema_message = &sChannelUnsupportedSchema_message
+var ChannelUnsupportedSchema = &s4uaj
+var ChannelUnsupportedSchema_message = &sbbjw
 
-var DuplicatedAuditEventId = &sDuplicatedAuditEventId
-var DuplicatedAuditEventId_message = &sDuplicatedAuditEventId_message
+var DuplicatedAuditEventId = &sICPq
+var DuplicatedAuditEventId_message = &ssPOi
 
-var _ErrorCode = &s_ErrorCode
+var _ErrorCode = &sw8IN
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var _ExternalId = &s_ExternalId
+var _ExternalId = &sAbOw
 
-var InvalidChannelARN = &sInvalidChannelARN
-var InvalidChannelARN_message = &sInvalidChannelARN_message
+var InvalidChannelARN = &s6Znr
+var InvalidChannelARN_message = &sACQu
 
-var _ResultErrorEntries = &s_ResultErrorEntries
-var _ResultErrorEntries_member = &s_ResultErrorEntries_member
+var _ResultErrorEntries = &sVUDh
+var _ResultErrorEntries_member = &s98xu
 
-var ResultErrorEntry = &sResultErrorEntry
-var ResultErrorEntry_id = &sResultErrorEntry_id
-var ResultErrorEntry_errorCode = &sResultErrorEntry_errorCode
-var ResultErrorEntry_errorMessage = &sResultErrorEntry_errorMessage
+var ResultErrorEntry = &skEE8
+var ResultErrorEntry_id = &sD6FK
+var ResultErrorEntry_errorCode = &s99C4
+var ResultErrorEntry_errorMessage = &sS23R
 
-var UnsupportedOperationException = &sUnsupportedOperationException
-var UnsupportedOperationException_message = &sUnsupportedOperationException_message
+var UnsupportedOperationException = &s1xfn
+var UnsupportedOperationException_message = &sCawu
 
-var _Uuid = &s_Uuid
+var _Uuid = &sSyfD
 
-var PutAuditEventsRequest = &sPutAuditEventsRequest
-var PutAuditEventsRequest_auditEvents = &sPutAuditEventsRequest_auditEvents
-var PutAuditEventsRequest_channelArn = &sPutAuditEventsRequest_channelArn
-var PutAuditEventsRequest_externalId = &sPutAuditEventsRequest_externalId
+var PutAuditEventsRequest = &sGeQq
+var PutAuditEventsRequest_auditEvents = &sF4MT
+var PutAuditEventsRequest_channelArn = &sZtyF
+var PutAuditEventsRequest_externalId = &s7GlU
 
-var PutAuditEventsResponse = &sPutAuditEventsResponse
-var PutAuditEventsResponse_successful = &sPutAuditEventsResponse_successful
-var PutAuditEventsResponse_failed = &sPutAuditEventsResponse_failed
+var PutAuditEventsResponse = &sxwp8
+var PutAuditEventsResponse_successful = &sL7rB
+var PutAuditEventsResponse_failed = &sT8dS
 
-var CloudTrailDataService = &smithy.ServiceSchema{Schema: &s_CloudTrailDataService, Version: "2021-08-11"}
+var CloudTrailDataService = &smithy.ServiceSchema{Schema: &s8C1K, Version: "2021-08-11"}

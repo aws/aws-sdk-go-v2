@@ -7,1905 +7,1131 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateByteMatchSet                                          smithy.SchemaExtensions
-	eCreateGeoMatchSet                                           smithy.SchemaExtensions
-	eCreateIPSet                                                 smithy.SchemaExtensions
-	eCreateRateBasedRule                                         smithy.SchemaExtensions
-	eCreateRegexMatchSet                                         smithy.SchemaExtensions
-	eCreateRegexPatternSet                                       smithy.SchemaExtensions
-	eCreateRule                                                  smithy.SchemaExtensions
-	eCreateRuleGroup                                             smithy.SchemaExtensions
-	eCreateSizeConstraintSet                                     smithy.SchemaExtensions
-	eCreateSqlInjectionMatchSet                                  smithy.SchemaExtensions
-	eCreateWebACL                                                smithy.SchemaExtensions
-	eCreateWebACLMigrationStack                                  smithy.SchemaExtensions
-	eCreateXssMatchSet                                           smithy.SchemaExtensions
-	eDeleteByteMatchSet                                          smithy.SchemaExtensions
-	eDeleteGeoMatchSet                                           smithy.SchemaExtensions
-	eDeleteIPSet                                                 smithy.SchemaExtensions
-	eDeleteLoggingConfiguration                                  smithy.SchemaExtensions
-	eDeletePermissionPolicy                                      smithy.SchemaExtensions
-	eDeleteRateBasedRule                                         smithy.SchemaExtensions
-	eDeleteRegexMatchSet                                         smithy.SchemaExtensions
-	eDeleteRegexPatternSet                                       smithy.SchemaExtensions
-	eDeleteRule                                                  smithy.SchemaExtensions
-	eDeleteRuleGroup                                             smithy.SchemaExtensions
-	eDeleteSizeConstraintSet                                     smithy.SchemaExtensions
-	eDeleteSqlInjectionMatchSet                                  smithy.SchemaExtensions
-	eDeleteWebACL                                                smithy.SchemaExtensions
-	eDeleteXssMatchSet                                           smithy.SchemaExtensions
-	eGetByteMatchSet                                             smithy.SchemaExtensions
-	eGetChangeToken                                              smithy.SchemaExtensions
-	eGetChangeTokenStatus                                        smithy.SchemaExtensions
-	eGetGeoMatchSet                                              smithy.SchemaExtensions
-	eGetIPSet                                                    smithy.SchemaExtensions
-	eGetLoggingConfiguration                                     smithy.SchemaExtensions
-	eGetPermissionPolicy                                         smithy.SchemaExtensions
-	eGetRateBasedRule                                            smithy.SchemaExtensions
-	eGetRateBasedRuleManagedKeys                                 smithy.SchemaExtensions
-	eGetRegexMatchSet                                            smithy.SchemaExtensions
-	eGetRegexPatternSet                                          smithy.SchemaExtensions
-	eGetRule                                                     smithy.SchemaExtensions
-	eGetRuleGroup                                                smithy.SchemaExtensions
-	eGetSampledRequests                                          smithy.SchemaExtensions
-	eGetSizeConstraintSet                                        smithy.SchemaExtensions
-	eGetSqlInjectionMatchSet                                     smithy.SchemaExtensions
-	eGetWebACL                                                   smithy.SchemaExtensions
-	eGetXssMatchSet                                              smithy.SchemaExtensions
-	eListActivatedRulesInRuleGroup                               smithy.SchemaExtensions
-	eListByteMatchSets                                           smithy.SchemaExtensions
-	eListGeoMatchSets                                            smithy.SchemaExtensions
-	eListIPSets                                                  smithy.SchemaExtensions
-	eListLoggingConfigurations                                   smithy.SchemaExtensions
-	eListRateBasedRules                                          smithy.SchemaExtensions
-	eListRegexMatchSets                                          smithy.SchemaExtensions
-	eListRegexPatternSets                                        smithy.SchemaExtensions
-	eListRuleGroups                                              smithy.SchemaExtensions
-	eListRules                                                   smithy.SchemaExtensions
-	eListSizeConstraintSets                                      smithy.SchemaExtensions
-	eListSqlInjectionMatchSets                                   smithy.SchemaExtensions
-	eListSubscribedRuleGroups                                    smithy.SchemaExtensions
-	eListTagsForResource                                         smithy.SchemaExtensions
-	eListWebACLs                                                 smithy.SchemaExtensions
-	eListXssMatchSets                                            smithy.SchemaExtensions
-	ePutLoggingConfiguration                                     smithy.SchemaExtensions
-	ePutPermissionPolicy                                         smithy.SchemaExtensions
-	eTagResource                                                 smithy.SchemaExtensions
-	eUntagResource                                               smithy.SchemaExtensions
-	eUpdateByteMatchSet                                          smithy.SchemaExtensions
-	eUpdateGeoMatchSet                                           smithy.SchemaExtensions
-	eUpdateIPSet                                                 smithy.SchemaExtensions
-	eUpdateRateBasedRule                                         smithy.SchemaExtensions
-	eUpdateRegexMatchSet                                         smithy.SchemaExtensions
-	eUpdateRegexPatternSet                                       smithy.SchemaExtensions
-	eUpdateRule                                                  smithy.SchemaExtensions
-	eUpdateRuleGroup                                             smithy.SchemaExtensions
-	eUpdateSizeConstraintSet                                     smithy.SchemaExtensions
-	eUpdateSqlInjectionMatchSet                                  smithy.SchemaExtensions
-	eUpdateWebACL                                                smithy.SchemaExtensions
-	eUpdateXssMatchSet                                           smithy.SchemaExtensions
-	e_AWSWAF_20150824                                            smithy.SchemaExtensions
-	e_Action                                                     smithy.SchemaExtensions
-	eActivatedRule                                               smithy.SchemaExtensions
-	eActivatedRule_Priority                                      smithy.SchemaExtensions
-	eActivatedRule_RuleId                                        smithy.SchemaExtensions
-	eActivatedRule_Action                                        smithy.SchemaExtensions
-	eActivatedRule_OverrideAction                                smithy.SchemaExtensions
-	eActivatedRule_Type                                          smithy.SchemaExtensions
-	eActivatedRule_ExcludedRules                                 smithy.SchemaExtensions
-	e_ActivatedRules                                             smithy.SchemaExtensions
-	e_ActivatedRules_member                                      smithy.SchemaExtensions
-	eByteMatchSet                                                smithy.SchemaExtensions
-	eByteMatchSet_ByteMatchSetId                                 smithy.SchemaExtensions
-	eByteMatchSet_Name                                           smithy.SchemaExtensions
-	eByteMatchSet_ByteMatchTuples                                smithy.SchemaExtensions
-	e_ByteMatchSetSummaries                                      smithy.SchemaExtensions
-	e_ByteMatchSetSummaries_member                               smithy.SchemaExtensions
-	eByteMatchSetSummary                                         smithy.SchemaExtensions
-	eByteMatchSetSummary_ByteMatchSetId                          smithy.SchemaExtensions
-	eByteMatchSetSummary_Name                                    smithy.SchemaExtensions
-	eByteMatchSetUpdate                                          smithy.SchemaExtensions
-	eByteMatchSetUpdate_Action                                   smithy.SchemaExtensions
-	eByteMatchSetUpdate_ByteMatchTuple                           smithy.SchemaExtensions
-	e_ByteMatchSetUpdates                                        smithy.SchemaExtensions
-	e_ByteMatchSetUpdates_member                                 smithy.SchemaExtensions
-	e_ByteMatchTargetString                                      smithy.SchemaExtensions
-	eByteMatchTuple                                              smithy.SchemaExtensions
-	eByteMatchTuple_FieldToMatch                                 smithy.SchemaExtensions
-	eByteMatchTuple_TargetString                                 smithy.SchemaExtensions
-	eByteMatchTuple_TextTransformation                           smithy.SchemaExtensions
-	eByteMatchTuple_PositionalConstraint                         smithy.SchemaExtensions
-	e_ByteMatchTuples                                            smithy.SchemaExtensions
-	e_ByteMatchTuples_member                                     smithy.SchemaExtensions
-	eChangeAction                                                smithy.SchemaExtensions
-	eChangeAction_INSERT                                         smithy.SchemaExtensions
-	eChangeAction_DELETE                                         smithy.SchemaExtensions
-	e_ChangeToken                                                smithy.SchemaExtensions
-	eChangeTokenStatus                                           smithy.SchemaExtensions
-	eChangeTokenStatus_PROVISIONED                               smithy.SchemaExtensions
-	eChangeTokenStatus_PENDING                                   smithy.SchemaExtensions
-	eChangeTokenStatus_INSYNC                                    smithy.SchemaExtensions
-	eComparisonOperator                                          smithy.SchemaExtensions
-	eComparisonOperator_EQ                                       smithy.SchemaExtensions
-	eComparisonOperator_NE                                       smithy.SchemaExtensions
-	eComparisonOperator_LE                                       smithy.SchemaExtensions
-	eComparisonOperator_LT                                       smithy.SchemaExtensions
-	eComparisonOperator_GE                                       smithy.SchemaExtensions
-	eComparisonOperator_GT                                       smithy.SchemaExtensions
-	e_Country                                                    smithy.SchemaExtensions
-	e_errorMessage                                               smithy.SchemaExtensions
-	e_ErrorReason                                                smithy.SchemaExtensions
-	eExcludedRule                                                smithy.SchemaExtensions
-	eExcludedRule_RuleId                                         smithy.SchemaExtensions
-	e_ExcludedRules                                              smithy.SchemaExtensions
-	e_ExcludedRules_member                                       smithy.SchemaExtensions
-	eFieldToMatch                                                smithy.SchemaExtensions
-	eFieldToMatch_Type                                           smithy.SchemaExtensions
-	eFieldToMatch_Data                                           smithy.SchemaExtensions
-	eGeoMatchConstraint                                          smithy.SchemaExtensions
-	eGeoMatchConstraint_Type                                     smithy.SchemaExtensions
-	eGeoMatchConstraint_Value                                    smithy.SchemaExtensions
-	e_GeoMatchConstraints                                        smithy.SchemaExtensions
-	e_GeoMatchConstraints_member                                 smithy.SchemaExtensions
-	eGeoMatchConstraintType                                      smithy.SchemaExtensions
-	eGeoMatchConstraintType_Country                              smithy.SchemaExtensions
-	eGeoMatchConstraintValue                                     smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AF                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AX                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AL                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_DZ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AS                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AD                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AI                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AQ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AW                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AU                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AT                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AZ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BS                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BH                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BD                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BB                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BY                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BZ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BJ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BT                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BQ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BW                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BV                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_IO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BF                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BI                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KH                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CV                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KY                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CF                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TD                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CL                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CX                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CC                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CD                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CK                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CI                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_HR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CU                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CW                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CY                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CZ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_DK                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_DJ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_DM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_DO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_EC                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_EG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SV                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GQ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_ER                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_EE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_ET                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_FK                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_FO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_FJ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_FI                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_FR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GF                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PF                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TF                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_DE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GH                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GI                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GL                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GD                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GP                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GU                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GT                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GW                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GY                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_HT                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_HM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_VA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_HN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_HK                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_HU                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_IS                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_IN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_ID                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_IR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_IQ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_IE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_IM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_IL                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_IT                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_JM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_JP                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_JE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_JO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KZ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KI                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KP                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KW                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LV                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LB                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LS                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LY                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LI                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LT                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LU                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MK                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MW                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MY                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MV                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_ML                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MT                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MH                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MQ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MU                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_YT                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MX                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_FM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MD                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MC                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_ME                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MS                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MZ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NP                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NL                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NC                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NZ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NI                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NU                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NF                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MP                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_NO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_OM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PK                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PW                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PS                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PY                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PH                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PL                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PT                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_QA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_RE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_RO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_RU                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_RW                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_BL                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SH                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_KN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LC                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_MF                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_PM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_VC                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_WS                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_ST                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_RS                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SC                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SL                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SX                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SK                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SI                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SB                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_ZA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GS                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SS                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_ES                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_LK                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SD                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SJ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SZ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_CH                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_SY                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TW                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TJ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TZ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TH                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TL                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TK                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TO                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TT                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TR                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TC                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_TV                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_UG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_UA                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_AE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_GB                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_US                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_UM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_UY                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_UZ                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_VU                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_VE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_VN                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_VG                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_VI                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_WF                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_EH                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_YE                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_ZM                                  smithy.SchemaExtensions
-	eGeoMatchConstraintValue_ZW                                  smithy.SchemaExtensions
-	eGeoMatchSet                                                 smithy.SchemaExtensions
-	eGeoMatchSet_GeoMatchSetId                                   smithy.SchemaExtensions
-	eGeoMatchSet_Name                                            smithy.SchemaExtensions
-	eGeoMatchSet_GeoMatchConstraints                             smithy.SchemaExtensions
-	e_GeoMatchSetSummaries                                       smithy.SchemaExtensions
-	e_GeoMatchSetSummaries_member                                smithy.SchemaExtensions
-	eGeoMatchSetSummary                                          smithy.SchemaExtensions
-	eGeoMatchSetSummary_GeoMatchSetId                            smithy.SchemaExtensions
-	eGeoMatchSetSummary_Name                                     smithy.SchemaExtensions
-	eGeoMatchSetUpdate                                           smithy.SchemaExtensions
-	eGeoMatchSetUpdate_Action                                    smithy.SchemaExtensions
-	eGeoMatchSetUpdate_GeoMatchConstraint                        smithy.SchemaExtensions
-	e_GeoMatchSetUpdates                                         smithy.SchemaExtensions
-	e_GeoMatchSetUpdates_member                                  smithy.SchemaExtensions
-	e_GetSampledRequestsMaxItems                                 smithy.SchemaExtensions
-	e_HeaderName                                                 smithy.SchemaExtensions
-	e_HeaderValue                                                smithy.SchemaExtensions
-	eHTTPHeader                                                  smithy.SchemaExtensions
-	eHTTPHeader_Name                                             smithy.SchemaExtensions
-	eHTTPHeader_Value                                            smithy.SchemaExtensions
-	e_HTTPHeaders                                                smithy.SchemaExtensions
-	e_HTTPHeaders_member                                         smithy.SchemaExtensions
-	e_HTTPMethod                                                 smithy.SchemaExtensions
-	eHTTPRequest                                                 smithy.SchemaExtensions
-	eHTTPRequest_ClientIP                                        smithy.SchemaExtensions
-	eHTTPRequest_Country                                         smithy.SchemaExtensions
-	eHTTPRequest_URI                                             smithy.SchemaExtensions
-	eHTTPRequest_Method                                          smithy.SchemaExtensions
-	eHTTPRequest_HTTPVersion                                     smithy.SchemaExtensions
-	eHTTPRequest_Headers                                         smithy.SchemaExtensions
-	e_HTTPVersion                                                smithy.SchemaExtensions
-	e_IgnoreUnsupportedType                                      smithy.SchemaExtensions
-	eIPSet                                                       smithy.SchemaExtensions
-	eIPSet_IPSetId                                               smithy.SchemaExtensions
-	eIPSet_Name                                                  smithy.SchemaExtensions
-	eIPSet_IPSetDescriptors                                      smithy.SchemaExtensions
-	eIPSetDescriptor                                             smithy.SchemaExtensions
-	eIPSetDescriptor_Type                                        smithy.SchemaExtensions
-	eIPSetDescriptor_Value                                       smithy.SchemaExtensions
-	e_IPSetDescriptors                                           smithy.SchemaExtensions
-	e_IPSetDescriptors_member                                    smithy.SchemaExtensions
-	eIPSetDescriptorType                                         smithy.SchemaExtensions
-	eIPSetDescriptorType_IPV4                                    smithy.SchemaExtensions
-	eIPSetDescriptorType_IPV6                                    smithy.SchemaExtensions
-	e_IPSetDescriptorValue                                       smithy.SchemaExtensions
-	e_IPSetSummaries                                             smithy.SchemaExtensions
-	e_IPSetSummaries_member                                      smithy.SchemaExtensions
-	eIPSetSummary                                                smithy.SchemaExtensions
-	eIPSetSummary_IPSetId                                        smithy.SchemaExtensions
-	eIPSetSummary_Name                                           smithy.SchemaExtensions
-	eIPSetUpdate                                                 smithy.SchemaExtensions
-	eIPSetUpdate_Action                                          smithy.SchemaExtensions
-	eIPSetUpdate_IPSetDescriptor                                 smithy.SchemaExtensions
-	e_IPSetUpdates                                               smithy.SchemaExtensions
-	e_IPSetUpdates_member                                        smithy.SchemaExtensions
-	e_IPString                                                   smithy.SchemaExtensions
-	e_LogDestinationConfigs                                      smithy.SchemaExtensions
-	e_LogDestinationConfigs_member                               smithy.SchemaExtensions
-	eLoggingConfiguration                                        smithy.SchemaExtensions
-	eLoggingConfiguration_ResourceArn                            smithy.SchemaExtensions
-	eLoggingConfiguration_LogDestinationConfigs                  smithy.SchemaExtensions
-	eLoggingConfiguration_RedactedFields                         smithy.SchemaExtensions
-	e_LoggingConfigurations                                      smithy.SchemaExtensions
-	e_LoggingConfigurations_member                               smithy.SchemaExtensions
-	e_ManagedKey                                                 smithy.SchemaExtensions
-	e_ManagedKeys                                                smithy.SchemaExtensions
-	e_ManagedKeys_member                                         smithy.SchemaExtensions
-	e_MatchFieldData                                             smithy.SchemaExtensions
-	eMatchFieldType                                              smithy.SchemaExtensions
-	eMatchFieldType_URI                                          smithy.SchemaExtensions
-	eMatchFieldType_QUERY_STRING                                 smithy.SchemaExtensions
-	eMatchFieldType_HEADER                                       smithy.SchemaExtensions
-	eMatchFieldType_METHOD                                       smithy.SchemaExtensions
-	eMatchFieldType_BODY                                         smithy.SchemaExtensions
-	eMatchFieldType_SINGLE_QUERY_ARG                             smithy.SchemaExtensions
-	eMatchFieldType_ALL_QUERY_ARGS                               smithy.SchemaExtensions
-	e_MetricName                                                 smithy.SchemaExtensions
-	eMigrationErrorType                                          smithy.SchemaExtensions
-	eMigrationErrorType_ENTITY_NOT_SUPPORTED                     smithy.SchemaExtensions
-	eMigrationErrorType_ENTITY_NOT_FOUND                         smithy.SchemaExtensions
-	eMigrationErrorType_S3_BUCKET_NO_PERMISSION                  smithy.SchemaExtensions
-	eMigrationErrorType_S3_BUCKET_NOT_ACCESSIBLE                 smithy.SchemaExtensions
-	eMigrationErrorType_S3_BUCKET_NOT_FOUND                      smithy.SchemaExtensions
-	eMigrationErrorType_S3_BUCKET_INVALID_REGION                 smithy.SchemaExtensions
-	eMigrationErrorType_S3_INTERNAL_ERROR                        smithy.SchemaExtensions
-	e_Negated                                                    smithy.SchemaExtensions
-	e_NextMarker                                                 smithy.SchemaExtensions
-	e_PaginationLimit                                            smithy.SchemaExtensions
-	eParameterExceptionField                                     smithy.SchemaExtensions
-	eParameterExceptionField_CHANGE_ACTION                       smithy.SchemaExtensions
-	eParameterExceptionField_WAF_ACTION                          smithy.SchemaExtensions
-	eParameterExceptionField_WAF_OVERRIDE_ACTION                 smithy.SchemaExtensions
-	eParameterExceptionField_PREDICATE_TYPE                      smithy.SchemaExtensions
-	eParameterExceptionField_IPSET_TYPE                          smithy.SchemaExtensions
-	eParameterExceptionField_BYTE_MATCH_FIELD_TYPE               smithy.SchemaExtensions
-	eParameterExceptionField_SQL_INJECTION_MATCH_FIELD_TYPE      smithy.SchemaExtensions
-	eParameterExceptionField_BYTE_MATCH_TEXT_TRANSFORMATION      smithy.SchemaExtensions
-	eParameterExceptionField_BYTE_MATCH_POSITIONAL_CONSTRAINT    smithy.SchemaExtensions
-	eParameterExceptionField_SIZE_CONSTRAINT_COMPARISON_OPERATOR smithy.SchemaExtensions
-	eParameterExceptionField_GEO_MATCH_LOCATION_TYPE             smithy.SchemaExtensions
-	eParameterExceptionField_GEO_MATCH_LOCATION_VALUE            smithy.SchemaExtensions
-	eParameterExceptionField_RATE_KEY                            smithy.SchemaExtensions
-	eParameterExceptionField_RULE_TYPE                           smithy.SchemaExtensions
-	eParameterExceptionField_NEXT_MARKER                         smithy.SchemaExtensions
-	eParameterExceptionField_RESOURCE_ARN                        smithy.SchemaExtensions
-	eParameterExceptionField_TAGS                                smithy.SchemaExtensions
-	eParameterExceptionField_TAG_KEYS                            smithy.SchemaExtensions
-	e_ParameterExceptionParameter                                smithy.SchemaExtensions
-	eParameterExceptionReason                                    smithy.SchemaExtensions
-	eParameterExceptionReason_INVALID_OPTION                     smithy.SchemaExtensions
-	eParameterExceptionReason_ILLEGAL_COMBINATION                smithy.SchemaExtensions
-	eParameterExceptionReason_ILLEGAL_ARGUMENT                   smithy.SchemaExtensions
-	eParameterExceptionReason_INVALID_TAG_KEY                    smithy.SchemaExtensions
-	e_PolicyString                                               smithy.SchemaExtensions
-	e_PopulationSize                                             smithy.SchemaExtensions
-	ePositionalConstraint                                        smithy.SchemaExtensions
-	ePositionalConstraint_EXACTLY                                smithy.SchemaExtensions
-	ePositionalConstraint_STARTS_WITH                            smithy.SchemaExtensions
-	ePositionalConstraint_ENDS_WITH                              smithy.SchemaExtensions
-	ePositionalConstraint_CONTAINS                               smithy.SchemaExtensions
-	ePositionalConstraint_CONTAINS_WORD                          smithy.SchemaExtensions
-	ePredicate                                                   smithy.SchemaExtensions
-	ePredicate_Negated                                           smithy.SchemaExtensions
-	ePredicate_Type                                              smithy.SchemaExtensions
-	ePredicate_DataId                                            smithy.SchemaExtensions
-	e_Predicates                                                 smithy.SchemaExtensions
-	e_Predicates_member                                          smithy.SchemaExtensions
-	ePredicateType                                               smithy.SchemaExtensions
-	ePredicateType_IP_MATCH                                      smithy.SchemaExtensions
-	ePredicateType_BYTE_MATCH                                    smithy.SchemaExtensions
-	ePredicateType_SQL_INJECTION_MATCH                           smithy.SchemaExtensions
-	ePredicateType_GEO_MATCH                                     smithy.SchemaExtensions
-	ePredicateType_SIZE_CONSTRAINT                               smithy.SchemaExtensions
-	ePredicateType_XSS_MATCH                                     smithy.SchemaExtensions
-	ePredicateType_REGEX_MATCH                                   smithy.SchemaExtensions
-	eRateBasedRule                                               smithy.SchemaExtensions
-	eRateBasedRule_RuleId                                        smithy.SchemaExtensions
-	eRateBasedRule_Name                                          smithy.SchemaExtensions
-	eRateBasedRule_MetricName                                    smithy.SchemaExtensions
-	eRateBasedRule_MatchPredicates                               smithy.SchemaExtensions
-	eRateBasedRule_RateKey                                       smithy.SchemaExtensions
-	eRateBasedRule_RateLimit                                     smithy.SchemaExtensions
-	eRateKey                                                     smithy.SchemaExtensions
-	eRateKey_IP                                                  smithy.SchemaExtensions
-	e_RateLimit                                                  smithy.SchemaExtensions
-	e_RedactedFields                                             smithy.SchemaExtensions
-	e_RedactedFields_member                                      smithy.SchemaExtensions
-	eRegexMatchSet                                               smithy.SchemaExtensions
-	eRegexMatchSet_RegexMatchSetId                               smithy.SchemaExtensions
-	eRegexMatchSet_Name                                          smithy.SchemaExtensions
-	eRegexMatchSet_RegexMatchTuples                              smithy.SchemaExtensions
-	e_RegexMatchSetSummaries                                     smithy.SchemaExtensions
-	e_RegexMatchSetSummaries_member                              smithy.SchemaExtensions
-	eRegexMatchSetSummary                                        smithy.SchemaExtensions
-	eRegexMatchSetSummary_RegexMatchSetId                        smithy.SchemaExtensions
-	eRegexMatchSetSummary_Name                                   smithy.SchemaExtensions
-	eRegexMatchSetUpdate                                         smithy.SchemaExtensions
-	eRegexMatchSetUpdate_Action                                  smithy.SchemaExtensions
-	eRegexMatchSetUpdate_RegexMatchTuple                         smithy.SchemaExtensions
-	e_RegexMatchSetUpdates                                       smithy.SchemaExtensions
-	e_RegexMatchSetUpdates_member                                smithy.SchemaExtensions
-	eRegexMatchTuple                                             smithy.SchemaExtensions
-	eRegexMatchTuple_FieldToMatch                                smithy.SchemaExtensions
-	eRegexMatchTuple_TextTransformation                          smithy.SchemaExtensions
-	eRegexMatchTuple_RegexPatternSetId                           smithy.SchemaExtensions
-	e_RegexMatchTuples                                           smithy.SchemaExtensions
-	e_RegexMatchTuples_member                                    smithy.SchemaExtensions
-	eRegexPatternSet                                             smithy.SchemaExtensions
-	eRegexPatternSet_RegexPatternSetId                           smithy.SchemaExtensions
-	eRegexPatternSet_Name                                        smithy.SchemaExtensions
-	eRegexPatternSet_RegexPatternStrings                         smithy.SchemaExtensions
-	e_RegexPatternSetSummaries                                   smithy.SchemaExtensions
-	e_RegexPatternSetSummaries_member                            smithy.SchemaExtensions
-	eRegexPatternSetSummary                                      smithy.SchemaExtensions
-	eRegexPatternSetSummary_RegexPatternSetId                    smithy.SchemaExtensions
-	eRegexPatternSetSummary_Name                                 smithy.SchemaExtensions
-	eRegexPatternSetUpdate                                       smithy.SchemaExtensions
-	eRegexPatternSetUpdate_Action                                smithy.SchemaExtensions
-	eRegexPatternSetUpdate_RegexPatternString                    smithy.SchemaExtensions
-	e_RegexPatternSetUpdates                                     smithy.SchemaExtensions
-	e_RegexPatternSetUpdates_member                              smithy.SchemaExtensions
-	e_RegexPatternString                                         smithy.SchemaExtensions
-	e_RegexPatternStrings                                        smithy.SchemaExtensions
-	e_RegexPatternStrings_member                                 smithy.SchemaExtensions
-	e_ResourceArn                                                smithy.SchemaExtensions
-	e_ResourceId                                                 smithy.SchemaExtensions
-	e_ResourceName                                               smithy.SchemaExtensions
-	eRule                                                        smithy.SchemaExtensions
-	eRule_RuleId                                                 smithy.SchemaExtensions
-	eRule_Name                                                   smithy.SchemaExtensions
-	eRule_MetricName                                             smithy.SchemaExtensions
-	eRule_Predicates                                             smithy.SchemaExtensions
-	eRuleGroup                                                   smithy.SchemaExtensions
-	eRuleGroup_RuleGroupId                                       smithy.SchemaExtensions
-	eRuleGroup_Name                                              smithy.SchemaExtensions
-	eRuleGroup_MetricName                                        smithy.SchemaExtensions
-	e_RuleGroupSummaries                                         smithy.SchemaExtensions
-	e_RuleGroupSummaries_member                                  smithy.SchemaExtensions
-	eRuleGroupSummary                                            smithy.SchemaExtensions
-	eRuleGroupSummary_RuleGroupId                                smithy.SchemaExtensions
-	eRuleGroupSummary_Name                                       smithy.SchemaExtensions
-	eRuleGroupUpdate                                             smithy.SchemaExtensions
-	eRuleGroupUpdate_Action                                      smithy.SchemaExtensions
-	eRuleGroupUpdate_ActivatedRule                               smithy.SchemaExtensions
-	e_RuleGroupUpdates                                           smithy.SchemaExtensions
-	e_RuleGroupUpdates_member                                    smithy.SchemaExtensions
-	e_RulePriority                                               smithy.SchemaExtensions
-	e_RuleSummaries                                              smithy.SchemaExtensions
-	e_RuleSummaries_member                                       smithy.SchemaExtensions
-	eRuleSummary                                                 smithy.SchemaExtensions
-	eRuleSummary_RuleId                                          smithy.SchemaExtensions
-	eRuleSummary_Name                                            smithy.SchemaExtensions
-	eRuleUpdate                                                  smithy.SchemaExtensions
-	eRuleUpdate_Action                                           smithy.SchemaExtensions
-	eRuleUpdate_Predicate                                        smithy.SchemaExtensions
-	e_RuleUpdates                                                smithy.SchemaExtensions
-	e_RuleUpdates_member                                         smithy.SchemaExtensions
-	e_S3BucketName                                               smithy.SchemaExtensions
-	e_S3ObjectUrl                                                smithy.SchemaExtensions
-	eSampledHTTPRequest                                          smithy.SchemaExtensions
-	eSampledHTTPRequest_Request                                  smithy.SchemaExtensions
-	eSampledHTTPRequest_Weight                                   smithy.SchemaExtensions
-	eSampledHTTPRequest_Timestamp                                smithy.SchemaExtensions
-	eSampledHTTPRequest_Action                                   smithy.SchemaExtensions
-	eSampledHTTPRequest_RuleWithinRuleGroup                      smithy.SchemaExtensions
-	e_SampledHTTPRequests                                        smithy.SchemaExtensions
-	e_SampledHTTPRequests_member                                 smithy.SchemaExtensions
-	e_SampleWeight                                               smithy.SchemaExtensions
-	e_Size                                                       smithy.SchemaExtensions
-	eSizeConstraint                                              smithy.SchemaExtensions
-	eSizeConstraint_FieldToMatch                                 smithy.SchemaExtensions
-	eSizeConstraint_TextTransformation                           smithy.SchemaExtensions
-	eSizeConstraint_ComparisonOperator                           smithy.SchemaExtensions
-	eSizeConstraint_Size                                         smithy.SchemaExtensions
-	e_SizeConstraints                                            smithy.SchemaExtensions
-	e_SizeConstraints_member                                     smithy.SchemaExtensions
-	eSizeConstraintSet                                           smithy.SchemaExtensions
-	eSizeConstraintSet_SizeConstraintSetId                       smithy.SchemaExtensions
-	eSizeConstraintSet_Name                                      smithy.SchemaExtensions
-	eSizeConstraintSet_SizeConstraints                           smithy.SchemaExtensions
-	e_SizeConstraintSetSummaries                                 smithy.SchemaExtensions
-	e_SizeConstraintSetSummaries_member                          smithy.SchemaExtensions
-	eSizeConstraintSetSummary                                    smithy.SchemaExtensions
-	eSizeConstraintSetSummary_SizeConstraintSetId                smithy.SchemaExtensions
-	eSizeConstraintSetSummary_Name                               smithy.SchemaExtensions
-	eSizeConstraintSetUpdate                                     smithy.SchemaExtensions
-	eSizeConstraintSetUpdate_Action                              smithy.SchemaExtensions
-	eSizeConstraintSetUpdate_SizeConstraint                      smithy.SchemaExtensions
-	e_SizeConstraintSetUpdates                                   smithy.SchemaExtensions
-	e_SizeConstraintSetUpdates_member                            smithy.SchemaExtensions
-	eSqlInjectionMatchSet                                        smithy.SchemaExtensions
-	eSqlInjectionMatchSet_SqlInjectionMatchSetId                 smithy.SchemaExtensions
-	eSqlInjectionMatchSet_Name                                   smithy.SchemaExtensions
-	eSqlInjectionMatchSet_SqlInjectionMatchTuples                smithy.SchemaExtensions
-	e_SqlInjectionMatchSetSummaries                              smithy.SchemaExtensions
-	e_SqlInjectionMatchSetSummaries_member                       smithy.SchemaExtensions
-	eSqlInjectionMatchSetSummary                                 smithy.SchemaExtensions
-	eSqlInjectionMatchSetSummary_SqlInjectionMatchSetId          smithy.SchemaExtensions
-	eSqlInjectionMatchSetSummary_Name                            smithy.SchemaExtensions
-	eSqlInjectionMatchSetUpdate                                  smithy.SchemaExtensions
-	eSqlInjectionMatchSetUpdate_Action                           smithy.SchemaExtensions
-	eSqlInjectionMatchSetUpdate_SqlInjectionMatchTuple           smithy.SchemaExtensions
-	e_SqlInjectionMatchSetUpdates                                smithy.SchemaExtensions
-	e_SqlInjectionMatchSetUpdates_member                         smithy.SchemaExtensions
-	eSqlInjectionMatchTuple                                      smithy.SchemaExtensions
-	eSqlInjectionMatchTuple_FieldToMatch                         smithy.SchemaExtensions
-	eSqlInjectionMatchTuple_TextTransformation                   smithy.SchemaExtensions
-	e_SqlInjectionMatchTuples                                    smithy.SchemaExtensions
-	e_SqlInjectionMatchTuples_member                             smithy.SchemaExtensions
-	e_SubscribedRuleGroupSummaries                               smithy.SchemaExtensions
-	e_SubscribedRuleGroupSummaries_member                        smithy.SchemaExtensions
-	eSubscribedRuleGroupSummary                                  smithy.SchemaExtensions
-	eSubscribedRuleGroupSummary_RuleGroupId                      smithy.SchemaExtensions
-	eSubscribedRuleGroupSummary_Name                             smithy.SchemaExtensions
-	eSubscribedRuleGroupSummary_MetricName                       smithy.SchemaExtensions
-	eTag                                                         smithy.SchemaExtensions
-	eTag_Key                                                     smithy.SchemaExtensions
-	eTag_Value                                                   smithy.SchemaExtensions
-	eTagInfoForResource                                          smithy.SchemaExtensions
-	eTagInfoForResource_ResourceARN                              smithy.SchemaExtensions
-	eTagInfoForResource_TagList                                  smithy.SchemaExtensions
-	e_TagKey                                                     smithy.SchemaExtensions
-	e_TagKeyList                                                 smithy.SchemaExtensions
-	e_TagKeyList_member                                          smithy.SchemaExtensions
-	e_TagList                                                    smithy.SchemaExtensions
-	e_TagList_member                                             smithy.SchemaExtensions
-	e_TagValue                                                   smithy.SchemaExtensions
-	eTextTransformation                                          smithy.SchemaExtensions
-	eTextTransformation_NONE                                     smithy.SchemaExtensions
-	eTextTransformation_COMPRESS_WHITE_SPACE                     smithy.SchemaExtensions
-	eTextTransformation_HTML_ENTITY_DECODE                       smithy.SchemaExtensions
-	eTextTransformation_LOWERCASE                                smithy.SchemaExtensions
-	eTextTransformation_CMD_LINE                                 smithy.SchemaExtensions
-	eTextTransformation_URL_DECODE                               smithy.SchemaExtensions
-	e_Timestamp                                                  smithy.SchemaExtensions
-	eTimeWindow                                                  smithy.SchemaExtensions
-	eTimeWindow_StartTime                                        smithy.SchemaExtensions
-	eTimeWindow_EndTime                                          smithy.SchemaExtensions
-	e_URIString                                                  smithy.SchemaExtensions
-	eWafAction                                                   smithy.SchemaExtensions
-	eWafAction_Type                                              smithy.SchemaExtensions
-	eWafActionType                                               smithy.SchemaExtensions
-	eWafActionType_BLOCK                                         smithy.SchemaExtensions
-	eWafActionType_ALLOW                                         smithy.SchemaExtensions
-	eWafActionType_COUNT                                         smithy.SchemaExtensions
-	eWAFBadRequestException                                      smithy.SchemaExtensions
-	eWAFBadRequestException_message                              smithy.SchemaExtensions
-	eWAFDisallowedNameException                                  smithy.SchemaExtensions
-	eWAFDisallowedNameException_message                          smithy.SchemaExtensions
-	eWAFEntityMigrationException                                 smithy.SchemaExtensions
-	eWAFEntityMigrationException_message                         smithy.SchemaExtensions
-	eWAFEntityMigrationException_MigrationErrorType              smithy.SchemaExtensions
-	eWAFEntityMigrationException_MigrationErrorReason            smithy.SchemaExtensions
-	eWAFInternalErrorException                                   smithy.SchemaExtensions
-	eWAFInternalErrorException_message                           smithy.SchemaExtensions
-	eWAFInvalidAccountException                                  smithy.SchemaExtensions
-	eWAFInvalidOperationException                                smithy.SchemaExtensions
-	eWAFInvalidOperationException_message                        smithy.SchemaExtensions
-	eWAFInvalidParameterException                                smithy.SchemaExtensions
-	eWAFInvalidParameterException_field                          smithy.SchemaExtensions
-	eWAFInvalidParameterException_parameter                      smithy.SchemaExtensions
-	eWAFInvalidParameterException_reason                         smithy.SchemaExtensions
-	eWAFInvalidPermissionPolicyException                         smithy.SchemaExtensions
-	eWAFInvalidPermissionPolicyException_message                 smithy.SchemaExtensions
-	eWAFInvalidRegexPatternException                             smithy.SchemaExtensions
-	eWAFInvalidRegexPatternException_message                     smithy.SchemaExtensions
-	eWAFLimitsExceededException                                  smithy.SchemaExtensions
-	eWAFLimitsExceededException_message                          smithy.SchemaExtensions
-	eWAFNonEmptyEntityException                                  smithy.SchemaExtensions
-	eWAFNonEmptyEntityException_message                          smithy.SchemaExtensions
-	eWAFNonexistentContainerException                            smithy.SchemaExtensions
-	eWAFNonexistentContainerException_message                    smithy.SchemaExtensions
-	eWAFNonexistentItemException                                 smithy.SchemaExtensions
-	eWAFNonexistentItemException_message                         smithy.SchemaExtensions
-	eWafOverrideAction                                           smithy.SchemaExtensions
-	eWafOverrideAction_Type                                      smithy.SchemaExtensions
-	eWafOverrideActionType                                       smithy.SchemaExtensions
-	eWafOverrideActionType_NONE                                  smithy.SchemaExtensions
-	eWafOverrideActionType_COUNT                                 smithy.SchemaExtensions
-	eWAFReferencedItemException                                  smithy.SchemaExtensions
-	eWAFReferencedItemException_message                          smithy.SchemaExtensions
-	eWafRuleType                                                 smithy.SchemaExtensions
-	eWafRuleType_REGULAR                                         smithy.SchemaExtensions
-	eWafRuleType_RATE_BASED                                      smithy.SchemaExtensions
-	eWafRuleType_GROUP                                           smithy.SchemaExtensions
-	eWAFServiceLinkedRoleErrorException                          smithy.SchemaExtensions
-	eWAFServiceLinkedRoleErrorException_message                  smithy.SchemaExtensions
-	eWAFStaleDataException                                       smithy.SchemaExtensions
-	eWAFStaleDataException_message                               smithy.SchemaExtensions
-	eWAFSubscriptionNotFoundException                            smithy.SchemaExtensions
-	eWAFSubscriptionNotFoundException_message                    smithy.SchemaExtensions
-	eWAFTagOperationException                                    smithy.SchemaExtensions
-	eWAFTagOperationException_message                            smithy.SchemaExtensions
-	eWAFTagOperationInternalErrorException                       smithy.SchemaExtensions
-	eWAFTagOperationInternalErrorException_message               smithy.SchemaExtensions
-	eWebACL                                                      smithy.SchemaExtensions
-	eWebACL_WebACLId                                             smithy.SchemaExtensions
-	eWebACL_Name                                                 smithy.SchemaExtensions
-	eWebACL_MetricName                                           smithy.SchemaExtensions
-	eWebACL_DefaultAction                                        smithy.SchemaExtensions
-	eWebACL_Rules                                                smithy.SchemaExtensions
-	eWebACL_WebACLArn                                            smithy.SchemaExtensions
-	e_WebACLSummaries                                            smithy.SchemaExtensions
-	e_WebACLSummaries_member                                     smithy.SchemaExtensions
-	eWebACLSummary                                               smithy.SchemaExtensions
-	eWebACLSummary_WebACLId                                      smithy.SchemaExtensions
-	eWebACLSummary_Name                                          smithy.SchemaExtensions
-	eWebACLUpdate                                                smithy.SchemaExtensions
-	eWebACLUpdate_Action                                         smithy.SchemaExtensions
-	eWebACLUpdate_ActivatedRule                                  smithy.SchemaExtensions
-	e_WebACLUpdates                                              smithy.SchemaExtensions
-	e_WebACLUpdates_member                                       smithy.SchemaExtensions
-	eXssMatchSet                                                 smithy.SchemaExtensions
-	eXssMatchSet_XssMatchSetId                                   smithy.SchemaExtensions
-	eXssMatchSet_Name                                            smithy.SchemaExtensions
-	eXssMatchSet_XssMatchTuples                                  smithy.SchemaExtensions
-	e_XssMatchSetSummaries                                       smithy.SchemaExtensions
-	e_XssMatchSetSummaries_member                                smithy.SchemaExtensions
-	eXssMatchSetSummary                                          smithy.SchemaExtensions
-	eXssMatchSetSummary_XssMatchSetId                            smithy.SchemaExtensions
-	eXssMatchSetSummary_Name                                     smithy.SchemaExtensions
-	eXssMatchSetUpdate                                           smithy.SchemaExtensions
-	eXssMatchSetUpdate_Action                                    smithy.SchemaExtensions
-	eXssMatchSetUpdate_XssMatchTuple                             smithy.SchemaExtensions
-	e_XssMatchSetUpdates                                         smithy.SchemaExtensions
-	e_XssMatchSetUpdates_member                                  smithy.SchemaExtensions
-	eXssMatchTuple                                               smithy.SchemaExtensions
-	eXssMatchTuple_FieldToMatch                                  smithy.SchemaExtensions
-	eXssMatchTuple_TextTransformation                            smithy.SchemaExtensions
-	e_XssMatchTuples                                             smithy.SchemaExtensions
-	e_XssMatchTuples_member                                      smithy.SchemaExtensions
-	eCreateByteMatchSetRequest                                   smithy.SchemaExtensions
-	eCreateByteMatchSetRequest_Name                              smithy.SchemaExtensions
-	eCreateByteMatchSetRequest_ChangeToken                       smithy.SchemaExtensions
-	eCreateByteMatchSetResponse                                  smithy.SchemaExtensions
-	eCreateByteMatchSetResponse_ByteMatchSet                     smithy.SchemaExtensions
-	eCreateByteMatchSetResponse_ChangeToken                      smithy.SchemaExtensions
-	eCreateGeoMatchSetRequest                                    smithy.SchemaExtensions
-	eCreateGeoMatchSetRequest_Name                               smithy.SchemaExtensions
-	eCreateGeoMatchSetRequest_ChangeToken                        smithy.SchemaExtensions
-	eCreateGeoMatchSetResponse                                   smithy.SchemaExtensions
-	eCreateGeoMatchSetResponse_GeoMatchSet                       smithy.SchemaExtensions
-	eCreateGeoMatchSetResponse_ChangeToken                       smithy.SchemaExtensions
-	eCreateIPSetRequest                                          smithy.SchemaExtensions
-	eCreateIPSetRequest_Name                                     smithy.SchemaExtensions
-	eCreateIPSetRequest_ChangeToken                              smithy.SchemaExtensions
-	eCreateIPSetResponse                                         smithy.SchemaExtensions
-	eCreateIPSetResponse_IPSet                                   smithy.SchemaExtensions
-	eCreateIPSetResponse_ChangeToken                             smithy.SchemaExtensions
-	eCreateRateBasedRuleRequest                                  smithy.SchemaExtensions
-	eCreateRateBasedRuleRequest_Name                             smithy.SchemaExtensions
-	eCreateRateBasedRuleRequest_MetricName                       smithy.SchemaExtensions
-	eCreateRateBasedRuleRequest_RateKey                          smithy.SchemaExtensions
-	eCreateRateBasedRuleRequest_RateLimit                        smithy.SchemaExtensions
-	eCreateRateBasedRuleRequest_ChangeToken                      smithy.SchemaExtensions
-	eCreateRateBasedRuleRequest_Tags                             smithy.SchemaExtensions
-	eCreateRateBasedRuleResponse                                 smithy.SchemaExtensions
-	eCreateRateBasedRuleResponse_Rule                            smithy.SchemaExtensions
-	eCreateRateBasedRuleResponse_ChangeToken                     smithy.SchemaExtensions
-	eCreateRegexMatchSetRequest                                  smithy.SchemaExtensions
-	eCreateRegexMatchSetRequest_Name                             smithy.SchemaExtensions
-	eCreateRegexMatchSetRequest_ChangeToken                      smithy.SchemaExtensions
-	eCreateRegexMatchSetResponse                                 smithy.SchemaExtensions
-	eCreateRegexMatchSetResponse_RegexMatchSet                   smithy.SchemaExtensions
-	eCreateRegexMatchSetResponse_ChangeToken                     smithy.SchemaExtensions
-	eCreateRegexPatternSetRequest                                smithy.SchemaExtensions
-	eCreateRegexPatternSetRequest_Name                           smithy.SchemaExtensions
-	eCreateRegexPatternSetRequest_ChangeToken                    smithy.SchemaExtensions
-	eCreateRegexPatternSetResponse                               smithy.SchemaExtensions
-	eCreateRegexPatternSetResponse_RegexPatternSet               smithy.SchemaExtensions
-	eCreateRegexPatternSetResponse_ChangeToken                   smithy.SchemaExtensions
-	eCreateRuleGroupRequest                                      smithy.SchemaExtensions
-	eCreateRuleGroupRequest_Name                                 smithy.SchemaExtensions
-	eCreateRuleGroupRequest_MetricName                           smithy.SchemaExtensions
-	eCreateRuleGroupRequest_ChangeToken                          smithy.SchemaExtensions
-	eCreateRuleGroupRequest_Tags                                 smithy.SchemaExtensions
-	eCreateRuleGroupResponse                                     smithy.SchemaExtensions
-	eCreateRuleGroupResponse_RuleGroup                           smithy.SchemaExtensions
-	eCreateRuleGroupResponse_ChangeToken                         smithy.SchemaExtensions
-	eCreateRuleRequest                                           smithy.SchemaExtensions
-	eCreateRuleRequest_Name                                      smithy.SchemaExtensions
-	eCreateRuleRequest_MetricName                                smithy.SchemaExtensions
-	eCreateRuleRequest_ChangeToken                               smithy.SchemaExtensions
-	eCreateRuleRequest_Tags                                      smithy.SchemaExtensions
-	eCreateRuleResponse                                          smithy.SchemaExtensions
-	eCreateRuleResponse_Rule                                     smithy.SchemaExtensions
-	eCreateRuleResponse_ChangeToken                              smithy.SchemaExtensions
-	eCreateSizeConstraintSetRequest                              smithy.SchemaExtensions
-	eCreateSizeConstraintSetRequest_Name                         smithy.SchemaExtensions
-	eCreateSizeConstraintSetRequest_ChangeToken                  smithy.SchemaExtensions
-	eCreateSizeConstraintSetResponse                             smithy.SchemaExtensions
-	eCreateSizeConstraintSetResponse_SizeConstraintSet           smithy.SchemaExtensions
-	eCreateSizeConstraintSetResponse_ChangeToken                 smithy.SchemaExtensions
-	eCreateSqlInjectionMatchSetRequest                           smithy.SchemaExtensions
-	eCreateSqlInjectionMatchSetRequest_Name                      smithy.SchemaExtensions
-	eCreateSqlInjectionMatchSetRequest_ChangeToken               smithy.SchemaExtensions
-	eCreateSqlInjectionMatchSetResponse                          smithy.SchemaExtensions
-	eCreateSqlInjectionMatchSetResponse_SqlInjectionMatchSet     smithy.SchemaExtensions
-	eCreateSqlInjectionMatchSetResponse_ChangeToken              smithy.SchemaExtensions
-	eCreateWebACLRequest                                         smithy.SchemaExtensions
-	eCreateWebACLRequest_Name                                    smithy.SchemaExtensions
-	eCreateWebACLRequest_MetricName                              smithy.SchemaExtensions
-	eCreateWebACLRequest_DefaultAction                           smithy.SchemaExtensions
-	eCreateWebACLRequest_ChangeToken                             smithy.SchemaExtensions
-	eCreateWebACLRequest_Tags                                    smithy.SchemaExtensions
-	eCreateWebACLMigrationStackRequest                           smithy.SchemaExtensions
-	eCreateWebACLMigrationStackRequest_WebACLId                  smithy.SchemaExtensions
-	eCreateWebACLMigrationStackRequest_S3BucketName              smithy.SchemaExtensions
-	eCreateWebACLMigrationStackRequest_IgnoreUnsupportedType     smithy.SchemaExtensions
-	eCreateWebACLMigrationStackResponse                          smithy.SchemaExtensions
-	eCreateWebACLMigrationStackResponse_S3ObjectUrl              smithy.SchemaExtensions
-	eCreateWebACLResponse                                        smithy.SchemaExtensions
-	eCreateWebACLResponse_WebACL                                 smithy.SchemaExtensions
-	eCreateWebACLResponse_ChangeToken                            smithy.SchemaExtensions
-	eCreateXssMatchSetRequest                                    smithy.SchemaExtensions
-	eCreateXssMatchSetRequest_Name                               smithy.SchemaExtensions
-	eCreateXssMatchSetRequest_ChangeToken                        smithy.SchemaExtensions
-	eCreateXssMatchSetResponse                                   smithy.SchemaExtensions
-	eCreateXssMatchSetResponse_XssMatchSet                       smithy.SchemaExtensions
-	eCreateXssMatchSetResponse_ChangeToken                       smithy.SchemaExtensions
-	eDeleteByteMatchSetRequest                                   smithy.SchemaExtensions
-	eDeleteByteMatchSetRequest_ByteMatchSetId                    smithy.SchemaExtensions
-	eDeleteByteMatchSetRequest_ChangeToken                       smithy.SchemaExtensions
-	eDeleteByteMatchSetResponse                                  smithy.SchemaExtensions
-	eDeleteByteMatchSetResponse_ChangeToken                      smithy.SchemaExtensions
-	eDeleteGeoMatchSetRequest                                    smithy.SchemaExtensions
-	eDeleteGeoMatchSetRequest_GeoMatchSetId                      smithy.SchemaExtensions
-	eDeleteGeoMatchSetRequest_ChangeToken                        smithy.SchemaExtensions
-	eDeleteGeoMatchSetResponse                                   smithy.SchemaExtensions
-	eDeleteGeoMatchSetResponse_ChangeToken                       smithy.SchemaExtensions
-	eDeleteIPSetRequest                                          smithy.SchemaExtensions
-	eDeleteIPSetRequest_IPSetId                                  smithy.SchemaExtensions
-	eDeleteIPSetRequest_ChangeToken                              smithy.SchemaExtensions
-	eDeleteIPSetResponse                                         smithy.SchemaExtensions
-	eDeleteIPSetResponse_ChangeToken                             smithy.SchemaExtensions
-	eDeleteLoggingConfigurationRequest                           smithy.SchemaExtensions
-	eDeleteLoggingConfigurationRequest_ResourceArn               smithy.SchemaExtensions
-	eDeleteLoggingConfigurationResponse                          smithy.SchemaExtensions
-	eDeletePermissionPolicyRequest                               smithy.SchemaExtensions
-	eDeletePermissionPolicyRequest_ResourceArn                   smithy.SchemaExtensions
-	eDeletePermissionPolicyResponse                              smithy.SchemaExtensions
-	eDeleteRateBasedRuleRequest                                  smithy.SchemaExtensions
-	eDeleteRateBasedRuleRequest_RuleId                           smithy.SchemaExtensions
-	eDeleteRateBasedRuleRequest_ChangeToken                      smithy.SchemaExtensions
-	eDeleteRateBasedRuleResponse                                 smithy.SchemaExtensions
-	eDeleteRateBasedRuleResponse_ChangeToken                     smithy.SchemaExtensions
-	eDeleteRegexMatchSetRequest                                  smithy.SchemaExtensions
-	eDeleteRegexMatchSetRequest_RegexMatchSetId                  smithy.SchemaExtensions
-	eDeleteRegexMatchSetRequest_ChangeToken                      smithy.SchemaExtensions
-	eDeleteRegexMatchSetResponse                                 smithy.SchemaExtensions
-	eDeleteRegexMatchSetResponse_ChangeToken                     smithy.SchemaExtensions
-	eDeleteRegexPatternSetRequest                                smithy.SchemaExtensions
-	eDeleteRegexPatternSetRequest_RegexPatternSetId              smithy.SchemaExtensions
-	eDeleteRegexPatternSetRequest_ChangeToken                    smithy.SchemaExtensions
-	eDeleteRegexPatternSetResponse                               smithy.SchemaExtensions
-	eDeleteRegexPatternSetResponse_ChangeToken                   smithy.SchemaExtensions
-	eDeleteRuleGroupRequest                                      smithy.SchemaExtensions
-	eDeleteRuleGroupRequest_RuleGroupId                          smithy.SchemaExtensions
-	eDeleteRuleGroupRequest_ChangeToken                          smithy.SchemaExtensions
-	eDeleteRuleGroupResponse                                     smithy.SchemaExtensions
-	eDeleteRuleGroupResponse_ChangeToken                         smithy.SchemaExtensions
-	eDeleteRuleRequest                                           smithy.SchemaExtensions
-	eDeleteRuleRequest_RuleId                                    smithy.SchemaExtensions
-	eDeleteRuleRequest_ChangeToken                               smithy.SchemaExtensions
-	eDeleteRuleResponse                                          smithy.SchemaExtensions
-	eDeleteRuleResponse_ChangeToken                              smithy.SchemaExtensions
-	eDeleteSizeConstraintSetRequest                              smithy.SchemaExtensions
-	eDeleteSizeConstraintSetRequest_SizeConstraintSetId          smithy.SchemaExtensions
-	eDeleteSizeConstraintSetRequest_ChangeToken                  smithy.SchemaExtensions
-	eDeleteSizeConstraintSetResponse                             smithy.SchemaExtensions
-	eDeleteSizeConstraintSetResponse_ChangeToken                 smithy.SchemaExtensions
-	eDeleteSqlInjectionMatchSetRequest                           smithy.SchemaExtensions
-	eDeleteSqlInjectionMatchSetRequest_SqlInjectionMatchSetId    smithy.SchemaExtensions
-	eDeleteSqlInjectionMatchSetRequest_ChangeToken               smithy.SchemaExtensions
-	eDeleteSqlInjectionMatchSetResponse                          smithy.SchemaExtensions
-	eDeleteSqlInjectionMatchSetResponse_ChangeToken              smithy.SchemaExtensions
-	eDeleteWebACLRequest                                         smithy.SchemaExtensions
-	eDeleteWebACLRequest_WebACLId                                smithy.SchemaExtensions
-	eDeleteWebACLRequest_ChangeToken                             smithy.SchemaExtensions
-	eDeleteWebACLResponse                                        smithy.SchemaExtensions
-	eDeleteWebACLResponse_ChangeToken                            smithy.SchemaExtensions
-	eDeleteXssMatchSetRequest                                    smithy.SchemaExtensions
-	eDeleteXssMatchSetRequest_XssMatchSetId                      smithy.SchemaExtensions
-	eDeleteXssMatchSetRequest_ChangeToken                        smithy.SchemaExtensions
-	eDeleteXssMatchSetResponse                                   smithy.SchemaExtensions
-	eDeleteXssMatchSetResponse_ChangeToken                       smithy.SchemaExtensions
-	eGetByteMatchSetRequest                                      smithy.SchemaExtensions
-	eGetByteMatchSetRequest_ByteMatchSetId                       smithy.SchemaExtensions
-	eGetByteMatchSetResponse                                     smithy.SchemaExtensions
-	eGetByteMatchSetResponse_ByteMatchSet                        smithy.SchemaExtensions
-	eGetChangeTokenRequest                                       smithy.SchemaExtensions
-	eGetChangeTokenResponse                                      smithy.SchemaExtensions
-	eGetChangeTokenResponse_ChangeToken                          smithy.SchemaExtensions
-	eGetChangeTokenStatusRequest                                 smithy.SchemaExtensions
-	eGetChangeTokenStatusRequest_ChangeToken                     smithy.SchemaExtensions
-	eGetChangeTokenStatusResponse                                smithy.SchemaExtensions
-	eGetChangeTokenStatusResponse_ChangeTokenStatus              smithy.SchemaExtensions
-	eGetGeoMatchSetRequest                                       smithy.SchemaExtensions
-	eGetGeoMatchSetRequest_GeoMatchSetId                         smithy.SchemaExtensions
-	eGetGeoMatchSetResponse                                      smithy.SchemaExtensions
-	eGetGeoMatchSetResponse_GeoMatchSet                          smithy.SchemaExtensions
-	eGetIPSetRequest                                             smithy.SchemaExtensions
-	eGetIPSetRequest_IPSetId                                     smithy.SchemaExtensions
-	eGetIPSetResponse                                            smithy.SchemaExtensions
-	eGetIPSetResponse_IPSet                                      smithy.SchemaExtensions
-	eGetLoggingConfigurationRequest                              smithy.SchemaExtensions
-	eGetLoggingConfigurationRequest_ResourceArn                  smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse                             smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse_LoggingConfiguration        smithy.SchemaExtensions
-	eGetPermissionPolicyRequest                                  smithy.SchemaExtensions
-	eGetPermissionPolicyRequest_ResourceArn                      smithy.SchemaExtensions
-	eGetPermissionPolicyResponse                                 smithy.SchemaExtensions
-	eGetPermissionPolicyResponse_Policy                          smithy.SchemaExtensions
-	eGetRateBasedRuleRequest                                     smithy.SchemaExtensions
-	eGetRateBasedRuleRequest_RuleId                              smithy.SchemaExtensions
-	eGetRateBasedRuleManagedKeysRequest                          smithy.SchemaExtensions
-	eGetRateBasedRuleManagedKeysRequest_RuleId                   smithy.SchemaExtensions
-	eGetRateBasedRuleManagedKeysRequest_NextMarker               smithy.SchemaExtensions
-	eGetRateBasedRuleManagedKeysResponse                         smithy.SchemaExtensions
-	eGetRateBasedRuleManagedKeysResponse_ManagedKeys             smithy.SchemaExtensions
-	eGetRateBasedRuleManagedKeysResponse_NextMarker              smithy.SchemaExtensions
-	eGetRateBasedRuleResponse                                    smithy.SchemaExtensions
-	eGetRateBasedRuleResponse_Rule                               smithy.SchemaExtensions
-	eGetRegexMatchSetRequest                                     smithy.SchemaExtensions
-	eGetRegexMatchSetRequest_RegexMatchSetId                     smithy.SchemaExtensions
-	eGetRegexMatchSetResponse                                    smithy.SchemaExtensions
-	eGetRegexMatchSetResponse_RegexMatchSet                      smithy.SchemaExtensions
-	eGetRegexPatternSetRequest                                   smithy.SchemaExtensions
-	eGetRegexPatternSetRequest_RegexPatternSetId                 smithy.SchemaExtensions
-	eGetRegexPatternSetResponse                                  smithy.SchemaExtensions
-	eGetRegexPatternSetResponse_RegexPatternSet                  smithy.SchemaExtensions
-	eGetRuleGroupRequest                                         smithy.SchemaExtensions
-	eGetRuleGroupRequest_RuleGroupId                             smithy.SchemaExtensions
-	eGetRuleGroupResponse                                        smithy.SchemaExtensions
-	eGetRuleGroupResponse_RuleGroup                              smithy.SchemaExtensions
-	eGetRuleRequest                                              smithy.SchemaExtensions
-	eGetRuleRequest_RuleId                                       smithy.SchemaExtensions
-	eGetRuleResponse                                             smithy.SchemaExtensions
-	eGetRuleResponse_Rule                                        smithy.SchemaExtensions
-	eGetSampledRequestsRequest                                   smithy.SchemaExtensions
-	eGetSampledRequestsRequest_WebAclId                          smithy.SchemaExtensions
-	eGetSampledRequestsRequest_RuleId                            smithy.SchemaExtensions
-	eGetSampledRequestsRequest_TimeWindow                        smithy.SchemaExtensions
-	eGetSampledRequestsRequest_MaxItems                          smithy.SchemaExtensions
-	eGetSampledRequestsResponse                                  smithy.SchemaExtensions
-	eGetSampledRequestsResponse_SampledRequests                  smithy.SchemaExtensions
-	eGetSampledRequestsResponse_PopulationSize                   smithy.SchemaExtensions
-	eGetSampledRequestsResponse_TimeWindow                       smithy.SchemaExtensions
-	eGetSizeConstraintSetRequest                                 smithy.SchemaExtensions
-	eGetSizeConstraintSetRequest_SizeConstraintSetId             smithy.SchemaExtensions
-	eGetSizeConstraintSetResponse                                smithy.SchemaExtensions
-	eGetSizeConstraintSetResponse_SizeConstraintSet              smithy.SchemaExtensions
-	eGetSqlInjectionMatchSetRequest                              smithy.SchemaExtensions
-	eGetSqlInjectionMatchSetRequest_SqlInjectionMatchSetId       smithy.SchemaExtensions
-	eGetSqlInjectionMatchSetResponse                             smithy.SchemaExtensions
-	eGetSqlInjectionMatchSetResponse_SqlInjectionMatchSet        smithy.SchemaExtensions
-	eGetWebACLRequest                                            smithy.SchemaExtensions
-	eGetWebACLRequest_WebACLId                                   smithy.SchemaExtensions
-	eGetWebACLResponse                                           smithy.SchemaExtensions
-	eGetWebACLResponse_WebACL                                    smithy.SchemaExtensions
-	eGetXssMatchSetRequest                                       smithy.SchemaExtensions
-	eGetXssMatchSetRequest_XssMatchSetId                         smithy.SchemaExtensions
-	eGetXssMatchSetResponse                                      smithy.SchemaExtensions
-	eGetXssMatchSetResponse_XssMatchSet                          smithy.SchemaExtensions
-	eListActivatedRulesInRuleGroupRequest                        smithy.SchemaExtensions
-	eListActivatedRulesInRuleGroupRequest_RuleGroupId            smithy.SchemaExtensions
-	eListActivatedRulesInRuleGroupRequest_NextMarker             smithy.SchemaExtensions
-	eListActivatedRulesInRuleGroupRequest_Limit                  smithy.SchemaExtensions
-	eListActivatedRulesInRuleGroupResponse                       smithy.SchemaExtensions
-	eListActivatedRulesInRuleGroupResponse_NextMarker            smithy.SchemaExtensions
-	eListActivatedRulesInRuleGroupResponse_ActivatedRules        smithy.SchemaExtensions
-	eListByteMatchSetsRequest                                    smithy.SchemaExtensions
-	eListByteMatchSetsRequest_NextMarker                         smithy.SchemaExtensions
-	eListByteMatchSetsRequest_Limit                              smithy.SchemaExtensions
-	eListByteMatchSetsResponse                                   smithy.SchemaExtensions
-	eListByteMatchSetsResponse_NextMarker                        smithy.SchemaExtensions
-	eListByteMatchSetsResponse_ByteMatchSets                     smithy.SchemaExtensions
-	eListGeoMatchSetsRequest                                     smithy.SchemaExtensions
-	eListGeoMatchSetsRequest_NextMarker                          smithy.SchemaExtensions
-	eListGeoMatchSetsRequest_Limit                               smithy.SchemaExtensions
-	eListGeoMatchSetsResponse                                    smithy.SchemaExtensions
-	eListGeoMatchSetsResponse_NextMarker                         smithy.SchemaExtensions
-	eListGeoMatchSetsResponse_GeoMatchSets                       smithy.SchemaExtensions
-	eListIPSetsRequest                                           smithy.SchemaExtensions
-	eListIPSetsRequest_NextMarker                                smithy.SchemaExtensions
-	eListIPSetsRequest_Limit                                     smithy.SchemaExtensions
-	eListIPSetsResponse                                          smithy.SchemaExtensions
-	eListIPSetsResponse_NextMarker                               smithy.SchemaExtensions
-	eListIPSetsResponse_IPSets                                   smithy.SchemaExtensions
-	eListLoggingConfigurationsRequest                            smithy.SchemaExtensions
-	eListLoggingConfigurationsRequest_NextMarker                 smithy.SchemaExtensions
-	eListLoggingConfigurationsRequest_Limit                      smithy.SchemaExtensions
-	eListLoggingConfigurationsResponse                           smithy.SchemaExtensions
-	eListLoggingConfigurationsResponse_LoggingConfigurations     smithy.SchemaExtensions
-	eListLoggingConfigurationsResponse_NextMarker                smithy.SchemaExtensions
-	eListRateBasedRulesRequest                                   smithy.SchemaExtensions
-	eListRateBasedRulesRequest_NextMarker                        smithy.SchemaExtensions
-	eListRateBasedRulesRequest_Limit                             smithy.SchemaExtensions
-	eListRateBasedRulesResponse                                  smithy.SchemaExtensions
-	eListRateBasedRulesResponse_NextMarker                       smithy.SchemaExtensions
-	eListRateBasedRulesResponse_Rules                            smithy.SchemaExtensions
-	eListRegexMatchSetsRequest                                   smithy.SchemaExtensions
-	eListRegexMatchSetsRequest_NextMarker                        smithy.SchemaExtensions
-	eListRegexMatchSetsRequest_Limit                             smithy.SchemaExtensions
-	eListRegexMatchSetsResponse                                  smithy.SchemaExtensions
-	eListRegexMatchSetsResponse_NextMarker                       smithy.SchemaExtensions
-	eListRegexMatchSetsResponse_RegexMatchSets                   smithy.SchemaExtensions
-	eListRegexPatternSetsRequest                                 smithy.SchemaExtensions
-	eListRegexPatternSetsRequest_NextMarker                      smithy.SchemaExtensions
-	eListRegexPatternSetsRequest_Limit                           smithy.SchemaExtensions
-	eListRegexPatternSetsResponse                                smithy.SchemaExtensions
-	eListRegexPatternSetsResponse_NextMarker                     smithy.SchemaExtensions
-	eListRegexPatternSetsResponse_RegexPatternSets               smithy.SchemaExtensions
-	eListRuleGroupsRequest                                       smithy.SchemaExtensions
-	eListRuleGroupsRequest_NextMarker                            smithy.SchemaExtensions
-	eListRuleGroupsRequest_Limit                                 smithy.SchemaExtensions
-	eListRuleGroupsResponse                                      smithy.SchemaExtensions
-	eListRuleGroupsResponse_NextMarker                           smithy.SchemaExtensions
-	eListRuleGroupsResponse_RuleGroups                           smithy.SchemaExtensions
-	eListRulesRequest                                            smithy.SchemaExtensions
-	eListRulesRequest_NextMarker                                 smithy.SchemaExtensions
-	eListRulesRequest_Limit                                      smithy.SchemaExtensions
-	eListRulesResponse                                           smithy.SchemaExtensions
-	eListRulesResponse_NextMarker                                smithy.SchemaExtensions
-	eListRulesResponse_Rules                                     smithy.SchemaExtensions
-	eListSizeConstraintSetsRequest                               smithy.SchemaExtensions
-	eListSizeConstraintSetsRequest_NextMarker                    smithy.SchemaExtensions
-	eListSizeConstraintSetsRequest_Limit                         smithy.SchemaExtensions
-	eListSizeConstraintSetsResponse                              smithy.SchemaExtensions
-	eListSizeConstraintSetsResponse_NextMarker                   smithy.SchemaExtensions
-	eListSizeConstraintSetsResponse_SizeConstraintSets           smithy.SchemaExtensions
-	eListSqlInjectionMatchSetsRequest                            smithy.SchemaExtensions
-	eListSqlInjectionMatchSetsRequest_NextMarker                 smithy.SchemaExtensions
-	eListSqlInjectionMatchSetsRequest_Limit                      smithy.SchemaExtensions
-	eListSqlInjectionMatchSetsResponse                           smithy.SchemaExtensions
-	eListSqlInjectionMatchSetsResponse_NextMarker                smithy.SchemaExtensions
-	eListSqlInjectionMatchSetsResponse_SqlInjectionMatchSets     smithy.SchemaExtensions
-	eListSubscribedRuleGroupsRequest                             smithy.SchemaExtensions
-	eListSubscribedRuleGroupsRequest_NextMarker                  smithy.SchemaExtensions
-	eListSubscribedRuleGroupsRequest_Limit                       smithy.SchemaExtensions
-	eListSubscribedRuleGroupsResponse                            smithy.SchemaExtensions
-	eListSubscribedRuleGroupsResponse_NextMarker                 smithy.SchemaExtensions
-	eListSubscribedRuleGroupsResponse_RuleGroups                 smithy.SchemaExtensions
-	eListTagsForResourceRequest                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_NextMarker                       smithy.SchemaExtensions
-	eListTagsForResourceRequest_Limit                            smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceARN                      smithy.SchemaExtensions
-	eListTagsForResourceResponse                                 smithy.SchemaExtensions
-	eListTagsForResourceResponse_NextMarker                      smithy.SchemaExtensions
-	eListTagsForResourceResponse_TagInfoForResource              smithy.SchemaExtensions
-	eListWebACLsRequest                                          smithy.SchemaExtensions
-	eListWebACLsRequest_NextMarker                               smithy.SchemaExtensions
-	eListWebACLsRequest_Limit                                    smithy.SchemaExtensions
-	eListWebACLsResponse                                         smithy.SchemaExtensions
-	eListWebACLsResponse_NextMarker                              smithy.SchemaExtensions
-	eListWebACLsResponse_WebACLs                                 smithy.SchemaExtensions
-	eListXssMatchSetsRequest                                     smithy.SchemaExtensions
-	eListXssMatchSetsRequest_NextMarker                          smithy.SchemaExtensions
-	eListXssMatchSetsRequest_Limit                               smithy.SchemaExtensions
-	eListXssMatchSetsResponse                                    smithy.SchemaExtensions
-	eListXssMatchSetsResponse_NextMarker                         smithy.SchemaExtensions
-	eListXssMatchSetsResponse_XssMatchSets                       smithy.SchemaExtensions
-	ePutLoggingConfigurationRequest                              smithy.SchemaExtensions
-	ePutLoggingConfigurationRequest_LoggingConfiguration         smithy.SchemaExtensions
-	ePutLoggingConfigurationResponse                             smithy.SchemaExtensions
-	ePutLoggingConfigurationResponse_LoggingConfiguration        smithy.SchemaExtensions
-	ePutPermissionPolicyRequest                                  smithy.SchemaExtensions
-	ePutPermissionPolicyRequest_ResourceArn                      smithy.SchemaExtensions
-	ePutPermissionPolicyRequest_Policy                           smithy.SchemaExtensions
-	ePutPermissionPolicyResponse                                 smithy.SchemaExtensions
-	eTagResourceRequest                                          smithy.SchemaExtensions
-	eTagResourceRequest_ResourceARN                              smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                     smithy.SchemaExtensions
-	eTagResourceResponse                                         smithy.SchemaExtensions
-	eUntagResourceRequest                                        smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceARN                            smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                smithy.SchemaExtensions
-	eUntagResourceResponse                                       smithy.SchemaExtensions
-	eUpdateByteMatchSetRequest                                   smithy.SchemaExtensions
-	eUpdateByteMatchSetRequest_ByteMatchSetId                    smithy.SchemaExtensions
-	eUpdateByteMatchSetRequest_ChangeToken                       smithy.SchemaExtensions
-	eUpdateByteMatchSetRequest_Updates                           smithy.SchemaExtensions
-	eUpdateByteMatchSetResponse                                  smithy.SchemaExtensions
-	eUpdateByteMatchSetResponse_ChangeToken                      smithy.SchemaExtensions
-	eUpdateGeoMatchSetRequest                                    smithy.SchemaExtensions
-	eUpdateGeoMatchSetRequest_GeoMatchSetId                      smithy.SchemaExtensions
-	eUpdateGeoMatchSetRequest_ChangeToken                        smithy.SchemaExtensions
-	eUpdateGeoMatchSetRequest_Updates                            smithy.SchemaExtensions
-	eUpdateGeoMatchSetResponse                                   smithy.SchemaExtensions
-	eUpdateGeoMatchSetResponse_ChangeToken                       smithy.SchemaExtensions
-	eUpdateIPSetRequest                                          smithy.SchemaExtensions
-	eUpdateIPSetRequest_IPSetId                                  smithy.SchemaExtensions
-	eUpdateIPSetRequest_ChangeToken                              smithy.SchemaExtensions
-	eUpdateIPSetRequest_Updates                                  smithy.SchemaExtensions
-	eUpdateIPSetResponse                                         smithy.SchemaExtensions
-	eUpdateIPSetResponse_ChangeToken                             smithy.SchemaExtensions
-	eUpdateRateBasedRuleRequest                                  smithy.SchemaExtensions
-	eUpdateRateBasedRuleRequest_RuleId                           smithy.SchemaExtensions
-	eUpdateRateBasedRuleRequest_ChangeToken                      smithy.SchemaExtensions
-	eUpdateRateBasedRuleRequest_Updates                          smithy.SchemaExtensions
-	eUpdateRateBasedRuleRequest_RateLimit                        smithy.SchemaExtensions
-	eUpdateRateBasedRuleResponse                                 smithy.SchemaExtensions
-	eUpdateRateBasedRuleResponse_ChangeToken                     smithy.SchemaExtensions
-	eUpdateRegexMatchSetRequest                                  smithy.SchemaExtensions
-	eUpdateRegexMatchSetRequest_RegexMatchSetId                  smithy.SchemaExtensions
-	eUpdateRegexMatchSetRequest_Updates                          smithy.SchemaExtensions
-	eUpdateRegexMatchSetRequest_ChangeToken                      smithy.SchemaExtensions
-	eUpdateRegexMatchSetResponse                                 smithy.SchemaExtensions
-	eUpdateRegexMatchSetResponse_ChangeToken                     smithy.SchemaExtensions
-	eUpdateRegexPatternSetRequest                                smithy.SchemaExtensions
-	eUpdateRegexPatternSetRequest_RegexPatternSetId              smithy.SchemaExtensions
-	eUpdateRegexPatternSetRequest_Updates                        smithy.SchemaExtensions
-	eUpdateRegexPatternSetRequest_ChangeToken                    smithy.SchemaExtensions
-	eUpdateRegexPatternSetResponse                               smithy.SchemaExtensions
-	eUpdateRegexPatternSetResponse_ChangeToken                   smithy.SchemaExtensions
-	eUpdateRuleGroupRequest                                      smithy.SchemaExtensions
-	eUpdateRuleGroupRequest_RuleGroupId                          smithy.SchemaExtensions
-	eUpdateRuleGroupRequest_Updates                              smithy.SchemaExtensions
-	eUpdateRuleGroupRequest_ChangeToken                          smithy.SchemaExtensions
-	eUpdateRuleGroupResponse                                     smithy.SchemaExtensions
-	eUpdateRuleGroupResponse_ChangeToken                         smithy.SchemaExtensions
-	eUpdateRuleRequest                                           smithy.SchemaExtensions
-	eUpdateRuleRequest_RuleId                                    smithy.SchemaExtensions
-	eUpdateRuleRequest_ChangeToken                               smithy.SchemaExtensions
-	eUpdateRuleRequest_Updates                                   smithy.SchemaExtensions
-	eUpdateRuleResponse                                          smithy.SchemaExtensions
-	eUpdateRuleResponse_ChangeToken                              smithy.SchemaExtensions
-	eUpdateSizeConstraintSetRequest                              smithy.SchemaExtensions
-	eUpdateSizeConstraintSetRequest_SizeConstraintSetId          smithy.SchemaExtensions
-	eUpdateSizeConstraintSetRequest_ChangeToken                  smithy.SchemaExtensions
-	eUpdateSizeConstraintSetRequest_Updates                      smithy.SchemaExtensions
-	eUpdateSizeConstraintSetResponse                             smithy.SchemaExtensions
-	eUpdateSizeConstraintSetResponse_ChangeToken                 smithy.SchemaExtensions
-	eUpdateSqlInjectionMatchSetRequest                           smithy.SchemaExtensions
-	eUpdateSqlInjectionMatchSetRequest_SqlInjectionMatchSetId    smithy.SchemaExtensions
-	eUpdateSqlInjectionMatchSetRequest_ChangeToken               smithy.SchemaExtensions
-	eUpdateSqlInjectionMatchSetRequest_Updates                   smithy.SchemaExtensions
-	eUpdateSqlInjectionMatchSetResponse                          smithy.SchemaExtensions
-	eUpdateSqlInjectionMatchSetResponse_ChangeToken              smithy.SchemaExtensions
-	eUpdateWebACLRequest                                         smithy.SchemaExtensions
-	eUpdateWebACLRequest_WebACLId                                smithy.SchemaExtensions
-	eUpdateWebACLRequest_ChangeToken                             smithy.SchemaExtensions
-	eUpdateWebACLRequest_Updates                                 smithy.SchemaExtensions
-	eUpdateWebACLRequest_DefaultAction                           smithy.SchemaExtensions
-	eUpdateWebACLResponse                                        smithy.SchemaExtensions
-	eUpdateWebACLResponse_ChangeToken                            smithy.SchemaExtensions
-	eUpdateXssMatchSetRequest                                    smithy.SchemaExtensions
-	eUpdateXssMatchSetRequest_XssMatchSetId                      smithy.SchemaExtensions
-	eUpdateXssMatchSetRequest_ChangeToken                        smithy.SchemaExtensions
-	eUpdateXssMatchSetRequest_Updates                            smithy.SchemaExtensions
-	eUpdateXssMatchSetResponse                                   smithy.SchemaExtensions
-	eUpdateXssMatchSetResponse_ChangeToken                       smithy.SchemaExtensions
+const ns = "com.amazonaws.waf"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateByteMatchSet                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateByteMatchSet"}
-	iCreateGeoMatchSet                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateGeoMatchSet"}
-	iCreateIPSet                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateIPSet"}
-	iCreateRateBasedRule                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRateBasedRule"}
-	iCreateRegexMatchSet                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRegexMatchSet"}
-	iCreateRegexPatternSet                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRegexPatternSet"}
-	iCreateRule                            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRule"}
-	iCreateRuleGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRuleGroup"}
-	iCreateSizeConstraintSet               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateSizeConstraintSet"}
-	iCreateSqlInjectionMatchSet            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateSqlInjectionMatchSet"}
-	iCreateWebACL                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateWebACL"}
-	iCreateWebACLMigrationStack            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateWebACLMigrationStack"}
-	iCreateXssMatchSet                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateXssMatchSet"}
-	iDeleteByteMatchSet                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteByteMatchSet"}
-	iDeleteGeoMatchSet                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteGeoMatchSet"}
-	iDeleteIPSet                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteIPSet"}
-	iDeleteLoggingConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteLoggingConfiguration"}
-	iDeletePermissionPolicy                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeletePermissionPolicy"}
-	iDeleteRateBasedRule                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRateBasedRule"}
-	iDeleteRegexMatchSet                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRegexMatchSet"}
-	iDeleteRegexPatternSet                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRegexPatternSet"}
-	iDeleteRule                            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRule"}
-	iDeleteRuleGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRuleGroup"}
-	iDeleteSizeConstraintSet               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteSizeConstraintSet"}
-	iDeleteSqlInjectionMatchSet            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteSqlInjectionMatchSet"}
-	iDeleteWebACL                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteWebACL"}
-	iDeleteXssMatchSet                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteXssMatchSet"}
-	iGetByteMatchSet                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetByteMatchSet"}
-	iGetChangeToken                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetChangeToken"}
-	iGetChangeTokenStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetChangeTokenStatus"}
-	iGetGeoMatchSet                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetGeoMatchSet"}
-	iGetIPSet                              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetIPSet"}
-	iGetLoggingConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetLoggingConfiguration"}
-	iGetPermissionPolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetPermissionPolicy"}
-	iGetRateBasedRule                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRateBasedRule"}
-	iGetRateBasedRuleManagedKeys           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRateBasedRuleManagedKeys"}
-	iGetRegexMatchSet                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRegexMatchSet"}
-	iGetRegexPatternSet                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRegexPatternSet"}
-	iGetRule                               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRule"}
-	iGetRuleGroup                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRuleGroup"}
-	iGetSampledRequests                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetSampledRequests"}
-	iGetSizeConstraintSet                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetSizeConstraintSet"}
-	iGetSqlInjectionMatchSet               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetSqlInjectionMatchSet"}
-	iGetWebACL                             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetWebACL"}
-	iGetXssMatchSet                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetXssMatchSet"}
-	iListActivatedRulesInRuleGroup         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListActivatedRulesInRuleGroup"}
-	iListByteMatchSets                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListByteMatchSets"}
-	iListGeoMatchSets                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListGeoMatchSets"}
-	iListIPSets                            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListIPSets"}
-	iListLoggingConfigurations             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListLoggingConfigurations"}
-	iListRateBasedRules                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRateBasedRules"}
-	iListRegexMatchSets                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRegexMatchSets"}
-	iListRegexPatternSets                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRegexPatternSets"}
-	iListRuleGroups                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRuleGroups"}
-	iListRules                             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRules"}
-	iListSizeConstraintSets                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListSizeConstraintSets"}
-	iListSqlInjectionMatchSets             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListSqlInjectionMatchSets"}
-	iListSubscribedRuleGroups              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListSubscribedRuleGroups"}
-	iListTagsForResource                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListTagsForResource"}
-	iListWebACLs                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListWebACLs"}
-	iListXssMatchSets                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListXssMatchSets"}
-	iPutLoggingConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PutLoggingConfiguration"}
-	iPutPermissionPolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PutPermissionPolicy"}
-	iTagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "TagResource"}
-	iUntagResource                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UntagResource"}
-	iUpdateByteMatchSet                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateByteMatchSet"}
-	iUpdateGeoMatchSet                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateGeoMatchSet"}
-	iUpdateIPSet                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateIPSet"}
-	iUpdateRateBasedRule                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRateBasedRule"}
-	iUpdateRegexMatchSet                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRegexMatchSet"}
-	iUpdateRegexPatternSet                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRegexPatternSet"}
-	iUpdateRule                            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRule"}
-	iUpdateRuleGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRuleGroup"}
-	iUpdateSizeConstraintSet               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateSizeConstraintSet"}
-	iUpdateSqlInjectionMatchSet            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateSqlInjectionMatchSet"}
-	iUpdateWebACL                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateWebACL"}
-	iUpdateXssMatchSet                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateXssMatchSet"}
-	i_AWSWAF_20150824                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "AWSWAF_20150824"}
-	i_Action                               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "Action"}
-	iActivatedRule                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ActivatedRule"}
-	i_ActivatedRules                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ActivatedRules"}
-	iByteMatchSet                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ByteMatchSet"}
-	i_ByteMatchSetSummaries                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ByteMatchSetSummaries"}
-	iByteMatchSetSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ByteMatchSetSummary"}
-	iByteMatchSetUpdate                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ByteMatchSetUpdate"}
-	i_ByteMatchSetUpdates                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ByteMatchSetUpdates"}
-	i_ByteMatchTargetString                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ByteMatchTargetString"}
-	iByteMatchTuple                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ByteMatchTuple"}
-	i_ByteMatchTuples                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ByteMatchTuples"}
-	iChangeAction                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ChangeAction"}
-	i_ChangeToken                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ChangeToken"}
-	iChangeTokenStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ChangeTokenStatus"}
-	iComparisonOperator                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ComparisonOperator"}
-	i_Country                              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "Country"}
-	i_errorMessage                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "errorMessage"}
-	i_ErrorReason                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ErrorReason"}
-	iExcludedRule                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ExcludedRule"}
-	i_ExcludedRules                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ExcludedRules"}
-	iFieldToMatch                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "FieldToMatch"}
-	iGeoMatchConstraint                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GeoMatchConstraint"}
-	i_GeoMatchConstraints                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GeoMatchConstraints"}
-	iGeoMatchConstraintType                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GeoMatchConstraintType"}
-	iGeoMatchConstraintValue               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GeoMatchConstraintValue"}
-	iGeoMatchSet                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GeoMatchSet"}
-	i_GeoMatchSetSummaries                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GeoMatchSetSummaries"}
-	iGeoMatchSetSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GeoMatchSetSummary"}
-	iGeoMatchSetUpdate                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GeoMatchSetUpdate"}
-	i_GeoMatchSetUpdates                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GeoMatchSetUpdates"}
-	i_GetSampledRequestsMaxItems           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetSampledRequestsMaxItems"}
-	i_HeaderName                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "HeaderName"}
-	i_HeaderValue                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "HeaderValue"}
-	iHTTPHeader                            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "HTTPHeader"}
-	i_HTTPHeaders                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "HTTPHeaders"}
-	i_HTTPMethod                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "HTTPMethod"}
-	iHTTPRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "HTTPRequest"}
-	i_HTTPVersion                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "HTTPVersion"}
-	i_IgnoreUnsupportedType                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IgnoreUnsupportedType"}
-	iIPSet                                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IPSet"}
-	iIPSetDescriptor                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IPSetDescriptor"}
-	i_IPSetDescriptors                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IPSetDescriptors"}
-	iIPSetDescriptorType                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IPSetDescriptorType"}
-	i_IPSetDescriptorValue                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IPSetDescriptorValue"}
-	i_IPSetSummaries                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IPSetSummaries"}
-	iIPSetSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IPSetSummary"}
-	iIPSetUpdate                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IPSetUpdate"}
-	i_IPSetUpdates                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IPSetUpdates"}
-	i_IPString                             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "IPString"}
-	i_LogDestinationConfigs                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "LogDestinationConfigs"}
-	iLoggingConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "LoggingConfiguration"}
-	i_LoggingConfigurations                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "LoggingConfigurations"}
-	i_ManagedKey                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ManagedKey"}
-	i_ManagedKeys                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ManagedKeys"}
-	i_MatchFieldData                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "MatchFieldData"}
-	iMatchFieldType                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "MatchFieldType"}
-	i_MetricName                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "MetricName"}
-	iMigrationErrorType                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "MigrationErrorType"}
-	i_Negated                              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "Negated"}
-	i_NextMarker                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "NextMarker"}
-	i_PaginationLimit                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PaginationLimit"}
-	iParameterExceptionField               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ParameterExceptionField"}
-	i_ParameterExceptionParameter          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ParameterExceptionParameter"}
-	iParameterExceptionReason              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ParameterExceptionReason"}
-	i_PolicyString                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PolicyString"}
-	i_PopulationSize                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PopulationSize"}
-	iPositionalConstraint                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PositionalConstraint"}
-	iPredicate                             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "Predicate"}
-	i_Predicates                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "Predicates"}
-	iPredicateType                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PredicateType"}
-	iRateBasedRule                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RateBasedRule"}
-	iRateKey                               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RateKey"}
-	i_RateLimit                            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RateLimit"}
-	i_RedactedFields                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RedactedFields"}
-	iRegexMatchSet                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexMatchSet"}
-	i_RegexMatchSetSummaries               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexMatchSetSummaries"}
-	iRegexMatchSetSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexMatchSetSummary"}
-	iRegexMatchSetUpdate                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexMatchSetUpdate"}
-	i_RegexMatchSetUpdates                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexMatchSetUpdates"}
-	iRegexMatchTuple                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexMatchTuple"}
-	i_RegexMatchTuples                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexMatchTuples"}
-	iRegexPatternSet                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexPatternSet"}
-	i_RegexPatternSetSummaries             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexPatternSetSummaries"}
-	iRegexPatternSetSummary                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexPatternSetSummary"}
-	iRegexPatternSetUpdate                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexPatternSetUpdate"}
-	i_RegexPatternSetUpdates               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexPatternSetUpdates"}
-	i_RegexPatternString                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexPatternString"}
-	i_RegexPatternStrings                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RegexPatternStrings"}
-	i_ResourceArn                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ResourceArn"}
-	i_ResourceId                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ResourceId"}
-	i_ResourceName                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ResourceName"}
-	iRule                                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "Rule"}
-	iRuleGroup                             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RuleGroup"}
-	i_RuleGroupSummaries                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RuleGroupSummaries"}
-	iRuleGroupSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RuleGroupSummary"}
-	iRuleGroupUpdate                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RuleGroupUpdate"}
-	i_RuleGroupUpdates                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RuleGroupUpdates"}
-	i_RulePriority                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RulePriority"}
-	i_RuleSummaries                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RuleSummaries"}
-	iRuleSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RuleSummary"}
-	iRuleUpdate                            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RuleUpdate"}
-	i_RuleUpdates                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "RuleUpdates"}
-	i_S3BucketName                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "S3BucketName"}
-	i_S3ObjectUrl                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "S3ObjectUrl"}
-	iSampledHTTPRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SampledHTTPRequest"}
-	i_SampledHTTPRequests                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SampledHTTPRequests"}
-	i_SampleWeight                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SampleWeight"}
-	i_Size                                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "Size"}
-	iSizeConstraint                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SizeConstraint"}
-	i_SizeConstraints                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SizeConstraints"}
-	iSizeConstraintSet                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SizeConstraintSet"}
-	i_SizeConstraintSetSummaries           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SizeConstraintSetSummaries"}
-	iSizeConstraintSetSummary              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SizeConstraintSetSummary"}
-	iSizeConstraintSetUpdate               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SizeConstraintSetUpdate"}
-	i_SizeConstraintSetUpdates             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SizeConstraintSetUpdates"}
-	iSqlInjectionMatchSet                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SqlInjectionMatchSet"}
-	i_SqlInjectionMatchSetSummaries        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SqlInjectionMatchSetSummaries"}
-	iSqlInjectionMatchSetSummary           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SqlInjectionMatchSetSummary"}
-	iSqlInjectionMatchSetUpdate            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SqlInjectionMatchSetUpdate"}
-	i_SqlInjectionMatchSetUpdates          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SqlInjectionMatchSetUpdates"}
-	iSqlInjectionMatchTuple                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SqlInjectionMatchTuple"}
-	i_SqlInjectionMatchTuples              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SqlInjectionMatchTuples"}
-	i_SubscribedRuleGroupSummaries         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SubscribedRuleGroupSummaries"}
-	iSubscribedRuleGroupSummary            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "SubscribedRuleGroupSummary"}
-	iTag                                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "Tag"}
-	iTagInfoForResource                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "TagInfoForResource"}
-	i_TagKey                               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "TagKey"}
-	i_TagKeyList                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "TagKeyList"}
-	i_TagList                              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "TagList"}
-	i_TagValue                             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "TagValue"}
-	iTextTransformation                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "TextTransformation"}
-	i_Timestamp                            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "Timestamp"}
-	iTimeWindow                            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "TimeWindow"}
-	i_URIString                            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "URIString"}
-	iWafAction                             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WafAction"}
-	iWafActionType                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WafActionType"}
-	iWAFBadRequestException                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFBadRequestException"}
-	iWAFDisallowedNameException            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFDisallowedNameException"}
-	iWAFEntityMigrationException           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFEntityMigrationException"}
-	iWAFInternalErrorException             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFInternalErrorException"}
-	iWAFInvalidAccountException            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFInvalidAccountException"}
-	iWAFInvalidOperationException          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFInvalidOperationException"}
-	iWAFInvalidParameterException          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFInvalidParameterException"}
-	iWAFInvalidPermissionPolicyException   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFInvalidPermissionPolicyException"}
-	iWAFInvalidRegexPatternException       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFInvalidRegexPatternException"}
-	iWAFLimitsExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFLimitsExceededException"}
-	iWAFNonEmptyEntityException            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFNonEmptyEntityException"}
-	iWAFNonexistentContainerException      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFNonexistentContainerException"}
-	iWAFNonexistentItemException           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFNonexistentItemException"}
-	iWafOverrideAction                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WafOverrideAction"}
-	iWafOverrideActionType                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WafOverrideActionType"}
-	iWAFReferencedItemException            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFReferencedItemException"}
-	iWafRuleType                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WafRuleType"}
-	iWAFServiceLinkedRoleErrorException    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFServiceLinkedRoleErrorException"}
-	iWAFStaleDataException                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFStaleDataException"}
-	iWAFSubscriptionNotFoundException      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFSubscriptionNotFoundException"}
-	iWAFTagOperationException              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFTagOperationException"}
-	iWAFTagOperationInternalErrorException = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WAFTagOperationInternalErrorException"}
-	iWebACL                                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WebACL"}
-	i_WebACLSummaries                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WebACLSummaries"}
-	iWebACLSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WebACLSummary"}
-	iWebACLUpdate                          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WebACLUpdate"}
-	i_WebACLUpdates                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "WebACLUpdates"}
-	iXssMatchSet                           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "XssMatchSet"}
-	i_XssMatchSetSummaries                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "XssMatchSetSummaries"}
-	iXssMatchSetSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "XssMatchSetSummary"}
-	iXssMatchSetUpdate                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "XssMatchSetUpdate"}
-	i_XssMatchSetUpdates                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "XssMatchSetUpdates"}
-	iXssMatchTuple                         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "XssMatchTuple"}
-	i_XssMatchTuples                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "XssMatchTuples"}
-	iCreateByteMatchSetRequest             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateByteMatchSetRequest"}
-	iCreateByteMatchSetResponse            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateByteMatchSetResponse"}
-	iCreateGeoMatchSetRequest              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateGeoMatchSetRequest"}
-	iCreateGeoMatchSetResponse             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateGeoMatchSetResponse"}
-	iCreateIPSetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateIPSetRequest"}
-	iCreateIPSetResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateIPSetResponse"}
-	iCreateRateBasedRuleRequest            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRateBasedRuleRequest"}
-	iCreateRateBasedRuleResponse           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRateBasedRuleResponse"}
-	iCreateRegexMatchSetRequest            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRegexMatchSetRequest"}
-	iCreateRegexMatchSetResponse           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRegexMatchSetResponse"}
-	iCreateRegexPatternSetRequest          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRegexPatternSetRequest"}
-	iCreateRegexPatternSetResponse         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRegexPatternSetResponse"}
-	iCreateRuleGroupRequest                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRuleGroupRequest"}
-	iCreateRuleGroupResponse               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRuleGroupResponse"}
-	iCreateRuleRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRuleRequest"}
-	iCreateRuleResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateRuleResponse"}
-	iCreateSizeConstraintSetRequest        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateSizeConstraintSetRequest"}
-	iCreateSizeConstraintSetResponse       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateSizeConstraintSetResponse"}
-	iCreateSqlInjectionMatchSetRequest     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateSqlInjectionMatchSetRequest"}
-	iCreateSqlInjectionMatchSetResponse    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateSqlInjectionMatchSetResponse"}
-	iCreateWebACLRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateWebACLRequest"}
-	iCreateWebACLMigrationStackRequest     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateWebACLMigrationStackRequest"}
-	iCreateWebACLMigrationStackResponse    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateWebACLMigrationStackResponse"}
-	iCreateWebACLResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateWebACLResponse"}
-	iCreateXssMatchSetRequest              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateXssMatchSetRequest"}
-	iCreateXssMatchSetResponse             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "CreateXssMatchSetResponse"}
-	iDeleteByteMatchSetRequest             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteByteMatchSetRequest"}
-	iDeleteByteMatchSetResponse            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteByteMatchSetResponse"}
-	iDeleteGeoMatchSetRequest              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteGeoMatchSetRequest"}
-	iDeleteGeoMatchSetResponse             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteGeoMatchSetResponse"}
-	iDeleteIPSetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteIPSetRequest"}
-	iDeleteIPSetResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteIPSetResponse"}
-	iDeleteLoggingConfigurationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteLoggingConfigurationRequest"}
-	iDeleteLoggingConfigurationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteLoggingConfigurationResponse"}
-	iDeletePermissionPolicyRequest         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeletePermissionPolicyRequest"}
-	iDeletePermissionPolicyResponse        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeletePermissionPolicyResponse"}
-	iDeleteRateBasedRuleRequest            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRateBasedRuleRequest"}
-	iDeleteRateBasedRuleResponse           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRateBasedRuleResponse"}
-	iDeleteRegexMatchSetRequest            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRegexMatchSetRequest"}
-	iDeleteRegexMatchSetResponse           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRegexMatchSetResponse"}
-	iDeleteRegexPatternSetRequest          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRegexPatternSetRequest"}
-	iDeleteRegexPatternSetResponse         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRegexPatternSetResponse"}
-	iDeleteRuleGroupRequest                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRuleGroupRequest"}
-	iDeleteRuleGroupResponse               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRuleGroupResponse"}
-	iDeleteRuleRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRuleRequest"}
-	iDeleteRuleResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteRuleResponse"}
-	iDeleteSizeConstraintSetRequest        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteSizeConstraintSetRequest"}
-	iDeleteSizeConstraintSetResponse       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteSizeConstraintSetResponse"}
-	iDeleteSqlInjectionMatchSetRequest     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteSqlInjectionMatchSetRequest"}
-	iDeleteSqlInjectionMatchSetResponse    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteSqlInjectionMatchSetResponse"}
-	iDeleteWebACLRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteWebACLRequest"}
-	iDeleteWebACLResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteWebACLResponse"}
-	iDeleteXssMatchSetRequest              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteXssMatchSetRequest"}
-	iDeleteXssMatchSetResponse             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "DeleteXssMatchSetResponse"}
-	iGetByteMatchSetRequest                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetByteMatchSetRequest"}
-	iGetByteMatchSetResponse               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetByteMatchSetResponse"}
-	iGetChangeTokenRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetChangeTokenRequest"}
-	iGetChangeTokenResponse                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetChangeTokenResponse"}
-	iGetChangeTokenStatusRequest           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetChangeTokenStatusRequest"}
-	iGetChangeTokenStatusResponse          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetChangeTokenStatusResponse"}
-	iGetGeoMatchSetRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetGeoMatchSetRequest"}
-	iGetGeoMatchSetResponse                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetGeoMatchSetResponse"}
-	iGetIPSetRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetIPSetRequest"}
-	iGetIPSetResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetIPSetResponse"}
-	iGetLoggingConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetLoggingConfigurationRequest"}
-	iGetLoggingConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetLoggingConfigurationResponse"}
-	iGetPermissionPolicyRequest            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetPermissionPolicyRequest"}
-	iGetPermissionPolicyResponse           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetPermissionPolicyResponse"}
-	iGetRateBasedRuleRequest               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRateBasedRuleRequest"}
-	iGetRateBasedRuleManagedKeysRequest    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRateBasedRuleManagedKeysRequest"}
-	iGetRateBasedRuleManagedKeysResponse   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRateBasedRuleManagedKeysResponse"}
-	iGetRateBasedRuleResponse              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRateBasedRuleResponse"}
-	iGetRegexMatchSetRequest               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRegexMatchSetRequest"}
-	iGetRegexMatchSetResponse              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRegexMatchSetResponse"}
-	iGetRegexPatternSetRequest             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRegexPatternSetRequest"}
-	iGetRegexPatternSetResponse            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRegexPatternSetResponse"}
-	iGetRuleGroupRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRuleGroupRequest"}
-	iGetRuleGroupResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRuleGroupResponse"}
-	iGetRuleRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRuleRequest"}
-	iGetRuleResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetRuleResponse"}
-	iGetSampledRequestsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetSampledRequestsRequest"}
-	iGetSampledRequestsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetSampledRequestsResponse"}
-	iGetSizeConstraintSetRequest           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetSizeConstraintSetRequest"}
-	iGetSizeConstraintSetResponse          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetSizeConstraintSetResponse"}
-	iGetSqlInjectionMatchSetRequest        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetSqlInjectionMatchSetRequest"}
-	iGetSqlInjectionMatchSetResponse       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetSqlInjectionMatchSetResponse"}
-	iGetWebACLRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetWebACLRequest"}
-	iGetWebACLResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetWebACLResponse"}
-	iGetXssMatchSetRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetXssMatchSetRequest"}
-	iGetXssMatchSetResponse                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "GetXssMatchSetResponse"}
-	iListActivatedRulesInRuleGroupRequest  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListActivatedRulesInRuleGroupRequest"}
-	iListActivatedRulesInRuleGroupResponse = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListActivatedRulesInRuleGroupResponse"}
-	iListByteMatchSetsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListByteMatchSetsRequest"}
-	iListByteMatchSetsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListByteMatchSetsResponse"}
-	iListGeoMatchSetsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListGeoMatchSetsRequest"}
-	iListGeoMatchSetsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListGeoMatchSetsResponse"}
-	iListIPSetsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListIPSetsRequest"}
-	iListIPSetsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListIPSetsResponse"}
-	iListLoggingConfigurationsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListLoggingConfigurationsRequest"}
-	iListLoggingConfigurationsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListLoggingConfigurationsResponse"}
-	iListRateBasedRulesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRateBasedRulesRequest"}
-	iListRateBasedRulesResponse            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRateBasedRulesResponse"}
-	iListRegexMatchSetsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRegexMatchSetsRequest"}
-	iListRegexMatchSetsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRegexMatchSetsResponse"}
-	iListRegexPatternSetsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRegexPatternSetsRequest"}
-	iListRegexPatternSetsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRegexPatternSetsResponse"}
-	iListRuleGroupsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRuleGroupsRequest"}
-	iListRuleGroupsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRuleGroupsResponse"}
-	iListRulesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRulesRequest"}
-	iListRulesResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListRulesResponse"}
-	iListSizeConstraintSetsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListSizeConstraintSetsRequest"}
-	iListSizeConstraintSetsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListSizeConstraintSetsResponse"}
-	iListSqlInjectionMatchSetsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListSqlInjectionMatchSetsRequest"}
-	iListSqlInjectionMatchSetsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListSqlInjectionMatchSetsResponse"}
-	iListSubscribedRuleGroupsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListSubscribedRuleGroupsRequest"}
-	iListSubscribedRuleGroupsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListSubscribedRuleGroupsResponse"}
-	iListTagsForResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListTagsForResourceResponse"}
-	iListWebACLsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListWebACLsRequest"}
-	iListWebACLsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListWebACLsResponse"}
-	iListXssMatchSetsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListXssMatchSetsRequest"}
-	iListXssMatchSetsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "ListXssMatchSetsResponse"}
-	iPutLoggingConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PutLoggingConfigurationRequest"}
-	iPutLoggingConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PutLoggingConfigurationResponse"}
-	iPutPermissionPolicyRequest            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PutPermissionPolicyRequest"}
-	iPutPermissionPolicyResponse           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "PutPermissionPolicyResponse"}
-	iTagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "TagResourceRequest"}
-	iTagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "TagResourceResponse"}
-	iUntagResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UntagResourceResponse"}
-	iUpdateByteMatchSetRequest             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateByteMatchSetRequest"}
-	iUpdateByteMatchSetResponse            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateByteMatchSetResponse"}
-	iUpdateGeoMatchSetRequest              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateGeoMatchSetRequest"}
-	iUpdateGeoMatchSetResponse             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateGeoMatchSetResponse"}
-	iUpdateIPSetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateIPSetRequest"}
-	iUpdateIPSetResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateIPSetResponse"}
-	iUpdateRateBasedRuleRequest            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRateBasedRuleRequest"}
-	iUpdateRateBasedRuleResponse           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRateBasedRuleResponse"}
-	iUpdateRegexMatchSetRequest            = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRegexMatchSetRequest"}
-	iUpdateRegexMatchSetResponse           = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRegexMatchSetResponse"}
-	iUpdateRegexPatternSetRequest          = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRegexPatternSetRequest"}
-	iUpdateRegexPatternSetResponse         = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRegexPatternSetResponse"}
-	iUpdateRuleGroupRequest                = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRuleGroupRequest"}
-	iUpdateRuleGroupResponse               = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRuleGroupResponse"}
-	iUpdateRuleRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRuleRequest"}
-	iUpdateRuleResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateRuleResponse"}
-	iUpdateSizeConstraintSetRequest        = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateSizeConstraintSetRequest"}
-	iUpdateSizeConstraintSetResponse       = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateSizeConstraintSetResponse"}
-	iUpdateSqlInjectionMatchSetRequest     = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateSqlInjectionMatchSetRequest"}
-	iUpdateSqlInjectionMatchSetResponse    = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateSqlInjectionMatchSetResponse"}
-	iUpdateWebACLRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateWebACLRequest"}
-	iUpdateWebACLResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateWebACLResponse"}
-	iUpdateXssMatchSetRequest              = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateXssMatchSetRequest"}
-	iUpdateXssMatchSetResponse             = smithy.ShapeName{Namespace: "com.amazonaws.waf", Name: "UpdateXssMatchSetResponse"}
-	pUnit                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://waf.amazonaws.com/doc/2015-08-24/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mActivatedRule = smithy.SchemaMembers{List: []*smithy.Schema{&sActivatedRule_Priority, &sActivatedRule_RuleId, &sActivatedRule_Action, &sActivatedRule_OverrideAction, &sActivatedRule_Type, &sActivatedRule_ExcludedRules}}
-var m_ActivatedRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActivatedRules_member}}
-var mByteMatchSet = smithy.SchemaMembers{List: []*smithy.Schema{&sByteMatchSet_ByteMatchSetId, &sByteMatchSet_Name, &sByteMatchSet_ByteMatchTuples}}
-var m_ByteMatchSetSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ByteMatchSetSummaries_member}}
-var mByteMatchSetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sByteMatchSetSummary_ByteMatchSetId, &sByteMatchSetSummary_Name}}
-var mByteMatchSetUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sByteMatchSetUpdate_Action, &sByteMatchSetUpdate_ByteMatchTuple}}
-var m_ByteMatchSetUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_ByteMatchSetUpdates_member}}
-var mByteMatchTuple = smithy.SchemaMembers{List: []*smithy.Schema{&sByteMatchTuple_FieldToMatch, &sByteMatchTuple_TargetString, &sByteMatchTuple_TextTransformation, &sByteMatchTuple_PositionalConstraint}}
-var m_ByteMatchTuples = smithy.SchemaMembers{List: []*smithy.Schema{&s_ByteMatchTuples_member}}
-var mChangeAction = smithy.SchemaMembers{List: []*smithy.Schema{&sChangeAction_INSERT, &sChangeAction_DELETE}}
-var mChangeTokenStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sChangeTokenStatus_PROVISIONED, &sChangeTokenStatus_PENDING, &sChangeTokenStatus_INSYNC}}
-var mComparisonOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sComparisonOperator_EQ, &sComparisonOperator_NE, &sComparisonOperator_LE, &sComparisonOperator_LT, &sComparisonOperator_GE, &sComparisonOperator_GT}}
-var mExcludedRule = smithy.SchemaMembers{List: []*smithy.Schema{&sExcludedRule_RuleId}}
-var m_ExcludedRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExcludedRules_member}}
-var mFieldToMatch = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldToMatch_Type, &sFieldToMatch_Data}}
-var mGeoMatchConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sGeoMatchConstraint_Type, &sGeoMatchConstraint_Value}}
-var m_GeoMatchConstraints = smithy.SchemaMembers{List: []*smithy.Schema{&s_GeoMatchConstraints_member}}
-var mGeoMatchConstraintType = smithy.SchemaMembers{List: []*smithy.Schema{&sGeoMatchConstraintType_Country}}
-var mGeoMatchConstraintValue = smithy.SchemaMembers{List: []*smithy.Schema{&sGeoMatchConstraintValue_AF, &sGeoMatchConstraintValue_AX, &sGeoMatchConstraintValue_AL, &sGeoMatchConstraintValue_DZ, &sGeoMatchConstraintValue_AS, &sGeoMatchConstraintValue_AD, &sGeoMatchConstraintValue_AO, &sGeoMatchConstraintValue_AI, &sGeoMatchConstraintValue_AQ, &sGeoMatchConstraintValue_AG, &sGeoMatchConstraintValue_AR, &sGeoMatchConstraintValue_AM, &sGeoMatchConstraintValue_AW, &sGeoMatchConstraintValue_AU, &sGeoMatchConstraintValue_AT, &sGeoMatchConstraintValue_AZ, &sGeoMatchConstraintValue_BS, &sGeoMatchConstraintValue_BH, &sGeoMatchConstraintValue_BD, &sGeoMatchConstraintValue_BB, &sGeoMatchConstraintValue_BY, &sGeoMatchConstraintValue_BE, &sGeoMatchConstraintValue_BZ, &sGeoMatchConstraintValue_BJ, &sGeoMatchConstraintValue_BM, &sGeoMatchConstraintValue_BT, &sGeoMatchConstraintValue_BO, &sGeoMatchConstraintValue_BQ, &sGeoMatchConstraintValue_BA, &sGeoMatchConstraintValue_BW, &sGeoMatchConstraintValue_BV, &sGeoMatchConstraintValue_BR, &sGeoMatchConstraintValue_IO, &sGeoMatchConstraintValue_BN, &sGeoMatchConstraintValue_BG, &sGeoMatchConstraintValue_BF, &sGeoMatchConstraintValue_BI, &sGeoMatchConstraintValue_KH, &sGeoMatchConstraintValue_CM, &sGeoMatchConstraintValue_CA, &sGeoMatchConstraintValue_CV, &sGeoMatchConstraintValue_KY, &sGeoMatchConstraintValue_CF, &sGeoMatchConstraintValue_TD, &sGeoMatchConstraintValue_CL, &sGeoMatchConstraintValue_CN, &sGeoMatchConstraintValue_CX, &sGeoMatchConstraintValue_CC, &sGeoMatchConstraintValue_CO, &sGeoMatchConstraintValue_KM, &sGeoMatchConstraintValue_CG, &sGeoMatchConstraintValue_CD, &sGeoMatchConstraintValue_CK, &sGeoMatchConstraintValue_CR, &sGeoMatchConstraintValue_CI, &sGeoMatchConstraintValue_HR, &sGeoMatchConstraintValue_CU, &sGeoMatchConstraintValue_CW, &sGeoMatchConstraintValue_CY, &sGeoMatchConstraintValue_CZ, &sGeoMatchConstraintValue_DK, &sGeoMatchConstraintValue_DJ, &sGeoMatchConstraintValue_DM, &sGeoMatchConstraintValue_DO, &sGeoMatchConstraintValue_EC, &sGeoMatchConstraintValue_EG, &sGeoMatchConstraintValue_SV, &sGeoMatchConstraintValue_GQ, &sGeoMatchConstraintValue_ER, &sGeoMatchConstraintValue_EE, &sGeoMatchConstraintValue_ET, &sGeoMatchConstraintValue_FK, &sGeoMatchConstraintValue_FO, &sGeoMatchConstraintValue_FJ, &sGeoMatchConstraintValue_FI, &sGeoMatchConstraintValue_FR, &sGeoMatchConstraintValue_GF, &sGeoMatchConstraintValue_PF, &sGeoMatchConstraintValue_TF, &sGeoMatchConstraintValue_GA, &sGeoMatchConstraintValue_GM, &sGeoMatchConstraintValue_GE, &sGeoMatchConstraintValue_DE, &sGeoMatchConstraintValue_GH, &sGeoMatchConstraintValue_GI, &sGeoMatchConstraintValue_GR, &sGeoMatchConstraintValue_GL, &sGeoMatchConstraintValue_GD, &sGeoMatchConstraintValue_GP, &sGeoMatchConstraintValue_GU, &sGeoMatchConstraintValue_GT, &sGeoMatchConstraintValue_GG, &sGeoMatchConstraintValue_GN, &sGeoMatchConstraintValue_GW, &sGeoMatchConstraintValue_GY, &sGeoMatchConstraintValue_HT, &sGeoMatchConstraintValue_HM, &sGeoMatchConstraintValue_VA, &sGeoMatchConstraintValue_HN, &sGeoMatchConstraintValue_HK, &sGeoMatchConstraintValue_HU, &sGeoMatchConstraintValue_IS, &sGeoMatchConstraintValue_IN, &sGeoMatchConstraintValue_ID, &sGeoMatchConstraintValue_IR, &sGeoMatchConstraintValue_IQ, &sGeoMatchConstraintValue_IE, &sGeoMatchConstraintValue_IM, &sGeoMatchConstraintValue_IL, &sGeoMatchConstraintValue_IT, &sGeoMatchConstraintValue_JM, &sGeoMatchConstraintValue_JP, &sGeoMatchConstraintValue_JE, &sGeoMatchConstraintValue_JO, &sGeoMatchConstraintValue_KZ, &sGeoMatchConstraintValue_KE, &sGeoMatchConstraintValue_KI, &sGeoMatchConstraintValue_KP, &sGeoMatchConstraintValue_KR, &sGeoMatchConstraintValue_KW, &sGeoMatchConstraintValue_KG, &sGeoMatchConstraintValue_LA, &sGeoMatchConstraintValue_LV, &sGeoMatchConstraintValue_LB, &sGeoMatchConstraintValue_LS, &sGeoMatchConstraintValue_LR, &sGeoMatchConstraintValue_LY, &sGeoMatchConstraintValue_LI, &sGeoMatchConstraintValue_LT, &sGeoMatchConstraintValue_LU, &sGeoMatchConstraintValue_MO, &sGeoMatchConstraintValue_MK, &sGeoMatchConstraintValue_MG, &sGeoMatchConstraintValue_MW, &sGeoMatchConstraintValue_MY, &sGeoMatchConstraintValue_MV, &sGeoMatchConstraintValue_ML, &sGeoMatchConstraintValue_MT, &sGeoMatchConstraintValue_MH, &sGeoMatchConstraintValue_MQ, &sGeoMatchConstraintValue_MR, &sGeoMatchConstraintValue_MU, &sGeoMatchConstraintValue_YT, &sGeoMatchConstraintValue_MX, &sGeoMatchConstraintValue_FM, &sGeoMatchConstraintValue_MD, &sGeoMatchConstraintValue_MC, &sGeoMatchConstraintValue_MN, &sGeoMatchConstraintValue_ME, &sGeoMatchConstraintValue_MS, &sGeoMatchConstraintValue_MA, &sGeoMatchConstraintValue_MZ, &sGeoMatchConstraintValue_MM, &sGeoMatchConstraintValue_NA, &sGeoMatchConstraintValue_NR, &sGeoMatchConstraintValue_NP, &sGeoMatchConstraintValue_NL, &sGeoMatchConstraintValue_NC, &sGeoMatchConstraintValue_NZ, &sGeoMatchConstraintValue_NI, &sGeoMatchConstraintValue_NE, &sGeoMatchConstraintValue_NG, &sGeoMatchConstraintValue_NU, &sGeoMatchConstraintValue_NF, &sGeoMatchConstraintValue_MP, &sGeoMatchConstraintValue_NO, &sGeoMatchConstraintValue_OM, &sGeoMatchConstraintValue_PK, &sGeoMatchConstraintValue_PW, &sGeoMatchConstraintValue_PS, &sGeoMatchConstraintValue_PA, &sGeoMatchConstraintValue_PG, &sGeoMatchConstraintValue_PY, &sGeoMatchConstraintValue_PE, &sGeoMatchConstraintValue_PH, &sGeoMatchConstraintValue_PN, &sGeoMatchConstraintValue_PL, &sGeoMatchConstraintValue_PT, &sGeoMatchConstraintValue_PR, &sGeoMatchConstraintValue_QA, &sGeoMatchConstraintValue_RE, &sGeoMatchConstraintValue_RO, &sGeoMatchConstraintValue_RU, &sGeoMatchConstraintValue_RW, &sGeoMatchConstraintValue_BL, &sGeoMatchConstraintValue_SH, &sGeoMatchConstraintValue_KN, &sGeoMatchConstraintValue_LC, &sGeoMatchConstraintValue_MF, &sGeoMatchConstraintValue_PM, &sGeoMatchConstraintValue_VC, &sGeoMatchConstraintValue_WS, &sGeoMatchConstraintValue_SM, &sGeoMatchConstraintValue_ST, &sGeoMatchConstraintValue_SA, &sGeoMatchConstraintValue_SN, &sGeoMatchConstraintValue_RS, &sGeoMatchConstraintValue_SC, &sGeoMatchConstraintValue_SL, &sGeoMatchConstraintValue_SG, &sGeoMatchConstraintValue_SX, &sGeoMatchConstraintValue_SK, &sGeoMatchConstraintValue_SI, &sGeoMatchConstraintValue_SB, &sGeoMatchConstraintValue_SO, &sGeoMatchConstraintValue_ZA, &sGeoMatchConstraintValue_GS, &sGeoMatchConstraintValue_SS, &sGeoMatchConstraintValue_ES, &sGeoMatchConstraintValue_LK, &sGeoMatchConstraintValue_SD, &sGeoMatchConstraintValue_SR, &sGeoMatchConstraintValue_SJ, &sGeoMatchConstraintValue_SZ, &sGeoMatchConstraintValue_SE, &sGeoMatchConstraintValue_CH, &sGeoMatchConstraintValue_SY, &sGeoMatchConstraintValue_TW, &sGeoMatchConstraintValue_TJ, &sGeoMatchConstraintValue_TZ, &sGeoMatchConstraintValue_TH, &sGeoMatchConstraintValue_TL, &sGeoMatchConstraintValue_TG, &sGeoMatchConstraintValue_TK, &sGeoMatchConstraintValue_TO, &sGeoMatchConstraintValue_TT, &sGeoMatchConstraintValue_TN, &sGeoMatchConstraintValue_TR, &sGeoMatchConstraintValue_TM, &sGeoMatchConstraintValue_TC, &sGeoMatchConstraintValue_TV, &sGeoMatchConstraintValue_UG, &sGeoMatchConstraintValue_UA, &sGeoMatchConstraintValue_AE, &sGeoMatchConstraintValue_GB, &sGeoMatchConstraintValue_US, &sGeoMatchConstraintValue_UM, &sGeoMatchConstraintValue_UY, &sGeoMatchConstraintValue_UZ, &sGeoMatchConstraintValue_VU, &sGeoMatchConstraintValue_VE, &sGeoMatchConstraintValue_VN, &sGeoMatchConstraintValue_VG, &sGeoMatchConstraintValue_VI, &sGeoMatchConstraintValue_WF, &sGeoMatchConstraintValue_EH, &sGeoMatchConstraintValue_YE, &sGeoMatchConstraintValue_ZM, &sGeoMatchConstraintValue_ZW}, Hash: &hGeoMatchConstraintValue}
-var mGeoMatchSet = smithy.SchemaMembers{List: []*smithy.Schema{&sGeoMatchSet_GeoMatchSetId, &sGeoMatchSet_Name, &sGeoMatchSet_GeoMatchConstraints}}
-var m_GeoMatchSetSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_GeoMatchSetSummaries_member}}
-var mGeoMatchSetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sGeoMatchSetSummary_GeoMatchSetId, &sGeoMatchSetSummary_Name}}
-var mGeoMatchSetUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sGeoMatchSetUpdate_Action, &sGeoMatchSetUpdate_GeoMatchConstraint}}
-var m_GeoMatchSetUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_GeoMatchSetUpdates_member}}
-var mHTTPHeader = smithy.SchemaMembers{List: []*smithy.Schema{&sHTTPHeader_Name, &sHTTPHeader_Value}}
-var m_HTTPHeaders = smithy.SchemaMembers{List: []*smithy.Schema{&s_HTTPHeaders_member}}
-var mHTTPRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sHTTPRequest_ClientIP, &sHTTPRequest_Country, &sHTTPRequest_URI, &sHTTPRequest_Method, &sHTTPRequest_HTTPVersion, &sHTTPRequest_Headers}}
-var mIPSet = smithy.SchemaMembers{List: []*smithy.Schema{&sIPSet_IPSetId, &sIPSet_Name, &sIPSet_IPSetDescriptors}}
-var mIPSetDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sIPSetDescriptor_Type, &sIPSetDescriptor_Value}}
-var m_IPSetDescriptors = smithy.SchemaMembers{List: []*smithy.Schema{&s_IPSetDescriptors_member}}
-var mIPSetDescriptorType = smithy.SchemaMembers{List: []*smithy.Schema{&sIPSetDescriptorType_IPV4, &sIPSetDescriptorType_IPV6}}
-var m_IPSetSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_IPSetSummaries_member}}
-var mIPSetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIPSetSummary_IPSetId, &sIPSetSummary_Name}}
-var mIPSetUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sIPSetUpdate_Action, &sIPSetUpdate_IPSetDescriptor}}
-var m_IPSetUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_IPSetUpdates_member}}
-var m_LogDestinationConfigs = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogDestinationConfigs_member}}
-var mLoggingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLoggingConfiguration_ResourceArn, &sLoggingConfiguration_LogDestinationConfigs, &sLoggingConfiguration_RedactedFields}}
-var m_LoggingConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_LoggingConfigurations_member}}
-var m_ManagedKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedKeys_member}}
-var mMatchFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sMatchFieldType_URI, &sMatchFieldType_QUERY_STRING, &sMatchFieldType_HEADER, &sMatchFieldType_METHOD, &sMatchFieldType_BODY, &sMatchFieldType_SINGLE_QUERY_ARG, &sMatchFieldType_ALL_QUERY_ARGS}}
-var mMigrationErrorType = smithy.SchemaMembers{List: []*smithy.Schema{&sMigrationErrorType_ENTITY_NOT_SUPPORTED, &sMigrationErrorType_ENTITY_NOT_FOUND, &sMigrationErrorType_S3_BUCKET_NO_PERMISSION, &sMigrationErrorType_S3_BUCKET_NOT_ACCESSIBLE, &sMigrationErrorType_S3_BUCKET_NOT_FOUND, &sMigrationErrorType_S3_BUCKET_INVALID_REGION, &sMigrationErrorType_S3_INTERNAL_ERROR}}
-var mParameterExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterExceptionField_CHANGE_ACTION, &sParameterExceptionField_WAF_ACTION, &sParameterExceptionField_WAF_OVERRIDE_ACTION, &sParameterExceptionField_PREDICATE_TYPE, &sParameterExceptionField_IPSET_TYPE, &sParameterExceptionField_BYTE_MATCH_FIELD_TYPE, &sParameterExceptionField_SQL_INJECTION_MATCH_FIELD_TYPE, &sParameterExceptionField_BYTE_MATCH_TEXT_TRANSFORMATION, &sParameterExceptionField_BYTE_MATCH_POSITIONAL_CONSTRAINT, &sParameterExceptionField_SIZE_CONSTRAINT_COMPARISON_OPERATOR, &sParameterExceptionField_GEO_MATCH_LOCATION_TYPE, &sParameterExceptionField_GEO_MATCH_LOCATION_VALUE, &sParameterExceptionField_RATE_KEY, &sParameterExceptionField_RULE_TYPE, &sParameterExceptionField_NEXT_MARKER, &sParameterExceptionField_RESOURCE_ARN, &sParameterExceptionField_TAGS, &sParameterExceptionField_TAG_KEYS}, Hash: &hParameterExceptionField}
-var mParameterExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterExceptionReason_INVALID_OPTION, &sParameterExceptionReason_ILLEGAL_COMBINATION, &sParameterExceptionReason_ILLEGAL_ARGUMENT, &sParameterExceptionReason_INVALID_TAG_KEY}}
-var mPositionalConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sPositionalConstraint_EXACTLY, &sPositionalConstraint_STARTS_WITH, &sPositionalConstraint_ENDS_WITH, &sPositionalConstraint_CONTAINS, &sPositionalConstraint_CONTAINS_WORD}}
-var mPredicate = smithy.SchemaMembers{List: []*smithy.Schema{&sPredicate_Negated, &sPredicate_Type, &sPredicate_DataId}}
-var m_Predicates = smithy.SchemaMembers{List: []*smithy.Schema{&s_Predicates_member}}
-var mPredicateType = smithy.SchemaMembers{List: []*smithy.Schema{&sPredicateType_IP_MATCH, &sPredicateType_BYTE_MATCH, &sPredicateType_SQL_INJECTION_MATCH, &sPredicateType_GEO_MATCH, &sPredicateType_SIZE_CONSTRAINT, &sPredicateType_XSS_MATCH, &sPredicateType_REGEX_MATCH}}
-var mRateBasedRule = smithy.SchemaMembers{List: []*smithy.Schema{&sRateBasedRule_RuleId, &sRateBasedRule_Name, &sRateBasedRule_MetricName, &sRateBasedRule_MatchPredicates, &sRateBasedRule_RateKey, &sRateBasedRule_RateLimit}}
-var mRateKey = smithy.SchemaMembers{List: []*smithy.Schema{&sRateKey_IP}}
-var m_RedactedFields = smithy.SchemaMembers{List: []*smithy.Schema{&s_RedactedFields_member}}
-var mRegexMatchSet = smithy.SchemaMembers{List: []*smithy.Schema{&sRegexMatchSet_RegexMatchSetId, &sRegexMatchSet_Name, &sRegexMatchSet_RegexMatchTuples}}
-var m_RegexMatchSetSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegexMatchSetSummaries_member}}
-var mRegexMatchSetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRegexMatchSetSummary_RegexMatchSetId, &sRegexMatchSetSummary_Name}}
-var mRegexMatchSetUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sRegexMatchSetUpdate_Action, &sRegexMatchSetUpdate_RegexMatchTuple}}
-var m_RegexMatchSetUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegexMatchSetUpdates_member}}
-var mRegexMatchTuple = smithy.SchemaMembers{List: []*smithy.Schema{&sRegexMatchTuple_FieldToMatch, &sRegexMatchTuple_TextTransformation, &sRegexMatchTuple_RegexPatternSetId}}
-var m_RegexMatchTuples = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegexMatchTuples_member}}
-var mRegexPatternSet = smithy.SchemaMembers{List: []*smithy.Schema{&sRegexPatternSet_RegexPatternSetId, &sRegexPatternSet_Name, &sRegexPatternSet_RegexPatternStrings}}
-var m_RegexPatternSetSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegexPatternSetSummaries_member}}
-var mRegexPatternSetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRegexPatternSetSummary_RegexPatternSetId, &sRegexPatternSetSummary_Name}}
-var mRegexPatternSetUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sRegexPatternSetUpdate_Action, &sRegexPatternSetUpdate_RegexPatternString}}
-var m_RegexPatternSetUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegexPatternSetUpdates_member}}
-var m_RegexPatternStrings = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegexPatternStrings_member}}
-var mRule = smithy.SchemaMembers{List: []*smithy.Schema{&sRule_RuleId, &sRule_Name, &sRule_MetricName, &sRule_Predicates}}
-var mRuleGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleGroup_RuleGroupId, &sRuleGroup_Name, &sRuleGroup_MetricName}}
-var m_RuleGroupSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleGroupSummaries_member}}
-var mRuleGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleGroupSummary_RuleGroupId, &sRuleGroupSummary_Name}}
-var mRuleGroupUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleGroupUpdate_Action, &sRuleGroupUpdate_ActivatedRule}}
-var m_RuleGroupUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleGroupUpdates_member}}
-var m_RuleSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleSummaries_member}}
-var mRuleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleSummary_RuleId, &sRuleSummary_Name}}
-var mRuleUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleUpdate_Action, &sRuleUpdate_Predicate}}
-var m_RuleUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleUpdates_member}}
-var mSampledHTTPRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSampledHTTPRequest_Request, &sSampledHTTPRequest_Weight, &sSampledHTTPRequest_Timestamp, &sSampledHTTPRequest_Action, &sSampledHTTPRequest_RuleWithinRuleGroup}}
-var m_SampledHTTPRequests = smithy.SchemaMembers{List: []*smithy.Schema{&s_SampledHTTPRequests_member}}
-var mSizeConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sSizeConstraint_FieldToMatch, &sSizeConstraint_TextTransformation, &sSizeConstraint_ComparisonOperator, &sSizeConstraint_Size}}
-var m_SizeConstraints = smithy.SchemaMembers{List: []*smithy.Schema{&s_SizeConstraints_member}}
-var mSizeConstraintSet = smithy.SchemaMembers{List: []*smithy.Schema{&sSizeConstraintSet_SizeConstraintSetId, &sSizeConstraintSet_Name, &sSizeConstraintSet_SizeConstraints}}
-var m_SizeConstraintSetSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SizeConstraintSetSummaries_member}}
-var mSizeConstraintSetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSizeConstraintSetSummary_SizeConstraintSetId, &sSizeConstraintSetSummary_Name}}
-var mSizeConstraintSetUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sSizeConstraintSetUpdate_Action, &sSizeConstraintSetUpdate_SizeConstraint}}
-var m_SizeConstraintSetUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_SizeConstraintSetUpdates_member}}
-var mSqlInjectionMatchSet = smithy.SchemaMembers{List: []*smithy.Schema{&sSqlInjectionMatchSet_SqlInjectionMatchSetId, &sSqlInjectionMatchSet_Name, &sSqlInjectionMatchSet_SqlInjectionMatchTuples}}
-var m_SqlInjectionMatchSetSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SqlInjectionMatchSetSummaries_member}}
-var mSqlInjectionMatchSetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSqlInjectionMatchSetSummary_SqlInjectionMatchSetId, &sSqlInjectionMatchSetSummary_Name}}
-var mSqlInjectionMatchSetUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sSqlInjectionMatchSetUpdate_Action, &sSqlInjectionMatchSetUpdate_SqlInjectionMatchTuple}}
-var m_SqlInjectionMatchSetUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_SqlInjectionMatchSetUpdates_member}}
-var mSqlInjectionMatchTuple = smithy.SchemaMembers{List: []*smithy.Schema{&sSqlInjectionMatchTuple_FieldToMatch, &sSqlInjectionMatchTuple_TextTransformation}}
-var m_SqlInjectionMatchTuples = smithy.SchemaMembers{List: []*smithy.Schema{&s_SqlInjectionMatchTuples_member}}
-var m_SubscribedRuleGroupSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscribedRuleGroupSummaries_member}}
-var mSubscribedRuleGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscribedRuleGroupSummary_RuleGroupId, &sSubscribedRuleGroupSummary_Name, &sSubscribedRuleGroupSummary_MetricName}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var mTagInfoForResource = smithy.SchemaMembers{List: []*smithy.Schema{&sTagInfoForResource_ResourceARN, &sTagInfoForResource_TagList}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTextTransformation = smithy.SchemaMembers{List: []*smithy.Schema{&sTextTransformation_NONE, &sTextTransformation_COMPRESS_WHITE_SPACE, &sTextTransformation_HTML_ENTITY_DECODE, &sTextTransformation_LOWERCASE, &sTextTransformation_CMD_LINE, &sTextTransformation_URL_DECODE}}
-var mTimeWindow = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeWindow_StartTime, &sTimeWindow_EndTime}}
-var mWafAction = smithy.SchemaMembers{List: []*smithy.Schema{&sWafAction_Type}}
-var mWafActionType = smithy.SchemaMembers{List: []*smithy.Schema{&sWafActionType_BLOCK, &sWafActionType_ALLOW, &sWafActionType_COUNT}}
-var mWAFBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFBadRequestException_message}}
-var mWAFDisallowedNameException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFDisallowedNameException_message}}
-var mWAFEntityMigrationException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFEntityMigrationException_message, &sWAFEntityMigrationException_MigrationErrorType, &sWAFEntityMigrationException_MigrationErrorReason}}
-var mWAFInternalErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFInternalErrorException_message}}
-var mWAFInvalidOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFInvalidOperationException_message}}
-var mWAFInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFInvalidParameterException_field, &sWAFInvalidParameterException_parameter, &sWAFInvalidParameterException_reason}}
-var mWAFInvalidPermissionPolicyException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFInvalidPermissionPolicyException_message}}
-var mWAFInvalidRegexPatternException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFInvalidRegexPatternException_message}}
-var mWAFLimitsExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFLimitsExceededException_message}}
-var mWAFNonEmptyEntityException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFNonEmptyEntityException_message}}
-var mWAFNonexistentContainerException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFNonexistentContainerException_message}}
-var mWAFNonexistentItemException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFNonexistentItemException_message}}
-var mWafOverrideAction = smithy.SchemaMembers{List: []*smithy.Schema{&sWafOverrideAction_Type}}
-var mWafOverrideActionType = smithy.SchemaMembers{List: []*smithy.Schema{&sWafOverrideActionType_NONE, &sWafOverrideActionType_COUNT}}
-var mWAFReferencedItemException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFReferencedItemException_message}}
-var mWafRuleType = smithy.SchemaMembers{List: []*smithy.Schema{&sWafRuleType_REGULAR, &sWafRuleType_RATE_BASED, &sWafRuleType_GROUP}}
-var mWAFServiceLinkedRoleErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFServiceLinkedRoleErrorException_message}}
-var mWAFStaleDataException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFStaleDataException_message}}
-var mWAFSubscriptionNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFSubscriptionNotFoundException_message}}
-var mWAFTagOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFTagOperationException_message}}
-var mWAFTagOperationInternalErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFTagOperationInternalErrorException_message}}
-var mWebACL = smithy.SchemaMembers{List: []*smithy.Schema{&sWebACL_WebACLId, &sWebACL_Name, &sWebACL_MetricName, &sWebACL_DefaultAction, &sWebACL_Rules, &sWebACL_WebACLArn}}
-var m_WebACLSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_WebACLSummaries_member}}
-var mWebACLSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sWebACLSummary_WebACLId, &sWebACLSummary_Name}}
-var mWebACLUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sWebACLUpdate_Action, &sWebACLUpdate_ActivatedRule}}
-var m_WebACLUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_WebACLUpdates_member}}
-var mXssMatchSet = smithy.SchemaMembers{List: []*smithy.Schema{&sXssMatchSet_XssMatchSetId, &sXssMatchSet_Name, &sXssMatchSet_XssMatchTuples}}
-var m_XssMatchSetSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_XssMatchSetSummaries_member}}
-var mXssMatchSetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sXssMatchSetSummary_XssMatchSetId, &sXssMatchSetSummary_Name}}
-var mXssMatchSetUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sXssMatchSetUpdate_Action, &sXssMatchSetUpdate_XssMatchTuple}}
-var m_XssMatchSetUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_XssMatchSetUpdates_member}}
-var mXssMatchTuple = smithy.SchemaMembers{List: []*smithy.Schema{&sXssMatchTuple_FieldToMatch, &sXssMatchTuple_TextTransformation}}
-var m_XssMatchTuples = smithy.SchemaMembers{List: []*smithy.Schema{&s_XssMatchTuples_member}}
-var mCreateByteMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateByteMatchSetRequest_Name, &sCreateByteMatchSetRequest_ChangeToken}}
-var mCreateByteMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateByteMatchSetResponse_ByteMatchSet, &sCreateByteMatchSetResponse_ChangeToken}}
-var mCreateGeoMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGeoMatchSetRequest_Name, &sCreateGeoMatchSetRequest_ChangeToken}}
-var mCreateGeoMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGeoMatchSetResponse_GeoMatchSet, &sCreateGeoMatchSetResponse_ChangeToken}}
-var mCreateIPSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIPSetRequest_Name, &sCreateIPSetRequest_ChangeToken}}
-var mCreateIPSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIPSetResponse_IPSet, &sCreateIPSetResponse_ChangeToken}}
-var mCreateRateBasedRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRateBasedRuleRequest_Name, &sCreateRateBasedRuleRequest_MetricName, &sCreateRateBasedRuleRequest_RateKey, &sCreateRateBasedRuleRequest_RateLimit, &sCreateRateBasedRuleRequest_ChangeToken, &sCreateRateBasedRuleRequest_Tags}}
-var mCreateRateBasedRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRateBasedRuleResponse_Rule, &sCreateRateBasedRuleResponse_ChangeToken}}
-var mCreateRegexMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRegexMatchSetRequest_Name, &sCreateRegexMatchSetRequest_ChangeToken}}
-var mCreateRegexMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRegexMatchSetResponse_RegexMatchSet, &sCreateRegexMatchSetResponse_ChangeToken}}
-var mCreateRegexPatternSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRegexPatternSetRequest_Name, &sCreateRegexPatternSetRequest_ChangeToken}}
-var mCreateRegexPatternSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRegexPatternSetResponse_RegexPatternSet, &sCreateRegexPatternSetResponse_ChangeToken}}
-var mCreateRuleGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleGroupRequest_Name, &sCreateRuleGroupRequest_MetricName, &sCreateRuleGroupRequest_ChangeToken, &sCreateRuleGroupRequest_Tags}}
-var mCreateRuleGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleGroupResponse_RuleGroup, &sCreateRuleGroupResponse_ChangeToken}}
-var mCreateRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleRequest_Name, &sCreateRuleRequest_MetricName, &sCreateRuleRequest_ChangeToken, &sCreateRuleRequest_Tags}}
-var mCreateRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleResponse_Rule, &sCreateRuleResponse_ChangeToken}}
-var mCreateSizeConstraintSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSizeConstraintSetRequest_Name, &sCreateSizeConstraintSetRequest_ChangeToken}}
-var mCreateSizeConstraintSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSizeConstraintSetResponse_SizeConstraintSet, &sCreateSizeConstraintSetResponse_ChangeToken}}
-var mCreateSqlInjectionMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSqlInjectionMatchSetRequest_Name, &sCreateSqlInjectionMatchSetRequest_ChangeToken}}
-var mCreateSqlInjectionMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSqlInjectionMatchSetResponse_SqlInjectionMatchSet, &sCreateSqlInjectionMatchSetResponse_ChangeToken}}
-var mCreateWebACLRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebACLRequest_Name, &sCreateWebACLRequest_MetricName, &sCreateWebACLRequest_DefaultAction, &sCreateWebACLRequest_ChangeToken, &sCreateWebACLRequest_Tags}}
-var mCreateWebACLMigrationStackRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebACLMigrationStackRequest_WebACLId, &sCreateWebACLMigrationStackRequest_S3BucketName, &sCreateWebACLMigrationStackRequest_IgnoreUnsupportedType}}
-var mCreateWebACLMigrationStackResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebACLMigrationStackResponse_S3ObjectUrl}}
-var mCreateWebACLResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebACLResponse_WebACL, &sCreateWebACLResponse_ChangeToken}}
-var mCreateXssMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateXssMatchSetRequest_Name, &sCreateXssMatchSetRequest_ChangeToken}}
-var mCreateXssMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateXssMatchSetResponse_XssMatchSet, &sCreateXssMatchSetResponse_ChangeToken}}
-var mDeleteByteMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteByteMatchSetRequest_ByteMatchSetId, &sDeleteByteMatchSetRequest_ChangeToken}}
-var mDeleteByteMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteByteMatchSetResponse_ChangeToken}}
-var mDeleteGeoMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteGeoMatchSetRequest_GeoMatchSetId, &sDeleteGeoMatchSetRequest_ChangeToken}}
-var mDeleteGeoMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteGeoMatchSetResponse_ChangeToken}}
-var mDeleteIPSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIPSetRequest_IPSetId, &sDeleteIPSetRequest_ChangeToken}}
-var mDeleteIPSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIPSetResponse_ChangeToken}}
-var mDeleteLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLoggingConfigurationRequest_ResourceArn}}
-var mDeletePermissionPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePermissionPolicyRequest_ResourceArn}}
-var mDeleteRateBasedRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRateBasedRuleRequest_RuleId, &sDeleteRateBasedRuleRequest_ChangeToken}}
-var mDeleteRateBasedRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRateBasedRuleResponse_ChangeToken}}
-var mDeleteRegexMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRegexMatchSetRequest_RegexMatchSetId, &sDeleteRegexMatchSetRequest_ChangeToken}}
-var mDeleteRegexMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRegexMatchSetResponse_ChangeToken}}
-var mDeleteRegexPatternSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRegexPatternSetRequest_RegexPatternSetId, &sDeleteRegexPatternSetRequest_ChangeToken}}
-var mDeleteRegexPatternSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRegexPatternSetResponse_ChangeToken}}
-var mDeleteRuleGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuleGroupRequest_RuleGroupId, &sDeleteRuleGroupRequest_ChangeToken}}
-var mDeleteRuleGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuleGroupResponse_ChangeToken}}
-var mDeleteRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuleRequest_RuleId, &sDeleteRuleRequest_ChangeToken}}
-var mDeleteRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuleResponse_ChangeToken}}
-var mDeleteSizeConstraintSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSizeConstraintSetRequest_SizeConstraintSetId, &sDeleteSizeConstraintSetRequest_ChangeToken}}
-var mDeleteSizeConstraintSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSizeConstraintSetResponse_ChangeToken}}
-var mDeleteSqlInjectionMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSqlInjectionMatchSetRequest_SqlInjectionMatchSetId, &sDeleteSqlInjectionMatchSetRequest_ChangeToken}}
-var mDeleteSqlInjectionMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSqlInjectionMatchSetResponse_ChangeToken}}
-var mDeleteWebACLRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWebACLRequest_WebACLId, &sDeleteWebACLRequest_ChangeToken}}
-var mDeleteWebACLResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWebACLResponse_ChangeToken}}
-var mDeleteXssMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteXssMatchSetRequest_XssMatchSetId, &sDeleteXssMatchSetRequest_ChangeToken}}
-var mDeleteXssMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteXssMatchSetResponse_ChangeToken}}
-var mGetByteMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetByteMatchSetRequest_ByteMatchSetId}}
-var mGetByteMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetByteMatchSetResponse_ByteMatchSet}}
-var mGetChangeTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChangeTokenResponse_ChangeToken}}
-var mGetChangeTokenStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChangeTokenStatusRequest_ChangeToken}}
-var mGetChangeTokenStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChangeTokenStatusResponse_ChangeTokenStatus}}
-var mGetGeoMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGeoMatchSetRequest_GeoMatchSetId}}
-var mGetGeoMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGeoMatchSetResponse_GeoMatchSet}}
-var mGetIPSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIPSetRequest_IPSetId}}
-var mGetIPSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIPSetResponse_IPSet}}
-var mGetLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLoggingConfigurationRequest_ResourceArn}}
-var mGetLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLoggingConfigurationResponse_LoggingConfiguration}}
-var mGetPermissionPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPermissionPolicyRequest_ResourceArn}}
-var mGetPermissionPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPermissionPolicyResponse_Policy}}
-var mGetRateBasedRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRateBasedRuleRequest_RuleId}}
-var mGetRateBasedRuleManagedKeysRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRateBasedRuleManagedKeysRequest_RuleId, &sGetRateBasedRuleManagedKeysRequest_NextMarker}}
-var mGetRateBasedRuleManagedKeysResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRateBasedRuleManagedKeysResponse_ManagedKeys, &sGetRateBasedRuleManagedKeysResponse_NextMarker}}
-var mGetRateBasedRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRateBasedRuleResponse_Rule}}
-var mGetRegexMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRegexMatchSetRequest_RegexMatchSetId}}
-var mGetRegexMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRegexMatchSetResponse_RegexMatchSet}}
-var mGetRegexPatternSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRegexPatternSetRequest_RegexPatternSetId}}
-var mGetRegexPatternSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRegexPatternSetResponse_RegexPatternSet}}
-var mGetRuleGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuleGroupRequest_RuleGroupId}}
-var mGetRuleGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuleGroupResponse_RuleGroup}}
-var mGetRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuleRequest_RuleId}}
-var mGetRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuleResponse_Rule}}
-var mGetSampledRequestsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSampledRequestsRequest_WebAclId, &sGetSampledRequestsRequest_RuleId, &sGetSampledRequestsRequest_TimeWindow, &sGetSampledRequestsRequest_MaxItems}}
-var mGetSampledRequestsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSampledRequestsResponse_SampledRequests, &sGetSampledRequestsResponse_PopulationSize, &sGetSampledRequestsResponse_TimeWindow}}
-var mGetSizeConstraintSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSizeConstraintSetRequest_SizeConstraintSetId}}
-var mGetSizeConstraintSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSizeConstraintSetResponse_SizeConstraintSet}}
-var mGetSqlInjectionMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSqlInjectionMatchSetRequest_SqlInjectionMatchSetId}}
-var mGetSqlInjectionMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSqlInjectionMatchSetResponse_SqlInjectionMatchSet}}
-var mGetWebACLRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebACLRequest_WebACLId}}
-var mGetWebACLResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebACLResponse_WebACL}}
-var mGetXssMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetXssMatchSetRequest_XssMatchSetId}}
-var mGetXssMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetXssMatchSetResponse_XssMatchSet}}
-var mListActivatedRulesInRuleGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListActivatedRulesInRuleGroupRequest_RuleGroupId, &sListActivatedRulesInRuleGroupRequest_NextMarker, &sListActivatedRulesInRuleGroupRequest_Limit}}
-var mListActivatedRulesInRuleGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListActivatedRulesInRuleGroupResponse_NextMarker, &sListActivatedRulesInRuleGroupResponse_ActivatedRules}}
-var mListByteMatchSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListByteMatchSetsRequest_NextMarker, &sListByteMatchSetsRequest_Limit}}
-var mListByteMatchSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListByteMatchSetsResponse_NextMarker, &sListByteMatchSetsResponse_ByteMatchSets}}
-var mListGeoMatchSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListGeoMatchSetsRequest_NextMarker, &sListGeoMatchSetsRequest_Limit}}
-var mListGeoMatchSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListGeoMatchSetsResponse_NextMarker, &sListGeoMatchSetsResponse_GeoMatchSets}}
-var mListIPSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIPSetsRequest_NextMarker, &sListIPSetsRequest_Limit}}
-var mListIPSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIPSetsResponse_NextMarker, &sListIPSetsResponse_IPSets}}
-var mListLoggingConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLoggingConfigurationsRequest_NextMarker, &sListLoggingConfigurationsRequest_Limit}}
-var mListLoggingConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLoggingConfigurationsResponse_LoggingConfigurations, &sListLoggingConfigurationsResponse_NextMarker}}
-var mListRateBasedRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRateBasedRulesRequest_NextMarker, &sListRateBasedRulesRequest_Limit}}
-var mListRateBasedRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRateBasedRulesResponse_NextMarker, &sListRateBasedRulesResponse_Rules}}
-var mListRegexMatchSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegexMatchSetsRequest_NextMarker, &sListRegexMatchSetsRequest_Limit}}
-var mListRegexMatchSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegexMatchSetsResponse_NextMarker, &sListRegexMatchSetsResponse_RegexMatchSets}}
-var mListRegexPatternSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegexPatternSetsRequest_NextMarker, &sListRegexPatternSetsRequest_Limit}}
-var mListRegexPatternSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegexPatternSetsResponse_NextMarker, &sListRegexPatternSetsResponse_RegexPatternSets}}
-var mListRuleGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuleGroupsRequest_NextMarker, &sListRuleGroupsRequest_Limit}}
-var mListRuleGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuleGroupsResponse_NextMarker, &sListRuleGroupsResponse_RuleGroups}}
-var mListRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRulesRequest_NextMarker, &sListRulesRequest_Limit}}
-var mListRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRulesResponse_NextMarker, &sListRulesResponse_Rules}}
-var mListSizeConstraintSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSizeConstraintSetsRequest_NextMarker, &sListSizeConstraintSetsRequest_Limit}}
-var mListSizeConstraintSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSizeConstraintSetsResponse_NextMarker, &sListSizeConstraintSetsResponse_SizeConstraintSets}}
-var mListSqlInjectionMatchSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSqlInjectionMatchSetsRequest_NextMarker, &sListSqlInjectionMatchSetsRequest_Limit}}
-var mListSqlInjectionMatchSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSqlInjectionMatchSetsResponse_NextMarker, &sListSqlInjectionMatchSetsResponse_SqlInjectionMatchSets}}
-var mListSubscribedRuleGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscribedRuleGroupsRequest_NextMarker, &sListSubscribedRuleGroupsRequest_Limit}}
-var mListSubscribedRuleGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscribedRuleGroupsResponse_NextMarker, &sListSubscribedRuleGroupsResponse_RuleGroups}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_NextMarker, &sListTagsForResourceRequest_Limit, &sListTagsForResourceRequest_ResourceARN}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_NextMarker, &sListTagsForResourceResponse_TagInfoForResource}}
-var mListWebACLsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWebACLsRequest_NextMarker, &sListWebACLsRequest_Limit}}
-var mListWebACLsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWebACLsResponse_NextMarker, &sListWebACLsResponse_WebACLs}}
-var mListXssMatchSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListXssMatchSetsRequest_NextMarker, &sListXssMatchSetsRequest_Limit}}
-var mListXssMatchSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListXssMatchSetsResponse_NextMarker, &sListXssMatchSetsResponse_XssMatchSets}}
-var mPutLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLoggingConfigurationRequest_LoggingConfiguration}}
-var mPutLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLoggingConfigurationResponse_LoggingConfiguration}}
-var mPutPermissionPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutPermissionPolicyRequest_ResourceArn, &sPutPermissionPolicyRequest_Policy}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceARN, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceARN, &sUntagResourceRequest_TagKeys}}
-var mUpdateByteMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateByteMatchSetRequest_ByteMatchSetId, &sUpdateByteMatchSetRequest_ChangeToken, &sUpdateByteMatchSetRequest_Updates}}
-var mUpdateByteMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateByteMatchSetResponse_ChangeToken}}
-var mUpdateGeoMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGeoMatchSetRequest_GeoMatchSetId, &sUpdateGeoMatchSetRequest_ChangeToken, &sUpdateGeoMatchSetRequest_Updates}}
-var mUpdateGeoMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGeoMatchSetResponse_ChangeToken}}
-var mUpdateIPSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIPSetRequest_IPSetId, &sUpdateIPSetRequest_ChangeToken, &sUpdateIPSetRequest_Updates}}
-var mUpdateIPSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIPSetResponse_ChangeToken}}
-var mUpdateRateBasedRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRateBasedRuleRequest_RuleId, &sUpdateRateBasedRuleRequest_ChangeToken, &sUpdateRateBasedRuleRequest_Updates, &sUpdateRateBasedRuleRequest_RateLimit}}
-var mUpdateRateBasedRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRateBasedRuleResponse_ChangeToken}}
-var mUpdateRegexMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRegexMatchSetRequest_RegexMatchSetId, &sUpdateRegexMatchSetRequest_Updates, &sUpdateRegexMatchSetRequest_ChangeToken}}
-var mUpdateRegexMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRegexMatchSetResponse_ChangeToken}}
-var mUpdateRegexPatternSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRegexPatternSetRequest_RegexPatternSetId, &sUpdateRegexPatternSetRequest_Updates, &sUpdateRegexPatternSetRequest_ChangeToken}}
-var mUpdateRegexPatternSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRegexPatternSetResponse_ChangeToken}}
-var mUpdateRuleGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuleGroupRequest_RuleGroupId, &sUpdateRuleGroupRequest_Updates, &sUpdateRuleGroupRequest_ChangeToken}}
-var mUpdateRuleGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuleGroupResponse_ChangeToken}}
-var mUpdateRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuleRequest_RuleId, &sUpdateRuleRequest_ChangeToken, &sUpdateRuleRequest_Updates}}
-var mUpdateRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuleResponse_ChangeToken}}
-var mUpdateSizeConstraintSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSizeConstraintSetRequest_SizeConstraintSetId, &sUpdateSizeConstraintSetRequest_ChangeToken, &sUpdateSizeConstraintSetRequest_Updates}}
-var mUpdateSizeConstraintSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSizeConstraintSetResponse_ChangeToken}}
-var mUpdateSqlInjectionMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSqlInjectionMatchSetRequest_SqlInjectionMatchSetId, &sUpdateSqlInjectionMatchSetRequest_ChangeToken, &sUpdateSqlInjectionMatchSetRequest_Updates}}
-var mUpdateSqlInjectionMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSqlInjectionMatchSetResponse_ChangeToken}}
-var mUpdateWebACLRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWebACLRequest_WebACLId, &sUpdateWebACLRequest_ChangeToken, &sUpdateWebACLRequest_Updates, &sUpdateWebACLRequest_DefaultAction}}
-var mUpdateWebACLResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWebACLResponse_ChangeToken}}
-var mUpdateXssMatchSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateXssMatchSetRequest_XssMatchSetId, &sUpdateXssMatchSetRequest_ChangeToken, &sUpdateXssMatchSetRequest_Updates}}
-var mUpdateXssMatchSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateXssMatchSetResponse_ChangeToken}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hGeoMatchConstraintValue = smithy.MemberHash{Seed: 2039, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egP45,
+	eblUG,
+	ejv6h,
+	ef0Bq,
+	el4tT,
+	e8nDb,
+	ebkne,
+	eNkqh,
+	enOhG,
+	eDcT1,
+	eizby,
+	eU6Ln,
+	ekAcV,
+	eUgkZ,
+	eLbCy,
+	efbkg,
+	eBulP,
+	eRoHp,
+	eyaSM,
+	efQqT,
+	eItgX,
+	elJYD,
+	ez19t,
+	eDP5x,
+	eOHAa,
+	ekWmG,
+	esvQz,
+	eTqhp,
+	eEub6,
+	e9C2f,
+	eK4b1,
+	erepy,
+	eQq90,
+	eUCfz,
+	ePmmB,
+	eShsN,
+	ellJS,
+	eZBMz,
+	elBfn,
+	eMyb5,
+	ebhNJ,
+	eG6Mg,
+	en0uo,
+	eNVT1,
+	eKRCP,
+	etkCq,
+	eYH3F,
+	eEJ81,
+	etgHt,
+	eHzXC,
+	eJToU,
+	eYQ3C,
+	emHHW,
+	eFCS4,
+	eFPIb,
+	eiISl,
+	eV8E0,
+	eCIRV,
+	eM9Sf,
+	eVKSu,
+	evFzb,
+	etyGk,
+	ecCJf,
+	eTF9d,
+	edZFM,
+	ea6xh,
+	ela8w,
+	e9cic,
+	eEwvz,
+	eOk1p,
+	e0eDn,
+	eHjA7,
+	ePlgb,
+	edWuw,
+	e1TZM,
+	eSZkr,
+	ejQPJ,
+	eI8uv,
+	emxr0,
+	eR3A0, eoPoN, eydIf, ebYt9, euaT7, eEPVr, erNau,
+	e7gJi, ehURc,
+	ePMBS, e6xmL, eJCmb, extiZ,
+	eysKn, ei12x,
+	eFq8s, eDES9, ehaUG,
+	e22MI, eXaNB, efYFm,
+	ewdzt, eV3ch,
+	eY0Oz,
+	eZ1vr, eBr9r, ew6UY, eVjIZ, eRQkm,
+	eehTT, eYbJf,
+	ertCI, eV6se, eNSnJ,
+	eB66l,
+	eS2gX, eYLCu, em38N, eh3UQ,
+	ebUk0, eZPsJ, ehTu7, eZz8b, eV4I4, emxOp, e2zAx,
+	e06jb,
+	elIeI,
+	ey48H,
+	eSQcj, elGmb,
+	eEOFJ, eaqw1,
+	e7II9, eP0nV, e4Pw9,
+	elnGO, eAVQU, e2eiX,
+	eiYlb, eXZ9z,
+	e1tdd, eJlKc,
+	e1y1p, eTJ56, e2GMc, em7QN, eqKrO, eyTlk, e1JeO, eg1ED, emBq8, elpVR, e0yxt, ewygC, eokml, eUYbz, edck2, eeUIM, ePVwj, eIXBC, e0Eu6, edFUR, erx8V, ez0p2, eZhFT, eHknZ, eHhfd, eKWnE, eNsq0, eZRv4, eDS4q, epizn, e3Idh, eQdoJ, eq6wS, e8O00, eYTQt, eFX7v, ea0sk, eD14l, epMVz, eJe5C, eN377, ekZeh, eq8aH, eYwM5, eduiY, eE44A, e1jkD, e2abZ, e5fSh, eivGG, eYjp6, e89vo, ey63J, eR5zn, ebphA, e1Nas, eBCWm, ePX5U, eodFI, ekXfJ, e7zGe, euwNs, e2Erg, e3T7k, eLpve, e4o6r, eDWHA, envtZ, e5oJq, eskVl, eE7qr, eM8sr, eXloZ, e61rh, ezO4q, efmuF, eQeot, eYiDn, esBT5, eDKnA, eHgG0, e4qkr, eRMTE, ePfib, eS9CC, eM602, ezxxG, eQc4K, e4nmT, ejDqB, e2gK8, eItnc, esVUJ, ebZNr, eoWBW, eoD0Y, eG0ss, el1vr, eWrtL, eSiuR, e5gKw, ej6RV, eh03O, e6ZFj, eUIBq, edcC0, e2yCY, ea3f8, esprS, e2fuv, eCk29, eWGmD, eokXO, eOVKN, eIDYA, eFQzg, eCLU1, eUDBe, eL6V6, eoO7S, edWv3, eLDhe, eWiH0, e11WD, e2uIS, e1bXk, eBAvZ, eFA25, e1ZK9, eCWQa, erPkA, eA6lG, euACC, eUA7N, e6V5J, eqzSd, e2s4Q, eYfct, eNXW8, eRJej, e9sub, eCXQk, eu3eR, ehVwU, e4try, emwxn, eGQCa, e4sb0, es2QD, eeOEk, ectRR, e3zyx, eJE5X, eU8wF, eQJBJ, e0CYr, eXwgi, ezzC3, e0sjr, eVJar, eK2D4, e4wJO, eXm4Q, eu41N, ebNoy, eFkz7, ep7Qd, eLM6g, eX1zL, eGqcN, ehKg4, e2evQ, ef8rC, eNo9D, ernjt, e38Rh, eE3Ie, ekaqb, etV5L, eHLH3, efjMy, ekhgz, eH6Ga, eSWws, eO10Z, eF7m7, eAafA, eB7rA, eheTB, e7Jbc, e4k94, enD8Z, ecXNF, e7EVU, edBzk, eJ12P, eR2E5, e0ViZ, euDaa, eULVL, eAJUD, emgqi, eHSoV, eo148, eHr6y, egY5J, esbve, esTZ5, ec2aH, erkip, e2cdK, eL80n, eA1SX, edwIy, eZbDo, eFcw8, eSTaj, enOsi, eTw1X, eupPv, eGZ3D, ejSSK, eIjqS, edur6, elMz7, eJ5SI, ePfPv, eOHc3, edXFc, eDSX7, e8EQQ, egu0D, em1N6, efF2X, eRN2Y, eENBp, el4y2, eGTD1, e3iKM, ew2zX, eLXLH, eUsaS, ew6XE, eW25K, e88UT, eJt7h, eklgh, ePSNt, e16Uq, elXdp,
+	eWi99, eGzP8, eVkyG, edHul,
+	e4UO2, eLKPv,
+	e8N9o, e0Ml2, eXklA,
+	evZiZ, e0asm, eFfVp,
+	eyLdS, exQr9,
+	ee74c,
+	esSmG,
+	ekY0n,
+	e2qyP, ev30Y, ex6jY,
+	eFRHy, exo3L,
+	epDAf,
+	ee83n, eIpF4, eaWEY, erhQE, eVTu1, ey0uZ, eI8vu,
+	exB9T,
+	eaN4B,
+	e1xHB, enDqL, eQjSB, eZpeO,
+	enfBD, eorOn, e4a4Q,
+	eXfyg, euBJe,
+	eYJB5, enjNd, efFf0,
+	eEsnr,
+	eNoQC, efuC6,
+	eeY6F, epJxP, eU3MF,
+	eRv5h, e4qCV, eW3y0,
+	eZ97n, eCWuW,
+	e6iWa,
+	eOQZQ, enThl,
+	eNNZy, euUfB, es1F0, eQgiz,
+	eeWsO, eqzfJ,
+	esuMz,
+	enaMW, evfLO,
+	eqZcm,
+	erbIR, ePwha, enxDA, eESnZ, e715B, eCbGu, eWmoy, eEPUa,
+	etfSC,
+	en21K, egmIB, eitKJ, esHum, ePbvx, egAsH, eruy6, ef8PY,
+	eqWHl,
+	eb6om,
+	e6YRj,
+	eKIF0, eNpP7, eACj3, eSfKN, eFeKx, e2v8P, eeWCA, eCJkO, eOrRN, eb25m, edHWC, emyYr, eWnJw, e0bmb, ebP8I, e639q, exzph, e5w9x, eCcVv,
+	eFTeF,
+	e4r6n, eApUJ, eU99k, edfK4, eR8Wx,
+	ePo3D,
+	e6V1P,
+	ekRvF, eYkO5, eAgEY, eIuRU, eXdLf, eJG2i,
+	eRAMw, eD1La, eEdLz, e44iD,
+	eku5i, eKbU2,
+	ezItt, emcWU, e8u52, eEg7y, eV3ME, eI6Xw, eUF8n, eT4I7,
+	en71S, ey6c5, eh2rF, efBRg, ejMRn, eMbfu, e9pYV,
+	eMlJD, ecHIb,
+	eZJsw,
+	eOVC5, eYtS0,
+	ey16w, eATIF, eQTF6, eIIc0,
+	evv8n, edZRA,
+	eDyjr, eNrPj, eCpQc,
+	eAeNs, ewZmi, e2IVB,
+	ezpTp, eSIdD,
+	ewhUV, e5rdq, eZ8Wa, e1R3X,
+	earJi, eLvyl,
+	epx4k, eQnk6, emMW6, evVdM,
+	e2ZnF, euN49,
+	ekMsU, egKWA, e32VO,
+	eYqV1, eDKEK, erxg1,
+	eeQ84, eEZCs,
+	ebCl8,
+	ecQsK, eBxqU,
+	eL3Ec,
+	eeUog,
+	eSKtp,
+	eBU3s, ebpvv, edgt1, eTeXh, eQpvO,
+	e4xVx, eICLt, enRax, eZuOY,
+	eFth5, eRtPV,
+	eYeoo, eQT68, elIPF,
+	eMGTi, e0ZEP, eZUIb,
+	eVo0J, e2aeq,
+	e9reb,
+	eFeon, ewEGZ,
+	e0uSj, eNaGd, ejEQo,
+	eMmLt, eZQxd, eScwN,
+	eOwHW, eyjFN,
+	eoY9E,
+	exBxV,
+	e4Im5, eYbMu, eyUOv, e4BJJ, eKIQZ, eJDuN,
+	eIVnF, ezZhd,
+	ee8KR,
+	eFKzM,
+	e7zCg, eroe3, eirc8, eAxsZ, eIe44,
+	eIqrW, eVAAl,
+	eLR3D, e55Ox, exQNo, ebKLv,
+	eimBU, eVubI,
+	ecF5s, ewV2u, eYaSE,
+	egsym, eU1ot, e6Qzi,
+	eF1kT, eIxPY,
+	eEAd6, eforx, eH94d, edvyV,
+	edhKF, ejbRo,
+	eCKbK, eegG5, eTdUL,
+	ezwXV, eD4t9, e7GX3,
+	e3kKI, e5hxI,
+	ebcll, eygCg, eWkqA,
+	eFvjQ, ecSgv,
+	eRfP5, eETEx,
+	e27NW, eOy3i, eHrvw, edmYe,
+	e40B7, etmIz, eevSQ,
+	e7ctH, e4ZfJ, eHKrl,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	epQZS, eZn9r, eq0u2, ejVA5, e7FjO, e5PL4, e2tyA,
+	enIVj,
+	eEY2p, emgM8, eJeiS,
+	eBqB5,
+	esjqI, eCbmG,
+	eFIXG, eA3wH, eTq2H, eSuTY,
+	eV5D0, evMwP,
+	ehl81, eSFbS,
+	eXWiQ, e8gkw, ePaXo, evYJX,
+	eMMXQ, e08M7,
+	eRcAM,
+	eAcen, e6uYl,
+	e36ki, eotJr, e92yN, eA0QU,
+	e58dr, eaFlk,
+	e2mzE, er8rl,
+	eCDv2, easMA,
+	eYwBM, enzPD,
+	exBAp, etRVN,
+	eZu4C, eW6k4,
+	ezvbZ, eri1W,
+	eIPkB, ePrx8, eNeGJ,
+	e1NIz, e824Y,
+	eOm31, e98NU, eQ1e0, e7YVI,
+	eY4xO, evlpM,
+	e0FQx, eZtPc,
+	eSElW, elHGh,
+	eKLKX, eoOQV,
+	eWxGr, eS1yU,
+	eeo0a, egvI3, emiAX, eoAC2, eUUfo, eVR4F, eyWkV,
+	eKUIE, eaBJE,
+	ewbI5, eVMI2, exuaS,
+	ezwz4, emqkl, ehACz,
+	eGEVU, ejslB,
+	eRMgv, eKzPi, eXCf6, elS0A,
+	e5xt7, eZgPf,
+	eJOxQ, eP4V4, e6MSX,
+	eucjO, e7j1H, ew0S0,
+	eMhc0, eQ6Yc,
+	eFqNB, eNIwM, egLJD,
+	e2Jcx, eccQh,
+	eKfsA, e5AjV, eqgGt,
+	e8KQc, e1lWY, esXKo,
+	eFNge, eIGfd, eOi0z,
+	eeA9w, eHq0u, eY8KT,
+	eGHY6, epSUu, eEwnv,
+	ek38e, eu6Yr, eHUCD,
+	eOpg0, eL5Qd, ef7mF, eZUZP, euD9K, eabCc, eBQTZ,
+	eZVWI, eviLi, ebE37,
+	eeZf2, ev6LK, eIxun,
+	e1izB, e3SJb, eu13o,
+	eWR5Y, ek55e, egCtp,
+	ep6pS, e3wf1, evzht,
+	eu8Wk, enyDf, e8wjC, erhYa, enzh1,
+	edpPI, eLPOr, eLM6W,
+	euM6h, eVZVf, eGNW9, eXC78, elrfL,
+	eW76V, erHrY, e0Pfo,
+	eUTGL, eI4ew, ehB4D,
+	ejaX7, eYJoM, elheK,
+	euFMb, e1453, eOZdH,
+	eQW46, e38cu, eIBZW,
+	eLyjR, e0CAB, eMyL5, e48JN, e5Tlv, e07WW,
+	eNJ6O, esVn5, eSO1k, eRS3G,
+	euHfO, eWPrn,
+	eMyaG, eNRND, eJXh7,
+	eMtzD, e29Zc, e5BjY,
+	ecl9R, eMoCW, eWcsJ,
+	eHX3A, eKOoY, eDLC6,
+	ekw8f, eb1rC,
+	eCdNh, el3tO, eMk49,
+	eEuyH, eTIxt,
+	emM9b, evz1d, eIjIh,
+	eARDk, eBmnO,
+	es5s6, e1rcl,
+	ex9Ld,
+	ekBpm, e82Zz,
+	eB0Og,
+	eli4G, esONX, e3uXl,
+	evXeG, eabCq,
+	eGBUp, eASS2, eIcPQ,
+	eFBVc, eqJfs,
+	eHRyK, eXz3U, e7iLx,
+	eS7Le, eZMhl,
+	ePPUb, eWm2j, eaXFY,
+	ei0uv, eTZY8,
+	efekd, efRLk, edtWB,
+	esf9E, ek3Ej,
+	e5YGJ, egVvz, els52,
+	eiQh0, exE6z,
+	e7YPs, enItC, eiKj7,
+	eugOh, e2HC0,
+	emcJ2, erLyV, eTnGl,
+	eXV1N, eHXcw,
+	ek5RW, eslkr, euY3X,
+	eimZR, eZ9p7,
+	ewX8e, ecLMg,
+	eoQzB, eoGHw,
+	ejevZ,
+	eiKHD, eWWqY,
+	eDrsy, e66CP,
+	e1tQ7, e6a5p,
+	eSQYv, ez2n3,
+	eT4Vx, eKLCD,
+	es2Wa, e06cM,
+	eOGEB, en6cl,
+	ePQwP, eki46,
+	eBCJF, eLVU6,
+	eab1c, e6FxW,
+	eGA6u, ekTgJ,
+	effjh, eW2WA,
+	eqEMK, eRKIo, eLhM7,
+	elHgD, er4hD, eDYbK,
+	e47Rj, eq7EY,
+	e5AHS, eSfwk,
+	eCTkc, es8Nt,
+	eqt5C, ebVzt,
+	eEC34, eofjL,
+	eXktI, eI7ij,
+	eDWa2, eKCbJ,
+	eHnlU, eWEkL,
+	eN6fF, e390Z,
+	eos2E, e3f6s, e1l1A, exEVp, eG28Y,
+	exCSX, ejHHW, e9w8G, e6uTC,
+	eYjDc, eogO9,
+	e53eN, eUsWn,
+	e9Y0C, eRVQ5,
+	e3zqX, eYu5a,
+	ekmXx, e7m0o,
+	e4SWN, ex5SF,
+	eb2Hk, eG0GK,
+	eS86m, eqhv8,
+	eaedf, e6ajq, eRDdu, ewKu1,
+	e2Ury, eSuvn, enWDp,
+	ezhVz, ex9yD, eeKWl,
+	eXtiy, ensV1, eGf1V,
+	eTTSw, efi4d, esWup,
+	eVBLU, e3dUG, esCB9,
+	e2JDZ, eMOWN, eCuAH,
+	ekIgq, e649Y, eUdgS,
+	e5L7S, eGa5f, ehdP0,
+	eObKY, e1GbC, ejqkm,
+	e218S, e4gdP, eBi3K,
+	eqxnA, eNgTO, eddbu,
+	eVKhX, ei44t, e4yfF,
+	ea84s, eH6pw, eEJOs,
+	eaR5c, eOlrZ, e1ibv,
+	eqnoZ, edKjO, egixR,
+	ekIXW, ewmIu, eD4TX,
+	elf3j, eyJEy, eFZhb,
+	en7j3, eZWI8, e1hX2,
+	eAQpE, enJMW, ePWBm,
+	e1HyY, ey1AB, e6M9s,
+	eoTKZ, eUdpF, eWQC9,
+	e8MO7, eOE5s, eojEJ,
+	ekcuc, e9YTz, eLZ6X,
+	e8qCq, e1dgQ, ezzfs,
+	eVhDw, eOuLW, ehNuL,
+	ehTxW, eigID, egVMR, eDOAh,
+	eafXZ, eWAzk, eNSyR,
+	eXICd, egarX, eLsvq,
+	esJPt, eswC2, e2QTx,
+	eRM4x, e8GBv, eCZBZ,
+	ehbp1, eIrKt, epgqh,
+	eeXKg, e2kvr,
+	ecD4x, efxOM,
+	eOtBJ, ezjCj, eMxXS,
+	eRyCb,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	eXWAI, e5cm7, eulJ9, eGAzp,
+	eaicj, evnQH,
+	eQBpa, eJwGK, eLDwW, exZor,
+	eHbgp, eY84t,
+	eUfaI, eaxCb, e1Y6F, e1Tvl,
+	e0RLs, edQ47,
+	eUqJr, ekcEW, ejg7f, eonTQ, e5Hp6,
+	eLEux, eD7BP,
+	eKWKm, eNwbH, e98H2, eKEXx,
+	erHVv, eOUUl,
+	ehYRL, e6AT6, efOPM, easi2,
+	eCw4M, eAHmO,
+	eOeZ3, e3xAp, ezrGU, eRci8,
+	ecYe3, e1Uy9,
+	eMEfN, edgvy, evgbu, eTcGu,
+	eI8F1, eSbHN,
+	esyTI, ew0yJ, e1Vho, e0aHl,
+	ew5bj, eWR1b,
+	ew95K, eNLJr, ej5XY, eueon,
+	e0rO3, eHaiM,
+	ew4GP, eeKSe, ehVTl, e6BGM, eSsmj,
+	e1Cyh, eHU4R,
+	eScb8, eD7jm, ekd0Q, ekPMT,
+	eYeOA, ea00D smithy.SchemaExtensions
+
+var igP45 = n("CreateByteMatchSet")
+var iblUG = n("CreateGeoMatchSet")
+var ijv6h = n("CreateIPSet")
+var if0Bq = n("CreateRateBasedRule")
+var il4tT = n("CreateRegexMatchSet")
+var i8nDb = n("CreateRegexPatternSet")
+var ibkne = n("CreateRule")
+var iNkqh = n("CreateRuleGroup")
+var inOhG = n("CreateSizeConstraintSet")
+var iDcT1 = n("CreateSqlInjectionMatchSet")
+var iizby = n("CreateWebACL")
+var iU6Ln = n("CreateWebACLMigrationStack")
+var ikAcV = n("CreateXssMatchSet")
+var iUgkZ = n("DeleteByteMatchSet")
+var iLbCy = n("DeleteGeoMatchSet")
+var ifbkg = n("DeleteIPSet")
+var iBulP = n("DeleteLoggingConfiguration")
+var iRoHp = n("DeletePermissionPolicy")
+var iyaSM = n("DeleteRateBasedRule")
+var ifQqT = n("DeleteRegexMatchSet")
+var iItgX = n("DeleteRegexPatternSet")
+var ilJYD = n("DeleteRule")
+var iz19t = n("DeleteRuleGroup")
+var iDP5x = n("DeleteSizeConstraintSet")
+var iOHAa = n("DeleteSqlInjectionMatchSet")
+var ikWmG = n("DeleteWebACL")
+var isvQz = n("DeleteXssMatchSet")
+var iTqhp = n("GetByteMatchSet")
+var iEub6 = n("GetChangeToken")
+var i9C2f = n("GetChangeTokenStatus")
+var iK4b1 = n("GetGeoMatchSet")
+var irepy = n("GetIPSet")
+var iQq90 = n("GetLoggingConfiguration")
+var iUCfz = n("GetPermissionPolicy")
+var iPmmB = n("GetRateBasedRule")
+var iShsN = n("GetRateBasedRuleManagedKeys")
+var illJS = n("GetRegexMatchSet")
+var iZBMz = n("GetRegexPatternSet")
+var ilBfn = n("GetRule")
+var iMyb5 = n("GetRuleGroup")
+var ibhNJ = n("GetSampledRequests")
+var iG6Mg = n("GetSizeConstraintSet")
+var in0uo = n("GetSqlInjectionMatchSet")
+var iNVT1 = n("GetWebACL")
+var iKRCP = n("GetXssMatchSet")
+var itkCq = n("ListActivatedRulesInRuleGroup")
+var iYH3F = n("ListByteMatchSets")
+var iEJ81 = n("ListGeoMatchSets")
+var itgHt = n("ListIPSets")
+var iHzXC = n("ListLoggingConfigurations")
+var iJToU = n("ListRateBasedRules")
+var iYQ3C = n("ListRegexMatchSets")
+var imHHW = n("ListRegexPatternSets")
+var iFCS4 = n("ListRuleGroups")
+var iFPIb = n("ListRules")
+var iiISl = n("ListSizeConstraintSets")
+var iV8E0 = n("ListSqlInjectionMatchSets")
+var iCIRV = n("ListSubscribedRuleGroups")
+var iM9Sf = n("ListTagsForResource")
+var iVKSu = n("ListWebACLs")
+var ivFzb = n("ListXssMatchSets")
+var ityGk = n("PutLoggingConfiguration")
+var icCJf = n("PutPermissionPolicy")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ia6xh = n("UpdateByteMatchSet")
+var ila8w = n("UpdateGeoMatchSet")
+var i9cic = n("UpdateIPSet")
+var iEwvz = n("UpdateRateBasedRule")
+var iOk1p = n("UpdateRegexMatchSet")
+var i0eDn = n("UpdateRegexPatternSet")
+var iHjA7 = n("UpdateRule")
+var iPlgb = n("UpdateRuleGroup")
+var idWuw = n("UpdateSizeConstraintSet")
+var i1TZM = n("UpdateSqlInjectionMatchSet")
+var iSZkr = n("UpdateWebACL")
+var ijQPJ = n("UpdateXssMatchSet")
+var iI8uv = n("AWSWAF_20150824")
+var imxr0 = n("Action")
+var iR3A0 = n("ActivatedRule")
+var i7gJi = n("ActivatedRules")
+var iPMBS = n("ByteMatchSet")
+var iysKn = n("ByteMatchSetSummaries")
+var iFq8s = n("ByteMatchSetSummary")
+var i22MI = n("ByteMatchSetUpdate")
+var iwdzt = n("ByteMatchSetUpdates")
+var iY0Oz = n("ByteMatchTargetString")
+var iZ1vr = n("ByteMatchTuple")
+var iehTT = n("ByteMatchTuples")
+var irtCI = n("ChangeAction")
+var iB66l = n("ChangeToken")
+var iS2gX = n("ChangeTokenStatus")
+var ibUk0 = n("ComparisonOperator")
+var i06jb = n("Country")
+var ilIeI = n("errorMessage")
+var iy48H = n("ErrorReason")
+var iSQcj = n("ExcludedRule")
+var iEOFJ = n("ExcludedRules")
+var i7II9 = n("FieldToMatch")
+var ilnGO = n("GeoMatchConstraint")
+var iiYlb = n("GeoMatchConstraints")
+var i1tdd = n("GeoMatchConstraintType")
+var i1y1p = n("GeoMatchConstraintValue")
+var iWi99 = n("GeoMatchSet")
+var i4UO2 = n("GeoMatchSetSummaries")
+var i8N9o = n("GeoMatchSetSummary")
+var ivZiZ = n("GeoMatchSetUpdate")
+var iyLdS = n("GeoMatchSetUpdates")
+var ie74c = n("GetSampledRequestsMaxItems")
+var isSmG = n("HeaderName")
+var ikY0n = n("HeaderValue")
+var i2qyP = n("HTTPHeader")
+var iFRHy = n("HTTPHeaders")
+var ipDAf = n("HTTPMethod")
+var ie83n = n("HTTPRequest")
+var ixB9T = n("HTTPVersion")
+var iaN4B = n("IgnoreUnsupportedType")
+var i1xHB = n("IPSet")
+var infBD = n("IPSetDescriptor")
+var iXfyg = n("IPSetDescriptors")
+var iYJB5 = n("IPSetDescriptorType")
+var iEsnr = n("IPSetDescriptorValue")
+var iNoQC = n("IPSetSummaries")
+var ieY6F = n("IPSetSummary")
+var iRv5h = n("IPSetUpdate")
+var iZ97n = n("IPSetUpdates")
+var i6iWa = n("IPString")
+var iOQZQ = n("LogDestinationConfigs")
+var iNNZy = n("LoggingConfiguration")
+var ieWsO = n("LoggingConfigurations")
+var isuMz = n("ManagedKey")
+var inaMW = n("ManagedKeys")
+var iqZcm = n("MatchFieldData")
+var irbIR = n("MatchFieldType")
+var itfSC = n("MetricName")
+var in21K = n("MigrationErrorType")
+var iqWHl = n("Negated")
+var ib6om = n("NextMarker")
+var i6YRj = n("PaginationLimit")
+var iKIF0 = n("ParameterExceptionField")
+var iFTeF = n("ParameterExceptionParameter")
+var i4r6n = n("ParameterExceptionReason")
+var iPo3D = n("PolicyString")
+var i6V1P = n("PopulationSize")
+var ikRvF = n("PositionalConstraint")
+var iRAMw = n("Predicate")
+var iku5i = n("Predicates")
+var izItt = n("PredicateType")
+var in71S = n("RateBasedRule")
+var iMlJD = n("RateKey")
+var iZJsw = n("RateLimit")
+var iOVC5 = n("RedactedFields")
+var iy16w = n("RegexMatchSet")
+var ivv8n = n("RegexMatchSetSummaries")
+var iDyjr = n("RegexMatchSetSummary")
+var iAeNs = n("RegexMatchSetUpdate")
+var izpTp = n("RegexMatchSetUpdates")
+var iwhUV = n("RegexMatchTuple")
+var iarJi = n("RegexMatchTuples")
+var ipx4k = n("RegexPatternSet")
+var i2ZnF = n("RegexPatternSetSummaries")
+var ikMsU = n("RegexPatternSetSummary")
+var iYqV1 = n("RegexPatternSetUpdate")
+var ieQ84 = n("RegexPatternSetUpdates")
+var ibCl8 = n("RegexPatternString")
+var icQsK = n("RegexPatternStrings")
+var iL3Ec = n("ResourceArn")
+var ieUog = n("ResourceId")
+var iSKtp = n("ResourceName")
+var iBU3s = n("Rule")
+var i4xVx = n("RuleGroup")
+var iFth5 = n("RuleGroupSummaries")
+var iYeoo = n("RuleGroupSummary")
+var iMGTi = n("RuleGroupUpdate")
+var iVo0J = n("RuleGroupUpdates")
+var i9reb = n("RulePriority")
+var iFeon = n("RuleSummaries")
+var i0uSj = n("RuleSummary")
+var iMmLt = n("RuleUpdate")
+var iOwHW = n("RuleUpdates")
+var ioY9E = n("S3BucketName")
+var ixBxV = n("S3ObjectUrl")
+var i4Im5 = n("SampledHTTPRequest")
+var iIVnF = n("SampledHTTPRequests")
+var ie8KR = n("SampleWeight")
+var iFKzM = n("Size")
+var i7zCg = n("SizeConstraint")
+var iIqrW = n("SizeConstraints")
+var iLR3D = n("SizeConstraintSet")
+var iimBU = n("SizeConstraintSetSummaries")
+var icF5s = n("SizeConstraintSetSummary")
+var igsym = n("SizeConstraintSetUpdate")
+var iF1kT = n("SizeConstraintSetUpdates")
+var iEAd6 = n("SqlInjectionMatchSet")
+var idhKF = n("SqlInjectionMatchSetSummaries")
+var iCKbK = n("SqlInjectionMatchSetSummary")
+var izwXV = n("SqlInjectionMatchSetUpdate")
+var i3kKI = n("SqlInjectionMatchSetUpdates")
+var ibcll = n("SqlInjectionMatchTuple")
+var iFvjQ = n("SqlInjectionMatchTuples")
+var iRfP5 = n("SubscribedRuleGroupSummaries")
+var i27NW = n("SubscribedRuleGroupSummary")
+var i40B7 = n("Tag")
+var i7ctH = n("TagInfoForResource")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var ipQZS = n("TextTransformation")
+var inIVj = n("Timestamp")
+var iEY2p = n("TimeWindow")
+var iBqB5 = n("URIString")
+var isjqI = n("WafAction")
+var iFIXG = n("WafActionType")
+var iV5D0 = n("WAFBadRequestException")
+var ihl81 = n("WAFDisallowedNameException")
+var iXWiQ = n("WAFEntityMigrationException")
+var iMMXQ = n("WAFInternalErrorException")
+var iRcAM = n("WAFInvalidAccountException")
+var iAcen = n("WAFInvalidOperationException")
+var i36ki = n("WAFInvalidParameterException")
+var i58dr = n("WAFInvalidPermissionPolicyException")
+var i2mzE = n("WAFInvalidRegexPatternException")
+var iCDv2 = n("WAFLimitsExceededException")
+var iYwBM = n("WAFNonEmptyEntityException")
+var ixBAp = n("WAFNonexistentContainerException")
+var iZu4C = n("WAFNonexistentItemException")
+var izvbZ = n("WafOverrideAction")
+var iIPkB = n("WafOverrideActionType")
+var i1NIz = n("WAFReferencedItemException")
+var iOm31 = n("WafRuleType")
+var iY4xO = n("WAFServiceLinkedRoleErrorException")
+var i0FQx = n("WAFStaleDataException")
+var iSElW = n("WAFSubscriptionNotFoundException")
+var iKLKX = n("WAFTagOperationException")
+var iWxGr = n("WAFTagOperationInternalErrorException")
+var ieo0a = n("WebACL")
+var iKUIE = n("WebACLSummaries")
+var iwbI5 = n("WebACLSummary")
+var izwz4 = n("WebACLUpdate")
+var iGEVU = n("WebACLUpdates")
+var iRMgv = n("XssMatchSet")
+var i5xt7 = n("XssMatchSetSummaries")
+var iJOxQ = n("XssMatchSetSummary")
+var iucjO = n("XssMatchSetUpdate")
+var iMhc0 = n("XssMatchSetUpdates")
+var iFqNB = n("XssMatchTuple")
+var i2Jcx = n("XssMatchTuples")
+var iKfsA = n("CreateByteMatchSetRequest")
+var i8KQc = n("CreateByteMatchSetResponse")
+var iFNge = n("CreateGeoMatchSetRequest")
+var ieA9w = n("CreateGeoMatchSetResponse")
+var iGHY6 = n("CreateIPSetRequest")
+var ik38e = n("CreateIPSetResponse")
+var iOpg0 = n("CreateRateBasedRuleRequest")
+var iZVWI = n("CreateRateBasedRuleResponse")
+var ieZf2 = n("CreateRegexMatchSetRequest")
+var i1izB = n("CreateRegexMatchSetResponse")
+var iWR5Y = n("CreateRegexPatternSetRequest")
+var ip6pS = n("CreateRegexPatternSetResponse")
+var iu8Wk = n("CreateRuleGroupRequest")
+var idpPI = n("CreateRuleGroupResponse")
+var iuM6h = n("CreateRuleRequest")
+var iW76V = n("CreateRuleResponse")
+var iUTGL = n("CreateSizeConstraintSetRequest")
+var ijaX7 = n("CreateSizeConstraintSetResponse")
+var iuFMb = n("CreateSqlInjectionMatchSetRequest")
+var iQW46 = n("CreateSqlInjectionMatchSetResponse")
+var iLyjR = n("CreateWebACLRequest")
+var iNJ6O = n("CreateWebACLMigrationStackRequest")
+var iuHfO = n("CreateWebACLMigrationStackResponse")
+var iMyaG = n("CreateWebACLResponse")
+var iMtzD = n("CreateXssMatchSetRequest")
+var icl9R = n("CreateXssMatchSetResponse")
+var iHX3A = n("DeleteByteMatchSetRequest")
+var ikw8f = n("DeleteByteMatchSetResponse")
+var iCdNh = n("DeleteGeoMatchSetRequest")
+var iEuyH = n("DeleteGeoMatchSetResponse")
+var imM9b = n("DeleteIPSetRequest")
+var iARDk = n("DeleteIPSetResponse")
+var is5s6 = n("DeleteLoggingConfigurationRequest")
+var ix9Ld = n("DeleteLoggingConfigurationResponse")
+var ikBpm = n("DeletePermissionPolicyRequest")
+var iB0Og = n("DeletePermissionPolicyResponse")
+var ili4G = n("DeleteRateBasedRuleRequest")
+var ivXeG = n("DeleteRateBasedRuleResponse")
+var iGBUp = n("DeleteRegexMatchSetRequest")
+var iFBVc = n("DeleteRegexMatchSetResponse")
+var iHRyK = n("DeleteRegexPatternSetRequest")
+var iS7Le = n("DeleteRegexPatternSetResponse")
+var iPPUb = n("DeleteRuleGroupRequest")
+var ii0uv = n("DeleteRuleGroupResponse")
+var ifekd = n("DeleteRuleRequest")
+var isf9E = n("DeleteRuleResponse")
+var i5YGJ = n("DeleteSizeConstraintSetRequest")
+var iiQh0 = n("DeleteSizeConstraintSetResponse")
+var i7YPs = n("DeleteSqlInjectionMatchSetRequest")
+var iugOh = n("DeleteSqlInjectionMatchSetResponse")
+var imcJ2 = n("DeleteWebACLRequest")
+var iXV1N = n("DeleteWebACLResponse")
+var ik5RW = n("DeleteXssMatchSetRequest")
+var iimZR = n("DeleteXssMatchSetResponse")
+var iwX8e = n("GetByteMatchSetRequest")
+var ioQzB = n("GetByteMatchSetResponse")
+var ijevZ = n("GetChangeTokenRequest")
+var iiKHD = n("GetChangeTokenResponse")
+var iDrsy = n("GetChangeTokenStatusRequest")
+var i1tQ7 = n("GetChangeTokenStatusResponse")
+var iSQYv = n("GetGeoMatchSetRequest")
+var iT4Vx = n("GetGeoMatchSetResponse")
+var is2Wa = n("GetIPSetRequest")
+var iOGEB = n("GetIPSetResponse")
+var iPQwP = n("GetLoggingConfigurationRequest")
+var iBCJF = n("GetLoggingConfigurationResponse")
+var iab1c = n("GetPermissionPolicyRequest")
+var iGA6u = n("GetPermissionPolicyResponse")
+var iffjh = n("GetRateBasedRuleRequest")
+var iqEMK = n("GetRateBasedRuleManagedKeysRequest")
+var ilHgD = n("GetRateBasedRuleManagedKeysResponse")
+var i47Rj = n("GetRateBasedRuleResponse")
+var i5AHS = n("GetRegexMatchSetRequest")
+var iCTkc = n("GetRegexMatchSetResponse")
+var iqt5C = n("GetRegexPatternSetRequest")
+var iEC34 = n("GetRegexPatternSetResponse")
+var iXktI = n("GetRuleGroupRequest")
+var iDWa2 = n("GetRuleGroupResponse")
+var iHnlU = n("GetRuleRequest")
+var iN6fF = n("GetRuleResponse")
+var ios2E = n("GetSampledRequestsRequest")
+var ixCSX = n("GetSampledRequestsResponse")
+var iYjDc = n("GetSizeConstraintSetRequest")
+var i53eN = n("GetSizeConstraintSetResponse")
+var i9Y0C = n("GetSqlInjectionMatchSetRequest")
+var i3zqX = n("GetSqlInjectionMatchSetResponse")
+var ikmXx = n("GetWebACLRequest")
+var i4SWN = n("GetWebACLResponse")
+var ib2Hk = n("GetXssMatchSetRequest")
+var iS86m = n("GetXssMatchSetResponse")
+var iaedf = n("ListActivatedRulesInRuleGroupRequest")
+var i2Ury = n("ListActivatedRulesInRuleGroupResponse")
+var izhVz = n("ListByteMatchSetsRequest")
+var iXtiy = n("ListByteMatchSetsResponse")
+var iTTSw = n("ListGeoMatchSetsRequest")
+var iVBLU = n("ListGeoMatchSetsResponse")
+var i2JDZ = n("ListIPSetsRequest")
+var ikIgq = n("ListIPSetsResponse")
+var i5L7S = n("ListLoggingConfigurationsRequest")
+var iObKY = n("ListLoggingConfigurationsResponse")
+var i218S = n("ListRateBasedRulesRequest")
+var iqxnA = n("ListRateBasedRulesResponse")
+var iVKhX = n("ListRegexMatchSetsRequest")
+var ia84s = n("ListRegexMatchSetsResponse")
+var iaR5c = n("ListRegexPatternSetsRequest")
+var iqnoZ = n("ListRegexPatternSetsResponse")
+var ikIXW = n("ListRuleGroupsRequest")
+var ilf3j = n("ListRuleGroupsResponse")
+var in7j3 = n("ListRulesRequest")
+var iAQpE = n("ListRulesResponse")
+var i1HyY = n("ListSizeConstraintSetsRequest")
+var ioTKZ = n("ListSizeConstraintSetsResponse")
+var i8MO7 = n("ListSqlInjectionMatchSetsRequest")
+var ikcuc = n("ListSqlInjectionMatchSetsResponse")
+var i8qCq = n("ListSubscribedRuleGroupsRequest")
+var iVhDw = n("ListSubscribedRuleGroupsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iXICd = n("ListWebACLsRequest")
+var isJPt = n("ListWebACLsResponse")
+var iRM4x = n("ListXssMatchSetsRequest")
+var ihbp1 = n("ListXssMatchSetsResponse")
+var ieXKg = n("PutLoggingConfigurationRequest")
+var icD4x = n("PutLoggingConfigurationResponse")
+var iOtBJ = n("PutPermissionPolicyRequest")
+var iRyCb = n("PutPermissionPolicyResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iXWAI = n("UpdateByteMatchSetRequest")
+var iaicj = n("UpdateByteMatchSetResponse")
+var iQBpa = n("UpdateGeoMatchSetRequest")
+var iHbgp = n("UpdateGeoMatchSetResponse")
+var iUfaI = n("UpdateIPSetRequest")
+var i0RLs = n("UpdateIPSetResponse")
+var iUqJr = n("UpdateRateBasedRuleRequest")
+var iLEux = n("UpdateRateBasedRuleResponse")
+var iKWKm = n("UpdateRegexMatchSetRequest")
+var irHVv = n("UpdateRegexMatchSetResponse")
+var ihYRL = n("UpdateRegexPatternSetRequest")
+var iCw4M = n("UpdateRegexPatternSetResponse")
+var iOeZ3 = n("UpdateRuleGroupRequest")
+var icYe3 = n("UpdateRuleGroupResponse")
+var iMEfN = n("UpdateRuleRequest")
+var iI8F1 = n("UpdateRuleResponse")
+var isyTI = n("UpdateSizeConstraintSetRequest")
+var iw5bj = n("UpdateSizeConstraintSetResponse")
+var iw95K = n("UpdateSqlInjectionMatchSetRequest")
+var i0rO3 = n("UpdateSqlInjectionMatchSetResponse")
+var iw4GP = n("UpdateWebACLRequest")
+var i1Cyh = n("UpdateWebACLResponse")
+var iScb8 = n("UpdateXssMatchSetRequest")
+var iYeOA = n("UpdateXssMatchSetResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://waf.amazonaws.com/doc/2015-08-24/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mR3A0 = l(&soPoN, &sydIf, &sbYt9, &suaT7, &sEPVr, &srNau)
+var m7gJi = l(&shURc)
+var mPMBS = l(&s6xmL, &sJCmb, &sxtiZ)
+var mysKn = l(&si12x)
+var mFq8s = l(&sDES9, &shaUG)
+var m22MI = l(&sXaNB, &sfYFm)
+var mwdzt = l(&sV3ch)
+var mZ1vr = l(&sBr9r, &sw6UY, &sVjIZ, &sRQkm)
+var mehTT = l(&sYbJf)
+var mrtCI = l(&sV6se, &sNSnJ)
+var mS2gX = l(&sYLCu, &sm38N, &sh3UQ)
+var mbUk0 = l(&sZPsJ, &shTu7, &sZz8b, &sV4I4, &smxOp, &s2zAx)
+var mSQcj = l(&slGmb)
+var mEOFJ = l(&saqw1)
+var m7II9 = l(&sP0nV, &s4Pw9)
+var mlnGO = l(&sAVQU, &s2eiX)
+var miYlb = l(&sXZ9z)
+var m1tdd = l(&sJlKc)
+var m1y1p = lh(&h1y1p, &sTJ56, &s2GMc, &sm7QN, &sqKrO, &syTlk, &s1JeO, &sg1ED, &smBq8, &slpVR, &s0yxt, &swygC, &sokml, &sUYbz, &sdck2, &seUIM, &sPVwj, &sIXBC, &s0Eu6, &sdFUR, &srx8V, &sz0p2, &sZhFT, &sHknZ, &sHhfd, &sKWnE, &sNsq0, &sZRv4, &sDS4q, &spizn, &s3Idh, &sQdoJ, &sq6wS, &s8O00, &sYTQt, &sFX7v, &sa0sk, &sD14l, &spMVz, &sJe5C, &sN377, &skZeh, &sq8aH, &sYwM5, &sduiY, &sE44A, &s1jkD, &s2abZ, &s5fSh, &sivGG, &sYjp6, &s89vo, &sy63J, &sR5zn, &sbphA, &s1Nas, &sBCWm, &sPX5U, &sodFI, &skXfJ, &s7zGe, &suwNs, &s2Erg, &s3T7k, &sLpve, &s4o6r, &sDWHA, &snvtZ, &s5oJq, &sskVl, &sE7qr, &sM8sr, &sXloZ, &s61rh, &szO4q, &sfmuF, &sQeot, &sYiDn, &ssBT5, &sDKnA, &sHgG0, &s4qkr, &sRMTE, &sPfib, &sS9CC, &sM602, &szxxG, &sQc4K, &s4nmT, &sjDqB, &s2gK8, &sItnc, &ssVUJ, &sbZNr, &soWBW, &soD0Y, &sG0ss, &sl1vr, &sWrtL, &sSiuR, &s5gKw, &sj6RV, &sh03O, &s6ZFj, &sUIBq, &sdcC0, &s2yCY, &sa3f8, &ssprS, &s2fuv, &sCk29, &sWGmD, &sokXO, &sOVKN, &sIDYA, &sFQzg, &sCLU1, &sUDBe, &sL6V6, &soO7S, &sdWv3, &sLDhe, &sWiH0, &s11WD, &s2uIS, &s1bXk, &sBAvZ, &sFA25, &s1ZK9, &sCWQa, &srPkA, &sA6lG, &suACC, &sUA7N, &s6V5J, &sqzSd, &s2s4Q, &sYfct, &sNXW8, &sRJej, &s9sub, &sCXQk, &su3eR, &shVwU, &s4try, &smwxn, &sGQCa, &s4sb0, &ss2QD, &seOEk, &sctRR, &s3zyx, &sJE5X, &sU8wF, &sQJBJ, &s0CYr, &sXwgi, &szzC3, &s0sjr, &sVJar, &sK2D4, &s4wJO, &sXm4Q, &su41N, &sbNoy, &sFkz7, &sp7Qd, &sLM6g, &sX1zL, &sGqcN, &shKg4, &s2evQ, &sf8rC, &sNo9D, &srnjt, &s38Rh, &sE3Ie, &skaqb, &stV5L, &sHLH3, &sfjMy, &skhgz, &sH6Ga, &sSWws, &sO10Z, &sF7m7, &sAafA, &sB7rA, &sheTB, &s7Jbc, &s4k94, &snD8Z, &scXNF, &s7EVU, &sdBzk, &sJ12P, &sR2E5, &s0ViZ, &suDaa, &sULVL, &sAJUD, &smgqi, &sHSoV, &so148, &sHr6y, &sgY5J, &ssbve, &ssTZ5, &sc2aH, &srkip, &s2cdK, &sL80n, &sA1SX, &sdwIy, &sZbDo, &sFcw8, &sSTaj, &snOsi, &sTw1X, &supPv, &sGZ3D, &sjSSK, &sIjqS, &sdur6, &slMz7, &sJ5SI, &sPfPv, &sOHc3, &sdXFc, &sDSX7, &s8EQQ, &sgu0D, &sm1N6, &sfF2X, &sRN2Y, &sENBp, &sl4y2, &sGTD1, &s3iKM, &sw2zX, &sLXLH, &sUsaS, &sw6XE, &sW25K, &s88UT, &sJt7h, &sklgh, &sPSNt, &s16Uq, &slXdp)
+var mWi99 = l(&sGzP8, &sVkyG, &sdHul)
+var m4UO2 = l(&sLKPv)
+var m8N9o = l(&s0Ml2, &sXklA)
+var mvZiZ = l(&s0asm, &sFfVp)
+var myLdS = l(&sxQr9)
+var m2qyP = l(&sv30Y, &sx6jY)
+var mFRHy = l(&sxo3L)
+var me83n = l(&sIpF4, &saWEY, &srhQE, &sVTu1, &sy0uZ, &sI8vu)
+var m1xHB = l(&snDqL, &sQjSB, &sZpeO)
+var mnfBD = l(&sorOn, &s4a4Q)
+var mXfyg = l(&suBJe)
+var mYJB5 = l(&snjNd, &sfFf0)
+var mNoQC = l(&sfuC6)
+var meY6F = l(&spJxP, &sU3MF)
+var mRv5h = l(&s4qCV, &sW3y0)
+var mZ97n = l(&sCWuW)
+var mOQZQ = l(&snThl)
+var mNNZy = l(&suUfB, &ss1F0, &sQgiz)
+var meWsO = l(&sqzfJ)
+var mnaMW = l(&svfLO)
+var mrbIR = l(&sPwha, &snxDA, &sESnZ, &s715B, &sCbGu, &sWmoy, &sEPUa)
+var mn21K = l(&sgmIB, &sitKJ, &ssHum, &sPbvx, &sgAsH, &sruy6, &sf8PY)
+var mKIF0 = lh(&hKIF0, &sNpP7, &sACj3, &sSfKN, &sFeKx, &s2v8P, &seWCA, &sCJkO, &sOrRN, &sb25m, &sdHWC, &smyYr, &sWnJw, &s0bmb, &sbP8I, &s639q, &sxzph, &s5w9x, &sCcVv)
+var m4r6n = l(&sApUJ, &sU99k, &sdfK4, &sR8Wx)
+var mkRvF = l(&sYkO5, &sAgEY, &sIuRU, &sXdLf, &sJG2i)
+var mRAMw = l(&sD1La, &sEdLz, &s44iD)
+var mku5i = l(&sKbU2)
+var mzItt = l(&smcWU, &s8u52, &sEg7y, &sV3ME, &sI6Xw, &sUF8n, &sT4I7)
+var mn71S = l(&sy6c5, &sh2rF, &sfBRg, &sjMRn, &sMbfu, &s9pYV)
+var mMlJD = l(&scHIb)
+var mOVC5 = l(&sYtS0)
+var my16w = l(&sATIF, &sQTF6, &sIIc0)
+var mvv8n = l(&sdZRA)
+var mDyjr = l(&sNrPj, &sCpQc)
+var mAeNs = l(&swZmi, &s2IVB)
+var mzpTp = l(&sSIdD)
+var mwhUV = l(&s5rdq, &sZ8Wa, &s1R3X)
+var marJi = l(&sLvyl)
+var mpx4k = l(&sQnk6, &smMW6, &svVdM)
+var m2ZnF = l(&suN49)
+var mkMsU = l(&sgKWA, &s32VO)
+var mYqV1 = l(&sDKEK, &srxg1)
+var meQ84 = l(&sEZCs)
+var mcQsK = l(&sBxqU)
+var mBU3s = l(&sbpvv, &sdgt1, &sTeXh, &sQpvO)
+var m4xVx = l(&sICLt, &snRax, &sZuOY)
+var mFth5 = l(&sRtPV)
+var mYeoo = l(&sQT68, &slIPF)
+var mMGTi = l(&s0ZEP, &sZUIb)
+var mVo0J = l(&s2aeq)
+var mFeon = l(&swEGZ)
+var m0uSj = l(&sNaGd, &sjEQo)
+var mMmLt = l(&sZQxd, &sScwN)
+var mOwHW = l(&syjFN)
+var m4Im5 = l(&sYbMu, &syUOv, &s4BJJ, &sKIQZ, &sJDuN)
+var mIVnF = l(&szZhd)
+var m7zCg = l(&sroe3, &sirc8, &sAxsZ, &sIe44)
+var mIqrW = l(&sVAAl)
+var mLR3D = l(&s55Ox, &sxQNo, &sbKLv)
+var mimBU = l(&sVubI)
+var mcF5s = l(&swV2u, &sYaSE)
+var mgsym = l(&sU1ot, &s6Qzi)
+var mF1kT = l(&sIxPY)
+var mEAd6 = l(&sforx, &sH94d, &sdvyV)
+var mdhKF = l(&sjbRo)
+var mCKbK = l(&segG5, &sTdUL)
+var mzwXV = l(&sD4t9, &s7GX3)
+var m3kKI = l(&s5hxI)
+var mbcll = l(&sygCg, &sWkqA)
+var mFvjQ = l(&scSgv)
+var mRfP5 = l(&sETEx)
+var m27NW = l(&sOy3i, &sHrvw, &sdmYe)
+var m40B7 = l(&stmIz, &sevSQ)
+var m7ctH = l(&s4ZfJ, &sHKrl)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mpQZS = l(&sZn9r, &sq0u2, &sjVA5, &s7FjO, &s5PL4, &s2tyA)
+var mEY2p = l(&smgM8, &sJeiS)
+var msjqI = l(&sCbmG)
+var mFIXG = l(&sA3wH, &sTq2H, &sSuTY)
+var mV5D0 = l(&svMwP)
+var mhl81 = l(&sSFbS)
+var mXWiQ = l(&s8gkw, &sPaXo, &svYJX)
+var mMMXQ = l(&s08M7)
+var mAcen = l(&s6uYl)
+var m36ki = l(&sotJr, &s92yN, &sA0QU)
+var m58dr = l(&saFlk)
+var m2mzE = l(&sr8rl)
+var mCDv2 = l(&sasMA)
+var mYwBM = l(&snzPD)
+var mxBAp = l(&stRVN)
+var mZu4C = l(&sW6k4)
+var mzvbZ = l(&sri1W)
+var mIPkB = l(&sPrx8, &sNeGJ)
+var m1NIz = l(&s824Y)
+var mOm31 = l(&s98NU, &sQ1e0, &s7YVI)
+var mY4xO = l(&svlpM)
+var m0FQx = l(&sZtPc)
+var mSElW = l(&slHGh)
+var mKLKX = l(&soOQV)
+var mWxGr = l(&sS1yU)
+var meo0a = l(&sgvI3, &smiAX, &soAC2, &sUUfo, &sVR4F, &syWkV)
+var mKUIE = l(&saBJE)
+var mwbI5 = l(&sVMI2, &sxuaS)
+var mzwz4 = l(&smqkl, &shACz)
+var mGEVU = l(&sjslB)
+var mRMgv = l(&sKzPi, &sXCf6, &slS0A)
+var m5xt7 = l(&sZgPf)
+var mJOxQ = l(&sP4V4, &s6MSX)
+var mucjO = l(&s7j1H, &sw0S0)
+var mMhc0 = l(&sQ6Yc)
+var mFqNB = l(&sNIwM, &sgLJD)
+var m2Jcx = l(&sccQh)
+var mKfsA = l(&s5AjV, &sqgGt)
+var m8KQc = l(&s1lWY, &ssXKo)
+var mFNge = l(&sIGfd, &sOi0z)
+var meA9w = l(&sHq0u, &sY8KT)
+var mGHY6 = l(&spSUu, &sEwnv)
+var mk38e = l(&su6Yr, &sHUCD)
+var mOpg0 = l(&sL5Qd, &sf7mF, &sZUZP, &suD9K, &sabCc, &sBQTZ)
+var mZVWI = l(&sviLi, &sbE37)
+var meZf2 = l(&sv6LK, &sIxun)
+var m1izB = l(&s3SJb, &su13o)
+var mWR5Y = l(&sk55e, &sgCtp)
+var mp6pS = l(&s3wf1, &svzht)
+var mu8Wk = l(&snyDf, &s8wjC, &srhYa, &snzh1)
+var mdpPI = l(&sLPOr, &sLM6W)
+var muM6h = l(&sVZVf, &sGNW9, &sXC78, &slrfL)
+var mW76V = l(&srHrY, &s0Pfo)
+var mUTGL = l(&sI4ew, &shB4D)
+var mjaX7 = l(&sYJoM, &slheK)
+var muFMb = l(&s1453, &sOZdH)
+var mQW46 = l(&s38cu, &sIBZW)
+var mLyjR = l(&s0CAB, &sMyL5, &s48JN, &s5Tlv, &s07WW)
+var mNJ6O = l(&ssVn5, &sSO1k, &sRS3G)
+var muHfO = l(&sWPrn)
+var mMyaG = l(&sNRND, &sJXh7)
+var mMtzD = l(&s29Zc, &s5BjY)
+var mcl9R = l(&sMoCW, &sWcsJ)
+var mHX3A = l(&sKOoY, &sDLC6)
+var mkw8f = l(&sb1rC)
+var mCdNh = l(&sl3tO, &sMk49)
+var mEuyH = l(&sTIxt)
+var mmM9b = l(&svz1d, &sIjIh)
+var mARDk = l(&sBmnO)
+var ms5s6 = l(&s1rcl)
+var mkBpm = l(&s82Zz)
+var mli4G = l(&ssONX, &s3uXl)
+var mvXeG = l(&sabCq)
+var mGBUp = l(&sASS2, &sIcPQ)
+var mFBVc = l(&sqJfs)
+var mHRyK = l(&sXz3U, &s7iLx)
+var mS7Le = l(&sZMhl)
+var mPPUb = l(&sWm2j, &saXFY)
+var mi0uv = l(&sTZY8)
+var mfekd = l(&sfRLk, &sdtWB)
+var msf9E = l(&sk3Ej)
+var m5YGJ = l(&sgVvz, &sls52)
+var miQh0 = l(&sxE6z)
+var m7YPs = l(&snItC, &siKj7)
+var mugOh = l(&s2HC0)
+var mmcJ2 = l(&srLyV, &sTnGl)
+var mXV1N = l(&sHXcw)
+var mk5RW = l(&sslkr, &suY3X)
+var mimZR = l(&sZ9p7)
+var mwX8e = l(&scLMg)
+var moQzB = l(&soGHw)
+var miKHD = l(&sWWqY)
+var mDrsy = l(&s66CP)
+var m1tQ7 = l(&s6a5p)
+var mSQYv = l(&sz2n3)
+var mT4Vx = l(&sKLCD)
+var ms2Wa = l(&s06cM)
+var mOGEB = l(&sn6cl)
+var mPQwP = l(&ski46)
+var mBCJF = l(&sLVU6)
+var mab1c = l(&s6FxW)
+var mGA6u = l(&skTgJ)
+var mffjh = l(&sW2WA)
+var mqEMK = l(&sRKIo, &sLhM7)
+var mlHgD = l(&sr4hD, &sDYbK)
+var m47Rj = l(&sq7EY)
+var m5AHS = l(&sSfwk)
+var mCTkc = l(&ss8Nt)
+var mqt5C = l(&sbVzt)
+var mEC34 = l(&sofjL)
+var mXktI = l(&sI7ij)
+var mDWa2 = l(&sKCbJ)
+var mHnlU = l(&sWEkL)
+var mN6fF = l(&s390Z)
+var mos2E = l(&s3f6s, &s1l1A, &sxEVp, &sG28Y)
+var mxCSX = l(&sjHHW, &s9w8G, &s6uTC)
+var mYjDc = l(&sogO9)
+var m53eN = l(&sUsWn)
+var m9Y0C = l(&sRVQ5)
+var m3zqX = l(&sYu5a)
+var mkmXx = l(&s7m0o)
+var m4SWN = l(&sx5SF)
+var mb2Hk = l(&sG0GK)
+var mS86m = l(&sqhv8)
+var maedf = l(&s6ajq, &sRDdu, &swKu1)
+var m2Ury = l(&sSuvn, &snWDp)
+var mzhVz = l(&sx9yD, &seKWl)
+var mXtiy = l(&snsV1, &sGf1V)
+var mTTSw = l(&sfi4d, &ssWup)
+var mVBLU = l(&s3dUG, &ssCB9)
+var m2JDZ = l(&sMOWN, &sCuAH)
+var mkIgq = l(&s649Y, &sUdgS)
+var m5L7S = l(&sGa5f, &shdP0)
+var mObKY = l(&s1GbC, &sjqkm)
+var m218S = l(&s4gdP, &sBi3K)
+var mqxnA = l(&sNgTO, &sddbu)
+var mVKhX = l(&si44t, &s4yfF)
+var ma84s = l(&sH6pw, &sEJOs)
+var maR5c = l(&sOlrZ, &s1ibv)
+var mqnoZ = l(&sdKjO, &sgixR)
+var mkIXW = l(&swmIu, &sD4TX)
+var mlf3j = l(&syJEy, &sFZhb)
+var mn7j3 = l(&sZWI8, &s1hX2)
+var mAQpE = l(&snJMW, &sPWBm)
+var m1HyY = l(&sy1AB, &s6M9s)
+var moTKZ = l(&sUdpF, &sWQC9)
+var m8MO7 = l(&sOE5s, &sojEJ)
+var mkcuc = l(&s9YTz, &sLZ6X)
+var m8qCq = l(&s1dgQ, &szzfs)
+var mVhDw = l(&sOuLW, &shNuL)
+var mhTxW = l(&sigID, &sgVMR, &sDOAh)
+var mafXZ = l(&sWAzk, &sNSyR)
+var mXICd = l(&sgarX, &sLsvq)
+var msJPt = l(&sswC2, &s2QTx)
+var mRM4x = l(&s8GBv, &sCZBZ)
+var mhbp1 = l(&sIrKt, &spgqh)
+var meXKg = l(&s2kvr)
+var mcD4x = l(&sfxOM)
+var mOtBJ = l(&szjCj, &sMxXS)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mXWAI = l(&s5cm7, &sulJ9, &sGAzp)
+var maicj = l(&svnQH)
+var mQBpa = l(&sJwGK, &sLDwW, &sxZor)
+var mHbgp = l(&sY84t)
+var mUfaI = l(&saxCb, &s1Y6F, &s1Tvl)
+var m0RLs = l(&sdQ47)
+var mUqJr = l(&skcEW, &sjg7f, &sonTQ, &s5Hp6)
+var mLEux = l(&sD7BP)
+var mKWKm = l(&sNwbH, &s98H2, &sKEXx)
+var mrHVv = l(&sOUUl)
+var mhYRL = l(&s6AT6, &sfOPM, &sasi2)
+var mCw4M = l(&sAHmO)
+var mOeZ3 = l(&s3xAp, &szrGU, &sRci8)
+var mcYe3 = l(&s1Uy9)
+var mMEfN = l(&sdgvy, &svgbu, &sTcGu)
+var mI8F1 = l(&sSbHN)
+var msyTI = l(&sw0yJ, &s1Vho, &s0aHl)
+var mw5bj = l(&sWR1b)
+var mw95K = l(&sNLJr, &sj5XY, &sueon)
+var m0rO3 = l(&sHaiM)
+var mw4GP = l(&seKSe, &shVTl, &s6BGM, &sSsmj)
+var m1Cyh = l(&sHU4R)
+var mScb8 = l(&sD7jm, &skd0Q, &skPMT)
+var mYeOA = l(&sa00D)
+
+var h1y1p = smithy.MemberHash{Seed: 2039, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 17, 211, 0, 0, 0, 0, 0, 0, 51, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0,
@@ -2078,2821 +1304,2821 @@ var hGeoMatchConstraintValue = smithy.MemberHash{Seed: 2039, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 92, 0, 0, 0, 0, 113, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hParameterExceptionField = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hKIF0 = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 16, 15, 0, 0, 3, 4, 0, 0, 0, 0, 8, 0,
 	0, 0, 0, 6, 7, 13, 0, 0, 0, 0, 14, 0, 10, 0, 0, 0, 0, 12, 0, 0, 0, 17, 1, 5,
 	0, 0, 11, 0, 0, 0, 9, 0, 0, 0, 0, 18, 0, 0, 0, 0,
 }}
 
-var sCreateByteMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateByteMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eCreateByteMatchSet})
-var sCreateGeoMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGeoMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eCreateGeoMatchSet})
-var sCreateIPSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIPSet, Type: smithy.ShapeTypeOperation, Ext: &eCreateIPSet})
-var sCreateRateBasedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRateBasedRule, Type: smithy.ShapeTypeOperation, Ext: &eCreateRateBasedRule})
-var sCreateRegexMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRegexMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eCreateRegexMatchSet})
-var sCreateRegexPatternSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRegexPatternSet, Type: smithy.ShapeTypeOperation, Ext: &eCreateRegexPatternSet})
-var sCreateRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRule, Type: smithy.ShapeTypeOperation, Ext: &eCreateRule})
-var sCreateRuleGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateRuleGroup})
-var sCreateSizeConstraintSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSizeConstraintSet, Type: smithy.ShapeTypeOperation, Ext: &eCreateSizeConstraintSet})
-var sCreateSqlInjectionMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSqlInjectionMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eCreateSqlInjectionMatchSet})
-var sCreateWebACL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebACL, Type: smithy.ShapeTypeOperation, Ext: &eCreateWebACL})
-var sCreateWebACLMigrationStack = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebACLMigrationStack, Type: smithy.ShapeTypeOperation, Ext: &eCreateWebACLMigrationStack})
-var sCreateXssMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateXssMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eCreateXssMatchSet})
-var sDeleteByteMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteByteMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteByteMatchSet})
-var sDeleteGeoMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGeoMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteGeoMatchSet})
-var sDeleteIPSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIPSet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIPSet})
-var sDeleteLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoggingConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLoggingConfiguration})
-var sDeletePermissionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePermissionPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeletePermissionPolicy})
-var sDeleteRateBasedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRateBasedRule, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRateBasedRule})
-var sDeleteRegexMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRegexMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRegexMatchSet})
-var sDeleteRegexPatternSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRegexPatternSet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRegexPatternSet})
-var sDeleteRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRule, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRule})
-var sDeleteRuleGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleGroup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRuleGroup})
-var sDeleteSizeConstraintSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSizeConstraintSet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSizeConstraintSet})
-var sDeleteSqlInjectionMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSqlInjectionMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSqlInjectionMatchSet})
-var sDeleteWebACL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebACL, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWebACL})
-var sDeleteXssMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteXssMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteXssMatchSet})
-var sGetByteMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetByteMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eGetByteMatchSet})
-var sGetChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChangeToken, Type: smithy.ShapeTypeOperation, Ext: &eGetChangeToken})
-var sGetChangeTokenStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChangeTokenStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetChangeTokenStatus})
-var sGetGeoMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGeoMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eGetGeoMatchSet})
-var sGetIPSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIPSet, Type: smithy.ShapeTypeOperation, Ext: &eGetIPSet})
-var sGetLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLoggingConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eGetLoggingConfiguration})
-var sGetPermissionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPermissionPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetPermissionPolicy})
-var sGetRateBasedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRateBasedRule, Type: smithy.ShapeTypeOperation, Ext: &eGetRateBasedRule})
-var sGetRateBasedRuleManagedKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRateBasedRuleManagedKeys, Type: smithy.ShapeTypeOperation, Ext: &eGetRateBasedRuleManagedKeys})
-var sGetRegexMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegexMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eGetRegexMatchSet})
-var sGetRegexPatternSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegexPatternSet, Type: smithy.ShapeTypeOperation, Ext: &eGetRegexPatternSet})
-var sGetRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRule, Type: smithy.ShapeTypeOperation, Ext: &eGetRule})
-var sGetRuleGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleGroup, Type: smithy.ShapeTypeOperation, Ext: &eGetRuleGroup})
-var sGetSampledRequests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSampledRequests, Type: smithy.ShapeTypeOperation, Ext: &eGetSampledRequests})
-var sGetSizeConstraintSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSizeConstraintSet, Type: smithy.ShapeTypeOperation, Ext: &eGetSizeConstraintSet})
-var sGetSqlInjectionMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSqlInjectionMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eGetSqlInjectionMatchSet})
-var sGetWebACL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebACL, Type: smithy.ShapeTypeOperation, Ext: &eGetWebACL})
-var sGetXssMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetXssMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eGetXssMatchSet})
-var sListActivatedRulesInRuleGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActivatedRulesInRuleGroup, Type: smithy.ShapeTypeOperation, Ext: &eListActivatedRulesInRuleGroup})
-var sListByteMatchSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListByteMatchSets, Type: smithy.ShapeTypeOperation, Ext: &eListByteMatchSets})
-var sListGeoMatchSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeoMatchSets, Type: smithy.ShapeTypeOperation, Ext: &eListGeoMatchSets})
-var sListIPSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIPSets, Type: smithy.ShapeTypeOperation, Ext: &eListIPSets})
-var sListLoggingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLoggingConfigurations, Type: smithy.ShapeTypeOperation, Ext: &eListLoggingConfigurations})
-var sListRateBasedRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRateBasedRules, Type: smithy.ShapeTypeOperation, Ext: &eListRateBasedRules})
-var sListRegexMatchSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegexMatchSets, Type: smithy.ShapeTypeOperation, Ext: &eListRegexMatchSets})
-var sListRegexPatternSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegexPatternSets, Type: smithy.ShapeTypeOperation, Ext: &eListRegexPatternSets})
-var sListRuleGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleGroups, Type: smithy.ShapeTypeOperation, Ext: &eListRuleGroups})
-var sListRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRules, Type: smithy.ShapeTypeOperation, Ext: &eListRules})
-var sListSizeConstraintSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSizeConstraintSets, Type: smithy.ShapeTypeOperation, Ext: &eListSizeConstraintSets})
-var sListSqlInjectionMatchSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSqlInjectionMatchSets, Type: smithy.ShapeTypeOperation, Ext: &eListSqlInjectionMatchSets})
-var sListSubscribedRuleGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscribedRuleGroups, Type: smithy.ShapeTypeOperation, Ext: &eListSubscribedRuleGroups})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListWebACLs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebACLs, Type: smithy.ShapeTypeOperation, Ext: &eListWebACLs})
-var sListXssMatchSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListXssMatchSets, Type: smithy.ShapeTypeOperation, Ext: &eListXssMatchSets})
-var sPutLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLoggingConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutLoggingConfiguration})
-var sPutPermissionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPermissionPolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutPermissionPolicy})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateByteMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateByteMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eUpdateByteMatchSet})
-var sUpdateGeoMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGeoMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eUpdateGeoMatchSet})
-var sUpdateIPSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIPSet, Type: smithy.ShapeTypeOperation, Ext: &eUpdateIPSet})
-var sUpdateRateBasedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRateBasedRule, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRateBasedRule})
-var sUpdateRegexMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRegexMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRegexMatchSet})
-var sUpdateRegexPatternSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRegexPatternSet, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRegexPatternSet})
-var sUpdateRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRule, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRule})
-var sUpdateRuleGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleGroup, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRuleGroup})
-var sUpdateSizeConstraintSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSizeConstraintSet, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSizeConstraintSet})
-var sUpdateSqlInjectionMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSqlInjectionMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSqlInjectionMatchSet})
-var sUpdateWebACL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebACL, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWebACL})
-var sUpdateXssMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateXssMatchSet, Type: smithy.ShapeTypeOperation, Ext: &eUpdateXssMatchSet})
-var s_AWSWAF_20150824 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSWAF_20150824, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_AWSWAF_20150824})
-var s_Action = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Action, Type: smithy.ShapeTypeString, Ext: &e_Action})
-var sActivatedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivatedRule, Members: &mActivatedRule, Type: smithy.ShapeTypeStructure, Ext: &eActivatedRule})
-var sActivatedRule_Priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Priority", ID: &i_RulePriority, Type: smithy.ShapeTypeInteger, Ext: &eActivatedRule_Priority})
-var sActivatedRule_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eActivatedRule_RuleId})
-var sActivatedRule_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iWafAction, Members: &mWafAction, Type: smithy.ShapeTypeStructure, Ext: &eActivatedRule_Action})
-var sActivatedRule_OverrideAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OverrideAction", ID: &iWafOverrideAction, Members: &mWafOverrideAction, Type: smithy.ShapeTypeStructure, Ext: &eActivatedRule_OverrideAction})
-var sActivatedRule_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iWafRuleType, Members: &mWafRuleType, Type: smithy.ShapeTypeEnum, Ext: &eActivatedRule_Type})
-var sActivatedRule_ExcludedRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludedRules", ID: &i_ExcludedRules, Members: &m_ExcludedRules, Type: smithy.ShapeTypeList, Ext: &eActivatedRule_ExcludedRules})
-var s_ActivatedRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivatedRules, Members: &m_ActivatedRules, Type: smithy.ShapeTypeList, Ext: &e_ActivatedRules})
-var s_ActivatedRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iActivatedRule, Members: &mActivatedRule, Type: smithy.ShapeTypeStructure, Ext: &e_ActivatedRules_member})
-var sByteMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iByteMatchSet, Members: &mByteMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eByteMatchSet})
-var sByteMatchSet_ByteMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByteMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eByteMatchSet_ByteMatchSetId})
-var sByteMatchSet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eByteMatchSet_Name})
-var sByteMatchSet_ByteMatchTuples = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByteMatchTuples", ID: &i_ByteMatchTuples, Members: &m_ByteMatchTuples, Type: smithy.ShapeTypeList, Ext: &eByteMatchSet_ByteMatchTuples})
-var s_ByteMatchSetSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ByteMatchSetSummaries, Members: &m_ByteMatchSetSummaries, Type: smithy.ShapeTypeList, Ext: &e_ByteMatchSetSummaries})
-var s_ByteMatchSetSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iByteMatchSetSummary, Members: &mByteMatchSetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ByteMatchSetSummaries_member})
-var sByteMatchSetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iByteMatchSetSummary, Members: &mByteMatchSetSummary, Type: smithy.ShapeTypeStructure, Ext: &eByteMatchSetSummary})
-var sByteMatchSetSummary_ByteMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByteMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eByteMatchSetSummary_ByteMatchSetId})
-var sByteMatchSetSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eByteMatchSetSummary_Name})
-var sByteMatchSetUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iByteMatchSetUpdate, Members: &mByteMatchSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &eByteMatchSetUpdate})
-var sByteMatchSetUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eByteMatchSetUpdate_Action})
-var sByteMatchSetUpdate_ByteMatchTuple = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByteMatchTuple", ID: &iByteMatchTuple, Members: &mByteMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &eByteMatchSetUpdate_ByteMatchTuple})
-var s_ByteMatchSetUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ByteMatchSetUpdates, Members: &m_ByteMatchSetUpdates, Type: smithy.ShapeTypeList, Ext: &e_ByteMatchSetUpdates})
-var s_ByteMatchSetUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iByteMatchSetUpdate, Members: &mByteMatchSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_ByteMatchSetUpdates_member})
-var s_ByteMatchTargetString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ByteMatchTargetString, Type: smithy.ShapeTypeBlob, Ext: &e_ByteMatchTargetString})
-var sByteMatchTuple = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iByteMatchTuple, Members: &mByteMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &eByteMatchTuple})
-var sByteMatchTuple_FieldToMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldToMatch", ID: &iFieldToMatch, Members: &mFieldToMatch, Type: smithy.ShapeTypeStructure, Ext: &eByteMatchTuple_FieldToMatch})
-var sByteMatchTuple_TargetString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetString", ID: &i_ByteMatchTargetString, Type: smithy.ShapeTypeBlob, Ext: &eByteMatchTuple_TargetString})
-var sByteMatchTuple_TextTransformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextTransformation", ID: &iTextTransformation, Members: &mTextTransformation, Type: smithy.ShapeTypeEnum, Ext: &eByteMatchTuple_TextTransformation})
-var sByteMatchTuple_PositionalConstraint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PositionalConstraint", ID: &iPositionalConstraint, Members: &mPositionalConstraint, Type: smithy.ShapeTypeEnum, Ext: &eByteMatchTuple_PositionalConstraint})
-var s_ByteMatchTuples = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ByteMatchTuples, Members: &m_ByteMatchTuples, Type: smithy.ShapeTypeList, Ext: &e_ByteMatchTuples})
-var s_ByteMatchTuples_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iByteMatchTuple, Members: &mByteMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &e_ByteMatchTuples_member})
-var sChangeAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eChangeAction})
-var sChangeAction_INSERT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSERT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChangeAction_INSERT})
-var sChangeAction_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChangeAction_DELETE})
-var s_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &e_ChangeToken})
-var sChangeTokenStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChangeTokenStatus, Members: &mChangeTokenStatus, Type: smithy.ShapeTypeEnum, Ext: &eChangeTokenStatus})
-var sChangeTokenStatus_PROVISIONED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVISIONED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChangeTokenStatus_PROVISIONED})
-var sChangeTokenStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChangeTokenStatus_PENDING})
-var sChangeTokenStatus_INSYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChangeTokenStatus_INSYNC})
-var sComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eComparisonOperator})
-var sComparisonOperator_EQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_EQ})
-var sComparisonOperator_NE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_NE})
-var sComparisonOperator_LE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_LE})
-var sComparisonOperator_LT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_LT})
-var sComparisonOperator_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_GE})
-var sComparisonOperator_GT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_GT})
-var s_Country = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Country, Type: smithy.ShapeTypeString, Ext: &e_Country})
-var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
-var s_ErrorReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorReason, Type: smithy.ShapeTypeString, Ext: &e_ErrorReason})
-var sExcludedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExcludedRule, Members: &mExcludedRule, Type: smithy.ShapeTypeStructure, Ext: &eExcludedRule})
-var sExcludedRule_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eExcludedRule_RuleId})
-var s_ExcludedRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExcludedRules, Members: &m_ExcludedRules, Type: smithy.ShapeTypeList, Ext: &e_ExcludedRules})
-var s_ExcludedRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExcludedRule, Members: &mExcludedRule, Type: smithy.ShapeTypeStructure, Ext: &e_ExcludedRules_member})
-var sFieldToMatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldToMatch, Members: &mFieldToMatch, Type: smithy.ShapeTypeStructure, Ext: &eFieldToMatch})
-var sFieldToMatch_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iMatchFieldType, Members: &mMatchFieldType, Type: smithy.ShapeTypeEnum, Ext: &eFieldToMatch_Type})
-var sFieldToMatch_Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Data", ID: &i_MatchFieldData, Type: smithy.ShapeTypeString, Ext: &eFieldToMatch_Data})
-var sGeoMatchConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeoMatchConstraint, Members: &mGeoMatchConstraint, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraint})
-var sGeoMatchConstraint_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iGeoMatchConstraintType, Members: &mGeoMatchConstraintType, Type: smithy.ShapeTypeEnum, Ext: &eGeoMatchConstraint_Type})
-var sGeoMatchConstraint_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &iGeoMatchConstraintValue, Members: &mGeoMatchConstraintValue, Type: smithy.ShapeTypeEnum, Ext: &eGeoMatchConstraint_Value})
-var s_GeoMatchConstraints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeoMatchConstraints, Members: &m_GeoMatchConstraints, Type: smithy.ShapeTypeList, Ext: &e_GeoMatchConstraints})
-var s_GeoMatchConstraints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGeoMatchConstraint, Members: &mGeoMatchConstraint, Type: smithy.ShapeTypeStructure, Ext: &e_GeoMatchConstraints_member})
-var sGeoMatchConstraintType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeoMatchConstraintType, Members: &mGeoMatchConstraintType, Type: smithy.ShapeTypeEnum, Ext: &eGeoMatchConstraintType})
-var sGeoMatchConstraintType_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintType_Country})
-var sGeoMatchConstraintValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeoMatchConstraintValue, Members: &mGeoMatchConstraintValue, Type: smithy.ShapeTypeEnum, Ext: &eGeoMatchConstraintValue})
-var sGeoMatchConstraintValue_AF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AF})
-var sGeoMatchConstraintValue_AX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AX})
-var sGeoMatchConstraintValue_AL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AL})
-var sGeoMatchConstraintValue_DZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_DZ})
-var sGeoMatchConstraintValue_AS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AS})
-var sGeoMatchConstraintValue_AD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AD})
-var sGeoMatchConstraintValue_AO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AO})
-var sGeoMatchConstraintValue_AI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AI})
-var sGeoMatchConstraintValue_AQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AQ})
-var sGeoMatchConstraintValue_AG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AG})
-var sGeoMatchConstraintValue_AR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AR})
-var sGeoMatchConstraintValue_AM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AM})
-var sGeoMatchConstraintValue_AW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AW})
-var sGeoMatchConstraintValue_AU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AU})
-var sGeoMatchConstraintValue_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AT})
-var sGeoMatchConstraintValue_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AZ})
-var sGeoMatchConstraintValue_BS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BS})
-var sGeoMatchConstraintValue_BH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BH})
-var sGeoMatchConstraintValue_BD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BD})
-var sGeoMatchConstraintValue_BB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BB})
-var sGeoMatchConstraintValue_BY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BY})
-var sGeoMatchConstraintValue_BE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BE})
-var sGeoMatchConstraintValue_BZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BZ})
-var sGeoMatchConstraintValue_BJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BJ})
-var sGeoMatchConstraintValue_BM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BM})
-var sGeoMatchConstraintValue_BT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BT})
-var sGeoMatchConstraintValue_BO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BO})
-var sGeoMatchConstraintValue_BQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BQ})
-var sGeoMatchConstraintValue_BA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BA})
-var sGeoMatchConstraintValue_BW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BW})
-var sGeoMatchConstraintValue_BV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BV})
-var sGeoMatchConstraintValue_BR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BR})
-var sGeoMatchConstraintValue_IO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_IO})
-var sGeoMatchConstraintValue_BN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BN})
-var sGeoMatchConstraintValue_BG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BG})
-var sGeoMatchConstraintValue_BF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BF})
-var sGeoMatchConstraintValue_BI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BI})
-var sGeoMatchConstraintValue_KH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KH})
-var sGeoMatchConstraintValue_CM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CM})
-var sGeoMatchConstraintValue_CA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CA})
-var sGeoMatchConstraintValue_CV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CV})
-var sGeoMatchConstraintValue_KY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KY})
-var sGeoMatchConstraintValue_CF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CF})
-var sGeoMatchConstraintValue_TD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TD})
-var sGeoMatchConstraintValue_CL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CL})
-var sGeoMatchConstraintValue_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CN})
-var sGeoMatchConstraintValue_CX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CX})
-var sGeoMatchConstraintValue_CC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CC})
-var sGeoMatchConstraintValue_CO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CO})
-var sGeoMatchConstraintValue_KM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KM})
-var sGeoMatchConstraintValue_CG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CG})
-var sGeoMatchConstraintValue_CD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CD})
-var sGeoMatchConstraintValue_CK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CK})
-var sGeoMatchConstraintValue_CR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CR})
-var sGeoMatchConstraintValue_CI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CI})
-var sGeoMatchConstraintValue_HR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_HR})
-var sGeoMatchConstraintValue_CU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CU})
-var sGeoMatchConstraintValue_CW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CW})
-var sGeoMatchConstraintValue_CY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CY})
-var sGeoMatchConstraintValue_CZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CZ})
-var sGeoMatchConstraintValue_DK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_DK})
-var sGeoMatchConstraintValue_DJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_DJ})
-var sGeoMatchConstraintValue_DM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_DM})
-var sGeoMatchConstraintValue_DO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_DO})
-var sGeoMatchConstraintValue_EC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_EC})
-var sGeoMatchConstraintValue_EG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_EG})
-var sGeoMatchConstraintValue_SV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SV})
-var sGeoMatchConstraintValue_GQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GQ})
-var sGeoMatchConstraintValue_ER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_ER})
-var sGeoMatchConstraintValue_EE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_EE})
-var sGeoMatchConstraintValue_ET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_ET})
-var sGeoMatchConstraintValue_FK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_FK})
-var sGeoMatchConstraintValue_FO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_FO})
-var sGeoMatchConstraintValue_FJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_FJ})
-var sGeoMatchConstraintValue_FI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_FI})
-var sGeoMatchConstraintValue_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_FR})
-var sGeoMatchConstraintValue_GF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GF})
-var sGeoMatchConstraintValue_PF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PF})
-var sGeoMatchConstraintValue_TF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TF})
-var sGeoMatchConstraintValue_GA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GA})
-var sGeoMatchConstraintValue_GM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GM})
-var sGeoMatchConstraintValue_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GE})
-var sGeoMatchConstraintValue_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_DE})
-var sGeoMatchConstraintValue_GH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GH})
-var sGeoMatchConstraintValue_GI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GI})
-var sGeoMatchConstraintValue_GR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GR})
-var sGeoMatchConstraintValue_GL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GL})
-var sGeoMatchConstraintValue_GD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GD})
-var sGeoMatchConstraintValue_GP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GP})
-var sGeoMatchConstraintValue_GU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GU})
-var sGeoMatchConstraintValue_GT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GT})
-var sGeoMatchConstraintValue_GG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GG})
-var sGeoMatchConstraintValue_GN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GN})
-var sGeoMatchConstraintValue_GW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GW})
-var sGeoMatchConstraintValue_GY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GY})
-var sGeoMatchConstraintValue_HT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_HT})
-var sGeoMatchConstraintValue_HM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_HM})
-var sGeoMatchConstraintValue_VA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_VA})
-var sGeoMatchConstraintValue_HN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_HN})
-var sGeoMatchConstraintValue_HK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_HK})
-var sGeoMatchConstraintValue_HU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_HU})
-var sGeoMatchConstraintValue_IS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_IS})
-var sGeoMatchConstraintValue_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_IN})
-var sGeoMatchConstraintValue_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_ID})
-var sGeoMatchConstraintValue_IR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_IR})
-var sGeoMatchConstraintValue_IQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_IQ})
-var sGeoMatchConstraintValue_IE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_IE})
-var sGeoMatchConstraintValue_IM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_IM})
-var sGeoMatchConstraintValue_IL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_IL})
-var sGeoMatchConstraintValue_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_IT})
-var sGeoMatchConstraintValue_JM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_JM})
-var sGeoMatchConstraintValue_JP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_JP})
-var sGeoMatchConstraintValue_JE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_JE})
-var sGeoMatchConstraintValue_JO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_JO})
-var sGeoMatchConstraintValue_KZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KZ})
-var sGeoMatchConstraintValue_KE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KE})
-var sGeoMatchConstraintValue_KI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KI})
-var sGeoMatchConstraintValue_KP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KP})
-var sGeoMatchConstraintValue_KR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KR})
-var sGeoMatchConstraintValue_KW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KW})
-var sGeoMatchConstraintValue_KG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KG})
-var sGeoMatchConstraintValue_LA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LA})
-var sGeoMatchConstraintValue_LV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LV})
-var sGeoMatchConstraintValue_LB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LB})
-var sGeoMatchConstraintValue_LS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LS})
-var sGeoMatchConstraintValue_LR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LR})
-var sGeoMatchConstraintValue_LY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LY})
-var sGeoMatchConstraintValue_LI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LI})
-var sGeoMatchConstraintValue_LT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LT})
-var sGeoMatchConstraintValue_LU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LU})
-var sGeoMatchConstraintValue_MO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MO})
-var sGeoMatchConstraintValue_MK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MK})
-var sGeoMatchConstraintValue_MG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MG})
-var sGeoMatchConstraintValue_MW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MW})
-var sGeoMatchConstraintValue_MY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MY})
-var sGeoMatchConstraintValue_MV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MV})
-var sGeoMatchConstraintValue_ML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_ML})
-var sGeoMatchConstraintValue_MT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MT})
-var sGeoMatchConstraintValue_MH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MH})
-var sGeoMatchConstraintValue_MQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MQ})
-var sGeoMatchConstraintValue_MR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MR})
-var sGeoMatchConstraintValue_MU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MU})
-var sGeoMatchConstraintValue_YT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_YT})
-var sGeoMatchConstraintValue_MX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MX})
-var sGeoMatchConstraintValue_FM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_FM})
-var sGeoMatchConstraintValue_MD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MD})
-var sGeoMatchConstraintValue_MC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MC})
-var sGeoMatchConstraintValue_MN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MN})
-var sGeoMatchConstraintValue_ME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_ME})
-var sGeoMatchConstraintValue_MS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MS})
-var sGeoMatchConstraintValue_MA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MA})
-var sGeoMatchConstraintValue_MZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MZ})
-var sGeoMatchConstraintValue_MM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MM})
-var sGeoMatchConstraintValue_NA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NA})
-var sGeoMatchConstraintValue_NR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NR})
-var sGeoMatchConstraintValue_NP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NP})
-var sGeoMatchConstraintValue_NL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NL})
-var sGeoMatchConstraintValue_NC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NC})
-var sGeoMatchConstraintValue_NZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NZ})
-var sGeoMatchConstraintValue_NI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NI})
-var sGeoMatchConstraintValue_NE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NE})
-var sGeoMatchConstraintValue_NG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NG})
-var sGeoMatchConstraintValue_NU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NU})
-var sGeoMatchConstraintValue_NF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NF})
-var sGeoMatchConstraintValue_MP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MP})
-var sGeoMatchConstraintValue_NO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_NO})
-var sGeoMatchConstraintValue_OM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_OM})
-var sGeoMatchConstraintValue_PK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PK})
-var sGeoMatchConstraintValue_PW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PW})
-var sGeoMatchConstraintValue_PS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PS})
-var sGeoMatchConstraintValue_PA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PA})
-var sGeoMatchConstraintValue_PG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PG})
-var sGeoMatchConstraintValue_PY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PY})
-var sGeoMatchConstraintValue_PE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PE})
-var sGeoMatchConstraintValue_PH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PH})
-var sGeoMatchConstraintValue_PN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PN})
-var sGeoMatchConstraintValue_PL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PL})
-var sGeoMatchConstraintValue_PT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PT})
-var sGeoMatchConstraintValue_PR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PR})
-var sGeoMatchConstraintValue_QA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_QA})
-var sGeoMatchConstraintValue_RE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_RE})
-var sGeoMatchConstraintValue_RO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_RO})
-var sGeoMatchConstraintValue_RU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_RU})
-var sGeoMatchConstraintValue_RW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_RW})
-var sGeoMatchConstraintValue_BL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_BL})
-var sGeoMatchConstraintValue_SH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SH})
-var sGeoMatchConstraintValue_KN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_KN})
-var sGeoMatchConstraintValue_LC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LC})
-var sGeoMatchConstraintValue_MF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_MF})
-var sGeoMatchConstraintValue_PM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_PM})
-var sGeoMatchConstraintValue_VC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_VC})
-var sGeoMatchConstraintValue_WS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_WS})
-var sGeoMatchConstraintValue_SM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SM})
-var sGeoMatchConstraintValue_ST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_ST})
-var sGeoMatchConstraintValue_SA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SA})
-var sGeoMatchConstraintValue_SN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SN})
-var sGeoMatchConstraintValue_RS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_RS})
-var sGeoMatchConstraintValue_SC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SC})
-var sGeoMatchConstraintValue_SL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SL})
-var sGeoMatchConstraintValue_SG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SG})
-var sGeoMatchConstraintValue_SX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SX})
-var sGeoMatchConstraintValue_SK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SK})
-var sGeoMatchConstraintValue_SI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SI})
-var sGeoMatchConstraintValue_SB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SB})
-var sGeoMatchConstraintValue_SO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SO})
-var sGeoMatchConstraintValue_ZA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_ZA})
-var sGeoMatchConstraintValue_GS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GS})
-var sGeoMatchConstraintValue_SS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SS})
-var sGeoMatchConstraintValue_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_ES})
-var sGeoMatchConstraintValue_LK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_LK})
-var sGeoMatchConstraintValue_SD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SD})
-var sGeoMatchConstraintValue_SR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SR})
-var sGeoMatchConstraintValue_SJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SJ})
-var sGeoMatchConstraintValue_SZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SZ})
-var sGeoMatchConstraintValue_SE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SE})
-var sGeoMatchConstraintValue_CH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_CH})
-var sGeoMatchConstraintValue_SY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_SY})
-var sGeoMatchConstraintValue_TW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TW})
-var sGeoMatchConstraintValue_TJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TJ})
-var sGeoMatchConstraintValue_TZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TZ})
-var sGeoMatchConstraintValue_TH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TH})
-var sGeoMatchConstraintValue_TL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TL})
-var sGeoMatchConstraintValue_TG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TG})
-var sGeoMatchConstraintValue_TK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TK})
-var sGeoMatchConstraintValue_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TO})
-var sGeoMatchConstraintValue_TT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TT})
-var sGeoMatchConstraintValue_TN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TN})
-var sGeoMatchConstraintValue_TR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TR})
-var sGeoMatchConstraintValue_TM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TM})
-var sGeoMatchConstraintValue_TC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TC})
-var sGeoMatchConstraintValue_TV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_TV})
-var sGeoMatchConstraintValue_UG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_UG})
-var sGeoMatchConstraintValue_UA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_UA})
-var sGeoMatchConstraintValue_AE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_AE})
-var sGeoMatchConstraintValue_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_GB})
-var sGeoMatchConstraintValue_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_US})
-var sGeoMatchConstraintValue_UM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_UM})
-var sGeoMatchConstraintValue_UY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_UY})
-var sGeoMatchConstraintValue_UZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_UZ})
-var sGeoMatchConstraintValue_VU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_VU})
-var sGeoMatchConstraintValue_VE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_VE})
-var sGeoMatchConstraintValue_VN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_VN})
-var sGeoMatchConstraintValue_VG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_VG})
-var sGeoMatchConstraintValue_VI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_VI})
-var sGeoMatchConstraintValue_WF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_WF})
-var sGeoMatchConstraintValue_EH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_EH})
-var sGeoMatchConstraintValue_YE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_YE})
-var sGeoMatchConstraintValue_ZM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_ZM})
-var sGeoMatchConstraintValue_ZW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchConstraintValue_ZW})
-var sGeoMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeoMatchSet, Members: &mGeoMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchSet})
-var sGeoMatchSet_GeoMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGeoMatchSet_GeoMatchSetId})
-var sGeoMatchSet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGeoMatchSet_Name})
-var sGeoMatchSet_GeoMatchConstraints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchConstraints", ID: &i_GeoMatchConstraints, Members: &m_GeoMatchConstraints, Type: smithy.ShapeTypeList, Ext: &eGeoMatchSet_GeoMatchConstraints})
-var s_GeoMatchSetSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeoMatchSetSummaries, Members: &m_GeoMatchSetSummaries, Type: smithy.ShapeTypeList, Ext: &e_GeoMatchSetSummaries})
-var s_GeoMatchSetSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGeoMatchSetSummary, Members: &mGeoMatchSetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_GeoMatchSetSummaries_member})
-var sGeoMatchSetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeoMatchSetSummary, Members: &mGeoMatchSetSummary, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchSetSummary})
-var sGeoMatchSetSummary_GeoMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGeoMatchSetSummary_GeoMatchSetId})
-var sGeoMatchSetSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGeoMatchSetSummary_Name})
-var sGeoMatchSetUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeoMatchSetUpdate, Members: &mGeoMatchSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchSetUpdate})
-var sGeoMatchSetUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eGeoMatchSetUpdate_Action})
-var sGeoMatchSetUpdate_GeoMatchConstraint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchConstraint", ID: &iGeoMatchConstraint, Members: &mGeoMatchConstraint, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchSetUpdate_GeoMatchConstraint})
-var s_GeoMatchSetUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeoMatchSetUpdates, Members: &m_GeoMatchSetUpdates, Type: smithy.ShapeTypeList, Ext: &e_GeoMatchSetUpdates})
-var s_GeoMatchSetUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGeoMatchSetUpdate, Members: &mGeoMatchSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_GeoMatchSetUpdates_member})
-var s_GetSampledRequestsMaxItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetSampledRequestsMaxItems, Type: smithy.ShapeTypeLong, Ext: &e_GetSampledRequestsMaxItems})
-var s_HeaderName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HeaderName, Type: smithy.ShapeTypeString, Ext: &e_HeaderName})
-var s_HeaderValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HeaderValue, Type: smithy.ShapeTypeString, Ext: &e_HeaderValue})
-var sHTTPHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHTTPHeader, Members: &mHTTPHeader, Type: smithy.ShapeTypeStructure, Ext: &eHTTPHeader})
-var sHTTPHeader_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_HeaderName, Type: smithy.ShapeTypeString, Ext: &eHTTPHeader_Name})
-var sHTTPHeader_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_HeaderValue, Type: smithy.ShapeTypeString, Ext: &eHTTPHeader_Value})
-var s_HTTPHeaders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HTTPHeaders, Members: &m_HTTPHeaders, Type: smithy.ShapeTypeList, Ext: &e_HTTPHeaders})
-var s_HTTPHeaders_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHTTPHeader, Members: &mHTTPHeader, Type: smithy.ShapeTypeStructure, Ext: &e_HTTPHeaders_member})
-var s_HTTPMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HTTPMethod, Type: smithy.ShapeTypeString, Ext: &e_HTTPMethod})
-var sHTTPRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHTTPRequest, Members: &mHTTPRequest, Type: smithy.ShapeTypeStructure, Ext: &eHTTPRequest})
-var sHTTPRequest_ClientIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientIP", ID: &i_IPString, Type: smithy.ShapeTypeString, Ext: &eHTTPRequest_ClientIP})
-var sHTTPRequest_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_Country, Type: smithy.ShapeTypeString, Ext: &eHTTPRequest_Country})
-var sHTTPRequest_URI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URI", ID: &i_URIString, Type: smithy.ShapeTypeString, Ext: &eHTTPRequest_URI})
-var sHTTPRequest_Method = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Method", ID: &i_HTTPMethod, Type: smithy.ShapeTypeString, Ext: &eHTTPRequest_Method})
-var sHTTPRequest_HTTPVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTPVersion", ID: &i_HTTPVersion, Type: smithy.ShapeTypeString, Ext: &eHTTPRequest_HTTPVersion})
-var sHTTPRequest_Headers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Headers", ID: &i_HTTPHeaders, Members: &m_HTTPHeaders, Type: smithy.ShapeTypeList, Ext: &eHTTPRequest_Headers})
-var s_HTTPVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HTTPVersion, Type: smithy.ShapeTypeString, Ext: &e_HTTPVersion})
-var s_IgnoreUnsupportedType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IgnoreUnsupportedType, Type: smithy.ShapeTypeBoolean, Ext: &e_IgnoreUnsupportedType})
-var sIPSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIPSet, Members: &mIPSet, Type: smithy.ShapeTypeStructure, Ext: &eIPSet})
-var sIPSet_IPSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eIPSet_IPSetId})
-var sIPSet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eIPSet_Name})
-var sIPSet_IPSetDescriptors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSetDescriptors", ID: &i_IPSetDescriptors, Members: &m_IPSetDescriptors, Type: smithy.ShapeTypeList, Ext: &eIPSet_IPSetDescriptors})
-var sIPSetDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIPSetDescriptor, Members: &mIPSetDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eIPSetDescriptor})
-var sIPSetDescriptor_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iIPSetDescriptorType, Members: &mIPSetDescriptorType, Type: smithy.ShapeTypeEnum, Ext: &eIPSetDescriptor_Type})
-var sIPSetDescriptor_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_IPSetDescriptorValue, Type: smithy.ShapeTypeString, Ext: &eIPSetDescriptor_Value})
-var s_IPSetDescriptors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IPSetDescriptors, Members: &m_IPSetDescriptors, Type: smithy.ShapeTypeList, Ext: &e_IPSetDescriptors})
-var s_IPSetDescriptors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIPSetDescriptor, Members: &mIPSetDescriptor, Type: smithy.ShapeTypeStructure, Ext: &e_IPSetDescriptors_member})
-var sIPSetDescriptorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIPSetDescriptorType, Members: &mIPSetDescriptorType, Type: smithy.ShapeTypeEnum, Ext: &eIPSetDescriptorType})
-var sIPSetDescriptorType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIPSetDescriptorType_IPV4})
-var sIPSetDescriptorType_IPV6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV6", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIPSetDescriptorType_IPV6})
-var s_IPSetDescriptorValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IPSetDescriptorValue, Type: smithy.ShapeTypeString, Ext: &e_IPSetDescriptorValue})
-var s_IPSetSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IPSetSummaries, Members: &m_IPSetSummaries, Type: smithy.ShapeTypeList, Ext: &e_IPSetSummaries})
-var s_IPSetSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIPSetSummary, Members: &mIPSetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_IPSetSummaries_member})
-var sIPSetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIPSetSummary, Members: &mIPSetSummary, Type: smithy.ShapeTypeStructure, Ext: &eIPSetSummary})
-var sIPSetSummary_IPSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eIPSetSummary_IPSetId})
-var sIPSetSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eIPSetSummary_Name})
-var sIPSetUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIPSetUpdate, Members: &mIPSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &eIPSetUpdate})
-var sIPSetUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eIPSetUpdate_Action})
-var sIPSetUpdate_IPSetDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSetDescriptor", ID: &iIPSetDescriptor, Members: &mIPSetDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eIPSetUpdate_IPSetDescriptor})
-var s_IPSetUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IPSetUpdates, Members: &m_IPSetUpdates, Type: smithy.ShapeTypeList, Ext: &e_IPSetUpdates})
-var s_IPSetUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIPSetUpdate, Members: &mIPSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_IPSetUpdates_member})
-var s_IPString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IPString, Type: smithy.ShapeTypeString, Ext: &e_IPString})
-var s_LogDestinationConfigs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogDestinationConfigs, Members: &m_LogDestinationConfigs, Type: smithy.ShapeTypeList, Ext: &e_LogDestinationConfigs})
-var s_LogDestinationConfigs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_LogDestinationConfigs_member})
-var sLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfiguration})
-var sLoggingConfiguration_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eLoggingConfiguration_ResourceArn})
-var sLoggingConfiguration_LogDestinationConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogDestinationConfigs", ID: &i_LogDestinationConfigs, Members: &m_LogDestinationConfigs, Type: smithy.ShapeTypeList, Ext: &eLoggingConfiguration_LogDestinationConfigs})
-var sLoggingConfiguration_RedactedFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedactedFields", ID: &i_RedactedFields, Members: &m_RedactedFields, Type: smithy.ShapeTypeList, Ext: &eLoggingConfiguration_RedactedFields})
-var s_LoggingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingConfigurations, Members: &m_LoggingConfigurations, Type: smithy.ShapeTypeList, Ext: &e_LoggingConfigurations})
-var s_LoggingConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_LoggingConfigurations_member})
-var s_ManagedKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedKey, Type: smithy.ShapeTypeString, Ext: &e_ManagedKey})
-var s_ManagedKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedKeys, Members: &m_ManagedKeys, Type: smithy.ShapeTypeList, Ext: &e_ManagedKeys})
-var s_ManagedKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ManagedKey, Type: smithy.ShapeTypeString, Ext: &e_ManagedKeys_member})
-var s_MatchFieldData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchFieldData, Type: smithy.ShapeTypeString, Ext: &e_MatchFieldData})
-var sMatchFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatchFieldType, Members: &mMatchFieldType, Type: smithy.ShapeTypeEnum, Ext: &eMatchFieldType})
-var sMatchFieldType_URI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchFieldType_URI})
-var sMatchFieldType_QUERY_STRING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERY_STRING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchFieldType_QUERY_STRING})
-var sMatchFieldType_HEADER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEADER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchFieldType_HEADER})
-var sMatchFieldType_METHOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "METHOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchFieldType_METHOD})
-var sMatchFieldType_BODY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BODY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchFieldType_BODY})
-var sMatchFieldType_SINGLE_QUERY_ARG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_QUERY_ARG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchFieldType_SINGLE_QUERY_ARG})
-var sMatchFieldType_ALL_QUERY_ARGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_QUERY_ARGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchFieldType_ALL_QUERY_ARGS})
-var s_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_MetricName})
-var sMigrationErrorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMigrationErrorType, Members: &mMigrationErrorType, Type: smithy.ShapeTypeEnum, Ext: &eMigrationErrorType})
-var sMigrationErrorType_ENTITY_NOT_SUPPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTITY_NOT_SUPPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationErrorType_ENTITY_NOT_SUPPORTED})
-var sMigrationErrorType_ENTITY_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTITY_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationErrorType_ENTITY_NOT_FOUND})
-var sMigrationErrorType_S3_BUCKET_NO_PERMISSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3_BUCKET_NO_PERMISSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationErrorType_S3_BUCKET_NO_PERMISSION})
-var sMigrationErrorType_S3_BUCKET_NOT_ACCESSIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3_BUCKET_NOT_ACCESSIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationErrorType_S3_BUCKET_NOT_ACCESSIBLE})
-var sMigrationErrorType_S3_BUCKET_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3_BUCKET_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationErrorType_S3_BUCKET_NOT_FOUND})
-var sMigrationErrorType_S3_BUCKET_INVALID_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3_BUCKET_INVALID_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationErrorType_S3_BUCKET_INVALID_REGION})
-var sMigrationErrorType_S3_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3_INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationErrorType_S3_INTERNAL_ERROR})
-var s_Negated = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Negated, Type: smithy.ShapeTypeBoolean, Ext: &e_Negated})
-var s_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &e_NextMarker})
-var s_PaginationLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &e_PaginationLimit})
-var sParameterExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterExceptionField, Members: &mParameterExceptionField, Type: smithy.ShapeTypeEnum, Ext: &eParameterExceptionField})
-var sParameterExceptionField_CHANGE_ACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHANGE_ACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_CHANGE_ACTION})
-var sParameterExceptionField_WAF_ACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAF_ACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_WAF_ACTION})
-var sParameterExceptionField_WAF_OVERRIDE_ACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAF_OVERRIDE_ACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_WAF_OVERRIDE_ACTION})
-var sParameterExceptionField_PREDICATE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREDICATE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_PREDICATE_TYPE})
-var sParameterExceptionField_IPSET_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSET_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_IPSET_TYPE})
-var sParameterExceptionField_BYTE_MATCH_FIELD_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTE_MATCH_FIELD_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_BYTE_MATCH_FIELD_TYPE})
-var sParameterExceptionField_SQL_INJECTION_MATCH_FIELD_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQL_INJECTION_MATCH_FIELD_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_SQL_INJECTION_MATCH_FIELD_TYPE})
-var sParameterExceptionField_BYTE_MATCH_TEXT_TRANSFORMATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTE_MATCH_TEXT_TRANSFORMATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_BYTE_MATCH_TEXT_TRANSFORMATION})
-var sParameterExceptionField_BYTE_MATCH_POSITIONAL_CONSTRAINT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTE_MATCH_POSITIONAL_CONSTRAINT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_BYTE_MATCH_POSITIONAL_CONSTRAINT})
-var sParameterExceptionField_SIZE_CONSTRAINT_COMPARISON_OPERATOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIZE_CONSTRAINT_COMPARISON_OPERATOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_SIZE_CONSTRAINT_COMPARISON_OPERATOR})
-var sParameterExceptionField_GEO_MATCH_LOCATION_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GEO_MATCH_LOCATION_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_GEO_MATCH_LOCATION_TYPE})
-var sParameterExceptionField_GEO_MATCH_LOCATION_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GEO_MATCH_LOCATION_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_GEO_MATCH_LOCATION_VALUE})
-var sParameterExceptionField_RATE_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RATE_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_RATE_KEY})
-var sParameterExceptionField_RULE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RULE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_RULE_TYPE})
-var sParameterExceptionField_NEXT_MARKER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEXT_MARKER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_NEXT_MARKER})
-var sParameterExceptionField_RESOURCE_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_RESOURCE_ARN})
-var sParameterExceptionField_TAGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_TAGS})
-var sParameterExceptionField_TAG_KEYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAG_KEYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionField_TAG_KEYS})
-var s_ParameterExceptionParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterExceptionParameter, Type: smithy.ShapeTypeString, Ext: &e_ParameterExceptionParameter})
-var sParameterExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterExceptionReason, Members: &mParameterExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eParameterExceptionReason})
-var sParameterExceptionReason_INVALID_OPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_OPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionReason_INVALID_OPTION})
-var sParameterExceptionReason_ILLEGAL_COMBINATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ILLEGAL_COMBINATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionReason_ILLEGAL_COMBINATION})
-var sParameterExceptionReason_ILLEGAL_ARGUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ILLEGAL_ARGUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionReason_ILLEGAL_ARGUMENT})
-var sParameterExceptionReason_INVALID_TAG_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_TAG_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterExceptionReason_INVALID_TAG_KEY})
-var s_PolicyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyString, Type: smithy.ShapeTypeString, Ext: &e_PolicyString})
-var s_PopulationSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PopulationSize, Type: smithy.ShapeTypeLong, Ext: &e_PopulationSize})
-var sPositionalConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPositionalConstraint, Members: &mPositionalConstraint, Type: smithy.ShapeTypeEnum, Ext: &ePositionalConstraint})
-var sPositionalConstraint_EXACTLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXACTLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePositionalConstraint_EXACTLY})
-var sPositionalConstraint_STARTS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STARTS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePositionalConstraint_STARTS_WITH})
-var sPositionalConstraint_ENDS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENDS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePositionalConstraint_ENDS_WITH})
-var sPositionalConstraint_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePositionalConstraint_CONTAINS})
-var sPositionalConstraint_CONTAINS_WORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS_WORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePositionalConstraint_CONTAINS_WORD})
-var sPredicate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredicate, Members: &mPredicate, Type: smithy.ShapeTypeStructure, Ext: &ePredicate})
-var sPredicate_Negated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Negated", ID: &i_Negated, Type: smithy.ShapeTypeBoolean, Ext: &ePredicate_Negated})
-var sPredicate_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iPredicateType, Members: &mPredicateType, Type: smithy.ShapeTypeEnum, Ext: &ePredicate_Type})
-var sPredicate_DataId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &ePredicate_DataId})
-var s_Predicates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Predicates, Members: &m_Predicates, Type: smithy.ShapeTypeList, Ext: &e_Predicates})
-var s_Predicates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPredicate, Members: &mPredicate, Type: smithy.ShapeTypeStructure, Ext: &e_Predicates_member})
-var sPredicateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredicateType, Members: &mPredicateType, Type: smithy.ShapeTypeEnum, Ext: &ePredicateType})
-var sPredicateType_IP_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IP_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredicateType_IP_MATCH})
-var sPredicateType_BYTE_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTE_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredicateType_BYTE_MATCH})
-var sPredicateType_SQL_INJECTION_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQL_INJECTION_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredicateType_SQL_INJECTION_MATCH})
-var sPredicateType_GEO_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GEO_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredicateType_GEO_MATCH})
-var sPredicateType_SIZE_CONSTRAINT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIZE_CONSTRAINT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredicateType_SIZE_CONSTRAINT})
-var sPredicateType_XSS_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XSS_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredicateType_XSS_MATCH})
-var sPredicateType_REGEX_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGEX_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredicateType_REGEX_MATCH})
-var sRateBasedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRateBasedRule, Members: &mRateBasedRule, Type: smithy.ShapeTypeStructure, Ext: &eRateBasedRule})
-var sRateBasedRule_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRateBasedRule_RuleId})
-var sRateBasedRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eRateBasedRule_Name})
-var sRateBasedRule_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eRateBasedRule_MetricName})
-var sRateBasedRule_MatchPredicates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchPredicates", ID: &i_Predicates, Members: &m_Predicates, Type: smithy.ShapeTypeList, Ext: &eRateBasedRule_MatchPredicates})
-var sRateBasedRule_RateKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RateKey", ID: &iRateKey, Members: &mRateKey, Type: smithy.ShapeTypeEnum, Ext: &eRateBasedRule_RateKey})
-var sRateBasedRule_RateLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RateLimit", ID: &i_RateLimit, Type: smithy.ShapeTypeLong, Ext: &eRateBasedRule_RateLimit})
-var sRateKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRateKey, Members: &mRateKey, Type: smithy.ShapeTypeEnum, Ext: &eRateKey})
-var sRateKey_IP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRateKey_IP})
-var s_RateLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RateLimit, Type: smithy.ShapeTypeLong, Ext: &e_RateLimit})
-var s_RedactedFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RedactedFields, Members: &m_RedactedFields, Type: smithy.ShapeTypeList, Ext: &e_RedactedFields})
-var s_RedactedFields_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFieldToMatch, Members: &mFieldToMatch, Type: smithy.ShapeTypeStructure, Ext: &e_RedactedFields_member})
-var sRegexMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegexMatchSet, Members: &mRegexMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eRegexMatchSet})
-var sRegexMatchSet_RegexMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRegexMatchSet_RegexMatchSetId})
-var sRegexMatchSet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eRegexMatchSet_Name})
-var sRegexMatchSet_RegexMatchTuples = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexMatchTuples", ID: &i_RegexMatchTuples, Members: &m_RegexMatchTuples, Type: smithy.ShapeTypeList, Ext: &eRegexMatchSet_RegexMatchTuples})
-var s_RegexMatchSetSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegexMatchSetSummaries, Members: &m_RegexMatchSetSummaries, Type: smithy.ShapeTypeList, Ext: &e_RegexMatchSetSummaries})
-var s_RegexMatchSetSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegexMatchSetSummary, Members: &mRegexMatchSetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RegexMatchSetSummaries_member})
-var sRegexMatchSetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegexMatchSetSummary, Members: &mRegexMatchSetSummary, Type: smithy.ShapeTypeStructure, Ext: &eRegexMatchSetSummary})
-var sRegexMatchSetSummary_RegexMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRegexMatchSetSummary_RegexMatchSetId})
-var sRegexMatchSetSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eRegexMatchSetSummary_Name})
-var sRegexMatchSetUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegexMatchSetUpdate, Members: &mRegexMatchSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &eRegexMatchSetUpdate})
-var sRegexMatchSetUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eRegexMatchSetUpdate_Action})
-var sRegexMatchSetUpdate_RegexMatchTuple = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexMatchTuple", ID: &iRegexMatchTuple, Members: &mRegexMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &eRegexMatchSetUpdate_RegexMatchTuple})
-var s_RegexMatchSetUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegexMatchSetUpdates, Members: &m_RegexMatchSetUpdates, Type: smithy.ShapeTypeList, Ext: &e_RegexMatchSetUpdates})
-var s_RegexMatchSetUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegexMatchSetUpdate, Members: &mRegexMatchSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_RegexMatchSetUpdates_member})
-var sRegexMatchTuple = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegexMatchTuple, Members: &mRegexMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &eRegexMatchTuple})
-var sRegexMatchTuple_FieldToMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldToMatch", ID: &iFieldToMatch, Members: &mFieldToMatch, Type: smithy.ShapeTypeStructure, Ext: &eRegexMatchTuple_FieldToMatch})
-var sRegexMatchTuple_TextTransformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextTransformation", ID: &iTextTransformation, Members: &mTextTransformation, Type: smithy.ShapeTypeEnum, Ext: &eRegexMatchTuple_TextTransformation})
-var sRegexMatchTuple_RegexPatternSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRegexMatchTuple_RegexPatternSetId})
-var s_RegexMatchTuples = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegexMatchTuples, Members: &m_RegexMatchTuples, Type: smithy.ShapeTypeList, Ext: &e_RegexMatchTuples})
-var s_RegexMatchTuples_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegexMatchTuple, Members: &mRegexMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &e_RegexMatchTuples_member})
-var sRegexPatternSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegexPatternSet, Members: &mRegexPatternSet, Type: smithy.ShapeTypeStructure, Ext: &eRegexPatternSet})
-var sRegexPatternSet_RegexPatternSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRegexPatternSet_RegexPatternSetId})
-var sRegexPatternSet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eRegexPatternSet_Name})
-var sRegexPatternSet_RegexPatternStrings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternStrings", ID: &i_RegexPatternStrings, Members: &m_RegexPatternStrings, Type: smithy.ShapeTypeList, Ext: &eRegexPatternSet_RegexPatternStrings})
-var s_RegexPatternSetSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegexPatternSetSummaries, Members: &m_RegexPatternSetSummaries, Type: smithy.ShapeTypeList, Ext: &e_RegexPatternSetSummaries})
-var s_RegexPatternSetSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegexPatternSetSummary, Members: &mRegexPatternSetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RegexPatternSetSummaries_member})
-var sRegexPatternSetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegexPatternSetSummary, Members: &mRegexPatternSetSummary, Type: smithy.ShapeTypeStructure, Ext: &eRegexPatternSetSummary})
-var sRegexPatternSetSummary_RegexPatternSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRegexPatternSetSummary_RegexPatternSetId})
-var sRegexPatternSetSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eRegexPatternSetSummary_Name})
-var sRegexPatternSetUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegexPatternSetUpdate, Members: &mRegexPatternSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &eRegexPatternSetUpdate})
-var sRegexPatternSetUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eRegexPatternSetUpdate_Action})
-var sRegexPatternSetUpdate_RegexPatternString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternString", ID: &i_RegexPatternString, Type: smithy.ShapeTypeString, Ext: &eRegexPatternSetUpdate_RegexPatternString})
-var s_RegexPatternSetUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegexPatternSetUpdates, Members: &m_RegexPatternSetUpdates, Type: smithy.ShapeTypeList, Ext: &e_RegexPatternSetUpdates})
-var s_RegexPatternSetUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegexPatternSetUpdate, Members: &mRegexPatternSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_RegexPatternSetUpdates_member})
-var s_RegexPatternString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegexPatternString, Type: smithy.ShapeTypeString, Ext: &e_RegexPatternString})
-var s_RegexPatternStrings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegexPatternStrings, Members: &m_RegexPatternStrings, Type: smithy.ShapeTypeList, Ext: &e_RegexPatternStrings})
-var s_RegexPatternStrings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RegexPatternString, Type: smithy.ShapeTypeString, Ext: &e_RegexPatternStrings_member})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &eRule})
-var sRule_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRule_RuleId})
-var sRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eRule_Name})
-var sRule_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eRule_MetricName})
-var sRule_Predicates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Predicates", ID: &i_Predicates, Members: &m_Predicates, Type: smithy.ShapeTypeList, Ext: &eRule_Predicates})
-var sRuleGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleGroup, Members: &mRuleGroup, Type: smithy.ShapeTypeStructure, Ext: &eRuleGroup})
-var sRuleGroup_RuleGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroupId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRuleGroup_RuleGroupId})
-var sRuleGroup_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eRuleGroup_Name})
-var sRuleGroup_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eRuleGroup_MetricName})
-var s_RuleGroupSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleGroupSummaries, Members: &m_RuleGroupSummaries, Type: smithy.ShapeTypeList, Ext: &e_RuleGroupSummaries})
-var s_RuleGroupSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleGroupSummary, Members: &mRuleGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RuleGroupSummaries_member})
-var sRuleGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleGroupSummary, Members: &mRuleGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eRuleGroupSummary})
-var sRuleGroupSummary_RuleGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroupId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRuleGroupSummary_RuleGroupId})
-var sRuleGroupSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eRuleGroupSummary_Name})
-var sRuleGroupUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleGroupUpdate, Members: &mRuleGroupUpdate, Type: smithy.ShapeTypeStructure, Ext: &eRuleGroupUpdate})
-var sRuleGroupUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eRuleGroupUpdate_Action})
-var sRuleGroupUpdate_ActivatedRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivatedRule", ID: &iActivatedRule, Members: &mActivatedRule, Type: smithy.ShapeTypeStructure, Ext: &eRuleGroupUpdate_ActivatedRule})
-var s_RuleGroupUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleGroupUpdates, Members: &m_RuleGroupUpdates, Type: smithy.ShapeTypeList, Ext: &e_RuleGroupUpdates})
-var s_RuleGroupUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleGroupUpdate, Members: &mRuleGroupUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_RuleGroupUpdates_member})
-var s_RulePriority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RulePriority, Type: smithy.ShapeTypeInteger, Ext: &e_RulePriority})
-var s_RuleSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleSummaries, Members: &m_RuleSummaries, Type: smithy.ShapeTypeList, Ext: &e_RuleSummaries})
-var s_RuleSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleSummary, Members: &mRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RuleSummaries_member})
-var sRuleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleSummary, Members: &mRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &eRuleSummary})
-var sRuleSummary_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRuleSummary_RuleId})
-var sRuleSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eRuleSummary_Name})
-var sRuleUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleUpdate, Members: &mRuleUpdate, Type: smithy.ShapeTypeStructure, Ext: &eRuleUpdate})
-var sRuleUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eRuleUpdate_Action})
-var sRuleUpdate_Predicate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Predicate", ID: &iPredicate, Members: &mPredicate, Type: smithy.ShapeTypeStructure, Ext: &eRuleUpdate_Predicate})
-var s_RuleUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleUpdates, Members: &m_RuleUpdates, Type: smithy.ShapeTypeList, Ext: &e_RuleUpdates})
-var s_RuleUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleUpdate, Members: &mRuleUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_RuleUpdates_member})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var s_S3ObjectUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3ObjectUrl, Type: smithy.ShapeTypeString, Ext: &e_S3ObjectUrl})
-var sSampledHTTPRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampledHTTPRequest, Members: &mSampledHTTPRequest, Type: smithy.ShapeTypeStructure, Ext: &eSampledHTTPRequest})
-var sSampledHTTPRequest_Request = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Request", ID: &iHTTPRequest, Members: &mHTTPRequest, Type: smithy.ShapeTypeStructure, Ext: &eSampledHTTPRequest_Request})
-var sSampledHTTPRequest_Weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Weight", ID: &i_SampleWeight, Type: smithy.ShapeTypeLong, Ext: &eSampledHTTPRequest_Weight})
-var sSampledHTTPRequest_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSampledHTTPRequest_Timestamp})
-var sSampledHTTPRequest_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &i_Action, Type: smithy.ShapeTypeString, Ext: &eSampledHTTPRequest_Action})
-var sSampledHTTPRequest_RuleWithinRuleGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleWithinRuleGroup", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eSampledHTTPRequest_RuleWithinRuleGroup})
-var s_SampledHTTPRequests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampledHTTPRequests, Members: &m_SampledHTTPRequests, Type: smithy.ShapeTypeList, Ext: &e_SampledHTTPRequests})
-var s_SampledHTTPRequests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSampledHTTPRequest, Members: &mSampledHTTPRequest, Type: smithy.ShapeTypeStructure, Ext: &e_SampledHTTPRequests_member})
-var s_SampleWeight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampleWeight, Type: smithy.ShapeTypeLong, Ext: &e_SampleWeight})
-var s_Size = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Size, Type: smithy.ShapeTypeLong, Ext: &e_Size})
-var sSizeConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizeConstraint, Members: &mSizeConstraint, Type: smithy.ShapeTypeStructure, Ext: &eSizeConstraint})
-var sSizeConstraint_FieldToMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldToMatch", ID: &iFieldToMatch, Members: &mFieldToMatch, Type: smithy.ShapeTypeStructure, Ext: &eSizeConstraint_FieldToMatch})
-var sSizeConstraint_TextTransformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextTransformation", ID: &iTextTransformation, Members: &mTextTransformation, Type: smithy.ShapeTypeEnum, Ext: &eSizeConstraint_TextTransformation})
-var sSizeConstraint_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonOperator", ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eSizeConstraint_ComparisonOperator})
-var sSizeConstraint_Size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Size", ID: &i_Size, Type: smithy.ShapeTypeLong, Ext: &eSizeConstraint_Size})
-var s_SizeConstraints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SizeConstraints, Members: &m_SizeConstraints, Type: smithy.ShapeTypeList, Ext: &e_SizeConstraints})
-var s_SizeConstraints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSizeConstraint, Members: &mSizeConstraint, Type: smithy.ShapeTypeStructure, Ext: &e_SizeConstraints_member})
-var sSizeConstraintSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizeConstraintSet, Members: &mSizeConstraintSet, Type: smithy.ShapeTypeStructure, Ext: &eSizeConstraintSet})
-var sSizeConstraintSet_SizeConstraintSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeConstraintSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eSizeConstraintSet_SizeConstraintSetId})
-var sSizeConstraintSet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eSizeConstraintSet_Name})
-var sSizeConstraintSet_SizeConstraints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeConstraints", ID: &i_SizeConstraints, Members: &m_SizeConstraints, Type: smithy.ShapeTypeList, Ext: &eSizeConstraintSet_SizeConstraints})
-var s_SizeConstraintSetSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SizeConstraintSetSummaries, Members: &m_SizeConstraintSetSummaries, Type: smithy.ShapeTypeList, Ext: &e_SizeConstraintSetSummaries})
-var s_SizeConstraintSetSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSizeConstraintSetSummary, Members: &mSizeConstraintSetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SizeConstraintSetSummaries_member})
-var sSizeConstraintSetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizeConstraintSetSummary, Members: &mSizeConstraintSetSummary, Type: smithy.ShapeTypeStructure, Ext: &eSizeConstraintSetSummary})
-var sSizeConstraintSetSummary_SizeConstraintSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeConstraintSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eSizeConstraintSetSummary_SizeConstraintSetId})
-var sSizeConstraintSetSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eSizeConstraintSetSummary_Name})
-var sSizeConstraintSetUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizeConstraintSetUpdate, Members: &mSizeConstraintSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &eSizeConstraintSetUpdate})
-var sSizeConstraintSetUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eSizeConstraintSetUpdate_Action})
-var sSizeConstraintSetUpdate_SizeConstraint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeConstraint", ID: &iSizeConstraint, Members: &mSizeConstraint, Type: smithy.ShapeTypeStructure, Ext: &eSizeConstraintSetUpdate_SizeConstraint})
-var s_SizeConstraintSetUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SizeConstraintSetUpdates, Members: &m_SizeConstraintSetUpdates, Type: smithy.ShapeTypeList, Ext: &e_SizeConstraintSetUpdates})
-var s_SizeConstraintSetUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSizeConstraintSetUpdate, Members: &mSizeConstraintSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_SizeConstraintSetUpdates_member})
-var sSqlInjectionMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSqlInjectionMatchSet, Members: &mSqlInjectionMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eSqlInjectionMatchSet})
-var sSqlInjectionMatchSet_SqlInjectionMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqlInjectionMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eSqlInjectionMatchSet_SqlInjectionMatchSetId})
-var sSqlInjectionMatchSet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eSqlInjectionMatchSet_Name})
-var sSqlInjectionMatchSet_SqlInjectionMatchTuples = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqlInjectionMatchTuples", ID: &i_SqlInjectionMatchTuples, Members: &m_SqlInjectionMatchTuples, Type: smithy.ShapeTypeList, Ext: &eSqlInjectionMatchSet_SqlInjectionMatchTuples})
-var s_SqlInjectionMatchSetSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlInjectionMatchSetSummaries, Members: &m_SqlInjectionMatchSetSummaries, Type: smithy.ShapeTypeList, Ext: &e_SqlInjectionMatchSetSummaries})
-var s_SqlInjectionMatchSetSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSqlInjectionMatchSetSummary, Members: &mSqlInjectionMatchSetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SqlInjectionMatchSetSummaries_member})
-var sSqlInjectionMatchSetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSqlInjectionMatchSetSummary, Members: &mSqlInjectionMatchSetSummary, Type: smithy.ShapeTypeStructure, Ext: &eSqlInjectionMatchSetSummary})
-var sSqlInjectionMatchSetSummary_SqlInjectionMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqlInjectionMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eSqlInjectionMatchSetSummary_SqlInjectionMatchSetId})
-var sSqlInjectionMatchSetSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eSqlInjectionMatchSetSummary_Name})
-var sSqlInjectionMatchSetUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSqlInjectionMatchSetUpdate, Members: &mSqlInjectionMatchSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &eSqlInjectionMatchSetUpdate})
-var sSqlInjectionMatchSetUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eSqlInjectionMatchSetUpdate_Action})
-var sSqlInjectionMatchSetUpdate_SqlInjectionMatchTuple = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqlInjectionMatchTuple", ID: &iSqlInjectionMatchTuple, Members: &mSqlInjectionMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &eSqlInjectionMatchSetUpdate_SqlInjectionMatchTuple})
-var s_SqlInjectionMatchSetUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlInjectionMatchSetUpdates, Members: &m_SqlInjectionMatchSetUpdates, Type: smithy.ShapeTypeList, Ext: &e_SqlInjectionMatchSetUpdates})
-var s_SqlInjectionMatchSetUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSqlInjectionMatchSetUpdate, Members: &mSqlInjectionMatchSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_SqlInjectionMatchSetUpdates_member})
-var sSqlInjectionMatchTuple = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSqlInjectionMatchTuple, Members: &mSqlInjectionMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &eSqlInjectionMatchTuple})
-var sSqlInjectionMatchTuple_FieldToMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldToMatch", ID: &iFieldToMatch, Members: &mFieldToMatch, Type: smithy.ShapeTypeStructure, Ext: &eSqlInjectionMatchTuple_FieldToMatch})
-var sSqlInjectionMatchTuple_TextTransformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextTransformation", ID: &iTextTransformation, Members: &mTextTransformation, Type: smithy.ShapeTypeEnum, Ext: &eSqlInjectionMatchTuple_TextTransformation})
-var s_SqlInjectionMatchTuples = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlInjectionMatchTuples, Members: &m_SqlInjectionMatchTuples, Type: smithy.ShapeTypeList, Ext: &e_SqlInjectionMatchTuples})
-var s_SqlInjectionMatchTuples_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSqlInjectionMatchTuple, Members: &mSqlInjectionMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &e_SqlInjectionMatchTuples_member})
-var s_SubscribedRuleGroupSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscribedRuleGroupSummaries, Members: &m_SubscribedRuleGroupSummaries, Type: smithy.ShapeTypeList, Ext: &e_SubscribedRuleGroupSummaries})
-var s_SubscribedRuleGroupSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubscribedRuleGroupSummary, Members: &mSubscribedRuleGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SubscribedRuleGroupSummaries_member})
-var sSubscribedRuleGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribedRuleGroupSummary, Members: &mSubscribedRuleGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eSubscribedRuleGroupSummary})
-var sSubscribedRuleGroupSummary_RuleGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroupId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eSubscribedRuleGroupSummary_RuleGroupId})
-var sSubscribedRuleGroupSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eSubscribedRuleGroupSummary_Name})
-var sSubscribedRuleGroupSummary_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eSubscribedRuleGroupSummary_MetricName})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var sTagInfoForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagInfoForResource, Members: &mTagInfoForResource, Type: smithy.ShapeTypeStructure, Ext: &eTagInfoForResource})
-var sTagInfoForResource_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagInfoForResource_ResourceARN})
-var sTagInfoForResource_TagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagInfoForResource_TagList})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTextTransformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextTransformation, Members: &mTextTransformation, Type: smithy.ShapeTypeEnum, Ext: &eTextTransformation})
-var sTextTransformation_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTextTransformation_NONE})
-var sTextTransformation_COMPRESS_WHITE_SPACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPRESS_WHITE_SPACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTextTransformation_COMPRESS_WHITE_SPACE})
-var sTextTransformation_HTML_ENTITY_DECODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTML_ENTITY_DECODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTextTransformation_HTML_ENTITY_DECODE})
-var sTextTransformation_LOWERCASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOWERCASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTextTransformation_LOWERCASE})
-var sTextTransformation_CMD_LINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CMD_LINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTextTransformation_CMD_LINE})
-var sTextTransformation_URL_DECODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_DECODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTextTransformation_URL_DECODE})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTimeWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeWindow, Members: &mTimeWindow, Type: smithy.ShapeTypeStructure, Ext: &eTimeWindow})
-var sTimeWindow_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeWindow_StartTime})
-var sTimeWindow_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeWindow_EndTime})
-var s_URIString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_URIString, Type: smithy.ShapeTypeString, Ext: &e_URIString})
-var sWafAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWafAction, Members: &mWafAction, Type: smithy.ShapeTypeStructure, Ext: &eWafAction})
-var sWafAction_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iWafActionType, Members: &mWafActionType, Type: smithy.ShapeTypeEnum, Ext: &eWafAction_Type})
-var sWafActionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWafActionType, Members: &mWafActionType, Type: smithy.ShapeTypeEnum, Ext: &eWafActionType})
-var sWafActionType_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafActionType_BLOCK})
-var sWafActionType_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafActionType_ALLOW})
-var sWafActionType_COUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafActionType_COUNT})
-var sWAFBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFBadRequestException, Members: &mWAFBadRequestException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFBadRequestException})
-var sWAFBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFBadRequestException_message})
-var sWAFDisallowedNameException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFDisallowedNameException, Members: &mWAFDisallowedNameException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFDisallowedNameException})
-var sWAFDisallowedNameException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFDisallowedNameException_message})
-var sWAFEntityMigrationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFEntityMigrationException, Members: &mWAFEntityMigrationException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFEntityMigrationException})
-var sWAFEntityMigrationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFEntityMigrationException_message})
-var sWAFEntityMigrationException_MigrationErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MigrationErrorType", ID: &iMigrationErrorType, Members: &mMigrationErrorType, Type: smithy.ShapeTypeEnum, Ext: &eWAFEntityMigrationException_MigrationErrorType})
-var sWAFEntityMigrationException_MigrationErrorReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MigrationErrorReason", ID: &i_ErrorReason, Type: smithy.ShapeTypeString, Ext: &eWAFEntityMigrationException_MigrationErrorReason})
-var sWAFInternalErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFInternalErrorException, Members: &mWAFInternalErrorException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eWAFInternalErrorException})
-var sWAFInternalErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFInternalErrorException_message})
-var sWAFInvalidAccountException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFInvalidAccountException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFInvalidAccountException})
-var sWAFInvalidOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFInvalidOperationException, Members: &mWAFInvalidOperationException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFInvalidOperationException})
-var sWAFInvalidOperationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFInvalidOperationException_message})
-var sWAFInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFInvalidParameterException, Members: &mWAFInvalidParameterException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFInvalidParameterException})
-var sWAFInvalidParameterException_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &iParameterExceptionField, Members: &mParameterExceptionField, Type: smithy.ShapeTypeEnum, Ext: &eWAFInvalidParameterException_field})
-var sWAFInvalidParameterException_parameter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameter", ID: &i_ParameterExceptionParameter, Type: smithy.ShapeTypeString, Ext: &eWAFInvalidParameterException_parameter})
-var sWAFInvalidParameterException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iParameterExceptionReason, Members: &mParameterExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eWAFInvalidParameterException_reason})
-var sWAFInvalidPermissionPolicyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFInvalidPermissionPolicyException, Members: &mWAFInvalidPermissionPolicyException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFInvalidPermissionPolicyException})
-var sWAFInvalidPermissionPolicyException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFInvalidPermissionPolicyException_message})
-var sWAFInvalidRegexPatternException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFInvalidRegexPatternException, Members: &mWAFInvalidRegexPatternException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFInvalidRegexPatternException})
-var sWAFInvalidRegexPatternException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFInvalidRegexPatternException_message})
-var sWAFLimitsExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFLimitsExceededException, Members: &mWAFLimitsExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFLimitsExceededException})
-var sWAFLimitsExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFLimitsExceededException_message})
-var sWAFNonEmptyEntityException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFNonEmptyEntityException, Members: &mWAFNonEmptyEntityException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFNonEmptyEntityException})
-var sWAFNonEmptyEntityException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFNonEmptyEntityException_message})
-var sWAFNonexistentContainerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFNonexistentContainerException, Members: &mWAFNonexistentContainerException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFNonexistentContainerException})
-var sWAFNonexistentContainerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFNonexistentContainerException_message})
-var sWAFNonexistentItemException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFNonexistentItemException, Members: &mWAFNonexistentItemException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFNonexistentItemException})
-var sWAFNonexistentItemException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFNonexistentItemException_message})
-var sWafOverrideAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWafOverrideAction, Members: &mWafOverrideAction, Type: smithy.ShapeTypeStructure, Ext: &eWafOverrideAction})
-var sWafOverrideAction_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iWafOverrideActionType, Members: &mWafOverrideActionType, Type: smithy.ShapeTypeEnum, Ext: &eWafOverrideAction_Type})
-var sWafOverrideActionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWafOverrideActionType, Members: &mWafOverrideActionType, Type: smithy.ShapeTypeEnum, Ext: &eWafOverrideActionType})
-var sWafOverrideActionType_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafOverrideActionType_NONE})
-var sWafOverrideActionType_COUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafOverrideActionType_COUNT})
-var sWAFReferencedItemException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFReferencedItemException, Members: &mWAFReferencedItemException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFReferencedItemException})
-var sWAFReferencedItemException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFReferencedItemException_message})
-var sWafRuleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWafRuleType, Members: &mWafRuleType, Type: smithy.ShapeTypeEnum, Ext: &eWafRuleType})
-var sWafRuleType_REGULAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGULAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafRuleType_REGULAR})
-var sWafRuleType_RATE_BASED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RATE_BASED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafRuleType_RATE_BASED})
-var sWafRuleType_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafRuleType_GROUP})
-var sWAFServiceLinkedRoleErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFServiceLinkedRoleErrorException, Members: &mWAFServiceLinkedRoleErrorException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFServiceLinkedRoleErrorException})
-var sWAFServiceLinkedRoleErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFServiceLinkedRoleErrorException_message})
-var sWAFStaleDataException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFStaleDataException, Members: &mWAFStaleDataException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFStaleDataException})
-var sWAFStaleDataException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFStaleDataException_message})
-var sWAFSubscriptionNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFSubscriptionNotFoundException, Members: &mWAFSubscriptionNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFSubscriptionNotFoundException})
-var sWAFSubscriptionNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFSubscriptionNotFoundException_message})
-var sWAFTagOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFTagOperationException, Members: &mWAFTagOperationException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWAFTagOperationException})
-var sWAFTagOperationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFTagOperationException_message})
-var sWAFTagOperationInternalErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFTagOperationInternalErrorException, Members: &mWAFTagOperationInternalErrorException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eWAFTagOperationInternalErrorException})
-var sWAFTagOperationInternalErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eWAFTagOperationInternalErrorException_message})
-var sWebACL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebACL, Members: &mWebACL, Type: smithy.ShapeTypeStructure, Ext: &eWebACL})
-var sWebACL_WebACLId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebACLId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eWebACL_WebACLId})
-var sWebACL_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eWebACL_Name})
-var sWebACL_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eWebACL_MetricName})
-var sWebACL_DefaultAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultAction", ID: &iWafAction, Members: &mWafAction, Type: smithy.ShapeTypeStructure, Ext: &eWebACL_DefaultAction})
-var sWebACL_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_ActivatedRules, Members: &m_ActivatedRules, Type: smithy.ShapeTypeList, Ext: &eWebACL_Rules})
-var sWebACL_WebACLArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebACLArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eWebACL_WebACLArn})
-var s_WebACLSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebACLSummaries, Members: &m_WebACLSummaries, Type: smithy.ShapeTypeList, Ext: &e_WebACLSummaries})
-var s_WebACLSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWebACLSummary, Members: &mWebACLSummary, Type: smithy.ShapeTypeStructure, Ext: &e_WebACLSummaries_member})
-var sWebACLSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebACLSummary, Members: &mWebACLSummary, Type: smithy.ShapeTypeStructure, Ext: &eWebACLSummary})
-var sWebACLSummary_WebACLId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebACLId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eWebACLSummary_WebACLId})
-var sWebACLSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eWebACLSummary_Name})
-var sWebACLUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebACLUpdate, Members: &mWebACLUpdate, Type: smithy.ShapeTypeStructure, Ext: &eWebACLUpdate})
-var sWebACLUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eWebACLUpdate_Action})
-var sWebACLUpdate_ActivatedRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivatedRule", ID: &iActivatedRule, Members: &mActivatedRule, Type: smithy.ShapeTypeStructure, Ext: &eWebACLUpdate_ActivatedRule})
-var s_WebACLUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebACLUpdates, Members: &m_WebACLUpdates, Type: smithy.ShapeTypeList, Ext: &e_WebACLUpdates})
-var s_WebACLUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWebACLUpdate, Members: &mWebACLUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_WebACLUpdates_member})
-var sXssMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXssMatchSet, Members: &mXssMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eXssMatchSet})
-var sXssMatchSet_XssMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XssMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eXssMatchSet_XssMatchSetId})
-var sXssMatchSet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eXssMatchSet_Name})
-var sXssMatchSet_XssMatchTuples = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XssMatchTuples", ID: &i_XssMatchTuples, Members: &m_XssMatchTuples, Type: smithy.ShapeTypeList, Ext: &eXssMatchSet_XssMatchTuples})
-var s_XssMatchSetSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XssMatchSetSummaries, Members: &m_XssMatchSetSummaries, Type: smithy.ShapeTypeList, Ext: &e_XssMatchSetSummaries})
-var s_XssMatchSetSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iXssMatchSetSummary, Members: &mXssMatchSetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_XssMatchSetSummaries_member})
-var sXssMatchSetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXssMatchSetSummary, Members: &mXssMatchSetSummary, Type: smithy.ShapeTypeStructure, Ext: &eXssMatchSetSummary})
-var sXssMatchSetSummary_XssMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XssMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eXssMatchSetSummary_XssMatchSetId})
-var sXssMatchSetSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eXssMatchSetSummary_Name})
-var sXssMatchSetUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXssMatchSetUpdate, Members: &mXssMatchSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &eXssMatchSetUpdate})
-var sXssMatchSetUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iChangeAction, Members: &mChangeAction, Type: smithy.ShapeTypeEnum, Ext: &eXssMatchSetUpdate_Action})
-var sXssMatchSetUpdate_XssMatchTuple = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XssMatchTuple", ID: &iXssMatchTuple, Members: &mXssMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &eXssMatchSetUpdate_XssMatchTuple})
-var s_XssMatchSetUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XssMatchSetUpdates, Members: &m_XssMatchSetUpdates, Type: smithy.ShapeTypeList, Ext: &e_XssMatchSetUpdates})
-var s_XssMatchSetUpdates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iXssMatchSetUpdate, Members: &mXssMatchSetUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_XssMatchSetUpdates_member})
-var sXssMatchTuple = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXssMatchTuple, Members: &mXssMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &eXssMatchTuple})
-var sXssMatchTuple_FieldToMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldToMatch", ID: &iFieldToMatch, Members: &mFieldToMatch, Type: smithy.ShapeTypeStructure, Ext: &eXssMatchTuple_FieldToMatch})
-var sXssMatchTuple_TextTransformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextTransformation", ID: &iTextTransformation, Members: &mTextTransformation, Type: smithy.ShapeTypeEnum, Ext: &eXssMatchTuple_TextTransformation})
-var s_XssMatchTuples = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XssMatchTuples, Members: &m_XssMatchTuples, Type: smithy.ShapeTypeList, Ext: &e_XssMatchTuples})
-var s_XssMatchTuples_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iXssMatchTuple, Members: &mXssMatchTuple, Type: smithy.ShapeTypeStructure, Ext: &e_XssMatchTuples_member})
-var sCreateByteMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateByteMatchSetRequest, Members: &mCreateByteMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateByteMatchSetRequest})
-var sCreateByteMatchSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateByteMatchSetRequest_Name})
-var sCreateByteMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateByteMatchSetRequest_ChangeToken})
-var sCreateByteMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateByteMatchSetResponse, Members: &mCreateByteMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateByteMatchSetResponse})
-var sCreateByteMatchSetResponse_ByteMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByteMatchSet", ID: &iByteMatchSet, Members: &mByteMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eCreateByteMatchSetResponse_ByteMatchSet})
-var sCreateByteMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateByteMatchSetResponse_ChangeToken})
-var sCreateGeoMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGeoMatchSetRequest, Members: &mCreateGeoMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateGeoMatchSetRequest})
-var sCreateGeoMatchSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateGeoMatchSetRequest_Name})
-var sCreateGeoMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateGeoMatchSetRequest_ChangeToken})
-var sCreateGeoMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGeoMatchSetResponse, Members: &mCreateGeoMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateGeoMatchSetResponse})
-var sCreateGeoMatchSetResponse_GeoMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchSet", ID: &iGeoMatchSet, Members: &mGeoMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eCreateGeoMatchSetResponse_GeoMatchSet})
-var sCreateGeoMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateGeoMatchSetResponse_ChangeToken})
-var sCreateIPSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIPSetRequest, Members: &mCreateIPSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIPSetRequest})
-var sCreateIPSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateIPSetRequest_Name})
-var sCreateIPSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateIPSetRequest_ChangeToken})
-var sCreateIPSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIPSetResponse, Members: &mCreateIPSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIPSetResponse})
-var sCreateIPSetResponse_IPSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSet", ID: &iIPSet, Members: &mIPSet, Type: smithy.ShapeTypeStructure, Ext: &eCreateIPSetResponse_IPSet})
-var sCreateIPSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateIPSetResponse_ChangeToken})
-var sCreateRateBasedRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRateBasedRuleRequest, Members: &mCreateRateBasedRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRateBasedRuleRequest})
-var sCreateRateBasedRuleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateRateBasedRuleRequest_Name})
-var sCreateRateBasedRuleRequest_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eCreateRateBasedRuleRequest_MetricName})
-var sCreateRateBasedRuleRequest_RateKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RateKey", ID: &iRateKey, Members: &mRateKey, Type: smithy.ShapeTypeEnum, Ext: &eCreateRateBasedRuleRequest_RateKey})
-var sCreateRateBasedRuleRequest_RateLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RateLimit", ID: &i_RateLimit, Type: smithy.ShapeTypeLong, Ext: &eCreateRateBasedRuleRequest_RateLimit})
-var sCreateRateBasedRuleRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateRateBasedRuleRequest_ChangeToken})
-var sCreateRateBasedRuleRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRateBasedRuleRequest_Tags})
-var sCreateRateBasedRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRateBasedRuleResponse, Members: &mCreateRateBasedRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRateBasedRuleResponse})
-var sCreateRateBasedRuleResponse_Rule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rule", ID: &iRateBasedRule, Members: &mRateBasedRule, Type: smithy.ShapeTypeStructure, Ext: &eCreateRateBasedRuleResponse_Rule})
-var sCreateRateBasedRuleResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateRateBasedRuleResponse_ChangeToken})
-var sCreateRegexMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRegexMatchSetRequest, Members: &mCreateRegexMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRegexMatchSetRequest})
-var sCreateRegexMatchSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateRegexMatchSetRequest_Name})
-var sCreateRegexMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateRegexMatchSetRequest_ChangeToken})
-var sCreateRegexMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRegexMatchSetResponse, Members: &mCreateRegexMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRegexMatchSetResponse})
-var sCreateRegexMatchSetResponse_RegexMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexMatchSet", ID: &iRegexMatchSet, Members: &mRegexMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eCreateRegexMatchSetResponse_RegexMatchSet})
-var sCreateRegexMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateRegexMatchSetResponse_ChangeToken})
-var sCreateRegexPatternSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRegexPatternSetRequest, Members: &mCreateRegexPatternSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRegexPatternSetRequest})
-var sCreateRegexPatternSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateRegexPatternSetRequest_Name})
-var sCreateRegexPatternSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateRegexPatternSetRequest_ChangeToken})
-var sCreateRegexPatternSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRegexPatternSetResponse, Members: &mCreateRegexPatternSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRegexPatternSetResponse})
-var sCreateRegexPatternSetResponse_RegexPatternSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternSet", ID: &iRegexPatternSet, Members: &mRegexPatternSet, Type: smithy.ShapeTypeStructure, Ext: &eCreateRegexPatternSetResponse_RegexPatternSet})
-var sCreateRegexPatternSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateRegexPatternSetResponse_ChangeToken})
-var sCreateRuleGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleGroupRequest, Members: &mCreateRuleGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleGroupRequest})
-var sCreateRuleGroupRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateRuleGroupRequest_Name})
-var sCreateRuleGroupRequest_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eCreateRuleGroupRequest_MetricName})
-var sCreateRuleGroupRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateRuleGroupRequest_ChangeToken})
-var sCreateRuleGroupRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRuleGroupRequest_Tags})
-var sCreateRuleGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleGroupResponse, Members: &mCreateRuleGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleGroupResponse})
-var sCreateRuleGroupResponse_RuleGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroup", ID: &iRuleGroup, Members: &mRuleGroup, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleGroupResponse_RuleGroup})
-var sCreateRuleGroupResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateRuleGroupResponse_ChangeToken})
-var sCreateRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleRequest, Members: &mCreateRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleRequest})
-var sCreateRuleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateRuleRequest_Name})
-var sCreateRuleRequest_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eCreateRuleRequest_MetricName})
-var sCreateRuleRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateRuleRequest_ChangeToken})
-var sCreateRuleRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRuleRequest_Tags})
-var sCreateRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleResponse, Members: &mCreateRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleResponse})
-var sCreateRuleResponse_Rule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rule", ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleResponse_Rule})
-var sCreateRuleResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateRuleResponse_ChangeToken})
-var sCreateSizeConstraintSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSizeConstraintSetRequest, Members: &mCreateSizeConstraintSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSizeConstraintSetRequest})
-var sCreateSizeConstraintSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateSizeConstraintSetRequest_Name})
-var sCreateSizeConstraintSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateSizeConstraintSetRequest_ChangeToken})
-var sCreateSizeConstraintSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSizeConstraintSetResponse, Members: &mCreateSizeConstraintSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSizeConstraintSetResponse})
-var sCreateSizeConstraintSetResponse_SizeConstraintSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeConstraintSet", ID: &iSizeConstraintSet, Members: &mSizeConstraintSet, Type: smithy.ShapeTypeStructure, Ext: &eCreateSizeConstraintSetResponse_SizeConstraintSet})
-var sCreateSizeConstraintSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateSizeConstraintSetResponse_ChangeToken})
-var sCreateSqlInjectionMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSqlInjectionMatchSetRequest, Members: &mCreateSqlInjectionMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSqlInjectionMatchSetRequest})
-var sCreateSqlInjectionMatchSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateSqlInjectionMatchSetRequest_Name})
-var sCreateSqlInjectionMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateSqlInjectionMatchSetRequest_ChangeToken})
-var sCreateSqlInjectionMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSqlInjectionMatchSetResponse, Members: &mCreateSqlInjectionMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSqlInjectionMatchSetResponse})
-var sCreateSqlInjectionMatchSetResponse_SqlInjectionMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqlInjectionMatchSet", ID: &iSqlInjectionMatchSet, Members: &mSqlInjectionMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eCreateSqlInjectionMatchSetResponse_SqlInjectionMatchSet})
-var sCreateSqlInjectionMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateSqlInjectionMatchSetResponse_ChangeToken})
-var sCreateWebACLRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebACLRequest, Members: &mCreateWebACLRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebACLRequest})
-var sCreateWebACLRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateWebACLRequest_Name})
-var sCreateWebACLRequest_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eCreateWebACLRequest_MetricName})
-var sCreateWebACLRequest_DefaultAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultAction", ID: &iWafAction, Members: &mWafAction, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebACLRequest_DefaultAction})
-var sCreateWebACLRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateWebACLRequest_ChangeToken})
-var sCreateWebACLRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateWebACLRequest_Tags})
-var sCreateWebACLMigrationStackRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebACLMigrationStackRequest, Members: &mCreateWebACLMigrationStackRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebACLMigrationStackRequest})
-var sCreateWebACLMigrationStackRequest_WebACLId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebACLId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eCreateWebACLMigrationStackRequest_WebACLId})
-var sCreateWebACLMigrationStackRequest_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eCreateWebACLMigrationStackRequest_S3BucketName})
-var sCreateWebACLMigrationStackRequest_IgnoreUnsupportedType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IgnoreUnsupportedType", ID: &i_IgnoreUnsupportedType, Type: smithy.ShapeTypeBoolean, Ext: &eCreateWebACLMigrationStackRequest_IgnoreUnsupportedType})
-var sCreateWebACLMigrationStackResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebACLMigrationStackResponse, Members: &mCreateWebACLMigrationStackResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebACLMigrationStackResponse})
-var sCreateWebACLMigrationStackResponse_S3ObjectUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3ObjectUrl", ID: &i_S3ObjectUrl, Type: smithy.ShapeTypeString, Ext: &eCreateWebACLMigrationStackResponse_S3ObjectUrl})
-var sCreateWebACLResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebACLResponse, Members: &mCreateWebACLResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebACLResponse})
-var sCreateWebACLResponse_WebACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebACL", ID: &iWebACL, Members: &mWebACL, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebACLResponse_WebACL})
-var sCreateWebACLResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateWebACLResponse_ChangeToken})
-var sCreateXssMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateXssMatchSetRequest, Members: &mCreateXssMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateXssMatchSetRequest})
-var sCreateXssMatchSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateXssMatchSetRequest_Name})
-var sCreateXssMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateXssMatchSetRequest_ChangeToken})
-var sCreateXssMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateXssMatchSetResponse, Members: &mCreateXssMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateXssMatchSetResponse})
-var sCreateXssMatchSetResponse_XssMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XssMatchSet", ID: &iXssMatchSet, Members: &mXssMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eCreateXssMatchSetResponse_XssMatchSet})
-var sCreateXssMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eCreateXssMatchSetResponse_ChangeToken})
-var sDeleteByteMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteByteMatchSetRequest, Members: &mDeleteByteMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteByteMatchSetRequest})
-var sDeleteByteMatchSetRequest_ByteMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByteMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteByteMatchSetRequest_ByteMatchSetId})
-var sDeleteByteMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteByteMatchSetRequest_ChangeToken})
-var sDeleteByteMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteByteMatchSetResponse, Members: &mDeleteByteMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteByteMatchSetResponse})
-var sDeleteByteMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteByteMatchSetResponse_ChangeToken})
-var sDeleteGeoMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGeoMatchSetRequest, Members: &mDeleteGeoMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGeoMatchSetRequest})
-var sDeleteGeoMatchSetRequest_GeoMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteGeoMatchSetRequest_GeoMatchSetId})
-var sDeleteGeoMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteGeoMatchSetRequest_ChangeToken})
-var sDeleteGeoMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGeoMatchSetResponse, Members: &mDeleteGeoMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGeoMatchSetResponse})
-var sDeleteGeoMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteGeoMatchSetResponse_ChangeToken})
-var sDeleteIPSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIPSetRequest, Members: &mDeleteIPSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIPSetRequest})
-var sDeleteIPSetRequest_IPSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteIPSetRequest_IPSetId})
-var sDeleteIPSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteIPSetRequest_ChangeToken})
-var sDeleteIPSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIPSetResponse, Members: &mDeleteIPSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIPSetResponse})
-var sDeleteIPSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteIPSetResponse_ChangeToken})
-var sDeleteLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoggingConfigurationRequest, Members: &mDeleteLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLoggingConfigurationRequest})
-var sDeleteLoggingConfigurationRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteLoggingConfigurationRequest_ResourceArn})
-var sDeleteLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLoggingConfigurationResponse})
-var sDeletePermissionPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePermissionPolicyRequest, Members: &mDeletePermissionPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePermissionPolicyRequest})
-var sDeletePermissionPolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeletePermissionPolicyRequest_ResourceArn})
-var sDeletePermissionPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePermissionPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeletePermissionPolicyResponse})
-var sDeleteRateBasedRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRateBasedRuleRequest, Members: &mDeleteRateBasedRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRateBasedRuleRequest})
-var sDeleteRateBasedRuleRequest_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteRateBasedRuleRequest_RuleId})
-var sDeleteRateBasedRuleRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRateBasedRuleRequest_ChangeToken})
-var sDeleteRateBasedRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRateBasedRuleResponse, Members: &mDeleteRateBasedRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRateBasedRuleResponse})
-var sDeleteRateBasedRuleResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRateBasedRuleResponse_ChangeToken})
-var sDeleteRegexMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRegexMatchSetRequest, Members: &mDeleteRegexMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRegexMatchSetRequest})
-var sDeleteRegexMatchSetRequest_RegexMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteRegexMatchSetRequest_RegexMatchSetId})
-var sDeleteRegexMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRegexMatchSetRequest_ChangeToken})
-var sDeleteRegexMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRegexMatchSetResponse, Members: &mDeleteRegexMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRegexMatchSetResponse})
-var sDeleteRegexMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRegexMatchSetResponse_ChangeToken})
-var sDeleteRegexPatternSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRegexPatternSetRequest, Members: &mDeleteRegexPatternSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRegexPatternSetRequest})
-var sDeleteRegexPatternSetRequest_RegexPatternSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteRegexPatternSetRequest_RegexPatternSetId})
-var sDeleteRegexPatternSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRegexPatternSetRequest_ChangeToken})
-var sDeleteRegexPatternSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRegexPatternSetResponse, Members: &mDeleteRegexPatternSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRegexPatternSetResponse})
-var sDeleteRegexPatternSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRegexPatternSetResponse_ChangeToken})
-var sDeleteRuleGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleGroupRequest, Members: &mDeleteRuleGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuleGroupRequest})
-var sDeleteRuleGroupRequest_RuleGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroupId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleGroupRequest_RuleGroupId})
-var sDeleteRuleGroupRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleGroupRequest_ChangeToken})
-var sDeleteRuleGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleGroupResponse, Members: &mDeleteRuleGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuleGroupResponse})
-var sDeleteRuleGroupResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleGroupResponse_ChangeToken})
-var sDeleteRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleRequest, Members: &mDeleteRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuleRequest})
-var sDeleteRuleRequest_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleRequest_RuleId})
-var sDeleteRuleRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleRequest_ChangeToken})
-var sDeleteRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleResponse, Members: &mDeleteRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuleResponse})
-var sDeleteRuleResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleResponse_ChangeToken})
-var sDeleteSizeConstraintSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSizeConstraintSetRequest, Members: &mDeleteSizeConstraintSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSizeConstraintSetRequest})
-var sDeleteSizeConstraintSetRequest_SizeConstraintSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeConstraintSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteSizeConstraintSetRequest_SizeConstraintSetId})
-var sDeleteSizeConstraintSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteSizeConstraintSetRequest_ChangeToken})
-var sDeleteSizeConstraintSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSizeConstraintSetResponse, Members: &mDeleteSizeConstraintSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSizeConstraintSetResponse})
-var sDeleteSizeConstraintSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteSizeConstraintSetResponse_ChangeToken})
-var sDeleteSqlInjectionMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSqlInjectionMatchSetRequest, Members: &mDeleteSqlInjectionMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSqlInjectionMatchSetRequest})
-var sDeleteSqlInjectionMatchSetRequest_SqlInjectionMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqlInjectionMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteSqlInjectionMatchSetRequest_SqlInjectionMatchSetId})
-var sDeleteSqlInjectionMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteSqlInjectionMatchSetRequest_ChangeToken})
-var sDeleteSqlInjectionMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSqlInjectionMatchSetResponse, Members: &mDeleteSqlInjectionMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSqlInjectionMatchSetResponse})
-var sDeleteSqlInjectionMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteSqlInjectionMatchSetResponse_ChangeToken})
-var sDeleteWebACLRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebACLRequest, Members: &mDeleteWebACLRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWebACLRequest})
-var sDeleteWebACLRequest_WebACLId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebACLId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteWebACLRequest_WebACLId})
-var sDeleteWebACLRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteWebACLRequest_ChangeToken})
-var sDeleteWebACLResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebACLResponse, Members: &mDeleteWebACLResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWebACLResponse})
-var sDeleteWebACLResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteWebACLResponse_ChangeToken})
-var sDeleteXssMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteXssMatchSetRequest, Members: &mDeleteXssMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteXssMatchSetRequest})
-var sDeleteXssMatchSetRequest_XssMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XssMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteXssMatchSetRequest_XssMatchSetId})
-var sDeleteXssMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteXssMatchSetRequest_ChangeToken})
-var sDeleteXssMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteXssMatchSetResponse, Members: &mDeleteXssMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteXssMatchSetResponse})
-var sDeleteXssMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eDeleteXssMatchSetResponse_ChangeToken})
-var sGetByteMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetByteMatchSetRequest, Members: &mGetByteMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetByteMatchSetRequest})
-var sGetByteMatchSetRequest_ByteMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByteMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetByteMatchSetRequest_ByteMatchSetId})
-var sGetByteMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetByteMatchSetResponse, Members: &mGetByteMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetByteMatchSetResponse})
-var sGetByteMatchSetResponse_ByteMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByteMatchSet", ID: &iByteMatchSet, Members: &mByteMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eGetByteMatchSetResponse_ByteMatchSet})
-var sGetChangeTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChangeTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetChangeTokenRequest})
-var sGetChangeTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChangeTokenResponse, Members: &mGetChangeTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetChangeTokenResponse})
-var sGetChangeTokenResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eGetChangeTokenResponse_ChangeToken})
-var sGetChangeTokenStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChangeTokenStatusRequest, Members: &mGetChangeTokenStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetChangeTokenStatusRequest})
-var sGetChangeTokenStatusRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eGetChangeTokenStatusRequest_ChangeToken})
-var sGetChangeTokenStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChangeTokenStatusResponse, Members: &mGetChangeTokenStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetChangeTokenStatusResponse})
-var sGetChangeTokenStatusResponse_ChangeTokenStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeTokenStatus", ID: &iChangeTokenStatus, Members: &mChangeTokenStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetChangeTokenStatusResponse_ChangeTokenStatus})
-var sGetGeoMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGeoMatchSetRequest, Members: &mGetGeoMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetGeoMatchSetRequest})
-var sGetGeoMatchSetRequest_GeoMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetGeoMatchSetRequest_GeoMatchSetId})
-var sGetGeoMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGeoMatchSetResponse, Members: &mGetGeoMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetGeoMatchSetResponse})
-var sGetGeoMatchSetResponse_GeoMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchSet", ID: &iGeoMatchSet, Members: &mGeoMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eGetGeoMatchSetResponse_GeoMatchSet})
-var sGetIPSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIPSetRequest, Members: &mGetIPSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIPSetRequest})
-var sGetIPSetRequest_IPSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetIPSetRequest_IPSetId})
-var sGetIPSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIPSetResponse, Members: &mGetIPSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIPSetResponse})
-var sGetIPSetResponse_IPSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSet", ID: &iIPSet, Members: &mIPSet, Type: smithy.ShapeTypeStructure, Ext: &eGetIPSetResponse_IPSet})
-var sGetLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLoggingConfigurationRequest, Members: &mGetLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLoggingConfigurationRequest})
-var sGetLoggingConfigurationRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetLoggingConfigurationRequest_ResourceArn})
-var sGetLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLoggingConfigurationResponse, Members: &mGetLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLoggingConfigurationResponse})
-var sGetLoggingConfigurationResponse_LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingConfiguration", ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetLoggingConfigurationResponse_LoggingConfiguration})
-var sGetPermissionPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPermissionPolicyRequest, Members: &mGetPermissionPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPermissionPolicyRequest})
-var sGetPermissionPolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetPermissionPolicyRequest_ResourceArn})
-var sGetPermissionPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPermissionPolicyResponse, Members: &mGetPermissionPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPermissionPolicyResponse})
-var sGetPermissionPolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyString, Type: smithy.ShapeTypeString, Ext: &eGetPermissionPolicyResponse_Policy})
-var sGetRateBasedRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRateBasedRuleRequest, Members: &mGetRateBasedRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRateBasedRuleRequest})
-var sGetRateBasedRuleRequest_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetRateBasedRuleRequest_RuleId})
-var sGetRateBasedRuleManagedKeysRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRateBasedRuleManagedKeysRequest, Members: &mGetRateBasedRuleManagedKeysRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRateBasedRuleManagedKeysRequest})
-var sGetRateBasedRuleManagedKeysRequest_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetRateBasedRuleManagedKeysRequest_RuleId})
-var sGetRateBasedRuleManagedKeysRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eGetRateBasedRuleManagedKeysRequest_NextMarker})
-var sGetRateBasedRuleManagedKeysResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRateBasedRuleManagedKeysResponse, Members: &mGetRateBasedRuleManagedKeysResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRateBasedRuleManagedKeysResponse})
-var sGetRateBasedRuleManagedKeysResponse_ManagedKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedKeys", ID: &i_ManagedKeys, Members: &m_ManagedKeys, Type: smithy.ShapeTypeList, Ext: &eGetRateBasedRuleManagedKeysResponse_ManagedKeys})
-var sGetRateBasedRuleManagedKeysResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eGetRateBasedRuleManagedKeysResponse_NextMarker})
-var sGetRateBasedRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRateBasedRuleResponse, Members: &mGetRateBasedRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRateBasedRuleResponse})
-var sGetRateBasedRuleResponse_Rule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rule", ID: &iRateBasedRule, Members: &mRateBasedRule, Type: smithy.ShapeTypeStructure, Ext: &eGetRateBasedRuleResponse_Rule})
-var sGetRegexMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegexMatchSetRequest, Members: &mGetRegexMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRegexMatchSetRequest})
-var sGetRegexMatchSetRequest_RegexMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetRegexMatchSetRequest_RegexMatchSetId})
-var sGetRegexMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegexMatchSetResponse, Members: &mGetRegexMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRegexMatchSetResponse})
-var sGetRegexMatchSetResponse_RegexMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexMatchSet", ID: &iRegexMatchSet, Members: &mRegexMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eGetRegexMatchSetResponse_RegexMatchSet})
-var sGetRegexPatternSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegexPatternSetRequest, Members: &mGetRegexPatternSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRegexPatternSetRequest})
-var sGetRegexPatternSetRequest_RegexPatternSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetRegexPatternSetRequest_RegexPatternSetId})
-var sGetRegexPatternSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegexPatternSetResponse, Members: &mGetRegexPatternSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRegexPatternSetResponse})
-var sGetRegexPatternSetResponse_RegexPatternSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternSet", ID: &iRegexPatternSet, Members: &mRegexPatternSet, Type: smithy.ShapeTypeStructure, Ext: &eGetRegexPatternSetResponse_RegexPatternSet})
-var sGetRuleGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleGroupRequest, Members: &mGetRuleGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleGroupRequest})
-var sGetRuleGroupRequest_RuleGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroupId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetRuleGroupRequest_RuleGroupId})
-var sGetRuleGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleGroupResponse, Members: &mGetRuleGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleGroupResponse})
-var sGetRuleGroupResponse_RuleGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroup", ID: &iRuleGroup, Members: &mRuleGroup, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleGroupResponse_RuleGroup})
-var sGetRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleRequest, Members: &mGetRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleRequest})
-var sGetRuleRequest_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetRuleRequest_RuleId})
-var sGetRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleResponse, Members: &mGetRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleResponse})
-var sGetRuleResponse_Rule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rule", ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleResponse_Rule})
-var sGetSampledRequestsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSampledRequestsRequest, Members: &mGetSampledRequestsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSampledRequestsRequest})
-var sGetSampledRequestsRequest_WebAclId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebAclId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetSampledRequestsRequest_WebAclId})
-var sGetSampledRequestsRequest_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetSampledRequestsRequest_RuleId})
-var sGetSampledRequestsRequest_TimeWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeWindow", ID: &iTimeWindow, Members: &mTimeWindow, Type: smithy.ShapeTypeStructure, Ext: &eGetSampledRequestsRequest_TimeWindow})
-var sGetSampledRequestsRequest_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxItems", ID: &i_GetSampledRequestsMaxItems, Type: smithy.ShapeTypeLong, Ext: &eGetSampledRequestsRequest_MaxItems})
-var sGetSampledRequestsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSampledRequestsResponse, Members: &mGetSampledRequestsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSampledRequestsResponse})
-var sGetSampledRequestsResponse_SampledRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampledRequests", ID: &i_SampledHTTPRequests, Members: &m_SampledHTTPRequests, Type: smithy.ShapeTypeList, Ext: &eGetSampledRequestsResponse_SampledRequests})
-var sGetSampledRequestsResponse_PopulationSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PopulationSize", ID: &i_PopulationSize, Type: smithy.ShapeTypeLong, Ext: &eGetSampledRequestsResponse_PopulationSize})
-var sGetSampledRequestsResponse_TimeWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeWindow", ID: &iTimeWindow, Members: &mTimeWindow, Type: smithy.ShapeTypeStructure, Ext: &eGetSampledRequestsResponse_TimeWindow})
-var sGetSizeConstraintSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSizeConstraintSetRequest, Members: &mGetSizeConstraintSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSizeConstraintSetRequest})
-var sGetSizeConstraintSetRequest_SizeConstraintSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeConstraintSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetSizeConstraintSetRequest_SizeConstraintSetId})
-var sGetSizeConstraintSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSizeConstraintSetResponse, Members: &mGetSizeConstraintSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSizeConstraintSetResponse})
-var sGetSizeConstraintSetResponse_SizeConstraintSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeConstraintSet", ID: &iSizeConstraintSet, Members: &mSizeConstraintSet, Type: smithy.ShapeTypeStructure, Ext: &eGetSizeConstraintSetResponse_SizeConstraintSet})
-var sGetSqlInjectionMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSqlInjectionMatchSetRequest, Members: &mGetSqlInjectionMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSqlInjectionMatchSetRequest})
-var sGetSqlInjectionMatchSetRequest_SqlInjectionMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqlInjectionMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetSqlInjectionMatchSetRequest_SqlInjectionMatchSetId})
-var sGetSqlInjectionMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSqlInjectionMatchSetResponse, Members: &mGetSqlInjectionMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSqlInjectionMatchSetResponse})
-var sGetSqlInjectionMatchSetResponse_SqlInjectionMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqlInjectionMatchSet", ID: &iSqlInjectionMatchSet, Members: &mSqlInjectionMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eGetSqlInjectionMatchSetResponse_SqlInjectionMatchSet})
-var sGetWebACLRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebACLRequest, Members: &mGetWebACLRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetWebACLRequest})
-var sGetWebACLRequest_WebACLId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebACLId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetWebACLRequest_WebACLId})
-var sGetWebACLResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebACLResponse, Members: &mGetWebACLResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetWebACLResponse})
-var sGetWebACLResponse_WebACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebACL", ID: &iWebACL, Members: &mWebACL, Type: smithy.ShapeTypeStructure, Ext: &eGetWebACLResponse_WebACL})
-var sGetXssMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetXssMatchSetRequest, Members: &mGetXssMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetXssMatchSetRequest})
-var sGetXssMatchSetRequest_XssMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XssMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetXssMatchSetRequest_XssMatchSetId})
-var sGetXssMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetXssMatchSetResponse, Members: &mGetXssMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetXssMatchSetResponse})
-var sGetXssMatchSetResponse_XssMatchSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XssMatchSet", ID: &iXssMatchSet, Members: &mXssMatchSet, Type: smithy.ShapeTypeStructure, Ext: &eGetXssMatchSetResponse_XssMatchSet})
-var sListActivatedRulesInRuleGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActivatedRulesInRuleGroupRequest, Members: &mListActivatedRulesInRuleGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eListActivatedRulesInRuleGroupRequest})
-var sListActivatedRulesInRuleGroupRequest_RuleGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroupId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eListActivatedRulesInRuleGroupRequest_RuleGroupId})
-var sListActivatedRulesInRuleGroupRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListActivatedRulesInRuleGroupRequest_NextMarker})
-var sListActivatedRulesInRuleGroupRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListActivatedRulesInRuleGroupRequest_Limit})
-var sListActivatedRulesInRuleGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActivatedRulesInRuleGroupResponse, Members: &mListActivatedRulesInRuleGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eListActivatedRulesInRuleGroupResponse})
-var sListActivatedRulesInRuleGroupResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListActivatedRulesInRuleGroupResponse_NextMarker})
-var sListActivatedRulesInRuleGroupResponse_ActivatedRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivatedRules", ID: &i_ActivatedRules, Members: &m_ActivatedRules, Type: smithy.ShapeTypeList, Ext: &eListActivatedRulesInRuleGroupResponse_ActivatedRules})
-var sListByteMatchSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListByteMatchSetsRequest, Members: &mListByteMatchSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListByteMatchSetsRequest})
-var sListByteMatchSetsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListByteMatchSetsRequest_NextMarker})
-var sListByteMatchSetsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListByteMatchSetsRequest_Limit})
-var sListByteMatchSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListByteMatchSetsResponse, Members: &mListByteMatchSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListByteMatchSetsResponse})
-var sListByteMatchSetsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListByteMatchSetsResponse_NextMarker})
-var sListByteMatchSetsResponse_ByteMatchSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByteMatchSets", ID: &i_ByteMatchSetSummaries, Members: &m_ByteMatchSetSummaries, Type: smithy.ShapeTypeList, Ext: &eListByteMatchSetsResponse_ByteMatchSets})
-var sListGeoMatchSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeoMatchSetsRequest, Members: &mListGeoMatchSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListGeoMatchSetsRequest})
-var sListGeoMatchSetsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListGeoMatchSetsRequest_NextMarker})
-var sListGeoMatchSetsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListGeoMatchSetsRequest_Limit})
-var sListGeoMatchSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeoMatchSetsResponse, Members: &mListGeoMatchSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListGeoMatchSetsResponse})
-var sListGeoMatchSetsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListGeoMatchSetsResponse_NextMarker})
-var sListGeoMatchSetsResponse_GeoMatchSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchSets", ID: &i_GeoMatchSetSummaries, Members: &m_GeoMatchSetSummaries, Type: smithy.ShapeTypeList, Ext: &eListGeoMatchSetsResponse_GeoMatchSets})
-var sListIPSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIPSetsRequest, Members: &mListIPSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIPSetsRequest})
-var sListIPSetsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListIPSetsRequest_NextMarker})
-var sListIPSetsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListIPSetsRequest_Limit})
-var sListIPSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIPSetsResponse, Members: &mListIPSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIPSetsResponse})
-var sListIPSetsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListIPSetsResponse_NextMarker})
-var sListIPSetsResponse_IPSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSets", ID: &i_IPSetSummaries, Members: &m_IPSetSummaries, Type: smithy.ShapeTypeList, Ext: &eListIPSetsResponse_IPSets})
-var sListLoggingConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLoggingConfigurationsRequest, Members: &mListLoggingConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLoggingConfigurationsRequest})
-var sListLoggingConfigurationsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListLoggingConfigurationsRequest_NextMarker})
-var sListLoggingConfigurationsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListLoggingConfigurationsRequest_Limit})
-var sListLoggingConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLoggingConfigurationsResponse, Members: &mListLoggingConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLoggingConfigurationsResponse})
-var sListLoggingConfigurationsResponse_LoggingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingConfigurations", ID: &i_LoggingConfigurations, Members: &m_LoggingConfigurations, Type: smithy.ShapeTypeList, Ext: &eListLoggingConfigurationsResponse_LoggingConfigurations})
-var sListLoggingConfigurationsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListLoggingConfigurationsResponse_NextMarker})
-var sListRateBasedRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRateBasedRulesRequest, Members: &mListRateBasedRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRateBasedRulesRequest})
-var sListRateBasedRulesRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListRateBasedRulesRequest_NextMarker})
-var sListRateBasedRulesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListRateBasedRulesRequest_Limit})
-var sListRateBasedRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRateBasedRulesResponse, Members: &mListRateBasedRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRateBasedRulesResponse})
-var sListRateBasedRulesResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListRateBasedRulesResponse_NextMarker})
-var sListRateBasedRulesResponse_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_RuleSummaries, Members: &m_RuleSummaries, Type: smithy.ShapeTypeList, Ext: &eListRateBasedRulesResponse_Rules})
-var sListRegexMatchSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegexMatchSetsRequest, Members: &mListRegexMatchSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRegexMatchSetsRequest})
-var sListRegexMatchSetsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListRegexMatchSetsRequest_NextMarker})
-var sListRegexMatchSetsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListRegexMatchSetsRequest_Limit})
-var sListRegexMatchSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegexMatchSetsResponse, Members: &mListRegexMatchSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRegexMatchSetsResponse})
-var sListRegexMatchSetsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListRegexMatchSetsResponse_NextMarker})
-var sListRegexMatchSetsResponse_RegexMatchSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexMatchSets", ID: &i_RegexMatchSetSummaries, Members: &m_RegexMatchSetSummaries, Type: smithy.ShapeTypeList, Ext: &eListRegexMatchSetsResponse_RegexMatchSets})
-var sListRegexPatternSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegexPatternSetsRequest, Members: &mListRegexPatternSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRegexPatternSetsRequest})
-var sListRegexPatternSetsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListRegexPatternSetsRequest_NextMarker})
-var sListRegexPatternSetsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListRegexPatternSetsRequest_Limit})
-var sListRegexPatternSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegexPatternSetsResponse, Members: &mListRegexPatternSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRegexPatternSetsResponse})
-var sListRegexPatternSetsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListRegexPatternSetsResponse_NextMarker})
-var sListRegexPatternSetsResponse_RegexPatternSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternSets", ID: &i_RegexPatternSetSummaries, Members: &m_RegexPatternSetSummaries, Type: smithy.ShapeTypeList, Ext: &eListRegexPatternSetsResponse_RegexPatternSets})
-var sListRuleGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleGroupsRequest, Members: &mListRuleGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRuleGroupsRequest})
-var sListRuleGroupsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListRuleGroupsRequest_NextMarker})
-var sListRuleGroupsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListRuleGroupsRequest_Limit})
-var sListRuleGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleGroupsResponse, Members: &mListRuleGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRuleGroupsResponse})
-var sListRuleGroupsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListRuleGroupsResponse_NextMarker})
-var sListRuleGroupsResponse_RuleGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroups", ID: &i_RuleGroupSummaries, Members: &m_RuleGroupSummaries, Type: smithy.ShapeTypeList, Ext: &eListRuleGroupsResponse_RuleGroups})
-var sListRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRulesRequest, Members: &mListRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRulesRequest})
-var sListRulesRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListRulesRequest_NextMarker})
-var sListRulesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListRulesRequest_Limit})
-var sListRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRulesResponse, Members: &mListRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRulesResponse})
-var sListRulesResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListRulesResponse_NextMarker})
-var sListRulesResponse_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_RuleSummaries, Members: &m_RuleSummaries, Type: smithy.ShapeTypeList, Ext: &eListRulesResponse_Rules})
-var sListSizeConstraintSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSizeConstraintSetsRequest, Members: &mListSizeConstraintSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSizeConstraintSetsRequest})
-var sListSizeConstraintSetsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListSizeConstraintSetsRequest_NextMarker})
-var sListSizeConstraintSetsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListSizeConstraintSetsRequest_Limit})
-var sListSizeConstraintSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSizeConstraintSetsResponse, Members: &mListSizeConstraintSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSizeConstraintSetsResponse})
-var sListSizeConstraintSetsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListSizeConstraintSetsResponse_NextMarker})
-var sListSizeConstraintSetsResponse_SizeConstraintSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeConstraintSets", ID: &i_SizeConstraintSetSummaries, Members: &m_SizeConstraintSetSummaries, Type: smithy.ShapeTypeList, Ext: &eListSizeConstraintSetsResponse_SizeConstraintSets})
-var sListSqlInjectionMatchSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSqlInjectionMatchSetsRequest, Members: &mListSqlInjectionMatchSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSqlInjectionMatchSetsRequest})
-var sListSqlInjectionMatchSetsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListSqlInjectionMatchSetsRequest_NextMarker})
-var sListSqlInjectionMatchSetsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListSqlInjectionMatchSetsRequest_Limit})
-var sListSqlInjectionMatchSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSqlInjectionMatchSetsResponse, Members: &mListSqlInjectionMatchSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSqlInjectionMatchSetsResponse})
-var sListSqlInjectionMatchSetsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListSqlInjectionMatchSetsResponse_NextMarker})
-var sListSqlInjectionMatchSetsResponse_SqlInjectionMatchSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqlInjectionMatchSets", ID: &i_SqlInjectionMatchSetSummaries, Members: &m_SqlInjectionMatchSetSummaries, Type: smithy.ShapeTypeList, Ext: &eListSqlInjectionMatchSetsResponse_SqlInjectionMatchSets})
-var sListSubscribedRuleGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscribedRuleGroupsRequest, Members: &mListSubscribedRuleGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSubscribedRuleGroupsRequest})
-var sListSubscribedRuleGroupsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListSubscribedRuleGroupsRequest_NextMarker})
-var sListSubscribedRuleGroupsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListSubscribedRuleGroupsRequest_Limit})
-var sListSubscribedRuleGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscribedRuleGroupsResponse, Members: &mListSubscribedRuleGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSubscribedRuleGroupsResponse})
-var sListSubscribedRuleGroupsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListSubscribedRuleGroupsResponse_NextMarker})
-var sListSubscribedRuleGroupsResponse_RuleGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroups", ID: &i_SubscribedRuleGroupSummaries, Members: &m_SubscribedRuleGroupSummaries, Type: smithy.ShapeTypeList, Ext: &eListSubscribedRuleGroupsResponse_RuleGroups})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_NextMarker})
-var sListTagsForResourceRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceRequest_Limit})
-var sListTagsForResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceARN})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_NextMarker})
-var sListTagsForResourceResponse_TagInfoForResource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagInfoForResource", ID: &iTagInfoForResource, Members: &mTagInfoForResource, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse_TagInfoForResource})
-var sListWebACLsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebACLsRequest, Members: &mListWebACLsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWebACLsRequest})
-var sListWebACLsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListWebACLsRequest_NextMarker})
-var sListWebACLsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListWebACLsRequest_Limit})
-var sListWebACLsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebACLsResponse, Members: &mListWebACLsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWebACLsResponse})
-var sListWebACLsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListWebACLsResponse_NextMarker})
-var sListWebACLsResponse_WebACLs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebACLs", ID: &i_WebACLSummaries, Members: &m_WebACLSummaries, Type: smithy.ShapeTypeList, Ext: &eListWebACLsResponse_WebACLs})
-var sListXssMatchSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListXssMatchSetsRequest, Members: &mListXssMatchSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListXssMatchSetsRequest})
-var sListXssMatchSetsRequest_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListXssMatchSetsRequest_NextMarker})
-var sListXssMatchSetsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PaginationLimit, Type: smithy.ShapeTypeInteger, Ext: &eListXssMatchSetsRequest_Limit})
-var sListXssMatchSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListXssMatchSetsResponse, Members: &mListXssMatchSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListXssMatchSetsResponse})
-var sListXssMatchSetsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_NextMarker, Type: smithy.ShapeTypeString, Ext: &eListXssMatchSetsResponse_NextMarker})
-var sListXssMatchSetsResponse_XssMatchSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XssMatchSets", ID: &i_XssMatchSetSummaries, Members: &m_XssMatchSetSummaries, Type: smithy.ShapeTypeList, Ext: &eListXssMatchSetsResponse_XssMatchSets})
-var sPutLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLoggingConfigurationRequest, Members: &mPutLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutLoggingConfigurationRequest})
-var sPutLoggingConfigurationRequest_LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingConfiguration", ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutLoggingConfigurationRequest_LoggingConfiguration})
-var sPutLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLoggingConfigurationResponse, Members: &mPutLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutLoggingConfigurationResponse})
-var sPutLoggingConfigurationResponse_LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingConfiguration", ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutLoggingConfigurationResponse_LoggingConfiguration})
-var sPutPermissionPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPermissionPolicyRequest, Members: &mPutPermissionPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutPermissionPolicyRequest})
-var sPutPermissionPolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &ePutPermissionPolicyRequest_ResourceArn})
-var sPutPermissionPolicyRequest_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyString, Type: smithy.ShapeTypeString, Ext: &ePutPermissionPolicyRequest_Policy})
-var sPutPermissionPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPermissionPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutPermissionPolicyResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceARN})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceARN})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateByteMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateByteMatchSetRequest, Members: &mUpdateByteMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateByteMatchSetRequest})
-var sUpdateByteMatchSetRequest_ByteMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByteMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateByteMatchSetRequest_ByteMatchSetId})
-var sUpdateByteMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateByteMatchSetRequest_ChangeToken})
-var sUpdateByteMatchSetRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_ByteMatchSetUpdates, Members: &m_ByteMatchSetUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateByteMatchSetRequest_Updates})
-var sUpdateByteMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateByteMatchSetResponse, Members: &mUpdateByteMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateByteMatchSetResponse})
-var sUpdateByteMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateByteMatchSetResponse_ChangeToken})
-var sUpdateGeoMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGeoMatchSetRequest, Members: &mUpdateGeoMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGeoMatchSetRequest})
-var sUpdateGeoMatchSetRequest_GeoMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateGeoMatchSetRequest_GeoMatchSetId})
-var sUpdateGeoMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateGeoMatchSetRequest_ChangeToken})
-var sUpdateGeoMatchSetRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_GeoMatchSetUpdates, Members: &m_GeoMatchSetUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateGeoMatchSetRequest_Updates})
-var sUpdateGeoMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGeoMatchSetResponse, Members: &mUpdateGeoMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGeoMatchSetResponse})
-var sUpdateGeoMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateGeoMatchSetResponse_ChangeToken})
-var sUpdateIPSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIPSetRequest, Members: &mUpdateIPSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIPSetRequest})
-var sUpdateIPSetRequest_IPSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateIPSetRequest_IPSetId})
-var sUpdateIPSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateIPSetRequest_ChangeToken})
-var sUpdateIPSetRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_IPSetUpdates, Members: &m_IPSetUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateIPSetRequest_Updates})
-var sUpdateIPSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIPSetResponse, Members: &mUpdateIPSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIPSetResponse})
-var sUpdateIPSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateIPSetResponse_ChangeToken})
-var sUpdateRateBasedRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRateBasedRuleRequest, Members: &mUpdateRateBasedRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRateBasedRuleRequest})
-var sUpdateRateBasedRuleRequest_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateRateBasedRuleRequest_RuleId})
-var sUpdateRateBasedRuleRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRateBasedRuleRequest_ChangeToken})
-var sUpdateRateBasedRuleRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_RuleUpdates, Members: &m_RuleUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateRateBasedRuleRequest_Updates})
-var sUpdateRateBasedRuleRequest_RateLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RateLimit", ID: &i_RateLimit, Type: smithy.ShapeTypeLong, Ext: &eUpdateRateBasedRuleRequest_RateLimit})
-var sUpdateRateBasedRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRateBasedRuleResponse, Members: &mUpdateRateBasedRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRateBasedRuleResponse})
-var sUpdateRateBasedRuleResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRateBasedRuleResponse_ChangeToken})
-var sUpdateRegexMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRegexMatchSetRequest, Members: &mUpdateRegexMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRegexMatchSetRequest})
-var sUpdateRegexMatchSetRequest_RegexMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateRegexMatchSetRequest_RegexMatchSetId})
-var sUpdateRegexMatchSetRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_RegexMatchSetUpdates, Members: &m_RegexMatchSetUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateRegexMatchSetRequest_Updates})
-var sUpdateRegexMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRegexMatchSetRequest_ChangeToken})
-var sUpdateRegexMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRegexMatchSetResponse, Members: &mUpdateRegexMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRegexMatchSetResponse})
-var sUpdateRegexMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRegexMatchSetResponse_ChangeToken})
-var sUpdateRegexPatternSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRegexPatternSetRequest, Members: &mUpdateRegexPatternSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRegexPatternSetRequest})
-var sUpdateRegexPatternSetRequest_RegexPatternSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegexPatternSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateRegexPatternSetRequest_RegexPatternSetId})
-var sUpdateRegexPatternSetRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_RegexPatternSetUpdates, Members: &m_RegexPatternSetUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateRegexPatternSetRequest_Updates})
-var sUpdateRegexPatternSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRegexPatternSetRequest_ChangeToken})
-var sUpdateRegexPatternSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRegexPatternSetResponse, Members: &mUpdateRegexPatternSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRegexPatternSetResponse})
-var sUpdateRegexPatternSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRegexPatternSetResponse_ChangeToken})
-var sUpdateRuleGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleGroupRequest, Members: &mUpdateRuleGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleGroupRequest})
-var sUpdateRuleGroupRequest_RuleGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleGroupId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleGroupRequest_RuleGroupId})
-var sUpdateRuleGroupRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_RuleGroupUpdates, Members: &m_RuleGroupUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateRuleGroupRequest_Updates})
-var sUpdateRuleGroupRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleGroupRequest_ChangeToken})
-var sUpdateRuleGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleGroupResponse, Members: &mUpdateRuleGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleGroupResponse})
-var sUpdateRuleGroupResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleGroupResponse_ChangeToken})
-var sUpdateRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleRequest, Members: &mUpdateRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleRequest})
-var sUpdateRuleRequest_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleRequest_RuleId})
-var sUpdateRuleRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleRequest_ChangeToken})
-var sUpdateRuleRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_RuleUpdates, Members: &m_RuleUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateRuleRequest_Updates})
-var sUpdateRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleResponse, Members: &mUpdateRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleResponse})
-var sUpdateRuleResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleResponse_ChangeToken})
-var sUpdateSizeConstraintSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSizeConstraintSetRequest, Members: &mUpdateSizeConstraintSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSizeConstraintSetRequest})
-var sUpdateSizeConstraintSetRequest_SizeConstraintSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeConstraintSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateSizeConstraintSetRequest_SizeConstraintSetId})
-var sUpdateSizeConstraintSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateSizeConstraintSetRequest_ChangeToken})
-var sUpdateSizeConstraintSetRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_SizeConstraintSetUpdates, Members: &m_SizeConstraintSetUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateSizeConstraintSetRequest_Updates})
-var sUpdateSizeConstraintSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSizeConstraintSetResponse, Members: &mUpdateSizeConstraintSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSizeConstraintSetResponse})
-var sUpdateSizeConstraintSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateSizeConstraintSetResponse_ChangeToken})
-var sUpdateSqlInjectionMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSqlInjectionMatchSetRequest, Members: &mUpdateSqlInjectionMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSqlInjectionMatchSetRequest})
-var sUpdateSqlInjectionMatchSetRequest_SqlInjectionMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqlInjectionMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateSqlInjectionMatchSetRequest_SqlInjectionMatchSetId})
-var sUpdateSqlInjectionMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateSqlInjectionMatchSetRequest_ChangeToken})
-var sUpdateSqlInjectionMatchSetRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_SqlInjectionMatchSetUpdates, Members: &m_SqlInjectionMatchSetUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateSqlInjectionMatchSetRequest_Updates})
-var sUpdateSqlInjectionMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSqlInjectionMatchSetResponse, Members: &mUpdateSqlInjectionMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSqlInjectionMatchSetResponse})
-var sUpdateSqlInjectionMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateSqlInjectionMatchSetResponse_ChangeToken})
-var sUpdateWebACLRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebACLRequest, Members: &mUpdateWebACLRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebACLRequest})
-var sUpdateWebACLRequest_WebACLId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebACLId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateWebACLRequest_WebACLId})
-var sUpdateWebACLRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateWebACLRequest_ChangeToken})
-var sUpdateWebACLRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_WebACLUpdates, Members: &m_WebACLUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateWebACLRequest_Updates})
-var sUpdateWebACLRequest_DefaultAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultAction", ID: &iWafAction, Members: &mWafAction, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebACLRequest_DefaultAction})
-var sUpdateWebACLResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebACLResponse, Members: &mUpdateWebACLResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebACLResponse})
-var sUpdateWebACLResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateWebACLResponse_ChangeToken})
-var sUpdateXssMatchSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateXssMatchSetRequest, Members: &mUpdateXssMatchSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateXssMatchSetRequest})
-var sUpdateXssMatchSetRequest_XssMatchSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XssMatchSetId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateXssMatchSetRequest_XssMatchSetId})
-var sUpdateXssMatchSetRequest_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateXssMatchSetRequest_ChangeToken})
-var sUpdateXssMatchSetRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_XssMatchSetUpdates, Members: &m_XssMatchSetUpdates, Type: smithy.ShapeTypeList, Ext: &eUpdateXssMatchSetRequest_Updates})
-var sUpdateXssMatchSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateXssMatchSetResponse, Members: &mUpdateXssMatchSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateXssMatchSetResponse})
-var sUpdateXssMatchSetResponse_ChangeToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeToken", ID: &i_ChangeToken, Type: smithy.ShapeTypeString, Ext: &eUpdateXssMatchSetResponse_ChangeToken})
-
-var CreateByteMatchSet = &sCreateByteMatchSet
-
-var CreateGeoMatchSet = &sCreateGeoMatchSet
-
-var CreateIPSet = &sCreateIPSet
-
-var CreateRateBasedRule = &sCreateRateBasedRule
-
-var CreateRegexMatchSet = &sCreateRegexMatchSet
-
-var CreateRegexPatternSet = &sCreateRegexPatternSet
-
-var CreateRule = &sCreateRule
-
-var CreateRuleGroup = &sCreateRuleGroup
-
-var CreateSizeConstraintSet = &sCreateSizeConstraintSet
-
-var CreateSqlInjectionMatchSet = &sCreateSqlInjectionMatchSet
-
-var CreateWebACL = &sCreateWebACL
-
-var CreateWebACLMigrationStack = &sCreateWebACLMigrationStack
-
-var CreateXssMatchSet = &sCreateXssMatchSet
-
-var DeleteByteMatchSet = &sDeleteByteMatchSet
-
-var DeleteGeoMatchSet = &sDeleteGeoMatchSet
-
-var DeleteIPSet = &sDeleteIPSet
-
-var DeleteLoggingConfiguration = &sDeleteLoggingConfiguration
-
-var DeletePermissionPolicy = &sDeletePermissionPolicy
-
-var DeleteRateBasedRule = &sDeleteRateBasedRule
-
-var DeleteRegexMatchSet = &sDeleteRegexMatchSet
-
-var DeleteRegexPatternSet = &sDeleteRegexPatternSet
-
-var DeleteRule = &sDeleteRule
-
-var DeleteRuleGroup = &sDeleteRuleGroup
-
-var DeleteSizeConstraintSet = &sDeleteSizeConstraintSet
-
-var DeleteSqlInjectionMatchSet = &sDeleteSqlInjectionMatchSet
-
-var DeleteWebACL = &sDeleteWebACL
-
-var DeleteXssMatchSet = &sDeleteXssMatchSet
-
-var GetByteMatchSet = &sGetByteMatchSet
-
-var GetChangeToken = &sGetChangeToken
-
-var GetChangeTokenStatus = &sGetChangeTokenStatus
-
-var GetGeoMatchSet = &sGetGeoMatchSet
-
-var GetIPSet = &sGetIPSet
-
-var GetLoggingConfiguration = &sGetLoggingConfiguration
-
-var GetPermissionPolicy = &sGetPermissionPolicy
-
-var GetRateBasedRule = &sGetRateBasedRule
-
-var GetRateBasedRuleManagedKeys = &sGetRateBasedRuleManagedKeys
-
-var GetRegexMatchSet = &sGetRegexMatchSet
-
-var GetRegexPatternSet = &sGetRegexPatternSet
-
-var GetRule = &sGetRule
-
-var GetRuleGroup = &sGetRuleGroup
-
-var GetSampledRequests = &sGetSampledRequests
-
-var GetSizeConstraintSet = &sGetSizeConstraintSet
-
-var GetSqlInjectionMatchSet = &sGetSqlInjectionMatchSet
-
-var GetWebACL = &sGetWebACL
-
-var GetXssMatchSet = &sGetXssMatchSet
-
-var ListActivatedRulesInRuleGroup = &sListActivatedRulesInRuleGroup
-
-var ListByteMatchSets = &sListByteMatchSets
-
-var ListGeoMatchSets = &sListGeoMatchSets
-
-var ListIPSets = &sListIPSets
-
-var ListLoggingConfigurations = &sListLoggingConfigurations
-
-var ListRateBasedRules = &sListRateBasedRules
-
-var ListRegexMatchSets = &sListRegexMatchSets
-
-var ListRegexPatternSets = &sListRegexPatternSets
-
-var ListRuleGroups = &sListRuleGroups
-
-var ListRules = &sListRules
-
-var ListSizeConstraintSets = &sListSizeConstraintSets
-
-var ListSqlInjectionMatchSets = &sListSqlInjectionMatchSets
-
-var ListSubscribedRuleGroups = &sListSubscribedRuleGroups
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListWebACLs = &sListWebACLs
-
-var ListXssMatchSets = &sListXssMatchSets
-
-var PutLoggingConfiguration = &sPutLoggingConfiguration
-
-var PutPermissionPolicy = &sPutPermissionPolicy
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateByteMatchSet = &sUpdateByteMatchSet
-
-var UpdateGeoMatchSet = &sUpdateGeoMatchSet
-
-var UpdateIPSet = &sUpdateIPSet
-
-var UpdateRateBasedRule = &sUpdateRateBasedRule
-
-var UpdateRegexMatchSet = &sUpdateRegexMatchSet
-
-var UpdateRegexPatternSet = &sUpdateRegexPatternSet
-
-var UpdateRule = &sUpdateRule
-
-var UpdateRuleGroup = &sUpdateRuleGroup
-
-var UpdateSizeConstraintSet = &sUpdateSizeConstraintSet
-
-var UpdateSqlInjectionMatchSet = &sUpdateSqlInjectionMatchSet
-
-var UpdateWebACL = &sUpdateWebACL
-
-var UpdateXssMatchSet = &sUpdateXssMatchSet
-
-var _AWSWAF_20150824 = &s_AWSWAF_20150824
-
-var _Action = &s_Action
-
-var ActivatedRule = &sActivatedRule
-var ActivatedRule_Priority = &sActivatedRule_Priority
-var ActivatedRule_RuleId = &sActivatedRule_RuleId
-var ActivatedRule_Action = &sActivatedRule_Action
-var ActivatedRule_OverrideAction = &sActivatedRule_OverrideAction
-var ActivatedRule_Type = &sActivatedRule_Type
-var ActivatedRule_ExcludedRules = &sActivatedRule_ExcludedRules
-
-var _ActivatedRules = &s_ActivatedRules
-var _ActivatedRules_member = &s_ActivatedRules_member
-
-var ByteMatchSet = &sByteMatchSet
-var ByteMatchSet_ByteMatchSetId = &sByteMatchSet_ByteMatchSetId
-var ByteMatchSet_Name = &sByteMatchSet_Name
-var ByteMatchSet_ByteMatchTuples = &sByteMatchSet_ByteMatchTuples
-
-var _ByteMatchSetSummaries = &s_ByteMatchSetSummaries
-var _ByteMatchSetSummaries_member = &s_ByteMatchSetSummaries_member
-
-var ByteMatchSetSummary = &sByteMatchSetSummary
-var ByteMatchSetSummary_ByteMatchSetId = &sByteMatchSetSummary_ByteMatchSetId
-var ByteMatchSetSummary_Name = &sByteMatchSetSummary_Name
-
-var ByteMatchSetUpdate = &sByteMatchSetUpdate
-var ByteMatchSetUpdate_Action = &sByteMatchSetUpdate_Action
-var ByteMatchSetUpdate_ByteMatchTuple = &sByteMatchSetUpdate_ByteMatchTuple
-
-var _ByteMatchSetUpdates = &s_ByteMatchSetUpdates
-var _ByteMatchSetUpdates_member = &s_ByteMatchSetUpdates_member
-
-var _ByteMatchTargetString = &s_ByteMatchTargetString
-
-var ByteMatchTuple = &sByteMatchTuple
-var ByteMatchTuple_FieldToMatch = &sByteMatchTuple_FieldToMatch
-var ByteMatchTuple_TargetString = &sByteMatchTuple_TargetString
-var ByteMatchTuple_TextTransformation = &sByteMatchTuple_TextTransformation
-var ByteMatchTuple_PositionalConstraint = &sByteMatchTuple_PositionalConstraint
-
-var _ByteMatchTuples = &s_ByteMatchTuples
-var _ByteMatchTuples_member = &s_ByteMatchTuples_member
-
-var ChangeAction = &sChangeAction
-var ChangeAction_INSERT = &sChangeAction_INSERT
-var ChangeAction_DELETE = &sChangeAction_DELETE
-
-var _ChangeToken = &s_ChangeToken
-
-var ChangeTokenStatus = &sChangeTokenStatus
-var ChangeTokenStatus_PROVISIONED = &sChangeTokenStatus_PROVISIONED
-var ChangeTokenStatus_PENDING = &sChangeTokenStatus_PENDING
-var ChangeTokenStatus_INSYNC = &sChangeTokenStatus_INSYNC
-
-var ComparisonOperator = &sComparisonOperator
-var ComparisonOperator_EQ = &sComparisonOperator_EQ
-var ComparisonOperator_NE = &sComparisonOperator_NE
-var ComparisonOperator_LE = &sComparisonOperator_LE
-var ComparisonOperator_LT = &sComparisonOperator_LT
-var ComparisonOperator_GE = &sComparisonOperator_GE
-var ComparisonOperator_GT = &sComparisonOperator_GT
-
-var _Country = &s_Country
-
-var _errorMessage = &s_errorMessage
-
-var _ErrorReason = &s_ErrorReason
-
-var ExcludedRule = &sExcludedRule
-var ExcludedRule_RuleId = &sExcludedRule_RuleId
-
-var _ExcludedRules = &s_ExcludedRules
-var _ExcludedRules_member = &s_ExcludedRules_member
-
-var FieldToMatch = &sFieldToMatch
-var FieldToMatch_Type = &sFieldToMatch_Type
-var FieldToMatch_Data = &sFieldToMatch_Data
-
-var GeoMatchConstraint = &sGeoMatchConstraint
-var GeoMatchConstraint_Type = &sGeoMatchConstraint_Type
-var GeoMatchConstraint_Value = &sGeoMatchConstraint_Value
-
-var _GeoMatchConstraints = &s_GeoMatchConstraints
-var _GeoMatchConstraints_member = &s_GeoMatchConstraints_member
-
-var GeoMatchConstraintType = &sGeoMatchConstraintType
-var GeoMatchConstraintType_Country = &sGeoMatchConstraintType_Country
-
-var GeoMatchConstraintValue = &sGeoMatchConstraintValue
-var GeoMatchConstraintValue_AF = &sGeoMatchConstraintValue_AF
-var GeoMatchConstraintValue_AX = &sGeoMatchConstraintValue_AX
-var GeoMatchConstraintValue_AL = &sGeoMatchConstraintValue_AL
-var GeoMatchConstraintValue_DZ = &sGeoMatchConstraintValue_DZ
-var GeoMatchConstraintValue_AS = &sGeoMatchConstraintValue_AS
-var GeoMatchConstraintValue_AD = &sGeoMatchConstraintValue_AD
-var GeoMatchConstraintValue_AO = &sGeoMatchConstraintValue_AO
-var GeoMatchConstraintValue_AI = &sGeoMatchConstraintValue_AI
-var GeoMatchConstraintValue_AQ = &sGeoMatchConstraintValue_AQ
-var GeoMatchConstraintValue_AG = &sGeoMatchConstraintValue_AG
-var GeoMatchConstraintValue_AR = &sGeoMatchConstraintValue_AR
-var GeoMatchConstraintValue_AM = &sGeoMatchConstraintValue_AM
-var GeoMatchConstraintValue_AW = &sGeoMatchConstraintValue_AW
-var GeoMatchConstraintValue_AU = &sGeoMatchConstraintValue_AU
-var GeoMatchConstraintValue_AT = &sGeoMatchConstraintValue_AT
-var GeoMatchConstraintValue_AZ = &sGeoMatchConstraintValue_AZ
-var GeoMatchConstraintValue_BS = &sGeoMatchConstraintValue_BS
-var GeoMatchConstraintValue_BH = &sGeoMatchConstraintValue_BH
-var GeoMatchConstraintValue_BD = &sGeoMatchConstraintValue_BD
-var GeoMatchConstraintValue_BB = &sGeoMatchConstraintValue_BB
-var GeoMatchConstraintValue_BY = &sGeoMatchConstraintValue_BY
-var GeoMatchConstraintValue_BE = &sGeoMatchConstraintValue_BE
-var GeoMatchConstraintValue_BZ = &sGeoMatchConstraintValue_BZ
-var GeoMatchConstraintValue_BJ = &sGeoMatchConstraintValue_BJ
-var GeoMatchConstraintValue_BM = &sGeoMatchConstraintValue_BM
-var GeoMatchConstraintValue_BT = &sGeoMatchConstraintValue_BT
-var GeoMatchConstraintValue_BO = &sGeoMatchConstraintValue_BO
-var GeoMatchConstraintValue_BQ = &sGeoMatchConstraintValue_BQ
-var GeoMatchConstraintValue_BA = &sGeoMatchConstraintValue_BA
-var GeoMatchConstraintValue_BW = &sGeoMatchConstraintValue_BW
-var GeoMatchConstraintValue_BV = &sGeoMatchConstraintValue_BV
-var GeoMatchConstraintValue_BR = &sGeoMatchConstraintValue_BR
-var GeoMatchConstraintValue_IO = &sGeoMatchConstraintValue_IO
-var GeoMatchConstraintValue_BN = &sGeoMatchConstraintValue_BN
-var GeoMatchConstraintValue_BG = &sGeoMatchConstraintValue_BG
-var GeoMatchConstraintValue_BF = &sGeoMatchConstraintValue_BF
-var GeoMatchConstraintValue_BI = &sGeoMatchConstraintValue_BI
-var GeoMatchConstraintValue_KH = &sGeoMatchConstraintValue_KH
-var GeoMatchConstraintValue_CM = &sGeoMatchConstraintValue_CM
-var GeoMatchConstraintValue_CA = &sGeoMatchConstraintValue_CA
-var GeoMatchConstraintValue_CV = &sGeoMatchConstraintValue_CV
-var GeoMatchConstraintValue_KY = &sGeoMatchConstraintValue_KY
-var GeoMatchConstraintValue_CF = &sGeoMatchConstraintValue_CF
-var GeoMatchConstraintValue_TD = &sGeoMatchConstraintValue_TD
-var GeoMatchConstraintValue_CL = &sGeoMatchConstraintValue_CL
-var GeoMatchConstraintValue_CN = &sGeoMatchConstraintValue_CN
-var GeoMatchConstraintValue_CX = &sGeoMatchConstraintValue_CX
-var GeoMatchConstraintValue_CC = &sGeoMatchConstraintValue_CC
-var GeoMatchConstraintValue_CO = &sGeoMatchConstraintValue_CO
-var GeoMatchConstraintValue_KM = &sGeoMatchConstraintValue_KM
-var GeoMatchConstraintValue_CG = &sGeoMatchConstraintValue_CG
-var GeoMatchConstraintValue_CD = &sGeoMatchConstraintValue_CD
-var GeoMatchConstraintValue_CK = &sGeoMatchConstraintValue_CK
-var GeoMatchConstraintValue_CR = &sGeoMatchConstraintValue_CR
-var GeoMatchConstraintValue_CI = &sGeoMatchConstraintValue_CI
-var GeoMatchConstraintValue_HR = &sGeoMatchConstraintValue_HR
-var GeoMatchConstraintValue_CU = &sGeoMatchConstraintValue_CU
-var GeoMatchConstraintValue_CW = &sGeoMatchConstraintValue_CW
-var GeoMatchConstraintValue_CY = &sGeoMatchConstraintValue_CY
-var GeoMatchConstraintValue_CZ = &sGeoMatchConstraintValue_CZ
-var GeoMatchConstraintValue_DK = &sGeoMatchConstraintValue_DK
-var GeoMatchConstraintValue_DJ = &sGeoMatchConstraintValue_DJ
-var GeoMatchConstraintValue_DM = &sGeoMatchConstraintValue_DM
-var GeoMatchConstraintValue_DO = &sGeoMatchConstraintValue_DO
-var GeoMatchConstraintValue_EC = &sGeoMatchConstraintValue_EC
-var GeoMatchConstraintValue_EG = &sGeoMatchConstraintValue_EG
-var GeoMatchConstraintValue_SV = &sGeoMatchConstraintValue_SV
-var GeoMatchConstraintValue_GQ = &sGeoMatchConstraintValue_GQ
-var GeoMatchConstraintValue_ER = &sGeoMatchConstraintValue_ER
-var GeoMatchConstraintValue_EE = &sGeoMatchConstraintValue_EE
-var GeoMatchConstraintValue_ET = &sGeoMatchConstraintValue_ET
-var GeoMatchConstraintValue_FK = &sGeoMatchConstraintValue_FK
-var GeoMatchConstraintValue_FO = &sGeoMatchConstraintValue_FO
-var GeoMatchConstraintValue_FJ = &sGeoMatchConstraintValue_FJ
-var GeoMatchConstraintValue_FI = &sGeoMatchConstraintValue_FI
-var GeoMatchConstraintValue_FR = &sGeoMatchConstraintValue_FR
-var GeoMatchConstraintValue_GF = &sGeoMatchConstraintValue_GF
-var GeoMatchConstraintValue_PF = &sGeoMatchConstraintValue_PF
-var GeoMatchConstraintValue_TF = &sGeoMatchConstraintValue_TF
-var GeoMatchConstraintValue_GA = &sGeoMatchConstraintValue_GA
-var GeoMatchConstraintValue_GM = &sGeoMatchConstraintValue_GM
-var GeoMatchConstraintValue_GE = &sGeoMatchConstraintValue_GE
-var GeoMatchConstraintValue_DE = &sGeoMatchConstraintValue_DE
-var GeoMatchConstraintValue_GH = &sGeoMatchConstraintValue_GH
-var GeoMatchConstraintValue_GI = &sGeoMatchConstraintValue_GI
-var GeoMatchConstraintValue_GR = &sGeoMatchConstraintValue_GR
-var GeoMatchConstraintValue_GL = &sGeoMatchConstraintValue_GL
-var GeoMatchConstraintValue_GD = &sGeoMatchConstraintValue_GD
-var GeoMatchConstraintValue_GP = &sGeoMatchConstraintValue_GP
-var GeoMatchConstraintValue_GU = &sGeoMatchConstraintValue_GU
-var GeoMatchConstraintValue_GT = &sGeoMatchConstraintValue_GT
-var GeoMatchConstraintValue_GG = &sGeoMatchConstraintValue_GG
-var GeoMatchConstraintValue_GN = &sGeoMatchConstraintValue_GN
-var GeoMatchConstraintValue_GW = &sGeoMatchConstraintValue_GW
-var GeoMatchConstraintValue_GY = &sGeoMatchConstraintValue_GY
-var GeoMatchConstraintValue_HT = &sGeoMatchConstraintValue_HT
-var GeoMatchConstraintValue_HM = &sGeoMatchConstraintValue_HM
-var GeoMatchConstraintValue_VA = &sGeoMatchConstraintValue_VA
-var GeoMatchConstraintValue_HN = &sGeoMatchConstraintValue_HN
-var GeoMatchConstraintValue_HK = &sGeoMatchConstraintValue_HK
-var GeoMatchConstraintValue_HU = &sGeoMatchConstraintValue_HU
-var GeoMatchConstraintValue_IS = &sGeoMatchConstraintValue_IS
-var GeoMatchConstraintValue_IN = &sGeoMatchConstraintValue_IN
-var GeoMatchConstraintValue_ID = &sGeoMatchConstraintValue_ID
-var GeoMatchConstraintValue_IR = &sGeoMatchConstraintValue_IR
-var GeoMatchConstraintValue_IQ = &sGeoMatchConstraintValue_IQ
-var GeoMatchConstraintValue_IE = &sGeoMatchConstraintValue_IE
-var GeoMatchConstraintValue_IM = &sGeoMatchConstraintValue_IM
-var GeoMatchConstraintValue_IL = &sGeoMatchConstraintValue_IL
-var GeoMatchConstraintValue_IT = &sGeoMatchConstraintValue_IT
-var GeoMatchConstraintValue_JM = &sGeoMatchConstraintValue_JM
-var GeoMatchConstraintValue_JP = &sGeoMatchConstraintValue_JP
-var GeoMatchConstraintValue_JE = &sGeoMatchConstraintValue_JE
-var GeoMatchConstraintValue_JO = &sGeoMatchConstraintValue_JO
-var GeoMatchConstraintValue_KZ = &sGeoMatchConstraintValue_KZ
-var GeoMatchConstraintValue_KE = &sGeoMatchConstraintValue_KE
-var GeoMatchConstraintValue_KI = &sGeoMatchConstraintValue_KI
-var GeoMatchConstraintValue_KP = &sGeoMatchConstraintValue_KP
-var GeoMatchConstraintValue_KR = &sGeoMatchConstraintValue_KR
-var GeoMatchConstraintValue_KW = &sGeoMatchConstraintValue_KW
-var GeoMatchConstraintValue_KG = &sGeoMatchConstraintValue_KG
-var GeoMatchConstraintValue_LA = &sGeoMatchConstraintValue_LA
-var GeoMatchConstraintValue_LV = &sGeoMatchConstraintValue_LV
-var GeoMatchConstraintValue_LB = &sGeoMatchConstraintValue_LB
-var GeoMatchConstraintValue_LS = &sGeoMatchConstraintValue_LS
-var GeoMatchConstraintValue_LR = &sGeoMatchConstraintValue_LR
-var GeoMatchConstraintValue_LY = &sGeoMatchConstraintValue_LY
-var GeoMatchConstraintValue_LI = &sGeoMatchConstraintValue_LI
-var GeoMatchConstraintValue_LT = &sGeoMatchConstraintValue_LT
-var GeoMatchConstraintValue_LU = &sGeoMatchConstraintValue_LU
-var GeoMatchConstraintValue_MO = &sGeoMatchConstraintValue_MO
-var GeoMatchConstraintValue_MK = &sGeoMatchConstraintValue_MK
-var GeoMatchConstraintValue_MG = &sGeoMatchConstraintValue_MG
-var GeoMatchConstraintValue_MW = &sGeoMatchConstraintValue_MW
-var GeoMatchConstraintValue_MY = &sGeoMatchConstraintValue_MY
-var GeoMatchConstraintValue_MV = &sGeoMatchConstraintValue_MV
-var GeoMatchConstraintValue_ML = &sGeoMatchConstraintValue_ML
-var GeoMatchConstraintValue_MT = &sGeoMatchConstraintValue_MT
-var GeoMatchConstraintValue_MH = &sGeoMatchConstraintValue_MH
-var GeoMatchConstraintValue_MQ = &sGeoMatchConstraintValue_MQ
-var GeoMatchConstraintValue_MR = &sGeoMatchConstraintValue_MR
-var GeoMatchConstraintValue_MU = &sGeoMatchConstraintValue_MU
-var GeoMatchConstraintValue_YT = &sGeoMatchConstraintValue_YT
-var GeoMatchConstraintValue_MX = &sGeoMatchConstraintValue_MX
-var GeoMatchConstraintValue_FM = &sGeoMatchConstraintValue_FM
-var GeoMatchConstraintValue_MD = &sGeoMatchConstraintValue_MD
-var GeoMatchConstraintValue_MC = &sGeoMatchConstraintValue_MC
-var GeoMatchConstraintValue_MN = &sGeoMatchConstraintValue_MN
-var GeoMatchConstraintValue_ME = &sGeoMatchConstraintValue_ME
-var GeoMatchConstraintValue_MS = &sGeoMatchConstraintValue_MS
-var GeoMatchConstraintValue_MA = &sGeoMatchConstraintValue_MA
-var GeoMatchConstraintValue_MZ = &sGeoMatchConstraintValue_MZ
-var GeoMatchConstraintValue_MM = &sGeoMatchConstraintValue_MM
-var GeoMatchConstraintValue_NA = &sGeoMatchConstraintValue_NA
-var GeoMatchConstraintValue_NR = &sGeoMatchConstraintValue_NR
-var GeoMatchConstraintValue_NP = &sGeoMatchConstraintValue_NP
-var GeoMatchConstraintValue_NL = &sGeoMatchConstraintValue_NL
-var GeoMatchConstraintValue_NC = &sGeoMatchConstraintValue_NC
-var GeoMatchConstraintValue_NZ = &sGeoMatchConstraintValue_NZ
-var GeoMatchConstraintValue_NI = &sGeoMatchConstraintValue_NI
-var GeoMatchConstraintValue_NE = &sGeoMatchConstraintValue_NE
-var GeoMatchConstraintValue_NG = &sGeoMatchConstraintValue_NG
-var GeoMatchConstraintValue_NU = &sGeoMatchConstraintValue_NU
-var GeoMatchConstraintValue_NF = &sGeoMatchConstraintValue_NF
-var GeoMatchConstraintValue_MP = &sGeoMatchConstraintValue_MP
-var GeoMatchConstraintValue_NO = &sGeoMatchConstraintValue_NO
-var GeoMatchConstraintValue_OM = &sGeoMatchConstraintValue_OM
-var GeoMatchConstraintValue_PK = &sGeoMatchConstraintValue_PK
-var GeoMatchConstraintValue_PW = &sGeoMatchConstraintValue_PW
-var GeoMatchConstraintValue_PS = &sGeoMatchConstraintValue_PS
-var GeoMatchConstraintValue_PA = &sGeoMatchConstraintValue_PA
-var GeoMatchConstraintValue_PG = &sGeoMatchConstraintValue_PG
-var GeoMatchConstraintValue_PY = &sGeoMatchConstraintValue_PY
-var GeoMatchConstraintValue_PE = &sGeoMatchConstraintValue_PE
-var GeoMatchConstraintValue_PH = &sGeoMatchConstraintValue_PH
-var GeoMatchConstraintValue_PN = &sGeoMatchConstraintValue_PN
-var GeoMatchConstraintValue_PL = &sGeoMatchConstraintValue_PL
-var GeoMatchConstraintValue_PT = &sGeoMatchConstraintValue_PT
-var GeoMatchConstraintValue_PR = &sGeoMatchConstraintValue_PR
-var GeoMatchConstraintValue_QA = &sGeoMatchConstraintValue_QA
-var GeoMatchConstraintValue_RE = &sGeoMatchConstraintValue_RE
-var GeoMatchConstraintValue_RO = &sGeoMatchConstraintValue_RO
-var GeoMatchConstraintValue_RU = &sGeoMatchConstraintValue_RU
-var GeoMatchConstraintValue_RW = &sGeoMatchConstraintValue_RW
-var GeoMatchConstraintValue_BL = &sGeoMatchConstraintValue_BL
-var GeoMatchConstraintValue_SH = &sGeoMatchConstraintValue_SH
-var GeoMatchConstraintValue_KN = &sGeoMatchConstraintValue_KN
-var GeoMatchConstraintValue_LC = &sGeoMatchConstraintValue_LC
-var GeoMatchConstraintValue_MF = &sGeoMatchConstraintValue_MF
-var GeoMatchConstraintValue_PM = &sGeoMatchConstraintValue_PM
-var GeoMatchConstraintValue_VC = &sGeoMatchConstraintValue_VC
-var GeoMatchConstraintValue_WS = &sGeoMatchConstraintValue_WS
-var GeoMatchConstraintValue_SM = &sGeoMatchConstraintValue_SM
-var GeoMatchConstraintValue_ST = &sGeoMatchConstraintValue_ST
-var GeoMatchConstraintValue_SA = &sGeoMatchConstraintValue_SA
-var GeoMatchConstraintValue_SN = &sGeoMatchConstraintValue_SN
-var GeoMatchConstraintValue_RS = &sGeoMatchConstraintValue_RS
-var GeoMatchConstraintValue_SC = &sGeoMatchConstraintValue_SC
-var GeoMatchConstraintValue_SL = &sGeoMatchConstraintValue_SL
-var GeoMatchConstraintValue_SG = &sGeoMatchConstraintValue_SG
-var GeoMatchConstraintValue_SX = &sGeoMatchConstraintValue_SX
-var GeoMatchConstraintValue_SK = &sGeoMatchConstraintValue_SK
-var GeoMatchConstraintValue_SI = &sGeoMatchConstraintValue_SI
-var GeoMatchConstraintValue_SB = &sGeoMatchConstraintValue_SB
-var GeoMatchConstraintValue_SO = &sGeoMatchConstraintValue_SO
-var GeoMatchConstraintValue_ZA = &sGeoMatchConstraintValue_ZA
-var GeoMatchConstraintValue_GS = &sGeoMatchConstraintValue_GS
-var GeoMatchConstraintValue_SS = &sGeoMatchConstraintValue_SS
-var GeoMatchConstraintValue_ES = &sGeoMatchConstraintValue_ES
-var GeoMatchConstraintValue_LK = &sGeoMatchConstraintValue_LK
-var GeoMatchConstraintValue_SD = &sGeoMatchConstraintValue_SD
-var GeoMatchConstraintValue_SR = &sGeoMatchConstraintValue_SR
-var GeoMatchConstraintValue_SJ = &sGeoMatchConstraintValue_SJ
-var GeoMatchConstraintValue_SZ = &sGeoMatchConstraintValue_SZ
-var GeoMatchConstraintValue_SE = &sGeoMatchConstraintValue_SE
-var GeoMatchConstraintValue_CH = &sGeoMatchConstraintValue_CH
-var GeoMatchConstraintValue_SY = &sGeoMatchConstraintValue_SY
-var GeoMatchConstraintValue_TW = &sGeoMatchConstraintValue_TW
-var GeoMatchConstraintValue_TJ = &sGeoMatchConstraintValue_TJ
-var GeoMatchConstraintValue_TZ = &sGeoMatchConstraintValue_TZ
-var GeoMatchConstraintValue_TH = &sGeoMatchConstraintValue_TH
-var GeoMatchConstraintValue_TL = &sGeoMatchConstraintValue_TL
-var GeoMatchConstraintValue_TG = &sGeoMatchConstraintValue_TG
-var GeoMatchConstraintValue_TK = &sGeoMatchConstraintValue_TK
-var GeoMatchConstraintValue_TO = &sGeoMatchConstraintValue_TO
-var GeoMatchConstraintValue_TT = &sGeoMatchConstraintValue_TT
-var GeoMatchConstraintValue_TN = &sGeoMatchConstraintValue_TN
-var GeoMatchConstraintValue_TR = &sGeoMatchConstraintValue_TR
-var GeoMatchConstraintValue_TM = &sGeoMatchConstraintValue_TM
-var GeoMatchConstraintValue_TC = &sGeoMatchConstraintValue_TC
-var GeoMatchConstraintValue_TV = &sGeoMatchConstraintValue_TV
-var GeoMatchConstraintValue_UG = &sGeoMatchConstraintValue_UG
-var GeoMatchConstraintValue_UA = &sGeoMatchConstraintValue_UA
-var GeoMatchConstraintValue_AE = &sGeoMatchConstraintValue_AE
-var GeoMatchConstraintValue_GB = &sGeoMatchConstraintValue_GB
-var GeoMatchConstraintValue_US = &sGeoMatchConstraintValue_US
-var GeoMatchConstraintValue_UM = &sGeoMatchConstraintValue_UM
-var GeoMatchConstraintValue_UY = &sGeoMatchConstraintValue_UY
-var GeoMatchConstraintValue_UZ = &sGeoMatchConstraintValue_UZ
-var GeoMatchConstraintValue_VU = &sGeoMatchConstraintValue_VU
-var GeoMatchConstraintValue_VE = &sGeoMatchConstraintValue_VE
-var GeoMatchConstraintValue_VN = &sGeoMatchConstraintValue_VN
-var GeoMatchConstraintValue_VG = &sGeoMatchConstraintValue_VG
-var GeoMatchConstraintValue_VI = &sGeoMatchConstraintValue_VI
-var GeoMatchConstraintValue_WF = &sGeoMatchConstraintValue_WF
-var GeoMatchConstraintValue_EH = &sGeoMatchConstraintValue_EH
-var GeoMatchConstraintValue_YE = &sGeoMatchConstraintValue_YE
-var GeoMatchConstraintValue_ZM = &sGeoMatchConstraintValue_ZM
-var GeoMatchConstraintValue_ZW = &sGeoMatchConstraintValue_ZW
-
-var GeoMatchSet = &sGeoMatchSet
-var GeoMatchSet_GeoMatchSetId = &sGeoMatchSet_GeoMatchSetId
-var GeoMatchSet_Name = &sGeoMatchSet_Name
-var GeoMatchSet_GeoMatchConstraints = &sGeoMatchSet_GeoMatchConstraints
-
-var _GeoMatchSetSummaries = &s_GeoMatchSetSummaries
-var _GeoMatchSetSummaries_member = &s_GeoMatchSetSummaries_member
-
-var GeoMatchSetSummary = &sGeoMatchSetSummary
-var GeoMatchSetSummary_GeoMatchSetId = &sGeoMatchSetSummary_GeoMatchSetId
-var GeoMatchSetSummary_Name = &sGeoMatchSetSummary_Name
-
-var GeoMatchSetUpdate = &sGeoMatchSetUpdate
-var GeoMatchSetUpdate_Action = &sGeoMatchSetUpdate_Action
-var GeoMatchSetUpdate_GeoMatchConstraint = &sGeoMatchSetUpdate_GeoMatchConstraint
-
-var _GeoMatchSetUpdates = &s_GeoMatchSetUpdates
-var _GeoMatchSetUpdates_member = &s_GeoMatchSetUpdates_member
-
-var _GetSampledRequestsMaxItems = &s_GetSampledRequestsMaxItems
-
-var _HeaderName = &s_HeaderName
-
-var _HeaderValue = &s_HeaderValue
-
-var HTTPHeader = &sHTTPHeader
-var HTTPHeader_Name = &sHTTPHeader_Name
-var HTTPHeader_Value = &sHTTPHeader_Value
-
-var _HTTPHeaders = &s_HTTPHeaders
-var _HTTPHeaders_member = &s_HTTPHeaders_member
-
-var _HTTPMethod = &s_HTTPMethod
-
-var HTTPRequest = &sHTTPRequest
-var HTTPRequest_ClientIP = &sHTTPRequest_ClientIP
-var HTTPRequest_Country = &sHTTPRequest_Country
-var HTTPRequest_URI = &sHTTPRequest_URI
-var HTTPRequest_Method = &sHTTPRequest_Method
-var HTTPRequest_HTTPVersion = &sHTTPRequest_HTTPVersion
-var HTTPRequest_Headers = &sHTTPRequest_Headers
-
-var _HTTPVersion = &s_HTTPVersion
-
-var _IgnoreUnsupportedType = &s_IgnoreUnsupportedType
-
-var IPSet = &sIPSet
-var IPSet_IPSetId = &sIPSet_IPSetId
-var IPSet_Name = &sIPSet_Name
-var IPSet_IPSetDescriptors = &sIPSet_IPSetDescriptors
-
-var IPSetDescriptor = &sIPSetDescriptor
-var IPSetDescriptor_Type = &sIPSetDescriptor_Type
-var IPSetDescriptor_Value = &sIPSetDescriptor_Value
-
-var _IPSetDescriptors = &s_IPSetDescriptors
-var _IPSetDescriptors_member = &s_IPSetDescriptors_member
-
-var IPSetDescriptorType = &sIPSetDescriptorType
-var IPSetDescriptorType_IPV4 = &sIPSetDescriptorType_IPV4
-var IPSetDescriptorType_IPV6 = &sIPSetDescriptorType_IPV6
-
-var _IPSetDescriptorValue = &s_IPSetDescriptorValue
-
-var _IPSetSummaries = &s_IPSetSummaries
-var _IPSetSummaries_member = &s_IPSetSummaries_member
-
-var IPSetSummary = &sIPSetSummary
-var IPSetSummary_IPSetId = &sIPSetSummary_IPSetId
-var IPSetSummary_Name = &sIPSetSummary_Name
-
-var IPSetUpdate = &sIPSetUpdate
-var IPSetUpdate_Action = &sIPSetUpdate_Action
-var IPSetUpdate_IPSetDescriptor = &sIPSetUpdate_IPSetDescriptor
-
-var _IPSetUpdates = &s_IPSetUpdates
-var _IPSetUpdates_member = &s_IPSetUpdates_member
-
-var _IPString = &s_IPString
-
-var _LogDestinationConfigs = &s_LogDestinationConfigs
-var _LogDestinationConfigs_member = &s_LogDestinationConfigs_member
-
-var LoggingConfiguration = &sLoggingConfiguration
-var LoggingConfiguration_ResourceArn = &sLoggingConfiguration_ResourceArn
-var LoggingConfiguration_LogDestinationConfigs = &sLoggingConfiguration_LogDestinationConfigs
-var LoggingConfiguration_RedactedFields = &sLoggingConfiguration_RedactedFields
-
-var _LoggingConfigurations = &s_LoggingConfigurations
-var _LoggingConfigurations_member = &s_LoggingConfigurations_member
-
-var _ManagedKey = &s_ManagedKey
-
-var _ManagedKeys = &s_ManagedKeys
-var _ManagedKeys_member = &s_ManagedKeys_member
-
-var _MatchFieldData = &s_MatchFieldData
-
-var MatchFieldType = &sMatchFieldType
-var MatchFieldType_URI = &sMatchFieldType_URI
-var MatchFieldType_QUERY_STRING = &sMatchFieldType_QUERY_STRING
-var MatchFieldType_HEADER = &sMatchFieldType_HEADER
-var MatchFieldType_METHOD = &sMatchFieldType_METHOD
-var MatchFieldType_BODY = &sMatchFieldType_BODY
-var MatchFieldType_SINGLE_QUERY_ARG = &sMatchFieldType_SINGLE_QUERY_ARG
-var MatchFieldType_ALL_QUERY_ARGS = &sMatchFieldType_ALL_QUERY_ARGS
-
-var _MetricName = &s_MetricName
-
-var MigrationErrorType = &sMigrationErrorType
-var MigrationErrorType_ENTITY_NOT_SUPPORTED = &sMigrationErrorType_ENTITY_NOT_SUPPORTED
-var MigrationErrorType_ENTITY_NOT_FOUND = &sMigrationErrorType_ENTITY_NOT_FOUND
-var MigrationErrorType_S3_BUCKET_NO_PERMISSION = &sMigrationErrorType_S3_BUCKET_NO_PERMISSION
-var MigrationErrorType_S3_BUCKET_NOT_ACCESSIBLE = &sMigrationErrorType_S3_BUCKET_NOT_ACCESSIBLE
-var MigrationErrorType_S3_BUCKET_NOT_FOUND = &sMigrationErrorType_S3_BUCKET_NOT_FOUND
-var MigrationErrorType_S3_BUCKET_INVALID_REGION = &sMigrationErrorType_S3_BUCKET_INVALID_REGION
-var MigrationErrorType_S3_INTERNAL_ERROR = &sMigrationErrorType_S3_INTERNAL_ERROR
-
-var _Negated = &s_Negated
-
-var _NextMarker = &s_NextMarker
-
-var _PaginationLimit = &s_PaginationLimit
-
-var ParameterExceptionField = &sParameterExceptionField
-var ParameterExceptionField_CHANGE_ACTION = &sParameterExceptionField_CHANGE_ACTION
-var ParameterExceptionField_WAF_ACTION = &sParameterExceptionField_WAF_ACTION
-var ParameterExceptionField_WAF_OVERRIDE_ACTION = &sParameterExceptionField_WAF_OVERRIDE_ACTION
-var ParameterExceptionField_PREDICATE_TYPE = &sParameterExceptionField_PREDICATE_TYPE
-var ParameterExceptionField_IPSET_TYPE = &sParameterExceptionField_IPSET_TYPE
-var ParameterExceptionField_BYTE_MATCH_FIELD_TYPE = &sParameterExceptionField_BYTE_MATCH_FIELD_TYPE
-var ParameterExceptionField_SQL_INJECTION_MATCH_FIELD_TYPE = &sParameterExceptionField_SQL_INJECTION_MATCH_FIELD_TYPE
-var ParameterExceptionField_BYTE_MATCH_TEXT_TRANSFORMATION = &sParameterExceptionField_BYTE_MATCH_TEXT_TRANSFORMATION
-var ParameterExceptionField_BYTE_MATCH_POSITIONAL_CONSTRAINT = &sParameterExceptionField_BYTE_MATCH_POSITIONAL_CONSTRAINT
-var ParameterExceptionField_SIZE_CONSTRAINT_COMPARISON_OPERATOR = &sParameterExceptionField_SIZE_CONSTRAINT_COMPARISON_OPERATOR
-var ParameterExceptionField_GEO_MATCH_LOCATION_TYPE = &sParameterExceptionField_GEO_MATCH_LOCATION_TYPE
-var ParameterExceptionField_GEO_MATCH_LOCATION_VALUE = &sParameterExceptionField_GEO_MATCH_LOCATION_VALUE
-var ParameterExceptionField_RATE_KEY = &sParameterExceptionField_RATE_KEY
-var ParameterExceptionField_RULE_TYPE = &sParameterExceptionField_RULE_TYPE
-var ParameterExceptionField_NEXT_MARKER = &sParameterExceptionField_NEXT_MARKER
-var ParameterExceptionField_RESOURCE_ARN = &sParameterExceptionField_RESOURCE_ARN
-var ParameterExceptionField_TAGS = &sParameterExceptionField_TAGS
-var ParameterExceptionField_TAG_KEYS = &sParameterExceptionField_TAG_KEYS
-
-var _ParameterExceptionParameter = &s_ParameterExceptionParameter
-
-var ParameterExceptionReason = &sParameterExceptionReason
-var ParameterExceptionReason_INVALID_OPTION = &sParameterExceptionReason_INVALID_OPTION
-var ParameterExceptionReason_ILLEGAL_COMBINATION = &sParameterExceptionReason_ILLEGAL_COMBINATION
-var ParameterExceptionReason_ILLEGAL_ARGUMENT = &sParameterExceptionReason_ILLEGAL_ARGUMENT
-var ParameterExceptionReason_INVALID_TAG_KEY = &sParameterExceptionReason_INVALID_TAG_KEY
-
-var _PolicyString = &s_PolicyString
-
-var _PopulationSize = &s_PopulationSize
-
-var PositionalConstraint = &sPositionalConstraint
-var PositionalConstraint_EXACTLY = &sPositionalConstraint_EXACTLY
-var PositionalConstraint_STARTS_WITH = &sPositionalConstraint_STARTS_WITH
-var PositionalConstraint_ENDS_WITH = &sPositionalConstraint_ENDS_WITH
-var PositionalConstraint_CONTAINS = &sPositionalConstraint_CONTAINS
-var PositionalConstraint_CONTAINS_WORD = &sPositionalConstraint_CONTAINS_WORD
-
-var Predicate = &sPredicate
-var Predicate_Negated = &sPredicate_Negated
-var Predicate_Type = &sPredicate_Type
-var Predicate_DataId = &sPredicate_DataId
-
-var _Predicates = &s_Predicates
-var _Predicates_member = &s_Predicates_member
-
-var PredicateType = &sPredicateType
-var PredicateType_IP_MATCH = &sPredicateType_IP_MATCH
-var PredicateType_BYTE_MATCH = &sPredicateType_BYTE_MATCH
-var PredicateType_SQL_INJECTION_MATCH = &sPredicateType_SQL_INJECTION_MATCH
-var PredicateType_GEO_MATCH = &sPredicateType_GEO_MATCH
-var PredicateType_SIZE_CONSTRAINT = &sPredicateType_SIZE_CONSTRAINT
-var PredicateType_XSS_MATCH = &sPredicateType_XSS_MATCH
-var PredicateType_REGEX_MATCH = &sPredicateType_REGEX_MATCH
-
-var RateBasedRule = &sRateBasedRule
-var RateBasedRule_RuleId = &sRateBasedRule_RuleId
-var RateBasedRule_Name = &sRateBasedRule_Name
-var RateBasedRule_MetricName = &sRateBasedRule_MetricName
-var RateBasedRule_MatchPredicates = &sRateBasedRule_MatchPredicates
-var RateBasedRule_RateKey = &sRateBasedRule_RateKey
-var RateBasedRule_RateLimit = &sRateBasedRule_RateLimit
-
-var RateKey = &sRateKey
-var RateKey_IP = &sRateKey_IP
-
-var _RateLimit = &s_RateLimit
-
-var _RedactedFields = &s_RedactedFields
-var _RedactedFields_member = &s_RedactedFields_member
-
-var RegexMatchSet = &sRegexMatchSet
-var RegexMatchSet_RegexMatchSetId = &sRegexMatchSet_RegexMatchSetId
-var RegexMatchSet_Name = &sRegexMatchSet_Name
-var RegexMatchSet_RegexMatchTuples = &sRegexMatchSet_RegexMatchTuples
-
-var _RegexMatchSetSummaries = &s_RegexMatchSetSummaries
-var _RegexMatchSetSummaries_member = &s_RegexMatchSetSummaries_member
-
-var RegexMatchSetSummary = &sRegexMatchSetSummary
-var RegexMatchSetSummary_RegexMatchSetId = &sRegexMatchSetSummary_RegexMatchSetId
-var RegexMatchSetSummary_Name = &sRegexMatchSetSummary_Name
-
-var RegexMatchSetUpdate = &sRegexMatchSetUpdate
-var RegexMatchSetUpdate_Action = &sRegexMatchSetUpdate_Action
-var RegexMatchSetUpdate_RegexMatchTuple = &sRegexMatchSetUpdate_RegexMatchTuple
-
-var _RegexMatchSetUpdates = &s_RegexMatchSetUpdates
-var _RegexMatchSetUpdates_member = &s_RegexMatchSetUpdates_member
-
-var RegexMatchTuple = &sRegexMatchTuple
-var RegexMatchTuple_FieldToMatch = &sRegexMatchTuple_FieldToMatch
-var RegexMatchTuple_TextTransformation = &sRegexMatchTuple_TextTransformation
-var RegexMatchTuple_RegexPatternSetId = &sRegexMatchTuple_RegexPatternSetId
-
-var _RegexMatchTuples = &s_RegexMatchTuples
-var _RegexMatchTuples_member = &s_RegexMatchTuples_member
-
-var RegexPatternSet = &sRegexPatternSet
-var RegexPatternSet_RegexPatternSetId = &sRegexPatternSet_RegexPatternSetId
-var RegexPatternSet_Name = &sRegexPatternSet_Name
-var RegexPatternSet_RegexPatternStrings = &sRegexPatternSet_RegexPatternStrings
-
-var _RegexPatternSetSummaries = &s_RegexPatternSetSummaries
-var _RegexPatternSetSummaries_member = &s_RegexPatternSetSummaries_member
-
-var RegexPatternSetSummary = &sRegexPatternSetSummary
-var RegexPatternSetSummary_RegexPatternSetId = &sRegexPatternSetSummary_RegexPatternSetId
-var RegexPatternSetSummary_Name = &sRegexPatternSetSummary_Name
-
-var RegexPatternSetUpdate = &sRegexPatternSetUpdate
-var RegexPatternSetUpdate_Action = &sRegexPatternSetUpdate_Action
-var RegexPatternSetUpdate_RegexPatternString = &sRegexPatternSetUpdate_RegexPatternString
-
-var _RegexPatternSetUpdates = &s_RegexPatternSetUpdates
-var _RegexPatternSetUpdates_member = &s_RegexPatternSetUpdates_member
-
-var _RegexPatternString = &s_RegexPatternString
-
-var _RegexPatternStrings = &s_RegexPatternStrings
-var _RegexPatternStrings_member = &s_RegexPatternStrings_member
-
-var _ResourceArn = &s_ResourceArn
-
-var _ResourceId = &s_ResourceId
-
-var _ResourceName = &s_ResourceName
-
-var Rule = &sRule
-var Rule_RuleId = &sRule_RuleId
-var Rule_Name = &sRule_Name
-var Rule_MetricName = &sRule_MetricName
-var Rule_Predicates = &sRule_Predicates
-
-var RuleGroup = &sRuleGroup
-var RuleGroup_RuleGroupId = &sRuleGroup_RuleGroupId
-var RuleGroup_Name = &sRuleGroup_Name
-var RuleGroup_MetricName = &sRuleGroup_MetricName
-
-var _RuleGroupSummaries = &s_RuleGroupSummaries
-var _RuleGroupSummaries_member = &s_RuleGroupSummaries_member
-
-var RuleGroupSummary = &sRuleGroupSummary
-var RuleGroupSummary_RuleGroupId = &sRuleGroupSummary_RuleGroupId
-var RuleGroupSummary_Name = &sRuleGroupSummary_Name
-
-var RuleGroupUpdate = &sRuleGroupUpdate
-var RuleGroupUpdate_Action = &sRuleGroupUpdate_Action
-var RuleGroupUpdate_ActivatedRule = &sRuleGroupUpdate_ActivatedRule
-
-var _RuleGroupUpdates = &s_RuleGroupUpdates
-var _RuleGroupUpdates_member = &s_RuleGroupUpdates_member
-
-var _RulePriority = &s_RulePriority
-
-var _RuleSummaries = &s_RuleSummaries
-var _RuleSummaries_member = &s_RuleSummaries_member
-
-var RuleSummary = &sRuleSummary
-var RuleSummary_RuleId = &sRuleSummary_RuleId
-var RuleSummary_Name = &sRuleSummary_Name
-
-var RuleUpdate = &sRuleUpdate
-var RuleUpdate_Action = &sRuleUpdate_Action
-var RuleUpdate_Predicate = &sRuleUpdate_Predicate
-
-var _RuleUpdates = &s_RuleUpdates
-var _RuleUpdates_member = &s_RuleUpdates_member
-
-var _S3BucketName = &s_S3BucketName
-
-var _S3ObjectUrl = &s_S3ObjectUrl
-
-var SampledHTTPRequest = &sSampledHTTPRequest
-var SampledHTTPRequest_Request = &sSampledHTTPRequest_Request
-var SampledHTTPRequest_Weight = &sSampledHTTPRequest_Weight
-var SampledHTTPRequest_Timestamp = &sSampledHTTPRequest_Timestamp
-var SampledHTTPRequest_Action = &sSampledHTTPRequest_Action
-var SampledHTTPRequest_RuleWithinRuleGroup = &sSampledHTTPRequest_RuleWithinRuleGroup
-
-var _SampledHTTPRequests = &s_SampledHTTPRequests
-var _SampledHTTPRequests_member = &s_SampledHTTPRequests_member
-
-var _SampleWeight = &s_SampleWeight
-
-var _Size = &s_Size
-
-var SizeConstraint = &sSizeConstraint
-var SizeConstraint_FieldToMatch = &sSizeConstraint_FieldToMatch
-var SizeConstraint_TextTransformation = &sSizeConstraint_TextTransformation
-var SizeConstraint_ComparisonOperator = &sSizeConstraint_ComparisonOperator
-var SizeConstraint_Size = &sSizeConstraint_Size
-
-var _SizeConstraints = &s_SizeConstraints
-var _SizeConstraints_member = &s_SizeConstraints_member
-
-var SizeConstraintSet = &sSizeConstraintSet
-var SizeConstraintSet_SizeConstraintSetId = &sSizeConstraintSet_SizeConstraintSetId
-var SizeConstraintSet_Name = &sSizeConstraintSet_Name
-var SizeConstraintSet_SizeConstraints = &sSizeConstraintSet_SizeConstraints
-
-var _SizeConstraintSetSummaries = &s_SizeConstraintSetSummaries
-var _SizeConstraintSetSummaries_member = &s_SizeConstraintSetSummaries_member
-
-var SizeConstraintSetSummary = &sSizeConstraintSetSummary
-var SizeConstraintSetSummary_SizeConstraintSetId = &sSizeConstraintSetSummary_SizeConstraintSetId
-var SizeConstraintSetSummary_Name = &sSizeConstraintSetSummary_Name
-
-var SizeConstraintSetUpdate = &sSizeConstraintSetUpdate
-var SizeConstraintSetUpdate_Action = &sSizeConstraintSetUpdate_Action
-var SizeConstraintSetUpdate_SizeConstraint = &sSizeConstraintSetUpdate_SizeConstraint
-
-var _SizeConstraintSetUpdates = &s_SizeConstraintSetUpdates
-var _SizeConstraintSetUpdates_member = &s_SizeConstraintSetUpdates_member
-
-var SqlInjectionMatchSet = &sSqlInjectionMatchSet
-var SqlInjectionMatchSet_SqlInjectionMatchSetId = &sSqlInjectionMatchSet_SqlInjectionMatchSetId
-var SqlInjectionMatchSet_Name = &sSqlInjectionMatchSet_Name
-var SqlInjectionMatchSet_SqlInjectionMatchTuples = &sSqlInjectionMatchSet_SqlInjectionMatchTuples
-
-var _SqlInjectionMatchSetSummaries = &s_SqlInjectionMatchSetSummaries
-var _SqlInjectionMatchSetSummaries_member = &s_SqlInjectionMatchSetSummaries_member
-
-var SqlInjectionMatchSetSummary = &sSqlInjectionMatchSetSummary
-var SqlInjectionMatchSetSummary_SqlInjectionMatchSetId = &sSqlInjectionMatchSetSummary_SqlInjectionMatchSetId
-var SqlInjectionMatchSetSummary_Name = &sSqlInjectionMatchSetSummary_Name
-
-var SqlInjectionMatchSetUpdate = &sSqlInjectionMatchSetUpdate
-var SqlInjectionMatchSetUpdate_Action = &sSqlInjectionMatchSetUpdate_Action
-var SqlInjectionMatchSetUpdate_SqlInjectionMatchTuple = &sSqlInjectionMatchSetUpdate_SqlInjectionMatchTuple
-
-var _SqlInjectionMatchSetUpdates = &s_SqlInjectionMatchSetUpdates
-var _SqlInjectionMatchSetUpdates_member = &s_SqlInjectionMatchSetUpdates_member
-
-var SqlInjectionMatchTuple = &sSqlInjectionMatchTuple
-var SqlInjectionMatchTuple_FieldToMatch = &sSqlInjectionMatchTuple_FieldToMatch
-var SqlInjectionMatchTuple_TextTransformation = &sSqlInjectionMatchTuple_TextTransformation
-
-var _SqlInjectionMatchTuples = &s_SqlInjectionMatchTuples
-var _SqlInjectionMatchTuples_member = &s_SqlInjectionMatchTuples_member
-
-var _SubscribedRuleGroupSummaries = &s_SubscribedRuleGroupSummaries
-var _SubscribedRuleGroupSummaries_member = &s_SubscribedRuleGroupSummaries_member
-
-var SubscribedRuleGroupSummary = &sSubscribedRuleGroupSummary
-var SubscribedRuleGroupSummary_RuleGroupId = &sSubscribedRuleGroupSummary_RuleGroupId
-var SubscribedRuleGroupSummary_Name = &sSubscribedRuleGroupSummary_Name
-var SubscribedRuleGroupSummary_MetricName = &sSubscribedRuleGroupSummary_MetricName
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var TagInfoForResource = &sTagInfoForResource
-var TagInfoForResource_ResourceARN = &sTagInfoForResource_ResourceARN
-var TagInfoForResource_TagList = &sTagInfoForResource_TagList
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var TextTransformation = &sTextTransformation
-var TextTransformation_NONE = &sTextTransformation_NONE
-var TextTransformation_COMPRESS_WHITE_SPACE = &sTextTransformation_COMPRESS_WHITE_SPACE
-var TextTransformation_HTML_ENTITY_DECODE = &sTextTransformation_HTML_ENTITY_DECODE
-var TextTransformation_LOWERCASE = &sTextTransformation_LOWERCASE
-var TextTransformation_CMD_LINE = &sTextTransformation_CMD_LINE
-var TextTransformation_URL_DECODE = &sTextTransformation_URL_DECODE
-
-var _Timestamp = &s_Timestamp
-
-var TimeWindow = &sTimeWindow
-var TimeWindow_StartTime = &sTimeWindow_StartTime
-var TimeWindow_EndTime = &sTimeWindow_EndTime
-
-var _URIString = &s_URIString
-
-var WafAction = &sWafAction
-var WafAction_Type = &sWafAction_Type
-
-var WafActionType = &sWafActionType
-var WafActionType_BLOCK = &sWafActionType_BLOCK
-var WafActionType_ALLOW = &sWafActionType_ALLOW
-var WafActionType_COUNT = &sWafActionType_COUNT
-
-var WAFBadRequestException = &sWAFBadRequestException
-var WAFBadRequestException_message = &sWAFBadRequestException_message
-
-var WAFDisallowedNameException = &sWAFDisallowedNameException
-var WAFDisallowedNameException_message = &sWAFDisallowedNameException_message
-
-var WAFEntityMigrationException = &sWAFEntityMigrationException
-var WAFEntityMigrationException_message = &sWAFEntityMigrationException_message
-var WAFEntityMigrationException_MigrationErrorType = &sWAFEntityMigrationException_MigrationErrorType
-var WAFEntityMigrationException_MigrationErrorReason = &sWAFEntityMigrationException_MigrationErrorReason
-
-var WAFInternalErrorException = &sWAFInternalErrorException
-var WAFInternalErrorException_message = &sWAFInternalErrorException_message
-
-var WAFInvalidAccountException = &sWAFInvalidAccountException
-
-var WAFInvalidOperationException = &sWAFInvalidOperationException
-var WAFInvalidOperationException_message = &sWAFInvalidOperationException_message
-
-var WAFInvalidParameterException = &sWAFInvalidParameterException
-var WAFInvalidParameterException_field = &sWAFInvalidParameterException_field
-var WAFInvalidParameterException_parameter = &sWAFInvalidParameterException_parameter
-var WAFInvalidParameterException_reason = &sWAFInvalidParameterException_reason
-
-var WAFInvalidPermissionPolicyException = &sWAFInvalidPermissionPolicyException
-var WAFInvalidPermissionPolicyException_message = &sWAFInvalidPermissionPolicyException_message
-
-var WAFInvalidRegexPatternException = &sWAFInvalidRegexPatternException
-var WAFInvalidRegexPatternException_message = &sWAFInvalidRegexPatternException_message
-
-var WAFLimitsExceededException = &sWAFLimitsExceededException
-var WAFLimitsExceededException_message = &sWAFLimitsExceededException_message
-
-var WAFNonEmptyEntityException = &sWAFNonEmptyEntityException
-var WAFNonEmptyEntityException_message = &sWAFNonEmptyEntityException_message
-
-var WAFNonexistentContainerException = &sWAFNonexistentContainerException
-var WAFNonexistentContainerException_message = &sWAFNonexistentContainerException_message
-
-var WAFNonexistentItemException = &sWAFNonexistentItemException
-var WAFNonexistentItemException_message = &sWAFNonexistentItemException_message
-
-var WafOverrideAction = &sWafOverrideAction
-var WafOverrideAction_Type = &sWafOverrideAction_Type
-
-var WafOverrideActionType = &sWafOverrideActionType
-var WafOverrideActionType_NONE = &sWafOverrideActionType_NONE
-var WafOverrideActionType_COUNT = &sWafOverrideActionType_COUNT
-
-var WAFReferencedItemException = &sWAFReferencedItemException
-var WAFReferencedItemException_message = &sWAFReferencedItemException_message
-
-var WafRuleType = &sWafRuleType
-var WafRuleType_REGULAR = &sWafRuleType_REGULAR
-var WafRuleType_RATE_BASED = &sWafRuleType_RATE_BASED
-var WafRuleType_GROUP = &sWafRuleType_GROUP
-
-var WAFServiceLinkedRoleErrorException = &sWAFServiceLinkedRoleErrorException
-var WAFServiceLinkedRoleErrorException_message = &sWAFServiceLinkedRoleErrorException_message
-
-var WAFStaleDataException = &sWAFStaleDataException
-var WAFStaleDataException_message = &sWAFStaleDataException_message
-
-var WAFSubscriptionNotFoundException = &sWAFSubscriptionNotFoundException
-var WAFSubscriptionNotFoundException_message = &sWAFSubscriptionNotFoundException_message
-
-var WAFTagOperationException = &sWAFTagOperationException
-var WAFTagOperationException_message = &sWAFTagOperationException_message
-
-var WAFTagOperationInternalErrorException = &sWAFTagOperationInternalErrorException
-var WAFTagOperationInternalErrorException_message = &sWAFTagOperationInternalErrorException_message
-
-var WebACL = &sWebACL
-var WebACL_WebACLId = &sWebACL_WebACLId
-var WebACL_Name = &sWebACL_Name
-var WebACL_MetricName = &sWebACL_MetricName
-var WebACL_DefaultAction = &sWebACL_DefaultAction
-var WebACL_Rules = &sWebACL_Rules
-var WebACL_WebACLArn = &sWebACL_WebACLArn
-
-var _WebACLSummaries = &s_WebACLSummaries
-var _WebACLSummaries_member = &s_WebACLSummaries_member
-
-var WebACLSummary = &sWebACLSummary
-var WebACLSummary_WebACLId = &sWebACLSummary_WebACLId
-var WebACLSummary_Name = &sWebACLSummary_Name
-
-var WebACLUpdate = &sWebACLUpdate
-var WebACLUpdate_Action = &sWebACLUpdate_Action
-var WebACLUpdate_ActivatedRule = &sWebACLUpdate_ActivatedRule
-
-var _WebACLUpdates = &s_WebACLUpdates
-var _WebACLUpdates_member = &s_WebACLUpdates_member
-
-var XssMatchSet = &sXssMatchSet
-var XssMatchSet_XssMatchSetId = &sXssMatchSet_XssMatchSetId
-var XssMatchSet_Name = &sXssMatchSet_Name
-var XssMatchSet_XssMatchTuples = &sXssMatchSet_XssMatchTuples
-
-var _XssMatchSetSummaries = &s_XssMatchSetSummaries
-var _XssMatchSetSummaries_member = &s_XssMatchSetSummaries_member
-
-var XssMatchSetSummary = &sXssMatchSetSummary
-var XssMatchSetSummary_XssMatchSetId = &sXssMatchSetSummary_XssMatchSetId
-var XssMatchSetSummary_Name = &sXssMatchSetSummary_Name
-
-var XssMatchSetUpdate = &sXssMatchSetUpdate
-var XssMatchSetUpdate_Action = &sXssMatchSetUpdate_Action
-var XssMatchSetUpdate_XssMatchTuple = &sXssMatchSetUpdate_XssMatchTuple
-
-var _XssMatchSetUpdates = &s_XssMatchSetUpdates
-var _XssMatchSetUpdates_member = &s_XssMatchSetUpdates_member
-
-var XssMatchTuple = &sXssMatchTuple
-var XssMatchTuple_FieldToMatch = &sXssMatchTuple_FieldToMatch
-var XssMatchTuple_TextTransformation = &sXssMatchTuple_TextTransformation
-
-var _XssMatchTuples = &s_XssMatchTuples
-var _XssMatchTuples_member = &s_XssMatchTuples_member
-
-var CreateByteMatchSetRequest = &sCreateByteMatchSetRequest
-var CreateByteMatchSetRequest_Name = &sCreateByteMatchSetRequest_Name
-var CreateByteMatchSetRequest_ChangeToken = &sCreateByteMatchSetRequest_ChangeToken
-
-var CreateByteMatchSetResponse = &sCreateByteMatchSetResponse
-var CreateByteMatchSetResponse_ByteMatchSet = &sCreateByteMatchSetResponse_ByteMatchSet
-var CreateByteMatchSetResponse_ChangeToken = &sCreateByteMatchSetResponse_ChangeToken
-
-var CreateGeoMatchSetRequest = &sCreateGeoMatchSetRequest
-var CreateGeoMatchSetRequest_Name = &sCreateGeoMatchSetRequest_Name
-var CreateGeoMatchSetRequest_ChangeToken = &sCreateGeoMatchSetRequest_ChangeToken
-
-var CreateGeoMatchSetResponse = &sCreateGeoMatchSetResponse
-var CreateGeoMatchSetResponse_GeoMatchSet = &sCreateGeoMatchSetResponse_GeoMatchSet
-var CreateGeoMatchSetResponse_ChangeToken = &sCreateGeoMatchSetResponse_ChangeToken
-
-var CreateIPSetRequest = &sCreateIPSetRequest
-var CreateIPSetRequest_Name = &sCreateIPSetRequest_Name
-var CreateIPSetRequest_ChangeToken = &sCreateIPSetRequest_ChangeToken
-
-var CreateIPSetResponse = &sCreateIPSetResponse
-var CreateIPSetResponse_IPSet = &sCreateIPSetResponse_IPSet
-var CreateIPSetResponse_ChangeToken = &sCreateIPSetResponse_ChangeToken
-
-var CreateRateBasedRuleRequest = &sCreateRateBasedRuleRequest
-var CreateRateBasedRuleRequest_Name = &sCreateRateBasedRuleRequest_Name
-var CreateRateBasedRuleRequest_MetricName = &sCreateRateBasedRuleRequest_MetricName
-var CreateRateBasedRuleRequest_RateKey = &sCreateRateBasedRuleRequest_RateKey
-var CreateRateBasedRuleRequest_RateLimit = &sCreateRateBasedRuleRequest_RateLimit
-var CreateRateBasedRuleRequest_ChangeToken = &sCreateRateBasedRuleRequest_ChangeToken
-var CreateRateBasedRuleRequest_Tags = &sCreateRateBasedRuleRequest_Tags
-
-var CreateRateBasedRuleResponse = &sCreateRateBasedRuleResponse
-var CreateRateBasedRuleResponse_Rule = &sCreateRateBasedRuleResponse_Rule
-var CreateRateBasedRuleResponse_ChangeToken = &sCreateRateBasedRuleResponse_ChangeToken
-
-var CreateRegexMatchSetRequest = &sCreateRegexMatchSetRequest
-var CreateRegexMatchSetRequest_Name = &sCreateRegexMatchSetRequest_Name
-var CreateRegexMatchSetRequest_ChangeToken = &sCreateRegexMatchSetRequest_ChangeToken
-
-var CreateRegexMatchSetResponse = &sCreateRegexMatchSetResponse
-var CreateRegexMatchSetResponse_RegexMatchSet = &sCreateRegexMatchSetResponse_RegexMatchSet
-var CreateRegexMatchSetResponse_ChangeToken = &sCreateRegexMatchSetResponse_ChangeToken
-
-var CreateRegexPatternSetRequest = &sCreateRegexPatternSetRequest
-var CreateRegexPatternSetRequest_Name = &sCreateRegexPatternSetRequest_Name
-var CreateRegexPatternSetRequest_ChangeToken = &sCreateRegexPatternSetRequest_ChangeToken
-
-var CreateRegexPatternSetResponse = &sCreateRegexPatternSetResponse
-var CreateRegexPatternSetResponse_RegexPatternSet = &sCreateRegexPatternSetResponse_RegexPatternSet
-var CreateRegexPatternSetResponse_ChangeToken = &sCreateRegexPatternSetResponse_ChangeToken
-
-var CreateRuleGroupRequest = &sCreateRuleGroupRequest
-var CreateRuleGroupRequest_Name = &sCreateRuleGroupRequest_Name
-var CreateRuleGroupRequest_MetricName = &sCreateRuleGroupRequest_MetricName
-var CreateRuleGroupRequest_ChangeToken = &sCreateRuleGroupRequest_ChangeToken
-var CreateRuleGroupRequest_Tags = &sCreateRuleGroupRequest_Tags
-
-var CreateRuleGroupResponse = &sCreateRuleGroupResponse
-var CreateRuleGroupResponse_RuleGroup = &sCreateRuleGroupResponse_RuleGroup
-var CreateRuleGroupResponse_ChangeToken = &sCreateRuleGroupResponse_ChangeToken
-
-var CreateRuleRequest = &sCreateRuleRequest
-var CreateRuleRequest_Name = &sCreateRuleRequest_Name
-var CreateRuleRequest_MetricName = &sCreateRuleRequest_MetricName
-var CreateRuleRequest_ChangeToken = &sCreateRuleRequest_ChangeToken
-var CreateRuleRequest_Tags = &sCreateRuleRequest_Tags
-
-var CreateRuleResponse = &sCreateRuleResponse
-var CreateRuleResponse_Rule = &sCreateRuleResponse_Rule
-var CreateRuleResponse_ChangeToken = &sCreateRuleResponse_ChangeToken
-
-var CreateSizeConstraintSetRequest = &sCreateSizeConstraintSetRequest
-var CreateSizeConstraintSetRequest_Name = &sCreateSizeConstraintSetRequest_Name
-var CreateSizeConstraintSetRequest_ChangeToken = &sCreateSizeConstraintSetRequest_ChangeToken
-
-var CreateSizeConstraintSetResponse = &sCreateSizeConstraintSetResponse
-var CreateSizeConstraintSetResponse_SizeConstraintSet = &sCreateSizeConstraintSetResponse_SizeConstraintSet
-var CreateSizeConstraintSetResponse_ChangeToken = &sCreateSizeConstraintSetResponse_ChangeToken
-
-var CreateSqlInjectionMatchSetRequest = &sCreateSqlInjectionMatchSetRequest
-var CreateSqlInjectionMatchSetRequest_Name = &sCreateSqlInjectionMatchSetRequest_Name
-var CreateSqlInjectionMatchSetRequest_ChangeToken = &sCreateSqlInjectionMatchSetRequest_ChangeToken
-
-var CreateSqlInjectionMatchSetResponse = &sCreateSqlInjectionMatchSetResponse
-var CreateSqlInjectionMatchSetResponse_SqlInjectionMatchSet = &sCreateSqlInjectionMatchSetResponse_SqlInjectionMatchSet
-var CreateSqlInjectionMatchSetResponse_ChangeToken = &sCreateSqlInjectionMatchSetResponse_ChangeToken
-
-var CreateWebACLRequest = &sCreateWebACLRequest
-var CreateWebACLRequest_Name = &sCreateWebACLRequest_Name
-var CreateWebACLRequest_MetricName = &sCreateWebACLRequest_MetricName
-var CreateWebACLRequest_DefaultAction = &sCreateWebACLRequest_DefaultAction
-var CreateWebACLRequest_ChangeToken = &sCreateWebACLRequest_ChangeToken
-var CreateWebACLRequest_Tags = &sCreateWebACLRequest_Tags
-
-var CreateWebACLMigrationStackRequest = &sCreateWebACLMigrationStackRequest
-var CreateWebACLMigrationStackRequest_WebACLId = &sCreateWebACLMigrationStackRequest_WebACLId
-var CreateWebACLMigrationStackRequest_S3BucketName = &sCreateWebACLMigrationStackRequest_S3BucketName
-var CreateWebACLMigrationStackRequest_IgnoreUnsupportedType = &sCreateWebACLMigrationStackRequest_IgnoreUnsupportedType
-
-var CreateWebACLMigrationStackResponse = &sCreateWebACLMigrationStackResponse
-var CreateWebACLMigrationStackResponse_S3ObjectUrl = &sCreateWebACLMigrationStackResponse_S3ObjectUrl
-
-var CreateWebACLResponse = &sCreateWebACLResponse
-var CreateWebACLResponse_WebACL = &sCreateWebACLResponse_WebACL
-var CreateWebACLResponse_ChangeToken = &sCreateWebACLResponse_ChangeToken
-
-var CreateXssMatchSetRequest = &sCreateXssMatchSetRequest
-var CreateXssMatchSetRequest_Name = &sCreateXssMatchSetRequest_Name
-var CreateXssMatchSetRequest_ChangeToken = &sCreateXssMatchSetRequest_ChangeToken
-
-var CreateXssMatchSetResponse = &sCreateXssMatchSetResponse
-var CreateXssMatchSetResponse_XssMatchSet = &sCreateXssMatchSetResponse_XssMatchSet
-var CreateXssMatchSetResponse_ChangeToken = &sCreateXssMatchSetResponse_ChangeToken
-
-var DeleteByteMatchSetRequest = &sDeleteByteMatchSetRequest
-var DeleteByteMatchSetRequest_ByteMatchSetId = &sDeleteByteMatchSetRequest_ByteMatchSetId
-var DeleteByteMatchSetRequest_ChangeToken = &sDeleteByteMatchSetRequest_ChangeToken
-
-var DeleteByteMatchSetResponse = &sDeleteByteMatchSetResponse
-var DeleteByteMatchSetResponse_ChangeToken = &sDeleteByteMatchSetResponse_ChangeToken
-
-var DeleteGeoMatchSetRequest = &sDeleteGeoMatchSetRequest
-var DeleteGeoMatchSetRequest_GeoMatchSetId = &sDeleteGeoMatchSetRequest_GeoMatchSetId
-var DeleteGeoMatchSetRequest_ChangeToken = &sDeleteGeoMatchSetRequest_ChangeToken
-
-var DeleteGeoMatchSetResponse = &sDeleteGeoMatchSetResponse
-var DeleteGeoMatchSetResponse_ChangeToken = &sDeleteGeoMatchSetResponse_ChangeToken
-
-var DeleteIPSetRequest = &sDeleteIPSetRequest
-var DeleteIPSetRequest_IPSetId = &sDeleteIPSetRequest_IPSetId
-var DeleteIPSetRequest_ChangeToken = &sDeleteIPSetRequest_ChangeToken
-
-var DeleteIPSetResponse = &sDeleteIPSetResponse
-var DeleteIPSetResponse_ChangeToken = &sDeleteIPSetResponse_ChangeToken
-
-var DeleteLoggingConfigurationRequest = &sDeleteLoggingConfigurationRequest
-var DeleteLoggingConfigurationRequest_ResourceArn = &sDeleteLoggingConfigurationRequest_ResourceArn
-
-var DeleteLoggingConfigurationResponse = &sDeleteLoggingConfigurationResponse
-
-var DeletePermissionPolicyRequest = &sDeletePermissionPolicyRequest
-var DeletePermissionPolicyRequest_ResourceArn = &sDeletePermissionPolicyRequest_ResourceArn
-
-var DeletePermissionPolicyResponse = &sDeletePermissionPolicyResponse
-
-var DeleteRateBasedRuleRequest = &sDeleteRateBasedRuleRequest
-var DeleteRateBasedRuleRequest_RuleId = &sDeleteRateBasedRuleRequest_RuleId
-var DeleteRateBasedRuleRequest_ChangeToken = &sDeleteRateBasedRuleRequest_ChangeToken
-
-var DeleteRateBasedRuleResponse = &sDeleteRateBasedRuleResponse
-var DeleteRateBasedRuleResponse_ChangeToken = &sDeleteRateBasedRuleResponse_ChangeToken
-
-var DeleteRegexMatchSetRequest = &sDeleteRegexMatchSetRequest
-var DeleteRegexMatchSetRequest_RegexMatchSetId = &sDeleteRegexMatchSetRequest_RegexMatchSetId
-var DeleteRegexMatchSetRequest_ChangeToken = &sDeleteRegexMatchSetRequest_ChangeToken
-
-var DeleteRegexMatchSetResponse = &sDeleteRegexMatchSetResponse
-var DeleteRegexMatchSetResponse_ChangeToken = &sDeleteRegexMatchSetResponse_ChangeToken
-
-var DeleteRegexPatternSetRequest = &sDeleteRegexPatternSetRequest
-var DeleteRegexPatternSetRequest_RegexPatternSetId = &sDeleteRegexPatternSetRequest_RegexPatternSetId
-var DeleteRegexPatternSetRequest_ChangeToken = &sDeleteRegexPatternSetRequest_ChangeToken
-
-var DeleteRegexPatternSetResponse = &sDeleteRegexPatternSetResponse
-var DeleteRegexPatternSetResponse_ChangeToken = &sDeleteRegexPatternSetResponse_ChangeToken
-
-var DeleteRuleGroupRequest = &sDeleteRuleGroupRequest
-var DeleteRuleGroupRequest_RuleGroupId = &sDeleteRuleGroupRequest_RuleGroupId
-var DeleteRuleGroupRequest_ChangeToken = &sDeleteRuleGroupRequest_ChangeToken
-
-var DeleteRuleGroupResponse = &sDeleteRuleGroupResponse
-var DeleteRuleGroupResponse_ChangeToken = &sDeleteRuleGroupResponse_ChangeToken
-
-var DeleteRuleRequest = &sDeleteRuleRequest
-var DeleteRuleRequest_RuleId = &sDeleteRuleRequest_RuleId
-var DeleteRuleRequest_ChangeToken = &sDeleteRuleRequest_ChangeToken
-
-var DeleteRuleResponse = &sDeleteRuleResponse
-var DeleteRuleResponse_ChangeToken = &sDeleteRuleResponse_ChangeToken
-
-var DeleteSizeConstraintSetRequest = &sDeleteSizeConstraintSetRequest
-var DeleteSizeConstraintSetRequest_SizeConstraintSetId = &sDeleteSizeConstraintSetRequest_SizeConstraintSetId
-var DeleteSizeConstraintSetRequest_ChangeToken = &sDeleteSizeConstraintSetRequest_ChangeToken
-
-var DeleteSizeConstraintSetResponse = &sDeleteSizeConstraintSetResponse
-var DeleteSizeConstraintSetResponse_ChangeToken = &sDeleteSizeConstraintSetResponse_ChangeToken
-
-var DeleteSqlInjectionMatchSetRequest = &sDeleteSqlInjectionMatchSetRequest
-var DeleteSqlInjectionMatchSetRequest_SqlInjectionMatchSetId = &sDeleteSqlInjectionMatchSetRequest_SqlInjectionMatchSetId
-var DeleteSqlInjectionMatchSetRequest_ChangeToken = &sDeleteSqlInjectionMatchSetRequest_ChangeToken
-
-var DeleteSqlInjectionMatchSetResponse = &sDeleteSqlInjectionMatchSetResponse
-var DeleteSqlInjectionMatchSetResponse_ChangeToken = &sDeleteSqlInjectionMatchSetResponse_ChangeToken
-
-var DeleteWebACLRequest = &sDeleteWebACLRequest
-var DeleteWebACLRequest_WebACLId = &sDeleteWebACLRequest_WebACLId
-var DeleteWebACLRequest_ChangeToken = &sDeleteWebACLRequest_ChangeToken
-
-var DeleteWebACLResponse = &sDeleteWebACLResponse
-var DeleteWebACLResponse_ChangeToken = &sDeleteWebACLResponse_ChangeToken
-
-var DeleteXssMatchSetRequest = &sDeleteXssMatchSetRequest
-var DeleteXssMatchSetRequest_XssMatchSetId = &sDeleteXssMatchSetRequest_XssMatchSetId
-var DeleteXssMatchSetRequest_ChangeToken = &sDeleteXssMatchSetRequest_ChangeToken
-
-var DeleteXssMatchSetResponse = &sDeleteXssMatchSetResponse
-var DeleteXssMatchSetResponse_ChangeToken = &sDeleteXssMatchSetResponse_ChangeToken
-
-var GetByteMatchSetRequest = &sGetByteMatchSetRequest
-var GetByteMatchSetRequest_ByteMatchSetId = &sGetByteMatchSetRequest_ByteMatchSetId
-
-var GetByteMatchSetResponse = &sGetByteMatchSetResponse
-var GetByteMatchSetResponse_ByteMatchSet = &sGetByteMatchSetResponse_ByteMatchSet
-
-var GetChangeTokenRequest = &sGetChangeTokenRequest
-
-var GetChangeTokenResponse = &sGetChangeTokenResponse
-var GetChangeTokenResponse_ChangeToken = &sGetChangeTokenResponse_ChangeToken
-
-var GetChangeTokenStatusRequest = &sGetChangeTokenStatusRequest
-var GetChangeTokenStatusRequest_ChangeToken = &sGetChangeTokenStatusRequest_ChangeToken
-
-var GetChangeTokenStatusResponse = &sGetChangeTokenStatusResponse
-var GetChangeTokenStatusResponse_ChangeTokenStatus = &sGetChangeTokenStatusResponse_ChangeTokenStatus
-
-var GetGeoMatchSetRequest = &sGetGeoMatchSetRequest
-var GetGeoMatchSetRequest_GeoMatchSetId = &sGetGeoMatchSetRequest_GeoMatchSetId
-
-var GetGeoMatchSetResponse = &sGetGeoMatchSetResponse
-var GetGeoMatchSetResponse_GeoMatchSet = &sGetGeoMatchSetResponse_GeoMatchSet
-
-var GetIPSetRequest = &sGetIPSetRequest
-var GetIPSetRequest_IPSetId = &sGetIPSetRequest_IPSetId
-
-var GetIPSetResponse = &sGetIPSetResponse
-var GetIPSetResponse_IPSet = &sGetIPSetResponse_IPSet
-
-var GetLoggingConfigurationRequest = &sGetLoggingConfigurationRequest
-var GetLoggingConfigurationRequest_ResourceArn = &sGetLoggingConfigurationRequest_ResourceArn
-
-var GetLoggingConfigurationResponse = &sGetLoggingConfigurationResponse
-var GetLoggingConfigurationResponse_LoggingConfiguration = &sGetLoggingConfigurationResponse_LoggingConfiguration
-
-var GetPermissionPolicyRequest = &sGetPermissionPolicyRequest
-var GetPermissionPolicyRequest_ResourceArn = &sGetPermissionPolicyRequest_ResourceArn
-
-var GetPermissionPolicyResponse = &sGetPermissionPolicyResponse
-var GetPermissionPolicyResponse_Policy = &sGetPermissionPolicyResponse_Policy
-
-var GetRateBasedRuleRequest = &sGetRateBasedRuleRequest
-var GetRateBasedRuleRequest_RuleId = &sGetRateBasedRuleRequest_RuleId
-
-var GetRateBasedRuleManagedKeysRequest = &sGetRateBasedRuleManagedKeysRequest
-var GetRateBasedRuleManagedKeysRequest_RuleId = &sGetRateBasedRuleManagedKeysRequest_RuleId
-var GetRateBasedRuleManagedKeysRequest_NextMarker = &sGetRateBasedRuleManagedKeysRequest_NextMarker
-
-var GetRateBasedRuleManagedKeysResponse = &sGetRateBasedRuleManagedKeysResponse
-var GetRateBasedRuleManagedKeysResponse_ManagedKeys = &sGetRateBasedRuleManagedKeysResponse_ManagedKeys
-var GetRateBasedRuleManagedKeysResponse_NextMarker = &sGetRateBasedRuleManagedKeysResponse_NextMarker
-
-var GetRateBasedRuleResponse = &sGetRateBasedRuleResponse
-var GetRateBasedRuleResponse_Rule = &sGetRateBasedRuleResponse_Rule
-
-var GetRegexMatchSetRequest = &sGetRegexMatchSetRequest
-var GetRegexMatchSetRequest_RegexMatchSetId = &sGetRegexMatchSetRequest_RegexMatchSetId
-
-var GetRegexMatchSetResponse = &sGetRegexMatchSetResponse
-var GetRegexMatchSetResponse_RegexMatchSet = &sGetRegexMatchSetResponse_RegexMatchSet
-
-var GetRegexPatternSetRequest = &sGetRegexPatternSetRequest
-var GetRegexPatternSetRequest_RegexPatternSetId = &sGetRegexPatternSetRequest_RegexPatternSetId
-
-var GetRegexPatternSetResponse = &sGetRegexPatternSetResponse
-var GetRegexPatternSetResponse_RegexPatternSet = &sGetRegexPatternSetResponse_RegexPatternSet
-
-var GetRuleGroupRequest = &sGetRuleGroupRequest
-var GetRuleGroupRequest_RuleGroupId = &sGetRuleGroupRequest_RuleGroupId
-
-var GetRuleGroupResponse = &sGetRuleGroupResponse
-var GetRuleGroupResponse_RuleGroup = &sGetRuleGroupResponse_RuleGroup
-
-var GetRuleRequest = &sGetRuleRequest
-var GetRuleRequest_RuleId = &sGetRuleRequest_RuleId
-
-var GetRuleResponse = &sGetRuleResponse
-var GetRuleResponse_Rule = &sGetRuleResponse_Rule
-
-var GetSampledRequestsRequest = &sGetSampledRequestsRequest
-var GetSampledRequestsRequest_WebAclId = &sGetSampledRequestsRequest_WebAclId
-var GetSampledRequestsRequest_RuleId = &sGetSampledRequestsRequest_RuleId
-var GetSampledRequestsRequest_TimeWindow = &sGetSampledRequestsRequest_TimeWindow
-var GetSampledRequestsRequest_MaxItems = &sGetSampledRequestsRequest_MaxItems
-
-var GetSampledRequestsResponse = &sGetSampledRequestsResponse
-var GetSampledRequestsResponse_SampledRequests = &sGetSampledRequestsResponse_SampledRequests
-var GetSampledRequestsResponse_PopulationSize = &sGetSampledRequestsResponse_PopulationSize
-var GetSampledRequestsResponse_TimeWindow = &sGetSampledRequestsResponse_TimeWindow
-
-var GetSizeConstraintSetRequest = &sGetSizeConstraintSetRequest
-var GetSizeConstraintSetRequest_SizeConstraintSetId = &sGetSizeConstraintSetRequest_SizeConstraintSetId
-
-var GetSizeConstraintSetResponse = &sGetSizeConstraintSetResponse
-var GetSizeConstraintSetResponse_SizeConstraintSet = &sGetSizeConstraintSetResponse_SizeConstraintSet
-
-var GetSqlInjectionMatchSetRequest = &sGetSqlInjectionMatchSetRequest
-var GetSqlInjectionMatchSetRequest_SqlInjectionMatchSetId = &sGetSqlInjectionMatchSetRequest_SqlInjectionMatchSetId
-
-var GetSqlInjectionMatchSetResponse = &sGetSqlInjectionMatchSetResponse
-var GetSqlInjectionMatchSetResponse_SqlInjectionMatchSet = &sGetSqlInjectionMatchSetResponse_SqlInjectionMatchSet
-
-var GetWebACLRequest = &sGetWebACLRequest
-var GetWebACLRequest_WebACLId = &sGetWebACLRequest_WebACLId
-
-var GetWebACLResponse = &sGetWebACLResponse
-var GetWebACLResponse_WebACL = &sGetWebACLResponse_WebACL
-
-var GetXssMatchSetRequest = &sGetXssMatchSetRequest
-var GetXssMatchSetRequest_XssMatchSetId = &sGetXssMatchSetRequest_XssMatchSetId
-
-var GetXssMatchSetResponse = &sGetXssMatchSetResponse
-var GetXssMatchSetResponse_XssMatchSet = &sGetXssMatchSetResponse_XssMatchSet
-
-var ListActivatedRulesInRuleGroupRequest = &sListActivatedRulesInRuleGroupRequest
-var ListActivatedRulesInRuleGroupRequest_RuleGroupId = &sListActivatedRulesInRuleGroupRequest_RuleGroupId
-var ListActivatedRulesInRuleGroupRequest_NextMarker = &sListActivatedRulesInRuleGroupRequest_NextMarker
-var ListActivatedRulesInRuleGroupRequest_Limit = &sListActivatedRulesInRuleGroupRequest_Limit
-
-var ListActivatedRulesInRuleGroupResponse = &sListActivatedRulesInRuleGroupResponse
-var ListActivatedRulesInRuleGroupResponse_NextMarker = &sListActivatedRulesInRuleGroupResponse_NextMarker
-var ListActivatedRulesInRuleGroupResponse_ActivatedRules = &sListActivatedRulesInRuleGroupResponse_ActivatedRules
-
-var ListByteMatchSetsRequest = &sListByteMatchSetsRequest
-var ListByteMatchSetsRequest_NextMarker = &sListByteMatchSetsRequest_NextMarker
-var ListByteMatchSetsRequest_Limit = &sListByteMatchSetsRequest_Limit
-
-var ListByteMatchSetsResponse = &sListByteMatchSetsResponse
-var ListByteMatchSetsResponse_NextMarker = &sListByteMatchSetsResponse_NextMarker
-var ListByteMatchSetsResponse_ByteMatchSets = &sListByteMatchSetsResponse_ByteMatchSets
-
-var ListGeoMatchSetsRequest = &sListGeoMatchSetsRequest
-var ListGeoMatchSetsRequest_NextMarker = &sListGeoMatchSetsRequest_NextMarker
-var ListGeoMatchSetsRequest_Limit = &sListGeoMatchSetsRequest_Limit
-
-var ListGeoMatchSetsResponse = &sListGeoMatchSetsResponse
-var ListGeoMatchSetsResponse_NextMarker = &sListGeoMatchSetsResponse_NextMarker
-var ListGeoMatchSetsResponse_GeoMatchSets = &sListGeoMatchSetsResponse_GeoMatchSets
-
-var ListIPSetsRequest = &sListIPSetsRequest
-var ListIPSetsRequest_NextMarker = &sListIPSetsRequest_NextMarker
-var ListIPSetsRequest_Limit = &sListIPSetsRequest_Limit
-
-var ListIPSetsResponse = &sListIPSetsResponse
-var ListIPSetsResponse_NextMarker = &sListIPSetsResponse_NextMarker
-var ListIPSetsResponse_IPSets = &sListIPSetsResponse_IPSets
-
-var ListLoggingConfigurationsRequest = &sListLoggingConfigurationsRequest
-var ListLoggingConfigurationsRequest_NextMarker = &sListLoggingConfigurationsRequest_NextMarker
-var ListLoggingConfigurationsRequest_Limit = &sListLoggingConfigurationsRequest_Limit
-
-var ListLoggingConfigurationsResponse = &sListLoggingConfigurationsResponse
-var ListLoggingConfigurationsResponse_LoggingConfigurations = &sListLoggingConfigurationsResponse_LoggingConfigurations
-var ListLoggingConfigurationsResponse_NextMarker = &sListLoggingConfigurationsResponse_NextMarker
-
-var ListRateBasedRulesRequest = &sListRateBasedRulesRequest
-var ListRateBasedRulesRequest_NextMarker = &sListRateBasedRulesRequest_NextMarker
-var ListRateBasedRulesRequest_Limit = &sListRateBasedRulesRequest_Limit
-
-var ListRateBasedRulesResponse = &sListRateBasedRulesResponse
-var ListRateBasedRulesResponse_NextMarker = &sListRateBasedRulesResponse_NextMarker
-var ListRateBasedRulesResponse_Rules = &sListRateBasedRulesResponse_Rules
-
-var ListRegexMatchSetsRequest = &sListRegexMatchSetsRequest
-var ListRegexMatchSetsRequest_NextMarker = &sListRegexMatchSetsRequest_NextMarker
-var ListRegexMatchSetsRequest_Limit = &sListRegexMatchSetsRequest_Limit
-
-var ListRegexMatchSetsResponse = &sListRegexMatchSetsResponse
-var ListRegexMatchSetsResponse_NextMarker = &sListRegexMatchSetsResponse_NextMarker
-var ListRegexMatchSetsResponse_RegexMatchSets = &sListRegexMatchSetsResponse_RegexMatchSets
-
-var ListRegexPatternSetsRequest = &sListRegexPatternSetsRequest
-var ListRegexPatternSetsRequest_NextMarker = &sListRegexPatternSetsRequest_NextMarker
-var ListRegexPatternSetsRequest_Limit = &sListRegexPatternSetsRequest_Limit
-
-var ListRegexPatternSetsResponse = &sListRegexPatternSetsResponse
-var ListRegexPatternSetsResponse_NextMarker = &sListRegexPatternSetsResponse_NextMarker
-var ListRegexPatternSetsResponse_RegexPatternSets = &sListRegexPatternSetsResponse_RegexPatternSets
-
-var ListRuleGroupsRequest = &sListRuleGroupsRequest
-var ListRuleGroupsRequest_NextMarker = &sListRuleGroupsRequest_NextMarker
-var ListRuleGroupsRequest_Limit = &sListRuleGroupsRequest_Limit
-
-var ListRuleGroupsResponse = &sListRuleGroupsResponse
-var ListRuleGroupsResponse_NextMarker = &sListRuleGroupsResponse_NextMarker
-var ListRuleGroupsResponse_RuleGroups = &sListRuleGroupsResponse_RuleGroups
-
-var ListRulesRequest = &sListRulesRequest
-var ListRulesRequest_NextMarker = &sListRulesRequest_NextMarker
-var ListRulesRequest_Limit = &sListRulesRequest_Limit
-
-var ListRulesResponse = &sListRulesResponse
-var ListRulesResponse_NextMarker = &sListRulesResponse_NextMarker
-var ListRulesResponse_Rules = &sListRulesResponse_Rules
-
-var ListSizeConstraintSetsRequest = &sListSizeConstraintSetsRequest
-var ListSizeConstraintSetsRequest_NextMarker = &sListSizeConstraintSetsRequest_NextMarker
-var ListSizeConstraintSetsRequest_Limit = &sListSizeConstraintSetsRequest_Limit
-
-var ListSizeConstraintSetsResponse = &sListSizeConstraintSetsResponse
-var ListSizeConstraintSetsResponse_NextMarker = &sListSizeConstraintSetsResponse_NextMarker
-var ListSizeConstraintSetsResponse_SizeConstraintSets = &sListSizeConstraintSetsResponse_SizeConstraintSets
-
-var ListSqlInjectionMatchSetsRequest = &sListSqlInjectionMatchSetsRequest
-var ListSqlInjectionMatchSetsRequest_NextMarker = &sListSqlInjectionMatchSetsRequest_NextMarker
-var ListSqlInjectionMatchSetsRequest_Limit = &sListSqlInjectionMatchSetsRequest_Limit
-
-var ListSqlInjectionMatchSetsResponse = &sListSqlInjectionMatchSetsResponse
-var ListSqlInjectionMatchSetsResponse_NextMarker = &sListSqlInjectionMatchSetsResponse_NextMarker
-var ListSqlInjectionMatchSetsResponse_SqlInjectionMatchSets = &sListSqlInjectionMatchSetsResponse_SqlInjectionMatchSets
-
-var ListSubscribedRuleGroupsRequest = &sListSubscribedRuleGroupsRequest
-var ListSubscribedRuleGroupsRequest_NextMarker = &sListSubscribedRuleGroupsRequest_NextMarker
-var ListSubscribedRuleGroupsRequest_Limit = &sListSubscribedRuleGroupsRequest_Limit
-
-var ListSubscribedRuleGroupsResponse = &sListSubscribedRuleGroupsResponse
-var ListSubscribedRuleGroupsResponse_NextMarker = &sListSubscribedRuleGroupsResponse_NextMarker
-var ListSubscribedRuleGroupsResponse_RuleGroups = &sListSubscribedRuleGroupsResponse_RuleGroups
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_NextMarker = &sListTagsForResourceRequest_NextMarker
-var ListTagsForResourceRequest_Limit = &sListTagsForResourceRequest_Limit
-var ListTagsForResourceRequest_ResourceARN = &sListTagsForResourceRequest_ResourceARN
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_NextMarker = &sListTagsForResourceResponse_NextMarker
-var ListTagsForResourceResponse_TagInfoForResource = &sListTagsForResourceResponse_TagInfoForResource
-
-var ListWebACLsRequest = &sListWebACLsRequest
-var ListWebACLsRequest_NextMarker = &sListWebACLsRequest_NextMarker
-var ListWebACLsRequest_Limit = &sListWebACLsRequest_Limit
-
-var ListWebACLsResponse = &sListWebACLsResponse
-var ListWebACLsResponse_NextMarker = &sListWebACLsResponse_NextMarker
-var ListWebACLsResponse_WebACLs = &sListWebACLsResponse_WebACLs
-
-var ListXssMatchSetsRequest = &sListXssMatchSetsRequest
-var ListXssMatchSetsRequest_NextMarker = &sListXssMatchSetsRequest_NextMarker
-var ListXssMatchSetsRequest_Limit = &sListXssMatchSetsRequest_Limit
-
-var ListXssMatchSetsResponse = &sListXssMatchSetsResponse
-var ListXssMatchSetsResponse_NextMarker = &sListXssMatchSetsResponse_NextMarker
-var ListXssMatchSetsResponse_XssMatchSets = &sListXssMatchSetsResponse_XssMatchSets
-
-var PutLoggingConfigurationRequest = &sPutLoggingConfigurationRequest
-var PutLoggingConfigurationRequest_LoggingConfiguration = &sPutLoggingConfigurationRequest_LoggingConfiguration
-
-var PutLoggingConfigurationResponse = &sPutLoggingConfigurationResponse
-var PutLoggingConfigurationResponse_LoggingConfiguration = &sPutLoggingConfigurationResponse_LoggingConfiguration
-
-var PutPermissionPolicyRequest = &sPutPermissionPolicyRequest
-var PutPermissionPolicyRequest_ResourceArn = &sPutPermissionPolicyRequest_ResourceArn
-var PutPermissionPolicyRequest_Policy = &sPutPermissionPolicyRequest_Policy
-
-var PutPermissionPolicyResponse = &sPutPermissionPolicyResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceARN = &sTagResourceRequest_ResourceARN
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceARN = &sUntagResourceRequest_ResourceARN
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateByteMatchSetRequest = &sUpdateByteMatchSetRequest
-var UpdateByteMatchSetRequest_ByteMatchSetId = &sUpdateByteMatchSetRequest_ByteMatchSetId
-var UpdateByteMatchSetRequest_ChangeToken = &sUpdateByteMatchSetRequest_ChangeToken
-var UpdateByteMatchSetRequest_Updates = &sUpdateByteMatchSetRequest_Updates
-
-var UpdateByteMatchSetResponse = &sUpdateByteMatchSetResponse
-var UpdateByteMatchSetResponse_ChangeToken = &sUpdateByteMatchSetResponse_ChangeToken
-
-var UpdateGeoMatchSetRequest = &sUpdateGeoMatchSetRequest
-var UpdateGeoMatchSetRequest_GeoMatchSetId = &sUpdateGeoMatchSetRequest_GeoMatchSetId
-var UpdateGeoMatchSetRequest_ChangeToken = &sUpdateGeoMatchSetRequest_ChangeToken
-var UpdateGeoMatchSetRequest_Updates = &sUpdateGeoMatchSetRequest_Updates
-
-var UpdateGeoMatchSetResponse = &sUpdateGeoMatchSetResponse
-var UpdateGeoMatchSetResponse_ChangeToken = &sUpdateGeoMatchSetResponse_ChangeToken
-
-var UpdateIPSetRequest = &sUpdateIPSetRequest
-var UpdateIPSetRequest_IPSetId = &sUpdateIPSetRequest_IPSetId
-var UpdateIPSetRequest_ChangeToken = &sUpdateIPSetRequest_ChangeToken
-var UpdateIPSetRequest_Updates = &sUpdateIPSetRequest_Updates
-
-var UpdateIPSetResponse = &sUpdateIPSetResponse
-var UpdateIPSetResponse_ChangeToken = &sUpdateIPSetResponse_ChangeToken
-
-var UpdateRateBasedRuleRequest = &sUpdateRateBasedRuleRequest
-var UpdateRateBasedRuleRequest_RuleId = &sUpdateRateBasedRuleRequest_RuleId
-var UpdateRateBasedRuleRequest_ChangeToken = &sUpdateRateBasedRuleRequest_ChangeToken
-var UpdateRateBasedRuleRequest_Updates = &sUpdateRateBasedRuleRequest_Updates
-var UpdateRateBasedRuleRequest_RateLimit = &sUpdateRateBasedRuleRequest_RateLimit
-
-var UpdateRateBasedRuleResponse = &sUpdateRateBasedRuleResponse
-var UpdateRateBasedRuleResponse_ChangeToken = &sUpdateRateBasedRuleResponse_ChangeToken
-
-var UpdateRegexMatchSetRequest = &sUpdateRegexMatchSetRequest
-var UpdateRegexMatchSetRequest_RegexMatchSetId = &sUpdateRegexMatchSetRequest_RegexMatchSetId
-var UpdateRegexMatchSetRequest_Updates = &sUpdateRegexMatchSetRequest_Updates
-var UpdateRegexMatchSetRequest_ChangeToken = &sUpdateRegexMatchSetRequest_ChangeToken
-
-var UpdateRegexMatchSetResponse = &sUpdateRegexMatchSetResponse
-var UpdateRegexMatchSetResponse_ChangeToken = &sUpdateRegexMatchSetResponse_ChangeToken
-
-var UpdateRegexPatternSetRequest = &sUpdateRegexPatternSetRequest
-var UpdateRegexPatternSetRequest_RegexPatternSetId = &sUpdateRegexPatternSetRequest_RegexPatternSetId
-var UpdateRegexPatternSetRequest_Updates = &sUpdateRegexPatternSetRequest_Updates
-var UpdateRegexPatternSetRequest_ChangeToken = &sUpdateRegexPatternSetRequest_ChangeToken
-
-var UpdateRegexPatternSetResponse = &sUpdateRegexPatternSetResponse
-var UpdateRegexPatternSetResponse_ChangeToken = &sUpdateRegexPatternSetResponse_ChangeToken
-
-var UpdateRuleGroupRequest = &sUpdateRuleGroupRequest
-var UpdateRuleGroupRequest_RuleGroupId = &sUpdateRuleGroupRequest_RuleGroupId
-var UpdateRuleGroupRequest_Updates = &sUpdateRuleGroupRequest_Updates
-var UpdateRuleGroupRequest_ChangeToken = &sUpdateRuleGroupRequest_ChangeToken
-
-var UpdateRuleGroupResponse = &sUpdateRuleGroupResponse
-var UpdateRuleGroupResponse_ChangeToken = &sUpdateRuleGroupResponse_ChangeToken
-
-var UpdateRuleRequest = &sUpdateRuleRequest
-var UpdateRuleRequest_RuleId = &sUpdateRuleRequest_RuleId
-var UpdateRuleRequest_ChangeToken = &sUpdateRuleRequest_ChangeToken
-var UpdateRuleRequest_Updates = &sUpdateRuleRequest_Updates
-
-var UpdateRuleResponse = &sUpdateRuleResponse
-var UpdateRuleResponse_ChangeToken = &sUpdateRuleResponse_ChangeToken
-
-var UpdateSizeConstraintSetRequest = &sUpdateSizeConstraintSetRequest
-var UpdateSizeConstraintSetRequest_SizeConstraintSetId = &sUpdateSizeConstraintSetRequest_SizeConstraintSetId
-var UpdateSizeConstraintSetRequest_ChangeToken = &sUpdateSizeConstraintSetRequest_ChangeToken
-var UpdateSizeConstraintSetRequest_Updates = &sUpdateSizeConstraintSetRequest_Updates
-
-var UpdateSizeConstraintSetResponse = &sUpdateSizeConstraintSetResponse
-var UpdateSizeConstraintSetResponse_ChangeToken = &sUpdateSizeConstraintSetResponse_ChangeToken
-
-var UpdateSqlInjectionMatchSetRequest = &sUpdateSqlInjectionMatchSetRequest
-var UpdateSqlInjectionMatchSetRequest_SqlInjectionMatchSetId = &sUpdateSqlInjectionMatchSetRequest_SqlInjectionMatchSetId
-var UpdateSqlInjectionMatchSetRequest_ChangeToken = &sUpdateSqlInjectionMatchSetRequest_ChangeToken
-var UpdateSqlInjectionMatchSetRequest_Updates = &sUpdateSqlInjectionMatchSetRequest_Updates
-
-var UpdateSqlInjectionMatchSetResponse = &sUpdateSqlInjectionMatchSetResponse
-var UpdateSqlInjectionMatchSetResponse_ChangeToken = &sUpdateSqlInjectionMatchSetResponse_ChangeToken
-
-var UpdateWebACLRequest = &sUpdateWebACLRequest
-var UpdateWebACLRequest_WebACLId = &sUpdateWebACLRequest_WebACLId
-var UpdateWebACLRequest_ChangeToken = &sUpdateWebACLRequest_ChangeToken
-var UpdateWebACLRequest_Updates = &sUpdateWebACLRequest_Updates
-var UpdateWebACLRequest_DefaultAction = &sUpdateWebACLRequest_DefaultAction
-
-var UpdateWebACLResponse = &sUpdateWebACLResponse
-var UpdateWebACLResponse_ChangeToken = &sUpdateWebACLResponse_ChangeToken
-
-var UpdateXssMatchSetRequest = &sUpdateXssMatchSetRequest
-var UpdateXssMatchSetRequest_XssMatchSetId = &sUpdateXssMatchSetRequest_XssMatchSetId
-var UpdateXssMatchSetRequest_ChangeToken = &sUpdateXssMatchSetRequest_ChangeToken
-var UpdateXssMatchSetRequest_Updates = &sUpdateXssMatchSetRequest_Updates
-
-var UpdateXssMatchSetResponse = &sUpdateXssMatchSetResponse
-var UpdateXssMatchSetResponse_ChangeToken = &sUpdateXssMatchSetResponse_ChangeToken
-
-var AWSWAF_20150824 = &smithy.ServiceSchema{Schema: &s_AWSWAF_20150824, Version: "2015-08-24"}
+var sgP45 = s(&igP45, nil, nil, kO, &egP45)
+var sblUG = s(&iblUG, nil, nil, kO, &eblUG)
+var sjv6h = s(&ijv6h, nil, nil, kO, &ejv6h)
+var sf0Bq = s(&if0Bq, nil, nil, kO, &ef0Bq)
+var sl4tT = s(&il4tT, nil, nil, kO, &el4tT)
+var s8nDb = s(&i8nDb, nil, nil, kO, &e8nDb)
+var sbkne = s(&ibkne, nil, nil, kO, &ebkne)
+var sNkqh = s(&iNkqh, nil, nil, kO, &eNkqh)
+var snOhG = s(&inOhG, nil, nil, kO, &enOhG)
+var sDcT1 = s(&iDcT1, nil, nil, kO, &eDcT1)
+var sizby = s(&iizby, nil, nil, kO, &eizby)
+var sU6Ln = s(&iU6Ln, nil, nil, kO, &eU6Ln)
+var skAcV = s(&ikAcV, nil, nil, kO, &ekAcV)
+var sUgkZ = s(&iUgkZ, nil, nil, kO, &eUgkZ)
+var sLbCy = s(&iLbCy, nil, nil, kO, &eLbCy)
+var sfbkg = s(&ifbkg, nil, nil, kO, &efbkg)
+var sBulP = s(&iBulP, nil, nil, kO, &eBulP)
+var sRoHp = s(&iRoHp, nil, nil, kO, &eRoHp)
+var syaSM = s(&iyaSM, nil, nil, kO, &eyaSM)
+var sfQqT = s(&ifQqT, nil, nil, kO, &efQqT)
+var sItgX = s(&iItgX, nil, nil, kO, &eItgX)
+var slJYD = s(&ilJYD, nil, nil, kO, &elJYD)
+var sz19t = s(&iz19t, nil, nil, kO, &ez19t)
+var sDP5x = s(&iDP5x, nil, nil, kO, &eDP5x)
+var sOHAa = s(&iOHAa, nil, nil, kO, &eOHAa)
+var skWmG = s(&ikWmG, nil, nil, kO, &ekWmG)
+var ssvQz = s(&isvQz, nil, nil, kO, &esvQz)
+var sTqhp = s(&iTqhp, nil, nil, kO, &eTqhp)
+var sEub6 = s(&iEub6, nil, nil, kO, &eEub6)
+var s9C2f = s(&i9C2f, nil, nil, kO, &e9C2f)
+var sK4b1 = s(&iK4b1, nil, nil, kO, &eK4b1)
+var srepy = s(&irepy, nil, nil, kO, &erepy)
+var sQq90 = s(&iQq90, nil, nil, kO, &eQq90)
+var sUCfz = s(&iUCfz, nil, nil, kO, &eUCfz)
+var sPmmB = s(&iPmmB, nil, nil, kO, &ePmmB)
+var sShsN = s(&iShsN, nil, nil, kO, &eShsN)
+var sllJS = s(&illJS, nil, nil, kO, &ellJS)
+var sZBMz = s(&iZBMz, nil, nil, kO, &eZBMz)
+var slBfn = s(&ilBfn, nil, nil, kO, &elBfn)
+var sMyb5 = s(&iMyb5, nil, nil, kO, &eMyb5)
+var sbhNJ = s(&ibhNJ, nil, nil, kO, &ebhNJ)
+var sG6Mg = s(&iG6Mg, nil, nil, kO, &eG6Mg)
+var sn0uo = s(&in0uo, nil, nil, kO, &en0uo)
+var sNVT1 = s(&iNVT1, nil, nil, kO, &eNVT1)
+var sKRCP = s(&iKRCP, nil, nil, kO, &eKRCP)
+var stkCq = s(&itkCq, nil, nil, kO, &etkCq)
+var sYH3F = s(&iYH3F, nil, nil, kO, &eYH3F)
+var sEJ81 = s(&iEJ81, nil, nil, kO, &eEJ81)
+var stgHt = s(&itgHt, nil, nil, kO, &etgHt)
+var sHzXC = s(&iHzXC, nil, nil, kO, &eHzXC)
+var sJToU = s(&iJToU, nil, nil, kO, &eJToU)
+var sYQ3C = s(&iYQ3C, nil, nil, kO, &eYQ3C)
+var smHHW = s(&imHHW, nil, nil, kO, &emHHW)
+var sFCS4 = s(&iFCS4, nil, nil, kO, &eFCS4)
+var sFPIb = s(&iFPIb, nil, nil, kO, &eFPIb)
+var siISl = s(&iiISl, nil, nil, kO, &eiISl)
+var sV8E0 = s(&iV8E0, nil, nil, kO, &eV8E0)
+var sCIRV = s(&iCIRV, nil, nil, kO, &eCIRV)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sVKSu = s(&iVKSu, nil, nil, kO, &eVKSu)
+var svFzb = s(&ivFzb, nil, nil, kO, &evFzb)
+var styGk = s(&ityGk, nil, nil, kO, &etyGk)
+var scCJf = s(&icCJf, nil, nil, kO, &ecCJf)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sa6xh = s(&ia6xh, nil, nil, kO, &ea6xh)
+var sla8w = s(&ila8w, nil, nil, kO, &ela8w)
+var s9cic = s(&i9cic, nil, nil, kO, &e9cic)
+var sEwvz = s(&iEwvz, nil, nil, kO, &eEwvz)
+var sOk1p = s(&iOk1p, nil, nil, kO, &eOk1p)
+var s0eDn = s(&i0eDn, nil, nil, kO, &e0eDn)
+var sHjA7 = s(&iHjA7, nil, nil, kO, &eHjA7)
+var sPlgb = s(&iPlgb, nil, nil, kO, &ePlgb)
+var sdWuw = s(&idWuw, nil, nil, kO, &edWuw)
+var s1TZM = s(&i1TZM, nil, nil, kO, &e1TZM)
+var sSZkr = s(&iSZkr, nil, nil, kO, &eSZkr)
+var sjQPJ = s(&ijQPJ, nil, nil, kO, &ejQPJ)
+var sI8uv = s(&iI8uv, nil, &t1, kV, &eI8uv)
+var smxr0 = s(&imxr0, nil, nil, ks, &emxr0)
+var sR3A0 = s(&iR3A0, &mR3A0, nil, kT, &eR3A0)
+var soPoN = f("Priority", &i9reb, nil, nil, ki, &eoPoN)
+var sydIf = f("RuleId", &ieUog, nil, nil, ks, &eydIf)
+var sbYt9 = f("Action", &isjqI, &msjqI, nil, kT, &ebYt9)
+var suaT7 = f("OverrideAction", &izvbZ, &mzvbZ, nil, kT, &euaT7)
+var sEPVr = f("Type", &iOm31, &mOm31, nil, ke, &eEPVr)
+var srNau = f("ExcludedRules", &iEOFJ, &mEOFJ, nil, kL, &erNau)
+var s7gJi = s(&i7gJi, &m7gJi, nil, kL, &e7gJi)
+var shURc = f("member", &iR3A0, &mR3A0, nil, kT, &ehURc)
+var sPMBS = s(&iPMBS, &mPMBS, nil, kT, &ePMBS)
+var s6xmL = f("ByteMatchSetId", &ieUog, nil, nil, ks, &e6xmL)
+var sJCmb = f("Name", &iSKtp, nil, nil, ks, &eJCmb)
+var sxtiZ = f("ByteMatchTuples", &iehTT, &mehTT, nil, kL, &extiZ)
+var sysKn = s(&iysKn, &mysKn, nil, kL, &eysKn)
+var si12x = f("member", &iFq8s, &mFq8s, nil, kT, &ei12x)
+var sFq8s = s(&iFq8s, &mFq8s, nil, kT, &eFq8s)
+var sDES9 = f("ByteMatchSetId", &ieUog, nil, nil, ks, &eDES9)
+var shaUG = f("Name", &iSKtp, nil, nil, ks, &ehaUG)
+var s22MI = s(&i22MI, &m22MI, nil, kT, &e22MI)
+var sXaNB = f("Action", &irtCI, &mrtCI, nil, ke, &eXaNB)
+var sfYFm = f("ByteMatchTuple", &iZ1vr, &mZ1vr, nil, kT, &efYFm)
+var swdzt = s(&iwdzt, &mwdzt, nil, kL, &ewdzt)
+var sV3ch = f("member", &i22MI, &m22MI, nil, kT, &eV3ch)
+var sY0Oz = s(&iY0Oz, nil, nil, kb, &eY0Oz)
+var sZ1vr = s(&iZ1vr, &mZ1vr, nil, kT, &eZ1vr)
+var sBr9r = f("FieldToMatch", &i7II9, &m7II9, nil, kT, &eBr9r)
+var sw6UY = f("TargetString", &iY0Oz, nil, nil, kb, &ew6UY)
+var sVjIZ = f("TextTransformation", &ipQZS, &mpQZS, nil, ke, &eVjIZ)
+var sRQkm = f("PositionalConstraint", &ikRvF, &mkRvF, nil, ke, &eRQkm)
+var sehTT = s(&iehTT, &mehTT, nil, kL, &eehTT)
+var sYbJf = f("member", &iZ1vr, &mZ1vr, nil, kT, &eYbJf)
+var srtCI = s(&irtCI, &mrtCI, nil, ke, &ertCI)
+var sV6se = f("INSERT", &pUnit, nil, nil, kT, &eV6se)
+var sNSnJ = f("DELETE", &pUnit, nil, nil, kT, &eNSnJ)
+var sB66l = s(&iB66l, nil, nil, ks, &eB66l)
+var sS2gX = s(&iS2gX, &mS2gX, nil, ke, &eS2gX)
+var sYLCu = f("PROVISIONED", &pUnit, nil, nil, kT, &eYLCu)
+var sm38N = f("PENDING", &pUnit, nil, nil, kT, &em38N)
+var sh3UQ = f("INSYNC", &pUnit, nil, nil, kT, &eh3UQ)
+var sbUk0 = s(&ibUk0, &mbUk0, nil, ke, &ebUk0)
+var sZPsJ = f("EQ", &pUnit, nil, nil, kT, &eZPsJ)
+var shTu7 = f("NE", &pUnit, nil, nil, kT, &ehTu7)
+var sZz8b = f("LE", &pUnit, nil, nil, kT, &eZz8b)
+var sV4I4 = f("LT", &pUnit, nil, nil, kT, &eV4I4)
+var smxOp = f("GE", &pUnit, nil, nil, kT, &emxOp)
+var s2zAx = f("GT", &pUnit, nil, nil, kT, &e2zAx)
+var s06jb = s(&i06jb, nil, nil, ks, &e06jb)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var sy48H = s(&iy48H, nil, nil, ks, &ey48H)
+var sSQcj = s(&iSQcj, &mSQcj, nil, kT, &eSQcj)
+var slGmb = f("RuleId", &ieUog, nil, nil, ks, &elGmb)
+var sEOFJ = s(&iEOFJ, &mEOFJ, nil, kL, &eEOFJ)
+var saqw1 = f("member", &iSQcj, &mSQcj, nil, kT, &eaqw1)
+var s7II9 = s(&i7II9, &m7II9, nil, kT, &e7II9)
+var sP0nV = f("Type", &irbIR, &mrbIR, nil, ke, &eP0nV)
+var s4Pw9 = f("Data", &iqZcm, nil, nil, ks, &e4Pw9)
+var slnGO = s(&ilnGO, &mlnGO, nil, kT, &elnGO)
+var sAVQU = f("Type", &i1tdd, &m1tdd, nil, ke, &eAVQU)
+var s2eiX = f("Value", &i1y1p, &m1y1p, nil, ke, &e2eiX)
+var siYlb = s(&iiYlb, &miYlb, nil, kL, &eiYlb)
+var sXZ9z = f("member", &ilnGO, &mlnGO, nil, kT, &eXZ9z)
+var s1tdd = s(&i1tdd, &m1tdd, nil, ke, &e1tdd)
+var sJlKc = f("Country", &pUnit, nil, nil, kT, &eJlKc)
+var s1y1p = s(&i1y1p, &m1y1p, nil, ke, &e1y1p)
+var sTJ56 = f("AF", &pUnit, nil, nil, kT, &eTJ56)
+var s2GMc = f("AX", &pUnit, nil, nil, kT, &e2GMc)
+var sm7QN = f("AL", &pUnit, nil, nil, kT, &em7QN)
+var sqKrO = f("DZ", &pUnit, nil, nil, kT, &eqKrO)
+var syTlk = f("AS", &pUnit, nil, nil, kT, &eyTlk)
+var s1JeO = f("AD", &pUnit, nil, nil, kT, &e1JeO)
+var sg1ED = f("AO", &pUnit, nil, nil, kT, &eg1ED)
+var smBq8 = f("AI", &pUnit, nil, nil, kT, &emBq8)
+var slpVR = f("AQ", &pUnit, nil, nil, kT, &elpVR)
+var s0yxt = f("AG", &pUnit, nil, nil, kT, &e0yxt)
+var swygC = f("AR", &pUnit, nil, nil, kT, &ewygC)
+var sokml = f("AM", &pUnit, nil, nil, kT, &eokml)
+var sUYbz = f("AW", &pUnit, nil, nil, kT, &eUYbz)
+var sdck2 = f("AU", &pUnit, nil, nil, kT, &edck2)
+var seUIM = f("AT", &pUnit, nil, nil, kT, &eeUIM)
+var sPVwj = f("AZ", &pUnit, nil, nil, kT, &ePVwj)
+var sIXBC = f("BS", &pUnit, nil, nil, kT, &eIXBC)
+var s0Eu6 = f("BH", &pUnit, nil, nil, kT, &e0Eu6)
+var sdFUR = f("BD", &pUnit, nil, nil, kT, &edFUR)
+var srx8V = f("BB", &pUnit, nil, nil, kT, &erx8V)
+var sz0p2 = f("BY", &pUnit, nil, nil, kT, &ez0p2)
+var sZhFT = f("BE", &pUnit, nil, nil, kT, &eZhFT)
+var sHknZ = f("BZ", &pUnit, nil, nil, kT, &eHknZ)
+var sHhfd = f("BJ", &pUnit, nil, nil, kT, &eHhfd)
+var sKWnE = f("BM", &pUnit, nil, nil, kT, &eKWnE)
+var sNsq0 = f("BT", &pUnit, nil, nil, kT, &eNsq0)
+var sZRv4 = f("BO", &pUnit, nil, nil, kT, &eZRv4)
+var sDS4q = f("BQ", &pUnit, nil, nil, kT, &eDS4q)
+var spizn = f("BA", &pUnit, nil, nil, kT, &epizn)
+var s3Idh = f("BW", &pUnit, nil, nil, kT, &e3Idh)
+var sQdoJ = f("BV", &pUnit, nil, nil, kT, &eQdoJ)
+var sq6wS = f("BR", &pUnit, nil, nil, kT, &eq6wS)
+var s8O00 = f("IO", &pUnit, nil, nil, kT, &e8O00)
+var sYTQt = f("BN", &pUnit, nil, nil, kT, &eYTQt)
+var sFX7v = f("BG", &pUnit, nil, nil, kT, &eFX7v)
+var sa0sk = f("BF", &pUnit, nil, nil, kT, &ea0sk)
+var sD14l = f("BI", &pUnit, nil, nil, kT, &eD14l)
+var spMVz = f("KH", &pUnit, nil, nil, kT, &epMVz)
+var sJe5C = f("CM", &pUnit, nil, nil, kT, &eJe5C)
+var sN377 = f("CA", &pUnit, nil, nil, kT, &eN377)
+var skZeh = f("CV", &pUnit, nil, nil, kT, &ekZeh)
+var sq8aH = f("KY", &pUnit, nil, nil, kT, &eq8aH)
+var sYwM5 = f("CF", &pUnit, nil, nil, kT, &eYwM5)
+var sduiY = f("TD", &pUnit, nil, nil, kT, &eduiY)
+var sE44A = f("CL", &pUnit, nil, nil, kT, &eE44A)
+var s1jkD = f("CN", &pUnit, nil, nil, kT, &e1jkD)
+var s2abZ = f("CX", &pUnit, nil, nil, kT, &e2abZ)
+var s5fSh = f("CC", &pUnit, nil, nil, kT, &e5fSh)
+var sivGG = f("CO", &pUnit, nil, nil, kT, &eivGG)
+var sYjp6 = f("KM", &pUnit, nil, nil, kT, &eYjp6)
+var s89vo = f("CG", &pUnit, nil, nil, kT, &e89vo)
+var sy63J = f("CD", &pUnit, nil, nil, kT, &ey63J)
+var sR5zn = f("CK", &pUnit, nil, nil, kT, &eR5zn)
+var sbphA = f("CR", &pUnit, nil, nil, kT, &ebphA)
+var s1Nas = f("CI", &pUnit, nil, nil, kT, &e1Nas)
+var sBCWm = f("HR", &pUnit, nil, nil, kT, &eBCWm)
+var sPX5U = f("CU", &pUnit, nil, nil, kT, &ePX5U)
+var sodFI = f("CW", &pUnit, nil, nil, kT, &eodFI)
+var skXfJ = f("CY", &pUnit, nil, nil, kT, &ekXfJ)
+var s7zGe = f("CZ", &pUnit, nil, nil, kT, &e7zGe)
+var suwNs = f("DK", &pUnit, nil, nil, kT, &euwNs)
+var s2Erg = f("DJ", &pUnit, nil, nil, kT, &e2Erg)
+var s3T7k = f("DM", &pUnit, nil, nil, kT, &e3T7k)
+var sLpve = f("DO", &pUnit, nil, nil, kT, &eLpve)
+var s4o6r = f("EC", &pUnit, nil, nil, kT, &e4o6r)
+var sDWHA = f("EG", &pUnit, nil, nil, kT, &eDWHA)
+var snvtZ = f("SV", &pUnit, nil, nil, kT, &envtZ)
+var s5oJq = f("GQ", &pUnit, nil, nil, kT, &e5oJq)
+var sskVl = f("ER", &pUnit, nil, nil, kT, &eskVl)
+var sE7qr = f("EE", &pUnit, nil, nil, kT, &eE7qr)
+var sM8sr = f("ET", &pUnit, nil, nil, kT, &eM8sr)
+var sXloZ = f("FK", &pUnit, nil, nil, kT, &eXloZ)
+var s61rh = f("FO", &pUnit, nil, nil, kT, &e61rh)
+var szO4q = f("FJ", &pUnit, nil, nil, kT, &ezO4q)
+var sfmuF = f("FI", &pUnit, nil, nil, kT, &efmuF)
+var sQeot = f("FR", &pUnit, nil, nil, kT, &eQeot)
+var sYiDn = f("GF", &pUnit, nil, nil, kT, &eYiDn)
+var ssBT5 = f("PF", &pUnit, nil, nil, kT, &esBT5)
+var sDKnA = f("TF", &pUnit, nil, nil, kT, &eDKnA)
+var sHgG0 = f("GA", &pUnit, nil, nil, kT, &eHgG0)
+var s4qkr = f("GM", &pUnit, nil, nil, kT, &e4qkr)
+var sRMTE = f("GE", &pUnit, nil, nil, kT, &eRMTE)
+var sPfib = f("DE", &pUnit, nil, nil, kT, &ePfib)
+var sS9CC = f("GH", &pUnit, nil, nil, kT, &eS9CC)
+var sM602 = f("GI", &pUnit, nil, nil, kT, &eM602)
+var szxxG = f("GR", &pUnit, nil, nil, kT, &ezxxG)
+var sQc4K = f("GL", &pUnit, nil, nil, kT, &eQc4K)
+var s4nmT = f("GD", &pUnit, nil, nil, kT, &e4nmT)
+var sjDqB = f("GP", &pUnit, nil, nil, kT, &ejDqB)
+var s2gK8 = f("GU", &pUnit, nil, nil, kT, &e2gK8)
+var sItnc = f("GT", &pUnit, nil, nil, kT, &eItnc)
+var ssVUJ = f("GG", &pUnit, nil, nil, kT, &esVUJ)
+var sbZNr = f("GN", &pUnit, nil, nil, kT, &ebZNr)
+var soWBW = f("GW", &pUnit, nil, nil, kT, &eoWBW)
+var soD0Y = f("GY", &pUnit, nil, nil, kT, &eoD0Y)
+var sG0ss = f("HT", &pUnit, nil, nil, kT, &eG0ss)
+var sl1vr = f("HM", &pUnit, nil, nil, kT, &el1vr)
+var sWrtL = f("VA", &pUnit, nil, nil, kT, &eWrtL)
+var sSiuR = f("HN", &pUnit, nil, nil, kT, &eSiuR)
+var s5gKw = f("HK", &pUnit, nil, nil, kT, &e5gKw)
+var sj6RV = f("HU", &pUnit, nil, nil, kT, &ej6RV)
+var sh03O = f("IS", &pUnit, nil, nil, kT, &eh03O)
+var s6ZFj = f("IN", &pUnit, nil, nil, kT, &e6ZFj)
+var sUIBq = f("ID", &pUnit, nil, nil, kT, &eUIBq)
+var sdcC0 = f("IR", &pUnit, nil, nil, kT, &edcC0)
+var s2yCY = f("IQ", &pUnit, nil, nil, kT, &e2yCY)
+var sa3f8 = f("IE", &pUnit, nil, nil, kT, &ea3f8)
+var ssprS = f("IM", &pUnit, nil, nil, kT, &esprS)
+var s2fuv = f("IL", &pUnit, nil, nil, kT, &e2fuv)
+var sCk29 = f("IT", &pUnit, nil, nil, kT, &eCk29)
+var sWGmD = f("JM", &pUnit, nil, nil, kT, &eWGmD)
+var sokXO = f("JP", &pUnit, nil, nil, kT, &eokXO)
+var sOVKN = f("JE", &pUnit, nil, nil, kT, &eOVKN)
+var sIDYA = f("JO", &pUnit, nil, nil, kT, &eIDYA)
+var sFQzg = f("KZ", &pUnit, nil, nil, kT, &eFQzg)
+var sCLU1 = f("KE", &pUnit, nil, nil, kT, &eCLU1)
+var sUDBe = f("KI", &pUnit, nil, nil, kT, &eUDBe)
+var sL6V6 = f("KP", &pUnit, nil, nil, kT, &eL6V6)
+var soO7S = f("KR", &pUnit, nil, nil, kT, &eoO7S)
+var sdWv3 = f("KW", &pUnit, nil, nil, kT, &edWv3)
+var sLDhe = f("KG", &pUnit, nil, nil, kT, &eLDhe)
+var sWiH0 = f("LA", &pUnit, nil, nil, kT, &eWiH0)
+var s11WD = f("LV", &pUnit, nil, nil, kT, &e11WD)
+var s2uIS = f("LB", &pUnit, nil, nil, kT, &e2uIS)
+var s1bXk = f("LS", &pUnit, nil, nil, kT, &e1bXk)
+var sBAvZ = f("LR", &pUnit, nil, nil, kT, &eBAvZ)
+var sFA25 = f("LY", &pUnit, nil, nil, kT, &eFA25)
+var s1ZK9 = f("LI", &pUnit, nil, nil, kT, &e1ZK9)
+var sCWQa = f("LT", &pUnit, nil, nil, kT, &eCWQa)
+var srPkA = f("LU", &pUnit, nil, nil, kT, &erPkA)
+var sA6lG = f("MO", &pUnit, nil, nil, kT, &eA6lG)
+var suACC = f("MK", &pUnit, nil, nil, kT, &euACC)
+var sUA7N = f("MG", &pUnit, nil, nil, kT, &eUA7N)
+var s6V5J = f("MW", &pUnit, nil, nil, kT, &e6V5J)
+var sqzSd = f("MY", &pUnit, nil, nil, kT, &eqzSd)
+var s2s4Q = f("MV", &pUnit, nil, nil, kT, &e2s4Q)
+var sYfct = f("ML", &pUnit, nil, nil, kT, &eYfct)
+var sNXW8 = f("MT", &pUnit, nil, nil, kT, &eNXW8)
+var sRJej = f("MH", &pUnit, nil, nil, kT, &eRJej)
+var s9sub = f("MQ", &pUnit, nil, nil, kT, &e9sub)
+var sCXQk = f("MR", &pUnit, nil, nil, kT, &eCXQk)
+var su3eR = f("MU", &pUnit, nil, nil, kT, &eu3eR)
+var shVwU = f("YT", &pUnit, nil, nil, kT, &ehVwU)
+var s4try = f("MX", &pUnit, nil, nil, kT, &e4try)
+var smwxn = f("FM", &pUnit, nil, nil, kT, &emwxn)
+var sGQCa = f("MD", &pUnit, nil, nil, kT, &eGQCa)
+var s4sb0 = f("MC", &pUnit, nil, nil, kT, &e4sb0)
+var ss2QD = f("MN", &pUnit, nil, nil, kT, &es2QD)
+var seOEk = f("ME", &pUnit, nil, nil, kT, &eeOEk)
+var sctRR = f("MS", &pUnit, nil, nil, kT, &ectRR)
+var s3zyx = f("MA", &pUnit, nil, nil, kT, &e3zyx)
+var sJE5X = f("MZ", &pUnit, nil, nil, kT, &eJE5X)
+var sU8wF = f("MM", &pUnit, nil, nil, kT, &eU8wF)
+var sQJBJ = f("NA", &pUnit, nil, nil, kT, &eQJBJ)
+var s0CYr = f("NR", &pUnit, nil, nil, kT, &e0CYr)
+var sXwgi = f("NP", &pUnit, nil, nil, kT, &eXwgi)
+var szzC3 = f("NL", &pUnit, nil, nil, kT, &ezzC3)
+var s0sjr = f("NC", &pUnit, nil, nil, kT, &e0sjr)
+var sVJar = f("NZ", &pUnit, nil, nil, kT, &eVJar)
+var sK2D4 = f("NI", &pUnit, nil, nil, kT, &eK2D4)
+var s4wJO = f("NE", &pUnit, nil, nil, kT, &e4wJO)
+var sXm4Q = f("NG", &pUnit, nil, nil, kT, &eXm4Q)
+var su41N = f("NU", &pUnit, nil, nil, kT, &eu41N)
+var sbNoy = f("NF", &pUnit, nil, nil, kT, &ebNoy)
+var sFkz7 = f("MP", &pUnit, nil, nil, kT, &eFkz7)
+var sp7Qd = f("NO", &pUnit, nil, nil, kT, &ep7Qd)
+var sLM6g = f("OM", &pUnit, nil, nil, kT, &eLM6g)
+var sX1zL = f("PK", &pUnit, nil, nil, kT, &eX1zL)
+var sGqcN = f("PW", &pUnit, nil, nil, kT, &eGqcN)
+var shKg4 = f("PS", &pUnit, nil, nil, kT, &ehKg4)
+var s2evQ = f("PA", &pUnit, nil, nil, kT, &e2evQ)
+var sf8rC = f("PG", &pUnit, nil, nil, kT, &ef8rC)
+var sNo9D = f("PY", &pUnit, nil, nil, kT, &eNo9D)
+var srnjt = f("PE", &pUnit, nil, nil, kT, &ernjt)
+var s38Rh = f("PH", &pUnit, nil, nil, kT, &e38Rh)
+var sE3Ie = f("PN", &pUnit, nil, nil, kT, &eE3Ie)
+var skaqb = f("PL", &pUnit, nil, nil, kT, &ekaqb)
+var stV5L = f("PT", &pUnit, nil, nil, kT, &etV5L)
+var sHLH3 = f("PR", &pUnit, nil, nil, kT, &eHLH3)
+var sfjMy = f("QA", &pUnit, nil, nil, kT, &efjMy)
+var skhgz = f("RE", &pUnit, nil, nil, kT, &ekhgz)
+var sH6Ga = f("RO", &pUnit, nil, nil, kT, &eH6Ga)
+var sSWws = f("RU", &pUnit, nil, nil, kT, &eSWws)
+var sO10Z = f("RW", &pUnit, nil, nil, kT, &eO10Z)
+var sF7m7 = f("BL", &pUnit, nil, nil, kT, &eF7m7)
+var sAafA = f("SH", &pUnit, nil, nil, kT, &eAafA)
+var sB7rA = f("KN", &pUnit, nil, nil, kT, &eB7rA)
+var sheTB = f("LC", &pUnit, nil, nil, kT, &eheTB)
+var s7Jbc = f("MF", &pUnit, nil, nil, kT, &e7Jbc)
+var s4k94 = f("PM", &pUnit, nil, nil, kT, &e4k94)
+var snD8Z = f("VC", &pUnit, nil, nil, kT, &enD8Z)
+var scXNF = f("WS", &pUnit, nil, nil, kT, &ecXNF)
+var s7EVU = f("SM", &pUnit, nil, nil, kT, &e7EVU)
+var sdBzk = f("ST", &pUnit, nil, nil, kT, &edBzk)
+var sJ12P = f("SA", &pUnit, nil, nil, kT, &eJ12P)
+var sR2E5 = f("SN", &pUnit, nil, nil, kT, &eR2E5)
+var s0ViZ = f("RS", &pUnit, nil, nil, kT, &e0ViZ)
+var suDaa = f("SC", &pUnit, nil, nil, kT, &euDaa)
+var sULVL = f("SL", &pUnit, nil, nil, kT, &eULVL)
+var sAJUD = f("SG", &pUnit, nil, nil, kT, &eAJUD)
+var smgqi = f("SX", &pUnit, nil, nil, kT, &emgqi)
+var sHSoV = f("SK", &pUnit, nil, nil, kT, &eHSoV)
+var so148 = f("SI", &pUnit, nil, nil, kT, &eo148)
+var sHr6y = f("SB", &pUnit, nil, nil, kT, &eHr6y)
+var sgY5J = f("SO", &pUnit, nil, nil, kT, &egY5J)
+var ssbve = f("ZA", &pUnit, nil, nil, kT, &esbve)
+var ssTZ5 = f("GS", &pUnit, nil, nil, kT, &esTZ5)
+var sc2aH = f("SS", &pUnit, nil, nil, kT, &ec2aH)
+var srkip = f("ES", &pUnit, nil, nil, kT, &erkip)
+var s2cdK = f("LK", &pUnit, nil, nil, kT, &e2cdK)
+var sL80n = f("SD", &pUnit, nil, nil, kT, &eL80n)
+var sA1SX = f("SR", &pUnit, nil, nil, kT, &eA1SX)
+var sdwIy = f("SJ", &pUnit, nil, nil, kT, &edwIy)
+var sZbDo = f("SZ", &pUnit, nil, nil, kT, &eZbDo)
+var sFcw8 = f("SE", &pUnit, nil, nil, kT, &eFcw8)
+var sSTaj = f("CH", &pUnit, nil, nil, kT, &eSTaj)
+var snOsi = f("SY", &pUnit, nil, nil, kT, &enOsi)
+var sTw1X = f("TW", &pUnit, nil, nil, kT, &eTw1X)
+var supPv = f("TJ", &pUnit, nil, nil, kT, &eupPv)
+var sGZ3D = f("TZ", &pUnit, nil, nil, kT, &eGZ3D)
+var sjSSK = f("TH", &pUnit, nil, nil, kT, &ejSSK)
+var sIjqS = f("TL", &pUnit, nil, nil, kT, &eIjqS)
+var sdur6 = f("TG", &pUnit, nil, nil, kT, &edur6)
+var slMz7 = f("TK", &pUnit, nil, nil, kT, &elMz7)
+var sJ5SI = f("TO", &pUnit, nil, nil, kT, &eJ5SI)
+var sPfPv = f("TT", &pUnit, nil, nil, kT, &ePfPv)
+var sOHc3 = f("TN", &pUnit, nil, nil, kT, &eOHc3)
+var sdXFc = f("TR", &pUnit, nil, nil, kT, &edXFc)
+var sDSX7 = f("TM", &pUnit, nil, nil, kT, &eDSX7)
+var s8EQQ = f("TC", &pUnit, nil, nil, kT, &e8EQQ)
+var sgu0D = f("TV", &pUnit, nil, nil, kT, &egu0D)
+var sm1N6 = f("UG", &pUnit, nil, nil, kT, &em1N6)
+var sfF2X = f("UA", &pUnit, nil, nil, kT, &efF2X)
+var sRN2Y = f("AE", &pUnit, nil, nil, kT, &eRN2Y)
+var sENBp = f("GB", &pUnit, nil, nil, kT, &eENBp)
+var sl4y2 = f("US", &pUnit, nil, nil, kT, &el4y2)
+var sGTD1 = f("UM", &pUnit, nil, nil, kT, &eGTD1)
+var s3iKM = f("UY", &pUnit, nil, nil, kT, &e3iKM)
+var sw2zX = f("UZ", &pUnit, nil, nil, kT, &ew2zX)
+var sLXLH = f("VU", &pUnit, nil, nil, kT, &eLXLH)
+var sUsaS = f("VE", &pUnit, nil, nil, kT, &eUsaS)
+var sw6XE = f("VN", &pUnit, nil, nil, kT, &ew6XE)
+var sW25K = f("VG", &pUnit, nil, nil, kT, &eW25K)
+var s88UT = f("VI", &pUnit, nil, nil, kT, &e88UT)
+var sJt7h = f("WF", &pUnit, nil, nil, kT, &eJt7h)
+var sklgh = f("EH", &pUnit, nil, nil, kT, &eklgh)
+var sPSNt = f("YE", &pUnit, nil, nil, kT, &ePSNt)
+var s16Uq = f("ZM", &pUnit, nil, nil, kT, &e16Uq)
+var slXdp = f("ZW", &pUnit, nil, nil, kT, &elXdp)
+var sWi99 = s(&iWi99, &mWi99, nil, kT, &eWi99)
+var sGzP8 = f("GeoMatchSetId", &ieUog, nil, nil, ks, &eGzP8)
+var sVkyG = f("Name", &iSKtp, nil, nil, ks, &eVkyG)
+var sdHul = f("GeoMatchConstraints", &iiYlb, &miYlb, nil, kL, &edHul)
+var s4UO2 = s(&i4UO2, &m4UO2, nil, kL, &e4UO2)
+var sLKPv = f("member", &i8N9o, &m8N9o, nil, kT, &eLKPv)
+var s8N9o = s(&i8N9o, &m8N9o, nil, kT, &e8N9o)
+var s0Ml2 = f("GeoMatchSetId", &ieUog, nil, nil, ks, &e0Ml2)
+var sXklA = f("Name", &iSKtp, nil, nil, ks, &eXklA)
+var svZiZ = s(&ivZiZ, &mvZiZ, nil, kT, &evZiZ)
+var s0asm = f("Action", &irtCI, &mrtCI, nil, ke, &e0asm)
+var sFfVp = f("GeoMatchConstraint", &ilnGO, &mlnGO, nil, kT, &eFfVp)
+var syLdS = s(&iyLdS, &myLdS, nil, kL, &eyLdS)
+var sxQr9 = f("member", &ivZiZ, &mvZiZ, nil, kT, &exQr9)
+var se74c = s(&ie74c, nil, nil, kl, &ee74c)
+var ssSmG = s(&isSmG, nil, nil, ks, &esSmG)
+var skY0n = s(&ikY0n, nil, nil, ks, &ekY0n)
+var s2qyP = s(&i2qyP, &m2qyP, nil, kT, &e2qyP)
+var sv30Y = f("Name", &isSmG, nil, nil, ks, &ev30Y)
+var sx6jY = f("Value", &ikY0n, nil, nil, ks, &ex6jY)
+var sFRHy = s(&iFRHy, &mFRHy, nil, kL, &eFRHy)
+var sxo3L = f("member", &i2qyP, &m2qyP, nil, kT, &exo3L)
+var spDAf = s(&ipDAf, nil, nil, ks, &epDAf)
+var se83n = s(&ie83n, &me83n, nil, kT, &ee83n)
+var sIpF4 = f("ClientIP", &i6iWa, nil, nil, ks, &eIpF4)
+var saWEY = f("Country", &i06jb, nil, nil, ks, &eaWEY)
+var srhQE = f("URI", &iBqB5, nil, nil, ks, &erhQE)
+var sVTu1 = f("Method", &ipDAf, nil, nil, ks, &eVTu1)
+var sy0uZ = f("HTTPVersion", &ixB9T, nil, nil, ks, &ey0uZ)
+var sI8vu = f("Headers", &iFRHy, &mFRHy, nil, kL, &eI8vu)
+var sxB9T = s(&ixB9T, nil, nil, ks, &exB9T)
+var saN4B = s(&iaN4B, nil, nil, kz, &eaN4B)
+var s1xHB = s(&i1xHB, &m1xHB, nil, kT, &e1xHB)
+var snDqL = f("IPSetId", &ieUog, nil, nil, ks, &enDqL)
+var sQjSB = f("Name", &iSKtp, nil, nil, ks, &eQjSB)
+var sZpeO = f("IPSetDescriptors", &iXfyg, &mXfyg, nil, kL, &eZpeO)
+var snfBD = s(&infBD, &mnfBD, nil, kT, &enfBD)
+var sorOn = f("Type", &iYJB5, &mYJB5, nil, ke, &eorOn)
+var s4a4Q = f("Value", &iEsnr, nil, nil, ks, &e4a4Q)
+var sXfyg = s(&iXfyg, &mXfyg, nil, kL, &eXfyg)
+var suBJe = f("member", &infBD, &mnfBD, nil, kT, &euBJe)
+var sYJB5 = s(&iYJB5, &mYJB5, nil, ke, &eYJB5)
+var snjNd = f("IPV4", &pUnit, nil, nil, kT, &enjNd)
+var sfFf0 = f("IPV6", &pUnit, nil, nil, kT, &efFf0)
+var sEsnr = s(&iEsnr, nil, nil, ks, &eEsnr)
+var sNoQC = s(&iNoQC, &mNoQC, nil, kL, &eNoQC)
+var sfuC6 = f("member", &ieY6F, &meY6F, nil, kT, &efuC6)
+var seY6F = s(&ieY6F, &meY6F, nil, kT, &eeY6F)
+var spJxP = f("IPSetId", &ieUog, nil, nil, ks, &epJxP)
+var sU3MF = f("Name", &iSKtp, nil, nil, ks, &eU3MF)
+var sRv5h = s(&iRv5h, &mRv5h, nil, kT, &eRv5h)
+var s4qCV = f("Action", &irtCI, &mrtCI, nil, ke, &e4qCV)
+var sW3y0 = f("IPSetDescriptor", &infBD, &mnfBD, nil, kT, &eW3y0)
+var sZ97n = s(&iZ97n, &mZ97n, nil, kL, &eZ97n)
+var sCWuW = f("member", &iRv5h, &mRv5h, nil, kT, &eCWuW)
+var s6iWa = s(&i6iWa, nil, nil, ks, &e6iWa)
+var sOQZQ = s(&iOQZQ, &mOQZQ, nil, kL, &eOQZQ)
+var snThl = f("member", &iL3Ec, nil, nil, ks, &enThl)
+var sNNZy = s(&iNNZy, &mNNZy, nil, kT, &eNNZy)
+var suUfB = f("ResourceArn", &iL3Ec, nil, nil, ks, &euUfB)
+var ss1F0 = f("LogDestinationConfigs", &iOQZQ, &mOQZQ, nil, kL, &es1F0)
+var sQgiz = f("RedactedFields", &iOVC5, &mOVC5, nil, kL, &eQgiz)
+var seWsO = s(&ieWsO, &meWsO, nil, kL, &eeWsO)
+var sqzfJ = f("member", &iNNZy, &mNNZy, nil, kT, &eqzfJ)
+var ssuMz = s(&isuMz, nil, nil, ks, &esuMz)
+var snaMW = s(&inaMW, &mnaMW, nil, kL, &enaMW)
+var svfLO = f("member", &isuMz, nil, nil, ks, &evfLO)
+var sqZcm = s(&iqZcm, nil, nil, ks, &eqZcm)
+var srbIR = s(&irbIR, &mrbIR, nil, ke, &erbIR)
+var sPwha = f("URI", &pUnit, nil, nil, kT, &ePwha)
+var snxDA = f("QUERY_STRING", &pUnit, nil, nil, kT, &enxDA)
+var sESnZ = f("HEADER", &pUnit, nil, nil, kT, &eESnZ)
+var s715B = f("METHOD", &pUnit, nil, nil, kT, &e715B)
+var sCbGu = f("BODY", &pUnit, nil, nil, kT, &eCbGu)
+var sWmoy = f("SINGLE_QUERY_ARG", &pUnit, nil, nil, kT, &eWmoy)
+var sEPUa = f("ALL_QUERY_ARGS", &pUnit, nil, nil, kT, &eEPUa)
+var stfSC = s(&itfSC, nil, nil, ks, &etfSC)
+var sn21K = s(&in21K, &mn21K, nil, ke, &en21K)
+var sgmIB = f("ENTITY_NOT_SUPPORTED", &pUnit, nil, nil, kT, &egmIB)
+var sitKJ = f("ENTITY_NOT_FOUND", &pUnit, nil, nil, kT, &eitKJ)
+var ssHum = f("S3_BUCKET_NO_PERMISSION", &pUnit, nil, nil, kT, &esHum)
+var sPbvx = f("S3_BUCKET_NOT_ACCESSIBLE", &pUnit, nil, nil, kT, &ePbvx)
+var sgAsH = f("S3_BUCKET_NOT_FOUND", &pUnit, nil, nil, kT, &egAsH)
+var sruy6 = f("S3_BUCKET_INVALID_REGION", &pUnit, nil, nil, kT, &eruy6)
+var sf8PY = f("S3_INTERNAL_ERROR", &pUnit, nil, nil, kT, &ef8PY)
+var sqWHl = s(&iqWHl, nil, nil, kz, &eqWHl)
+var sb6om = s(&ib6om, nil, nil, ks, &eb6om)
+var s6YRj = s(&i6YRj, nil, nil, ki, &e6YRj)
+var sKIF0 = s(&iKIF0, &mKIF0, nil, ke, &eKIF0)
+var sNpP7 = f("CHANGE_ACTION", &pUnit, nil, nil, kT, &eNpP7)
+var sACj3 = f("WAF_ACTION", &pUnit, nil, nil, kT, &eACj3)
+var sSfKN = f("WAF_OVERRIDE_ACTION", &pUnit, nil, nil, kT, &eSfKN)
+var sFeKx = f("PREDICATE_TYPE", &pUnit, nil, nil, kT, &eFeKx)
+var s2v8P = f("IPSET_TYPE", &pUnit, nil, nil, kT, &e2v8P)
+var seWCA = f("BYTE_MATCH_FIELD_TYPE", &pUnit, nil, nil, kT, &eeWCA)
+var sCJkO = f("SQL_INJECTION_MATCH_FIELD_TYPE", &pUnit, nil, nil, kT, &eCJkO)
+var sOrRN = f("BYTE_MATCH_TEXT_TRANSFORMATION", &pUnit, nil, nil, kT, &eOrRN)
+var sb25m = f("BYTE_MATCH_POSITIONAL_CONSTRAINT", &pUnit, nil, nil, kT, &eb25m)
+var sdHWC = f("SIZE_CONSTRAINT_COMPARISON_OPERATOR", &pUnit, nil, nil, kT, &edHWC)
+var smyYr = f("GEO_MATCH_LOCATION_TYPE", &pUnit, nil, nil, kT, &emyYr)
+var sWnJw = f("GEO_MATCH_LOCATION_VALUE", &pUnit, nil, nil, kT, &eWnJw)
+var s0bmb = f("RATE_KEY", &pUnit, nil, nil, kT, &e0bmb)
+var sbP8I = f("RULE_TYPE", &pUnit, nil, nil, kT, &ebP8I)
+var s639q = f("NEXT_MARKER", &pUnit, nil, nil, kT, &e639q)
+var sxzph = f("RESOURCE_ARN", &pUnit, nil, nil, kT, &exzph)
+var s5w9x = f("TAGS", &pUnit, nil, nil, kT, &e5w9x)
+var sCcVv = f("TAG_KEYS", &pUnit, nil, nil, kT, &eCcVv)
+var sFTeF = s(&iFTeF, nil, nil, ks, &eFTeF)
+var s4r6n = s(&i4r6n, &m4r6n, nil, ke, &e4r6n)
+var sApUJ = f("INVALID_OPTION", &pUnit, nil, nil, kT, &eApUJ)
+var sU99k = f("ILLEGAL_COMBINATION", &pUnit, nil, nil, kT, &eU99k)
+var sdfK4 = f("ILLEGAL_ARGUMENT", &pUnit, nil, nil, kT, &edfK4)
+var sR8Wx = f("INVALID_TAG_KEY", &pUnit, nil, nil, kT, &eR8Wx)
+var sPo3D = s(&iPo3D, nil, nil, ks, &ePo3D)
+var s6V1P = s(&i6V1P, nil, nil, kl, &e6V1P)
+var skRvF = s(&ikRvF, &mkRvF, nil, ke, &ekRvF)
+var sYkO5 = f("EXACTLY", &pUnit, nil, nil, kT, &eYkO5)
+var sAgEY = f("STARTS_WITH", &pUnit, nil, nil, kT, &eAgEY)
+var sIuRU = f("ENDS_WITH", &pUnit, nil, nil, kT, &eIuRU)
+var sXdLf = f("CONTAINS", &pUnit, nil, nil, kT, &eXdLf)
+var sJG2i = f("CONTAINS_WORD", &pUnit, nil, nil, kT, &eJG2i)
+var sRAMw = s(&iRAMw, &mRAMw, nil, kT, &eRAMw)
+var sD1La = f("Negated", &iqWHl, nil, nil, kz, &eD1La)
+var sEdLz = f("Type", &izItt, &mzItt, nil, ke, &eEdLz)
+var s44iD = f("DataId", &ieUog, nil, nil, ks, &e44iD)
+var sku5i = s(&iku5i, &mku5i, nil, kL, &eku5i)
+var sKbU2 = f("member", &iRAMw, &mRAMw, nil, kT, &eKbU2)
+var szItt = s(&izItt, &mzItt, nil, ke, &ezItt)
+var smcWU = f("IP_MATCH", &pUnit, nil, nil, kT, &emcWU)
+var s8u52 = f("BYTE_MATCH", &pUnit, nil, nil, kT, &e8u52)
+var sEg7y = f("SQL_INJECTION_MATCH", &pUnit, nil, nil, kT, &eEg7y)
+var sV3ME = f("GEO_MATCH", &pUnit, nil, nil, kT, &eV3ME)
+var sI6Xw = f("SIZE_CONSTRAINT", &pUnit, nil, nil, kT, &eI6Xw)
+var sUF8n = f("XSS_MATCH", &pUnit, nil, nil, kT, &eUF8n)
+var sT4I7 = f("REGEX_MATCH", &pUnit, nil, nil, kT, &eT4I7)
+var sn71S = s(&in71S, &mn71S, nil, kT, &en71S)
+var sy6c5 = f("RuleId", &ieUog, nil, nil, ks, &ey6c5)
+var sh2rF = f("Name", &iSKtp, nil, nil, ks, &eh2rF)
+var sfBRg = f("MetricName", &itfSC, nil, nil, ks, &efBRg)
+var sjMRn = f("MatchPredicates", &iku5i, &mku5i, nil, kL, &ejMRn)
+var sMbfu = f("RateKey", &iMlJD, &mMlJD, nil, ke, &eMbfu)
+var s9pYV = f("RateLimit", &iZJsw, nil, nil, kl, &e9pYV)
+var sMlJD = s(&iMlJD, &mMlJD, nil, ke, &eMlJD)
+var scHIb = f("IP", &pUnit, nil, nil, kT, &ecHIb)
+var sZJsw = s(&iZJsw, nil, nil, kl, &eZJsw)
+var sOVC5 = s(&iOVC5, &mOVC5, nil, kL, &eOVC5)
+var sYtS0 = f("member", &i7II9, &m7II9, nil, kT, &eYtS0)
+var sy16w = s(&iy16w, &my16w, nil, kT, &ey16w)
+var sATIF = f("RegexMatchSetId", &ieUog, nil, nil, ks, &eATIF)
+var sQTF6 = f("Name", &iSKtp, nil, nil, ks, &eQTF6)
+var sIIc0 = f("RegexMatchTuples", &iarJi, &marJi, nil, kL, &eIIc0)
+var svv8n = s(&ivv8n, &mvv8n, nil, kL, &evv8n)
+var sdZRA = f("member", &iDyjr, &mDyjr, nil, kT, &edZRA)
+var sDyjr = s(&iDyjr, &mDyjr, nil, kT, &eDyjr)
+var sNrPj = f("RegexMatchSetId", &ieUog, nil, nil, ks, &eNrPj)
+var sCpQc = f("Name", &iSKtp, nil, nil, ks, &eCpQc)
+var sAeNs = s(&iAeNs, &mAeNs, nil, kT, &eAeNs)
+var swZmi = f("Action", &irtCI, &mrtCI, nil, ke, &ewZmi)
+var s2IVB = f("RegexMatchTuple", &iwhUV, &mwhUV, nil, kT, &e2IVB)
+var szpTp = s(&izpTp, &mzpTp, nil, kL, &ezpTp)
+var sSIdD = f("member", &iAeNs, &mAeNs, nil, kT, &eSIdD)
+var swhUV = s(&iwhUV, &mwhUV, nil, kT, &ewhUV)
+var s5rdq = f("FieldToMatch", &i7II9, &m7II9, nil, kT, &e5rdq)
+var sZ8Wa = f("TextTransformation", &ipQZS, &mpQZS, nil, ke, &eZ8Wa)
+var s1R3X = f("RegexPatternSetId", &ieUog, nil, nil, ks, &e1R3X)
+var sarJi = s(&iarJi, &marJi, nil, kL, &earJi)
+var sLvyl = f("member", &iwhUV, &mwhUV, nil, kT, &eLvyl)
+var spx4k = s(&ipx4k, &mpx4k, nil, kT, &epx4k)
+var sQnk6 = f("RegexPatternSetId", &ieUog, nil, nil, ks, &eQnk6)
+var smMW6 = f("Name", &iSKtp, nil, nil, ks, &emMW6)
+var svVdM = f("RegexPatternStrings", &icQsK, &mcQsK, nil, kL, &evVdM)
+var s2ZnF = s(&i2ZnF, &m2ZnF, nil, kL, &e2ZnF)
+var suN49 = f("member", &ikMsU, &mkMsU, nil, kT, &euN49)
+var skMsU = s(&ikMsU, &mkMsU, nil, kT, &ekMsU)
+var sgKWA = f("RegexPatternSetId", &ieUog, nil, nil, ks, &egKWA)
+var s32VO = f("Name", &iSKtp, nil, nil, ks, &e32VO)
+var sYqV1 = s(&iYqV1, &mYqV1, nil, kT, &eYqV1)
+var sDKEK = f("Action", &irtCI, &mrtCI, nil, ke, &eDKEK)
+var srxg1 = f("RegexPatternString", &ibCl8, nil, nil, ks, &erxg1)
+var seQ84 = s(&ieQ84, &meQ84, nil, kL, &eeQ84)
+var sEZCs = f("member", &iYqV1, &mYqV1, nil, kT, &eEZCs)
+var sbCl8 = s(&ibCl8, nil, nil, ks, &ebCl8)
+var scQsK = s(&icQsK, &mcQsK, nil, kL, &ecQsK)
+var sBxqU = f("member", &ibCl8, nil, nil, ks, &eBxqU)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var sBU3s = s(&iBU3s, &mBU3s, nil, kT, &eBU3s)
+var sbpvv = f("RuleId", &ieUog, nil, nil, ks, &ebpvv)
+var sdgt1 = f("Name", &iSKtp, nil, nil, ks, &edgt1)
+var sTeXh = f("MetricName", &itfSC, nil, nil, ks, &eTeXh)
+var sQpvO = f("Predicates", &iku5i, &mku5i, nil, kL, &eQpvO)
+var s4xVx = s(&i4xVx, &m4xVx, nil, kT, &e4xVx)
+var sICLt = f("RuleGroupId", &ieUog, nil, nil, ks, &eICLt)
+var snRax = f("Name", &iSKtp, nil, nil, ks, &enRax)
+var sZuOY = f("MetricName", &itfSC, nil, nil, ks, &eZuOY)
+var sFth5 = s(&iFth5, &mFth5, nil, kL, &eFth5)
+var sRtPV = f("member", &iYeoo, &mYeoo, nil, kT, &eRtPV)
+var sYeoo = s(&iYeoo, &mYeoo, nil, kT, &eYeoo)
+var sQT68 = f("RuleGroupId", &ieUog, nil, nil, ks, &eQT68)
+var slIPF = f("Name", &iSKtp, nil, nil, ks, &elIPF)
+var sMGTi = s(&iMGTi, &mMGTi, nil, kT, &eMGTi)
+var s0ZEP = f("Action", &irtCI, &mrtCI, nil, ke, &e0ZEP)
+var sZUIb = f("ActivatedRule", &iR3A0, &mR3A0, nil, kT, &eZUIb)
+var sVo0J = s(&iVo0J, &mVo0J, nil, kL, &eVo0J)
+var s2aeq = f("member", &iMGTi, &mMGTi, nil, kT, &e2aeq)
+var s9reb = s(&i9reb, nil, nil, ki, &e9reb)
+var sFeon = s(&iFeon, &mFeon, nil, kL, &eFeon)
+var swEGZ = f("member", &i0uSj, &m0uSj, nil, kT, &ewEGZ)
+var s0uSj = s(&i0uSj, &m0uSj, nil, kT, &e0uSj)
+var sNaGd = f("RuleId", &ieUog, nil, nil, ks, &eNaGd)
+var sjEQo = f("Name", &iSKtp, nil, nil, ks, &ejEQo)
+var sMmLt = s(&iMmLt, &mMmLt, nil, kT, &eMmLt)
+var sZQxd = f("Action", &irtCI, &mrtCI, nil, ke, &eZQxd)
+var sScwN = f("Predicate", &iRAMw, &mRAMw, nil, kT, &eScwN)
+var sOwHW = s(&iOwHW, &mOwHW, nil, kL, &eOwHW)
+var syjFN = f("member", &iMmLt, &mMmLt, nil, kT, &eyjFN)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sxBxV = s(&ixBxV, nil, nil, ks, &exBxV)
+var s4Im5 = s(&i4Im5, &m4Im5, nil, kT, &e4Im5)
+var sYbMu = f("Request", &ie83n, &me83n, nil, kT, &eYbMu)
+var syUOv = f("Weight", &ie8KR, nil, nil, kl, &eyUOv)
+var s4BJJ = f("Timestamp", &inIVj, nil, nil, kt, &e4BJJ)
+var sKIQZ = f("Action", &imxr0, nil, nil, ks, &eKIQZ)
+var sJDuN = f("RuleWithinRuleGroup", &ieUog, nil, nil, ks, &eJDuN)
+var sIVnF = s(&iIVnF, &mIVnF, nil, kL, &eIVnF)
+var szZhd = f("member", &i4Im5, &m4Im5, nil, kT, &ezZhd)
+var se8KR = s(&ie8KR, nil, nil, kl, &ee8KR)
+var sFKzM = s(&iFKzM, nil, nil, kl, &eFKzM)
+var s7zCg = s(&i7zCg, &m7zCg, nil, kT, &e7zCg)
+var sroe3 = f("FieldToMatch", &i7II9, &m7II9, nil, kT, &eroe3)
+var sirc8 = f("TextTransformation", &ipQZS, &mpQZS, nil, ke, &eirc8)
+var sAxsZ = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &eAxsZ)
+var sIe44 = f("Size", &iFKzM, nil, nil, kl, &eIe44)
+var sIqrW = s(&iIqrW, &mIqrW, nil, kL, &eIqrW)
+var sVAAl = f("member", &i7zCg, &m7zCg, nil, kT, &eVAAl)
+var sLR3D = s(&iLR3D, &mLR3D, nil, kT, &eLR3D)
+var s55Ox = f("SizeConstraintSetId", &ieUog, nil, nil, ks, &e55Ox)
+var sxQNo = f("Name", &iSKtp, nil, nil, ks, &exQNo)
+var sbKLv = f("SizeConstraints", &iIqrW, &mIqrW, nil, kL, &ebKLv)
+var simBU = s(&iimBU, &mimBU, nil, kL, &eimBU)
+var sVubI = f("member", &icF5s, &mcF5s, nil, kT, &eVubI)
+var scF5s = s(&icF5s, &mcF5s, nil, kT, &ecF5s)
+var swV2u = f("SizeConstraintSetId", &ieUog, nil, nil, ks, &ewV2u)
+var sYaSE = f("Name", &iSKtp, nil, nil, ks, &eYaSE)
+var sgsym = s(&igsym, &mgsym, nil, kT, &egsym)
+var sU1ot = f("Action", &irtCI, &mrtCI, nil, ke, &eU1ot)
+var s6Qzi = f("SizeConstraint", &i7zCg, &m7zCg, nil, kT, &e6Qzi)
+var sF1kT = s(&iF1kT, &mF1kT, nil, kL, &eF1kT)
+var sIxPY = f("member", &igsym, &mgsym, nil, kT, &eIxPY)
+var sEAd6 = s(&iEAd6, &mEAd6, nil, kT, &eEAd6)
+var sforx = f("SqlInjectionMatchSetId", &ieUog, nil, nil, ks, &eforx)
+var sH94d = f("Name", &iSKtp, nil, nil, ks, &eH94d)
+var sdvyV = f("SqlInjectionMatchTuples", &iFvjQ, &mFvjQ, nil, kL, &edvyV)
+var sdhKF = s(&idhKF, &mdhKF, nil, kL, &edhKF)
+var sjbRo = f("member", &iCKbK, &mCKbK, nil, kT, &ejbRo)
+var sCKbK = s(&iCKbK, &mCKbK, nil, kT, &eCKbK)
+var segG5 = f("SqlInjectionMatchSetId", &ieUog, nil, nil, ks, &eegG5)
+var sTdUL = f("Name", &iSKtp, nil, nil, ks, &eTdUL)
+var szwXV = s(&izwXV, &mzwXV, nil, kT, &ezwXV)
+var sD4t9 = f("Action", &irtCI, &mrtCI, nil, ke, &eD4t9)
+var s7GX3 = f("SqlInjectionMatchTuple", &ibcll, &mbcll, nil, kT, &e7GX3)
+var s3kKI = s(&i3kKI, &m3kKI, nil, kL, &e3kKI)
+var s5hxI = f("member", &izwXV, &mzwXV, nil, kT, &e5hxI)
+var sbcll = s(&ibcll, &mbcll, nil, kT, &ebcll)
+var sygCg = f("FieldToMatch", &i7II9, &m7II9, nil, kT, &eygCg)
+var sWkqA = f("TextTransformation", &ipQZS, &mpQZS, nil, ke, &eWkqA)
+var sFvjQ = s(&iFvjQ, &mFvjQ, nil, kL, &eFvjQ)
+var scSgv = f("member", &ibcll, &mbcll, nil, kT, &ecSgv)
+var sRfP5 = s(&iRfP5, &mRfP5, nil, kL, &eRfP5)
+var sETEx = f("member", &i27NW, &m27NW, nil, kT, &eETEx)
+var s27NW = s(&i27NW, &m27NW, nil, kT, &e27NW)
+var sOy3i = f("RuleGroupId", &ieUog, nil, nil, ks, &eOy3i)
+var sHrvw = f("Name", &iSKtp, nil, nil, ks, &eHrvw)
+var sdmYe = f("MetricName", &itfSC, nil, nil, ks, &edmYe)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var s7ctH = s(&i7ctH, &m7ctH, nil, kT, &e7ctH)
+var s4ZfJ = f("ResourceARN", &iL3Ec, nil, nil, ks, &e4ZfJ)
+var sHKrl = f("TagList", &ivT8A, &mvT8A, nil, kL, &eHKrl)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var spQZS = s(&ipQZS, &mpQZS, nil, ke, &epQZS)
+var sZn9r = f("NONE", &pUnit, nil, nil, kT, &eZn9r)
+var sq0u2 = f("COMPRESS_WHITE_SPACE", &pUnit, nil, nil, kT, &eq0u2)
+var sjVA5 = f("HTML_ENTITY_DECODE", &pUnit, nil, nil, kT, &ejVA5)
+var s7FjO = f("LOWERCASE", &pUnit, nil, nil, kT, &e7FjO)
+var s5PL4 = f("CMD_LINE", &pUnit, nil, nil, kT, &e5PL4)
+var s2tyA = f("URL_DECODE", &pUnit, nil, nil, kT, &e2tyA)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sEY2p = s(&iEY2p, &mEY2p, nil, kT, &eEY2p)
+var smgM8 = f("StartTime", &inIVj, nil, nil, kt, &emgM8)
+var sJeiS = f("EndTime", &inIVj, nil, nil, kt, &eJeiS)
+var sBqB5 = s(&iBqB5, nil, nil, ks, &eBqB5)
+var ssjqI = s(&isjqI, &msjqI, nil, kT, &esjqI)
+var sCbmG = f("Type", &iFIXG, &mFIXG, nil, ke, &eCbmG)
+var sFIXG = s(&iFIXG, &mFIXG, nil, ke, &eFIXG)
+var sA3wH = f("BLOCK", &pUnit, nil, nil, kT, &eA3wH)
+var sTq2H = f("ALLOW", &pUnit, nil, nil, kT, &eTq2H)
+var sSuTY = f("COUNT", &pUnit, nil, nil, kT, &eSuTY)
+var sV5D0 = s(&iV5D0, &mV5D0, &t2, kT, &eV5D0)
+var svMwP = f("message", &ilIeI, nil, nil, ks, &evMwP)
+var shl81 = s(&ihl81, &mhl81, &t2, kT, &ehl81)
+var sSFbS = f("message", &ilIeI, nil, nil, ks, &eSFbS)
+var sXWiQ = s(&iXWiQ, &mXWiQ, &t2, kT, &eXWiQ)
+var s8gkw = f("message", &ilIeI, nil, nil, ks, &e8gkw)
+var sPaXo = f("MigrationErrorType", &in21K, &mn21K, nil, ke, &ePaXo)
+var svYJX = f("MigrationErrorReason", &iy48H, nil, nil, ks, &evYJX)
+var sMMXQ = s(&iMMXQ, &mMMXQ, &t3, kT, &eMMXQ)
+var s08M7 = f("message", &ilIeI, nil, nil, ks, &e08M7)
+var sRcAM = s(&iRcAM, nil, &t2, kT, &eRcAM)
+var sAcen = s(&iAcen, &mAcen, &t2, kT, &eAcen)
+var s6uYl = f("message", &ilIeI, nil, nil, ks, &e6uYl)
+var s36ki = s(&i36ki, &m36ki, &t2, kT, &e36ki)
+var sotJr = f("field", &iKIF0, &mKIF0, nil, ke, &eotJr)
+var s92yN = f("parameter", &iFTeF, nil, nil, ks, &e92yN)
+var sA0QU = f("reason", &i4r6n, &m4r6n, nil, ke, &eA0QU)
+var s58dr = s(&i58dr, &m58dr, &t2, kT, &e58dr)
+var saFlk = f("message", &ilIeI, nil, nil, ks, &eaFlk)
+var s2mzE = s(&i2mzE, &m2mzE, &t2, kT, &e2mzE)
+var sr8rl = f("message", &ilIeI, nil, nil, ks, &er8rl)
+var sCDv2 = s(&iCDv2, &mCDv2, &t2, kT, &eCDv2)
+var sasMA = f("message", &ilIeI, nil, nil, ks, &easMA)
+var sYwBM = s(&iYwBM, &mYwBM, &t2, kT, &eYwBM)
+var snzPD = f("message", &ilIeI, nil, nil, ks, &enzPD)
+var sxBAp = s(&ixBAp, &mxBAp, &t2, kT, &exBAp)
+var stRVN = f("message", &ilIeI, nil, nil, ks, &etRVN)
+var sZu4C = s(&iZu4C, &mZu4C, &t2, kT, &eZu4C)
+var sW6k4 = f("message", &ilIeI, nil, nil, ks, &eW6k4)
+var szvbZ = s(&izvbZ, &mzvbZ, nil, kT, &ezvbZ)
+var sri1W = f("Type", &iIPkB, &mIPkB, nil, ke, &eri1W)
+var sIPkB = s(&iIPkB, &mIPkB, nil, ke, &eIPkB)
+var sPrx8 = f("NONE", &pUnit, nil, nil, kT, &ePrx8)
+var sNeGJ = f("COUNT", &pUnit, nil, nil, kT, &eNeGJ)
+var s1NIz = s(&i1NIz, &m1NIz, &t2, kT, &e1NIz)
+var s824Y = f("message", &ilIeI, nil, nil, ks, &e824Y)
+var sOm31 = s(&iOm31, &mOm31, nil, ke, &eOm31)
+var s98NU = f("REGULAR", &pUnit, nil, nil, kT, &e98NU)
+var sQ1e0 = f("RATE_BASED", &pUnit, nil, nil, kT, &eQ1e0)
+var s7YVI = f("GROUP", &pUnit, nil, nil, kT, &e7YVI)
+var sY4xO = s(&iY4xO, &mY4xO, &t2, kT, &eY4xO)
+var svlpM = f("message", &ilIeI, nil, nil, ks, &evlpM)
+var s0FQx = s(&i0FQx, &m0FQx, &t2, kT, &e0FQx)
+var sZtPc = f("message", &ilIeI, nil, nil, ks, &eZtPc)
+var sSElW = s(&iSElW, &mSElW, &t2, kT, &eSElW)
+var slHGh = f("message", &ilIeI, nil, nil, ks, &elHGh)
+var sKLKX = s(&iKLKX, &mKLKX, &t2, kT, &eKLKX)
+var soOQV = f("message", &ilIeI, nil, nil, ks, &eoOQV)
+var sWxGr = s(&iWxGr, &mWxGr, &t3, kT, &eWxGr)
+var sS1yU = f("message", &ilIeI, nil, nil, ks, &eS1yU)
+var seo0a = s(&ieo0a, &meo0a, nil, kT, &eeo0a)
+var sgvI3 = f("WebACLId", &ieUog, nil, nil, ks, &egvI3)
+var smiAX = f("Name", &iSKtp, nil, nil, ks, &emiAX)
+var soAC2 = f("MetricName", &itfSC, nil, nil, ks, &eoAC2)
+var sUUfo = f("DefaultAction", &isjqI, &msjqI, nil, kT, &eUUfo)
+var sVR4F = f("Rules", &i7gJi, &m7gJi, nil, kL, &eVR4F)
+var syWkV = f("WebACLArn", &iL3Ec, nil, nil, ks, &eyWkV)
+var sKUIE = s(&iKUIE, &mKUIE, nil, kL, &eKUIE)
+var saBJE = f("member", &iwbI5, &mwbI5, nil, kT, &eaBJE)
+var swbI5 = s(&iwbI5, &mwbI5, nil, kT, &ewbI5)
+var sVMI2 = f("WebACLId", &ieUog, nil, nil, ks, &eVMI2)
+var sxuaS = f("Name", &iSKtp, nil, nil, ks, &exuaS)
+var szwz4 = s(&izwz4, &mzwz4, nil, kT, &ezwz4)
+var smqkl = f("Action", &irtCI, &mrtCI, nil, ke, &emqkl)
+var shACz = f("ActivatedRule", &iR3A0, &mR3A0, nil, kT, &ehACz)
+var sGEVU = s(&iGEVU, &mGEVU, nil, kL, &eGEVU)
+var sjslB = f("member", &izwz4, &mzwz4, nil, kT, &ejslB)
+var sRMgv = s(&iRMgv, &mRMgv, nil, kT, &eRMgv)
+var sKzPi = f("XssMatchSetId", &ieUog, nil, nil, ks, &eKzPi)
+var sXCf6 = f("Name", &iSKtp, nil, nil, ks, &eXCf6)
+var slS0A = f("XssMatchTuples", &i2Jcx, &m2Jcx, nil, kL, &elS0A)
+var s5xt7 = s(&i5xt7, &m5xt7, nil, kL, &e5xt7)
+var sZgPf = f("member", &iJOxQ, &mJOxQ, nil, kT, &eZgPf)
+var sJOxQ = s(&iJOxQ, &mJOxQ, nil, kT, &eJOxQ)
+var sP4V4 = f("XssMatchSetId", &ieUog, nil, nil, ks, &eP4V4)
+var s6MSX = f("Name", &iSKtp, nil, nil, ks, &e6MSX)
+var sucjO = s(&iucjO, &mucjO, nil, kT, &eucjO)
+var s7j1H = f("Action", &irtCI, &mrtCI, nil, ke, &e7j1H)
+var sw0S0 = f("XssMatchTuple", &iFqNB, &mFqNB, nil, kT, &ew0S0)
+var sMhc0 = s(&iMhc0, &mMhc0, nil, kL, &eMhc0)
+var sQ6Yc = f("member", &iucjO, &mucjO, nil, kT, &eQ6Yc)
+var sFqNB = s(&iFqNB, &mFqNB, nil, kT, &eFqNB)
+var sNIwM = f("FieldToMatch", &i7II9, &m7II9, nil, kT, &eNIwM)
+var sgLJD = f("TextTransformation", &ipQZS, &mpQZS, nil, ke, &egLJD)
+var s2Jcx = s(&i2Jcx, &m2Jcx, nil, kL, &e2Jcx)
+var sccQh = f("member", &iFqNB, &mFqNB, nil, kT, &eccQh)
+var sKfsA = s(&iKfsA, &mKfsA, nil, kT, &eKfsA)
+var s5AjV = f("Name", &iSKtp, nil, nil, ks, &e5AjV)
+var sqgGt = f("ChangeToken", &iB66l, nil, nil, ks, &eqgGt)
+var s8KQc = s(&i8KQc, &m8KQc, nil, kT, &e8KQc)
+var s1lWY = f("ByteMatchSet", &iPMBS, &mPMBS, nil, kT, &e1lWY)
+var ssXKo = f("ChangeToken", &iB66l, nil, nil, ks, &esXKo)
+var sFNge = s(&iFNge, &mFNge, nil, kT, &eFNge)
+var sIGfd = f("Name", &iSKtp, nil, nil, ks, &eIGfd)
+var sOi0z = f("ChangeToken", &iB66l, nil, nil, ks, &eOi0z)
+var seA9w = s(&ieA9w, &meA9w, nil, kT, &eeA9w)
+var sHq0u = f("GeoMatchSet", &iWi99, &mWi99, nil, kT, &eHq0u)
+var sY8KT = f("ChangeToken", &iB66l, nil, nil, ks, &eY8KT)
+var sGHY6 = s(&iGHY6, &mGHY6, nil, kT, &eGHY6)
+var spSUu = f("Name", &iSKtp, nil, nil, ks, &epSUu)
+var sEwnv = f("ChangeToken", &iB66l, nil, nil, ks, &eEwnv)
+var sk38e = s(&ik38e, &mk38e, nil, kT, &ek38e)
+var su6Yr = f("IPSet", &i1xHB, &m1xHB, nil, kT, &eu6Yr)
+var sHUCD = f("ChangeToken", &iB66l, nil, nil, ks, &eHUCD)
+var sOpg0 = s(&iOpg0, &mOpg0, nil, kT, &eOpg0)
+var sL5Qd = f("Name", &iSKtp, nil, nil, ks, &eL5Qd)
+var sf7mF = f("MetricName", &itfSC, nil, nil, ks, &ef7mF)
+var sZUZP = f("RateKey", &iMlJD, &mMlJD, nil, ke, &eZUZP)
+var suD9K = f("RateLimit", &iZJsw, nil, nil, kl, &euD9K)
+var sabCc = f("ChangeToken", &iB66l, nil, nil, ks, &eabCc)
+var sBQTZ = f("Tags", &ivT8A, &mvT8A, nil, kL, &eBQTZ)
+var sZVWI = s(&iZVWI, &mZVWI, nil, kT, &eZVWI)
+var sviLi = f("Rule", &in71S, &mn71S, nil, kT, &eviLi)
+var sbE37 = f("ChangeToken", &iB66l, nil, nil, ks, &ebE37)
+var seZf2 = s(&ieZf2, &meZf2, nil, kT, &eeZf2)
+var sv6LK = f("Name", &iSKtp, nil, nil, ks, &ev6LK)
+var sIxun = f("ChangeToken", &iB66l, nil, nil, ks, &eIxun)
+var s1izB = s(&i1izB, &m1izB, nil, kT, &e1izB)
+var s3SJb = f("RegexMatchSet", &iy16w, &my16w, nil, kT, &e3SJb)
+var su13o = f("ChangeToken", &iB66l, nil, nil, ks, &eu13o)
+var sWR5Y = s(&iWR5Y, &mWR5Y, nil, kT, &eWR5Y)
+var sk55e = f("Name", &iSKtp, nil, nil, ks, &ek55e)
+var sgCtp = f("ChangeToken", &iB66l, nil, nil, ks, &egCtp)
+var sp6pS = s(&ip6pS, &mp6pS, nil, kT, &ep6pS)
+var s3wf1 = f("RegexPatternSet", &ipx4k, &mpx4k, nil, kT, &e3wf1)
+var svzht = f("ChangeToken", &iB66l, nil, nil, ks, &evzht)
+var su8Wk = s(&iu8Wk, &mu8Wk, nil, kT, &eu8Wk)
+var snyDf = f("Name", &iSKtp, nil, nil, ks, &enyDf)
+var s8wjC = f("MetricName", &itfSC, nil, nil, ks, &e8wjC)
+var srhYa = f("ChangeToken", &iB66l, nil, nil, ks, &erhYa)
+var snzh1 = f("Tags", &ivT8A, &mvT8A, nil, kL, &enzh1)
+var sdpPI = s(&idpPI, &mdpPI, nil, kT, &edpPI)
+var sLPOr = f("RuleGroup", &i4xVx, &m4xVx, nil, kT, &eLPOr)
+var sLM6W = f("ChangeToken", &iB66l, nil, nil, ks, &eLM6W)
+var suM6h = s(&iuM6h, &muM6h, nil, kT, &euM6h)
+var sVZVf = f("Name", &iSKtp, nil, nil, ks, &eVZVf)
+var sGNW9 = f("MetricName", &itfSC, nil, nil, ks, &eGNW9)
+var sXC78 = f("ChangeToken", &iB66l, nil, nil, ks, &eXC78)
+var slrfL = f("Tags", &ivT8A, &mvT8A, nil, kL, &elrfL)
+var sW76V = s(&iW76V, &mW76V, nil, kT, &eW76V)
+var srHrY = f("Rule", &iBU3s, &mBU3s, nil, kT, &erHrY)
+var s0Pfo = f("ChangeToken", &iB66l, nil, nil, ks, &e0Pfo)
+var sUTGL = s(&iUTGL, &mUTGL, nil, kT, &eUTGL)
+var sI4ew = f("Name", &iSKtp, nil, nil, ks, &eI4ew)
+var shB4D = f("ChangeToken", &iB66l, nil, nil, ks, &ehB4D)
+var sjaX7 = s(&ijaX7, &mjaX7, nil, kT, &ejaX7)
+var sYJoM = f("SizeConstraintSet", &iLR3D, &mLR3D, nil, kT, &eYJoM)
+var slheK = f("ChangeToken", &iB66l, nil, nil, ks, &elheK)
+var suFMb = s(&iuFMb, &muFMb, nil, kT, &euFMb)
+var s1453 = f("Name", &iSKtp, nil, nil, ks, &e1453)
+var sOZdH = f("ChangeToken", &iB66l, nil, nil, ks, &eOZdH)
+var sQW46 = s(&iQW46, &mQW46, nil, kT, &eQW46)
+var s38cu = f("SqlInjectionMatchSet", &iEAd6, &mEAd6, nil, kT, &e38cu)
+var sIBZW = f("ChangeToken", &iB66l, nil, nil, ks, &eIBZW)
+var sLyjR = s(&iLyjR, &mLyjR, nil, kT, &eLyjR)
+var s0CAB = f("Name", &iSKtp, nil, nil, ks, &e0CAB)
+var sMyL5 = f("MetricName", &itfSC, nil, nil, ks, &eMyL5)
+var s48JN = f("DefaultAction", &isjqI, &msjqI, nil, kT, &e48JN)
+var s5Tlv = f("ChangeToken", &iB66l, nil, nil, ks, &e5Tlv)
+var s07WW = f("Tags", &ivT8A, &mvT8A, nil, kL, &e07WW)
+var sNJ6O = s(&iNJ6O, &mNJ6O, nil, kT, &eNJ6O)
+var ssVn5 = f("WebACLId", &ieUog, nil, nil, ks, &esVn5)
+var sSO1k = f("S3BucketName", &ioY9E, nil, nil, ks, &eSO1k)
+var sRS3G = f("IgnoreUnsupportedType", &iaN4B, nil, nil, kz, &eRS3G)
+var suHfO = s(&iuHfO, &muHfO, nil, kT, &euHfO)
+var sWPrn = f("S3ObjectUrl", &ixBxV, nil, nil, ks, &eWPrn)
+var sMyaG = s(&iMyaG, &mMyaG, nil, kT, &eMyaG)
+var sNRND = f("WebACL", &ieo0a, &meo0a, nil, kT, &eNRND)
+var sJXh7 = f("ChangeToken", &iB66l, nil, nil, ks, &eJXh7)
+var sMtzD = s(&iMtzD, &mMtzD, nil, kT, &eMtzD)
+var s29Zc = f("Name", &iSKtp, nil, nil, ks, &e29Zc)
+var s5BjY = f("ChangeToken", &iB66l, nil, nil, ks, &e5BjY)
+var scl9R = s(&icl9R, &mcl9R, nil, kT, &ecl9R)
+var sMoCW = f("XssMatchSet", &iRMgv, &mRMgv, nil, kT, &eMoCW)
+var sWcsJ = f("ChangeToken", &iB66l, nil, nil, ks, &eWcsJ)
+var sHX3A = s(&iHX3A, &mHX3A, nil, kT, &eHX3A)
+var sKOoY = f("ByteMatchSetId", &ieUog, nil, nil, ks, &eKOoY)
+var sDLC6 = f("ChangeToken", &iB66l, nil, nil, ks, &eDLC6)
+var skw8f = s(&ikw8f, &mkw8f, nil, kT, &ekw8f)
+var sb1rC = f("ChangeToken", &iB66l, nil, nil, ks, &eb1rC)
+var sCdNh = s(&iCdNh, &mCdNh, nil, kT, &eCdNh)
+var sl3tO = f("GeoMatchSetId", &ieUog, nil, nil, ks, &el3tO)
+var sMk49 = f("ChangeToken", &iB66l, nil, nil, ks, &eMk49)
+var sEuyH = s(&iEuyH, &mEuyH, nil, kT, &eEuyH)
+var sTIxt = f("ChangeToken", &iB66l, nil, nil, ks, &eTIxt)
+var smM9b = s(&imM9b, &mmM9b, nil, kT, &emM9b)
+var svz1d = f("IPSetId", &ieUog, nil, nil, ks, &evz1d)
+var sIjIh = f("ChangeToken", &iB66l, nil, nil, ks, &eIjIh)
+var sARDk = s(&iARDk, &mARDk, nil, kT, &eARDk)
+var sBmnO = f("ChangeToken", &iB66l, nil, nil, ks, &eBmnO)
+var ss5s6 = s(&is5s6, &ms5s6, nil, kT, &es5s6)
+var s1rcl = f("ResourceArn", &iL3Ec, nil, nil, ks, &e1rcl)
+var sx9Ld = s(&ix9Ld, nil, nil, kT, &ex9Ld)
+var skBpm = s(&ikBpm, &mkBpm, nil, kT, &ekBpm)
+var s82Zz = f("ResourceArn", &iL3Ec, nil, nil, ks, &e82Zz)
+var sB0Og = s(&iB0Og, nil, nil, kT, &eB0Og)
+var sli4G = s(&ili4G, &mli4G, nil, kT, &eli4G)
+var ssONX = f("RuleId", &ieUog, nil, nil, ks, &esONX)
+var s3uXl = f("ChangeToken", &iB66l, nil, nil, ks, &e3uXl)
+var svXeG = s(&ivXeG, &mvXeG, nil, kT, &evXeG)
+var sabCq = f("ChangeToken", &iB66l, nil, nil, ks, &eabCq)
+var sGBUp = s(&iGBUp, &mGBUp, nil, kT, &eGBUp)
+var sASS2 = f("RegexMatchSetId", &ieUog, nil, nil, ks, &eASS2)
+var sIcPQ = f("ChangeToken", &iB66l, nil, nil, ks, &eIcPQ)
+var sFBVc = s(&iFBVc, &mFBVc, nil, kT, &eFBVc)
+var sqJfs = f("ChangeToken", &iB66l, nil, nil, ks, &eqJfs)
+var sHRyK = s(&iHRyK, &mHRyK, nil, kT, &eHRyK)
+var sXz3U = f("RegexPatternSetId", &ieUog, nil, nil, ks, &eXz3U)
+var s7iLx = f("ChangeToken", &iB66l, nil, nil, ks, &e7iLx)
+var sS7Le = s(&iS7Le, &mS7Le, nil, kT, &eS7Le)
+var sZMhl = f("ChangeToken", &iB66l, nil, nil, ks, &eZMhl)
+var sPPUb = s(&iPPUb, &mPPUb, nil, kT, &ePPUb)
+var sWm2j = f("RuleGroupId", &ieUog, nil, nil, ks, &eWm2j)
+var saXFY = f("ChangeToken", &iB66l, nil, nil, ks, &eaXFY)
+var si0uv = s(&ii0uv, &mi0uv, nil, kT, &ei0uv)
+var sTZY8 = f("ChangeToken", &iB66l, nil, nil, ks, &eTZY8)
+var sfekd = s(&ifekd, &mfekd, nil, kT, &efekd)
+var sfRLk = f("RuleId", &ieUog, nil, nil, ks, &efRLk)
+var sdtWB = f("ChangeToken", &iB66l, nil, nil, ks, &edtWB)
+var ssf9E = s(&isf9E, &msf9E, nil, kT, &esf9E)
+var sk3Ej = f("ChangeToken", &iB66l, nil, nil, ks, &ek3Ej)
+var s5YGJ = s(&i5YGJ, &m5YGJ, nil, kT, &e5YGJ)
+var sgVvz = f("SizeConstraintSetId", &ieUog, nil, nil, ks, &egVvz)
+var sls52 = f("ChangeToken", &iB66l, nil, nil, ks, &els52)
+var siQh0 = s(&iiQh0, &miQh0, nil, kT, &eiQh0)
+var sxE6z = f("ChangeToken", &iB66l, nil, nil, ks, &exE6z)
+var s7YPs = s(&i7YPs, &m7YPs, nil, kT, &e7YPs)
+var snItC = f("SqlInjectionMatchSetId", &ieUog, nil, nil, ks, &enItC)
+var siKj7 = f("ChangeToken", &iB66l, nil, nil, ks, &eiKj7)
+var sugOh = s(&iugOh, &mugOh, nil, kT, &eugOh)
+var s2HC0 = f("ChangeToken", &iB66l, nil, nil, ks, &e2HC0)
+var smcJ2 = s(&imcJ2, &mmcJ2, nil, kT, &emcJ2)
+var srLyV = f("WebACLId", &ieUog, nil, nil, ks, &erLyV)
+var sTnGl = f("ChangeToken", &iB66l, nil, nil, ks, &eTnGl)
+var sXV1N = s(&iXV1N, &mXV1N, nil, kT, &eXV1N)
+var sHXcw = f("ChangeToken", &iB66l, nil, nil, ks, &eHXcw)
+var sk5RW = s(&ik5RW, &mk5RW, nil, kT, &ek5RW)
+var sslkr = f("XssMatchSetId", &ieUog, nil, nil, ks, &eslkr)
+var suY3X = f("ChangeToken", &iB66l, nil, nil, ks, &euY3X)
+var simZR = s(&iimZR, &mimZR, nil, kT, &eimZR)
+var sZ9p7 = f("ChangeToken", &iB66l, nil, nil, ks, &eZ9p7)
+var swX8e = s(&iwX8e, &mwX8e, nil, kT, &ewX8e)
+var scLMg = f("ByteMatchSetId", &ieUog, nil, nil, ks, &ecLMg)
+var soQzB = s(&ioQzB, &moQzB, nil, kT, &eoQzB)
+var soGHw = f("ByteMatchSet", &iPMBS, &mPMBS, nil, kT, &eoGHw)
+var sjevZ = s(&ijevZ, nil, nil, kT, &ejevZ)
+var siKHD = s(&iiKHD, &miKHD, nil, kT, &eiKHD)
+var sWWqY = f("ChangeToken", &iB66l, nil, nil, ks, &eWWqY)
+var sDrsy = s(&iDrsy, &mDrsy, nil, kT, &eDrsy)
+var s66CP = f("ChangeToken", &iB66l, nil, nil, ks, &e66CP)
+var s1tQ7 = s(&i1tQ7, &m1tQ7, nil, kT, &e1tQ7)
+var s6a5p = f("ChangeTokenStatus", &iS2gX, &mS2gX, nil, ke, &e6a5p)
+var sSQYv = s(&iSQYv, &mSQYv, nil, kT, &eSQYv)
+var sz2n3 = f("GeoMatchSetId", &ieUog, nil, nil, ks, &ez2n3)
+var sT4Vx = s(&iT4Vx, &mT4Vx, nil, kT, &eT4Vx)
+var sKLCD = f("GeoMatchSet", &iWi99, &mWi99, nil, kT, &eKLCD)
+var ss2Wa = s(&is2Wa, &ms2Wa, nil, kT, &es2Wa)
+var s06cM = f("IPSetId", &ieUog, nil, nil, ks, &e06cM)
+var sOGEB = s(&iOGEB, &mOGEB, nil, kT, &eOGEB)
+var sn6cl = f("IPSet", &i1xHB, &m1xHB, nil, kT, &en6cl)
+var sPQwP = s(&iPQwP, &mPQwP, nil, kT, &ePQwP)
+var ski46 = f("ResourceArn", &iL3Ec, nil, nil, ks, &eki46)
+var sBCJF = s(&iBCJF, &mBCJF, nil, kT, &eBCJF)
+var sLVU6 = f("LoggingConfiguration", &iNNZy, &mNNZy, nil, kT, &eLVU6)
+var sab1c = s(&iab1c, &mab1c, nil, kT, &eab1c)
+var s6FxW = f("ResourceArn", &iL3Ec, nil, nil, ks, &e6FxW)
+var sGA6u = s(&iGA6u, &mGA6u, nil, kT, &eGA6u)
+var skTgJ = f("Policy", &iPo3D, nil, nil, ks, &ekTgJ)
+var sffjh = s(&iffjh, &mffjh, nil, kT, &effjh)
+var sW2WA = f("RuleId", &ieUog, nil, nil, ks, &eW2WA)
+var sqEMK = s(&iqEMK, &mqEMK, nil, kT, &eqEMK)
+var sRKIo = f("RuleId", &ieUog, nil, nil, ks, &eRKIo)
+var sLhM7 = f("NextMarker", &ib6om, nil, nil, ks, &eLhM7)
+var slHgD = s(&ilHgD, &mlHgD, nil, kT, &elHgD)
+var sr4hD = f("ManagedKeys", &inaMW, &mnaMW, nil, kL, &er4hD)
+var sDYbK = f("NextMarker", &ib6om, nil, nil, ks, &eDYbK)
+var s47Rj = s(&i47Rj, &m47Rj, nil, kT, &e47Rj)
+var sq7EY = f("Rule", &in71S, &mn71S, nil, kT, &eq7EY)
+var s5AHS = s(&i5AHS, &m5AHS, nil, kT, &e5AHS)
+var sSfwk = f("RegexMatchSetId", &ieUog, nil, nil, ks, &eSfwk)
+var sCTkc = s(&iCTkc, &mCTkc, nil, kT, &eCTkc)
+var ss8Nt = f("RegexMatchSet", &iy16w, &my16w, nil, kT, &es8Nt)
+var sqt5C = s(&iqt5C, &mqt5C, nil, kT, &eqt5C)
+var sbVzt = f("RegexPatternSetId", &ieUog, nil, nil, ks, &ebVzt)
+var sEC34 = s(&iEC34, &mEC34, nil, kT, &eEC34)
+var sofjL = f("RegexPatternSet", &ipx4k, &mpx4k, nil, kT, &eofjL)
+var sXktI = s(&iXktI, &mXktI, nil, kT, &eXktI)
+var sI7ij = f("RuleGroupId", &ieUog, nil, nil, ks, &eI7ij)
+var sDWa2 = s(&iDWa2, &mDWa2, nil, kT, &eDWa2)
+var sKCbJ = f("RuleGroup", &i4xVx, &m4xVx, nil, kT, &eKCbJ)
+var sHnlU = s(&iHnlU, &mHnlU, nil, kT, &eHnlU)
+var sWEkL = f("RuleId", &ieUog, nil, nil, ks, &eWEkL)
+var sN6fF = s(&iN6fF, &mN6fF, nil, kT, &eN6fF)
+var s390Z = f("Rule", &iBU3s, &mBU3s, nil, kT, &e390Z)
+var sos2E = s(&ios2E, &mos2E, nil, kT, &eos2E)
+var s3f6s = f("WebAclId", &ieUog, nil, nil, ks, &e3f6s)
+var s1l1A = f("RuleId", &ieUog, nil, nil, ks, &e1l1A)
+var sxEVp = f("TimeWindow", &iEY2p, &mEY2p, nil, kT, &exEVp)
+var sG28Y = f("MaxItems", &ie74c, nil, nil, kl, &eG28Y)
+var sxCSX = s(&ixCSX, &mxCSX, nil, kT, &exCSX)
+var sjHHW = f("SampledRequests", &iIVnF, &mIVnF, nil, kL, &ejHHW)
+var s9w8G = f("PopulationSize", &i6V1P, nil, nil, kl, &e9w8G)
+var s6uTC = f("TimeWindow", &iEY2p, &mEY2p, nil, kT, &e6uTC)
+var sYjDc = s(&iYjDc, &mYjDc, nil, kT, &eYjDc)
+var sogO9 = f("SizeConstraintSetId", &ieUog, nil, nil, ks, &eogO9)
+var s53eN = s(&i53eN, &m53eN, nil, kT, &e53eN)
+var sUsWn = f("SizeConstraintSet", &iLR3D, &mLR3D, nil, kT, &eUsWn)
+var s9Y0C = s(&i9Y0C, &m9Y0C, nil, kT, &e9Y0C)
+var sRVQ5 = f("SqlInjectionMatchSetId", &ieUog, nil, nil, ks, &eRVQ5)
+var s3zqX = s(&i3zqX, &m3zqX, nil, kT, &e3zqX)
+var sYu5a = f("SqlInjectionMatchSet", &iEAd6, &mEAd6, nil, kT, &eYu5a)
+var skmXx = s(&ikmXx, &mkmXx, nil, kT, &ekmXx)
+var s7m0o = f("WebACLId", &ieUog, nil, nil, ks, &e7m0o)
+var s4SWN = s(&i4SWN, &m4SWN, nil, kT, &e4SWN)
+var sx5SF = f("WebACL", &ieo0a, &meo0a, nil, kT, &ex5SF)
+var sb2Hk = s(&ib2Hk, &mb2Hk, nil, kT, &eb2Hk)
+var sG0GK = f("XssMatchSetId", &ieUog, nil, nil, ks, &eG0GK)
+var sS86m = s(&iS86m, &mS86m, nil, kT, &eS86m)
+var sqhv8 = f("XssMatchSet", &iRMgv, &mRMgv, nil, kT, &eqhv8)
+var saedf = s(&iaedf, &maedf, nil, kT, &eaedf)
+var s6ajq = f("RuleGroupId", &ieUog, nil, nil, ks, &e6ajq)
+var sRDdu = f("NextMarker", &ib6om, nil, nil, ks, &eRDdu)
+var swKu1 = f("Limit", &i6YRj, nil, nil, ki, &ewKu1)
+var s2Ury = s(&i2Ury, &m2Ury, nil, kT, &e2Ury)
+var sSuvn = f("NextMarker", &ib6om, nil, nil, ks, &eSuvn)
+var snWDp = f("ActivatedRules", &i7gJi, &m7gJi, nil, kL, &enWDp)
+var szhVz = s(&izhVz, &mzhVz, nil, kT, &ezhVz)
+var sx9yD = f("NextMarker", &ib6om, nil, nil, ks, &ex9yD)
+var seKWl = f("Limit", &i6YRj, nil, nil, ki, &eeKWl)
+var sXtiy = s(&iXtiy, &mXtiy, nil, kT, &eXtiy)
+var snsV1 = f("NextMarker", &ib6om, nil, nil, ks, &ensV1)
+var sGf1V = f("ByteMatchSets", &iysKn, &mysKn, nil, kL, &eGf1V)
+var sTTSw = s(&iTTSw, &mTTSw, nil, kT, &eTTSw)
+var sfi4d = f("NextMarker", &ib6om, nil, nil, ks, &efi4d)
+var ssWup = f("Limit", &i6YRj, nil, nil, ki, &esWup)
+var sVBLU = s(&iVBLU, &mVBLU, nil, kT, &eVBLU)
+var s3dUG = f("NextMarker", &ib6om, nil, nil, ks, &e3dUG)
+var ssCB9 = f("GeoMatchSets", &i4UO2, &m4UO2, nil, kL, &esCB9)
+var s2JDZ = s(&i2JDZ, &m2JDZ, nil, kT, &e2JDZ)
+var sMOWN = f("NextMarker", &ib6om, nil, nil, ks, &eMOWN)
+var sCuAH = f("Limit", &i6YRj, nil, nil, ki, &eCuAH)
+var skIgq = s(&ikIgq, &mkIgq, nil, kT, &ekIgq)
+var s649Y = f("NextMarker", &ib6om, nil, nil, ks, &e649Y)
+var sUdgS = f("IPSets", &iNoQC, &mNoQC, nil, kL, &eUdgS)
+var s5L7S = s(&i5L7S, &m5L7S, nil, kT, &e5L7S)
+var sGa5f = f("NextMarker", &ib6om, nil, nil, ks, &eGa5f)
+var shdP0 = f("Limit", &i6YRj, nil, nil, ki, &ehdP0)
+var sObKY = s(&iObKY, &mObKY, nil, kT, &eObKY)
+var s1GbC = f("LoggingConfigurations", &ieWsO, &meWsO, nil, kL, &e1GbC)
+var sjqkm = f("NextMarker", &ib6om, nil, nil, ks, &ejqkm)
+var s218S = s(&i218S, &m218S, nil, kT, &e218S)
+var s4gdP = f("NextMarker", &ib6om, nil, nil, ks, &e4gdP)
+var sBi3K = f("Limit", &i6YRj, nil, nil, ki, &eBi3K)
+var sqxnA = s(&iqxnA, &mqxnA, nil, kT, &eqxnA)
+var sNgTO = f("NextMarker", &ib6om, nil, nil, ks, &eNgTO)
+var sddbu = f("Rules", &iFeon, &mFeon, nil, kL, &eddbu)
+var sVKhX = s(&iVKhX, &mVKhX, nil, kT, &eVKhX)
+var si44t = f("NextMarker", &ib6om, nil, nil, ks, &ei44t)
+var s4yfF = f("Limit", &i6YRj, nil, nil, ki, &e4yfF)
+var sa84s = s(&ia84s, &ma84s, nil, kT, &ea84s)
+var sH6pw = f("NextMarker", &ib6om, nil, nil, ks, &eH6pw)
+var sEJOs = f("RegexMatchSets", &ivv8n, &mvv8n, nil, kL, &eEJOs)
+var saR5c = s(&iaR5c, &maR5c, nil, kT, &eaR5c)
+var sOlrZ = f("NextMarker", &ib6om, nil, nil, ks, &eOlrZ)
+var s1ibv = f("Limit", &i6YRj, nil, nil, ki, &e1ibv)
+var sqnoZ = s(&iqnoZ, &mqnoZ, nil, kT, &eqnoZ)
+var sdKjO = f("NextMarker", &ib6om, nil, nil, ks, &edKjO)
+var sgixR = f("RegexPatternSets", &i2ZnF, &m2ZnF, nil, kL, &egixR)
+var skIXW = s(&ikIXW, &mkIXW, nil, kT, &ekIXW)
+var swmIu = f("NextMarker", &ib6om, nil, nil, ks, &ewmIu)
+var sD4TX = f("Limit", &i6YRj, nil, nil, ki, &eD4TX)
+var slf3j = s(&ilf3j, &mlf3j, nil, kT, &elf3j)
+var syJEy = f("NextMarker", &ib6om, nil, nil, ks, &eyJEy)
+var sFZhb = f("RuleGroups", &iFth5, &mFth5, nil, kL, &eFZhb)
+var sn7j3 = s(&in7j3, &mn7j3, nil, kT, &en7j3)
+var sZWI8 = f("NextMarker", &ib6om, nil, nil, ks, &eZWI8)
+var s1hX2 = f("Limit", &i6YRj, nil, nil, ki, &e1hX2)
+var sAQpE = s(&iAQpE, &mAQpE, nil, kT, &eAQpE)
+var snJMW = f("NextMarker", &ib6om, nil, nil, ks, &enJMW)
+var sPWBm = f("Rules", &iFeon, &mFeon, nil, kL, &ePWBm)
+var s1HyY = s(&i1HyY, &m1HyY, nil, kT, &e1HyY)
+var sy1AB = f("NextMarker", &ib6om, nil, nil, ks, &ey1AB)
+var s6M9s = f("Limit", &i6YRj, nil, nil, ki, &e6M9s)
+var soTKZ = s(&ioTKZ, &moTKZ, nil, kT, &eoTKZ)
+var sUdpF = f("NextMarker", &ib6om, nil, nil, ks, &eUdpF)
+var sWQC9 = f("SizeConstraintSets", &iimBU, &mimBU, nil, kL, &eWQC9)
+var s8MO7 = s(&i8MO7, &m8MO7, nil, kT, &e8MO7)
+var sOE5s = f("NextMarker", &ib6om, nil, nil, ks, &eOE5s)
+var sojEJ = f("Limit", &i6YRj, nil, nil, ki, &eojEJ)
+var skcuc = s(&ikcuc, &mkcuc, nil, kT, &ekcuc)
+var s9YTz = f("NextMarker", &ib6om, nil, nil, ks, &e9YTz)
+var sLZ6X = f("SqlInjectionMatchSets", &idhKF, &mdhKF, nil, kL, &eLZ6X)
+var s8qCq = s(&i8qCq, &m8qCq, nil, kT, &e8qCq)
+var s1dgQ = f("NextMarker", &ib6om, nil, nil, ks, &e1dgQ)
+var szzfs = f("Limit", &i6YRj, nil, nil, ki, &ezzfs)
+var sVhDw = s(&iVhDw, &mVhDw, nil, kT, &eVhDw)
+var sOuLW = f("NextMarker", &ib6om, nil, nil, ks, &eOuLW)
+var shNuL = f("RuleGroups", &iRfP5, &mRfP5, nil, kL, &ehNuL)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sigID = f("NextMarker", &ib6om, nil, nil, ks, &eigID)
+var sgVMR = f("Limit", &i6YRj, nil, nil, ki, &egVMR)
+var sDOAh = f("ResourceARN", &iL3Ec, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sWAzk = f("NextMarker", &ib6om, nil, nil, ks, &eWAzk)
+var sNSyR = f("TagInfoForResource", &i7ctH, &m7ctH, nil, kT, &eNSyR)
+var sXICd = s(&iXICd, &mXICd, nil, kT, &eXICd)
+var sgarX = f("NextMarker", &ib6om, nil, nil, ks, &egarX)
+var sLsvq = f("Limit", &i6YRj, nil, nil, ki, &eLsvq)
+var ssJPt = s(&isJPt, &msJPt, nil, kT, &esJPt)
+var sswC2 = f("NextMarker", &ib6om, nil, nil, ks, &eswC2)
+var s2QTx = f("WebACLs", &iKUIE, &mKUIE, nil, kL, &e2QTx)
+var sRM4x = s(&iRM4x, &mRM4x, nil, kT, &eRM4x)
+var s8GBv = f("NextMarker", &ib6om, nil, nil, ks, &e8GBv)
+var sCZBZ = f("Limit", &i6YRj, nil, nil, ki, &eCZBZ)
+var shbp1 = s(&ihbp1, &mhbp1, nil, kT, &ehbp1)
+var sIrKt = f("NextMarker", &ib6om, nil, nil, ks, &eIrKt)
+var spgqh = f("XssMatchSets", &i5xt7, &m5xt7, nil, kL, &epgqh)
+var seXKg = s(&ieXKg, &meXKg, nil, kT, &eeXKg)
+var s2kvr = f("LoggingConfiguration", &iNNZy, &mNNZy, nil, kT, &e2kvr)
+var scD4x = s(&icD4x, &mcD4x, nil, kT, &ecD4x)
+var sfxOM = f("LoggingConfiguration", &iNNZy, &mNNZy, nil, kT, &efxOM)
+var sOtBJ = s(&iOtBJ, &mOtBJ, nil, kT, &eOtBJ)
+var szjCj = f("ResourceArn", &iL3Ec, nil, nil, ks, &ezjCj)
+var sMxXS = f("Policy", &iPo3D, nil, nil, ks, &eMxXS)
+var sRyCb = s(&iRyCb, nil, nil, kT, &eRyCb)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &iL3Ec, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &iL3Ec, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sXWAI = s(&iXWAI, &mXWAI, nil, kT, &eXWAI)
+var s5cm7 = f("ByteMatchSetId", &ieUog, nil, nil, ks, &e5cm7)
+var sulJ9 = f("ChangeToken", &iB66l, nil, nil, ks, &eulJ9)
+var sGAzp = f("Updates", &iwdzt, &mwdzt, nil, kL, &eGAzp)
+var saicj = s(&iaicj, &maicj, nil, kT, &eaicj)
+var svnQH = f("ChangeToken", &iB66l, nil, nil, ks, &evnQH)
+var sQBpa = s(&iQBpa, &mQBpa, nil, kT, &eQBpa)
+var sJwGK = f("GeoMatchSetId", &ieUog, nil, nil, ks, &eJwGK)
+var sLDwW = f("ChangeToken", &iB66l, nil, nil, ks, &eLDwW)
+var sxZor = f("Updates", &iyLdS, &myLdS, nil, kL, &exZor)
+var sHbgp = s(&iHbgp, &mHbgp, nil, kT, &eHbgp)
+var sY84t = f("ChangeToken", &iB66l, nil, nil, ks, &eY84t)
+var sUfaI = s(&iUfaI, &mUfaI, nil, kT, &eUfaI)
+var saxCb = f("IPSetId", &ieUog, nil, nil, ks, &eaxCb)
+var s1Y6F = f("ChangeToken", &iB66l, nil, nil, ks, &e1Y6F)
+var s1Tvl = f("Updates", &iZ97n, &mZ97n, nil, kL, &e1Tvl)
+var s0RLs = s(&i0RLs, &m0RLs, nil, kT, &e0RLs)
+var sdQ47 = f("ChangeToken", &iB66l, nil, nil, ks, &edQ47)
+var sUqJr = s(&iUqJr, &mUqJr, nil, kT, &eUqJr)
+var skcEW = f("RuleId", &ieUog, nil, nil, ks, &ekcEW)
+var sjg7f = f("ChangeToken", &iB66l, nil, nil, ks, &ejg7f)
+var sonTQ = f("Updates", &iOwHW, &mOwHW, nil, kL, &eonTQ)
+var s5Hp6 = f("RateLimit", &iZJsw, nil, nil, kl, &e5Hp6)
+var sLEux = s(&iLEux, &mLEux, nil, kT, &eLEux)
+var sD7BP = f("ChangeToken", &iB66l, nil, nil, ks, &eD7BP)
+var sKWKm = s(&iKWKm, &mKWKm, nil, kT, &eKWKm)
+var sNwbH = f("RegexMatchSetId", &ieUog, nil, nil, ks, &eNwbH)
+var s98H2 = f("Updates", &izpTp, &mzpTp, nil, kL, &e98H2)
+var sKEXx = f("ChangeToken", &iB66l, nil, nil, ks, &eKEXx)
+var srHVv = s(&irHVv, &mrHVv, nil, kT, &erHVv)
+var sOUUl = f("ChangeToken", &iB66l, nil, nil, ks, &eOUUl)
+var shYRL = s(&ihYRL, &mhYRL, nil, kT, &ehYRL)
+var s6AT6 = f("RegexPatternSetId", &ieUog, nil, nil, ks, &e6AT6)
+var sfOPM = f("Updates", &ieQ84, &meQ84, nil, kL, &efOPM)
+var sasi2 = f("ChangeToken", &iB66l, nil, nil, ks, &easi2)
+var sCw4M = s(&iCw4M, &mCw4M, nil, kT, &eCw4M)
+var sAHmO = f("ChangeToken", &iB66l, nil, nil, ks, &eAHmO)
+var sOeZ3 = s(&iOeZ3, &mOeZ3, nil, kT, &eOeZ3)
+var s3xAp = f("RuleGroupId", &ieUog, nil, nil, ks, &e3xAp)
+var szrGU = f("Updates", &iVo0J, &mVo0J, nil, kL, &ezrGU)
+var sRci8 = f("ChangeToken", &iB66l, nil, nil, ks, &eRci8)
+var scYe3 = s(&icYe3, &mcYe3, nil, kT, &ecYe3)
+var s1Uy9 = f("ChangeToken", &iB66l, nil, nil, ks, &e1Uy9)
+var sMEfN = s(&iMEfN, &mMEfN, nil, kT, &eMEfN)
+var sdgvy = f("RuleId", &ieUog, nil, nil, ks, &edgvy)
+var svgbu = f("ChangeToken", &iB66l, nil, nil, ks, &evgbu)
+var sTcGu = f("Updates", &iOwHW, &mOwHW, nil, kL, &eTcGu)
+var sI8F1 = s(&iI8F1, &mI8F1, nil, kT, &eI8F1)
+var sSbHN = f("ChangeToken", &iB66l, nil, nil, ks, &eSbHN)
+var ssyTI = s(&isyTI, &msyTI, nil, kT, &esyTI)
+var sw0yJ = f("SizeConstraintSetId", &ieUog, nil, nil, ks, &ew0yJ)
+var s1Vho = f("ChangeToken", &iB66l, nil, nil, ks, &e1Vho)
+var s0aHl = f("Updates", &iF1kT, &mF1kT, nil, kL, &e0aHl)
+var sw5bj = s(&iw5bj, &mw5bj, nil, kT, &ew5bj)
+var sWR1b = f("ChangeToken", &iB66l, nil, nil, ks, &eWR1b)
+var sw95K = s(&iw95K, &mw95K, nil, kT, &ew95K)
+var sNLJr = f("SqlInjectionMatchSetId", &ieUog, nil, nil, ks, &eNLJr)
+var sj5XY = f("ChangeToken", &iB66l, nil, nil, ks, &ej5XY)
+var sueon = f("Updates", &i3kKI, &m3kKI, nil, kL, &eueon)
+var s0rO3 = s(&i0rO3, &m0rO3, nil, kT, &e0rO3)
+var sHaiM = f("ChangeToken", &iB66l, nil, nil, ks, &eHaiM)
+var sw4GP = s(&iw4GP, &mw4GP, nil, kT, &ew4GP)
+var seKSe = f("WebACLId", &ieUog, nil, nil, ks, &eeKSe)
+var shVTl = f("ChangeToken", &iB66l, nil, nil, ks, &ehVTl)
+var s6BGM = f("Updates", &iGEVU, &mGEVU, nil, kL, &e6BGM)
+var sSsmj = f("DefaultAction", &isjqI, &msjqI, nil, kT, &eSsmj)
+var s1Cyh = s(&i1Cyh, &m1Cyh, nil, kT, &e1Cyh)
+var sHU4R = f("ChangeToken", &iB66l, nil, nil, ks, &eHU4R)
+var sScb8 = s(&iScb8, &mScb8, nil, kT, &eScb8)
+var sD7jm = f("XssMatchSetId", &ieUog, nil, nil, ks, &eD7jm)
+var skd0Q = f("ChangeToken", &iB66l, nil, nil, ks, &ekd0Q)
+var skPMT = f("Updates", &iMhc0, &mMhc0, nil, kL, &ekPMT)
+var sYeOA = s(&iYeOA, &mYeOA, nil, kT, &eYeOA)
+var sa00D = f("ChangeToken", &iB66l, nil, nil, ks, &ea00D)
+
+var CreateByteMatchSet = &sgP45
+
+var CreateGeoMatchSet = &sblUG
+
+var CreateIPSet = &sjv6h
+
+var CreateRateBasedRule = &sf0Bq
+
+var CreateRegexMatchSet = &sl4tT
+
+var CreateRegexPatternSet = &s8nDb
+
+var CreateRule = &sbkne
+
+var CreateRuleGroup = &sNkqh
+
+var CreateSizeConstraintSet = &snOhG
+
+var CreateSqlInjectionMatchSet = &sDcT1
+
+var CreateWebACL = &sizby
+
+var CreateWebACLMigrationStack = &sU6Ln
+
+var CreateXssMatchSet = &skAcV
+
+var DeleteByteMatchSet = &sUgkZ
+
+var DeleteGeoMatchSet = &sLbCy
+
+var DeleteIPSet = &sfbkg
+
+var DeleteLoggingConfiguration = &sBulP
+
+var DeletePermissionPolicy = &sRoHp
+
+var DeleteRateBasedRule = &syaSM
+
+var DeleteRegexMatchSet = &sfQqT
+
+var DeleteRegexPatternSet = &sItgX
+
+var DeleteRule = &slJYD
+
+var DeleteRuleGroup = &sz19t
+
+var DeleteSizeConstraintSet = &sDP5x
+
+var DeleteSqlInjectionMatchSet = &sOHAa
+
+var DeleteWebACL = &skWmG
+
+var DeleteXssMatchSet = &ssvQz
+
+var GetByteMatchSet = &sTqhp
+
+var GetChangeToken = &sEub6
+
+var GetChangeTokenStatus = &s9C2f
+
+var GetGeoMatchSet = &sK4b1
+
+var GetIPSet = &srepy
+
+var GetLoggingConfiguration = &sQq90
+
+var GetPermissionPolicy = &sUCfz
+
+var GetRateBasedRule = &sPmmB
+
+var GetRateBasedRuleManagedKeys = &sShsN
+
+var GetRegexMatchSet = &sllJS
+
+var GetRegexPatternSet = &sZBMz
+
+var GetRule = &slBfn
+
+var GetRuleGroup = &sMyb5
+
+var GetSampledRequests = &sbhNJ
+
+var GetSizeConstraintSet = &sG6Mg
+
+var GetSqlInjectionMatchSet = &sn0uo
+
+var GetWebACL = &sNVT1
+
+var GetXssMatchSet = &sKRCP
+
+var ListActivatedRulesInRuleGroup = &stkCq
+
+var ListByteMatchSets = &sYH3F
+
+var ListGeoMatchSets = &sEJ81
+
+var ListIPSets = &stgHt
+
+var ListLoggingConfigurations = &sHzXC
+
+var ListRateBasedRules = &sJToU
+
+var ListRegexMatchSets = &sYQ3C
+
+var ListRegexPatternSets = &smHHW
+
+var ListRuleGroups = &sFCS4
+
+var ListRules = &sFPIb
+
+var ListSizeConstraintSets = &siISl
+
+var ListSqlInjectionMatchSets = &sV8E0
+
+var ListSubscribedRuleGroups = &sCIRV
+
+var ListTagsForResource = &sM9Sf
+
+var ListWebACLs = &sVKSu
+
+var ListXssMatchSets = &svFzb
+
+var PutLoggingConfiguration = &styGk
+
+var PutPermissionPolicy = &scCJf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateByteMatchSet = &sa6xh
+
+var UpdateGeoMatchSet = &sla8w
+
+var UpdateIPSet = &s9cic
+
+var UpdateRateBasedRule = &sEwvz
+
+var UpdateRegexMatchSet = &sOk1p
+
+var UpdateRegexPatternSet = &s0eDn
+
+var UpdateRule = &sHjA7
+
+var UpdateRuleGroup = &sPlgb
+
+var UpdateSizeConstraintSet = &sdWuw
+
+var UpdateSqlInjectionMatchSet = &s1TZM
+
+var UpdateWebACL = &sSZkr
+
+var UpdateXssMatchSet = &sjQPJ
+
+var _AWSWAF_20150824 = &sI8uv
+
+var _Action = &smxr0
+
+var ActivatedRule = &sR3A0
+var ActivatedRule_Priority = &soPoN
+var ActivatedRule_RuleId = &sydIf
+var ActivatedRule_Action = &sbYt9
+var ActivatedRule_OverrideAction = &suaT7
+var ActivatedRule_Type = &sEPVr
+var ActivatedRule_ExcludedRules = &srNau
+
+var _ActivatedRules = &s7gJi
+var _ActivatedRules_member = &shURc
+
+var ByteMatchSet = &sPMBS
+var ByteMatchSet_ByteMatchSetId = &s6xmL
+var ByteMatchSet_Name = &sJCmb
+var ByteMatchSet_ByteMatchTuples = &sxtiZ
+
+var _ByteMatchSetSummaries = &sysKn
+var _ByteMatchSetSummaries_member = &si12x
+
+var ByteMatchSetSummary = &sFq8s
+var ByteMatchSetSummary_ByteMatchSetId = &sDES9
+var ByteMatchSetSummary_Name = &shaUG
+
+var ByteMatchSetUpdate = &s22MI
+var ByteMatchSetUpdate_Action = &sXaNB
+var ByteMatchSetUpdate_ByteMatchTuple = &sfYFm
+
+var _ByteMatchSetUpdates = &swdzt
+var _ByteMatchSetUpdates_member = &sV3ch
+
+var _ByteMatchTargetString = &sY0Oz
+
+var ByteMatchTuple = &sZ1vr
+var ByteMatchTuple_FieldToMatch = &sBr9r
+var ByteMatchTuple_TargetString = &sw6UY
+var ByteMatchTuple_TextTransformation = &sVjIZ
+var ByteMatchTuple_PositionalConstraint = &sRQkm
+
+var _ByteMatchTuples = &sehTT
+var _ByteMatchTuples_member = &sYbJf
+
+var ChangeAction = &srtCI
+var ChangeAction_INSERT = &sV6se
+var ChangeAction_DELETE = &sNSnJ
+
+var _ChangeToken = &sB66l
+
+var ChangeTokenStatus = &sS2gX
+var ChangeTokenStatus_PROVISIONED = &sYLCu
+var ChangeTokenStatus_PENDING = &sm38N
+var ChangeTokenStatus_INSYNC = &sh3UQ
+
+var ComparisonOperator = &sbUk0
+var ComparisonOperator_EQ = &sZPsJ
+var ComparisonOperator_NE = &shTu7
+var ComparisonOperator_LE = &sZz8b
+var ComparisonOperator_LT = &sV4I4
+var ComparisonOperator_GE = &smxOp
+var ComparisonOperator_GT = &s2zAx
+
+var _Country = &s06jb
+
+var _errorMessage = &slIeI
+
+var _ErrorReason = &sy48H
+
+var ExcludedRule = &sSQcj
+var ExcludedRule_RuleId = &slGmb
+
+var _ExcludedRules = &sEOFJ
+var _ExcludedRules_member = &saqw1
+
+var FieldToMatch = &s7II9
+var FieldToMatch_Type = &sP0nV
+var FieldToMatch_Data = &s4Pw9
+
+var GeoMatchConstraint = &slnGO
+var GeoMatchConstraint_Type = &sAVQU
+var GeoMatchConstraint_Value = &s2eiX
+
+var _GeoMatchConstraints = &siYlb
+var _GeoMatchConstraints_member = &sXZ9z
+
+var GeoMatchConstraintType = &s1tdd
+var GeoMatchConstraintType_Country = &sJlKc
+
+var GeoMatchConstraintValue = &s1y1p
+var GeoMatchConstraintValue_AF = &sTJ56
+var GeoMatchConstraintValue_AX = &s2GMc
+var GeoMatchConstraintValue_AL = &sm7QN
+var GeoMatchConstraintValue_DZ = &sqKrO
+var GeoMatchConstraintValue_AS = &syTlk
+var GeoMatchConstraintValue_AD = &s1JeO
+var GeoMatchConstraintValue_AO = &sg1ED
+var GeoMatchConstraintValue_AI = &smBq8
+var GeoMatchConstraintValue_AQ = &slpVR
+var GeoMatchConstraintValue_AG = &s0yxt
+var GeoMatchConstraintValue_AR = &swygC
+var GeoMatchConstraintValue_AM = &sokml
+var GeoMatchConstraintValue_AW = &sUYbz
+var GeoMatchConstraintValue_AU = &sdck2
+var GeoMatchConstraintValue_AT = &seUIM
+var GeoMatchConstraintValue_AZ = &sPVwj
+var GeoMatchConstraintValue_BS = &sIXBC
+var GeoMatchConstraintValue_BH = &s0Eu6
+var GeoMatchConstraintValue_BD = &sdFUR
+var GeoMatchConstraintValue_BB = &srx8V
+var GeoMatchConstraintValue_BY = &sz0p2
+var GeoMatchConstraintValue_BE = &sZhFT
+var GeoMatchConstraintValue_BZ = &sHknZ
+var GeoMatchConstraintValue_BJ = &sHhfd
+var GeoMatchConstraintValue_BM = &sKWnE
+var GeoMatchConstraintValue_BT = &sNsq0
+var GeoMatchConstraintValue_BO = &sZRv4
+var GeoMatchConstraintValue_BQ = &sDS4q
+var GeoMatchConstraintValue_BA = &spizn
+var GeoMatchConstraintValue_BW = &s3Idh
+var GeoMatchConstraintValue_BV = &sQdoJ
+var GeoMatchConstraintValue_BR = &sq6wS
+var GeoMatchConstraintValue_IO = &s8O00
+var GeoMatchConstraintValue_BN = &sYTQt
+var GeoMatchConstraintValue_BG = &sFX7v
+var GeoMatchConstraintValue_BF = &sa0sk
+var GeoMatchConstraintValue_BI = &sD14l
+var GeoMatchConstraintValue_KH = &spMVz
+var GeoMatchConstraintValue_CM = &sJe5C
+var GeoMatchConstraintValue_CA = &sN377
+var GeoMatchConstraintValue_CV = &skZeh
+var GeoMatchConstraintValue_KY = &sq8aH
+var GeoMatchConstraintValue_CF = &sYwM5
+var GeoMatchConstraintValue_TD = &sduiY
+var GeoMatchConstraintValue_CL = &sE44A
+var GeoMatchConstraintValue_CN = &s1jkD
+var GeoMatchConstraintValue_CX = &s2abZ
+var GeoMatchConstraintValue_CC = &s5fSh
+var GeoMatchConstraintValue_CO = &sivGG
+var GeoMatchConstraintValue_KM = &sYjp6
+var GeoMatchConstraintValue_CG = &s89vo
+var GeoMatchConstraintValue_CD = &sy63J
+var GeoMatchConstraintValue_CK = &sR5zn
+var GeoMatchConstraintValue_CR = &sbphA
+var GeoMatchConstraintValue_CI = &s1Nas
+var GeoMatchConstraintValue_HR = &sBCWm
+var GeoMatchConstraintValue_CU = &sPX5U
+var GeoMatchConstraintValue_CW = &sodFI
+var GeoMatchConstraintValue_CY = &skXfJ
+var GeoMatchConstraintValue_CZ = &s7zGe
+var GeoMatchConstraintValue_DK = &suwNs
+var GeoMatchConstraintValue_DJ = &s2Erg
+var GeoMatchConstraintValue_DM = &s3T7k
+var GeoMatchConstraintValue_DO = &sLpve
+var GeoMatchConstraintValue_EC = &s4o6r
+var GeoMatchConstraintValue_EG = &sDWHA
+var GeoMatchConstraintValue_SV = &snvtZ
+var GeoMatchConstraintValue_GQ = &s5oJq
+var GeoMatchConstraintValue_ER = &sskVl
+var GeoMatchConstraintValue_EE = &sE7qr
+var GeoMatchConstraintValue_ET = &sM8sr
+var GeoMatchConstraintValue_FK = &sXloZ
+var GeoMatchConstraintValue_FO = &s61rh
+var GeoMatchConstraintValue_FJ = &szO4q
+var GeoMatchConstraintValue_FI = &sfmuF
+var GeoMatchConstraintValue_FR = &sQeot
+var GeoMatchConstraintValue_GF = &sYiDn
+var GeoMatchConstraintValue_PF = &ssBT5
+var GeoMatchConstraintValue_TF = &sDKnA
+var GeoMatchConstraintValue_GA = &sHgG0
+var GeoMatchConstraintValue_GM = &s4qkr
+var GeoMatchConstraintValue_GE = &sRMTE
+var GeoMatchConstraintValue_DE = &sPfib
+var GeoMatchConstraintValue_GH = &sS9CC
+var GeoMatchConstraintValue_GI = &sM602
+var GeoMatchConstraintValue_GR = &szxxG
+var GeoMatchConstraintValue_GL = &sQc4K
+var GeoMatchConstraintValue_GD = &s4nmT
+var GeoMatchConstraintValue_GP = &sjDqB
+var GeoMatchConstraintValue_GU = &s2gK8
+var GeoMatchConstraintValue_GT = &sItnc
+var GeoMatchConstraintValue_GG = &ssVUJ
+var GeoMatchConstraintValue_GN = &sbZNr
+var GeoMatchConstraintValue_GW = &soWBW
+var GeoMatchConstraintValue_GY = &soD0Y
+var GeoMatchConstraintValue_HT = &sG0ss
+var GeoMatchConstraintValue_HM = &sl1vr
+var GeoMatchConstraintValue_VA = &sWrtL
+var GeoMatchConstraintValue_HN = &sSiuR
+var GeoMatchConstraintValue_HK = &s5gKw
+var GeoMatchConstraintValue_HU = &sj6RV
+var GeoMatchConstraintValue_IS = &sh03O
+var GeoMatchConstraintValue_IN = &s6ZFj
+var GeoMatchConstraintValue_ID = &sUIBq
+var GeoMatchConstraintValue_IR = &sdcC0
+var GeoMatchConstraintValue_IQ = &s2yCY
+var GeoMatchConstraintValue_IE = &sa3f8
+var GeoMatchConstraintValue_IM = &ssprS
+var GeoMatchConstraintValue_IL = &s2fuv
+var GeoMatchConstraintValue_IT = &sCk29
+var GeoMatchConstraintValue_JM = &sWGmD
+var GeoMatchConstraintValue_JP = &sokXO
+var GeoMatchConstraintValue_JE = &sOVKN
+var GeoMatchConstraintValue_JO = &sIDYA
+var GeoMatchConstraintValue_KZ = &sFQzg
+var GeoMatchConstraintValue_KE = &sCLU1
+var GeoMatchConstraintValue_KI = &sUDBe
+var GeoMatchConstraintValue_KP = &sL6V6
+var GeoMatchConstraintValue_KR = &soO7S
+var GeoMatchConstraintValue_KW = &sdWv3
+var GeoMatchConstraintValue_KG = &sLDhe
+var GeoMatchConstraintValue_LA = &sWiH0
+var GeoMatchConstraintValue_LV = &s11WD
+var GeoMatchConstraintValue_LB = &s2uIS
+var GeoMatchConstraintValue_LS = &s1bXk
+var GeoMatchConstraintValue_LR = &sBAvZ
+var GeoMatchConstraintValue_LY = &sFA25
+var GeoMatchConstraintValue_LI = &s1ZK9
+var GeoMatchConstraintValue_LT = &sCWQa
+var GeoMatchConstraintValue_LU = &srPkA
+var GeoMatchConstraintValue_MO = &sA6lG
+var GeoMatchConstraintValue_MK = &suACC
+var GeoMatchConstraintValue_MG = &sUA7N
+var GeoMatchConstraintValue_MW = &s6V5J
+var GeoMatchConstraintValue_MY = &sqzSd
+var GeoMatchConstraintValue_MV = &s2s4Q
+var GeoMatchConstraintValue_ML = &sYfct
+var GeoMatchConstraintValue_MT = &sNXW8
+var GeoMatchConstraintValue_MH = &sRJej
+var GeoMatchConstraintValue_MQ = &s9sub
+var GeoMatchConstraintValue_MR = &sCXQk
+var GeoMatchConstraintValue_MU = &su3eR
+var GeoMatchConstraintValue_YT = &shVwU
+var GeoMatchConstraintValue_MX = &s4try
+var GeoMatchConstraintValue_FM = &smwxn
+var GeoMatchConstraintValue_MD = &sGQCa
+var GeoMatchConstraintValue_MC = &s4sb0
+var GeoMatchConstraintValue_MN = &ss2QD
+var GeoMatchConstraintValue_ME = &seOEk
+var GeoMatchConstraintValue_MS = &sctRR
+var GeoMatchConstraintValue_MA = &s3zyx
+var GeoMatchConstraintValue_MZ = &sJE5X
+var GeoMatchConstraintValue_MM = &sU8wF
+var GeoMatchConstraintValue_NA = &sQJBJ
+var GeoMatchConstraintValue_NR = &s0CYr
+var GeoMatchConstraintValue_NP = &sXwgi
+var GeoMatchConstraintValue_NL = &szzC3
+var GeoMatchConstraintValue_NC = &s0sjr
+var GeoMatchConstraintValue_NZ = &sVJar
+var GeoMatchConstraintValue_NI = &sK2D4
+var GeoMatchConstraintValue_NE = &s4wJO
+var GeoMatchConstraintValue_NG = &sXm4Q
+var GeoMatchConstraintValue_NU = &su41N
+var GeoMatchConstraintValue_NF = &sbNoy
+var GeoMatchConstraintValue_MP = &sFkz7
+var GeoMatchConstraintValue_NO = &sp7Qd
+var GeoMatchConstraintValue_OM = &sLM6g
+var GeoMatchConstraintValue_PK = &sX1zL
+var GeoMatchConstraintValue_PW = &sGqcN
+var GeoMatchConstraintValue_PS = &shKg4
+var GeoMatchConstraintValue_PA = &s2evQ
+var GeoMatchConstraintValue_PG = &sf8rC
+var GeoMatchConstraintValue_PY = &sNo9D
+var GeoMatchConstraintValue_PE = &srnjt
+var GeoMatchConstraintValue_PH = &s38Rh
+var GeoMatchConstraintValue_PN = &sE3Ie
+var GeoMatchConstraintValue_PL = &skaqb
+var GeoMatchConstraintValue_PT = &stV5L
+var GeoMatchConstraintValue_PR = &sHLH3
+var GeoMatchConstraintValue_QA = &sfjMy
+var GeoMatchConstraintValue_RE = &skhgz
+var GeoMatchConstraintValue_RO = &sH6Ga
+var GeoMatchConstraintValue_RU = &sSWws
+var GeoMatchConstraintValue_RW = &sO10Z
+var GeoMatchConstraintValue_BL = &sF7m7
+var GeoMatchConstraintValue_SH = &sAafA
+var GeoMatchConstraintValue_KN = &sB7rA
+var GeoMatchConstraintValue_LC = &sheTB
+var GeoMatchConstraintValue_MF = &s7Jbc
+var GeoMatchConstraintValue_PM = &s4k94
+var GeoMatchConstraintValue_VC = &snD8Z
+var GeoMatchConstraintValue_WS = &scXNF
+var GeoMatchConstraintValue_SM = &s7EVU
+var GeoMatchConstraintValue_ST = &sdBzk
+var GeoMatchConstraintValue_SA = &sJ12P
+var GeoMatchConstraintValue_SN = &sR2E5
+var GeoMatchConstraintValue_RS = &s0ViZ
+var GeoMatchConstraintValue_SC = &suDaa
+var GeoMatchConstraintValue_SL = &sULVL
+var GeoMatchConstraintValue_SG = &sAJUD
+var GeoMatchConstraintValue_SX = &smgqi
+var GeoMatchConstraintValue_SK = &sHSoV
+var GeoMatchConstraintValue_SI = &so148
+var GeoMatchConstraintValue_SB = &sHr6y
+var GeoMatchConstraintValue_SO = &sgY5J
+var GeoMatchConstraintValue_ZA = &ssbve
+var GeoMatchConstraintValue_GS = &ssTZ5
+var GeoMatchConstraintValue_SS = &sc2aH
+var GeoMatchConstraintValue_ES = &srkip
+var GeoMatchConstraintValue_LK = &s2cdK
+var GeoMatchConstraintValue_SD = &sL80n
+var GeoMatchConstraintValue_SR = &sA1SX
+var GeoMatchConstraintValue_SJ = &sdwIy
+var GeoMatchConstraintValue_SZ = &sZbDo
+var GeoMatchConstraintValue_SE = &sFcw8
+var GeoMatchConstraintValue_CH = &sSTaj
+var GeoMatchConstraintValue_SY = &snOsi
+var GeoMatchConstraintValue_TW = &sTw1X
+var GeoMatchConstraintValue_TJ = &supPv
+var GeoMatchConstraintValue_TZ = &sGZ3D
+var GeoMatchConstraintValue_TH = &sjSSK
+var GeoMatchConstraintValue_TL = &sIjqS
+var GeoMatchConstraintValue_TG = &sdur6
+var GeoMatchConstraintValue_TK = &slMz7
+var GeoMatchConstraintValue_TO = &sJ5SI
+var GeoMatchConstraintValue_TT = &sPfPv
+var GeoMatchConstraintValue_TN = &sOHc3
+var GeoMatchConstraintValue_TR = &sdXFc
+var GeoMatchConstraintValue_TM = &sDSX7
+var GeoMatchConstraintValue_TC = &s8EQQ
+var GeoMatchConstraintValue_TV = &sgu0D
+var GeoMatchConstraintValue_UG = &sm1N6
+var GeoMatchConstraintValue_UA = &sfF2X
+var GeoMatchConstraintValue_AE = &sRN2Y
+var GeoMatchConstraintValue_GB = &sENBp
+var GeoMatchConstraintValue_US = &sl4y2
+var GeoMatchConstraintValue_UM = &sGTD1
+var GeoMatchConstraintValue_UY = &s3iKM
+var GeoMatchConstraintValue_UZ = &sw2zX
+var GeoMatchConstraintValue_VU = &sLXLH
+var GeoMatchConstraintValue_VE = &sUsaS
+var GeoMatchConstraintValue_VN = &sw6XE
+var GeoMatchConstraintValue_VG = &sW25K
+var GeoMatchConstraintValue_VI = &s88UT
+var GeoMatchConstraintValue_WF = &sJt7h
+var GeoMatchConstraintValue_EH = &sklgh
+var GeoMatchConstraintValue_YE = &sPSNt
+var GeoMatchConstraintValue_ZM = &s16Uq
+var GeoMatchConstraintValue_ZW = &slXdp
+
+var GeoMatchSet = &sWi99
+var GeoMatchSet_GeoMatchSetId = &sGzP8
+var GeoMatchSet_Name = &sVkyG
+var GeoMatchSet_GeoMatchConstraints = &sdHul
+
+var _GeoMatchSetSummaries = &s4UO2
+var _GeoMatchSetSummaries_member = &sLKPv
+
+var GeoMatchSetSummary = &s8N9o
+var GeoMatchSetSummary_GeoMatchSetId = &s0Ml2
+var GeoMatchSetSummary_Name = &sXklA
+
+var GeoMatchSetUpdate = &svZiZ
+var GeoMatchSetUpdate_Action = &s0asm
+var GeoMatchSetUpdate_GeoMatchConstraint = &sFfVp
+
+var _GeoMatchSetUpdates = &syLdS
+var _GeoMatchSetUpdates_member = &sxQr9
+
+var _GetSampledRequestsMaxItems = &se74c
+
+var _HeaderName = &ssSmG
+
+var _HeaderValue = &skY0n
+
+var HTTPHeader = &s2qyP
+var HTTPHeader_Name = &sv30Y
+var HTTPHeader_Value = &sx6jY
+
+var _HTTPHeaders = &sFRHy
+var _HTTPHeaders_member = &sxo3L
+
+var _HTTPMethod = &spDAf
+
+var HTTPRequest = &se83n
+var HTTPRequest_ClientIP = &sIpF4
+var HTTPRequest_Country = &saWEY
+var HTTPRequest_URI = &srhQE
+var HTTPRequest_Method = &sVTu1
+var HTTPRequest_HTTPVersion = &sy0uZ
+var HTTPRequest_Headers = &sI8vu
+
+var _HTTPVersion = &sxB9T
+
+var _IgnoreUnsupportedType = &saN4B
+
+var IPSet = &s1xHB
+var IPSet_IPSetId = &snDqL
+var IPSet_Name = &sQjSB
+var IPSet_IPSetDescriptors = &sZpeO
+
+var IPSetDescriptor = &snfBD
+var IPSetDescriptor_Type = &sorOn
+var IPSetDescriptor_Value = &s4a4Q
+
+var _IPSetDescriptors = &sXfyg
+var _IPSetDescriptors_member = &suBJe
+
+var IPSetDescriptorType = &sYJB5
+var IPSetDescriptorType_IPV4 = &snjNd
+var IPSetDescriptorType_IPV6 = &sfFf0
+
+var _IPSetDescriptorValue = &sEsnr
+
+var _IPSetSummaries = &sNoQC
+var _IPSetSummaries_member = &sfuC6
+
+var IPSetSummary = &seY6F
+var IPSetSummary_IPSetId = &spJxP
+var IPSetSummary_Name = &sU3MF
+
+var IPSetUpdate = &sRv5h
+var IPSetUpdate_Action = &s4qCV
+var IPSetUpdate_IPSetDescriptor = &sW3y0
+
+var _IPSetUpdates = &sZ97n
+var _IPSetUpdates_member = &sCWuW
+
+var _IPString = &s6iWa
+
+var _LogDestinationConfigs = &sOQZQ
+var _LogDestinationConfigs_member = &snThl
+
+var LoggingConfiguration = &sNNZy
+var LoggingConfiguration_ResourceArn = &suUfB
+var LoggingConfiguration_LogDestinationConfigs = &ss1F0
+var LoggingConfiguration_RedactedFields = &sQgiz
+
+var _LoggingConfigurations = &seWsO
+var _LoggingConfigurations_member = &sqzfJ
+
+var _ManagedKey = &ssuMz
+
+var _ManagedKeys = &snaMW
+var _ManagedKeys_member = &svfLO
+
+var _MatchFieldData = &sqZcm
+
+var MatchFieldType = &srbIR
+var MatchFieldType_URI = &sPwha
+var MatchFieldType_QUERY_STRING = &snxDA
+var MatchFieldType_HEADER = &sESnZ
+var MatchFieldType_METHOD = &s715B
+var MatchFieldType_BODY = &sCbGu
+var MatchFieldType_SINGLE_QUERY_ARG = &sWmoy
+var MatchFieldType_ALL_QUERY_ARGS = &sEPUa
+
+var _MetricName = &stfSC
+
+var MigrationErrorType = &sn21K
+var MigrationErrorType_ENTITY_NOT_SUPPORTED = &sgmIB
+var MigrationErrorType_ENTITY_NOT_FOUND = &sitKJ
+var MigrationErrorType_S3_BUCKET_NO_PERMISSION = &ssHum
+var MigrationErrorType_S3_BUCKET_NOT_ACCESSIBLE = &sPbvx
+var MigrationErrorType_S3_BUCKET_NOT_FOUND = &sgAsH
+var MigrationErrorType_S3_BUCKET_INVALID_REGION = &sruy6
+var MigrationErrorType_S3_INTERNAL_ERROR = &sf8PY
+
+var _Negated = &sqWHl
+
+var _NextMarker = &sb6om
+
+var _PaginationLimit = &s6YRj
+
+var ParameterExceptionField = &sKIF0
+var ParameterExceptionField_CHANGE_ACTION = &sNpP7
+var ParameterExceptionField_WAF_ACTION = &sACj3
+var ParameterExceptionField_WAF_OVERRIDE_ACTION = &sSfKN
+var ParameterExceptionField_PREDICATE_TYPE = &sFeKx
+var ParameterExceptionField_IPSET_TYPE = &s2v8P
+var ParameterExceptionField_BYTE_MATCH_FIELD_TYPE = &seWCA
+var ParameterExceptionField_SQL_INJECTION_MATCH_FIELD_TYPE = &sCJkO
+var ParameterExceptionField_BYTE_MATCH_TEXT_TRANSFORMATION = &sOrRN
+var ParameterExceptionField_BYTE_MATCH_POSITIONAL_CONSTRAINT = &sb25m
+var ParameterExceptionField_SIZE_CONSTRAINT_COMPARISON_OPERATOR = &sdHWC
+var ParameterExceptionField_GEO_MATCH_LOCATION_TYPE = &smyYr
+var ParameterExceptionField_GEO_MATCH_LOCATION_VALUE = &sWnJw
+var ParameterExceptionField_RATE_KEY = &s0bmb
+var ParameterExceptionField_RULE_TYPE = &sbP8I
+var ParameterExceptionField_NEXT_MARKER = &s639q
+var ParameterExceptionField_RESOURCE_ARN = &sxzph
+var ParameterExceptionField_TAGS = &s5w9x
+var ParameterExceptionField_TAG_KEYS = &sCcVv
+
+var _ParameterExceptionParameter = &sFTeF
+
+var ParameterExceptionReason = &s4r6n
+var ParameterExceptionReason_INVALID_OPTION = &sApUJ
+var ParameterExceptionReason_ILLEGAL_COMBINATION = &sU99k
+var ParameterExceptionReason_ILLEGAL_ARGUMENT = &sdfK4
+var ParameterExceptionReason_INVALID_TAG_KEY = &sR8Wx
+
+var _PolicyString = &sPo3D
+
+var _PopulationSize = &s6V1P
+
+var PositionalConstraint = &skRvF
+var PositionalConstraint_EXACTLY = &sYkO5
+var PositionalConstraint_STARTS_WITH = &sAgEY
+var PositionalConstraint_ENDS_WITH = &sIuRU
+var PositionalConstraint_CONTAINS = &sXdLf
+var PositionalConstraint_CONTAINS_WORD = &sJG2i
+
+var Predicate = &sRAMw
+var Predicate_Negated = &sD1La
+var Predicate_Type = &sEdLz
+var Predicate_DataId = &s44iD
+
+var _Predicates = &sku5i
+var _Predicates_member = &sKbU2
+
+var PredicateType = &szItt
+var PredicateType_IP_MATCH = &smcWU
+var PredicateType_BYTE_MATCH = &s8u52
+var PredicateType_SQL_INJECTION_MATCH = &sEg7y
+var PredicateType_GEO_MATCH = &sV3ME
+var PredicateType_SIZE_CONSTRAINT = &sI6Xw
+var PredicateType_XSS_MATCH = &sUF8n
+var PredicateType_REGEX_MATCH = &sT4I7
+
+var RateBasedRule = &sn71S
+var RateBasedRule_RuleId = &sy6c5
+var RateBasedRule_Name = &sh2rF
+var RateBasedRule_MetricName = &sfBRg
+var RateBasedRule_MatchPredicates = &sjMRn
+var RateBasedRule_RateKey = &sMbfu
+var RateBasedRule_RateLimit = &s9pYV
+
+var RateKey = &sMlJD
+var RateKey_IP = &scHIb
+
+var _RateLimit = &sZJsw
+
+var _RedactedFields = &sOVC5
+var _RedactedFields_member = &sYtS0
+
+var RegexMatchSet = &sy16w
+var RegexMatchSet_RegexMatchSetId = &sATIF
+var RegexMatchSet_Name = &sQTF6
+var RegexMatchSet_RegexMatchTuples = &sIIc0
+
+var _RegexMatchSetSummaries = &svv8n
+var _RegexMatchSetSummaries_member = &sdZRA
+
+var RegexMatchSetSummary = &sDyjr
+var RegexMatchSetSummary_RegexMatchSetId = &sNrPj
+var RegexMatchSetSummary_Name = &sCpQc
+
+var RegexMatchSetUpdate = &sAeNs
+var RegexMatchSetUpdate_Action = &swZmi
+var RegexMatchSetUpdate_RegexMatchTuple = &s2IVB
+
+var _RegexMatchSetUpdates = &szpTp
+var _RegexMatchSetUpdates_member = &sSIdD
+
+var RegexMatchTuple = &swhUV
+var RegexMatchTuple_FieldToMatch = &s5rdq
+var RegexMatchTuple_TextTransformation = &sZ8Wa
+var RegexMatchTuple_RegexPatternSetId = &s1R3X
+
+var _RegexMatchTuples = &sarJi
+var _RegexMatchTuples_member = &sLvyl
+
+var RegexPatternSet = &spx4k
+var RegexPatternSet_RegexPatternSetId = &sQnk6
+var RegexPatternSet_Name = &smMW6
+var RegexPatternSet_RegexPatternStrings = &svVdM
+
+var _RegexPatternSetSummaries = &s2ZnF
+var _RegexPatternSetSummaries_member = &suN49
+
+var RegexPatternSetSummary = &skMsU
+var RegexPatternSetSummary_RegexPatternSetId = &sgKWA
+var RegexPatternSetSummary_Name = &s32VO
+
+var RegexPatternSetUpdate = &sYqV1
+var RegexPatternSetUpdate_Action = &sDKEK
+var RegexPatternSetUpdate_RegexPatternString = &srxg1
+
+var _RegexPatternSetUpdates = &seQ84
+var _RegexPatternSetUpdates_member = &sEZCs
+
+var _RegexPatternString = &sbCl8
+
+var _RegexPatternStrings = &scQsK
+var _RegexPatternStrings_member = &sBxqU
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceId = &seUog
+
+var _ResourceName = &sSKtp
+
+var Rule = &sBU3s
+var Rule_RuleId = &sbpvv
+var Rule_Name = &sdgt1
+var Rule_MetricName = &sTeXh
+var Rule_Predicates = &sQpvO
+
+var RuleGroup = &s4xVx
+var RuleGroup_RuleGroupId = &sICLt
+var RuleGroup_Name = &snRax
+var RuleGroup_MetricName = &sZuOY
+
+var _RuleGroupSummaries = &sFth5
+var _RuleGroupSummaries_member = &sRtPV
+
+var RuleGroupSummary = &sYeoo
+var RuleGroupSummary_RuleGroupId = &sQT68
+var RuleGroupSummary_Name = &slIPF
+
+var RuleGroupUpdate = &sMGTi
+var RuleGroupUpdate_Action = &s0ZEP
+var RuleGroupUpdate_ActivatedRule = &sZUIb
+
+var _RuleGroupUpdates = &sVo0J
+var _RuleGroupUpdates_member = &s2aeq
+
+var _RulePriority = &s9reb
+
+var _RuleSummaries = &sFeon
+var _RuleSummaries_member = &swEGZ
+
+var RuleSummary = &s0uSj
+var RuleSummary_RuleId = &sNaGd
+var RuleSummary_Name = &sjEQo
+
+var RuleUpdate = &sMmLt
+var RuleUpdate_Action = &sZQxd
+var RuleUpdate_Predicate = &sScwN
+
+var _RuleUpdates = &sOwHW
+var _RuleUpdates_member = &syjFN
+
+var _S3BucketName = &soY9E
+
+var _S3ObjectUrl = &sxBxV
+
+var SampledHTTPRequest = &s4Im5
+var SampledHTTPRequest_Request = &sYbMu
+var SampledHTTPRequest_Weight = &syUOv
+var SampledHTTPRequest_Timestamp = &s4BJJ
+var SampledHTTPRequest_Action = &sKIQZ
+var SampledHTTPRequest_RuleWithinRuleGroup = &sJDuN
+
+var _SampledHTTPRequests = &sIVnF
+var _SampledHTTPRequests_member = &szZhd
+
+var _SampleWeight = &se8KR
+
+var _Size = &sFKzM
+
+var SizeConstraint = &s7zCg
+var SizeConstraint_FieldToMatch = &sroe3
+var SizeConstraint_TextTransformation = &sirc8
+var SizeConstraint_ComparisonOperator = &sAxsZ
+var SizeConstraint_Size = &sIe44
+
+var _SizeConstraints = &sIqrW
+var _SizeConstraints_member = &sVAAl
+
+var SizeConstraintSet = &sLR3D
+var SizeConstraintSet_SizeConstraintSetId = &s55Ox
+var SizeConstraintSet_Name = &sxQNo
+var SizeConstraintSet_SizeConstraints = &sbKLv
+
+var _SizeConstraintSetSummaries = &simBU
+var _SizeConstraintSetSummaries_member = &sVubI
+
+var SizeConstraintSetSummary = &scF5s
+var SizeConstraintSetSummary_SizeConstraintSetId = &swV2u
+var SizeConstraintSetSummary_Name = &sYaSE
+
+var SizeConstraintSetUpdate = &sgsym
+var SizeConstraintSetUpdate_Action = &sU1ot
+var SizeConstraintSetUpdate_SizeConstraint = &s6Qzi
+
+var _SizeConstraintSetUpdates = &sF1kT
+var _SizeConstraintSetUpdates_member = &sIxPY
+
+var SqlInjectionMatchSet = &sEAd6
+var SqlInjectionMatchSet_SqlInjectionMatchSetId = &sforx
+var SqlInjectionMatchSet_Name = &sH94d
+var SqlInjectionMatchSet_SqlInjectionMatchTuples = &sdvyV
+
+var _SqlInjectionMatchSetSummaries = &sdhKF
+var _SqlInjectionMatchSetSummaries_member = &sjbRo
+
+var SqlInjectionMatchSetSummary = &sCKbK
+var SqlInjectionMatchSetSummary_SqlInjectionMatchSetId = &segG5
+var SqlInjectionMatchSetSummary_Name = &sTdUL
+
+var SqlInjectionMatchSetUpdate = &szwXV
+var SqlInjectionMatchSetUpdate_Action = &sD4t9
+var SqlInjectionMatchSetUpdate_SqlInjectionMatchTuple = &s7GX3
+
+var _SqlInjectionMatchSetUpdates = &s3kKI
+var _SqlInjectionMatchSetUpdates_member = &s5hxI
+
+var SqlInjectionMatchTuple = &sbcll
+var SqlInjectionMatchTuple_FieldToMatch = &sygCg
+var SqlInjectionMatchTuple_TextTransformation = &sWkqA
+
+var _SqlInjectionMatchTuples = &sFvjQ
+var _SqlInjectionMatchTuples_member = &scSgv
+
+var _SubscribedRuleGroupSummaries = &sRfP5
+var _SubscribedRuleGroupSummaries_member = &sETEx
+
+var SubscribedRuleGroupSummary = &s27NW
+var SubscribedRuleGroupSummary_RuleGroupId = &sOy3i
+var SubscribedRuleGroupSummary_Name = &sHrvw
+var SubscribedRuleGroupSummary_MetricName = &sdmYe
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var TagInfoForResource = &s7ctH
+var TagInfoForResource_ResourceARN = &s4ZfJ
+var TagInfoForResource_TagList = &sHKrl
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TextTransformation = &spQZS
+var TextTransformation_NONE = &sZn9r
+var TextTransformation_COMPRESS_WHITE_SPACE = &sq0u2
+var TextTransformation_HTML_ENTITY_DECODE = &sjVA5
+var TextTransformation_LOWERCASE = &s7FjO
+var TextTransformation_CMD_LINE = &s5PL4
+var TextTransformation_URL_DECODE = &s2tyA
+
+var _Timestamp = &snIVj
+
+var TimeWindow = &sEY2p
+var TimeWindow_StartTime = &smgM8
+var TimeWindow_EndTime = &sJeiS
+
+var _URIString = &sBqB5
+
+var WafAction = &ssjqI
+var WafAction_Type = &sCbmG
+
+var WafActionType = &sFIXG
+var WafActionType_BLOCK = &sA3wH
+var WafActionType_ALLOW = &sTq2H
+var WafActionType_COUNT = &sSuTY
+
+var WAFBadRequestException = &sV5D0
+var WAFBadRequestException_message = &svMwP
+
+var WAFDisallowedNameException = &shl81
+var WAFDisallowedNameException_message = &sSFbS
+
+var WAFEntityMigrationException = &sXWiQ
+var WAFEntityMigrationException_message = &s8gkw
+var WAFEntityMigrationException_MigrationErrorType = &sPaXo
+var WAFEntityMigrationException_MigrationErrorReason = &svYJX
+
+var WAFInternalErrorException = &sMMXQ
+var WAFInternalErrorException_message = &s08M7
+
+var WAFInvalidAccountException = &sRcAM
+
+var WAFInvalidOperationException = &sAcen
+var WAFInvalidOperationException_message = &s6uYl
+
+var WAFInvalidParameterException = &s36ki
+var WAFInvalidParameterException_field = &sotJr
+var WAFInvalidParameterException_parameter = &s92yN
+var WAFInvalidParameterException_reason = &sA0QU
+
+var WAFInvalidPermissionPolicyException = &s58dr
+var WAFInvalidPermissionPolicyException_message = &saFlk
+
+var WAFInvalidRegexPatternException = &s2mzE
+var WAFInvalidRegexPatternException_message = &sr8rl
+
+var WAFLimitsExceededException = &sCDv2
+var WAFLimitsExceededException_message = &sasMA
+
+var WAFNonEmptyEntityException = &sYwBM
+var WAFNonEmptyEntityException_message = &snzPD
+
+var WAFNonexistentContainerException = &sxBAp
+var WAFNonexistentContainerException_message = &stRVN
+
+var WAFNonexistentItemException = &sZu4C
+var WAFNonexistentItemException_message = &sW6k4
+
+var WafOverrideAction = &szvbZ
+var WafOverrideAction_Type = &sri1W
+
+var WafOverrideActionType = &sIPkB
+var WafOverrideActionType_NONE = &sPrx8
+var WafOverrideActionType_COUNT = &sNeGJ
+
+var WAFReferencedItemException = &s1NIz
+var WAFReferencedItemException_message = &s824Y
+
+var WafRuleType = &sOm31
+var WafRuleType_REGULAR = &s98NU
+var WafRuleType_RATE_BASED = &sQ1e0
+var WafRuleType_GROUP = &s7YVI
+
+var WAFServiceLinkedRoleErrorException = &sY4xO
+var WAFServiceLinkedRoleErrorException_message = &svlpM
+
+var WAFStaleDataException = &s0FQx
+var WAFStaleDataException_message = &sZtPc
+
+var WAFSubscriptionNotFoundException = &sSElW
+var WAFSubscriptionNotFoundException_message = &slHGh
+
+var WAFTagOperationException = &sKLKX
+var WAFTagOperationException_message = &soOQV
+
+var WAFTagOperationInternalErrorException = &sWxGr
+var WAFTagOperationInternalErrorException_message = &sS1yU
+
+var WebACL = &seo0a
+var WebACL_WebACLId = &sgvI3
+var WebACL_Name = &smiAX
+var WebACL_MetricName = &soAC2
+var WebACL_DefaultAction = &sUUfo
+var WebACL_Rules = &sVR4F
+var WebACL_WebACLArn = &syWkV
+
+var _WebACLSummaries = &sKUIE
+var _WebACLSummaries_member = &saBJE
+
+var WebACLSummary = &swbI5
+var WebACLSummary_WebACLId = &sVMI2
+var WebACLSummary_Name = &sxuaS
+
+var WebACLUpdate = &szwz4
+var WebACLUpdate_Action = &smqkl
+var WebACLUpdate_ActivatedRule = &shACz
+
+var _WebACLUpdates = &sGEVU
+var _WebACLUpdates_member = &sjslB
+
+var XssMatchSet = &sRMgv
+var XssMatchSet_XssMatchSetId = &sKzPi
+var XssMatchSet_Name = &sXCf6
+var XssMatchSet_XssMatchTuples = &slS0A
+
+var _XssMatchSetSummaries = &s5xt7
+var _XssMatchSetSummaries_member = &sZgPf
+
+var XssMatchSetSummary = &sJOxQ
+var XssMatchSetSummary_XssMatchSetId = &sP4V4
+var XssMatchSetSummary_Name = &s6MSX
+
+var XssMatchSetUpdate = &sucjO
+var XssMatchSetUpdate_Action = &s7j1H
+var XssMatchSetUpdate_XssMatchTuple = &sw0S0
+
+var _XssMatchSetUpdates = &sMhc0
+var _XssMatchSetUpdates_member = &sQ6Yc
+
+var XssMatchTuple = &sFqNB
+var XssMatchTuple_FieldToMatch = &sNIwM
+var XssMatchTuple_TextTransformation = &sgLJD
+
+var _XssMatchTuples = &s2Jcx
+var _XssMatchTuples_member = &sccQh
+
+var CreateByteMatchSetRequest = &sKfsA
+var CreateByteMatchSetRequest_Name = &s5AjV
+var CreateByteMatchSetRequest_ChangeToken = &sqgGt
+
+var CreateByteMatchSetResponse = &s8KQc
+var CreateByteMatchSetResponse_ByteMatchSet = &s1lWY
+var CreateByteMatchSetResponse_ChangeToken = &ssXKo
+
+var CreateGeoMatchSetRequest = &sFNge
+var CreateGeoMatchSetRequest_Name = &sIGfd
+var CreateGeoMatchSetRequest_ChangeToken = &sOi0z
+
+var CreateGeoMatchSetResponse = &seA9w
+var CreateGeoMatchSetResponse_GeoMatchSet = &sHq0u
+var CreateGeoMatchSetResponse_ChangeToken = &sY8KT
+
+var CreateIPSetRequest = &sGHY6
+var CreateIPSetRequest_Name = &spSUu
+var CreateIPSetRequest_ChangeToken = &sEwnv
+
+var CreateIPSetResponse = &sk38e
+var CreateIPSetResponse_IPSet = &su6Yr
+var CreateIPSetResponse_ChangeToken = &sHUCD
+
+var CreateRateBasedRuleRequest = &sOpg0
+var CreateRateBasedRuleRequest_Name = &sL5Qd
+var CreateRateBasedRuleRequest_MetricName = &sf7mF
+var CreateRateBasedRuleRequest_RateKey = &sZUZP
+var CreateRateBasedRuleRequest_RateLimit = &suD9K
+var CreateRateBasedRuleRequest_ChangeToken = &sabCc
+var CreateRateBasedRuleRequest_Tags = &sBQTZ
+
+var CreateRateBasedRuleResponse = &sZVWI
+var CreateRateBasedRuleResponse_Rule = &sviLi
+var CreateRateBasedRuleResponse_ChangeToken = &sbE37
+
+var CreateRegexMatchSetRequest = &seZf2
+var CreateRegexMatchSetRequest_Name = &sv6LK
+var CreateRegexMatchSetRequest_ChangeToken = &sIxun
+
+var CreateRegexMatchSetResponse = &s1izB
+var CreateRegexMatchSetResponse_RegexMatchSet = &s3SJb
+var CreateRegexMatchSetResponse_ChangeToken = &su13o
+
+var CreateRegexPatternSetRequest = &sWR5Y
+var CreateRegexPatternSetRequest_Name = &sk55e
+var CreateRegexPatternSetRequest_ChangeToken = &sgCtp
+
+var CreateRegexPatternSetResponse = &sp6pS
+var CreateRegexPatternSetResponse_RegexPatternSet = &s3wf1
+var CreateRegexPatternSetResponse_ChangeToken = &svzht
+
+var CreateRuleGroupRequest = &su8Wk
+var CreateRuleGroupRequest_Name = &snyDf
+var CreateRuleGroupRequest_MetricName = &s8wjC
+var CreateRuleGroupRequest_ChangeToken = &srhYa
+var CreateRuleGroupRequest_Tags = &snzh1
+
+var CreateRuleGroupResponse = &sdpPI
+var CreateRuleGroupResponse_RuleGroup = &sLPOr
+var CreateRuleGroupResponse_ChangeToken = &sLM6W
+
+var CreateRuleRequest = &suM6h
+var CreateRuleRequest_Name = &sVZVf
+var CreateRuleRequest_MetricName = &sGNW9
+var CreateRuleRequest_ChangeToken = &sXC78
+var CreateRuleRequest_Tags = &slrfL
+
+var CreateRuleResponse = &sW76V
+var CreateRuleResponse_Rule = &srHrY
+var CreateRuleResponse_ChangeToken = &s0Pfo
+
+var CreateSizeConstraintSetRequest = &sUTGL
+var CreateSizeConstraintSetRequest_Name = &sI4ew
+var CreateSizeConstraintSetRequest_ChangeToken = &shB4D
+
+var CreateSizeConstraintSetResponse = &sjaX7
+var CreateSizeConstraintSetResponse_SizeConstraintSet = &sYJoM
+var CreateSizeConstraintSetResponse_ChangeToken = &slheK
+
+var CreateSqlInjectionMatchSetRequest = &suFMb
+var CreateSqlInjectionMatchSetRequest_Name = &s1453
+var CreateSqlInjectionMatchSetRequest_ChangeToken = &sOZdH
+
+var CreateSqlInjectionMatchSetResponse = &sQW46
+var CreateSqlInjectionMatchSetResponse_SqlInjectionMatchSet = &s38cu
+var CreateSqlInjectionMatchSetResponse_ChangeToken = &sIBZW
+
+var CreateWebACLRequest = &sLyjR
+var CreateWebACLRequest_Name = &s0CAB
+var CreateWebACLRequest_MetricName = &sMyL5
+var CreateWebACLRequest_DefaultAction = &s48JN
+var CreateWebACLRequest_ChangeToken = &s5Tlv
+var CreateWebACLRequest_Tags = &s07WW
+
+var CreateWebACLMigrationStackRequest = &sNJ6O
+var CreateWebACLMigrationStackRequest_WebACLId = &ssVn5
+var CreateWebACLMigrationStackRequest_S3BucketName = &sSO1k
+var CreateWebACLMigrationStackRequest_IgnoreUnsupportedType = &sRS3G
+
+var CreateWebACLMigrationStackResponse = &suHfO
+var CreateWebACLMigrationStackResponse_S3ObjectUrl = &sWPrn
+
+var CreateWebACLResponse = &sMyaG
+var CreateWebACLResponse_WebACL = &sNRND
+var CreateWebACLResponse_ChangeToken = &sJXh7
+
+var CreateXssMatchSetRequest = &sMtzD
+var CreateXssMatchSetRequest_Name = &s29Zc
+var CreateXssMatchSetRequest_ChangeToken = &s5BjY
+
+var CreateXssMatchSetResponse = &scl9R
+var CreateXssMatchSetResponse_XssMatchSet = &sMoCW
+var CreateXssMatchSetResponse_ChangeToken = &sWcsJ
+
+var DeleteByteMatchSetRequest = &sHX3A
+var DeleteByteMatchSetRequest_ByteMatchSetId = &sKOoY
+var DeleteByteMatchSetRequest_ChangeToken = &sDLC6
+
+var DeleteByteMatchSetResponse = &skw8f
+var DeleteByteMatchSetResponse_ChangeToken = &sb1rC
+
+var DeleteGeoMatchSetRequest = &sCdNh
+var DeleteGeoMatchSetRequest_GeoMatchSetId = &sl3tO
+var DeleteGeoMatchSetRequest_ChangeToken = &sMk49
+
+var DeleteGeoMatchSetResponse = &sEuyH
+var DeleteGeoMatchSetResponse_ChangeToken = &sTIxt
+
+var DeleteIPSetRequest = &smM9b
+var DeleteIPSetRequest_IPSetId = &svz1d
+var DeleteIPSetRequest_ChangeToken = &sIjIh
+
+var DeleteIPSetResponse = &sARDk
+var DeleteIPSetResponse_ChangeToken = &sBmnO
+
+var DeleteLoggingConfigurationRequest = &ss5s6
+var DeleteLoggingConfigurationRequest_ResourceArn = &s1rcl
+
+var DeleteLoggingConfigurationResponse = &sx9Ld
+
+var DeletePermissionPolicyRequest = &skBpm
+var DeletePermissionPolicyRequest_ResourceArn = &s82Zz
+
+var DeletePermissionPolicyResponse = &sB0Og
+
+var DeleteRateBasedRuleRequest = &sli4G
+var DeleteRateBasedRuleRequest_RuleId = &ssONX
+var DeleteRateBasedRuleRequest_ChangeToken = &s3uXl
+
+var DeleteRateBasedRuleResponse = &svXeG
+var DeleteRateBasedRuleResponse_ChangeToken = &sabCq
+
+var DeleteRegexMatchSetRequest = &sGBUp
+var DeleteRegexMatchSetRequest_RegexMatchSetId = &sASS2
+var DeleteRegexMatchSetRequest_ChangeToken = &sIcPQ
+
+var DeleteRegexMatchSetResponse = &sFBVc
+var DeleteRegexMatchSetResponse_ChangeToken = &sqJfs
+
+var DeleteRegexPatternSetRequest = &sHRyK
+var DeleteRegexPatternSetRequest_RegexPatternSetId = &sXz3U
+var DeleteRegexPatternSetRequest_ChangeToken = &s7iLx
+
+var DeleteRegexPatternSetResponse = &sS7Le
+var DeleteRegexPatternSetResponse_ChangeToken = &sZMhl
+
+var DeleteRuleGroupRequest = &sPPUb
+var DeleteRuleGroupRequest_RuleGroupId = &sWm2j
+var DeleteRuleGroupRequest_ChangeToken = &saXFY
+
+var DeleteRuleGroupResponse = &si0uv
+var DeleteRuleGroupResponse_ChangeToken = &sTZY8
+
+var DeleteRuleRequest = &sfekd
+var DeleteRuleRequest_RuleId = &sfRLk
+var DeleteRuleRequest_ChangeToken = &sdtWB
+
+var DeleteRuleResponse = &ssf9E
+var DeleteRuleResponse_ChangeToken = &sk3Ej
+
+var DeleteSizeConstraintSetRequest = &s5YGJ
+var DeleteSizeConstraintSetRequest_SizeConstraintSetId = &sgVvz
+var DeleteSizeConstraintSetRequest_ChangeToken = &sls52
+
+var DeleteSizeConstraintSetResponse = &siQh0
+var DeleteSizeConstraintSetResponse_ChangeToken = &sxE6z
+
+var DeleteSqlInjectionMatchSetRequest = &s7YPs
+var DeleteSqlInjectionMatchSetRequest_SqlInjectionMatchSetId = &snItC
+var DeleteSqlInjectionMatchSetRequest_ChangeToken = &siKj7
+
+var DeleteSqlInjectionMatchSetResponse = &sugOh
+var DeleteSqlInjectionMatchSetResponse_ChangeToken = &s2HC0
+
+var DeleteWebACLRequest = &smcJ2
+var DeleteWebACLRequest_WebACLId = &srLyV
+var DeleteWebACLRequest_ChangeToken = &sTnGl
+
+var DeleteWebACLResponse = &sXV1N
+var DeleteWebACLResponse_ChangeToken = &sHXcw
+
+var DeleteXssMatchSetRequest = &sk5RW
+var DeleteXssMatchSetRequest_XssMatchSetId = &sslkr
+var DeleteXssMatchSetRequest_ChangeToken = &suY3X
+
+var DeleteXssMatchSetResponse = &simZR
+var DeleteXssMatchSetResponse_ChangeToken = &sZ9p7
+
+var GetByteMatchSetRequest = &swX8e
+var GetByteMatchSetRequest_ByteMatchSetId = &scLMg
+
+var GetByteMatchSetResponse = &soQzB
+var GetByteMatchSetResponse_ByteMatchSet = &soGHw
+
+var GetChangeTokenRequest = &sjevZ
+
+var GetChangeTokenResponse = &siKHD
+var GetChangeTokenResponse_ChangeToken = &sWWqY
+
+var GetChangeTokenStatusRequest = &sDrsy
+var GetChangeTokenStatusRequest_ChangeToken = &s66CP
+
+var GetChangeTokenStatusResponse = &s1tQ7
+var GetChangeTokenStatusResponse_ChangeTokenStatus = &s6a5p
+
+var GetGeoMatchSetRequest = &sSQYv
+var GetGeoMatchSetRequest_GeoMatchSetId = &sz2n3
+
+var GetGeoMatchSetResponse = &sT4Vx
+var GetGeoMatchSetResponse_GeoMatchSet = &sKLCD
+
+var GetIPSetRequest = &ss2Wa
+var GetIPSetRequest_IPSetId = &s06cM
+
+var GetIPSetResponse = &sOGEB
+var GetIPSetResponse_IPSet = &sn6cl
+
+var GetLoggingConfigurationRequest = &sPQwP
+var GetLoggingConfigurationRequest_ResourceArn = &ski46
+
+var GetLoggingConfigurationResponse = &sBCJF
+var GetLoggingConfigurationResponse_LoggingConfiguration = &sLVU6
+
+var GetPermissionPolicyRequest = &sab1c
+var GetPermissionPolicyRequest_ResourceArn = &s6FxW
+
+var GetPermissionPolicyResponse = &sGA6u
+var GetPermissionPolicyResponse_Policy = &skTgJ
+
+var GetRateBasedRuleRequest = &sffjh
+var GetRateBasedRuleRequest_RuleId = &sW2WA
+
+var GetRateBasedRuleManagedKeysRequest = &sqEMK
+var GetRateBasedRuleManagedKeysRequest_RuleId = &sRKIo
+var GetRateBasedRuleManagedKeysRequest_NextMarker = &sLhM7
+
+var GetRateBasedRuleManagedKeysResponse = &slHgD
+var GetRateBasedRuleManagedKeysResponse_ManagedKeys = &sr4hD
+var GetRateBasedRuleManagedKeysResponse_NextMarker = &sDYbK
+
+var GetRateBasedRuleResponse = &s47Rj
+var GetRateBasedRuleResponse_Rule = &sq7EY
+
+var GetRegexMatchSetRequest = &s5AHS
+var GetRegexMatchSetRequest_RegexMatchSetId = &sSfwk
+
+var GetRegexMatchSetResponse = &sCTkc
+var GetRegexMatchSetResponse_RegexMatchSet = &ss8Nt
+
+var GetRegexPatternSetRequest = &sqt5C
+var GetRegexPatternSetRequest_RegexPatternSetId = &sbVzt
+
+var GetRegexPatternSetResponse = &sEC34
+var GetRegexPatternSetResponse_RegexPatternSet = &sofjL
+
+var GetRuleGroupRequest = &sXktI
+var GetRuleGroupRequest_RuleGroupId = &sI7ij
+
+var GetRuleGroupResponse = &sDWa2
+var GetRuleGroupResponse_RuleGroup = &sKCbJ
+
+var GetRuleRequest = &sHnlU
+var GetRuleRequest_RuleId = &sWEkL
+
+var GetRuleResponse = &sN6fF
+var GetRuleResponse_Rule = &s390Z
+
+var GetSampledRequestsRequest = &sos2E
+var GetSampledRequestsRequest_WebAclId = &s3f6s
+var GetSampledRequestsRequest_RuleId = &s1l1A
+var GetSampledRequestsRequest_TimeWindow = &sxEVp
+var GetSampledRequestsRequest_MaxItems = &sG28Y
+
+var GetSampledRequestsResponse = &sxCSX
+var GetSampledRequestsResponse_SampledRequests = &sjHHW
+var GetSampledRequestsResponse_PopulationSize = &s9w8G
+var GetSampledRequestsResponse_TimeWindow = &s6uTC
+
+var GetSizeConstraintSetRequest = &sYjDc
+var GetSizeConstraintSetRequest_SizeConstraintSetId = &sogO9
+
+var GetSizeConstraintSetResponse = &s53eN
+var GetSizeConstraintSetResponse_SizeConstraintSet = &sUsWn
+
+var GetSqlInjectionMatchSetRequest = &s9Y0C
+var GetSqlInjectionMatchSetRequest_SqlInjectionMatchSetId = &sRVQ5
+
+var GetSqlInjectionMatchSetResponse = &s3zqX
+var GetSqlInjectionMatchSetResponse_SqlInjectionMatchSet = &sYu5a
+
+var GetWebACLRequest = &skmXx
+var GetWebACLRequest_WebACLId = &s7m0o
+
+var GetWebACLResponse = &s4SWN
+var GetWebACLResponse_WebACL = &sx5SF
+
+var GetXssMatchSetRequest = &sb2Hk
+var GetXssMatchSetRequest_XssMatchSetId = &sG0GK
+
+var GetXssMatchSetResponse = &sS86m
+var GetXssMatchSetResponse_XssMatchSet = &sqhv8
+
+var ListActivatedRulesInRuleGroupRequest = &saedf
+var ListActivatedRulesInRuleGroupRequest_RuleGroupId = &s6ajq
+var ListActivatedRulesInRuleGroupRequest_NextMarker = &sRDdu
+var ListActivatedRulesInRuleGroupRequest_Limit = &swKu1
+
+var ListActivatedRulesInRuleGroupResponse = &s2Ury
+var ListActivatedRulesInRuleGroupResponse_NextMarker = &sSuvn
+var ListActivatedRulesInRuleGroupResponse_ActivatedRules = &snWDp
+
+var ListByteMatchSetsRequest = &szhVz
+var ListByteMatchSetsRequest_NextMarker = &sx9yD
+var ListByteMatchSetsRequest_Limit = &seKWl
+
+var ListByteMatchSetsResponse = &sXtiy
+var ListByteMatchSetsResponse_NextMarker = &snsV1
+var ListByteMatchSetsResponse_ByteMatchSets = &sGf1V
+
+var ListGeoMatchSetsRequest = &sTTSw
+var ListGeoMatchSetsRequest_NextMarker = &sfi4d
+var ListGeoMatchSetsRequest_Limit = &ssWup
+
+var ListGeoMatchSetsResponse = &sVBLU
+var ListGeoMatchSetsResponse_NextMarker = &s3dUG
+var ListGeoMatchSetsResponse_GeoMatchSets = &ssCB9
+
+var ListIPSetsRequest = &s2JDZ
+var ListIPSetsRequest_NextMarker = &sMOWN
+var ListIPSetsRequest_Limit = &sCuAH
+
+var ListIPSetsResponse = &skIgq
+var ListIPSetsResponse_NextMarker = &s649Y
+var ListIPSetsResponse_IPSets = &sUdgS
+
+var ListLoggingConfigurationsRequest = &s5L7S
+var ListLoggingConfigurationsRequest_NextMarker = &sGa5f
+var ListLoggingConfigurationsRequest_Limit = &shdP0
+
+var ListLoggingConfigurationsResponse = &sObKY
+var ListLoggingConfigurationsResponse_LoggingConfigurations = &s1GbC
+var ListLoggingConfigurationsResponse_NextMarker = &sjqkm
+
+var ListRateBasedRulesRequest = &s218S
+var ListRateBasedRulesRequest_NextMarker = &s4gdP
+var ListRateBasedRulesRequest_Limit = &sBi3K
+
+var ListRateBasedRulesResponse = &sqxnA
+var ListRateBasedRulesResponse_NextMarker = &sNgTO
+var ListRateBasedRulesResponse_Rules = &sddbu
+
+var ListRegexMatchSetsRequest = &sVKhX
+var ListRegexMatchSetsRequest_NextMarker = &si44t
+var ListRegexMatchSetsRequest_Limit = &s4yfF
+
+var ListRegexMatchSetsResponse = &sa84s
+var ListRegexMatchSetsResponse_NextMarker = &sH6pw
+var ListRegexMatchSetsResponse_RegexMatchSets = &sEJOs
+
+var ListRegexPatternSetsRequest = &saR5c
+var ListRegexPatternSetsRequest_NextMarker = &sOlrZ
+var ListRegexPatternSetsRequest_Limit = &s1ibv
+
+var ListRegexPatternSetsResponse = &sqnoZ
+var ListRegexPatternSetsResponse_NextMarker = &sdKjO
+var ListRegexPatternSetsResponse_RegexPatternSets = &sgixR
+
+var ListRuleGroupsRequest = &skIXW
+var ListRuleGroupsRequest_NextMarker = &swmIu
+var ListRuleGroupsRequest_Limit = &sD4TX
+
+var ListRuleGroupsResponse = &slf3j
+var ListRuleGroupsResponse_NextMarker = &syJEy
+var ListRuleGroupsResponse_RuleGroups = &sFZhb
+
+var ListRulesRequest = &sn7j3
+var ListRulesRequest_NextMarker = &sZWI8
+var ListRulesRequest_Limit = &s1hX2
+
+var ListRulesResponse = &sAQpE
+var ListRulesResponse_NextMarker = &snJMW
+var ListRulesResponse_Rules = &sPWBm
+
+var ListSizeConstraintSetsRequest = &s1HyY
+var ListSizeConstraintSetsRequest_NextMarker = &sy1AB
+var ListSizeConstraintSetsRequest_Limit = &s6M9s
+
+var ListSizeConstraintSetsResponse = &soTKZ
+var ListSizeConstraintSetsResponse_NextMarker = &sUdpF
+var ListSizeConstraintSetsResponse_SizeConstraintSets = &sWQC9
+
+var ListSqlInjectionMatchSetsRequest = &s8MO7
+var ListSqlInjectionMatchSetsRequest_NextMarker = &sOE5s
+var ListSqlInjectionMatchSetsRequest_Limit = &sojEJ
+
+var ListSqlInjectionMatchSetsResponse = &skcuc
+var ListSqlInjectionMatchSetsResponse_NextMarker = &s9YTz
+var ListSqlInjectionMatchSetsResponse_SqlInjectionMatchSets = &sLZ6X
+
+var ListSubscribedRuleGroupsRequest = &s8qCq
+var ListSubscribedRuleGroupsRequest_NextMarker = &s1dgQ
+var ListSubscribedRuleGroupsRequest_Limit = &szzfs
+
+var ListSubscribedRuleGroupsResponse = &sVhDw
+var ListSubscribedRuleGroupsResponse_NextMarker = &sOuLW
+var ListSubscribedRuleGroupsResponse_RuleGroups = &shNuL
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_NextMarker = &sigID
+var ListTagsForResourceRequest_Limit = &sgVMR
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_NextMarker = &sWAzk
+var ListTagsForResourceResponse_TagInfoForResource = &sNSyR
+
+var ListWebACLsRequest = &sXICd
+var ListWebACLsRequest_NextMarker = &sgarX
+var ListWebACLsRequest_Limit = &sLsvq
+
+var ListWebACLsResponse = &ssJPt
+var ListWebACLsResponse_NextMarker = &sswC2
+var ListWebACLsResponse_WebACLs = &s2QTx
+
+var ListXssMatchSetsRequest = &sRM4x
+var ListXssMatchSetsRequest_NextMarker = &s8GBv
+var ListXssMatchSetsRequest_Limit = &sCZBZ
+
+var ListXssMatchSetsResponse = &shbp1
+var ListXssMatchSetsResponse_NextMarker = &sIrKt
+var ListXssMatchSetsResponse_XssMatchSets = &spgqh
+
+var PutLoggingConfigurationRequest = &seXKg
+var PutLoggingConfigurationRequest_LoggingConfiguration = &s2kvr
+
+var PutLoggingConfigurationResponse = &scD4x
+var PutLoggingConfigurationResponse_LoggingConfiguration = &sfxOM
+
+var PutPermissionPolicyRequest = &sOtBJ
+var PutPermissionPolicyRequest_ResourceArn = &szjCj
+var PutPermissionPolicyRequest_Policy = &sMxXS
+
+var PutPermissionPolicyResponse = &sRyCb
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateByteMatchSetRequest = &sXWAI
+var UpdateByteMatchSetRequest_ByteMatchSetId = &s5cm7
+var UpdateByteMatchSetRequest_ChangeToken = &sulJ9
+var UpdateByteMatchSetRequest_Updates = &sGAzp
+
+var UpdateByteMatchSetResponse = &saicj
+var UpdateByteMatchSetResponse_ChangeToken = &svnQH
+
+var UpdateGeoMatchSetRequest = &sQBpa
+var UpdateGeoMatchSetRequest_GeoMatchSetId = &sJwGK
+var UpdateGeoMatchSetRequest_ChangeToken = &sLDwW
+var UpdateGeoMatchSetRequest_Updates = &sxZor
+
+var UpdateGeoMatchSetResponse = &sHbgp
+var UpdateGeoMatchSetResponse_ChangeToken = &sY84t
+
+var UpdateIPSetRequest = &sUfaI
+var UpdateIPSetRequest_IPSetId = &saxCb
+var UpdateIPSetRequest_ChangeToken = &s1Y6F
+var UpdateIPSetRequest_Updates = &s1Tvl
+
+var UpdateIPSetResponse = &s0RLs
+var UpdateIPSetResponse_ChangeToken = &sdQ47
+
+var UpdateRateBasedRuleRequest = &sUqJr
+var UpdateRateBasedRuleRequest_RuleId = &skcEW
+var UpdateRateBasedRuleRequest_ChangeToken = &sjg7f
+var UpdateRateBasedRuleRequest_Updates = &sonTQ
+var UpdateRateBasedRuleRequest_RateLimit = &s5Hp6
+
+var UpdateRateBasedRuleResponse = &sLEux
+var UpdateRateBasedRuleResponse_ChangeToken = &sD7BP
+
+var UpdateRegexMatchSetRequest = &sKWKm
+var UpdateRegexMatchSetRequest_RegexMatchSetId = &sNwbH
+var UpdateRegexMatchSetRequest_Updates = &s98H2
+var UpdateRegexMatchSetRequest_ChangeToken = &sKEXx
+
+var UpdateRegexMatchSetResponse = &srHVv
+var UpdateRegexMatchSetResponse_ChangeToken = &sOUUl
+
+var UpdateRegexPatternSetRequest = &shYRL
+var UpdateRegexPatternSetRequest_RegexPatternSetId = &s6AT6
+var UpdateRegexPatternSetRequest_Updates = &sfOPM
+var UpdateRegexPatternSetRequest_ChangeToken = &sasi2
+
+var UpdateRegexPatternSetResponse = &sCw4M
+var UpdateRegexPatternSetResponse_ChangeToken = &sAHmO
+
+var UpdateRuleGroupRequest = &sOeZ3
+var UpdateRuleGroupRequest_RuleGroupId = &s3xAp
+var UpdateRuleGroupRequest_Updates = &szrGU
+var UpdateRuleGroupRequest_ChangeToken = &sRci8
+
+var UpdateRuleGroupResponse = &scYe3
+var UpdateRuleGroupResponse_ChangeToken = &s1Uy9
+
+var UpdateRuleRequest = &sMEfN
+var UpdateRuleRequest_RuleId = &sdgvy
+var UpdateRuleRequest_ChangeToken = &svgbu
+var UpdateRuleRequest_Updates = &sTcGu
+
+var UpdateRuleResponse = &sI8F1
+var UpdateRuleResponse_ChangeToken = &sSbHN
+
+var UpdateSizeConstraintSetRequest = &ssyTI
+var UpdateSizeConstraintSetRequest_SizeConstraintSetId = &sw0yJ
+var UpdateSizeConstraintSetRequest_ChangeToken = &s1Vho
+var UpdateSizeConstraintSetRequest_Updates = &s0aHl
+
+var UpdateSizeConstraintSetResponse = &sw5bj
+var UpdateSizeConstraintSetResponse_ChangeToken = &sWR1b
+
+var UpdateSqlInjectionMatchSetRequest = &sw95K
+var UpdateSqlInjectionMatchSetRequest_SqlInjectionMatchSetId = &sNLJr
+var UpdateSqlInjectionMatchSetRequest_ChangeToken = &sj5XY
+var UpdateSqlInjectionMatchSetRequest_Updates = &sueon
+
+var UpdateSqlInjectionMatchSetResponse = &s0rO3
+var UpdateSqlInjectionMatchSetResponse_ChangeToken = &sHaiM
+
+var UpdateWebACLRequest = &sw4GP
+var UpdateWebACLRequest_WebACLId = &seKSe
+var UpdateWebACLRequest_ChangeToken = &shVTl
+var UpdateWebACLRequest_Updates = &s6BGM
+var UpdateWebACLRequest_DefaultAction = &sSsmj
+
+var UpdateWebACLResponse = &s1Cyh
+var UpdateWebACLResponse_ChangeToken = &sHU4R
+
+var UpdateXssMatchSetRequest = &sScb8
+var UpdateXssMatchSetRequest_XssMatchSetId = &sD7jm
+var UpdateXssMatchSetRequest_ChangeToken = &skd0Q
+var UpdateXssMatchSetRequest_Updates = &skPMT
+
+var UpdateXssMatchSetResponse = &sYeOA
+var UpdateXssMatchSetResponse_ChangeToken = &sa00D
+
+var AWSWAF_20150824 = &smithy.ServiceSchema{Schema: &sI8uv, Version: "2015-08-24"}

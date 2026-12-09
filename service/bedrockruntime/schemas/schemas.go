@@ -7,4597 +7,3835 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eApplyGuardrail                                                                        smithy.SchemaExtensions
-	eConverse                                                                              smithy.SchemaExtensions
-	eConverseStream                                                                        smithy.SchemaExtensions
-	eCountTokens                                                                           smithy.SchemaExtensions
-	eGetAsyncInvoke                                                                        smithy.SchemaExtensions
-	eInvokeGuardrailChecks                                                                 smithy.SchemaExtensions
-	eInvokeModel                                                                           smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStream                                                    smithy.SchemaExtensions
-	eInvokeModelWithResponseStream                                                         smithy.SchemaExtensions
-	eListAsyncInvokes                                                                      smithy.SchemaExtensions
-	eStartAsyncInvoke                                                                      smithy.SchemaExtensions
-	e_AmazonBedrockFrontendService                                                         smithy.SchemaExtensions
-	eAccessDeniedException                                                                 smithy.SchemaExtensions
-	eAccessDeniedException_message                                                         smithy.SchemaExtensions
-	e_AccountId                                                                            smithy.SchemaExtensions
-	e_AdditionalModelResponseFieldPaths                                                    smithy.SchemaExtensions
-	e_AdditionalModelResponseFieldPaths_member                                             smithy.SchemaExtensions
-	eAnyToolChoice                                                                         smithy.SchemaExtensions
-	eAppliedGuardrailDetails                                                               smithy.SchemaExtensions
-	eAppliedGuardrailDetails_guardrailId                                                   smithy.SchemaExtensions
-	eAppliedGuardrailDetails_guardrailVersion                                              smithy.SchemaExtensions
-	eAppliedGuardrailDetails_guardrailArn                                                  smithy.SchemaExtensions
-	eAppliedGuardrailDetails_guardrailOrigin                                               smithy.SchemaExtensions
-	eAppliedGuardrailDetails_guardrailOwnership                                            smithy.SchemaExtensions
-	e_AsyncInvokeArn                                                                       smithy.SchemaExtensions
-	e_AsyncInvokeIdempotencyToken                                                          smithy.SchemaExtensions
-	e_AsyncInvokeIdentifier                                                                smithy.SchemaExtensions
-	e_AsyncInvokeMessage                                                                   smithy.SchemaExtensions
-	eAsyncInvokeOutputDataConfig                                                           smithy.SchemaExtensions
-	eAsyncInvokeOutputDataConfig_s3OutputDataConfig                                        smithy.SchemaExtensions
-	eAsyncInvokeS3OutputDataConfig                                                         smithy.SchemaExtensions
-	eAsyncInvokeS3OutputDataConfig_s3Uri                                                   smithy.SchemaExtensions
-	eAsyncInvokeS3OutputDataConfig_kmsKeyId                                                smithy.SchemaExtensions
-	eAsyncInvokeS3OutputDataConfig_bucketOwner                                             smithy.SchemaExtensions
-	eAsyncInvokeStatus                                                                     smithy.SchemaExtensions
-	eAsyncInvokeStatus_IN_PROGRESS                                                         smithy.SchemaExtensions
-	eAsyncInvokeStatus_COMPLETED                                                           smithy.SchemaExtensions
-	eAsyncInvokeStatus_FAILED                                                              smithy.SchemaExtensions
-	e_AsyncInvokeSummaries                                                                 smithy.SchemaExtensions
-	e_AsyncInvokeSummaries_member                                                          smithy.SchemaExtensions
-	eAsyncInvokeSummary                                                                    smithy.SchemaExtensions
-	eAsyncInvokeSummary_invocationArn                                                      smithy.SchemaExtensions
-	eAsyncInvokeSummary_modelArn                                                           smithy.SchemaExtensions
-	eAsyncInvokeSummary_clientRequestToken                                                 smithy.SchemaExtensions
-	eAsyncInvokeSummary_status                                                             smithy.SchemaExtensions
-	eAsyncInvokeSummary_failureMessage                                                     smithy.SchemaExtensions
-	eAsyncInvokeSummary_submitTime                                                         smithy.SchemaExtensions
-	eAsyncInvokeSummary_lastModifiedTime                                                   smithy.SchemaExtensions
-	eAsyncInvokeSummary_endTime                                                            smithy.SchemaExtensions
-	eAsyncInvokeSummary_outputDataConfig                                                   smithy.SchemaExtensions
-	eAudioBlock                                                                            smithy.SchemaExtensions
-	eAudioBlock_format                                                                     smithy.SchemaExtensions
-	eAudioBlock_source                                                                     smithy.SchemaExtensions
-	eAudioBlock_error                                                                      smithy.SchemaExtensions
-	eAudioFormat                                                                           smithy.SchemaExtensions
-	eAudioFormat_MP3                                                                       smithy.SchemaExtensions
-	eAudioFormat_OPUS                                                                      smithy.SchemaExtensions
-	eAudioFormat_WAV                                                                       smithy.SchemaExtensions
-	eAudioFormat_AAC                                                                       smithy.SchemaExtensions
-	eAudioFormat_FLAC                                                                      smithy.SchemaExtensions
-	eAudioFormat_MP4                                                                       smithy.SchemaExtensions
-	eAudioFormat_OGG                                                                       smithy.SchemaExtensions
-	eAudioFormat_MKV                                                                       smithy.SchemaExtensions
-	eAudioFormat_MKA                                                                       smithy.SchemaExtensions
-	eAudioFormat_X_AAC                                                                     smithy.SchemaExtensions
-	eAudioFormat_M4A                                                                       smithy.SchemaExtensions
-	eAudioFormat_MPEG                                                                      smithy.SchemaExtensions
-	eAudioFormat_MPGA                                                                      smithy.SchemaExtensions
-	eAudioFormat_PCM                                                                       smithy.SchemaExtensions
-	eAudioFormat_WEBM                                                                      smithy.SchemaExtensions
-	eAudioSource                                                                           smithy.SchemaExtensions
-	eAudioSource_bytes                                                                     smithy.SchemaExtensions
-	eAudioSource_s3Location                                                                smithy.SchemaExtensions
-	e_AutomatedReasoningRuleIdentifier                                                     smithy.SchemaExtensions
-	eAutoToolChoice                                                                        smithy.SchemaExtensions
-	eBidirectionalInputPayloadPart                                                         smithy.SchemaExtensions
-	eBidirectionalInputPayloadPart_bytes                                                   smithy.SchemaExtensions
-	eBidirectionalOutputPayloadPart                                                        smithy.SchemaExtensions
-	eBidirectionalOutputPayloadPart_bytes                                                  smithy.SchemaExtensions
-	e_Body                                                                                 smithy.SchemaExtensions
-	eCacheDetail                                                                           smithy.SchemaExtensions
-	eCacheDetail_ttl                                                                       smithy.SchemaExtensions
-	eCacheDetail_inputTokens                                                               smithy.SchemaExtensions
-	e_CacheDetailsList                                                                     smithy.SchemaExtensions
-	e_CacheDetailsList_member                                                              smithy.SchemaExtensions
-	eCachePointBlock                                                                       smithy.SchemaExtensions
-	eCachePointBlock_type                                                                  smithy.SchemaExtensions
-	eCachePointBlock_ttl                                                                   smithy.SchemaExtensions
-	eCachePointType                                                                        smithy.SchemaExtensions
-	eCachePointType_DEFAULT                                                                smithy.SchemaExtensions
-	eCacheTTL                                                                              smithy.SchemaExtensions
-	eCacheTTL_FIVE_MINUTES                                                                 smithy.SchemaExtensions
-	eCacheTTL_ONE_HOUR                                                                     smithy.SchemaExtensions
-	eCitation                                                                              smithy.SchemaExtensions
-	eCitation_title                                                                        smithy.SchemaExtensions
-	eCitation_source                                                                       smithy.SchemaExtensions
-	eCitation_sourceContent                                                                smithy.SchemaExtensions
-	eCitation_location                                                                     smithy.SchemaExtensions
-	eCitationGeneratedContent                                                              smithy.SchemaExtensions
-	eCitationGeneratedContent_text                                                         smithy.SchemaExtensions
-	e_CitationGeneratedContentList                                                         smithy.SchemaExtensions
-	e_CitationGeneratedContentList_member                                                  smithy.SchemaExtensions
-	eCitationLocation                                                                      smithy.SchemaExtensions
-	eCitationLocation_web                                                                  smithy.SchemaExtensions
-	eCitationLocation_documentChar                                                         smithy.SchemaExtensions
-	eCitationLocation_documentPage                                                         smithy.SchemaExtensions
-	eCitationLocation_documentChunk                                                        smithy.SchemaExtensions
-	eCitationLocation_searchResultLocation                                                 smithy.SchemaExtensions
-	e_Citations                                                                            smithy.SchemaExtensions
-	e_Citations_member                                                                     smithy.SchemaExtensions
-	eCitationsConfig                                                                       smithy.SchemaExtensions
-	eCitationsConfig_enabled                                                               smithy.SchemaExtensions
-	eCitationsContentBlock                                                                 smithy.SchemaExtensions
-	eCitationsContentBlock_content                                                         smithy.SchemaExtensions
-	eCitationsContentBlock_citations                                                       smithy.SchemaExtensions
-	eCitationsDelta                                                                        smithy.SchemaExtensions
-	eCitationsDelta_title                                                                  smithy.SchemaExtensions
-	eCitationsDelta_source                                                                 smithy.SchemaExtensions
-	eCitationsDelta_sourceContent                                                          smithy.SchemaExtensions
-	eCitationsDelta_location                                                               smithy.SchemaExtensions
-	eCitationSourceContent                                                                 smithy.SchemaExtensions
-	eCitationSourceContent_text                                                            smithy.SchemaExtensions
-	eCitationSourceContentDelta                                                            smithy.SchemaExtensions
-	eCitationSourceContentDelta_text                                                       smithy.SchemaExtensions
-	e_CitationSourceContentList                                                            smithy.SchemaExtensions
-	e_CitationSourceContentList_member                                                     smithy.SchemaExtensions
-	e_CitationSourceContentListDelta                                                       smithy.SchemaExtensions
-	e_CitationSourceContentListDelta_member                                                smithy.SchemaExtensions
-	eConflictException                                                                     smithy.SchemaExtensions
-	eConflictException_message                                                             smithy.SchemaExtensions
-	eContentBlock                                                                          smithy.SchemaExtensions
-	eContentBlock_text                                                                     smithy.SchemaExtensions
-	eContentBlock_image                                                                    smithy.SchemaExtensions
-	eContentBlock_document                                                                 smithy.SchemaExtensions
-	eContentBlock_video                                                                    smithy.SchemaExtensions
-	eContentBlock_audio                                                                    smithy.SchemaExtensions
-	eContentBlock_toolUse                                                                  smithy.SchemaExtensions
-	eContentBlock_toolResult                                                               smithy.SchemaExtensions
-	eContentBlock_guardContent                                                             smithy.SchemaExtensions
-	eContentBlock_cachePoint                                                               smithy.SchemaExtensions
-	eContentBlock_reasoningContent                                                         smithy.SchemaExtensions
-	eContentBlock_citationsContent                                                         smithy.SchemaExtensions
-	eContentBlock_searchResult                                                             smithy.SchemaExtensions
-	eContentBlock_toolAddition                                                             smithy.SchemaExtensions
-	eContentBlock_toolRemoval                                                              smithy.SchemaExtensions
-	eContentBlockDelta                                                                     smithy.SchemaExtensions
-	eContentBlockDelta_text                                                                smithy.SchemaExtensions
-	eContentBlockDelta_toolUse                                                             smithy.SchemaExtensions
-	eContentBlockDelta_toolResult                                                          smithy.SchemaExtensions
-	eContentBlockDelta_reasoningContent                                                    smithy.SchemaExtensions
-	eContentBlockDelta_citation                                                            smithy.SchemaExtensions
-	eContentBlockDelta_image                                                               smithy.SchemaExtensions
-	eContentBlockDeltaEvent                                                                smithy.SchemaExtensions
-	eContentBlockDeltaEvent_delta                                                          smithy.SchemaExtensions
-	eContentBlockDeltaEvent_contentBlockIndex                                              smithy.SchemaExtensions
-	e_ContentBlocks                                                                        smithy.SchemaExtensions
-	e_ContentBlocks_member                                                                 smithy.SchemaExtensions
-	eContentBlockStart                                                                     smithy.SchemaExtensions
-	eContentBlockStart_toolUse                                                             smithy.SchemaExtensions
-	eContentBlockStart_toolResult                                                          smithy.SchemaExtensions
-	eContentBlockStart_image                                                               smithy.SchemaExtensions
-	eContentBlockStartEvent                                                                smithy.SchemaExtensions
-	eContentBlockStartEvent_start                                                          smithy.SchemaExtensions
-	eContentBlockStartEvent_contentBlockIndex                                              smithy.SchemaExtensions
-	eContentBlockStopEvent                                                                 smithy.SchemaExtensions
-	eContentBlockStopEvent_contentBlockIndex                                               smithy.SchemaExtensions
-	e_ConversationalModelId                                                                smithy.SchemaExtensions
-	eConversationRole                                                                      smithy.SchemaExtensions
-	eConversationRole_USER                                                                 smithy.SchemaExtensions
-	eConversationRole_ASSISTANT                                                            smithy.SchemaExtensions
-	eConversationRole_SYSTEM                                                               smithy.SchemaExtensions
-	eConverseMetrics                                                                       smithy.SchemaExtensions
-	eConverseMetrics_latencyMs                                                             smithy.SchemaExtensions
-	eConverseOutput                                                                        smithy.SchemaExtensions
-	eConverseOutput_message                                                                smithy.SchemaExtensions
-	eConverseStreamMetadataEvent                                                           smithy.SchemaExtensions
-	eConverseStreamMetadataEvent_usage                                                     smithy.SchemaExtensions
-	eConverseStreamMetadataEvent_metrics                                                   smithy.SchemaExtensions
-	eConverseStreamMetadataEvent_trace                                                     smithy.SchemaExtensions
-	eConverseStreamMetadataEvent_performanceConfig                                         smithy.SchemaExtensions
-	eConverseStreamMetadataEvent_serviceTier                                               smithy.SchemaExtensions
-	eConverseStreamMetrics                                                                 smithy.SchemaExtensions
-	eConverseStreamMetrics_latencyMs                                                       smithy.SchemaExtensions
-	eConverseStreamOutput                                                                  smithy.SchemaExtensions
-	eConverseStreamOutput_messageStart                                                     smithy.SchemaExtensions
-	eConverseStreamOutput_contentBlockStart                                                smithy.SchemaExtensions
-	eConverseStreamOutput_contentBlockDelta                                                smithy.SchemaExtensions
-	eConverseStreamOutput_contentBlockStop                                                 smithy.SchemaExtensions
-	eConverseStreamOutput_messageStop                                                      smithy.SchemaExtensions
-	eConverseStreamOutput_metadata                                                         smithy.SchemaExtensions
-	eConverseStreamOutput_internalServerException                                          smithy.SchemaExtensions
-	eConverseStreamOutput_modelStreamErrorException                                        smithy.SchemaExtensions
-	eConverseStreamOutput_validationException                                              smithy.SchemaExtensions
-	eConverseStreamOutput_throttlingException                                              smithy.SchemaExtensions
-	eConverseStreamOutput_serviceUnavailableException                                      smithy.SchemaExtensions
-	eConverseStreamTrace                                                                   smithy.SchemaExtensions
-	eConverseStreamTrace_guardrail                                                         smithy.SchemaExtensions
-	eConverseStreamTrace_promptRouter                                                      smithy.SchemaExtensions
-	eConverseTokensRequest                                                                 smithy.SchemaExtensions
-	eConverseTokensRequest_messages                                                        smithy.SchemaExtensions
-	eConverseTokensRequest_system                                                          smithy.SchemaExtensions
-	eConverseTokensRequest_toolConfig                                                      smithy.SchemaExtensions
-	eConverseTokensRequest_additionalModelRequestFields                                    smithy.SchemaExtensions
-	eConverseTrace                                                                         smithy.SchemaExtensions
-	eConverseTrace_guardrail                                                               smithy.SchemaExtensions
-	eConverseTrace_promptRouter                                                            smithy.SchemaExtensions
-	eCountTokensInput                                                                      smithy.SchemaExtensions
-	eCountTokensInput_invokeModel                                                          smithy.SchemaExtensions
-	eCountTokensInput_converse                                                             smithy.SchemaExtensions
-	eDocumentBlock                                                                         smithy.SchemaExtensions
-	eDocumentBlock_format                                                                  smithy.SchemaExtensions
-	eDocumentBlock_name                                                                    smithy.SchemaExtensions
-	eDocumentBlock_source                                                                  smithy.SchemaExtensions
-	eDocumentBlock_context                                                                 smithy.SchemaExtensions
-	eDocumentBlock_citations                                                               smithy.SchemaExtensions
-	eDocumentCharLocation                                                                  smithy.SchemaExtensions
-	eDocumentCharLocation_documentIndex                                                    smithy.SchemaExtensions
-	eDocumentCharLocation_start                                                            smithy.SchemaExtensions
-	eDocumentCharLocation_end                                                              smithy.SchemaExtensions
-	eDocumentChunkLocation                                                                 smithy.SchemaExtensions
-	eDocumentChunkLocation_documentIndex                                                   smithy.SchemaExtensions
-	eDocumentChunkLocation_start                                                           smithy.SchemaExtensions
-	eDocumentChunkLocation_end                                                             smithy.SchemaExtensions
-	eDocumentContentBlock                                                                  smithy.SchemaExtensions
-	eDocumentContentBlock_text                                                             smithy.SchemaExtensions
-	e_DocumentContentBlocks                                                                smithy.SchemaExtensions
-	e_DocumentContentBlocks_member                                                         smithy.SchemaExtensions
-	eDocumentFormat                                                                        smithy.SchemaExtensions
-	eDocumentFormat_PDF                                                                    smithy.SchemaExtensions
-	eDocumentFormat_CSV                                                                    smithy.SchemaExtensions
-	eDocumentFormat_DOC                                                                    smithy.SchemaExtensions
-	eDocumentFormat_DOCX                                                                   smithy.SchemaExtensions
-	eDocumentFormat_XLS                                                                    smithy.SchemaExtensions
-	eDocumentFormat_XLSX                                                                   smithy.SchemaExtensions
-	eDocumentFormat_HTML                                                                   smithy.SchemaExtensions
-	eDocumentFormat_TXT                                                                    smithy.SchemaExtensions
-	eDocumentFormat_MD                                                                     smithy.SchemaExtensions
-	eDocumentPageLocation                                                                  smithy.SchemaExtensions
-	eDocumentPageLocation_documentIndex                                                    smithy.SchemaExtensions
-	eDocumentPageLocation_start                                                            smithy.SchemaExtensions
-	eDocumentPageLocation_end                                                              smithy.SchemaExtensions
-	eDocumentSource                                                                        smithy.SchemaExtensions
-	eDocumentSource_bytes                                                                  smithy.SchemaExtensions
-	eDocumentSource_s3Location                                                             smithy.SchemaExtensions
-	eDocumentSource_text                                                                   smithy.SchemaExtensions
-	eDocumentSource_content                                                                smithy.SchemaExtensions
-	eErrorBlock                                                                            smithy.SchemaExtensions
-	eErrorBlock_message                                                                    smithy.SchemaExtensions
-	e_FoundationModelVersionIdentifier                                                     smithy.SchemaExtensions
-	eGuardrailAction                                                                       smithy.SchemaExtensions
-	eGuardrailAction_NONE                                                                  smithy.SchemaExtensions
-	eGuardrailAction_GUARDRAIL_INTERVENED                                                  smithy.SchemaExtensions
-	e_GuardrailArn                                                                         smithy.SchemaExtensions
-	eGuardrailAssessment                                                                   smithy.SchemaExtensions
-	eGuardrailAssessment_topicPolicy                                                       smithy.SchemaExtensions
-	eGuardrailAssessment_contentPolicy                                                     smithy.SchemaExtensions
-	eGuardrailAssessment_wordPolicy                                                        smithy.SchemaExtensions
-	eGuardrailAssessment_sensitiveInformationPolicy                                        smithy.SchemaExtensions
-	eGuardrailAssessment_contextualGroundingPolicy                                         smithy.SchemaExtensions
-	eGuardrailAssessment_automatedReasoningPolicy                                          smithy.SchemaExtensions
-	eGuardrailAssessment_invocationMetrics                                                 smithy.SchemaExtensions
-	eGuardrailAssessment_appliedGuardrailDetails                                           smithy.SchemaExtensions
-	e_GuardrailAssessmentList                                                              smithy.SchemaExtensions
-	e_GuardrailAssessmentList_member                                                       smithy.SchemaExtensions
-	e_GuardrailAssessmentListMap                                                           smithy.SchemaExtensions
-	e_GuardrailAssessmentListMap_key                                                       smithy.SchemaExtensions
-	e_GuardrailAssessmentListMap_value                                                     smithy.SchemaExtensions
-	e_GuardrailAssessmentMap                                                               smithy.SchemaExtensions
-	e_GuardrailAssessmentMap_key                                                           smithy.SchemaExtensions
-	e_GuardrailAssessmentMap_value                                                         smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningDifferenceScenarioList                                    smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningDifferenceScenarioList_member                             smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningFinding                                                    smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningFinding_valid                                              smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningFinding_invalid                                            smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningFinding_satisfiable                                        smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningFinding_impossible                                         smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningFinding_translationAmbiguous                               smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningFinding_tooComplex                                         smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningFinding_noTranslations                                     smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningFindingList                                               smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningFindingList_member                                        smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningImpossibleFinding                                          smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningImpossibleFinding_translation                              smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningImpossibleFinding_contradictingRules                       smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningImpossibleFinding_logicWarning                             smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningInputTextReference                                         smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningInputTextReference_text                                    smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningInputTextReferenceList                                    smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningInputTextReferenceList_member                             smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningInvalidFinding                                             smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningInvalidFinding_translation                                 smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningInvalidFinding_contradictingRules                          smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningInvalidFinding_logicWarning                                smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningLogicWarning                                               smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningLogicWarning_type                                          smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningLogicWarning_premises                                      smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningLogicWarning_claims                                        smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningLogicWarningType                                           smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningLogicWarningType_ALWAYS_FALSE                              smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningLogicWarningType_ALWAYS_TRUE                               smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningNoTranslationsFinding                                      smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningPoliciesProcessed                                         smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningPolicyAssessment                                           smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningPolicyAssessment_findings                                  smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningPolicyUnitsProcessed                                      smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningPolicyVersionArn                                          smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningRule                                                       smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningRule_identifier                                            smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningRule_policyVersionArn                                      smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningRuleList                                                  smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningRuleList_member                                           smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningSatisfiableFinding                                         smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningSatisfiableFinding_translation                             smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningSatisfiableFinding_claimsTrueScenario                      smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningSatisfiableFinding_claimsFalseScenario                     smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningSatisfiableFinding_logicWarning                            smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningScenario                                                   smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningScenario_statements                                        smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningStatement                                                  smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningStatement_logic                                            smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningStatement_naturalLanguage                                  smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningStatementList                                             smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningStatementList_member                                      smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningStatementLogicContent                                     smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningStatementNaturalLanguageContent                           smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTooComplexFinding                                          smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslation                                                smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslation_premises                                       smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslation_claims                                         smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslation_untranslatedPremises                           smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslation_untranslatedClaims                             smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslation_confidence                                     smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslationAmbiguousFinding                                smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslationAmbiguousFinding_options                        smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslationAmbiguousFinding_differenceScenarios            smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningTranslationConfidence                                     smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningTranslationList                                           smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningTranslationList_member                                    smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslationOption                                          smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningTranslationOption_translations                             smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningTranslationOptionList                                     smithy.SchemaExtensions
-	e_GuardrailAutomatedReasoningTranslationOptionList_member                              smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningValidFinding                                               smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningValidFinding_translation                                   smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningValidFinding_claimsTrueScenario                            smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningValidFinding_supportingRules                               smithy.SchemaExtensions
-	eGuardrailAutomatedReasoningValidFinding_logicWarning                                  smithy.SchemaExtensions
-	eGuardrailChecksConfig                                                                 smithy.SchemaExtensions
-	eGuardrailChecksConfig_contentFilter                                                   smithy.SchemaExtensions
-	eGuardrailChecksConfig_promptAttack                                                    smithy.SchemaExtensions
-	eGuardrailChecksConfig_sensitiveInformation                                            smithy.SchemaExtensions
-	eGuardrailChecksContentBlock                                                           smithy.SchemaExtensions
-	eGuardrailChecksContentBlock_text                                                      smithy.SchemaExtensions
-	e_GuardrailChecksContentBlockList                                                      smithy.SchemaExtensions
-	e_GuardrailChecksContentBlockList_member                                               smithy.SchemaExtensions
-	eGuardrailChecksContentFilterCategory                                                  smithy.SchemaExtensions
-	eGuardrailChecksContentFilterCategory_VIOLENCE                                         smithy.SchemaExtensions
-	eGuardrailChecksContentFilterCategory_HATE                                             smithy.SchemaExtensions
-	eGuardrailChecksContentFilterCategory_SEXUAL                                           smithy.SchemaExtensions
-	eGuardrailChecksContentFilterCategory_MISCONDUCT                                       smithy.SchemaExtensions
-	eGuardrailChecksContentFilterCategory_INSULTS                                          smithy.SchemaExtensions
-	eGuardrailChecksContentFilterCategoryConfig                                            smithy.SchemaExtensions
-	eGuardrailChecksContentFilterCategoryConfig_category                                   smithy.SchemaExtensions
-	e_GuardrailChecksContentFilterCategoryConfigList                                       smithy.SchemaExtensions
-	e_GuardrailChecksContentFilterCategoryConfigList_member                                smithy.SchemaExtensions
-	eGuardrailChecksContentFilterConfig                                                    smithy.SchemaExtensions
-	eGuardrailChecksContentFilterConfig_categories                                         smithy.SchemaExtensions
-	eGuardrailChecksContentFilterResult                                                    smithy.SchemaExtensions
-	eGuardrailChecksContentFilterResult_results                                            smithy.SchemaExtensions
-	eGuardrailChecksContentFilterResultEntry                                               smithy.SchemaExtensions
-	eGuardrailChecksContentFilterResultEntry_category                                      smithy.SchemaExtensions
-	eGuardrailChecksContentFilterResultEntry_severityScore                                 smithy.SchemaExtensions
-	e_GuardrailChecksContentFilterResultList                                               smithy.SchemaExtensions
-	e_GuardrailChecksContentFilterResultList_member                                        smithy.SchemaExtensions
-	eGuardrailChecksContentFilterUsage                                                     smithy.SchemaExtensions
-	eGuardrailChecksContentFilterUsage_textUnits                                           smithy.SchemaExtensions
-	eGuardrailChecksMessage                                                                smithy.SchemaExtensions
-	eGuardrailChecksMessage_role                                                           smithy.SchemaExtensions
-	eGuardrailChecksMessage_content                                                        smithy.SchemaExtensions
-	e_GuardrailChecksMessageList                                                           smithy.SchemaExtensions
-	e_GuardrailChecksMessageList_member                                                    smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackCategory                                                   smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackCategory_JAILBREAK                                         smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackCategory_PROMPT_INJECTION                                  smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackCategory_PROMPT_LEAKAGE                                    smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackCategoryConfig                                             smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackCategoryConfig_category                                    smithy.SchemaExtensions
-	e_GuardrailChecksPromptAttackCategoryConfigList                                        smithy.SchemaExtensions
-	e_GuardrailChecksPromptAttackCategoryConfigList_member                                 smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackConfig                                                     smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackConfig_categories                                          smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackResult                                                     smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackResult_results                                             smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackResultEntry                                                smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackResultEntry_category                                       smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackResultEntry_severityScore                                  smithy.SchemaExtensions
-	e_GuardrailChecksPromptAttackResultList                                                smithy.SchemaExtensions
-	e_GuardrailChecksPromptAttackResultList_member                                         smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackUsage                                                      smithy.SchemaExtensions
-	eGuardrailChecksPromptAttackUsage_textUnits                                            smithy.SchemaExtensions
-	eGuardrailChecksResults                                                                smithy.SchemaExtensions
-	eGuardrailChecksResults_contentFilter                                                  smithy.SchemaExtensions
-	eGuardrailChecksResults_promptAttack                                                   smithy.SchemaExtensions
-	eGuardrailChecksResults_sensitiveInformation                                           smithy.SchemaExtensions
-	eGuardrailChecksRole                                                                   smithy.SchemaExtensions
-	eGuardrailChecksRole_USER                                                              smithy.SchemaExtensions
-	eGuardrailChecksRole_ASSISTANT                                                         smithy.SchemaExtensions
-	eGuardrailChecksRole_SYSTEM                                                            smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationConfig                                             smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationConfig_entities                                    smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityConfig                                       smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityConfig_type                                  smithy.SchemaExtensions
-	e_GuardrailChecksSensitiveInformationEntityConfigList                                  smithy.SchemaExtensions
-	e_GuardrailChecksSensitiveInformationEntityConfigList_member                           smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType                                         smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_ADDRESS                                 smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_AGE                                     smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_AWS_ACCESS_KEY                          smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_AWS_SECRET_KEY                          smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_CA_HEALTH_NUMBER                        smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_CA_SOCIAL_INSURANCE_NUMBER              smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_CVV                   smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_EXPIRY                smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_NUMBER                smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_DRIVER_ID                               smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_EMAIL                                   smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER       smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_IP_ADDRESS                              smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_LICENSE_PLATE                           smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_MAC_ADDRESS                             smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_NAME                                    smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_PASSWORD                                smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_PHONE                                   smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_PIN                                     smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_SWIFT_CODE                              smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER       smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_INSURANCE_NUMBER            smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER     smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_URL                                     smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_USERNAME                                smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_US_BANK_ACCOUNT_NUMBER                  smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_US_BANK_ROUTING_NUMBER                  smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_US_PASSPORT_NUMBER                      smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_US_SOCIAL_SECURITY_NUMBER               smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationEntityType_VEHICLE_IDENTIFICATION_NUMBER           smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationResult                                             smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationResult_results                                     smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationResult_truncated                                   smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationResultEntry                                        smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationResultEntry_type                                   smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationResultEntry_confidenceScore                        smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationResultEntry_beginOffset                            smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationResultEntry_endOffset                              smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationResultEntry_messageIndex                           smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationResultEntry_contentIndex                           smithy.SchemaExtensions
-	e_GuardrailChecksSensitiveInformationResultList                                        smithy.SchemaExtensions
-	e_GuardrailChecksSensitiveInformationResultList_member                                 smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationUsage                                              smithy.SchemaExtensions
-	eGuardrailChecksSensitiveInformationUsage_textUnits                                    smithy.SchemaExtensions
-	e_GuardrailChecksTextContent                                                           smithy.SchemaExtensions
-	eGuardrailChecksUsageResults                                                           smithy.SchemaExtensions
-	eGuardrailChecksUsageResults_contentFilter                                             smithy.SchemaExtensions
-	eGuardrailChecksUsageResults_promptAttack                                              smithy.SchemaExtensions
-	eGuardrailChecksUsageResults_sensitiveInformation                                      smithy.SchemaExtensions
-	eGuardrailConfiguration                                                                smithy.SchemaExtensions
-	eGuardrailConfiguration_guardrailIdentifier                                            smithy.SchemaExtensions
-	eGuardrailConfiguration_guardrailVersion                                               smithy.SchemaExtensions
-	eGuardrailConfiguration_trace                                                          smithy.SchemaExtensions
-	eGuardrailContentBlock                                                                 smithy.SchemaExtensions
-	eGuardrailContentBlock_text                                                            smithy.SchemaExtensions
-	eGuardrailContentBlock_image                                                           smithy.SchemaExtensions
-	e_GuardrailContentBlockList                                                            smithy.SchemaExtensions
-	e_GuardrailContentBlockList_member                                                     smithy.SchemaExtensions
-	eGuardrailContentFilter                                                                smithy.SchemaExtensions
-	eGuardrailContentFilter_type                                                           smithy.SchemaExtensions
-	eGuardrailContentFilter_confidence                                                     smithy.SchemaExtensions
-	eGuardrailContentFilter_filterStrength                                                 smithy.SchemaExtensions
-	eGuardrailContentFilter_action                                                         smithy.SchemaExtensions
-	eGuardrailContentFilter_detected                                                       smithy.SchemaExtensions
-	eGuardrailContentFilterConfidence                                                      smithy.SchemaExtensions
-	eGuardrailContentFilterConfidence_NONE                                                 smithy.SchemaExtensions
-	eGuardrailContentFilterConfidence_LOW                                                  smithy.SchemaExtensions
-	eGuardrailContentFilterConfidence_MEDIUM                                               smithy.SchemaExtensions
-	eGuardrailContentFilterConfidence_HIGH                                                 smithy.SchemaExtensions
-	e_GuardrailContentFilterList                                                           smithy.SchemaExtensions
-	e_GuardrailContentFilterList_member                                                    smithy.SchemaExtensions
-	eGuardrailContentFilterStrength                                                        smithy.SchemaExtensions
-	eGuardrailContentFilterStrength_NONE                                                   smithy.SchemaExtensions
-	eGuardrailContentFilterStrength_LOW                                                    smithy.SchemaExtensions
-	eGuardrailContentFilterStrength_MEDIUM                                                 smithy.SchemaExtensions
-	eGuardrailContentFilterStrength_HIGH                                                   smithy.SchemaExtensions
-	eGuardrailContentFilterType                                                            smithy.SchemaExtensions
-	eGuardrailContentFilterType_INSULTS                                                    smithy.SchemaExtensions
-	eGuardrailContentFilterType_HATE                                                       smithy.SchemaExtensions
-	eGuardrailContentFilterType_SEXUAL                                                     smithy.SchemaExtensions
-	eGuardrailContentFilterType_VIOLENCE                                                   smithy.SchemaExtensions
-	eGuardrailContentFilterType_MISCONDUCT                                                 smithy.SchemaExtensions
-	eGuardrailContentFilterType_PROMPT_ATTACK                                              smithy.SchemaExtensions
-	eGuardrailContentPolicyAction                                                          smithy.SchemaExtensions
-	eGuardrailContentPolicyAction_BLOCKED                                                  smithy.SchemaExtensions
-	eGuardrailContentPolicyAction_NONE                                                     smithy.SchemaExtensions
-	eGuardrailContentPolicyAssessment                                                      smithy.SchemaExtensions
-	eGuardrailContentPolicyAssessment_filters                                              smithy.SchemaExtensions
-	e_GuardrailContentPolicyImageUnitsProcessed                                            smithy.SchemaExtensions
-	e_GuardrailContentPolicyUnitsProcessed                                                 smithy.SchemaExtensions
-	eGuardrailContentQualifier                                                             smithy.SchemaExtensions
-	eGuardrailContentQualifier_GROUNDING_SOURCE                                            smithy.SchemaExtensions
-	eGuardrailContentQualifier_QUERY                                                       smithy.SchemaExtensions
-	eGuardrailContentQualifier_GUARD_CONTENT                                               smithy.SchemaExtensions
-	e_GuardrailContentQualifierList                                                        smithy.SchemaExtensions
-	e_GuardrailContentQualifierList_member                                                 smithy.SchemaExtensions
-	eGuardrailContentSource                                                                smithy.SchemaExtensions
-	eGuardrailContentSource_INPUT                                                          smithy.SchemaExtensions
-	eGuardrailContentSource_OUTPUT                                                         smithy.SchemaExtensions
-	eGuardrailContextualGroundingFilter                                                    smithy.SchemaExtensions
-	eGuardrailContextualGroundingFilter_type                                               smithy.SchemaExtensions
-	eGuardrailContextualGroundingFilter_threshold                                          smithy.SchemaExtensions
-	eGuardrailContextualGroundingFilter_score                                              smithy.SchemaExtensions
-	eGuardrailContextualGroundingFilter_action                                             smithy.SchemaExtensions
-	eGuardrailContextualGroundingFilter_detected                                           smithy.SchemaExtensions
-	e_GuardrailContextualGroundingFilters                                                  smithy.SchemaExtensions
-	e_GuardrailContextualGroundingFilters_member                                           smithy.SchemaExtensions
-	eGuardrailContextualGroundingFilterType                                                smithy.SchemaExtensions
-	eGuardrailContextualGroundingFilterType_GROUNDING                                      smithy.SchemaExtensions
-	eGuardrailContextualGroundingFilterType_RELEVANCE                                      smithy.SchemaExtensions
-	eGuardrailContextualGroundingPolicyAction                                              smithy.SchemaExtensions
-	eGuardrailContextualGroundingPolicyAction_BLOCKED                                      smithy.SchemaExtensions
-	eGuardrailContextualGroundingPolicyAction_NONE                                         smithy.SchemaExtensions
-	eGuardrailContextualGroundingPolicyAssessment                                          smithy.SchemaExtensions
-	eGuardrailContextualGroundingPolicyAssessment_filters                                  smithy.SchemaExtensions
-	e_GuardrailContextualGroundingPolicyUnitsProcessed                                     smithy.SchemaExtensions
-	eGuardrailConverseContentBlock                                                         smithy.SchemaExtensions
-	eGuardrailConverseContentBlock_text                                                    smithy.SchemaExtensions
-	eGuardrailConverseContentBlock_image                                                   smithy.SchemaExtensions
-	eGuardrailConverseContentQualifier                                                     smithy.SchemaExtensions
-	eGuardrailConverseContentQualifier_GROUNDING_SOURCE                                    smithy.SchemaExtensions
-	eGuardrailConverseContentQualifier_QUERY                                               smithy.SchemaExtensions
-	eGuardrailConverseContentQualifier_GUARD_CONTENT                                       smithy.SchemaExtensions
-	e_GuardrailConverseContentQualifierList                                                smithy.SchemaExtensions
-	e_GuardrailConverseContentQualifierList_member                                         smithy.SchemaExtensions
-	eGuardrailConverseImageBlock                                                           smithy.SchemaExtensions
-	eGuardrailConverseImageBlock_format                                                    smithy.SchemaExtensions
-	eGuardrailConverseImageBlock_source                                                    smithy.SchemaExtensions
-	eGuardrailConverseImageFormat                                                          smithy.SchemaExtensions
-	eGuardrailConverseImageFormat_PNG                                                      smithy.SchemaExtensions
-	eGuardrailConverseImageFormat_JPEG                                                     smithy.SchemaExtensions
-	eGuardrailConverseImageSource                                                          smithy.SchemaExtensions
-	eGuardrailConverseImageSource_bytes                                                    smithy.SchemaExtensions
-	eGuardrailConverseTextBlock                                                            smithy.SchemaExtensions
-	eGuardrailConverseTextBlock_text                                                       smithy.SchemaExtensions
-	eGuardrailConverseTextBlock_qualifiers                                                 smithy.SchemaExtensions
-	eGuardrailCoverage                                                                     smithy.SchemaExtensions
-	eGuardrailCoverage_textCharacters                                                      smithy.SchemaExtensions
-	eGuardrailCoverage_images                                                              smithy.SchemaExtensions
-	eGuardrailCustomWord                                                                   smithy.SchemaExtensions
-	eGuardrailCustomWord_match                                                             smithy.SchemaExtensions
-	eGuardrailCustomWord_action                                                            smithy.SchemaExtensions
-	eGuardrailCustomWord_detected                                                          smithy.SchemaExtensions
-	e_GuardrailCustomWordList                                                              smithy.SchemaExtensions
-	e_GuardrailCustomWordList_member                                                       smithy.SchemaExtensions
-	e_GuardrailId                                                                          smithy.SchemaExtensions
-	e_GuardrailIdentifier                                                                  smithy.SchemaExtensions
-	eGuardrailImageBlock                                                                   smithy.SchemaExtensions
-	eGuardrailImageBlock_format                                                            smithy.SchemaExtensions
-	eGuardrailImageBlock_source                                                            smithy.SchemaExtensions
-	eGuardrailImageCoverage                                                                smithy.SchemaExtensions
-	eGuardrailImageCoverage_guarded                                                        smithy.SchemaExtensions
-	eGuardrailImageCoverage_total                                                          smithy.SchemaExtensions
-	eGuardrailImageFormat                                                                  smithy.SchemaExtensions
-	eGuardrailImageFormat_PNG                                                              smithy.SchemaExtensions
-	eGuardrailImageFormat_JPEG                                                             smithy.SchemaExtensions
-	eGuardrailImageSource                                                                  smithy.SchemaExtensions
-	eGuardrailImageSource_bytes                                                            smithy.SchemaExtensions
-	eGuardrailInvocationMetrics                                                            smithy.SchemaExtensions
-	eGuardrailInvocationMetrics_guardrailProcessingLatency                                 smithy.SchemaExtensions
-	eGuardrailInvocationMetrics_usage                                                      smithy.SchemaExtensions
-	eGuardrailInvocationMetrics_guardrailCoverage                                          smithy.SchemaExtensions
-	eGuardrailManagedWord                                                                  smithy.SchemaExtensions
-	eGuardrailManagedWord_match                                                            smithy.SchemaExtensions
-	eGuardrailManagedWord_type                                                             smithy.SchemaExtensions
-	eGuardrailManagedWord_action                                                           smithy.SchemaExtensions
-	eGuardrailManagedWord_detected                                                         smithy.SchemaExtensions
-	e_GuardrailManagedWordList                                                             smithy.SchemaExtensions
-	e_GuardrailManagedWordList_member                                                      smithy.SchemaExtensions
-	eGuardrailManagedWordType                                                              smithy.SchemaExtensions
-	eGuardrailManagedWordType_PROFANITY                                                    smithy.SchemaExtensions
-	eGuardrailOrigin                                                                       smithy.SchemaExtensions
-	eGuardrailOrigin_REQUEST                                                               smithy.SchemaExtensions
-	eGuardrailOrigin_ACCOUNT_ENFORCED                                                      smithy.SchemaExtensions
-	eGuardrailOrigin_ORGANIZATION_ENFORCED                                                 smithy.SchemaExtensions
-	e_GuardrailOriginList                                                                  smithy.SchemaExtensions
-	e_GuardrailOriginList_member                                                           smithy.SchemaExtensions
-	eGuardrailOutputContent                                                                smithy.SchemaExtensions
-	eGuardrailOutputContent_text                                                           smithy.SchemaExtensions
-	e_GuardrailOutputContentList                                                           smithy.SchemaExtensions
-	e_GuardrailOutputContentList_member                                                    smithy.SchemaExtensions
-	eGuardrailOutputScope                                                                  smithy.SchemaExtensions
-	eGuardrailOutputScope_INTERVENTIONS                                                    smithy.SchemaExtensions
-	eGuardrailOutputScope_FULL                                                             smithy.SchemaExtensions
-	e_GuardrailOutputText                                                                  smithy.SchemaExtensions
-	eGuardrailOwnership                                                                    smithy.SchemaExtensions
-	eGuardrailOwnership_SELF                                                               smithy.SchemaExtensions
-	eGuardrailOwnership_CROSS_ACCOUNT                                                      smithy.SchemaExtensions
-	eGuardrailPiiEntityFilter                                                              smithy.SchemaExtensions
-	eGuardrailPiiEntityFilter_match                                                        smithy.SchemaExtensions
-	eGuardrailPiiEntityFilter_type                                                         smithy.SchemaExtensions
-	eGuardrailPiiEntityFilter_action                                                       smithy.SchemaExtensions
-	eGuardrailPiiEntityFilter_detected                                                     smithy.SchemaExtensions
-	e_GuardrailPiiEntityFilterList                                                         smithy.SchemaExtensions
-	e_GuardrailPiiEntityFilterList_member                                                  smithy.SchemaExtensions
-	eGuardrailPiiEntityType                                                                smithy.SchemaExtensions
-	eGuardrailPiiEntityType_ADDRESS                                                        smithy.SchemaExtensions
-	eGuardrailPiiEntityType_AGE                                                            smithy.SchemaExtensions
-	eGuardrailPiiEntityType_AWS_ACCESS_KEY                                                 smithy.SchemaExtensions
-	eGuardrailPiiEntityType_AWS_SECRET_KEY                                                 smithy.SchemaExtensions
-	eGuardrailPiiEntityType_CA_HEALTH_NUMBER                                               smithy.SchemaExtensions
-	eGuardrailPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER                                     smithy.SchemaExtensions
-	eGuardrailPiiEntityType_CREDIT_DEBIT_CARD_CVV                                          smithy.SchemaExtensions
-	eGuardrailPiiEntityType_CREDIT_DEBIT_CARD_EXPIRY                                       smithy.SchemaExtensions
-	eGuardrailPiiEntityType_CREDIT_DEBIT_CARD_NUMBER                                       smithy.SchemaExtensions
-	eGuardrailPiiEntityType_DRIVER_ID                                                      smithy.SchemaExtensions
-	eGuardrailPiiEntityType_EMAIL                                                          smithy.SchemaExtensions
-	eGuardrailPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER                              smithy.SchemaExtensions
-	eGuardrailPiiEntityType_IP_ADDRESS                                                     smithy.SchemaExtensions
-	eGuardrailPiiEntityType_LICENSE_PLATE                                                  smithy.SchemaExtensions
-	eGuardrailPiiEntityType_MAC_ADDRESS                                                    smithy.SchemaExtensions
-	eGuardrailPiiEntityType_NAME                                                           smithy.SchemaExtensions
-	eGuardrailPiiEntityType_PASSWORD                                                       smithy.SchemaExtensions
-	eGuardrailPiiEntityType_PHONE                                                          smithy.SchemaExtensions
-	eGuardrailPiiEntityType_PIN                                                            smithy.SchemaExtensions
-	eGuardrailPiiEntityType_SWIFT_CODE                                                     smithy.SchemaExtensions
-	eGuardrailPiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER                              smithy.SchemaExtensions
-	eGuardrailPiiEntityType_UK_NATIONAL_INSURANCE_NUMBER                                   smithy.SchemaExtensions
-	eGuardrailPiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER                            smithy.SchemaExtensions
-	eGuardrailPiiEntityType_URL                                                            smithy.SchemaExtensions
-	eGuardrailPiiEntityType_USERNAME                                                       smithy.SchemaExtensions
-	eGuardrailPiiEntityType_US_BANK_ACCOUNT_NUMBER                                         smithy.SchemaExtensions
-	eGuardrailPiiEntityType_US_BANK_ROUTING_NUMBER                                         smithy.SchemaExtensions
-	eGuardrailPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER                        smithy.SchemaExtensions
-	eGuardrailPiiEntityType_US_PASSPORT_NUMBER                                             smithy.SchemaExtensions
-	eGuardrailPiiEntityType_US_SOCIAL_SECURITY_NUMBER                                      smithy.SchemaExtensions
-	eGuardrailPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER                                  smithy.SchemaExtensions
-	e_GuardrailProcessingLatency                                                           smithy.SchemaExtensions
-	eGuardrailRegexFilter                                                                  smithy.SchemaExtensions
-	eGuardrailRegexFilter_name                                                             smithy.SchemaExtensions
-	eGuardrailRegexFilter_match                                                            smithy.SchemaExtensions
-	eGuardrailRegexFilter_regex                                                            smithy.SchemaExtensions
-	eGuardrailRegexFilter_action                                                           smithy.SchemaExtensions
-	eGuardrailRegexFilter_detected                                                         smithy.SchemaExtensions
-	e_GuardrailRegexFilterList                                                             smithy.SchemaExtensions
-	e_GuardrailRegexFilterList_member                                                      smithy.SchemaExtensions
-	eGuardrailSensitiveInformationPolicyAction                                             smithy.SchemaExtensions
-	eGuardrailSensitiveInformationPolicyAction_ANONYMIZED                                  smithy.SchemaExtensions
-	eGuardrailSensitiveInformationPolicyAction_BLOCKED                                     smithy.SchemaExtensions
-	eGuardrailSensitiveInformationPolicyAction_NONE                                        smithy.SchemaExtensions
-	eGuardrailSensitiveInformationPolicyAssessment                                         smithy.SchemaExtensions
-	eGuardrailSensitiveInformationPolicyAssessment_piiEntities                             smithy.SchemaExtensions
-	eGuardrailSensitiveInformationPolicyAssessment_regexes                                 smithy.SchemaExtensions
-	e_GuardrailSensitiveInformationPolicyFreeUnitsProcessed                                smithy.SchemaExtensions
-	e_GuardrailSensitiveInformationPolicyUnitsProcessed                                    smithy.SchemaExtensions
-	eGuardrailStreamConfiguration                                                          smithy.SchemaExtensions
-	eGuardrailStreamConfiguration_guardrailIdentifier                                      smithy.SchemaExtensions
-	eGuardrailStreamConfiguration_guardrailVersion                                         smithy.SchemaExtensions
-	eGuardrailStreamConfiguration_trace                                                    smithy.SchemaExtensions
-	eGuardrailStreamConfiguration_streamProcessingMode                                     smithy.SchemaExtensions
-	eGuardrailStreamProcessingMode                                                         smithy.SchemaExtensions
-	eGuardrailStreamProcessingMode_SYNC                                                    smithy.SchemaExtensions
-	eGuardrailStreamProcessingMode_ASYNC                                                   smithy.SchemaExtensions
-	eGuardrailTextBlock                                                                    smithy.SchemaExtensions
-	eGuardrailTextBlock_text                                                               smithy.SchemaExtensions
-	eGuardrailTextBlock_qualifiers                                                         smithy.SchemaExtensions
-	eGuardrailTextCharactersCoverage                                                       smithy.SchemaExtensions
-	eGuardrailTextCharactersCoverage_guarded                                               smithy.SchemaExtensions
-	eGuardrailTextCharactersCoverage_total                                                 smithy.SchemaExtensions
-	eGuardrailTopic                                                                        smithy.SchemaExtensions
-	eGuardrailTopic_name                                                                   smithy.SchemaExtensions
-	eGuardrailTopic_type                                                                   smithy.SchemaExtensions
-	eGuardrailTopic_action                                                                 smithy.SchemaExtensions
-	eGuardrailTopic_detected                                                               smithy.SchemaExtensions
-	e_GuardrailTopicList                                                                   smithy.SchemaExtensions
-	e_GuardrailTopicList_member                                                            smithy.SchemaExtensions
-	eGuardrailTopicPolicyAction                                                            smithy.SchemaExtensions
-	eGuardrailTopicPolicyAction_BLOCKED                                                    smithy.SchemaExtensions
-	eGuardrailTopicPolicyAction_NONE                                                       smithy.SchemaExtensions
-	eGuardrailTopicPolicyAssessment                                                        smithy.SchemaExtensions
-	eGuardrailTopicPolicyAssessment_topics                                                 smithy.SchemaExtensions
-	e_GuardrailTopicPolicyUnitsProcessed                                                   smithy.SchemaExtensions
-	eGuardrailTopicType                                                                    smithy.SchemaExtensions
-	eGuardrailTopicType_DENY                                                               smithy.SchemaExtensions
-	eGuardrailTrace                                                                        smithy.SchemaExtensions
-	eGuardrailTrace_ENABLED                                                                smithy.SchemaExtensions
-	eGuardrailTrace_DISABLED                                                               smithy.SchemaExtensions
-	eGuardrailTrace_ENABLED_FULL                                                           smithy.SchemaExtensions
-	eGuardrailTraceAssessment                                                              smithy.SchemaExtensions
-	eGuardrailTraceAssessment_modelOutput                                                  smithy.SchemaExtensions
-	eGuardrailTraceAssessment_inputAssessment                                              smithy.SchemaExtensions
-	eGuardrailTraceAssessment_outputAssessments                                            smithy.SchemaExtensions
-	eGuardrailTraceAssessment_actionReason                                                 smithy.SchemaExtensions
-	eGuardrailUsage                                                                        smithy.SchemaExtensions
-	eGuardrailUsage_topicPolicyUnits                                                       smithy.SchemaExtensions
-	eGuardrailUsage_contentPolicyUnits                                                     smithy.SchemaExtensions
-	eGuardrailUsage_wordPolicyUnits                                                        smithy.SchemaExtensions
-	eGuardrailUsage_sensitiveInformationPolicyUnits                                        smithy.SchemaExtensions
-	eGuardrailUsage_sensitiveInformationPolicyFreeUnits                                    smithy.SchemaExtensions
-	eGuardrailUsage_contextualGroundingPolicyUnits                                         smithy.SchemaExtensions
-	eGuardrailUsage_contentPolicyImageUnits                                                smithy.SchemaExtensions
-	eGuardrailUsage_automatedReasoningPolicyUnits                                          smithy.SchemaExtensions
-	eGuardrailUsage_automatedReasoningPolicies                                             smithy.SchemaExtensions
-	e_GuardrailVersion                                                                     smithy.SchemaExtensions
-	eGuardrailWordPolicyAction                                                             smithy.SchemaExtensions
-	eGuardrailWordPolicyAction_BLOCKED                                                     smithy.SchemaExtensions
-	eGuardrailWordPolicyAction_NONE                                                        smithy.SchemaExtensions
-	eGuardrailWordPolicyAssessment                                                         smithy.SchemaExtensions
-	eGuardrailWordPolicyAssessment_customWords                                             smithy.SchemaExtensions
-	eGuardrailWordPolicyAssessment_managedWordLists                                        smithy.SchemaExtensions
-	e_GuardrailWordPolicyUnitsProcessed                                                    smithy.SchemaExtensions
-	eImageBlock                                                                            smithy.SchemaExtensions
-	eImageBlock_format                                                                     smithy.SchemaExtensions
-	eImageBlock_source                                                                     smithy.SchemaExtensions
-	eImageBlock_error                                                                      smithy.SchemaExtensions
-	eImageBlockDelta                                                                       smithy.SchemaExtensions
-	eImageBlockDelta_source                                                                smithy.SchemaExtensions
-	eImageBlockDelta_error                                                                 smithy.SchemaExtensions
-	eImageBlockStart                                                                       smithy.SchemaExtensions
-	eImageBlockStart_format                                                                smithy.SchemaExtensions
-	eImageFormat                                                                           smithy.SchemaExtensions
-	eImageFormat_PNG                                                                       smithy.SchemaExtensions
-	eImageFormat_JPEG                                                                      smithy.SchemaExtensions
-	eImageFormat_GIF                                                                       smithy.SchemaExtensions
-	eImageFormat_WEBP                                                                      smithy.SchemaExtensions
-	e_ImagesGuarded                                                                        smithy.SchemaExtensions
-	eImageSource                                                                           smithy.SchemaExtensions
-	eImageSource_bytes                                                                     smithy.SchemaExtensions
-	eImageSource_s3Location                                                                smithy.SchemaExtensions
-	e_ImagesTotal                                                                          smithy.SchemaExtensions
-	eInferenceConfiguration                                                                smithy.SchemaExtensions
-	eInferenceConfiguration_maxTokens                                                      smithy.SchemaExtensions
-	eInferenceConfiguration_temperature                                                    smithy.SchemaExtensions
-	eInferenceConfiguration_topP                                                           smithy.SchemaExtensions
-	eInferenceConfiguration_stopSequences                                                  smithy.SchemaExtensions
-	eInternalServerException                                                               smithy.SchemaExtensions
-	eInternalServerException_message                                                       smithy.SchemaExtensions
-	e_InvocationArn                                                                        smithy.SchemaExtensions
-	e_InvokedModelId                                                                       smithy.SchemaExtensions
-	e_InvokeModelIdentifier                                                                smithy.SchemaExtensions
-	eInvokeModelTokensRequest                                                              smithy.SchemaExtensions
-	eInvokeModelTokensRequest_body                                                         smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamInput                                               smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamInput_chunk                                         smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamOutput                                              smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamOutput_chunk                                        smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamOutput_internalServerException                      smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamOutput_modelStreamErrorException                    smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamOutput_validationException                          smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamOutput_throttlingException                          smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamOutput_modelTimeoutException                        smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamOutput_serviceUnavailableException                  smithy.SchemaExtensions
-	eJsonSchemaDefinition                                                                  smithy.SchemaExtensions
-	eJsonSchemaDefinition_schema                                                           smithy.SchemaExtensions
-	eJsonSchemaDefinition_name                                                             smithy.SchemaExtensions
-	eJsonSchemaDefinition_description                                                      smithy.SchemaExtensions
-	e_KmsKeyId                                                                             smithy.SchemaExtensions
-	e_MaxResults                                                                           smithy.SchemaExtensions
-	eMessage                                                                               smithy.SchemaExtensions
-	eMessage_role                                                                          smithy.SchemaExtensions
-	eMessage_content                                                                       smithy.SchemaExtensions
-	e_Messages                                                                             smithy.SchemaExtensions
-	e_Messages_member                                                                      smithy.SchemaExtensions
-	eMessageStartEvent                                                                     smithy.SchemaExtensions
-	eMessageStartEvent_role                                                                smithy.SchemaExtensions
-	eMessageStopEvent                                                                      smithy.SchemaExtensions
-	eMessageStopEvent_stopReason                                                           smithy.SchemaExtensions
-	eMessageStopEvent_additionalModelResponseFields                                        smithy.SchemaExtensions
-	e_MimeType                                                                             smithy.SchemaExtensions
-	eModelErrorException                                                                   smithy.SchemaExtensions
-	eModelErrorException_message                                                           smithy.SchemaExtensions
-	eModelErrorException_originalStatusCode                                                smithy.SchemaExtensions
-	eModelErrorException_resourceName                                                      smithy.SchemaExtensions
-	e_ModelInputPayload                                                                    smithy.SchemaExtensions
-	eModelNotReadyException                                                                smithy.SchemaExtensions
-	eModelNotReadyException_message                                                        smithy.SchemaExtensions
-	e_ModelOutputs                                                                         smithy.SchemaExtensions
-	e_ModelOutputs_member                                                                  smithy.SchemaExtensions
-	eModelStreamErrorException                                                             smithy.SchemaExtensions
-	eModelStreamErrorException_message                                                     smithy.SchemaExtensions
-	eModelStreamErrorException_originalStatusCode                                          smithy.SchemaExtensions
-	eModelStreamErrorException_originalMessage                                             smithy.SchemaExtensions
-	eModelTimeoutException                                                                 smithy.SchemaExtensions
-	eModelTimeoutException_message                                                         smithy.SchemaExtensions
-	e_NonBlankString                                                                       smithy.SchemaExtensions
-	e_NonEmptyString                                                                       smithy.SchemaExtensions
-	e_NonEmptyStringList                                                                   smithy.SchemaExtensions
-	e_NonEmptyStringList_member                                                            smithy.SchemaExtensions
-	e_NonNegativeInteger                                                                   smithy.SchemaExtensions
-	eOutputConfig                                                                          smithy.SchemaExtensions
-	eOutputConfig_textFormat                                                               smithy.SchemaExtensions
-	eOutputConfig_effort                                                                   smithy.SchemaExtensions
-	eOutputFormat                                                                          smithy.SchemaExtensions
-	eOutputFormat_type                                                                     smithy.SchemaExtensions
-	eOutputFormat_structure                                                                smithy.SchemaExtensions
-	eOutputFormatStructure                                                                 smithy.SchemaExtensions
-	eOutputFormatStructure_jsonSchema                                                      smithy.SchemaExtensions
-	eOutputFormatType                                                                      smithy.SchemaExtensions
-	eOutputFormatType_JSON_SCHEMA                                                          smithy.SchemaExtensions
-	e_PaginationToken                                                                      smithy.SchemaExtensions
-	e_PartBody                                                                             smithy.SchemaExtensions
-	ePayloadPart                                                                           smithy.SchemaExtensions
-	ePayloadPart_bytes                                                                     smithy.SchemaExtensions
-	ePerformanceConfigLatency                                                              smithy.SchemaExtensions
-	ePerformanceConfigLatency_STANDARD                                                     smithy.SchemaExtensions
-	ePerformanceConfigLatency_OPTIMIZED                                                    smithy.SchemaExtensions
-	ePerformanceConfiguration                                                              smithy.SchemaExtensions
-	ePerformanceConfiguration_latency                                                      smithy.SchemaExtensions
-	e_ProjectIdentifier                                                                    smithy.SchemaExtensions
-	ePromptRouterTrace                                                                     smithy.SchemaExtensions
-	ePromptRouterTrace_invokedModelId                                                      smithy.SchemaExtensions
-	e_PromptVariableMap                                                                    smithy.SchemaExtensions
-	e_PromptVariableMap_key                                                                smithy.SchemaExtensions
-	e_PromptVariableMap_value                                                              smithy.SchemaExtensions
-	ePromptVariableValues                                                                  smithy.SchemaExtensions
-	ePromptVariableValues_text                                                             smithy.SchemaExtensions
-	eReasoningContentBlock                                                                 smithy.SchemaExtensions
-	eReasoningContentBlock_reasoningText                                                   smithy.SchemaExtensions
-	eReasoningContentBlock_redactedContent                                                 smithy.SchemaExtensions
-	eReasoningContentBlockDelta                                                            smithy.SchemaExtensions
-	eReasoningContentBlockDelta_text                                                       smithy.SchemaExtensions
-	eReasoningContentBlockDelta_redactedContent                                            smithy.SchemaExtensions
-	eReasoningContentBlockDelta_signature                                                  smithy.SchemaExtensions
-	eReasoningTextBlock                                                                    smithy.SchemaExtensions
-	eReasoningTextBlock_text                                                               smithy.SchemaExtensions
-	eReasoningTextBlock_signature                                                          smithy.SchemaExtensions
-	e_RequestMetadata                                                                      smithy.SchemaExtensions
-	e_RequestMetadata_key                                                                  smithy.SchemaExtensions
-	e_RequestMetadata_value                                                                smithy.SchemaExtensions
-	e_RequestMetadataJson                                                                  smithy.SchemaExtensions
-	eResourceNotFoundException                                                             smithy.SchemaExtensions
-	eResourceNotFoundException_message                                                     smithy.SchemaExtensions
-	eResponseStream                                                                        smithy.SchemaExtensions
-	eResponseStream_chunk                                                                  smithy.SchemaExtensions
-	eResponseStream_internalServerException                                                smithy.SchemaExtensions
-	eResponseStream_modelStreamErrorException                                              smithy.SchemaExtensions
-	eResponseStream_validationException                                                    smithy.SchemaExtensions
-	eResponseStream_throttlingException                                                    smithy.SchemaExtensions
-	eResponseStream_modelTimeoutException                                                  smithy.SchemaExtensions
-	eResponseStream_serviceUnavailableException                                            smithy.SchemaExtensions
-	eS3Location                                                                            smithy.SchemaExtensions
-	eS3Location_uri                                                                        smithy.SchemaExtensions
-	eS3Location_bucketOwner                                                                smithy.SchemaExtensions
-	e_S3Uri                                                                                smithy.SchemaExtensions
-	eSearchResultBlock                                                                     smithy.SchemaExtensions
-	eSearchResultBlock_source                                                              smithy.SchemaExtensions
-	eSearchResultBlock_title                                                               smithy.SchemaExtensions
-	eSearchResultBlock_content                                                             smithy.SchemaExtensions
-	eSearchResultBlock_citations                                                           smithy.SchemaExtensions
-	eSearchResultContentBlock                                                              smithy.SchemaExtensions
-	eSearchResultContentBlock_text                                                         smithy.SchemaExtensions
-	e_SearchResultContentBlocks                                                            smithy.SchemaExtensions
-	e_SearchResultContentBlocks_member                                                     smithy.SchemaExtensions
-	eSearchResultLocation                                                                  smithy.SchemaExtensions
-	eSearchResultLocation_searchResultIndex                                                smithy.SchemaExtensions
-	eSearchResultLocation_start                                                            smithy.SchemaExtensions
-	eSearchResultLocation_end                                                              smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                                 smithy.SchemaExtensions
-	eServiceTier                                                                           smithy.SchemaExtensions
-	eServiceTier_type                                                                      smithy.SchemaExtensions
-	eServiceTierType                                                                       smithy.SchemaExtensions
-	eServiceTierType_PRIORITY                                                              smithy.SchemaExtensions
-	eServiceTierType_DEFAULT                                                               smithy.SchemaExtensions
-	eServiceTierType_FLEX                                                                  smithy.SchemaExtensions
-	eServiceTierType_RESERVED                                                              smithy.SchemaExtensions
-	eServiceUnavailableException                                                           smithy.SchemaExtensions
-	eServiceUnavailableException_message                                                   smithy.SchemaExtensions
-	eSortAsyncInvocationBy                                                                 smithy.SchemaExtensions
-	eSortAsyncInvocationBy_SUBMISSION_TIME                                                 smithy.SchemaExtensions
-	eSortOrder                                                                             smithy.SchemaExtensions
-	eSortOrder_ASCENDING                                                                   smithy.SchemaExtensions
-	eSortOrder_DESCENDING                                                                  smithy.SchemaExtensions
-	eSpecificToolChoice                                                                    smithy.SchemaExtensions
-	eSpecificToolChoice_name                                                               smithy.SchemaExtensions
-	e_StatusCode                                                                           smithy.SchemaExtensions
-	eStopReason                                                                            smithy.SchemaExtensions
-	eStopReason_END_TURN                                                                   smithy.SchemaExtensions
-	eStopReason_TOOL_USE                                                                   smithy.SchemaExtensions
-	eStopReason_MAX_TOKENS                                                                 smithy.SchemaExtensions
-	eStopReason_STOP_SEQUENCE                                                              smithy.SchemaExtensions
-	eStopReason_GUARDRAIL_INTERVENED                                                       smithy.SchemaExtensions
-	eStopReason_CONTENT_FILTERED                                                           smithy.SchemaExtensions
-	eStopReason_MALFORMED_MODEL_OUTPUT                                                     smithy.SchemaExtensions
-	eStopReason_MALFORMED_TOOL_USE                                                         smithy.SchemaExtensions
-	eStopReason_MODEL_CONTEXT_WINDOW_EXCEEDED                                              smithy.SchemaExtensions
-	eSystemContentBlock                                                                    smithy.SchemaExtensions
-	eSystemContentBlock_text                                                               smithy.SchemaExtensions
-	eSystemContentBlock_guardContent                                                       smithy.SchemaExtensions
-	eSystemContentBlock_cachePoint                                                         smithy.SchemaExtensions
-	e_SystemContentBlocks                                                                  smithy.SchemaExtensions
-	e_SystemContentBlocks_member                                                           smithy.SchemaExtensions
-	eSystemTool                                                                            smithy.SchemaExtensions
-	eSystemTool_name                                                                       smithy.SchemaExtensions
-	eTag                                                                                   smithy.SchemaExtensions
-	eTag_key                                                                               smithy.SchemaExtensions
-	eTag_value                                                                             smithy.SchemaExtensions
-	e_TagKey                                                                               smithy.SchemaExtensions
-	e_TagList                                                                              smithy.SchemaExtensions
-	e_TagList_member                                                                       smithy.SchemaExtensions
-	e_TagValue                                                                             smithy.SchemaExtensions
-	e_TextCharactersGuarded                                                                smithy.SchemaExtensions
-	e_TextCharactersTotal                                                                  smithy.SchemaExtensions
-	eThrottlingException                                                                   smithy.SchemaExtensions
-	eThrottlingException_message                                                           smithy.SchemaExtensions
-	e_Timestamp                                                                            smithy.SchemaExtensions
-	eTokenUsage                                                                            smithy.SchemaExtensions
-	eTokenUsage_inputTokens                                                                smithy.SchemaExtensions
-	eTokenUsage_outputTokens                                                               smithy.SchemaExtensions
-	eTokenUsage_totalTokens                                                                smithy.SchemaExtensions
-	eTokenUsage_cacheReadInputTokens                                                       smithy.SchemaExtensions
-	eTokenUsage_cacheWriteInputTokens                                                      smithy.SchemaExtensions
-	eTokenUsage_cacheDetails                                                               smithy.SchemaExtensions
-	eTool                                                                                  smithy.SchemaExtensions
-	eTool_toolSpec                                                                         smithy.SchemaExtensions
-	eTool_systemTool                                                                       smithy.SchemaExtensions
-	eTool_cachePoint                                                                       smithy.SchemaExtensions
-	eToolAdditionBlock                                                                     smithy.SchemaExtensions
-	eToolAdditionBlock_tool                                                                smithy.SchemaExtensions
-	eToolChoice                                                                            smithy.SchemaExtensions
-	eToolChoice_auto                                                                       smithy.SchemaExtensions
-	eToolChoice_any                                                                        smithy.SchemaExtensions
-	eToolChoice_tool                                                                       smithy.SchemaExtensions
-	eToolConfiguration                                                                     smithy.SchemaExtensions
-	eToolConfiguration_tools                                                               smithy.SchemaExtensions
-	eToolConfiguration_toolChoice                                                          smithy.SchemaExtensions
-	eToolInputSchema                                                                       smithy.SchemaExtensions
-	eToolInputSchema_json                                                                  smithy.SchemaExtensions
-	e_ToolName                                                                             smithy.SchemaExtensions
-	eToolReference                                                                         smithy.SchemaExtensions
-	eToolReference_type                                                                    smithy.SchemaExtensions
-	eToolReference_name                                                                    smithy.SchemaExtensions
-	eToolReference_serverName                                                              smithy.SchemaExtensions
-	eToolRemovalBlock                                                                      smithy.SchemaExtensions
-	eToolRemovalBlock_tool                                                                 smithy.SchemaExtensions
-	eToolResultBlock                                                                       smithy.SchemaExtensions
-	eToolResultBlock_toolUseId                                                             smithy.SchemaExtensions
-	eToolResultBlock_content                                                               smithy.SchemaExtensions
-	eToolResultBlock_status                                                                smithy.SchemaExtensions
-	eToolResultBlock_type                                                                  smithy.SchemaExtensions
-	eToolResultBlockDelta                                                                  smithy.SchemaExtensions
-	eToolResultBlockDelta_text                                                             smithy.SchemaExtensions
-	eToolResultBlockDelta_json                                                             smithy.SchemaExtensions
-	e_ToolResultBlocksDelta                                                                smithy.SchemaExtensions
-	e_ToolResultBlocksDelta_member                                                         smithy.SchemaExtensions
-	eToolResultBlockStart                                                                  smithy.SchemaExtensions
-	eToolResultBlockStart_toolUseId                                                        smithy.SchemaExtensions
-	eToolResultBlockStart_type                                                             smithy.SchemaExtensions
-	eToolResultBlockStart_status                                                           smithy.SchemaExtensions
-	eToolResultContentBlock                                                                smithy.SchemaExtensions
-	eToolResultContentBlock_json                                                           smithy.SchemaExtensions
-	eToolResultContentBlock_text                                                           smithy.SchemaExtensions
-	eToolResultContentBlock_image                                                          smithy.SchemaExtensions
-	eToolResultContentBlock_document                                                       smithy.SchemaExtensions
-	eToolResultContentBlock_video                                                          smithy.SchemaExtensions
-	eToolResultContentBlock_searchResult                                                   smithy.SchemaExtensions
-	e_ToolResultContentBlocks                                                              smithy.SchemaExtensions
-	e_ToolResultContentBlocks_member                                                       smithy.SchemaExtensions
-	eToolResultStatus                                                                      smithy.SchemaExtensions
-	eToolResultStatus_SUCCESS                                                              smithy.SchemaExtensions
-	eToolResultStatus_ERROR                                                                smithy.SchemaExtensions
-	e_Tools                                                                                smithy.SchemaExtensions
-	e_Tools_member                                                                         smithy.SchemaExtensions
-	eToolSpecification                                                                     smithy.SchemaExtensions
-	eToolSpecification_name                                                                smithy.SchemaExtensions
-	eToolSpecification_description                                                         smithy.SchemaExtensions
-	eToolSpecification_inputSchema                                                         smithy.SchemaExtensions
-	eToolSpecification_strict                                                              smithy.SchemaExtensions
-	eToolUseBlock                                                                          smithy.SchemaExtensions
-	eToolUseBlock_toolUseId                                                                smithy.SchemaExtensions
-	eToolUseBlock_name                                                                     smithy.SchemaExtensions
-	eToolUseBlock_input                                                                    smithy.SchemaExtensions
-	eToolUseBlock_type                                                                     smithy.SchemaExtensions
-	eToolUseBlockDelta                                                                     smithy.SchemaExtensions
-	eToolUseBlockDelta_input                                                               smithy.SchemaExtensions
-	eToolUseBlockStart                                                                     smithy.SchemaExtensions
-	eToolUseBlockStart_toolUseId                                                           smithy.SchemaExtensions
-	eToolUseBlockStart_name                                                                smithy.SchemaExtensions
-	eToolUseBlockStart_type                                                                smithy.SchemaExtensions
-	e_ToolUseId                                                                            smithy.SchemaExtensions
-	eToolUseType                                                                           smithy.SchemaExtensions
-	eToolUseType_SERVER_TOOL_USE                                                           smithy.SchemaExtensions
-	eTrace                                                                                 smithy.SchemaExtensions
-	eTrace_ENABLED                                                                         smithy.SchemaExtensions
-	eTrace_DISABLED                                                                        smithy.SchemaExtensions
-	eTrace_ENABLED_FULL                                                                    smithy.SchemaExtensions
-	eValidationException                                                                   smithy.SchemaExtensions
-	eValidationException_message                                                           smithy.SchemaExtensions
-	eVideoBlock                                                                            smithy.SchemaExtensions
-	eVideoBlock_format                                                                     smithy.SchemaExtensions
-	eVideoBlock_source                                                                     smithy.SchemaExtensions
-	eVideoFormat                                                                           smithy.SchemaExtensions
-	eVideoFormat_MKV                                                                       smithy.SchemaExtensions
-	eVideoFormat_MOV                                                                       smithy.SchemaExtensions
-	eVideoFormat_MP4                                                                       smithy.SchemaExtensions
-	eVideoFormat_WEBM                                                                      smithy.SchemaExtensions
-	eVideoFormat_FLV                                                                       smithy.SchemaExtensions
-	eVideoFormat_MPEG                                                                      smithy.SchemaExtensions
-	eVideoFormat_MPG                                                                       smithy.SchemaExtensions
-	eVideoFormat_WMV                                                                       smithy.SchemaExtensions
-	eVideoFormat_THREE_GP                                                                  smithy.SchemaExtensions
-	eVideoSource                                                                           smithy.SchemaExtensions
-	eVideoSource_bytes                                                                     smithy.SchemaExtensions
-	eVideoSource_s3Location                                                                smithy.SchemaExtensions
-	eWebLocation                                                                           smithy.SchemaExtensions
-	eWebLocation_url                                                                       smithy.SchemaExtensions
-	eWebLocation_domain                                                                    smithy.SchemaExtensions
-	eApplyGuardrailRequest                                                                 smithy.SchemaExtensions
-	eApplyGuardrailRequest_guardrailIdentifier                                             smithy.SchemaExtensions
-	eApplyGuardrailRequest_guardrailVersion                                                smithy.SchemaExtensions
-	eApplyGuardrailRequest_source                                                          smithy.SchemaExtensions
-	eApplyGuardrailRequest_content                                                         smithy.SchemaExtensions
-	eApplyGuardrailRequest_outputScope                                                     smithy.SchemaExtensions
-	eApplyGuardrailResponse                                                                smithy.SchemaExtensions
-	eApplyGuardrailResponse_usage                                                          smithy.SchemaExtensions
-	eApplyGuardrailResponse_action                                                         smithy.SchemaExtensions
-	eApplyGuardrailResponse_actionReason                                                   smithy.SchemaExtensions
-	eApplyGuardrailResponse_outputs                                                        smithy.SchemaExtensions
-	eApplyGuardrailResponse_assessments                                                    smithy.SchemaExtensions
-	eApplyGuardrailResponse_guardrailCoverage                                              smithy.SchemaExtensions
-	eConverseRequest                                                                       smithy.SchemaExtensions
-	eConverseRequest_modelId                                                               smithy.SchemaExtensions
-	eConverseRequest_messages                                                              smithy.SchemaExtensions
-	eConverseRequest_system                                                                smithy.SchemaExtensions
-	eConverseRequest_inferenceConfig                                                       smithy.SchemaExtensions
-	eConverseRequest_toolConfig                                                            smithy.SchemaExtensions
-	eConverseRequest_guardrailConfig                                                       smithy.SchemaExtensions
-	eConverseRequest_projectIdentifier                                                     smithy.SchemaExtensions
-	eConverseRequest_additionalModelRequestFields                                          smithy.SchemaExtensions
-	eConverseRequest_promptVariables                                                       smithy.SchemaExtensions
-	eConverseRequest_additionalModelResponseFieldPaths                                     smithy.SchemaExtensions
-	eConverseRequest_requestMetadata                                                       smithy.SchemaExtensions
-	eConverseRequest_performanceConfig                                                     smithy.SchemaExtensions
-	eConverseRequest_serviceTier                                                           smithy.SchemaExtensions
-	eConverseRequest_outputConfig                                                          smithy.SchemaExtensions
-	eConverseResponse                                                                      smithy.SchemaExtensions
-	eConverseResponse_output                                                               smithy.SchemaExtensions
-	eConverseResponse_stopReason                                                           smithy.SchemaExtensions
-	eConverseResponse_usage                                                                smithy.SchemaExtensions
-	eConverseResponse_metrics                                                              smithy.SchemaExtensions
-	eConverseResponse_additionalModelResponseFields                                        smithy.SchemaExtensions
-	eConverseResponse_trace                                                                smithy.SchemaExtensions
-	eConverseResponse_performanceConfig                                                    smithy.SchemaExtensions
-	eConverseResponse_serviceTier                                                          smithy.SchemaExtensions
-	eConverseStreamRequest                                                                 smithy.SchemaExtensions
-	eConverseStreamRequest_modelId                                                         smithy.SchemaExtensions
-	eConverseStreamRequest_messages                                                        smithy.SchemaExtensions
-	eConverseStreamRequest_system                                                          smithy.SchemaExtensions
-	eConverseStreamRequest_inferenceConfig                                                 smithy.SchemaExtensions
-	eConverseStreamRequest_toolConfig                                                      smithy.SchemaExtensions
-	eConverseStreamRequest_guardrailConfig                                                 smithy.SchemaExtensions
-	eConverseStreamRequest_projectIdentifier                                               smithy.SchemaExtensions
-	eConverseStreamRequest_additionalModelRequestFields                                    smithy.SchemaExtensions
-	eConverseStreamRequest_promptVariables                                                 smithy.SchemaExtensions
-	eConverseStreamRequest_additionalModelResponseFieldPaths                               smithy.SchemaExtensions
-	eConverseStreamRequest_requestMetadata                                                 smithy.SchemaExtensions
-	eConverseStreamRequest_performanceConfig                                               smithy.SchemaExtensions
-	eConverseStreamRequest_serviceTier                                                     smithy.SchemaExtensions
-	eConverseStreamRequest_outputConfig                                                    smithy.SchemaExtensions
-	eConverseStreamResponse                                                                smithy.SchemaExtensions
-	eConverseStreamResponse_stream                                                         smithy.SchemaExtensions
-	eCountTokensRequest                                                                    smithy.SchemaExtensions
-	eCountTokensRequest_modelId                                                            smithy.SchemaExtensions
-	eCountTokensRequest_input                                                              smithy.SchemaExtensions
-	eCountTokensResponse                                                                   smithy.SchemaExtensions
-	eCountTokensResponse_inputTokens                                                       smithy.SchemaExtensions
-	eGetAsyncInvokeRequest                                                                 smithy.SchemaExtensions
-	eGetAsyncInvokeRequest_invocationArn                                                   smithy.SchemaExtensions
-	eGetAsyncInvokeResponse                                                                smithy.SchemaExtensions
-	eGetAsyncInvokeResponse_invocationArn                                                  smithy.SchemaExtensions
-	eGetAsyncInvokeResponse_modelArn                                                       smithy.SchemaExtensions
-	eGetAsyncInvokeResponse_clientRequestToken                                             smithy.SchemaExtensions
-	eGetAsyncInvokeResponse_status                                                         smithy.SchemaExtensions
-	eGetAsyncInvokeResponse_failureMessage                                                 smithy.SchemaExtensions
-	eGetAsyncInvokeResponse_submitTime                                                     smithy.SchemaExtensions
-	eGetAsyncInvokeResponse_lastModifiedTime                                               smithy.SchemaExtensions
-	eGetAsyncInvokeResponse_endTime                                                        smithy.SchemaExtensions
-	eGetAsyncInvokeResponse_outputDataConfig                                               smithy.SchemaExtensions
-	eInvokeGuardrailChecksRequest                                                          smithy.SchemaExtensions
-	eInvokeGuardrailChecksRequest_messages                                                 smithy.SchemaExtensions
-	eInvokeGuardrailChecksRequest_checks                                                   smithy.SchemaExtensions
-	eInvokeGuardrailChecksResponse                                                         smithy.SchemaExtensions
-	eInvokeGuardrailChecksResponse_results                                                 smithy.SchemaExtensions
-	eInvokeGuardrailChecksResponse_usage                                                   smithy.SchemaExtensions
-	eInvokeModelRequest                                                                    smithy.SchemaExtensions
-	eInvokeModelRequest_body                                                               smithy.SchemaExtensions
-	eInvokeModelRequest_contentType                                                        smithy.SchemaExtensions
-	eInvokeModelRequest_accept                                                             smithy.SchemaExtensions
-	eInvokeModelRequest_modelId                                                            smithy.SchemaExtensions
-	eInvokeModelRequest_trace                                                              smithy.SchemaExtensions
-	eInvokeModelRequest_guardrailIdentifier                                                smithy.SchemaExtensions
-	eInvokeModelRequest_guardrailVersion                                                   smithy.SchemaExtensions
-	eInvokeModelRequest_performanceConfigLatency                                           smithy.SchemaExtensions
-	eInvokeModelRequest_serviceTier                                                        smithy.SchemaExtensions
-	eInvokeModelRequest_requestMetadata                                                    smithy.SchemaExtensions
-	eInvokeModelRequest_projectIdentifier                                                  smithy.SchemaExtensions
-	eInvokeModelResponse                                                                   smithy.SchemaExtensions
-	eInvokeModelResponse_body                                                              smithy.SchemaExtensions
-	eInvokeModelResponse_contentType                                                       smithy.SchemaExtensions
-	eInvokeModelResponse_performanceConfigLatency                                          smithy.SchemaExtensions
-	eInvokeModelResponse_serviceTier                                                       smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamRequest                                             smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamRequest_modelId                                     smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamRequest_body                                        smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamResponse                                            smithy.SchemaExtensions
-	eInvokeModelWithBidirectionalStreamResponse_body                                       smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest                                                  smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_body                                             smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_contentType                                      smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_accept                                           smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_modelId                                          smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_trace                                            smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_guardrailIdentifier                              smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_guardrailVersion                                 smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_performanceConfigLatency                         smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_serviceTier                                      smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_requestMetadata                                  smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamRequest_projectIdentifier                                smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamResponse                                                 smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamResponse_body                                            smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamResponse_contentType                                     smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamResponse_performanceConfigLatency                        smithy.SchemaExtensions
-	eInvokeModelWithResponseStreamResponse_serviceTier                                     smithy.SchemaExtensions
-	eListAsyncInvokesRequest                                                               smithy.SchemaExtensions
-	eListAsyncInvokesRequest_submitTimeAfter                                               smithy.SchemaExtensions
-	eListAsyncInvokesRequest_submitTimeBefore                                              smithy.SchemaExtensions
-	eListAsyncInvokesRequest_statusEquals                                                  smithy.SchemaExtensions
-	eListAsyncInvokesRequest_maxResults                                                    smithy.SchemaExtensions
-	eListAsyncInvokesRequest_nextToken                                                     smithy.SchemaExtensions
-	eListAsyncInvokesRequest_sortBy                                                        smithy.SchemaExtensions
-	eListAsyncInvokesRequest_sortOrder                                                     smithy.SchemaExtensions
-	eListAsyncInvokesResponse                                                              smithy.SchemaExtensions
-	eListAsyncInvokesResponse_nextToken                                                    smithy.SchemaExtensions
-	eListAsyncInvokesResponse_asyncInvokeSummaries                                         smithy.SchemaExtensions
-	eStartAsyncInvokeRequest                                                               smithy.SchemaExtensions
-	eStartAsyncInvokeRequest_clientRequestToken                                            smithy.SchemaExtensions
-	eStartAsyncInvokeRequest_modelId                                                       smithy.SchemaExtensions
-	eStartAsyncInvokeRequest_modelInput                                                    smithy.SchemaExtensions
-	eStartAsyncInvokeRequest_outputDataConfig                                              smithy.SchemaExtensions
-	eStartAsyncInvokeRequest_tags                                                          smithy.SchemaExtensions
-	eStartAsyncInvokeResponse                                                              smithy.SchemaExtensions
-	eStartAsyncInvokeResponse_invocationArn                                                smithy.SchemaExtensions
+const ns = "com.amazonaws.bedrockruntime"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iApplyGuardrail                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ApplyGuardrail"}
-	iConverse                                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Converse"}
-	iConverseStream                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseStream"}
-	iCountTokens                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CountTokens"}
-	iGetAsyncInvoke                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GetAsyncInvoke"}
-	iInvokeGuardrailChecks                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeGuardrailChecks"}
-	iInvokeModel                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModel"}
-	iInvokeModelWithBidirectionalStream                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelWithBidirectionalStream"}
-	iInvokeModelWithResponseStream                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelWithResponseStream"}
-	iListAsyncInvokes                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ListAsyncInvokes"}
-	iStartAsyncInvoke                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "StartAsyncInvoke"}
-	i_AmazonBedrockFrontendService                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AmazonBedrockFrontendService"}
-	iAccessDeniedException                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AccessDeniedException"}
-	i_AccountId                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AccountId"}
-	i_AdditionalModelResponseFieldPaths                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AdditionalModelResponseFieldPaths"}
-	iAnyToolChoice                                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AnyToolChoice"}
-	iAppliedGuardrailDetails                                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AppliedGuardrailDetails"}
-	i_AsyncInvokeArn                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AsyncInvokeArn"}
-	i_AsyncInvokeIdempotencyToken                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AsyncInvokeIdempotencyToken"}
-	i_AsyncInvokeIdentifier                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AsyncInvokeIdentifier"}
-	i_AsyncInvokeMessage                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AsyncInvokeMessage"}
-	iAsyncInvokeOutputDataConfig                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AsyncInvokeOutputDataConfig"}
-	iAsyncInvokeS3OutputDataConfig                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AsyncInvokeS3OutputDataConfig"}
-	iAsyncInvokeStatus                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AsyncInvokeStatus"}
-	i_AsyncInvokeSummaries                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AsyncInvokeSummaries"}
-	iAsyncInvokeSummary                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AsyncInvokeSummary"}
-	iAudioBlock                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AudioBlock"}
-	iAudioFormat                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AudioFormat"}
-	iAudioSource                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AudioSource"}
-	i_AutomatedReasoningRuleIdentifier                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AutomatedReasoningRuleIdentifier"}
-	iAutoToolChoice                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "AutoToolChoice"}
-	iBidirectionalInputPayloadPart                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "BidirectionalInputPayloadPart"}
-	iBidirectionalOutputPayloadPart                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "BidirectionalOutputPayloadPart"}
-	i_Body                                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Body"}
-	iCacheDetail                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CacheDetail"}
-	i_CacheDetailsList                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CacheDetailsList"}
-	iCachePointBlock                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CachePointBlock"}
-	iCachePointType                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CachePointType"}
-	iCacheTTL                                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CacheTTL"}
-	iCitation                                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Citation"}
-	iCitationGeneratedContent                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CitationGeneratedContent"}
-	i_CitationGeneratedContentList                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CitationGeneratedContentList"}
-	iCitationLocation                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CitationLocation"}
-	i_Citations                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Citations"}
-	iCitationsConfig                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CitationsConfig"}
-	iCitationsContentBlock                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CitationsContentBlock"}
-	iCitationsDelta                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CitationsDelta"}
-	iCitationSourceContent                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CitationSourceContent"}
-	iCitationSourceContentDelta                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CitationSourceContentDelta"}
-	i_CitationSourceContentList                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CitationSourceContentList"}
-	i_CitationSourceContentListDelta                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CitationSourceContentListDelta"}
-	iConflictException                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConflictException"}
-	iContentBlock                                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ContentBlock"}
-	iContentBlockDelta                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ContentBlockDelta"}
-	iContentBlockDeltaEvent                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ContentBlockDeltaEvent"}
-	i_ContentBlocks                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ContentBlocks"}
-	iContentBlockStart                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ContentBlockStart"}
-	iContentBlockStartEvent                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ContentBlockStartEvent"}
-	iContentBlockStopEvent                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ContentBlockStopEvent"}
-	i_ConversationalModelId                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConversationalModelId"}
-	iConversationRole                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConversationRole"}
-	iConverseMetrics                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseMetrics"}
-	iConverseOutput                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseOutput"}
-	iConverseStreamMetadataEvent                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseStreamMetadataEvent"}
-	iConverseStreamMetrics                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseStreamMetrics"}
-	iConverseStreamOutput                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseStreamOutput"}
-	iConverseStreamTrace                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseStreamTrace"}
-	iConverseTokensRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseTokensRequest"}
-	iConverseTrace                                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseTrace"}
-	iCountTokensInput                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CountTokensInput"}
-	iDocumentBlock                                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "DocumentBlock"}
-	iDocumentCharLocation                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "DocumentCharLocation"}
-	iDocumentChunkLocation                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "DocumentChunkLocation"}
-	iDocumentContentBlock                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "DocumentContentBlock"}
-	i_DocumentContentBlocks                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "DocumentContentBlocks"}
-	iDocumentFormat                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "DocumentFormat"}
-	iDocumentPageLocation                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "DocumentPageLocation"}
-	iDocumentSource                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "DocumentSource"}
-	iErrorBlock                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ErrorBlock"}
-	i_FoundationModelVersionIdentifier                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "FoundationModelVersionIdentifier"}
-	iGuardrailAction                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAction"}
-	i_GuardrailArn                                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailArn"}
-	iGuardrailAssessment                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAssessment"}
-	i_GuardrailAssessmentList                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAssessmentList"}
-	i_GuardrailAssessmentListMap                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAssessmentListMap"}
-	i_GuardrailAssessmentMap                                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAssessmentMap"}
-	i_GuardrailAutomatedReasoningDifferenceScenarioList          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningDifferenceScenarioList"}
-	iGuardrailAutomatedReasoningFinding                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningFinding"}
-	i_GuardrailAutomatedReasoningFindingList                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningFindingList"}
-	iGuardrailAutomatedReasoningImpossibleFinding                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningImpossibleFinding"}
-	iGuardrailAutomatedReasoningInputTextReference               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningInputTextReference"}
-	i_GuardrailAutomatedReasoningInputTextReferenceList          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningInputTextReferenceList"}
-	iGuardrailAutomatedReasoningInvalidFinding                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningInvalidFinding"}
-	iGuardrailAutomatedReasoningLogicWarning                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningLogicWarning"}
-	iGuardrailAutomatedReasoningLogicWarningType                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningLogicWarningType"}
-	iGuardrailAutomatedReasoningNoTranslationsFinding            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningNoTranslationsFinding"}
-	i_GuardrailAutomatedReasoningPoliciesProcessed               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningPoliciesProcessed"}
-	iGuardrailAutomatedReasoningPolicyAssessment                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningPolicyAssessment"}
-	i_GuardrailAutomatedReasoningPolicyUnitsProcessed            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningPolicyUnitsProcessed"}
-	i_GuardrailAutomatedReasoningPolicyVersionArn                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningPolicyVersionArn"}
-	iGuardrailAutomatedReasoningRule                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningRule"}
-	i_GuardrailAutomatedReasoningRuleList                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningRuleList"}
-	iGuardrailAutomatedReasoningSatisfiableFinding               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningSatisfiableFinding"}
-	iGuardrailAutomatedReasoningScenario                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningScenario"}
-	iGuardrailAutomatedReasoningStatement                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningStatement"}
-	i_GuardrailAutomatedReasoningStatementList                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningStatementList"}
-	i_GuardrailAutomatedReasoningStatementLogicContent           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningStatementLogicContent"}
-	i_GuardrailAutomatedReasoningStatementNaturalLanguageContent = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningStatementNaturalLanguageContent"}
-	iGuardrailAutomatedReasoningTooComplexFinding                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningTooComplexFinding"}
-	iGuardrailAutomatedReasoningTranslation                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningTranslation"}
-	iGuardrailAutomatedReasoningTranslationAmbiguousFinding      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningTranslationAmbiguousFinding"}
-	i_GuardrailAutomatedReasoningTranslationConfidence           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningTranslationConfidence"}
-	i_GuardrailAutomatedReasoningTranslationList                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningTranslationList"}
-	iGuardrailAutomatedReasoningTranslationOption                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningTranslationOption"}
-	i_GuardrailAutomatedReasoningTranslationOptionList           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningTranslationOptionList"}
-	iGuardrailAutomatedReasoningValidFinding                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailAutomatedReasoningValidFinding"}
-	iGuardrailChecksConfig                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksConfig"}
-	iGuardrailChecksContentBlock                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksContentBlock"}
-	i_GuardrailChecksContentBlockList                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksContentBlockList"}
-	iGuardrailChecksContentFilterCategory                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksContentFilterCategory"}
-	iGuardrailChecksContentFilterCategoryConfig                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksContentFilterCategoryConfig"}
-	i_GuardrailChecksContentFilterCategoryConfigList             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksContentFilterCategoryConfigList"}
-	iGuardrailChecksContentFilterConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksContentFilterConfig"}
-	iGuardrailChecksContentFilterResult                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksContentFilterResult"}
-	iGuardrailChecksContentFilterResultEntry                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksContentFilterResultEntry"}
-	i_GuardrailChecksContentFilterResultList                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksContentFilterResultList"}
-	iGuardrailChecksContentFilterUsage                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksContentFilterUsage"}
-	iGuardrailChecksMessage                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksMessage"}
-	i_GuardrailChecksMessageList                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksMessageList"}
-	iGuardrailChecksPromptAttackCategory                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksPromptAttackCategory"}
-	iGuardrailChecksPromptAttackCategoryConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksPromptAttackCategoryConfig"}
-	i_GuardrailChecksPromptAttackCategoryConfigList              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksPromptAttackCategoryConfigList"}
-	iGuardrailChecksPromptAttackConfig                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksPromptAttackConfig"}
-	iGuardrailChecksPromptAttackResult                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksPromptAttackResult"}
-	iGuardrailChecksPromptAttackResultEntry                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksPromptAttackResultEntry"}
-	i_GuardrailChecksPromptAttackResultList                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksPromptAttackResultList"}
-	iGuardrailChecksPromptAttackUsage                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksPromptAttackUsage"}
-	iGuardrailChecksResults                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksResults"}
-	iGuardrailChecksRole                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksRole"}
-	iGuardrailChecksSensitiveInformationConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksSensitiveInformationConfig"}
-	iGuardrailChecksSensitiveInformationEntityConfig             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksSensitiveInformationEntityConfig"}
-	i_GuardrailChecksSensitiveInformationEntityConfigList        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksSensitiveInformationEntityConfigList"}
-	iGuardrailChecksSensitiveInformationEntityType               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksSensitiveInformationEntityType"}
-	iGuardrailChecksSensitiveInformationResult                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksSensitiveInformationResult"}
-	iGuardrailChecksSensitiveInformationResultEntry              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksSensitiveInformationResultEntry"}
-	i_GuardrailChecksSensitiveInformationResultList              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksSensitiveInformationResultList"}
-	iGuardrailChecksSensitiveInformationUsage                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksSensitiveInformationUsage"}
-	i_GuardrailChecksTextContent                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksTextContent"}
-	iGuardrailChecksUsageResults                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailChecksUsageResults"}
-	iGuardrailConfiguration                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailConfiguration"}
-	iGuardrailContentBlock                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentBlock"}
-	i_GuardrailContentBlockList                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentBlockList"}
-	iGuardrailContentFilter                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentFilter"}
-	iGuardrailContentFilterConfidence                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentFilterConfidence"}
-	i_GuardrailContentFilterList                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentFilterList"}
-	iGuardrailContentFilterStrength                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentFilterStrength"}
-	iGuardrailContentFilterType                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentFilterType"}
-	iGuardrailContentPolicyAction                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentPolicyAction"}
-	iGuardrailContentPolicyAssessment                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentPolicyAssessment"}
-	i_GuardrailContentPolicyImageUnitsProcessed                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentPolicyImageUnitsProcessed"}
-	i_GuardrailContentPolicyUnitsProcessed                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentPolicyUnitsProcessed"}
-	iGuardrailContentQualifier                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentQualifier"}
-	i_GuardrailContentQualifierList                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentQualifierList"}
-	iGuardrailContentSource                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContentSource"}
-	iGuardrailContextualGroundingFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContextualGroundingFilter"}
-	i_GuardrailContextualGroundingFilters                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContextualGroundingFilters"}
-	iGuardrailContextualGroundingFilterType                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContextualGroundingFilterType"}
-	iGuardrailContextualGroundingPolicyAction                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContextualGroundingPolicyAction"}
-	iGuardrailContextualGroundingPolicyAssessment                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContextualGroundingPolicyAssessment"}
-	i_GuardrailContextualGroundingPolicyUnitsProcessed           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailContextualGroundingPolicyUnitsProcessed"}
-	iGuardrailConverseContentBlock                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailConverseContentBlock"}
-	iGuardrailConverseContentQualifier                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailConverseContentQualifier"}
-	i_GuardrailConverseContentQualifierList                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailConverseContentQualifierList"}
-	iGuardrailConverseImageBlock                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailConverseImageBlock"}
-	iGuardrailConverseImageFormat                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailConverseImageFormat"}
-	iGuardrailConverseImageSource                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailConverseImageSource"}
-	iGuardrailConverseTextBlock                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailConverseTextBlock"}
-	iGuardrailCoverage                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailCoverage"}
-	iGuardrailCustomWord                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailCustomWord"}
-	i_GuardrailCustomWordList                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailCustomWordList"}
-	i_GuardrailId                                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailId"}
-	i_GuardrailIdentifier                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailIdentifier"}
-	iGuardrailImageBlock                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailImageBlock"}
-	iGuardrailImageCoverage                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailImageCoverage"}
-	iGuardrailImageFormat                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailImageFormat"}
-	iGuardrailImageSource                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailImageSource"}
-	iGuardrailInvocationMetrics                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailInvocationMetrics"}
-	iGuardrailManagedWord                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailManagedWord"}
-	i_GuardrailManagedWordList                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailManagedWordList"}
-	iGuardrailManagedWordType                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailManagedWordType"}
-	iGuardrailOrigin                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailOrigin"}
-	i_GuardrailOriginList                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailOriginList"}
-	iGuardrailOutputContent                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailOutputContent"}
-	i_GuardrailOutputContentList                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailOutputContentList"}
-	iGuardrailOutputScope                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailOutputScope"}
-	i_GuardrailOutputText                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailOutputText"}
-	iGuardrailOwnership                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailOwnership"}
-	iGuardrailPiiEntityFilter                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailPiiEntityFilter"}
-	i_GuardrailPiiEntityFilterList                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailPiiEntityFilterList"}
-	iGuardrailPiiEntityType                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailPiiEntityType"}
-	i_GuardrailProcessingLatency                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailProcessingLatency"}
-	iGuardrailRegexFilter                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailRegexFilter"}
-	i_GuardrailRegexFilterList                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailRegexFilterList"}
-	iGuardrailSensitiveInformationPolicyAction                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailSensitiveInformationPolicyAction"}
-	iGuardrailSensitiveInformationPolicyAssessment               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailSensitiveInformationPolicyAssessment"}
-	i_GuardrailSensitiveInformationPolicyFreeUnitsProcessed      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailSensitiveInformationPolicyFreeUnitsProcessed"}
-	i_GuardrailSensitiveInformationPolicyUnitsProcessed          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailSensitiveInformationPolicyUnitsProcessed"}
-	iGuardrailStreamConfiguration                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailStreamConfiguration"}
-	iGuardrailStreamProcessingMode                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailStreamProcessingMode"}
-	iGuardrailTextBlock                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailTextBlock"}
-	iGuardrailTextCharactersCoverage                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailTextCharactersCoverage"}
-	iGuardrailTopic                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailTopic"}
-	i_GuardrailTopicList                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailTopicList"}
-	iGuardrailTopicPolicyAction                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailTopicPolicyAction"}
-	iGuardrailTopicPolicyAssessment                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailTopicPolicyAssessment"}
-	i_GuardrailTopicPolicyUnitsProcessed                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailTopicPolicyUnitsProcessed"}
-	iGuardrailTopicType                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailTopicType"}
-	iGuardrailTrace                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailTrace"}
-	iGuardrailTraceAssessment                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailTraceAssessment"}
-	iGuardrailUsage                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailUsage"}
-	i_GuardrailVersion                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailVersion"}
-	iGuardrailWordPolicyAction                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailWordPolicyAction"}
-	iGuardrailWordPolicyAssessment                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailWordPolicyAssessment"}
-	i_GuardrailWordPolicyUnitsProcessed                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GuardrailWordPolicyUnitsProcessed"}
-	iImageBlock                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ImageBlock"}
-	iImageBlockDelta                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ImageBlockDelta"}
-	iImageBlockStart                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ImageBlockStart"}
-	iImageFormat                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ImageFormat"}
-	i_ImagesGuarded                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ImagesGuarded"}
-	iImageSource                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ImageSource"}
-	i_ImagesTotal                                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ImagesTotal"}
-	iInferenceConfiguration                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InferenceConfiguration"}
-	iInternalServerException                                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InternalServerException"}
-	i_InvocationArn                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvocationArn"}
-	i_InvokedModelId                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokedModelId"}
-	i_InvokeModelIdentifier                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelIdentifier"}
-	iInvokeModelTokensRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelTokensRequest"}
-	iInvokeModelWithBidirectionalStreamInput                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelWithBidirectionalStreamInput"}
-	iInvokeModelWithBidirectionalStreamOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelWithBidirectionalStreamOutput"}
-	iJsonSchemaDefinition                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "JsonSchemaDefinition"}
-	i_KmsKeyId                                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "KmsKeyId"}
-	i_MaxResults                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "MaxResults"}
-	iMessage                                                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Message"}
-	i_Messages                                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Messages"}
-	iMessageStartEvent                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "MessageStartEvent"}
-	iMessageStopEvent                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "MessageStopEvent"}
-	i_MimeType                                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "MimeType"}
-	iModelErrorException                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ModelErrorException"}
-	i_ModelInputPayload                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ModelInputPayload"}
-	iModelNotReadyException                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ModelNotReadyException"}
-	i_ModelOutputs                                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ModelOutputs"}
-	iModelStreamErrorException                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ModelStreamErrorException"}
-	iModelTimeoutException                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ModelTimeoutException"}
-	i_NonBlankString                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "NonBlankString"}
-	i_NonEmptyString                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "NonEmptyString"}
-	i_NonEmptyStringList                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "NonEmptyStringList"}
-	i_NonNegativeInteger                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "NonNegativeInteger"}
-	iOutputConfig                                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "OutputConfig"}
-	iOutputFormat                                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "OutputFormat"}
-	iOutputFormatStructure                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "OutputFormatStructure"}
-	iOutputFormatType                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "OutputFormatType"}
-	i_PaginationToken                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "PaginationToken"}
-	i_PartBody                                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "PartBody"}
-	iPayloadPart                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "PayloadPart"}
-	iPerformanceConfigLatency                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "PerformanceConfigLatency"}
-	iPerformanceConfiguration                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "PerformanceConfiguration"}
-	i_ProjectIdentifier                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ProjectIdentifier"}
-	iPromptRouterTrace                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "PromptRouterTrace"}
-	i_PromptVariableMap                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "PromptVariableMap"}
-	iPromptVariableValues                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "PromptVariableValues"}
-	iReasoningContentBlock                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ReasoningContentBlock"}
-	iReasoningContentBlockDelta                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ReasoningContentBlockDelta"}
-	iReasoningTextBlock                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ReasoningTextBlock"}
-	i_RequestMetadata                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "RequestMetadata"}
-	i_RequestMetadataJson                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "RequestMetadataJson"}
-	iResourceNotFoundException                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ResourceNotFoundException"}
-	iResponseStream                                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ResponseStream"}
-	iS3Location                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "S3Location"}
-	i_S3Uri                                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "S3Uri"}
-	iSearchResultBlock                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "SearchResultBlock"}
-	iSearchResultContentBlock                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "SearchResultContentBlock"}
-	i_SearchResultContentBlocks                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "SearchResultContentBlocks"}
-	iSearchResultLocation                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "SearchResultLocation"}
-	iServiceQuotaExceededException                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ServiceQuotaExceededException"}
-	iServiceTier                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ServiceTier"}
-	iServiceTierType                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ServiceTierType"}
-	iServiceUnavailableException                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ServiceUnavailableException"}
-	iSortAsyncInvocationBy                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "SortAsyncInvocationBy"}
-	iSortOrder                                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "SortOrder"}
-	iSpecificToolChoice                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "SpecificToolChoice"}
-	i_StatusCode                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "StatusCode"}
-	iStopReason                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "StopReason"}
-	iSystemContentBlock                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "SystemContentBlock"}
-	i_SystemContentBlocks                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "SystemContentBlocks"}
-	iSystemTool                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "SystemTool"}
-	iTag                                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Tag"}
-	i_TagKey                                                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "TagKey"}
-	i_TagList                                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "TagList"}
-	i_TagValue                                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "TagValue"}
-	i_TextCharactersGuarded                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "TextCharactersGuarded"}
-	i_TextCharactersTotal                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "TextCharactersTotal"}
-	iThrottlingException                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ThrottlingException"}
-	i_Timestamp                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Timestamp"}
-	iTokenUsage                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "TokenUsage"}
-	iTool                                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Tool"}
-	iToolAdditionBlock                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolAdditionBlock"}
-	iToolChoice                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolChoice"}
-	iToolConfiguration                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolConfiguration"}
-	iToolInputSchema                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolInputSchema"}
-	i_ToolName                                                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolName"}
-	iToolReference                                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolReference"}
-	iToolRemovalBlock                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolRemovalBlock"}
-	iToolResultBlock                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolResultBlock"}
-	iToolResultBlockDelta                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolResultBlockDelta"}
-	i_ToolResultBlocksDelta                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolResultBlocksDelta"}
-	iToolResultBlockStart                                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolResultBlockStart"}
-	iToolResultContentBlock                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolResultContentBlock"}
-	i_ToolResultContentBlocks                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolResultContentBlocks"}
-	iToolResultStatus                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolResultStatus"}
-	i_Tools                                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Tools"}
-	iToolSpecification                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolSpecification"}
-	iToolUseBlock                                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolUseBlock"}
-	iToolUseBlockDelta                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolUseBlockDelta"}
-	iToolUseBlockStart                                           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolUseBlockStart"}
-	i_ToolUseId                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolUseId"}
-	iToolUseType                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ToolUseType"}
-	iTrace                                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "Trace"}
-	iValidationException                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ValidationException"}
-	iVideoBlock                                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "VideoBlock"}
-	iVideoFormat                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "VideoFormat"}
-	iVideoSource                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "VideoSource"}
-	iWebLocation                                                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "WebLocation"}
-	iApplyGuardrailRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ApplyGuardrailRequest"}
-	iApplyGuardrailResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ApplyGuardrailResponse"}
-	iConverseRequest                                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseRequest"}
-	iConverseResponse                                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseResponse"}
-	iConverseStreamRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseStreamRequest"}
-	iConverseStreamResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ConverseStreamResponse"}
-	iCountTokensRequest                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CountTokensRequest"}
-	iCountTokensResponse                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "CountTokensResponse"}
-	iGetAsyncInvokeRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GetAsyncInvokeRequest"}
-	iGetAsyncInvokeResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "GetAsyncInvokeResponse"}
-	iInvokeGuardrailChecksRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeGuardrailChecksRequest"}
-	iInvokeGuardrailChecksResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeGuardrailChecksResponse"}
-	iInvokeModelRequest                                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelRequest"}
-	iInvokeModelResponse                                         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelResponse"}
-	iInvokeModelWithBidirectionalStreamRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelWithBidirectionalStreamRequest"}
-	iInvokeModelWithBidirectionalStreamResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelWithBidirectionalStreamResponse"}
-	iInvokeModelWithResponseStreamRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelWithResponseStreamRequest"}
-	iInvokeModelWithResponseStreamResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "InvokeModelWithResponseStreamResponse"}
-	iListAsyncInvokesRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ListAsyncInvokesRequest"}
-	iListAsyncInvokesResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "ListAsyncInvokesResponse"}
-	iStartAsyncInvokeRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "StartAsyncInvokeRequest"}
-	iStartAsyncInvokeResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockruntime", Name: "StartAsyncInvokeResponse"}
-	pString                                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBlob                                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Blob"}
-	pInteger                                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pLong                                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pDocument                                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-	pDouble                                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pFloat                                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Float"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eLzOa,
+	elt4F,
+	eISzw,
+	ey1KO,
+	eoS85,
+	eJ2QZ,
+	e4hw0,
+	evOGm,
+	eKeSj,
+	eN1Sb,
+	eZIN6,
+	eJw0A,
+	erhKV, eeVOu,
+	eB6R6,
+	eRKWi, eXTvr,
+	eqwm2,
+	e4d8p, eqVM8, euAWV, eIDJQ, eI2Qs, eWqOq,
+	elA0y,
+	ek7Sl,
+	eUdig,
+	eJUDd,
+	e1VAm, ekXZL,
+	ezAGF, e3Q9U, eUGo8, e7RgN,
+	e1CHR, eJHBi, e2qtc, eMR1v,
+	eetgc, e0hnq,
+	e5Mun, eVLME, e9Jn3, eYXeg, eDWg0, etdsG, ec7bl, eiQFD, eYXXo, ex6WX,
+	ec53A, eb3gG, efvxN, ekb7X,
+	e2VRR, ex0P4, euMI8, eaVY8, e7ne1, eSf0r, eLdLk, ePODj, eKwSp, eG3YC, eluXQ, eRGis, evbaz, eT6pB, e79LU, eB1sH,
+	ef665, eqnC6, eTc7w,
+	euFS7,
+	eidZo,
+	eZXmv, eAu3N,
+	eu0nY, eIU4r,
+	eWEPm,
+	ed4ml, ei9Zp, eOBog,
+	e5ddJ, ewVxR,
+	eC0r9, eXDaQ, eXDlH,
+	eenDT, euUIs,
+	eNuvO, e1xRI, eqHrK,
+	emMGG, eYXjI, eV8yE, eYTdK, eScL5,
+	e0w2T, eSYkN,
+	edgfv, e0Hay,
+	eLK3K, eYwOD, eF0ZY, ebGC3, eliPw, eRnpK,
+	e1kez, eIxRt,
+	eQYln, erQkL,
+	eP4ib, ePlsb, e4Y3P,
+	efTm7, e3xxt, eoEpX, eTstT, eOG63,
+	eq6Cc, ezIhX,
+	eb3W8, eHHg5,
+	erL8I, eyxYC,
+	eI4FB, eRvEI,
+	erXRE, eXdI4,
+	ecR98, ejrd4, egEk6, eYRUl, eISot, eDc4t, erwrr, emfTC, et1uh, eA1bZ, eYVcy, eud6b, e0xzy, eMflX, eDxjq,
+	eA02G, eS1df, eWrQw, e6Ov6, eMZjT, edXsb, eUwoD,
+	eukbu, es0Ok, eUNGb,
+	eE5wr, eHyg6,
+	eA5Aj, e4ug9, e1E3f, ejrmW,
+	eaett, euM7v, epTKF,
+	eeQEN, eGA9n,
+	ePDos,
+	eKLxz, e2X5i, etcG7, eASQG,
+	ekwqq, ex0ME,
+	e1jwG, etl7n,
+	elzPG, efNmT, eLGcP, eN2rN, e243Q, egt0a,
+	en6fx, eg0qw,
+	ectsV, eMOea, ecJPI, eBqgz, eTpup, eDHT9, ewBfR, eIYfn, epEB9, ek7TU, egSpc, euYqU,
+	e8kth, eXNj7, eJhAq,
+	eeOYI, eQRKp, eAlQL, eFOuN, eURWa,
+	eCPBk, eQh4v, exn2j,
+	eMh7V, eJHNO, eyjbI,
+	e5dlL, elrDe, eob5D, eV0PB, edq0O, eenRd,
+	ektIr, e3YwB, evWNL, eJzIe,
+	eq6g8, ebbFz, egtgl, eREQQ,
+	eSHbh, eHva9,
+	eXrBL, eTFcx,
+	eEmnm, exkL7, e6xz4, e5pjJ, efpxu, eBFAu, eNVtq, eJMU2, erzat, e3o0B,
+	emkjf, eyVgH, eA5Rw, e4lvr,
+	eNQo8, eZN9k, eARpD, eLRh9, ezTcG,
+	ebGSd, eufaH,
+	ebH0Y,
+	eJp9i, eIvSe, eytoW,
+	eCrht,
+	enElH, eB0Dh, e1W3r, eDiQX, ezta9, eZXd8, eWVYm, ewu29, eaPMp,
+	eCLpk, exrZw,
+	euX43, eoJ0F, eU80I,
+	ev5KD, e7R2W, epNHS,
+	eAE6f, e1tVB,
+	eLo9Z, ezIID, eAw7Y, eTCyc, epMuP, efNeD, evuIO, ezgQE,
+	eFKLH, emM0k,
+	eYqvu, eE1qC, eHEtw, eh423,
+	ekjfz, eIi3J,
+	emwxt, eUxUt,
+	ezWVJ, eHCz3, eYTPB, ek8SI,
+	eH9c6, eY7y4, es7NJ, eTeQH,
+	ePWpM, ejdDb, eFJzG,
+	eFXzP,
+	eYhJt,
+	eiGkv, eP8A4,
+	eI9YC,
+	ePB0L,
+	eBIWh, ernai, eXLHT,
+	e0DgR, eWGJD,
+	e4H5G, e7ukZ, eakSv, eOBvg, e6Qrw,
+	eBLR9, eKrJ9,
+	eLnCk, evDcD, eqAsW,
+	eZAcy, eQDBL,
+	e6yUY,
+	eyIC9,
+	enJ9P,
+	eBIAp, eTHtT, ekzqc, ei4KJ, e6zMO, eX3rE,
+	e8d6j, eEQzI, eF5tX,
+	ekDS0,
+	eDO1X, enwIP,
+	eh9D9, e3s20,
+	ejfXA, eCWF5,
+	etham, em10n, eUh45, ek5v0, esHBG,
+	e7stw, eWdv6, eWvfh, eNPJR,
+	ehxms, eMXb5,
+	edJYe, eoTyE,
+	eLreN, eNGUO, e2tVQ, eUiaE, eQpub, elSl2,
+	eC0XZ, ex7RI,
+	eUaB6, eJIr9,
+	eVlBA, eOwiw,
+	exXYk, eOJuh,
+	eTbPO, ezUPR, eepKv,
+	ejAIv, er3FM,
+	exsuC, eaYhL,
+	eVL3k, e8JYr, eSVOm,
+	eWREf, e3Jvz,
+	epUQv, eX5FB, ewEke, eGAdp,
+	eG5RK, eNpzF,
+	eBwq6, e9yhV,
+	esQeR, eg9ux,
+	eesKN, e5fQ2,
+	eToBi, ezBw7, erzXt,
+	eHOMe, e54cX,
+	eoCAS, eZWVt,
+	eIZ8w, e45ZW, eheq7, eWM3a,
+	ec9du, e9qQH, e0TgS, erShr,
+	e4913, et62E,
+	emXLg, e0Ows,
+	e0GP3, eaJJX,
+	erYCC, eUYw0, emrpE, esZ1z, eKY1j, eGdby, eqxhk, exZEW, exdiu, eXbwb, e3FQB, eyeEj, edrTE, es0Oj, ehX3W, eFV8s, esYN1, ew6i2, eRi3W, emKvc, eIAzj, eoT5b, eEYVW, eQSTi, enWba, erZtW, eRq65, elsn0, erkfu, ejiKd, eQJbU, e1SxY,
+	es72q, ef0Vf, e9rbh,
+	eFnjj, eZ8Z9, eDDBA, exGRs, eurCr, eakGh, eYwnB,
+	eb81q, e5b6F,
+	ezIjz, etJw6,
+	euIyD,
+	eggG8, efAnE, eZRdc, egVnA,
+	ei2km, eQpTN, ezCxs, e5gdr,
+	eMfUt, e40eP, eZplw,
+	eyhMo, eVe3l,
+	emhXt, eOzNK, e3eEi, e8VxU, eBMeS, evF3B,
+	eeLtQ, eVczW, eTAlG, e9voD, ebJ1E,
+	eiFOC, een7d,
+	eoGnx, eaK4T, eo79J, efV0P, eTSde,
+	egHV4, e3dwF, egADQ, ehCVt, eRiGg, eGMHZ, eyzsp,
+	e5GHd, eMx3f, eZ9e6,
+	e98km, eLuD3,
+	ek2jT,
+	e68hK,
+	e4ygg, exgmH, eSWDL, eZ0fg,
+	ejrww, euMaj,
+	emRkO, er87K, eBavX,
+	e7AIn, e1mUx, elfo6, eJt4q, ezxCO, eMdes,
+	ekVLn, eKTxw,
+	eMQkn, eluBb, entp6,
+	eX7kE, eJSN4, eUdjz,
+	ekIjr, eP2O6,
+	ed0L5,
+	eOkN8, eLdta, eTWnd,
+	eAVHz, eKB0f, eu177, e4MZr,
+	e5Y9b, e7xG6,
+	ePkRo, eZ7e2, evst5,
+	eOXKe, eDIcT, eeHtq,
+	evUWc, eh0hm,
+	eNRpR, eaqSD, eHgL2,
+	eC6Ar, eKmQh, e0lwI,
+	e2GQv, eILsF, eZdnB, e7OcO,
+	e7xmy, ejHbW,
+	enVfd,
+	eQjfz,
+	eyBbs, ekjHE, eAnap,
+	erikP, eIgJY, eatXq,
+	ejgcJ, eXYoJ, e8kRz,
+	eEnCf, e3JAU,
+	ed1qQ, eQjlQ, eoZzC, eCEQc,
+	eKl8b, eBUys, etjIj, etFra, esFNa,
+	eSQAk, ezBmH,
+	eRDeX, eWUq1,
+	eOqvW, eK6fC, es6li, eI68l,
+	eRxOM, ewRLs,
+	e1fcU, e95bJ,
+	eIaFI, eJzoX,
+	eosi8, eP5xL, edmjq,
+	evpjs,
+	eLtpN, evPe4, eSxrP,
+	eGhDQ, env4K, et3zg, eEOFB, ewVEn,
+	ekLLM, eCuJP,
+	eyVnr, eMwwH, exDPF, ekV2n, egCDH, eEMeI, elBmg, ehGFm, e6vHu, eo207, eKLGd, eFuUM, eQPuh, e4u7e, e7u4j, e7oVr, eZF1Y, e08J5, ejjGU, eJ9ma, e44OR, ed9mC, eQOJR, ezcOE, eH69Q, eWMbV, en1s9, eao6t, etxT5, evvSb, e4FIB, esFTq,
+	eE8W6,
+	e8jRl, eWPEg, e4WIq, ejiX7, euHti, eEhSf,
+	eCJKA, eSTSh,
+	efizz, e66eY, eEKIq, euOE9,
+	eNLH1, eSYH6, eb4eW,
+	eNUUB,
+	ersPV,
+	ev2Qs, eEOUR, eAjT0, eV3oL, enBBc,
+	e9Wu7, eAQ0q, epREH,
+	ebMg4, eJPin, e692W,
+	eJTko, exupO, e6Amp,
+	erjMe, e847t, erPDH, eXoov, eh1iY,
+	eaacJ, eLslP,
+	eeb2f, e1oqf, efarT,
+	eTvN9, eW2Qf,
+	eL1UQ,
+	eUXKi, eq044,
+	eERtB, ePJ1h, eSMSf, ehIvA,
+	erCwk, ersYE, emvCP, ey3rZ, e5RfY,
+	e3wbi, e4zP1, eWDVC, elHB4, ePkUD, esueQ, e7k6E, edtGQ, eeZHP, e9ut3,
+	eVaoV,
+	ebMBw, evWtA, errIi,
+	eDU1Z, eW2I0, emQu6,
+	eAkmH,
+	e4SWZ, ecCfW, eJfaa, eZ5sf,
+	elmZV, e0VRR, eklJ0,
+	egOVJ, eWjt3,
+	eNQyK, ezc3e, eGcpD, eYoBk, eaNZO,
+	eF5ur,
+	e73NO, eZjd7, eZSwQ,
+	eSB7D,
+	eGFDb, ec6zW, e1Ae9, eTjQl, e4Ljw,
+	ew1MU, eFXmQ,
+	ezcsq,
+	emgf8,
+	eaiHF,
+	eFAuR, eHxV2,
+	eOARv, e7RzB,
+	eDE9h, exd22, eEjI4, ewxlk, exdm3, eoEpi, eCrIa, eYjG7,
+	eOOUF, eMqUH, eGKjA, eZa1m,
+	eKbe2,
+	eXYwW,
+	e5Cct, eBDyn, ekBO7,
+	eGfs1, eJ09A,
+	egsU1, eAXhL,
+	eV4bB, e9BH1, euN28,
+	ejFTx,
+	ezL5J, e3YsO, ejjTu, eT9Zv,
+	eI5ZK,
+	eyYwB, esdoX,
+	epScU, eXy0S,
+	eoGRc, e2IC3, exHy7, e1d0Q,
+	ehxed, e3OCV,
+	egn5x,
+	e5PaG,
+	esEGq, ewjyp,
+	e1bn6,
+	eDs9a, egLbx, ehK5Y,
+	efU9f, eljS8, eFQC7,
+	esGYE, eyrJo,
+	exphN, e8ffR,
+	eMfLZ,
+	eM4X1,
+	ewhad, eTJRd,
+	edqH0, ecv9C, e4cMb,
+	elNQu, e4UKL,
+	ekzRi,
+	ewhP6, eHSIL,
+	ehOLU, eBgcO, e3mbw,
+	ehP1q, eAj45,
+	ejfYy, eIGxM, e9Ss8,
+	e9oSE, emstc, edbfS, e9NU0,
+	e1b9r, eIZsF, e6Pr6,
+	eeBAh, ektU3, eDFbl,
+	edmjP,
+	evunP, ezfzD,
+	eD1uL, eUAqW, ez1Ei, evNai, enG2b, evtp4, enwWP, ePwxs,
+	eKK2D, ef2MJ, eS9Tg,
+	eo8vO,
+	ebleU, eBcy7, evAqX, e3ysS, e2Dzq,
+	e0PmL, eddoj,
+	eXnTz, eYj5K,
+	etQQQ, eybKO, exWxQ, erzKJ,
+	e0a0b, eqpX5,
+	e0Eca, eiEmk,
+	eiymA, eMrTU, euhUC, eFg8o, eWIhT,
+	eywKk, elNco,
+	e2dVV, e1XoJ,
+	eUAS0, e3j2g, eDAXC,
+	eejQM, e74bw,
+	eQ7cK,
+	edlmr, eBJrU, e1frT, eKvf4, espBc, eJbID, ea9lp, enCZW, eLP4l, ejoYD,
+	eVhED, eKAzU, eVG1Q, eUhkN,
+	eVbaS, e9WDt,
+	e46yc, ecHsw,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	evT8A, euvtv,
+	eH8rv,
+	eZYWk,
+	eoXtP,
+	eOkKV, eJb8b,
+	enIVj,
+	e9V0r, eY3hR, eBMXZ, eAOIq, eCSeV, eWKMs, eQ84f,
+	eGCa7, evzJE, eYmB7, e15NI,
+	e6YGI, ec87Z,
+	eoKq2, ed59r, eb1Od, ez7IU,
+	eRkL7, eZmvC, e8p6E,
+	ezDmK, eQs0o,
+	eUfVO,
+	eMhjC, eoyEA, ed9Aw, eT8YG,
+	eJ33S, eLBP9,
+	eixt1, eLtVw, e5VyL, eP2El, euP5R,
+	eEqDO, eohQ3, eiEOW,
+	e33M2, eu8pX,
+	e8MQ7, eIS8u, ek4Io, ezf84,
+	enoJS, eAK6U, eGgZn, eVQTs, ecIaN, etncj, ebf15,
+	eLpAI, ecAs5,
+	eW6eQ, eiFUT, e8ZYa,
+	epDpI, e8CrW,
+	efrLk, eqSKk, eurpA, eUniH, efc1G,
+	eWofy, es2nS, ePtKz, eMwdy, edDav,
+	eYPf2, e1Ci3,
+	eKXWT, eO8Ik, eRr1U, eMvvG,
+	eWb9f,
+	eKW4I, eoS3z,
+	ebvag, eAXU6, eWawi, e2DYL,
+	eOfYK, eCVAt,
+	eXvys, eN2YC, enzPw,
+	eTOYC, eF3D3, evDtp, ej8Ew, efghP, eeQxf, euSeK, etYtY, eOMJh, eAKRA,
+	eK3EY, edrXO, efDxy,
+	e97gL, e4tI7, epc6V,
+	egKKm, eYgga, eBKWl, eQkPj, e309p, eXdyq,
+	enyn5, e9jn3, ekqWd, exCBl, eSP7H, eNZ2C, eQrJ5,
+	eZcdj, eXSrF, eyG4r, egOSU, efcZw, e08Vi, e9ZBx, eNIOm, ewAVO, e9RvS, eGVOU, esNFr, e4xzl, ewhS9, eHHBi,
+	eYcgh, eUxV4, ecBYX, euXHx, efIKm, eZVkr, eI2L2, esnL6, efeiJ,
+	efxgd, egYWv, eNCWR, eKNaE, el4Wa, eHu1G, edn28, eSjCs, eUpaR, eauOx, eRlI1, eWDhe, egvjO, e2bv0, e2039,
+	el9sV, euy4a,
+	eQ6qk, e8qPm, eJRAN,
+	eXAy3, efJQe,
+	eLe0a, ejt16,
+	eWX49, eZYWr, eeLVz, e2VOI, etzaw, ebu89, ePL9T, extWC, exB1q, e1xTK,
+	eXyB1, ep2Nn, e3kaK,
+	evEeY, e9qtr, ejlv5,
+	eiuye, eXj0s, eNIu2, ei0jP, ervye, ex4ex, eQGiG, eR4SJ, eAsO1, egtTI, eiBP7, eJzyC,
+	ebovb, eA3ia, eqKU2, erVjm, eJ6ol,
+	eZLcj, eXmzd, eKpQ0,
+	e9IKD, eFAJC,
+	eVC9a, eIBqC, eU27z, eNaUI, eNuq5, eo5Ue, ebigi, eaCqO, eKhB1, eXClF, eLiW0, ecf6U,
+	eGbI7, eQOS3, eha3J, e3GZN, e1bRw,
+	e4Ge3, edusV, evYrc, eHjOw, epYsf, eMseZ, e3iKP, egMiD,
+	eEEsz, eJ4KR, efGkW,
+	eKJ2d, eDa7k, eMjxw, eh6uj, es0dj, eXho9,
+	e1IJv, eoUAX smithy.SchemaExtensions
+
+var iLzOa = n("ApplyGuardrail")
+var ilt4F = n("Converse")
+var iISzw = n("ConverseStream")
+var iy1KO = n("CountTokens")
+var ioS85 = n("GetAsyncInvoke")
+var iJ2QZ = n("InvokeGuardrailChecks")
+var i4hw0 = n("InvokeModel")
+var ivOGm = n("InvokeModelWithBidirectionalStream")
+var iKeSj = n("InvokeModelWithResponseStream")
+var iN1Sb = n("ListAsyncInvokes")
+var iZIN6 = n("StartAsyncInvoke")
+var iJw0A = n("AmazonBedrockFrontendService")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var iRKWi = n("AdditionalModelResponseFieldPaths")
+var iqwm2 = n("AnyToolChoice")
+var i4d8p = n("AppliedGuardrailDetails")
+var ilA0y = n("AsyncInvokeArn")
+var ik7Sl = n("AsyncInvokeIdempotencyToken")
+var iUdig = n("AsyncInvokeIdentifier")
+var iJUDd = n("AsyncInvokeMessage")
+var i1VAm = n("AsyncInvokeOutputDataConfig")
+var izAGF = n("AsyncInvokeS3OutputDataConfig")
+var i1CHR = n("AsyncInvokeStatus")
+var ietgc = n("AsyncInvokeSummaries")
+var i5Mun = n("AsyncInvokeSummary")
+var ic53A = n("AudioBlock")
+var i2VRR = n("AudioFormat")
+var if665 = n("AudioSource")
+var iuFS7 = n("AutomatedReasoningRuleIdentifier")
+var iidZo = n("AutoToolChoice")
+var iZXmv = n("BidirectionalInputPayloadPart")
+var iu0nY = n("BidirectionalOutputPayloadPart")
+var iWEPm = n("Body")
+var id4ml = n("CacheDetail")
+var i5ddJ = n("CacheDetailsList")
+var iC0r9 = n("CachePointBlock")
+var ienDT = n("CachePointType")
+var iNuvO = n("CacheTTL")
+var imMGG = n("Citation")
+var i0w2T = n("CitationGeneratedContent")
+var idgfv = n("CitationGeneratedContentList")
+var iLK3K = n("CitationLocation")
+var i1kez = n("Citations")
+var iQYln = n("CitationsConfig")
+var iP4ib = n("CitationsContentBlock")
+var ifTm7 = n("CitationsDelta")
+var iq6Cc = n("CitationSourceContent")
+var ib3W8 = n("CitationSourceContentDelta")
+var irL8I = n("CitationSourceContentList")
+var iI4FB = n("CitationSourceContentListDelta")
+var irXRE = n("ConflictException")
+var icR98 = n("ContentBlock")
+var iA02G = n("ContentBlockDelta")
+var iukbu = n("ContentBlockDeltaEvent")
+var iE5wr = n("ContentBlocks")
+var iA5Aj = n("ContentBlockStart")
+var iaett = n("ContentBlockStartEvent")
+var ieQEN = n("ContentBlockStopEvent")
+var iPDos = n("ConversationalModelId")
+var iKLxz = n("ConversationRole")
+var ikwqq = n("ConverseMetrics")
+var i1jwG = n("ConverseOutput")
+var ilzPG = n("ConverseStreamMetadataEvent")
+var in6fx = n("ConverseStreamMetrics")
+var ictsV = n("ConverseStreamOutput")
+var i8kth = n("ConverseStreamTrace")
+var ieOYI = n("ConverseTokensRequest")
+var iCPBk = n("ConverseTrace")
+var iMh7V = n("CountTokensInput")
+var i5dlL = n("DocumentBlock")
+var iktIr = n("DocumentCharLocation")
+var iq6g8 = n("DocumentChunkLocation")
+var iSHbh = n("DocumentContentBlock")
+var iXrBL = n("DocumentContentBlocks")
+var iEmnm = n("DocumentFormat")
+var imkjf = n("DocumentPageLocation")
+var iNQo8 = n("DocumentSource")
+var ibGSd = n("ErrorBlock")
+var ibH0Y = n("FoundationModelVersionIdentifier")
+var iJp9i = n("GuardrailAction")
+var iCrht = n("GuardrailArn")
+var inElH = n("GuardrailAssessment")
+var iCLpk = n("GuardrailAssessmentList")
+var iuX43 = n("GuardrailAssessmentListMap")
+var iv5KD = n("GuardrailAssessmentMap")
+var iAE6f = n("GuardrailAutomatedReasoningDifferenceScenarioList")
+var iLo9Z = n("GuardrailAutomatedReasoningFinding")
+var iFKLH = n("GuardrailAutomatedReasoningFindingList")
+var iYqvu = n("GuardrailAutomatedReasoningImpossibleFinding")
+var ikjfz = n("GuardrailAutomatedReasoningInputTextReference")
+var imwxt = n("GuardrailAutomatedReasoningInputTextReferenceList")
+var izWVJ = n("GuardrailAutomatedReasoningInvalidFinding")
+var iH9c6 = n("GuardrailAutomatedReasoningLogicWarning")
+var iPWpM = n("GuardrailAutomatedReasoningLogicWarningType")
+var iFXzP = n("GuardrailAutomatedReasoningNoTranslationsFinding")
+var iYhJt = n("GuardrailAutomatedReasoningPoliciesProcessed")
+var iiGkv = n("GuardrailAutomatedReasoningPolicyAssessment")
+var iI9YC = n("GuardrailAutomatedReasoningPolicyUnitsProcessed")
+var iPB0L = n("GuardrailAutomatedReasoningPolicyVersionArn")
+var iBIWh = n("GuardrailAutomatedReasoningRule")
+var i0DgR = n("GuardrailAutomatedReasoningRuleList")
+var i4H5G = n("GuardrailAutomatedReasoningSatisfiableFinding")
+var iBLR9 = n("GuardrailAutomatedReasoningScenario")
+var iLnCk = n("GuardrailAutomatedReasoningStatement")
+var iZAcy = n("GuardrailAutomatedReasoningStatementList")
+var i6yUY = n("GuardrailAutomatedReasoningStatementLogicContent")
+var iyIC9 = n("GuardrailAutomatedReasoningStatementNaturalLanguageContent")
+var inJ9P = n("GuardrailAutomatedReasoningTooComplexFinding")
+var iBIAp = n("GuardrailAutomatedReasoningTranslation")
+var i8d6j = n("GuardrailAutomatedReasoningTranslationAmbiguousFinding")
+var ikDS0 = n("GuardrailAutomatedReasoningTranslationConfidence")
+var iDO1X = n("GuardrailAutomatedReasoningTranslationList")
+var ih9D9 = n("GuardrailAutomatedReasoningTranslationOption")
+var ijfXA = n("GuardrailAutomatedReasoningTranslationOptionList")
+var itham = n("GuardrailAutomatedReasoningValidFinding")
+var i7stw = n("GuardrailChecksConfig")
+var ihxms = n("GuardrailChecksContentBlock")
+var idJYe = n("GuardrailChecksContentBlockList")
+var iLreN = n("GuardrailChecksContentFilterCategory")
+var iC0XZ = n("GuardrailChecksContentFilterCategoryConfig")
+var iUaB6 = n("GuardrailChecksContentFilterCategoryConfigList")
+var iVlBA = n("GuardrailChecksContentFilterConfig")
+var ixXYk = n("GuardrailChecksContentFilterResult")
+var iTbPO = n("GuardrailChecksContentFilterResultEntry")
+var ijAIv = n("GuardrailChecksContentFilterResultList")
+var ixsuC = n("GuardrailChecksContentFilterUsage")
+var iVL3k = n("GuardrailChecksMessage")
+var iWREf = n("GuardrailChecksMessageList")
+var ipUQv = n("GuardrailChecksPromptAttackCategory")
+var iG5RK = n("GuardrailChecksPromptAttackCategoryConfig")
+var iBwq6 = n("GuardrailChecksPromptAttackCategoryConfigList")
+var isQeR = n("GuardrailChecksPromptAttackConfig")
+var iesKN = n("GuardrailChecksPromptAttackResult")
+var iToBi = n("GuardrailChecksPromptAttackResultEntry")
+var iHOMe = n("GuardrailChecksPromptAttackResultList")
+var ioCAS = n("GuardrailChecksPromptAttackUsage")
+var iIZ8w = n("GuardrailChecksResults")
+var ic9du = n("GuardrailChecksRole")
+var i4913 = n("GuardrailChecksSensitiveInformationConfig")
+var imXLg = n("GuardrailChecksSensitiveInformationEntityConfig")
+var i0GP3 = n("GuardrailChecksSensitiveInformationEntityConfigList")
+var irYCC = n("GuardrailChecksSensitiveInformationEntityType")
+var is72q = n("GuardrailChecksSensitiveInformationResult")
+var iFnjj = n("GuardrailChecksSensitiveInformationResultEntry")
+var ib81q = n("GuardrailChecksSensitiveInformationResultList")
+var izIjz = n("GuardrailChecksSensitiveInformationUsage")
+var iuIyD = n("GuardrailChecksTextContent")
+var iggG8 = n("GuardrailChecksUsageResults")
+var ii2km = n("GuardrailConfiguration")
+var iMfUt = n("GuardrailContentBlock")
+var iyhMo = n("GuardrailContentBlockList")
+var imhXt = n("GuardrailContentFilter")
+var ieLtQ = n("GuardrailContentFilterConfidence")
+var iiFOC = n("GuardrailContentFilterList")
+var ioGnx = n("GuardrailContentFilterStrength")
+var igHV4 = n("GuardrailContentFilterType")
+var i5GHd = n("GuardrailContentPolicyAction")
+var i98km = n("GuardrailContentPolicyAssessment")
+var ik2jT = n("GuardrailContentPolicyImageUnitsProcessed")
+var i68hK = n("GuardrailContentPolicyUnitsProcessed")
+var i4ygg = n("GuardrailContentQualifier")
+var ijrww = n("GuardrailContentQualifierList")
+var imRkO = n("GuardrailContentSource")
+var i7AIn = n("GuardrailContextualGroundingFilter")
+var ikVLn = n("GuardrailContextualGroundingFilters")
+var iMQkn = n("GuardrailContextualGroundingFilterType")
+var iX7kE = n("GuardrailContextualGroundingPolicyAction")
+var ikIjr = n("GuardrailContextualGroundingPolicyAssessment")
+var id0L5 = n("GuardrailContextualGroundingPolicyUnitsProcessed")
+var iOkN8 = n("GuardrailConverseContentBlock")
+var iAVHz = n("GuardrailConverseContentQualifier")
+var i5Y9b = n("GuardrailConverseContentQualifierList")
+var iPkRo = n("GuardrailConverseImageBlock")
+var iOXKe = n("GuardrailConverseImageFormat")
+var ivUWc = n("GuardrailConverseImageSource")
+var iNRpR = n("GuardrailConverseTextBlock")
+var iC6Ar = n("GuardrailCoverage")
+var i2GQv = n("GuardrailCustomWord")
+var i7xmy = n("GuardrailCustomWordList")
+var inVfd = n("GuardrailId")
+var iQjfz = n("GuardrailIdentifier")
+var iyBbs = n("GuardrailImageBlock")
+var irikP = n("GuardrailImageCoverage")
+var ijgcJ = n("GuardrailImageFormat")
+var iEnCf = n("GuardrailImageSource")
+var id1qQ = n("GuardrailInvocationMetrics")
+var iKl8b = n("GuardrailManagedWord")
+var iSQAk = n("GuardrailManagedWordList")
+var iRDeX = n("GuardrailManagedWordType")
+var iOqvW = n("GuardrailOrigin")
+var iRxOM = n("GuardrailOriginList")
+var i1fcU = n("GuardrailOutputContent")
+var iIaFI = n("GuardrailOutputContentList")
+var iosi8 = n("GuardrailOutputScope")
+var ivpjs = n("GuardrailOutputText")
+var iLtpN = n("GuardrailOwnership")
+var iGhDQ = n("GuardrailPiiEntityFilter")
+var ikLLM = n("GuardrailPiiEntityFilterList")
+var iyVnr = n("GuardrailPiiEntityType")
+var iE8W6 = n("GuardrailProcessingLatency")
+var i8jRl = n("GuardrailRegexFilter")
+var iCJKA = n("GuardrailRegexFilterList")
+var ifizz = n("GuardrailSensitiveInformationPolicyAction")
+var iNLH1 = n("GuardrailSensitiveInformationPolicyAssessment")
+var iNUUB = n("GuardrailSensitiveInformationPolicyFreeUnitsProcessed")
+var irsPV = n("GuardrailSensitiveInformationPolicyUnitsProcessed")
+var iv2Qs = n("GuardrailStreamConfiguration")
+var i9Wu7 = n("GuardrailStreamProcessingMode")
+var ibMg4 = n("GuardrailTextBlock")
+var iJTko = n("GuardrailTextCharactersCoverage")
+var irjMe = n("GuardrailTopic")
+var iaacJ = n("GuardrailTopicList")
+var ieb2f = n("GuardrailTopicPolicyAction")
+var iTvN9 = n("GuardrailTopicPolicyAssessment")
+var iL1UQ = n("GuardrailTopicPolicyUnitsProcessed")
+var iUXKi = n("GuardrailTopicType")
+var iERtB = n("GuardrailTrace")
+var irCwk = n("GuardrailTraceAssessment")
+var i3wbi = n("GuardrailUsage")
+var iVaoV = n("GuardrailVersion")
+var ibMBw = n("GuardrailWordPolicyAction")
+var iDU1Z = n("GuardrailWordPolicyAssessment")
+var iAkmH = n("GuardrailWordPolicyUnitsProcessed")
+var i4SWZ = n("ImageBlock")
+var ilmZV = n("ImageBlockDelta")
+var igOVJ = n("ImageBlockStart")
+var iNQyK = n("ImageFormat")
+var iF5ur = n("ImagesGuarded")
+var i73NO = n("ImageSource")
+var iSB7D = n("ImagesTotal")
+var iGFDb = n("InferenceConfiguration")
+var iw1MU = n("InternalServerException")
+var izcsq = n("InvocationArn")
+var imgf8 = n("InvokedModelId")
+var iaiHF = n("InvokeModelIdentifier")
+var iFAuR = n("InvokeModelTokensRequest")
+var iOARv = n("InvokeModelWithBidirectionalStreamInput")
+var iDE9h = n("InvokeModelWithBidirectionalStreamOutput")
+var iOOUF = n("JsonSchemaDefinition")
+var iKbe2 = n("KmsKeyId")
+var iXYwW = n("MaxResults")
+var i5Cct = n("Message")
+var iGfs1 = n("Messages")
+var igsU1 = n("MessageStartEvent")
+var iV4bB = n("MessageStopEvent")
+var ijFTx = n("MimeType")
+var izL5J = n("ModelErrorException")
+var iI5ZK = n("ModelInputPayload")
+var iyYwB = n("ModelNotReadyException")
+var ipScU = n("ModelOutputs")
+var ioGRc = n("ModelStreamErrorException")
+var ihxed = n("ModelTimeoutException")
+var ign5x = n("NonBlankString")
+var i5PaG = n("NonEmptyString")
+var isEGq = n("NonEmptyStringList")
+var i1bn6 = n("NonNegativeInteger")
+var iDs9a = n("OutputConfig")
+var ifU9f = n("OutputFormat")
+var isGYE = n("OutputFormatStructure")
+var ixphN = n("OutputFormatType")
+var iMfLZ = n("PaginationToken")
+var iM4X1 = n("PartBody")
+var iwhad = n("PayloadPart")
+var idqH0 = n("PerformanceConfigLatency")
+var ilNQu = n("PerformanceConfiguration")
+var ikzRi = n("ProjectIdentifier")
+var iwhP6 = n("PromptRouterTrace")
+var ihOLU = n("PromptVariableMap")
+var ihP1q = n("PromptVariableValues")
+var ijfYy = n("ReasoningContentBlock")
+var i9oSE = n("ReasoningContentBlockDelta")
+var i1b9r = n("ReasoningTextBlock")
+var ieBAh = n("RequestMetadata")
+var idmjP = n("RequestMetadataJson")
+var ivunP = n("ResourceNotFoundException")
+var iD1uL = n("ResponseStream")
+var iKK2D = n("S3Location")
+var io8vO = n("S3Uri")
+var ibleU = n("SearchResultBlock")
+var i0PmL = n("SearchResultContentBlock")
+var iXnTz = n("SearchResultContentBlocks")
+var itQQQ = n("SearchResultLocation")
+var i0a0b = n("ServiceQuotaExceededException")
+var i0Eca = n("ServiceTier")
+var iiymA = n("ServiceTierType")
+var iywKk = n("ServiceUnavailableException")
+var i2dVV = n("SortAsyncInvocationBy")
+var iUAS0 = n("SortOrder")
+var iejQM = n("SpecificToolChoice")
+var iQ7cK = n("StatusCode")
+var idlmr = n("StopReason")
+var iVhED = n("SystemContentBlock")
+var iVbaS = n("SystemContentBlocks")
+var i46yc = n("SystemTool")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iZYWk = n("TextCharactersGuarded")
+var ioXtP = n("TextCharactersTotal")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var i9V0r = n("TokenUsage")
+var iGCa7 = n("Tool")
+var i6YGI = n("ToolAdditionBlock")
+var ioKq2 = n("ToolChoice")
+var iRkL7 = n("ToolConfiguration")
+var izDmK = n("ToolInputSchema")
+var iUfVO = n("ToolName")
+var iMhjC = n("ToolReference")
+var iJ33S = n("ToolRemovalBlock")
+var iixt1 = n("ToolResultBlock")
+var iEqDO = n("ToolResultBlockDelta")
+var i33M2 = n("ToolResultBlocksDelta")
+var i8MQ7 = n("ToolResultBlockStart")
+var inoJS = n("ToolResultContentBlock")
+var iLpAI = n("ToolResultContentBlocks")
+var iW6eQ = n("ToolResultStatus")
+var ipDpI = n("Tools")
+var ifrLk = n("ToolSpecification")
+var iWofy = n("ToolUseBlock")
+var iYPf2 = n("ToolUseBlockDelta")
+var iKXWT = n("ToolUseBlockStart")
+var iWb9f = n("ToolUseId")
+var iKW4I = n("ToolUseType")
+var ibvag = n("Trace")
+var iOfYK = n("ValidationException")
+var iXvys = n("VideoBlock")
+var iTOYC = n("VideoFormat")
+var iK3EY = n("VideoSource")
+var i97gL = n("WebLocation")
+var igKKm = n("ApplyGuardrailRequest")
+var inyn5 = n("ApplyGuardrailResponse")
+var iZcdj = n("ConverseRequest")
+var iYcgh = n("ConverseResponse")
+var ifxgd = n("ConverseStreamRequest")
+var il9sV = n("ConverseStreamResponse")
+var iQ6qk = n("CountTokensRequest")
+var iXAy3 = n("CountTokensResponse")
+var iLe0a = n("GetAsyncInvokeRequest")
+var iWX49 = n("GetAsyncInvokeResponse")
+var iXyB1 = n("InvokeGuardrailChecksRequest")
+var ivEeY = n("InvokeGuardrailChecksResponse")
+var iiuye = n("InvokeModelRequest")
+var ibovb = n("InvokeModelResponse")
+var iZLcj = n("InvokeModelWithBidirectionalStreamRequest")
+var i9IKD = n("InvokeModelWithBidirectionalStreamResponse")
+var iVC9a = n("InvokeModelWithResponseStreamRequest")
+var iGbI7 = n("InvokeModelWithResponseStreamResponse")
+var i4Ge3 = n("ListAsyncInvokesRequest")
+var iEEsz = n("ListAsyncInvokesResponse")
+var iKJ2d = n("StartAsyncInvokeRequest")
+var i1IJv = n("StartAsyncInvokeResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBlob = p("Blob")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pLong = p("Long")
+var pDocument = p("Document")
+var pDouble = p("Double")
+var pFloat = p("Float")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/guardrail/{guardrailIdentifier}/version/{guardrailVersion}/apply",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/model/{modelId}/converse",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/model/{modelId}/converse-stream",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/model/{modelId}/count-tokens",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/async-invoke/{invocationArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/guardrail-checks/invoke",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/model/{modelId}/invoke",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/model/{modelId}/invoke-with-bidirectional-stream",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/model/{modelId}/invoke-with-response-stream",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/async-invoke",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/async-invoke",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept"}}, DirectMask: 0x80}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-Trace"}}, DirectMask: 0x80}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-GuardrailIdentifier"}}, DirectMask: 0x80}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-GuardrailVersion"}}, DirectMask: 0x80}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-PerformanceConfig-Latency"}}, DirectMask: 0x80}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-Service-Tier"}}, DirectMask: 0x80}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-Request-Metadata"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-ProjectIdentifier"}}, DirectMask: 0x80}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-Accept"}}, DirectMask: 0x80}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-Content-Type"}}, DirectMask: 0x80}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "submitTimeAfter"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x10}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "submitTimeBefore"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x10}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "statusEquals"}}, DirectMask: 0x10}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortBy"}}, DirectMask: 0x10}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortOrder"}}, DirectMask: 0x10}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept"}}, DirectMask: 0x80}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-Trace"}}, DirectMask: 0x80}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-GuardrailIdentifier"}}, DirectMask: 0x80}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-GuardrailVersion"}}, DirectMask: 0x80}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-PerformanceConfig-Latency"}}, DirectMask: 0x80}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-Service-Tier"}}, DirectMask: 0x80}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-Request-Metadata"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-ProjectIdentifier"}}, DirectMask: 0x80}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-Accept"}}, DirectMask: 0x80}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-Content-Type"}}, DirectMask: 0x80}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "submitTimeAfter"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "submitTimeBefore"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "statusEquals"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortBy"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortOrder"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_AdditionalModelResponseFieldPaths = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdditionalModelResponseFieldPaths_member}}
-var mAppliedGuardrailDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAppliedGuardrailDetails_guardrailId, &sAppliedGuardrailDetails_guardrailVersion, &sAppliedGuardrailDetails_guardrailArn, &sAppliedGuardrailDetails_guardrailOrigin, &sAppliedGuardrailDetails_guardrailOwnership}}
-var mAsyncInvokeOutputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAsyncInvokeOutputDataConfig_s3OutputDataConfig}}
-var mAsyncInvokeS3OutputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAsyncInvokeS3OutputDataConfig_s3Uri, &sAsyncInvokeS3OutputDataConfig_kmsKeyId, &sAsyncInvokeS3OutputDataConfig_bucketOwner}}
-var mAsyncInvokeStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAsyncInvokeStatus_IN_PROGRESS, &sAsyncInvokeStatus_COMPLETED, &sAsyncInvokeStatus_FAILED}}
-var m_AsyncInvokeSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_AsyncInvokeSummaries_member}}
-var mAsyncInvokeSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAsyncInvokeSummary_invocationArn, &sAsyncInvokeSummary_modelArn, &sAsyncInvokeSummary_clientRequestToken, &sAsyncInvokeSummary_status, &sAsyncInvokeSummary_failureMessage, &sAsyncInvokeSummary_submitTime, &sAsyncInvokeSummary_lastModifiedTime, &sAsyncInvokeSummary_endTime, &sAsyncInvokeSummary_outputDataConfig}, Hash: &hAsyncInvokeSummary}
-var mAudioBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sAudioBlock_format, &sAudioBlock_source, &sAudioBlock_error}}
-var mAudioFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sAudioFormat_MP3, &sAudioFormat_OPUS, &sAudioFormat_WAV, &sAudioFormat_AAC, &sAudioFormat_FLAC, &sAudioFormat_MP4, &sAudioFormat_OGG, &sAudioFormat_MKV, &sAudioFormat_MKA, &sAudioFormat_X_AAC, &sAudioFormat_M4A, &sAudioFormat_MPEG, &sAudioFormat_MPGA, &sAudioFormat_PCM, &sAudioFormat_WEBM}, Hash: &hAudioFormat}
-var mAudioSource = smithy.SchemaMembers{List: []*smithy.Schema{&sAudioSource_bytes, &sAudioSource_s3Location}}
-var mBidirectionalInputPayloadPart = smithy.SchemaMembers{List: []*smithy.Schema{&sBidirectionalInputPayloadPart_bytes}}
-var mBidirectionalOutputPayloadPart = smithy.SchemaMembers{List: []*smithy.Schema{&sBidirectionalOutputPayloadPart_bytes}}
-var mCacheDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheDetail_ttl, &sCacheDetail_inputTokens}}
-var m_CacheDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CacheDetailsList_member}}
-var mCachePointBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sCachePointBlock_type, &sCachePointBlock_ttl}}
-var mCachePointType = smithy.SchemaMembers{List: []*smithy.Schema{&sCachePointType_DEFAULT}}
-var mCacheTTL = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheTTL_FIVE_MINUTES, &sCacheTTL_ONE_HOUR}}
-var mCitation = smithy.SchemaMembers{List: []*smithy.Schema{&sCitation_title, &sCitation_source, &sCitation_sourceContent, &sCitation_location}}
-var mCitationGeneratedContent = smithy.SchemaMembers{List: []*smithy.Schema{&sCitationGeneratedContent_text}}
-var m_CitationGeneratedContentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CitationGeneratedContentList_member}}
-var mCitationLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sCitationLocation_web, &sCitationLocation_documentChar, &sCitationLocation_documentPage, &sCitationLocation_documentChunk, &sCitationLocation_searchResultLocation}}
-var m_Citations = smithy.SchemaMembers{List: []*smithy.Schema{&s_Citations_member}}
-var mCitationsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCitationsConfig_enabled}}
-var mCitationsContentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sCitationsContentBlock_content, &sCitationsContentBlock_citations}}
-var mCitationsDelta = smithy.SchemaMembers{List: []*smithy.Schema{&sCitationsDelta_title, &sCitationsDelta_source, &sCitationsDelta_sourceContent, &sCitationsDelta_location}}
-var mCitationSourceContent = smithy.SchemaMembers{List: []*smithy.Schema{&sCitationSourceContent_text}}
-var mCitationSourceContentDelta = smithy.SchemaMembers{List: []*smithy.Schema{&sCitationSourceContentDelta_text}}
-var m_CitationSourceContentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CitationSourceContentList_member}}
-var m_CitationSourceContentListDelta = smithy.SchemaMembers{List: []*smithy.Schema{&s_CitationSourceContentListDelta_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mContentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sContentBlock_text, &sContentBlock_image, &sContentBlock_document, &sContentBlock_video, &sContentBlock_audio, &sContentBlock_toolUse, &sContentBlock_toolResult, &sContentBlock_guardContent, &sContentBlock_cachePoint, &sContentBlock_reasoningContent, &sContentBlock_citationsContent, &sContentBlock_searchResult, &sContentBlock_toolAddition, &sContentBlock_toolRemoval}, Hash: &hContentBlock}
-var mContentBlockDelta = smithy.SchemaMembers{List: []*smithy.Schema{&sContentBlockDelta_text, &sContentBlockDelta_toolUse, &sContentBlockDelta_toolResult, &sContentBlockDelta_reasoningContent, &sContentBlockDelta_citation, &sContentBlockDelta_image}}
-var mContentBlockDeltaEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sContentBlockDeltaEvent_delta, &sContentBlockDeltaEvent_contentBlockIndex}}
-var m_ContentBlocks = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContentBlocks_member}}
-var mContentBlockStart = smithy.SchemaMembers{List: []*smithy.Schema{&sContentBlockStart_toolUse, &sContentBlockStart_toolResult, &sContentBlockStart_image}}
-var mContentBlockStartEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sContentBlockStartEvent_start, &sContentBlockStartEvent_contentBlockIndex}}
-var mContentBlockStopEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sContentBlockStopEvent_contentBlockIndex}}
-var mConversationRole = smithy.SchemaMembers{List: []*smithy.Schema{&sConversationRole_USER, &sConversationRole_ASSISTANT, &sConversationRole_SYSTEM}}
-var mConverseMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseMetrics_latencyMs}}
-var mConverseOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseOutput_message}}
-var mConverseStreamMetadataEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseStreamMetadataEvent_usage, &sConverseStreamMetadataEvent_metrics, &sConverseStreamMetadataEvent_trace, &sConverseStreamMetadataEvent_performanceConfig, &sConverseStreamMetadataEvent_serviceTier}}
-var mConverseStreamMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseStreamMetrics_latencyMs}}
-var mConverseStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseStreamOutput_messageStart, &sConverseStreamOutput_contentBlockStart, &sConverseStreamOutput_contentBlockDelta, &sConverseStreamOutput_contentBlockStop, &sConverseStreamOutput_messageStop, &sConverseStreamOutput_metadata, &sConverseStreamOutput_internalServerException, &sConverseStreamOutput_modelStreamErrorException, &sConverseStreamOutput_validationException, &sConverseStreamOutput_throttlingException, &sConverseStreamOutput_serviceUnavailableException}, Hash: &hConverseStreamOutput}
-var mConverseStreamTrace = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseStreamTrace_guardrail, &sConverseStreamTrace_promptRouter}}
-var mConverseTokensRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseTokensRequest_messages, &sConverseTokensRequest_system, &sConverseTokensRequest_toolConfig, &sConverseTokensRequest_additionalModelRequestFields}}
-var mConverseTrace = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseTrace_guardrail, &sConverseTrace_promptRouter}}
-var mCountTokensInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCountTokensInput_invokeModel, &sCountTokensInput_converse}}
-var mDocumentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentBlock_format, &sDocumentBlock_name, &sDocumentBlock_source, &sDocumentBlock_context, &sDocumentBlock_citations}}
-var mDocumentCharLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentCharLocation_documentIndex, &sDocumentCharLocation_start, &sDocumentCharLocation_end}}
-var mDocumentChunkLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentChunkLocation_documentIndex, &sDocumentChunkLocation_start, &sDocumentChunkLocation_end}}
-var mDocumentContentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentContentBlock_text}}
-var m_DocumentContentBlocks = smithy.SchemaMembers{List: []*smithy.Schema{&s_DocumentContentBlocks_member}}
-var mDocumentFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentFormat_PDF, &sDocumentFormat_CSV, &sDocumentFormat_DOC, &sDocumentFormat_DOCX, &sDocumentFormat_XLS, &sDocumentFormat_XLSX, &sDocumentFormat_HTML, &sDocumentFormat_TXT, &sDocumentFormat_MD}, Hash: &hDocumentFormat}
-var mDocumentPageLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentPageLocation_documentIndex, &sDocumentPageLocation_start, &sDocumentPageLocation_end}}
-var mDocumentSource = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentSource_bytes, &sDocumentSource_s3Location, &sDocumentSource_text, &sDocumentSource_content}}
-var mErrorBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorBlock_message}}
-var mGuardrailAction = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAction_NONE, &sGuardrailAction_GUARDRAIL_INTERVENED}}
-var mGuardrailAssessment = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAssessment_topicPolicy, &sGuardrailAssessment_contentPolicy, &sGuardrailAssessment_wordPolicy, &sGuardrailAssessment_sensitiveInformationPolicy, &sGuardrailAssessment_contextualGroundingPolicy, &sGuardrailAssessment_automatedReasoningPolicy, &sGuardrailAssessment_invocationMetrics, &sGuardrailAssessment_appliedGuardrailDetails}}
-var m_GuardrailAssessmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailAssessmentList_member}}
-var m_GuardrailAssessmentListMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailAssessmentListMap_key, &s_GuardrailAssessmentListMap_value}}
-var m_GuardrailAssessmentMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailAssessmentMap_key, &s_GuardrailAssessmentMap_value}}
-var m_GuardrailAutomatedReasoningDifferenceScenarioList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailAutomatedReasoningDifferenceScenarioList_member}}
-var mGuardrailAutomatedReasoningFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningFinding_valid, &sGuardrailAutomatedReasoningFinding_invalid, &sGuardrailAutomatedReasoningFinding_satisfiable, &sGuardrailAutomatedReasoningFinding_impossible, &sGuardrailAutomatedReasoningFinding_translationAmbiguous, &sGuardrailAutomatedReasoningFinding_tooComplex, &sGuardrailAutomatedReasoningFinding_noTranslations}}
-var m_GuardrailAutomatedReasoningFindingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailAutomatedReasoningFindingList_member}}
-var mGuardrailAutomatedReasoningImpossibleFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningImpossibleFinding_translation, &sGuardrailAutomatedReasoningImpossibleFinding_contradictingRules, &sGuardrailAutomatedReasoningImpossibleFinding_logicWarning}}
-var mGuardrailAutomatedReasoningInputTextReference = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningInputTextReference_text}}
-var m_GuardrailAutomatedReasoningInputTextReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailAutomatedReasoningInputTextReferenceList_member}}
-var mGuardrailAutomatedReasoningInvalidFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningInvalidFinding_translation, &sGuardrailAutomatedReasoningInvalidFinding_contradictingRules, &sGuardrailAutomatedReasoningInvalidFinding_logicWarning}}
-var mGuardrailAutomatedReasoningLogicWarning = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningLogicWarning_type, &sGuardrailAutomatedReasoningLogicWarning_premises, &sGuardrailAutomatedReasoningLogicWarning_claims}}
-var mGuardrailAutomatedReasoningLogicWarningType = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningLogicWarningType_ALWAYS_FALSE, &sGuardrailAutomatedReasoningLogicWarningType_ALWAYS_TRUE}}
-var mGuardrailAutomatedReasoningPolicyAssessment = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningPolicyAssessment_findings}}
-var mGuardrailAutomatedReasoningRule = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningRule_identifier, &sGuardrailAutomatedReasoningRule_policyVersionArn}}
-var m_GuardrailAutomatedReasoningRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailAutomatedReasoningRuleList_member}}
-var mGuardrailAutomatedReasoningSatisfiableFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningSatisfiableFinding_translation, &sGuardrailAutomatedReasoningSatisfiableFinding_claimsTrueScenario, &sGuardrailAutomatedReasoningSatisfiableFinding_claimsFalseScenario, &sGuardrailAutomatedReasoningSatisfiableFinding_logicWarning}}
-var mGuardrailAutomatedReasoningScenario = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningScenario_statements}}
-var mGuardrailAutomatedReasoningStatement = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningStatement_logic, &sGuardrailAutomatedReasoningStatement_naturalLanguage}}
-var m_GuardrailAutomatedReasoningStatementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailAutomatedReasoningStatementList_member}}
-var mGuardrailAutomatedReasoningTranslation = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningTranslation_premises, &sGuardrailAutomatedReasoningTranslation_claims, &sGuardrailAutomatedReasoningTranslation_untranslatedPremises, &sGuardrailAutomatedReasoningTranslation_untranslatedClaims, &sGuardrailAutomatedReasoningTranslation_confidence}}
-var mGuardrailAutomatedReasoningTranslationAmbiguousFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningTranslationAmbiguousFinding_options, &sGuardrailAutomatedReasoningTranslationAmbiguousFinding_differenceScenarios}}
-var m_GuardrailAutomatedReasoningTranslationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailAutomatedReasoningTranslationList_member}}
-var mGuardrailAutomatedReasoningTranslationOption = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningTranslationOption_translations}}
-var m_GuardrailAutomatedReasoningTranslationOptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailAutomatedReasoningTranslationOptionList_member}}
-var mGuardrailAutomatedReasoningValidFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailAutomatedReasoningValidFinding_translation, &sGuardrailAutomatedReasoningValidFinding_claimsTrueScenario, &sGuardrailAutomatedReasoningValidFinding_supportingRules, &sGuardrailAutomatedReasoningValidFinding_logicWarning}}
-var mGuardrailChecksConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksConfig_contentFilter, &sGuardrailChecksConfig_promptAttack, &sGuardrailChecksConfig_sensitiveInformation}}
-var mGuardrailChecksContentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksContentBlock_text}}
-var m_GuardrailChecksContentBlockList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailChecksContentBlockList_member}}
-var mGuardrailChecksContentFilterCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksContentFilterCategory_VIOLENCE, &sGuardrailChecksContentFilterCategory_HATE, &sGuardrailChecksContentFilterCategory_SEXUAL, &sGuardrailChecksContentFilterCategory_MISCONDUCT, &sGuardrailChecksContentFilterCategory_INSULTS}}
-var mGuardrailChecksContentFilterCategoryConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksContentFilterCategoryConfig_category}}
-var m_GuardrailChecksContentFilterCategoryConfigList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailChecksContentFilterCategoryConfigList_member}}
-var mGuardrailChecksContentFilterConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksContentFilterConfig_categories}}
-var mGuardrailChecksContentFilterResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksContentFilterResult_results}}
-var mGuardrailChecksContentFilterResultEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksContentFilterResultEntry_category, &sGuardrailChecksContentFilterResultEntry_severityScore}}
-var m_GuardrailChecksContentFilterResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailChecksContentFilterResultList_member}}
-var mGuardrailChecksContentFilterUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksContentFilterUsage_textUnits}}
-var mGuardrailChecksMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksMessage_role, &sGuardrailChecksMessage_content}}
-var m_GuardrailChecksMessageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailChecksMessageList_member}}
-var mGuardrailChecksPromptAttackCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksPromptAttackCategory_JAILBREAK, &sGuardrailChecksPromptAttackCategory_PROMPT_INJECTION, &sGuardrailChecksPromptAttackCategory_PROMPT_LEAKAGE}}
-var mGuardrailChecksPromptAttackCategoryConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksPromptAttackCategoryConfig_category}}
-var m_GuardrailChecksPromptAttackCategoryConfigList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailChecksPromptAttackCategoryConfigList_member}}
-var mGuardrailChecksPromptAttackConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksPromptAttackConfig_categories}}
-var mGuardrailChecksPromptAttackResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksPromptAttackResult_results}}
-var mGuardrailChecksPromptAttackResultEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksPromptAttackResultEntry_category, &sGuardrailChecksPromptAttackResultEntry_severityScore}}
-var m_GuardrailChecksPromptAttackResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailChecksPromptAttackResultList_member}}
-var mGuardrailChecksPromptAttackUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksPromptAttackUsage_textUnits}}
-var mGuardrailChecksResults = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksResults_contentFilter, &sGuardrailChecksResults_promptAttack, &sGuardrailChecksResults_sensitiveInformation}}
-var mGuardrailChecksRole = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksRole_USER, &sGuardrailChecksRole_ASSISTANT, &sGuardrailChecksRole_SYSTEM}}
-var mGuardrailChecksSensitiveInformationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksSensitiveInformationConfig_entities}}
-var mGuardrailChecksSensitiveInformationEntityConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksSensitiveInformationEntityConfig_type}}
-var m_GuardrailChecksSensitiveInformationEntityConfigList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailChecksSensitiveInformationEntityConfigList_member}}
-var mGuardrailChecksSensitiveInformationEntityType = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksSensitiveInformationEntityType_ADDRESS, &sGuardrailChecksSensitiveInformationEntityType_AGE, &sGuardrailChecksSensitiveInformationEntityType_AWS_ACCESS_KEY, &sGuardrailChecksSensitiveInformationEntityType_AWS_SECRET_KEY, &sGuardrailChecksSensitiveInformationEntityType_CA_HEALTH_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_CA_SOCIAL_INSURANCE_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_CVV, &sGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_EXPIRY, &sGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_DRIVER_ID, &sGuardrailChecksSensitiveInformationEntityType_EMAIL, &sGuardrailChecksSensitiveInformationEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_IP_ADDRESS, &sGuardrailChecksSensitiveInformationEntityType_LICENSE_PLATE, &sGuardrailChecksSensitiveInformationEntityType_MAC_ADDRESS, &sGuardrailChecksSensitiveInformationEntityType_NAME, &sGuardrailChecksSensitiveInformationEntityType_PASSWORD, &sGuardrailChecksSensitiveInformationEntityType_PHONE, &sGuardrailChecksSensitiveInformationEntityType_PIN, &sGuardrailChecksSensitiveInformationEntityType_SWIFT_CODE, &sGuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_INSURANCE_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_URL, &sGuardrailChecksSensitiveInformationEntityType_USERNAME, &sGuardrailChecksSensitiveInformationEntityType_US_BANK_ACCOUNT_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_US_BANK_ROUTING_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_US_PASSPORT_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_US_SOCIAL_SECURITY_NUMBER, &sGuardrailChecksSensitiveInformationEntityType_VEHICLE_IDENTIFICATION_NUMBER}, Hash: &hGuardrailChecksSensitiveInformationEntityType}
-var mGuardrailChecksSensitiveInformationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksSensitiveInformationResult_results, &sGuardrailChecksSensitiveInformationResult_truncated}}
-var mGuardrailChecksSensitiveInformationResultEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksSensitiveInformationResultEntry_type, &sGuardrailChecksSensitiveInformationResultEntry_confidenceScore, &sGuardrailChecksSensitiveInformationResultEntry_beginOffset, &sGuardrailChecksSensitiveInformationResultEntry_endOffset, &sGuardrailChecksSensitiveInformationResultEntry_messageIndex, &sGuardrailChecksSensitiveInformationResultEntry_contentIndex}}
-var m_GuardrailChecksSensitiveInformationResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailChecksSensitiveInformationResultList_member}}
-var mGuardrailChecksSensitiveInformationUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksSensitiveInformationUsage_textUnits}}
-var mGuardrailChecksUsageResults = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailChecksUsageResults_contentFilter, &sGuardrailChecksUsageResults_promptAttack, &sGuardrailChecksUsageResults_sensitiveInformation}}
-var mGuardrailConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailConfiguration_guardrailIdentifier, &sGuardrailConfiguration_guardrailVersion, &sGuardrailConfiguration_trace}}
-var mGuardrailContentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContentBlock_text, &sGuardrailContentBlock_image}}
-var m_GuardrailContentBlockList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailContentBlockList_member}}
-var mGuardrailContentFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContentFilter_type, &sGuardrailContentFilter_confidence, &sGuardrailContentFilter_filterStrength, &sGuardrailContentFilter_action, &sGuardrailContentFilter_detected}}
-var mGuardrailContentFilterConfidence = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContentFilterConfidence_NONE, &sGuardrailContentFilterConfidence_LOW, &sGuardrailContentFilterConfidence_MEDIUM, &sGuardrailContentFilterConfidence_HIGH}}
-var m_GuardrailContentFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailContentFilterList_member}}
-var mGuardrailContentFilterStrength = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContentFilterStrength_NONE, &sGuardrailContentFilterStrength_LOW, &sGuardrailContentFilterStrength_MEDIUM, &sGuardrailContentFilterStrength_HIGH}}
-var mGuardrailContentFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContentFilterType_INSULTS, &sGuardrailContentFilterType_HATE, &sGuardrailContentFilterType_SEXUAL, &sGuardrailContentFilterType_VIOLENCE, &sGuardrailContentFilterType_MISCONDUCT, &sGuardrailContentFilterType_PROMPT_ATTACK}}
-var mGuardrailContentPolicyAction = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContentPolicyAction_BLOCKED, &sGuardrailContentPolicyAction_NONE}}
-var mGuardrailContentPolicyAssessment = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContentPolicyAssessment_filters}}
-var mGuardrailContentQualifier = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContentQualifier_GROUNDING_SOURCE, &sGuardrailContentQualifier_QUERY, &sGuardrailContentQualifier_GUARD_CONTENT}}
-var m_GuardrailContentQualifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailContentQualifierList_member}}
-var mGuardrailContentSource = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContentSource_INPUT, &sGuardrailContentSource_OUTPUT}}
-var mGuardrailContextualGroundingFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContextualGroundingFilter_type, &sGuardrailContextualGroundingFilter_threshold, &sGuardrailContextualGroundingFilter_score, &sGuardrailContextualGroundingFilter_action, &sGuardrailContextualGroundingFilter_detected}}
-var m_GuardrailContextualGroundingFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailContextualGroundingFilters_member}}
-var mGuardrailContextualGroundingFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContextualGroundingFilterType_GROUNDING, &sGuardrailContextualGroundingFilterType_RELEVANCE}}
-var mGuardrailContextualGroundingPolicyAction = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContextualGroundingPolicyAction_BLOCKED, &sGuardrailContextualGroundingPolicyAction_NONE}}
-var mGuardrailContextualGroundingPolicyAssessment = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailContextualGroundingPolicyAssessment_filters}}
-var mGuardrailConverseContentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailConverseContentBlock_text, &sGuardrailConverseContentBlock_image}}
-var mGuardrailConverseContentQualifier = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailConverseContentQualifier_GROUNDING_SOURCE, &sGuardrailConverseContentQualifier_QUERY, &sGuardrailConverseContentQualifier_GUARD_CONTENT}}
-var m_GuardrailConverseContentQualifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailConverseContentQualifierList_member}}
-var mGuardrailConverseImageBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailConverseImageBlock_format, &sGuardrailConverseImageBlock_source}}
-var mGuardrailConverseImageFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailConverseImageFormat_PNG, &sGuardrailConverseImageFormat_JPEG}}
-var mGuardrailConverseImageSource = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailConverseImageSource_bytes}}
-var mGuardrailConverseTextBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailConverseTextBlock_text, &sGuardrailConverseTextBlock_qualifiers}}
-var mGuardrailCoverage = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailCoverage_textCharacters, &sGuardrailCoverage_images}}
-var mGuardrailCustomWord = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailCustomWord_match, &sGuardrailCustomWord_action, &sGuardrailCustomWord_detected}}
-var m_GuardrailCustomWordList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailCustomWordList_member}}
-var mGuardrailImageBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailImageBlock_format, &sGuardrailImageBlock_source}}
-var mGuardrailImageCoverage = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailImageCoverage_guarded, &sGuardrailImageCoverage_total}}
-var mGuardrailImageFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailImageFormat_PNG, &sGuardrailImageFormat_JPEG}}
-var mGuardrailImageSource = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailImageSource_bytes}}
-var mGuardrailInvocationMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailInvocationMetrics_guardrailProcessingLatency, &sGuardrailInvocationMetrics_usage, &sGuardrailInvocationMetrics_guardrailCoverage}}
-var mGuardrailManagedWord = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailManagedWord_match, &sGuardrailManagedWord_type, &sGuardrailManagedWord_action, &sGuardrailManagedWord_detected}}
-var m_GuardrailManagedWordList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailManagedWordList_member}}
-var mGuardrailManagedWordType = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailManagedWordType_PROFANITY}}
-var mGuardrailOrigin = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailOrigin_REQUEST, &sGuardrailOrigin_ACCOUNT_ENFORCED, &sGuardrailOrigin_ORGANIZATION_ENFORCED}}
-var m_GuardrailOriginList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailOriginList_member}}
-var mGuardrailOutputContent = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailOutputContent_text}}
-var m_GuardrailOutputContentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailOutputContentList_member}}
-var mGuardrailOutputScope = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailOutputScope_INTERVENTIONS, &sGuardrailOutputScope_FULL}}
-var mGuardrailOwnership = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailOwnership_SELF, &sGuardrailOwnership_CROSS_ACCOUNT}}
-var mGuardrailPiiEntityFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailPiiEntityFilter_match, &sGuardrailPiiEntityFilter_type, &sGuardrailPiiEntityFilter_action, &sGuardrailPiiEntityFilter_detected}}
-var m_GuardrailPiiEntityFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailPiiEntityFilterList_member}}
-var mGuardrailPiiEntityType = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailPiiEntityType_ADDRESS, &sGuardrailPiiEntityType_AGE, &sGuardrailPiiEntityType_AWS_ACCESS_KEY, &sGuardrailPiiEntityType_AWS_SECRET_KEY, &sGuardrailPiiEntityType_CA_HEALTH_NUMBER, &sGuardrailPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER, &sGuardrailPiiEntityType_CREDIT_DEBIT_CARD_CVV, &sGuardrailPiiEntityType_CREDIT_DEBIT_CARD_EXPIRY, &sGuardrailPiiEntityType_CREDIT_DEBIT_CARD_NUMBER, &sGuardrailPiiEntityType_DRIVER_ID, &sGuardrailPiiEntityType_EMAIL, &sGuardrailPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER, &sGuardrailPiiEntityType_IP_ADDRESS, &sGuardrailPiiEntityType_LICENSE_PLATE, &sGuardrailPiiEntityType_MAC_ADDRESS, &sGuardrailPiiEntityType_NAME, &sGuardrailPiiEntityType_PASSWORD, &sGuardrailPiiEntityType_PHONE, &sGuardrailPiiEntityType_PIN, &sGuardrailPiiEntityType_SWIFT_CODE, &sGuardrailPiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER, &sGuardrailPiiEntityType_UK_NATIONAL_INSURANCE_NUMBER, &sGuardrailPiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER, &sGuardrailPiiEntityType_URL, &sGuardrailPiiEntityType_USERNAME, &sGuardrailPiiEntityType_US_BANK_ACCOUNT_NUMBER, &sGuardrailPiiEntityType_US_BANK_ROUTING_NUMBER, &sGuardrailPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER, &sGuardrailPiiEntityType_US_PASSPORT_NUMBER, &sGuardrailPiiEntityType_US_SOCIAL_SECURITY_NUMBER, &sGuardrailPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER}, Hash: &hGuardrailPiiEntityType}
-var mGuardrailRegexFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailRegexFilter_name, &sGuardrailRegexFilter_match, &sGuardrailRegexFilter_regex, &sGuardrailRegexFilter_action, &sGuardrailRegexFilter_detected}}
-var m_GuardrailRegexFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailRegexFilterList_member}}
-var mGuardrailSensitiveInformationPolicyAction = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailSensitiveInformationPolicyAction_ANONYMIZED, &sGuardrailSensitiveInformationPolicyAction_BLOCKED, &sGuardrailSensitiveInformationPolicyAction_NONE}}
-var mGuardrailSensitiveInformationPolicyAssessment = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailSensitiveInformationPolicyAssessment_piiEntities, &sGuardrailSensitiveInformationPolicyAssessment_regexes}}
-var mGuardrailStreamConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailStreamConfiguration_guardrailIdentifier, &sGuardrailStreamConfiguration_guardrailVersion, &sGuardrailStreamConfiguration_trace, &sGuardrailStreamConfiguration_streamProcessingMode}}
-var mGuardrailStreamProcessingMode = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailStreamProcessingMode_SYNC, &sGuardrailStreamProcessingMode_ASYNC}}
-var mGuardrailTextBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailTextBlock_text, &sGuardrailTextBlock_qualifiers}}
-var mGuardrailTextCharactersCoverage = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailTextCharactersCoverage_guarded, &sGuardrailTextCharactersCoverage_total}}
-var mGuardrailTopic = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailTopic_name, &sGuardrailTopic_type, &sGuardrailTopic_action, &sGuardrailTopic_detected}}
-var m_GuardrailTopicList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailTopicList_member}}
-var mGuardrailTopicPolicyAction = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailTopicPolicyAction_BLOCKED, &sGuardrailTopicPolicyAction_NONE}}
-var mGuardrailTopicPolicyAssessment = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailTopicPolicyAssessment_topics}}
-var mGuardrailTopicType = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailTopicType_DENY}}
-var mGuardrailTrace = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailTrace_ENABLED, &sGuardrailTrace_DISABLED, &sGuardrailTrace_ENABLED_FULL}}
-var mGuardrailTraceAssessment = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailTraceAssessment_modelOutput, &sGuardrailTraceAssessment_inputAssessment, &sGuardrailTraceAssessment_outputAssessments, &sGuardrailTraceAssessment_actionReason}}
-var mGuardrailUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailUsage_topicPolicyUnits, &sGuardrailUsage_contentPolicyUnits, &sGuardrailUsage_wordPolicyUnits, &sGuardrailUsage_sensitiveInformationPolicyUnits, &sGuardrailUsage_sensitiveInformationPolicyFreeUnits, &sGuardrailUsage_contextualGroundingPolicyUnits, &sGuardrailUsage_contentPolicyImageUnits, &sGuardrailUsage_automatedReasoningPolicyUnits, &sGuardrailUsage_automatedReasoningPolicies}, Hash: &hGuardrailUsage}
-var mGuardrailWordPolicyAction = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailWordPolicyAction_BLOCKED, &sGuardrailWordPolicyAction_NONE}}
-var mGuardrailWordPolicyAssessment = smithy.SchemaMembers{List: []*smithy.Schema{&sGuardrailWordPolicyAssessment_customWords, &sGuardrailWordPolicyAssessment_managedWordLists}}
-var mImageBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sImageBlock_format, &sImageBlock_source, &sImageBlock_error}}
-var mImageBlockDelta = smithy.SchemaMembers{List: []*smithy.Schema{&sImageBlockDelta_source, &sImageBlockDelta_error}}
-var mImageBlockStart = smithy.SchemaMembers{List: []*smithy.Schema{&sImageBlockStart_format}}
-var mImageFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sImageFormat_PNG, &sImageFormat_JPEG, &sImageFormat_GIF, &sImageFormat_WEBP}}
-var mImageSource = smithy.SchemaMembers{List: []*smithy.Schema{&sImageSource_bytes, &sImageSource_s3Location}}
-var mInferenceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInferenceConfiguration_maxTokens, &sInferenceConfiguration_temperature, &sInferenceConfiguration_topP, &sInferenceConfiguration_stopSequences}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mInvokeModelTokensRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeModelTokensRequest_body}}
-var mInvokeModelWithBidirectionalStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeModelWithBidirectionalStreamInput_chunk}}
-var mInvokeModelWithBidirectionalStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeModelWithBidirectionalStreamOutput_chunk, &sInvokeModelWithBidirectionalStreamOutput_internalServerException, &sInvokeModelWithBidirectionalStreamOutput_modelStreamErrorException, &sInvokeModelWithBidirectionalStreamOutput_validationException, &sInvokeModelWithBidirectionalStreamOutput_throttlingException, &sInvokeModelWithBidirectionalStreamOutput_modelTimeoutException, &sInvokeModelWithBidirectionalStreamOutput_serviceUnavailableException}}
-var mJsonSchemaDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sJsonSchemaDefinition_schema, &sJsonSchemaDefinition_name, &sJsonSchemaDefinition_description}}
-var mMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sMessage_role, &sMessage_content}}
-var m_Messages = smithy.SchemaMembers{List: []*smithy.Schema{&s_Messages_member}}
-var mMessageStartEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageStartEvent_role}}
-var mMessageStopEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageStopEvent_stopReason, &sMessageStopEvent_additionalModelResponseFields}}
-var mModelErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sModelErrorException_message, &sModelErrorException_originalStatusCode, &sModelErrorException_resourceName}}
-var mModelNotReadyException = smithy.SchemaMembers{List: []*smithy.Schema{&sModelNotReadyException_message}}
-var m_ModelOutputs = smithy.SchemaMembers{List: []*smithy.Schema{&s_ModelOutputs_member}}
-var mModelStreamErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sModelStreamErrorException_message, &sModelStreamErrorException_originalStatusCode, &sModelStreamErrorException_originalMessage}}
-var mModelTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sModelTimeoutException_message}}
-var m_NonEmptyStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NonEmptyStringList_member}}
-var mOutputConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputConfig_textFormat, &sOutputConfig_effort}}
-var mOutputFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputFormat_type, &sOutputFormat_structure}}
-var mOutputFormatStructure = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputFormatStructure_jsonSchema}}
-var mOutputFormatType = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputFormatType_JSON_SCHEMA}}
-var mPayloadPart = smithy.SchemaMembers{List: []*smithy.Schema{&sPayloadPart_bytes}}
-var mPerformanceConfigLatency = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceConfigLatency_STANDARD, &sPerformanceConfigLatency_OPTIMIZED}}
-var mPerformanceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceConfiguration_latency}}
-var mPromptRouterTrace = smithy.SchemaMembers{List: []*smithy.Schema{&sPromptRouterTrace_invokedModelId}}
-var m_PromptVariableMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_PromptVariableMap_key, &s_PromptVariableMap_value}}
-var mPromptVariableValues = smithy.SchemaMembers{List: []*smithy.Schema{&sPromptVariableValues_text}}
-var mReasoningContentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sReasoningContentBlock_reasoningText, &sReasoningContentBlock_redactedContent}}
-var mReasoningContentBlockDelta = smithy.SchemaMembers{List: []*smithy.Schema{&sReasoningContentBlockDelta_text, &sReasoningContentBlockDelta_redactedContent, &sReasoningContentBlockDelta_signature}}
-var mReasoningTextBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sReasoningTextBlock_text, &sReasoningTextBlock_signature}}
-var m_RequestMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&s_RequestMetadata_key, &s_RequestMetadata_value}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mResponseStream = smithy.SchemaMembers{List: []*smithy.Schema{&sResponseStream_chunk, &sResponseStream_internalServerException, &sResponseStream_modelStreamErrorException, &sResponseStream_validationException, &sResponseStream_throttlingException, &sResponseStream_modelTimeoutException, &sResponseStream_serviceUnavailableException}}
-var mS3Location = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Location_uri, &sS3Location_bucketOwner}}
-var mSearchResultBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchResultBlock_source, &sSearchResultBlock_title, &sSearchResultBlock_content, &sSearchResultBlock_citations}}
-var mSearchResultContentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchResultContentBlock_text}}
-var m_SearchResultContentBlocks = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchResultContentBlocks_member}}
-var mSearchResultLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchResultLocation_searchResultIndex, &sSearchResultLocation_start, &sSearchResultLocation_end}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mServiceTier = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceTier_type}}
-var mServiceTierType = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceTierType_PRIORITY, &sServiceTierType_DEFAULT, &sServiceTierType_FLEX, &sServiceTierType_RESERVED}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message}}
-var mSortAsyncInvocationBy = smithy.SchemaMembers{List: []*smithy.Schema{&sSortAsyncInvocationBy_SUBMISSION_TIME}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASCENDING, &sSortOrder_DESCENDING}}
-var mSpecificToolChoice = smithy.SchemaMembers{List: []*smithy.Schema{&sSpecificToolChoice_name}}
-var mStopReason = smithy.SchemaMembers{List: []*smithy.Schema{&sStopReason_END_TURN, &sStopReason_TOOL_USE, &sStopReason_MAX_TOKENS, &sStopReason_STOP_SEQUENCE, &sStopReason_GUARDRAIL_INTERVENED, &sStopReason_CONTENT_FILTERED, &sStopReason_MALFORMED_MODEL_OUTPUT, &sStopReason_MALFORMED_TOOL_USE, &sStopReason_MODEL_CONTEXT_WINDOW_EXCEEDED}, Hash: &hStopReason}
-var mSystemContentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemContentBlock_text, &sSystemContentBlock_guardContent, &sSystemContentBlock_cachePoint}}
-var m_SystemContentBlocks = smithy.SchemaMembers{List: []*smithy.Schema{&s_SystemContentBlocks_member}}
-var mSystemTool = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemTool_name}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mTokenUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sTokenUsage_inputTokens, &sTokenUsage_outputTokens, &sTokenUsage_totalTokens, &sTokenUsage_cacheReadInputTokens, &sTokenUsage_cacheWriteInputTokens, &sTokenUsage_cacheDetails}}
-var mTool = smithy.SchemaMembers{List: []*smithy.Schema{&sTool_toolSpec, &sTool_systemTool, &sTool_cachePoint}}
-var mToolAdditionBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sToolAdditionBlock_tool}}
-var mToolChoice = smithy.SchemaMembers{List: []*smithy.Schema{&sToolChoice_auto, &sToolChoice_any, &sToolChoice_tool}}
-var mToolConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sToolConfiguration_tools, &sToolConfiguration_toolChoice}}
-var mToolInputSchema = smithy.SchemaMembers{List: []*smithy.Schema{&sToolInputSchema_json}}
-var mToolReference = smithy.SchemaMembers{List: []*smithy.Schema{&sToolReference_type, &sToolReference_name, &sToolReference_serverName}}
-var mToolRemovalBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sToolRemovalBlock_tool}}
-var mToolResultBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sToolResultBlock_toolUseId, &sToolResultBlock_content, &sToolResultBlock_status, &sToolResultBlock_type}}
-var mToolResultBlockDelta = smithy.SchemaMembers{List: []*smithy.Schema{&sToolResultBlockDelta_text, &sToolResultBlockDelta_json}}
-var m_ToolResultBlocksDelta = smithy.SchemaMembers{List: []*smithy.Schema{&s_ToolResultBlocksDelta_member}}
-var mToolResultBlockStart = smithy.SchemaMembers{List: []*smithy.Schema{&sToolResultBlockStart_toolUseId, &sToolResultBlockStart_type, &sToolResultBlockStart_status}}
-var mToolResultContentBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sToolResultContentBlock_json, &sToolResultContentBlock_text, &sToolResultContentBlock_image, &sToolResultContentBlock_document, &sToolResultContentBlock_video, &sToolResultContentBlock_searchResult}}
-var m_ToolResultContentBlocks = smithy.SchemaMembers{List: []*smithy.Schema{&s_ToolResultContentBlocks_member}}
-var mToolResultStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sToolResultStatus_SUCCESS, &sToolResultStatus_ERROR}}
-var m_Tools = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tools_member}}
-var mToolSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sToolSpecification_name, &sToolSpecification_description, &sToolSpecification_inputSchema, &sToolSpecification_strict}}
-var mToolUseBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sToolUseBlock_toolUseId, &sToolUseBlock_name, &sToolUseBlock_input, &sToolUseBlock_type}}
-var mToolUseBlockDelta = smithy.SchemaMembers{List: []*smithy.Schema{&sToolUseBlockDelta_input}}
-var mToolUseBlockStart = smithy.SchemaMembers{List: []*smithy.Schema{&sToolUseBlockStart_toolUseId, &sToolUseBlockStart_name, &sToolUseBlockStart_type}}
-var mToolUseType = smithy.SchemaMembers{List: []*smithy.Schema{&sToolUseType_SERVER_TOOL_USE}}
-var mTrace = smithy.SchemaMembers{List: []*smithy.Schema{&sTrace_ENABLED, &sTrace_DISABLED, &sTrace_ENABLED_FULL}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mVideoBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sVideoBlock_format, &sVideoBlock_source}}
-var mVideoFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sVideoFormat_MKV, &sVideoFormat_MOV, &sVideoFormat_MP4, &sVideoFormat_WEBM, &sVideoFormat_FLV, &sVideoFormat_MPEG, &sVideoFormat_MPG, &sVideoFormat_WMV, &sVideoFormat_THREE_GP}, Hash: &hVideoFormat}
-var mVideoSource = smithy.SchemaMembers{List: []*smithy.Schema{&sVideoSource_bytes, &sVideoSource_s3Location}}
-var mWebLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sWebLocation_url, &sWebLocation_domain}}
-var mApplyGuardrailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sApplyGuardrailRequest_guardrailIdentifier, &sApplyGuardrailRequest_guardrailVersion, &sApplyGuardrailRequest_source, &sApplyGuardrailRequest_content, &sApplyGuardrailRequest_outputScope}}
-var mApplyGuardrailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sApplyGuardrailResponse_usage, &sApplyGuardrailResponse_action, &sApplyGuardrailResponse_actionReason, &sApplyGuardrailResponse_outputs, &sApplyGuardrailResponse_assessments, &sApplyGuardrailResponse_guardrailCoverage}}
-var mConverseRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseRequest_modelId, &sConverseRequest_messages, &sConverseRequest_system, &sConverseRequest_inferenceConfig, &sConverseRequest_toolConfig, &sConverseRequest_guardrailConfig, &sConverseRequest_projectIdentifier, &sConverseRequest_additionalModelRequestFields, &sConverseRequest_promptVariables, &sConverseRequest_additionalModelResponseFieldPaths, &sConverseRequest_requestMetadata, &sConverseRequest_performanceConfig, &sConverseRequest_serviceTier, &sConverseRequest_outputConfig}, Hash: &hConverseRequest}
-var mConverseResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseResponse_output, &sConverseResponse_stopReason, &sConverseResponse_usage, &sConverseResponse_metrics, &sConverseResponse_additionalModelResponseFields, &sConverseResponse_trace, &sConverseResponse_performanceConfig, &sConverseResponse_serviceTier}}
-var mConverseStreamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseStreamRequest_modelId, &sConverseStreamRequest_messages, &sConverseStreamRequest_system, &sConverseStreamRequest_inferenceConfig, &sConverseStreamRequest_toolConfig, &sConverseStreamRequest_guardrailConfig, &sConverseStreamRequest_projectIdentifier, &sConverseStreamRequest_additionalModelRequestFields, &sConverseStreamRequest_promptVariables, &sConverseStreamRequest_additionalModelResponseFieldPaths, &sConverseStreamRequest_requestMetadata, &sConverseStreamRequest_performanceConfig, &sConverseStreamRequest_serviceTier, &sConverseStreamRequest_outputConfig}, Hash: &hConverseStreamRequest}
-var mConverseStreamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sConverseStreamResponse_stream}}
-var mCountTokensRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCountTokensRequest_modelId, &sCountTokensRequest_input}}
-var mCountTokensResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCountTokensResponse_inputTokens}}
-var mGetAsyncInvokeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAsyncInvokeRequest_invocationArn}}
-var mGetAsyncInvokeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAsyncInvokeResponse_invocationArn, &sGetAsyncInvokeResponse_modelArn, &sGetAsyncInvokeResponse_clientRequestToken, &sGetAsyncInvokeResponse_status, &sGetAsyncInvokeResponse_failureMessage, &sGetAsyncInvokeResponse_submitTime, &sGetAsyncInvokeResponse_lastModifiedTime, &sGetAsyncInvokeResponse_endTime, &sGetAsyncInvokeResponse_outputDataConfig}, Hash: &hGetAsyncInvokeResponse}
-var mInvokeGuardrailChecksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeGuardrailChecksRequest_messages, &sInvokeGuardrailChecksRequest_checks}}
-var mInvokeGuardrailChecksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeGuardrailChecksResponse_results, &sInvokeGuardrailChecksResponse_usage}}
-var mInvokeModelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeModelRequest_body, &sInvokeModelRequest_contentType, &sInvokeModelRequest_accept, &sInvokeModelRequest_modelId, &sInvokeModelRequest_trace, &sInvokeModelRequest_guardrailIdentifier, &sInvokeModelRequest_guardrailVersion, &sInvokeModelRequest_performanceConfigLatency, &sInvokeModelRequest_serviceTier, &sInvokeModelRequest_requestMetadata, &sInvokeModelRequest_projectIdentifier}, Hash: &hInvokeModelRequest}
-var mInvokeModelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeModelResponse_body, &sInvokeModelResponse_contentType, &sInvokeModelResponse_performanceConfigLatency, &sInvokeModelResponse_serviceTier}}
-var mInvokeModelWithBidirectionalStreamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeModelWithBidirectionalStreamRequest_modelId, &sInvokeModelWithBidirectionalStreamRequest_body}}
-var mInvokeModelWithBidirectionalStreamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeModelWithBidirectionalStreamResponse_body}}
-var mInvokeModelWithResponseStreamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeModelWithResponseStreamRequest_body, &sInvokeModelWithResponseStreamRequest_contentType, &sInvokeModelWithResponseStreamRequest_accept, &sInvokeModelWithResponseStreamRequest_modelId, &sInvokeModelWithResponseStreamRequest_trace, &sInvokeModelWithResponseStreamRequest_guardrailIdentifier, &sInvokeModelWithResponseStreamRequest_guardrailVersion, &sInvokeModelWithResponseStreamRequest_performanceConfigLatency, &sInvokeModelWithResponseStreamRequest_serviceTier, &sInvokeModelWithResponseStreamRequest_requestMetadata, &sInvokeModelWithResponseStreamRequest_projectIdentifier}, Hash: &hInvokeModelWithResponseStreamRequest}
-var mInvokeModelWithResponseStreamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeModelWithResponseStreamResponse_body, &sInvokeModelWithResponseStreamResponse_contentType, &sInvokeModelWithResponseStreamResponse_performanceConfigLatency, &sInvokeModelWithResponseStreamResponse_serviceTier}}
-var mListAsyncInvokesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAsyncInvokesRequest_submitTimeAfter, &sListAsyncInvokesRequest_submitTimeBefore, &sListAsyncInvokesRequest_statusEquals, &sListAsyncInvokesRequest_maxResults, &sListAsyncInvokesRequest_nextToken, &sListAsyncInvokesRequest_sortBy, &sListAsyncInvokesRequest_sortOrder}}
-var mListAsyncInvokesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAsyncInvokesResponse_nextToken, &sListAsyncInvokesResponse_asyncInvokeSummaries}}
-var mStartAsyncInvokeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartAsyncInvokeRequest_clientRequestToken, &sStartAsyncInvokeRequest_modelId, &sStartAsyncInvokeRequest_modelInput, &sStartAsyncInvokeRequest_outputDataConfig, &sStartAsyncInvokeRequest_tags}}
-var mStartAsyncInvokeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartAsyncInvokeResponse_invocationArn}}
+var mrhKV = l(&seVOu)
+var mRKWi = l(&sXTvr)
+var m4d8p = l(&sqVM8, &suAWV, &sIDJQ, &sI2Qs, &sWqOq)
+var m1VAm = l(&skXZL)
+var mzAGF = l(&s3Q9U, &sUGo8, &s7RgN)
+var m1CHR = l(&sJHBi, &s2qtc, &sMR1v)
+var metgc = l(&s0hnq)
+var m5Mun = lh(&h5Mun, &sVLME, &s9Jn3, &sYXeg, &sDWg0, &stdsG, &sc7bl, &siQFD, &sYXXo, &sx6WX)
+var mc53A = l(&sb3gG, &sfvxN, &skb7X)
+var m2VRR = lh(&h2VRR, &sx0P4, &suMI8, &saVY8, &s7ne1, &sSf0r, &sLdLk, &sPODj, &sKwSp, &sG3YC, &sluXQ, &sRGis, &svbaz, &sT6pB, &s79LU, &sB1sH)
+var mf665 = l(&sqnC6, &sTc7w)
+var mZXmv = l(&sAu3N)
+var mu0nY = l(&sIU4r)
+var md4ml = l(&si9Zp, &sOBog)
+var m5ddJ = l(&swVxR)
+var mC0r9 = l(&sXDaQ, &sXDlH)
+var menDT = l(&suUIs)
+var mNuvO = l(&s1xRI, &sqHrK)
+var mmMGG = l(&sYXjI, &sV8yE, &sYTdK, &sScL5)
+var m0w2T = l(&sSYkN)
+var mdgfv = l(&s0Hay)
+var mLK3K = l(&sYwOD, &sF0ZY, &sbGC3, &sliPw, &sRnpK)
+var m1kez = l(&sIxRt)
+var mQYln = l(&srQkL)
+var mP4ib = l(&sPlsb, &s4Y3P)
+var mfTm7 = l(&s3xxt, &soEpX, &sTstT, &sOG63)
+var mq6Cc = l(&szIhX)
+var mb3W8 = l(&sHHg5)
+var mrL8I = l(&syxYC)
+var mI4FB = l(&sRvEI)
+var mrXRE = l(&sXdI4)
+var mcR98 = lh(&hcR98, &sjrd4, &sgEk6, &sYRUl, &sISot, &sDc4t, &srwrr, &smfTC, &st1uh, &sA1bZ, &sYVcy, &sud6b, &s0xzy, &sMflX, &sDxjq)
+var mA02G = l(&sS1df, &sWrQw, &s6Ov6, &sMZjT, &sdXsb, &sUwoD)
+var mukbu = l(&ss0Ok, &sUNGb)
+var mE5wr = l(&sHyg6)
+var mA5Aj = l(&s4ug9, &s1E3f, &sjrmW)
+var maett = l(&suM7v, &spTKF)
+var meQEN = l(&sGA9n)
+var mKLxz = l(&s2X5i, &stcG7, &sASQG)
+var mkwqq = l(&sx0ME)
+var m1jwG = l(&stl7n)
+var mlzPG = l(&sfNmT, &sLGcP, &sN2rN, &s243Q, &sgt0a)
+var mn6fx = l(&sg0qw)
+var mctsV = lh(&hctsV, &sMOea, &scJPI, &sBqgz, &sTpup, &sDHT9, &swBfR, &sIYfn, &spEB9, &sk7TU, &sgSpc, &suYqU)
+var m8kth = l(&sXNj7, &sJhAq)
+var meOYI = l(&sQRKp, &sAlQL, &sFOuN, &sURWa)
+var mCPBk = l(&sQh4v, &sxn2j)
+var mMh7V = l(&sJHNO, &syjbI)
+var m5dlL = l(&slrDe, &sob5D, &sV0PB, &sdq0O, &senRd)
+var mktIr = l(&s3YwB, &svWNL, &sJzIe)
+var mq6g8 = l(&sbbFz, &sgtgl, &sREQQ)
+var mSHbh = l(&sHva9)
+var mXrBL = l(&sTFcx)
+var mEmnm = lh(&hEmnm, &sxkL7, &s6xz4, &s5pjJ, &sfpxu, &sBFAu, &sNVtq, &sJMU2, &srzat, &s3o0B)
+var mmkjf = l(&syVgH, &sA5Rw, &s4lvr)
+var mNQo8 = l(&sZN9k, &sARpD, &sLRh9, &szTcG)
+var mbGSd = l(&sufaH)
+var mJp9i = l(&sIvSe, &sytoW)
+var mnElH = l(&sB0Dh, &s1W3r, &sDiQX, &szta9, &sZXd8, &sWVYm, &swu29, &saPMp)
+var mCLpk = l(&sxrZw)
+var muX43 = l(&soJ0F, &sU80I)
+var mv5KD = l(&s7R2W, &spNHS)
+var mAE6f = l(&s1tVB)
+var mLo9Z = l(&szIID, &sAw7Y, &sTCyc, &spMuP, &sfNeD, &svuIO, &szgQE)
+var mFKLH = l(&smM0k)
+var mYqvu = l(&sE1qC, &sHEtw, &sh423)
+var mkjfz = l(&sIi3J)
+var mmwxt = l(&sUxUt)
+var mzWVJ = l(&sHCz3, &sYTPB, &sk8SI)
+var mH9c6 = l(&sY7y4, &ss7NJ, &sTeQH)
+var mPWpM = l(&sjdDb, &sFJzG)
+var miGkv = l(&sP8A4)
+var mBIWh = l(&srnai, &sXLHT)
+var m0DgR = l(&sWGJD)
+var m4H5G = l(&s7ukZ, &sakSv, &sOBvg, &s6Qrw)
+var mBLR9 = l(&sKrJ9)
+var mLnCk = l(&svDcD, &sqAsW)
+var mZAcy = l(&sQDBL)
+var mBIAp = l(&sTHtT, &skzqc, &si4KJ, &s6zMO, &sX3rE)
+var m8d6j = l(&sEQzI, &sF5tX)
+var mDO1X = l(&snwIP)
+var mh9D9 = l(&s3s20)
+var mjfXA = l(&sCWF5)
+var mtham = l(&sm10n, &sUh45, &sk5v0, &ssHBG)
+var m7stw = l(&sWdv6, &sWvfh, &sNPJR)
+var mhxms = l(&sMXb5)
+var mdJYe = l(&soTyE)
+var mLreN = l(&sNGUO, &s2tVQ, &sUiaE, &sQpub, &slSl2)
+var mC0XZ = l(&sx7RI)
+var mUaB6 = l(&sJIr9)
+var mVlBA = l(&sOwiw)
+var mxXYk = l(&sOJuh)
+var mTbPO = l(&szUPR, &sepKv)
+var mjAIv = l(&sr3FM)
+var mxsuC = l(&saYhL)
+var mVL3k = l(&s8JYr, &sSVOm)
+var mWREf = l(&s3Jvz)
+var mpUQv = l(&sX5FB, &swEke, &sGAdp)
+var mG5RK = l(&sNpzF)
+var mBwq6 = l(&s9yhV)
+var msQeR = l(&sg9ux)
+var mesKN = l(&s5fQ2)
+var mToBi = l(&szBw7, &srzXt)
+var mHOMe = l(&s54cX)
+var moCAS = l(&sZWVt)
+var mIZ8w = l(&s45ZW, &sheq7, &sWM3a)
+var mc9du = l(&s9qQH, &s0TgS, &srShr)
+var m4913 = l(&st62E)
+var mmXLg = l(&s0Ows)
+var m0GP3 = l(&saJJX)
+var mrYCC = lh(&hrYCC, &sUYw0, &smrpE, &ssZ1z, &sKY1j, &sGdby, &sqxhk, &sxZEW, &sxdiu, &sXbwb, &s3FQB, &syeEj, &sdrTE, &ss0Oj, &shX3W, &sFV8s, &ssYN1, &sw6i2, &sRi3W, &smKvc, &sIAzj, &soT5b, &sEYVW, &sQSTi, &snWba, &srZtW, &sRq65, &slsn0, &srkfu, &sjiKd, &sQJbU, &s1SxY)
+var ms72q = l(&sf0Vf, &s9rbh)
+var mFnjj = l(&sZ8Z9, &sDDBA, &sxGRs, &surCr, &sakGh, &sYwnB)
+var mb81q = l(&s5b6F)
+var mzIjz = l(&stJw6)
+var mggG8 = l(&sfAnE, &sZRdc, &sgVnA)
+var mi2km = l(&sQpTN, &szCxs, &s5gdr)
+var mMfUt = l(&s40eP, &sZplw)
+var myhMo = l(&sVe3l)
+var mmhXt = l(&sOzNK, &s3eEi, &s8VxU, &sBMeS, &svF3B)
+var meLtQ = l(&sVczW, &sTAlG, &s9voD, &sbJ1E)
+var miFOC = l(&sen7d)
+var moGnx = l(&saK4T, &so79J, &sfV0P, &sTSde)
+var mgHV4 = l(&s3dwF, &sgADQ, &shCVt, &sRiGg, &sGMHZ, &syzsp)
+var m5GHd = l(&sMx3f, &sZ9e6)
+var m98km = l(&sLuD3)
+var m4ygg = l(&sxgmH, &sSWDL, &sZ0fg)
+var mjrww = l(&suMaj)
+var mmRkO = l(&sr87K, &sBavX)
+var m7AIn = l(&s1mUx, &slfo6, &sJt4q, &szxCO, &sMdes)
+var mkVLn = l(&sKTxw)
+var mMQkn = l(&sluBb, &sntp6)
+var mX7kE = l(&sJSN4, &sUdjz)
+var mkIjr = l(&sP2O6)
+var mOkN8 = l(&sLdta, &sTWnd)
+var mAVHz = l(&sKB0f, &su177, &s4MZr)
+var m5Y9b = l(&s7xG6)
+var mPkRo = l(&sZ7e2, &svst5)
+var mOXKe = l(&sDIcT, &seHtq)
+var mvUWc = l(&sh0hm)
+var mNRpR = l(&saqSD, &sHgL2)
+var mC6Ar = l(&sKmQh, &s0lwI)
+var m2GQv = l(&sILsF, &sZdnB, &s7OcO)
+var m7xmy = l(&sjHbW)
+var myBbs = l(&skjHE, &sAnap)
+var mrikP = l(&sIgJY, &satXq)
+var mjgcJ = l(&sXYoJ, &s8kRz)
+var mEnCf = l(&s3JAU)
+var md1qQ = l(&sQjlQ, &soZzC, &sCEQc)
+var mKl8b = l(&sBUys, &stjIj, &stFra, &ssFNa)
+var mSQAk = l(&szBmH)
+var mRDeX = l(&sWUq1)
+var mOqvW = l(&sK6fC, &ss6li, &sI68l)
+var mRxOM = l(&swRLs)
+var m1fcU = l(&s95bJ)
+var mIaFI = l(&sJzoX)
+var mosi8 = l(&sP5xL, &sdmjq)
+var mLtpN = l(&svPe4, &sSxrP)
+var mGhDQ = l(&snv4K, &st3zg, &sEOFB, &swVEn)
+var mkLLM = l(&sCuJP)
+var myVnr = lh(&hyVnr, &sMwwH, &sxDPF, &skV2n, &sgCDH, &sEMeI, &slBmg, &shGFm, &s6vHu, &so207, &sKLGd, &sFuUM, &sQPuh, &s4u7e, &s7u4j, &s7oVr, &sZF1Y, &s08J5, &sjjGU, &sJ9ma, &s44OR, &sd9mC, &sQOJR, &szcOE, &sH69Q, &sWMbV, &sn1s9, &sao6t, &stxT5, &svvSb, &s4FIB, &ssFTq)
+var m8jRl = l(&sWPEg, &s4WIq, &sjiX7, &suHti, &sEhSf)
+var mCJKA = l(&sSTSh)
+var mfizz = l(&s66eY, &sEKIq, &suOE9)
+var mNLH1 = l(&sSYH6, &sb4eW)
+var mv2Qs = l(&sEOUR, &sAjT0, &sV3oL, &snBBc)
+var m9Wu7 = l(&sAQ0q, &spREH)
+var mbMg4 = l(&sJPin, &s692W)
+var mJTko = l(&sxupO, &s6Amp)
+var mrjMe = l(&s847t, &srPDH, &sXoov, &sh1iY)
+var maacJ = l(&sLslP)
+var meb2f = l(&s1oqf, &sfarT)
+var mTvN9 = l(&sW2Qf)
+var mUXKi = l(&sq044)
+var mERtB = l(&sPJ1h, &sSMSf, &shIvA)
+var mrCwk = l(&srsYE, &smvCP, &sy3rZ, &s5RfY)
+var m3wbi = lh(&h3wbi, &s4zP1, &sWDVC, &slHB4, &sPkUD, &ssueQ, &s7k6E, &sdtGQ, &seZHP, &s9ut3)
+var mbMBw = l(&svWtA, &srrIi)
+var mDU1Z = l(&sW2I0, &smQu6)
+var m4SWZ = l(&scCfW, &sJfaa, &sZ5sf)
+var mlmZV = l(&s0VRR, &sklJ0)
+var mgOVJ = l(&sWjt3)
+var mNQyK = l(&szc3e, &sGcpD, &sYoBk, &saNZO)
+var m73NO = l(&sZjd7, &sZSwQ)
+var mGFDb = l(&sc6zW, &s1Ae9, &sTjQl, &s4Ljw)
+var mw1MU = l(&sFXmQ)
+var mFAuR = l(&sHxV2)
+var mOARv = l(&s7RzB)
+var mDE9h = l(&sxd22, &sEjI4, &swxlk, &sxdm3, &soEpi, &sCrIa, &sYjG7)
+var mOOUF = l(&sMqUH, &sGKjA, &sZa1m)
+var m5Cct = l(&sBDyn, &skBO7)
+var mGfs1 = l(&sJ09A)
+var mgsU1 = l(&sAXhL)
+var mV4bB = l(&s9BH1, &suN28)
+var mzL5J = l(&s3YsO, &sjjTu, &sT9Zv)
+var myYwB = l(&ssdoX)
+var mpScU = l(&sXy0S)
+var moGRc = l(&s2IC3, &sxHy7, &s1d0Q)
+var mhxed = l(&s3OCV)
+var msEGq = l(&swjyp)
+var mDs9a = l(&sgLbx, &shK5Y)
+var mfU9f = l(&sljS8, &sFQC7)
+var msGYE = l(&syrJo)
+var mxphN = l(&s8ffR)
+var mwhad = l(&sTJRd)
+var mdqH0 = l(&scv9C, &s4cMb)
+var mlNQu = l(&s4UKL)
+var mwhP6 = l(&sHSIL)
+var mhOLU = l(&sBgcO, &s3mbw)
+var mhP1q = l(&sAj45)
+var mjfYy = l(&sIGxM, &s9Ss8)
+var m9oSE = l(&smstc, &sdbfS, &s9NU0)
+var m1b9r = l(&sIZsF, &s6Pr6)
+var meBAh = l(&sktU3, &sDFbl)
+var mvunP = l(&szfzD)
+var mD1uL = l(&sUAqW, &sz1Ei, &svNai, &snG2b, &svtp4, &snwWP, &sPwxs)
+var mKK2D = l(&sf2MJ, &sS9Tg)
+var mbleU = l(&sBcy7, &svAqX, &s3ysS, &s2Dzq)
+var m0PmL = l(&sddoj)
+var mXnTz = l(&sYj5K)
+var mtQQQ = l(&sybKO, &sxWxQ, &srzKJ)
+var m0a0b = l(&sqpX5)
+var m0Eca = l(&siEmk)
+var miymA = l(&sMrTU, &suhUC, &sFg8o, &sWIhT)
+var mywKk = l(&slNco)
+var m2dVV = l(&s1XoJ)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var mejQM = l(&s74bw)
+var mdlmr = lh(&hdlmr, &sBJrU, &s1frT, &sKvf4, &sspBc, &sJbID, &sa9lp, &snCZW, &sLP4l, &sjoYD)
+var mVhED = l(&sKAzU, &sVG1Q, &sUhkN)
+var mVbaS = l(&s9WDt)
+var m46yc = l(&scHsw)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&sJb8b)
+var m9V0r = l(&sY3hR, &sBMXZ, &sAOIq, &sCSeV, &sWKMs, &sQ84f)
+var mGCa7 = l(&svzJE, &sYmB7, &s15NI)
+var m6YGI = l(&sc87Z)
+var moKq2 = l(&sd59r, &sb1Od, &sz7IU)
+var mRkL7 = l(&sZmvC, &s8p6E)
+var mzDmK = l(&sQs0o)
+var mMhjC = l(&soyEA, &sd9Aw, &sT8YG)
+var mJ33S = l(&sLBP9)
+var mixt1 = l(&sLtVw, &s5VyL, &sP2El, &suP5R)
+var mEqDO = l(&sohQ3, &siEOW)
+var m33M2 = l(&su8pX)
+var m8MQ7 = l(&sIS8u, &sk4Io, &szf84)
+var mnoJS = l(&sAK6U, &sGgZn, &sVQTs, &scIaN, &stncj, &sbf15)
+var mLpAI = l(&scAs5)
+var mW6eQ = l(&siFUT, &s8ZYa)
+var mpDpI = l(&s8CrW)
+var mfrLk = l(&sqSKk, &surpA, &sUniH, &sfc1G)
+var mWofy = l(&ss2nS, &sPtKz, &sMwdy, &sdDav)
+var mYPf2 = l(&s1Ci3)
+var mKXWT = l(&sO8Ik, &sRr1U, &sMvvG)
+var mKW4I = l(&soS3z)
+var mbvag = l(&sAXU6, &sWawi, &s2DYL)
+var mOfYK = l(&sCVAt)
+var mXvys = l(&sN2YC, &snzPw)
+var mTOYC = lh(&hTOYC, &sF3D3, &svDtp, &sj8Ew, &sfghP, &seQxf, &suSeK, &stYtY, &sOMJh, &sAKRA)
+var mK3EY = l(&sdrXO, &sfDxy)
+var m97gL = l(&s4tI7, &spc6V)
+var mgKKm = l(&sYgga, &sBKWl, &sQkPj, &s309p, &sXdyq)
+var mnyn5 = l(&s9jn3, &skqWd, &sxCBl, &sSP7H, &sNZ2C, &sQrJ5)
+var mZcdj = lh(&hZcdj, &sXSrF, &syG4r, &sgOSU, &sfcZw, &s08Vi, &s9ZBx, &sNIOm, &swAVO, &s9RvS, &sGVOU, &ssNFr, &s4xzl, &swhS9, &sHHBi)
+var mYcgh = l(&sUxV4, &scBYX, &suXHx, &sfIKm, &sZVkr, &sI2L2, &ssnL6, &sfeiJ)
+var mfxgd = lh(&hfxgd, &sgYWv, &sNCWR, &sKNaE, &sl4Wa, &sHu1G, &sdn28, &sSjCs, &sUpaR, &sauOx, &sRlI1, &sWDhe, &sgvjO, &s2bv0, &s2039)
+var ml9sV = l(&suy4a)
+var mQ6qk = l(&s8qPm, &sJRAN)
+var mXAy3 = l(&sfJQe)
+var mLe0a = l(&sjt16)
+var mWX49 = lh(&hWX49, &sZYWr, &seLVz, &s2VOI, &stzaw, &sbu89, &sPL9T, &sxtWC, &sxB1q, &s1xTK)
+var mXyB1 = l(&sp2Nn, &s3kaK)
+var mvEeY = l(&s9qtr, &sjlv5)
+var miuye = lh(&hiuye, &sXj0s, &sNIu2, &si0jP, &srvye, &sx4ex, &sQGiG, &sR4SJ, &sAsO1, &sgtTI, &siBP7, &sJzyC)
+var mbovb = l(&sA3ia, &sqKU2, &srVjm, &sJ6ol)
+var mZLcj = l(&sXmzd, &sKpQ0)
+var m9IKD = l(&sFAJC)
+var mVC9a = lh(&hVC9a, &sIBqC, &sU27z, &sNaUI, &sNuq5, &so5Ue, &sbigi, &saCqO, &sKhB1, &sXClF, &sLiW0, &scf6U)
+var mGbI7 = l(&sQOS3, &sha3J, &s3GZN, &s1bRw)
+var m4Ge3 = l(&sdusV, &svYrc, &sHjOw, &spYsf, &sMseZ, &s3iKP, &sgMiD)
+var mEEsz = l(&sJ4KR, &sfGkW)
+var mKJ2d = l(&sDa7k, &sMjxw, &sh6uj, &ss0dj, &sXho9)
+var m1IJv = l(&soUAX)
 
-var hAsyncInvokeSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h5Mun = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 3, 0, 4, 0,
 	2, 0, 0, 7, 1, 5, 0, 6,
 }}
-var hAudioFormat = smithy.MemberHash{Seed: 184, Slots: []uint16{
+var h2VRR = smithy.MemberHash{Seed: 184, Slots: []uint16{
 	0, 5, 0, 0, 0, 0, 10, 0, 1, 0, 3, 0, 0, 7, 0, 9, 2, 0, 13, 0, 14, 12, 6, 0,
 	0, 8, 4, 15, 0, 0, 11, 0,
 }}
-var hContentBlock = smithy.MemberHash{Seed: 61, Slots: []uint16{
+var hcR98 = smithy.MemberHash{Seed: 61, Slots: []uint16{
 	0, 3, 12, 11, 4, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 6, 1, 0, 5, 0, 9, 10, 0,
 	0, 7, 14, 0, 0, 8, 13, 0,
 }}
-var hConverseStreamOutput = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hctsV = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 7, 0, 2, 0, 0, 0, 11, 0, 9, 10, 0, 6, 1, 5, 0, 0, 8, 0, 0, 4, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 3,
 }}
-var hDocumentFormat = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hEmnm = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 2, 7, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 1, 0, 0, 0, 9, 0,
 	8, 0, 0, 0, 0, 0, 4, 0,
 }}
-var hGuardrailChecksSensitiveInformationEntityType = smithy.MemberHash{Seed: 8447, Slots: []uint16{
+var hrYCC = smithy.MemberHash{Seed: 8447, Slots: []uint16{
 	22, 0, 28, 0, 0, 0, 0, 0, 0, 21, 0, 6, 2, 0, 19, 0, 0, 0, 18, 25, 23, 31, 11, 29,
 	5, 16, 0, 0, 0, 0, 0, 3, 0, 9, 13, 0, 26, 0, 1, 0, 0, 14, 0, 4, 30, 0, 20, 27,
 	0, 10, 0, 0, 0, 8, 12, 0, 0, 17, 15, 0, 7, 0, 0, 24,
 }}
-var hGuardrailPiiEntityType = smithy.MemberHash{Seed: 8447, Slots: []uint16{
+var hyVnr = smithy.MemberHash{Seed: 8447, Slots: []uint16{
 	22, 0, 28, 0, 0, 0, 0, 0, 0, 21, 0, 6, 2, 0, 19, 0, 0, 0, 18, 25, 23, 31, 11, 29,
 	5, 16, 0, 0, 0, 0, 0, 3, 0, 9, 13, 0, 26, 0, 1, 0, 0, 14, 0, 4, 30, 0, 20, 27,
 	0, 10, 0, 0, 0, 8, 12, 0, 0, 17, 15, 0, 7, 0, 0, 24,
 }}
-var hGuardrailUsage = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h3wbi = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 5, 6, 0, 0, 4, 0, 0, 0, 0, 7, 0, 3, 0, 0, 0, 0, 9, 0, 0, 0, 0, 1, 0,
 	0, 0, 0, 0, 0, 8, 0, 2,
 }}
-var hStopReason = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hdlmr = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 4, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 9, 0, 5, 0, 0, 7, 0, 0, 8, 3, 0,
 	0, 0, 0, 0, 0, 0, 0, 6,
 }}
-var hVideoFormat = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hTOYC = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1, 7, 0, 0, 0, 2, 4, 0, 0, 8, 0, 0,
 	5, 0, 0, 6, 0, 0, 9, 0,
 }}
-var hConverseRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hZcdj = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 11, 0, 0, 4, 0, 6, 0, 0, 13, 0, 14, 5, 2, 8, 0, 0, 0, 0, 1, 0, 0, 9, 0,
 	0, 10, 0, 3, 0, 7, 0, 12,
 }}
-var hConverseStreamRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hfxgd = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 11, 0, 0, 4, 0, 6, 0, 0, 13, 0, 14, 5, 2, 8, 0, 0, 0, 0, 1, 0, 0, 9, 0,
 	0, 10, 0, 3, 0, 7, 0, 12,
 }}
-var hGetAsyncInvokeResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hWX49 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 3, 0, 4, 0,
 	2, 0, 0, 7, 1, 5, 0, 6,
 }}
-var hInvokeModelRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hiuye = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	6, 8, 1, 7, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 4, 2, 5, 0,
 	0, 3, 0, 0, 9, 0, 0, 0,
 }}
-var hInvokeModelWithResponseStreamRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hVC9a = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	6, 8, 1, 7, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 4, 2, 5, 0,
 	0, 3, 0, 0, 9, 0, 0, 0,
 }}
 
-var sApplyGuardrail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplyGuardrail, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eApplyGuardrail})
-var sConverse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverse, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eConverse})
-var sConverseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseStream, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eConverseStream})
-var sCountTokens = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountTokens, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCountTokens})
-var sGetAsyncInvoke = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAsyncInvoke, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetAsyncInvoke})
-var sInvokeGuardrailChecks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeGuardrailChecks, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eInvokeGuardrailChecks})
-var sInvokeModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModel, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eInvokeModel})
-var sInvokeModelWithBidirectionalStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelWithBidirectionalStream, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eInvokeModelWithBidirectionalStream})
-var sInvokeModelWithResponseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelWithResponseStream, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eInvokeModelWithResponseStream})
-var sListAsyncInvokes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAsyncInvokes, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListAsyncInvokes})
-var sStartAsyncInvoke = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAsyncInvoke, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eStartAsyncInvoke})
-var s_AmazonBedrockFrontendService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonBedrockFrontendService, Type: smithy.ShapeTypeService, Ext: &e_AmazonBedrockFrontendService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AdditionalModelResponseFieldPaths = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalModelResponseFieldPaths, Members: &m_AdditionalModelResponseFieldPaths, Type: smithy.ShapeTypeList, Ext: &e_AdditionalModelResponseFieldPaths})
-var s_AdditionalModelResponseFieldPaths_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_AdditionalModelResponseFieldPaths_member})
-var sAnyToolChoice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnyToolChoice, Type: smithy.ShapeTypeStructure, Ext: &eAnyToolChoice})
-var sAppliedGuardrailDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppliedGuardrailDetails, Members: &mAppliedGuardrailDetails, Type: smithy.ShapeTypeStructure, Ext: &eAppliedGuardrailDetails})
-var sAppliedGuardrailDetails_guardrailId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailId", ID: &i_GuardrailId, Type: smithy.ShapeTypeString, Ext: &eAppliedGuardrailDetails_guardrailId})
-var sAppliedGuardrailDetails_guardrailVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailVersion", ID: &i_GuardrailVersion, Type: smithy.ShapeTypeString, Ext: &eAppliedGuardrailDetails_guardrailVersion})
-var sAppliedGuardrailDetails_guardrailArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailArn", ID: &i_GuardrailArn, Type: smithy.ShapeTypeString, Ext: &eAppliedGuardrailDetails_guardrailArn})
-var sAppliedGuardrailDetails_guardrailOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailOrigin", ID: &i_GuardrailOriginList, Members: &m_GuardrailOriginList, Type: smithy.ShapeTypeList, Ext: &eAppliedGuardrailDetails_guardrailOrigin})
-var sAppliedGuardrailDetails_guardrailOwnership = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailOwnership", ID: &iGuardrailOwnership, Members: &mGuardrailOwnership, Type: smithy.ShapeTypeEnum, Ext: &eAppliedGuardrailDetails_guardrailOwnership})
-var s_AsyncInvokeArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AsyncInvokeArn, Type: smithy.ShapeTypeString, Ext: &e_AsyncInvokeArn})
-var s_AsyncInvokeIdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AsyncInvokeIdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_AsyncInvokeIdempotencyToken})
-var s_AsyncInvokeIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AsyncInvokeIdentifier, Type: smithy.ShapeTypeString, Ext: &e_AsyncInvokeIdentifier})
-var s_AsyncInvokeMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AsyncInvokeMessage, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &e_AsyncInvokeMessage})
-var sAsyncInvokeOutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAsyncInvokeOutputDataConfig, Members: &mAsyncInvokeOutputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eAsyncInvokeOutputDataConfig})
-var sAsyncInvokeOutputDataConfig_s3OutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3OutputDataConfig", ID: &iAsyncInvokeS3OutputDataConfig, Members: &mAsyncInvokeS3OutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eAsyncInvokeOutputDataConfig_s3OutputDataConfig})
-var sAsyncInvokeS3OutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAsyncInvokeS3OutputDataConfig, Members: &mAsyncInvokeS3OutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eAsyncInvokeS3OutputDataConfig})
-var sAsyncInvokeS3OutputDataConfig_s3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eAsyncInvokeS3OutputDataConfig_s3Uri})
-var sAsyncInvokeS3OutputDataConfig_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eAsyncInvokeS3OutputDataConfig_kmsKeyId})
-var sAsyncInvokeS3OutputDataConfig_bucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAsyncInvokeS3OutputDataConfig_bucketOwner})
-var sAsyncInvokeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAsyncInvokeStatus, Members: &mAsyncInvokeStatus, Type: smithy.ShapeTypeEnum, Ext: &eAsyncInvokeStatus})
-var sAsyncInvokeStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAsyncInvokeStatus_IN_PROGRESS})
-var sAsyncInvokeStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAsyncInvokeStatus_COMPLETED})
-var sAsyncInvokeStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAsyncInvokeStatus_FAILED})
-var s_AsyncInvokeSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AsyncInvokeSummaries, Members: &m_AsyncInvokeSummaries, Type: smithy.ShapeTypeList, Ext: &e_AsyncInvokeSummaries})
-var s_AsyncInvokeSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAsyncInvokeSummary, Members: &mAsyncInvokeSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AsyncInvokeSummaries_member})
-var sAsyncInvokeSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAsyncInvokeSummary, Members: &mAsyncInvokeSummary, Type: smithy.ShapeTypeStructure, Ext: &eAsyncInvokeSummary})
-var sAsyncInvokeSummary_invocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invocationArn", ID: &i_InvocationArn, Type: smithy.ShapeTypeString, Ext: &eAsyncInvokeSummary_invocationArn})
-var sAsyncInvokeSummary_modelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelArn", ID: &i_AsyncInvokeArn, Type: smithy.ShapeTypeString, Ext: &eAsyncInvokeSummary_modelArn})
-var sAsyncInvokeSummary_clientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientRequestToken", ID: &i_AsyncInvokeIdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eAsyncInvokeSummary_clientRequestToken})
-var sAsyncInvokeSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAsyncInvokeStatus, Members: &mAsyncInvokeStatus, Type: smithy.ShapeTypeEnum, Ext: &eAsyncInvokeSummary_status})
-var sAsyncInvokeSummary_failureMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureMessage", ID: &i_AsyncInvokeMessage, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eAsyncInvokeSummary_failureMessage})
-var sAsyncInvokeSummary_submitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submitTime", ID: &i_Timestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eAsyncInvokeSummary_submitTime})
-var sAsyncInvokeSummary_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &i_Timestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eAsyncInvokeSummary_lastModifiedTime})
-var sAsyncInvokeSummary_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eAsyncInvokeSummary_endTime})
-var sAsyncInvokeSummary_outputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputDataConfig", ID: &iAsyncInvokeOutputDataConfig, Members: &mAsyncInvokeOutputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eAsyncInvokeSummary_outputDataConfig})
-var sAudioBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAudioBlock, Members: &mAudioBlock, Type: smithy.ShapeTypeStructure, Ext: &eAudioBlock})
-var sAudioBlock_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iAudioFormat, Members: &mAudioFormat, Type: smithy.ShapeTypeEnum, Ext: &eAudioBlock_format})
-var sAudioBlock_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iAudioSource, Members: &mAudioSource, Traits: &t13, Type: smithy.ShapeTypeUnion, Ext: &eAudioBlock_source})
-var sAudioBlock_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iErrorBlock, Members: &mErrorBlock, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eAudioBlock_error})
-var sAudioFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAudioFormat, Members: &mAudioFormat, Type: smithy.ShapeTypeEnum, Ext: &eAudioFormat})
-var sAudioFormat_MP3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MP3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_MP3})
-var sAudioFormat_OPUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_OPUS})
-var sAudioFormat_WAV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_WAV})
-var sAudioFormat_AAC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AAC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_AAC})
-var sAudioFormat_FLAC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLAC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_FLAC})
-var sAudioFormat_MP4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MP4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_MP4})
-var sAudioFormat_OGG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OGG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_OGG})
-var sAudioFormat_MKV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MKV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_MKV})
-var sAudioFormat_MKA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MKA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_MKA})
-var sAudioFormat_X_AAC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X_AAC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_X_AAC})
-var sAudioFormat_M4A = smithy.NewStaticSchema(smithy.StaticSchema{Member: "M4A", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_M4A})
-var sAudioFormat_MPEG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MPEG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_MPEG})
-var sAudioFormat_MPGA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MPGA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_MPGA})
-var sAudioFormat_PCM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_PCM})
-var sAudioFormat_WEBM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_WEBM})
-var sAudioSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAudioSource, Members: &mAudioSource, Traits: &t12, Type: smithy.ShapeTypeUnion, Ext: &eAudioSource})
-var sAudioSource_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eAudioSource_bytes})
-var sAudioSource_s3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Location", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eAudioSource_s3Location})
-var s_AutomatedReasoningRuleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutomatedReasoningRuleIdentifier, Type: smithy.ShapeTypeString, Ext: &e_AutomatedReasoningRuleIdentifier})
-var sAutoToolChoice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoToolChoice, Type: smithy.ShapeTypeStructure, Ext: &eAutoToolChoice})
-var sBidirectionalInputPayloadPart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBidirectionalInputPayloadPart, Members: &mBidirectionalInputPayloadPart, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eBidirectionalInputPayloadPart})
-var sBidirectionalInputPayloadPart_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &i_PartBody, Traits: &t13, Type: smithy.ShapeTypeBlob, Ext: &eBidirectionalInputPayloadPart_bytes})
-var sBidirectionalOutputPayloadPart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBidirectionalOutputPayloadPart, Members: &mBidirectionalOutputPayloadPart, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eBidirectionalOutputPayloadPart})
-var sBidirectionalOutputPayloadPart_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &i_PartBody, Traits: &t13, Type: smithy.ShapeTypeBlob, Ext: &eBidirectionalOutputPayloadPart_bytes})
-var s_Body = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Body, Traits: &t12, Type: smithy.ShapeTypeBlob, Ext: &e_Body})
-var sCacheDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheDetail, Members: &mCacheDetail, Type: smithy.ShapeTypeStructure, Ext: &eCacheDetail})
-var sCacheDetail_ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ttl", ID: &iCacheTTL, Members: &mCacheTTL, Type: smithy.ShapeTypeEnum, Ext: &eCacheDetail_ttl})
-var sCacheDetail_inputTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputTokens", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCacheDetail_inputTokens})
-var s_CacheDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CacheDetailsList, Members: &m_CacheDetailsList, Type: smithy.ShapeTypeList, Ext: &e_CacheDetailsList})
-var s_CacheDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCacheDetail, Members: &mCacheDetail, Type: smithy.ShapeTypeStructure, Ext: &e_CacheDetailsList_member})
-var sCachePointBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCachePointBlock, Members: &mCachePointBlock, Type: smithy.ShapeTypeStructure, Ext: &eCachePointBlock})
-var sCachePointBlock_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCachePointType, Members: &mCachePointType, Type: smithy.ShapeTypeEnum, Ext: &eCachePointBlock_type})
-var sCachePointBlock_ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ttl", ID: &iCacheTTL, Members: &mCacheTTL, Type: smithy.ShapeTypeEnum, Ext: &eCachePointBlock_ttl})
-var sCachePointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCachePointType, Members: &mCachePointType, Type: smithy.ShapeTypeEnum, Ext: &eCachePointType})
-var sCachePointType_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCachePointType_DEFAULT})
-var sCacheTTL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheTTL, Members: &mCacheTTL, Type: smithy.ShapeTypeEnum, Ext: &eCacheTTL})
-var sCacheTTL_FIVE_MINUTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIVE_MINUTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheTTL_FIVE_MINUTES})
-var sCacheTTL_ONE_HOUR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_HOUR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheTTL_ONE_HOUR})
-var sCitation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCitation, Members: &mCitation, Type: smithy.ShapeTypeStructure, Ext: &eCitation})
-var sCitation_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCitation_title})
-var sCitation_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCitation_source})
-var sCitation_sourceContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceContent", ID: &i_CitationSourceContentList, Members: &m_CitationSourceContentList, Type: smithy.ShapeTypeList, Ext: &eCitation_sourceContent})
-var sCitation_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &iCitationLocation, Members: &mCitationLocation, Type: smithy.ShapeTypeUnion, Ext: &eCitation_location})
-var sCitationGeneratedContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCitationGeneratedContent, Members: &mCitationGeneratedContent, Type: smithy.ShapeTypeUnion, Ext: &eCitationGeneratedContent})
-var sCitationGeneratedContent_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCitationGeneratedContent_text})
-var s_CitationGeneratedContentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CitationGeneratedContentList, Members: &m_CitationGeneratedContentList, Type: smithy.ShapeTypeList, Ext: &e_CitationGeneratedContentList})
-var s_CitationGeneratedContentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCitationGeneratedContent, Members: &mCitationGeneratedContent, Type: smithy.ShapeTypeUnion, Ext: &e_CitationGeneratedContentList_member})
-var sCitationLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCitationLocation, Members: &mCitationLocation, Type: smithy.ShapeTypeUnion, Ext: &eCitationLocation})
-var sCitationLocation_web = smithy.NewStaticSchema(smithy.StaticSchema{Member: "web", ID: &iWebLocation, Members: &mWebLocation, Type: smithy.ShapeTypeStructure, Ext: &eCitationLocation_web})
-var sCitationLocation_documentChar = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentChar", ID: &iDocumentCharLocation, Members: &mDocumentCharLocation, Type: smithy.ShapeTypeStructure, Ext: &eCitationLocation_documentChar})
-var sCitationLocation_documentPage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentPage", ID: &iDocumentPageLocation, Members: &mDocumentPageLocation, Type: smithy.ShapeTypeStructure, Ext: &eCitationLocation_documentPage})
-var sCitationLocation_documentChunk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentChunk", ID: &iDocumentChunkLocation, Members: &mDocumentChunkLocation, Type: smithy.ShapeTypeStructure, Ext: &eCitationLocation_documentChunk})
-var sCitationLocation_searchResultLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchResultLocation", ID: &iSearchResultLocation, Members: &mSearchResultLocation, Type: smithy.ShapeTypeStructure, Ext: &eCitationLocation_searchResultLocation})
-var s_Citations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Citations, Members: &m_Citations, Type: smithy.ShapeTypeList, Ext: &e_Citations})
-var s_Citations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCitation, Members: &mCitation, Type: smithy.ShapeTypeStructure, Ext: &e_Citations_member})
-var sCitationsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCitationsConfig, Members: &mCitationsConfig, Type: smithy.ShapeTypeStructure, Ext: &eCitationsConfig})
-var sCitationsConfig_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCitationsConfig_enabled})
-var sCitationsContentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCitationsContentBlock, Members: &mCitationsContentBlock, Type: smithy.ShapeTypeStructure, Ext: &eCitationsContentBlock})
-var sCitationsContentBlock_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_CitationGeneratedContentList, Members: &m_CitationGeneratedContentList, Type: smithy.ShapeTypeList, Ext: &eCitationsContentBlock_content})
-var sCitationsContentBlock_citations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "citations", ID: &i_Citations, Members: &m_Citations, Type: smithy.ShapeTypeList, Ext: &eCitationsContentBlock_citations})
-var sCitationsDelta = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCitationsDelta, Members: &mCitationsDelta, Type: smithy.ShapeTypeStructure, Ext: &eCitationsDelta})
-var sCitationsDelta_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCitationsDelta_title})
-var sCitationsDelta_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCitationsDelta_source})
-var sCitationsDelta_sourceContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceContent", ID: &i_CitationSourceContentListDelta, Members: &m_CitationSourceContentListDelta, Type: smithy.ShapeTypeList, Ext: &eCitationsDelta_sourceContent})
-var sCitationsDelta_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &iCitationLocation, Members: &mCitationLocation, Type: smithy.ShapeTypeUnion, Ext: &eCitationsDelta_location})
-var sCitationSourceContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCitationSourceContent, Members: &mCitationSourceContent, Type: smithy.ShapeTypeUnion, Ext: &eCitationSourceContent})
-var sCitationSourceContent_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCitationSourceContent_text})
-var sCitationSourceContentDelta = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCitationSourceContentDelta, Members: &mCitationSourceContentDelta, Type: smithy.ShapeTypeStructure, Ext: &eCitationSourceContentDelta})
-var sCitationSourceContentDelta_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCitationSourceContentDelta_text})
-var s_CitationSourceContentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CitationSourceContentList, Members: &m_CitationSourceContentList, Type: smithy.ShapeTypeList, Ext: &e_CitationSourceContentList})
-var s_CitationSourceContentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCitationSourceContent, Members: &mCitationSourceContent, Type: smithy.ShapeTypeUnion, Ext: &e_CitationSourceContentList_member})
-var s_CitationSourceContentListDelta = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CitationSourceContentListDelta, Members: &m_CitationSourceContentListDelta, Type: smithy.ShapeTypeList, Ext: &e_CitationSourceContentListDelta})
-var s_CitationSourceContentListDelta_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCitationSourceContentDelta, Members: &mCitationSourceContentDelta, Type: smithy.ShapeTypeStructure, Ext: &e_CitationSourceContentListDelta_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sContentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentBlock, Members: &mContentBlock, Type: smithy.ShapeTypeUnion, Ext: &eContentBlock})
-var sContentBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContentBlock_text})
-var sContentBlock_image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "image", ID: &iImageBlock, Members: &mImageBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_image})
-var sContentBlock_document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "document", ID: &iDocumentBlock, Members: &mDocumentBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_document})
-var sContentBlock_video = smithy.NewStaticSchema(smithy.StaticSchema{Member: "video", ID: &iVideoBlock, Members: &mVideoBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_video})
-var sContentBlock_audio = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audio", ID: &iAudioBlock, Members: &mAudioBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_audio})
-var sContentBlock_toolUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolUse", ID: &iToolUseBlock, Members: &mToolUseBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_toolUse})
-var sContentBlock_toolResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolResult", ID: &iToolResultBlock, Members: &mToolResultBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_toolResult})
-var sContentBlock_guardContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardContent", ID: &iGuardrailConverseContentBlock, Members: &mGuardrailConverseContentBlock, Type: smithy.ShapeTypeUnion, Ext: &eContentBlock_guardContent})
-var sContentBlock_cachePoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cachePoint", ID: &iCachePointBlock, Members: &mCachePointBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_cachePoint})
-var sContentBlock_reasoningContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasoningContent", ID: &iReasoningContentBlock, Members: &mReasoningContentBlock, Traits: &t13, Type: smithy.ShapeTypeUnion, Ext: &eContentBlock_reasoningContent})
-var sContentBlock_citationsContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "citationsContent", ID: &iCitationsContentBlock, Members: &mCitationsContentBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_citationsContent})
-var sContentBlock_searchResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchResult", ID: &iSearchResultBlock, Members: &mSearchResultBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_searchResult})
-var sContentBlock_toolAddition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolAddition", ID: &iToolAdditionBlock, Members: &mToolAdditionBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_toolAddition})
-var sContentBlock_toolRemoval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolRemoval", ID: &iToolRemovalBlock, Members: &mToolRemovalBlock, Type: smithy.ShapeTypeStructure, Ext: &eContentBlock_toolRemoval})
-var sContentBlockDelta = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentBlockDelta, Members: &mContentBlockDelta, Type: smithy.ShapeTypeUnion, Ext: &eContentBlockDelta})
-var sContentBlockDelta_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContentBlockDelta_text})
-var sContentBlockDelta_toolUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolUse", ID: &iToolUseBlockDelta, Members: &mToolUseBlockDelta, Type: smithy.ShapeTypeStructure, Ext: &eContentBlockDelta_toolUse})
-var sContentBlockDelta_toolResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolResult", ID: &i_ToolResultBlocksDelta, Members: &m_ToolResultBlocksDelta, Type: smithy.ShapeTypeList, Ext: &eContentBlockDelta_toolResult})
-var sContentBlockDelta_reasoningContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasoningContent", ID: &iReasoningContentBlockDelta, Members: &mReasoningContentBlockDelta, Traits: &t13, Type: smithy.ShapeTypeUnion, Ext: &eContentBlockDelta_reasoningContent})
-var sContentBlockDelta_citation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "citation", ID: &iCitationsDelta, Members: &mCitationsDelta, Type: smithy.ShapeTypeStructure, Ext: &eContentBlockDelta_citation})
-var sContentBlockDelta_image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "image", ID: &iImageBlockDelta, Members: &mImageBlockDelta, Type: smithy.ShapeTypeStructure, Ext: &eContentBlockDelta_image})
-var sContentBlockDeltaEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentBlockDeltaEvent, Members: &mContentBlockDeltaEvent, Type: smithy.ShapeTypeStructure, Ext: &eContentBlockDeltaEvent})
-var sContentBlockDeltaEvent_delta = smithy.NewStaticSchema(smithy.StaticSchema{Member: "delta", ID: &iContentBlockDelta, Members: &mContentBlockDelta, Type: smithy.ShapeTypeUnion, Ext: &eContentBlockDeltaEvent_delta})
-var sContentBlockDeltaEvent_contentBlockIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentBlockIndex", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eContentBlockDeltaEvent_contentBlockIndex})
-var s_ContentBlocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentBlocks, Members: &m_ContentBlocks, Type: smithy.ShapeTypeList, Ext: &e_ContentBlocks})
-var s_ContentBlocks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContentBlock, Members: &mContentBlock, Type: smithy.ShapeTypeUnion, Ext: &e_ContentBlocks_member})
-var sContentBlockStart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentBlockStart, Members: &mContentBlockStart, Type: smithy.ShapeTypeUnion, Ext: &eContentBlockStart})
-var sContentBlockStart_toolUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolUse", ID: &iToolUseBlockStart, Members: &mToolUseBlockStart, Type: smithy.ShapeTypeStructure, Ext: &eContentBlockStart_toolUse})
-var sContentBlockStart_toolResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolResult", ID: &iToolResultBlockStart, Members: &mToolResultBlockStart, Type: smithy.ShapeTypeStructure, Ext: &eContentBlockStart_toolResult})
-var sContentBlockStart_image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "image", ID: &iImageBlockStart, Members: &mImageBlockStart, Type: smithy.ShapeTypeStructure, Ext: &eContentBlockStart_image})
-var sContentBlockStartEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentBlockStartEvent, Members: &mContentBlockStartEvent, Type: smithy.ShapeTypeStructure, Ext: &eContentBlockStartEvent})
-var sContentBlockStartEvent_start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "start", ID: &iContentBlockStart, Members: &mContentBlockStart, Type: smithy.ShapeTypeUnion, Ext: &eContentBlockStartEvent_start})
-var sContentBlockStartEvent_contentBlockIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentBlockIndex", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eContentBlockStartEvent_contentBlockIndex})
-var sContentBlockStopEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentBlockStopEvent, Members: &mContentBlockStopEvent, Type: smithy.ShapeTypeStructure, Ext: &eContentBlockStopEvent})
-var sContentBlockStopEvent_contentBlockIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentBlockIndex", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eContentBlockStopEvent_contentBlockIndex})
-var s_ConversationalModelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConversationalModelId, Type: smithy.ShapeTypeString, Ext: &e_ConversationalModelId})
-var sConversationRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversationRole, Members: &mConversationRole, Type: smithy.ShapeTypeEnum, Ext: &eConversationRole})
-var sConversationRole_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConversationRole_USER})
-var sConversationRole_ASSISTANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSISTANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConversationRole_ASSISTANT})
-var sConversationRole_SYSTEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYSTEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConversationRole_SYSTEM})
-var sConverseMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseMetrics, Members: &mConverseMetrics, Type: smithy.ShapeTypeStructure, Ext: &eConverseMetrics})
-var sConverseMetrics_latencyMs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latencyMs", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eConverseMetrics_latencyMs})
-var sConverseOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseOutput, Members: &mConverseOutput, Type: smithy.ShapeTypeUnion, Ext: &eConverseOutput})
-var sConverseOutput_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &eConverseOutput_message})
-var sConverseStreamMetadataEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseStreamMetadataEvent, Members: &mConverseStreamMetadataEvent, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamMetadataEvent})
-var sConverseStreamMetadataEvent_usage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usage", ID: &iTokenUsage, Members: &mTokenUsage, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamMetadataEvent_usage})
-var sConverseStreamMetadataEvent_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &iConverseStreamMetrics, Members: &mConverseStreamMetrics, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamMetadataEvent_metrics})
-var sConverseStreamMetadataEvent_trace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trace", ID: &iConverseStreamTrace, Members: &mConverseStreamTrace, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamMetadataEvent_trace})
-var sConverseStreamMetadataEvent_performanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performanceConfig", ID: &iPerformanceConfiguration, Members: &mPerformanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamMetadataEvent_performanceConfig})
-var sConverseStreamMetadataEvent_serviceTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTier", ID: &iServiceTier, Members: &mServiceTier, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamMetadataEvent_serviceTier})
-var sConverseStreamMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseStreamMetrics, Members: &mConverseStreamMetrics, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamMetrics})
-var sConverseStreamMetrics_latencyMs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latencyMs", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eConverseStreamMetrics_latencyMs})
-var sConverseStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseStreamOutput, Members: &mConverseStreamOutput, Traits: &t16, Type: smithy.ShapeTypeUnion, Ext: &eConverseStreamOutput})
-var sConverseStreamOutput_messageStart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageStart", ID: &iMessageStartEvent, Members: &mMessageStartEvent, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_messageStart})
-var sConverseStreamOutput_contentBlockStart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentBlockStart", ID: &iContentBlockStartEvent, Members: &mContentBlockStartEvent, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_contentBlockStart})
-var sConverseStreamOutput_contentBlockDelta = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentBlockDelta", ID: &iContentBlockDeltaEvent, Members: &mContentBlockDeltaEvent, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_contentBlockDelta})
-var sConverseStreamOutput_contentBlockStop = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentBlockStop", ID: &iContentBlockStopEvent, Members: &mContentBlockStopEvent, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_contentBlockStop})
-var sConverseStreamOutput_messageStop = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageStop", ID: &iMessageStopEvent, Members: &mMessageStopEvent, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_messageStop})
-var sConverseStreamOutput_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &iConverseStreamMetadataEvent, Members: &mConverseStreamMetadataEvent, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_metadata})
-var sConverseStreamOutput_internalServerException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internalServerException", ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_internalServerException})
-var sConverseStreamOutput_modelStreamErrorException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelStreamErrorException", ID: &iModelStreamErrorException, Members: &mModelStreamErrorException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_modelStreamErrorException})
-var sConverseStreamOutput_validationException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationException", ID: &iValidationException, Members: &mValidationException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_validationException})
-var sConverseStreamOutput_throttlingException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttlingException", ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_throttlingException})
-var sConverseStreamOutput_serviceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceUnavailableException", ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamOutput_serviceUnavailableException})
-var sConverseStreamTrace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseStreamTrace, Members: &mConverseStreamTrace, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamTrace})
-var sConverseStreamTrace_guardrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrail", ID: &iGuardrailTraceAssessment, Members: &mGuardrailTraceAssessment, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamTrace_guardrail})
-var sConverseStreamTrace_promptRouter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promptRouter", ID: &iPromptRouterTrace, Members: &mPromptRouterTrace, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamTrace_promptRouter})
-var sConverseTokensRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseTokensRequest, Members: &mConverseTokensRequest, Type: smithy.ShapeTypeStructure, Ext: &eConverseTokensRequest})
-var sConverseTokensRequest_messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messages", ID: &i_Messages, Members: &m_Messages, Type: smithy.ShapeTypeList, Ext: &eConverseTokensRequest_messages})
-var sConverseTokensRequest_system = smithy.NewStaticSchema(smithy.StaticSchema{Member: "system", ID: &i_SystemContentBlocks, Members: &m_SystemContentBlocks, Type: smithy.ShapeTypeList, Ext: &eConverseTokensRequest_system})
-var sConverseTokensRequest_toolConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolConfig", ID: &iToolConfiguration, Members: &mToolConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseTokensRequest_toolConfig})
-var sConverseTokensRequest_additionalModelRequestFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalModelRequestFields", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eConverseTokensRequest_additionalModelRequestFields})
-var sConverseTrace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseTrace, Members: &mConverseTrace, Type: smithy.ShapeTypeStructure, Ext: &eConverseTrace})
-var sConverseTrace_guardrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrail", ID: &iGuardrailTraceAssessment, Members: &mGuardrailTraceAssessment, Type: smithy.ShapeTypeStructure, Ext: &eConverseTrace_guardrail})
-var sConverseTrace_promptRouter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promptRouter", ID: &iPromptRouterTrace, Members: &mPromptRouterTrace, Type: smithy.ShapeTypeStructure, Ext: &eConverseTrace_promptRouter})
-var sCountTokensInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountTokensInput, Members: &mCountTokensInput, Type: smithy.ShapeTypeUnion, Ext: &eCountTokensInput})
-var sCountTokensInput_invokeModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invokeModel", ID: &iInvokeModelTokensRequest, Members: &mInvokeModelTokensRequest, Type: smithy.ShapeTypeStructure, Ext: &eCountTokensInput_invokeModel})
-var sCountTokensInput_converse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "converse", ID: &iConverseTokensRequest, Members: &mConverseTokensRequest, Type: smithy.ShapeTypeStructure, Ext: &eCountTokensInput_converse})
-var sDocumentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentBlock, Members: &mDocumentBlock, Type: smithy.ShapeTypeStructure, Ext: &eDocumentBlock})
-var sDocumentBlock_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iDocumentFormat, Members: &mDocumentFormat, Type: smithy.ShapeTypeEnum, Ext: &eDocumentBlock_format})
-var sDocumentBlock_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDocumentBlock_name})
-var sDocumentBlock_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iDocumentSource, Members: &mDocumentSource, Type: smithy.ShapeTypeUnion, Ext: &eDocumentBlock_source})
-var sDocumentBlock_context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "context", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDocumentBlock_context})
-var sDocumentBlock_citations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "citations", ID: &iCitationsConfig, Members: &mCitationsConfig, Type: smithy.ShapeTypeStructure, Ext: &eDocumentBlock_citations})
-var sDocumentCharLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentCharLocation, Members: &mDocumentCharLocation, Type: smithy.ShapeTypeStructure, Ext: &eDocumentCharLocation})
-var sDocumentCharLocation_documentIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDocumentCharLocation_documentIndex})
-var sDocumentCharLocation_start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "start", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDocumentCharLocation_start})
-var sDocumentCharLocation_end = smithy.NewStaticSchema(smithy.StaticSchema{Member: "end", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDocumentCharLocation_end})
-var sDocumentChunkLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentChunkLocation, Members: &mDocumentChunkLocation, Type: smithy.ShapeTypeStructure, Ext: &eDocumentChunkLocation})
-var sDocumentChunkLocation_documentIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDocumentChunkLocation_documentIndex})
-var sDocumentChunkLocation_start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "start", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDocumentChunkLocation_start})
-var sDocumentChunkLocation_end = smithy.NewStaticSchema(smithy.StaticSchema{Member: "end", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDocumentChunkLocation_end})
-var sDocumentContentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentContentBlock, Members: &mDocumentContentBlock, Type: smithy.ShapeTypeUnion, Ext: &eDocumentContentBlock})
-var sDocumentContentBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDocumentContentBlock_text})
-var s_DocumentContentBlocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentContentBlocks, Members: &m_DocumentContentBlocks, Type: smithy.ShapeTypeList, Ext: &e_DocumentContentBlocks})
-var s_DocumentContentBlocks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDocumentContentBlock, Members: &mDocumentContentBlock, Type: smithy.ShapeTypeUnion, Ext: &e_DocumentContentBlocks_member})
-var sDocumentFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentFormat, Members: &mDocumentFormat, Type: smithy.ShapeTypeEnum, Ext: &eDocumentFormat})
-var sDocumentFormat_PDF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PDF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_PDF})
-var sDocumentFormat_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_CSV})
-var sDocumentFormat_DOC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_DOC})
-var sDocumentFormat_DOCX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_DOCX})
-var sDocumentFormat_XLS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XLS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_XLS})
-var sDocumentFormat_XLSX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XLSX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_XLSX})
-var sDocumentFormat_HTML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_HTML})
-var sDocumentFormat_TXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_TXT})
-var sDocumentFormat_MD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_MD})
-var sDocumentPageLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentPageLocation, Members: &mDocumentPageLocation, Type: smithy.ShapeTypeStructure, Ext: &eDocumentPageLocation})
-var sDocumentPageLocation_documentIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDocumentPageLocation_documentIndex})
-var sDocumentPageLocation_start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "start", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDocumentPageLocation_start})
-var sDocumentPageLocation_end = smithy.NewStaticSchema(smithy.StaticSchema{Member: "end", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDocumentPageLocation_end})
-var sDocumentSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentSource, Members: &mDocumentSource, Type: smithy.ShapeTypeUnion, Ext: &eDocumentSource})
-var sDocumentSource_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eDocumentSource_bytes})
-var sDocumentSource_s3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Location", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eDocumentSource_s3Location})
-var sDocumentSource_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDocumentSource_text})
-var sDocumentSource_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_DocumentContentBlocks, Members: &m_DocumentContentBlocks, Type: smithy.ShapeTypeList, Ext: &eDocumentSource_content})
-var sErrorBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorBlock, Members: &mErrorBlock, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eErrorBlock})
-var sErrorBlock_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eErrorBlock_message})
-var s_FoundationModelVersionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FoundationModelVersionIdentifier, Type: smithy.ShapeTypeString, Ext: &e_FoundationModelVersionIdentifier})
-var sGuardrailAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAction, Members: &mGuardrailAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailAction})
-var sGuardrailAction_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAction_NONE})
-var sGuardrailAction_GUARDRAIL_INTERVENED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GUARDRAIL_INTERVENED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAction_GUARDRAIL_INTERVENED})
-var s_GuardrailArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailArn, Type: smithy.ShapeTypeString, Ext: &e_GuardrailArn})
-var sGuardrailAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAssessment, Members: &mGuardrailAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAssessment})
-var sGuardrailAssessment_topicPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topicPolicy", ID: &iGuardrailTopicPolicyAssessment, Members: &mGuardrailTopicPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAssessment_topicPolicy})
-var sGuardrailAssessment_contentPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentPolicy", ID: &iGuardrailContentPolicyAssessment, Members: &mGuardrailContentPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAssessment_contentPolicy})
-var sGuardrailAssessment_wordPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wordPolicy", ID: &iGuardrailWordPolicyAssessment, Members: &mGuardrailWordPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAssessment_wordPolicy})
-var sGuardrailAssessment_sensitiveInformationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sensitiveInformationPolicy", ID: &iGuardrailSensitiveInformationPolicyAssessment, Members: &mGuardrailSensitiveInformationPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAssessment_sensitiveInformationPolicy})
-var sGuardrailAssessment_contextualGroundingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contextualGroundingPolicy", ID: &iGuardrailContextualGroundingPolicyAssessment, Members: &mGuardrailContextualGroundingPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAssessment_contextualGroundingPolicy})
-var sGuardrailAssessment_automatedReasoningPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "automatedReasoningPolicy", ID: &iGuardrailAutomatedReasoningPolicyAssessment, Members: &mGuardrailAutomatedReasoningPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAssessment_automatedReasoningPolicy})
-var sGuardrailAssessment_invocationMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invocationMetrics", ID: &iGuardrailInvocationMetrics, Members: &mGuardrailInvocationMetrics, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAssessment_invocationMetrics})
-var sGuardrailAssessment_appliedGuardrailDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appliedGuardrailDetails", ID: &iAppliedGuardrailDetails, Members: &mAppliedGuardrailDetails, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAssessment_appliedGuardrailDetails})
-var s_GuardrailAssessmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAssessmentList, Members: &m_GuardrailAssessmentList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailAssessmentList})
-var s_GuardrailAssessmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailAssessment, Members: &mGuardrailAssessment, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailAssessmentList_member})
-var s_GuardrailAssessmentListMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAssessmentListMap, Members: &m_GuardrailAssessmentListMap, Type: smithy.ShapeTypeMap, Ext: &e_GuardrailAssessmentListMap})
-var s_GuardrailAssessmentListMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_GuardrailAssessmentListMap_key})
-var s_GuardrailAssessmentListMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_GuardrailAssessmentList, Members: &m_GuardrailAssessmentList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailAssessmentListMap_value})
-var s_GuardrailAssessmentMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAssessmentMap, Members: &m_GuardrailAssessmentMap, Type: smithy.ShapeTypeMap, Ext: &e_GuardrailAssessmentMap})
-var s_GuardrailAssessmentMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_GuardrailAssessmentMap_key})
-var s_GuardrailAssessmentMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iGuardrailAssessment, Members: &mGuardrailAssessment, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailAssessmentMap_value})
-var s_GuardrailAutomatedReasoningDifferenceScenarioList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningDifferenceScenarioList, Members: &m_GuardrailAutomatedReasoningDifferenceScenarioList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailAutomatedReasoningDifferenceScenarioList})
-var s_GuardrailAutomatedReasoningDifferenceScenarioList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailAutomatedReasoningScenario, Members: &mGuardrailAutomatedReasoningScenario, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailAutomatedReasoningDifferenceScenarioList_member})
-var sGuardrailAutomatedReasoningFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningFinding, Members: &mGuardrailAutomatedReasoningFinding, Type: smithy.ShapeTypeUnion, Ext: &eGuardrailAutomatedReasoningFinding})
-var sGuardrailAutomatedReasoningFinding_valid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valid", ID: &iGuardrailAutomatedReasoningValidFinding, Members: &mGuardrailAutomatedReasoningValidFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningFinding_valid})
-var sGuardrailAutomatedReasoningFinding_invalid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invalid", ID: &iGuardrailAutomatedReasoningInvalidFinding, Members: &mGuardrailAutomatedReasoningInvalidFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningFinding_invalid})
-var sGuardrailAutomatedReasoningFinding_satisfiable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "satisfiable", ID: &iGuardrailAutomatedReasoningSatisfiableFinding, Members: &mGuardrailAutomatedReasoningSatisfiableFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningFinding_satisfiable})
-var sGuardrailAutomatedReasoningFinding_impossible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "impossible", ID: &iGuardrailAutomatedReasoningImpossibleFinding, Members: &mGuardrailAutomatedReasoningImpossibleFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningFinding_impossible})
-var sGuardrailAutomatedReasoningFinding_translationAmbiguous = smithy.NewStaticSchema(smithy.StaticSchema{Member: "translationAmbiguous", ID: &iGuardrailAutomatedReasoningTranslationAmbiguousFinding, Members: &mGuardrailAutomatedReasoningTranslationAmbiguousFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningFinding_translationAmbiguous})
-var sGuardrailAutomatedReasoningFinding_tooComplex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tooComplex", ID: &iGuardrailAutomatedReasoningTooComplexFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningFinding_tooComplex})
-var sGuardrailAutomatedReasoningFinding_noTranslations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noTranslations", ID: &iGuardrailAutomatedReasoningNoTranslationsFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningFinding_noTranslations})
-var s_GuardrailAutomatedReasoningFindingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningFindingList, Members: &m_GuardrailAutomatedReasoningFindingList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailAutomatedReasoningFindingList})
-var s_GuardrailAutomatedReasoningFindingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailAutomatedReasoningFinding, Members: &mGuardrailAutomatedReasoningFinding, Type: smithy.ShapeTypeUnion, Ext: &e_GuardrailAutomatedReasoningFindingList_member})
-var sGuardrailAutomatedReasoningImpossibleFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningImpossibleFinding, Members: &mGuardrailAutomatedReasoningImpossibleFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningImpossibleFinding})
-var sGuardrailAutomatedReasoningImpossibleFinding_translation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "translation", ID: &iGuardrailAutomatedReasoningTranslation, Members: &mGuardrailAutomatedReasoningTranslation, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningImpossibleFinding_translation})
-var sGuardrailAutomatedReasoningImpossibleFinding_contradictingRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contradictingRules", ID: &i_GuardrailAutomatedReasoningRuleList, Members: &m_GuardrailAutomatedReasoningRuleList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningImpossibleFinding_contradictingRules})
-var sGuardrailAutomatedReasoningImpossibleFinding_logicWarning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logicWarning", ID: &iGuardrailAutomatedReasoningLogicWarning, Members: &mGuardrailAutomatedReasoningLogicWarning, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningImpossibleFinding_logicWarning})
-var sGuardrailAutomatedReasoningInputTextReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningInputTextReference, Members: &mGuardrailAutomatedReasoningInputTextReference, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningInputTextReference})
-var sGuardrailAutomatedReasoningInputTextReference_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_GuardrailAutomatedReasoningStatementNaturalLanguageContent, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eGuardrailAutomatedReasoningInputTextReference_text})
-var s_GuardrailAutomatedReasoningInputTextReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningInputTextReferenceList, Members: &m_GuardrailAutomatedReasoningInputTextReferenceList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailAutomatedReasoningInputTextReferenceList})
-var s_GuardrailAutomatedReasoningInputTextReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailAutomatedReasoningInputTextReference, Members: &mGuardrailAutomatedReasoningInputTextReference, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailAutomatedReasoningInputTextReferenceList_member})
-var sGuardrailAutomatedReasoningInvalidFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningInvalidFinding, Members: &mGuardrailAutomatedReasoningInvalidFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningInvalidFinding})
-var sGuardrailAutomatedReasoningInvalidFinding_translation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "translation", ID: &iGuardrailAutomatedReasoningTranslation, Members: &mGuardrailAutomatedReasoningTranslation, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningInvalidFinding_translation})
-var sGuardrailAutomatedReasoningInvalidFinding_contradictingRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contradictingRules", ID: &i_GuardrailAutomatedReasoningRuleList, Members: &m_GuardrailAutomatedReasoningRuleList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningInvalidFinding_contradictingRules})
-var sGuardrailAutomatedReasoningInvalidFinding_logicWarning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logicWarning", ID: &iGuardrailAutomatedReasoningLogicWarning, Members: &mGuardrailAutomatedReasoningLogicWarning, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningInvalidFinding_logicWarning})
-var sGuardrailAutomatedReasoningLogicWarning = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningLogicWarning, Members: &mGuardrailAutomatedReasoningLogicWarning, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningLogicWarning})
-var sGuardrailAutomatedReasoningLogicWarning_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iGuardrailAutomatedReasoningLogicWarningType, Members: &mGuardrailAutomatedReasoningLogicWarningType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailAutomatedReasoningLogicWarning_type})
-var sGuardrailAutomatedReasoningLogicWarning_premises = smithy.NewStaticSchema(smithy.StaticSchema{Member: "premises", ID: &i_GuardrailAutomatedReasoningStatementList, Members: &m_GuardrailAutomatedReasoningStatementList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningLogicWarning_premises})
-var sGuardrailAutomatedReasoningLogicWarning_claims = smithy.NewStaticSchema(smithy.StaticSchema{Member: "claims", ID: &i_GuardrailAutomatedReasoningStatementList, Members: &m_GuardrailAutomatedReasoningStatementList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningLogicWarning_claims})
-var sGuardrailAutomatedReasoningLogicWarningType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningLogicWarningType, Members: &mGuardrailAutomatedReasoningLogicWarningType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailAutomatedReasoningLogicWarningType})
-var sGuardrailAutomatedReasoningLogicWarningType_ALWAYS_FALSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALWAYS_FALSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningLogicWarningType_ALWAYS_FALSE})
-var sGuardrailAutomatedReasoningLogicWarningType_ALWAYS_TRUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALWAYS_TRUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningLogicWarningType_ALWAYS_TRUE})
-var sGuardrailAutomatedReasoningNoTranslationsFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningNoTranslationsFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningNoTranslationsFinding})
-var s_GuardrailAutomatedReasoningPoliciesProcessed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningPoliciesProcessed, Type: smithy.ShapeTypeInteger, Ext: &e_GuardrailAutomatedReasoningPoliciesProcessed})
-var sGuardrailAutomatedReasoningPolicyAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningPolicyAssessment, Members: &mGuardrailAutomatedReasoningPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningPolicyAssessment})
-var sGuardrailAutomatedReasoningPolicyAssessment_findings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findings", ID: &i_GuardrailAutomatedReasoningFindingList, Members: &m_GuardrailAutomatedReasoningFindingList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningPolicyAssessment_findings})
-var s_GuardrailAutomatedReasoningPolicyUnitsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &e_GuardrailAutomatedReasoningPolicyUnitsProcessed})
-var s_GuardrailAutomatedReasoningPolicyVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningPolicyVersionArn, Type: smithy.ShapeTypeString, Ext: &e_GuardrailAutomatedReasoningPolicyVersionArn})
-var sGuardrailAutomatedReasoningRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningRule, Members: &mGuardrailAutomatedReasoningRule, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningRule})
-var sGuardrailAutomatedReasoningRule_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_AutomatedReasoningRuleIdentifier, Type: smithy.ShapeTypeString, Ext: &eGuardrailAutomatedReasoningRule_identifier})
-var sGuardrailAutomatedReasoningRule_policyVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyVersionArn", ID: &i_GuardrailAutomatedReasoningPolicyVersionArn, Type: smithy.ShapeTypeString, Ext: &eGuardrailAutomatedReasoningRule_policyVersionArn})
-var s_GuardrailAutomatedReasoningRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningRuleList, Members: &m_GuardrailAutomatedReasoningRuleList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailAutomatedReasoningRuleList})
-var s_GuardrailAutomatedReasoningRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailAutomatedReasoningRule, Members: &mGuardrailAutomatedReasoningRule, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailAutomatedReasoningRuleList_member})
-var sGuardrailAutomatedReasoningSatisfiableFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningSatisfiableFinding, Members: &mGuardrailAutomatedReasoningSatisfiableFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningSatisfiableFinding})
-var sGuardrailAutomatedReasoningSatisfiableFinding_translation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "translation", ID: &iGuardrailAutomatedReasoningTranslation, Members: &mGuardrailAutomatedReasoningTranslation, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningSatisfiableFinding_translation})
-var sGuardrailAutomatedReasoningSatisfiableFinding_claimsTrueScenario = smithy.NewStaticSchema(smithy.StaticSchema{Member: "claimsTrueScenario", ID: &iGuardrailAutomatedReasoningScenario, Members: &mGuardrailAutomatedReasoningScenario, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningSatisfiableFinding_claimsTrueScenario})
-var sGuardrailAutomatedReasoningSatisfiableFinding_claimsFalseScenario = smithy.NewStaticSchema(smithy.StaticSchema{Member: "claimsFalseScenario", ID: &iGuardrailAutomatedReasoningScenario, Members: &mGuardrailAutomatedReasoningScenario, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningSatisfiableFinding_claimsFalseScenario})
-var sGuardrailAutomatedReasoningSatisfiableFinding_logicWarning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logicWarning", ID: &iGuardrailAutomatedReasoningLogicWarning, Members: &mGuardrailAutomatedReasoningLogicWarning, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningSatisfiableFinding_logicWarning})
-var sGuardrailAutomatedReasoningScenario = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningScenario, Members: &mGuardrailAutomatedReasoningScenario, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningScenario})
-var sGuardrailAutomatedReasoningScenario_statements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statements", ID: &i_GuardrailAutomatedReasoningStatementList, Members: &m_GuardrailAutomatedReasoningStatementList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningScenario_statements})
-var sGuardrailAutomatedReasoningStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningStatement, Members: &mGuardrailAutomatedReasoningStatement, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningStatement})
-var sGuardrailAutomatedReasoningStatement_logic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logic", ID: &i_GuardrailAutomatedReasoningStatementLogicContent, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eGuardrailAutomatedReasoningStatement_logic})
-var sGuardrailAutomatedReasoningStatement_naturalLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "naturalLanguage", ID: &i_GuardrailAutomatedReasoningStatementNaturalLanguageContent, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eGuardrailAutomatedReasoningStatement_naturalLanguage})
-var s_GuardrailAutomatedReasoningStatementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningStatementList, Members: &m_GuardrailAutomatedReasoningStatementList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailAutomatedReasoningStatementList})
-var s_GuardrailAutomatedReasoningStatementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailAutomatedReasoningStatement, Members: &mGuardrailAutomatedReasoningStatement, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailAutomatedReasoningStatementList_member})
-var s_GuardrailAutomatedReasoningStatementLogicContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningStatementLogicContent, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &e_GuardrailAutomatedReasoningStatementLogicContent})
-var s_GuardrailAutomatedReasoningStatementNaturalLanguageContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningStatementNaturalLanguageContent, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &e_GuardrailAutomatedReasoningStatementNaturalLanguageContent})
-var sGuardrailAutomatedReasoningTooComplexFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningTooComplexFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningTooComplexFinding})
-var sGuardrailAutomatedReasoningTranslation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningTranslation, Members: &mGuardrailAutomatedReasoningTranslation, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningTranslation})
-var sGuardrailAutomatedReasoningTranslation_premises = smithy.NewStaticSchema(smithy.StaticSchema{Member: "premises", ID: &i_GuardrailAutomatedReasoningStatementList, Members: &m_GuardrailAutomatedReasoningStatementList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningTranslation_premises})
-var sGuardrailAutomatedReasoningTranslation_claims = smithy.NewStaticSchema(smithy.StaticSchema{Member: "claims", ID: &i_GuardrailAutomatedReasoningStatementList, Members: &m_GuardrailAutomatedReasoningStatementList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningTranslation_claims})
-var sGuardrailAutomatedReasoningTranslation_untranslatedPremises = smithy.NewStaticSchema(smithy.StaticSchema{Member: "untranslatedPremises", ID: &i_GuardrailAutomatedReasoningInputTextReferenceList, Members: &m_GuardrailAutomatedReasoningInputTextReferenceList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningTranslation_untranslatedPremises})
-var sGuardrailAutomatedReasoningTranslation_untranslatedClaims = smithy.NewStaticSchema(smithy.StaticSchema{Member: "untranslatedClaims", ID: &i_GuardrailAutomatedReasoningInputTextReferenceList, Members: &m_GuardrailAutomatedReasoningInputTextReferenceList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningTranslation_untranslatedClaims})
-var sGuardrailAutomatedReasoningTranslation_confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confidence", ID: &i_GuardrailAutomatedReasoningTranslationConfidence, Type: smithy.ShapeTypeDouble, Ext: &eGuardrailAutomatedReasoningTranslation_confidence})
-var sGuardrailAutomatedReasoningTranslationAmbiguousFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningTranslationAmbiguousFinding, Members: &mGuardrailAutomatedReasoningTranslationAmbiguousFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningTranslationAmbiguousFinding})
-var sGuardrailAutomatedReasoningTranslationAmbiguousFinding_options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "options", ID: &i_GuardrailAutomatedReasoningTranslationOptionList, Members: &m_GuardrailAutomatedReasoningTranslationOptionList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningTranslationAmbiguousFinding_options})
-var sGuardrailAutomatedReasoningTranslationAmbiguousFinding_differenceScenarios = smithy.NewStaticSchema(smithy.StaticSchema{Member: "differenceScenarios", ID: &i_GuardrailAutomatedReasoningDifferenceScenarioList, Members: &m_GuardrailAutomatedReasoningDifferenceScenarioList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningTranslationAmbiguousFinding_differenceScenarios})
-var s_GuardrailAutomatedReasoningTranslationConfidence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningTranslationConfidence, Type: smithy.ShapeTypeDouble, Ext: &e_GuardrailAutomatedReasoningTranslationConfidence})
-var s_GuardrailAutomatedReasoningTranslationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningTranslationList, Members: &m_GuardrailAutomatedReasoningTranslationList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailAutomatedReasoningTranslationList})
-var s_GuardrailAutomatedReasoningTranslationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailAutomatedReasoningTranslation, Members: &mGuardrailAutomatedReasoningTranslation, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailAutomatedReasoningTranslationList_member})
-var sGuardrailAutomatedReasoningTranslationOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningTranslationOption, Members: &mGuardrailAutomatedReasoningTranslationOption, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningTranslationOption})
-var sGuardrailAutomatedReasoningTranslationOption_translations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "translations", ID: &i_GuardrailAutomatedReasoningTranslationList, Members: &m_GuardrailAutomatedReasoningTranslationList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningTranslationOption_translations})
-var s_GuardrailAutomatedReasoningTranslationOptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailAutomatedReasoningTranslationOptionList, Members: &m_GuardrailAutomatedReasoningTranslationOptionList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailAutomatedReasoningTranslationOptionList})
-var s_GuardrailAutomatedReasoningTranslationOptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailAutomatedReasoningTranslationOption, Members: &mGuardrailAutomatedReasoningTranslationOption, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailAutomatedReasoningTranslationOptionList_member})
-var sGuardrailAutomatedReasoningValidFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailAutomatedReasoningValidFinding, Members: &mGuardrailAutomatedReasoningValidFinding, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningValidFinding})
-var sGuardrailAutomatedReasoningValidFinding_translation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "translation", ID: &iGuardrailAutomatedReasoningTranslation, Members: &mGuardrailAutomatedReasoningTranslation, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningValidFinding_translation})
-var sGuardrailAutomatedReasoningValidFinding_claimsTrueScenario = smithy.NewStaticSchema(smithy.StaticSchema{Member: "claimsTrueScenario", ID: &iGuardrailAutomatedReasoningScenario, Members: &mGuardrailAutomatedReasoningScenario, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningValidFinding_claimsTrueScenario})
-var sGuardrailAutomatedReasoningValidFinding_supportingRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportingRules", ID: &i_GuardrailAutomatedReasoningRuleList, Members: &m_GuardrailAutomatedReasoningRuleList, Type: smithy.ShapeTypeList, Ext: &eGuardrailAutomatedReasoningValidFinding_supportingRules})
-var sGuardrailAutomatedReasoningValidFinding_logicWarning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logicWarning", ID: &iGuardrailAutomatedReasoningLogicWarning, Members: &mGuardrailAutomatedReasoningLogicWarning, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailAutomatedReasoningValidFinding_logicWarning})
-var sGuardrailChecksConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksConfig, Members: &mGuardrailChecksConfig, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksConfig})
-var sGuardrailChecksConfig_contentFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentFilter", ID: &iGuardrailChecksContentFilterConfig, Members: &mGuardrailChecksContentFilterConfig, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksConfig_contentFilter})
-var sGuardrailChecksConfig_promptAttack = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promptAttack", ID: &iGuardrailChecksPromptAttackConfig, Members: &mGuardrailChecksPromptAttackConfig, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksConfig_promptAttack})
-var sGuardrailChecksConfig_sensitiveInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sensitiveInformation", ID: &iGuardrailChecksSensitiveInformationConfig, Members: &mGuardrailChecksSensitiveInformationConfig, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksConfig_sensitiveInformation})
-var sGuardrailChecksContentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksContentBlock, Members: &mGuardrailChecksContentBlock, Type: smithy.ShapeTypeUnion, Ext: &eGuardrailChecksContentBlock})
-var sGuardrailChecksContentBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_GuardrailChecksTextContent, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eGuardrailChecksContentBlock_text})
-var s_GuardrailChecksContentBlockList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailChecksContentBlockList, Members: &m_GuardrailChecksContentBlockList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailChecksContentBlockList})
-var s_GuardrailChecksContentBlockList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailChecksContentBlock, Members: &mGuardrailChecksContentBlock, Type: smithy.ShapeTypeUnion, Ext: &e_GuardrailChecksContentBlockList_member})
-var sGuardrailChecksContentFilterCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksContentFilterCategory, Members: &mGuardrailChecksContentFilterCategory, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksContentFilterCategory})
-var sGuardrailChecksContentFilterCategory_VIOLENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VIOLENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksContentFilterCategory_VIOLENCE})
-var sGuardrailChecksContentFilterCategory_HATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksContentFilterCategory_HATE})
-var sGuardrailChecksContentFilterCategory_SEXUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEXUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksContentFilterCategory_SEXUAL})
-var sGuardrailChecksContentFilterCategory_MISCONDUCT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISCONDUCT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksContentFilterCategory_MISCONDUCT})
-var sGuardrailChecksContentFilterCategory_INSULTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSULTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksContentFilterCategory_INSULTS})
-var sGuardrailChecksContentFilterCategoryConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksContentFilterCategoryConfig, Members: &mGuardrailChecksContentFilterCategoryConfig, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksContentFilterCategoryConfig})
-var sGuardrailChecksContentFilterCategoryConfig_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &iGuardrailChecksContentFilterCategory, Members: &mGuardrailChecksContentFilterCategory, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksContentFilterCategoryConfig_category})
-var s_GuardrailChecksContentFilterCategoryConfigList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailChecksContentFilterCategoryConfigList, Members: &m_GuardrailChecksContentFilterCategoryConfigList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailChecksContentFilterCategoryConfigList})
-var s_GuardrailChecksContentFilterCategoryConfigList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailChecksContentFilterCategoryConfig, Members: &mGuardrailChecksContentFilterCategoryConfig, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailChecksContentFilterCategoryConfigList_member})
-var sGuardrailChecksContentFilterConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksContentFilterConfig, Members: &mGuardrailChecksContentFilterConfig, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksContentFilterConfig})
-var sGuardrailChecksContentFilterConfig_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_GuardrailChecksContentFilterCategoryConfigList, Members: &m_GuardrailChecksContentFilterCategoryConfigList, Type: smithy.ShapeTypeList, Ext: &eGuardrailChecksContentFilterConfig_categories})
-var sGuardrailChecksContentFilterResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksContentFilterResult, Members: &mGuardrailChecksContentFilterResult, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksContentFilterResult})
-var sGuardrailChecksContentFilterResult_results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "results", ID: &i_GuardrailChecksContentFilterResultList, Members: &m_GuardrailChecksContentFilterResultList, Type: smithy.ShapeTypeList, Ext: &eGuardrailChecksContentFilterResult_results})
-var sGuardrailChecksContentFilterResultEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksContentFilterResultEntry, Members: &mGuardrailChecksContentFilterResultEntry, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksContentFilterResultEntry})
-var sGuardrailChecksContentFilterResultEntry_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &iGuardrailChecksContentFilterCategory, Members: &mGuardrailChecksContentFilterCategory, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksContentFilterResultEntry_category})
-var sGuardrailChecksContentFilterResultEntry_severityScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "severityScore", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eGuardrailChecksContentFilterResultEntry_severityScore})
-var s_GuardrailChecksContentFilterResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailChecksContentFilterResultList, Members: &m_GuardrailChecksContentFilterResultList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailChecksContentFilterResultList})
-var s_GuardrailChecksContentFilterResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailChecksContentFilterResultEntry, Members: &mGuardrailChecksContentFilterResultEntry, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailChecksContentFilterResultList_member})
-var sGuardrailChecksContentFilterUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksContentFilterUsage, Members: &mGuardrailChecksContentFilterUsage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksContentFilterUsage})
-var sGuardrailChecksContentFilterUsage_textUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textUnits", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailChecksContentFilterUsage_textUnits})
-var sGuardrailChecksMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksMessage, Members: &mGuardrailChecksMessage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksMessage})
-var sGuardrailChecksMessage_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &iGuardrailChecksRole, Members: &mGuardrailChecksRole, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksMessage_role})
-var sGuardrailChecksMessage_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_GuardrailChecksContentBlockList, Members: &m_GuardrailChecksContentBlockList, Type: smithy.ShapeTypeList, Ext: &eGuardrailChecksMessage_content})
-var s_GuardrailChecksMessageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailChecksMessageList, Members: &m_GuardrailChecksMessageList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailChecksMessageList})
-var s_GuardrailChecksMessageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailChecksMessage, Members: &mGuardrailChecksMessage, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailChecksMessageList_member})
-var sGuardrailChecksPromptAttackCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksPromptAttackCategory, Members: &mGuardrailChecksPromptAttackCategory, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksPromptAttackCategory})
-var sGuardrailChecksPromptAttackCategory_JAILBREAK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JAILBREAK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksPromptAttackCategory_JAILBREAK})
-var sGuardrailChecksPromptAttackCategory_PROMPT_INJECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROMPT_INJECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksPromptAttackCategory_PROMPT_INJECTION})
-var sGuardrailChecksPromptAttackCategory_PROMPT_LEAKAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROMPT_LEAKAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksPromptAttackCategory_PROMPT_LEAKAGE})
-var sGuardrailChecksPromptAttackCategoryConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksPromptAttackCategoryConfig, Members: &mGuardrailChecksPromptAttackCategoryConfig, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksPromptAttackCategoryConfig})
-var sGuardrailChecksPromptAttackCategoryConfig_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &iGuardrailChecksPromptAttackCategory, Members: &mGuardrailChecksPromptAttackCategory, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksPromptAttackCategoryConfig_category})
-var s_GuardrailChecksPromptAttackCategoryConfigList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailChecksPromptAttackCategoryConfigList, Members: &m_GuardrailChecksPromptAttackCategoryConfigList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailChecksPromptAttackCategoryConfigList})
-var s_GuardrailChecksPromptAttackCategoryConfigList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailChecksPromptAttackCategoryConfig, Members: &mGuardrailChecksPromptAttackCategoryConfig, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailChecksPromptAttackCategoryConfigList_member})
-var sGuardrailChecksPromptAttackConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksPromptAttackConfig, Members: &mGuardrailChecksPromptAttackConfig, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksPromptAttackConfig})
-var sGuardrailChecksPromptAttackConfig_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_GuardrailChecksPromptAttackCategoryConfigList, Members: &m_GuardrailChecksPromptAttackCategoryConfigList, Type: smithy.ShapeTypeList, Ext: &eGuardrailChecksPromptAttackConfig_categories})
-var sGuardrailChecksPromptAttackResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksPromptAttackResult, Members: &mGuardrailChecksPromptAttackResult, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksPromptAttackResult})
-var sGuardrailChecksPromptAttackResult_results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "results", ID: &i_GuardrailChecksPromptAttackResultList, Members: &m_GuardrailChecksPromptAttackResultList, Type: smithy.ShapeTypeList, Ext: &eGuardrailChecksPromptAttackResult_results})
-var sGuardrailChecksPromptAttackResultEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksPromptAttackResultEntry, Members: &mGuardrailChecksPromptAttackResultEntry, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksPromptAttackResultEntry})
-var sGuardrailChecksPromptAttackResultEntry_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &iGuardrailChecksPromptAttackCategory, Members: &mGuardrailChecksPromptAttackCategory, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksPromptAttackResultEntry_category})
-var sGuardrailChecksPromptAttackResultEntry_severityScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "severityScore", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eGuardrailChecksPromptAttackResultEntry_severityScore})
-var s_GuardrailChecksPromptAttackResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailChecksPromptAttackResultList, Members: &m_GuardrailChecksPromptAttackResultList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailChecksPromptAttackResultList})
-var s_GuardrailChecksPromptAttackResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailChecksPromptAttackResultEntry, Members: &mGuardrailChecksPromptAttackResultEntry, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailChecksPromptAttackResultList_member})
-var sGuardrailChecksPromptAttackUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksPromptAttackUsage, Members: &mGuardrailChecksPromptAttackUsage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksPromptAttackUsage})
-var sGuardrailChecksPromptAttackUsage_textUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textUnits", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailChecksPromptAttackUsage_textUnits})
-var sGuardrailChecksResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksResults, Members: &mGuardrailChecksResults, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksResults})
-var sGuardrailChecksResults_contentFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentFilter", ID: &iGuardrailChecksContentFilterResult, Members: &mGuardrailChecksContentFilterResult, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksResults_contentFilter})
-var sGuardrailChecksResults_promptAttack = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promptAttack", ID: &iGuardrailChecksPromptAttackResult, Members: &mGuardrailChecksPromptAttackResult, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksResults_promptAttack})
-var sGuardrailChecksResults_sensitiveInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sensitiveInformation", ID: &iGuardrailChecksSensitiveInformationResult, Members: &mGuardrailChecksSensitiveInformationResult, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksResults_sensitiveInformation})
-var sGuardrailChecksRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksRole, Members: &mGuardrailChecksRole, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksRole})
-var sGuardrailChecksRole_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksRole_USER})
-var sGuardrailChecksRole_ASSISTANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSISTANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksRole_ASSISTANT})
-var sGuardrailChecksRole_SYSTEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYSTEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksRole_SYSTEM})
-var sGuardrailChecksSensitiveInformationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksSensitiveInformationConfig, Members: &mGuardrailChecksSensitiveInformationConfig, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationConfig})
-var sGuardrailChecksSensitiveInformationConfig_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_GuardrailChecksSensitiveInformationEntityConfigList, Members: &m_GuardrailChecksSensitiveInformationEntityConfigList, Type: smithy.ShapeTypeList, Ext: &eGuardrailChecksSensitiveInformationConfig_entities})
-var sGuardrailChecksSensitiveInformationEntityConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksSensitiveInformationEntityConfig, Members: &mGuardrailChecksSensitiveInformationEntityConfig, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityConfig})
-var sGuardrailChecksSensitiveInformationEntityConfig_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iGuardrailChecksSensitiveInformationEntityType, Members: &mGuardrailChecksSensitiveInformationEntityType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksSensitiveInformationEntityConfig_type})
-var s_GuardrailChecksSensitiveInformationEntityConfigList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailChecksSensitiveInformationEntityConfigList, Members: &m_GuardrailChecksSensitiveInformationEntityConfigList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailChecksSensitiveInformationEntityConfigList})
-var s_GuardrailChecksSensitiveInformationEntityConfigList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailChecksSensitiveInformationEntityConfig, Members: &mGuardrailChecksSensitiveInformationEntityConfig, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailChecksSensitiveInformationEntityConfigList_member})
-var sGuardrailChecksSensitiveInformationEntityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksSensitiveInformationEntityType, Members: &mGuardrailChecksSensitiveInformationEntityType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksSensitiveInformationEntityType})
-var sGuardrailChecksSensitiveInformationEntityType_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_ADDRESS})
-var sGuardrailChecksSensitiveInformationEntityType_AGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_AGE})
-var sGuardrailChecksSensitiveInformationEntityType_AWS_ACCESS_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_ACCESS_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_AWS_ACCESS_KEY})
-var sGuardrailChecksSensitiveInformationEntityType_AWS_SECRET_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SECRET_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_AWS_SECRET_KEY})
-var sGuardrailChecksSensitiveInformationEntityType_CA_HEALTH_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_HEALTH_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_CA_HEALTH_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_CA_SOCIAL_INSURANCE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_SOCIAL_INSURANCE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_CA_SOCIAL_INSURANCE_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_CVV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_CARD_CVV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_CVV})
-var sGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_EXPIRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_CARD_EXPIRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_EXPIRY})
-var sGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_CARD_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_DRIVER_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRIVER_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_DRIVER_ID})
-var sGuardrailChecksSensitiveInformationEntityType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_EMAIL})
-var sGuardrailChecksSensitiveInformationEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNATIONAL_BANK_ACCOUNT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_IP_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IP_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_IP_ADDRESS})
-var sGuardrailChecksSensitiveInformationEntityType_LICENSE_PLATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LICENSE_PLATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_LICENSE_PLATE})
-var sGuardrailChecksSensitiveInformationEntityType_MAC_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAC_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_MAC_ADDRESS})
-var sGuardrailChecksSensitiveInformationEntityType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_NAME})
-var sGuardrailChecksSensitiveInformationEntityType_PASSWORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASSWORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_PASSWORD})
-var sGuardrailChecksSensitiveInformationEntityType_PHONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_PHONE})
-var sGuardrailChecksSensitiveInformationEntityType_PIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_PIN})
-var sGuardrailChecksSensitiveInformationEntityType_SWIFT_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SWIFT_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_SWIFT_CODE})
-var sGuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_NATIONAL_HEALTH_SERVICE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_INSURANCE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_NATIONAL_INSURANCE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_INSURANCE_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_URL})
-var sGuardrailChecksSensitiveInformationEntityType_USERNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USERNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_USERNAME})
-var sGuardrailChecksSensitiveInformationEntityType_US_BANK_ACCOUNT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_BANK_ACCOUNT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_US_BANK_ACCOUNT_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_US_BANK_ROUTING_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_BANK_ROUTING_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_US_BANK_ROUTING_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_US_PASSPORT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_PASSPORT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_US_PASSPORT_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_US_SOCIAL_SECURITY_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_SOCIAL_SECURITY_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_US_SOCIAL_SECURITY_NUMBER})
-var sGuardrailChecksSensitiveInformationEntityType_VEHICLE_IDENTIFICATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VEHICLE_IDENTIFICATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationEntityType_VEHICLE_IDENTIFICATION_NUMBER})
-var sGuardrailChecksSensitiveInformationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksSensitiveInformationResult, Members: &mGuardrailChecksSensitiveInformationResult, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationResult})
-var sGuardrailChecksSensitiveInformationResult_results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "results", ID: &i_GuardrailChecksSensitiveInformationResultList, Members: &m_GuardrailChecksSensitiveInformationResultList, Type: smithy.ShapeTypeList, Ext: &eGuardrailChecksSensitiveInformationResult_results})
-var sGuardrailChecksSensitiveInformationResult_truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "truncated", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGuardrailChecksSensitiveInformationResult_truncated})
-var sGuardrailChecksSensitiveInformationResultEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksSensitiveInformationResultEntry, Members: &mGuardrailChecksSensitiveInformationResultEntry, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationResultEntry})
-var sGuardrailChecksSensitiveInformationResultEntry_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iGuardrailChecksSensitiveInformationEntityType, Members: &mGuardrailChecksSensitiveInformationEntityType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailChecksSensitiveInformationResultEntry_type})
-var sGuardrailChecksSensitiveInformationResultEntry_confidenceScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confidenceScore", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eGuardrailChecksSensitiveInformationResultEntry_confidenceScore})
-var sGuardrailChecksSensitiveInformationResultEntry_beginOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "beginOffset", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailChecksSensitiveInformationResultEntry_beginOffset})
-var sGuardrailChecksSensitiveInformationResultEntry_endOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endOffset", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailChecksSensitiveInformationResultEntry_endOffset})
-var sGuardrailChecksSensitiveInformationResultEntry_messageIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailChecksSensitiveInformationResultEntry_messageIndex})
-var sGuardrailChecksSensitiveInformationResultEntry_contentIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailChecksSensitiveInformationResultEntry_contentIndex})
-var s_GuardrailChecksSensitiveInformationResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailChecksSensitiveInformationResultList, Members: &m_GuardrailChecksSensitiveInformationResultList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailChecksSensitiveInformationResultList})
-var s_GuardrailChecksSensitiveInformationResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailChecksSensitiveInformationResultEntry, Members: &mGuardrailChecksSensitiveInformationResultEntry, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailChecksSensitiveInformationResultList_member})
-var sGuardrailChecksSensitiveInformationUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksSensitiveInformationUsage, Members: &mGuardrailChecksSensitiveInformationUsage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksSensitiveInformationUsage})
-var sGuardrailChecksSensitiveInformationUsage_textUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textUnits", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailChecksSensitiveInformationUsage_textUnits})
-var s_GuardrailChecksTextContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailChecksTextContent, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &e_GuardrailChecksTextContent})
-var sGuardrailChecksUsageResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailChecksUsageResults, Members: &mGuardrailChecksUsageResults, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksUsageResults})
-var sGuardrailChecksUsageResults_contentFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentFilter", ID: &iGuardrailChecksContentFilterUsage, Members: &mGuardrailChecksContentFilterUsage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksUsageResults_contentFilter})
-var sGuardrailChecksUsageResults_promptAttack = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promptAttack", ID: &iGuardrailChecksPromptAttackUsage, Members: &mGuardrailChecksPromptAttackUsage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksUsageResults_promptAttack})
-var sGuardrailChecksUsageResults_sensitiveInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sensitiveInformation", ID: &iGuardrailChecksSensitiveInformationUsage, Members: &mGuardrailChecksSensitiveInformationUsage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailChecksUsageResults_sensitiveInformation})
-var sGuardrailConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailConfiguration, Members: &mGuardrailConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailConfiguration})
-var sGuardrailConfiguration_guardrailIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailIdentifier", ID: &i_GuardrailIdentifier, Type: smithy.ShapeTypeString, Ext: &eGuardrailConfiguration_guardrailIdentifier})
-var sGuardrailConfiguration_guardrailVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailVersion", ID: &i_GuardrailVersion, Type: smithy.ShapeTypeString, Ext: &eGuardrailConfiguration_guardrailVersion})
-var sGuardrailConfiguration_trace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trace", ID: &iGuardrailTrace, Members: &mGuardrailTrace, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailConfiguration_trace})
-var sGuardrailContentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContentBlock, Members: &mGuardrailContentBlock, Type: smithy.ShapeTypeUnion, Ext: &eGuardrailContentBlock})
-var sGuardrailContentBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &iGuardrailTextBlock, Members: &mGuardrailTextBlock, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentBlock_text})
-var sGuardrailContentBlock_image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "image", ID: &iGuardrailImageBlock, Members: &mGuardrailImageBlock, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentBlock_image})
-var s_GuardrailContentBlockList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailContentBlockList, Members: &m_GuardrailContentBlockList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailContentBlockList})
-var s_GuardrailContentBlockList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailContentBlock, Members: &mGuardrailContentBlock, Type: smithy.ShapeTypeUnion, Ext: &e_GuardrailContentBlockList_member})
-var sGuardrailContentFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContentFilter, Members: &mGuardrailContentFilter, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilter})
-var sGuardrailContentFilter_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iGuardrailContentFilterType, Members: &mGuardrailContentFilterType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContentFilter_type})
-var sGuardrailContentFilter_confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confidence", ID: &iGuardrailContentFilterConfidence, Members: &mGuardrailContentFilterConfidence, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContentFilter_confidence})
-var sGuardrailContentFilter_filterStrength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterStrength", ID: &iGuardrailContentFilterStrength, Members: &mGuardrailContentFilterStrength, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContentFilter_filterStrength})
-var sGuardrailContentFilter_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iGuardrailContentPolicyAction, Members: &mGuardrailContentPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContentFilter_action})
-var sGuardrailContentFilter_detected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detected", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGuardrailContentFilter_detected})
-var sGuardrailContentFilterConfidence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContentFilterConfidence, Members: &mGuardrailContentFilterConfidence, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContentFilterConfidence})
-var sGuardrailContentFilterConfidence_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterConfidence_NONE})
-var sGuardrailContentFilterConfidence_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterConfidence_LOW})
-var sGuardrailContentFilterConfidence_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterConfidence_MEDIUM})
-var sGuardrailContentFilterConfidence_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterConfidence_HIGH})
-var s_GuardrailContentFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailContentFilterList, Members: &m_GuardrailContentFilterList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailContentFilterList})
-var s_GuardrailContentFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailContentFilter, Members: &mGuardrailContentFilter, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailContentFilterList_member})
-var sGuardrailContentFilterStrength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContentFilterStrength, Members: &mGuardrailContentFilterStrength, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContentFilterStrength})
-var sGuardrailContentFilterStrength_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterStrength_NONE})
-var sGuardrailContentFilterStrength_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterStrength_LOW})
-var sGuardrailContentFilterStrength_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterStrength_MEDIUM})
-var sGuardrailContentFilterStrength_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterStrength_HIGH})
-var sGuardrailContentFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContentFilterType, Members: &mGuardrailContentFilterType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContentFilterType})
-var sGuardrailContentFilterType_INSULTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSULTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterType_INSULTS})
-var sGuardrailContentFilterType_HATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterType_HATE})
-var sGuardrailContentFilterType_SEXUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEXUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterType_SEXUAL})
-var sGuardrailContentFilterType_VIOLENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VIOLENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterType_VIOLENCE})
-var sGuardrailContentFilterType_MISCONDUCT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISCONDUCT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterType_MISCONDUCT})
-var sGuardrailContentFilterType_PROMPT_ATTACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROMPT_ATTACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentFilterType_PROMPT_ATTACK})
-var sGuardrailContentPolicyAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContentPolicyAction, Members: &mGuardrailContentPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContentPolicyAction})
-var sGuardrailContentPolicyAction_BLOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentPolicyAction_BLOCKED})
-var sGuardrailContentPolicyAction_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentPolicyAction_NONE})
-var sGuardrailContentPolicyAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContentPolicyAssessment, Members: &mGuardrailContentPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentPolicyAssessment})
-var sGuardrailContentPolicyAssessment_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_GuardrailContentFilterList, Members: &m_GuardrailContentFilterList, Type: smithy.ShapeTypeList, Ext: &eGuardrailContentPolicyAssessment_filters})
-var s_GuardrailContentPolicyImageUnitsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailContentPolicyImageUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &e_GuardrailContentPolicyImageUnitsProcessed})
-var s_GuardrailContentPolicyUnitsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailContentPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &e_GuardrailContentPolicyUnitsProcessed})
-var sGuardrailContentQualifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContentQualifier, Members: &mGuardrailContentQualifier, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContentQualifier})
-var sGuardrailContentQualifier_GROUNDING_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GROUNDING_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentQualifier_GROUNDING_SOURCE})
-var sGuardrailContentQualifier_QUERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentQualifier_QUERY})
-var sGuardrailContentQualifier_GUARD_CONTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GUARD_CONTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentQualifier_GUARD_CONTENT})
-var s_GuardrailContentQualifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailContentQualifierList, Members: &m_GuardrailContentQualifierList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailContentQualifierList})
-var s_GuardrailContentQualifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailContentQualifier, Members: &mGuardrailContentQualifier, Type: smithy.ShapeTypeEnum, Ext: &e_GuardrailContentQualifierList_member})
-var sGuardrailContentSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContentSource, Members: &mGuardrailContentSource, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContentSource})
-var sGuardrailContentSource_INPUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INPUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentSource_INPUT})
-var sGuardrailContentSource_OUTPUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTPUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContentSource_OUTPUT})
-var sGuardrailContextualGroundingFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContextualGroundingFilter, Members: &mGuardrailContextualGroundingFilter, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContextualGroundingFilter})
-var sGuardrailContextualGroundingFilter_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iGuardrailContextualGroundingFilterType, Members: &mGuardrailContextualGroundingFilterType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContextualGroundingFilter_type})
-var sGuardrailContextualGroundingFilter_threshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "threshold", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eGuardrailContextualGroundingFilter_threshold})
-var sGuardrailContextualGroundingFilter_score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "score", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eGuardrailContextualGroundingFilter_score})
-var sGuardrailContextualGroundingFilter_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iGuardrailContextualGroundingPolicyAction, Members: &mGuardrailContextualGroundingPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContextualGroundingFilter_action})
-var sGuardrailContextualGroundingFilter_detected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detected", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGuardrailContextualGroundingFilter_detected})
-var s_GuardrailContextualGroundingFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailContextualGroundingFilters, Members: &m_GuardrailContextualGroundingFilters, Type: smithy.ShapeTypeList, Ext: &e_GuardrailContextualGroundingFilters})
-var s_GuardrailContextualGroundingFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailContextualGroundingFilter, Members: &mGuardrailContextualGroundingFilter, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailContextualGroundingFilters_member})
-var sGuardrailContextualGroundingFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContextualGroundingFilterType, Members: &mGuardrailContextualGroundingFilterType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContextualGroundingFilterType})
-var sGuardrailContextualGroundingFilterType_GROUNDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GROUNDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContextualGroundingFilterType_GROUNDING})
-var sGuardrailContextualGroundingFilterType_RELEVANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RELEVANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContextualGroundingFilterType_RELEVANCE})
-var sGuardrailContextualGroundingPolicyAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContextualGroundingPolicyAction, Members: &mGuardrailContextualGroundingPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailContextualGroundingPolicyAction})
-var sGuardrailContextualGroundingPolicyAction_BLOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContextualGroundingPolicyAction_BLOCKED})
-var sGuardrailContextualGroundingPolicyAction_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContextualGroundingPolicyAction_NONE})
-var sGuardrailContextualGroundingPolicyAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailContextualGroundingPolicyAssessment, Members: &mGuardrailContextualGroundingPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailContextualGroundingPolicyAssessment})
-var sGuardrailContextualGroundingPolicyAssessment_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_GuardrailContextualGroundingFilters, Members: &m_GuardrailContextualGroundingFilters, Type: smithy.ShapeTypeList, Ext: &eGuardrailContextualGroundingPolicyAssessment_filters})
-var s_GuardrailContextualGroundingPolicyUnitsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailContextualGroundingPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &e_GuardrailContextualGroundingPolicyUnitsProcessed})
-var sGuardrailConverseContentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailConverseContentBlock, Members: &mGuardrailConverseContentBlock, Type: smithy.ShapeTypeUnion, Ext: &eGuardrailConverseContentBlock})
-var sGuardrailConverseContentBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &iGuardrailConverseTextBlock, Members: &mGuardrailConverseTextBlock, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailConverseContentBlock_text})
-var sGuardrailConverseContentBlock_image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "image", ID: &iGuardrailConverseImageBlock, Members: &mGuardrailConverseImageBlock, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailConverseContentBlock_image})
-var sGuardrailConverseContentQualifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailConverseContentQualifier, Members: &mGuardrailConverseContentQualifier, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailConverseContentQualifier})
-var sGuardrailConverseContentQualifier_GROUNDING_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GROUNDING_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailConverseContentQualifier_GROUNDING_SOURCE})
-var sGuardrailConverseContentQualifier_QUERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailConverseContentQualifier_QUERY})
-var sGuardrailConverseContentQualifier_GUARD_CONTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GUARD_CONTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailConverseContentQualifier_GUARD_CONTENT})
-var s_GuardrailConverseContentQualifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailConverseContentQualifierList, Members: &m_GuardrailConverseContentQualifierList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailConverseContentQualifierList})
-var s_GuardrailConverseContentQualifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailConverseContentQualifier, Members: &mGuardrailConverseContentQualifier, Type: smithy.ShapeTypeEnum, Ext: &e_GuardrailConverseContentQualifierList_member})
-var sGuardrailConverseImageBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailConverseImageBlock, Members: &mGuardrailConverseImageBlock, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailConverseImageBlock})
-var sGuardrailConverseImageBlock_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iGuardrailConverseImageFormat, Members: &mGuardrailConverseImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailConverseImageBlock_format})
-var sGuardrailConverseImageBlock_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iGuardrailConverseImageSource, Members: &mGuardrailConverseImageSource, Traits: &t13, Type: smithy.ShapeTypeUnion, Ext: &eGuardrailConverseImageBlock_source})
-var sGuardrailConverseImageFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailConverseImageFormat, Members: &mGuardrailConverseImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailConverseImageFormat})
-var sGuardrailConverseImageFormat_PNG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PNG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailConverseImageFormat_PNG})
-var sGuardrailConverseImageFormat_JPEG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPEG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailConverseImageFormat_JPEG})
-var sGuardrailConverseImageSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailConverseImageSource, Members: &mGuardrailConverseImageSource, Traits: &t12, Type: smithy.ShapeTypeUnion, Ext: &eGuardrailConverseImageSource})
-var sGuardrailConverseImageSource_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eGuardrailConverseImageSource_bytes})
-var sGuardrailConverseTextBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailConverseTextBlock, Members: &mGuardrailConverseTextBlock, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailConverseTextBlock})
-var sGuardrailConverseTextBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGuardrailConverseTextBlock_text})
-var sGuardrailConverseTextBlock_qualifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qualifiers", ID: &i_GuardrailConverseContentQualifierList, Members: &m_GuardrailConverseContentQualifierList, Type: smithy.ShapeTypeList, Ext: &eGuardrailConverseTextBlock_qualifiers})
-var sGuardrailCoverage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailCoverage, Members: &mGuardrailCoverage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailCoverage})
-var sGuardrailCoverage_textCharacters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textCharacters", ID: &iGuardrailTextCharactersCoverage, Members: &mGuardrailTextCharactersCoverage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailCoverage_textCharacters})
-var sGuardrailCoverage_images = smithy.NewStaticSchema(smithy.StaticSchema{Member: "images", ID: &iGuardrailImageCoverage, Members: &mGuardrailImageCoverage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailCoverage_images})
-var sGuardrailCustomWord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailCustomWord, Members: &mGuardrailCustomWord, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailCustomWord})
-var sGuardrailCustomWord_match = smithy.NewStaticSchema(smithy.StaticSchema{Member: "match", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGuardrailCustomWord_match})
-var sGuardrailCustomWord_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iGuardrailWordPolicyAction, Members: &mGuardrailWordPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailCustomWord_action})
-var sGuardrailCustomWord_detected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detected", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGuardrailCustomWord_detected})
-var s_GuardrailCustomWordList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailCustomWordList, Members: &m_GuardrailCustomWordList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailCustomWordList})
-var s_GuardrailCustomWordList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailCustomWord, Members: &mGuardrailCustomWord, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailCustomWordList_member})
-var s_GuardrailId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailId, Type: smithy.ShapeTypeString, Ext: &e_GuardrailId})
-var s_GuardrailIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailIdentifier, Type: smithy.ShapeTypeString, Ext: &e_GuardrailIdentifier})
-var sGuardrailImageBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailImageBlock, Members: &mGuardrailImageBlock, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailImageBlock})
-var sGuardrailImageBlock_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iGuardrailImageFormat, Members: &mGuardrailImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailImageBlock_format})
-var sGuardrailImageBlock_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iGuardrailImageSource, Members: &mGuardrailImageSource, Traits: &t13, Type: smithy.ShapeTypeUnion, Ext: &eGuardrailImageBlock_source})
-var sGuardrailImageCoverage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailImageCoverage, Members: &mGuardrailImageCoverage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailImageCoverage})
-var sGuardrailImageCoverage_guarded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guarded", ID: &i_ImagesGuarded, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailImageCoverage_guarded})
-var sGuardrailImageCoverage_total = smithy.NewStaticSchema(smithy.StaticSchema{Member: "total", ID: &i_ImagesTotal, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailImageCoverage_total})
-var sGuardrailImageFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailImageFormat, Members: &mGuardrailImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailImageFormat})
-var sGuardrailImageFormat_PNG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PNG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailImageFormat_PNG})
-var sGuardrailImageFormat_JPEG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPEG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailImageFormat_JPEG})
-var sGuardrailImageSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailImageSource, Members: &mGuardrailImageSource, Traits: &t12, Type: smithy.ShapeTypeUnion, Ext: &eGuardrailImageSource})
-var sGuardrailImageSource_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eGuardrailImageSource_bytes})
-var sGuardrailInvocationMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailInvocationMetrics, Members: &mGuardrailInvocationMetrics, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailInvocationMetrics})
-var sGuardrailInvocationMetrics_guardrailProcessingLatency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailProcessingLatency", ID: &i_GuardrailProcessingLatency, Type: smithy.ShapeTypeLong, Ext: &eGuardrailInvocationMetrics_guardrailProcessingLatency})
-var sGuardrailInvocationMetrics_usage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usage", ID: &iGuardrailUsage, Members: &mGuardrailUsage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailInvocationMetrics_usage})
-var sGuardrailInvocationMetrics_guardrailCoverage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailCoverage", ID: &iGuardrailCoverage, Members: &mGuardrailCoverage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailInvocationMetrics_guardrailCoverage})
-var sGuardrailManagedWord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailManagedWord, Members: &mGuardrailManagedWord, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailManagedWord})
-var sGuardrailManagedWord_match = smithy.NewStaticSchema(smithy.StaticSchema{Member: "match", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGuardrailManagedWord_match})
-var sGuardrailManagedWord_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iGuardrailManagedWordType, Members: &mGuardrailManagedWordType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailManagedWord_type})
-var sGuardrailManagedWord_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iGuardrailWordPolicyAction, Members: &mGuardrailWordPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailManagedWord_action})
-var sGuardrailManagedWord_detected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detected", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGuardrailManagedWord_detected})
-var s_GuardrailManagedWordList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailManagedWordList, Members: &m_GuardrailManagedWordList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailManagedWordList})
-var s_GuardrailManagedWordList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailManagedWord, Members: &mGuardrailManagedWord, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailManagedWordList_member})
-var sGuardrailManagedWordType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailManagedWordType, Members: &mGuardrailManagedWordType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailManagedWordType})
-var sGuardrailManagedWordType_PROFANITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFANITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailManagedWordType_PROFANITY})
-var sGuardrailOrigin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailOrigin, Members: &mGuardrailOrigin, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailOrigin})
-var sGuardrailOrigin_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailOrigin_REQUEST})
-var sGuardrailOrigin_ACCOUNT_ENFORCED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_ENFORCED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailOrigin_ACCOUNT_ENFORCED})
-var sGuardrailOrigin_ORGANIZATION_ENFORCED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION_ENFORCED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailOrigin_ORGANIZATION_ENFORCED})
-var s_GuardrailOriginList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailOriginList, Members: &m_GuardrailOriginList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailOriginList})
-var s_GuardrailOriginList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailOrigin, Members: &mGuardrailOrigin, Type: smithy.ShapeTypeEnum, Ext: &e_GuardrailOriginList_member})
-var sGuardrailOutputContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailOutputContent, Members: &mGuardrailOutputContent, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailOutputContent})
-var sGuardrailOutputContent_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_GuardrailOutputText, Type: smithy.ShapeTypeString, Ext: &eGuardrailOutputContent_text})
-var s_GuardrailOutputContentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailOutputContentList, Members: &m_GuardrailOutputContentList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailOutputContentList})
-var s_GuardrailOutputContentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailOutputContent, Members: &mGuardrailOutputContent, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailOutputContentList_member})
-var sGuardrailOutputScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailOutputScope, Members: &mGuardrailOutputScope, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailOutputScope})
-var sGuardrailOutputScope_INTERVENTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERVENTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailOutputScope_INTERVENTIONS})
-var sGuardrailOutputScope_FULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailOutputScope_FULL})
-var s_GuardrailOutputText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailOutputText, Type: smithy.ShapeTypeString, Ext: &e_GuardrailOutputText})
-var sGuardrailOwnership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailOwnership, Members: &mGuardrailOwnership, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailOwnership})
-var sGuardrailOwnership_SELF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailOwnership_SELF})
-var sGuardrailOwnership_CROSS_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CROSS_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailOwnership_CROSS_ACCOUNT})
-var sGuardrailPiiEntityFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailPiiEntityFilter, Members: &mGuardrailPiiEntityFilter, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityFilter})
-var sGuardrailPiiEntityFilter_match = smithy.NewStaticSchema(smithy.StaticSchema{Member: "match", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGuardrailPiiEntityFilter_match})
-var sGuardrailPiiEntityFilter_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iGuardrailPiiEntityType, Members: &mGuardrailPiiEntityType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailPiiEntityFilter_type})
-var sGuardrailPiiEntityFilter_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iGuardrailSensitiveInformationPolicyAction, Members: &mGuardrailSensitiveInformationPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailPiiEntityFilter_action})
-var sGuardrailPiiEntityFilter_detected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detected", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGuardrailPiiEntityFilter_detected})
-var s_GuardrailPiiEntityFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailPiiEntityFilterList, Members: &m_GuardrailPiiEntityFilterList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailPiiEntityFilterList})
-var s_GuardrailPiiEntityFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailPiiEntityFilter, Members: &mGuardrailPiiEntityFilter, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailPiiEntityFilterList_member})
-var sGuardrailPiiEntityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailPiiEntityType, Members: &mGuardrailPiiEntityType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailPiiEntityType})
-var sGuardrailPiiEntityType_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_ADDRESS})
-var sGuardrailPiiEntityType_AGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_AGE})
-var sGuardrailPiiEntityType_AWS_ACCESS_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_ACCESS_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_AWS_ACCESS_KEY})
-var sGuardrailPiiEntityType_AWS_SECRET_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SECRET_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_AWS_SECRET_KEY})
-var sGuardrailPiiEntityType_CA_HEALTH_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_HEALTH_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_CA_HEALTH_NUMBER})
-var sGuardrailPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_SOCIAL_INSURANCE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER})
-var sGuardrailPiiEntityType_CREDIT_DEBIT_CARD_CVV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_CARD_CVV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_CREDIT_DEBIT_CARD_CVV})
-var sGuardrailPiiEntityType_CREDIT_DEBIT_CARD_EXPIRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_CARD_EXPIRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_CREDIT_DEBIT_CARD_EXPIRY})
-var sGuardrailPiiEntityType_CREDIT_DEBIT_CARD_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_CARD_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_CREDIT_DEBIT_CARD_NUMBER})
-var sGuardrailPiiEntityType_DRIVER_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRIVER_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_DRIVER_ID})
-var sGuardrailPiiEntityType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_EMAIL})
-var sGuardrailPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNATIONAL_BANK_ACCOUNT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER})
-var sGuardrailPiiEntityType_IP_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IP_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_IP_ADDRESS})
-var sGuardrailPiiEntityType_LICENSE_PLATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LICENSE_PLATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_LICENSE_PLATE})
-var sGuardrailPiiEntityType_MAC_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAC_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_MAC_ADDRESS})
-var sGuardrailPiiEntityType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_NAME})
-var sGuardrailPiiEntityType_PASSWORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASSWORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_PASSWORD})
-var sGuardrailPiiEntityType_PHONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_PHONE})
-var sGuardrailPiiEntityType_PIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_PIN})
-var sGuardrailPiiEntityType_SWIFT_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SWIFT_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_SWIFT_CODE})
-var sGuardrailPiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_NATIONAL_HEALTH_SERVICE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER})
-var sGuardrailPiiEntityType_UK_NATIONAL_INSURANCE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_NATIONAL_INSURANCE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_UK_NATIONAL_INSURANCE_NUMBER})
-var sGuardrailPiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER})
-var sGuardrailPiiEntityType_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_URL})
-var sGuardrailPiiEntityType_USERNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USERNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_USERNAME})
-var sGuardrailPiiEntityType_US_BANK_ACCOUNT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_BANK_ACCOUNT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_US_BANK_ACCOUNT_NUMBER})
-var sGuardrailPiiEntityType_US_BANK_ROUTING_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_BANK_ROUTING_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_US_BANK_ROUTING_NUMBER})
-var sGuardrailPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER})
-var sGuardrailPiiEntityType_US_PASSPORT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_PASSPORT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_US_PASSPORT_NUMBER})
-var sGuardrailPiiEntityType_US_SOCIAL_SECURITY_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_SOCIAL_SECURITY_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_US_SOCIAL_SECURITY_NUMBER})
-var sGuardrailPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VEHICLE_IDENTIFICATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER})
-var s_GuardrailProcessingLatency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailProcessingLatency, Type: smithy.ShapeTypeLong, Ext: &e_GuardrailProcessingLatency})
-var sGuardrailRegexFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailRegexFilter, Members: &mGuardrailRegexFilter, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailRegexFilter})
-var sGuardrailRegexFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGuardrailRegexFilter_name})
-var sGuardrailRegexFilter_match = smithy.NewStaticSchema(smithy.StaticSchema{Member: "match", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGuardrailRegexFilter_match})
-var sGuardrailRegexFilter_regex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regex", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGuardrailRegexFilter_regex})
-var sGuardrailRegexFilter_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iGuardrailSensitiveInformationPolicyAction, Members: &mGuardrailSensitiveInformationPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailRegexFilter_action})
-var sGuardrailRegexFilter_detected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detected", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGuardrailRegexFilter_detected})
-var s_GuardrailRegexFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailRegexFilterList, Members: &m_GuardrailRegexFilterList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailRegexFilterList})
-var s_GuardrailRegexFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailRegexFilter, Members: &mGuardrailRegexFilter, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailRegexFilterList_member})
-var sGuardrailSensitiveInformationPolicyAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailSensitiveInformationPolicyAction, Members: &mGuardrailSensitiveInformationPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailSensitiveInformationPolicyAction})
-var sGuardrailSensitiveInformationPolicyAction_ANONYMIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANONYMIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailSensitiveInformationPolicyAction_ANONYMIZED})
-var sGuardrailSensitiveInformationPolicyAction_BLOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailSensitiveInformationPolicyAction_BLOCKED})
-var sGuardrailSensitiveInformationPolicyAction_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailSensitiveInformationPolicyAction_NONE})
-var sGuardrailSensitiveInformationPolicyAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailSensitiveInformationPolicyAssessment, Members: &mGuardrailSensitiveInformationPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailSensitiveInformationPolicyAssessment})
-var sGuardrailSensitiveInformationPolicyAssessment_piiEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "piiEntities", ID: &i_GuardrailPiiEntityFilterList, Members: &m_GuardrailPiiEntityFilterList, Type: smithy.ShapeTypeList, Ext: &eGuardrailSensitiveInformationPolicyAssessment_piiEntities})
-var sGuardrailSensitiveInformationPolicyAssessment_regexes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regexes", ID: &i_GuardrailRegexFilterList, Members: &m_GuardrailRegexFilterList, Type: smithy.ShapeTypeList, Ext: &eGuardrailSensitiveInformationPolicyAssessment_regexes})
-var s_GuardrailSensitiveInformationPolicyFreeUnitsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailSensitiveInformationPolicyFreeUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &e_GuardrailSensitiveInformationPolicyFreeUnitsProcessed})
-var s_GuardrailSensitiveInformationPolicyUnitsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailSensitiveInformationPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &e_GuardrailSensitiveInformationPolicyUnitsProcessed})
-var sGuardrailStreamConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailStreamConfiguration, Members: &mGuardrailStreamConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailStreamConfiguration})
-var sGuardrailStreamConfiguration_guardrailIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailIdentifier", ID: &i_GuardrailIdentifier, Type: smithy.ShapeTypeString, Ext: &eGuardrailStreamConfiguration_guardrailIdentifier})
-var sGuardrailStreamConfiguration_guardrailVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailVersion", ID: &i_GuardrailVersion, Type: smithy.ShapeTypeString, Ext: &eGuardrailStreamConfiguration_guardrailVersion})
-var sGuardrailStreamConfiguration_trace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trace", ID: &iGuardrailTrace, Members: &mGuardrailTrace, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailStreamConfiguration_trace})
-var sGuardrailStreamConfiguration_streamProcessingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamProcessingMode", ID: &iGuardrailStreamProcessingMode, Members: &mGuardrailStreamProcessingMode, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailStreamConfiguration_streamProcessingMode})
-var sGuardrailStreamProcessingMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailStreamProcessingMode, Members: &mGuardrailStreamProcessingMode, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailStreamProcessingMode})
-var sGuardrailStreamProcessingMode_SYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailStreamProcessingMode_SYNC})
-var sGuardrailStreamProcessingMode_ASYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailStreamProcessingMode_ASYNC})
-var sGuardrailTextBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailTextBlock, Members: &mGuardrailTextBlock, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTextBlock})
-var sGuardrailTextBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGuardrailTextBlock_text})
-var sGuardrailTextBlock_qualifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qualifiers", ID: &i_GuardrailContentQualifierList, Members: &m_GuardrailContentQualifierList, Type: smithy.ShapeTypeList, Ext: &eGuardrailTextBlock_qualifiers})
-var sGuardrailTextCharactersCoverage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailTextCharactersCoverage, Members: &mGuardrailTextCharactersCoverage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTextCharactersCoverage})
-var sGuardrailTextCharactersCoverage_guarded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guarded", ID: &i_TextCharactersGuarded, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailTextCharactersCoverage_guarded})
-var sGuardrailTextCharactersCoverage_total = smithy.NewStaticSchema(smithy.StaticSchema{Member: "total", ID: &i_TextCharactersTotal, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailTextCharactersCoverage_total})
-var sGuardrailTopic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailTopic, Members: &mGuardrailTopic, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTopic})
-var sGuardrailTopic_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGuardrailTopic_name})
-var sGuardrailTopic_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iGuardrailTopicType, Members: &mGuardrailTopicType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailTopic_type})
-var sGuardrailTopic_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iGuardrailTopicPolicyAction, Members: &mGuardrailTopicPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailTopic_action})
-var sGuardrailTopic_detected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detected", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGuardrailTopic_detected})
-var s_GuardrailTopicList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailTopicList, Members: &m_GuardrailTopicList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailTopicList})
-var s_GuardrailTopicList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGuardrailTopic, Members: &mGuardrailTopic, Type: smithy.ShapeTypeStructure, Ext: &e_GuardrailTopicList_member})
-var sGuardrailTopicPolicyAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailTopicPolicyAction, Members: &mGuardrailTopicPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailTopicPolicyAction})
-var sGuardrailTopicPolicyAction_BLOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTopicPolicyAction_BLOCKED})
-var sGuardrailTopicPolicyAction_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTopicPolicyAction_NONE})
-var sGuardrailTopicPolicyAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailTopicPolicyAssessment, Members: &mGuardrailTopicPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTopicPolicyAssessment})
-var sGuardrailTopicPolicyAssessment_topics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topics", ID: &i_GuardrailTopicList, Members: &m_GuardrailTopicList, Type: smithy.ShapeTypeList, Ext: &eGuardrailTopicPolicyAssessment_topics})
-var s_GuardrailTopicPolicyUnitsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailTopicPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &e_GuardrailTopicPolicyUnitsProcessed})
-var sGuardrailTopicType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailTopicType, Members: &mGuardrailTopicType, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailTopicType})
-var sGuardrailTopicType_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTopicType_DENY})
-var sGuardrailTrace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailTrace, Members: &mGuardrailTrace, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailTrace})
-var sGuardrailTrace_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTrace_ENABLED})
-var sGuardrailTrace_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTrace_DISABLED})
-var sGuardrailTrace_ENABLED_FULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED_FULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTrace_ENABLED_FULL})
-var sGuardrailTraceAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailTraceAssessment, Members: &mGuardrailTraceAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailTraceAssessment})
-var sGuardrailTraceAssessment_modelOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelOutput", ID: &i_ModelOutputs, Members: &m_ModelOutputs, Type: smithy.ShapeTypeList, Ext: &eGuardrailTraceAssessment_modelOutput})
-var sGuardrailTraceAssessment_inputAssessment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputAssessment", ID: &i_GuardrailAssessmentMap, Members: &m_GuardrailAssessmentMap, Type: smithy.ShapeTypeMap, Ext: &eGuardrailTraceAssessment_inputAssessment})
-var sGuardrailTraceAssessment_outputAssessments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputAssessments", ID: &i_GuardrailAssessmentListMap, Members: &m_GuardrailAssessmentListMap, Type: smithy.ShapeTypeMap, Ext: &eGuardrailTraceAssessment_outputAssessments})
-var sGuardrailTraceAssessment_actionReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGuardrailTraceAssessment_actionReason})
-var sGuardrailUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailUsage, Members: &mGuardrailUsage, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailUsage})
-var sGuardrailUsage_topicPolicyUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topicPolicyUnits", ID: &i_GuardrailTopicPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailUsage_topicPolicyUnits})
-var sGuardrailUsage_contentPolicyUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentPolicyUnits", ID: &i_GuardrailContentPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailUsage_contentPolicyUnits})
-var sGuardrailUsage_wordPolicyUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wordPolicyUnits", ID: &i_GuardrailWordPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailUsage_wordPolicyUnits})
-var sGuardrailUsage_sensitiveInformationPolicyUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sensitiveInformationPolicyUnits", ID: &i_GuardrailSensitiveInformationPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailUsage_sensitiveInformationPolicyUnits})
-var sGuardrailUsage_sensitiveInformationPolicyFreeUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sensitiveInformationPolicyFreeUnits", ID: &i_GuardrailSensitiveInformationPolicyFreeUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailUsage_sensitiveInformationPolicyFreeUnits})
-var sGuardrailUsage_contextualGroundingPolicyUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contextualGroundingPolicyUnits", ID: &i_GuardrailContextualGroundingPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailUsage_contextualGroundingPolicyUnits})
-var sGuardrailUsage_contentPolicyImageUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentPolicyImageUnits", ID: &i_GuardrailContentPolicyImageUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailUsage_contentPolicyImageUnits})
-var sGuardrailUsage_automatedReasoningPolicyUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "automatedReasoningPolicyUnits", ID: &i_GuardrailAutomatedReasoningPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailUsage_automatedReasoningPolicyUnits})
-var sGuardrailUsage_automatedReasoningPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "automatedReasoningPolicies", ID: &i_GuardrailAutomatedReasoningPoliciesProcessed, Type: smithy.ShapeTypeInteger, Ext: &eGuardrailUsage_automatedReasoningPolicies})
-var s_GuardrailVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailVersion, Type: smithy.ShapeTypeString, Ext: &e_GuardrailVersion})
-var sGuardrailWordPolicyAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailWordPolicyAction, Members: &mGuardrailWordPolicyAction, Type: smithy.ShapeTypeEnum, Ext: &eGuardrailWordPolicyAction})
-var sGuardrailWordPolicyAction_BLOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailWordPolicyAction_BLOCKED})
-var sGuardrailWordPolicyAction_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailWordPolicyAction_NONE})
-var sGuardrailWordPolicyAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGuardrailWordPolicyAssessment, Members: &mGuardrailWordPolicyAssessment, Type: smithy.ShapeTypeStructure, Ext: &eGuardrailWordPolicyAssessment})
-var sGuardrailWordPolicyAssessment_customWords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customWords", ID: &i_GuardrailCustomWordList, Members: &m_GuardrailCustomWordList, Type: smithy.ShapeTypeList, Ext: &eGuardrailWordPolicyAssessment_customWords})
-var sGuardrailWordPolicyAssessment_managedWordLists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedWordLists", ID: &i_GuardrailManagedWordList, Members: &m_GuardrailManagedWordList, Type: smithy.ShapeTypeList, Ext: &eGuardrailWordPolicyAssessment_managedWordLists})
-var s_GuardrailWordPolicyUnitsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailWordPolicyUnitsProcessed, Type: smithy.ShapeTypeInteger, Ext: &e_GuardrailWordPolicyUnitsProcessed})
-var sImageBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageBlock, Members: &mImageBlock, Type: smithy.ShapeTypeStructure, Ext: &eImageBlock})
-var sImageBlock_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iImageFormat, Members: &mImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eImageBlock_format})
-var sImageBlock_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iImageSource, Members: &mImageSource, Traits: &t13, Type: smithy.ShapeTypeUnion, Ext: &eImageBlock_source})
-var sImageBlock_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iErrorBlock, Members: &mErrorBlock, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eImageBlock_error})
-var sImageBlockDelta = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageBlockDelta, Members: &mImageBlockDelta, Type: smithy.ShapeTypeStructure, Ext: &eImageBlockDelta})
-var sImageBlockDelta_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iImageSource, Members: &mImageSource, Traits: &t13, Type: smithy.ShapeTypeUnion, Ext: &eImageBlockDelta_source})
-var sImageBlockDelta_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iErrorBlock, Members: &mErrorBlock, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eImageBlockDelta_error})
-var sImageBlockStart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageBlockStart, Members: &mImageBlockStart, Type: smithy.ShapeTypeStructure, Ext: &eImageBlockStart})
-var sImageBlockStart_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iImageFormat, Members: &mImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eImageBlockStart_format})
-var sImageFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageFormat, Members: &mImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eImageFormat})
-var sImageFormat_PNG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PNG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFormat_PNG})
-var sImageFormat_JPEG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPEG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFormat_JPEG})
-var sImageFormat_GIF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFormat_GIF})
-var sImageFormat_WEBP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFormat_WEBP})
-var s_ImagesGuarded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImagesGuarded, Type: smithy.ShapeTypeInteger, Ext: &e_ImagesGuarded})
-var sImageSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageSource, Members: &mImageSource, Traits: &t12, Type: smithy.ShapeTypeUnion, Ext: &eImageSource})
-var sImageSource_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eImageSource_bytes})
-var sImageSource_s3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Location", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eImageSource_s3Location})
-var s_ImagesTotal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImagesTotal, Type: smithy.ShapeTypeInteger, Ext: &e_ImagesTotal})
-var sInferenceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferenceConfiguration, Members: &mInferenceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInferenceConfiguration})
-var sInferenceConfiguration_maxTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxTokens", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInferenceConfiguration_maxTokens})
-var sInferenceConfiguration_temperature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "temperature", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eInferenceConfiguration_temperature})
-var sInferenceConfiguration_topP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topP", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eInferenceConfiguration_topP})
-var sInferenceConfiguration_stopSequences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stopSequences", ID: &i_NonEmptyStringList, Members: &m_NonEmptyStringList, Type: smithy.ShapeTypeList, Ext: &eInferenceConfiguration_stopSequences})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_InvocationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InvocationArn, Type: smithy.ShapeTypeString, Ext: &e_InvocationArn})
-var s_InvokedModelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InvokedModelId, Type: smithy.ShapeTypeString, Ext: &e_InvokedModelId})
-var s_InvokeModelIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InvokeModelIdentifier, Type: smithy.ShapeTypeString, Ext: &e_InvokeModelIdentifier})
-var sInvokeModelTokensRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelTokensRequest, Members: &mInvokeModelTokensRequest, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelTokensRequest})
-var sInvokeModelTokensRequest_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_Body, Traits: &t13, Type: smithy.ShapeTypeBlob, Ext: &eInvokeModelTokensRequest_body})
-var sInvokeModelWithBidirectionalStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelWithBidirectionalStreamInput, Members: &mInvokeModelWithBidirectionalStreamInput, Traits: &t16, Type: smithy.ShapeTypeUnion, Ext: &eInvokeModelWithBidirectionalStreamInput})
-var sInvokeModelWithBidirectionalStreamInput_chunk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chunk", ID: &iBidirectionalInputPayloadPart, Members: &mBidirectionalInputPayloadPart, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithBidirectionalStreamInput_chunk})
-var sInvokeModelWithBidirectionalStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelWithBidirectionalStreamOutput, Members: &mInvokeModelWithBidirectionalStreamOutput, Traits: &t16, Type: smithy.ShapeTypeUnion, Ext: &eInvokeModelWithBidirectionalStreamOutput})
-var sInvokeModelWithBidirectionalStreamOutput_chunk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chunk", ID: &iBidirectionalOutputPayloadPart, Members: &mBidirectionalOutputPayloadPart, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithBidirectionalStreamOutput_chunk})
-var sInvokeModelWithBidirectionalStreamOutput_internalServerException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internalServerException", ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithBidirectionalStreamOutput_internalServerException})
-var sInvokeModelWithBidirectionalStreamOutput_modelStreamErrorException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelStreamErrorException", ID: &iModelStreamErrorException, Members: &mModelStreamErrorException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithBidirectionalStreamOutput_modelStreamErrorException})
-var sInvokeModelWithBidirectionalStreamOutput_validationException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationException", ID: &iValidationException, Members: &mValidationException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithBidirectionalStreamOutput_validationException})
-var sInvokeModelWithBidirectionalStreamOutput_throttlingException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttlingException", ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithBidirectionalStreamOutput_throttlingException})
-var sInvokeModelWithBidirectionalStreamOutput_modelTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelTimeoutException", ID: &iModelTimeoutException, Members: &mModelTimeoutException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithBidirectionalStreamOutput_modelTimeoutException})
-var sInvokeModelWithBidirectionalStreamOutput_serviceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceUnavailableException", ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithBidirectionalStreamOutput_serviceUnavailableException})
-var sJsonSchemaDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJsonSchemaDefinition, Members: &mJsonSchemaDefinition, Type: smithy.ShapeTypeStructure, Ext: &eJsonSchemaDefinition})
-var sJsonSchemaDefinition_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJsonSchemaDefinition_schema})
-var sJsonSchemaDefinition_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJsonSchemaDefinition_name})
-var sJsonSchemaDefinition_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJsonSchemaDefinition_description})
-var s_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyId})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &eMessage})
-var sMessage_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &iConversationRole, Members: &mConversationRole, Type: smithy.ShapeTypeEnum, Ext: &eMessage_role})
-var sMessage_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_ContentBlocks, Members: &m_ContentBlocks, Type: smithy.ShapeTypeList, Ext: &eMessage_content})
-var s_Messages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Messages, Members: &m_Messages, Type: smithy.ShapeTypeList, Ext: &e_Messages})
-var s_Messages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &e_Messages_member})
-var sMessageStartEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageStartEvent, Members: &mMessageStartEvent, Type: smithy.ShapeTypeStructure, Ext: &eMessageStartEvent})
-var sMessageStartEvent_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &iConversationRole, Members: &mConversationRole, Type: smithy.ShapeTypeEnum, Ext: &eMessageStartEvent_role})
-var sMessageStopEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageStopEvent, Members: &mMessageStopEvent, Type: smithy.ShapeTypeStructure, Ext: &eMessageStopEvent})
-var sMessageStopEvent_stopReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stopReason", ID: &iStopReason, Members: &mStopReason, Type: smithy.ShapeTypeEnum, Ext: &eMessageStopEvent_stopReason})
-var sMessageStopEvent_additionalModelResponseFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalModelResponseFields", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eMessageStopEvent_additionalModelResponseFields})
-var s_MimeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MimeType, Type: smithy.ShapeTypeString, Ext: &e_MimeType})
-var sModelErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelErrorException, Members: &mModelErrorException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eModelErrorException})
-var sModelErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eModelErrorException_message})
-var sModelErrorException_originalStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originalStatusCode", ID: &i_StatusCode, Type: smithy.ShapeTypeInteger, Ext: &eModelErrorException_originalStatusCode})
-var sModelErrorException_resourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceName", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eModelErrorException_resourceName})
-var s_ModelInputPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelInputPayload, Traits: &t12, Type: smithy.ShapeTypeDocument, Ext: &e_ModelInputPayload})
-var sModelNotReadyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelNotReadyException, Members: &mModelNotReadyException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eModelNotReadyException})
-var sModelNotReadyException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eModelNotReadyException_message})
-var s_ModelOutputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelOutputs, Members: &m_ModelOutputs, Type: smithy.ShapeTypeList, Ext: &e_ModelOutputs})
-var s_ModelOutputs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GuardrailOutputText, Type: smithy.ShapeTypeString, Ext: &e_ModelOutputs_member})
-var sModelStreamErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelStreamErrorException, Members: &mModelStreamErrorException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eModelStreamErrorException})
-var sModelStreamErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eModelStreamErrorException_message})
-var sModelStreamErrorException_originalStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originalStatusCode", ID: &i_StatusCode, Type: smithy.ShapeTypeInteger, Ext: &eModelStreamErrorException_originalStatusCode})
-var sModelStreamErrorException_originalMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originalMessage", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eModelStreamErrorException_originalMessage})
-var sModelTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelTimeoutException, Members: &mModelTimeoutException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eModelTimeoutException})
-var sModelTimeoutException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eModelTimeoutException_message})
-var s_NonBlankString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &e_NonBlankString})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var s_NonEmptyStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyStringList, Members: &m_NonEmptyStringList, Type: smithy.ShapeTypeList, Ext: &e_NonEmptyStringList})
-var s_NonEmptyStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyStringList_member})
-var s_NonNegativeInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &e_NonNegativeInteger})
-var sOutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputConfig, Members: &mOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eOutputConfig})
-var sOutputConfig_textFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textFormat", ID: &iOutputFormat, Members: &mOutputFormat, Type: smithy.ShapeTypeStructure, Ext: &eOutputConfig_textFormat})
-var sOutputConfig_effort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effort", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOutputConfig_effort})
-var sOutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputFormat, Members: &mOutputFormat, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat})
-var sOutputFormat_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iOutputFormatType, Members: &mOutputFormatType, Type: smithy.ShapeTypeEnum, Ext: &eOutputFormat_type})
-var sOutputFormat_structure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "structure", ID: &iOutputFormatStructure, Members: &mOutputFormatStructure, Traits: &t13, Type: smithy.ShapeTypeUnion, Ext: &eOutputFormat_structure})
-var sOutputFormatStructure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputFormatStructure, Members: &mOutputFormatStructure, Traits: &t12, Type: smithy.ShapeTypeUnion, Ext: &eOutputFormatStructure})
-var sOutputFormatStructure_jsonSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jsonSchema", ID: &iJsonSchemaDefinition, Members: &mJsonSchemaDefinition, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormatStructure_jsonSchema})
-var sOutputFormatType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputFormatType, Members: &mOutputFormatType, Type: smithy.ShapeTypeEnum, Ext: &eOutputFormatType})
-var sOutputFormatType_JSON_SCHEMA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON_SCHEMA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormatType_JSON_SCHEMA})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var s_PartBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartBody, Traits: &t12, Type: smithy.ShapeTypeBlob, Ext: &e_PartBody})
-var sPayloadPart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPayloadPart, Members: &mPayloadPart, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &ePayloadPart})
-var sPayloadPart_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &i_PartBody, Traits: &t13, Type: smithy.ShapeTypeBlob, Ext: &ePayloadPart_bytes})
-var sPerformanceConfigLatency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceConfigLatency, Members: &mPerformanceConfigLatency, Type: smithy.ShapeTypeEnum, Ext: &ePerformanceConfigLatency})
-var sPerformanceConfigLatency_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceConfigLatency_STANDARD})
-var sPerformanceConfigLatency_OPTIMIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIMIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceConfigLatency_OPTIMIZED})
-var sPerformanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceConfiguration, Members: &mPerformanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceConfiguration})
-var sPerformanceConfiguration_latency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latency", ID: &iPerformanceConfigLatency, Members: &mPerformanceConfigLatency, Type: smithy.ShapeTypeEnum, Ext: &ePerformanceConfiguration_latency})
-var s_ProjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ProjectIdentifier})
-var sPromptRouterTrace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPromptRouterTrace, Members: &mPromptRouterTrace, Type: smithy.ShapeTypeStructure, Ext: &ePromptRouterTrace})
-var sPromptRouterTrace_invokedModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invokedModelId", ID: &i_InvokedModelId, Type: smithy.ShapeTypeString, Ext: &ePromptRouterTrace_invokedModelId})
-var s_PromptVariableMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PromptVariableMap, Members: &m_PromptVariableMap, Traits: &t12, Type: smithy.ShapeTypeMap, Ext: &e_PromptVariableMap})
-var s_PromptVariableMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PromptVariableMap_key})
-var s_PromptVariableMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iPromptVariableValues, Members: &mPromptVariableValues, Type: smithy.ShapeTypeUnion, Ext: &e_PromptVariableMap_value})
-var sPromptVariableValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPromptVariableValues, Members: &mPromptVariableValues, Type: smithy.ShapeTypeUnion, Ext: &ePromptVariableValues})
-var sPromptVariableValues_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePromptVariableValues_text})
-var sReasoningContentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReasoningContentBlock, Members: &mReasoningContentBlock, Traits: &t12, Type: smithy.ShapeTypeUnion, Ext: &eReasoningContentBlock})
-var sReasoningContentBlock_reasoningText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasoningText", ID: &iReasoningTextBlock, Members: &mReasoningTextBlock, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eReasoningContentBlock_reasoningText})
-var sReasoningContentBlock_redactedContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "redactedContent", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eReasoningContentBlock_redactedContent})
-var sReasoningContentBlockDelta = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReasoningContentBlockDelta, Members: &mReasoningContentBlockDelta, Traits: &t12, Type: smithy.ShapeTypeUnion, Ext: &eReasoningContentBlockDelta})
-var sReasoningContentBlockDelta_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReasoningContentBlockDelta_text})
-var sReasoningContentBlockDelta_redactedContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "redactedContent", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eReasoningContentBlockDelta_redactedContent})
-var sReasoningContentBlockDelta_signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signature", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReasoningContentBlockDelta_signature})
-var sReasoningTextBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReasoningTextBlock, Members: &mReasoningTextBlock, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eReasoningTextBlock})
-var sReasoningTextBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReasoningTextBlock_text})
-var sReasoningTextBlock_signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signature", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReasoningTextBlock_signature})
-var s_RequestMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestMetadata, Members: &m_RequestMetadata, Traits: &t12, Type: smithy.ShapeTypeMap, Ext: &e_RequestMetadata})
-var s_RequestMetadata_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RequestMetadata_key})
-var s_RequestMetadata_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RequestMetadata_value})
-var s_RequestMetadataJson = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestMetadataJson, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &e_RequestMetadataJson})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResponseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponseStream, Members: &mResponseStream, Traits: &t16, Type: smithy.ShapeTypeUnion, Ext: &eResponseStream})
-var sResponseStream_chunk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chunk", ID: &iPayloadPart, Members: &mPayloadPart, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_chunk})
-var sResponseStream_internalServerException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internalServerException", ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_internalServerException})
-var sResponseStream_modelStreamErrorException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelStreamErrorException", ID: &iModelStreamErrorException, Members: &mModelStreamErrorException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_modelStreamErrorException})
-var sResponseStream_validationException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationException", ID: &iValidationException, Members: &mValidationException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_validationException})
-var sResponseStream_throttlingException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttlingException", ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_throttlingException})
-var sResponseStream_modelTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelTimeoutException", ID: &iModelTimeoutException, Members: &mModelTimeoutException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_modelTimeoutException})
-var sResponseStream_serviceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceUnavailableException", ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_serviceUnavailableException})
-var sS3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eS3Location})
-var sS3Location_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eS3Location_uri})
-var sS3Location_bucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eS3Location_bucketOwner})
-var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
-var sSearchResultBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchResultBlock, Members: &mSearchResultBlock, Type: smithy.ShapeTypeStructure, Ext: &eSearchResultBlock})
-var sSearchResultBlock_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchResultBlock_source})
-var sSearchResultBlock_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchResultBlock_title})
-var sSearchResultBlock_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_SearchResultContentBlocks, Members: &m_SearchResultContentBlocks, Type: smithy.ShapeTypeList, Ext: &eSearchResultBlock_content})
-var sSearchResultBlock_citations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "citations", ID: &iCitationsConfig, Members: &mCitationsConfig, Type: smithy.ShapeTypeStructure, Ext: &eSearchResultBlock_citations})
-var sSearchResultContentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchResultContentBlock, Members: &mSearchResultContentBlock, Type: smithy.ShapeTypeStructure, Ext: &eSearchResultContentBlock})
-var sSearchResultContentBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchResultContentBlock_text})
-var s_SearchResultContentBlocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchResultContentBlocks, Members: &m_SearchResultContentBlocks, Type: smithy.ShapeTypeList, Ext: &e_SearchResultContentBlocks})
-var s_SearchResultContentBlocks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchResultContentBlock, Members: &mSearchResultContentBlock, Type: smithy.ShapeTypeStructure, Ext: &e_SearchResultContentBlocks_member})
-var sSearchResultLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchResultLocation, Members: &mSearchResultLocation, Type: smithy.ShapeTypeStructure, Ext: &eSearchResultLocation})
-var sSearchResultLocation_searchResultIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchResultIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchResultLocation_searchResultIndex})
-var sSearchResultLocation_start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "start", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchResultLocation_start})
-var sSearchResultLocation_end = smithy.NewStaticSchema(smithy.StaticSchema{Member: "end", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchResultLocation_end})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceTier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceTier, Members: &mServiceTier, Type: smithy.ShapeTypeStructure, Ext: &eServiceTier})
-var sServiceTier_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iServiceTierType, Members: &mServiceTierType, Type: smithy.ShapeTypeEnum, Ext: &eServiceTier_type})
-var sServiceTierType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceTierType, Members: &mServiceTierType, Type: smithy.ShapeTypeEnum, Ext: &eServiceTierType})
-var sServiceTierType_PRIORITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIORITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceTierType_PRIORITY})
-var sServiceTierType_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceTierType_DEFAULT})
-var sServiceTierType_FLEX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLEX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceTierType_FLEX})
-var sServiceTierType_RESERVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESERVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceTierType_RESERVED})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var sSortAsyncInvocationBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortAsyncInvocationBy, Members: &mSortAsyncInvocationBy, Type: smithy.ShapeTypeEnum, Ext: &eSortAsyncInvocationBy})
-var sSortAsyncInvocationBy_SUBMISSION_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBMISSION_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortAsyncInvocationBy_SUBMISSION_TIME})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASCENDING})
-var sSortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESCENDING})
-var sSpecificToolChoice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpecificToolChoice, Members: &mSpecificToolChoice, Type: smithy.ShapeTypeStructure, Ext: &eSpecificToolChoice})
-var sSpecificToolChoice_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ToolName, Type: smithy.ShapeTypeString, Ext: &eSpecificToolChoice_name})
-var s_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusCode, Type: smithy.ShapeTypeInteger, Ext: &e_StatusCode})
-var sStopReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopReason, Members: &mStopReason, Type: smithy.ShapeTypeEnum, Ext: &eStopReason})
-var sStopReason_END_TURN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END_TURN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_END_TURN})
-var sStopReason_TOOL_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOOL_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_TOOL_USE})
-var sStopReason_MAX_TOKENS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX_TOKENS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_MAX_TOKENS})
-var sStopReason_STOP_SEQUENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOP_SEQUENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_STOP_SEQUENCE})
-var sStopReason_GUARDRAIL_INTERVENED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GUARDRAIL_INTERVENED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_GUARDRAIL_INTERVENED})
-var sStopReason_CONTENT_FILTERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTENT_FILTERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_CONTENT_FILTERED})
-var sStopReason_MALFORMED_MODEL_OUTPUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MALFORMED_MODEL_OUTPUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_MALFORMED_MODEL_OUTPUT})
-var sStopReason_MALFORMED_TOOL_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MALFORMED_TOOL_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_MALFORMED_TOOL_USE})
-var sStopReason_MODEL_CONTEXT_WINDOW_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODEL_CONTEXT_WINDOW_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_MODEL_CONTEXT_WINDOW_EXCEEDED})
-var sSystemContentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemContentBlock, Members: &mSystemContentBlock, Type: smithy.ShapeTypeUnion, Ext: &eSystemContentBlock})
-var sSystemContentBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSystemContentBlock_text})
-var sSystemContentBlock_guardContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardContent", ID: &iGuardrailConverseContentBlock, Members: &mGuardrailConverseContentBlock, Type: smithy.ShapeTypeUnion, Ext: &eSystemContentBlock_guardContent})
-var sSystemContentBlock_cachePoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cachePoint", ID: &iCachePointBlock, Members: &mCachePointBlock, Type: smithy.ShapeTypeStructure, Ext: &eSystemContentBlock_cachePoint})
-var s_SystemContentBlocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemContentBlocks, Members: &m_SystemContentBlocks, Type: smithy.ShapeTypeList, Ext: &e_SystemContentBlocks})
-var s_SystemContentBlocks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSystemContentBlock, Members: &mSystemContentBlock, Type: smithy.ShapeTypeUnion, Ext: &e_SystemContentBlocks_member})
-var sSystemTool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemTool, Members: &mSystemTool, Type: smithy.ShapeTypeStructure, Ext: &eSystemTool})
-var sSystemTool_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ToolName, Type: smithy.ShapeTypeString, Ext: &eSystemTool_name})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TextCharactersGuarded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextCharactersGuarded, Type: smithy.ShapeTypeInteger, Ext: &e_TextCharactersGuarded})
-var s_TextCharactersTotal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextCharactersTotal, Type: smithy.ShapeTypeInteger, Ext: &e_TextCharactersTotal})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Traits: &t29, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTokenUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTokenUsage, Members: &mTokenUsage, Type: smithy.ShapeTypeStructure, Ext: &eTokenUsage})
-var sTokenUsage_inputTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputTokens", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTokenUsage_inputTokens})
-var sTokenUsage_outputTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputTokens", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTokenUsage_outputTokens})
-var sTokenUsage_totalTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalTokens", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTokenUsage_totalTokens})
-var sTokenUsage_cacheReadInputTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheReadInputTokens", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTokenUsage_cacheReadInputTokens})
-var sTokenUsage_cacheWriteInputTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheWriteInputTokens", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTokenUsage_cacheWriteInputTokens})
-var sTokenUsage_cacheDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheDetails", ID: &i_CacheDetailsList, Members: &m_CacheDetailsList, Type: smithy.ShapeTypeList, Ext: &eTokenUsage_cacheDetails})
-var sTool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTool, Members: &mTool, Type: smithy.ShapeTypeUnion, Ext: &eTool})
-var sTool_toolSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolSpec", ID: &iToolSpecification, Members: &mToolSpecification, Type: smithy.ShapeTypeStructure, Ext: &eTool_toolSpec})
-var sTool_systemTool = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemTool", ID: &iSystemTool, Members: &mSystemTool, Type: smithy.ShapeTypeStructure, Ext: &eTool_systemTool})
-var sTool_cachePoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cachePoint", ID: &iCachePointBlock, Members: &mCachePointBlock, Type: smithy.ShapeTypeStructure, Ext: &eTool_cachePoint})
-var sToolAdditionBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolAdditionBlock, Members: &mToolAdditionBlock, Type: smithy.ShapeTypeStructure, Ext: &eToolAdditionBlock})
-var sToolAdditionBlock_tool = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tool", ID: &iToolReference, Members: &mToolReference, Type: smithy.ShapeTypeStructure, Ext: &eToolAdditionBlock_tool})
-var sToolChoice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolChoice, Members: &mToolChoice, Type: smithy.ShapeTypeUnion, Ext: &eToolChoice})
-var sToolChoice_auto = smithy.NewStaticSchema(smithy.StaticSchema{Member: "auto", ID: &iAutoToolChoice, Type: smithy.ShapeTypeStructure, Ext: &eToolChoice_auto})
-var sToolChoice_any = smithy.NewStaticSchema(smithy.StaticSchema{Member: "any", ID: &iAnyToolChoice, Type: smithy.ShapeTypeStructure, Ext: &eToolChoice_any})
-var sToolChoice_tool = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tool", ID: &iSpecificToolChoice, Members: &mSpecificToolChoice, Type: smithy.ShapeTypeStructure, Ext: &eToolChoice_tool})
-var sToolConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolConfiguration, Members: &mToolConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eToolConfiguration})
-var sToolConfiguration_tools = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tools", ID: &i_Tools, Members: &m_Tools, Type: smithy.ShapeTypeList, Ext: &eToolConfiguration_tools})
-var sToolConfiguration_toolChoice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolChoice", ID: &iToolChoice, Members: &mToolChoice, Type: smithy.ShapeTypeUnion, Ext: &eToolConfiguration_toolChoice})
-var sToolInputSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolInputSchema, Members: &mToolInputSchema, Type: smithy.ShapeTypeUnion, Ext: &eToolInputSchema})
-var sToolInputSchema_json = smithy.NewStaticSchema(smithy.StaticSchema{Member: "json", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eToolInputSchema_json})
-var s_ToolName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToolName, Type: smithy.ShapeTypeString, Ext: &e_ToolName})
-var sToolReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolReference, Members: &mToolReference, Type: smithy.ShapeTypeStructure, Ext: &eToolReference})
-var sToolReference_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eToolReference_type})
-var sToolReference_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eToolReference_name})
-var sToolReference_serverName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serverName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eToolReference_serverName})
-var sToolRemovalBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolRemovalBlock, Members: &mToolRemovalBlock, Type: smithy.ShapeTypeStructure, Ext: &eToolRemovalBlock})
-var sToolRemovalBlock_tool = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tool", ID: &iToolReference, Members: &mToolReference, Type: smithy.ShapeTypeStructure, Ext: &eToolRemovalBlock_tool})
-var sToolResultBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolResultBlock, Members: &mToolResultBlock, Type: smithy.ShapeTypeStructure, Ext: &eToolResultBlock})
-var sToolResultBlock_toolUseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolUseId", ID: &i_ToolUseId, Type: smithy.ShapeTypeString, Ext: &eToolResultBlock_toolUseId})
-var sToolResultBlock_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_ToolResultContentBlocks, Members: &m_ToolResultContentBlocks, Type: smithy.ShapeTypeList, Ext: &eToolResultBlock_content})
-var sToolResultBlock_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iToolResultStatus, Members: &mToolResultStatus, Type: smithy.ShapeTypeEnum, Ext: &eToolResultBlock_status})
-var sToolResultBlock_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eToolResultBlock_type})
-var sToolResultBlockDelta = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolResultBlockDelta, Members: &mToolResultBlockDelta, Type: smithy.ShapeTypeUnion, Ext: &eToolResultBlockDelta})
-var sToolResultBlockDelta_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eToolResultBlockDelta_text})
-var sToolResultBlockDelta_json = smithy.NewStaticSchema(smithy.StaticSchema{Member: "json", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eToolResultBlockDelta_json})
-var s_ToolResultBlocksDelta = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToolResultBlocksDelta, Members: &m_ToolResultBlocksDelta, Type: smithy.ShapeTypeList, Ext: &e_ToolResultBlocksDelta})
-var s_ToolResultBlocksDelta_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iToolResultBlockDelta, Members: &mToolResultBlockDelta, Type: smithy.ShapeTypeUnion, Ext: &e_ToolResultBlocksDelta_member})
-var sToolResultBlockStart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolResultBlockStart, Members: &mToolResultBlockStart, Type: smithy.ShapeTypeStructure, Ext: &eToolResultBlockStart})
-var sToolResultBlockStart_toolUseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolUseId", ID: &i_ToolUseId, Type: smithy.ShapeTypeString, Ext: &eToolResultBlockStart_toolUseId})
-var sToolResultBlockStart_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eToolResultBlockStart_type})
-var sToolResultBlockStart_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iToolResultStatus, Members: &mToolResultStatus, Type: smithy.ShapeTypeEnum, Ext: &eToolResultBlockStart_status})
-var sToolResultContentBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolResultContentBlock, Members: &mToolResultContentBlock, Type: smithy.ShapeTypeUnion, Ext: &eToolResultContentBlock})
-var sToolResultContentBlock_json = smithy.NewStaticSchema(smithy.StaticSchema{Member: "json", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eToolResultContentBlock_json})
-var sToolResultContentBlock_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eToolResultContentBlock_text})
-var sToolResultContentBlock_image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "image", ID: &iImageBlock, Members: &mImageBlock, Type: smithy.ShapeTypeStructure, Ext: &eToolResultContentBlock_image})
-var sToolResultContentBlock_document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "document", ID: &iDocumentBlock, Members: &mDocumentBlock, Type: smithy.ShapeTypeStructure, Ext: &eToolResultContentBlock_document})
-var sToolResultContentBlock_video = smithy.NewStaticSchema(smithy.StaticSchema{Member: "video", ID: &iVideoBlock, Members: &mVideoBlock, Type: smithy.ShapeTypeStructure, Ext: &eToolResultContentBlock_video})
-var sToolResultContentBlock_searchResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchResult", ID: &iSearchResultBlock, Members: &mSearchResultBlock, Type: smithy.ShapeTypeStructure, Ext: &eToolResultContentBlock_searchResult})
-var s_ToolResultContentBlocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToolResultContentBlocks, Members: &m_ToolResultContentBlocks, Type: smithy.ShapeTypeList, Ext: &e_ToolResultContentBlocks})
-var s_ToolResultContentBlocks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iToolResultContentBlock, Members: &mToolResultContentBlock, Type: smithy.ShapeTypeUnion, Ext: &e_ToolResultContentBlocks_member})
-var sToolResultStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolResultStatus, Members: &mToolResultStatus, Type: smithy.ShapeTypeEnum, Ext: &eToolResultStatus})
-var sToolResultStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eToolResultStatus_SUCCESS})
-var sToolResultStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eToolResultStatus_ERROR})
-var s_Tools = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tools, Members: &m_Tools, Type: smithy.ShapeTypeList, Ext: &e_Tools})
-var s_Tools_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTool, Members: &mTool, Type: smithy.ShapeTypeUnion, Ext: &e_Tools_member})
-var sToolSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolSpecification, Members: &mToolSpecification, Type: smithy.ShapeTypeStructure, Ext: &eToolSpecification})
-var sToolSpecification_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ToolName, Type: smithy.ShapeTypeString, Ext: &eToolSpecification_name})
-var sToolSpecification_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eToolSpecification_description})
-var sToolSpecification_inputSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSchema", ID: &iToolInputSchema, Members: &mToolInputSchema, Type: smithy.ShapeTypeUnion, Ext: &eToolSpecification_inputSchema})
-var sToolSpecification_strict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strict", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eToolSpecification_strict})
-var sToolUseBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolUseBlock, Members: &mToolUseBlock, Type: smithy.ShapeTypeStructure, Ext: &eToolUseBlock})
-var sToolUseBlock_toolUseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolUseId", ID: &i_ToolUseId, Type: smithy.ShapeTypeString, Ext: &eToolUseBlock_toolUseId})
-var sToolUseBlock_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ToolName, Type: smithy.ShapeTypeString, Ext: &eToolUseBlock_name})
-var sToolUseBlock_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eToolUseBlock_input})
-var sToolUseBlock_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iToolUseType, Members: &mToolUseType, Type: smithy.ShapeTypeEnum, Ext: &eToolUseBlock_type})
-var sToolUseBlockDelta = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolUseBlockDelta, Members: &mToolUseBlockDelta, Type: smithy.ShapeTypeStructure, Ext: &eToolUseBlockDelta})
-var sToolUseBlockDelta_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eToolUseBlockDelta_input})
-var sToolUseBlockStart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolUseBlockStart, Members: &mToolUseBlockStart, Type: smithy.ShapeTypeStructure, Ext: &eToolUseBlockStart})
-var sToolUseBlockStart_toolUseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolUseId", ID: &i_ToolUseId, Type: smithy.ShapeTypeString, Ext: &eToolUseBlockStart_toolUseId})
-var sToolUseBlockStart_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ToolName, Type: smithy.ShapeTypeString, Ext: &eToolUseBlockStart_name})
-var sToolUseBlockStart_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iToolUseType, Members: &mToolUseType, Type: smithy.ShapeTypeEnum, Ext: &eToolUseBlockStart_type})
-var s_ToolUseId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToolUseId, Type: smithy.ShapeTypeString, Ext: &e_ToolUseId})
-var sToolUseType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolUseType, Members: &mToolUseType, Type: smithy.ShapeTypeEnum, Ext: &eToolUseType})
-var sToolUseType_SERVER_TOOL_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_TOOL_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eToolUseType_SERVER_TOOL_USE})
-var sTrace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrace, Members: &mTrace, Type: smithy.ShapeTypeEnum, Ext: &eTrace})
-var sTrace_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrace_ENABLED})
-var sTrace_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrace_DISABLED})
-var sTrace_ENABLED_FULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED_FULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrace_ENABLED_FULL})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sVideoBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVideoBlock, Members: &mVideoBlock, Type: smithy.ShapeTypeStructure, Ext: &eVideoBlock})
-var sVideoBlock_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iVideoFormat, Members: &mVideoFormat, Type: smithy.ShapeTypeEnum, Ext: &eVideoBlock_format})
-var sVideoBlock_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iVideoSource, Members: &mVideoSource, Type: smithy.ShapeTypeUnion, Ext: &eVideoBlock_source})
-var sVideoFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVideoFormat, Members: &mVideoFormat, Type: smithy.ShapeTypeEnum, Ext: &eVideoFormat})
-var sVideoFormat_MKV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MKV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVideoFormat_MKV})
-var sVideoFormat_MOV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MOV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVideoFormat_MOV})
-var sVideoFormat_MP4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MP4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVideoFormat_MP4})
-var sVideoFormat_WEBM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVideoFormat_WEBM})
-var sVideoFormat_FLV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVideoFormat_FLV})
-var sVideoFormat_MPEG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MPEG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVideoFormat_MPEG})
-var sVideoFormat_MPG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MPG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVideoFormat_MPG})
-var sVideoFormat_WMV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WMV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVideoFormat_WMV})
-var sVideoFormat_THREE_GP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THREE_GP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVideoFormat_THREE_GP})
-var sVideoSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVideoSource, Members: &mVideoSource, Type: smithy.ShapeTypeUnion, Ext: &eVideoSource})
-var sVideoSource_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eVideoSource_bytes})
-var sVideoSource_s3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Location", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eVideoSource_s3Location})
-var sWebLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebLocation, Members: &mWebLocation, Type: smithy.ShapeTypeStructure, Ext: &eWebLocation})
-var sWebLocation_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWebLocation_url})
-var sWebLocation_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWebLocation_domain})
-var sApplyGuardrailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplyGuardrailRequest, Members: &mApplyGuardrailRequest, Type: smithy.ShapeTypeStructure, Ext: &eApplyGuardrailRequest})
-var sApplyGuardrailRequest_guardrailIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailIdentifier", ID: &i_GuardrailIdentifier, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eApplyGuardrailRequest_guardrailIdentifier})
-var sApplyGuardrailRequest_guardrailVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailVersion", ID: &i_GuardrailVersion, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eApplyGuardrailRequest_guardrailVersion})
-var sApplyGuardrailRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iGuardrailContentSource, Members: &mGuardrailContentSource, Type: smithy.ShapeTypeEnum, Ext: &eApplyGuardrailRequest_source})
-var sApplyGuardrailRequest_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_GuardrailContentBlockList, Members: &m_GuardrailContentBlockList, Type: smithy.ShapeTypeList, Ext: &eApplyGuardrailRequest_content})
-var sApplyGuardrailRequest_outputScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputScope", ID: &iGuardrailOutputScope, Members: &mGuardrailOutputScope, Type: smithy.ShapeTypeEnum, Ext: &eApplyGuardrailRequest_outputScope})
-var sApplyGuardrailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplyGuardrailResponse, Members: &mApplyGuardrailResponse, Type: smithy.ShapeTypeStructure, Ext: &eApplyGuardrailResponse})
-var sApplyGuardrailResponse_usage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usage", ID: &iGuardrailUsage, Members: &mGuardrailUsage, Type: smithy.ShapeTypeStructure, Ext: &eApplyGuardrailResponse_usage})
-var sApplyGuardrailResponse_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iGuardrailAction, Members: &mGuardrailAction, Type: smithy.ShapeTypeEnum, Ext: &eApplyGuardrailResponse_action})
-var sApplyGuardrailResponse_actionReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplyGuardrailResponse_actionReason})
-var sApplyGuardrailResponse_outputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputs", ID: &i_GuardrailOutputContentList, Members: &m_GuardrailOutputContentList, Type: smithy.ShapeTypeList, Ext: &eApplyGuardrailResponse_outputs})
-var sApplyGuardrailResponse_assessments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assessments", ID: &i_GuardrailAssessmentList, Members: &m_GuardrailAssessmentList, Type: smithy.ShapeTypeList, Ext: &eApplyGuardrailResponse_assessments})
-var sApplyGuardrailResponse_guardrailCoverage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailCoverage", ID: &iGuardrailCoverage, Members: &mGuardrailCoverage, Type: smithy.ShapeTypeStructure, Ext: &eApplyGuardrailResponse_guardrailCoverage})
-var sConverseRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseRequest, Members: &mConverseRequest, Type: smithy.ShapeTypeStructure, Ext: &eConverseRequest})
-var sConverseRequest_modelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelId", ID: &i_ConversationalModelId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eConverseRequest_modelId})
-var sConverseRequest_messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messages", ID: &i_Messages, Members: &m_Messages, Type: smithy.ShapeTypeList, Ext: &eConverseRequest_messages})
-var sConverseRequest_system = smithy.NewStaticSchema(smithy.StaticSchema{Member: "system", ID: &i_SystemContentBlocks, Members: &m_SystemContentBlocks, Type: smithy.ShapeTypeList, Ext: &eConverseRequest_system})
-var sConverseRequest_inferenceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inferenceConfig", ID: &iInferenceConfiguration, Members: &mInferenceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseRequest_inferenceConfig})
-var sConverseRequest_toolConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolConfig", ID: &iToolConfiguration, Members: &mToolConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseRequest_toolConfig})
-var sConverseRequest_guardrailConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailConfig", ID: &iGuardrailConfiguration, Members: &mGuardrailConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseRequest_guardrailConfig})
-var sConverseRequest_projectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectIdentifier", ID: &i_ProjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eConverseRequest_projectIdentifier})
-var sConverseRequest_additionalModelRequestFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalModelRequestFields", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eConverseRequest_additionalModelRequestFields})
-var sConverseRequest_promptVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promptVariables", ID: &i_PromptVariableMap, Members: &m_PromptVariableMap, Traits: &t13, Type: smithy.ShapeTypeMap, Ext: &eConverseRequest_promptVariables})
-var sConverseRequest_additionalModelResponseFieldPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalModelResponseFieldPaths", ID: &i_AdditionalModelResponseFieldPaths, Members: &m_AdditionalModelResponseFieldPaths, Type: smithy.ShapeTypeList, Ext: &eConverseRequest_additionalModelResponseFieldPaths})
-var sConverseRequest_requestMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestMetadata", ID: &i_RequestMetadata, Members: &m_RequestMetadata, Traits: &t13, Type: smithy.ShapeTypeMap, Ext: &eConverseRequest_requestMetadata})
-var sConverseRequest_performanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performanceConfig", ID: &iPerformanceConfiguration, Members: &mPerformanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseRequest_performanceConfig})
-var sConverseRequest_serviceTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTier", ID: &iServiceTier, Members: &mServiceTier, Type: smithy.ShapeTypeStructure, Ext: &eConverseRequest_serviceTier})
-var sConverseRequest_outputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConfig", ID: &iOutputConfig, Members: &mOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eConverseRequest_outputConfig})
-var sConverseResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseResponse, Members: &mConverseResponse, Type: smithy.ShapeTypeStructure, Ext: &eConverseResponse})
-var sConverseResponse_output = smithy.NewStaticSchema(smithy.StaticSchema{Member: "output", ID: &iConverseOutput, Members: &mConverseOutput, Type: smithy.ShapeTypeUnion, Ext: &eConverseResponse_output})
-var sConverseResponse_stopReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stopReason", ID: &iStopReason, Members: &mStopReason, Type: smithy.ShapeTypeEnum, Ext: &eConverseResponse_stopReason})
-var sConverseResponse_usage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usage", ID: &iTokenUsage, Members: &mTokenUsage, Type: smithy.ShapeTypeStructure, Ext: &eConverseResponse_usage})
-var sConverseResponse_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &iConverseMetrics, Members: &mConverseMetrics, Type: smithy.ShapeTypeStructure, Ext: &eConverseResponse_metrics})
-var sConverseResponse_additionalModelResponseFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalModelResponseFields", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eConverseResponse_additionalModelResponseFields})
-var sConverseResponse_trace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trace", ID: &iConverseTrace, Members: &mConverseTrace, Type: smithy.ShapeTypeStructure, Ext: &eConverseResponse_trace})
-var sConverseResponse_performanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performanceConfig", ID: &iPerformanceConfiguration, Members: &mPerformanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseResponse_performanceConfig})
-var sConverseResponse_serviceTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTier", ID: &iServiceTier, Members: &mServiceTier, Type: smithy.ShapeTypeStructure, Ext: &eConverseResponse_serviceTier})
-var sConverseStreamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseStreamRequest, Members: &mConverseStreamRequest, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamRequest})
-var sConverseStreamRequest_modelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelId", ID: &i_ConversationalModelId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eConverseStreamRequest_modelId})
-var sConverseStreamRequest_messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messages", ID: &i_Messages, Members: &m_Messages, Type: smithy.ShapeTypeList, Ext: &eConverseStreamRequest_messages})
-var sConverseStreamRequest_system = smithy.NewStaticSchema(smithy.StaticSchema{Member: "system", ID: &i_SystemContentBlocks, Members: &m_SystemContentBlocks, Type: smithy.ShapeTypeList, Ext: &eConverseStreamRequest_system})
-var sConverseStreamRequest_inferenceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inferenceConfig", ID: &iInferenceConfiguration, Members: &mInferenceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamRequest_inferenceConfig})
-var sConverseStreamRequest_toolConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolConfig", ID: &iToolConfiguration, Members: &mToolConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamRequest_toolConfig})
-var sConverseStreamRequest_guardrailConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailConfig", ID: &iGuardrailStreamConfiguration, Members: &mGuardrailStreamConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamRequest_guardrailConfig})
-var sConverseStreamRequest_projectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectIdentifier", ID: &i_ProjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eConverseStreamRequest_projectIdentifier})
-var sConverseStreamRequest_additionalModelRequestFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalModelRequestFields", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eConverseStreamRequest_additionalModelRequestFields})
-var sConverseStreamRequest_promptVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promptVariables", ID: &i_PromptVariableMap, Members: &m_PromptVariableMap, Traits: &t13, Type: smithy.ShapeTypeMap, Ext: &eConverseStreamRequest_promptVariables})
-var sConverseStreamRequest_additionalModelResponseFieldPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalModelResponseFieldPaths", ID: &i_AdditionalModelResponseFieldPaths, Members: &m_AdditionalModelResponseFieldPaths, Type: smithy.ShapeTypeList, Ext: &eConverseStreamRequest_additionalModelResponseFieldPaths})
-var sConverseStreamRequest_requestMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestMetadata", ID: &i_RequestMetadata, Members: &m_RequestMetadata, Traits: &t13, Type: smithy.ShapeTypeMap, Ext: &eConverseStreamRequest_requestMetadata})
-var sConverseStreamRequest_performanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performanceConfig", ID: &iPerformanceConfiguration, Members: &mPerformanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamRequest_performanceConfig})
-var sConverseStreamRequest_serviceTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTier", ID: &iServiceTier, Members: &mServiceTier, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamRequest_serviceTier})
-var sConverseStreamRequest_outputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConfig", ID: &iOutputConfig, Members: &mOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamRequest_outputConfig})
-var sConverseStreamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConverseStreamResponse, Members: &mConverseStreamResponse, Type: smithy.ShapeTypeStructure, Ext: &eConverseStreamResponse})
-var sConverseStreamResponse_stream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stream", ID: &iConverseStreamOutput, Members: &mConverseStreamOutput, Traits: &t31, Type: smithy.ShapeTypeUnion, Ext: &eConverseStreamResponse_stream})
-var sCountTokensRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountTokensRequest, Members: &mCountTokensRequest, Type: smithy.ShapeTypeStructure, Ext: &eCountTokensRequest})
-var sCountTokensRequest_modelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelId", ID: &i_FoundationModelVersionIdentifier, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eCountTokensRequest_modelId})
-var sCountTokensRequest_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &iCountTokensInput, Members: &mCountTokensInput, Type: smithy.ShapeTypeUnion, Ext: &eCountTokensRequest_input})
-var sCountTokensResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountTokensResponse, Members: &mCountTokensResponse, Type: smithy.ShapeTypeStructure, Ext: &eCountTokensResponse})
-var sCountTokensResponse_inputTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputTokens", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCountTokensResponse_inputTokens})
-var sGetAsyncInvokeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAsyncInvokeRequest, Members: &mGetAsyncInvokeRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAsyncInvokeRequest})
-var sGetAsyncInvokeRequest_invocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invocationArn", ID: &i_InvocationArn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetAsyncInvokeRequest_invocationArn})
-var sGetAsyncInvokeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAsyncInvokeResponse, Members: &mGetAsyncInvokeResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAsyncInvokeResponse})
-var sGetAsyncInvokeResponse_invocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invocationArn", ID: &i_InvocationArn, Type: smithy.ShapeTypeString, Ext: &eGetAsyncInvokeResponse_invocationArn})
-var sGetAsyncInvokeResponse_modelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelArn", ID: &i_AsyncInvokeArn, Type: smithy.ShapeTypeString, Ext: &eGetAsyncInvokeResponse_modelArn})
-var sGetAsyncInvokeResponse_clientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientRequestToken", ID: &i_AsyncInvokeIdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eGetAsyncInvokeResponse_clientRequestToken})
-var sGetAsyncInvokeResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAsyncInvokeStatus, Members: &mAsyncInvokeStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetAsyncInvokeResponse_status})
-var sGetAsyncInvokeResponse_failureMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureMessage", ID: &i_AsyncInvokeMessage, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eGetAsyncInvokeResponse_failureMessage})
-var sGetAsyncInvokeResponse_submitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submitTime", ID: &i_Timestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAsyncInvokeResponse_submitTime})
-var sGetAsyncInvokeResponse_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &i_Timestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAsyncInvokeResponse_lastModifiedTime})
-var sGetAsyncInvokeResponse_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAsyncInvokeResponse_endTime})
-var sGetAsyncInvokeResponse_outputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputDataConfig", ID: &iAsyncInvokeOutputDataConfig, Members: &mAsyncInvokeOutputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eGetAsyncInvokeResponse_outputDataConfig})
-var sInvokeGuardrailChecksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeGuardrailChecksRequest, Members: &mInvokeGuardrailChecksRequest, Type: smithy.ShapeTypeStructure, Ext: &eInvokeGuardrailChecksRequest})
-var sInvokeGuardrailChecksRequest_messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messages", ID: &i_GuardrailChecksMessageList, Members: &m_GuardrailChecksMessageList, Type: smithy.ShapeTypeList, Ext: &eInvokeGuardrailChecksRequest_messages})
-var sInvokeGuardrailChecksRequest_checks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checks", ID: &iGuardrailChecksConfig, Members: &mGuardrailChecksConfig, Type: smithy.ShapeTypeStructure, Ext: &eInvokeGuardrailChecksRequest_checks})
-var sInvokeGuardrailChecksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeGuardrailChecksResponse, Members: &mInvokeGuardrailChecksResponse, Type: smithy.ShapeTypeStructure, Ext: &eInvokeGuardrailChecksResponse})
-var sInvokeGuardrailChecksResponse_results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "results", ID: &iGuardrailChecksResults, Members: &mGuardrailChecksResults, Type: smithy.ShapeTypeStructure, Ext: &eInvokeGuardrailChecksResponse_results})
-var sInvokeGuardrailChecksResponse_usage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usage", ID: &iGuardrailChecksUsageResults, Members: &mGuardrailChecksUsageResults, Type: smithy.ShapeTypeStructure, Ext: &eInvokeGuardrailChecksResponse_usage})
-var sInvokeModelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelRequest, Members: &mInvokeModelRequest, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelRequest})
-var sInvokeModelRequest_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_Body, Traits: &t32, Type: smithy.ShapeTypeBlob, Ext: &eInvokeModelRequest_body})
-var sInvokeModelRequest_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_MimeType, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eInvokeModelRequest_contentType})
-var sInvokeModelRequest_accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accept", ID: &i_MimeType, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eInvokeModelRequest_accept})
-var sInvokeModelRequest_modelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelId", ID: &i_InvokeModelIdentifier, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eInvokeModelRequest_modelId})
-var sInvokeModelRequest_trace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trace", ID: &iTrace, Members: &mTrace, Traits: &t35, Type: smithy.ShapeTypeEnum, Ext: &eInvokeModelRequest_trace})
-var sInvokeModelRequest_guardrailIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailIdentifier", ID: &i_GuardrailIdentifier, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eInvokeModelRequest_guardrailIdentifier})
-var sInvokeModelRequest_guardrailVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailVersion", ID: &i_GuardrailVersion, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eInvokeModelRequest_guardrailVersion})
-var sInvokeModelRequest_performanceConfigLatency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performanceConfigLatency", ID: &iPerformanceConfigLatency, Members: &mPerformanceConfigLatency, Traits: &t38, Type: smithy.ShapeTypeEnum, Ext: &eInvokeModelRequest_performanceConfigLatency})
-var sInvokeModelRequest_serviceTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTier", ID: &iServiceTierType, Members: &mServiceTierType, Traits: &t39, Type: smithy.ShapeTypeEnum, Ext: &eInvokeModelRequest_serviceTier})
-var sInvokeModelRequest_requestMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestMetadata", ID: &i_RequestMetadataJson, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eInvokeModelRequest_requestMetadata})
-var sInvokeModelRequest_projectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectIdentifier", ID: &i_ProjectIdentifier, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eInvokeModelRequest_projectIdentifier})
-var sInvokeModelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelResponse, Members: &mInvokeModelResponse, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelResponse})
-var sInvokeModelResponse_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_Body, Traits: &t32, Type: smithy.ShapeTypeBlob, Ext: &eInvokeModelResponse_body})
-var sInvokeModelResponse_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_MimeType, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eInvokeModelResponse_contentType})
-var sInvokeModelResponse_performanceConfigLatency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performanceConfigLatency", ID: &iPerformanceConfigLatency, Members: &mPerformanceConfigLatency, Traits: &t38, Type: smithy.ShapeTypeEnum, Ext: &eInvokeModelResponse_performanceConfigLatency})
-var sInvokeModelResponse_serviceTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTier", ID: &iServiceTierType, Members: &mServiceTierType, Traits: &t39, Type: smithy.ShapeTypeEnum, Ext: &eInvokeModelResponse_serviceTier})
-var sInvokeModelWithBidirectionalStreamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelWithBidirectionalStreamRequest, Members: &mInvokeModelWithBidirectionalStreamRequest, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithBidirectionalStreamRequest})
-var sInvokeModelWithBidirectionalStreamRequest_modelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelId", ID: &i_InvokeModelIdentifier, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eInvokeModelWithBidirectionalStreamRequest_modelId})
-var sInvokeModelWithBidirectionalStreamRequest_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &iInvokeModelWithBidirectionalStreamInput, Members: &mInvokeModelWithBidirectionalStreamInput, Traits: &t31, Type: smithy.ShapeTypeUnion, Ext: &eInvokeModelWithBidirectionalStreamRequest_body})
-var sInvokeModelWithBidirectionalStreamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelWithBidirectionalStreamResponse, Members: &mInvokeModelWithBidirectionalStreamResponse, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithBidirectionalStreamResponse})
-var sInvokeModelWithBidirectionalStreamResponse_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &iInvokeModelWithBidirectionalStreamOutput, Members: &mInvokeModelWithBidirectionalStreamOutput, Traits: &t31, Type: smithy.ShapeTypeUnion, Ext: &eInvokeModelWithBidirectionalStreamResponse_body})
-var sInvokeModelWithResponseStreamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelWithResponseStreamRequest, Members: &mInvokeModelWithResponseStreamRequest, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithResponseStreamRequest})
-var sInvokeModelWithResponseStreamRequest_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_Body, Traits: &t32, Type: smithy.ShapeTypeBlob, Ext: &eInvokeModelWithResponseStreamRequest_body})
-var sInvokeModelWithResponseStreamRequest_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_MimeType, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eInvokeModelWithResponseStreamRequest_contentType})
-var sInvokeModelWithResponseStreamRequest_accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accept", ID: &i_MimeType, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eInvokeModelWithResponseStreamRequest_accept})
-var sInvokeModelWithResponseStreamRequest_modelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelId", ID: &i_InvokeModelIdentifier, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eInvokeModelWithResponseStreamRequest_modelId})
-var sInvokeModelWithResponseStreamRequest_trace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trace", ID: &iTrace, Members: &mTrace, Traits: &t35, Type: smithy.ShapeTypeEnum, Ext: &eInvokeModelWithResponseStreamRequest_trace})
-var sInvokeModelWithResponseStreamRequest_guardrailIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailIdentifier", ID: &i_GuardrailIdentifier, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eInvokeModelWithResponseStreamRequest_guardrailIdentifier})
-var sInvokeModelWithResponseStreamRequest_guardrailVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "guardrailVersion", ID: &i_GuardrailVersion, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eInvokeModelWithResponseStreamRequest_guardrailVersion})
-var sInvokeModelWithResponseStreamRequest_performanceConfigLatency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performanceConfigLatency", ID: &iPerformanceConfigLatency, Members: &mPerformanceConfigLatency, Traits: &t38, Type: smithy.ShapeTypeEnum, Ext: &eInvokeModelWithResponseStreamRequest_performanceConfigLatency})
-var sInvokeModelWithResponseStreamRequest_serviceTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTier", ID: &iServiceTierType, Members: &mServiceTierType, Traits: &t39, Type: smithy.ShapeTypeEnum, Ext: &eInvokeModelWithResponseStreamRequest_serviceTier})
-var sInvokeModelWithResponseStreamRequest_requestMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestMetadata", ID: &i_RequestMetadataJson, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eInvokeModelWithResponseStreamRequest_requestMetadata})
-var sInvokeModelWithResponseStreamRequest_projectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectIdentifier", ID: &i_ProjectIdentifier, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eInvokeModelWithResponseStreamRequest_projectIdentifier})
-var sInvokeModelWithResponseStreamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeModelWithResponseStreamResponse, Members: &mInvokeModelWithResponseStreamResponse, Type: smithy.ShapeTypeStructure, Ext: &eInvokeModelWithResponseStreamResponse})
-var sInvokeModelWithResponseStreamResponse_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &iResponseStream, Members: &mResponseStream, Traits: &t31, Type: smithy.ShapeTypeUnion, Ext: &eInvokeModelWithResponseStreamResponse_body})
-var sInvokeModelWithResponseStreamResponse_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_MimeType, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eInvokeModelWithResponseStreamResponse_contentType})
-var sInvokeModelWithResponseStreamResponse_performanceConfigLatency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performanceConfigLatency", ID: &iPerformanceConfigLatency, Members: &mPerformanceConfigLatency, Traits: &t38, Type: smithy.ShapeTypeEnum, Ext: &eInvokeModelWithResponseStreamResponse_performanceConfigLatency})
-var sInvokeModelWithResponseStreamResponse_serviceTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTier", ID: &iServiceTierType, Members: &mServiceTierType, Traits: &t39, Type: smithy.ShapeTypeEnum, Ext: &eInvokeModelWithResponseStreamResponse_serviceTier})
-var sListAsyncInvokesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAsyncInvokesRequest, Members: &mListAsyncInvokesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAsyncInvokesRequest})
-var sListAsyncInvokesRequest_submitTimeAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submitTimeAfter", ID: &i_Timestamp, Traits: &t44, Type: smithy.ShapeTypeTimestamp, Ext: &eListAsyncInvokesRequest_submitTimeAfter})
-var sListAsyncInvokesRequest_submitTimeBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submitTimeBefore", ID: &i_Timestamp, Traits: &t45, Type: smithy.ShapeTypeTimestamp, Ext: &eListAsyncInvokesRequest_submitTimeBefore})
-var sListAsyncInvokesRequest_statusEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusEquals", ID: &iAsyncInvokeStatus, Members: &mAsyncInvokeStatus, Traits: &t46, Type: smithy.ShapeTypeEnum, Ext: &eListAsyncInvokesRequest_statusEquals})
-var sListAsyncInvokesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t47, Type: smithy.ShapeTypeInteger, Ext: &eListAsyncInvokesRequest_maxResults})
-var sListAsyncInvokesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eListAsyncInvokesRequest_nextToken})
-var sListAsyncInvokesRequest_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iSortAsyncInvocationBy, Members: &mSortAsyncInvocationBy, Traits: &t49, Type: smithy.ShapeTypeEnum, Ext: &eListAsyncInvokesRequest_sortBy})
-var sListAsyncInvokesRequest_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Traits: &t50, Type: smithy.ShapeTypeEnum, Ext: &eListAsyncInvokesRequest_sortOrder})
-var sListAsyncInvokesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAsyncInvokesResponse, Members: &mListAsyncInvokesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAsyncInvokesResponse})
-var sListAsyncInvokesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAsyncInvokesResponse_nextToken})
-var sListAsyncInvokesResponse_asyncInvokeSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "asyncInvokeSummaries", ID: &i_AsyncInvokeSummaries, Members: &m_AsyncInvokeSummaries, Type: smithy.ShapeTypeList, Ext: &eListAsyncInvokesResponse_asyncInvokeSummaries})
-var sStartAsyncInvokeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAsyncInvokeRequest, Members: &mStartAsyncInvokeRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartAsyncInvokeRequest})
-var sStartAsyncInvokeRequest_clientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientRequestToken", ID: &i_AsyncInvokeIdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eStartAsyncInvokeRequest_clientRequestToken})
-var sStartAsyncInvokeRequest_modelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelId", ID: &i_AsyncInvokeIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartAsyncInvokeRequest_modelId})
-var sStartAsyncInvokeRequest_modelInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelInput", ID: &i_ModelInputPayload, Traits: &t13, Type: smithy.ShapeTypeDocument, Ext: &eStartAsyncInvokeRequest_modelInput})
-var sStartAsyncInvokeRequest_outputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputDataConfig", ID: &iAsyncInvokeOutputDataConfig, Members: &mAsyncInvokeOutputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eStartAsyncInvokeRequest_outputDataConfig})
-var sStartAsyncInvokeRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartAsyncInvokeRequest_tags})
-var sStartAsyncInvokeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAsyncInvokeResponse, Members: &mStartAsyncInvokeResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartAsyncInvokeResponse})
-var sStartAsyncInvokeResponse_invocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invocationArn", ID: &i_InvocationArn, Type: smithy.ShapeTypeString, Ext: &eStartAsyncInvokeResponse_invocationArn})
-
-var ApplyGuardrail = &sApplyGuardrail
-
-var Converse = &sConverse
-
-var ConverseStream = &sConverseStream
-
-var CountTokens = &sCountTokens
-
-var GetAsyncInvoke = &sGetAsyncInvoke
-
-var InvokeGuardrailChecks = &sInvokeGuardrailChecks
-
-var InvokeModel = &sInvokeModel
-
-var InvokeModelWithBidirectionalStream = &sInvokeModelWithBidirectionalStream
-
-var InvokeModelWithResponseStream = &sInvokeModelWithResponseStream
-
-var ListAsyncInvokes = &sListAsyncInvokes
-
-var StartAsyncInvoke = &sStartAsyncInvoke
-
-var _AmazonBedrockFrontendService = &s_AmazonBedrockFrontendService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AccountId = &s_AccountId
-
-var _AdditionalModelResponseFieldPaths = &s_AdditionalModelResponseFieldPaths
-var _AdditionalModelResponseFieldPaths_member = &s_AdditionalModelResponseFieldPaths_member
-
-var AnyToolChoice = &sAnyToolChoice
-
-var AppliedGuardrailDetails = &sAppliedGuardrailDetails
-var AppliedGuardrailDetails_guardrailId = &sAppliedGuardrailDetails_guardrailId
-var AppliedGuardrailDetails_guardrailVersion = &sAppliedGuardrailDetails_guardrailVersion
-var AppliedGuardrailDetails_guardrailArn = &sAppliedGuardrailDetails_guardrailArn
-var AppliedGuardrailDetails_guardrailOrigin = &sAppliedGuardrailDetails_guardrailOrigin
-var AppliedGuardrailDetails_guardrailOwnership = &sAppliedGuardrailDetails_guardrailOwnership
-
-var _AsyncInvokeArn = &s_AsyncInvokeArn
-
-var _AsyncInvokeIdempotencyToken = &s_AsyncInvokeIdempotencyToken
-
-var _AsyncInvokeIdentifier = &s_AsyncInvokeIdentifier
-
-var _AsyncInvokeMessage = &s_AsyncInvokeMessage
-
-var AsyncInvokeOutputDataConfig = &sAsyncInvokeOutputDataConfig
-var AsyncInvokeOutputDataConfig_s3OutputDataConfig = &sAsyncInvokeOutputDataConfig_s3OutputDataConfig
-
-var AsyncInvokeS3OutputDataConfig = &sAsyncInvokeS3OutputDataConfig
-var AsyncInvokeS3OutputDataConfig_s3Uri = &sAsyncInvokeS3OutputDataConfig_s3Uri
-var AsyncInvokeS3OutputDataConfig_kmsKeyId = &sAsyncInvokeS3OutputDataConfig_kmsKeyId
-var AsyncInvokeS3OutputDataConfig_bucketOwner = &sAsyncInvokeS3OutputDataConfig_bucketOwner
-
-var AsyncInvokeStatus = &sAsyncInvokeStatus
-var AsyncInvokeStatus_IN_PROGRESS = &sAsyncInvokeStatus_IN_PROGRESS
-var AsyncInvokeStatus_COMPLETED = &sAsyncInvokeStatus_COMPLETED
-var AsyncInvokeStatus_FAILED = &sAsyncInvokeStatus_FAILED
-
-var _AsyncInvokeSummaries = &s_AsyncInvokeSummaries
-var _AsyncInvokeSummaries_member = &s_AsyncInvokeSummaries_member
-
-var AsyncInvokeSummary = &sAsyncInvokeSummary
-var AsyncInvokeSummary_invocationArn = &sAsyncInvokeSummary_invocationArn
-var AsyncInvokeSummary_modelArn = &sAsyncInvokeSummary_modelArn
-var AsyncInvokeSummary_clientRequestToken = &sAsyncInvokeSummary_clientRequestToken
-var AsyncInvokeSummary_status = &sAsyncInvokeSummary_status
-var AsyncInvokeSummary_failureMessage = &sAsyncInvokeSummary_failureMessage
-var AsyncInvokeSummary_submitTime = &sAsyncInvokeSummary_submitTime
-var AsyncInvokeSummary_lastModifiedTime = &sAsyncInvokeSummary_lastModifiedTime
-var AsyncInvokeSummary_endTime = &sAsyncInvokeSummary_endTime
-var AsyncInvokeSummary_outputDataConfig = &sAsyncInvokeSummary_outputDataConfig
-
-var AudioBlock = &sAudioBlock
-var AudioBlock_format = &sAudioBlock_format
-var AudioBlock_source = &sAudioBlock_source
-var AudioBlock_error = &sAudioBlock_error
-
-var AudioFormat = &sAudioFormat
-var AudioFormat_MP3 = &sAudioFormat_MP3
-var AudioFormat_OPUS = &sAudioFormat_OPUS
-var AudioFormat_WAV = &sAudioFormat_WAV
-var AudioFormat_AAC = &sAudioFormat_AAC
-var AudioFormat_FLAC = &sAudioFormat_FLAC
-var AudioFormat_MP4 = &sAudioFormat_MP4
-var AudioFormat_OGG = &sAudioFormat_OGG
-var AudioFormat_MKV = &sAudioFormat_MKV
-var AudioFormat_MKA = &sAudioFormat_MKA
-var AudioFormat_X_AAC = &sAudioFormat_X_AAC
-var AudioFormat_M4A = &sAudioFormat_M4A
-var AudioFormat_MPEG = &sAudioFormat_MPEG
-var AudioFormat_MPGA = &sAudioFormat_MPGA
-var AudioFormat_PCM = &sAudioFormat_PCM
-var AudioFormat_WEBM = &sAudioFormat_WEBM
-
-var AudioSource = &sAudioSource
-var AudioSource_bytes = &sAudioSource_bytes
-var AudioSource_s3Location = &sAudioSource_s3Location
-
-var _AutomatedReasoningRuleIdentifier = &s_AutomatedReasoningRuleIdentifier
-
-var AutoToolChoice = &sAutoToolChoice
-
-var BidirectionalInputPayloadPart = &sBidirectionalInputPayloadPart
-var BidirectionalInputPayloadPart_bytes = &sBidirectionalInputPayloadPart_bytes
-
-var BidirectionalOutputPayloadPart = &sBidirectionalOutputPayloadPart
-var BidirectionalOutputPayloadPart_bytes = &sBidirectionalOutputPayloadPart_bytes
-
-var _Body = &s_Body
-
-var CacheDetail = &sCacheDetail
-var CacheDetail_ttl = &sCacheDetail_ttl
-var CacheDetail_inputTokens = &sCacheDetail_inputTokens
-
-var _CacheDetailsList = &s_CacheDetailsList
-var _CacheDetailsList_member = &s_CacheDetailsList_member
-
-var CachePointBlock = &sCachePointBlock
-var CachePointBlock_type = &sCachePointBlock_type
-var CachePointBlock_ttl = &sCachePointBlock_ttl
-
-var CachePointType = &sCachePointType
-var CachePointType_DEFAULT = &sCachePointType_DEFAULT
-
-var CacheTTL = &sCacheTTL
-var CacheTTL_FIVE_MINUTES = &sCacheTTL_FIVE_MINUTES
-var CacheTTL_ONE_HOUR = &sCacheTTL_ONE_HOUR
-
-var Citation = &sCitation
-var Citation_title = &sCitation_title
-var Citation_source = &sCitation_source
-var Citation_sourceContent = &sCitation_sourceContent
-var Citation_location = &sCitation_location
-
-var CitationGeneratedContent = &sCitationGeneratedContent
-var CitationGeneratedContent_text = &sCitationGeneratedContent_text
-
-var _CitationGeneratedContentList = &s_CitationGeneratedContentList
-var _CitationGeneratedContentList_member = &s_CitationGeneratedContentList_member
-
-var CitationLocation = &sCitationLocation
-var CitationLocation_web = &sCitationLocation_web
-var CitationLocation_documentChar = &sCitationLocation_documentChar
-var CitationLocation_documentPage = &sCitationLocation_documentPage
-var CitationLocation_documentChunk = &sCitationLocation_documentChunk
-var CitationLocation_searchResultLocation = &sCitationLocation_searchResultLocation
-
-var _Citations = &s_Citations
-var _Citations_member = &s_Citations_member
-
-var CitationsConfig = &sCitationsConfig
-var CitationsConfig_enabled = &sCitationsConfig_enabled
-
-var CitationsContentBlock = &sCitationsContentBlock
-var CitationsContentBlock_content = &sCitationsContentBlock_content
-var CitationsContentBlock_citations = &sCitationsContentBlock_citations
-
-var CitationsDelta = &sCitationsDelta
-var CitationsDelta_title = &sCitationsDelta_title
-var CitationsDelta_source = &sCitationsDelta_source
-var CitationsDelta_sourceContent = &sCitationsDelta_sourceContent
-var CitationsDelta_location = &sCitationsDelta_location
-
-var CitationSourceContent = &sCitationSourceContent
-var CitationSourceContent_text = &sCitationSourceContent_text
-
-var CitationSourceContentDelta = &sCitationSourceContentDelta
-var CitationSourceContentDelta_text = &sCitationSourceContentDelta_text
-
-var _CitationSourceContentList = &s_CitationSourceContentList
-var _CitationSourceContentList_member = &s_CitationSourceContentList_member
-
-var _CitationSourceContentListDelta = &s_CitationSourceContentListDelta
-var _CitationSourceContentListDelta_member = &s_CitationSourceContentListDelta_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var ContentBlock = &sContentBlock
-var ContentBlock_text = &sContentBlock_text
-var ContentBlock_image = &sContentBlock_image
-var ContentBlock_document = &sContentBlock_document
-var ContentBlock_video = &sContentBlock_video
-var ContentBlock_audio = &sContentBlock_audio
-var ContentBlock_toolUse = &sContentBlock_toolUse
-var ContentBlock_toolResult = &sContentBlock_toolResult
-var ContentBlock_guardContent = &sContentBlock_guardContent
-var ContentBlock_cachePoint = &sContentBlock_cachePoint
-var ContentBlock_reasoningContent = &sContentBlock_reasoningContent
-var ContentBlock_citationsContent = &sContentBlock_citationsContent
-var ContentBlock_searchResult = &sContentBlock_searchResult
-var ContentBlock_toolAddition = &sContentBlock_toolAddition
-var ContentBlock_toolRemoval = &sContentBlock_toolRemoval
-
-var ContentBlockDelta = &sContentBlockDelta
-var ContentBlockDelta_text = &sContentBlockDelta_text
-var ContentBlockDelta_toolUse = &sContentBlockDelta_toolUse
-var ContentBlockDelta_toolResult = &sContentBlockDelta_toolResult
-var ContentBlockDelta_reasoningContent = &sContentBlockDelta_reasoningContent
-var ContentBlockDelta_citation = &sContentBlockDelta_citation
-var ContentBlockDelta_image = &sContentBlockDelta_image
-
-var ContentBlockDeltaEvent = &sContentBlockDeltaEvent
-var ContentBlockDeltaEvent_delta = &sContentBlockDeltaEvent_delta
-var ContentBlockDeltaEvent_contentBlockIndex = &sContentBlockDeltaEvent_contentBlockIndex
-
-var _ContentBlocks = &s_ContentBlocks
-var _ContentBlocks_member = &s_ContentBlocks_member
-
-var ContentBlockStart = &sContentBlockStart
-var ContentBlockStart_toolUse = &sContentBlockStart_toolUse
-var ContentBlockStart_toolResult = &sContentBlockStart_toolResult
-var ContentBlockStart_image = &sContentBlockStart_image
-
-var ContentBlockStartEvent = &sContentBlockStartEvent
-var ContentBlockStartEvent_start = &sContentBlockStartEvent_start
-var ContentBlockStartEvent_contentBlockIndex = &sContentBlockStartEvent_contentBlockIndex
-
-var ContentBlockStopEvent = &sContentBlockStopEvent
-var ContentBlockStopEvent_contentBlockIndex = &sContentBlockStopEvent_contentBlockIndex
-
-var _ConversationalModelId = &s_ConversationalModelId
-
-var ConversationRole = &sConversationRole
-var ConversationRole_USER = &sConversationRole_USER
-var ConversationRole_ASSISTANT = &sConversationRole_ASSISTANT
-var ConversationRole_SYSTEM = &sConversationRole_SYSTEM
-
-var ConverseMetrics = &sConverseMetrics
-var ConverseMetrics_latencyMs = &sConverseMetrics_latencyMs
-
-var ConverseOutput = &sConverseOutput
-var ConverseOutput_message = &sConverseOutput_message
-
-var ConverseStreamMetadataEvent = &sConverseStreamMetadataEvent
-var ConverseStreamMetadataEvent_usage = &sConverseStreamMetadataEvent_usage
-var ConverseStreamMetadataEvent_metrics = &sConverseStreamMetadataEvent_metrics
-var ConverseStreamMetadataEvent_trace = &sConverseStreamMetadataEvent_trace
-var ConverseStreamMetadataEvent_performanceConfig = &sConverseStreamMetadataEvent_performanceConfig
-var ConverseStreamMetadataEvent_serviceTier = &sConverseStreamMetadataEvent_serviceTier
-
-var ConverseStreamMetrics = &sConverseStreamMetrics
-var ConverseStreamMetrics_latencyMs = &sConverseStreamMetrics_latencyMs
-
-var ConverseStreamOutput = &sConverseStreamOutput
-var ConverseStreamOutput_messageStart = &sConverseStreamOutput_messageStart
-var ConverseStreamOutput_contentBlockStart = &sConverseStreamOutput_contentBlockStart
-var ConverseStreamOutput_contentBlockDelta = &sConverseStreamOutput_contentBlockDelta
-var ConverseStreamOutput_contentBlockStop = &sConverseStreamOutput_contentBlockStop
-var ConverseStreamOutput_messageStop = &sConverseStreamOutput_messageStop
-var ConverseStreamOutput_metadata = &sConverseStreamOutput_metadata
-var ConverseStreamOutput_internalServerException = &sConverseStreamOutput_internalServerException
-var ConverseStreamOutput_modelStreamErrorException = &sConverseStreamOutput_modelStreamErrorException
-var ConverseStreamOutput_validationException = &sConverseStreamOutput_validationException
-var ConverseStreamOutput_throttlingException = &sConverseStreamOutput_throttlingException
-var ConverseStreamOutput_serviceUnavailableException = &sConverseStreamOutput_serviceUnavailableException
-
-var ConverseStreamTrace = &sConverseStreamTrace
-var ConverseStreamTrace_guardrail = &sConverseStreamTrace_guardrail
-var ConverseStreamTrace_promptRouter = &sConverseStreamTrace_promptRouter
-
-var ConverseTokensRequest = &sConverseTokensRequest
-var ConverseTokensRequest_messages = &sConverseTokensRequest_messages
-var ConverseTokensRequest_system = &sConverseTokensRequest_system
-var ConverseTokensRequest_toolConfig = &sConverseTokensRequest_toolConfig
-var ConverseTokensRequest_additionalModelRequestFields = &sConverseTokensRequest_additionalModelRequestFields
-
-var ConverseTrace = &sConverseTrace
-var ConverseTrace_guardrail = &sConverseTrace_guardrail
-var ConverseTrace_promptRouter = &sConverseTrace_promptRouter
-
-var CountTokensInput = &sCountTokensInput
-var CountTokensInput_invokeModel = &sCountTokensInput_invokeModel
-var CountTokensInput_converse = &sCountTokensInput_converse
-
-var DocumentBlock = &sDocumentBlock
-var DocumentBlock_format = &sDocumentBlock_format
-var DocumentBlock_name = &sDocumentBlock_name
-var DocumentBlock_source = &sDocumentBlock_source
-var DocumentBlock_context = &sDocumentBlock_context
-var DocumentBlock_citations = &sDocumentBlock_citations
-
-var DocumentCharLocation = &sDocumentCharLocation
-var DocumentCharLocation_documentIndex = &sDocumentCharLocation_documentIndex
-var DocumentCharLocation_start = &sDocumentCharLocation_start
-var DocumentCharLocation_end = &sDocumentCharLocation_end
-
-var DocumentChunkLocation = &sDocumentChunkLocation
-var DocumentChunkLocation_documentIndex = &sDocumentChunkLocation_documentIndex
-var DocumentChunkLocation_start = &sDocumentChunkLocation_start
-var DocumentChunkLocation_end = &sDocumentChunkLocation_end
-
-var DocumentContentBlock = &sDocumentContentBlock
-var DocumentContentBlock_text = &sDocumentContentBlock_text
-
-var _DocumentContentBlocks = &s_DocumentContentBlocks
-var _DocumentContentBlocks_member = &s_DocumentContentBlocks_member
-
-var DocumentFormat = &sDocumentFormat
-var DocumentFormat_PDF = &sDocumentFormat_PDF
-var DocumentFormat_CSV = &sDocumentFormat_CSV
-var DocumentFormat_DOC = &sDocumentFormat_DOC
-var DocumentFormat_DOCX = &sDocumentFormat_DOCX
-var DocumentFormat_XLS = &sDocumentFormat_XLS
-var DocumentFormat_XLSX = &sDocumentFormat_XLSX
-var DocumentFormat_HTML = &sDocumentFormat_HTML
-var DocumentFormat_TXT = &sDocumentFormat_TXT
-var DocumentFormat_MD = &sDocumentFormat_MD
-
-var DocumentPageLocation = &sDocumentPageLocation
-var DocumentPageLocation_documentIndex = &sDocumentPageLocation_documentIndex
-var DocumentPageLocation_start = &sDocumentPageLocation_start
-var DocumentPageLocation_end = &sDocumentPageLocation_end
-
-var DocumentSource = &sDocumentSource
-var DocumentSource_bytes = &sDocumentSource_bytes
-var DocumentSource_s3Location = &sDocumentSource_s3Location
-var DocumentSource_text = &sDocumentSource_text
-var DocumentSource_content = &sDocumentSource_content
-
-var ErrorBlock = &sErrorBlock
-var ErrorBlock_message = &sErrorBlock_message
-
-var _FoundationModelVersionIdentifier = &s_FoundationModelVersionIdentifier
-
-var GuardrailAction = &sGuardrailAction
-var GuardrailAction_NONE = &sGuardrailAction_NONE
-var GuardrailAction_GUARDRAIL_INTERVENED = &sGuardrailAction_GUARDRAIL_INTERVENED
-
-var _GuardrailArn = &s_GuardrailArn
-
-var GuardrailAssessment = &sGuardrailAssessment
-var GuardrailAssessment_topicPolicy = &sGuardrailAssessment_topicPolicy
-var GuardrailAssessment_contentPolicy = &sGuardrailAssessment_contentPolicy
-var GuardrailAssessment_wordPolicy = &sGuardrailAssessment_wordPolicy
-var GuardrailAssessment_sensitiveInformationPolicy = &sGuardrailAssessment_sensitiveInformationPolicy
-var GuardrailAssessment_contextualGroundingPolicy = &sGuardrailAssessment_contextualGroundingPolicy
-var GuardrailAssessment_automatedReasoningPolicy = &sGuardrailAssessment_automatedReasoningPolicy
-var GuardrailAssessment_invocationMetrics = &sGuardrailAssessment_invocationMetrics
-var GuardrailAssessment_appliedGuardrailDetails = &sGuardrailAssessment_appliedGuardrailDetails
-
-var _GuardrailAssessmentList = &s_GuardrailAssessmentList
-var _GuardrailAssessmentList_member = &s_GuardrailAssessmentList_member
-
-var _GuardrailAssessmentListMap = &s_GuardrailAssessmentListMap
-var _GuardrailAssessmentListMap_key = &s_GuardrailAssessmentListMap_key
-var _GuardrailAssessmentListMap_value = &s_GuardrailAssessmentListMap_value
-
-var _GuardrailAssessmentMap = &s_GuardrailAssessmentMap
-var _GuardrailAssessmentMap_key = &s_GuardrailAssessmentMap_key
-var _GuardrailAssessmentMap_value = &s_GuardrailAssessmentMap_value
-
-var _GuardrailAutomatedReasoningDifferenceScenarioList = &s_GuardrailAutomatedReasoningDifferenceScenarioList
-var _GuardrailAutomatedReasoningDifferenceScenarioList_member = &s_GuardrailAutomatedReasoningDifferenceScenarioList_member
-
-var GuardrailAutomatedReasoningFinding = &sGuardrailAutomatedReasoningFinding
-var GuardrailAutomatedReasoningFinding_valid = &sGuardrailAutomatedReasoningFinding_valid
-var GuardrailAutomatedReasoningFinding_invalid = &sGuardrailAutomatedReasoningFinding_invalid
-var GuardrailAutomatedReasoningFinding_satisfiable = &sGuardrailAutomatedReasoningFinding_satisfiable
-var GuardrailAutomatedReasoningFinding_impossible = &sGuardrailAutomatedReasoningFinding_impossible
-var GuardrailAutomatedReasoningFinding_translationAmbiguous = &sGuardrailAutomatedReasoningFinding_translationAmbiguous
-var GuardrailAutomatedReasoningFinding_tooComplex = &sGuardrailAutomatedReasoningFinding_tooComplex
-var GuardrailAutomatedReasoningFinding_noTranslations = &sGuardrailAutomatedReasoningFinding_noTranslations
-
-var _GuardrailAutomatedReasoningFindingList = &s_GuardrailAutomatedReasoningFindingList
-var _GuardrailAutomatedReasoningFindingList_member = &s_GuardrailAutomatedReasoningFindingList_member
-
-var GuardrailAutomatedReasoningImpossibleFinding = &sGuardrailAutomatedReasoningImpossibleFinding
-var GuardrailAutomatedReasoningImpossibleFinding_translation = &sGuardrailAutomatedReasoningImpossibleFinding_translation
-var GuardrailAutomatedReasoningImpossibleFinding_contradictingRules = &sGuardrailAutomatedReasoningImpossibleFinding_contradictingRules
-var GuardrailAutomatedReasoningImpossibleFinding_logicWarning = &sGuardrailAutomatedReasoningImpossibleFinding_logicWarning
-
-var GuardrailAutomatedReasoningInputTextReference = &sGuardrailAutomatedReasoningInputTextReference
-var GuardrailAutomatedReasoningInputTextReference_text = &sGuardrailAutomatedReasoningInputTextReference_text
-
-var _GuardrailAutomatedReasoningInputTextReferenceList = &s_GuardrailAutomatedReasoningInputTextReferenceList
-var _GuardrailAutomatedReasoningInputTextReferenceList_member = &s_GuardrailAutomatedReasoningInputTextReferenceList_member
-
-var GuardrailAutomatedReasoningInvalidFinding = &sGuardrailAutomatedReasoningInvalidFinding
-var GuardrailAutomatedReasoningInvalidFinding_translation = &sGuardrailAutomatedReasoningInvalidFinding_translation
-var GuardrailAutomatedReasoningInvalidFinding_contradictingRules = &sGuardrailAutomatedReasoningInvalidFinding_contradictingRules
-var GuardrailAutomatedReasoningInvalidFinding_logicWarning = &sGuardrailAutomatedReasoningInvalidFinding_logicWarning
-
-var GuardrailAutomatedReasoningLogicWarning = &sGuardrailAutomatedReasoningLogicWarning
-var GuardrailAutomatedReasoningLogicWarning_type = &sGuardrailAutomatedReasoningLogicWarning_type
-var GuardrailAutomatedReasoningLogicWarning_premises = &sGuardrailAutomatedReasoningLogicWarning_premises
-var GuardrailAutomatedReasoningLogicWarning_claims = &sGuardrailAutomatedReasoningLogicWarning_claims
-
-var GuardrailAutomatedReasoningLogicWarningType = &sGuardrailAutomatedReasoningLogicWarningType
-var GuardrailAutomatedReasoningLogicWarningType_ALWAYS_FALSE = &sGuardrailAutomatedReasoningLogicWarningType_ALWAYS_FALSE
-var GuardrailAutomatedReasoningLogicWarningType_ALWAYS_TRUE = &sGuardrailAutomatedReasoningLogicWarningType_ALWAYS_TRUE
-
-var GuardrailAutomatedReasoningNoTranslationsFinding = &sGuardrailAutomatedReasoningNoTranslationsFinding
-
-var _GuardrailAutomatedReasoningPoliciesProcessed = &s_GuardrailAutomatedReasoningPoliciesProcessed
-
-var GuardrailAutomatedReasoningPolicyAssessment = &sGuardrailAutomatedReasoningPolicyAssessment
-var GuardrailAutomatedReasoningPolicyAssessment_findings = &sGuardrailAutomatedReasoningPolicyAssessment_findings
-
-var _GuardrailAutomatedReasoningPolicyUnitsProcessed = &s_GuardrailAutomatedReasoningPolicyUnitsProcessed
-
-var _GuardrailAutomatedReasoningPolicyVersionArn = &s_GuardrailAutomatedReasoningPolicyVersionArn
-
-var GuardrailAutomatedReasoningRule = &sGuardrailAutomatedReasoningRule
-var GuardrailAutomatedReasoningRule_identifier = &sGuardrailAutomatedReasoningRule_identifier
-var GuardrailAutomatedReasoningRule_policyVersionArn = &sGuardrailAutomatedReasoningRule_policyVersionArn
-
-var _GuardrailAutomatedReasoningRuleList = &s_GuardrailAutomatedReasoningRuleList
-var _GuardrailAutomatedReasoningRuleList_member = &s_GuardrailAutomatedReasoningRuleList_member
-
-var GuardrailAutomatedReasoningSatisfiableFinding = &sGuardrailAutomatedReasoningSatisfiableFinding
-var GuardrailAutomatedReasoningSatisfiableFinding_translation = &sGuardrailAutomatedReasoningSatisfiableFinding_translation
-var GuardrailAutomatedReasoningSatisfiableFinding_claimsTrueScenario = &sGuardrailAutomatedReasoningSatisfiableFinding_claimsTrueScenario
-var GuardrailAutomatedReasoningSatisfiableFinding_claimsFalseScenario = &sGuardrailAutomatedReasoningSatisfiableFinding_claimsFalseScenario
-var GuardrailAutomatedReasoningSatisfiableFinding_logicWarning = &sGuardrailAutomatedReasoningSatisfiableFinding_logicWarning
-
-var GuardrailAutomatedReasoningScenario = &sGuardrailAutomatedReasoningScenario
-var GuardrailAutomatedReasoningScenario_statements = &sGuardrailAutomatedReasoningScenario_statements
-
-var GuardrailAutomatedReasoningStatement = &sGuardrailAutomatedReasoningStatement
-var GuardrailAutomatedReasoningStatement_logic = &sGuardrailAutomatedReasoningStatement_logic
-var GuardrailAutomatedReasoningStatement_naturalLanguage = &sGuardrailAutomatedReasoningStatement_naturalLanguage
-
-var _GuardrailAutomatedReasoningStatementList = &s_GuardrailAutomatedReasoningStatementList
-var _GuardrailAutomatedReasoningStatementList_member = &s_GuardrailAutomatedReasoningStatementList_member
-
-var _GuardrailAutomatedReasoningStatementLogicContent = &s_GuardrailAutomatedReasoningStatementLogicContent
-
-var _GuardrailAutomatedReasoningStatementNaturalLanguageContent = &s_GuardrailAutomatedReasoningStatementNaturalLanguageContent
-
-var GuardrailAutomatedReasoningTooComplexFinding = &sGuardrailAutomatedReasoningTooComplexFinding
-
-var GuardrailAutomatedReasoningTranslation = &sGuardrailAutomatedReasoningTranslation
-var GuardrailAutomatedReasoningTranslation_premises = &sGuardrailAutomatedReasoningTranslation_premises
-var GuardrailAutomatedReasoningTranslation_claims = &sGuardrailAutomatedReasoningTranslation_claims
-var GuardrailAutomatedReasoningTranslation_untranslatedPremises = &sGuardrailAutomatedReasoningTranslation_untranslatedPremises
-var GuardrailAutomatedReasoningTranslation_untranslatedClaims = &sGuardrailAutomatedReasoningTranslation_untranslatedClaims
-var GuardrailAutomatedReasoningTranslation_confidence = &sGuardrailAutomatedReasoningTranslation_confidence
-
-var GuardrailAutomatedReasoningTranslationAmbiguousFinding = &sGuardrailAutomatedReasoningTranslationAmbiguousFinding
-var GuardrailAutomatedReasoningTranslationAmbiguousFinding_options = &sGuardrailAutomatedReasoningTranslationAmbiguousFinding_options
-var GuardrailAutomatedReasoningTranslationAmbiguousFinding_differenceScenarios = &sGuardrailAutomatedReasoningTranslationAmbiguousFinding_differenceScenarios
-
-var _GuardrailAutomatedReasoningTranslationConfidence = &s_GuardrailAutomatedReasoningTranslationConfidence
-
-var _GuardrailAutomatedReasoningTranslationList = &s_GuardrailAutomatedReasoningTranslationList
-var _GuardrailAutomatedReasoningTranslationList_member = &s_GuardrailAutomatedReasoningTranslationList_member
-
-var GuardrailAutomatedReasoningTranslationOption = &sGuardrailAutomatedReasoningTranslationOption
-var GuardrailAutomatedReasoningTranslationOption_translations = &sGuardrailAutomatedReasoningTranslationOption_translations
-
-var _GuardrailAutomatedReasoningTranslationOptionList = &s_GuardrailAutomatedReasoningTranslationOptionList
-var _GuardrailAutomatedReasoningTranslationOptionList_member = &s_GuardrailAutomatedReasoningTranslationOptionList_member
-
-var GuardrailAutomatedReasoningValidFinding = &sGuardrailAutomatedReasoningValidFinding
-var GuardrailAutomatedReasoningValidFinding_translation = &sGuardrailAutomatedReasoningValidFinding_translation
-var GuardrailAutomatedReasoningValidFinding_claimsTrueScenario = &sGuardrailAutomatedReasoningValidFinding_claimsTrueScenario
-var GuardrailAutomatedReasoningValidFinding_supportingRules = &sGuardrailAutomatedReasoningValidFinding_supportingRules
-var GuardrailAutomatedReasoningValidFinding_logicWarning = &sGuardrailAutomatedReasoningValidFinding_logicWarning
-
-var GuardrailChecksConfig = &sGuardrailChecksConfig
-var GuardrailChecksConfig_contentFilter = &sGuardrailChecksConfig_contentFilter
-var GuardrailChecksConfig_promptAttack = &sGuardrailChecksConfig_promptAttack
-var GuardrailChecksConfig_sensitiveInformation = &sGuardrailChecksConfig_sensitiveInformation
-
-var GuardrailChecksContentBlock = &sGuardrailChecksContentBlock
-var GuardrailChecksContentBlock_text = &sGuardrailChecksContentBlock_text
-
-var _GuardrailChecksContentBlockList = &s_GuardrailChecksContentBlockList
-var _GuardrailChecksContentBlockList_member = &s_GuardrailChecksContentBlockList_member
-
-var GuardrailChecksContentFilterCategory = &sGuardrailChecksContentFilterCategory
-var GuardrailChecksContentFilterCategory_VIOLENCE = &sGuardrailChecksContentFilterCategory_VIOLENCE
-var GuardrailChecksContentFilterCategory_HATE = &sGuardrailChecksContentFilterCategory_HATE
-var GuardrailChecksContentFilterCategory_SEXUAL = &sGuardrailChecksContentFilterCategory_SEXUAL
-var GuardrailChecksContentFilterCategory_MISCONDUCT = &sGuardrailChecksContentFilterCategory_MISCONDUCT
-var GuardrailChecksContentFilterCategory_INSULTS = &sGuardrailChecksContentFilterCategory_INSULTS
-
-var GuardrailChecksContentFilterCategoryConfig = &sGuardrailChecksContentFilterCategoryConfig
-var GuardrailChecksContentFilterCategoryConfig_category = &sGuardrailChecksContentFilterCategoryConfig_category
-
-var _GuardrailChecksContentFilterCategoryConfigList = &s_GuardrailChecksContentFilterCategoryConfigList
-var _GuardrailChecksContentFilterCategoryConfigList_member = &s_GuardrailChecksContentFilterCategoryConfigList_member
-
-var GuardrailChecksContentFilterConfig = &sGuardrailChecksContentFilterConfig
-var GuardrailChecksContentFilterConfig_categories = &sGuardrailChecksContentFilterConfig_categories
-
-var GuardrailChecksContentFilterResult = &sGuardrailChecksContentFilterResult
-var GuardrailChecksContentFilterResult_results = &sGuardrailChecksContentFilterResult_results
-
-var GuardrailChecksContentFilterResultEntry = &sGuardrailChecksContentFilterResultEntry
-var GuardrailChecksContentFilterResultEntry_category = &sGuardrailChecksContentFilterResultEntry_category
-var GuardrailChecksContentFilterResultEntry_severityScore = &sGuardrailChecksContentFilterResultEntry_severityScore
-
-var _GuardrailChecksContentFilterResultList = &s_GuardrailChecksContentFilterResultList
-var _GuardrailChecksContentFilterResultList_member = &s_GuardrailChecksContentFilterResultList_member
-
-var GuardrailChecksContentFilterUsage = &sGuardrailChecksContentFilterUsage
-var GuardrailChecksContentFilterUsage_textUnits = &sGuardrailChecksContentFilterUsage_textUnits
-
-var GuardrailChecksMessage = &sGuardrailChecksMessage
-var GuardrailChecksMessage_role = &sGuardrailChecksMessage_role
-var GuardrailChecksMessage_content = &sGuardrailChecksMessage_content
-
-var _GuardrailChecksMessageList = &s_GuardrailChecksMessageList
-var _GuardrailChecksMessageList_member = &s_GuardrailChecksMessageList_member
-
-var GuardrailChecksPromptAttackCategory = &sGuardrailChecksPromptAttackCategory
-var GuardrailChecksPromptAttackCategory_JAILBREAK = &sGuardrailChecksPromptAttackCategory_JAILBREAK
-var GuardrailChecksPromptAttackCategory_PROMPT_INJECTION = &sGuardrailChecksPromptAttackCategory_PROMPT_INJECTION
-var GuardrailChecksPromptAttackCategory_PROMPT_LEAKAGE = &sGuardrailChecksPromptAttackCategory_PROMPT_LEAKAGE
-
-var GuardrailChecksPromptAttackCategoryConfig = &sGuardrailChecksPromptAttackCategoryConfig
-var GuardrailChecksPromptAttackCategoryConfig_category = &sGuardrailChecksPromptAttackCategoryConfig_category
-
-var _GuardrailChecksPromptAttackCategoryConfigList = &s_GuardrailChecksPromptAttackCategoryConfigList
-var _GuardrailChecksPromptAttackCategoryConfigList_member = &s_GuardrailChecksPromptAttackCategoryConfigList_member
-
-var GuardrailChecksPromptAttackConfig = &sGuardrailChecksPromptAttackConfig
-var GuardrailChecksPromptAttackConfig_categories = &sGuardrailChecksPromptAttackConfig_categories
-
-var GuardrailChecksPromptAttackResult = &sGuardrailChecksPromptAttackResult
-var GuardrailChecksPromptAttackResult_results = &sGuardrailChecksPromptAttackResult_results
-
-var GuardrailChecksPromptAttackResultEntry = &sGuardrailChecksPromptAttackResultEntry
-var GuardrailChecksPromptAttackResultEntry_category = &sGuardrailChecksPromptAttackResultEntry_category
-var GuardrailChecksPromptAttackResultEntry_severityScore = &sGuardrailChecksPromptAttackResultEntry_severityScore
-
-var _GuardrailChecksPromptAttackResultList = &s_GuardrailChecksPromptAttackResultList
-var _GuardrailChecksPromptAttackResultList_member = &s_GuardrailChecksPromptAttackResultList_member
-
-var GuardrailChecksPromptAttackUsage = &sGuardrailChecksPromptAttackUsage
-var GuardrailChecksPromptAttackUsage_textUnits = &sGuardrailChecksPromptAttackUsage_textUnits
-
-var GuardrailChecksResults = &sGuardrailChecksResults
-var GuardrailChecksResults_contentFilter = &sGuardrailChecksResults_contentFilter
-var GuardrailChecksResults_promptAttack = &sGuardrailChecksResults_promptAttack
-var GuardrailChecksResults_sensitiveInformation = &sGuardrailChecksResults_sensitiveInformation
-
-var GuardrailChecksRole = &sGuardrailChecksRole
-var GuardrailChecksRole_USER = &sGuardrailChecksRole_USER
-var GuardrailChecksRole_ASSISTANT = &sGuardrailChecksRole_ASSISTANT
-var GuardrailChecksRole_SYSTEM = &sGuardrailChecksRole_SYSTEM
-
-var GuardrailChecksSensitiveInformationConfig = &sGuardrailChecksSensitiveInformationConfig
-var GuardrailChecksSensitiveInformationConfig_entities = &sGuardrailChecksSensitiveInformationConfig_entities
-
-var GuardrailChecksSensitiveInformationEntityConfig = &sGuardrailChecksSensitiveInformationEntityConfig
-var GuardrailChecksSensitiveInformationEntityConfig_type = &sGuardrailChecksSensitiveInformationEntityConfig_type
-
-var _GuardrailChecksSensitiveInformationEntityConfigList = &s_GuardrailChecksSensitiveInformationEntityConfigList
-var _GuardrailChecksSensitiveInformationEntityConfigList_member = &s_GuardrailChecksSensitiveInformationEntityConfigList_member
-
-var GuardrailChecksSensitiveInformationEntityType = &sGuardrailChecksSensitiveInformationEntityType
-var GuardrailChecksSensitiveInformationEntityType_ADDRESS = &sGuardrailChecksSensitiveInformationEntityType_ADDRESS
-var GuardrailChecksSensitiveInformationEntityType_AGE = &sGuardrailChecksSensitiveInformationEntityType_AGE
-var GuardrailChecksSensitiveInformationEntityType_AWS_ACCESS_KEY = &sGuardrailChecksSensitiveInformationEntityType_AWS_ACCESS_KEY
-var GuardrailChecksSensitiveInformationEntityType_AWS_SECRET_KEY = &sGuardrailChecksSensitiveInformationEntityType_AWS_SECRET_KEY
-var GuardrailChecksSensitiveInformationEntityType_CA_HEALTH_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_CA_HEALTH_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_CA_SOCIAL_INSURANCE_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_CA_SOCIAL_INSURANCE_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_CVV = &sGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_CVV
-var GuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_EXPIRY = &sGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_EXPIRY
-var GuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_DRIVER_ID = &sGuardrailChecksSensitiveInformationEntityType_DRIVER_ID
-var GuardrailChecksSensitiveInformationEntityType_EMAIL = &sGuardrailChecksSensitiveInformationEntityType_EMAIL
-var GuardrailChecksSensitiveInformationEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_IP_ADDRESS = &sGuardrailChecksSensitiveInformationEntityType_IP_ADDRESS
-var GuardrailChecksSensitiveInformationEntityType_LICENSE_PLATE = &sGuardrailChecksSensitiveInformationEntityType_LICENSE_PLATE
-var GuardrailChecksSensitiveInformationEntityType_MAC_ADDRESS = &sGuardrailChecksSensitiveInformationEntityType_MAC_ADDRESS
-var GuardrailChecksSensitiveInformationEntityType_NAME = &sGuardrailChecksSensitiveInformationEntityType_NAME
-var GuardrailChecksSensitiveInformationEntityType_PASSWORD = &sGuardrailChecksSensitiveInformationEntityType_PASSWORD
-var GuardrailChecksSensitiveInformationEntityType_PHONE = &sGuardrailChecksSensitiveInformationEntityType_PHONE
-var GuardrailChecksSensitiveInformationEntityType_PIN = &sGuardrailChecksSensitiveInformationEntityType_PIN
-var GuardrailChecksSensitiveInformationEntityType_SWIFT_CODE = &sGuardrailChecksSensitiveInformationEntityType_SWIFT_CODE
-var GuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_INSURANCE_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_INSURANCE_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_URL = &sGuardrailChecksSensitiveInformationEntityType_URL
-var GuardrailChecksSensitiveInformationEntityType_USERNAME = &sGuardrailChecksSensitiveInformationEntityType_USERNAME
-var GuardrailChecksSensitiveInformationEntityType_US_BANK_ACCOUNT_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_US_BANK_ACCOUNT_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_US_BANK_ROUTING_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_US_BANK_ROUTING_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_US_PASSPORT_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_US_PASSPORT_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_US_SOCIAL_SECURITY_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_US_SOCIAL_SECURITY_NUMBER
-var GuardrailChecksSensitiveInformationEntityType_VEHICLE_IDENTIFICATION_NUMBER = &sGuardrailChecksSensitiveInformationEntityType_VEHICLE_IDENTIFICATION_NUMBER
-
-var GuardrailChecksSensitiveInformationResult = &sGuardrailChecksSensitiveInformationResult
-var GuardrailChecksSensitiveInformationResult_results = &sGuardrailChecksSensitiveInformationResult_results
-var GuardrailChecksSensitiveInformationResult_truncated = &sGuardrailChecksSensitiveInformationResult_truncated
-
-var GuardrailChecksSensitiveInformationResultEntry = &sGuardrailChecksSensitiveInformationResultEntry
-var GuardrailChecksSensitiveInformationResultEntry_type = &sGuardrailChecksSensitiveInformationResultEntry_type
-var GuardrailChecksSensitiveInformationResultEntry_confidenceScore = &sGuardrailChecksSensitiveInformationResultEntry_confidenceScore
-var GuardrailChecksSensitiveInformationResultEntry_beginOffset = &sGuardrailChecksSensitiveInformationResultEntry_beginOffset
-var GuardrailChecksSensitiveInformationResultEntry_endOffset = &sGuardrailChecksSensitiveInformationResultEntry_endOffset
-var GuardrailChecksSensitiveInformationResultEntry_messageIndex = &sGuardrailChecksSensitiveInformationResultEntry_messageIndex
-var GuardrailChecksSensitiveInformationResultEntry_contentIndex = &sGuardrailChecksSensitiveInformationResultEntry_contentIndex
-
-var _GuardrailChecksSensitiveInformationResultList = &s_GuardrailChecksSensitiveInformationResultList
-var _GuardrailChecksSensitiveInformationResultList_member = &s_GuardrailChecksSensitiveInformationResultList_member
-
-var GuardrailChecksSensitiveInformationUsage = &sGuardrailChecksSensitiveInformationUsage
-var GuardrailChecksSensitiveInformationUsage_textUnits = &sGuardrailChecksSensitiveInformationUsage_textUnits
-
-var _GuardrailChecksTextContent = &s_GuardrailChecksTextContent
-
-var GuardrailChecksUsageResults = &sGuardrailChecksUsageResults
-var GuardrailChecksUsageResults_contentFilter = &sGuardrailChecksUsageResults_contentFilter
-var GuardrailChecksUsageResults_promptAttack = &sGuardrailChecksUsageResults_promptAttack
-var GuardrailChecksUsageResults_sensitiveInformation = &sGuardrailChecksUsageResults_sensitiveInformation
-
-var GuardrailConfiguration = &sGuardrailConfiguration
-var GuardrailConfiguration_guardrailIdentifier = &sGuardrailConfiguration_guardrailIdentifier
-var GuardrailConfiguration_guardrailVersion = &sGuardrailConfiguration_guardrailVersion
-var GuardrailConfiguration_trace = &sGuardrailConfiguration_trace
-
-var GuardrailContentBlock = &sGuardrailContentBlock
-var GuardrailContentBlock_text = &sGuardrailContentBlock_text
-var GuardrailContentBlock_image = &sGuardrailContentBlock_image
-
-var _GuardrailContentBlockList = &s_GuardrailContentBlockList
-var _GuardrailContentBlockList_member = &s_GuardrailContentBlockList_member
-
-var GuardrailContentFilter = &sGuardrailContentFilter
-var GuardrailContentFilter_type = &sGuardrailContentFilter_type
-var GuardrailContentFilter_confidence = &sGuardrailContentFilter_confidence
-var GuardrailContentFilter_filterStrength = &sGuardrailContentFilter_filterStrength
-var GuardrailContentFilter_action = &sGuardrailContentFilter_action
-var GuardrailContentFilter_detected = &sGuardrailContentFilter_detected
-
-var GuardrailContentFilterConfidence = &sGuardrailContentFilterConfidence
-var GuardrailContentFilterConfidence_NONE = &sGuardrailContentFilterConfidence_NONE
-var GuardrailContentFilterConfidence_LOW = &sGuardrailContentFilterConfidence_LOW
-var GuardrailContentFilterConfidence_MEDIUM = &sGuardrailContentFilterConfidence_MEDIUM
-var GuardrailContentFilterConfidence_HIGH = &sGuardrailContentFilterConfidence_HIGH
-
-var _GuardrailContentFilterList = &s_GuardrailContentFilterList
-var _GuardrailContentFilterList_member = &s_GuardrailContentFilterList_member
-
-var GuardrailContentFilterStrength = &sGuardrailContentFilterStrength
-var GuardrailContentFilterStrength_NONE = &sGuardrailContentFilterStrength_NONE
-var GuardrailContentFilterStrength_LOW = &sGuardrailContentFilterStrength_LOW
-var GuardrailContentFilterStrength_MEDIUM = &sGuardrailContentFilterStrength_MEDIUM
-var GuardrailContentFilterStrength_HIGH = &sGuardrailContentFilterStrength_HIGH
-
-var GuardrailContentFilterType = &sGuardrailContentFilterType
-var GuardrailContentFilterType_INSULTS = &sGuardrailContentFilterType_INSULTS
-var GuardrailContentFilterType_HATE = &sGuardrailContentFilterType_HATE
-var GuardrailContentFilterType_SEXUAL = &sGuardrailContentFilterType_SEXUAL
-var GuardrailContentFilterType_VIOLENCE = &sGuardrailContentFilterType_VIOLENCE
-var GuardrailContentFilterType_MISCONDUCT = &sGuardrailContentFilterType_MISCONDUCT
-var GuardrailContentFilterType_PROMPT_ATTACK = &sGuardrailContentFilterType_PROMPT_ATTACK
-
-var GuardrailContentPolicyAction = &sGuardrailContentPolicyAction
-var GuardrailContentPolicyAction_BLOCKED = &sGuardrailContentPolicyAction_BLOCKED
-var GuardrailContentPolicyAction_NONE = &sGuardrailContentPolicyAction_NONE
-
-var GuardrailContentPolicyAssessment = &sGuardrailContentPolicyAssessment
-var GuardrailContentPolicyAssessment_filters = &sGuardrailContentPolicyAssessment_filters
-
-var _GuardrailContentPolicyImageUnitsProcessed = &s_GuardrailContentPolicyImageUnitsProcessed
-
-var _GuardrailContentPolicyUnitsProcessed = &s_GuardrailContentPolicyUnitsProcessed
-
-var GuardrailContentQualifier = &sGuardrailContentQualifier
-var GuardrailContentQualifier_GROUNDING_SOURCE = &sGuardrailContentQualifier_GROUNDING_SOURCE
-var GuardrailContentQualifier_QUERY = &sGuardrailContentQualifier_QUERY
-var GuardrailContentQualifier_GUARD_CONTENT = &sGuardrailContentQualifier_GUARD_CONTENT
-
-var _GuardrailContentQualifierList = &s_GuardrailContentQualifierList
-var _GuardrailContentQualifierList_member = &s_GuardrailContentQualifierList_member
-
-var GuardrailContentSource = &sGuardrailContentSource
-var GuardrailContentSource_INPUT = &sGuardrailContentSource_INPUT
-var GuardrailContentSource_OUTPUT = &sGuardrailContentSource_OUTPUT
-
-var GuardrailContextualGroundingFilter = &sGuardrailContextualGroundingFilter
-var GuardrailContextualGroundingFilter_type = &sGuardrailContextualGroundingFilter_type
-var GuardrailContextualGroundingFilter_threshold = &sGuardrailContextualGroundingFilter_threshold
-var GuardrailContextualGroundingFilter_score = &sGuardrailContextualGroundingFilter_score
-var GuardrailContextualGroundingFilter_action = &sGuardrailContextualGroundingFilter_action
-var GuardrailContextualGroundingFilter_detected = &sGuardrailContextualGroundingFilter_detected
-
-var _GuardrailContextualGroundingFilters = &s_GuardrailContextualGroundingFilters
-var _GuardrailContextualGroundingFilters_member = &s_GuardrailContextualGroundingFilters_member
-
-var GuardrailContextualGroundingFilterType = &sGuardrailContextualGroundingFilterType
-var GuardrailContextualGroundingFilterType_GROUNDING = &sGuardrailContextualGroundingFilterType_GROUNDING
-var GuardrailContextualGroundingFilterType_RELEVANCE = &sGuardrailContextualGroundingFilterType_RELEVANCE
-
-var GuardrailContextualGroundingPolicyAction = &sGuardrailContextualGroundingPolicyAction
-var GuardrailContextualGroundingPolicyAction_BLOCKED = &sGuardrailContextualGroundingPolicyAction_BLOCKED
-var GuardrailContextualGroundingPolicyAction_NONE = &sGuardrailContextualGroundingPolicyAction_NONE
-
-var GuardrailContextualGroundingPolicyAssessment = &sGuardrailContextualGroundingPolicyAssessment
-var GuardrailContextualGroundingPolicyAssessment_filters = &sGuardrailContextualGroundingPolicyAssessment_filters
-
-var _GuardrailContextualGroundingPolicyUnitsProcessed = &s_GuardrailContextualGroundingPolicyUnitsProcessed
-
-var GuardrailConverseContentBlock = &sGuardrailConverseContentBlock
-var GuardrailConverseContentBlock_text = &sGuardrailConverseContentBlock_text
-var GuardrailConverseContentBlock_image = &sGuardrailConverseContentBlock_image
-
-var GuardrailConverseContentQualifier = &sGuardrailConverseContentQualifier
-var GuardrailConverseContentQualifier_GROUNDING_SOURCE = &sGuardrailConverseContentQualifier_GROUNDING_SOURCE
-var GuardrailConverseContentQualifier_QUERY = &sGuardrailConverseContentQualifier_QUERY
-var GuardrailConverseContentQualifier_GUARD_CONTENT = &sGuardrailConverseContentQualifier_GUARD_CONTENT
-
-var _GuardrailConverseContentQualifierList = &s_GuardrailConverseContentQualifierList
-var _GuardrailConverseContentQualifierList_member = &s_GuardrailConverseContentQualifierList_member
-
-var GuardrailConverseImageBlock = &sGuardrailConverseImageBlock
-var GuardrailConverseImageBlock_format = &sGuardrailConverseImageBlock_format
-var GuardrailConverseImageBlock_source = &sGuardrailConverseImageBlock_source
-
-var GuardrailConverseImageFormat = &sGuardrailConverseImageFormat
-var GuardrailConverseImageFormat_PNG = &sGuardrailConverseImageFormat_PNG
-var GuardrailConverseImageFormat_JPEG = &sGuardrailConverseImageFormat_JPEG
-
-var GuardrailConverseImageSource = &sGuardrailConverseImageSource
-var GuardrailConverseImageSource_bytes = &sGuardrailConverseImageSource_bytes
-
-var GuardrailConverseTextBlock = &sGuardrailConverseTextBlock
-var GuardrailConverseTextBlock_text = &sGuardrailConverseTextBlock_text
-var GuardrailConverseTextBlock_qualifiers = &sGuardrailConverseTextBlock_qualifiers
-
-var GuardrailCoverage = &sGuardrailCoverage
-var GuardrailCoverage_textCharacters = &sGuardrailCoverage_textCharacters
-var GuardrailCoverage_images = &sGuardrailCoverage_images
-
-var GuardrailCustomWord = &sGuardrailCustomWord
-var GuardrailCustomWord_match = &sGuardrailCustomWord_match
-var GuardrailCustomWord_action = &sGuardrailCustomWord_action
-var GuardrailCustomWord_detected = &sGuardrailCustomWord_detected
-
-var _GuardrailCustomWordList = &s_GuardrailCustomWordList
-var _GuardrailCustomWordList_member = &s_GuardrailCustomWordList_member
-
-var _GuardrailId = &s_GuardrailId
-
-var _GuardrailIdentifier = &s_GuardrailIdentifier
-
-var GuardrailImageBlock = &sGuardrailImageBlock
-var GuardrailImageBlock_format = &sGuardrailImageBlock_format
-var GuardrailImageBlock_source = &sGuardrailImageBlock_source
-
-var GuardrailImageCoverage = &sGuardrailImageCoverage
-var GuardrailImageCoverage_guarded = &sGuardrailImageCoverage_guarded
-var GuardrailImageCoverage_total = &sGuardrailImageCoverage_total
-
-var GuardrailImageFormat = &sGuardrailImageFormat
-var GuardrailImageFormat_PNG = &sGuardrailImageFormat_PNG
-var GuardrailImageFormat_JPEG = &sGuardrailImageFormat_JPEG
-
-var GuardrailImageSource = &sGuardrailImageSource
-var GuardrailImageSource_bytes = &sGuardrailImageSource_bytes
-
-var GuardrailInvocationMetrics = &sGuardrailInvocationMetrics
-var GuardrailInvocationMetrics_guardrailProcessingLatency = &sGuardrailInvocationMetrics_guardrailProcessingLatency
-var GuardrailInvocationMetrics_usage = &sGuardrailInvocationMetrics_usage
-var GuardrailInvocationMetrics_guardrailCoverage = &sGuardrailInvocationMetrics_guardrailCoverage
-
-var GuardrailManagedWord = &sGuardrailManagedWord
-var GuardrailManagedWord_match = &sGuardrailManagedWord_match
-var GuardrailManagedWord_type = &sGuardrailManagedWord_type
-var GuardrailManagedWord_action = &sGuardrailManagedWord_action
-var GuardrailManagedWord_detected = &sGuardrailManagedWord_detected
-
-var _GuardrailManagedWordList = &s_GuardrailManagedWordList
-var _GuardrailManagedWordList_member = &s_GuardrailManagedWordList_member
-
-var GuardrailManagedWordType = &sGuardrailManagedWordType
-var GuardrailManagedWordType_PROFANITY = &sGuardrailManagedWordType_PROFANITY
-
-var GuardrailOrigin = &sGuardrailOrigin
-var GuardrailOrigin_REQUEST = &sGuardrailOrigin_REQUEST
-var GuardrailOrigin_ACCOUNT_ENFORCED = &sGuardrailOrigin_ACCOUNT_ENFORCED
-var GuardrailOrigin_ORGANIZATION_ENFORCED = &sGuardrailOrigin_ORGANIZATION_ENFORCED
-
-var _GuardrailOriginList = &s_GuardrailOriginList
-var _GuardrailOriginList_member = &s_GuardrailOriginList_member
-
-var GuardrailOutputContent = &sGuardrailOutputContent
-var GuardrailOutputContent_text = &sGuardrailOutputContent_text
-
-var _GuardrailOutputContentList = &s_GuardrailOutputContentList
-var _GuardrailOutputContentList_member = &s_GuardrailOutputContentList_member
-
-var GuardrailOutputScope = &sGuardrailOutputScope
-var GuardrailOutputScope_INTERVENTIONS = &sGuardrailOutputScope_INTERVENTIONS
-var GuardrailOutputScope_FULL = &sGuardrailOutputScope_FULL
-
-var _GuardrailOutputText = &s_GuardrailOutputText
-
-var GuardrailOwnership = &sGuardrailOwnership
-var GuardrailOwnership_SELF = &sGuardrailOwnership_SELF
-var GuardrailOwnership_CROSS_ACCOUNT = &sGuardrailOwnership_CROSS_ACCOUNT
-
-var GuardrailPiiEntityFilter = &sGuardrailPiiEntityFilter
-var GuardrailPiiEntityFilter_match = &sGuardrailPiiEntityFilter_match
-var GuardrailPiiEntityFilter_type = &sGuardrailPiiEntityFilter_type
-var GuardrailPiiEntityFilter_action = &sGuardrailPiiEntityFilter_action
-var GuardrailPiiEntityFilter_detected = &sGuardrailPiiEntityFilter_detected
-
-var _GuardrailPiiEntityFilterList = &s_GuardrailPiiEntityFilterList
-var _GuardrailPiiEntityFilterList_member = &s_GuardrailPiiEntityFilterList_member
-
-var GuardrailPiiEntityType = &sGuardrailPiiEntityType
-var GuardrailPiiEntityType_ADDRESS = &sGuardrailPiiEntityType_ADDRESS
-var GuardrailPiiEntityType_AGE = &sGuardrailPiiEntityType_AGE
-var GuardrailPiiEntityType_AWS_ACCESS_KEY = &sGuardrailPiiEntityType_AWS_ACCESS_KEY
-var GuardrailPiiEntityType_AWS_SECRET_KEY = &sGuardrailPiiEntityType_AWS_SECRET_KEY
-var GuardrailPiiEntityType_CA_HEALTH_NUMBER = &sGuardrailPiiEntityType_CA_HEALTH_NUMBER
-var GuardrailPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER = &sGuardrailPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER
-var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_CVV = &sGuardrailPiiEntityType_CREDIT_DEBIT_CARD_CVV
-var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_EXPIRY = &sGuardrailPiiEntityType_CREDIT_DEBIT_CARD_EXPIRY
-var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_NUMBER = &sGuardrailPiiEntityType_CREDIT_DEBIT_CARD_NUMBER
-var GuardrailPiiEntityType_DRIVER_ID = &sGuardrailPiiEntityType_DRIVER_ID
-var GuardrailPiiEntityType_EMAIL = &sGuardrailPiiEntityType_EMAIL
-var GuardrailPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = &sGuardrailPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER
-var GuardrailPiiEntityType_IP_ADDRESS = &sGuardrailPiiEntityType_IP_ADDRESS
-var GuardrailPiiEntityType_LICENSE_PLATE = &sGuardrailPiiEntityType_LICENSE_PLATE
-var GuardrailPiiEntityType_MAC_ADDRESS = &sGuardrailPiiEntityType_MAC_ADDRESS
-var GuardrailPiiEntityType_NAME = &sGuardrailPiiEntityType_NAME
-var GuardrailPiiEntityType_PASSWORD = &sGuardrailPiiEntityType_PASSWORD
-var GuardrailPiiEntityType_PHONE = &sGuardrailPiiEntityType_PHONE
-var GuardrailPiiEntityType_PIN = &sGuardrailPiiEntityType_PIN
-var GuardrailPiiEntityType_SWIFT_CODE = &sGuardrailPiiEntityType_SWIFT_CODE
-var GuardrailPiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = &sGuardrailPiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER
-var GuardrailPiiEntityType_UK_NATIONAL_INSURANCE_NUMBER = &sGuardrailPiiEntityType_UK_NATIONAL_INSURANCE_NUMBER
-var GuardrailPiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = &sGuardrailPiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER
-var GuardrailPiiEntityType_URL = &sGuardrailPiiEntityType_URL
-var GuardrailPiiEntityType_USERNAME = &sGuardrailPiiEntityType_USERNAME
-var GuardrailPiiEntityType_US_BANK_ACCOUNT_NUMBER = &sGuardrailPiiEntityType_US_BANK_ACCOUNT_NUMBER
-var GuardrailPiiEntityType_US_BANK_ROUTING_NUMBER = &sGuardrailPiiEntityType_US_BANK_ROUTING_NUMBER
-var GuardrailPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = &sGuardrailPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER
-var GuardrailPiiEntityType_US_PASSPORT_NUMBER = &sGuardrailPiiEntityType_US_PASSPORT_NUMBER
-var GuardrailPiiEntityType_US_SOCIAL_SECURITY_NUMBER = &sGuardrailPiiEntityType_US_SOCIAL_SECURITY_NUMBER
-var GuardrailPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER = &sGuardrailPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER
-
-var _GuardrailProcessingLatency = &s_GuardrailProcessingLatency
-
-var GuardrailRegexFilter = &sGuardrailRegexFilter
-var GuardrailRegexFilter_name = &sGuardrailRegexFilter_name
-var GuardrailRegexFilter_match = &sGuardrailRegexFilter_match
-var GuardrailRegexFilter_regex = &sGuardrailRegexFilter_regex
-var GuardrailRegexFilter_action = &sGuardrailRegexFilter_action
-var GuardrailRegexFilter_detected = &sGuardrailRegexFilter_detected
-
-var _GuardrailRegexFilterList = &s_GuardrailRegexFilterList
-var _GuardrailRegexFilterList_member = &s_GuardrailRegexFilterList_member
-
-var GuardrailSensitiveInformationPolicyAction = &sGuardrailSensitiveInformationPolicyAction
-var GuardrailSensitiveInformationPolicyAction_ANONYMIZED = &sGuardrailSensitiveInformationPolicyAction_ANONYMIZED
-var GuardrailSensitiveInformationPolicyAction_BLOCKED = &sGuardrailSensitiveInformationPolicyAction_BLOCKED
-var GuardrailSensitiveInformationPolicyAction_NONE = &sGuardrailSensitiveInformationPolicyAction_NONE
-
-var GuardrailSensitiveInformationPolicyAssessment = &sGuardrailSensitiveInformationPolicyAssessment
-var GuardrailSensitiveInformationPolicyAssessment_piiEntities = &sGuardrailSensitiveInformationPolicyAssessment_piiEntities
-var GuardrailSensitiveInformationPolicyAssessment_regexes = &sGuardrailSensitiveInformationPolicyAssessment_regexes
-
-var _GuardrailSensitiveInformationPolicyFreeUnitsProcessed = &s_GuardrailSensitiveInformationPolicyFreeUnitsProcessed
-
-var _GuardrailSensitiveInformationPolicyUnitsProcessed = &s_GuardrailSensitiveInformationPolicyUnitsProcessed
-
-var GuardrailStreamConfiguration = &sGuardrailStreamConfiguration
-var GuardrailStreamConfiguration_guardrailIdentifier = &sGuardrailStreamConfiguration_guardrailIdentifier
-var GuardrailStreamConfiguration_guardrailVersion = &sGuardrailStreamConfiguration_guardrailVersion
-var GuardrailStreamConfiguration_trace = &sGuardrailStreamConfiguration_trace
-var GuardrailStreamConfiguration_streamProcessingMode = &sGuardrailStreamConfiguration_streamProcessingMode
-
-var GuardrailStreamProcessingMode = &sGuardrailStreamProcessingMode
-var GuardrailStreamProcessingMode_SYNC = &sGuardrailStreamProcessingMode_SYNC
-var GuardrailStreamProcessingMode_ASYNC = &sGuardrailStreamProcessingMode_ASYNC
-
-var GuardrailTextBlock = &sGuardrailTextBlock
-var GuardrailTextBlock_text = &sGuardrailTextBlock_text
-var GuardrailTextBlock_qualifiers = &sGuardrailTextBlock_qualifiers
-
-var GuardrailTextCharactersCoverage = &sGuardrailTextCharactersCoverage
-var GuardrailTextCharactersCoverage_guarded = &sGuardrailTextCharactersCoverage_guarded
-var GuardrailTextCharactersCoverage_total = &sGuardrailTextCharactersCoverage_total
-
-var GuardrailTopic = &sGuardrailTopic
-var GuardrailTopic_name = &sGuardrailTopic_name
-var GuardrailTopic_type = &sGuardrailTopic_type
-var GuardrailTopic_action = &sGuardrailTopic_action
-var GuardrailTopic_detected = &sGuardrailTopic_detected
-
-var _GuardrailTopicList = &s_GuardrailTopicList
-var _GuardrailTopicList_member = &s_GuardrailTopicList_member
-
-var GuardrailTopicPolicyAction = &sGuardrailTopicPolicyAction
-var GuardrailTopicPolicyAction_BLOCKED = &sGuardrailTopicPolicyAction_BLOCKED
-var GuardrailTopicPolicyAction_NONE = &sGuardrailTopicPolicyAction_NONE
-
-var GuardrailTopicPolicyAssessment = &sGuardrailTopicPolicyAssessment
-var GuardrailTopicPolicyAssessment_topics = &sGuardrailTopicPolicyAssessment_topics
-
-var _GuardrailTopicPolicyUnitsProcessed = &s_GuardrailTopicPolicyUnitsProcessed
-
-var GuardrailTopicType = &sGuardrailTopicType
-var GuardrailTopicType_DENY = &sGuardrailTopicType_DENY
-
-var GuardrailTrace = &sGuardrailTrace
-var GuardrailTrace_ENABLED = &sGuardrailTrace_ENABLED
-var GuardrailTrace_DISABLED = &sGuardrailTrace_DISABLED
-var GuardrailTrace_ENABLED_FULL = &sGuardrailTrace_ENABLED_FULL
-
-var GuardrailTraceAssessment = &sGuardrailTraceAssessment
-var GuardrailTraceAssessment_modelOutput = &sGuardrailTraceAssessment_modelOutput
-var GuardrailTraceAssessment_inputAssessment = &sGuardrailTraceAssessment_inputAssessment
-var GuardrailTraceAssessment_outputAssessments = &sGuardrailTraceAssessment_outputAssessments
-var GuardrailTraceAssessment_actionReason = &sGuardrailTraceAssessment_actionReason
-
-var GuardrailUsage = &sGuardrailUsage
-var GuardrailUsage_topicPolicyUnits = &sGuardrailUsage_topicPolicyUnits
-var GuardrailUsage_contentPolicyUnits = &sGuardrailUsage_contentPolicyUnits
-var GuardrailUsage_wordPolicyUnits = &sGuardrailUsage_wordPolicyUnits
-var GuardrailUsage_sensitiveInformationPolicyUnits = &sGuardrailUsage_sensitiveInformationPolicyUnits
-var GuardrailUsage_sensitiveInformationPolicyFreeUnits = &sGuardrailUsage_sensitiveInformationPolicyFreeUnits
-var GuardrailUsage_contextualGroundingPolicyUnits = &sGuardrailUsage_contextualGroundingPolicyUnits
-var GuardrailUsage_contentPolicyImageUnits = &sGuardrailUsage_contentPolicyImageUnits
-var GuardrailUsage_automatedReasoningPolicyUnits = &sGuardrailUsage_automatedReasoningPolicyUnits
-var GuardrailUsage_automatedReasoningPolicies = &sGuardrailUsage_automatedReasoningPolicies
-
-var _GuardrailVersion = &s_GuardrailVersion
-
-var GuardrailWordPolicyAction = &sGuardrailWordPolicyAction
-var GuardrailWordPolicyAction_BLOCKED = &sGuardrailWordPolicyAction_BLOCKED
-var GuardrailWordPolicyAction_NONE = &sGuardrailWordPolicyAction_NONE
-
-var GuardrailWordPolicyAssessment = &sGuardrailWordPolicyAssessment
-var GuardrailWordPolicyAssessment_customWords = &sGuardrailWordPolicyAssessment_customWords
-var GuardrailWordPolicyAssessment_managedWordLists = &sGuardrailWordPolicyAssessment_managedWordLists
-
-var _GuardrailWordPolicyUnitsProcessed = &s_GuardrailWordPolicyUnitsProcessed
-
-var ImageBlock = &sImageBlock
-var ImageBlock_format = &sImageBlock_format
-var ImageBlock_source = &sImageBlock_source
-var ImageBlock_error = &sImageBlock_error
-
-var ImageBlockDelta = &sImageBlockDelta
-var ImageBlockDelta_source = &sImageBlockDelta_source
-var ImageBlockDelta_error = &sImageBlockDelta_error
-
-var ImageBlockStart = &sImageBlockStart
-var ImageBlockStart_format = &sImageBlockStart_format
-
-var ImageFormat = &sImageFormat
-var ImageFormat_PNG = &sImageFormat_PNG
-var ImageFormat_JPEG = &sImageFormat_JPEG
-var ImageFormat_GIF = &sImageFormat_GIF
-var ImageFormat_WEBP = &sImageFormat_WEBP
-
-var _ImagesGuarded = &s_ImagesGuarded
-
-var ImageSource = &sImageSource
-var ImageSource_bytes = &sImageSource_bytes
-var ImageSource_s3Location = &sImageSource_s3Location
-
-var _ImagesTotal = &s_ImagesTotal
-
-var InferenceConfiguration = &sInferenceConfiguration
-var InferenceConfiguration_maxTokens = &sInferenceConfiguration_maxTokens
-var InferenceConfiguration_temperature = &sInferenceConfiguration_temperature
-var InferenceConfiguration_topP = &sInferenceConfiguration_topP
-var InferenceConfiguration_stopSequences = &sInferenceConfiguration_stopSequences
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _InvocationArn = &s_InvocationArn
-
-var _InvokedModelId = &s_InvokedModelId
-
-var _InvokeModelIdentifier = &s_InvokeModelIdentifier
-
-var InvokeModelTokensRequest = &sInvokeModelTokensRequest
-var InvokeModelTokensRequest_body = &sInvokeModelTokensRequest_body
-
-var InvokeModelWithBidirectionalStreamInput = &sInvokeModelWithBidirectionalStreamInput
-var InvokeModelWithBidirectionalStreamInput_chunk = &sInvokeModelWithBidirectionalStreamInput_chunk
-
-var InvokeModelWithBidirectionalStreamOutput = &sInvokeModelWithBidirectionalStreamOutput
-var InvokeModelWithBidirectionalStreamOutput_chunk = &sInvokeModelWithBidirectionalStreamOutput_chunk
-var InvokeModelWithBidirectionalStreamOutput_internalServerException = &sInvokeModelWithBidirectionalStreamOutput_internalServerException
-var InvokeModelWithBidirectionalStreamOutput_modelStreamErrorException = &sInvokeModelWithBidirectionalStreamOutput_modelStreamErrorException
-var InvokeModelWithBidirectionalStreamOutput_validationException = &sInvokeModelWithBidirectionalStreamOutput_validationException
-var InvokeModelWithBidirectionalStreamOutput_throttlingException = &sInvokeModelWithBidirectionalStreamOutput_throttlingException
-var InvokeModelWithBidirectionalStreamOutput_modelTimeoutException = &sInvokeModelWithBidirectionalStreamOutput_modelTimeoutException
-var InvokeModelWithBidirectionalStreamOutput_serviceUnavailableException = &sInvokeModelWithBidirectionalStreamOutput_serviceUnavailableException
-
-var JsonSchemaDefinition = &sJsonSchemaDefinition
-var JsonSchemaDefinition_schema = &sJsonSchemaDefinition_schema
-var JsonSchemaDefinition_name = &sJsonSchemaDefinition_name
-var JsonSchemaDefinition_description = &sJsonSchemaDefinition_description
-
-var _KmsKeyId = &s_KmsKeyId
-
-var _MaxResults = &s_MaxResults
-
-var Message = &sMessage
-var Message_role = &sMessage_role
-var Message_content = &sMessage_content
-
-var _Messages = &s_Messages
-var _Messages_member = &s_Messages_member
-
-var MessageStartEvent = &sMessageStartEvent
-var MessageStartEvent_role = &sMessageStartEvent_role
-
-var MessageStopEvent = &sMessageStopEvent
-var MessageStopEvent_stopReason = &sMessageStopEvent_stopReason
-var MessageStopEvent_additionalModelResponseFields = &sMessageStopEvent_additionalModelResponseFields
-
-var _MimeType = &s_MimeType
-
-var ModelErrorException = &sModelErrorException
-var ModelErrorException_message = &sModelErrorException_message
-var ModelErrorException_originalStatusCode = &sModelErrorException_originalStatusCode
-var ModelErrorException_resourceName = &sModelErrorException_resourceName
-
-var _ModelInputPayload = &s_ModelInputPayload
-
-var ModelNotReadyException = &sModelNotReadyException
-var ModelNotReadyException_message = &sModelNotReadyException_message
-
-var _ModelOutputs = &s_ModelOutputs
-var _ModelOutputs_member = &s_ModelOutputs_member
-
-var ModelStreamErrorException = &sModelStreamErrorException
-var ModelStreamErrorException_message = &sModelStreamErrorException_message
-var ModelStreamErrorException_originalStatusCode = &sModelStreamErrorException_originalStatusCode
-var ModelStreamErrorException_originalMessage = &sModelStreamErrorException_originalMessage
-
-var ModelTimeoutException = &sModelTimeoutException
-var ModelTimeoutException_message = &sModelTimeoutException_message
-
-var _NonBlankString = &s_NonBlankString
-
-var _NonEmptyString = &s_NonEmptyString
-
-var _NonEmptyStringList = &s_NonEmptyStringList
-var _NonEmptyStringList_member = &s_NonEmptyStringList_member
-
-var _NonNegativeInteger = &s_NonNegativeInteger
-
-var OutputConfig = &sOutputConfig
-var OutputConfig_textFormat = &sOutputConfig_textFormat
-var OutputConfig_effort = &sOutputConfig_effort
-
-var OutputFormat = &sOutputFormat
-var OutputFormat_type = &sOutputFormat_type
-var OutputFormat_structure = &sOutputFormat_structure
-
-var OutputFormatStructure = &sOutputFormatStructure
-var OutputFormatStructure_jsonSchema = &sOutputFormatStructure_jsonSchema
-
-var OutputFormatType = &sOutputFormatType
-var OutputFormatType_JSON_SCHEMA = &sOutputFormatType_JSON_SCHEMA
-
-var _PaginationToken = &s_PaginationToken
-
-var _PartBody = &s_PartBody
-
-var PayloadPart = &sPayloadPart
-var PayloadPart_bytes = &sPayloadPart_bytes
-
-var PerformanceConfigLatency = &sPerformanceConfigLatency
-var PerformanceConfigLatency_STANDARD = &sPerformanceConfigLatency_STANDARD
-var PerformanceConfigLatency_OPTIMIZED = &sPerformanceConfigLatency_OPTIMIZED
-
-var PerformanceConfiguration = &sPerformanceConfiguration
-var PerformanceConfiguration_latency = &sPerformanceConfiguration_latency
-
-var _ProjectIdentifier = &s_ProjectIdentifier
-
-var PromptRouterTrace = &sPromptRouterTrace
-var PromptRouterTrace_invokedModelId = &sPromptRouterTrace_invokedModelId
-
-var _PromptVariableMap = &s_PromptVariableMap
-var _PromptVariableMap_key = &s_PromptVariableMap_key
-var _PromptVariableMap_value = &s_PromptVariableMap_value
-
-var PromptVariableValues = &sPromptVariableValues
-var PromptVariableValues_text = &sPromptVariableValues_text
-
-var ReasoningContentBlock = &sReasoningContentBlock
-var ReasoningContentBlock_reasoningText = &sReasoningContentBlock_reasoningText
-var ReasoningContentBlock_redactedContent = &sReasoningContentBlock_redactedContent
-
-var ReasoningContentBlockDelta = &sReasoningContentBlockDelta
-var ReasoningContentBlockDelta_text = &sReasoningContentBlockDelta_text
-var ReasoningContentBlockDelta_redactedContent = &sReasoningContentBlockDelta_redactedContent
-var ReasoningContentBlockDelta_signature = &sReasoningContentBlockDelta_signature
-
-var ReasoningTextBlock = &sReasoningTextBlock
-var ReasoningTextBlock_text = &sReasoningTextBlock_text
-var ReasoningTextBlock_signature = &sReasoningTextBlock_signature
-
-var _RequestMetadata = &s_RequestMetadata
-var _RequestMetadata_key = &s_RequestMetadata_key
-var _RequestMetadata_value = &s_RequestMetadata_value
-
-var _RequestMetadataJson = &s_RequestMetadataJson
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var ResponseStream = &sResponseStream
-var ResponseStream_chunk = &sResponseStream_chunk
-var ResponseStream_internalServerException = &sResponseStream_internalServerException
-var ResponseStream_modelStreamErrorException = &sResponseStream_modelStreamErrorException
-var ResponseStream_validationException = &sResponseStream_validationException
-var ResponseStream_throttlingException = &sResponseStream_throttlingException
-var ResponseStream_modelTimeoutException = &sResponseStream_modelTimeoutException
-var ResponseStream_serviceUnavailableException = &sResponseStream_serviceUnavailableException
-
-var S3Location = &sS3Location
-var S3Location_uri = &sS3Location_uri
-var S3Location_bucketOwner = &sS3Location_bucketOwner
-
-var _S3Uri = &s_S3Uri
-
-var SearchResultBlock = &sSearchResultBlock
-var SearchResultBlock_source = &sSearchResultBlock_source
-var SearchResultBlock_title = &sSearchResultBlock_title
-var SearchResultBlock_content = &sSearchResultBlock_content
-var SearchResultBlock_citations = &sSearchResultBlock_citations
-
-var SearchResultContentBlock = &sSearchResultContentBlock
-var SearchResultContentBlock_text = &sSearchResultContentBlock_text
-
-var _SearchResultContentBlocks = &s_SearchResultContentBlocks
-var _SearchResultContentBlocks_member = &s_SearchResultContentBlocks_member
-
-var SearchResultLocation = &sSearchResultLocation
-var SearchResultLocation_searchResultIndex = &sSearchResultLocation_searchResultIndex
-var SearchResultLocation_start = &sSearchResultLocation_start
-var SearchResultLocation_end = &sSearchResultLocation_end
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var ServiceTier = &sServiceTier
-var ServiceTier_type = &sServiceTier_type
-
-var ServiceTierType = &sServiceTierType
-var ServiceTierType_PRIORITY = &sServiceTierType_PRIORITY
-var ServiceTierType_DEFAULT = &sServiceTierType_DEFAULT
-var ServiceTierType_FLEX = &sServiceTierType_FLEX
-var ServiceTierType_RESERVED = &sServiceTierType_RESERVED
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
-
-var SortAsyncInvocationBy = &sSortAsyncInvocationBy
-var SortAsyncInvocationBy_SUBMISSION_TIME = &sSortAsyncInvocationBy_SUBMISSION_TIME
-
-var SortOrder = &sSortOrder
-var SortOrder_ASCENDING = &sSortOrder_ASCENDING
-var SortOrder_DESCENDING = &sSortOrder_DESCENDING
-
-var SpecificToolChoice = &sSpecificToolChoice
-var SpecificToolChoice_name = &sSpecificToolChoice_name
-
-var _StatusCode = &s_StatusCode
-
-var StopReason = &sStopReason
-var StopReason_END_TURN = &sStopReason_END_TURN
-var StopReason_TOOL_USE = &sStopReason_TOOL_USE
-var StopReason_MAX_TOKENS = &sStopReason_MAX_TOKENS
-var StopReason_STOP_SEQUENCE = &sStopReason_STOP_SEQUENCE
-var StopReason_GUARDRAIL_INTERVENED = &sStopReason_GUARDRAIL_INTERVENED
-var StopReason_CONTENT_FILTERED = &sStopReason_CONTENT_FILTERED
-var StopReason_MALFORMED_MODEL_OUTPUT = &sStopReason_MALFORMED_MODEL_OUTPUT
-var StopReason_MALFORMED_TOOL_USE = &sStopReason_MALFORMED_TOOL_USE
-var StopReason_MODEL_CONTEXT_WINDOW_EXCEEDED = &sStopReason_MODEL_CONTEXT_WINDOW_EXCEEDED
-
-var SystemContentBlock = &sSystemContentBlock
-var SystemContentBlock_text = &sSystemContentBlock_text
-var SystemContentBlock_guardContent = &sSystemContentBlock_guardContent
-var SystemContentBlock_cachePoint = &sSystemContentBlock_cachePoint
-
-var _SystemContentBlocks = &s_SystemContentBlocks
-var _SystemContentBlocks_member = &s_SystemContentBlocks_member
-
-var SystemTool = &sSystemTool
-var SystemTool_name = &sSystemTool_name
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _TextCharactersGuarded = &s_TextCharactersGuarded
-
-var _TextCharactersTotal = &s_TextCharactersTotal
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var _Timestamp = &s_Timestamp
-
-var TokenUsage = &sTokenUsage
-var TokenUsage_inputTokens = &sTokenUsage_inputTokens
-var TokenUsage_outputTokens = &sTokenUsage_outputTokens
-var TokenUsage_totalTokens = &sTokenUsage_totalTokens
-var TokenUsage_cacheReadInputTokens = &sTokenUsage_cacheReadInputTokens
-var TokenUsage_cacheWriteInputTokens = &sTokenUsage_cacheWriteInputTokens
-var TokenUsage_cacheDetails = &sTokenUsage_cacheDetails
-
-var Tool = &sTool
-var Tool_toolSpec = &sTool_toolSpec
-var Tool_systemTool = &sTool_systemTool
-var Tool_cachePoint = &sTool_cachePoint
-
-var ToolAdditionBlock = &sToolAdditionBlock
-var ToolAdditionBlock_tool = &sToolAdditionBlock_tool
-
-var ToolChoice = &sToolChoice
-var ToolChoice_auto = &sToolChoice_auto
-var ToolChoice_any = &sToolChoice_any
-var ToolChoice_tool = &sToolChoice_tool
-
-var ToolConfiguration = &sToolConfiguration
-var ToolConfiguration_tools = &sToolConfiguration_tools
-var ToolConfiguration_toolChoice = &sToolConfiguration_toolChoice
-
-var ToolInputSchema = &sToolInputSchema
-var ToolInputSchema_json = &sToolInputSchema_json
-
-var _ToolName = &s_ToolName
-
-var ToolReference = &sToolReference
-var ToolReference_type = &sToolReference_type
-var ToolReference_name = &sToolReference_name
-var ToolReference_serverName = &sToolReference_serverName
-
-var ToolRemovalBlock = &sToolRemovalBlock
-var ToolRemovalBlock_tool = &sToolRemovalBlock_tool
-
-var ToolResultBlock = &sToolResultBlock
-var ToolResultBlock_toolUseId = &sToolResultBlock_toolUseId
-var ToolResultBlock_content = &sToolResultBlock_content
-var ToolResultBlock_status = &sToolResultBlock_status
-var ToolResultBlock_type = &sToolResultBlock_type
-
-var ToolResultBlockDelta = &sToolResultBlockDelta
-var ToolResultBlockDelta_text = &sToolResultBlockDelta_text
-var ToolResultBlockDelta_json = &sToolResultBlockDelta_json
-
-var _ToolResultBlocksDelta = &s_ToolResultBlocksDelta
-var _ToolResultBlocksDelta_member = &s_ToolResultBlocksDelta_member
-
-var ToolResultBlockStart = &sToolResultBlockStart
-var ToolResultBlockStart_toolUseId = &sToolResultBlockStart_toolUseId
-var ToolResultBlockStart_type = &sToolResultBlockStart_type
-var ToolResultBlockStart_status = &sToolResultBlockStart_status
-
-var ToolResultContentBlock = &sToolResultContentBlock
-var ToolResultContentBlock_json = &sToolResultContentBlock_json
-var ToolResultContentBlock_text = &sToolResultContentBlock_text
-var ToolResultContentBlock_image = &sToolResultContentBlock_image
-var ToolResultContentBlock_document = &sToolResultContentBlock_document
-var ToolResultContentBlock_video = &sToolResultContentBlock_video
-var ToolResultContentBlock_searchResult = &sToolResultContentBlock_searchResult
-
-var _ToolResultContentBlocks = &s_ToolResultContentBlocks
-var _ToolResultContentBlocks_member = &s_ToolResultContentBlocks_member
-
-var ToolResultStatus = &sToolResultStatus
-var ToolResultStatus_SUCCESS = &sToolResultStatus_SUCCESS
-var ToolResultStatus_ERROR = &sToolResultStatus_ERROR
-
-var _Tools = &s_Tools
-var _Tools_member = &s_Tools_member
-
-var ToolSpecification = &sToolSpecification
-var ToolSpecification_name = &sToolSpecification_name
-var ToolSpecification_description = &sToolSpecification_description
-var ToolSpecification_inputSchema = &sToolSpecification_inputSchema
-var ToolSpecification_strict = &sToolSpecification_strict
-
-var ToolUseBlock = &sToolUseBlock
-var ToolUseBlock_toolUseId = &sToolUseBlock_toolUseId
-var ToolUseBlock_name = &sToolUseBlock_name
-var ToolUseBlock_input = &sToolUseBlock_input
-var ToolUseBlock_type = &sToolUseBlock_type
-
-var ToolUseBlockDelta = &sToolUseBlockDelta
-var ToolUseBlockDelta_input = &sToolUseBlockDelta_input
-
-var ToolUseBlockStart = &sToolUseBlockStart
-var ToolUseBlockStart_toolUseId = &sToolUseBlockStart_toolUseId
-var ToolUseBlockStart_name = &sToolUseBlockStart_name
-var ToolUseBlockStart_type = &sToolUseBlockStart_type
-
-var _ToolUseId = &s_ToolUseId
-
-var ToolUseType = &sToolUseType
-var ToolUseType_SERVER_TOOL_USE = &sToolUseType_SERVER_TOOL_USE
-
-var Trace = &sTrace
-var Trace_ENABLED = &sTrace_ENABLED
-var Trace_DISABLED = &sTrace_DISABLED
-var Trace_ENABLED_FULL = &sTrace_ENABLED_FULL
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var VideoBlock = &sVideoBlock
-var VideoBlock_format = &sVideoBlock_format
-var VideoBlock_source = &sVideoBlock_source
-
-var VideoFormat = &sVideoFormat
-var VideoFormat_MKV = &sVideoFormat_MKV
-var VideoFormat_MOV = &sVideoFormat_MOV
-var VideoFormat_MP4 = &sVideoFormat_MP4
-var VideoFormat_WEBM = &sVideoFormat_WEBM
-var VideoFormat_FLV = &sVideoFormat_FLV
-var VideoFormat_MPEG = &sVideoFormat_MPEG
-var VideoFormat_MPG = &sVideoFormat_MPG
-var VideoFormat_WMV = &sVideoFormat_WMV
-var VideoFormat_THREE_GP = &sVideoFormat_THREE_GP
-
-var VideoSource = &sVideoSource
-var VideoSource_bytes = &sVideoSource_bytes
-var VideoSource_s3Location = &sVideoSource_s3Location
-
-var WebLocation = &sWebLocation
-var WebLocation_url = &sWebLocation_url
-var WebLocation_domain = &sWebLocation_domain
-
-var ApplyGuardrailRequest = &sApplyGuardrailRequest
-var ApplyGuardrailRequest_guardrailIdentifier = &sApplyGuardrailRequest_guardrailIdentifier
-var ApplyGuardrailRequest_guardrailVersion = &sApplyGuardrailRequest_guardrailVersion
-var ApplyGuardrailRequest_source = &sApplyGuardrailRequest_source
-var ApplyGuardrailRequest_content = &sApplyGuardrailRequest_content
-var ApplyGuardrailRequest_outputScope = &sApplyGuardrailRequest_outputScope
-
-var ApplyGuardrailResponse = &sApplyGuardrailResponse
-var ApplyGuardrailResponse_usage = &sApplyGuardrailResponse_usage
-var ApplyGuardrailResponse_action = &sApplyGuardrailResponse_action
-var ApplyGuardrailResponse_actionReason = &sApplyGuardrailResponse_actionReason
-var ApplyGuardrailResponse_outputs = &sApplyGuardrailResponse_outputs
-var ApplyGuardrailResponse_assessments = &sApplyGuardrailResponse_assessments
-var ApplyGuardrailResponse_guardrailCoverage = &sApplyGuardrailResponse_guardrailCoverage
-
-var ConverseRequest = &sConverseRequest
-var ConverseRequest_modelId = &sConverseRequest_modelId
-var ConverseRequest_messages = &sConverseRequest_messages
-var ConverseRequest_system = &sConverseRequest_system
-var ConverseRequest_inferenceConfig = &sConverseRequest_inferenceConfig
-var ConverseRequest_toolConfig = &sConverseRequest_toolConfig
-var ConverseRequest_guardrailConfig = &sConverseRequest_guardrailConfig
-var ConverseRequest_projectIdentifier = &sConverseRequest_projectIdentifier
-var ConverseRequest_additionalModelRequestFields = &sConverseRequest_additionalModelRequestFields
-var ConverseRequest_promptVariables = &sConverseRequest_promptVariables
-var ConverseRequest_additionalModelResponseFieldPaths = &sConverseRequest_additionalModelResponseFieldPaths
-var ConverseRequest_requestMetadata = &sConverseRequest_requestMetadata
-var ConverseRequest_performanceConfig = &sConverseRequest_performanceConfig
-var ConverseRequest_serviceTier = &sConverseRequest_serviceTier
-var ConverseRequest_outputConfig = &sConverseRequest_outputConfig
-
-var ConverseResponse = &sConverseResponse
-var ConverseResponse_output = &sConverseResponse_output
-var ConverseResponse_stopReason = &sConverseResponse_stopReason
-var ConverseResponse_usage = &sConverseResponse_usage
-var ConverseResponse_metrics = &sConverseResponse_metrics
-var ConverseResponse_additionalModelResponseFields = &sConverseResponse_additionalModelResponseFields
-var ConverseResponse_trace = &sConverseResponse_trace
-var ConverseResponse_performanceConfig = &sConverseResponse_performanceConfig
-var ConverseResponse_serviceTier = &sConverseResponse_serviceTier
-
-var ConverseStreamRequest = &sConverseStreamRequest
-var ConverseStreamRequest_modelId = &sConverseStreamRequest_modelId
-var ConverseStreamRequest_messages = &sConverseStreamRequest_messages
-var ConverseStreamRequest_system = &sConverseStreamRequest_system
-var ConverseStreamRequest_inferenceConfig = &sConverseStreamRequest_inferenceConfig
-var ConverseStreamRequest_toolConfig = &sConverseStreamRequest_toolConfig
-var ConverseStreamRequest_guardrailConfig = &sConverseStreamRequest_guardrailConfig
-var ConverseStreamRequest_projectIdentifier = &sConverseStreamRequest_projectIdentifier
-var ConverseStreamRequest_additionalModelRequestFields = &sConverseStreamRequest_additionalModelRequestFields
-var ConverseStreamRequest_promptVariables = &sConverseStreamRequest_promptVariables
-var ConverseStreamRequest_additionalModelResponseFieldPaths = &sConverseStreamRequest_additionalModelResponseFieldPaths
-var ConverseStreamRequest_requestMetadata = &sConverseStreamRequest_requestMetadata
-var ConverseStreamRequest_performanceConfig = &sConverseStreamRequest_performanceConfig
-var ConverseStreamRequest_serviceTier = &sConverseStreamRequest_serviceTier
-var ConverseStreamRequest_outputConfig = &sConverseStreamRequest_outputConfig
-
-var ConverseStreamResponse = &sConverseStreamResponse
-var ConverseStreamResponse_stream = &sConverseStreamResponse_stream
-
-var CountTokensRequest = &sCountTokensRequest
-var CountTokensRequest_modelId = &sCountTokensRequest_modelId
-var CountTokensRequest_input = &sCountTokensRequest_input
-
-var CountTokensResponse = &sCountTokensResponse
-var CountTokensResponse_inputTokens = &sCountTokensResponse_inputTokens
-
-var GetAsyncInvokeRequest = &sGetAsyncInvokeRequest
-var GetAsyncInvokeRequest_invocationArn = &sGetAsyncInvokeRequest_invocationArn
-
-var GetAsyncInvokeResponse = &sGetAsyncInvokeResponse
-var GetAsyncInvokeResponse_invocationArn = &sGetAsyncInvokeResponse_invocationArn
-var GetAsyncInvokeResponse_modelArn = &sGetAsyncInvokeResponse_modelArn
-var GetAsyncInvokeResponse_clientRequestToken = &sGetAsyncInvokeResponse_clientRequestToken
-var GetAsyncInvokeResponse_status = &sGetAsyncInvokeResponse_status
-var GetAsyncInvokeResponse_failureMessage = &sGetAsyncInvokeResponse_failureMessage
-var GetAsyncInvokeResponse_submitTime = &sGetAsyncInvokeResponse_submitTime
-var GetAsyncInvokeResponse_lastModifiedTime = &sGetAsyncInvokeResponse_lastModifiedTime
-var GetAsyncInvokeResponse_endTime = &sGetAsyncInvokeResponse_endTime
-var GetAsyncInvokeResponse_outputDataConfig = &sGetAsyncInvokeResponse_outputDataConfig
-
-var InvokeGuardrailChecksRequest = &sInvokeGuardrailChecksRequest
-var InvokeGuardrailChecksRequest_messages = &sInvokeGuardrailChecksRequest_messages
-var InvokeGuardrailChecksRequest_checks = &sInvokeGuardrailChecksRequest_checks
-
-var InvokeGuardrailChecksResponse = &sInvokeGuardrailChecksResponse
-var InvokeGuardrailChecksResponse_results = &sInvokeGuardrailChecksResponse_results
-var InvokeGuardrailChecksResponse_usage = &sInvokeGuardrailChecksResponse_usage
-
-var InvokeModelRequest = &sInvokeModelRequest
-var InvokeModelRequest_body = &sInvokeModelRequest_body
-var InvokeModelRequest_contentType = &sInvokeModelRequest_contentType
-var InvokeModelRequest_accept = &sInvokeModelRequest_accept
-var InvokeModelRequest_modelId = &sInvokeModelRequest_modelId
-var InvokeModelRequest_trace = &sInvokeModelRequest_trace
-var InvokeModelRequest_guardrailIdentifier = &sInvokeModelRequest_guardrailIdentifier
-var InvokeModelRequest_guardrailVersion = &sInvokeModelRequest_guardrailVersion
-var InvokeModelRequest_performanceConfigLatency = &sInvokeModelRequest_performanceConfigLatency
-var InvokeModelRequest_serviceTier = &sInvokeModelRequest_serviceTier
-var InvokeModelRequest_requestMetadata = &sInvokeModelRequest_requestMetadata
-var InvokeModelRequest_projectIdentifier = &sInvokeModelRequest_projectIdentifier
-
-var InvokeModelResponse = &sInvokeModelResponse
-var InvokeModelResponse_body = &sInvokeModelResponse_body
-var InvokeModelResponse_contentType = &sInvokeModelResponse_contentType
-var InvokeModelResponse_performanceConfigLatency = &sInvokeModelResponse_performanceConfigLatency
-var InvokeModelResponse_serviceTier = &sInvokeModelResponse_serviceTier
-
-var InvokeModelWithBidirectionalStreamRequest = &sInvokeModelWithBidirectionalStreamRequest
-var InvokeModelWithBidirectionalStreamRequest_modelId = &sInvokeModelWithBidirectionalStreamRequest_modelId
-var InvokeModelWithBidirectionalStreamRequest_body = &sInvokeModelWithBidirectionalStreamRequest_body
-
-var InvokeModelWithBidirectionalStreamResponse = &sInvokeModelWithBidirectionalStreamResponse
-var InvokeModelWithBidirectionalStreamResponse_body = &sInvokeModelWithBidirectionalStreamResponse_body
-
-var InvokeModelWithResponseStreamRequest = &sInvokeModelWithResponseStreamRequest
-var InvokeModelWithResponseStreamRequest_body = &sInvokeModelWithResponseStreamRequest_body
-var InvokeModelWithResponseStreamRequest_contentType = &sInvokeModelWithResponseStreamRequest_contentType
-var InvokeModelWithResponseStreamRequest_accept = &sInvokeModelWithResponseStreamRequest_accept
-var InvokeModelWithResponseStreamRequest_modelId = &sInvokeModelWithResponseStreamRequest_modelId
-var InvokeModelWithResponseStreamRequest_trace = &sInvokeModelWithResponseStreamRequest_trace
-var InvokeModelWithResponseStreamRequest_guardrailIdentifier = &sInvokeModelWithResponseStreamRequest_guardrailIdentifier
-var InvokeModelWithResponseStreamRequest_guardrailVersion = &sInvokeModelWithResponseStreamRequest_guardrailVersion
-var InvokeModelWithResponseStreamRequest_performanceConfigLatency = &sInvokeModelWithResponseStreamRequest_performanceConfigLatency
-var InvokeModelWithResponseStreamRequest_serviceTier = &sInvokeModelWithResponseStreamRequest_serviceTier
-var InvokeModelWithResponseStreamRequest_requestMetadata = &sInvokeModelWithResponseStreamRequest_requestMetadata
-var InvokeModelWithResponseStreamRequest_projectIdentifier = &sInvokeModelWithResponseStreamRequest_projectIdentifier
-
-var InvokeModelWithResponseStreamResponse = &sInvokeModelWithResponseStreamResponse
-var InvokeModelWithResponseStreamResponse_body = &sInvokeModelWithResponseStreamResponse_body
-var InvokeModelWithResponseStreamResponse_contentType = &sInvokeModelWithResponseStreamResponse_contentType
-var InvokeModelWithResponseStreamResponse_performanceConfigLatency = &sInvokeModelWithResponseStreamResponse_performanceConfigLatency
-var InvokeModelWithResponseStreamResponse_serviceTier = &sInvokeModelWithResponseStreamResponse_serviceTier
-
-var ListAsyncInvokesRequest = &sListAsyncInvokesRequest
-var ListAsyncInvokesRequest_submitTimeAfter = &sListAsyncInvokesRequest_submitTimeAfter
-var ListAsyncInvokesRequest_submitTimeBefore = &sListAsyncInvokesRequest_submitTimeBefore
-var ListAsyncInvokesRequest_statusEquals = &sListAsyncInvokesRequest_statusEquals
-var ListAsyncInvokesRequest_maxResults = &sListAsyncInvokesRequest_maxResults
-var ListAsyncInvokesRequest_nextToken = &sListAsyncInvokesRequest_nextToken
-var ListAsyncInvokesRequest_sortBy = &sListAsyncInvokesRequest_sortBy
-var ListAsyncInvokesRequest_sortOrder = &sListAsyncInvokesRequest_sortOrder
-
-var ListAsyncInvokesResponse = &sListAsyncInvokesResponse
-var ListAsyncInvokesResponse_nextToken = &sListAsyncInvokesResponse_nextToken
-var ListAsyncInvokesResponse_asyncInvokeSummaries = &sListAsyncInvokesResponse_asyncInvokeSummaries
-
-var StartAsyncInvokeRequest = &sStartAsyncInvokeRequest
-var StartAsyncInvokeRequest_clientRequestToken = &sStartAsyncInvokeRequest_clientRequestToken
-var StartAsyncInvokeRequest_modelId = &sStartAsyncInvokeRequest_modelId
-var StartAsyncInvokeRequest_modelInput = &sStartAsyncInvokeRequest_modelInput
-var StartAsyncInvokeRequest_outputDataConfig = &sStartAsyncInvokeRequest_outputDataConfig
-var StartAsyncInvokeRequest_tags = &sStartAsyncInvokeRequest_tags
-
-var StartAsyncInvokeResponse = &sStartAsyncInvokeResponse
-var StartAsyncInvokeResponse_invocationArn = &sStartAsyncInvokeResponse_invocationArn
-
-var AmazonBedrockFrontendService = &smithy.ServiceSchema{Schema: &s_AmazonBedrockFrontendService, Version: "2023-09-30"}
+var sLzOa = s(&iLzOa, nil, &t1, kO, &eLzOa)
+var slt4F = s(&ilt4F, nil, &t2, kO, &elt4F)
+var sISzw = s(&iISzw, nil, &t3, kO, &eISzw)
+var sy1KO = s(&iy1KO, nil, &t4, kO, &ey1KO)
+var soS85 = s(&ioS85, nil, &t5, kO, &eoS85)
+var sJ2QZ = s(&iJ2QZ, nil, &t6, kO, &eJ2QZ)
+var s4hw0 = s(&i4hw0, nil, &t7, kO, &e4hw0)
+var svOGm = s(&ivOGm, nil, &t8, kO, &evOGm)
+var sKeSj = s(&iKeSj, nil, &t9, kO, &eKeSj)
+var sN1Sb = s(&iN1Sb, nil, &t10, kO, &eN1Sb)
+var sZIN6 = s(&iZIN6, nil, &t11, kO, &eZIN6)
+var sJw0A = s(&iJw0A, nil, nil, kV, &eJw0A)
+var srhKV = s(&irhKV, &mrhKV, &t12, kT, &erhKV)
+var seVOu = f("message", &ign5x, nil, nil, ks, &eeVOu)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sRKWi = s(&iRKWi, &mRKWi, nil, kL, &eRKWi)
+var sXTvr = f("member", &pString, nil, nil, ks, &eXTvr)
+var sqwm2 = s(&iqwm2, nil, nil, kT, &eqwm2)
+var s4d8p = s(&i4d8p, &m4d8p, nil, kT, &e4d8p)
+var sqVM8 = f("guardrailId", &inVfd, nil, nil, ks, &eqVM8)
+var suAWV = f("guardrailVersion", &iVaoV, nil, nil, ks, &euAWV)
+var sIDJQ = f("guardrailArn", &iCrht, nil, nil, ks, &eIDJQ)
+var sI2Qs = f("guardrailOrigin", &iRxOM, &mRxOM, nil, kL, &eI2Qs)
+var sWqOq = f("guardrailOwnership", &iLtpN, &mLtpN, nil, ke, &eWqOq)
+var slA0y = s(&ilA0y, nil, nil, ks, &elA0y)
+var sk7Sl = s(&ik7Sl, nil, nil, ks, &ek7Sl)
+var sUdig = s(&iUdig, nil, nil, ks, &eUdig)
+var sJUDd = s(&iJUDd, nil, &t13, ks, &eJUDd)
+var s1VAm = s(&i1VAm, &m1VAm, nil, kU, &e1VAm)
+var skXZL = f("s3OutputDataConfig", &izAGF, &mzAGF, nil, kT, &ekXZL)
+var szAGF = s(&izAGF, &mzAGF, nil, kT, &ezAGF)
+var s3Q9U = f("s3Uri", &io8vO, nil, nil, ks, &e3Q9U)
+var sUGo8 = f("kmsKeyId", &iKbe2, nil, nil, ks, &eUGo8)
+var s7RgN = f("bucketOwner", &iB6R6, nil, nil, ks, &e7RgN)
+var s1CHR = s(&i1CHR, &m1CHR, nil, ke, &e1CHR)
+var sJHBi = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eJHBi)
+var s2qtc = f("COMPLETED", &pUnit, nil, nil, kT, &e2qtc)
+var sMR1v = f("FAILED", &pUnit, nil, nil, kT, &eMR1v)
+var setgc = s(&ietgc, &metgc, nil, kL, &eetgc)
+var s0hnq = f("member", &i5Mun, &m5Mun, nil, kT, &e0hnq)
+var s5Mun = s(&i5Mun, &m5Mun, nil, kT, &e5Mun)
+var sVLME = f("invocationArn", &izcsq, nil, nil, ks, &eVLME)
+var s9Jn3 = f("modelArn", &ilA0y, nil, nil, ks, &e9Jn3)
+var sYXeg = f("clientRequestToken", &ik7Sl, nil, nil, ks, &eYXeg)
+var sDWg0 = f("status", &i1CHR, &m1CHR, nil, ke, &eDWg0)
+var stdsG = f("failureMessage", &iJUDd, nil, &t14, ks, &etdsG)
+var sc7bl = f("submitTime", &inIVj, nil, &t15, kt, &ec7bl)
+var siQFD = f("lastModifiedTime", &inIVj, nil, &t15, kt, &eiQFD)
+var sYXXo = f("endTime", &inIVj, nil, &t15, kt, &eYXXo)
+var sx6WX = f("outputDataConfig", &i1VAm, &m1VAm, nil, kU, &ex6WX)
+var sc53A = s(&ic53A, &mc53A, nil, kT, &ec53A)
+var sb3gG = f("format", &i2VRR, &m2VRR, nil, ke, &eb3gG)
+var sfvxN = f("source", &if665, &mf665, &t14, kU, &efvxN)
+var skb7X = f("error", &ibGSd, &mbGSd, &t14, kT, &ekb7X)
+var s2VRR = s(&i2VRR, &m2VRR, nil, ke, &e2VRR)
+var sx0P4 = f("MP3", &pUnit, nil, nil, kT, &ex0P4)
+var suMI8 = f("OPUS", &pUnit, nil, nil, kT, &euMI8)
+var saVY8 = f("WAV", &pUnit, nil, nil, kT, &eaVY8)
+var s7ne1 = f("AAC", &pUnit, nil, nil, kT, &e7ne1)
+var sSf0r = f("FLAC", &pUnit, nil, nil, kT, &eSf0r)
+var sLdLk = f("MP4", &pUnit, nil, nil, kT, &eLdLk)
+var sPODj = f("OGG", &pUnit, nil, nil, kT, &ePODj)
+var sKwSp = f("MKV", &pUnit, nil, nil, kT, &eKwSp)
+var sG3YC = f("MKA", &pUnit, nil, nil, kT, &eG3YC)
+var sluXQ = f("X_AAC", &pUnit, nil, nil, kT, &eluXQ)
+var sRGis = f("M4A", &pUnit, nil, nil, kT, &eRGis)
+var svbaz = f("MPEG", &pUnit, nil, nil, kT, &evbaz)
+var sT6pB = f("MPGA", &pUnit, nil, nil, kT, &eT6pB)
+var s79LU = f("PCM", &pUnit, nil, nil, kT, &e79LU)
+var sB1sH = f("WEBM", &pUnit, nil, nil, kT, &eB1sH)
+var sf665 = s(&if665, &mf665, &t13, kU, &ef665)
+var sqnC6 = f("bytes", &pBlob, nil, nil, kb, &eqnC6)
+var sTc7w = f("s3Location", &iKK2D, &mKK2D, nil, kT, &eTc7w)
+var suFS7 = s(&iuFS7, nil, nil, ks, &euFS7)
+var sidZo = s(&iidZo, nil, nil, kT, &eidZo)
+var sZXmv = s(&iZXmv, &mZXmv, &t13, kT, &eZXmv)
+var sAu3N = f("bytes", &iM4X1, nil, &t14, kb, &eAu3N)
+var su0nY = s(&iu0nY, &mu0nY, &t13, kT, &eu0nY)
+var sIU4r = f("bytes", &iM4X1, nil, &t14, kb, &eIU4r)
+var sWEPm = s(&iWEPm, nil, &t13, kb, &eWEPm)
+var sd4ml = s(&id4ml, &md4ml, nil, kT, &ed4ml)
+var si9Zp = f("ttl", &iNuvO, &mNuvO, nil, ke, &ei9Zp)
+var sOBog = f("inputTokens", &pInteger, nil, nil, ki, &eOBog)
+var s5ddJ = s(&i5ddJ, &m5ddJ, nil, kL, &e5ddJ)
+var swVxR = f("member", &id4ml, &md4ml, nil, kT, &ewVxR)
+var sC0r9 = s(&iC0r9, &mC0r9, nil, kT, &eC0r9)
+var sXDaQ = f("type", &ienDT, &menDT, nil, ke, &eXDaQ)
+var sXDlH = f("ttl", &iNuvO, &mNuvO, nil, ke, &eXDlH)
+var senDT = s(&ienDT, &menDT, nil, ke, &eenDT)
+var suUIs = f("DEFAULT", &pUnit, nil, nil, kT, &euUIs)
+var sNuvO = s(&iNuvO, &mNuvO, nil, ke, &eNuvO)
+var s1xRI = f("FIVE_MINUTES", &pUnit, nil, nil, kT, &e1xRI)
+var sqHrK = f("ONE_HOUR", &pUnit, nil, nil, kT, &eqHrK)
+var smMGG = s(&imMGG, &mmMGG, nil, kT, &emMGG)
+var sYXjI = f("title", &pString, nil, nil, ks, &eYXjI)
+var sV8yE = f("source", &pString, nil, nil, ks, &eV8yE)
+var sYTdK = f("sourceContent", &irL8I, &mrL8I, nil, kL, &eYTdK)
+var sScL5 = f("location", &iLK3K, &mLK3K, nil, kU, &eScL5)
+var s0w2T = s(&i0w2T, &m0w2T, nil, kU, &e0w2T)
+var sSYkN = f("text", &pString, nil, nil, ks, &eSYkN)
+var sdgfv = s(&idgfv, &mdgfv, nil, kL, &edgfv)
+var s0Hay = f("member", &i0w2T, &m0w2T, nil, kU, &e0Hay)
+var sLK3K = s(&iLK3K, &mLK3K, nil, kU, &eLK3K)
+var sYwOD = f("web", &i97gL, &m97gL, nil, kT, &eYwOD)
+var sF0ZY = f("documentChar", &iktIr, &mktIr, nil, kT, &eF0ZY)
+var sbGC3 = f("documentPage", &imkjf, &mmkjf, nil, kT, &ebGC3)
+var sliPw = f("documentChunk", &iq6g8, &mq6g8, nil, kT, &eliPw)
+var sRnpK = f("searchResultLocation", &itQQQ, &mtQQQ, nil, kT, &eRnpK)
+var s1kez = s(&i1kez, &m1kez, nil, kL, &e1kez)
+var sIxRt = f("member", &imMGG, &mmMGG, nil, kT, &eIxRt)
+var sQYln = s(&iQYln, &mQYln, nil, kT, &eQYln)
+var srQkL = f("enabled", &pBoolean, nil, nil, kz, &erQkL)
+var sP4ib = s(&iP4ib, &mP4ib, nil, kT, &eP4ib)
+var sPlsb = f("content", &idgfv, &mdgfv, nil, kL, &ePlsb)
+var s4Y3P = f("citations", &i1kez, &m1kez, nil, kL, &e4Y3P)
+var sfTm7 = s(&ifTm7, &mfTm7, nil, kT, &efTm7)
+var s3xxt = f("title", &pString, nil, nil, ks, &e3xxt)
+var soEpX = f("source", &pString, nil, nil, ks, &eoEpX)
+var sTstT = f("sourceContent", &iI4FB, &mI4FB, nil, kL, &eTstT)
+var sOG63 = f("location", &iLK3K, &mLK3K, nil, kU, &eOG63)
+var sq6Cc = s(&iq6Cc, &mq6Cc, nil, kU, &eq6Cc)
+var szIhX = f("text", &pString, nil, nil, ks, &ezIhX)
+var sb3W8 = s(&ib3W8, &mb3W8, nil, kT, &eb3W8)
+var sHHg5 = f("text", &pString, nil, nil, ks, &eHHg5)
+var srL8I = s(&irL8I, &mrL8I, nil, kL, &erL8I)
+var syxYC = f("member", &iq6Cc, &mq6Cc, nil, kU, &eyxYC)
+var sI4FB = s(&iI4FB, &mI4FB, nil, kL, &eI4FB)
+var sRvEI = f("member", &ib3W8, &mb3W8, nil, kT, &eRvEI)
+var srXRE = s(&irXRE, &mrXRE, &t16, kT, &erXRE)
+var sXdI4 = f("message", &ign5x, nil, nil, ks, &eXdI4)
+var scR98 = s(&icR98, &mcR98, nil, kU, &ecR98)
+var sjrd4 = f("text", &pString, nil, nil, ks, &ejrd4)
+var sgEk6 = f("image", &i4SWZ, &m4SWZ, nil, kT, &egEk6)
+var sYRUl = f("document", &i5dlL, &m5dlL, nil, kT, &eYRUl)
+var sISot = f("video", &iXvys, &mXvys, nil, kT, &eISot)
+var sDc4t = f("audio", &ic53A, &mc53A, nil, kT, &eDc4t)
+var srwrr = f("toolUse", &iWofy, &mWofy, nil, kT, &erwrr)
+var smfTC = f("toolResult", &iixt1, &mixt1, nil, kT, &emfTC)
+var st1uh = f("guardContent", &iOkN8, &mOkN8, nil, kU, &et1uh)
+var sA1bZ = f("cachePoint", &iC0r9, &mC0r9, nil, kT, &eA1bZ)
+var sYVcy = f("reasoningContent", &ijfYy, &mjfYy, &t14, kU, &eYVcy)
+var sud6b = f("citationsContent", &iP4ib, &mP4ib, nil, kT, &eud6b)
+var s0xzy = f("searchResult", &ibleU, &mbleU, nil, kT, &e0xzy)
+var sMflX = f("toolAddition", &i6YGI, &m6YGI, nil, kT, &eMflX)
+var sDxjq = f("toolRemoval", &iJ33S, &mJ33S, nil, kT, &eDxjq)
+var sA02G = s(&iA02G, &mA02G, nil, kU, &eA02G)
+var sS1df = f("text", &pString, nil, nil, ks, &eS1df)
+var sWrQw = f("toolUse", &iYPf2, &mYPf2, nil, kT, &eWrQw)
+var s6Ov6 = f("toolResult", &i33M2, &m33M2, nil, kL, &e6Ov6)
+var sMZjT = f("reasoningContent", &i9oSE, &m9oSE, &t14, kU, &eMZjT)
+var sdXsb = f("citation", &ifTm7, &mfTm7, nil, kT, &edXsb)
+var sUwoD = f("image", &ilmZV, &mlmZV, nil, kT, &eUwoD)
+var sukbu = s(&iukbu, &mukbu, nil, kT, &eukbu)
+var ss0Ok = f("delta", &iA02G, &mA02G, nil, kU, &es0Ok)
+var sUNGb = f("contentBlockIndex", &i1bn6, nil, nil, ki, &eUNGb)
+var sE5wr = s(&iE5wr, &mE5wr, nil, kL, &eE5wr)
+var sHyg6 = f("member", &icR98, &mcR98, nil, kU, &eHyg6)
+var sA5Aj = s(&iA5Aj, &mA5Aj, nil, kU, &eA5Aj)
+var s4ug9 = f("toolUse", &iKXWT, &mKXWT, nil, kT, &e4ug9)
+var s1E3f = f("toolResult", &i8MQ7, &m8MQ7, nil, kT, &e1E3f)
+var sjrmW = f("image", &igOVJ, &mgOVJ, nil, kT, &ejrmW)
+var saett = s(&iaett, &maett, nil, kT, &eaett)
+var suM7v = f("start", &iA5Aj, &mA5Aj, nil, kU, &euM7v)
+var spTKF = f("contentBlockIndex", &i1bn6, nil, nil, ki, &epTKF)
+var seQEN = s(&ieQEN, &meQEN, nil, kT, &eeQEN)
+var sGA9n = f("contentBlockIndex", &i1bn6, nil, nil, ki, &eGA9n)
+var sPDos = s(&iPDos, nil, nil, ks, &ePDos)
+var sKLxz = s(&iKLxz, &mKLxz, nil, ke, &eKLxz)
+var s2X5i = f("USER", &pUnit, nil, nil, kT, &e2X5i)
+var stcG7 = f("ASSISTANT", &pUnit, nil, nil, kT, &etcG7)
+var sASQG = f("SYSTEM", &pUnit, nil, nil, kT, &eASQG)
+var skwqq = s(&ikwqq, &mkwqq, nil, kT, &ekwqq)
+var sx0ME = f("latencyMs", &pLong, nil, nil, kl, &ex0ME)
+var s1jwG = s(&i1jwG, &m1jwG, nil, kU, &e1jwG)
+var stl7n = f("message", &i5Cct, &m5Cct, nil, kT, &etl7n)
+var slzPG = s(&ilzPG, &mlzPG, nil, kT, &elzPG)
+var sfNmT = f("usage", &i9V0r, &m9V0r, nil, kT, &efNmT)
+var sLGcP = f("metrics", &in6fx, &mn6fx, nil, kT, &eLGcP)
+var sN2rN = f("trace", &i8kth, &m8kth, nil, kT, &eN2rN)
+var s243Q = f("performanceConfig", &ilNQu, &mlNQu, nil, kT, &e243Q)
+var sgt0a = f("serviceTier", &i0Eca, &m0Eca, nil, kT, &egt0a)
+var sn6fx = s(&in6fx, &mn6fx, nil, kT, &en6fx)
+var sg0qw = f("latencyMs", &pLong, nil, nil, kl, &eg0qw)
+var sctsV = s(&ictsV, &mctsV, &t17, kU, &ectsV)
+var sMOea = f("messageStart", &igsU1, &mgsU1, nil, kT, &eMOea)
+var scJPI = f("contentBlockStart", &iaett, &maett, nil, kT, &ecJPI)
+var sBqgz = f("contentBlockDelta", &iukbu, &mukbu, nil, kT, &eBqgz)
+var sTpup = f("contentBlockStop", &ieQEN, &meQEN, nil, kT, &eTpup)
+var sDHT9 = f("messageStop", &iV4bB, &mV4bB, nil, kT, &eDHT9)
+var swBfR = f("metadata", &ilzPG, &mlzPG, nil, kT, &ewBfR)
+var sIYfn = f("internalServerException", &iw1MU, &mw1MU, &t18, kT, &eIYfn)
+var spEB9 = f("modelStreamErrorException", &ioGRc, &moGRc, &t19, kT, &epEB9)
+var sk7TU = f("validationException", &iOfYK, &mOfYK, &t20, kT, &ek7TU)
+var sgSpc = f("throttlingException", &iOkKV, &mOkKV, &t21, kT, &egSpc)
+var suYqU = f("serviceUnavailableException", &iywKk, &mywKk, &t22, kT, &euYqU)
+var s8kth = s(&i8kth, &m8kth, nil, kT, &e8kth)
+var sXNj7 = f("guardrail", &irCwk, &mrCwk, nil, kT, &eXNj7)
+var sJhAq = f("promptRouter", &iwhP6, &mwhP6, nil, kT, &eJhAq)
+var seOYI = s(&ieOYI, &meOYI, nil, kT, &eeOYI)
+var sQRKp = f("messages", &iGfs1, &mGfs1, nil, kL, &eQRKp)
+var sAlQL = f("system", &iVbaS, &mVbaS, nil, kL, &eAlQL)
+var sFOuN = f("toolConfig", &iRkL7, &mRkL7, nil, kT, &eFOuN)
+var sURWa = f("additionalModelRequestFields", &pDocument, nil, nil, kd, &eURWa)
+var sCPBk = s(&iCPBk, &mCPBk, nil, kT, &eCPBk)
+var sQh4v = f("guardrail", &irCwk, &mrCwk, nil, kT, &eQh4v)
+var sxn2j = f("promptRouter", &iwhP6, &mwhP6, nil, kT, &exn2j)
+var sMh7V = s(&iMh7V, &mMh7V, nil, kU, &eMh7V)
+var sJHNO = f("invokeModel", &iFAuR, &mFAuR, nil, kT, &eJHNO)
+var syjbI = f("converse", &ieOYI, &meOYI, nil, kT, &eyjbI)
+var s5dlL = s(&i5dlL, &m5dlL, nil, kT, &e5dlL)
+var slrDe = f("format", &iEmnm, &mEmnm, nil, ke, &elrDe)
+var sob5D = f("name", &pString, nil, nil, ks, &eob5D)
+var sV0PB = f("source", &iNQo8, &mNQo8, nil, kU, &eV0PB)
+var sdq0O = f("context", &pString, nil, nil, ks, &edq0O)
+var senRd = f("citations", &iQYln, &mQYln, nil, kT, &eenRd)
+var sktIr = s(&iktIr, &mktIr, nil, kT, &ektIr)
+var s3YwB = f("documentIndex", &pInteger, nil, nil, ki, &e3YwB)
+var svWNL = f("start", &pInteger, nil, nil, ki, &evWNL)
+var sJzIe = f("end", &pInteger, nil, nil, ki, &eJzIe)
+var sq6g8 = s(&iq6g8, &mq6g8, nil, kT, &eq6g8)
+var sbbFz = f("documentIndex", &pInteger, nil, nil, ki, &ebbFz)
+var sgtgl = f("start", &pInteger, nil, nil, ki, &egtgl)
+var sREQQ = f("end", &pInteger, nil, nil, ki, &eREQQ)
+var sSHbh = s(&iSHbh, &mSHbh, nil, kU, &eSHbh)
+var sHva9 = f("text", &pString, nil, nil, ks, &eHva9)
+var sXrBL = s(&iXrBL, &mXrBL, nil, kL, &eXrBL)
+var sTFcx = f("member", &iSHbh, &mSHbh, nil, kU, &eTFcx)
+var sEmnm = s(&iEmnm, &mEmnm, nil, ke, &eEmnm)
+var sxkL7 = f("PDF", &pUnit, nil, nil, kT, &exkL7)
+var s6xz4 = f("CSV", &pUnit, nil, nil, kT, &e6xz4)
+var s5pjJ = f("DOC", &pUnit, nil, nil, kT, &e5pjJ)
+var sfpxu = f("DOCX", &pUnit, nil, nil, kT, &efpxu)
+var sBFAu = f("XLS", &pUnit, nil, nil, kT, &eBFAu)
+var sNVtq = f("XLSX", &pUnit, nil, nil, kT, &eNVtq)
+var sJMU2 = f("HTML", &pUnit, nil, nil, kT, &eJMU2)
+var srzat = f("TXT", &pUnit, nil, nil, kT, &erzat)
+var s3o0B = f("MD", &pUnit, nil, nil, kT, &e3o0B)
+var smkjf = s(&imkjf, &mmkjf, nil, kT, &emkjf)
+var syVgH = f("documentIndex", &pInteger, nil, nil, ki, &eyVgH)
+var sA5Rw = f("start", &pInteger, nil, nil, ki, &eA5Rw)
+var s4lvr = f("end", &pInteger, nil, nil, ki, &e4lvr)
+var sNQo8 = s(&iNQo8, &mNQo8, nil, kU, &eNQo8)
+var sZN9k = f("bytes", &pBlob, nil, nil, kb, &eZN9k)
+var sARpD = f("s3Location", &iKK2D, &mKK2D, nil, kT, &eARpD)
+var sLRh9 = f("text", &pString, nil, nil, ks, &eLRh9)
+var szTcG = f("content", &iXrBL, &mXrBL, nil, kL, &ezTcG)
+var sbGSd = s(&ibGSd, &mbGSd, &t13, kT, &ebGSd)
+var sufaH = f("message", &pString, nil, nil, ks, &eufaH)
+var sbH0Y = s(&ibH0Y, nil, nil, ks, &ebH0Y)
+var sJp9i = s(&iJp9i, &mJp9i, nil, ke, &eJp9i)
+var sIvSe = f("NONE", &pUnit, nil, nil, kT, &eIvSe)
+var sytoW = f("GUARDRAIL_INTERVENED", &pUnit, nil, nil, kT, &eytoW)
+var sCrht = s(&iCrht, nil, nil, ks, &eCrht)
+var snElH = s(&inElH, &mnElH, nil, kT, &enElH)
+var sB0Dh = f("topicPolicy", &iTvN9, &mTvN9, nil, kT, &eB0Dh)
+var s1W3r = f("contentPolicy", &i98km, &m98km, nil, kT, &e1W3r)
+var sDiQX = f("wordPolicy", &iDU1Z, &mDU1Z, nil, kT, &eDiQX)
+var szta9 = f("sensitiveInformationPolicy", &iNLH1, &mNLH1, nil, kT, &ezta9)
+var sZXd8 = f("contextualGroundingPolicy", &ikIjr, &mkIjr, nil, kT, &eZXd8)
+var sWVYm = f("automatedReasoningPolicy", &iiGkv, &miGkv, nil, kT, &eWVYm)
+var swu29 = f("invocationMetrics", &id1qQ, &md1qQ, nil, kT, &ewu29)
+var saPMp = f("appliedGuardrailDetails", &i4d8p, &m4d8p, nil, kT, &eaPMp)
+var sCLpk = s(&iCLpk, &mCLpk, nil, kL, &eCLpk)
+var sxrZw = f("member", &inElH, &mnElH, nil, kT, &exrZw)
+var suX43 = s(&iuX43, &muX43, nil, kM, &euX43)
+var soJ0F = f("key", &pString, nil, nil, ks, &eoJ0F)
+var sU80I = f("value", &iCLpk, &mCLpk, nil, kL, &eU80I)
+var sv5KD = s(&iv5KD, &mv5KD, nil, kM, &ev5KD)
+var s7R2W = f("key", &pString, nil, nil, ks, &e7R2W)
+var spNHS = f("value", &inElH, &mnElH, nil, kT, &epNHS)
+var sAE6f = s(&iAE6f, &mAE6f, nil, kL, &eAE6f)
+var s1tVB = f("member", &iBLR9, &mBLR9, nil, kT, &e1tVB)
+var sLo9Z = s(&iLo9Z, &mLo9Z, nil, kU, &eLo9Z)
+var szIID = f("valid", &itham, &mtham, nil, kT, &ezIID)
+var sAw7Y = f("invalid", &izWVJ, &mzWVJ, nil, kT, &eAw7Y)
+var sTCyc = f("satisfiable", &i4H5G, &m4H5G, nil, kT, &eTCyc)
+var spMuP = f("impossible", &iYqvu, &mYqvu, nil, kT, &epMuP)
+var sfNeD = f("translationAmbiguous", &i8d6j, &m8d6j, nil, kT, &efNeD)
+var svuIO = f("tooComplex", &inJ9P, nil, nil, kT, &evuIO)
+var szgQE = f("noTranslations", &iFXzP, nil, nil, kT, &ezgQE)
+var sFKLH = s(&iFKLH, &mFKLH, nil, kL, &eFKLH)
+var smM0k = f("member", &iLo9Z, &mLo9Z, nil, kU, &emM0k)
+var sYqvu = s(&iYqvu, &mYqvu, nil, kT, &eYqvu)
+var sE1qC = f("translation", &iBIAp, &mBIAp, nil, kT, &eE1qC)
+var sHEtw = f("contradictingRules", &i0DgR, &m0DgR, nil, kL, &eHEtw)
+var sh423 = f("logicWarning", &iH9c6, &mH9c6, nil, kT, &eh423)
+var skjfz = s(&ikjfz, &mkjfz, nil, kT, &ekjfz)
+var sIi3J = f("text", &iyIC9, nil, &t14, ks, &eIi3J)
+var smwxt = s(&imwxt, &mmwxt, nil, kL, &emwxt)
+var sUxUt = f("member", &ikjfz, &mkjfz, nil, kT, &eUxUt)
+var szWVJ = s(&izWVJ, &mzWVJ, nil, kT, &ezWVJ)
+var sHCz3 = f("translation", &iBIAp, &mBIAp, nil, kT, &eHCz3)
+var sYTPB = f("contradictingRules", &i0DgR, &m0DgR, nil, kL, &eYTPB)
+var sk8SI = f("logicWarning", &iH9c6, &mH9c6, nil, kT, &ek8SI)
+var sH9c6 = s(&iH9c6, &mH9c6, nil, kT, &eH9c6)
+var sY7y4 = f("type", &iPWpM, &mPWpM, nil, ke, &eY7y4)
+var ss7NJ = f("premises", &iZAcy, &mZAcy, nil, kL, &es7NJ)
+var sTeQH = f("claims", &iZAcy, &mZAcy, nil, kL, &eTeQH)
+var sPWpM = s(&iPWpM, &mPWpM, nil, ke, &ePWpM)
+var sjdDb = f("ALWAYS_FALSE", &pUnit, nil, nil, kT, &ejdDb)
+var sFJzG = f("ALWAYS_TRUE", &pUnit, nil, nil, kT, &eFJzG)
+var sFXzP = s(&iFXzP, nil, nil, kT, &eFXzP)
+var sYhJt = s(&iYhJt, nil, nil, ki, &eYhJt)
+var siGkv = s(&iiGkv, &miGkv, nil, kT, &eiGkv)
+var sP8A4 = f("findings", &iFKLH, &mFKLH, nil, kL, &eP8A4)
+var sI9YC = s(&iI9YC, nil, nil, ki, &eI9YC)
+var sPB0L = s(&iPB0L, nil, nil, ks, &ePB0L)
+var sBIWh = s(&iBIWh, &mBIWh, nil, kT, &eBIWh)
+var srnai = f("identifier", &iuFS7, nil, nil, ks, &ernai)
+var sXLHT = f("policyVersionArn", &iPB0L, nil, nil, ks, &eXLHT)
+var s0DgR = s(&i0DgR, &m0DgR, nil, kL, &e0DgR)
+var sWGJD = f("member", &iBIWh, &mBIWh, nil, kT, &eWGJD)
+var s4H5G = s(&i4H5G, &m4H5G, nil, kT, &e4H5G)
+var s7ukZ = f("translation", &iBIAp, &mBIAp, nil, kT, &e7ukZ)
+var sakSv = f("claimsTrueScenario", &iBLR9, &mBLR9, nil, kT, &eakSv)
+var sOBvg = f("claimsFalseScenario", &iBLR9, &mBLR9, nil, kT, &eOBvg)
+var s6Qrw = f("logicWarning", &iH9c6, &mH9c6, nil, kT, &e6Qrw)
+var sBLR9 = s(&iBLR9, &mBLR9, nil, kT, &eBLR9)
+var sKrJ9 = f("statements", &iZAcy, &mZAcy, nil, kL, &eKrJ9)
+var sLnCk = s(&iLnCk, &mLnCk, nil, kT, &eLnCk)
+var svDcD = f("logic", &i6yUY, nil, &t14, ks, &evDcD)
+var sqAsW = f("naturalLanguage", &iyIC9, nil, &t14, ks, &eqAsW)
+var sZAcy = s(&iZAcy, &mZAcy, nil, kL, &eZAcy)
+var sQDBL = f("member", &iLnCk, &mLnCk, nil, kT, &eQDBL)
+var s6yUY = s(&i6yUY, nil, &t13, ks, &e6yUY)
+var syIC9 = s(&iyIC9, nil, &t13, ks, &eyIC9)
+var snJ9P = s(&inJ9P, nil, nil, kT, &enJ9P)
+var sBIAp = s(&iBIAp, &mBIAp, nil, kT, &eBIAp)
+var sTHtT = f("premises", &iZAcy, &mZAcy, nil, kL, &eTHtT)
+var skzqc = f("claims", &iZAcy, &mZAcy, nil, kL, &ekzqc)
+var si4KJ = f("untranslatedPremises", &imwxt, &mmwxt, nil, kL, &ei4KJ)
+var s6zMO = f("untranslatedClaims", &imwxt, &mmwxt, nil, kL, &e6zMO)
+var sX3rE = f("confidence", &ikDS0, nil, nil, kx, &eX3rE)
+var s8d6j = s(&i8d6j, &m8d6j, nil, kT, &e8d6j)
+var sEQzI = f("options", &ijfXA, &mjfXA, nil, kL, &eEQzI)
+var sF5tX = f("differenceScenarios", &iAE6f, &mAE6f, nil, kL, &eF5tX)
+var skDS0 = s(&ikDS0, nil, nil, kx, &ekDS0)
+var sDO1X = s(&iDO1X, &mDO1X, nil, kL, &eDO1X)
+var snwIP = f("member", &iBIAp, &mBIAp, nil, kT, &enwIP)
+var sh9D9 = s(&ih9D9, &mh9D9, nil, kT, &eh9D9)
+var s3s20 = f("translations", &iDO1X, &mDO1X, nil, kL, &e3s20)
+var sjfXA = s(&ijfXA, &mjfXA, nil, kL, &ejfXA)
+var sCWF5 = f("member", &ih9D9, &mh9D9, nil, kT, &eCWF5)
+var stham = s(&itham, &mtham, nil, kT, &etham)
+var sm10n = f("translation", &iBIAp, &mBIAp, nil, kT, &em10n)
+var sUh45 = f("claimsTrueScenario", &iBLR9, &mBLR9, nil, kT, &eUh45)
+var sk5v0 = f("supportingRules", &i0DgR, &m0DgR, nil, kL, &ek5v0)
+var ssHBG = f("logicWarning", &iH9c6, &mH9c6, nil, kT, &esHBG)
+var s7stw = s(&i7stw, &m7stw, nil, kT, &e7stw)
+var sWdv6 = f("contentFilter", &iVlBA, &mVlBA, nil, kT, &eWdv6)
+var sWvfh = f("promptAttack", &isQeR, &msQeR, nil, kT, &eWvfh)
+var sNPJR = f("sensitiveInformation", &i4913, &m4913, nil, kT, &eNPJR)
+var shxms = s(&ihxms, &mhxms, nil, kU, &ehxms)
+var sMXb5 = f("text", &iuIyD, nil, &t14, ks, &eMXb5)
+var sdJYe = s(&idJYe, &mdJYe, nil, kL, &edJYe)
+var soTyE = f("member", &ihxms, &mhxms, nil, kU, &eoTyE)
+var sLreN = s(&iLreN, &mLreN, nil, ke, &eLreN)
+var sNGUO = f("VIOLENCE", &pUnit, nil, nil, kT, &eNGUO)
+var s2tVQ = f("HATE", &pUnit, nil, nil, kT, &e2tVQ)
+var sUiaE = f("SEXUAL", &pUnit, nil, nil, kT, &eUiaE)
+var sQpub = f("MISCONDUCT", &pUnit, nil, nil, kT, &eQpub)
+var slSl2 = f("INSULTS", &pUnit, nil, nil, kT, &elSl2)
+var sC0XZ = s(&iC0XZ, &mC0XZ, nil, kT, &eC0XZ)
+var sx7RI = f("category", &iLreN, &mLreN, nil, ke, &ex7RI)
+var sUaB6 = s(&iUaB6, &mUaB6, nil, kL, &eUaB6)
+var sJIr9 = f("member", &iC0XZ, &mC0XZ, nil, kT, &eJIr9)
+var sVlBA = s(&iVlBA, &mVlBA, nil, kT, &eVlBA)
+var sOwiw = f("categories", &iUaB6, &mUaB6, nil, kL, &eOwiw)
+var sxXYk = s(&ixXYk, &mxXYk, nil, kT, &exXYk)
+var sOJuh = f("results", &ijAIv, &mjAIv, nil, kL, &eOJuh)
+var sTbPO = s(&iTbPO, &mTbPO, nil, kT, &eTbPO)
+var szUPR = f("category", &iLreN, &mLreN, nil, ke, &ezUPR)
+var sepKv = f("severityScore", &pDouble, nil, nil, kx, &eepKv)
+var sjAIv = s(&ijAIv, &mjAIv, nil, kL, &ejAIv)
+var sr3FM = f("member", &iTbPO, &mTbPO, nil, kT, &er3FM)
+var sxsuC = s(&ixsuC, &mxsuC, nil, kT, &exsuC)
+var saYhL = f("textUnits", &pInteger, nil, nil, ki, &eaYhL)
+var sVL3k = s(&iVL3k, &mVL3k, nil, kT, &eVL3k)
+var s8JYr = f("role", &ic9du, &mc9du, nil, ke, &e8JYr)
+var sSVOm = f("content", &idJYe, &mdJYe, nil, kL, &eSVOm)
+var sWREf = s(&iWREf, &mWREf, nil, kL, &eWREf)
+var s3Jvz = f("member", &iVL3k, &mVL3k, nil, kT, &e3Jvz)
+var spUQv = s(&ipUQv, &mpUQv, nil, ke, &epUQv)
+var sX5FB = f("JAILBREAK", &pUnit, nil, nil, kT, &eX5FB)
+var swEke = f("PROMPT_INJECTION", &pUnit, nil, nil, kT, &ewEke)
+var sGAdp = f("PROMPT_LEAKAGE", &pUnit, nil, nil, kT, &eGAdp)
+var sG5RK = s(&iG5RK, &mG5RK, nil, kT, &eG5RK)
+var sNpzF = f("category", &ipUQv, &mpUQv, nil, ke, &eNpzF)
+var sBwq6 = s(&iBwq6, &mBwq6, nil, kL, &eBwq6)
+var s9yhV = f("member", &iG5RK, &mG5RK, nil, kT, &e9yhV)
+var ssQeR = s(&isQeR, &msQeR, nil, kT, &esQeR)
+var sg9ux = f("categories", &iBwq6, &mBwq6, nil, kL, &eg9ux)
+var sesKN = s(&iesKN, &mesKN, nil, kT, &eesKN)
+var s5fQ2 = f("results", &iHOMe, &mHOMe, nil, kL, &e5fQ2)
+var sToBi = s(&iToBi, &mToBi, nil, kT, &eToBi)
+var szBw7 = f("category", &ipUQv, &mpUQv, nil, ke, &ezBw7)
+var srzXt = f("severityScore", &pDouble, nil, nil, kx, &erzXt)
+var sHOMe = s(&iHOMe, &mHOMe, nil, kL, &eHOMe)
+var s54cX = f("member", &iToBi, &mToBi, nil, kT, &e54cX)
+var soCAS = s(&ioCAS, &moCAS, nil, kT, &eoCAS)
+var sZWVt = f("textUnits", &pInteger, nil, nil, ki, &eZWVt)
+var sIZ8w = s(&iIZ8w, &mIZ8w, nil, kT, &eIZ8w)
+var s45ZW = f("contentFilter", &ixXYk, &mxXYk, nil, kT, &e45ZW)
+var sheq7 = f("promptAttack", &iesKN, &mesKN, nil, kT, &eheq7)
+var sWM3a = f("sensitiveInformation", &is72q, &ms72q, nil, kT, &eWM3a)
+var sc9du = s(&ic9du, &mc9du, nil, ke, &ec9du)
+var s9qQH = f("USER", &pUnit, nil, nil, kT, &e9qQH)
+var s0TgS = f("ASSISTANT", &pUnit, nil, nil, kT, &e0TgS)
+var srShr = f("SYSTEM", &pUnit, nil, nil, kT, &erShr)
+var s4913 = s(&i4913, &m4913, nil, kT, &e4913)
+var st62E = f("entities", &i0GP3, &m0GP3, nil, kL, &et62E)
+var smXLg = s(&imXLg, &mmXLg, nil, kT, &emXLg)
+var s0Ows = f("type", &irYCC, &mrYCC, nil, ke, &e0Ows)
+var s0GP3 = s(&i0GP3, &m0GP3, nil, kL, &e0GP3)
+var saJJX = f("member", &imXLg, &mmXLg, nil, kT, &eaJJX)
+var srYCC = s(&irYCC, &mrYCC, nil, ke, &erYCC)
+var sUYw0 = f("ADDRESS", &pUnit, nil, nil, kT, &eUYw0)
+var smrpE = f("AGE", &pUnit, nil, nil, kT, &emrpE)
+var ssZ1z = f("AWS_ACCESS_KEY", &pUnit, nil, nil, kT, &esZ1z)
+var sKY1j = f("AWS_SECRET_KEY", &pUnit, nil, nil, kT, &eKY1j)
+var sGdby = f("CA_HEALTH_NUMBER", &pUnit, nil, nil, kT, &eGdby)
+var sqxhk = f("CA_SOCIAL_INSURANCE_NUMBER", &pUnit, nil, nil, kT, &eqxhk)
+var sxZEW = f("CREDIT_DEBIT_CARD_CVV", &pUnit, nil, nil, kT, &exZEW)
+var sxdiu = f("CREDIT_DEBIT_CARD_EXPIRY", &pUnit, nil, nil, kT, &exdiu)
+var sXbwb = f("CREDIT_DEBIT_CARD_NUMBER", &pUnit, nil, nil, kT, &eXbwb)
+var s3FQB = f("DRIVER_ID", &pUnit, nil, nil, kT, &e3FQB)
+var syeEj = f("EMAIL", &pUnit, nil, nil, kT, &eyeEj)
+var sdrTE = f("INTERNATIONAL_BANK_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &edrTE)
+var ss0Oj = f("IP_ADDRESS", &pUnit, nil, nil, kT, &es0Oj)
+var shX3W = f("LICENSE_PLATE", &pUnit, nil, nil, kT, &ehX3W)
+var sFV8s = f("MAC_ADDRESS", &pUnit, nil, nil, kT, &eFV8s)
+var ssYN1 = f("NAME", &pUnit, nil, nil, kT, &esYN1)
+var sw6i2 = f("PASSWORD", &pUnit, nil, nil, kT, &ew6i2)
+var sRi3W = f("PHONE", &pUnit, nil, nil, kT, &eRi3W)
+var smKvc = f("PIN", &pUnit, nil, nil, kT, &emKvc)
+var sIAzj = f("SWIFT_CODE", &pUnit, nil, nil, kT, &eIAzj)
+var soT5b = f("UK_NATIONAL_HEALTH_SERVICE_NUMBER", &pUnit, nil, nil, kT, &eoT5b)
+var sEYVW = f("UK_NATIONAL_INSURANCE_NUMBER", &pUnit, nil, nil, kT, &eEYVW)
+var sQSTi = f("UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER", &pUnit, nil, nil, kT, &eQSTi)
+var snWba = f("URL", &pUnit, nil, nil, kT, &enWba)
+var srZtW = f("USERNAME", &pUnit, nil, nil, kT, &erZtW)
+var sRq65 = f("US_BANK_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &eRq65)
+var slsn0 = f("US_BANK_ROUTING_NUMBER", &pUnit, nil, nil, kT, &elsn0)
+var srkfu = f("US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &erkfu)
+var sjiKd = f("US_PASSPORT_NUMBER", &pUnit, nil, nil, kT, &ejiKd)
+var sQJbU = f("US_SOCIAL_SECURITY_NUMBER", &pUnit, nil, nil, kT, &eQJbU)
+var s1SxY = f("VEHICLE_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &e1SxY)
+var ss72q = s(&is72q, &ms72q, nil, kT, &es72q)
+var sf0Vf = f("results", &ib81q, &mb81q, nil, kL, &ef0Vf)
+var s9rbh = f("truncated", &pBoolean, nil, nil, kz, &e9rbh)
+var sFnjj = s(&iFnjj, &mFnjj, nil, kT, &eFnjj)
+var sZ8Z9 = f("type", &irYCC, &mrYCC, nil, ke, &eZ8Z9)
+var sDDBA = f("confidenceScore", &pDouble, nil, nil, kx, &eDDBA)
+var sxGRs = f("beginOffset", &pInteger, nil, nil, ki, &exGRs)
+var surCr = f("endOffset", &pInteger, nil, nil, ki, &eurCr)
+var sakGh = f("messageIndex", &pInteger, nil, nil, ki, &eakGh)
+var sYwnB = f("contentIndex", &pInteger, nil, nil, ki, &eYwnB)
+var sb81q = s(&ib81q, &mb81q, nil, kL, &eb81q)
+var s5b6F = f("member", &iFnjj, &mFnjj, nil, kT, &e5b6F)
+var szIjz = s(&izIjz, &mzIjz, nil, kT, &ezIjz)
+var stJw6 = f("textUnits", &pInteger, nil, nil, ki, &etJw6)
+var suIyD = s(&iuIyD, nil, &t13, ks, &euIyD)
+var sggG8 = s(&iggG8, &mggG8, nil, kT, &eggG8)
+var sfAnE = f("contentFilter", &ixsuC, &mxsuC, nil, kT, &efAnE)
+var sZRdc = f("promptAttack", &ioCAS, &moCAS, nil, kT, &eZRdc)
+var sgVnA = f("sensitiveInformation", &izIjz, &mzIjz, nil, kT, &egVnA)
+var si2km = s(&ii2km, &mi2km, nil, kT, &ei2km)
+var sQpTN = f("guardrailIdentifier", &iQjfz, nil, nil, ks, &eQpTN)
+var szCxs = f("guardrailVersion", &iVaoV, nil, nil, ks, &ezCxs)
+var s5gdr = f("trace", &iERtB, &mERtB, nil, ke, &e5gdr)
+var sMfUt = s(&iMfUt, &mMfUt, nil, kU, &eMfUt)
+var s40eP = f("text", &ibMg4, &mbMg4, nil, kT, &e40eP)
+var sZplw = f("image", &iyBbs, &myBbs, &t14, kT, &eZplw)
+var syhMo = s(&iyhMo, &myhMo, nil, kL, &eyhMo)
+var sVe3l = f("member", &iMfUt, &mMfUt, nil, kU, &eVe3l)
+var smhXt = s(&imhXt, &mmhXt, nil, kT, &emhXt)
+var sOzNK = f("type", &igHV4, &mgHV4, nil, ke, &eOzNK)
+var s3eEi = f("confidence", &ieLtQ, &meLtQ, nil, ke, &e3eEi)
+var s8VxU = f("filterStrength", &ioGnx, &moGnx, nil, ke, &e8VxU)
+var sBMeS = f("action", &i5GHd, &m5GHd, nil, ke, &eBMeS)
+var svF3B = f("detected", &pBoolean, nil, nil, kz, &evF3B)
+var seLtQ = s(&ieLtQ, &meLtQ, nil, ke, &eeLtQ)
+var sVczW = f("NONE", &pUnit, nil, nil, kT, &eVczW)
+var sTAlG = f("LOW", &pUnit, nil, nil, kT, &eTAlG)
+var s9voD = f("MEDIUM", &pUnit, nil, nil, kT, &e9voD)
+var sbJ1E = f("HIGH", &pUnit, nil, nil, kT, &ebJ1E)
+var siFOC = s(&iiFOC, &miFOC, nil, kL, &eiFOC)
+var sen7d = f("member", &imhXt, &mmhXt, nil, kT, &een7d)
+var soGnx = s(&ioGnx, &moGnx, nil, ke, &eoGnx)
+var saK4T = f("NONE", &pUnit, nil, nil, kT, &eaK4T)
+var so79J = f("LOW", &pUnit, nil, nil, kT, &eo79J)
+var sfV0P = f("MEDIUM", &pUnit, nil, nil, kT, &efV0P)
+var sTSde = f("HIGH", &pUnit, nil, nil, kT, &eTSde)
+var sgHV4 = s(&igHV4, &mgHV4, nil, ke, &egHV4)
+var s3dwF = f("INSULTS", &pUnit, nil, nil, kT, &e3dwF)
+var sgADQ = f("HATE", &pUnit, nil, nil, kT, &egADQ)
+var shCVt = f("SEXUAL", &pUnit, nil, nil, kT, &ehCVt)
+var sRiGg = f("VIOLENCE", &pUnit, nil, nil, kT, &eRiGg)
+var sGMHZ = f("MISCONDUCT", &pUnit, nil, nil, kT, &eGMHZ)
+var syzsp = f("PROMPT_ATTACK", &pUnit, nil, nil, kT, &eyzsp)
+var s5GHd = s(&i5GHd, &m5GHd, nil, ke, &e5GHd)
+var sMx3f = f("BLOCKED", &pUnit, nil, nil, kT, &eMx3f)
+var sZ9e6 = f("NONE", &pUnit, nil, nil, kT, &eZ9e6)
+var s98km = s(&i98km, &m98km, nil, kT, &e98km)
+var sLuD3 = f("filters", &iiFOC, &miFOC, nil, kL, &eLuD3)
+var sk2jT = s(&ik2jT, nil, nil, ki, &ek2jT)
+var s68hK = s(&i68hK, nil, nil, ki, &e68hK)
+var s4ygg = s(&i4ygg, &m4ygg, nil, ke, &e4ygg)
+var sxgmH = f("GROUNDING_SOURCE", &pUnit, nil, nil, kT, &exgmH)
+var sSWDL = f("QUERY", &pUnit, nil, nil, kT, &eSWDL)
+var sZ0fg = f("GUARD_CONTENT", &pUnit, nil, nil, kT, &eZ0fg)
+var sjrww = s(&ijrww, &mjrww, nil, kL, &ejrww)
+var suMaj = f("member", &i4ygg, &m4ygg, nil, ke, &euMaj)
+var smRkO = s(&imRkO, &mmRkO, nil, ke, &emRkO)
+var sr87K = f("INPUT", &pUnit, nil, nil, kT, &er87K)
+var sBavX = f("OUTPUT", &pUnit, nil, nil, kT, &eBavX)
+var s7AIn = s(&i7AIn, &m7AIn, nil, kT, &e7AIn)
+var s1mUx = f("type", &iMQkn, &mMQkn, nil, ke, &e1mUx)
+var slfo6 = f("threshold", &pDouble, nil, nil, kx, &elfo6)
+var sJt4q = f("score", &pDouble, nil, nil, kx, &eJt4q)
+var szxCO = f("action", &iX7kE, &mX7kE, nil, ke, &ezxCO)
+var sMdes = f("detected", &pBoolean, nil, nil, kz, &eMdes)
+var skVLn = s(&ikVLn, &mkVLn, nil, kL, &ekVLn)
+var sKTxw = f("member", &i7AIn, &m7AIn, nil, kT, &eKTxw)
+var sMQkn = s(&iMQkn, &mMQkn, nil, ke, &eMQkn)
+var sluBb = f("GROUNDING", &pUnit, nil, nil, kT, &eluBb)
+var sntp6 = f("RELEVANCE", &pUnit, nil, nil, kT, &entp6)
+var sX7kE = s(&iX7kE, &mX7kE, nil, ke, &eX7kE)
+var sJSN4 = f("BLOCKED", &pUnit, nil, nil, kT, &eJSN4)
+var sUdjz = f("NONE", &pUnit, nil, nil, kT, &eUdjz)
+var skIjr = s(&ikIjr, &mkIjr, nil, kT, &ekIjr)
+var sP2O6 = f("filters", &ikVLn, &mkVLn, nil, kL, &eP2O6)
+var sd0L5 = s(&id0L5, nil, nil, ki, &ed0L5)
+var sOkN8 = s(&iOkN8, &mOkN8, nil, kU, &eOkN8)
+var sLdta = f("text", &iNRpR, &mNRpR, nil, kT, &eLdta)
+var sTWnd = f("image", &iPkRo, &mPkRo, &t14, kT, &eTWnd)
+var sAVHz = s(&iAVHz, &mAVHz, nil, ke, &eAVHz)
+var sKB0f = f("GROUNDING_SOURCE", &pUnit, nil, nil, kT, &eKB0f)
+var su177 = f("QUERY", &pUnit, nil, nil, kT, &eu177)
+var s4MZr = f("GUARD_CONTENT", &pUnit, nil, nil, kT, &e4MZr)
+var s5Y9b = s(&i5Y9b, &m5Y9b, nil, kL, &e5Y9b)
+var s7xG6 = f("member", &iAVHz, &mAVHz, nil, ke, &e7xG6)
+var sPkRo = s(&iPkRo, &mPkRo, &t13, kT, &ePkRo)
+var sZ7e2 = f("format", &iOXKe, &mOXKe, nil, ke, &eZ7e2)
+var svst5 = f("source", &ivUWc, &mvUWc, &t14, kU, &evst5)
+var sOXKe = s(&iOXKe, &mOXKe, nil, ke, &eOXKe)
+var sDIcT = f("PNG", &pUnit, nil, nil, kT, &eDIcT)
+var seHtq = f("JPEG", &pUnit, nil, nil, kT, &eeHtq)
+var svUWc = s(&ivUWc, &mvUWc, &t13, kU, &evUWc)
+var sh0hm = f("bytes", &pBlob, nil, nil, kb, &eh0hm)
+var sNRpR = s(&iNRpR, &mNRpR, nil, kT, &eNRpR)
+var saqSD = f("text", &pString, nil, nil, ks, &eaqSD)
+var sHgL2 = f("qualifiers", &i5Y9b, &m5Y9b, nil, kL, &eHgL2)
+var sC6Ar = s(&iC6Ar, &mC6Ar, nil, kT, &eC6Ar)
+var sKmQh = f("textCharacters", &iJTko, &mJTko, nil, kT, &eKmQh)
+var s0lwI = f("images", &irikP, &mrikP, nil, kT, &e0lwI)
+var s2GQv = s(&i2GQv, &m2GQv, nil, kT, &e2GQv)
+var sILsF = f("match", &pString, nil, nil, ks, &eILsF)
+var sZdnB = f("action", &ibMBw, &mbMBw, nil, ke, &eZdnB)
+var s7OcO = f("detected", &pBoolean, nil, nil, kz, &e7OcO)
+var s7xmy = s(&i7xmy, &m7xmy, nil, kL, &e7xmy)
+var sjHbW = f("member", &i2GQv, &m2GQv, nil, kT, &ejHbW)
+var snVfd = s(&inVfd, nil, nil, ks, &enVfd)
+var sQjfz = s(&iQjfz, nil, nil, ks, &eQjfz)
+var syBbs = s(&iyBbs, &myBbs, &t13, kT, &eyBbs)
+var skjHE = f("format", &ijgcJ, &mjgcJ, nil, ke, &ekjHE)
+var sAnap = f("source", &iEnCf, &mEnCf, &t14, kU, &eAnap)
+var srikP = s(&irikP, &mrikP, nil, kT, &erikP)
+var sIgJY = f("guarded", &iF5ur, nil, nil, ki, &eIgJY)
+var satXq = f("total", &iSB7D, nil, nil, ki, &eatXq)
+var sjgcJ = s(&ijgcJ, &mjgcJ, nil, ke, &ejgcJ)
+var sXYoJ = f("PNG", &pUnit, nil, nil, kT, &eXYoJ)
+var s8kRz = f("JPEG", &pUnit, nil, nil, kT, &e8kRz)
+var sEnCf = s(&iEnCf, &mEnCf, &t13, kU, &eEnCf)
+var s3JAU = f("bytes", &pBlob, nil, nil, kb, &e3JAU)
+var sd1qQ = s(&id1qQ, &md1qQ, nil, kT, &ed1qQ)
+var sQjlQ = f("guardrailProcessingLatency", &iE8W6, nil, nil, kl, &eQjlQ)
+var soZzC = f("usage", &i3wbi, &m3wbi, nil, kT, &eoZzC)
+var sCEQc = f("guardrailCoverage", &iC6Ar, &mC6Ar, nil, kT, &eCEQc)
+var sKl8b = s(&iKl8b, &mKl8b, nil, kT, &eKl8b)
+var sBUys = f("match", &pString, nil, nil, ks, &eBUys)
+var stjIj = f("type", &iRDeX, &mRDeX, nil, ke, &etjIj)
+var stFra = f("action", &ibMBw, &mbMBw, nil, ke, &etFra)
+var ssFNa = f("detected", &pBoolean, nil, nil, kz, &esFNa)
+var sSQAk = s(&iSQAk, &mSQAk, nil, kL, &eSQAk)
+var szBmH = f("member", &iKl8b, &mKl8b, nil, kT, &ezBmH)
+var sRDeX = s(&iRDeX, &mRDeX, nil, ke, &eRDeX)
+var sWUq1 = f("PROFANITY", &pUnit, nil, nil, kT, &eWUq1)
+var sOqvW = s(&iOqvW, &mOqvW, nil, ke, &eOqvW)
+var sK6fC = f("REQUEST", &pUnit, nil, nil, kT, &eK6fC)
+var ss6li = f("ACCOUNT_ENFORCED", &pUnit, nil, nil, kT, &es6li)
+var sI68l = f("ORGANIZATION_ENFORCED", &pUnit, nil, nil, kT, &eI68l)
+var sRxOM = s(&iRxOM, &mRxOM, nil, kL, &eRxOM)
+var swRLs = f("member", &iOqvW, &mOqvW, nil, ke, &ewRLs)
+var s1fcU = s(&i1fcU, &m1fcU, nil, kT, &e1fcU)
+var s95bJ = f("text", &ivpjs, nil, nil, ks, &e95bJ)
+var sIaFI = s(&iIaFI, &mIaFI, nil, kL, &eIaFI)
+var sJzoX = f("member", &i1fcU, &m1fcU, nil, kT, &eJzoX)
+var sosi8 = s(&iosi8, &mosi8, nil, ke, &eosi8)
+var sP5xL = f("INTERVENTIONS", &pUnit, nil, nil, kT, &eP5xL)
+var sdmjq = f("FULL", &pUnit, nil, nil, kT, &edmjq)
+var svpjs = s(&ivpjs, nil, nil, ks, &evpjs)
+var sLtpN = s(&iLtpN, &mLtpN, nil, ke, &eLtpN)
+var svPe4 = f("SELF", &pUnit, nil, nil, kT, &evPe4)
+var sSxrP = f("CROSS_ACCOUNT", &pUnit, nil, nil, kT, &eSxrP)
+var sGhDQ = s(&iGhDQ, &mGhDQ, nil, kT, &eGhDQ)
+var snv4K = f("match", &pString, nil, nil, ks, &env4K)
+var st3zg = f("type", &iyVnr, &myVnr, nil, ke, &et3zg)
+var sEOFB = f("action", &ifizz, &mfizz, nil, ke, &eEOFB)
+var swVEn = f("detected", &pBoolean, nil, nil, kz, &ewVEn)
+var skLLM = s(&ikLLM, &mkLLM, nil, kL, &ekLLM)
+var sCuJP = f("member", &iGhDQ, &mGhDQ, nil, kT, &eCuJP)
+var syVnr = s(&iyVnr, &myVnr, nil, ke, &eyVnr)
+var sMwwH = f("ADDRESS", &pUnit, nil, nil, kT, &eMwwH)
+var sxDPF = f("AGE", &pUnit, nil, nil, kT, &exDPF)
+var skV2n = f("AWS_ACCESS_KEY", &pUnit, nil, nil, kT, &ekV2n)
+var sgCDH = f("AWS_SECRET_KEY", &pUnit, nil, nil, kT, &egCDH)
+var sEMeI = f("CA_HEALTH_NUMBER", &pUnit, nil, nil, kT, &eEMeI)
+var slBmg = f("CA_SOCIAL_INSURANCE_NUMBER", &pUnit, nil, nil, kT, &elBmg)
+var shGFm = f("CREDIT_DEBIT_CARD_CVV", &pUnit, nil, nil, kT, &ehGFm)
+var s6vHu = f("CREDIT_DEBIT_CARD_EXPIRY", &pUnit, nil, nil, kT, &e6vHu)
+var so207 = f("CREDIT_DEBIT_CARD_NUMBER", &pUnit, nil, nil, kT, &eo207)
+var sKLGd = f("DRIVER_ID", &pUnit, nil, nil, kT, &eKLGd)
+var sFuUM = f("EMAIL", &pUnit, nil, nil, kT, &eFuUM)
+var sQPuh = f("INTERNATIONAL_BANK_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &eQPuh)
+var s4u7e = f("IP_ADDRESS", &pUnit, nil, nil, kT, &e4u7e)
+var s7u4j = f("LICENSE_PLATE", &pUnit, nil, nil, kT, &e7u4j)
+var s7oVr = f("MAC_ADDRESS", &pUnit, nil, nil, kT, &e7oVr)
+var sZF1Y = f("NAME", &pUnit, nil, nil, kT, &eZF1Y)
+var s08J5 = f("PASSWORD", &pUnit, nil, nil, kT, &e08J5)
+var sjjGU = f("PHONE", &pUnit, nil, nil, kT, &ejjGU)
+var sJ9ma = f("PIN", &pUnit, nil, nil, kT, &eJ9ma)
+var s44OR = f("SWIFT_CODE", &pUnit, nil, nil, kT, &e44OR)
+var sd9mC = f("UK_NATIONAL_HEALTH_SERVICE_NUMBER", &pUnit, nil, nil, kT, &ed9mC)
+var sQOJR = f("UK_NATIONAL_INSURANCE_NUMBER", &pUnit, nil, nil, kT, &eQOJR)
+var szcOE = f("UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER", &pUnit, nil, nil, kT, &ezcOE)
+var sH69Q = f("URL", &pUnit, nil, nil, kT, &eH69Q)
+var sWMbV = f("USERNAME", &pUnit, nil, nil, kT, &eWMbV)
+var sn1s9 = f("US_BANK_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &en1s9)
+var sao6t = f("US_BANK_ROUTING_NUMBER", &pUnit, nil, nil, kT, &eao6t)
+var stxT5 = f("US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &etxT5)
+var svvSb = f("US_PASSPORT_NUMBER", &pUnit, nil, nil, kT, &evvSb)
+var s4FIB = f("US_SOCIAL_SECURITY_NUMBER", &pUnit, nil, nil, kT, &e4FIB)
+var ssFTq = f("VEHICLE_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &esFTq)
+var sE8W6 = s(&iE8W6, nil, nil, kl, &eE8W6)
+var s8jRl = s(&i8jRl, &m8jRl, nil, kT, &e8jRl)
+var sWPEg = f("name", &pString, nil, nil, ks, &eWPEg)
+var s4WIq = f("match", &pString, nil, nil, ks, &e4WIq)
+var sjiX7 = f("regex", &pString, nil, nil, ks, &ejiX7)
+var suHti = f("action", &ifizz, &mfizz, nil, ke, &euHti)
+var sEhSf = f("detected", &pBoolean, nil, nil, kz, &eEhSf)
+var sCJKA = s(&iCJKA, &mCJKA, nil, kL, &eCJKA)
+var sSTSh = f("member", &i8jRl, &m8jRl, nil, kT, &eSTSh)
+var sfizz = s(&ifizz, &mfizz, nil, ke, &efizz)
+var s66eY = f("ANONYMIZED", &pUnit, nil, nil, kT, &e66eY)
+var sEKIq = f("BLOCKED", &pUnit, nil, nil, kT, &eEKIq)
+var suOE9 = f("NONE", &pUnit, nil, nil, kT, &euOE9)
+var sNLH1 = s(&iNLH1, &mNLH1, nil, kT, &eNLH1)
+var sSYH6 = f("piiEntities", &ikLLM, &mkLLM, nil, kL, &eSYH6)
+var sb4eW = f("regexes", &iCJKA, &mCJKA, nil, kL, &eb4eW)
+var sNUUB = s(&iNUUB, nil, nil, ki, &eNUUB)
+var srsPV = s(&irsPV, nil, nil, ki, &ersPV)
+var sv2Qs = s(&iv2Qs, &mv2Qs, nil, kT, &ev2Qs)
+var sEOUR = f("guardrailIdentifier", &iQjfz, nil, nil, ks, &eEOUR)
+var sAjT0 = f("guardrailVersion", &iVaoV, nil, nil, ks, &eAjT0)
+var sV3oL = f("trace", &iERtB, &mERtB, nil, ke, &eV3oL)
+var snBBc = f("streamProcessingMode", &i9Wu7, &m9Wu7, nil, ke, &enBBc)
+var s9Wu7 = s(&i9Wu7, &m9Wu7, nil, ke, &e9Wu7)
+var sAQ0q = f("SYNC", &pUnit, nil, nil, kT, &eAQ0q)
+var spREH = f("ASYNC", &pUnit, nil, nil, kT, &epREH)
+var sbMg4 = s(&ibMg4, &mbMg4, nil, kT, &ebMg4)
+var sJPin = f("text", &pString, nil, nil, ks, &eJPin)
+var s692W = f("qualifiers", &ijrww, &mjrww, nil, kL, &e692W)
+var sJTko = s(&iJTko, &mJTko, nil, kT, &eJTko)
+var sxupO = f("guarded", &iZYWk, nil, nil, ki, &exupO)
+var s6Amp = f("total", &ioXtP, nil, nil, ki, &e6Amp)
+var srjMe = s(&irjMe, &mrjMe, nil, kT, &erjMe)
+var s847t = f("name", &pString, nil, nil, ks, &e847t)
+var srPDH = f("type", &iUXKi, &mUXKi, nil, ke, &erPDH)
+var sXoov = f("action", &ieb2f, &meb2f, nil, ke, &eXoov)
+var sh1iY = f("detected", &pBoolean, nil, nil, kz, &eh1iY)
+var saacJ = s(&iaacJ, &maacJ, nil, kL, &eaacJ)
+var sLslP = f("member", &irjMe, &mrjMe, nil, kT, &eLslP)
+var seb2f = s(&ieb2f, &meb2f, nil, ke, &eeb2f)
+var s1oqf = f("BLOCKED", &pUnit, nil, nil, kT, &e1oqf)
+var sfarT = f("NONE", &pUnit, nil, nil, kT, &efarT)
+var sTvN9 = s(&iTvN9, &mTvN9, nil, kT, &eTvN9)
+var sW2Qf = f("topics", &iaacJ, &maacJ, nil, kL, &eW2Qf)
+var sL1UQ = s(&iL1UQ, nil, nil, ki, &eL1UQ)
+var sUXKi = s(&iUXKi, &mUXKi, nil, ke, &eUXKi)
+var sq044 = f("DENY", &pUnit, nil, nil, kT, &eq044)
+var sERtB = s(&iERtB, &mERtB, nil, ke, &eERtB)
+var sPJ1h = f("ENABLED", &pUnit, nil, nil, kT, &ePJ1h)
+var sSMSf = f("DISABLED", &pUnit, nil, nil, kT, &eSMSf)
+var shIvA = f("ENABLED_FULL", &pUnit, nil, nil, kT, &ehIvA)
+var srCwk = s(&irCwk, &mrCwk, nil, kT, &erCwk)
+var srsYE = f("modelOutput", &ipScU, &mpScU, nil, kL, &ersYE)
+var smvCP = f("inputAssessment", &iv5KD, &mv5KD, nil, kM, &emvCP)
+var sy3rZ = f("outputAssessments", &iuX43, &muX43, nil, kM, &ey3rZ)
+var s5RfY = f("actionReason", &pString, nil, nil, ks, &e5RfY)
+var s3wbi = s(&i3wbi, &m3wbi, nil, kT, &e3wbi)
+var s4zP1 = f("topicPolicyUnits", &iL1UQ, nil, nil, ki, &e4zP1)
+var sWDVC = f("contentPolicyUnits", &i68hK, nil, nil, ki, &eWDVC)
+var slHB4 = f("wordPolicyUnits", &iAkmH, nil, nil, ki, &elHB4)
+var sPkUD = f("sensitiveInformationPolicyUnits", &irsPV, nil, nil, ki, &ePkUD)
+var ssueQ = f("sensitiveInformationPolicyFreeUnits", &iNUUB, nil, nil, ki, &esueQ)
+var s7k6E = f("contextualGroundingPolicyUnits", &id0L5, nil, nil, ki, &e7k6E)
+var sdtGQ = f("contentPolicyImageUnits", &ik2jT, nil, nil, ki, &edtGQ)
+var seZHP = f("automatedReasoningPolicyUnits", &iI9YC, nil, nil, ki, &eeZHP)
+var s9ut3 = f("automatedReasoningPolicies", &iYhJt, nil, nil, ki, &e9ut3)
+var sVaoV = s(&iVaoV, nil, nil, ks, &eVaoV)
+var sbMBw = s(&ibMBw, &mbMBw, nil, ke, &ebMBw)
+var svWtA = f("BLOCKED", &pUnit, nil, nil, kT, &evWtA)
+var srrIi = f("NONE", &pUnit, nil, nil, kT, &errIi)
+var sDU1Z = s(&iDU1Z, &mDU1Z, nil, kT, &eDU1Z)
+var sW2I0 = f("customWords", &i7xmy, &m7xmy, nil, kL, &eW2I0)
+var smQu6 = f("managedWordLists", &iSQAk, &mSQAk, nil, kL, &emQu6)
+var sAkmH = s(&iAkmH, nil, nil, ki, &eAkmH)
+var s4SWZ = s(&i4SWZ, &m4SWZ, nil, kT, &e4SWZ)
+var scCfW = f("format", &iNQyK, &mNQyK, nil, ke, &ecCfW)
+var sJfaa = f("source", &i73NO, &m73NO, &t14, kU, &eJfaa)
+var sZ5sf = f("error", &ibGSd, &mbGSd, &t14, kT, &eZ5sf)
+var slmZV = s(&ilmZV, &mlmZV, nil, kT, &elmZV)
+var s0VRR = f("source", &i73NO, &m73NO, &t14, kU, &e0VRR)
+var sklJ0 = f("error", &ibGSd, &mbGSd, &t14, kT, &eklJ0)
+var sgOVJ = s(&igOVJ, &mgOVJ, nil, kT, &egOVJ)
+var sWjt3 = f("format", &iNQyK, &mNQyK, nil, ke, &eWjt3)
+var sNQyK = s(&iNQyK, &mNQyK, nil, ke, &eNQyK)
+var szc3e = f("PNG", &pUnit, nil, nil, kT, &ezc3e)
+var sGcpD = f("JPEG", &pUnit, nil, nil, kT, &eGcpD)
+var sYoBk = f("GIF", &pUnit, nil, nil, kT, &eYoBk)
+var saNZO = f("WEBP", &pUnit, nil, nil, kT, &eaNZO)
+var sF5ur = s(&iF5ur, nil, nil, ki, &eF5ur)
+var s73NO = s(&i73NO, &m73NO, &t13, kU, &e73NO)
+var sZjd7 = f("bytes", &pBlob, nil, nil, kb, &eZjd7)
+var sZSwQ = f("s3Location", &iKK2D, &mKK2D, nil, kT, &eZSwQ)
+var sSB7D = s(&iSB7D, nil, nil, ki, &eSB7D)
+var sGFDb = s(&iGFDb, &mGFDb, nil, kT, &eGFDb)
+var sc6zW = f("maxTokens", &pInteger, nil, nil, ki, &ec6zW)
+var s1Ae9 = f("temperature", &pFloat, nil, nil, kf, &e1Ae9)
+var sTjQl = f("topP", &pFloat, nil, nil, kf, &eTjQl)
+var s4Ljw = f("stopSequences", &isEGq, &msEGq, nil, kL, &e4Ljw)
+var sw1MU = s(&iw1MU, &mw1MU, &t23, kT, &ew1MU)
+var sFXmQ = f("message", &ign5x, nil, nil, ks, &eFXmQ)
+var szcsq = s(&izcsq, nil, nil, ks, &ezcsq)
+var smgf8 = s(&imgf8, nil, nil, ks, &emgf8)
+var saiHF = s(&iaiHF, nil, nil, ks, &eaiHF)
+var sFAuR = s(&iFAuR, &mFAuR, nil, kT, &eFAuR)
+var sHxV2 = f("body", &iWEPm, nil, &t14, kb, &eHxV2)
+var sOARv = s(&iOARv, &mOARv, &t17, kU, &eOARv)
+var s7RzB = f("chunk", &iZXmv, &mZXmv, &t14, kT, &e7RzB)
+var sDE9h = s(&iDE9h, &mDE9h, &t17, kU, &eDE9h)
+var sxd22 = f("chunk", &iu0nY, &mu0nY, &t14, kT, &exd22)
+var sEjI4 = f("internalServerException", &iw1MU, &mw1MU, &t18, kT, &eEjI4)
+var swxlk = f("modelStreamErrorException", &ioGRc, &moGRc, &t19, kT, &ewxlk)
+var sxdm3 = f("validationException", &iOfYK, &mOfYK, &t20, kT, &exdm3)
+var soEpi = f("throttlingException", &iOkKV, &mOkKV, &t21, kT, &eoEpi)
+var sCrIa = f("modelTimeoutException", &ihxed, &mhxed, &t24, kT, &eCrIa)
+var sYjG7 = f("serviceUnavailableException", &iywKk, &mywKk, &t22, kT, &eYjG7)
+var sOOUF = s(&iOOUF, &mOOUF, nil, kT, &eOOUF)
+var sMqUH = f("schema", &pString, nil, nil, ks, &eMqUH)
+var sGKjA = f("name", &pString, nil, nil, ks, &eGKjA)
+var sZa1m = f("description", &pString, nil, nil, ks, &eZa1m)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s5Cct = s(&i5Cct, &m5Cct, nil, kT, &e5Cct)
+var sBDyn = f("role", &iKLxz, &mKLxz, nil, ke, &eBDyn)
+var skBO7 = f("content", &iE5wr, &mE5wr, nil, kL, &ekBO7)
+var sGfs1 = s(&iGfs1, &mGfs1, nil, kL, &eGfs1)
+var sJ09A = f("member", &i5Cct, &m5Cct, nil, kT, &eJ09A)
+var sgsU1 = s(&igsU1, &mgsU1, nil, kT, &egsU1)
+var sAXhL = f("role", &iKLxz, &mKLxz, nil, ke, &eAXhL)
+var sV4bB = s(&iV4bB, &mV4bB, nil, kT, &eV4bB)
+var s9BH1 = f("stopReason", &idlmr, &mdlmr, nil, ke, &e9BH1)
+var suN28 = f("additionalModelResponseFields", &pDocument, nil, nil, kd, &euN28)
+var sjFTx = s(&ijFTx, nil, nil, ks, &ejFTx)
+var szL5J = s(&izL5J, &mzL5J, &t25, kT, &ezL5J)
+var s3YsO = f("message", &ign5x, nil, nil, ks, &e3YsO)
+var sjjTu = f("originalStatusCode", &iQ7cK, nil, nil, ki, &ejjTu)
+var sT9Zv = f("resourceName", &ign5x, nil, nil, ks, &eT9Zv)
+var sI5ZK = s(&iI5ZK, nil, &t13, kd, &eI5ZK)
+var syYwB = s(&iyYwB, &myYwB, &t26, kT, &eyYwB)
+var ssdoX = f("message", &ign5x, nil, nil, ks, &esdoX)
+var spScU = s(&ipScU, &mpScU, nil, kL, &epScU)
+var sXy0S = f("member", &ivpjs, nil, nil, ks, &eXy0S)
+var soGRc = s(&ioGRc, &moGRc, &t25, kT, &eoGRc)
+var s2IC3 = f("message", &ign5x, nil, nil, ks, &e2IC3)
+var sxHy7 = f("originalStatusCode", &iQ7cK, nil, nil, ki, &exHy7)
+var s1d0Q = f("originalMessage", &ign5x, nil, nil, ks, &e1d0Q)
+var shxed = s(&ihxed, &mhxed, &t27, kT, &ehxed)
+var s3OCV = f("message", &ign5x, nil, nil, ks, &e3OCV)
+var sgn5x = s(&ign5x, nil, nil, ks, &egn5x)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var ssEGq = s(&isEGq, &msEGq, nil, kL, &esEGq)
+var swjyp = f("member", &i5PaG, nil, nil, ks, &ewjyp)
+var s1bn6 = s(&i1bn6, nil, nil, ki, &e1bn6)
+var sDs9a = s(&iDs9a, &mDs9a, nil, kT, &eDs9a)
+var sgLbx = f("textFormat", &ifU9f, &mfU9f, nil, kT, &egLbx)
+var shK5Y = f("effort", &pString, nil, nil, ks, &ehK5Y)
+var sfU9f = s(&ifU9f, &mfU9f, nil, kT, &efU9f)
+var sljS8 = f("type", &ixphN, &mxphN, nil, ke, &eljS8)
+var sFQC7 = f("structure", &isGYE, &msGYE, &t14, kU, &eFQC7)
+var ssGYE = s(&isGYE, &msGYE, &t13, kU, &esGYE)
+var syrJo = f("jsonSchema", &iOOUF, &mOOUF, nil, kT, &eyrJo)
+var sxphN = s(&ixphN, &mxphN, nil, ke, &exphN)
+var s8ffR = f("JSON_SCHEMA", &pUnit, nil, nil, kT, &e8ffR)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sM4X1 = s(&iM4X1, nil, &t13, kb, &eM4X1)
+var swhad = s(&iwhad, &mwhad, &t13, kT, &ewhad)
+var sTJRd = f("bytes", &iM4X1, nil, &t14, kb, &eTJRd)
+var sdqH0 = s(&idqH0, &mdqH0, nil, ke, &edqH0)
+var scv9C = f("STANDARD", &pUnit, nil, nil, kT, &ecv9C)
+var s4cMb = f("OPTIMIZED", &pUnit, nil, nil, kT, &e4cMb)
+var slNQu = s(&ilNQu, &mlNQu, nil, kT, &elNQu)
+var s4UKL = f("latency", &idqH0, &mdqH0, nil, ke, &e4UKL)
+var skzRi = s(&ikzRi, nil, nil, ks, &ekzRi)
+var swhP6 = s(&iwhP6, &mwhP6, nil, kT, &ewhP6)
+var sHSIL = f("invokedModelId", &imgf8, nil, nil, ks, &eHSIL)
+var shOLU = s(&ihOLU, &mhOLU, &t13, kM, &ehOLU)
+var sBgcO = f("key", &pString, nil, nil, ks, &eBgcO)
+var s3mbw = f("value", &ihP1q, &mhP1q, nil, kU, &e3mbw)
+var shP1q = s(&ihP1q, &mhP1q, nil, kU, &ehP1q)
+var sAj45 = f("text", &pString, nil, nil, ks, &eAj45)
+var sjfYy = s(&ijfYy, &mjfYy, &t13, kU, &ejfYy)
+var sIGxM = f("reasoningText", &i1b9r, &m1b9r, &t14, kT, &eIGxM)
+var s9Ss8 = f("redactedContent", &pBlob, nil, nil, kb, &e9Ss8)
+var s9oSE = s(&i9oSE, &m9oSE, &t13, kU, &e9oSE)
+var smstc = f("text", &pString, nil, nil, ks, &emstc)
+var sdbfS = f("redactedContent", &pBlob, nil, nil, kb, &edbfS)
+var s9NU0 = f("signature", &pString, nil, nil, ks, &e9NU0)
+var s1b9r = s(&i1b9r, &m1b9r, &t13, kT, &e1b9r)
+var sIZsF = f("text", &pString, nil, nil, ks, &eIZsF)
+var s6Pr6 = f("signature", &pString, nil, nil, ks, &e6Pr6)
+var seBAh = s(&ieBAh, &meBAh, &t13, kM, &eeBAh)
+var sktU3 = f("key", &pString, nil, nil, ks, &ektU3)
+var sDFbl = f("value", &pString, nil, nil, ks, &eDFbl)
+var sdmjP = s(&idmjP, nil, &t13, ks, &edmjP)
+var svunP = s(&ivunP, &mvunP, &t28, kT, &evunP)
+var szfzD = f("message", &ign5x, nil, nil, ks, &ezfzD)
+var sD1uL = s(&iD1uL, &mD1uL, &t17, kU, &eD1uL)
+var sUAqW = f("chunk", &iwhad, &mwhad, &t14, kT, &eUAqW)
+var sz1Ei = f("internalServerException", &iw1MU, &mw1MU, &t18, kT, &ez1Ei)
+var svNai = f("modelStreamErrorException", &ioGRc, &moGRc, &t19, kT, &evNai)
+var snG2b = f("validationException", &iOfYK, &mOfYK, &t20, kT, &enG2b)
+var svtp4 = f("throttlingException", &iOkKV, &mOkKV, &t21, kT, &evtp4)
+var snwWP = f("modelTimeoutException", &ihxed, &mhxed, &t24, kT, &enwWP)
+var sPwxs = f("serviceUnavailableException", &iywKk, &mywKk, &t22, kT, &ePwxs)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var sf2MJ = f("uri", &io8vO, nil, nil, ks, &ef2MJ)
+var sS9Tg = f("bucketOwner", &iB6R6, nil, nil, ks, &eS9Tg)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var sbleU = s(&ibleU, &mbleU, nil, kT, &ebleU)
+var sBcy7 = f("source", &pString, nil, nil, ks, &eBcy7)
+var svAqX = f("title", &pString, nil, nil, ks, &evAqX)
+var s3ysS = f("content", &iXnTz, &mXnTz, nil, kL, &e3ysS)
+var s2Dzq = f("citations", &iQYln, &mQYln, nil, kT, &e2Dzq)
+var s0PmL = s(&i0PmL, &m0PmL, nil, kT, &e0PmL)
+var sddoj = f("text", &pString, nil, nil, ks, &eddoj)
+var sXnTz = s(&iXnTz, &mXnTz, nil, kL, &eXnTz)
+var sYj5K = f("member", &i0PmL, &m0PmL, nil, kT, &eYj5K)
+var stQQQ = s(&itQQQ, &mtQQQ, nil, kT, &etQQQ)
+var sybKO = f("searchResultIndex", &pInteger, nil, nil, ki, &eybKO)
+var sxWxQ = f("start", &pInteger, nil, nil, ki, &exWxQ)
+var srzKJ = f("end", &pInteger, nil, nil, ki, &erzKJ)
+var s0a0b = s(&i0a0b, &m0a0b, &t16, kT, &e0a0b)
+var sqpX5 = f("message", &ign5x, nil, nil, ks, &eqpX5)
+var s0Eca = s(&i0Eca, &m0Eca, nil, kT, &e0Eca)
+var siEmk = f("type", &iiymA, &miymA, nil, ke, &eiEmk)
+var siymA = s(&iiymA, &miymA, nil, ke, &eiymA)
+var sMrTU = f("PRIORITY", &pUnit, nil, nil, kT, &eMrTU)
+var suhUC = f("DEFAULT", &pUnit, nil, nil, kT, &euhUC)
+var sFg8o = f("FLEX", &pUnit, nil, nil, kT, &eFg8o)
+var sWIhT = f("RESERVED", &pUnit, nil, nil, kT, &eWIhT)
+var sywKk = s(&iywKk, &mywKk, &t29, kT, &eywKk)
+var slNco = f("message", &ign5x, nil, nil, ks, &elNco)
+var s2dVV = s(&i2dVV, &m2dVV, nil, ke, &e2dVV)
+var s1XoJ = f("SUBMISSION_TIME", &pUnit, nil, nil, kT, &e1XoJ)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var sejQM = s(&iejQM, &mejQM, nil, kT, &eejQM)
+var s74bw = f("name", &iUfVO, nil, nil, ks, &e74bw)
+var sQ7cK = s(&iQ7cK, nil, nil, ki, &eQ7cK)
+var sdlmr = s(&idlmr, &mdlmr, nil, ke, &edlmr)
+var sBJrU = f("END_TURN", &pUnit, nil, nil, kT, &eBJrU)
+var s1frT = f("TOOL_USE", &pUnit, nil, nil, kT, &e1frT)
+var sKvf4 = f("MAX_TOKENS", &pUnit, nil, nil, kT, &eKvf4)
+var sspBc = f("STOP_SEQUENCE", &pUnit, nil, nil, kT, &espBc)
+var sJbID = f("GUARDRAIL_INTERVENED", &pUnit, nil, nil, kT, &eJbID)
+var sa9lp = f("CONTENT_FILTERED", &pUnit, nil, nil, kT, &ea9lp)
+var snCZW = f("MALFORMED_MODEL_OUTPUT", &pUnit, nil, nil, kT, &enCZW)
+var sLP4l = f("MALFORMED_TOOL_USE", &pUnit, nil, nil, kT, &eLP4l)
+var sjoYD = f("MODEL_CONTEXT_WINDOW_EXCEEDED", &pUnit, nil, nil, kT, &ejoYD)
+var sVhED = s(&iVhED, &mVhED, nil, kU, &eVhED)
+var sKAzU = f("text", &i5PaG, nil, nil, ks, &eKAzU)
+var sVG1Q = f("guardContent", &iOkN8, &mOkN8, nil, kU, &eVG1Q)
+var sUhkN = f("cachePoint", &iC0r9, &mC0r9, nil, kT, &eUhkN)
+var sVbaS = s(&iVbaS, &mVbaS, nil, kL, &eVbaS)
+var s9WDt = f("member", &iVhED, &mVhED, nil, kU, &e9WDt)
+var s46yc = s(&i46yc, &m46yc, nil, kT, &e46yc)
+var scHsw = f("name", &iUfVO, nil, nil, ks, &ecHsw)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sZYWk = s(&iZYWk, nil, nil, ki, &eZYWk)
+var soXtP = s(&ioXtP, nil, nil, ki, &eoXtP)
+var sOkKV = s(&iOkKV, &mOkKV, &t26, kT, &eOkKV)
+var sJb8b = f("message", &ign5x, nil, nil, ks, &eJb8b)
+var snIVj = s(&inIVj, nil, &t30, kt, &enIVj)
+var s9V0r = s(&i9V0r, &m9V0r, nil, kT, &e9V0r)
+var sY3hR = f("inputTokens", &pInteger, nil, nil, ki, &eY3hR)
+var sBMXZ = f("outputTokens", &pInteger, nil, nil, ki, &eBMXZ)
+var sAOIq = f("totalTokens", &pInteger, nil, nil, ki, &eAOIq)
+var sCSeV = f("cacheReadInputTokens", &pInteger, nil, nil, ki, &eCSeV)
+var sWKMs = f("cacheWriteInputTokens", &pInteger, nil, nil, ki, &eWKMs)
+var sQ84f = f("cacheDetails", &i5ddJ, &m5ddJ, nil, kL, &eQ84f)
+var sGCa7 = s(&iGCa7, &mGCa7, nil, kU, &eGCa7)
+var svzJE = f("toolSpec", &ifrLk, &mfrLk, nil, kT, &evzJE)
+var sYmB7 = f("systemTool", &i46yc, &m46yc, nil, kT, &eYmB7)
+var s15NI = f("cachePoint", &iC0r9, &mC0r9, nil, kT, &e15NI)
+var s6YGI = s(&i6YGI, &m6YGI, nil, kT, &e6YGI)
+var sc87Z = f("tool", &iMhjC, &mMhjC, nil, kT, &ec87Z)
+var soKq2 = s(&ioKq2, &moKq2, nil, kU, &eoKq2)
+var sd59r = f("auto", &iidZo, nil, nil, kT, &ed59r)
+var sb1Od = f("any", &iqwm2, nil, nil, kT, &eb1Od)
+var sz7IU = f("tool", &iejQM, &mejQM, nil, kT, &ez7IU)
+var sRkL7 = s(&iRkL7, &mRkL7, nil, kT, &eRkL7)
+var sZmvC = f("tools", &ipDpI, &mpDpI, nil, kL, &eZmvC)
+var s8p6E = f("toolChoice", &ioKq2, &moKq2, nil, kU, &e8p6E)
+var szDmK = s(&izDmK, &mzDmK, nil, kU, &ezDmK)
+var sQs0o = f("json", &pDocument, nil, nil, kd, &eQs0o)
+var sUfVO = s(&iUfVO, nil, nil, ks, &eUfVO)
+var sMhjC = s(&iMhjC, &mMhjC, nil, kT, &eMhjC)
+var soyEA = f("type", &pString, nil, nil, ks, &eoyEA)
+var sd9Aw = f("name", &pString, nil, nil, ks, &ed9Aw)
+var sT8YG = f("serverName", &pString, nil, nil, ks, &eT8YG)
+var sJ33S = s(&iJ33S, &mJ33S, nil, kT, &eJ33S)
+var sLBP9 = f("tool", &iMhjC, &mMhjC, nil, kT, &eLBP9)
+var sixt1 = s(&iixt1, &mixt1, nil, kT, &eixt1)
+var sLtVw = f("toolUseId", &iWb9f, nil, nil, ks, &eLtVw)
+var s5VyL = f("content", &iLpAI, &mLpAI, nil, kL, &e5VyL)
+var sP2El = f("status", &iW6eQ, &mW6eQ, nil, ke, &eP2El)
+var suP5R = f("type", &pString, nil, nil, ks, &euP5R)
+var sEqDO = s(&iEqDO, &mEqDO, nil, kU, &eEqDO)
+var sohQ3 = f("text", &pString, nil, nil, ks, &eohQ3)
+var siEOW = f("json", &pDocument, nil, nil, kd, &eiEOW)
+var s33M2 = s(&i33M2, &m33M2, nil, kL, &e33M2)
+var su8pX = f("member", &iEqDO, &mEqDO, nil, kU, &eu8pX)
+var s8MQ7 = s(&i8MQ7, &m8MQ7, nil, kT, &e8MQ7)
+var sIS8u = f("toolUseId", &iWb9f, nil, nil, ks, &eIS8u)
+var sk4Io = f("type", &pString, nil, nil, ks, &ek4Io)
+var szf84 = f("status", &iW6eQ, &mW6eQ, nil, ke, &ezf84)
+var snoJS = s(&inoJS, &mnoJS, nil, kU, &enoJS)
+var sAK6U = f("json", &pDocument, nil, nil, kd, &eAK6U)
+var sGgZn = f("text", &pString, nil, nil, ks, &eGgZn)
+var sVQTs = f("image", &i4SWZ, &m4SWZ, nil, kT, &eVQTs)
+var scIaN = f("document", &i5dlL, &m5dlL, nil, kT, &ecIaN)
+var stncj = f("video", &iXvys, &mXvys, nil, kT, &etncj)
+var sbf15 = f("searchResult", &ibleU, &mbleU, nil, kT, &ebf15)
+var sLpAI = s(&iLpAI, &mLpAI, nil, kL, &eLpAI)
+var scAs5 = f("member", &inoJS, &mnoJS, nil, kU, &ecAs5)
+var sW6eQ = s(&iW6eQ, &mW6eQ, nil, ke, &eW6eQ)
+var siFUT = f("SUCCESS", &pUnit, nil, nil, kT, &eiFUT)
+var s8ZYa = f("ERROR", &pUnit, nil, nil, kT, &e8ZYa)
+var spDpI = s(&ipDpI, &mpDpI, nil, kL, &epDpI)
+var s8CrW = f("member", &iGCa7, &mGCa7, nil, kU, &e8CrW)
+var sfrLk = s(&ifrLk, &mfrLk, nil, kT, &efrLk)
+var sqSKk = f("name", &iUfVO, nil, nil, ks, &eqSKk)
+var surpA = f("description", &i5PaG, nil, nil, ks, &eurpA)
+var sUniH = f("inputSchema", &izDmK, &mzDmK, nil, kU, &eUniH)
+var sfc1G = f("strict", &pBoolean, nil, nil, kz, &efc1G)
+var sWofy = s(&iWofy, &mWofy, nil, kT, &eWofy)
+var ss2nS = f("toolUseId", &iWb9f, nil, nil, ks, &es2nS)
+var sPtKz = f("name", &iUfVO, nil, nil, ks, &ePtKz)
+var sMwdy = f("input", &pDocument, nil, nil, kd, &eMwdy)
+var sdDav = f("type", &iKW4I, &mKW4I, nil, ke, &edDav)
+var sYPf2 = s(&iYPf2, &mYPf2, nil, kT, &eYPf2)
+var s1Ci3 = f("input", &pString, nil, nil, ks, &e1Ci3)
+var sKXWT = s(&iKXWT, &mKXWT, nil, kT, &eKXWT)
+var sO8Ik = f("toolUseId", &iWb9f, nil, nil, ks, &eO8Ik)
+var sRr1U = f("name", &iUfVO, nil, nil, ks, &eRr1U)
+var sMvvG = f("type", &iKW4I, &mKW4I, nil, ke, &eMvvG)
+var sWb9f = s(&iWb9f, nil, nil, ks, &eWb9f)
+var sKW4I = s(&iKW4I, &mKW4I, nil, ke, &eKW4I)
+var soS3z = f("SERVER_TOOL_USE", &pUnit, nil, nil, kT, &eoS3z)
+var sbvag = s(&ibvag, &mbvag, nil, ke, &ebvag)
+var sAXU6 = f("ENABLED", &pUnit, nil, nil, kT, &eAXU6)
+var sWawi = f("DISABLED", &pUnit, nil, nil, kT, &eWawi)
+var s2DYL = f("ENABLED_FULL", &pUnit, nil, nil, kT, &e2DYL)
+var sOfYK = s(&iOfYK, &mOfYK, &t16, kT, &eOfYK)
+var sCVAt = f("message", &ign5x, nil, nil, ks, &eCVAt)
+var sXvys = s(&iXvys, &mXvys, nil, kT, &eXvys)
+var sN2YC = f("format", &iTOYC, &mTOYC, nil, ke, &eN2YC)
+var snzPw = f("source", &iK3EY, &mK3EY, nil, kU, &enzPw)
+var sTOYC = s(&iTOYC, &mTOYC, nil, ke, &eTOYC)
+var sF3D3 = f("MKV", &pUnit, nil, nil, kT, &eF3D3)
+var svDtp = f("MOV", &pUnit, nil, nil, kT, &evDtp)
+var sj8Ew = f("MP4", &pUnit, nil, nil, kT, &ej8Ew)
+var sfghP = f("WEBM", &pUnit, nil, nil, kT, &efghP)
+var seQxf = f("FLV", &pUnit, nil, nil, kT, &eeQxf)
+var suSeK = f("MPEG", &pUnit, nil, nil, kT, &euSeK)
+var stYtY = f("MPG", &pUnit, nil, nil, kT, &etYtY)
+var sOMJh = f("WMV", &pUnit, nil, nil, kT, &eOMJh)
+var sAKRA = f("THREE_GP", &pUnit, nil, nil, kT, &eAKRA)
+var sK3EY = s(&iK3EY, &mK3EY, nil, kU, &eK3EY)
+var sdrXO = f("bytes", &pBlob, nil, nil, kb, &edrXO)
+var sfDxy = f("s3Location", &iKK2D, &mKK2D, nil, kT, &efDxy)
+var s97gL = s(&i97gL, &m97gL, nil, kT, &e97gL)
+var s4tI7 = f("url", &pString, nil, nil, ks, &e4tI7)
+var spc6V = f("domain", &pString, nil, nil, ks, &epc6V)
+var sgKKm = s(&igKKm, &mgKKm, nil, kT, &egKKm)
+var sYgga = f("guardrailIdentifier", &iQjfz, nil, &t31, ks, &eYgga)
+var sBKWl = f("guardrailVersion", &iVaoV, nil, &t31, ks, &eBKWl)
+var sQkPj = f("source", &imRkO, &mmRkO, nil, ke, &eQkPj)
+var s309p = f("content", &iyhMo, &myhMo, nil, kL, &e309p)
+var sXdyq = f("outputScope", &iosi8, &mosi8, nil, ke, &eXdyq)
+var snyn5 = s(&inyn5, &mnyn5, nil, kT, &enyn5)
+var s9jn3 = f("usage", &i3wbi, &m3wbi, nil, kT, &e9jn3)
+var skqWd = f("action", &iJp9i, &mJp9i, nil, ke, &ekqWd)
+var sxCBl = f("actionReason", &pString, nil, nil, ks, &exCBl)
+var sSP7H = f("outputs", &iIaFI, &mIaFI, nil, kL, &eSP7H)
+var sNZ2C = f("assessments", &iCLpk, &mCLpk, nil, kL, &eNZ2C)
+var sQrJ5 = f("guardrailCoverage", &iC6Ar, &mC6Ar, nil, kT, &eQrJ5)
+var sZcdj = s(&iZcdj, &mZcdj, nil, kT, &eZcdj)
+var sXSrF = f("modelId", &iPDos, nil, &t31, ks, &eXSrF)
+var syG4r = f("messages", &iGfs1, &mGfs1, nil, kL, &eyG4r)
+var sgOSU = f("system", &iVbaS, &mVbaS, nil, kL, &egOSU)
+var sfcZw = f("inferenceConfig", &iGFDb, &mGFDb, nil, kT, &efcZw)
+var s08Vi = f("toolConfig", &iRkL7, &mRkL7, nil, kT, &e08Vi)
+var s9ZBx = f("guardrailConfig", &ii2km, &mi2km, nil, kT, &e9ZBx)
+var sNIOm = f("projectIdentifier", &ikzRi, nil, nil, ks, &eNIOm)
+var swAVO = f("additionalModelRequestFields", &pDocument, nil, nil, kd, &ewAVO)
+var s9RvS = f("promptVariables", &ihOLU, &mhOLU, &t14, kM, &e9RvS)
+var sGVOU = f("additionalModelResponseFieldPaths", &iRKWi, &mRKWi, nil, kL, &eGVOU)
+var ssNFr = f("requestMetadata", &ieBAh, &meBAh, &t14, kM, &esNFr)
+var s4xzl = f("performanceConfig", &ilNQu, &mlNQu, nil, kT, &e4xzl)
+var swhS9 = f("serviceTier", &i0Eca, &m0Eca, nil, kT, &ewhS9)
+var sHHBi = f("outputConfig", &iDs9a, &mDs9a, nil, kT, &eHHBi)
+var sYcgh = s(&iYcgh, &mYcgh, nil, kT, &eYcgh)
+var sUxV4 = f("output", &i1jwG, &m1jwG, nil, kU, &eUxV4)
+var scBYX = f("stopReason", &idlmr, &mdlmr, nil, ke, &ecBYX)
+var suXHx = f("usage", &i9V0r, &m9V0r, nil, kT, &euXHx)
+var sfIKm = f("metrics", &ikwqq, &mkwqq, nil, kT, &efIKm)
+var sZVkr = f("additionalModelResponseFields", &pDocument, nil, nil, kd, &eZVkr)
+var sI2L2 = f("trace", &iCPBk, &mCPBk, nil, kT, &eI2L2)
+var ssnL6 = f("performanceConfig", &ilNQu, &mlNQu, nil, kT, &esnL6)
+var sfeiJ = f("serviceTier", &i0Eca, &m0Eca, nil, kT, &efeiJ)
+var sfxgd = s(&ifxgd, &mfxgd, nil, kT, &efxgd)
+var sgYWv = f("modelId", &iPDos, nil, &t31, ks, &egYWv)
+var sNCWR = f("messages", &iGfs1, &mGfs1, nil, kL, &eNCWR)
+var sKNaE = f("system", &iVbaS, &mVbaS, nil, kL, &eKNaE)
+var sl4Wa = f("inferenceConfig", &iGFDb, &mGFDb, nil, kT, &el4Wa)
+var sHu1G = f("toolConfig", &iRkL7, &mRkL7, nil, kT, &eHu1G)
+var sdn28 = f("guardrailConfig", &iv2Qs, &mv2Qs, nil, kT, &edn28)
+var sSjCs = f("projectIdentifier", &ikzRi, nil, nil, ks, &eSjCs)
+var sUpaR = f("additionalModelRequestFields", &pDocument, nil, nil, kd, &eUpaR)
+var sauOx = f("promptVariables", &ihOLU, &mhOLU, &t14, kM, &eauOx)
+var sRlI1 = f("additionalModelResponseFieldPaths", &iRKWi, &mRKWi, nil, kL, &eRlI1)
+var sWDhe = f("requestMetadata", &ieBAh, &meBAh, &t14, kM, &eWDhe)
+var sgvjO = f("performanceConfig", &ilNQu, &mlNQu, nil, kT, &egvjO)
+var s2bv0 = f("serviceTier", &i0Eca, &m0Eca, nil, kT, &e2bv0)
+var s2039 = f("outputConfig", &iDs9a, &mDs9a, nil, kT, &e2039)
+var sl9sV = s(&il9sV, &ml9sV, nil, kT, &el9sV)
+var suy4a = f("stream", &ictsV, &mctsV, &t32, kU, &euy4a)
+var sQ6qk = s(&iQ6qk, &mQ6qk, nil, kT, &eQ6qk)
+var s8qPm = f("modelId", &ibH0Y, nil, &t31, ks, &e8qPm)
+var sJRAN = f("input", &iMh7V, &mMh7V, nil, kU, &eJRAN)
+var sXAy3 = s(&iXAy3, &mXAy3, nil, kT, &eXAy3)
+var sfJQe = f("inputTokens", &pInteger, nil, nil, ki, &efJQe)
+var sLe0a = s(&iLe0a, &mLe0a, nil, kT, &eLe0a)
+var sjt16 = f("invocationArn", &izcsq, nil, &t31, ks, &ejt16)
+var sWX49 = s(&iWX49, &mWX49, nil, kT, &eWX49)
+var sZYWr = f("invocationArn", &izcsq, nil, nil, ks, &eZYWr)
+var seLVz = f("modelArn", &ilA0y, nil, nil, ks, &eeLVz)
+var s2VOI = f("clientRequestToken", &ik7Sl, nil, nil, ks, &e2VOI)
+var stzaw = f("status", &i1CHR, &m1CHR, nil, ke, &etzaw)
+var sbu89 = f("failureMessage", &iJUDd, nil, &t14, ks, &ebu89)
+var sPL9T = f("submitTime", &inIVj, nil, &t15, kt, &ePL9T)
+var sxtWC = f("lastModifiedTime", &inIVj, nil, &t15, kt, &extWC)
+var sxB1q = f("endTime", &inIVj, nil, &t15, kt, &exB1q)
+var s1xTK = f("outputDataConfig", &i1VAm, &m1VAm, nil, kU, &e1xTK)
+var sXyB1 = s(&iXyB1, &mXyB1, nil, kT, &eXyB1)
+var sp2Nn = f("messages", &iWREf, &mWREf, nil, kL, &ep2Nn)
+var s3kaK = f("checks", &i7stw, &m7stw, nil, kT, &e3kaK)
+var svEeY = s(&ivEeY, &mvEeY, nil, kT, &evEeY)
+var s9qtr = f("results", &iIZ8w, &mIZ8w, nil, kT, &e9qtr)
+var sjlv5 = f("usage", &iggG8, &mggG8, nil, kT, &ejlv5)
+var siuye = s(&iiuye, &miuye, nil, kT, &eiuye)
+var sXj0s = f("body", &iWEPm, nil, &t33, kb, &eXj0s)
+var sNIu2 = f("contentType", &ijFTx, nil, &t34, ks, &eNIu2)
+var si0jP = f("accept", &ijFTx, nil, &t35, ks, &ei0jP)
+var srvye = f("modelId", &iaiHF, nil, &t31, ks, &ervye)
+var sx4ex = f("trace", &ibvag, &mbvag, &t36, ke, &ex4ex)
+var sQGiG = f("guardrailIdentifier", &iQjfz, nil, &t37, ks, &eQGiG)
+var sR4SJ = f("guardrailVersion", &iVaoV, nil, &t38, ks, &eR4SJ)
+var sAsO1 = f("performanceConfigLatency", &idqH0, &mdqH0, &t39, ke, &eAsO1)
+var sgtTI = f("serviceTier", &iiymA, &miymA, &t40, ke, &egtTI)
+var siBP7 = f("requestMetadata", &idmjP, nil, &t41, ks, &eiBP7)
+var sJzyC = f("projectIdentifier", &ikzRi, nil, &t42, ks, &eJzyC)
+var sbovb = s(&ibovb, &mbovb, nil, kT, &ebovb)
+var sA3ia = f("body", &iWEPm, nil, &t33, kb, &eA3ia)
+var sqKU2 = f("contentType", &ijFTx, nil, &t34, ks, &eqKU2)
+var srVjm = f("performanceConfigLatency", &idqH0, &mdqH0, &t39, ke, &erVjm)
+var sJ6ol = f("serviceTier", &iiymA, &miymA, &t40, ke, &eJ6ol)
+var sZLcj = s(&iZLcj, &mZLcj, nil, kT, &eZLcj)
+var sXmzd = f("modelId", &iaiHF, nil, &t31, ks, &eXmzd)
+var sKpQ0 = f("body", &iOARv, &mOARv, &t32, kU, &eKpQ0)
+var s9IKD = s(&i9IKD, &m9IKD, nil, kT, &e9IKD)
+var sFAJC = f("body", &iDE9h, &mDE9h, &t32, kU, &eFAJC)
+var sVC9a = s(&iVC9a, &mVC9a, nil, kT, &eVC9a)
+var sIBqC = f("body", &iWEPm, nil, &t33, kb, &eIBqC)
+var sU27z = f("contentType", &ijFTx, nil, &t34, ks, &eU27z)
+var sNaUI = f("accept", &ijFTx, nil, &t43, ks, &eNaUI)
+var sNuq5 = f("modelId", &iaiHF, nil, &t31, ks, &eNuq5)
+var so5Ue = f("trace", &ibvag, &mbvag, &t36, ke, &eo5Ue)
+var sbigi = f("guardrailIdentifier", &iQjfz, nil, &t37, ks, &ebigi)
+var saCqO = f("guardrailVersion", &iVaoV, nil, &t38, ks, &eaCqO)
+var sKhB1 = f("performanceConfigLatency", &idqH0, &mdqH0, &t39, ke, &eKhB1)
+var sXClF = f("serviceTier", &iiymA, &miymA, &t40, ke, &eXClF)
+var sLiW0 = f("requestMetadata", &idmjP, nil, &t41, ks, &eLiW0)
+var scf6U = f("projectIdentifier", &ikzRi, nil, &t42, ks, &ecf6U)
+var sGbI7 = s(&iGbI7, &mGbI7, nil, kT, &eGbI7)
+var sQOS3 = f("body", &iD1uL, &mD1uL, &t32, kU, &eQOS3)
+var sha3J = f("contentType", &ijFTx, nil, &t44, ks, &eha3J)
+var s3GZN = f("performanceConfigLatency", &idqH0, &mdqH0, &t39, ke, &e3GZN)
+var s1bRw = f("serviceTier", &iiymA, &miymA, &t40, ke, &e1bRw)
+var s4Ge3 = s(&i4Ge3, &m4Ge3, nil, kT, &e4Ge3)
+var sdusV = f("submitTimeAfter", &inIVj, nil, &t45, kt, &edusV)
+var svYrc = f("submitTimeBefore", &inIVj, nil, &t46, kt, &evYrc)
+var sHjOw = f("statusEquals", &i1CHR, &m1CHR, &t47, ke, &eHjOw)
+var spYsf = f("maxResults", &iXYwW, nil, &t48, ki, &epYsf)
+var sMseZ = f("nextToken", &iMfLZ, nil, &t49, ks, &eMseZ)
+var s3iKP = f("sortBy", &i2dVV, &m2dVV, &t50, ke, &e3iKP)
+var sgMiD = f("sortOrder", &iUAS0, &mUAS0, &t51, ke, &egMiD)
+var sEEsz = s(&iEEsz, &mEEsz, nil, kT, &eEEsz)
+var sJ4KR = f("nextToken", &iMfLZ, nil, nil, ks, &eJ4KR)
+var sfGkW = f("asyncInvokeSummaries", &ietgc, &metgc, nil, kL, &efGkW)
+var sKJ2d = s(&iKJ2d, &mKJ2d, nil, kT, &eKJ2d)
+var sDa7k = f("clientRequestToken", &ik7Sl, nil, nil, ks, &eDa7k)
+var sMjxw = f("modelId", &iUdig, nil, nil, ks, &eMjxw)
+var sh6uj = f("modelInput", &iI5ZK, nil, &t14, kd, &eh6uj)
+var ss0dj = f("outputDataConfig", &i1VAm, &m1VAm, nil, kU, &es0dj)
+var sXho9 = f("tags", &ivT8A, &mvT8A, nil, kL, &eXho9)
+var s1IJv = s(&i1IJv, &m1IJv, nil, kT, &e1IJv)
+var soUAX = f("invocationArn", &izcsq, nil, nil, ks, &eoUAX)
+
+var ApplyGuardrail = &sLzOa
+
+var Converse = &slt4F
+
+var ConverseStream = &sISzw
+
+var CountTokens = &sy1KO
+
+var GetAsyncInvoke = &soS85
+
+var InvokeGuardrailChecks = &sJ2QZ
+
+var InvokeModel = &s4hw0
+
+var InvokeModelWithBidirectionalStream = &svOGm
+
+var InvokeModelWithResponseStream = &sKeSj
+
+var ListAsyncInvokes = &sN1Sb
+
+var StartAsyncInvoke = &sZIN6
+
+var _AmazonBedrockFrontendService = &sJw0A
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccountId = &sB6R6
+
+var _AdditionalModelResponseFieldPaths = &sRKWi
+var _AdditionalModelResponseFieldPaths_member = &sXTvr
+
+var AnyToolChoice = &sqwm2
+
+var AppliedGuardrailDetails = &s4d8p
+var AppliedGuardrailDetails_guardrailId = &sqVM8
+var AppliedGuardrailDetails_guardrailVersion = &suAWV
+var AppliedGuardrailDetails_guardrailArn = &sIDJQ
+var AppliedGuardrailDetails_guardrailOrigin = &sI2Qs
+var AppliedGuardrailDetails_guardrailOwnership = &sWqOq
+
+var _AsyncInvokeArn = &slA0y
+
+var _AsyncInvokeIdempotencyToken = &sk7Sl
+
+var _AsyncInvokeIdentifier = &sUdig
+
+var _AsyncInvokeMessage = &sJUDd
+
+var AsyncInvokeOutputDataConfig = &s1VAm
+var AsyncInvokeOutputDataConfig_s3OutputDataConfig = &skXZL
+
+var AsyncInvokeS3OutputDataConfig = &szAGF
+var AsyncInvokeS3OutputDataConfig_s3Uri = &s3Q9U
+var AsyncInvokeS3OutputDataConfig_kmsKeyId = &sUGo8
+var AsyncInvokeS3OutputDataConfig_bucketOwner = &s7RgN
+
+var AsyncInvokeStatus = &s1CHR
+var AsyncInvokeStatus_IN_PROGRESS = &sJHBi
+var AsyncInvokeStatus_COMPLETED = &s2qtc
+var AsyncInvokeStatus_FAILED = &sMR1v
+
+var _AsyncInvokeSummaries = &setgc
+var _AsyncInvokeSummaries_member = &s0hnq
+
+var AsyncInvokeSummary = &s5Mun
+var AsyncInvokeSummary_invocationArn = &sVLME
+var AsyncInvokeSummary_modelArn = &s9Jn3
+var AsyncInvokeSummary_clientRequestToken = &sYXeg
+var AsyncInvokeSummary_status = &sDWg0
+var AsyncInvokeSummary_failureMessage = &stdsG
+var AsyncInvokeSummary_submitTime = &sc7bl
+var AsyncInvokeSummary_lastModifiedTime = &siQFD
+var AsyncInvokeSummary_endTime = &sYXXo
+var AsyncInvokeSummary_outputDataConfig = &sx6WX
+
+var AudioBlock = &sc53A
+var AudioBlock_format = &sb3gG
+var AudioBlock_source = &sfvxN
+var AudioBlock_error = &skb7X
+
+var AudioFormat = &s2VRR
+var AudioFormat_MP3 = &sx0P4
+var AudioFormat_OPUS = &suMI8
+var AudioFormat_WAV = &saVY8
+var AudioFormat_AAC = &s7ne1
+var AudioFormat_FLAC = &sSf0r
+var AudioFormat_MP4 = &sLdLk
+var AudioFormat_OGG = &sPODj
+var AudioFormat_MKV = &sKwSp
+var AudioFormat_MKA = &sG3YC
+var AudioFormat_X_AAC = &sluXQ
+var AudioFormat_M4A = &sRGis
+var AudioFormat_MPEG = &svbaz
+var AudioFormat_MPGA = &sT6pB
+var AudioFormat_PCM = &s79LU
+var AudioFormat_WEBM = &sB1sH
+
+var AudioSource = &sf665
+var AudioSource_bytes = &sqnC6
+var AudioSource_s3Location = &sTc7w
+
+var _AutomatedReasoningRuleIdentifier = &suFS7
+
+var AutoToolChoice = &sidZo
+
+var BidirectionalInputPayloadPart = &sZXmv
+var BidirectionalInputPayloadPart_bytes = &sAu3N
+
+var BidirectionalOutputPayloadPart = &su0nY
+var BidirectionalOutputPayloadPart_bytes = &sIU4r
+
+var _Body = &sWEPm
+
+var CacheDetail = &sd4ml
+var CacheDetail_ttl = &si9Zp
+var CacheDetail_inputTokens = &sOBog
+
+var _CacheDetailsList = &s5ddJ
+var _CacheDetailsList_member = &swVxR
+
+var CachePointBlock = &sC0r9
+var CachePointBlock_type = &sXDaQ
+var CachePointBlock_ttl = &sXDlH
+
+var CachePointType = &senDT
+var CachePointType_DEFAULT = &suUIs
+
+var CacheTTL = &sNuvO
+var CacheTTL_FIVE_MINUTES = &s1xRI
+var CacheTTL_ONE_HOUR = &sqHrK
+
+var Citation = &smMGG
+var Citation_title = &sYXjI
+var Citation_source = &sV8yE
+var Citation_sourceContent = &sYTdK
+var Citation_location = &sScL5
+
+var CitationGeneratedContent = &s0w2T
+var CitationGeneratedContent_text = &sSYkN
+
+var _CitationGeneratedContentList = &sdgfv
+var _CitationGeneratedContentList_member = &s0Hay
+
+var CitationLocation = &sLK3K
+var CitationLocation_web = &sYwOD
+var CitationLocation_documentChar = &sF0ZY
+var CitationLocation_documentPage = &sbGC3
+var CitationLocation_documentChunk = &sliPw
+var CitationLocation_searchResultLocation = &sRnpK
+
+var _Citations = &s1kez
+var _Citations_member = &sIxRt
+
+var CitationsConfig = &sQYln
+var CitationsConfig_enabled = &srQkL
+
+var CitationsContentBlock = &sP4ib
+var CitationsContentBlock_content = &sPlsb
+var CitationsContentBlock_citations = &s4Y3P
+
+var CitationsDelta = &sfTm7
+var CitationsDelta_title = &s3xxt
+var CitationsDelta_source = &soEpX
+var CitationsDelta_sourceContent = &sTstT
+var CitationsDelta_location = &sOG63
+
+var CitationSourceContent = &sq6Cc
+var CitationSourceContent_text = &szIhX
+
+var CitationSourceContentDelta = &sb3W8
+var CitationSourceContentDelta_text = &sHHg5
+
+var _CitationSourceContentList = &srL8I
+var _CitationSourceContentList_member = &syxYC
+
+var _CitationSourceContentListDelta = &sI4FB
+var _CitationSourceContentListDelta_member = &sRvEI
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ContentBlock = &scR98
+var ContentBlock_text = &sjrd4
+var ContentBlock_image = &sgEk6
+var ContentBlock_document = &sYRUl
+var ContentBlock_video = &sISot
+var ContentBlock_audio = &sDc4t
+var ContentBlock_toolUse = &srwrr
+var ContentBlock_toolResult = &smfTC
+var ContentBlock_guardContent = &st1uh
+var ContentBlock_cachePoint = &sA1bZ
+var ContentBlock_reasoningContent = &sYVcy
+var ContentBlock_citationsContent = &sud6b
+var ContentBlock_searchResult = &s0xzy
+var ContentBlock_toolAddition = &sMflX
+var ContentBlock_toolRemoval = &sDxjq
+
+var ContentBlockDelta = &sA02G
+var ContentBlockDelta_text = &sS1df
+var ContentBlockDelta_toolUse = &sWrQw
+var ContentBlockDelta_toolResult = &s6Ov6
+var ContentBlockDelta_reasoningContent = &sMZjT
+var ContentBlockDelta_citation = &sdXsb
+var ContentBlockDelta_image = &sUwoD
+
+var ContentBlockDeltaEvent = &sukbu
+var ContentBlockDeltaEvent_delta = &ss0Ok
+var ContentBlockDeltaEvent_contentBlockIndex = &sUNGb
+
+var _ContentBlocks = &sE5wr
+var _ContentBlocks_member = &sHyg6
+
+var ContentBlockStart = &sA5Aj
+var ContentBlockStart_toolUse = &s4ug9
+var ContentBlockStart_toolResult = &s1E3f
+var ContentBlockStart_image = &sjrmW
+
+var ContentBlockStartEvent = &saett
+var ContentBlockStartEvent_start = &suM7v
+var ContentBlockStartEvent_contentBlockIndex = &spTKF
+
+var ContentBlockStopEvent = &seQEN
+var ContentBlockStopEvent_contentBlockIndex = &sGA9n
+
+var _ConversationalModelId = &sPDos
+
+var ConversationRole = &sKLxz
+var ConversationRole_USER = &s2X5i
+var ConversationRole_ASSISTANT = &stcG7
+var ConversationRole_SYSTEM = &sASQG
+
+var ConverseMetrics = &skwqq
+var ConverseMetrics_latencyMs = &sx0ME
+
+var ConverseOutput = &s1jwG
+var ConverseOutput_message = &stl7n
+
+var ConverseStreamMetadataEvent = &slzPG
+var ConverseStreamMetadataEvent_usage = &sfNmT
+var ConverseStreamMetadataEvent_metrics = &sLGcP
+var ConverseStreamMetadataEvent_trace = &sN2rN
+var ConverseStreamMetadataEvent_performanceConfig = &s243Q
+var ConverseStreamMetadataEvent_serviceTier = &sgt0a
+
+var ConverseStreamMetrics = &sn6fx
+var ConverseStreamMetrics_latencyMs = &sg0qw
+
+var ConverseStreamOutput = &sctsV
+var ConverseStreamOutput_messageStart = &sMOea
+var ConverseStreamOutput_contentBlockStart = &scJPI
+var ConverseStreamOutput_contentBlockDelta = &sBqgz
+var ConverseStreamOutput_contentBlockStop = &sTpup
+var ConverseStreamOutput_messageStop = &sDHT9
+var ConverseStreamOutput_metadata = &swBfR
+var ConverseStreamOutput_internalServerException = &sIYfn
+var ConverseStreamOutput_modelStreamErrorException = &spEB9
+var ConverseStreamOutput_validationException = &sk7TU
+var ConverseStreamOutput_throttlingException = &sgSpc
+var ConverseStreamOutput_serviceUnavailableException = &suYqU
+
+var ConverseStreamTrace = &s8kth
+var ConverseStreamTrace_guardrail = &sXNj7
+var ConverseStreamTrace_promptRouter = &sJhAq
+
+var ConverseTokensRequest = &seOYI
+var ConverseTokensRequest_messages = &sQRKp
+var ConverseTokensRequest_system = &sAlQL
+var ConverseTokensRequest_toolConfig = &sFOuN
+var ConverseTokensRequest_additionalModelRequestFields = &sURWa
+
+var ConverseTrace = &sCPBk
+var ConverseTrace_guardrail = &sQh4v
+var ConverseTrace_promptRouter = &sxn2j
+
+var CountTokensInput = &sMh7V
+var CountTokensInput_invokeModel = &sJHNO
+var CountTokensInput_converse = &syjbI
+
+var DocumentBlock = &s5dlL
+var DocumentBlock_format = &slrDe
+var DocumentBlock_name = &sob5D
+var DocumentBlock_source = &sV0PB
+var DocumentBlock_context = &sdq0O
+var DocumentBlock_citations = &senRd
+
+var DocumentCharLocation = &sktIr
+var DocumentCharLocation_documentIndex = &s3YwB
+var DocumentCharLocation_start = &svWNL
+var DocumentCharLocation_end = &sJzIe
+
+var DocumentChunkLocation = &sq6g8
+var DocumentChunkLocation_documentIndex = &sbbFz
+var DocumentChunkLocation_start = &sgtgl
+var DocumentChunkLocation_end = &sREQQ
+
+var DocumentContentBlock = &sSHbh
+var DocumentContentBlock_text = &sHva9
+
+var _DocumentContentBlocks = &sXrBL
+var _DocumentContentBlocks_member = &sTFcx
+
+var DocumentFormat = &sEmnm
+var DocumentFormat_PDF = &sxkL7
+var DocumentFormat_CSV = &s6xz4
+var DocumentFormat_DOC = &s5pjJ
+var DocumentFormat_DOCX = &sfpxu
+var DocumentFormat_XLS = &sBFAu
+var DocumentFormat_XLSX = &sNVtq
+var DocumentFormat_HTML = &sJMU2
+var DocumentFormat_TXT = &srzat
+var DocumentFormat_MD = &s3o0B
+
+var DocumentPageLocation = &smkjf
+var DocumentPageLocation_documentIndex = &syVgH
+var DocumentPageLocation_start = &sA5Rw
+var DocumentPageLocation_end = &s4lvr
+
+var DocumentSource = &sNQo8
+var DocumentSource_bytes = &sZN9k
+var DocumentSource_s3Location = &sARpD
+var DocumentSource_text = &sLRh9
+var DocumentSource_content = &szTcG
+
+var ErrorBlock = &sbGSd
+var ErrorBlock_message = &sufaH
+
+var _FoundationModelVersionIdentifier = &sbH0Y
+
+var GuardrailAction = &sJp9i
+var GuardrailAction_NONE = &sIvSe
+var GuardrailAction_GUARDRAIL_INTERVENED = &sytoW
+
+var _GuardrailArn = &sCrht
+
+var GuardrailAssessment = &snElH
+var GuardrailAssessment_topicPolicy = &sB0Dh
+var GuardrailAssessment_contentPolicy = &s1W3r
+var GuardrailAssessment_wordPolicy = &sDiQX
+var GuardrailAssessment_sensitiveInformationPolicy = &szta9
+var GuardrailAssessment_contextualGroundingPolicy = &sZXd8
+var GuardrailAssessment_automatedReasoningPolicy = &sWVYm
+var GuardrailAssessment_invocationMetrics = &swu29
+var GuardrailAssessment_appliedGuardrailDetails = &saPMp
+
+var _GuardrailAssessmentList = &sCLpk
+var _GuardrailAssessmentList_member = &sxrZw
+
+var _GuardrailAssessmentListMap = &suX43
+var _GuardrailAssessmentListMap_key = &soJ0F
+var _GuardrailAssessmentListMap_value = &sU80I
+
+var _GuardrailAssessmentMap = &sv5KD
+var _GuardrailAssessmentMap_key = &s7R2W
+var _GuardrailAssessmentMap_value = &spNHS
+
+var _GuardrailAutomatedReasoningDifferenceScenarioList = &sAE6f
+var _GuardrailAutomatedReasoningDifferenceScenarioList_member = &s1tVB
+
+var GuardrailAutomatedReasoningFinding = &sLo9Z
+var GuardrailAutomatedReasoningFinding_valid = &szIID
+var GuardrailAutomatedReasoningFinding_invalid = &sAw7Y
+var GuardrailAutomatedReasoningFinding_satisfiable = &sTCyc
+var GuardrailAutomatedReasoningFinding_impossible = &spMuP
+var GuardrailAutomatedReasoningFinding_translationAmbiguous = &sfNeD
+var GuardrailAutomatedReasoningFinding_tooComplex = &svuIO
+var GuardrailAutomatedReasoningFinding_noTranslations = &szgQE
+
+var _GuardrailAutomatedReasoningFindingList = &sFKLH
+var _GuardrailAutomatedReasoningFindingList_member = &smM0k
+
+var GuardrailAutomatedReasoningImpossibleFinding = &sYqvu
+var GuardrailAutomatedReasoningImpossibleFinding_translation = &sE1qC
+var GuardrailAutomatedReasoningImpossibleFinding_contradictingRules = &sHEtw
+var GuardrailAutomatedReasoningImpossibleFinding_logicWarning = &sh423
+
+var GuardrailAutomatedReasoningInputTextReference = &skjfz
+var GuardrailAutomatedReasoningInputTextReference_text = &sIi3J
+
+var _GuardrailAutomatedReasoningInputTextReferenceList = &smwxt
+var _GuardrailAutomatedReasoningInputTextReferenceList_member = &sUxUt
+
+var GuardrailAutomatedReasoningInvalidFinding = &szWVJ
+var GuardrailAutomatedReasoningInvalidFinding_translation = &sHCz3
+var GuardrailAutomatedReasoningInvalidFinding_contradictingRules = &sYTPB
+var GuardrailAutomatedReasoningInvalidFinding_logicWarning = &sk8SI
+
+var GuardrailAutomatedReasoningLogicWarning = &sH9c6
+var GuardrailAutomatedReasoningLogicWarning_type = &sY7y4
+var GuardrailAutomatedReasoningLogicWarning_premises = &ss7NJ
+var GuardrailAutomatedReasoningLogicWarning_claims = &sTeQH
+
+var GuardrailAutomatedReasoningLogicWarningType = &sPWpM
+var GuardrailAutomatedReasoningLogicWarningType_ALWAYS_FALSE = &sjdDb
+var GuardrailAutomatedReasoningLogicWarningType_ALWAYS_TRUE = &sFJzG
+
+var GuardrailAutomatedReasoningNoTranslationsFinding = &sFXzP
+
+var _GuardrailAutomatedReasoningPoliciesProcessed = &sYhJt
+
+var GuardrailAutomatedReasoningPolicyAssessment = &siGkv
+var GuardrailAutomatedReasoningPolicyAssessment_findings = &sP8A4
+
+var _GuardrailAutomatedReasoningPolicyUnitsProcessed = &sI9YC
+
+var _GuardrailAutomatedReasoningPolicyVersionArn = &sPB0L
+
+var GuardrailAutomatedReasoningRule = &sBIWh
+var GuardrailAutomatedReasoningRule_identifier = &srnai
+var GuardrailAutomatedReasoningRule_policyVersionArn = &sXLHT
+
+var _GuardrailAutomatedReasoningRuleList = &s0DgR
+var _GuardrailAutomatedReasoningRuleList_member = &sWGJD
+
+var GuardrailAutomatedReasoningSatisfiableFinding = &s4H5G
+var GuardrailAutomatedReasoningSatisfiableFinding_translation = &s7ukZ
+var GuardrailAutomatedReasoningSatisfiableFinding_claimsTrueScenario = &sakSv
+var GuardrailAutomatedReasoningSatisfiableFinding_claimsFalseScenario = &sOBvg
+var GuardrailAutomatedReasoningSatisfiableFinding_logicWarning = &s6Qrw
+
+var GuardrailAutomatedReasoningScenario = &sBLR9
+var GuardrailAutomatedReasoningScenario_statements = &sKrJ9
+
+var GuardrailAutomatedReasoningStatement = &sLnCk
+var GuardrailAutomatedReasoningStatement_logic = &svDcD
+var GuardrailAutomatedReasoningStatement_naturalLanguage = &sqAsW
+
+var _GuardrailAutomatedReasoningStatementList = &sZAcy
+var _GuardrailAutomatedReasoningStatementList_member = &sQDBL
+
+var _GuardrailAutomatedReasoningStatementLogicContent = &s6yUY
+
+var _GuardrailAutomatedReasoningStatementNaturalLanguageContent = &syIC9
+
+var GuardrailAutomatedReasoningTooComplexFinding = &snJ9P
+
+var GuardrailAutomatedReasoningTranslation = &sBIAp
+var GuardrailAutomatedReasoningTranslation_premises = &sTHtT
+var GuardrailAutomatedReasoningTranslation_claims = &skzqc
+var GuardrailAutomatedReasoningTranslation_untranslatedPremises = &si4KJ
+var GuardrailAutomatedReasoningTranslation_untranslatedClaims = &s6zMO
+var GuardrailAutomatedReasoningTranslation_confidence = &sX3rE
+
+var GuardrailAutomatedReasoningTranslationAmbiguousFinding = &s8d6j
+var GuardrailAutomatedReasoningTranslationAmbiguousFinding_options = &sEQzI
+var GuardrailAutomatedReasoningTranslationAmbiguousFinding_differenceScenarios = &sF5tX
+
+var _GuardrailAutomatedReasoningTranslationConfidence = &skDS0
+
+var _GuardrailAutomatedReasoningTranslationList = &sDO1X
+var _GuardrailAutomatedReasoningTranslationList_member = &snwIP
+
+var GuardrailAutomatedReasoningTranslationOption = &sh9D9
+var GuardrailAutomatedReasoningTranslationOption_translations = &s3s20
+
+var _GuardrailAutomatedReasoningTranslationOptionList = &sjfXA
+var _GuardrailAutomatedReasoningTranslationOptionList_member = &sCWF5
+
+var GuardrailAutomatedReasoningValidFinding = &stham
+var GuardrailAutomatedReasoningValidFinding_translation = &sm10n
+var GuardrailAutomatedReasoningValidFinding_claimsTrueScenario = &sUh45
+var GuardrailAutomatedReasoningValidFinding_supportingRules = &sk5v0
+var GuardrailAutomatedReasoningValidFinding_logicWarning = &ssHBG
+
+var GuardrailChecksConfig = &s7stw
+var GuardrailChecksConfig_contentFilter = &sWdv6
+var GuardrailChecksConfig_promptAttack = &sWvfh
+var GuardrailChecksConfig_sensitiveInformation = &sNPJR
+
+var GuardrailChecksContentBlock = &shxms
+var GuardrailChecksContentBlock_text = &sMXb5
+
+var _GuardrailChecksContentBlockList = &sdJYe
+var _GuardrailChecksContentBlockList_member = &soTyE
+
+var GuardrailChecksContentFilterCategory = &sLreN
+var GuardrailChecksContentFilterCategory_VIOLENCE = &sNGUO
+var GuardrailChecksContentFilterCategory_HATE = &s2tVQ
+var GuardrailChecksContentFilterCategory_SEXUAL = &sUiaE
+var GuardrailChecksContentFilterCategory_MISCONDUCT = &sQpub
+var GuardrailChecksContentFilterCategory_INSULTS = &slSl2
+
+var GuardrailChecksContentFilterCategoryConfig = &sC0XZ
+var GuardrailChecksContentFilterCategoryConfig_category = &sx7RI
+
+var _GuardrailChecksContentFilterCategoryConfigList = &sUaB6
+var _GuardrailChecksContentFilterCategoryConfigList_member = &sJIr9
+
+var GuardrailChecksContentFilterConfig = &sVlBA
+var GuardrailChecksContentFilterConfig_categories = &sOwiw
+
+var GuardrailChecksContentFilterResult = &sxXYk
+var GuardrailChecksContentFilterResult_results = &sOJuh
+
+var GuardrailChecksContentFilterResultEntry = &sTbPO
+var GuardrailChecksContentFilterResultEntry_category = &szUPR
+var GuardrailChecksContentFilterResultEntry_severityScore = &sepKv
+
+var _GuardrailChecksContentFilterResultList = &sjAIv
+var _GuardrailChecksContentFilterResultList_member = &sr3FM
+
+var GuardrailChecksContentFilterUsage = &sxsuC
+var GuardrailChecksContentFilterUsage_textUnits = &saYhL
+
+var GuardrailChecksMessage = &sVL3k
+var GuardrailChecksMessage_role = &s8JYr
+var GuardrailChecksMessage_content = &sSVOm
+
+var _GuardrailChecksMessageList = &sWREf
+var _GuardrailChecksMessageList_member = &s3Jvz
+
+var GuardrailChecksPromptAttackCategory = &spUQv
+var GuardrailChecksPromptAttackCategory_JAILBREAK = &sX5FB
+var GuardrailChecksPromptAttackCategory_PROMPT_INJECTION = &swEke
+var GuardrailChecksPromptAttackCategory_PROMPT_LEAKAGE = &sGAdp
+
+var GuardrailChecksPromptAttackCategoryConfig = &sG5RK
+var GuardrailChecksPromptAttackCategoryConfig_category = &sNpzF
+
+var _GuardrailChecksPromptAttackCategoryConfigList = &sBwq6
+var _GuardrailChecksPromptAttackCategoryConfigList_member = &s9yhV
+
+var GuardrailChecksPromptAttackConfig = &ssQeR
+var GuardrailChecksPromptAttackConfig_categories = &sg9ux
+
+var GuardrailChecksPromptAttackResult = &sesKN
+var GuardrailChecksPromptAttackResult_results = &s5fQ2
+
+var GuardrailChecksPromptAttackResultEntry = &sToBi
+var GuardrailChecksPromptAttackResultEntry_category = &szBw7
+var GuardrailChecksPromptAttackResultEntry_severityScore = &srzXt
+
+var _GuardrailChecksPromptAttackResultList = &sHOMe
+var _GuardrailChecksPromptAttackResultList_member = &s54cX
+
+var GuardrailChecksPromptAttackUsage = &soCAS
+var GuardrailChecksPromptAttackUsage_textUnits = &sZWVt
+
+var GuardrailChecksResults = &sIZ8w
+var GuardrailChecksResults_contentFilter = &s45ZW
+var GuardrailChecksResults_promptAttack = &sheq7
+var GuardrailChecksResults_sensitiveInformation = &sWM3a
+
+var GuardrailChecksRole = &sc9du
+var GuardrailChecksRole_USER = &s9qQH
+var GuardrailChecksRole_ASSISTANT = &s0TgS
+var GuardrailChecksRole_SYSTEM = &srShr
+
+var GuardrailChecksSensitiveInformationConfig = &s4913
+var GuardrailChecksSensitiveInformationConfig_entities = &st62E
+
+var GuardrailChecksSensitiveInformationEntityConfig = &smXLg
+var GuardrailChecksSensitiveInformationEntityConfig_type = &s0Ows
+
+var _GuardrailChecksSensitiveInformationEntityConfigList = &s0GP3
+var _GuardrailChecksSensitiveInformationEntityConfigList_member = &saJJX
+
+var GuardrailChecksSensitiveInformationEntityType = &srYCC
+var GuardrailChecksSensitiveInformationEntityType_ADDRESS = &sUYw0
+var GuardrailChecksSensitiveInformationEntityType_AGE = &smrpE
+var GuardrailChecksSensitiveInformationEntityType_AWS_ACCESS_KEY = &ssZ1z
+var GuardrailChecksSensitiveInformationEntityType_AWS_SECRET_KEY = &sKY1j
+var GuardrailChecksSensitiveInformationEntityType_CA_HEALTH_NUMBER = &sGdby
+var GuardrailChecksSensitiveInformationEntityType_CA_SOCIAL_INSURANCE_NUMBER = &sqxhk
+var GuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_CVV = &sxZEW
+var GuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_EXPIRY = &sxdiu
+var GuardrailChecksSensitiveInformationEntityType_CREDIT_DEBIT_CARD_NUMBER = &sXbwb
+var GuardrailChecksSensitiveInformationEntityType_DRIVER_ID = &s3FQB
+var GuardrailChecksSensitiveInformationEntityType_EMAIL = &syeEj
+var GuardrailChecksSensitiveInformationEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = &sdrTE
+var GuardrailChecksSensitiveInformationEntityType_IP_ADDRESS = &ss0Oj
+var GuardrailChecksSensitiveInformationEntityType_LICENSE_PLATE = &shX3W
+var GuardrailChecksSensitiveInformationEntityType_MAC_ADDRESS = &sFV8s
+var GuardrailChecksSensitiveInformationEntityType_NAME = &ssYN1
+var GuardrailChecksSensitiveInformationEntityType_PASSWORD = &sw6i2
+var GuardrailChecksSensitiveInformationEntityType_PHONE = &sRi3W
+var GuardrailChecksSensitiveInformationEntityType_PIN = &smKvc
+var GuardrailChecksSensitiveInformationEntityType_SWIFT_CODE = &sIAzj
+var GuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = &soT5b
+var GuardrailChecksSensitiveInformationEntityType_UK_NATIONAL_INSURANCE_NUMBER = &sEYVW
+var GuardrailChecksSensitiveInformationEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = &sQSTi
+var GuardrailChecksSensitiveInformationEntityType_URL = &snWba
+var GuardrailChecksSensitiveInformationEntityType_USERNAME = &srZtW
+var GuardrailChecksSensitiveInformationEntityType_US_BANK_ACCOUNT_NUMBER = &sRq65
+var GuardrailChecksSensitiveInformationEntityType_US_BANK_ROUTING_NUMBER = &slsn0
+var GuardrailChecksSensitiveInformationEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = &srkfu
+var GuardrailChecksSensitiveInformationEntityType_US_PASSPORT_NUMBER = &sjiKd
+var GuardrailChecksSensitiveInformationEntityType_US_SOCIAL_SECURITY_NUMBER = &sQJbU
+var GuardrailChecksSensitiveInformationEntityType_VEHICLE_IDENTIFICATION_NUMBER = &s1SxY
+
+var GuardrailChecksSensitiveInformationResult = &ss72q
+var GuardrailChecksSensitiveInformationResult_results = &sf0Vf
+var GuardrailChecksSensitiveInformationResult_truncated = &s9rbh
+
+var GuardrailChecksSensitiveInformationResultEntry = &sFnjj
+var GuardrailChecksSensitiveInformationResultEntry_type = &sZ8Z9
+var GuardrailChecksSensitiveInformationResultEntry_confidenceScore = &sDDBA
+var GuardrailChecksSensitiveInformationResultEntry_beginOffset = &sxGRs
+var GuardrailChecksSensitiveInformationResultEntry_endOffset = &surCr
+var GuardrailChecksSensitiveInformationResultEntry_messageIndex = &sakGh
+var GuardrailChecksSensitiveInformationResultEntry_contentIndex = &sYwnB
+
+var _GuardrailChecksSensitiveInformationResultList = &sb81q
+var _GuardrailChecksSensitiveInformationResultList_member = &s5b6F
+
+var GuardrailChecksSensitiveInformationUsage = &szIjz
+var GuardrailChecksSensitiveInformationUsage_textUnits = &stJw6
+
+var _GuardrailChecksTextContent = &suIyD
+
+var GuardrailChecksUsageResults = &sggG8
+var GuardrailChecksUsageResults_contentFilter = &sfAnE
+var GuardrailChecksUsageResults_promptAttack = &sZRdc
+var GuardrailChecksUsageResults_sensitiveInformation = &sgVnA
+
+var GuardrailConfiguration = &si2km
+var GuardrailConfiguration_guardrailIdentifier = &sQpTN
+var GuardrailConfiguration_guardrailVersion = &szCxs
+var GuardrailConfiguration_trace = &s5gdr
+
+var GuardrailContentBlock = &sMfUt
+var GuardrailContentBlock_text = &s40eP
+var GuardrailContentBlock_image = &sZplw
+
+var _GuardrailContentBlockList = &syhMo
+var _GuardrailContentBlockList_member = &sVe3l
+
+var GuardrailContentFilter = &smhXt
+var GuardrailContentFilter_type = &sOzNK
+var GuardrailContentFilter_confidence = &s3eEi
+var GuardrailContentFilter_filterStrength = &s8VxU
+var GuardrailContentFilter_action = &sBMeS
+var GuardrailContentFilter_detected = &svF3B
+
+var GuardrailContentFilterConfidence = &seLtQ
+var GuardrailContentFilterConfidence_NONE = &sVczW
+var GuardrailContentFilterConfidence_LOW = &sTAlG
+var GuardrailContentFilterConfidence_MEDIUM = &s9voD
+var GuardrailContentFilterConfidence_HIGH = &sbJ1E
+
+var _GuardrailContentFilterList = &siFOC
+var _GuardrailContentFilterList_member = &sen7d
+
+var GuardrailContentFilterStrength = &soGnx
+var GuardrailContentFilterStrength_NONE = &saK4T
+var GuardrailContentFilterStrength_LOW = &so79J
+var GuardrailContentFilterStrength_MEDIUM = &sfV0P
+var GuardrailContentFilterStrength_HIGH = &sTSde
+
+var GuardrailContentFilterType = &sgHV4
+var GuardrailContentFilterType_INSULTS = &s3dwF
+var GuardrailContentFilterType_HATE = &sgADQ
+var GuardrailContentFilterType_SEXUAL = &shCVt
+var GuardrailContentFilterType_VIOLENCE = &sRiGg
+var GuardrailContentFilterType_MISCONDUCT = &sGMHZ
+var GuardrailContentFilterType_PROMPT_ATTACK = &syzsp
+
+var GuardrailContentPolicyAction = &s5GHd
+var GuardrailContentPolicyAction_BLOCKED = &sMx3f
+var GuardrailContentPolicyAction_NONE = &sZ9e6
+
+var GuardrailContentPolicyAssessment = &s98km
+var GuardrailContentPolicyAssessment_filters = &sLuD3
+
+var _GuardrailContentPolicyImageUnitsProcessed = &sk2jT
+
+var _GuardrailContentPolicyUnitsProcessed = &s68hK
+
+var GuardrailContentQualifier = &s4ygg
+var GuardrailContentQualifier_GROUNDING_SOURCE = &sxgmH
+var GuardrailContentQualifier_QUERY = &sSWDL
+var GuardrailContentQualifier_GUARD_CONTENT = &sZ0fg
+
+var _GuardrailContentQualifierList = &sjrww
+var _GuardrailContentQualifierList_member = &suMaj
+
+var GuardrailContentSource = &smRkO
+var GuardrailContentSource_INPUT = &sr87K
+var GuardrailContentSource_OUTPUT = &sBavX
+
+var GuardrailContextualGroundingFilter = &s7AIn
+var GuardrailContextualGroundingFilter_type = &s1mUx
+var GuardrailContextualGroundingFilter_threshold = &slfo6
+var GuardrailContextualGroundingFilter_score = &sJt4q
+var GuardrailContextualGroundingFilter_action = &szxCO
+var GuardrailContextualGroundingFilter_detected = &sMdes
+
+var _GuardrailContextualGroundingFilters = &skVLn
+var _GuardrailContextualGroundingFilters_member = &sKTxw
+
+var GuardrailContextualGroundingFilterType = &sMQkn
+var GuardrailContextualGroundingFilterType_GROUNDING = &sluBb
+var GuardrailContextualGroundingFilterType_RELEVANCE = &sntp6
+
+var GuardrailContextualGroundingPolicyAction = &sX7kE
+var GuardrailContextualGroundingPolicyAction_BLOCKED = &sJSN4
+var GuardrailContextualGroundingPolicyAction_NONE = &sUdjz
+
+var GuardrailContextualGroundingPolicyAssessment = &skIjr
+var GuardrailContextualGroundingPolicyAssessment_filters = &sP2O6
+
+var _GuardrailContextualGroundingPolicyUnitsProcessed = &sd0L5
+
+var GuardrailConverseContentBlock = &sOkN8
+var GuardrailConverseContentBlock_text = &sLdta
+var GuardrailConverseContentBlock_image = &sTWnd
+
+var GuardrailConverseContentQualifier = &sAVHz
+var GuardrailConverseContentQualifier_GROUNDING_SOURCE = &sKB0f
+var GuardrailConverseContentQualifier_QUERY = &su177
+var GuardrailConverseContentQualifier_GUARD_CONTENT = &s4MZr
+
+var _GuardrailConverseContentQualifierList = &s5Y9b
+var _GuardrailConverseContentQualifierList_member = &s7xG6
+
+var GuardrailConverseImageBlock = &sPkRo
+var GuardrailConverseImageBlock_format = &sZ7e2
+var GuardrailConverseImageBlock_source = &svst5
+
+var GuardrailConverseImageFormat = &sOXKe
+var GuardrailConverseImageFormat_PNG = &sDIcT
+var GuardrailConverseImageFormat_JPEG = &seHtq
+
+var GuardrailConverseImageSource = &svUWc
+var GuardrailConverseImageSource_bytes = &sh0hm
+
+var GuardrailConverseTextBlock = &sNRpR
+var GuardrailConverseTextBlock_text = &saqSD
+var GuardrailConverseTextBlock_qualifiers = &sHgL2
+
+var GuardrailCoverage = &sC6Ar
+var GuardrailCoverage_textCharacters = &sKmQh
+var GuardrailCoverage_images = &s0lwI
+
+var GuardrailCustomWord = &s2GQv
+var GuardrailCustomWord_match = &sILsF
+var GuardrailCustomWord_action = &sZdnB
+var GuardrailCustomWord_detected = &s7OcO
+
+var _GuardrailCustomWordList = &s7xmy
+var _GuardrailCustomWordList_member = &sjHbW
+
+var _GuardrailId = &snVfd
+
+var _GuardrailIdentifier = &sQjfz
+
+var GuardrailImageBlock = &syBbs
+var GuardrailImageBlock_format = &skjHE
+var GuardrailImageBlock_source = &sAnap
+
+var GuardrailImageCoverage = &srikP
+var GuardrailImageCoverage_guarded = &sIgJY
+var GuardrailImageCoverage_total = &satXq
+
+var GuardrailImageFormat = &sjgcJ
+var GuardrailImageFormat_PNG = &sXYoJ
+var GuardrailImageFormat_JPEG = &s8kRz
+
+var GuardrailImageSource = &sEnCf
+var GuardrailImageSource_bytes = &s3JAU
+
+var GuardrailInvocationMetrics = &sd1qQ
+var GuardrailInvocationMetrics_guardrailProcessingLatency = &sQjlQ
+var GuardrailInvocationMetrics_usage = &soZzC
+var GuardrailInvocationMetrics_guardrailCoverage = &sCEQc
+
+var GuardrailManagedWord = &sKl8b
+var GuardrailManagedWord_match = &sBUys
+var GuardrailManagedWord_type = &stjIj
+var GuardrailManagedWord_action = &stFra
+var GuardrailManagedWord_detected = &ssFNa
+
+var _GuardrailManagedWordList = &sSQAk
+var _GuardrailManagedWordList_member = &szBmH
+
+var GuardrailManagedWordType = &sRDeX
+var GuardrailManagedWordType_PROFANITY = &sWUq1
+
+var GuardrailOrigin = &sOqvW
+var GuardrailOrigin_REQUEST = &sK6fC
+var GuardrailOrigin_ACCOUNT_ENFORCED = &ss6li
+var GuardrailOrigin_ORGANIZATION_ENFORCED = &sI68l
+
+var _GuardrailOriginList = &sRxOM
+var _GuardrailOriginList_member = &swRLs
+
+var GuardrailOutputContent = &s1fcU
+var GuardrailOutputContent_text = &s95bJ
+
+var _GuardrailOutputContentList = &sIaFI
+var _GuardrailOutputContentList_member = &sJzoX
+
+var GuardrailOutputScope = &sosi8
+var GuardrailOutputScope_INTERVENTIONS = &sP5xL
+var GuardrailOutputScope_FULL = &sdmjq
+
+var _GuardrailOutputText = &svpjs
+
+var GuardrailOwnership = &sLtpN
+var GuardrailOwnership_SELF = &svPe4
+var GuardrailOwnership_CROSS_ACCOUNT = &sSxrP
+
+var GuardrailPiiEntityFilter = &sGhDQ
+var GuardrailPiiEntityFilter_match = &snv4K
+var GuardrailPiiEntityFilter_type = &st3zg
+var GuardrailPiiEntityFilter_action = &sEOFB
+var GuardrailPiiEntityFilter_detected = &swVEn
+
+var _GuardrailPiiEntityFilterList = &skLLM
+var _GuardrailPiiEntityFilterList_member = &sCuJP
+
+var GuardrailPiiEntityType = &syVnr
+var GuardrailPiiEntityType_ADDRESS = &sMwwH
+var GuardrailPiiEntityType_AGE = &sxDPF
+var GuardrailPiiEntityType_AWS_ACCESS_KEY = &skV2n
+var GuardrailPiiEntityType_AWS_SECRET_KEY = &sgCDH
+var GuardrailPiiEntityType_CA_HEALTH_NUMBER = &sEMeI
+var GuardrailPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER = &slBmg
+var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_CVV = &shGFm
+var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_EXPIRY = &s6vHu
+var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_NUMBER = &so207
+var GuardrailPiiEntityType_DRIVER_ID = &sKLGd
+var GuardrailPiiEntityType_EMAIL = &sFuUM
+var GuardrailPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = &sQPuh
+var GuardrailPiiEntityType_IP_ADDRESS = &s4u7e
+var GuardrailPiiEntityType_LICENSE_PLATE = &s7u4j
+var GuardrailPiiEntityType_MAC_ADDRESS = &s7oVr
+var GuardrailPiiEntityType_NAME = &sZF1Y
+var GuardrailPiiEntityType_PASSWORD = &s08J5
+var GuardrailPiiEntityType_PHONE = &sjjGU
+var GuardrailPiiEntityType_PIN = &sJ9ma
+var GuardrailPiiEntityType_SWIFT_CODE = &s44OR
+var GuardrailPiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = &sd9mC
+var GuardrailPiiEntityType_UK_NATIONAL_INSURANCE_NUMBER = &sQOJR
+var GuardrailPiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = &szcOE
+var GuardrailPiiEntityType_URL = &sH69Q
+var GuardrailPiiEntityType_USERNAME = &sWMbV
+var GuardrailPiiEntityType_US_BANK_ACCOUNT_NUMBER = &sn1s9
+var GuardrailPiiEntityType_US_BANK_ROUTING_NUMBER = &sao6t
+var GuardrailPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = &stxT5
+var GuardrailPiiEntityType_US_PASSPORT_NUMBER = &svvSb
+var GuardrailPiiEntityType_US_SOCIAL_SECURITY_NUMBER = &s4FIB
+var GuardrailPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER = &ssFTq
+
+var _GuardrailProcessingLatency = &sE8W6
+
+var GuardrailRegexFilter = &s8jRl
+var GuardrailRegexFilter_name = &sWPEg
+var GuardrailRegexFilter_match = &s4WIq
+var GuardrailRegexFilter_regex = &sjiX7
+var GuardrailRegexFilter_action = &suHti
+var GuardrailRegexFilter_detected = &sEhSf
+
+var _GuardrailRegexFilterList = &sCJKA
+var _GuardrailRegexFilterList_member = &sSTSh
+
+var GuardrailSensitiveInformationPolicyAction = &sfizz
+var GuardrailSensitiveInformationPolicyAction_ANONYMIZED = &s66eY
+var GuardrailSensitiveInformationPolicyAction_BLOCKED = &sEKIq
+var GuardrailSensitiveInformationPolicyAction_NONE = &suOE9
+
+var GuardrailSensitiveInformationPolicyAssessment = &sNLH1
+var GuardrailSensitiveInformationPolicyAssessment_piiEntities = &sSYH6
+var GuardrailSensitiveInformationPolicyAssessment_regexes = &sb4eW
+
+var _GuardrailSensitiveInformationPolicyFreeUnitsProcessed = &sNUUB
+
+var _GuardrailSensitiveInformationPolicyUnitsProcessed = &srsPV
+
+var GuardrailStreamConfiguration = &sv2Qs
+var GuardrailStreamConfiguration_guardrailIdentifier = &sEOUR
+var GuardrailStreamConfiguration_guardrailVersion = &sAjT0
+var GuardrailStreamConfiguration_trace = &sV3oL
+var GuardrailStreamConfiguration_streamProcessingMode = &snBBc
+
+var GuardrailStreamProcessingMode = &s9Wu7
+var GuardrailStreamProcessingMode_SYNC = &sAQ0q
+var GuardrailStreamProcessingMode_ASYNC = &spREH
+
+var GuardrailTextBlock = &sbMg4
+var GuardrailTextBlock_text = &sJPin
+var GuardrailTextBlock_qualifiers = &s692W
+
+var GuardrailTextCharactersCoverage = &sJTko
+var GuardrailTextCharactersCoverage_guarded = &sxupO
+var GuardrailTextCharactersCoverage_total = &s6Amp
+
+var GuardrailTopic = &srjMe
+var GuardrailTopic_name = &s847t
+var GuardrailTopic_type = &srPDH
+var GuardrailTopic_action = &sXoov
+var GuardrailTopic_detected = &sh1iY
+
+var _GuardrailTopicList = &saacJ
+var _GuardrailTopicList_member = &sLslP
+
+var GuardrailTopicPolicyAction = &seb2f
+var GuardrailTopicPolicyAction_BLOCKED = &s1oqf
+var GuardrailTopicPolicyAction_NONE = &sfarT
+
+var GuardrailTopicPolicyAssessment = &sTvN9
+var GuardrailTopicPolicyAssessment_topics = &sW2Qf
+
+var _GuardrailTopicPolicyUnitsProcessed = &sL1UQ
+
+var GuardrailTopicType = &sUXKi
+var GuardrailTopicType_DENY = &sq044
+
+var GuardrailTrace = &sERtB
+var GuardrailTrace_ENABLED = &sPJ1h
+var GuardrailTrace_DISABLED = &sSMSf
+var GuardrailTrace_ENABLED_FULL = &shIvA
+
+var GuardrailTraceAssessment = &srCwk
+var GuardrailTraceAssessment_modelOutput = &srsYE
+var GuardrailTraceAssessment_inputAssessment = &smvCP
+var GuardrailTraceAssessment_outputAssessments = &sy3rZ
+var GuardrailTraceAssessment_actionReason = &s5RfY
+
+var GuardrailUsage = &s3wbi
+var GuardrailUsage_topicPolicyUnits = &s4zP1
+var GuardrailUsage_contentPolicyUnits = &sWDVC
+var GuardrailUsage_wordPolicyUnits = &slHB4
+var GuardrailUsage_sensitiveInformationPolicyUnits = &sPkUD
+var GuardrailUsage_sensitiveInformationPolicyFreeUnits = &ssueQ
+var GuardrailUsage_contextualGroundingPolicyUnits = &s7k6E
+var GuardrailUsage_contentPolicyImageUnits = &sdtGQ
+var GuardrailUsage_automatedReasoningPolicyUnits = &seZHP
+var GuardrailUsage_automatedReasoningPolicies = &s9ut3
+
+var _GuardrailVersion = &sVaoV
+
+var GuardrailWordPolicyAction = &sbMBw
+var GuardrailWordPolicyAction_BLOCKED = &svWtA
+var GuardrailWordPolicyAction_NONE = &srrIi
+
+var GuardrailWordPolicyAssessment = &sDU1Z
+var GuardrailWordPolicyAssessment_customWords = &sW2I0
+var GuardrailWordPolicyAssessment_managedWordLists = &smQu6
+
+var _GuardrailWordPolicyUnitsProcessed = &sAkmH
+
+var ImageBlock = &s4SWZ
+var ImageBlock_format = &scCfW
+var ImageBlock_source = &sJfaa
+var ImageBlock_error = &sZ5sf
+
+var ImageBlockDelta = &slmZV
+var ImageBlockDelta_source = &s0VRR
+var ImageBlockDelta_error = &sklJ0
+
+var ImageBlockStart = &sgOVJ
+var ImageBlockStart_format = &sWjt3
+
+var ImageFormat = &sNQyK
+var ImageFormat_PNG = &szc3e
+var ImageFormat_JPEG = &sGcpD
+var ImageFormat_GIF = &sYoBk
+var ImageFormat_WEBP = &saNZO
+
+var _ImagesGuarded = &sF5ur
+
+var ImageSource = &s73NO
+var ImageSource_bytes = &sZjd7
+var ImageSource_s3Location = &sZSwQ
+
+var _ImagesTotal = &sSB7D
+
+var InferenceConfiguration = &sGFDb
+var InferenceConfiguration_maxTokens = &sc6zW
+var InferenceConfiguration_temperature = &s1Ae9
+var InferenceConfiguration_topP = &sTjQl
+var InferenceConfiguration_stopSequences = &s4Ljw
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _InvocationArn = &szcsq
+
+var _InvokedModelId = &smgf8
+
+var _InvokeModelIdentifier = &saiHF
+
+var InvokeModelTokensRequest = &sFAuR
+var InvokeModelTokensRequest_body = &sHxV2
+
+var InvokeModelWithBidirectionalStreamInput = &sOARv
+var InvokeModelWithBidirectionalStreamInput_chunk = &s7RzB
+
+var InvokeModelWithBidirectionalStreamOutput = &sDE9h
+var InvokeModelWithBidirectionalStreamOutput_chunk = &sxd22
+var InvokeModelWithBidirectionalStreamOutput_internalServerException = &sEjI4
+var InvokeModelWithBidirectionalStreamOutput_modelStreamErrorException = &swxlk
+var InvokeModelWithBidirectionalStreamOutput_validationException = &sxdm3
+var InvokeModelWithBidirectionalStreamOutput_throttlingException = &soEpi
+var InvokeModelWithBidirectionalStreamOutput_modelTimeoutException = &sCrIa
+var InvokeModelWithBidirectionalStreamOutput_serviceUnavailableException = &sYjG7
+
+var JsonSchemaDefinition = &sOOUF
+var JsonSchemaDefinition_schema = &sMqUH
+var JsonSchemaDefinition_name = &sGKjA
+var JsonSchemaDefinition_description = &sZa1m
+
+var _KmsKeyId = &sKbe2
+
+var _MaxResults = &sXYwW
+
+var Message = &s5Cct
+var Message_role = &sBDyn
+var Message_content = &skBO7
+
+var _Messages = &sGfs1
+var _Messages_member = &sJ09A
+
+var MessageStartEvent = &sgsU1
+var MessageStartEvent_role = &sAXhL
+
+var MessageStopEvent = &sV4bB
+var MessageStopEvent_stopReason = &s9BH1
+var MessageStopEvent_additionalModelResponseFields = &suN28
+
+var _MimeType = &sjFTx
+
+var ModelErrorException = &szL5J
+var ModelErrorException_message = &s3YsO
+var ModelErrorException_originalStatusCode = &sjjTu
+var ModelErrorException_resourceName = &sT9Zv
+
+var _ModelInputPayload = &sI5ZK
+
+var ModelNotReadyException = &syYwB
+var ModelNotReadyException_message = &ssdoX
+
+var _ModelOutputs = &spScU
+var _ModelOutputs_member = &sXy0S
+
+var ModelStreamErrorException = &soGRc
+var ModelStreamErrorException_message = &s2IC3
+var ModelStreamErrorException_originalStatusCode = &sxHy7
+var ModelStreamErrorException_originalMessage = &s1d0Q
+
+var ModelTimeoutException = &shxed
+var ModelTimeoutException_message = &s3OCV
+
+var _NonBlankString = &sgn5x
+
+var _NonEmptyString = &s5PaG
+
+var _NonEmptyStringList = &ssEGq
+var _NonEmptyStringList_member = &swjyp
+
+var _NonNegativeInteger = &s1bn6
+
+var OutputConfig = &sDs9a
+var OutputConfig_textFormat = &sgLbx
+var OutputConfig_effort = &shK5Y
+
+var OutputFormat = &sfU9f
+var OutputFormat_type = &sljS8
+var OutputFormat_structure = &sFQC7
+
+var OutputFormatStructure = &ssGYE
+var OutputFormatStructure_jsonSchema = &syrJo
+
+var OutputFormatType = &sxphN
+var OutputFormatType_JSON_SCHEMA = &s8ffR
+
+var _PaginationToken = &sMfLZ
+
+var _PartBody = &sM4X1
+
+var PayloadPart = &swhad
+var PayloadPart_bytes = &sTJRd
+
+var PerformanceConfigLatency = &sdqH0
+var PerformanceConfigLatency_STANDARD = &scv9C
+var PerformanceConfigLatency_OPTIMIZED = &s4cMb
+
+var PerformanceConfiguration = &slNQu
+var PerformanceConfiguration_latency = &s4UKL
+
+var _ProjectIdentifier = &skzRi
+
+var PromptRouterTrace = &swhP6
+var PromptRouterTrace_invokedModelId = &sHSIL
+
+var _PromptVariableMap = &shOLU
+var _PromptVariableMap_key = &sBgcO
+var _PromptVariableMap_value = &s3mbw
+
+var PromptVariableValues = &shP1q
+var PromptVariableValues_text = &sAj45
+
+var ReasoningContentBlock = &sjfYy
+var ReasoningContentBlock_reasoningText = &sIGxM
+var ReasoningContentBlock_redactedContent = &s9Ss8
+
+var ReasoningContentBlockDelta = &s9oSE
+var ReasoningContentBlockDelta_text = &smstc
+var ReasoningContentBlockDelta_redactedContent = &sdbfS
+var ReasoningContentBlockDelta_signature = &s9NU0
+
+var ReasoningTextBlock = &s1b9r
+var ReasoningTextBlock_text = &sIZsF
+var ReasoningTextBlock_signature = &s6Pr6
+
+var _RequestMetadata = &seBAh
+var _RequestMetadata_key = &sktU3
+var _RequestMetadata_value = &sDFbl
+
+var _RequestMetadataJson = &sdmjP
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResponseStream = &sD1uL
+var ResponseStream_chunk = &sUAqW
+var ResponseStream_internalServerException = &sz1Ei
+var ResponseStream_modelStreamErrorException = &svNai
+var ResponseStream_validationException = &snG2b
+var ResponseStream_throttlingException = &svtp4
+var ResponseStream_modelTimeoutException = &snwWP
+var ResponseStream_serviceUnavailableException = &sPwxs
+
+var S3Location = &sKK2D
+var S3Location_uri = &sf2MJ
+var S3Location_bucketOwner = &sS9Tg
+
+var _S3Uri = &so8vO
+
+var SearchResultBlock = &sbleU
+var SearchResultBlock_source = &sBcy7
+var SearchResultBlock_title = &svAqX
+var SearchResultBlock_content = &s3ysS
+var SearchResultBlock_citations = &s2Dzq
+
+var SearchResultContentBlock = &s0PmL
+var SearchResultContentBlock_text = &sddoj
+
+var _SearchResultContentBlocks = &sXnTz
+var _SearchResultContentBlocks_member = &sYj5K
+
+var SearchResultLocation = &stQQQ
+var SearchResultLocation_searchResultIndex = &sybKO
+var SearchResultLocation_start = &sxWxQ
+var SearchResultLocation_end = &srzKJ
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var ServiceTier = &s0Eca
+var ServiceTier_type = &siEmk
+
+var ServiceTierType = &siymA
+var ServiceTierType_PRIORITY = &sMrTU
+var ServiceTierType_DEFAULT = &suhUC
+var ServiceTierType_FLEX = &sFg8o
+var ServiceTierType_RESERVED = &sWIhT
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var SortAsyncInvocationBy = &s2dVV
+var SortAsyncInvocationBy_SUBMISSION_TIME = &s1XoJ
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var SpecificToolChoice = &sejQM
+var SpecificToolChoice_name = &s74bw
+
+var _StatusCode = &sQ7cK
+
+var StopReason = &sdlmr
+var StopReason_END_TURN = &sBJrU
+var StopReason_TOOL_USE = &s1frT
+var StopReason_MAX_TOKENS = &sKvf4
+var StopReason_STOP_SEQUENCE = &sspBc
+var StopReason_GUARDRAIL_INTERVENED = &sJbID
+var StopReason_CONTENT_FILTERED = &sa9lp
+var StopReason_MALFORMED_MODEL_OUTPUT = &snCZW
+var StopReason_MALFORMED_TOOL_USE = &sLP4l
+var StopReason_MODEL_CONTEXT_WINDOW_EXCEEDED = &sjoYD
+
+var SystemContentBlock = &sVhED
+var SystemContentBlock_text = &sKAzU
+var SystemContentBlock_guardContent = &sVG1Q
+var SystemContentBlock_cachePoint = &sUhkN
+
+var _SystemContentBlocks = &sVbaS
+var _SystemContentBlocks_member = &s9WDt
+
+var SystemTool = &s46yc
+var SystemTool_name = &scHsw
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TextCharactersGuarded = &sZYWk
+
+var _TextCharactersTotal = &soXtP
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Timestamp = &snIVj
+
+var TokenUsage = &s9V0r
+var TokenUsage_inputTokens = &sY3hR
+var TokenUsage_outputTokens = &sBMXZ
+var TokenUsage_totalTokens = &sAOIq
+var TokenUsage_cacheReadInputTokens = &sCSeV
+var TokenUsage_cacheWriteInputTokens = &sWKMs
+var TokenUsage_cacheDetails = &sQ84f
+
+var Tool = &sGCa7
+var Tool_toolSpec = &svzJE
+var Tool_systemTool = &sYmB7
+var Tool_cachePoint = &s15NI
+
+var ToolAdditionBlock = &s6YGI
+var ToolAdditionBlock_tool = &sc87Z
+
+var ToolChoice = &soKq2
+var ToolChoice_auto = &sd59r
+var ToolChoice_any = &sb1Od
+var ToolChoice_tool = &sz7IU
+
+var ToolConfiguration = &sRkL7
+var ToolConfiguration_tools = &sZmvC
+var ToolConfiguration_toolChoice = &s8p6E
+
+var ToolInputSchema = &szDmK
+var ToolInputSchema_json = &sQs0o
+
+var _ToolName = &sUfVO
+
+var ToolReference = &sMhjC
+var ToolReference_type = &soyEA
+var ToolReference_name = &sd9Aw
+var ToolReference_serverName = &sT8YG
+
+var ToolRemovalBlock = &sJ33S
+var ToolRemovalBlock_tool = &sLBP9
+
+var ToolResultBlock = &sixt1
+var ToolResultBlock_toolUseId = &sLtVw
+var ToolResultBlock_content = &s5VyL
+var ToolResultBlock_status = &sP2El
+var ToolResultBlock_type = &suP5R
+
+var ToolResultBlockDelta = &sEqDO
+var ToolResultBlockDelta_text = &sohQ3
+var ToolResultBlockDelta_json = &siEOW
+
+var _ToolResultBlocksDelta = &s33M2
+var _ToolResultBlocksDelta_member = &su8pX
+
+var ToolResultBlockStart = &s8MQ7
+var ToolResultBlockStart_toolUseId = &sIS8u
+var ToolResultBlockStart_type = &sk4Io
+var ToolResultBlockStart_status = &szf84
+
+var ToolResultContentBlock = &snoJS
+var ToolResultContentBlock_json = &sAK6U
+var ToolResultContentBlock_text = &sGgZn
+var ToolResultContentBlock_image = &sVQTs
+var ToolResultContentBlock_document = &scIaN
+var ToolResultContentBlock_video = &stncj
+var ToolResultContentBlock_searchResult = &sbf15
+
+var _ToolResultContentBlocks = &sLpAI
+var _ToolResultContentBlocks_member = &scAs5
+
+var ToolResultStatus = &sW6eQ
+var ToolResultStatus_SUCCESS = &siFUT
+var ToolResultStatus_ERROR = &s8ZYa
+
+var _Tools = &spDpI
+var _Tools_member = &s8CrW
+
+var ToolSpecification = &sfrLk
+var ToolSpecification_name = &sqSKk
+var ToolSpecification_description = &surpA
+var ToolSpecification_inputSchema = &sUniH
+var ToolSpecification_strict = &sfc1G
+
+var ToolUseBlock = &sWofy
+var ToolUseBlock_toolUseId = &ss2nS
+var ToolUseBlock_name = &sPtKz
+var ToolUseBlock_input = &sMwdy
+var ToolUseBlock_type = &sdDav
+
+var ToolUseBlockDelta = &sYPf2
+var ToolUseBlockDelta_input = &s1Ci3
+
+var ToolUseBlockStart = &sKXWT
+var ToolUseBlockStart_toolUseId = &sO8Ik
+var ToolUseBlockStart_name = &sRr1U
+var ToolUseBlockStart_type = &sMvvG
+
+var _ToolUseId = &sWb9f
+
+var ToolUseType = &sKW4I
+var ToolUseType_SERVER_TOOL_USE = &soS3z
+
+var Trace = &sbvag
+var Trace_ENABLED = &sAXU6
+var Trace_DISABLED = &sWawi
+var Trace_ENABLED_FULL = &s2DYL
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var VideoBlock = &sXvys
+var VideoBlock_format = &sN2YC
+var VideoBlock_source = &snzPw
+
+var VideoFormat = &sTOYC
+var VideoFormat_MKV = &sF3D3
+var VideoFormat_MOV = &svDtp
+var VideoFormat_MP4 = &sj8Ew
+var VideoFormat_WEBM = &sfghP
+var VideoFormat_FLV = &seQxf
+var VideoFormat_MPEG = &suSeK
+var VideoFormat_MPG = &stYtY
+var VideoFormat_WMV = &sOMJh
+var VideoFormat_THREE_GP = &sAKRA
+
+var VideoSource = &sK3EY
+var VideoSource_bytes = &sdrXO
+var VideoSource_s3Location = &sfDxy
+
+var WebLocation = &s97gL
+var WebLocation_url = &s4tI7
+var WebLocation_domain = &spc6V
+
+var ApplyGuardrailRequest = &sgKKm
+var ApplyGuardrailRequest_guardrailIdentifier = &sYgga
+var ApplyGuardrailRequest_guardrailVersion = &sBKWl
+var ApplyGuardrailRequest_source = &sQkPj
+var ApplyGuardrailRequest_content = &s309p
+var ApplyGuardrailRequest_outputScope = &sXdyq
+
+var ApplyGuardrailResponse = &snyn5
+var ApplyGuardrailResponse_usage = &s9jn3
+var ApplyGuardrailResponse_action = &skqWd
+var ApplyGuardrailResponse_actionReason = &sxCBl
+var ApplyGuardrailResponse_outputs = &sSP7H
+var ApplyGuardrailResponse_assessments = &sNZ2C
+var ApplyGuardrailResponse_guardrailCoverage = &sQrJ5
+
+var ConverseRequest = &sZcdj
+var ConverseRequest_modelId = &sXSrF
+var ConverseRequest_messages = &syG4r
+var ConverseRequest_system = &sgOSU
+var ConverseRequest_inferenceConfig = &sfcZw
+var ConverseRequest_toolConfig = &s08Vi
+var ConverseRequest_guardrailConfig = &s9ZBx
+var ConverseRequest_projectIdentifier = &sNIOm
+var ConverseRequest_additionalModelRequestFields = &swAVO
+var ConverseRequest_promptVariables = &s9RvS
+var ConverseRequest_additionalModelResponseFieldPaths = &sGVOU
+var ConverseRequest_requestMetadata = &ssNFr
+var ConverseRequest_performanceConfig = &s4xzl
+var ConverseRequest_serviceTier = &swhS9
+var ConverseRequest_outputConfig = &sHHBi
+
+var ConverseResponse = &sYcgh
+var ConverseResponse_output = &sUxV4
+var ConverseResponse_stopReason = &scBYX
+var ConverseResponse_usage = &suXHx
+var ConverseResponse_metrics = &sfIKm
+var ConverseResponse_additionalModelResponseFields = &sZVkr
+var ConverseResponse_trace = &sI2L2
+var ConverseResponse_performanceConfig = &ssnL6
+var ConverseResponse_serviceTier = &sfeiJ
+
+var ConverseStreamRequest = &sfxgd
+var ConverseStreamRequest_modelId = &sgYWv
+var ConverseStreamRequest_messages = &sNCWR
+var ConverseStreamRequest_system = &sKNaE
+var ConverseStreamRequest_inferenceConfig = &sl4Wa
+var ConverseStreamRequest_toolConfig = &sHu1G
+var ConverseStreamRequest_guardrailConfig = &sdn28
+var ConverseStreamRequest_projectIdentifier = &sSjCs
+var ConverseStreamRequest_additionalModelRequestFields = &sUpaR
+var ConverseStreamRequest_promptVariables = &sauOx
+var ConverseStreamRequest_additionalModelResponseFieldPaths = &sRlI1
+var ConverseStreamRequest_requestMetadata = &sWDhe
+var ConverseStreamRequest_performanceConfig = &sgvjO
+var ConverseStreamRequest_serviceTier = &s2bv0
+var ConverseStreamRequest_outputConfig = &s2039
+
+var ConverseStreamResponse = &sl9sV
+var ConverseStreamResponse_stream = &suy4a
+
+var CountTokensRequest = &sQ6qk
+var CountTokensRequest_modelId = &s8qPm
+var CountTokensRequest_input = &sJRAN
+
+var CountTokensResponse = &sXAy3
+var CountTokensResponse_inputTokens = &sfJQe
+
+var GetAsyncInvokeRequest = &sLe0a
+var GetAsyncInvokeRequest_invocationArn = &sjt16
+
+var GetAsyncInvokeResponse = &sWX49
+var GetAsyncInvokeResponse_invocationArn = &sZYWr
+var GetAsyncInvokeResponse_modelArn = &seLVz
+var GetAsyncInvokeResponse_clientRequestToken = &s2VOI
+var GetAsyncInvokeResponse_status = &stzaw
+var GetAsyncInvokeResponse_failureMessage = &sbu89
+var GetAsyncInvokeResponse_submitTime = &sPL9T
+var GetAsyncInvokeResponse_lastModifiedTime = &sxtWC
+var GetAsyncInvokeResponse_endTime = &sxB1q
+var GetAsyncInvokeResponse_outputDataConfig = &s1xTK
+
+var InvokeGuardrailChecksRequest = &sXyB1
+var InvokeGuardrailChecksRequest_messages = &sp2Nn
+var InvokeGuardrailChecksRequest_checks = &s3kaK
+
+var InvokeGuardrailChecksResponse = &svEeY
+var InvokeGuardrailChecksResponse_results = &s9qtr
+var InvokeGuardrailChecksResponse_usage = &sjlv5
+
+var InvokeModelRequest = &siuye
+var InvokeModelRequest_body = &sXj0s
+var InvokeModelRequest_contentType = &sNIu2
+var InvokeModelRequest_accept = &si0jP
+var InvokeModelRequest_modelId = &srvye
+var InvokeModelRequest_trace = &sx4ex
+var InvokeModelRequest_guardrailIdentifier = &sQGiG
+var InvokeModelRequest_guardrailVersion = &sR4SJ
+var InvokeModelRequest_performanceConfigLatency = &sAsO1
+var InvokeModelRequest_serviceTier = &sgtTI
+var InvokeModelRequest_requestMetadata = &siBP7
+var InvokeModelRequest_projectIdentifier = &sJzyC
+
+var InvokeModelResponse = &sbovb
+var InvokeModelResponse_body = &sA3ia
+var InvokeModelResponse_contentType = &sqKU2
+var InvokeModelResponse_performanceConfigLatency = &srVjm
+var InvokeModelResponse_serviceTier = &sJ6ol
+
+var InvokeModelWithBidirectionalStreamRequest = &sZLcj
+var InvokeModelWithBidirectionalStreamRequest_modelId = &sXmzd
+var InvokeModelWithBidirectionalStreamRequest_body = &sKpQ0
+
+var InvokeModelWithBidirectionalStreamResponse = &s9IKD
+var InvokeModelWithBidirectionalStreamResponse_body = &sFAJC
+
+var InvokeModelWithResponseStreamRequest = &sVC9a
+var InvokeModelWithResponseStreamRequest_body = &sIBqC
+var InvokeModelWithResponseStreamRequest_contentType = &sU27z
+var InvokeModelWithResponseStreamRequest_accept = &sNaUI
+var InvokeModelWithResponseStreamRequest_modelId = &sNuq5
+var InvokeModelWithResponseStreamRequest_trace = &so5Ue
+var InvokeModelWithResponseStreamRequest_guardrailIdentifier = &sbigi
+var InvokeModelWithResponseStreamRequest_guardrailVersion = &saCqO
+var InvokeModelWithResponseStreamRequest_performanceConfigLatency = &sKhB1
+var InvokeModelWithResponseStreamRequest_serviceTier = &sXClF
+var InvokeModelWithResponseStreamRequest_requestMetadata = &sLiW0
+var InvokeModelWithResponseStreamRequest_projectIdentifier = &scf6U
+
+var InvokeModelWithResponseStreamResponse = &sGbI7
+var InvokeModelWithResponseStreamResponse_body = &sQOS3
+var InvokeModelWithResponseStreamResponse_contentType = &sha3J
+var InvokeModelWithResponseStreamResponse_performanceConfigLatency = &s3GZN
+var InvokeModelWithResponseStreamResponse_serviceTier = &s1bRw
+
+var ListAsyncInvokesRequest = &s4Ge3
+var ListAsyncInvokesRequest_submitTimeAfter = &sdusV
+var ListAsyncInvokesRequest_submitTimeBefore = &svYrc
+var ListAsyncInvokesRequest_statusEquals = &sHjOw
+var ListAsyncInvokesRequest_maxResults = &spYsf
+var ListAsyncInvokesRequest_nextToken = &sMseZ
+var ListAsyncInvokesRequest_sortBy = &s3iKP
+var ListAsyncInvokesRequest_sortOrder = &sgMiD
+
+var ListAsyncInvokesResponse = &sEEsz
+var ListAsyncInvokesResponse_nextToken = &sJ4KR
+var ListAsyncInvokesResponse_asyncInvokeSummaries = &sfGkW
+
+var StartAsyncInvokeRequest = &sKJ2d
+var StartAsyncInvokeRequest_clientRequestToken = &sDa7k
+var StartAsyncInvokeRequest_modelId = &sMjxw
+var StartAsyncInvokeRequest_modelInput = &sh6uj
+var StartAsyncInvokeRequest_outputDataConfig = &ss0dj
+var StartAsyncInvokeRequest_tags = &sXho9
+
+var StartAsyncInvokeResponse = &s1IJv
+var StartAsyncInvokeResponse_invocationArn = &soUAX
+
+var AmazonBedrockFrontendService = &smithy.ServiceSchema{Schema: &sJw0A, Version: "2023-09-30"}

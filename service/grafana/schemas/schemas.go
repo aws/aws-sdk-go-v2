@@ -7,1887 +7,1644 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateLicense                                               smithy.SchemaExtensions
-	eCreateWorkspace                                                smithy.SchemaExtensions
-	eCreateWorkspaceApiKey                                          smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccount                                  smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountToken                             smithy.SchemaExtensions
-	eDeleteWorkspace                                                smithy.SchemaExtensions
-	eDeleteWorkspaceApiKey                                          smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccount                                  smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountToken                             smithy.SchemaExtensions
-	eDescribeWorkspace                                              smithy.SchemaExtensions
-	eDescribeWorkspaceAuthentication                                smithy.SchemaExtensions
-	eDescribeWorkspaceConfiguration                                 smithy.SchemaExtensions
-	eDisassociateLicense                                            smithy.SchemaExtensions
-	eListPermissions                                                smithy.SchemaExtensions
-	eListTagsForResource                                            smithy.SchemaExtensions
-	eListVersions                                                   smithy.SchemaExtensions
-	eListWorkspaces                                                 smithy.SchemaExtensions
-	eListWorkspaceServiceAccounts                                   smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokens                              smithy.SchemaExtensions
-	eTagResource                                                    smithy.SchemaExtensions
-	eUntagResource                                                  smithy.SchemaExtensions
-	eUpdatePermissions                                              smithy.SchemaExtensions
-	eUpdateWorkspace                                                smithy.SchemaExtensions
-	eUpdateWorkspaceAuthentication                                  smithy.SchemaExtensions
-	eUpdateWorkspaceConfiguration                                   smithy.SchemaExtensions
-	e_AWSGrafanaControlPlane                                        smithy.SchemaExtensions
-	eAccessDeniedException                                          smithy.SchemaExtensions
-	eAccessDeniedException_message                                  smithy.SchemaExtensions
-	e_AccountAccessType                                             smithy.SchemaExtensions
-	e_AllowedOrganization                                           smithy.SchemaExtensions
-	e_AllowedOrganizations                                          smithy.SchemaExtensions
-	e_AllowedOrganizations_member                                   smithy.SchemaExtensions
-	e_ApiKeyName                                                    smithy.SchemaExtensions
-	e_ApiKeyToken                                                   smithy.SchemaExtensions
-	e_AssertionAttribute                                            smithy.SchemaExtensions
-	eAssertionAttributes                                            smithy.SchemaExtensions
-	eAssertionAttributes_name                                       smithy.SchemaExtensions
-	eAssertionAttributes_login                                      smithy.SchemaExtensions
-	eAssertionAttributes_email                                      smithy.SchemaExtensions
-	eAssertionAttributes_groups                                     smithy.SchemaExtensions
-	eAssertionAttributes_role                                       smithy.SchemaExtensions
-	eAssertionAttributes_org                                        smithy.SchemaExtensions
-	eAuthenticationDescription                                      smithy.SchemaExtensions
-	eAuthenticationDescription_providers                            smithy.SchemaExtensions
-	eAuthenticationDescription_saml                                 smithy.SchemaExtensions
-	eAuthenticationDescription_awsSso                               smithy.SchemaExtensions
-	e_AuthenticationProviders                                       smithy.SchemaExtensions
-	e_AuthenticationProviders_member                                smithy.SchemaExtensions
-	e_AuthenticationProviderTypes                                   smithy.SchemaExtensions
-	eAuthenticationSummary                                          smithy.SchemaExtensions
-	eAuthenticationSummary_providers                                smithy.SchemaExtensions
-	eAuthenticationSummary_samlConfigurationStatus                  smithy.SchemaExtensions
-	eAwsSsoAuthentication                                           smithy.SchemaExtensions
-	eAwsSsoAuthentication_ssoClientId                               smithy.SchemaExtensions
-	e_ClientToken                                                   smithy.SchemaExtensions
-	eConflictException                                              smithy.SchemaExtensions
-	eConflictException_message                                      smithy.SchemaExtensions
-	eConflictException_resourceId                                   smithy.SchemaExtensions
-	eConflictException_resourceType                                 smithy.SchemaExtensions
-	e_DataSourceType                                                smithy.SchemaExtensions
-	e_DataSourceTypesList                                           smithy.SchemaExtensions
-	e_DataSourceTypesList_member                                    smithy.SchemaExtensions
-	e_DegradedWorkspaceReason                                       smithy.SchemaExtensions
-	e_Description                                                   smithy.SchemaExtensions
-	e_Endpoint                                                      smithy.SchemaExtensions
-	e_GrafanaToken                                                  smithy.SchemaExtensions
-	e_GrafanaVersion                                                smithy.SchemaExtensions
-	e_GrafanaVersionList                                            smithy.SchemaExtensions
-	e_GrafanaVersionList_member                                     smithy.SchemaExtensions
-	e_IamRoleArn                                                    smithy.SchemaExtensions
-	eIdpMetadata                                                    smithy.SchemaExtensions
-	eIdpMetadata_url                                                smithy.SchemaExtensions
-	eIdpMetadata_xml                                                smithy.SchemaExtensions
-	e_IdpMetadataUrl                                                smithy.SchemaExtensions
-	eInternalServerException                                        smithy.SchemaExtensions
-	eInternalServerException_message                                smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                      smithy.SchemaExtensions
-	e_IPAddressType                                                 smithy.SchemaExtensions
-	e_KmsKeyId                                                      smithy.SchemaExtensions
-	e_LicenseType                                                   smithy.SchemaExtensions
-	e_LoginValidityDuration                                         smithy.SchemaExtensions
-	eNetworkAccessConfiguration                                     smithy.SchemaExtensions
-	eNetworkAccessConfiguration_prefixListIds                       smithy.SchemaExtensions
-	eNetworkAccessConfiguration_vpceIds                             smithy.SchemaExtensions
-	e_NotificationDestinationsList                                  smithy.SchemaExtensions
-	e_NotificationDestinationsList_member                           smithy.SchemaExtensions
-	e_NotificationDestinationType                                   smithy.SchemaExtensions
-	e_OrganizationalUnit                                            smithy.SchemaExtensions
-	e_OrganizationalUnitList                                        smithy.SchemaExtensions
-	e_OrganizationalUnitList_member                                 smithy.SchemaExtensions
-	e_OrganizationRoleName                                          smithy.SchemaExtensions
-	e_OverridableConfigurationJson                                  smithy.SchemaExtensions
-	e_PaginationToken                                               smithy.SchemaExtensions
-	ePermissionEntry                                                smithy.SchemaExtensions
-	ePermissionEntry_user                                           smithy.SchemaExtensions
-	ePermissionEntry_role                                           smithy.SchemaExtensions
-	e_PermissionEntryList                                           smithy.SchemaExtensions
-	e_PermissionEntryList_member                                    smithy.SchemaExtensions
-	e_PermissionType                                                smithy.SchemaExtensions
-	e_PrefixListId                                                  smithy.SchemaExtensions
-	e_PrefixListIds                                                 smithy.SchemaExtensions
-	e_PrefixListIds_member                                          smithy.SchemaExtensions
-	eResourceNotFoundException                                      smithy.SchemaExtensions
-	eResourceNotFoundException_message                              smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                           smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                         smithy.SchemaExtensions
-	e_Role                                                          smithy.SchemaExtensions
-	e_RoleValue                                                     smithy.SchemaExtensions
-	e_RoleValueList                                                 smithy.SchemaExtensions
-	e_RoleValueList_member                                          smithy.SchemaExtensions
-	eRoleValues                                                     smithy.SchemaExtensions
-	eRoleValues_editor                                              smithy.SchemaExtensions
-	eRoleValues_admin                                               smithy.SchemaExtensions
-	eSamlAuthentication                                             smithy.SchemaExtensions
-	eSamlAuthentication_status                                      smithy.SchemaExtensions
-	eSamlAuthentication_configuration                               smithy.SchemaExtensions
-	eSamlConfiguration                                              smithy.SchemaExtensions
-	eSamlConfiguration_idpMetadata                                  smithy.SchemaExtensions
-	eSamlConfiguration_assertionAttributes                          smithy.SchemaExtensions
-	eSamlConfiguration_roleValues                                   smithy.SchemaExtensions
-	eSamlConfiguration_allowedOrganizations                         smithy.SchemaExtensions
-	eSamlConfiguration_loginValidityDuration                        smithy.SchemaExtensions
-	e_SamlConfigurationStatus                                       smithy.SchemaExtensions
-	e_SecurityGroupId                                               smithy.SchemaExtensions
-	e_SecurityGroupIds                                              smithy.SchemaExtensions
-	e_SecurityGroupIds_member                                       smithy.SchemaExtensions
-	e_ServiceAccountList                                            smithy.SchemaExtensions
-	e_ServiceAccountList_member                                     smithy.SchemaExtensions
-	e_ServiceAccountName                                            smithy.SchemaExtensions
-	eServiceAccountSummary                                          smithy.SchemaExtensions
-	eServiceAccountSummary_id                                       smithy.SchemaExtensions
-	eServiceAccountSummary_name                                     smithy.SchemaExtensions
-	eServiceAccountSummary_isDisabled                               smithy.SchemaExtensions
-	eServiceAccountSummary_grafanaRole                              smithy.SchemaExtensions
-	e_ServiceAccountTokenKey                                        smithy.SchemaExtensions
-	e_ServiceAccountTokenList                                       smithy.SchemaExtensions
-	e_ServiceAccountTokenList_member                                smithy.SchemaExtensions
-	e_ServiceAccountTokenName                                       smithy.SchemaExtensions
-	eServiceAccountTokenSummary                                     smithy.SchemaExtensions
-	eServiceAccountTokenSummary_id                                  smithy.SchemaExtensions
-	eServiceAccountTokenSummary_name                                smithy.SchemaExtensions
-	eServiceAccountTokenSummary_createdAt                           smithy.SchemaExtensions
-	eServiceAccountTokenSummary_expiresAt                           smithy.SchemaExtensions
-	eServiceAccountTokenSummary_lastUsedAt                          smithy.SchemaExtensions
-	eServiceAccountTokenSummaryWithKey                              smithy.SchemaExtensions
-	eServiceAccountTokenSummaryWithKey_id                           smithy.SchemaExtensions
-	eServiceAccountTokenSummaryWithKey_name                         smithy.SchemaExtensions
-	eServiceAccountTokenSummaryWithKey_key                          smithy.SchemaExtensions
-	eServiceQuotaExceededException                                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                          smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                        smithy.SchemaExtensions
-	e_SSOClientId                                                   smithy.SchemaExtensions
-	e_SsoId                                                         smithy.SchemaExtensions
-	e_StackSetName                                                  smithy.SchemaExtensions
-	e_SubnetId                                                      smithy.SchemaExtensions
-	e_SubnetIds                                                     smithy.SchemaExtensions
-	e_SubnetIds_member                                              smithy.SchemaExtensions
-	e_TagKey                                                        smithy.SchemaExtensions
-	e_TagKeys                                                       smithy.SchemaExtensions
-	e_TagKeys_member                                                smithy.SchemaExtensions
-	e_TagMap                                                        smithy.SchemaExtensions
-	e_TagMap_key                                                    smithy.SchemaExtensions
-	e_TagMap_value                                                  smithy.SchemaExtensions
-	e_TagValue                                                      smithy.SchemaExtensions
-	eThrottlingException                                            smithy.SchemaExtensions
-	eThrottlingException_message                                    smithy.SchemaExtensions
-	eThrottlingException_serviceCode                                smithy.SchemaExtensions
-	eThrottlingException_quotaCode                                  smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                          smithy.SchemaExtensions
-	e_UpdateAction                                                  smithy.SchemaExtensions
-	eUpdateError                                                    smithy.SchemaExtensions
-	eUpdateError_code                                               smithy.SchemaExtensions
-	eUpdateError_message                                            smithy.SchemaExtensions
-	eUpdateError_causedBy                                           smithy.SchemaExtensions
-	e_UpdateErrorList                                               smithy.SchemaExtensions
-	e_UpdateErrorList_member                                        smithy.SchemaExtensions
-	eUpdateInstruction                                              smithy.SchemaExtensions
-	eUpdateInstruction_action                                       smithy.SchemaExtensions
-	eUpdateInstruction_role                                         smithy.SchemaExtensions
-	eUpdateInstruction_users                                        smithy.SchemaExtensions
-	e_UpdateInstructionBatch                                        smithy.SchemaExtensions
-	e_UpdateInstructionBatch_member                                 smithy.SchemaExtensions
-	eUser                                                           smithy.SchemaExtensions
-	eUser_id                                                        smithy.SchemaExtensions
-	eUser_type                                                      smithy.SchemaExtensions
-	e_UserList                                                      smithy.SchemaExtensions
-	e_UserList_member                                               smithy.SchemaExtensions
-	e_UserType                                                      smithy.SchemaExtensions
-	eValidationException                                            smithy.SchemaExtensions
-	eValidationException_message                                    smithy.SchemaExtensions
-	eValidationException_reason                                     smithy.SchemaExtensions
-	eValidationException_fieldList                                  smithy.SchemaExtensions
-	eValidationExceptionField                                       smithy.SchemaExtensions
-	eValidationExceptionField_name                                  smithy.SchemaExtensions
-	eValidationExceptionField_message                               smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                  smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                           smithy.SchemaExtensions
-	e_ValidationExceptionReason                                     smithy.SchemaExtensions
-	eVpcConfiguration                                               smithy.SchemaExtensions
-	eVpcConfiguration_securityGroupIds                              smithy.SchemaExtensions
-	eVpcConfiguration_subnetIds                                     smithy.SchemaExtensions
-	e_VpceId                                                        smithy.SchemaExtensions
-	e_VpceIds                                                       smithy.SchemaExtensions
-	e_VpceIds_member                                                smithy.SchemaExtensions
-	eWorkspaceDescription                                           smithy.SchemaExtensions
-	eWorkspaceDescription_accountAccessType                         smithy.SchemaExtensions
-	eWorkspaceDescription_created                                   smithy.SchemaExtensions
-	eWorkspaceDescription_dataSources                               smithy.SchemaExtensions
-	eWorkspaceDescription_description                               smithy.SchemaExtensions
-	eWorkspaceDescription_endpoint                                  smithy.SchemaExtensions
-	eWorkspaceDescription_grafanaVersion                            smithy.SchemaExtensions
-	eWorkspaceDescription_id                                        smithy.SchemaExtensions
-	eWorkspaceDescription_modified                                  smithy.SchemaExtensions
-	eWorkspaceDescription_name                                      smithy.SchemaExtensions
-	eWorkspaceDescription_organizationRoleName                      smithy.SchemaExtensions
-	eWorkspaceDescription_notificationDestinations                  smithy.SchemaExtensions
-	eWorkspaceDescription_organizationalUnits                       smithy.SchemaExtensions
-	eWorkspaceDescription_permissionType                            smithy.SchemaExtensions
-	eWorkspaceDescription_stackSetName                              smithy.SchemaExtensions
-	eWorkspaceDescription_status                                    smithy.SchemaExtensions
-	eWorkspaceDescription_workspaceRoleArn                          smithy.SchemaExtensions
-	eWorkspaceDescription_licenseType                               smithy.SchemaExtensions
-	eWorkspaceDescription_freeTrialConsumed                         smithy.SchemaExtensions
-	eWorkspaceDescription_licenseExpiration                         smithy.SchemaExtensions
-	eWorkspaceDescription_freeTrialExpiration                       smithy.SchemaExtensions
-	eWorkspaceDescription_authentication                            smithy.SchemaExtensions
-	eWorkspaceDescription_tags                                      smithy.SchemaExtensions
-	eWorkspaceDescription_vpcConfiguration                          smithy.SchemaExtensions
-	eWorkspaceDescription_networkAccessControl                      smithy.SchemaExtensions
-	eWorkspaceDescription_grafanaToken                              smithy.SchemaExtensions
-	eWorkspaceDescription_ipAddressType                             smithy.SchemaExtensions
-	eWorkspaceDescription_kmsKeyId                                  smithy.SchemaExtensions
-	eWorkspaceDescription_degradedWorkspaceReason                   smithy.SchemaExtensions
-	e_WorkspaceId                                                   smithy.SchemaExtensions
-	e_WorkspaceList                                                 smithy.SchemaExtensions
-	e_WorkspaceList_member                                          smithy.SchemaExtensions
-	e_WorkspaceName                                                 smithy.SchemaExtensions
-	e_WorkspaceStatus                                               smithy.SchemaExtensions
-	eWorkspaceSummary                                               smithy.SchemaExtensions
-	eWorkspaceSummary_created                                       smithy.SchemaExtensions
-	eWorkspaceSummary_description                                   smithy.SchemaExtensions
-	eWorkspaceSummary_endpoint                                      smithy.SchemaExtensions
-	eWorkspaceSummary_grafanaVersion                                smithy.SchemaExtensions
-	eWorkspaceSummary_id                                            smithy.SchemaExtensions
-	eWorkspaceSummary_modified                                      smithy.SchemaExtensions
-	eWorkspaceSummary_name                                          smithy.SchemaExtensions
-	eWorkspaceSummary_notificationDestinations                      smithy.SchemaExtensions
-	eWorkspaceSummary_status                                        smithy.SchemaExtensions
-	eWorkspaceSummary_authentication                                smithy.SchemaExtensions
-	eWorkspaceSummary_tags                                          smithy.SchemaExtensions
-	eWorkspaceSummary_licenseType                                   smithy.SchemaExtensions
-	eWorkspaceSummary_grafanaToken                                  smithy.SchemaExtensions
-	eAssociateLicenseRequest                                        smithy.SchemaExtensions
-	eAssociateLicenseRequest_workspaceId                            smithy.SchemaExtensions
-	eAssociateLicenseRequest_licenseType                            smithy.SchemaExtensions
-	eAssociateLicenseRequest_grafanaToken                           smithy.SchemaExtensions
-	eAssociateLicenseResponse                                       smithy.SchemaExtensions
-	eAssociateLicenseResponse_workspace                             smithy.SchemaExtensions
-	eCreateWorkspaceApiKeyRequest                                   smithy.SchemaExtensions
-	eCreateWorkspaceApiKeyRequest_keyName                           smithy.SchemaExtensions
-	eCreateWorkspaceApiKeyRequest_keyRole                           smithy.SchemaExtensions
-	eCreateWorkspaceApiKeyRequest_secondsToLive                     smithy.SchemaExtensions
-	eCreateWorkspaceApiKeyRequest_workspaceId                       smithy.SchemaExtensions
-	eCreateWorkspaceApiKeyResponse                                  smithy.SchemaExtensions
-	eCreateWorkspaceApiKeyResponse_keyName                          smithy.SchemaExtensions
-	eCreateWorkspaceApiKeyResponse_key                              smithy.SchemaExtensions
-	eCreateWorkspaceApiKeyResponse_workspaceId                      smithy.SchemaExtensions
-	eCreateWorkspaceRequest                                         smithy.SchemaExtensions
-	eCreateWorkspaceRequest_accountAccessType                       smithy.SchemaExtensions
-	eCreateWorkspaceRequest_clientToken                             smithy.SchemaExtensions
-	eCreateWorkspaceRequest_organizationRoleName                    smithy.SchemaExtensions
-	eCreateWorkspaceRequest_permissionType                          smithy.SchemaExtensions
-	eCreateWorkspaceRequest_stackSetName                            smithy.SchemaExtensions
-	eCreateWorkspaceRequest_workspaceDataSources                    smithy.SchemaExtensions
-	eCreateWorkspaceRequest_workspaceDescription                    smithy.SchemaExtensions
-	eCreateWorkspaceRequest_workspaceName                           smithy.SchemaExtensions
-	eCreateWorkspaceRequest_workspaceNotificationDestinations       smithy.SchemaExtensions
-	eCreateWorkspaceRequest_workspaceOrganizationalUnits            smithy.SchemaExtensions
-	eCreateWorkspaceRequest_workspaceRoleArn                        smithy.SchemaExtensions
-	eCreateWorkspaceRequest_authenticationProviders                 smithy.SchemaExtensions
-	eCreateWorkspaceRequest_tags                                    smithy.SchemaExtensions
-	eCreateWorkspaceRequest_vpcConfiguration                        smithy.SchemaExtensions
-	eCreateWorkspaceRequest_configuration                           smithy.SchemaExtensions
-	eCreateWorkspaceRequest_networkAccessControl                    smithy.SchemaExtensions
-	eCreateWorkspaceRequest_grafanaVersion                          smithy.SchemaExtensions
-	eCreateWorkspaceRequest_ipAddressType                           smithy.SchemaExtensions
-	eCreateWorkspaceRequest_kmsKeyId                                smithy.SchemaExtensions
-	eCreateWorkspaceResponse                                        smithy.SchemaExtensions
-	eCreateWorkspaceResponse_workspace                              smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountRequest                           smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountRequest_name                      smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountRequest_grafanaRole               smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountRequest_workspaceId               smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountResponse                          smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountResponse_id                       smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountResponse_name                     smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountResponse_grafanaRole              smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountResponse_workspaceId              smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountTokenRequest                      smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountTokenRequest_name                 smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountTokenRequest_secondsToLive        smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountTokenRequest_serviceAccountId     smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountTokenRequest_workspaceId          smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountTokenResponse                     smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountTokenResponse_serviceAccountToken smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountTokenResponse_serviceAccountId    smithy.SchemaExtensions
-	eCreateWorkspaceServiceAccountTokenResponse_workspaceId         smithy.SchemaExtensions
-	eDeleteWorkspaceApiKeyRequest                                   smithy.SchemaExtensions
-	eDeleteWorkspaceApiKeyRequest_keyName                           smithy.SchemaExtensions
-	eDeleteWorkspaceApiKeyRequest_workspaceId                       smithy.SchemaExtensions
-	eDeleteWorkspaceApiKeyResponse                                  smithy.SchemaExtensions
-	eDeleteWorkspaceApiKeyResponse_keyName                          smithy.SchemaExtensions
-	eDeleteWorkspaceApiKeyResponse_workspaceId                      smithy.SchemaExtensions
-	eDeleteWorkspaceRequest                                         smithy.SchemaExtensions
-	eDeleteWorkspaceRequest_workspaceId                             smithy.SchemaExtensions
-	eDeleteWorkspaceResponse                                        smithy.SchemaExtensions
-	eDeleteWorkspaceResponse_workspace                              smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountRequest                           smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountRequest_serviceAccountId          smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountRequest_workspaceId               smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountResponse                          smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountResponse_serviceAccountId         smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountResponse_workspaceId              smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountTokenRequest                      smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountTokenRequest_tokenId              smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountTokenRequest_serviceAccountId     smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountTokenRequest_workspaceId          smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountTokenResponse                     smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountTokenResponse_tokenId             smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountTokenResponse_serviceAccountId    smithy.SchemaExtensions
-	eDeleteWorkspaceServiceAccountTokenResponse_workspaceId         smithy.SchemaExtensions
-	eDescribeWorkspaceAuthenticationRequest                         smithy.SchemaExtensions
-	eDescribeWorkspaceAuthenticationRequest_workspaceId             smithy.SchemaExtensions
-	eDescribeWorkspaceAuthenticationResponse                        smithy.SchemaExtensions
-	eDescribeWorkspaceAuthenticationResponse_authentication         smithy.SchemaExtensions
-	eDescribeWorkspaceConfigurationRequest                          smithy.SchemaExtensions
-	eDescribeWorkspaceConfigurationRequest_workspaceId              smithy.SchemaExtensions
-	eDescribeWorkspaceConfigurationResponse                         smithy.SchemaExtensions
-	eDescribeWorkspaceConfigurationResponse_configuration           smithy.SchemaExtensions
-	eDescribeWorkspaceConfigurationResponse_grafanaVersion          smithy.SchemaExtensions
-	eDescribeWorkspaceRequest                                       smithy.SchemaExtensions
-	eDescribeWorkspaceRequest_workspaceId                           smithy.SchemaExtensions
-	eDescribeWorkspaceResponse                                      smithy.SchemaExtensions
-	eDescribeWorkspaceResponse_workspace                            smithy.SchemaExtensions
-	eDisassociateLicenseRequest                                     smithy.SchemaExtensions
-	eDisassociateLicenseRequest_workspaceId                         smithy.SchemaExtensions
-	eDisassociateLicenseRequest_licenseType                         smithy.SchemaExtensions
-	eDisassociateLicenseResponse                                    smithy.SchemaExtensions
-	eDisassociateLicenseResponse_workspace                          smithy.SchemaExtensions
-	eListPermissionsRequest                                         smithy.SchemaExtensions
-	eListPermissionsRequest_maxResults                              smithy.SchemaExtensions
-	eListPermissionsRequest_nextToken                               smithy.SchemaExtensions
-	eListPermissionsRequest_userType                                smithy.SchemaExtensions
-	eListPermissionsRequest_userId                                  smithy.SchemaExtensions
-	eListPermissionsRequest_groupId                                 smithy.SchemaExtensions
-	eListPermissionsRequest_workspaceId                             smithy.SchemaExtensions
-	eListPermissionsResponse                                        smithy.SchemaExtensions
-	eListPermissionsResponse_nextToken                              smithy.SchemaExtensions
-	eListPermissionsResponse_permissions                            smithy.SchemaExtensions
-	eListTagsForResourceRequest                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                         smithy.SchemaExtensions
-	eListTagsForResourceResponse                                    smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                               smithy.SchemaExtensions
-	eListVersionsRequest                                            smithy.SchemaExtensions
-	eListVersionsRequest_maxResults                                 smithy.SchemaExtensions
-	eListVersionsRequest_nextToken                                  smithy.SchemaExtensions
-	eListVersionsRequest_workspaceId                                smithy.SchemaExtensions
-	eListVersionsResponse                                           smithy.SchemaExtensions
-	eListVersionsResponse_nextToken                                 smithy.SchemaExtensions
-	eListVersionsResponse_grafanaVersions                           smithy.SchemaExtensions
-	eListWorkspaceServiceAccountsRequest                            smithy.SchemaExtensions
-	eListWorkspaceServiceAccountsRequest_maxResults                 smithy.SchemaExtensions
-	eListWorkspaceServiceAccountsRequest_nextToken                  smithy.SchemaExtensions
-	eListWorkspaceServiceAccountsRequest_workspaceId                smithy.SchemaExtensions
-	eListWorkspaceServiceAccountsResponse                           smithy.SchemaExtensions
-	eListWorkspaceServiceAccountsResponse_nextToken                 smithy.SchemaExtensions
-	eListWorkspaceServiceAccountsResponse_serviceAccounts           smithy.SchemaExtensions
-	eListWorkspaceServiceAccountsResponse_workspaceId               smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokensRequest                       smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokensRequest_maxResults            smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokensRequest_nextToken             smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokensRequest_serviceAccountId      smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokensRequest_workspaceId           smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokensResponse                      smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokensResponse_nextToken            smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokensResponse_serviceAccountTokens smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokensResponse_serviceAccountId     smithy.SchemaExtensions
-	eListWorkspaceServiceAccountTokensResponse_workspaceId          smithy.SchemaExtensions
-	eListWorkspacesRequest                                          smithy.SchemaExtensions
-	eListWorkspacesRequest_maxResults                               smithy.SchemaExtensions
-	eListWorkspacesRequest_nextToken                                smithy.SchemaExtensions
-	eListWorkspacesResponse                                         smithy.SchemaExtensions
-	eListWorkspacesResponse_workspaces                              smithy.SchemaExtensions
-	eListWorkspacesResponse_nextToken                               smithy.SchemaExtensions
-	eTagResourceRequest                                             smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                 smithy.SchemaExtensions
-	eTagResourceRequest_tags                                        smithy.SchemaExtensions
-	eTagResourceResponse                                            smithy.SchemaExtensions
-	eUntagResourceRequest                                           smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                               smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                   smithy.SchemaExtensions
-	eUntagResourceResponse                                          smithy.SchemaExtensions
-	eUpdatePermissionsRequest                                       smithy.SchemaExtensions
-	eUpdatePermissionsRequest_updateInstructionBatch                smithy.SchemaExtensions
-	eUpdatePermissionsRequest_workspaceId                           smithy.SchemaExtensions
-	eUpdatePermissionsResponse                                      smithy.SchemaExtensions
-	eUpdatePermissionsResponse_errors                               smithy.SchemaExtensions
-	eUpdateWorkspaceAuthenticationRequest                           smithy.SchemaExtensions
-	eUpdateWorkspaceAuthenticationRequest_workspaceId               smithy.SchemaExtensions
-	eUpdateWorkspaceAuthenticationRequest_authenticationProviders   smithy.SchemaExtensions
-	eUpdateWorkspaceAuthenticationRequest_samlConfiguration         smithy.SchemaExtensions
-	eUpdateWorkspaceAuthenticationResponse                          smithy.SchemaExtensions
-	eUpdateWorkspaceAuthenticationResponse_authentication           smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest                            smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest_configuration              smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest_workspaceId                smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest_grafanaVersion             smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationResponse                           smithy.SchemaExtensions
-	eUpdateWorkspaceRequest                                         smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_accountAccessType                       smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_organizationRoleName                    smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_permissionType                          smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_stackSetName                            smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_workspaceDataSources                    smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_workspaceDescription                    smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_workspaceId                             smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_workspaceName                           smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_workspaceNotificationDestinations       smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_workspaceOrganizationalUnits            smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_workspaceRoleArn                        smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_vpcConfiguration                        smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_removeVpcConfiguration                  smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_networkAccessControl                    smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_removeNetworkAccessConfiguration        smithy.SchemaExtensions
-	eUpdateWorkspaceRequest_ipAddressType                           smithy.SchemaExtensions
-	eUpdateWorkspaceResponse                                        smithy.SchemaExtensions
-	eUpdateWorkspaceResponse_workspace                              smithy.SchemaExtensions
+const ns = "com.amazonaws.grafana"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAssociateLicense                           = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AssociateLicense"}
-	iCreateWorkspace                            = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspace"}
-	iCreateWorkspaceApiKey                      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceApiKey"}
-	iCreateWorkspaceServiceAccount              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceServiceAccount"}
-	iCreateWorkspaceServiceAccountToken         = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceServiceAccountToken"}
-	iDeleteWorkspace                            = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspace"}
-	iDeleteWorkspaceApiKey                      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceApiKey"}
-	iDeleteWorkspaceServiceAccount              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceServiceAccount"}
-	iDeleteWorkspaceServiceAccountToken         = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceServiceAccountToken"}
-	iDescribeWorkspace                          = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DescribeWorkspace"}
-	iDescribeWorkspaceAuthentication            = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DescribeWorkspaceAuthentication"}
-	iDescribeWorkspaceConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DescribeWorkspaceConfiguration"}
-	iDisassociateLicense                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DisassociateLicense"}
-	iListPermissions                            = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListPermissions"}
-	iListTagsForResource                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListTagsForResource"}
-	iListVersions                               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListVersions"}
-	iListWorkspaces                             = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListWorkspaces"}
-	iListWorkspaceServiceAccounts               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListWorkspaceServiceAccounts"}
-	iListWorkspaceServiceAccountTokens          = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListWorkspaceServiceAccountTokens"}
-	iTagResource                                = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "TagResource"}
-	iUntagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UntagResource"}
-	iUpdatePermissions                          = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdatePermissions"}
-	iUpdateWorkspace                            = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateWorkspace"}
-	iUpdateWorkspaceAuthentication              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateWorkspaceAuthentication"}
-	iUpdateWorkspaceConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateWorkspaceConfiguration"}
-	i_AWSGrafanaControlPlane                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AWSGrafanaControlPlane"}
-	iAccessDeniedException                      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AccessDeniedException"}
-	i_AccountAccessType                         = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AccountAccessType"}
-	i_AllowedOrganization                       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AllowedOrganization"}
-	i_AllowedOrganizations                      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AllowedOrganizations"}
-	i_ApiKeyName                                = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ApiKeyName"}
-	i_ApiKeyToken                               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ApiKeyToken"}
-	i_AssertionAttribute                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AssertionAttribute"}
-	iAssertionAttributes                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AssertionAttributes"}
-	iAuthenticationDescription                  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AuthenticationDescription"}
-	i_AuthenticationProviders                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AuthenticationProviders"}
-	i_AuthenticationProviderTypes               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AuthenticationProviderTypes"}
-	iAuthenticationSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AuthenticationSummary"}
-	iAwsSsoAuthentication                       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AwsSsoAuthentication"}
-	i_ClientToken                               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ClientToken"}
-	iConflictException                          = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ConflictException"}
-	i_DataSourceType                            = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DataSourceType"}
-	i_DataSourceTypesList                       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DataSourceTypesList"}
-	i_DegradedWorkspaceReason                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DegradedWorkspaceReason"}
-	i_Description                               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "Description"}
-	i_Endpoint                                  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "Endpoint"}
-	i_GrafanaToken                              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "GrafanaToken"}
-	i_GrafanaVersion                            = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "GrafanaVersion"}
-	i_GrafanaVersionList                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "GrafanaVersionList"}
-	i_IamRoleArn                                = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "IamRoleArn"}
-	iIdpMetadata                                = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "IdpMetadata"}
-	i_IdpMetadataUrl                            = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "IdpMetadataUrl"}
-	iInternalServerException                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "InternalServerException"}
-	i_IPAddressType                             = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "IPAddressType"}
-	i_KmsKeyId                                  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "KmsKeyId"}
-	i_LicenseType                               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "LicenseType"}
-	i_LoginValidityDuration                     = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "LoginValidityDuration"}
-	iNetworkAccessConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "NetworkAccessConfiguration"}
-	i_NotificationDestinationsList              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "NotificationDestinationsList"}
-	i_NotificationDestinationType               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "NotificationDestinationType"}
-	i_OrganizationalUnit                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "OrganizationalUnit"}
-	i_OrganizationalUnitList                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "OrganizationalUnitList"}
-	i_OrganizationRoleName                      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "OrganizationRoleName"}
-	i_OverridableConfigurationJson              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "OverridableConfigurationJson"}
-	i_PaginationToken                           = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "PaginationToken"}
-	iPermissionEntry                            = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "PermissionEntry"}
-	i_PermissionEntryList                       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "PermissionEntryList"}
-	i_PermissionType                            = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "PermissionType"}
-	i_PrefixListId                              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "PrefixListId"}
-	i_PrefixListIds                             = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "PrefixListIds"}
-	iResourceNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ResourceNotFoundException"}
-	i_Role                                      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "Role"}
-	i_RoleValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "RoleValue"}
-	i_RoleValueList                             = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "RoleValueList"}
-	iRoleValues                                 = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "RoleValues"}
-	iSamlAuthentication                         = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "SamlAuthentication"}
-	iSamlConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "SamlConfiguration"}
-	i_SamlConfigurationStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "SamlConfigurationStatus"}
-	i_SecurityGroupId                           = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "SecurityGroupId"}
-	i_SecurityGroupIds                          = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "SecurityGroupIds"}
-	i_ServiceAccountList                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ServiceAccountList"}
-	i_ServiceAccountName                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ServiceAccountName"}
-	iServiceAccountSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ServiceAccountSummary"}
-	i_ServiceAccountTokenKey                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ServiceAccountTokenKey"}
-	i_ServiceAccountTokenList                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ServiceAccountTokenList"}
-	i_ServiceAccountTokenName                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ServiceAccountTokenName"}
-	iServiceAccountTokenSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ServiceAccountTokenSummary"}
-	iServiceAccountTokenSummaryWithKey          = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ServiceAccountTokenSummaryWithKey"}
-	iServiceQuotaExceededException              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ServiceQuotaExceededException"}
-	i_SSOClientId                               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "SSOClientId"}
-	i_SsoId                                     = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "SsoId"}
-	i_StackSetName                              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "StackSetName"}
-	i_SubnetId                                  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "SubnetId"}
-	i_SubnetIds                                 = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "SubnetIds"}
-	i_TagKey                                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "TagKey"}
-	i_TagKeys                                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "TagKeys"}
-	i_TagMap                                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "TagMap"}
-	i_TagValue                                  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "TagValue"}
-	iThrottlingException                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ThrottlingException"}
-	i_UpdateAction                              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateAction"}
-	iUpdateError                                = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateError"}
-	i_UpdateErrorList                           = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateErrorList"}
-	iUpdateInstruction                          = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateInstruction"}
-	i_UpdateInstructionBatch                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateInstructionBatch"}
-	iUser                                       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "User"}
-	i_UserList                                  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UserList"}
-	i_UserType                                  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UserType"}
-	iValidationException                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ValidationException"}
-	iValidationExceptionField                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionReason                 = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ValidationExceptionReason"}
-	iVpcConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "VpcConfiguration"}
-	i_VpceId                                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "VpceId"}
-	i_VpceIds                                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "VpceIds"}
-	iWorkspaceDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "WorkspaceDescription"}
-	i_WorkspaceId                               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "WorkspaceId"}
-	i_WorkspaceList                             = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "WorkspaceList"}
-	i_WorkspaceName                             = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "WorkspaceName"}
-	i_WorkspaceStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "WorkspaceStatus"}
-	iWorkspaceSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "WorkspaceSummary"}
-	iAssociateLicenseRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AssociateLicenseRequest"}
-	iAssociateLicenseResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "AssociateLicenseResponse"}
-	iCreateWorkspaceApiKeyRequest               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceApiKeyRequest"}
-	iCreateWorkspaceApiKeyResponse              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceApiKeyResponse"}
-	iCreateWorkspaceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceRequest"}
-	iCreateWorkspaceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceResponse"}
-	iCreateWorkspaceServiceAccountRequest       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceServiceAccountRequest"}
-	iCreateWorkspaceServiceAccountResponse      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceServiceAccountResponse"}
-	iCreateWorkspaceServiceAccountTokenRequest  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceServiceAccountTokenRequest"}
-	iCreateWorkspaceServiceAccountTokenResponse = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "CreateWorkspaceServiceAccountTokenResponse"}
-	iDeleteWorkspaceApiKeyRequest               = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceApiKeyRequest"}
-	iDeleteWorkspaceApiKeyResponse              = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceApiKeyResponse"}
-	iDeleteWorkspaceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceRequest"}
-	iDeleteWorkspaceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceResponse"}
-	iDeleteWorkspaceServiceAccountRequest       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceServiceAccountRequest"}
-	iDeleteWorkspaceServiceAccountResponse      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceServiceAccountResponse"}
-	iDeleteWorkspaceServiceAccountTokenRequest  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceServiceAccountTokenRequest"}
-	iDeleteWorkspaceServiceAccountTokenResponse = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DeleteWorkspaceServiceAccountTokenResponse"}
-	iDescribeWorkspaceAuthenticationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DescribeWorkspaceAuthenticationRequest"}
-	iDescribeWorkspaceAuthenticationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DescribeWorkspaceAuthenticationResponse"}
-	iDescribeWorkspaceConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DescribeWorkspaceConfigurationRequest"}
-	iDescribeWorkspaceConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DescribeWorkspaceConfigurationResponse"}
-	iDescribeWorkspaceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DescribeWorkspaceRequest"}
-	iDescribeWorkspaceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DescribeWorkspaceResponse"}
-	iDisassociateLicenseRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DisassociateLicenseRequest"}
-	iDisassociateLicenseResponse                = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "DisassociateLicenseResponse"}
-	iListPermissionsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListPermissionsRequest"}
-	iListPermissionsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListPermissionsResponse"}
-	iListTagsForResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListTagsForResourceResponse"}
-	iListVersionsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListVersionsRequest"}
-	iListVersionsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListVersionsResponse"}
-	iListWorkspaceServiceAccountsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListWorkspaceServiceAccountsRequest"}
-	iListWorkspaceServiceAccountsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListWorkspaceServiceAccountsResponse"}
-	iListWorkspaceServiceAccountTokensRequest   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListWorkspaceServiceAccountTokensRequest"}
-	iListWorkspaceServiceAccountTokensResponse  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListWorkspaceServiceAccountTokensResponse"}
-	iListWorkspacesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListWorkspacesRequest"}
-	iListWorkspacesResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "ListWorkspacesResponse"}
-	iTagResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "TagResourceRequest"}
-	iTagResourceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "TagResourceResponse"}
-	iUntagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UntagResourceResponse"}
-	iUpdatePermissionsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdatePermissionsRequest"}
-	iUpdatePermissionsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdatePermissionsResponse"}
-	iUpdateWorkspaceAuthenticationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateWorkspaceAuthenticationRequest"}
-	iUpdateWorkspaceAuthenticationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateWorkspaceAuthenticationResponse"}
-	iUpdateWorkspaceConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateWorkspaceConfigurationRequest"}
-	iUpdateWorkspaceConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateWorkspaceConfigurationResponse"}
-	iUpdateWorkspaceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateWorkspaceRequest"}
-	iUpdateWorkspaceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.grafana", Name: "UpdateWorkspaceResponse"}
-	pString                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pTimestamp                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/licenses/{licenseType}",
-	Code: 202}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eNgJB,
+	eyeoG,
+	erRPD,
+	eFy2I,
+	e1EVJ,
+	e3hPt,
+	eff0w,
+	exoEo,
+	eJOQw,
+	ekb8G,
+	e4eQL,
+	e1WWZ,
+	e6ICN,
+	eyBQ6,
+	eM9Sf,
+	eYDcW,
+	eL6Tp,
+	erqKX,
+	esI4N,
+	eTF9d,
+	edZFM,
+	eEoNz,
+	eRRJ9,
+	eBchN,
+	eGLdx,
+	eoATO,
+	erhKV, eeVOu,
+	ez99f,
+	e3rpX,
+	eeTTN, e8S7e,
+	eknDz,
+	e9nAe,
+	euPuS,
+	ecxmv, er063, eZtV9, eEyau, epY1k, eJIri, e3a9J,
+	e7pIR, e0aiU, eO0rd, ehCla,
+	eknvi, eSZFC,
+	e5Wh2,
+	eWdWz, ebE2p, eoV5V,
+	eBV8Q, e7LNT,
+	eMQq9,
+	erXRE, eXdI4, euFRI, erLQn,
+	e1C3m,
+	eoQ8F, eHh2q,
+	eBl3q,
+	eaKgY,
+	efruU,
+	eDOhJ,
+	eCURf,
+	ebrP8, e9RzB,
+	eXW48,
+	eqVgJ, e9sk0, eTE0B,
+	eyoWT,
+	ew1MU, eFXmQ, eYgVK,
+	eKRXe,
+	eKbe2,
+	eA1F6,
+	eDcTX,
+	ebqfF, eJbv9, eMfZw,
+	enLll, e8p4h,
+	eUHyt,
+	eoxxJ,
+	e1gjB, eARIP,
+	ep1eX,
+	eWym3,
+	eMfLZ,
+	e9VVu, e6MvK, e5p6Z,
+	etoz0, etcKk,
+	ehqWS,
+	eCSgH,
+	eG0nG, eg09V,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eNK8M,
+	eWp1r,
+	ePXl8, eOkof,
+	enOxE, eDd9l, e0ozb,
+	e9lc7, epwEE, e0v5u,
+	ez6W4, eBzMd, eQ5H4, ehdm0, ein1y, e16QK,
+	exY0X,
+	eGTa8,
+	eP7pJ, e0WCH,
+	ejurT, eSOFd,
+	exHOw,
+	ej2OC, ePAYY, eVBVT, eVbUk, eqMcj,
+	eA9b5,
+	e95hN, eXzZB,
+	eg5df,
+	e90Uv, ePrpc, eCMAH, e4C83, eOJBo, eNI1t,
+	eW2vI, eRPZP, ed7Qm, ehh1E,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	ejJIQ,
+	esqY6,
+	ewIaW,
+	epeDF,
+	eOzZV, evkqu,
+	enU9A,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	eWqIQ,
+	eUZ4T, e5i3Z, edHkH, eyhDh,
+	ew5Ff, eEotp,
+	erDJa, ekjVe, eCFlE, ej7c4,
+	ezbjb, ejk4U,
+	ev4Z4, eIhcy, e7IQM,
+	ePeUI, eqH6q,
+	e3hWW,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eRTRn,
+	eMaPT, emEcc, exgzs,
+	eEOzK,
+	eKyBh, eTm9U,
+	eEGXj, esnSk, ePzyB, eFDcz, exX6X, eqrIa, exSl4, ebtSv, eQKjZ, eshHN, epXsB, esFuj, eRZas, e5ixt, eM1PJ, e1T78, eFP8d, eBW3N, e4CoP, ehhy8, eSj2m, ewezn, e52GJ, eowbA, eB1fd, ekwmu, egWD5, eC7a3, eosAN,
+	eL8d3,
+	eteKX, eVHlg,
+	eAjFQ,
+	eGcml,
+	eZVbg, e9BIp, e7dim, etfcQ, e90f1, eEpzh, eEhQa, eYd77, epQii, e0czi, ehO9T, eLMM7, e7dB0, e09p9,
+	eA253, e5cTc, eEzjI, e41wf,
+	ekYOr, eEqrP,
+	eNjPk, eAz1I, ey9vX, emfkb, eh3M3,
+	eNhJ2, e57z0, eSM0y, eX508,
+	eyDSc, ew3It, eRjXe, elXz9, eSd46, eakwd, eMMxL, euWwR, eLcb4, eqtbI, ekD2f, eAXhj, edoTH, eaym4, eiRMD, eeFlE, efEGi, evRLv, eaKl1, e8Kxs,
+	eBqUB, eFbX4,
+	e4RpL, euTgF, e7WX0, eI6WG,
+	eDbjf, e1U6a, eK9e8, eXsdI, eAjHh,
+	eTuUR, eGcPv, eAGwj, ezBLC, eoCkN,
+	eoj60, ePh6Y, eHcbx, e6YBF,
+	eHdgQ, e1zyI, eo0mF,
+	eTb2z, e9wRl, eQpt6,
+	eDISc, ekrJN,
+	eZI2x, e3O6n,
+	eVP5h, e4ukb, eV1NW,
+	eMHPA, esTgs, elTuj,
+	eidgu, e7Jam, ecrVP, ebpQn,
+	elc4F, eHuh8, eqHbk, eLmwJ,
+	e1ysZ, e7qDS,
+	eR1G2, e3xo7,
+	eFKFs, eegm3,
+	eADas, ezG7u, eUXWA,
+	e9SJK, eU6Iu,
+	eIlpI, eXSIM,
+	ePNDH, e4xOM, eqnmk,
+	e5cWD, e38bS,
+	eIIOq, eb9HQ, eHx0W, ebn5o, e9Gvh, ewc0x, eLdyW,
+	e0mUB, epo9d, eLrCO,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eQCe5, ehL1B, eKp6e, evLlH,
+	eQ46X, e08ZR, eqDL2,
+	eVTzp, eOcoA, eXLuJ, eAnAb,
+	etlw3, e5OAn, e4b5h, eDJSG,
+	eU8Aa, eA80E, e2CEG, eVsUg, eobgC,
+	epO5c, ew3Nt, eSJyx, eQgsF, egEwL,
+	em7Fb, eAyfc, eUU31,
+	e7cXO, ean33, e9KIi,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eIdfa, eSkTU, eUxpK,
+	elnJz, e5u7Q,
+	ekmjM, eBxOc, etKLn, ehZp6,
+	ey2e6, eCwYE,
+	eLta4, eFxin, epFkR, eWp8V,
+	eEkeg,
+	e3850, eryt3, eiqtx, erx0p, eg2v8, eT1X8, eFcMo, eYczY, e0nTh, eyHku, e6OqS, ebEvW, eAxHj, exnh4, e6lPc, ez7md, eSMmv,
+	exkNI, e4SG2 smithy.SchemaExtensions
+
+var iNgJB = n("AssociateLicense")
+var iyeoG = n("CreateWorkspace")
+var irRPD = n("CreateWorkspaceApiKey")
+var iFy2I = n("CreateWorkspaceServiceAccount")
+var i1EVJ = n("CreateWorkspaceServiceAccountToken")
+var i3hPt = n("DeleteWorkspace")
+var iff0w = n("DeleteWorkspaceApiKey")
+var ixoEo = n("DeleteWorkspaceServiceAccount")
+var iJOQw = n("DeleteWorkspaceServiceAccountToken")
+var ikb8G = n("DescribeWorkspace")
+var i4eQL = n("DescribeWorkspaceAuthentication")
+var i1WWZ = n("DescribeWorkspaceConfiguration")
+var i6ICN = n("DisassociateLicense")
+var iyBQ6 = n("ListPermissions")
+var iM9Sf = n("ListTagsForResource")
+var iYDcW = n("ListVersions")
+var iL6Tp = n("ListWorkspaces")
+var irqKX = n("ListWorkspaceServiceAccounts")
+var isI4N = n("ListWorkspaceServiceAccountTokens")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iEoNz = n("UpdatePermissions")
+var iRRJ9 = n("UpdateWorkspace")
+var iBchN = n("UpdateWorkspaceAuthentication")
+var iGLdx = n("UpdateWorkspaceConfiguration")
+var ioATO = n("AWSGrafanaControlPlane")
+var irhKV = n("AccessDeniedException")
+var iz99f = n("AccountAccessType")
+var i3rpX = n("AllowedOrganization")
+var ieTTN = n("AllowedOrganizations")
+var iknDz = n("ApiKeyName")
+var i9nAe = n("ApiKeyToken")
+var iuPuS = n("AssertionAttribute")
+var icxmv = n("AssertionAttributes")
+var i7pIR = n("AuthenticationDescription")
+var iknvi = n("AuthenticationProviders")
+var i5Wh2 = n("AuthenticationProviderTypes")
+var iWdWz = n("AuthenticationSummary")
+var iBV8Q = n("AwsSsoAuthentication")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var i1C3m = n("DataSourceType")
+var ioQ8F = n("DataSourceTypesList")
+var iBl3q = n("DegradedWorkspaceReason")
+var iaKgY = n("Description")
+var ifruU = n("Endpoint")
+var iDOhJ = n("GrafanaToken")
+var iCURf = n("GrafanaVersion")
+var ibrP8 = n("GrafanaVersionList")
+var iXW48 = n("IamRoleArn")
+var iqVgJ = n("IdpMetadata")
+var iyoWT = n("IdpMetadataUrl")
+var iw1MU = n("InternalServerException")
+var iKRXe = n("IPAddressType")
+var iKbe2 = n("KmsKeyId")
+var iA1F6 = n("LicenseType")
+var iDcTX = n("LoginValidityDuration")
+var ibqfF = n("NetworkAccessConfiguration")
+var inLll = n("NotificationDestinationsList")
+var iUHyt = n("NotificationDestinationType")
+var ioxxJ = n("OrganizationalUnit")
+var i1gjB = n("OrganizationalUnitList")
+var ip1eX = n("OrganizationRoleName")
+var iWym3 = n("OverridableConfigurationJson")
+var iMfLZ = n("PaginationToken")
+var i9VVu = n("PermissionEntry")
+var itoz0 = n("PermissionEntryList")
+var ihqWS = n("PermissionType")
+var iCSgH = n("PrefixListId")
+var iG0nG = n("PrefixListIds")
+var ivunP = n("ResourceNotFoundException")
+var iNK8M = n("Role")
+var iWp1r = n("RoleValue")
+var iPXl8 = n("RoleValueList")
+var inOxE = n("RoleValues")
+var i9lc7 = n("SamlAuthentication")
+var iz6W4 = n("SamlConfiguration")
+var ixY0X = n("SamlConfigurationStatus")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var ijurT = n("ServiceAccountList")
+var ixHOw = n("ServiceAccountName")
+var ij2OC = n("ServiceAccountSummary")
+var iA9b5 = n("ServiceAccountTokenKey")
+var i95hN = n("ServiceAccountTokenList")
+var ig5df = n("ServiceAccountTokenName")
+var i90Uv = n("ServiceAccountTokenSummary")
+var iW2vI = n("ServiceAccountTokenSummaryWithKey")
+var i0a0b = n("ServiceQuotaExceededException")
+var ijJIQ = n("SSOClientId")
+var isqY6 = n("SsoId")
+var iwIaW = n("StackSetName")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iWqIQ = n("UpdateAction")
+var iUZ4T = n("UpdateError")
+var iw5Ff = n("UpdateErrorList")
+var irDJa = n("UpdateInstruction")
+var izbjb = n("UpdateInstructionBatch")
+var iv4Z4 = n("User")
+var iPeUI = n("UserList")
+var i3hWW = n("UserType")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var iMaPT = n("VpcConfiguration")
+var iEOzK = n("VpceId")
+var iKyBh = n("VpceIds")
+var iEGXj = n("WorkspaceDescription")
+var iL8d3 = n("WorkspaceId")
+var iteKX = n("WorkspaceList")
+var iAjFQ = n("WorkspaceName")
+var iGcml = n("WorkspaceStatus")
+var iZVbg = n("WorkspaceSummary")
+var iA253 = n("AssociateLicenseRequest")
+var ikYOr = n("AssociateLicenseResponse")
+var iNjPk = n("CreateWorkspaceApiKeyRequest")
+var iNhJ2 = n("CreateWorkspaceApiKeyResponse")
+var iyDSc = n("CreateWorkspaceRequest")
+var iBqUB = n("CreateWorkspaceResponse")
+var i4RpL = n("CreateWorkspaceServiceAccountRequest")
+var iDbjf = n("CreateWorkspaceServiceAccountResponse")
+var iTuUR = n("CreateWorkspaceServiceAccountTokenRequest")
+var ioj60 = n("CreateWorkspaceServiceAccountTokenResponse")
+var iHdgQ = n("DeleteWorkspaceApiKeyRequest")
+var iTb2z = n("DeleteWorkspaceApiKeyResponse")
+var iDISc = n("DeleteWorkspaceRequest")
+var iZI2x = n("DeleteWorkspaceResponse")
+var iVP5h = n("DeleteWorkspaceServiceAccountRequest")
+var iMHPA = n("DeleteWorkspaceServiceAccountResponse")
+var iidgu = n("DeleteWorkspaceServiceAccountTokenRequest")
+var ilc4F = n("DeleteWorkspaceServiceAccountTokenResponse")
+var i1ysZ = n("DescribeWorkspaceAuthenticationRequest")
+var iR1G2 = n("DescribeWorkspaceAuthenticationResponse")
+var iFKFs = n("DescribeWorkspaceConfigurationRequest")
+var iADas = n("DescribeWorkspaceConfigurationResponse")
+var i9SJK = n("DescribeWorkspaceRequest")
+var iIlpI = n("DescribeWorkspaceResponse")
+var iPNDH = n("DisassociateLicenseRequest")
+var i5cWD = n("DisassociateLicenseResponse")
+var iIIOq = n("ListPermissionsRequest")
+var i0mUB = n("ListPermissionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iQCe5 = n("ListVersionsRequest")
+var iQ46X = n("ListVersionsResponse")
+var iVTzp = n("ListWorkspaceServiceAccountsRequest")
+var itlw3 = n("ListWorkspaceServiceAccountsResponse")
+var iU8Aa = n("ListWorkspaceServiceAccountTokensRequest")
+var ipO5c = n("ListWorkspaceServiceAccountTokensResponse")
+var im7Fb = n("ListWorkspacesRequest")
+var i7cXO = n("ListWorkspacesResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iIdfa = n("UpdatePermissionsRequest")
+var ilnJz = n("UpdatePermissionsResponse")
+var ikmjM = n("UpdateWorkspaceAuthenticationRequest")
+var iy2e6 = n("UpdateWorkspaceAuthenticationResponse")
+var iLta4 = n("UpdateWorkspaceConfigurationRequest")
+var iEkeg = n("UpdateWorkspaceConfigurationResponse")
+var i3850 = n("UpdateWorkspaceRequest")
+var ixkNI = n("UpdateWorkspaceResponse")
+var pString = p("String")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces",
+	URI:  "/workspaces/{workspaceId}/licenses/{licenseType}",
 	Code: 202}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces",
+	Code: 202}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workspaces/{workspaceId}/apikeys",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workspaces/{workspaceId}/serviceaccounts",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}/tokens",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workspaces/{workspaceId}",
 	Code: 202}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workspaces/{workspaceId}/apikeys/{keyName}",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}/tokens/{tokenId}",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}",
-	Code: 200}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/authentication",
+	URI:  "/workspaces/{workspaceId}",
 	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/licenses/{licenseType}",
-	Code: 202}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/permissions",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/versions",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/serviceaccounts",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}/tokens",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/workspaces/{workspaceId}/permissions",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/workspaces/{workspaceId}",
-	Code: 202}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workspaces/{workspaceId}/authentication",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceId}/configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workspaces/{workspaceId}/licenses/{licenseType}",
+	Code: 202}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceId}/permissions",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceId}/serviceaccounts",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}/tokens",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workspaces/{workspaceId}/permissions",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/workspaces/{workspaceId}",
+	Code: 202}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/authentication",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workspaces/{workspaceId}/configuration",
 	Code: 202}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Grafana-Token"}}, DirectMask: 0x80}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "userType"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "userId"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "groupId"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "workspace-id"}}, DirectMask: 0x10}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Grafana-Token"}}, DirectMask: 0x80}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "userType"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "userId"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "groupId"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "workspace-id"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_AllowedOrganizations = smithy.SchemaMembers{List: []*smithy.Schema{&s_AllowedOrganizations_member}}
-var mAssertionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sAssertionAttributes_name, &sAssertionAttributes_login, &sAssertionAttributes_email, &sAssertionAttributes_groups, &sAssertionAttributes_role, &sAssertionAttributes_org}}
-var mAuthenticationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticationDescription_providers, &sAuthenticationDescription_saml, &sAuthenticationDescription_awsSso}}
-var m_AuthenticationProviders = smithy.SchemaMembers{List: []*smithy.Schema{&s_AuthenticationProviders_member}}
-var mAuthenticationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticationSummary_providers, &sAuthenticationSummary_samlConfigurationStatus}}
-var mAwsSsoAuthentication = smithy.SchemaMembers{List: []*smithy.Schema{&sAwsSsoAuthentication_ssoClientId}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var m_DataSourceTypesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataSourceTypesList_member}}
-var m_GrafanaVersionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GrafanaVersionList_member}}
-var mIdpMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sIdpMetadata_url, &sIdpMetadata_xml}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mNetworkAccessConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkAccessConfiguration_prefixListIds, &sNetworkAccessConfiguration_vpceIds}}
-var m_NotificationDestinationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationDestinationsList_member}}
-var m_OrganizationalUnitList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationalUnitList_member}}
-var mPermissionEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sPermissionEntry_user, &sPermissionEntry_role}}
-var m_PermissionEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PermissionEntryList_member}}
-var m_PrefixListIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_PrefixListIds_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var m_RoleValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RoleValueList_member}}
-var mRoleValues = smithy.SchemaMembers{List: []*smithy.Schema{&sRoleValues_editor, &sRoleValues_admin}}
-var mSamlAuthentication = smithy.SchemaMembers{List: []*smithy.Schema{&sSamlAuthentication_status, &sSamlAuthentication_configuration}}
-var mSamlConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSamlConfiguration_idpMetadata, &sSamlConfiguration_assertionAttributes, &sSamlConfiguration_roleValues, &sSamlConfiguration_allowedOrganizations, &sSamlConfiguration_loginValidityDuration}}
-var m_SecurityGroupIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIds_member}}
-var m_ServiceAccountList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceAccountList_member}}
-var mServiceAccountSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceAccountSummary_id, &sServiceAccountSummary_name, &sServiceAccountSummary_isDisabled, &sServiceAccountSummary_grafanaRole}}
-var m_ServiceAccountTokenList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceAccountTokenList_member}}
-var mServiceAccountTokenSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceAccountTokenSummary_id, &sServiceAccountTokenSummary_name, &sServiceAccountTokenSummary_createdAt, &sServiceAccountTokenSummary_expiresAt, &sServiceAccountTokenSummary_lastUsedAt}}
-var mServiceAccountTokenSummaryWithKey = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceAccountTokenSummaryWithKey_id, &sServiceAccountTokenSummaryWithKey_name, &sServiceAccountTokenSummaryWithKey_key}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var m_SubnetIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetIds_member}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mUpdateError = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateError_code, &sUpdateError_message, &sUpdateError_causedBy}}
-var m_UpdateErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateErrorList_member}}
-var mUpdateInstruction = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateInstruction_action, &sUpdateInstruction_role, &sUpdateInstruction_users}}
-var m_UpdateInstructionBatch = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateInstructionBatch_member}}
-var mUser = smithy.SchemaMembers{List: []*smithy.Schema{&sUser_id, &sUser_type}}
-var m_UserList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mVpcConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcConfiguration_securityGroupIds, &sVpcConfiguration_subnetIds}}
-var m_VpceIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpceIds_member}}
-var mWorkspaceDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkspaceDescription_accountAccessType, &sWorkspaceDescription_created, &sWorkspaceDescription_dataSources, &sWorkspaceDescription_description, &sWorkspaceDescription_endpoint, &sWorkspaceDescription_grafanaVersion, &sWorkspaceDescription_id, &sWorkspaceDescription_modified, &sWorkspaceDescription_name, &sWorkspaceDescription_organizationRoleName, &sWorkspaceDescription_notificationDestinations, &sWorkspaceDescription_organizationalUnits, &sWorkspaceDescription_permissionType, &sWorkspaceDescription_stackSetName, &sWorkspaceDescription_status, &sWorkspaceDescription_workspaceRoleArn, &sWorkspaceDescription_licenseType, &sWorkspaceDescription_freeTrialConsumed, &sWorkspaceDescription_licenseExpiration, &sWorkspaceDescription_freeTrialExpiration, &sWorkspaceDescription_authentication, &sWorkspaceDescription_tags, &sWorkspaceDescription_vpcConfiguration, &sWorkspaceDescription_networkAccessControl, &sWorkspaceDescription_grafanaToken, &sWorkspaceDescription_ipAddressType, &sWorkspaceDescription_kmsKeyId, &sWorkspaceDescription_degradedWorkspaceReason}, Hash: &hWorkspaceDescription}
-var m_WorkspaceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkspaceList_member}}
-var mWorkspaceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkspaceSummary_created, &sWorkspaceSummary_description, &sWorkspaceSummary_endpoint, &sWorkspaceSummary_grafanaVersion, &sWorkspaceSummary_id, &sWorkspaceSummary_modified, &sWorkspaceSummary_name, &sWorkspaceSummary_notificationDestinations, &sWorkspaceSummary_status, &sWorkspaceSummary_authentication, &sWorkspaceSummary_tags, &sWorkspaceSummary_licenseType, &sWorkspaceSummary_grafanaToken}, Hash: &hWorkspaceSummary}
-var mAssociateLicenseRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateLicenseRequest_workspaceId, &sAssociateLicenseRequest_licenseType, &sAssociateLicenseRequest_grafanaToken}}
-var mAssociateLicenseResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateLicenseResponse_workspace}}
-var mCreateWorkspaceApiKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceApiKeyRequest_keyName, &sCreateWorkspaceApiKeyRequest_keyRole, &sCreateWorkspaceApiKeyRequest_secondsToLive, &sCreateWorkspaceApiKeyRequest_workspaceId}}
-var mCreateWorkspaceApiKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceApiKeyResponse_keyName, &sCreateWorkspaceApiKeyResponse_key, &sCreateWorkspaceApiKeyResponse_workspaceId}}
-var mCreateWorkspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceRequest_accountAccessType, &sCreateWorkspaceRequest_clientToken, &sCreateWorkspaceRequest_organizationRoleName, &sCreateWorkspaceRequest_permissionType, &sCreateWorkspaceRequest_stackSetName, &sCreateWorkspaceRequest_workspaceDataSources, &sCreateWorkspaceRequest_workspaceDescription, &sCreateWorkspaceRequest_workspaceName, &sCreateWorkspaceRequest_workspaceNotificationDestinations, &sCreateWorkspaceRequest_workspaceOrganizationalUnits, &sCreateWorkspaceRequest_workspaceRoleArn, &sCreateWorkspaceRequest_authenticationProviders, &sCreateWorkspaceRequest_tags, &sCreateWorkspaceRequest_vpcConfiguration, &sCreateWorkspaceRequest_configuration, &sCreateWorkspaceRequest_networkAccessControl, &sCreateWorkspaceRequest_grafanaVersion, &sCreateWorkspaceRequest_ipAddressType, &sCreateWorkspaceRequest_kmsKeyId}, Hash: &hCreateWorkspaceRequest}
-var mCreateWorkspaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceResponse_workspace}}
-var mCreateWorkspaceServiceAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceServiceAccountRequest_name, &sCreateWorkspaceServiceAccountRequest_grafanaRole, &sCreateWorkspaceServiceAccountRequest_workspaceId}}
-var mCreateWorkspaceServiceAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceServiceAccountResponse_id, &sCreateWorkspaceServiceAccountResponse_name, &sCreateWorkspaceServiceAccountResponse_grafanaRole, &sCreateWorkspaceServiceAccountResponse_workspaceId}}
-var mCreateWorkspaceServiceAccountTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceServiceAccountTokenRequest_name, &sCreateWorkspaceServiceAccountTokenRequest_secondsToLive, &sCreateWorkspaceServiceAccountTokenRequest_serviceAccountId, &sCreateWorkspaceServiceAccountTokenRequest_workspaceId}}
-var mCreateWorkspaceServiceAccountTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceServiceAccountTokenResponse_serviceAccountToken, &sCreateWorkspaceServiceAccountTokenResponse_serviceAccountId, &sCreateWorkspaceServiceAccountTokenResponse_workspaceId}}
-var mDeleteWorkspaceApiKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkspaceApiKeyRequest_keyName, &sDeleteWorkspaceApiKeyRequest_workspaceId}}
-var mDeleteWorkspaceApiKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkspaceApiKeyResponse_keyName, &sDeleteWorkspaceApiKeyResponse_workspaceId}}
-var mDeleteWorkspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkspaceRequest_workspaceId}}
-var mDeleteWorkspaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkspaceResponse_workspace}}
-var mDeleteWorkspaceServiceAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkspaceServiceAccountRequest_serviceAccountId, &sDeleteWorkspaceServiceAccountRequest_workspaceId}}
-var mDeleteWorkspaceServiceAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkspaceServiceAccountResponse_serviceAccountId, &sDeleteWorkspaceServiceAccountResponse_workspaceId}}
-var mDeleteWorkspaceServiceAccountTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkspaceServiceAccountTokenRequest_tokenId, &sDeleteWorkspaceServiceAccountTokenRequest_serviceAccountId, &sDeleteWorkspaceServiceAccountTokenRequest_workspaceId}}
-var mDeleteWorkspaceServiceAccountTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkspaceServiceAccountTokenResponse_tokenId, &sDeleteWorkspaceServiceAccountTokenResponse_serviceAccountId, &sDeleteWorkspaceServiceAccountTokenResponse_workspaceId}}
-var mDescribeWorkspaceAuthenticationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkspaceAuthenticationRequest_workspaceId}}
-var mDescribeWorkspaceAuthenticationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkspaceAuthenticationResponse_authentication}}
-var mDescribeWorkspaceConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkspaceConfigurationRequest_workspaceId}}
-var mDescribeWorkspaceConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkspaceConfigurationResponse_configuration, &sDescribeWorkspaceConfigurationResponse_grafanaVersion}}
-var mDescribeWorkspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkspaceRequest_workspaceId}}
-var mDescribeWorkspaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkspaceResponse_workspace}}
-var mDisassociateLicenseRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateLicenseRequest_workspaceId, &sDisassociateLicenseRequest_licenseType}}
-var mDisassociateLicenseResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateLicenseResponse_workspace}}
-var mListPermissionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPermissionsRequest_maxResults, &sListPermissionsRequest_nextToken, &sListPermissionsRequest_userType, &sListPermissionsRequest_userId, &sListPermissionsRequest_groupId, &sListPermissionsRequest_workspaceId}}
-var mListPermissionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPermissionsResponse_nextToken, &sListPermissionsResponse_permissions}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mListVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVersionsRequest_maxResults, &sListVersionsRequest_nextToken, &sListVersionsRequest_workspaceId}}
-var mListVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVersionsResponse_nextToken, &sListVersionsResponse_grafanaVersions}}
-var mListWorkspaceServiceAccountsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkspaceServiceAccountsRequest_maxResults, &sListWorkspaceServiceAccountsRequest_nextToken, &sListWorkspaceServiceAccountsRequest_workspaceId}}
-var mListWorkspaceServiceAccountsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkspaceServiceAccountsResponse_nextToken, &sListWorkspaceServiceAccountsResponse_serviceAccounts, &sListWorkspaceServiceAccountsResponse_workspaceId}}
-var mListWorkspaceServiceAccountTokensRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkspaceServiceAccountTokensRequest_maxResults, &sListWorkspaceServiceAccountTokensRequest_nextToken, &sListWorkspaceServiceAccountTokensRequest_serviceAccountId, &sListWorkspaceServiceAccountTokensRequest_workspaceId}}
-var mListWorkspaceServiceAccountTokensResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkspaceServiceAccountTokensResponse_nextToken, &sListWorkspaceServiceAccountTokensResponse_serviceAccountTokens, &sListWorkspaceServiceAccountTokensResponse_serviceAccountId, &sListWorkspaceServiceAccountTokensResponse_workspaceId}}
-var mListWorkspacesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkspacesRequest_maxResults, &sListWorkspacesRequest_nextToken}}
-var mListWorkspacesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkspacesResponse_workspaces, &sListWorkspacesResponse_nextToken}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdatePermissionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePermissionsRequest_updateInstructionBatch, &sUpdatePermissionsRequest_workspaceId}}
-var mUpdatePermissionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePermissionsResponse_errors}}
-var mUpdateWorkspaceAuthenticationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWorkspaceAuthenticationRequest_workspaceId, &sUpdateWorkspaceAuthenticationRequest_authenticationProviders, &sUpdateWorkspaceAuthenticationRequest_samlConfiguration}}
-var mUpdateWorkspaceAuthenticationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWorkspaceAuthenticationResponse_authentication}}
-var mUpdateWorkspaceConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWorkspaceConfigurationRequest_configuration, &sUpdateWorkspaceConfigurationRequest_workspaceId, &sUpdateWorkspaceConfigurationRequest_grafanaVersion}}
-var mUpdateWorkspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWorkspaceRequest_accountAccessType, &sUpdateWorkspaceRequest_organizationRoleName, &sUpdateWorkspaceRequest_permissionType, &sUpdateWorkspaceRequest_stackSetName, &sUpdateWorkspaceRequest_workspaceDataSources, &sUpdateWorkspaceRequest_workspaceDescription, &sUpdateWorkspaceRequest_workspaceId, &sUpdateWorkspaceRequest_workspaceName, &sUpdateWorkspaceRequest_workspaceNotificationDestinations, &sUpdateWorkspaceRequest_workspaceOrganizationalUnits, &sUpdateWorkspaceRequest_workspaceRoleArn, &sUpdateWorkspaceRequest_vpcConfiguration, &sUpdateWorkspaceRequest_removeVpcConfiguration, &sUpdateWorkspaceRequest_networkAccessControl, &sUpdateWorkspaceRequest_removeNetworkAccessConfiguration, &sUpdateWorkspaceRequest_ipAddressType}, Hash: &hUpdateWorkspaceRequest}
-var mUpdateWorkspaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWorkspaceResponse_workspace}}
+var mrhKV = l(&seVOu)
+var meTTN = l(&s8S7e)
+var mcxmv = l(&sr063, &sZtV9, &sEyau, &spY1k, &sJIri, &s3a9J)
+var m7pIR = l(&s0aiU, &sO0rd, &shCla)
+var mknvi = l(&sSZFC)
+var mWdWz = l(&sbE2p, &soV5V)
+var mBV8Q = l(&s7LNT)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var moQ8F = l(&sHh2q)
+var mbrP8 = l(&s9RzB)
+var mqVgJ = l(&s9sk0, &sTE0B)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mbqfF = l(&sJbv9, &sMfZw)
+var mnLll = l(&s8p4h)
+var m1gjB = l(&sARIP)
+var m9VVu = l(&s6MvK, &s5p6Z)
+var mtoz0 = l(&stcKk)
+var mG0nG = l(&sg09V)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mPXl8 = l(&sOkof)
+var mnOxE = l(&sDd9l, &s0ozb)
+var m9lc7 = l(&spwEE, &s0v5u)
+var mz6W4 = l(&sBzMd, &sQ5H4, &shdm0, &sin1y, &s16QK)
+var mP7pJ = l(&s0WCH)
+var mjurT = l(&sSOFd)
+var mj2OC = l(&sPAYY, &sVBVT, &sVbUk, &sqMcj)
+var m95hN = l(&sXzZB)
+var m90Uv = l(&sPrpc, &sCMAH, &s4C83, &sOJBo, &sNI1t)
+var mW2vI = l(&sRPZP, &sd7Qm, &shh1E)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mOzZV = l(&svkqu)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mUZ4T = l(&s5i3Z, &sdHkH, &syhDh)
+var mw5Ff = l(&sEotp)
+var mrDJa = l(&skjVe, &sCFlE, &sj7c4)
+var mzbjb = l(&sjk4U)
+var mv4Z4 = l(&sIhcy, &s7IQM)
+var mPeUI = l(&sqH6q)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mMaPT = l(&smEcc, &sxgzs)
+var mKyBh = l(&sTm9U)
+var mEGXj = lh(&hEGXj, &ssnSk, &sPzyB, &sFDcz, &sxX6X, &sqrIa, &sxSl4, &sbtSv, &sQKjZ, &sshHN, &spXsB, &ssFuj, &sRZas, &s5ixt, &sM1PJ, &s1T78, &sFP8d, &sBW3N, &s4CoP, &shhy8, &sSj2m, &swezn, &s52GJ, &sowbA, &sB1fd, &skwmu, &sgWD5, &sC7a3, &sosAN)
+var mteKX = l(&sVHlg)
+var mZVbg = lh(&hZVbg, &s9BIp, &s7dim, &stfcQ, &s90f1, &sEpzh, &sEhQa, &sYd77, &spQii, &s0czi, &shO9T, &sLMM7, &s7dB0, &s09p9)
+var mA253 = l(&s5cTc, &sEzjI, &s41wf)
+var mkYOr = l(&sEqrP)
+var mNjPk = l(&sAz1I, &sy9vX, &smfkb, &sh3M3)
+var mNhJ2 = l(&s57z0, &sSM0y, &sX508)
+var myDSc = lh(&hyDSc, &sw3It, &sRjXe, &slXz9, &sSd46, &sakwd, &sMMxL, &suWwR, &sLcb4, &sqtbI, &skD2f, &sAXhj, &sdoTH, &saym4, &siRMD, &seFlE, &sfEGi, &svRLv, &saKl1, &s8Kxs)
+var mBqUB = l(&sFbX4)
+var m4RpL = l(&suTgF, &s7WX0, &sI6WG)
+var mDbjf = l(&s1U6a, &sK9e8, &sXsdI, &sAjHh)
+var mTuUR = l(&sGcPv, &sAGwj, &szBLC, &soCkN)
+var moj60 = l(&sPh6Y, &sHcbx, &s6YBF)
+var mHdgQ = l(&s1zyI, &so0mF)
+var mTb2z = l(&s9wRl, &sQpt6)
+var mDISc = l(&skrJN)
+var mZI2x = l(&s3O6n)
+var mVP5h = l(&s4ukb, &sV1NW)
+var mMHPA = l(&ssTgs, &slTuj)
+var midgu = l(&s7Jam, &scrVP, &sbpQn)
+var mlc4F = l(&sHuh8, &sqHbk, &sLmwJ)
+var m1ysZ = l(&s7qDS)
+var mR1G2 = l(&s3xo7)
+var mFKFs = l(&segm3)
+var mADas = l(&szG7u, &sUXWA)
+var m9SJK = l(&sU6Iu)
+var mIlpI = l(&sXSIM)
+var mPNDH = l(&s4xOM, &sqnmk)
+var m5cWD = l(&s38bS)
+var mIIOq = l(&sb9HQ, &sHx0W, &sbn5o, &s9Gvh, &swc0x, &sLdyW)
+var m0mUB = l(&spo9d, &sLrCO)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mQCe5 = l(&shL1B, &sKp6e, &svLlH)
+var mQ46X = l(&s08ZR, &sqDL2)
+var mVTzp = l(&sOcoA, &sXLuJ, &sAnAb)
+var mtlw3 = l(&s5OAn, &s4b5h, &sDJSG)
+var mU8Aa = l(&sA80E, &s2CEG, &sVsUg, &sobgC)
+var mpO5c = l(&sw3Nt, &sSJyx, &sQgsF, &sgEwL)
+var mm7Fb = l(&sAyfc, &sUU31)
+var m7cXO = l(&san33, &s9KIi)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mIdfa = l(&sSkTU, &sUxpK)
+var mlnJz = l(&s5u7Q)
+var mkmjM = l(&sBxOc, &stKLn, &shZp6)
+var my2e6 = l(&sCwYE)
+var mLta4 = l(&sFxin, &spFkR, &sWp8V)
+var m3850 = lh(&h3850, &sryt3, &siqtx, &srx0p, &sg2v8, &sT1X8, &sFcMo, &sYczY, &s0nTh, &syHku, &s6OqS, &sbEvW, &sAxHj, &sxnh4, &s6lPc, &sz7md, &sSMmv)
+var mxkNI = l(&s4SG2)
 
-var hWorkspaceDescription = smithy.MemberHash{Seed: 239, Slots: []uint16{
+var hEGXj = smithy.MemberHash{Seed: 239, Slots: []uint16{
 	4, 27, 0, 0, 0, 17, 0, 0, 13, 16, 0, 9, 12, 0, 7, 21, 0, 18, 19, 0, 0, 0, 24, 0,
 	8, 22, 0, 23, 1, 0, 26, 0, 0, 0, 15, 0, 25, 0, 0, 0, 0, 0, 0, 0, 0, 28, 0, 5,
 	0, 0, 0, 0, 0, 0, 11, 0, 10, 3, 14, 2, 6, 20, 0, 0,
 }}
-var hWorkspaceSummary = smithy.MemberHash{Seed: 24, Slots: []uint16{
+var hZVbg = smithy.MemberHash{Seed: 24, Slots: []uint16{
 	0, 0, 0, 12, 0, 0, 11, 0, 0, 0, 0, 0, 7, 4, 13, 6, 1, 0, 0, 10, 9, 0, 2, 0,
 	0, 0, 0, 5, 0, 3, 0, 8,
 }}
-var hCreateWorkspaceRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hyDSc = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 13, 3, 0, 0, 8, 4, 14, 0,
 	0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 19, 1, 0, 0, 0, 16, 15, 0, 0, 10, 11, 9, 0, 2,
 	0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 17, 6, 0, 0, 0,
 }}
-var hUpdateWorkspaceRequest = smithy.MemberHash{Seed: 176, Slots: []uint16{
+var h3850 = smithy.MemberHash{Seed: 176, Slots: []uint16{
 	11, 8, 0, 16, 2, 1, 10, 0, 6, 13, 0, 0, 12, 0, 0, 0, 0, 0, 15, 4, 3, 0, 9, 0,
 	5, 0, 7, 0, 0, 0, 0, 14,
 }}
 
-var sAssociateLicense = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateLicense, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateLicense})
-var sCreateWorkspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspace, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateWorkspace})
-var sCreateWorkspaceApiKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceApiKey, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateWorkspaceApiKey})
-var sCreateWorkspaceServiceAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceServiceAccount, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateWorkspaceServiceAccount})
-var sCreateWorkspaceServiceAccountToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceServiceAccountToken, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateWorkspaceServiceAccountToken})
-var sDeleteWorkspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspace, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkspace})
-var sDeleteWorkspaceApiKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceApiKey, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkspaceApiKey})
-var sDeleteWorkspaceServiceAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceServiceAccount, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkspaceServiceAccount})
-var sDeleteWorkspaceServiceAccountToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceServiceAccountToken, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkspaceServiceAccountToken})
-var sDescribeWorkspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspace, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDescribeWorkspace})
-var sDescribeWorkspaceAuthentication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceAuthentication, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDescribeWorkspaceAuthentication})
-var sDescribeWorkspaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceConfiguration, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDescribeWorkspaceConfiguration})
-var sDisassociateLicense = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateLicense, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateLicense})
-var sListPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissions, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListPermissions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVersions, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListVersions})
-var sListWorkspaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaces, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListWorkspaces})
-var sListWorkspaceServiceAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaceServiceAccounts, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListWorkspaceServiceAccounts})
-var sListWorkspaceServiceAccountTokens = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaceServiceAccountTokens, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListWorkspaceServiceAccountTokens})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdatePermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePermissions, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePermissions})
-var sUpdateWorkspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspace, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWorkspace})
-var sUpdateWorkspaceAuthentication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceAuthentication, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWorkspaceAuthentication})
-var sUpdateWorkspaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceConfiguration, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWorkspaceConfiguration})
-var s_AWSGrafanaControlPlane = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSGrafanaControlPlane, Type: smithy.ShapeTypeService, Ext: &e_AWSGrafanaControlPlane})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccountAccessType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAccessType, Type: smithy.ShapeTypeString, Ext: &e_AccountAccessType})
-var s_AllowedOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedOrganization, Type: smithy.ShapeTypeString, Ext: &e_AllowedOrganization})
-var s_AllowedOrganizations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedOrganizations, Members: &m_AllowedOrganizations, Type: smithy.ShapeTypeList, Ext: &e_AllowedOrganizations})
-var s_AllowedOrganizations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AllowedOrganization, Type: smithy.ShapeTypeString, Ext: &e_AllowedOrganizations_member})
-var s_ApiKeyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiKeyName, Type: smithy.ShapeTypeString, Ext: &e_ApiKeyName})
-var s_ApiKeyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiKeyToken, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &e_ApiKeyToken})
-var s_AssertionAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssertionAttribute, Type: smithy.ShapeTypeString, Ext: &e_AssertionAttribute})
-var sAssertionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssertionAttributes, Members: &mAssertionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eAssertionAttributes})
-var sAssertionAttributes_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AssertionAttribute, Type: smithy.ShapeTypeString, Ext: &eAssertionAttributes_name})
-var sAssertionAttributes_login = smithy.NewStaticSchema(smithy.StaticSchema{Member: "login", ID: &i_AssertionAttribute, Type: smithy.ShapeTypeString, Ext: &eAssertionAttributes_login})
-var sAssertionAttributes_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_AssertionAttribute, Type: smithy.ShapeTypeString, Ext: &eAssertionAttributes_email})
-var sAssertionAttributes_groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groups", ID: &i_AssertionAttribute, Type: smithy.ShapeTypeString, Ext: &eAssertionAttributes_groups})
-var sAssertionAttributes_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &i_AssertionAttribute, Type: smithy.ShapeTypeString, Ext: &eAssertionAttributes_role})
-var sAssertionAttributes_org = smithy.NewStaticSchema(smithy.StaticSchema{Member: "org", ID: &i_AssertionAttribute, Type: smithy.ShapeTypeString, Ext: &eAssertionAttributes_org})
-var sAuthenticationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticationDescription, Members: &mAuthenticationDescription, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationDescription})
-var sAuthenticationDescription_providers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providers", ID: &i_AuthenticationProviders, Members: &m_AuthenticationProviders, Type: smithy.ShapeTypeList, Ext: &eAuthenticationDescription_providers})
-var sAuthenticationDescription_saml = smithy.NewStaticSchema(smithy.StaticSchema{Member: "saml", ID: &iSamlAuthentication, Members: &mSamlAuthentication, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationDescription_saml})
-var sAuthenticationDescription_awsSso = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsSso", ID: &iAwsSsoAuthentication, Members: &mAwsSsoAuthentication, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationDescription_awsSso})
-var s_AuthenticationProviders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthenticationProviders, Members: &m_AuthenticationProviders, Type: smithy.ShapeTypeList, Ext: &e_AuthenticationProviders})
-var s_AuthenticationProviders_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AuthenticationProviderTypes, Type: smithy.ShapeTypeString, Ext: &e_AuthenticationProviders_member})
-var s_AuthenticationProviderTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthenticationProviderTypes, Type: smithy.ShapeTypeString, Ext: &e_AuthenticationProviderTypes})
-var sAuthenticationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticationSummary, Members: &mAuthenticationSummary, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationSummary})
-var sAuthenticationSummary_providers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providers", ID: &i_AuthenticationProviders, Members: &m_AuthenticationProviders, Type: smithy.ShapeTypeList, Ext: &eAuthenticationSummary_providers})
-var sAuthenticationSummary_samlConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "samlConfigurationStatus", ID: &i_SamlConfigurationStatus, Type: smithy.ShapeTypeString, Ext: &eAuthenticationSummary_samlConfigurationStatus})
-var sAwsSsoAuthentication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAwsSsoAuthentication, Members: &mAwsSsoAuthentication, Type: smithy.ShapeTypeStructure, Ext: &eAwsSsoAuthentication})
-var sAwsSsoAuthentication_ssoClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ssoClientId", ID: &i_SSOClientId, Type: smithy.ShapeTypeString, Ext: &eAwsSsoAuthentication_ssoClientId})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_DataSourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSourceType, Type: smithy.ShapeTypeString, Ext: &e_DataSourceType})
-var s_DataSourceTypesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSourceTypesList, Members: &m_DataSourceTypesList, Type: smithy.ShapeTypeList, Ext: &e_DataSourceTypesList})
-var s_DataSourceTypesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DataSourceType, Type: smithy.ShapeTypeString, Ext: &e_DataSourceTypesList_member})
-var s_DegradedWorkspaceReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DegradedWorkspaceReason, Type: smithy.ShapeTypeString, Ext: &e_DegradedWorkspaceReason})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &e_Endpoint})
-var s_GrafanaToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrafanaToken, Type: smithy.ShapeTypeString, Ext: &e_GrafanaToken})
-var s_GrafanaVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrafanaVersion, Type: smithy.ShapeTypeString, Ext: &e_GrafanaVersion})
-var s_GrafanaVersionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrafanaVersionList, Members: &m_GrafanaVersionList, Type: smithy.ShapeTypeList, Ext: &e_GrafanaVersionList})
-var s_GrafanaVersionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GrafanaVersion, Type: smithy.ShapeTypeString, Ext: &e_GrafanaVersionList_member})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var sIdpMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdpMetadata, Members: &mIdpMetadata, Type: smithy.ShapeTypeUnion, Ext: &eIdpMetadata})
-var sIdpMetadata_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_IdpMetadataUrl, Type: smithy.ShapeTypeString, Ext: &eIdpMetadata_url})
-var sIdpMetadata_xml = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xml", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIdpMetadata_xml})
-var s_IdpMetadataUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdpMetadataUrl, Type: smithy.ShapeTypeString, Ext: &e_IdpMetadataUrl})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t29, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var s_IPAddressType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IPAddressType, Type: smithy.ShapeTypeString, Ext: &e_IPAddressType})
-var s_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyId})
-var s_LicenseType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseType, Type: smithy.ShapeTypeString, Ext: &e_LicenseType})
-var s_LoginValidityDuration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoginValidityDuration, Type: smithy.ShapeTypeInteger, Ext: &e_LoginValidityDuration})
-var sNetworkAccessConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkAccessConfiguration, Members: &mNetworkAccessConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkAccessConfiguration})
-var sNetworkAccessConfiguration_prefixListIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefixListIds", ID: &i_PrefixListIds, Members: &m_PrefixListIds, Type: smithy.ShapeTypeList, Ext: &eNetworkAccessConfiguration_prefixListIds})
-var sNetworkAccessConfiguration_vpceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpceIds", ID: &i_VpceIds, Members: &m_VpceIds, Type: smithy.ShapeTypeList, Ext: &eNetworkAccessConfiguration_vpceIds})
-var s_NotificationDestinationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationDestinationsList, Members: &m_NotificationDestinationsList, Type: smithy.ShapeTypeList, Ext: &e_NotificationDestinationsList})
-var s_NotificationDestinationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NotificationDestinationType, Type: smithy.ShapeTypeString, Ext: &e_NotificationDestinationsList_member})
-var s_NotificationDestinationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationDestinationType, Type: smithy.ShapeTypeString, Ext: &e_NotificationDestinationType})
-var s_OrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnit, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnit})
-var s_OrganizationalUnitList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitList, Members: &m_OrganizationalUnitList, Traits: &t26, Type: smithy.ShapeTypeList, Ext: &e_OrganizationalUnitList})
-var s_OrganizationalUnitList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OrganizationalUnit, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitList_member})
-var s_OrganizationRoleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationRoleName, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &e_OrganizationRoleName})
-var s_OverridableConfigurationJson = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OverridableConfigurationJson, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &e_OverridableConfigurationJson})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sPermissionEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermissionEntry, Members: &mPermissionEntry, Type: smithy.ShapeTypeStructure, Ext: &ePermissionEntry})
-var sPermissionEntry_user = smithy.NewStaticSchema(smithy.StaticSchema{Member: "user", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &ePermissionEntry_user})
-var sPermissionEntry_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &ePermissionEntry_role})
-var s_PermissionEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionEntryList, Members: &m_PermissionEntryList, Type: smithy.ShapeTypeList, Ext: &e_PermissionEntryList})
-var s_PermissionEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPermissionEntry, Members: &mPermissionEntry, Type: smithy.ShapeTypeStructure, Ext: &e_PermissionEntryList_member})
-var s_PermissionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionType, Type: smithy.ShapeTypeString, Ext: &e_PermissionType})
-var s_PrefixListId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrefixListId, Type: smithy.ShapeTypeString, Ext: &e_PrefixListId})
-var s_PrefixListIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrefixListIds, Members: &m_PrefixListIds, Type: smithy.ShapeTypeList, Ext: &e_PrefixListIds})
-var s_PrefixListIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PrefixListId, Type: smithy.ShapeTypeString, Ext: &e_PrefixListIds_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_Role = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &e_Role})
-var s_RoleValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleValue, Type: smithy.ShapeTypeString, Ext: &e_RoleValue})
-var s_RoleValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleValueList, Members: &m_RoleValueList, Traits: &t26, Type: smithy.ShapeTypeList, Ext: &e_RoleValueList})
-var s_RoleValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RoleValue, Type: smithy.ShapeTypeString, Ext: &e_RoleValueList_member})
-var sRoleValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoleValues, Members: &mRoleValues, Type: smithy.ShapeTypeStructure, Ext: &eRoleValues})
-var sRoleValues_editor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "editor", ID: &i_RoleValueList, Members: &m_RoleValueList, Traits: &t32, Type: smithy.ShapeTypeList, Ext: &eRoleValues_editor})
-var sRoleValues_admin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "admin", ID: &i_RoleValueList, Members: &m_RoleValueList, Traits: &t32, Type: smithy.ShapeTypeList, Ext: &eRoleValues_admin})
-var sSamlAuthentication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSamlAuthentication, Members: &mSamlAuthentication, Type: smithy.ShapeTypeStructure, Ext: &eSamlAuthentication})
-var sSamlAuthentication_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_SamlConfigurationStatus, Type: smithy.ShapeTypeString, Ext: &eSamlAuthentication_status})
-var sSamlAuthentication_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iSamlConfiguration, Members: &mSamlConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSamlAuthentication_configuration})
-var sSamlConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSamlConfiguration, Members: &mSamlConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSamlConfiguration})
-var sSamlConfiguration_idpMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idpMetadata", ID: &iIdpMetadata, Members: &mIdpMetadata, Type: smithy.ShapeTypeUnion, Ext: &eSamlConfiguration_idpMetadata})
-var sSamlConfiguration_assertionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assertionAttributes", ID: &iAssertionAttributes, Members: &mAssertionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eSamlConfiguration_assertionAttributes})
-var sSamlConfiguration_roleValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleValues", ID: &iRoleValues, Members: &mRoleValues, Type: smithy.ShapeTypeStructure, Ext: &eSamlConfiguration_roleValues})
-var sSamlConfiguration_allowedOrganizations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedOrganizations", ID: &i_AllowedOrganizations, Members: &m_AllowedOrganizations, Type: smithy.ShapeTypeList, Ext: &eSamlConfiguration_allowedOrganizations})
-var sSamlConfiguration_loginValidityDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loginValidityDuration", ID: &i_LoginValidityDuration, Type: smithy.ShapeTypeInteger, Ext: &eSamlConfiguration_loginValidityDuration})
-var s_SamlConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SamlConfigurationStatus, Type: smithy.ShapeTypeString, Ext: &e_SamlConfigurationStatus})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var s_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIds})
-var s_SecurityGroupIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIds_member})
-var s_ServiceAccountList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceAccountList, Members: &m_ServiceAccountList, Type: smithy.ShapeTypeList, Ext: &e_ServiceAccountList})
-var s_ServiceAccountList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceAccountSummary, Members: &mServiceAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceAccountList_member})
-var s_ServiceAccountName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceAccountName, Type: smithy.ShapeTypeString, Ext: &e_ServiceAccountName})
-var sServiceAccountSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceAccountSummary, Members: &mServiceAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceAccountSummary})
-var sServiceAccountSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAccountSummary_id})
-var sServiceAccountSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAccountSummary_name})
-var sServiceAccountSummary_isDisabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isDisabled", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAccountSummary_isDisabled})
-var sServiceAccountSummary_grafanaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaRole", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &eServiceAccountSummary_grafanaRole})
-var s_ServiceAccountTokenKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceAccountTokenKey, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &e_ServiceAccountTokenKey})
-var s_ServiceAccountTokenList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceAccountTokenList, Members: &m_ServiceAccountTokenList, Type: smithy.ShapeTypeList, Ext: &e_ServiceAccountTokenList})
-var s_ServiceAccountTokenList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceAccountTokenSummary, Members: &mServiceAccountTokenSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceAccountTokenList_member})
-var s_ServiceAccountTokenName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceAccountTokenName, Type: smithy.ShapeTypeString, Ext: &e_ServiceAccountTokenName})
-var sServiceAccountTokenSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceAccountTokenSummary, Members: &mServiceAccountTokenSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceAccountTokenSummary})
-var sServiceAccountTokenSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAccountTokenSummary_id})
-var sServiceAccountTokenSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAccountTokenSummary_name})
-var sServiceAccountTokenSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceAccountTokenSummary_createdAt})
-var sServiceAccountTokenSummary_expiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceAccountTokenSummary_expiresAt})
-var sServiceAccountTokenSummary_lastUsedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUsedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceAccountTokenSummary_lastUsedAt})
-var sServiceAccountTokenSummaryWithKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceAccountTokenSummaryWithKey, Members: &mServiceAccountTokenSummaryWithKey, Type: smithy.ShapeTypeStructure, Ext: &eServiceAccountTokenSummaryWithKey})
-var sServiceAccountTokenSummaryWithKey_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAccountTokenSummaryWithKey_id})
-var sServiceAccountTokenSummaryWithKey_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAccountTokenSummaryWithKey_name})
-var sServiceAccountTokenSummaryWithKey_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ServiceAccountTokenKey, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eServiceAccountTokenSummaryWithKey_key})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_SSOClientId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SSOClientId, Type: smithy.ShapeTypeString, Ext: &e_SSOClientId})
-var s_SsoId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SsoId, Type: smithy.ShapeTypeString, Ext: &e_SsoId})
-var s_StackSetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StackSetName, Type: smithy.ShapeTypeString, Ext: &e_StackSetName})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var s_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &e_SubnetIds})
-var s_SubnetIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetIds_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t29, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_UpdateAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateAction, Type: smithy.ShapeTypeString, Ext: &e_UpdateAction})
-var sUpdateError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateError, Members: &mUpdateError, Type: smithy.ShapeTypeStructure, Ext: &eUpdateError})
-var sUpdateError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateError_code})
-var sUpdateError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateError_message})
-var sUpdateError_causedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "causedBy", ID: &iUpdateInstruction, Members: &mUpdateInstruction, Type: smithy.ShapeTypeStructure, Ext: &eUpdateError_causedBy})
-var s_UpdateErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateErrorList, Members: &m_UpdateErrorList, Type: smithy.ShapeTypeList, Ext: &e_UpdateErrorList})
-var s_UpdateErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateError, Members: &mUpdateError, Type: smithy.ShapeTypeStructure, Ext: &e_UpdateErrorList_member})
-var sUpdateInstruction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstruction, Members: &mUpdateInstruction, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstruction})
-var sUpdateInstruction_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_UpdateAction, Type: smithy.ShapeTypeString, Ext: &eUpdateInstruction_action})
-var sUpdateInstruction_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &eUpdateInstruction_role})
-var sUpdateInstruction_users = smithy.NewStaticSchema(smithy.StaticSchema{Member: "users", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eUpdateInstruction_users})
-var s_UpdateInstructionBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateInstructionBatch, Members: &m_UpdateInstructionBatch, Type: smithy.ShapeTypeList, Ext: &e_UpdateInstructionBatch})
-var s_UpdateInstructionBatch_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateInstruction, Members: &mUpdateInstruction, Type: smithy.ShapeTypeStructure, Ext: &e_UpdateInstructionBatch_member})
-var sUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eUser})
-var sUser_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_SsoId, Type: smithy.ShapeTypeString, Ext: &eUser_id})
-var sUser_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_UserType, Type: smithy.ShapeTypeString, Ext: &eUser_type})
-var s_UserList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &e_UserList})
-var s_UserList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &e_UserList_member})
-var s_UserType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserType, Type: smithy.ShapeTypeString, Ext: &e_UserType})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var sVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eVpcConfiguration})
-var sVpcConfiguration_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eVpcConfiguration_securityGroupIds})
-var sVpcConfiguration_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eVpcConfiguration_subnetIds})
-var s_VpceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpceId, Type: smithy.ShapeTypeString, Ext: &e_VpceId})
-var s_VpceIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpceIds, Members: &m_VpceIds, Type: smithy.ShapeTypeList, Ext: &e_VpceIds})
-var s_VpceIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_VpceId, Type: smithy.ShapeTypeString, Ext: &e_VpceIds_member})
-var sWorkspaceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkspaceDescription, Members: &mWorkspaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceDescription})
-var sWorkspaceDescription_accountAccessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountAccessType", ID: &i_AccountAccessType, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_accountAccessType})
-var sWorkspaceDescription_created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "created", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkspaceDescription_created})
-var sWorkspaceDescription_dataSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSources", ID: &i_DataSourceTypesList, Members: &m_DataSourceTypesList, Type: smithy.ShapeTypeList, Ext: &eWorkspaceDescription_dataSources})
-var sWorkspaceDescription_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_description})
-var sWorkspaceDescription_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_endpoint})
-var sWorkspaceDescription_grafanaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaVersion", ID: &i_GrafanaVersion, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_grafanaVersion})
-var sWorkspaceDescription_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_id})
-var sWorkspaceDescription_modified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modified", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkspaceDescription_modified})
-var sWorkspaceDescription_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_WorkspaceName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_name})
-var sWorkspaceDescription_organizationRoleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationRoleName", ID: &i_OrganizationRoleName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_organizationRoleName})
-var sWorkspaceDescription_notificationDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationDestinations", ID: &i_NotificationDestinationsList, Members: &m_NotificationDestinationsList, Type: smithy.ShapeTypeList, Ext: &eWorkspaceDescription_notificationDestinations})
-var sWorkspaceDescription_organizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnits", ID: &i_OrganizationalUnitList, Members: &m_OrganizationalUnitList, Traits: &t32, Type: smithy.ShapeTypeList, Ext: &eWorkspaceDescription_organizationalUnits})
-var sWorkspaceDescription_permissionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permissionType", ID: &i_PermissionType, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_permissionType})
-var sWorkspaceDescription_stackSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stackSetName", ID: &i_StackSetName, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_stackSetName})
-var sWorkspaceDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_WorkspaceStatus, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_status})
-var sWorkspaceDescription_workspaceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceRoleArn", ID: &i_IamRoleArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_workspaceRoleArn})
-var sWorkspaceDescription_licenseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licenseType", ID: &i_LicenseType, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_licenseType})
-var sWorkspaceDescription_freeTrialConsumed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "freeTrialConsumed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkspaceDescription_freeTrialConsumed})
-var sWorkspaceDescription_licenseExpiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licenseExpiration", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkspaceDescription_licenseExpiration})
-var sWorkspaceDescription_freeTrialExpiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "freeTrialExpiration", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkspaceDescription_freeTrialExpiration})
-var sWorkspaceDescription_authentication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authentication", ID: &iAuthenticationSummary, Members: &mAuthenticationSummary, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceDescription_authentication})
-var sWorkspaceDescription_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eWorkspaceDescription_tags})
-var sWorkspaceDescription_vpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfiguration", ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceDescription_vpcConfiguration})
-var sWorkspaceDescription_networkAccessControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkAccessControl", ID: &iNetworkAccessConfiguration, Members: &mNetworkAccessConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceDescription_networkAccessControl})
-var sWorkspaceDescription_grafanaToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaToken", ID: &i_GrafanaToken, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_grafanaToken})
-var sWorkspaceDescription_ipAddressType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipAddressType", ID: &i_IPAddressType, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_ipAddressType})
-var sWorkspaceDescription_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_kmsKeyId})
-var sWorkspaceDescription_degradedWorkspaceReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "degradedWorkspaceReason", ID: &i_DegradedWorkspaceReason, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_degradedWorkspaceReason})
-var s_WorkspaceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &e_WorkspaceId})
-var s_WorkspaceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceList, Members: &m_WorkspaceList, Type: smithy.ShapeTypeList, Ext: &e_WorkspaceList})
-var s_WorkspaceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkspaceSummary, Members: &mWorkspaceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_WorkspaceList_member})
-var s_WorkspaceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceName, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &e_WorkspaceName})
-var s_WorkspaceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceStatus, Type: smithy.ShapeTypeString, Ext: &e_WorkspaceStatus})
-var sWorkspaceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkspaceSummary, Members: &mWorkspaceSummary, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceSummary})
-var sWorkspaceSummary_created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "created", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkspaceSummary_created})
-var sWorkspaceSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_description})
-var sWorkspaceSummary_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_endpoint})
-var sWorkspaceSummary_grafanaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaVersion", ID: &i_GrafanaVersion, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_grafanaVersion})
-var sWorkspaceSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_id})
-var sWorkspaceSummary_modified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modified", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkspaceSummary_modified})
-var sWorkspaceSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_WorkspaceName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_name})
-var sWorkspaceSummary_notificationDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationDestinations", ID: &i_NotificationDestinationsList, Members: &m_NotificationDestinationsList, Type: smithy.ShapeTypeList, Ext: &eWorkspaceSummary_notificationDestinations})
-var sWorkspaceSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_WorkspaceStatus, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_status})
-var sWorkspaceSummary_authentication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authentication", ID: &iAuthenticationSummary, Members: &mAuthenticationSummary, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceSummary_authentication})
-var sWorkspaceSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eWorkspaceSummary_tags})
-var sWorkspaceSummary_licenseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licenseType", ID: &i_LicenseType, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_licenseType})
-var sWorkspaceSummary_grafanaToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaToken", ID: &i_GrafanaToken, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_grafanaToken})
-var sAssociateLicenseRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateLicenseRequest, Members: &mAssociateLicenseRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateLicenseRequest})
-var sAssociateLicenseRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eAssociateLicenseRequest_workspaceId})
-var sAssociateLicenseRequest_licenseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licenseType", ID: &i_LicenseType, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eAssociateLicenseRequest_licenseType})
-var sAssociateLicenseRequest_grafanaToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaToken", ID: &i_GrafanaToken, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eAssociateLicenseRequest_grafanaToken})
-var sAssociateLicenseResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateLicenseResponse, Members: &mAssociateLicenseResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateLicenseResponse})
-var sAssociateLicenseResponse_workspace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspace", ID: &iWorkspaceDescription, Members: &mWorkspaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eAssociateLicenseResponse_workspace})
-var sCreateWorkspaceApiKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceApiKeyRequest, Members: &mCreateWorkspaceApiKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceApiKeyRequest})
-var sCreateWorkspaceApiKeyRequest_keyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyName", ID: &i_ApiKeyName, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceApiKeyRequest_keyName})
-var sCreateWorkspaceApiKeyRequest_keyRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyRole", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceApiKeyRequest_keyRole})
-var sCreateWorkspaceApiKeyRequest_secondsToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondsToLive", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateWorkspaceApiKeyRequest_secondsToLive})
-var sCreateWorkspaceApiKeyRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceApiKeyRequest_workspaceId})
-var sCreateWorkspaceApiKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceApiKeyResponse, Members: &mCreateWorkspaceApiKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceApiKeyResponse})
-var sCreateWorkspaceApiKeyResponse_keyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyName", ID: &i_ApiKeyName, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceApiKeyResponse_keyName})
-var sCreateWorkspaceApiKeyResponse_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ApiKeyToken, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceApiKeyResponse_key})
-var sCreateWorkspaceApiKeyResponse_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceApiKeyResponse_workspaceId})
-var sCreateWorkspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceRequest, Members: &mCreateWorkspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceRequest})
-var sCreateWorkspaceRequest_accountAccessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountAccessType", ID: &i_AccountAccessType, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_accountAccessType})
-var sCreateWorkspaceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_clientToken})
-var sCreateWorkspaceRequest_organizationRoleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationRoleName", ID: &i_OrganizationRoleName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_organizationRoleName})
-var sCreateWorkspaceRequest_permissionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permissionType", ID: &i_PermissionType, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_permissionType})
-var sCreateWorkspaceRequest_stackSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stackSetName", ID: &i_StackSetName, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_stackSetName})
-var sCreateWorkspaceRequest_workspaceDataSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceDataSources", ID: &i_DataSourceTypesList, Members: &m_DataSourceTypesList, Type: smithy.ShapeTypeList, Ext: &eCreateWorkspaceRequest_workspaceDataSources})
-var sCreateWorkspaceRequest_workspaceDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceDescription", ID: &i_Description, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_workspaceDescription})
-var sCreateWorkspaceRequest_workspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceName", ID: &i_WorkspaceName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_workspaceName})
-var sCreateWorkspaceRequest_workspaceNotificationDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceNotificationDestinations", ID: &i_NotificationDestinationsList, Members: &m_NotificationDestinationsList, Type: smithy.ShapeTypeList, Ext: &eCreateWorkspaceRequest_workspaceNotificationDestinations})
-var sCreateWorkspaceRequest_workspaceOrganizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceOrganizationalUnits", ID: &i_OrganizationalUnitList, Members: &m_OrganizationalUnitList, Traits: &t32, Type: smithy.ShapeTypeList, Ext: &eCreateWorkspaceRequest_workspaceOrganizationalUnits})
-var sCreateWorkspaceRequest_workspaceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceRoleArn", ID: &i_IamRoleArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_workspaceRoleArn})
-var sCreateWorkspaceRequest_authenticationProviders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authenticationProviders", ID: &i_AuthenticationProviders, Members: &m_AuthenticationProviders, Type: smithy.ShapeTypeList, Ext: &eCreateWorkspaceRequest_authenticationProviders})
-var sCreateWorkspaceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateWorkspaceRequest_tags})
-var sCreateWorkspaceRequest_vpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfiguration", ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceRequest_vpcConfiguration})
-var sCreateWorkspaceRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_OverridableConfigurationJson, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_configuration})
-var sCreateWorkspaceRequest_networkAccessControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkAccessControl", ID: &iNetworkAccessConfiguration, Members: &mNetworkAccessConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceRequest_networkAccessControl})
-var sCreateWorkspaceRequest_grafanaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaVersion", ID: &i_GrafanaVersion, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_grafanaVersion})
-var sCreateWorkspaceRequest_ipAddressType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipAddressType", ID: &i_IPAddressType, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_ipAddressType})
-var sCreateWorkspaceRequest_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_kmsKeyId})
-var sCreateWorkspaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceResponse, Members: &mCreateWorkspaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceResponse})
-var sCreateWorkspaceResponse_workspace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspace", ID: &iWorkspaceDescription, Members: &mWorkspaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceResponse_workspace})
-var sCreateWorkspaceServiceAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceServiceAccountRequest, Members: &mCreateWorkspaceServiceAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceServiceAccountRequest})
-var sCreateWorkspaceServiceAccountRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ServiceAccountName, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountRequest_name})
-var sCreateWorkspaceServiceAccountRequest_grafanaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaRole", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountRequest_grafanaRole})
-var sCreateWorkspaceServiceAccountRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountRequest_workspaceId})
-var sCreateWorkspaceServiceAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceServiceAccountResponse, Members: &mCreateWorkspaceServiceAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceServiceAccountResponse})
-var sCreateWorkspaceServiceAccountResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountResponse_id})
-var sCreateWorkspaceServiceAccountResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountResponse_name})
-var sCreateWorkspaceServiceAccountResponse_grafanaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaRole", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountResponse_grafanaRole})
-var sCreateWorkspaceServiceAccountResponse_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountResponse_workspaceId})
-var sCreateWorkspaceServiceAccountTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceServiceAccountTokenRequest, Members: &mCreateWorkspaceServiceAccountTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceServiceAccountTokenRequest})
-var sCreateWorkspaceServiceAccountTokenRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ServiceAccountTokenName, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountTokenRequest_name})
-var sCreateWorkspaceServiceAccountTokenRequest_secondsToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondsToLive", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateWorkspaceServiceAccountTokenRequest_secondsToLive})
-var sCreateWorkspaceServiceAccountTokenRequest_serviceAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccountId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountTokenRequest_serviceAccountId})
-var sCreateWorkspaceServiceAccountTokenRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountTokenRequest_workspaceId})
-var sCreateWorkspaceServiceAccountTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceServiceAccountTokenResponse, Members: &mCreateWorkspaceServiceAccountTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceServiceAccountTokenResponse})
-var sCreateWorkspaceServiceAccountTokenResponse_serviceAccountToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccountToken", ID: &iServiceAccountTokenSummaryWithKey, Members: &mServiceAccountTokenSummaryWithKey, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceServiceAccountTokenResponse_serviceAccountToken})
-var sCreateWorkspaceServiceAccountTokenResponse_serviceAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountTokenResponse_serviceAccountId})
-var sCreateWorkspaceServiceAccountTokenResponse_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceServiceAccountTokenResponse_workspaceId})
-var sDeleteWorkspaceApiKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceApiKeyRequest, Members: &mDeleteWorkspaceApiKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceApiKeyRequest})
-var sDeleteWorkspaceApiKeyRequest_keyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyName", ID: &i_ApiKeyName, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceApiKeyRequest_keyName})
-var sDeleteWorkspaceApiKeyRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceApiKeyRequest_workspaceId})
-var sDeleteWorkspaceApiKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceApiKeyResponse, Members: &mDeleteWorkspaceApiKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceApiKeyResponse})
-var sDeleteWorkspaceApiKeyResponse_keyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyName", ID: &i_ApiKeyName, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceApiKeyResponse_keyName})
-var sDeleteWorkspaceApiKeyResponse_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceApiKeyResponse_workspaceId})
-var sDeleteWorkspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceRequest, Members: &mDeleteWorkspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceRequest})
-var sDeleteWorkspaceRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceRequest_workspaceId})
-var sDeleteWorkspaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceResponse, Members: &mDeleteWorkspaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceResponse})
-var sDeleteWorkspaceResponse_workspace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspace", ID: &iWorkspaceDescription, Members: &mWorkspaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceResponse_workspace})
-var sDeleteWorkspaceServiceAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceServiceAccountRequest, Members: &mDeleteWorkspaceServiceAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceServiceAccountRequest})
-var sDeleteWorkspaceServiceAccountRequest_serviceAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccountId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceServiceAccountRequest_serviceAccountId})
-var sDeleteWorkspaceServiceAccountRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceServiceAccountRequest_workspaceId})
-var sDeleteWorkspaceServiceAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceServiceAccountResponse, Members: &mDeleteWorkspaceServiceAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceServiceAccountResponse})
-var sDeleteWorkspaceServiceAccountResponse_serviceAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceServiceAccountResponse_serviceAccountId})
-var sDeleteWorkspaceServiceAccountResponse_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceServiceAccountResponse_workspaceId})
-var sDeleteWorkspaceServiceAccountTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceServiceAccountTokenRequest, Members: &mDeleteWorkspaceServiceAccountTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceServiceAccountTokenRequest})
-var sDeleteWorkspaceServiceAccountTokenRequest_tokenId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceServiceAccountTokenRequest_tokenId})
-var sDeleteWorkspaceServiceAccountTokenRequest_serviceAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccountId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceServiceAccountTokenRequest_serviceAccountId})
-var sDeleteWorkspaceServiceAccountTokenRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceServiceAccountTokenRequest_workspaceId})
-var sDeleteWorkspaceServiceAccountTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceServiceAccountTokenResponse, Members: &mDeleteWorkspaceServiceAccountTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceServiceAccountTokenResponse})
-var sDeleteWorkspaceServiceAccountTokenResponse_tokenId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceServiceAccountTokenResponse_tokenId})
-var sDeleteWorkspaceServiceAccountTokenResponse_serviceAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceServiceAccountTokenResponse_serviceAccountId})
-var sDeleteWorkspaceServiceAccountTokenResponse_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceServiceAccountTokenResponse_workspaceId})
-var sDescribeWorkspaceAuthenticationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceAuthenticationRequest, Members: &mDescribeWorkspaceAuthenticationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceAuthenticationRequest})
-var sDescribeWorkspaceAuthenticationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkspaceAuthenticationRequest_workspaceId})
-var sDescribeWorkspaceAuthenticationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceAuthenticationResponse, Members: &mDescribeWorkspaceAuthenticationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceAuthenticationResponse})
-var sDescribeWorkspaceAuthenticationResponse_authentication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authentication", ID: &iAuthenticationDescription, Members: &mAuthenticationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceAuthenticationResponse_authentication})
-var sDescribeWorkspaceConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceConfigurationRequest, Members: &mDescribeWorkspaceConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceConfigurationRequest})
-var sDescribeWorkspaceConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkspaceConfigurationRequest_workspaceId})
-var sDescribeWorkspaceConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceConfigurationResponse, Members: &mDescribeWorkspaceConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceConfigurationResponse})
-var sDescribeWorkspaceConfigurationResponse_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_OverridableConfigurationJson, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkspaceConfigurationResponse_configuration})
-var sDescribeWorkspaceConfigurationResponse_grafanaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaVersion", ID: &i_GrafanaVersion, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkspaceConfigurationResponse_grafanaVersion})
-var sDescribeWorkspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceRequest, Members: &mDescribeWorkspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceRequest})
-var sDescribeWorkspaceRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkspaceRequest_workspaceId})
-var sDescribeWorkspaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceResponse, Members: &mDescribeWorkspaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceResponse})
-var sDescribeWorkspaceResponse_workspace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspace", ID: &iWorkspaceDescription, Members: &mWorkspaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceResponse_workspace})
-var sDisassociateLicenseRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateLicenseRequest, Members: &mDisassociateLicenseRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateLicenseRequest})
-var sDisassociateLicenseRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDisassociateLicenseRequest_workspaceId})
-var sDisassociateLicenseRequest_licenseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licenseType", ID: &i_LicenseType, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDisassociateLicenseRequest_licenseType})
-var sDisassociateLicenseResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateLicenseResponse, Members: &mDisassociateLicenseResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateLicenseResponse})
-var sDisassociateLicenseResponse_workspace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspace", ID: &iWorkspaceDescription, Members: &mWorkspaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateLicenseResponse_workspace})
-var sListPermissionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionsRequest, Members: &mListPermissionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPermissionsRequest})
-var sListPermissionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListPermissionsRequest_maxResults})
-var sListPermissionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListPermissionsRequest_nextToken})
-var sListPermissionsRequest_userType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userType", ID: &i_UserType, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListPermissionsRequest_userType})
-var sListPermissionsRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_SsoId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eListPermissionsRequest_userId})
-var sListPermissionsRequest_groupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupId", ID: &i_SsoId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListPermissionsRequest_groupId})
-var sListPermissionsRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListPermissionsRequest_workspaceId})
-var sListPermissionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionsResponse, Members: &mListPermissionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPermissionsResponse})
-var sListPermissionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPermissionsResponse_nextToken})
-var sListPermissionsResponse_permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permissions", ID: &i_PermissionEntryList, Members: &m_PermissionEntryList, Type: smithy.ShapeTypeList, Ext: &eListPermissionsResponse_permissions})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sListVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVersionsRequest, Members: &mListVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVersionsRequest})
-var sListVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListVersionsRequest_maxResults})
-var sListVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListVersionsRequest_nextToken})
-var sListVersionsRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListVersionsRequest_workspaceId})
-var sListVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVersionsResponse, Members: &mListVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVersionsResponse})
-var sListVersionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListVersionsResponse_nextToken})
-var sListVersionsResponse_grafanaVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaVersions", ID: &i_GrafanaVersionList, Members: &m_GrafanaVersionList, Type: smithy.ShapeTypeList, Ext: &eListVersionsResponse_grafanaVersions})
-var sListWorkspaceServiceAccountsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaceServiceAccountsRequest, Members: &mListWorkspaceServiceAccountsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWorkspaceServiceAccountsRequest})
-var sListWorkspaceServiceAccountsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListWorkspaceServiceAccountsRequest_maxResults})
-var sListWorkspaceServiceAccountsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceServiceAccountsRequest_nextToken})
-var sListWorkspaceServiceAccountsRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceServiceAccountsRequest_workspaceId})
-var sListWorkspaceServiceAccountsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaceServiceAccountsResponse, Members: &mListWorkspaceServiceAccountsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWorkspaceServiceAccountsResponse})
-var sListWorkspaceServiceAccountsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceServiceAccountsResponse_nextToken})
-var sListWorkspaceServiceAccountsResponse_serviceAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccounts", ID: &i_ServiceAccountList, Members: &m_ServiceAccountList, Type: smithy.ShapeTypeList, Ext: &eListWorkspaceServiceAccountsResponse_serviceAccounts})
-var sListWorkspaceServiceAccountsResponse_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceServiceAccountsResponse_workspaceId})
-var sListWorkspaceServiceAccountTokensRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaceServiceAccountTokensRequest, Members: &mListWorkspaceServiceAccountTokensRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWorkspaceServiceAccountTokensRequest})
-var sListWorkspaceServiceAccountTokensRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListWorkspaceServiceAccountTokensRequest_maxResults})
-var sListWorkspaceServiceAccountTokensRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceServiceAccountTokensRequest_nextToken})
-var sListWorkspaceServiceAccountTokensRequest_serviceAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccountId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceServiceAccountTokensRequest_serviceAccountId})
-var sListWorkspaceServiceAccountTokensRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceServiceAccountTokensRequest_workspaceId})
-var sListWorkspaceServiceAccountTokensResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaceServiceAccountTokensResponse, Members: &mListWorkspaceServiceAccountTokensResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWorkspaceServiceAccountTokensResponse})
-var sListWorkspaceServiceAccountTokensResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceServiceAccountTokensResponse_nextToken})
-var sListWorkspaceServiceAccountTokensResponse_serviceAccountTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccountTokens", ID: &i_ServiceAccountTokenList, Members: &m_ServiceAccountTokenList, Type: smithy.ShapeTypeList, Ext: &eListWorkspaceServiceAccountTokensResponse_serviceAccountTokens})
-var sListWorkspaceServiceAccountTokensResponse_serviceAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceServiceAccountTokensResponse_serviceAccountId})
-var sListWorkspaceServiceAccountTokensResponse_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceServiceAccountTokensResponse_workspaceId})
-var sListWorkspacesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspacesRequest, Members: &mListWorkspacesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWorkspacesRequest})
-var sListWorkspacesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListWorkspacesRequest_maxResults})
-var sListWorkspacesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListWorkspacesRequest_nextToken})
-var sListWorkspacesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspacesResponse, Members: &mListWorkspacesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWorkspacesResponse})
-var sListWorkspacesResponse_workspaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaces", ID: &i_WorkspaceList, Members: &m_WorkspaceList, Type: smithy.ShapeTypeList, Ext: &eListWorkspacesResponse_workspaces})
-var sListWorkspacesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListWorkspacesResponse_nextToken})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t45, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdatePermissionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePermissionsRequest, Members: &mUpdatePermissionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePermissionsRequest})
-var sUpdatePermissionsRequest_updateInstructionBatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateInstructionBatch", ID: &i_UpdateInstructionBatch, Members: &m_UpdateInstructionBatch, Type: smithy.ShapeTypeList, Ext: &eUpdatePermissionsRequest_updateInstructionBatch})
-var sUpdatePermissionsRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUpdatePermissionsRequest_workspaceId})
-var sUpdatePermissionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePermissionsResponse, Members: &mUpdatePermissionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePermissionsResponse})
-var sUpdatePermissionsResponse_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_UpdateErrorList, Members: &m_UpdateErrorList, Type: smithy.ShapeTypeList, Ext: &eUpdatePermissionsResponse_errors})
-var sUpdateWorkspaceAuthenticationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceAuthenticationRequest, Members: &mUpdateWorkspaceAuthenticationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceAuthenticationRequest})
-var sUpdateWorkspaceAuthenticationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceAuthenticationRequest_workspaceId})
-var sUpdateWorkspaceAuthenticationRequest_authenticationProviders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authenticationProviders", ID: &i_AuthenticationProviders, Members: &m_AuthenticationProviders, Type: smithy.ShapeTypeList, Ext: &eUpdateWorkspaceAuthenticationRequest_authenticationProviders})
-var sUpdateWorkspaceAuthenticationRequest_samlConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "samlConfiguration", ID: &iSamlConfiguration, Members: &mSamlConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceAuthenticationRequest_samlConfiguration})
-var sUpdateWorkspaceAuthenticationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceAuthenticationResponse, Members: &mUpdateWorkspaceAuthenticationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceAuthenticationResponse})
-var sUpdateWorkspaceAuthenticationResponse_authentication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authentication", ID: &iAuthenticationDescription, Members: &mAuthenticationDescription, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceAuthenticationResponse_authentication})
-var sUpdateWorkspaceConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceConfigurationRequest, Members: &mUpdateWorkspaceConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceConfigurationRequest})
-var sUpdateWorkspaceConfigurationRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_OverridableConfigurationJson, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceConfigurationRequest_configuration})
-var sUpdateWorkspaceConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceConfigurationRequest_workspaceId})
-var sUpdateWorkspaceConfigurationRequest_grafanaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grafanaVersion", ID: &i_GrafanaVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceConfigurationRequest_grafanaVersion})
-var sUpdateWorkspaceConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceConfigurationResponse})
-var sUpdateWorkspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceRequest, Members: &mUpdateWorkspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceRequest})
-var sUpdateWorkspaceRequest_accountAccessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountAccessType", ID: &i_AccountAccessType, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceRequest_accountAccessType})
-var sUpdateWorkspaceRequest_organizationRoleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationRoleName", ID: &i_OrganizationRoleName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceRequest_organizationRoleName})
-var sUpdateWorkspaceRequest_permissionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permissionType", ID: &i_PermissionType, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceRequest_permissionType})
-var sUpdateWorkspaceRequest_stackSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stackSetName", ID: &i_StackSetName, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceRequest_stackSetName})
-var sUpdateWorkspaceRequest_workspaceDataSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceDataSources", ID: &i_DataSourceTypesList, Members: &m_DataSourceTypesList, Type: smithy.ShapeTypeList, Ext: &eUpdateWorkspaceRequest_workspaceDataSources})
-var sUpdateWorkspaceRequest_workspaceDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceDescription", ID: &i_Description, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceRequest_workspaceDescription})
-var sUpdateWorkspaceRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceRequest_workspaceId})
-var sUpdateWorkspaceRequest_workspaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceName", ID: &i_WorkspaceName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceRequest_workspaceName})
-var sUpdateWorkspaceRequest_workspaceNotificationDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceNotificationDestinations", ID: &i_NotificationDestinationsList, Members: &m_NotificationDestinationsList, Type: smithy.ShapeTypeList, Ext: &eUpdateWorkspaceRequest_workspaceNotificationDestinations})
-var sUpdateWorkspaceRequest_workspaceOrganizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceOrganizationalUnits", ID: &i_OrganizationalUnitList, Members: &m_OrganizationalUnitList, Traits: &t32, Type: smithy.ShapeTypeList, Ext: &eUpdateWorkspaceRequest_workspaceOrganizationalUnits})
-var sUpdateWorkspaceRequest_workspaceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceRoleArn", ID: &i_IamRoleArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceRequest_workspaceRoleArn})
-var sUpdateWorkspaceRequest_vpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfiguration", ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceRequest_vpcConfiguration})
-var sUpdateWorkspaceRequest_removeVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "removeVpcConfiguration", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateWorkspaceRequest_removeVpcConfiguration})
-var sUpdateWorkspaceRequest_networkAccessControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkAccessControl", ID: &iNetworkAccessConfiguration, Members: &mNetworkAccessConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceRequest_networkAccessControl})
-var sUpdateWorkspaceRequest_removeNetworkAccessConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "removeNetworkAccessConfiguration", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateWorkspaceRequest_removeNetworkAccessConfiguration})
-var sUpdateWorkspaceRequest_ipAddressType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipAddressType", ID: &i_IPAddressType, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceRequest_ipAddressType})
-var sUpdateWorkspaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceResponse, Members: &mUpdateWorkspaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceResponse})
-var sUpdateWorkspaceResponse_workspace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspace", ID: &iWorkspaceDescription, Members: &mWorkspaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceResponse_workspace})
-
-var AssociateLicense = &sAssociateLicense
-
-var CreateWorkspace = &sCreateWorkspace
-
-var CreateWorkspaceApiKey = &sCreateWorkspaceApiKey
-
-var CreateWorkspaceServiceAccount = &sCreateWorkspaceServiceAccount
-
-var CreateWorkspaceServiceAccountToken = &sCreateWorkspaceServiceAccountToken
-
-var DeleteWorkspace = &sDeleteWorkspace
-
-var DeleteWorkspaceApiKey = &sDeleteWorkspaceApiKey
-
-var DeleteWorkspaceServiceAccount = &sDeleteWorkspaceServiceAccount
-
-var DeleteWorkspaceServiceAccountToken = &sDeleteWorkspaceServiceAccountToken
-
-var DescribeWorkspace = &sDescribeWorkspace
-
-var DescribeWorkspaceAuthentication = &sDescribeWorkspaceAuthentication
-
-var DescribeWorkspaceConfiguration = &sDescribeWorkspaceConfiguration
-
-var DisassociateLicense = &sDisassociateLicense
-
-var ListPermissions = &sListPermissions
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListVersions = &sListVersions
-
-var ListWorkspaces = &sListWorkspaces
-
-var ListWorkspaceServiceAccounts = &sListWorkspaceServiceAccounts
-
-var ListWorkspaceServiceAccountTokens = &sListWorkspaceServiceAccountTokens
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdatePermissions = &sUpdatePermissions
-
-var UpdateWorkspace = &sUpdateWorkspace
-
-var UpdateWorkspaceAuthentication = &sUpdateWorkspaceAuthentication
-
-var UpdateWorkspaceConfiguration = &sUpdateWorkspaceConfiguration
-
-var _AWSGrafanaControlPlane = &s_AWSGrafanaControlPlane
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AccountAccessType = &s_AccountAccessType
-
-var _AllowedOrganization = &s_AllowedOrganization
-
-var _AllowedOrganizations = &s_AllowedOrganizations
-var _AllowedOrganizations_member = &s_AllowedOrganizations_member
-
-var _ApiKeyName = &s_ApiKeyName
-
-var _ApiKeyToken = &s_ApiKeyToken
-
-var _AssertionAttribute = &s_AssertionAttribute
-
-var AssertionAttributes = &sAssertionAttributes
-var AssertionAttributes_name = &sAssertionAttributes_name
-var AssertionAttributes_login = &sAssertionAttributes_login
-var AssertionAttributes_email = &sAssertionAttributes_email
-var AssertionAttributes_groups = &sAssertionAttributes_groups
-var AssertionAttributes_role = &sAssertionAttributes_role
-var AssertionAttributes_org = &sAssertionAttributes_org
-
-var AuthenticationDescription = &sAuthenticationDescription
-var AuthenticationDescription_providers = &sAuthenticationDescription_providers
-var AuthenticationDescription_saml = &sAuthenticationDescription_saml
-var AuthenticationDescription_awsSso = &sAuthenticationDescription_awsSso
-
-var _AuthenticationProviders = &s_AuthenticationProviders
-var _AuthenticationProviders_member = &s_AuthenticationProviders_member
-
-var _AuthenticationProviderTypes = &s_AuthenticationProviderTypes
-
-var AuthenticationSummary = &sAuthenticationSummary
-var AuthenticationSummary_providers = &sAuthenticationSummary_providers
-var AuthenticationSummary_samlConfigurationStatus = &sAuthenticationSummary_samlConfigurationStatus
-
-var AwsSsoAuthentication = &sAwsSsoAuthentication
-var AwsSsoAuthentication_ssoClientId = &sAwsSsoAuthentication_ssoClientId
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _DataSourceType = &s_DataSourceType
-
-var _DataSourceTypesList = &s_DataSourceTypesList
-var _DataSourceTypesList_member = &s_DataSourceTypesList_member
-
-var _DegradedWorkspaceReason = &s_DegradedWorkspaceReason
-
-var _Description = &s_Description
-
-var _Endpoint = &s_Endpoint
-
-var _GrafanaToken = &s_GrafanaToken
-
-var _GrafanaVersion = &s_GrafanaVersion
-
-var _GrafanaVersionList = &s_GrafanaVersionList
-var _GrafanaVersionList_member = &s_GrafanaVersionList_member
-
-var _IamRoleArn = &s_IamRoleArn
-
-var IdpMetadata = &sIdpMetadata
-var IdpMetadata_url = &sIdpMetadata_url
-var IdpMetadata_xml = &sIdpMetadata_xml
-
-var _IdpMetadataUrl = &s_IdpMetadataUrl
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var _IPAddressType = &s_IPAddressType
-
-var _KmsKeyId = &s_KmsKeyId
-
-var _LicenseType = &s_LicenseType
-
-var _LoginValidityDuration = &s_LoginValidityDuration
-
-var NetworkAccessConfiguration = &sNetworkAccessConfiguration
-var NetworkAccessConfiguration_prefixListIds = &sNetworkAccessConfiguration_prefixListIds
-var NetworkAccessConfiguration_vpceIds = &sNetworkAccessConfiguration_vpceIds
-
-var _NotificationDestinationsList = &s_NotificationDestinationsList
-var _NotificationDestinationsList_member = &s_NotificationDestinationsList_member
-
-var _NotificationDestinationType = &s_NotificationDestinationType
-
-var _OrganizationalUnit = &s_OrganizationalUnit
-
-var _OrganizationalUnitList = &s_OrganizationalUnitList
-var _OrganizationalUnitList_member = &s_OrganizationalUnitList_member
-
-var _OrganizationRoleName = &s_OrganizationRoleName
-
-var _OverridableConfigurationJson = &s_OverridableConfigurationJson
-
-var _PaginationToken = &s_PaginationToken
-
-var PermissionEntry = &sPermissionEntry
-var PermissionEntry_user = &sPermissionEntry_user
-var PermissionEntry_role = &sPermissionEntry_role
-
-var _PermissionEntryList = &s_PermissionEntryList
-var _PermissionEntryList_member = &s_PermissionEntryList_member
-
-var _PermissionType = &s_PermissionType
-
-var _PrefixListId = &s_PrefixListId
-
-var _PrefixListIds = &s_PrefixListIds
-var _PrefixListIds_member = &s_PrefixListIds_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var _Role = &s_Role
-
-var _RoleValue = &s_RoleValue
-
-var _RoleValueList = &s_RoleValueList
-var _RoleValueList_member = &s_RoleValueList_member
-
-var RoleValues = &sRoleValues
-var RoleValues_editor = &sRoleValues_editor
-var RoleValues_admin = &sRoleValues_admin
-
-var SamlAuthentication = &sSamlAuthentication
-var SamlAuthentication_status = &sSamlAuthentication_status
-var SamlAuthentication_configuration = &sSamlAuthentication_configuration
-
-var SamlConfiguration = &sSamlConfiguration
-var SamlConfiguration_idpMetadata = &sSamlConfiguration_idpMetadata
-var SamlConfiguration_assertionAttributes = &sSamlConfiguration_assertionAttributes
-var SamlConfiguration_roleValues = &sSamlConfiguration_roleValues
-var SamlConfiguration_allowedOrganizations = &sSamlConfiguration_allowedOrganizations
-var SamlConfiguration_loginValidityDuration = &sSamlConfiguration_loginValidityDuration
-
-var _SamlConfigurationStatus = &s_SamlConfigurationStatus
-
-var _SecurityGroupId = &s_SecurityGroupId
-
-var _SecurityGroupIds = &s_SecurityGroupIds
-var _SecurityGroupIds_member = &s_SecurityGroupIds_member
-
-var _ServiceAccountList = &s_ServiceAccountList
-var _ServiceAccountList_member = &s_ServiceAccountList_member
-
-var _ServiceAccountName = &s_ServiceAccountName
-
-var ServiceAccountSummary = &sServiceAccountSummary
-var ServiceAccountSummary_id = &sServiceAccountSummary_id
-var ServiceAccountSummary_name = &sServiceAccountSummary_name
-var ServiceAccountSummary_isDisabled = &sServiceAccountSummary_isDisabled
-var ServiceAccountSummary_grafanaRole = &sServiceAccountSummary_grafanaRole
-
-var _ServiceAccountTokenKey = &s_ServiceAccountTokenKey
-
-var _ServiceAccountTokenList = &s_ServiceAccountTokenList
-var _ServiceAccountTokenList_member = &s_ServiceAccountTokenList_member
-
-var _ServiceAccountTokenName = &s_ServiceAccountTokenName
-
-var ServiceAccountTokenSummary = &sServiceAccountTokenSummary
-var ServiceAccountTokenSummary_id = &sServiceAccountTokenSummary_id
-var ServiceAccountTokenSummary_name = &sServiceAccountTokenSummary_name
-var ServiceAccountTokenSummary_createdAt = &sServiceAccountTokenSummary_createdAt
-var ServiceAccountTokenSummary_expiresAt = &sServiceAccountTokenSummary_expiresAt
-var ServiceAccountTokenSummary_lastUsedAt = &sServiceAccountTokenSummary_lastUsedAt
-
-var ServiceAccountTokenSummaryWithKey = &sServiceAccountTokenSummaryWithKey
-var ServiceAccountTokenSummaryWithKey_id = &sServiceAccountTokenSummaryWithKey_id
-var ServiceAccountTokenSummaryWithKey_name = &sServiceAccountTokenSummaryWithKey_name
-var ServiceAccountTokenSummaryWithKey_key = &sServiceAccountTokenSummaryWithKey_key
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _SSOClientId = &s_SSOClientId
-
-var _SsoId = &s_SsoId
-
-var _StackSetName = &s_StackSetName
-
-var _SubnetId = &s_SubnetId
-
-var _SubnetIds = &s_SubnetIds
-var _SubnetIds_member = &s_SubnetIds_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _UpdateAction = &s_UpdateAction
-
-var UpdateError = &sUpdateError
-var UpdateError_code = &sUpdateError_code
-var UpdateError_message = &sUpdateError_message
-var UpdateError_causedBy = &sUpdateError_causedBy
-
-var _UpdateErrorList = &s_UpdateErrorList
-var _UpdateErrorList_member = &s_UpdateErrorList_member
-
-var UpdateInstruction = &sUpdateInstruction
-var UpdateInstruction_action = &sUpdateInstruction_action
-var UpdateInstruction_role = &sUpdateInstruction_role
-var UpdateInstruction_users = &sUpdateInstruction_users
-
-var _UpdateInstructionBatch = &s_UpdateInstructionBatch
-var _UpdateInstructionBatch_member = &s_UpdateInstructionBatch_member
-
-var User = &sUser
-var User_id = &sUser_id
-var User_type = &sUser_type
-
-var _UserList = &s_UserList
-var _UserList_member = &s_UserList_member
-
-var _UserType = &s_UserType
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var VpcConfiguration = &sVpcConfiguration
-var VpcConfiguration_securityGroupIds = &sVpcConfiguration_securityGroupIds
-var VpcConfiguration_subnetIds = &sVpcConfiguration_subnetIds
-
-var _VpceId = &s_VpceId
-
-var _VpceIds = &s_VpceIds
-var _VpceIds_member = &s_VpceIds_member
-
-var WorkspaceDescription = &sWorkspaceDescription
-var WorkspaceDescription_accountAccessType = &sWorkspaceDescription_accountAccessType
-var WorkspaceDescription_created = &sWorkspaceDescription_created
-var WorkspaceDescription_dataSources = &sWorkspaceDescription_dataSources
-var WorkspaceDescription_description = &sWorkspaceDescription_description
-var WorkspaceDescription_endpoint = &sWorkspaceDescription_endpoint
-var WorkspaceDescription_grafanaVersion = &sWorkspaceDescription_grafanaVersion
-var WorkspaceDescription_id = &sWorkspaceDescription_id
-var WorkspaceDescription_modified = &sWorkspaceDescription_modified
-var WorkspaceDescription_name = &sWorkspaceDescription_name
-var WorkspaceDescription_organizationRoleName = &sWorkspaceDescription_organizationRoleName
-var WorkspaceDescription_notificationDestinations = &sWorkspaceDescription_notificationDestinations
-var WorkspaceDescription_organizationalUnits = &sWorkspaceDescription_organizationalUnits
-var WorkspaceDescription_permissionType = &sWorkspaceDescription_permissionType
-var WorkspaceDescription_stackSetName = &sWorkspaceDescription_stackSetName
-var WorkspaceDescription_status = &sWorkspaceDescription_status
-var WorkspaceDescription_workspaceRoleArn = &sWorkspaceDescription_workspaceRoleArn
-var WorkspaceDescription_licenseType = &sWorkspaceDescription_licenseType
-var WorkspaceDescription_freeTrialConsumed = &sWorkspaceDescription_freeTrialConsumed
-var WorkspaceDescription_licenseExpiration = &sWorkspaceDescription_licenseExpiration
-var WorkspaceDescription_freeTrialExpiration = &sWorkspaceDescription_freeTrialExpiration
-var WorkspaceDescription_authentication = &sWorkspaceDescription_authentication
-var WorkspaceDescription_tags = &sWorkspaceDescription_tags
-var WorkspaceDescription_vpcConfiguration = &sWorkspaceDescription_vpcConfiguration
-var WorkspaceDescription_networkAccessControl = &sWorkspaceDescription_networkAccessControl
-var WorkspaceDescription_grafanaToken = &sWorkspaceDescription_grafanaToken
-var WorkspaceDescription_ipAddressType = &sWorkspaceDescription_ipAddressType
-var WorkspaceDescription_kmsKeyId = &sWorkspaceDescription_kmsKeyId
-var WorkspaceDescription_degradedWorkspaceReason = &sWorkspaceDescription_degradedWorkspaceReason
-
-var _WorkspaceId = &s_WorkspaceId
-
-var _WorkspaceList = &s_WorkspaceList
-var _WorkspaceList_member = &s_WorkspaceList_member
-
-var _WorkspaceName = &s_WorkspaceName
-
-var _WorkspaceStatus = &s_WorkspaceStatus
-
-var WorkspaceSummary = &sWorkspaceSummary
-var WorkspaceSummary_created = &sWorkspaceSummary_created
-var WorkspaceSummary_description = &sWorkspaceSummary_description
-var WorkspaceSummary_endpoint = &sWorkspaceSummary_endpoint
-var WorkspaceSummary_grafanaVersion = &sWorkspaceSummary_grafanaVersion
-var WorkspaceSummary_id = &sWorkspaceSummary_id
-var WorkspaceSummary_modified = &sWorkspaceSummary_modified
-var WorkspaceSummary_name = &sWorkspaceSummary_name
-var WorkspaceSummary_notificationDestinations = &sWorkspaceSummary_notificationDestinations
-var WorkspaceSummary_status = &sWorkspaceSummary_status
-var WorkspaceSummary_authentication = &sWorkspaceSummary_authentication
-var WorkspaceSummary_tags = &sWorkspaceSummary_tags
-var WorkspaceSummary_licenseType = &sWorkspaceSummary_licenseType
-var WorkspaceSummary_grafanaToken = &sWorkspaceSummary_grafanaToken
-
-var AssociateLicenseRequest = &sAssociateLicenseRequest
-var AssociateLicenseRequest_workspaceId = &sAssociateLicenseRequest_workspaceId
-var AssociateLicenseRequest_licenseType = &sAssociateLicenseRequest_licenseType
-var AssociateLicenseRequest_grafanaToken = &sAssociateLicenseRequest_grafanaToken
-
-var AssociateLicenseResponse = &sAssociateLicenseResponse
-var AssociateLicenseResponse_workspace = &sAssociateLicenseResponse_workspace
-
-var CreateWorkspaceApiKeyRequest = &sCreateWorkspaceApiKeyRequest
-var CreateWorkspaceApiKeyRequest_keyName = &sCreateWorkspaceApiKeyRequest_keyName
-var CreateWorkspaceApiKeyRequest_keyRole = &sCreateWorkspaceApiKeyRequest_keyRole
-var CreateWorkspaceApiKeyRequest_secondsToLive = &sCreateWorkspaceApiKeyRequest_secondsToLive
-var CreateWorkspaceApiKeyRequest_workspaceId = &sCreateWorkspaceApiKeyRequest_workspaceId
-
-var CreateWorkspaceApiKeyResponse = &sCreateWorkspaceApiKeyResponse
-var CreateWorkspaceApiKeyResponse_keyName = &sCreateWorkspaceApiKeyResponse_keyName
-var CreateWorkspaceApiKeyResponse_key = &sCreateWorkspaceApiKeyResponse_key
-var CreateWorkspaceApiKeyResponse_workspaceId = &sCreateWorkspaceApiKeyResponse_workspaceId
-
-var CreateWorkspaceRequest = &sCreateWorkspaceRequest
-var CreateWorkspaceRequest_accountAccessType = &sCreateWorkspaceRequest_accountAccessType
-var CreateWorkspaceRequest_clientToken = &sCreateWorkspaceRequest_clientToken
-var CreateWorkspaceRequest_organizationRoleName = &sCreateWorkspaceRequest_organizationRoleName
-var CreateWorkspaceRequest_permissionType = &sCreateWorkspaceRequest_permissionType
-var CreateWorkspaceRequest_stackSetName = &sCreateWorkspaceRequest_stackSetName
-var CreateWorkspaceRequest_workspaceDataSources = &sCreateWorkspaceRequest_workspaceDataSources
-var CreateWorkspaceRequest_workspaceDescription = &sCreateWorkspaceRequest_workspaceDescription
-var CreateWorkspaceRequest_workspaceName = &sCreateWorkspaceRequest_workspaceName
-var CreateWorkspaceRequest_workspaceNotificationDestinations = &sCreateWorkspaceRequest_workspaceNotificationDestinations
-var CreateWorkspaceRequest_workspaceOrganizationalUnits = &sCreateWorkspaceRequest_workspaceOrganizationalUnits
-var CreateWorkspaceRequest_workspaceRoleArn = &sCreateWorkspaceRequest_workspaceRoleArn
-var CreateWorkspaceRequest_authenticationProviders = &sCreateWorkspaceRequest_authenticationProviders
-var CreateWorkspaceRequest_tags = &sCreateWorkspaceRequest_tags
-var CreateWorkspaceRequest_vpcConfiguration = &sCreateWorkspaceRequest_vpcConfiguration
-var CreateWorkspaceRequest_configuration = &sCreateWorkspaceRequest_configuration
-var CreateWorkspaceRequest_networkAccessControl = &sCreateWorkspaceRequest_networkAccessControl
-var CreateWorkspaceRequest_grafanaVersion = &sCreateWorkspaceRequest_grafanaVersion
-var CreateWorkspaceRequest_ipAddressType = &sCreateWorkspaceRequest_ipAddressType
-var CreateWorkspaceRequest_kmsKeyId = &sCreateWorkspaceRequest_kmsKeyId
-
-var CreateWorkspaceResponse = &sCreateWorkspaceResponse
-var CreateWorkspaceResponse_workspace = &sCreateWorkspaceResponse_workspace
-
-var CreateWorkspaceServiceAccountRequest = &sCreateWorkspaceServiceAccountRequest
-var CreateWorkspaceServiceAccountRequest_name = &sCreateWorkspaceServiceAccountRequest_name
-var CreateWorkspaceServiceAccountRequest_grafanaRole = &sCreateWorkspaceServiceAccountRequest_grafanaRole
-var CreateWorkspaceServiceAccountRequest_workspaceId = &sCreateWorkspaceServiceAccountRequest_workspaceId
-
-var CreateWorkspaceServiceAccountResponse = &sCreateWorkspaceServiceAccountResponse
-var CreateWorkspaceServiceAccountResponse_id = &sCreateWorkspaceServiceAccountResponse_id
-var CreateWorkspaceServiceAccountResponse_name = &sCreateWorkspaceServiceAccountResponse_name
-var CreateWorkspaceServiceAccountResponse_grafanaRole = &sCreateWorkspaceServiceAccountResponse_grafanaRole
-var CreateWorkspaceServiceAccountResponse_workspaceId = &sCreateWorkspaceServiceAccountResponse_workspaceId
-
-var CreateWorkspaceServiceAccountTokenRequest = &sCreateWorkspaceServiceAccountTokenRequest
-var CreateWorkspaceServiceAccountTokenRequest_name = &sCreateWorkspaceServiceAccountTokenRequest_name
-var CreateWorkspaceServiceAccountTokenRequest_secondsToLive = &sCreateWorkspaceServiceAccountTokenRequest_secondsToLive
-var CreateWorkspaceServiceAccountTokenRequest_serviceAccountId = &sCreateWorkspaceServiceAccountTokenRequest_serviceAccountId
-var CreateWorkspaceServiceAccountTokenRequest_workspaceId = &sCreateWorkspaceServiceAccountTokenRequest_workspaceId
-
-var CreateWorkspaceServiceAccountTokenResponse = &sCreateWorkspaceServiceAccountTokenResponse
-var CreateWorkspaceServiceAccountTokenResponse_serviceAccountToken = &sCreateWorkspaceServiceAccountTokenResponse_serviceAccountToken
-var CreateWorkspaceServiceAccountTokenResponse_serviceAccountId = &sCreateWorkspaceServiceAccountTokenResponse_serviceAccountId
-var CreateWorkspaceServiceAccountTokenResponse_workspaceId = &sCreateWorkspaceServiceAccountTokenResponse_workspaceId
-
-var DeleteWorkspaceApiKeyRequest = &sDeleteWorkspaceApiKeyRequest
-var DeleteWorkspaceApiKeyRequest_keyName = &sDeleteWorkspaceApiKeyRequest_keyName
-var DeleteWorkspaceApiKeyRequest_workspaceId = &sDeleteWorkspaceApiKeyRequest_workspaceId
-
-var DeleteWorkspaceApiKeyResponse = &sDeleteWorkspaceApiKeyResponse
-var DeleteWorkspaceApiKeyResponse_keyName = &sDeleteWorkspaceApiKeyResponse_keyName
-var DeleteWorkspaceApiKeyResponse_workspaceId = &sDeleteWorkspaceApiKeyResponse_workspaceId
-
-var DeleteWorkspaceRequest = &sDeleteWorkspaceRequest
-var DeleteWorkspaceRequest_workspaceId = &sDeleteWorkspaceRequest_workspaceId
-
-var DeleteWorkspaceResponse = &sDeleteWorkspaceResponse
-var DeleteWorkspaceResponse_workspace = &sDeleteWorkspaceResponse_workspace
-
-var DeleteWorkspaceServiceAccountRequest = &sDeleteWorkspaceServiceAccountRequest
-var DeleteWorkspaceServiceAccountRequest_serviceAccountId = &sDeleteWorkspaceServiceAccountRequest_serviceAccountId
-var DeleteWorkspaceServiceAccountRequest_workspaceId = &sDeleteWorkspaceServiceAccountRequest_workspaceId
-
-var DeleteWorkspaceServiceAccountResponse = &sDeleteWorkspaceServiceAccountResponse
-var DeleteWorkspaceServiceAccountResponse_serviceAccountId = &sDeleteWorkspaceServiceAccountResponse_serviceAccountId
-var DeleteWorkspaceServiceAccountResponse_workspaceId = &sDeleteWorkspaceServiceAccountResponse_workspaceId
-
-var DeleteWorkspaceServiceAccountTokenRequest = &sDeleteWorkspaceServiceAccountTokenRequest
-var DeleteWorkspaceServiceAccountTokenRequest_tokenId = &sDeleteWorkspaceServiceAccountTokenRequest_tokenId
-var DeleteWorkspaceServiceAccountTokenRequest_serviceAccountId = &sDeleteWorkspaceServiceAccountTokenRequest_serviceAccountId
-var DeleteWorkspaceServiceAccountTokenRequest_workspaceId = &sDeleteWorkspaceServiceAccountTokenRequest_workspaceId
-
-var DeleteWorkspaceServiceAccountTokenResponse = &sDeleteWorkspaceServiceAccountTokenResponse
-var DeleteWorkspaceServiceAccountTokenResponse_tokenId = &sDeleteWorkspaceServiceAccountTokenResponse_tokenId
-var DeleteWorkspaceServiceAccountTokenResponse_serviceAccountId = &sDeleteWorkspaceServiceAccountTokenResponse_serviceAccountId
-var DeleteWorkspaceServiceAccountTokenResponse_workspaceId = &sDeleteWorkspaceServiceAccountTokenResponse_workspaceId
-
-var DescribeWorkspaceAuthenticationRequest = &sDescribeWorkspaceAuthenticationRequest
-var DescribeWorkspaceAuthenticationRequest_workspaceId = &sDescribeWorkspaceAuthenticationRequest_workspaceId
-
-var DescribeWorkspaceAuthenticationResponse = &sDescribeWorkspaceAuthenticationResponse
-var DescribeWorkspaceAuthenticationResponse_authentication = &sDescribeWorkspaceAuthenticationResponse_authentication
-
-var DescribeWorkspaceConfigurationRequest = &sDescribeWorkspaceConfigurationRequest
-var DescribeWorkspaceConfigurationRequest_workspaceId = &sDescribeWorkspaceConfigurationRequest_workspaceId
-
-var DescribeWorkspaceConfigurationResponse = &sDescribeWorkspaceConfigurationResponse
-var DescribeWorkspaceConfigurationResponse_configuration = &sDescribeWorkspaceConfigurationResponse_configuration
-var DescribeWorkspaceConfigurationResponse_grafanaVersion = &sDescribeWorkspaceConfigurationResponse_grafanaVersion
-
-var DescribeWorkspaceRequest = &sDescribeWorkspaceRequest
-var DescribeWorkspaceRequest_workspaceId = &sDescribeWorkspaceRequest_workspaceId
-
-var DescribeWorkspaceResponse = &sDescribeWorkspaceResponse
-var DescribeWorkspaceResponse_workspace = &sDescribeWorkspaceResponse_workspace
-
-var DisassociateLicenseRequest = &sDisassociateLicenseRequest
-var DisassociateLicenseRequest_workspaceId = &sDisassociateLicenseRequest_workspaceId
-var DisassociateLicenseRequest_licenseType = &sDisassociateLicenseRequest_licenseType
-
-var DisassociateLicenseResponse = &sDisassociateLicenseResponse
-var DisassociateLicenseResponse_workspace = &sDisassociateLicenseResponse_workspace
-
-var ListPermissionsRequest = &sListPermissionsRequest
-var ListPermissionsRequest_maxResults = &sListPermissionsRequest_maxResults
-var ListPermissionsRequest_nextToken = &sListPermissionsRequest_nextToken
-var ListPermissionsRequest_userType = &sListPermissionsRequest_userType
-var ListPermissionsRequest_userId = &sListPermissionsRequest_userId
-var ListPermissionsRequest_groupId = &sListPermissionsRequest_groupId
-var ListPermissionsRequest_workspaceId = &sListPermissionsRequest_workspaceId
-
-var ListPermissionsResponse = &sListPermissionsResponse
-var ListPermissionsResponse_nextToken = &sListPermissionsResponse_nextToken
-var ListPermissionsResponse_permissions = &sListPermissionsResponse_permissions
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var ListVersionsRequest = &sListVersionsRequest
-var ListVersionsRequest_maxResults = &sListVersionsRequest_maxResults
-var ListVersionsRequest_nextToken = &sListVersionsRequest_nextToken
-var ListVersionsRequest_workspaceId = &sListVersionsRequest_workspaceId
-
-var ListVersionsResponse = &sListVersionsResponse
-var ListVersionsResponse_nextToken = &sListVersionsResponse_nextToken
-var ListVersionsResponse_grafanaVersions = &sListVersionsResponse_grafanaVersions
-
-var ListWorkspaceServiceAccountsRequest = &sListWorkspaceServiceAccountsRequest
-var ListWorkspaceServiceAccountsRequest_maxResults = &sListWorkspaceServiceAccountsRequest_maxResults
-var ListWorkspaceServiceAccountsRequest_nextToken = &sListWorkspaceServiceAccountsRequest_nextToken
-var ListWorkspaceServiceAccountsRequest_workspaceId = &sListWorkspaceServiceAccountsRequest_workspaceId
-
-var ListWorkspaceServiceAccountsResponse = &sListWorkspaceServiceAccountsResponse
-var ListWorkspaceServiceAccountsResponse_nextToken = &sListWorkspaceServiceAccountsResponse_nextToken
-var ListWorkspaceServiceAccountsResponse_serviceAccounts = &sListWorkspaceServiceAccountsResponse_serviceAccounts
-var ListWorkspaceServiceAccountsResponse_workspaceId = &sListWorkspaceServiceAccountsResponse_workspaceId
-
-var ListWorkspaceServiceAccountTokensRequest = &sListWorkspaceServiceAccountTokensRequest
-var ListWorkspaceServiceAccountTokensRequest_maxResults = &sListWorkspaceServiceAccountTokensRequest_maxResults
-var ListWorkspaceServiceAccountTokensRequest_nextToken = &sListWorkspaceServiceAccountTokensRequest_nextToken
-var ListWorkspaceServiceAccountTokensRequest_serviceAccountId = &sListWorkspaceServiceAccountTokensRequest_serviceAccountId
-var ListWorkspaceServiceAccountTokensRequest_workspaceId = &sListWorkspaceServiceAccountTokensRequest_workspaceId
-
-var ListWorkspaceServiceAccountTokensResponse = &sListWorkspaceServiceAccountTokensResponse
-var ListWorkspaceServiceAccountTokensResponse_nextToken = &sListWorkspaceServiceAccountTokensResponse_nextToken
-var ListWorkspaceServiceAccountTokensResponse_serviceAccountTokens = &sListWorkspaceServiceAccountTokensResponse_serviceAccountTokens
-var ListWorkspaceServiceAccountTokensResponse_serviceAccountId = &sListWorkspaceServiceAccountTokensResponse_serviceAccountId
-var ListWorkspaceServiceAccountTokensResponse_workspaceId = &sListWorkspaceServiceAccountTokensResponse_workspaceId
-
-var ListWorkspacesRequest = &sListWorkspacesRequest
-var ListWorkspacesRequest_maxResults = &sListWorkspacesRequest_maxResults
-var ListWorkspacesRequest_nextToken = &sListWorkspacesRequest_nextToken
-
-var ListWorkspacesResponse = &sListWorkspacesResponse
-var ListWorkspacesResponse_workspaces = &sListWorkspacesResponse_workspaces
-var ListWorkspacesResponse_nextToken = &sListWorkspacesResponse_nextToken
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdatePermissionsRequest = &sUpdatePermissionsRequest
-var UpdatePermissionsRequest_updateInstructionBatch = &sUpdatePermissionsRequest_updateInstructionBatch
-var UpdatePermissionsRequest_workspaceId = &sUpdatePermissionsRequest_workspaceId
-
-var UpdatePermissionsResponse = &sUpdatePermissionsResponse
-var UpdatePermissionsResponse_errors = &sUpdatePermissionsResponse_errors
-
-var UpdateWorkspaceAuthenticationRequest = &sUpdateWorkspaceAuthenticationRequest
-var UpdateWorkspaceAuthenticationRequest_workspaceId = &sUpdateWorkspaceAuthenticationRequest_workspaceId
-var UpdateWorkspaceAuthenticationRequest_authenticationProviders = &sUpdateWorkspaceAuthenticationRequest_authenticationProviders
-var UpdateWorkspaceAuthenticationRequest_samlConfiguration = &sUpdateWorkspaceAuthenticationRequest_samlConfiguration
-
-var UpdateWorkspaceAuthenticationResponse = &sUpdateWorkspaceAuthenticationResponse
-var UpdateWorkspaceAuthenticationResponse_authentication = &sUpdateWorkspaceAuthenticationResponse_authentication
-
-var UpdateWorkspaceConfigurationRequest = &sUpdateWorkspaceConfigurationRequest
-var UpdateWorkspaceConfigurationRequest_configuration = &sUpdateWorkspaceConfigurationRequest_configuration
-var UpdateWorkspaceConfigurationRequest_workspaceId = &sUpdateWorkspaceConfigurationRequest_workspaceId
-var UpdateWorkspaceConfigurationRequest_grafanaVersion = &sUpdateWorkspaceConfigurationRequest_grafanaVersion
-
-var UpdateWorkspaceConfigurationResponse = &sUpdateWorkspaceConfigurationResponse
-
-var UpdateWorkspaceRequest = &sUpdateWorkspaceRequest
-var UpdateWorkspaceRequest_accountAccessType = &sUpdateWorkspaceRequest_accountAccessType
-var UpdateWorkspaceRequest_organizationRoleName = &sUpdateWorkspaceRequest_organizationRoleName
-var UpdateWorkspaceRequest_permissionType = &sUpdateWorkspaceRequest_permissionType
-var UpdateWorkspaceRequest_stackSetName = &sUpdateWorkspaceRequest_stackSetName
-var UpdateWorkspaceRequest_workspaceDataSources = &sUpdateWorkspaceRequest_workspaceDataSources
-var UpdateWorkspaceRequest_workspaceDescription = &sUpdateWorkspaceRequest_workspaceDescription
-var UpdateWorkspaceRequest_workspaceId = &sUpdateWorkspaceRequest_workspaceId
-var UpdateWorkspaceRequest_workspaceName = &sUpdateWorkspaceRequest_workspaceName
-var UpdateWorkspaceRequest_workspaceNotificationDestinations = &sUpdateWorkspaceRequest_workspaceNotificationDestinations
-var UpdateWorkspaceRequest_workspaceOrganizationalUnits = &sUpdateWorkspaceRequest_workspaceOrganizationalUnits
-var UpdateWorkspaceRequest_workspaceRoleArn = &sUpdateWorkspaceRequest_workspaceRoleArn
-var UpdateWorkspaceRequest_vpcConfiguration = &sUpdateWorkspaceRequest_vpcConfiguration
-var UpdateWorkspaceRequest_removeVpcConfiguration = &sUpdateWorkspaceRequest_removeVpcConfiguration
-var UpdateWorkspaceRequest_networkAccessControl = &sUpdateWorkspaceRequest_networkAccessControl
-var UpdateWorkspaceRequest_removeNetworkAccessConfiguration = &sUpdateWorkspaceRequest_removeNetworkAccessConfiguration
-var UpdateWorkspaceRequest_ipAddressType = &sUpdateWorkspaceRequest_ipAddressType
-
-var UpdateWorkspaceResponse = &sUpdateWorkspaceResponse
-var UpdateWorkspaceResponse_workspace = &sUpdateWorkspaceResponse_workspace
-
-var AWSGrafanaControlPlane = &smithy.ServiceSchema{Schema: &s_AWSGrafanaControlPlane, Version: "2020-08-18"}
+var sNgJB = s(&iNgJB, nil, &t1, kO, &eNgJB)
+var syeoG = s(&iyeoG, nil, &t2, kO, &eyeoG)
+var srRPD = s(&irRPD, nil, &t3, kO, &erRPD)
+var sFy2I = s(&iFy2I, nil, &t4, kO, &eFy2I)
+var s1EVJ = s(&i1EVJ, nil, &t5, kO, &e1EVJ)
+var s3hPt = s(&i3hPt, nil, &t6, kO, &e3hPt)
+var sff0w = s(&iff0w, nil, &t7, kO, &eff0w)
+var sxoEo = s(&ixoEo, nil, &t8, kO, &exoEo)
+var sJOQw = s(&iJOQw, nil, &t9, kO, &eJOQw)
+var skb8G = s(&ikb8G, nil, &t10, kO, &ekb8G)
+var s4eQL = s(&i4eQL, nil, &t11, kO, &e4eQL)
+var s1WWZ = s(&i1WWZ, nil, &t12, kO, &e1WWZ)
+var s6ICN = s(&i6ICN, nil, &t13, kO, &e6ICN)
+var syBQ6 = s(&iyBQ6, nil, &t14, kO, &eyBQ6)
+var sM9Sf = s(&iM9Sf, nil, &t15, kO, &eM9Sf)
+var sYDcW = s(&iYDcW, nil, &t16, kO, &eYDcW)
+var sL6Tp = s(&iL6Tp, nil, &t17, kO, &eL6Tp)
+var srqKX = s(&irqKX, nil, &t18, kO, &erqKX)
+var ssI4N = s(&isI4N, nil, &t19, kO, &esI4N)
+var sTF9d = s(&iTF9d, nil, &t20, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t21, kO, &edZFM)
+var sEoNz = s(&iEoNz, nil, &t22, kO, &eEoNz)
+var sRRJ9 = s(&iRRJ9, nil, &t23, kO, &eRRJ9)
+var sBchN = s(&iBchN, nil, &t24, kO, &eBchN)
+var sGLdx = s(&iGLdx, nil, &t25, kO, &eGLdx)
+var soATO = s(&ioATO, nil, nil, kV, &eoATO)
+var srhKV = s(&irhKV, &mrhKV, &t26, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sz99f = s(&iz99f, nil, nil, ks, &ez99f)
+var s3rpX = s(&i3rpX, nil, nil, ks, &e3rpX)
+var seTTN = s(&ieTTN, &meTTN, nil, kL, &eeTTN)
+var s8S7e = f("member", &i3rpX, nil, nil, ks, &e8S7e)
+var sknDz = s(&iknDz, nil, nil, ks, &eknDz)
+var s9nAe = s(&i9nAe, nil, &t27, ks, &e9nAe)
+var suPuS = s(&iuPuS, nil, nil, ks, &euPuS)
+var scxmv = s(&icxmv, &mcxmv, nil, kT, &ecxmv)
+var sr063 = f("name", &iuPuS, nil, nil, ks, &er063)
+var sZtV9 = f("login", &iuPuS, nil, nil, ks, &eZtV9)
+var sEyau = f("email", &iuPuS, nil, nil, ks, &eEyau)
+var spY1k = f("groups", &iuPuS, nil, nil, ks, &epY1k)
+var sJIri = f("role", &iuPuS, nil, nil, ks, &eJIri)
+var s3a9J = f("org", &iuPuS, nil, nil, ks, &e3a9J)
+var s7pIR = s(&i7pIR, &m7pIR, nil, kT, &e7pIR)
+var s0aiU = f("providers", &iknvi, &mknvi, nil, kL, &e0aiU)
+var sO0rd = f("saml", &i9lc7, &m9lc7, nil, kT, &eO0rd)
+var shCla = f("awsSso", &iBV8Q, &mBV8Q, nil, kT, &ehCla)
+var sknvi = s(&iknvi, &mknvi, nil, kL, &eknvi)
+var sSZFC = f("member", &i5Wh2, nil, nil, ks, &eSZFC)
+var s5Wh2 = s(&i5Wh2, nil, nil, ks, &e5Wh2)
+var sWdWz = s(&iWdWz, &mWdWz, nil, kT, &eWdWz)
+var sbE2p = f("providers", &iknvi, &mknvi, nil, kL, &ebE2p)
+var soV5V = f("samlConfigurationStatus", &ixY0X, nil, nil, ks, &eoV5V)
+var sBV8Q = s(&iBV8Q, &mBV8Q, nil, kT, &eBV8Q)
+var s7LNT = f("ssoClientId", &ijJIQ, nil, nil, ks, &e7LNT)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t28, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var s1C3m = s(&i1C3m, nil, nil, ks, &e1C3m)
+var soQ8F = s(&ioQ8F, &moQ8F, nil, kL, &eoQ8F)
+var sHh2q = f("member", &i1C3m, nil, nil, ks, &eHh2q)
+var sBl3q = s(&iBl3q, nil, nil, ks, &eBl3q)
+var saKgY = s(&iaKgY, nil, &t27, ks, &eaKgY)
+var sfruU = s(&ifruU, nil, nil, ks, &efruU)
+var sDOhJ = s(&iDOhJ, nil, nil, ks, &eDOhJ)
+var sCURf = s(&iCURf, nil, nil, ks, &eCURf)
+var sbrP8 = s(&ibrP8, &mbrP8, nil, kL, &ebrP8)
+var s9RzB = f("member", &iCURf, nil, nil, ks, &e9RzB)
+var sXW48 = s(&iXW48, nil, &t27, ks, &eXW48)
+var sqVgJ = s(&iqVgJ, &mqVgJ, nil, kU, &eqVgJ)
+var s9sk0 = f("url", &iyoWT, nil, nil, ks, &e9sk0)
+var sTE0B = f("xml", &pString, nil, nil, ks, &eTE0B)
+var syoWT = s(&iyoWT, nil, nil, ks, &eyoWT)
+var sw1MU = s(&iw1MU, &mw1MU, &t29, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t30, ki, &eYgVK)
+var sKRXe = s(&iKRXe, nil, nil, ks, &eKRXe)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var sA1F6 = s(&iA1F6, nil, nil, ks, &eA1F6)
+var sDcTX = s(&iDcTX, nil, nil, ki, &eDcTX)
+var sbqfF = s(&ibqfF, &mbqfF, nil, kT, &ebqfF)
+var sJbv9 = f("prefixListIds", &iG0nG, &mG0nG, nil, kL, &eJbv9)
+var sMfZw = f("vpceIds", &iKyBh, &mKyBh, nil, kL, &eMfZw)
+var snLll = s(&inLll, &mnLll, nil, kL, &enLll)
+var s8p4h = f("member", &iUHyt, nil, nil, ks, &e8p4h)
+var sUHyt = s(&iUHyt, nil, nil, ks, &eUHyt)
+var soxxJ = s(&ioxxJ, nil, nil, ks, &eoxxJ)
+var s1gjB = s(&i1gjB, &m1gjB, &t27, kL, &e1gjB)
+var sARIP = f("member", &ioxxJ, nil, nil, ks, &eARIP)
+var sp1eX = s(&ip1eX, nil, &t27, ks, &ep1eX)
+var sWym3 = s(&iWym3, nil, &t31, ks, &eWym3)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var s9VVu = s(&i9VVu, &m9VVu, nil, kT, &e9VVu)
+var s6MvK = f("user", &iv4Z4, &mv4Z4, nil, kT, &e6MvK)
+var s5p6Z = f("role", &iNK8M, nil, nil, ks, &e5p6Z)
+var stoz0 = s(&itoz0, &mtoz0, nil, kL, &etoz0)
+var stcKk = f("member", &i9VVu, &m9VVu, nil, kT, &etcKk)
+var shqWS = s(&ihqWS, nil, nil, ks, &ehqWS)
+var sCSgH = s(&iCSgH, nil, nil, ks, &eCSgH)
+var sG0nG = s(&iG0nG, &mG0nG, nil, kL, &eG0nG)
+var sg09V = f("member", &iCSgH, nil, nil, ks, &eg09V)
+var svunP = s(&ivunP, &mvunP, &t32, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var sNK8M = s(&iNK8M, nil, nil, ks, &eNK8M)
+var sWp1r = s(&iWp1r, nil, nil, ks, &eWp1r)
+var sPXl8 = s(&iPXl8, &mPXl8, &t27, kL, &ePXl8)
+var sOkof = f("member", &iWp1r, nil, nil, ks, &eOkof)
+var snOxE = s(&inOxE, &mnOxE, nil, kT, &enOxE)
+var sDd9l = f("editor", &iPXl8, &mPXl8, &t33, kL, &eDd9l)
+var s0ozb = f("admin", &iPXl8, &mPXl8, &t33, kL, &e0ozb)
+var s9lc7 = s(&i9lc7, &m9lc7, nil, kT, &e9lc7)
+var spwEE = f("status", &ixY0X, nil, nil, ks, &epwEE)
+var s0v5u = f("configuration", &iz6W4, &mz6W4, nil, kT, &e0v5u)
+var sz6W4 = s(&iz6W4, &mz6W4, nil, kT, &ez6W4)
+var sBzMd = f("idpMetadata", &iqVgJ, &mqVgJ, nil, kU, &eBzMd)
+var sQ5H4 = f("assertionAttributes", &icxmv, &mcxmv, nil, kT, &eQ5H4)
+var shdm0 = f("roleValues", &inOxE, &mnOxE, nil, kT, &ehdm0)
+var sin1y = f("allowedOrganizations", &ieTTN, &meTTN, nil, kL, &ein1y)
+var s16QK = f("loginValidityDuration", &iDcTX, nil, nil, ki, &e16QK)
+var sxY0X = s(&ixY0X, nil, nil, ks, &exY0X)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var sjurT = s(&ijurT, &mjurT, nil, kL, &ejurT)
+var sSOFd = f("member", &ij2OC, &mj2OC, nil, kT, &eSOFd)
+var sxHOw = s(&ixHOw, nil, nil, ks, &exHOw)
+var sj2OC = s(&ij2OC, &mj2OC, nil, kT, &ej2OC)
+var sPAYY = f("id", &pString, nil, nil, ks, &ePAYY)
+var sVBVT = f("name", &pString, nil, nil, ks, &eVBVT)
+var sVbUk = f("isDisabled", &pString, nil, nil, ks, &eVbUk)
+var sqMcj = f("grafanaRole", &iNK8M, nil, nil, ks, &eqMcj)
+var sA9b5 = s(&iA9b5, nil, &t27, ks, &eA9b5)
+var s95hN = s(&i95hN, &m95hN, nil, kL, &e95hN)
+var sXzZB = f("member", &i90Uv, &m90Uv, nil, kT, &eXzZB)
+var sg5df = s(&ig5df, nil, nil, ks, &eg5df)
+var s90Uv = s(&i90Uv, &m90Uv, nil, kT, &e90Uv)
+var sPrpc = f("id", &pString, nil, nil, ks, &ePrpc)
+var sCMAH = f("name", &pString, nil, nil, ks, &eCMAH)
+var s4C83 = f("createdAt", &pTimestamp, nil, nil, kt, &e4C83)
+var sOJBo = f("expiresAt", &pTimestamp, nil, nil, kt, &eOJBo)
+var sNI1t = f("lastUsedAt", &pTimestamp, nil, nil, kt, &eNI1t)
+var sW2vI = s(&iW2vI, &mW2vI, nil, kT, &eW2vI)
+var sRPZP = f("id", &pString, nil, nil, ks, &eRPZP)
+var sd7Qm = f("name", &pString, nil, nil, ks, &ed7Qm)
+var shh1E = f("key", &iA9b5, nil, &t33, ks, &ehh1E)
+var s0a0b = s(&i0a0b, &m0a0b, &t34, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sjJIQ = s(&ijJIQ, nil, nil, ks, &ejJIQ)
+var ssqY6 = s(&isqY6, nil, nil, ks, &esqY6)
+var swIaW = s(&iwIaW, nil, nil, ks, &ewIaW)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t35, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t30, ki, &ezMF9)
+var sWqIQ = s(&iWqIQ, nil, nil, ks, &eWqIQ)
+var sUZ4T = s(&iUZ4T, &mUZ4T, nil, kT, &eUZ4T)
+var s5i3Z = f("code", &pInteger, nil, nil, ki, &e5i3Z)
+var sdHkH = f("message", &pString, nil, nil, ks, &edHkH)
+var syhDh = f("causedBy", &irDJa, &mrDJa, nil, kT, &eyhDh)
+var sw5Ff = s(&iw5Ff, &mw5Ff, nil, kL, &ew5Ff)
+var sEotp = f("member", &iUZ4T, &mUZ4T, nil, kT, &eEotp)
+var srDJa = s(&irDJa, &mrDJa, nil, kT, &erDJa)
+var skjVe = f("action", &iWqIQ, nil, nil, ks, &ekjVe)
+var sCFlE = f("role", &iNK8M, nil, nil, ks, &eCFlE)
+var sj7c4 = f("users", &iPeUI, &mPeUI, nil, kL, &ej7c4)
+var szbjb = s(&izbjb, &mzbjb, nil, kL, &ezbjb)
+var sjk4U = f("member", &irDJa, &mrDJa, nil, kT, &ejk4U)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var sIhcy = f("id", &isqY6, nil, nil, ks, &eIhcy)
+var s7IQM = f("type", &i3hWW, nil, nil, ks, &e7IQM)
+var sPeUI = s(&iPeUI, &mPeUI, nil, kL, &ePeUI)
+var sqH6q = f("member", &iv4Z4, &mv4Z4, nil, kT, &eqH6q)
+var s3hWW = s(&i3hWW, nil, nil, ks, &e3hWW)
+var sOfYK = s(&iOfYK, &mOfYK, &t36, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var sMaPT = s(&iMaPT, &mMaPT, nil, kT, &eMaPT)
+var smEcc = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &emEcc)
+var sxgzs = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &exgzs)
+var sEOzK = s(&iEOzK, nil, nil, ks, &eEOzK)
+var sKyBh = s(&iKyBh, &mKyBh, nil, kL, &eKyBh)
+var sTm9U = f("member", &iEOzK, nil, nil, ks, &eTm9U)
+var sEGXj = s(&iEGXj, &mEGXj, nil, kT, &eEGXj)
+var ssnSk = f("accountAccessType", &iz99f, nil, nil, ks, &esnSk)
+var sPzyB = f("created", &pTimestamp, nil, nil, kt, &ePzyB)
+var sFDcz = f("dataSources", &ioQ8F, &moQ8F, nil, kL, &eFDcz)
+var sxX6X = f("description", &iaKgY, nil, &t33, ks, &exX6X)
+var sqrIa = f("endpoint", &ifruU, nil, nil, ks, &eqrIa)
+var sxSl4 = f("grafanaVersion", &iCURf, nil, nil, ks, &exSl4)
+var sbtSv = f("id", &iL8d3, nil, nil, ks, &ebtSv)
+var sQKjZ = f("modified", &pTimestamp, nil, nil, kt, &eQKjZ)
+var sshHN = f("name", &iAjFQ, nil, &t33, ks, &eshHN)
+var spXsB = f("organizationRoleName", &ip1eX, nil, &t33, ks, &epXsB)
+var ssFuj = f("notificationDestinations", &inLll, &mnLll, nil, kL, &esFuj)
+var sRZas = f("organizationalUnits", &i1gjB, &m1gjB, &t33, kL, &eRZas)
+var s5ixt = f("permissionType", &ihqWS, nil, nil, ks, &e5ixt)
+var sM1PJ = f("stackSetName", &iwIaW, nil, nil, ks, &eM1PJ)
+var s1T78 = f("status", &iGcml, nil, nil, ks, &e1T78)
+var sFP8d = f("workspaceRoleArn", &iXW48, nil, &t33, ks, &eFP8d)
+var sBW3N = f("licenseType", &iA1F6, nil, nil, ks, &eBW3N)
+var s4CoP = f("freeTrialConsumed", &pBoolean, nil, nil, kz, &e4CoP)
+var shhy8 = f("licenseExpiration", &pTimestamp, nil, nil, kt, &ehhy8)
+var sSj2m = f("freeTrialExpiration", &pTimestamp, nil, nil, kt, &eSj2m)
+var swezn = f("authentication", &iWdWz, &mWdWz, nil, kT, &ewezn)
+var s52GJ = f("tags", &i3suJ, &m3suJ, nil, kM, &e52GJ)
+var sowbA = f("vpcConfiguration", &iMaPT, &mMaPT, nil, kT, &eowbA)
+var sB1fd = f("networkAccessControl", &ibqfF, &mbqfF, nil, kT, &eB1fd)
+var skwmu = f("grafanaToken", &iDOhJ, nil, nil, ks, &ekwmu)
+var sgWD5 = f("ipAddressType", &iKRXe, nil, nil, ks, &egWD5)
+var sC7a3 = f("kmsKeyId", &iKbe2, nil, nil, ks, &eC7a3)
+var sosAN = f("degradedWorkspaceReason", &iBl3q, nil, nil, ks, &eosAN)
+var sL8d3 = s(&iL8d3, nil, nil, ks, &eL8d3)
+var steKX = s(&iteKX, &mteKX, nil, kL, &eteKX)
+var sVHlg = f("member", &iZVbg, &mZVbg, nil, kT, &eVHlg)
+var sAjFQ = s(&iAjFQ, nil, &t27, ks, &eAjFQ)
+var sGcml = s(&iGcml, nil, nil, ks, &eGcml)
+var sZVbg = s(&iZVbg, &mZVbg, nil, kT, &eZVbg)
+var s9BIp = f("created", &pTimestamp, nil, nil, kt, &e9BIp)
+var s7dim = f("description", &iaKgY, nil, &t33, ks, &e7dim)
+var stfcQ = f("endpoint", &ifruU, nil, nil, ks, &etfcQ)
+var s90f1 = f("grafanaVersion", &iCURf, nil, nil, ks, &e90f1)
+var sEpzh = f("id", &iL8d3, nil, nil, ks, &eEpzh)
+var sEhQa = f("modified", &pTimestamp, nil, nil, kt, &eEhQa)
+var sYd77 = f("name", &iAjFQ, nil, &t33, ks, &eYd77)
+var spQii = f("notificationDestinations", &inLll, &mnLll, nil, kL, &epQii)
+var s0czi = f("status", &iGcml, nil, nil, ks, &e0czi)
+var shO9T = f("authentication", &iWdWz, &mWdWz, nil, kT, &ehO9T)
+var sLMM7 = f("tags", &i3suJ, &m3suJ, nil, kM, &eLMM7)
+var s7dB0 = f("licenseType", &iA1F6, nil, nil, ks, &e7dB0)
+var s09p9 = f("grafanaToken", &iDOhJ, nil, nil, ks, &e09p9)
+var sA253 = s(&iA253, &mA253, nil, kT, &eA253)
+var s5cTc = f("workspaceId", &iL8d3, nil, &t37, ks, &e5cTc)
+var sEzjI = f("licenseType", &iA1F6, nil, &t37, ks, &eEzjI)
+var s41wf = f("grafanaToken", &iDOhJ, nil, &t38, ks, &e41wf)
+var skYOr = s(&ikYOr, &mkYOr, nil, kT, &ekYOr)
+var sEqrP = f("workspace", &iEGXj, &mEGXj, nil, kT, &eEqrP)
+var sNjPk = s(&iNjPk, &mNjPk, nil, kT, &eNjPk)
+var sAz1I = f("keyName", &iknDz, nil, nil, ks, &eAz1I)
+var sy9vX = f("keyRole", &pString, nil, nil, ks, &ey9vX)
+var smfkb = f("secondsToLive", &pInteger, nil, nil, ki, &emfkb)
+var sh3M3 = f("workspaceId", &iL8d3, nil, &t37, ks, &eh3M3)
+var sNhJ2 = s(&iNhJ2, &mNhJ2, nil, kT, &eNhJ2)
+var s57z0 = f("keyName", &iknDz, nil, nil, ks, &e57z0)
+var sSM0y = f("key", &i9nAe, nil, &t33, ks, &eSM0y)
+var sX508 = f("workspaceId", &iL8d3, nil, nil, ks, &eX508)
+var syDSc = s(&iyDSc, &myDSc, nil, kT, &eyDSc)
+var sw3It = f("accountAccessType", &iz99f, nil, nil, ks, &ew3It)
+var sRjXe = f("clientToken", &iMQq9, nil, nil, ks, &eRjXe)
+var slXz9 = f("organizationRoleName", &ip1eX, nil, &t33, ks, &elXz9)
+var sSd46 = f("permissionType", &ihqWS, nil, nil, ks, &eSd46)
+var sakwd = f("stackSetName", &iwIaW, nil, nil, ks, &eakwd)
+var sMMxL = f("workspaceDataSources", &ioQ8F, &moQ8F, nil, kL, &eMMxL)
+var suWwR = f("workspaceDescription", &iaKgY, nil, &t33, ks, &euWwR)
+var sLcb4 = f("workspaceName", &iAjFQ, nil, &t33, ks, &eLcb4)
+var sqtbI = f("workspaceNotificationDestinations", &inLll, &mnLll, nil, kL, &eqtbI)
+var skD2f = f("workspaceOrganizationalUnits", &i1gjB, &m1gjB, &t33, kL, &ekD2f)
+var sAXhj = f("workspaceRoleArn", &iXW48, nil, &t33, ks, &eAXhj)
+var sdoTH = f("authenticationProviders", &iknvi, &mknvi, nil, kL, &edoTH)
+var saym4 = f("tags", &i3suJ, &m3suJ, nil, kM, &eaym4)
+var siRMD = f("vpcConfiguration", &iMaPT, &mMaPT, nil, kT, &eiRMD)
+var seFlE = f("configuration", &iWym3, nil, &t39, ks, &eeFlE)
+var sfEGi = f("networkAccessControl", &ibqfF, &mbqfF, nil, kT, &efEGi)
+var svRLv = f("grafanaVersion", &iCURf, nil, nil, ks, &evRLv)
+var saKl1 = f("ipAddressType", &iKRXe, nil, nil, ks, &eaKl1)
+var s8Kxs = f("kmsKeyId", &iKbe2, nil, nil, ks, &e8Kxs)
+var sBqUB = s(&iBqUB, &mBqUB, nil, kT, &eBqUB)
+var sFbX4 = f("workspace", &iEGXj, &mEGXj, nil, kT, &eFbX4)
+var s4RpL = s(&i4RpL, &m4RpL, nil, kT, &e4RpL)
+var suTgF = f("name", &ixHOw, nil, nil, ks, &euTgF)
+var s7WX0 = f("grafanaRole", &iNK8M, nil, nil, ks, &e7WX0)
+var sI6WG = f("workspaceId", &iL8d3, nil, &t37, ks, &eI6WG)
+var sDbjf = s(&iDbjf, &mDbjf, nil, kT, &eDbjf)
+var s1U6a = f("id", &pString, nil, nil, ks, &e1U6a)
+var sK9e8 = f("name", &pString, nil, nil, ks, &eK9e8)
+var sXsdI = f("grafanaRole", &iNK8M, nil, nil, ks, &eXsdI)
+var sAjHh = f("workspaceId", &iL8d3, nil, nil, ks, &eAjHh)
+var sTuUR = s(&iTuUR, &mTuUR, nil, kT, &eTuUR)
+var sGcPv = f("name", &ig5df, nil, nil, ks, &eGcPv)
+var sAGwj = f("secondsToLive", &pInteger, nil, nil, ki, &eAGwj)
+var szBLC = f("serviceAccountId", &pString, nil, &t37, ks, &ezBLC)
+var soCkN = f("workspaceId", &iL8d3, nil, &t37, ks, &eoCkN)
+var soj60 = s(&ioj60, &moj60, nil, kT, &eoj60)
+var sPh6Y = f("serviceAccountToken", &iW2vI, &mW2vI, nil, kT, &ePh6Y)
+var sHcbx = f("serviceAccountId", &pString, nil, nil, ks, &eHcbx)
+var s6YBF = f("workspaceId", &iL8d3, nil, nil, ks, &e6YBF)
+var sHdgQ = s(&iHdgQ, &mHdgQ, nil, kT, &eHdgQ)
+var s1zyI = f("keyName", &iknDz, nil, &t37, ks, &e1zyI)
+var so0mF = f("workspaceId", &iL8d3, nil, &t37, ks, &eo0mF)
+var sTb2z = s(&iTb2z, &mTb2z, nil, kT, &eTb2z)
+var s9wRl = f("keyName", &iknDz, nil, nil, ks, &e9wRl)
+var sQpt6 = f("workspaceId", &iL8d3, nil, nil, ks, &eQpt6)
+var sDISc = s(&iDISc, &mDISc, nil, kT, &eDISc)
+var skrJN = f("workspaceId", &iL8d3, nil, &t37, ks, &ekrJN)
+var sZI2x = s(&iZI2x, &mZI2x, nil, kT, &eZI2x)
+var s3O6n = f("workspace", &iEGXj, &mEGXj, nil, kT, &e3O6n)
+var sVP5h = s(&iVP5h, &mVP5h, nil, kT, &eVP5h)
+var s4ukb = f("serviceAccountId", &pString, nil, &t37, ks, &e4ukb)
+var sV1NW = f("workspaceId", &iL8d3, nil, &t37, ks, &eV1NW)
+var sMHPA = s(&iMHPA, &mMHPA, nil, kT, &eMHPA)
+var ssTgs = f("serviceAccountId", &pString, nil, nil, ks, &esTgs)
+var slTuj = f("workspaceId", &iL8d3, nil, nil, ks, &elTuj)
+var sidgu = s(&iidgu, &midgu, nil, kT, &eidgu)
+var s7Jam = f("tokenId", &pString, nil, &t37, ks, &e7Jam)
+var scrVP = f("serviceAccountId", &pString, nil, &t37, ks, &ecrVP)
+var sbpQn = f("workspaceId", &iL8d3, nil, &t37, ks, &ebpQn)
+var slc4F = s(&ilc4F, &mlc4F, nil, kT, &elc4F)
+var sHuh8 = f("tokenId", &pString, nil, nil, ks, &eHuh8)
+var sqHbk = f("serviceAccountId", &pString, nil, nil, ks, &eqHbk)
+var sLmwJ = f("workspaceId", &iL8d3, nil, nil, ks, &eLmwJ)
+var s1ysZ = s(&i1ysZ, &m1ysZ, nil, kT, &e1ysZ)
+var s7qDS = f("workspaceId", &iL8d3, nil, &t37, ks, &e7qDS)
+var sR1G2 = s(&iR1G2, &mR1G2, nil, kT, &eR1G2)
+var s3xo7 = f("authentication", &i7pIR, &m7pIR, nil, kT, &e3xo7)
+var sFKFs = s(&iFKFs, &mFKFs, nil, kT, &eFKFs)
+var segm3 = f("workspaceId", &iL8d3, nil, &t37, ks, &eegm3)
+var sADas = s(&iADas, &mADas, nil, kT, &eADas)
+var szG7u = f("configuration", &iWym3, nil, &t39, ks, &ezG7u)
+var sUXWA = f("grafanaVersion", &iCURf, nil, nil, ks, &eUXWA)
+var s9SJK = s(&i9SJK, &m9SJK, nil, kT, &e9SJK)
+var sU6Iu = f("workspaceId", &iL8d3, nil, &t37, ks, &eU6Iu)
+var sIlpI = s(&iIlpI, &mIlpI, nil, kT, &eIlpI)
+var sXSIM = f("workspace", &iEGXj, &mEGXj, nil, kT, &eXSIM)
+var sPNDH = s(&iPNDH, &mPNDH, nil, kT, &ePNDH)
+var s4xOM = f("workspaceId", &iL8d3, nil, &t37, ks, &e4xOM)
+var sqnmk = f("licenseType", &iA1F6, nil, &t37, ks, &eqnmk)
+var s5cWD = s(&i5cWD, &m5cWD, nil, kT, &e5cWD)
+var s38bS = f("workspace", &iEGXj, &mEGXj, nil, kT, &e38bS)
+var sIIOq = s(&iIIOq, &mIIOq, nil, kT, &eIIOq)
+var sb9HQ = f("maxResults", &pInteger, nil, &t40, ki, &eb9HQ)
+var sHx0W = f("nextToken", &iMfLZ, nil, &t41, ks, &eHx0W)
+var sbn5o = f("userType", &i3hWW, nil, &t42, ks, &ebn5o)
+var s9Gvh = f("userId", &isqY6, nil, &t43, ks, &e9Gvh)
+var swc0x = f("groupId", &isqY6, nil, &t44, ks, &ewc0x)
+var sLdyW = f("workspaceId", &iL8d3, nil, &t37, ks, &eLdyW)
+var s0mUB = s(&i0mUB, &m0mUB, nil, kT, &e0mUB)
+var spo9d = f("nextToken", &iMfLZ, nil, nil, ks, &epo9d)
+var sLrCO = f("permissions", &itoz0, &mtoz0, nil, kL, &eLrCO)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &pString, nil, &t37, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sQCe5 = s(&iQCe5, &mQCe5, nil, kT, &eQCe5)
+var shL1B = f("maxResults", &pInteger, nil, &t40, ki, &ehL1B)
+var sKp6e = f("nextToken", &iMfLZ, nil, &t41, ks, &eKp6e)
+var svLlH = f("workspaceId", &iL8d3, nil, &t45, ks, &evLlH)
+var sQ46X = s(&iQ46X, &mQ46X, nil, kT, &eQ46X)
+var s08ZR = f("nextToken", &iMfLZ, nil, nil, ks, &e08ZR)
+var sqDL2 = f("grafanaVersions", &ibrP8, &mbrP8, nil, kL, &eqDL2)
+var sVTzp = s(&iVTzp, &mVTzp, nil, kT, &eVTzp)
+var sOcoA = f("maxResults", &pInteger, nil, &t40, ki, &eOcoA)
+var sXLuJ = f("nextToken", &iMfLZ, nil, &t41, ks, &eXLuJ)
+var sAnAb = f("workspaceId", &iL8d3, nil, &t37, ks, &eAnAb)
+var stlw3 = s(&itlw3, &mtlw3, nil, kT, &etlw3)
+var s5OAn = f("nextToken", &iMfLZ, nil, nil, ks, &e5OAn)
+var s4b5h = f("serviceAccounts", &ijurT, &mjurT, nil, kL, &e4b5h)
+var sDJSG = f("workspaceId", &iL8d3, nil, nil, ks, &eDJSG)
+var sU8Aa = s(&iU8Aa, &mU8Aa, nil, kT, &eU8Aa)
+var sA80E = f("maxResults", &pInteger, nil, &t40, ki, &eA80E)
+var s2CEG = f("nextToken", &iMfLZ, nil, &t41, ks, &e2CEG)
+var sVsUg = f("serviceAccountId", &pString, nil, &t37, ks, &eVsUg)
+var sobgC = f("workspaceId", &iL8d3, nil, &t37, ks, &eobgC)
+var spO5c = s(&ipO5c, &mpO5c, nil, kT, &epO5c)
+var sw3Nt = f("nextToken", &iMfLZ, nil, nil, ks, &ew3Nt)
+var sSJyx = f("serviceAccountTokens", &i95hN, &m95hN, nil, kL, &eSJyx)
+var sQgsF = f("serviceAccountId", &pString, nil, nil, ks, &eQgsF)
+var sgEwL = f("workspaceId", &iL8d3, nil, nil, ks, &egEwL)
+var sm7Fb = s(&im7Fb, &mm7Fb, nil, kT, &em7Fb)
+var sAyfc = f("maxResults", &pInteger, nil, &t40, ki, &eAyfc)
+var sUU31 = f("nextToken", &iMfLZ, nil, &t41, ks, &eUU31)
+var s7cXO = s(&i7cXO, &m7cXO, nil, kT, &e7cXO)
+var san33 = f("workspaces", &iteKX, &mteKX, nil, kL, &ean33)
+var s9KIi = f("nextToken", &iMfLZ, nil, nil, ks, &e9KIi)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &pString, nil, &t37, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &pString, nil, &t37, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t46, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sIdfa = s(&iIdfa, &mIdfa, nil, kT, &eIdfa)
+var sSkTU = f("updateInstructionBatch", &izbjb, &mzbjb, nil, kL, &eSkTU)
+var sUxpK = f("workspaceId", &iL8d3, nil, &t37, ks, &eUxpK)
+var slnJz = s(&ilnJz, &mlnJz, nil, kT, &elnJz)
+var s5u7Q = f("errors", &iw5Ff, &mw5Ff, nil, kL, &e5u7Q)
+var skmjM = s(&ikmjM, &mkmjM, nil, kT, &ekmjM)
+var sBxOc = f("workspaceId", &iL8d3, nil, &t37, ks, &eBxOc)
+var stKLn = f("authenticationProviders", &iknvi, &mknvi, nil, kL, &etKLn)
+var shZp6 = f("samlConfiguration", &iz6W4, &mz6W4, nil, kT, &ehZp6)
+var sy2e6 = s(&iy2e6, &my2e6, nil, kT, &ey2e6)
+var sCwYE = f("authentication", &i7pIR, &m7pIR, nil, kT, &eCwYE)
+var sLta4 = s(&iLta4, &mLta4, nil, kT, &eLta4)
+var sFxin = f("configuration", &iWym3, nil, &t39, ks, &eFxin)
+var spFkR = f("workspaceId", &iL8d3, nil, &t37, ks, &epFkR)
+var sWp8V = f("grafanaVersion", &iCURf, nil, nil, ks, &eWp8V)
+var sEkeg = s(&iEkeg, nil, nil, kT, &eEkeg)
+var s3850 = s(&i3850, &m3850, nil, kT, &e3850)
+var sryt3 = f("accountAccessType", &iz99f, nil, nil, ks, &eryt3)
+var siqtx = f("organizationRoleName", &ip1eX, nil, &t33, ks, &eiqtx)
+var srx0p = f("permissionType", &ihqWS, nil, nil, ks, &erx0p)
+var sg2v8 = f("stackSetName", &iwIaW, nil, nil, ks, &eg2v8)
+var sT1X8 = f("workspaceDataSources", &ioQ8F, &moQ8F, nil, kL, &eT1X8)
+var sFcMo = f("workspaceDescription", &iaKgY, nil, &t33, ks, &eFcMo)
+var sYczY = f("workspaceId", &iL8d3, nil, &t37, ks, &eYczY)
+var s0nTh = f("workspaceName", &iAjFQ, nil, &t33, ks, &e0nTh)
+var syHku = f("workspaceNotificationDestinations", &inLll, &mnLll, nil, kL, &eyHku)
+var s6OqS = f("workspaceOrganizationalUnits", &i1gjB, &m1gjB, &t33, kL, &e6OqS)
+var sbEvW = f("workspaceRoleArn", &iXW48, nil, &t33, ks, &ebEvW)
+var sAxHj = f("vpcConfiguration", &iMaPT, &mMaPT, nil, kT, &eAxHj)
+var sxnh4 = f("removeVpcConfiguration", &pBoolean, nil, nil, kz, &exnh4)
+var s6lPc = f("networkAccessControl", &ibqfF, &mbqfF, nil, kT, &e6lPc)
+var sz7md = f("removeNetworkAccessConfiguration", &pBoolean, nil, nil, kz, &ez7md)
+var sSMmv = f("ipAddressType", &iKRXe, nil, nil, ks, &eSMmv)
+var sxkNI = s(&ixkNI, &mxkNI, nil, kT, &exkNI)
+var s4SG2 = f("workspace", &iEGXj, &mEGXj, nil, kT, &e4SG2)
+
+var AssociateLicense = &sNgJB
+
+var CreateWorkspace = &syeoG
+
+var CreateWorkspaceApiKey = &srRPD
+
+var CreateWorkspaceServiceAccount = &sFy2I
+
+var CreateWorkspaceServiceAccountToken = &s1EVJ
+
+var DeleteWorkspace = &s3hPt
+
+var DeleteWorkspaceApiKey = &sff0w
+
+var DeleteWorkspaceServiceAccount = &sxoEo
+
+var DeleteWorkspaceServiceAccountToken = &sJOQw
+
+var DescribeWorkspace = &skb8G
+
+var DescribeWorkspaceAuthentication = &s4eQL
+
+var DescribeWorkspaceConfiguration = &s1WWZ
+
+var DisassociateLicense = &s6ICN
+
+var ListPermissions = &syBQ6
+
+var ListTagsForResource = &sM9Sf
+
+var ListVersions = &sYDcW
+
+var ListWorkspaces = &sL6Tp
+
+var ListWorkspaceServiceAccounts = &srqKX
+
+var ListWorkspaceServiceAccountTokens = &ssI4N
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdatePermissions = &sEoNz
+
+var UpdateWorkspace = &sRRJ9
+
+var UpdateWorkspaceAuthentication = &sBchN
+
+var UpdateWorkspaceConfiguration = &sGLdx
+
+var _AWSGrafanaControlPlane = &soATO
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccountAccessType = &sz99f
+
+var _AllowedOrganization = &s3rpX
+
+var _AllowedOrganizations = &seTTN
+var _AllowedOrganizations_member = &s8S7e
+
+var _ApiKeyName = &sknDz
+
+var _ApiKeyToken = &s9nAe
+
+var _AssertionAttribute = &suPuS
+
+var AssertionAttributes = &scxmv
+var AssertionAttributes_name = &sr063
+var AssertionAttributes_login = &sZtV9
+var AssertionAttributes_email = &sEyau
+var AssertionAttributes_groups = &spY1k
+var AssertionAttributes_role = &sJIri
+var AssertionAttributes_org = &s3a9J
+
+var AuthenticationDescription = &s7pIR
+var AuthenticationDescription_providers = &s0aiU
+var AuthenticationDescription_saml = &sO0rd
+var AuthenticationDescription_awsSso = &shCla
+
+var _AuthenticationProviders = &sknvi
+var _AuthenticationProviders_member = &sSZFC
+
+var _AuthenticationProviderTypes = &s5Wh2
+
+var AuthenticationSummary = &sWdWz
+var AuthenticationSummary_providers = &sbE2p
+var AuthenticationSummary_samlConfigurationStatus = &soV5V
+
+var AwsSsoAuthentication = &sBV8Q
+var AwsSsoAuthentication_ssoClientId = &s7LNT
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _DataSourceType = &s1C3m
+
+var _DataSourceTypesList = &soQ8F
+var _DataSourceTypesList_member = &sHh2q
+
+var _DegradedWorkspaceReason = &sBl3q
+
+var _Description = &saKgY
+
+var _Endpoint = &sfruU
+
+var _GrafanaToken = &sDOhJ
+
+var _GrafanaVersion = &sCURf
+
+var _GrafanaVersionList = &sbrP8
+var _GrafanaVersionList_member = &s9RzB
+
+var _IamRoleArn = &sXW48
+
+var IdpMetadata = &sqVgJ
+var IdpMetadata_url = &s9sk0
+var IdpMetadata_xml = &sTE0B
+
+var _IdpMetadataUrl = &syoWT
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _IPAddressType = &sKRXe
+
+var _KmsKeyId = &sKbe2
+
+var _LicenseType = &sA1F6
+
+var _LoginValidityDuration = &sDcTX
+
+var NetworkAccessConfiguration = &sbqfF
+var NetworkAccessConfiguration_prefixListIds = &sJbv9
+var NetworkAccessConfiguration_vpceIds = &sMfZw
+
+var _NotificationDestinationsList = &snLll
+var _NotificationDestinationsList_member = &s8p4h
+
+var _NotificationDestinationType = &sUHyt
+
+var _OrganizationalUnit = &soxxJ
+
+var _OrganizationalUnitList = &s1gjB
+var _OrganizationalUnitList_member = &sARIP
+
+var _OrganizationRoleName = &sp1eX
+
+var _OverridableConfigurationJson = &sWym3
+
+var _PaginationToken = &sMfLZ
+
+var PermissionEntry = &s9VVu
+var PermissionEntry_user = &s6MvK
+var PermissionEntry_role = &s5p6Z
+
+var _PermissionEntryList = &stoz0
+var _PermissionEntryList_member = &stcKk
+
+var _PermissionType = &shqWS
+
+var _PrefixListId = &sCSgH
+
+var _PrefixListIds = &sG0nG
+var _PrefixListIds_member = &sg09V
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _Role = &sNK8M
+
+var _RoleValue = &sWp1r
+
+var _RoleValueList = &sPXl8
+var _RoleValueList_member = &sOkof
+
+var RoleValues = &snOxE
+var RoleValues_editor = &sDd9l
+var RoleValues_admin = &s0ozb
+
+var SamlAuthentication = &s9lc7
+var SamlAuthentication_status = &spwEE
+var SamlAuthentication_configuration = &s0v5u
+
+var SamlConfiguration = &sz6W4
+var SamlConfiguration_idpMetadata = &sBzMd
+var SamlConfiguration_assertionAttributes = &sQ5H4
+var SamlConfiguration_roleValues = &shdm0
+var SamlConfiguration_allowedOrganizations = &sin1y
+var SamlConfiguration_loginValidityDuration = &s16QK
+
+var _SamlConfigurationStatus = &sxY0X
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var _ServiceAccountList = &sjurT
+var _ServiceAccountList_member = &sSOFd
+
+var _ServiceAccountName = &sxHOw
+
+var ServiceAccountSummary = &sj2OC
+var ServiceAccountSummary_id = &sPAYY
+var ServiceAccountSummary_name = &sVBVT
+var ServiceAccountSummary_isDisabled = &sVbUk
+var ServiceAccountSummary_grafanaRole = &sqMcj
+
+var _ServiceAccountTokenKey = &sA9b5
+
+var _ServiceAccountTokenList = &s95hN
+var _ServiceAccountTokenList_member = &sXzZB
+
+var _ServiceAccountTokenName = &sg5df
+
+var ServiceAccountTokenSummary = &s90Uv
+var ServiceAccountTokenSummary_id = &sPrpc
+var ServiceAccountTokenSummary_name = &sCMAH
+var ServiceAccountTokenSummary_createdAt = &s4C83
+var ServiceAccountTokenSummary_expiresAt = &sOJBo
+var ServiceAccountTokenSummary_lastUsedAt = &sNI1t
+
+var ServiceAccountTokenSummaryWithKey = &sW2vI
+var ServiceAccountTokenSummaryWithKey_id = &sRPZP
+var ServiceAccountTokenSummaryWithKey_name = &sd7Qm
+var ServiceAccountTokenSummaryWithKey_key = &shh1E
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SSOClientId = &sjJIQ
+
+var _SsoId = &ssqY6
+
+var _StackSetName = &swIaW
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _UpdateAction = &sWqIQ
+
+var UpdateError = &sUZ4T
+var UpdateError_code = &s5i3Z
+var UpdateError_message = &sdHkH
+var UpdateError_causedBy = &syhDh
+
+var _UpdateErrorList = &sw5Ff
+var _UpdateErrorList_member = &sEotp
+
+var UpdateInstruction = &srDJa
+var UpdateInstruction_action = &skjVe
+var UpdateInstruction_role = &sCFlE
+var UpdateInstruction_users = &sj7c4
+
+var _UpdateInstructionBatch = &szbjb
+var _UpdateInstructionBatch_member = &sjk4U
+
+var User = &sv4Z4
+var User_id = &sIhcy
+var User_type = &s7IQM
+
+var _UserList = &sPeUI
+var _UserList_member = &sqH6q
+
+var _UserType = &s3hWW
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var VpcConfiguration = &sMaPT
+var VpcConfiguration_securityGroupIds = &smEcc
+var VpcConfiguration_subnetIds = &sxgzs
+
+var _VpceId = &sEOzK
+
+var _VpceIds = &sKyBh
+var _VpceIds_member = &sTm9U
+
+var WorkspaceDescription = &sEGXj
+var WorkspaceDescription_accountAccessType = &ssnSk
+var WorkspaceDescription_created = &sPzyB
+var WorkspaceDescription_dataSources = &sFDcz
+var WorkspaceDescription_description = &sxX6X
+var WorkspaceDescription_endpoint = &sqrIa
+var WorkspaceDescription_grafanaVersion = &sxSl4
+var WorkspaceDescription_id = &sbtSv
+var WorkspaceDescription_modified = &sQKjZ
+var WorkspaceDescription_name = &sshHN
+var WorkspaceDescription_organizationRoleName = &spXsB
+var WorkspaceDescription_notificationDestinations = &ssFuj
+var WorkspaceDescription_organizationalUnits = &sRZas
+var WorkspaceDescription_permissionType = &s5ixt
+var WorkspaceDescription_stackSetName = &sM1PJ
+var WorkspaceDescription_status = &s1T78
+var WorkspaceDescription_workspaceRoleArn = &sFP8d
+var WorkspaceDescription_licenseType = &sBW3N
+var WorkspaceDescription_freeTrialConsumed = &s4CoP
+var WorkspaceDescription_licenseExpiration = &shhy8
+var WorkspaceDescription_freeTrialExpiration = &sSj2m
+var WorkspaceDescription_authentication = &swezn
+var WorkspaceDescription_tags = &s52GJ
+var WorkspaceDescription_vpcConfiguration = &sowbA
+var WorkspaceDescription_networkAccessControl = &sB1fd
+var WorkspaceDescription_grafanaToken = &skwmu
+var WorkspaceDescription_ipAddressType = &sgWD5
+var WorkspaceDescription_kmsKeyId = &sC7a3
+var WorkspaceDescription_degradedWorkspaceReason = &sosAN
+
+var _WorkspaceId = &sL8d3
+
+var _WorkspaceList = &steKX
+var _WorkspaceList_member = &sVHlg
+
+var _WorkspaceName = &sAjFQ
+
+var _WorkspaceStatus = &sGcml
+
+var WorkspaceSummary = &sZVbg
+var WorkspaceSummary_created = &s9BIp
+var WorkspaceSummary_description = &s7dim
+var WorkspaceSummary_endpoint = &stfcQ
+var WorkspaceSummary_grafanaVersion = &s90f1
+var WorkspaceSummary_id = &sEpzh
+var WorkspaceSummary_modified = &sEhQa
+var WorkspaceSummary_name = &sYd77
+var WorkspaceSummary_notificationDestinations = &spQii
+var WorkspaceSummary_status = &s0czi
+var WorkspaceSummary_authentication = &shO9T
+var WorkspaceSummary_tags = &sLMM7
+var WorkspaceSummary_licenseType = &s7dB0
+var WorkspaceSummary_grafanaToken = &s09p9
+
+var AssociateLicenseRequest = &sA253
+var AssociateLicenseRequest_workspaceId = &s5cTc
+var AssociateLicenseRequest_licenseType = &sEzjI
+var AssociateLicenseRequest_grafanaToken = &s41wf
+
+var AssociateLicenseResponse = &skYOr
+var AssociateLicenseResponse_workspace = &sEqrP
+
+var CreateWorkspaceApiKeyRequest = &sNjPk
+var CreateWorkspaceApiKeyRequest_keyName = &sAz1I
+var CreateWorkspaceApiKeyRequest_keyRole = &sy9vX
+var CreateWorkspaceApiKeyRequest_secondsToLive = &smfkb
+var CreateWorkspaceApiKeyRequest_workspaceId = &sh3M3
+
+var CreateWorkspaceApiKeyResponse = &sNhJ2
+var CreateWorkspaceApiKeyResponse_keyName = &s57z0
+var CreateWorkspaceApiKeyResponse_key = &sSM0y
+var CreateWorkspaceApiKeyResponse_workspaceId = &sX508
+
+var CreateWorkspaceRequest = &syDSc
+var CreateWorkspaceRequest_accountAccessType = &sw3It
+var CreateWorkspaceRequest_clientToken = &sRjXe
+var CreateWorkspaceRequest_organizationRoleName = &slXz9
+var CreateWorkspaceRequest_permissionType = &sSd46
+var CreateWorkspaceRequest_stackSetName = &sakwd
+var CreateWorkspaceRequest_workspaceDataSources = &sMMxL
+var CreateWorkspaceRequest_workspaceDescription = &suWwR
+var CreateWorkspaceRequest_workspaceName = &sLcb4
+var CreateWorkspaceRequest_workspaceNotificationDestinations = &sqtbI
+var CreateWorkspaceRequest_workspaceOrganizationalUnits = &skD2f
+var CreateWorkspaceRequest_workspaceRoleArn = &sAXhj
+var CreateWorkspaceRequest_authenticationProviders = &sdoTH
+var CreateWorkspaceRequest_tags = &saym4
+var CreateWorkspaceRequest_vpcConfiguration = &siRMD
+var CreateWorkspaceRequest_configuration = &seFlE
+var CreateWorkspaceRequest_networkAccessControl = &sfEGi
+var CreateWorkspaceRequest_grafanaVersion = &svRLv
+var CreateWorkspaceRequest_ipAddressType = &saKl1
+var CreateWorkspaceRequest_kmsKeyId = &s8Kxs
+
+var CreateWorkspaceResponse = &sBqUB
+var CreateWorkspaceResponse_workspace = &sFbX4
+
+var CreateWorkspaceServiceAccountRequest = &s4RpL
+var CreateWorkspaceServiceAccountRequest_name = &suTgF
+var CreateWorkspaceServiceAccountRequest_grafanaRole = &s7WX0
+var CreateWorkspaceServiceAccountRequest_workspaceId = &sI6WG
+
+var CreateWorkspaceServiceAccountResponse = &sDbjf
+var CreateWorkspaceServiceAccountResponse_id = &s1U6a
+var CreateWorkspaceServiceAccountResponse_name = &sK9e8
+var CreateWorkspaceServiceAccountResponse_grafanaRole = &sXsdI
+var CreateWorkspaceServiceAccountResponse_workspaceId = &sAjHh
+
+var CreateWorkspaceServiceAccountTokenRequest = &sTuUR
+var CreateWorkspaceServiceAccountTokenRequest_name = &sGcPv
+var CreateWorkspaceServiceAccountTokenRequest_secondsToLive = &sAGwj
+var CreateWorkspaceServiceAccountTokenRequest_serviceAccountId = &szBLC
+var CreateWorkspaceServiceAccountTokenRequest_workspaceId = &soCkN
+
+var CreateWorkspaceServiceAccountTokenResponse = &soj60
+var CreateWorkspaceServiceAccountTokenResponse_serviceAccountToken = &sPh6Y
+var CreateWorkspaceServiceAccountTokenResponse_serviceAccountId = &sHcbx
+var CreateWorkspaceServiceAccountTokenResponse_workspaceId = &s6YBF
+
+var DeleteWorkspaceApiKeyRequest = &sHdgQ
+var DeleteWorkspaceApiKeyRequest_keyName = &s1zyI
+var DeleteWorkspaceApiKeyRequest_workspaceId = &so0mF
+
+var DeleteWorkspaceApiKeyResponse = &sTb2z
+var DeleteWorkspaceApiKeyResponse_keyName = &s9wRl
+var DeleteWorkspaceApiKeyResponse_workspaceId = &sQpt6
+
+var DeleteWorkspaceRequest = &sDISc
+var DeleteWorkspaceRequest_workspaceId = &skrJN
+
+var DeleteWorkspaceResponse = &sZI2x
+var DeleteWorkspaceResponse_workspace = &s3O6n
+
+var DeleteWorkspaceServiceAccountRequest = &sVP5h
+var DeleteWorkspaceServiceAccountRequest_serviceAccountId = &s4ukb
+var DeleteWorkspaceServiceAccountRequest_workspaceId = &sV1NW
+
+var DeleteWorkspaceServiceAccountResponse = &sMHPA
+var DeleteWorkspaceServiceAccountResponse_serviceAccountId = &ssTgs
+var DeleteWorkspaceServiceAccountResponse_workspaceId = &slTuj
+
+var DeleteWorkspaceServiceAccountTokenRequest = &sidgu
+var DeleteWorkspaceServiceAccountTokenRequest_tokenId = &s7Jam
+var DeleteWorkspaceServiceAccountTokenRequest_serviceAccountId = &scrVP
+var DeleteWorkspaceServiceAccountTokenRequest_workspaceId = &sbpQn
+
+var DeleteWorkspaceServiceAccountTokenResponse = &slc4F
+var DeleteWorkspaceServiceAccountTokenResponse_tokenId = &sHuh8
+var DeleteWorkspaceServiceAccountTokenResponse_serviceAccountId = &sqHbk
+var DeleteWorkspaceServiceAccountTokenResponse_workspaceId = &sLmwJ
+
+var DescribeWorkspaceAuthenticationRequest = &s1ysZ
+var DescribeWorkspaceAuthenticationRequest_workspaceId = &s7qDS
+
+var DescribeWorkspaceAuthenticationResponse = &sR1G2
+var DescribeWorkspaceAuthenticationResponse_authentication = &s3xo7
+
+var DescribeWorkspaceConfigurationRequest = &sFKFs
+var DescribeWorkspaceConfigurationRequest_workspaceId = &segm3
+
+var DescribeWorkspaceConfigurationResponse = &sADas
+var DescribeWorkspaceConfigurationResponse_configuration = &szG7u
+var DescribeWorkspaceConfigurationResponse_grafanaVersion = &sUXWA
+
+var DescribeWorkspaceRequest = &s9SJK
+var DescribeWorkspaceRequest_workspaceId = &sU6Iu
+
+var DescribeWorkspaceResponse = &sIlpI
+var DescribeWorkspaceResponse_workspace = &sXSIM
+
+var DisassociateLicenseRequest = &sPNDH
+var DisassociateLicenseRequest_workspaceId = &s4xOM
+var DisassociateLicenseRequest_licenseType = &sqnmk
+
+var DisassociateLicenseResponse = &s5cWD
+var DisassociateLicenseResponse_workspace = &s38bS
+
+var ListPermissionsRequest = &sIIOq
+var ListPermissionsRequest_maxResults = &sb9HQ
+var ListPermissionsRequest_nextToken = &sHx0W
+var ListPermissionsRequest_userType = &sbn5o
+var ListPermissionsRequest_userId = &s9Gvh
+var ListPermissionsRequest_groupId = &swc0x
+var ListPermissionsRequest_workspaceId = &sLdyW
+
+var ListPermissionsResponse = &s0mUB
+var ListPermissionsResponse_nextToken = &spo9d
+var ListPermissionsResponse_permissions = &sLrCO
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListVersionsRequest = &sQCe5
+var ListVersionsRequest_maxResults = &shL1B
+var ListVersionsRequest_nextToken = &sKp6e
+var ListVersionsRequest_workspaceId = &svLlH
+
+var ListVersionsResponse = &sQ46X
+var ListVersionsResponse_nextToken = &s08ZR
+var ListVersionsResponse_grafanaVersions = &sqDL2
+
+var ListWorkspaceServiceAccountsRequest = &sVTzp
+var ListWorkspaceServiceAccountsRequest_maxResults = &sOcoA
+var ListWorkspaceServiceAccountsRequest_nextToken = &sXLuJ
+var ListWorkspaceServiceAccountsRequest_workspaceId = &sAnAb
+
+var ListWorkspaceServiceAccountsResponse = &stlw3
+var ListWorkspaceServiceAccountsResponse_nextToken = &s5OAn
+var ListWorkspaceServiceAccountsResponse_serviceAccounts = &s4b5h
+var ListWorkspaceServiceAccountsResponse_workspaceId = &sDJSG
+
+var ListWorkspaceServiceAccountTokensRequest = &sU8Aa
+var ListWorkspaceServiceAccountTokensRequest_maxResults = &sA80E
+var ListWorkspaceServiceAccountTokensRequest_nextToken = &s2CEG
+var ListWorkspaceServiceAccountTokensRequest_serviceAccountId = &sVsUg
+var ListWorkspaceServiceAccountTokensRequest_workspaceId = &sobgC
+
+var ListWorkspaceServiceAccountTokensResponse = &spO5c
+var ListWorkspaceServiceAccountTokensResponse_nextToken = &sw3Nt
+var ListWorkspaceServiceAccountTokensResponse_serviceAccountTokens = &sSJyx
+var ListWorkspaceServiceAccountTokensResponse_serviceAccountId = &sQgsF
+var ListWorkspaceServiceAccountTokensResponse_workspaceId = &sgEwL
+
+var ListWorkspacesRequest = &sm7Fb
+var ListWorkspacesRequest_maxResults = &sAyfc
+var ListWorkspacesRequest_nextToken = &sUU31
+
+var ListWorkspacesResponse = &s7cXO
+var ListWorkspacesResponse_workspaces = &san33
+var ListWorkspacesResponse_nextToken = &s9KIi
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdatePermissionsRequest = &sIdfa
+var UpdatePermissionsRequest_updateInstructionBatch = &sSkTU
+var UpdatePermissionsRequest_workspaceId = &sUxpK
+
+var UpdatePermissionsResponse = &slnJz
+var UpdatePermissionsResponse_errors = &s5u7Q
+
+var UpdateWorkspaceAuthenticationRequest = &skmjM
+var UpdateWorkspaceAuthenticationRequest_workspaceId = &sBxOc
+var UpdateWorkspaceAuthenticationRequest_authenticationProviders = &stKLn
+var UpdateWorkspaceAuthenticationRequest_samlConfiguration = &shZp6
+
+var UpdateWorkspaceAuthenticationResponse = &sy2e6
+var UpdateWorkspaceAuthenticationResponse_authentication = &sCwYE
+
+var UpdateWorkspaceConfigurationRequest = &sLta4
+var UpdateWorkspaceConfigurationRequest_configuration = &sFxin
+var UpdateWorkspaceConfigurationRequest_workspaceId = &spFkR
+var UpdateWorkspaceConfigurationRequest_grafanaVersion = &sWp8V
+
+var UpdateWorkspaceConfigurationResponse = &sEkeg
+
+var UpdateWorkspaceRequest = &s3850
+var UpdateWorkspaceRequest_accountAccessType = &sryt3
+var UpdateWorkspaceRequest_organizationRoleName = &siqtx
+var UpdateWorkspaceRequest_permissionType = &srx0p
+var UpdateWorkspaceRequest_stackSetName = &sg2v8
+var UpdateWorkspaceRequest_workspaceDataSources = &sT1X8
+var UpdateWorkspaceRequest_workspaceDescription = &sFcMo
+var UpdateWorkspaceRequest_workspaceId = &sYczY
+var UpdateWorkspaceRequest_workspaceName = &s0nTh
+var UpdateWorkspaceRequest_workspaceNotificationDestinations = &syHku
+var UpdateWorkspaceRequest_workspaceOrganizationalUnits = &s6OqS
+var UpdateWorkspaceRequest_workspaceRoleArn = &sbEvW
+var UpdateWorkspaceRequest_vpcConfiguration = &sAxHj
+var UpdateWorkspaceRequest_removeVpcConfiguration = &sxnh4
+var UpdateWorkspaceRequest_networkAccessControl = &s6lPc
+var UpdateWorkspaceRequest_removeNetworkAccessConfiguration = &sz7md
+var UpdateWorkspaceRequest_ipAddressType = &sSMmv
+
+var UpdateWorkspaceResponse = &sxkNI
+var UpdateWorkspaceResponse_workspace = &s4SG2
+
+var AWSGrafanaControlPlane = &smithy.ServiceSchema{Schema: &soATO, Version: "2020-08-18"}

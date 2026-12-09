@@ -7,1144 +7,1000 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateSuiteDefinition                                       smithy.SchemaExtensions
-	eDeleteSuiteDefinition                                       smithy.SchemaExtensions
-	eGetEndpoint                                                 smithy.SchemaExtensions
-	eGetSuiteDefinition                                          smithy.SchemaExtensions
-	eGetSuiteRun                                                 smithy.SchemaExtensions
-	eGetSuiteRunReport                                           smithy.SchemaExtensions
-	eListSuiteDefinitions                                        smithy.SchemaExtensions
-	eListSuiteRuns                                               smithy.SchemaExtensions
-	eListTagsForResource                                         smithy.SchemaExtensions
-	eStartSuiteRun                                               smithy.SchemaExtensions
-	eStopSuiteRun                                                smithy.SchemaExtensions
-	eTagResource                                                 smithy.SchemaExtensions
-	eUntagResource                                               smithy.SchemaExtensions
-	eUpdateSuiteDefinition                                       smithy.SchemaExtensions
-	e_IotSenateService                                           smithy.SchemaExtensions
-	e_AmazonResourceName                                         smithy.SchemaExtensions
-	eAuthenticationMethod                                        smithy.SchemaExtensions
-	eAuthenticationMethod_X509ClientCertificate                  smithy.SchemaExtensions
-	eAuthenticationMethod_SignatureVersion4                      smithy.SchemaExtensions
-	e_ClientToken                                                smithy.SchemaExtensions
-	eConflictException                                           smithy.SchemaExtensions
-	eConflictException_message                                   smithy.SchemaExtensions
-	eDeviceUnderTest                                             smithy.SchemaExtensions
-	eDeviceUnderTest_thingArn                                    smithy.SchemaExtensions
-	eDeviceUnderTest_certificateArn                              smithy.SchemaExtensions
-	eDeviceUnderTest_deviceRoleArn                               smithy.SchemaExtensions
-	e_DeviceUnderTestList                                        smithy.SchemaExtensions
-	e_DeviceUnderTestList_member                                 smithy.SchemaExtensions
-	e_Endpoint                                                   smithy.SchemaExtensions
-	e_ErrorReason                                                smithy.SchemaExtensions
-	e_Failure                                                    smithy.SchemaExtensions
-	e_GroupName                                                  smithy.SchemaExtensions
-	eGroupResult                                                 smithy.SchemaExtensions
-	eGroupResult_groupId                                         smithy.SchemaExtensions
-	eGroupResult_groupName                                       smithy.SchemaExtensions
-	eGroupResult_tests                                           smithy.SchemaExtensions
-	e_GroupResultList                                            smithy.SchemaExtensions
-	e_GroupResultList_member                                     smithy.SchemaExtensions
-	e_IntendedForQualificationBoolean                            smithy.SchemaExtensions
-	eInternalServerException                                     smithy.SchemaExtensions
-	eInternalServerException_message                             smithy.SchemaExtensions
-	e_IsLongDurationTestBoolean                                  smithy.SchemaExtensions
-	e_LogUrl                                                     smithy.SchemaExtensions
-	e_MaxResults                                                 smithy.SchemaExtensions
-	e_Message                                                    smithy.SchemaExtensions
-	e_ParallelRun                                                smithy.SchemaExtensions
-	eProtocol                                                    smithy.SchemaExtensions
-	eProtocol_MqttV3_1_1                                         smithy.SchemaExtensions
-	eProtocol_MqttV5                                             smithy.SchemaExtensions
-	eProtocol_MqttV3_1_1_OverWebSocket                           smithy.SchemaExtensions
-	eProtocol_MqttV5_OverWebSocket                               smithy.SchemaExtensions
-	e_QualificationReportDownloadUrl                             smithy.SchemaExtensions
-	eResourceNotFoundException                                   smithy.SchemaExtensions
-	eResourceNotFoundException_message                           smithy.SchemaExtensions
-	e_RootGroup                                                  smithy.SchemaExtensions
-	e_SelectedTestList                                           smithy.SchemaExtensions
-	e_SelectedTestList_member                                    smithy.SchemaExtensions
-	eStatus                                                      smithy.SchemaExtensions
-	eStatus_PASS                                                 smithy.SchemaExtensions
-	eStatus_FAIL                                                 smithy.SchemaExtensions
-	eStatus_CANCELED                                             smithy.SchemaExtensions
-	eStatus_PENDING                                              smithy.SchemaExtensions
-	eStatus_RUNNING                                              smithy.SchemaExtensions
-	eStatus_STOPPING                                             smithy.SchemaExtensions
-	eStatus_STOPPED                                              smithy.SchemaExtensions
-	eStatus_PASS_WITH_WARNINGS                                   smithy.SchemaExtensions
-	eStatus_ERROR                                                smithy.SchemaExtensions
-	e_String128                                                  smithy.SchemaExtensions
-	e_String256                                                  smithy.SchemaExtensions
-	eSuiteDefinitionConfiguration                                smithy.SchemaExtensions
-	eSuiteDefinitionConfiguration_suiteDefinitionName            smithy.SchemaExtensions
-	eSuiteDefinitionConfiguration_devices                        smithy.SchemaExtensions
-	eSuiteDefinitionConfiguration_intendedForQualification       smithy.SchemaExtensions
-	eSuiteDefinitionConfiguration_isLongDurationTest             smithy.SchemaExtensions
-	eSuiteDefinitionConfiguration_rootGroup                      smithy.SchemaExtensions
-	eSuiteDefinitionConfiguration_devicePermissionRoleArn        smithy.SchemaExtensions
-	eSuiteDefinitionConfiguration_protocol                       smithy.SchemaExtensions
-	eSuiteDefinitionInformation                                  smithy.SchemaExtensions
-	eSuiteDefinitionInformation_suiteDefinitionId                smithy.SchemaExtensions
-	eSuiteDefinitionInformation_suiteDefinitionName              smithy.SchemaExtensions
-	eSuiteDefinitionInformation_defaultDevices                   smithy.SchemaExtensions
-	eSuiteDefinitionInformation_intendedForQualification         smithy.SchemaExtensions
-	eSuiteDefinitionInformation_isLongDurationTest               smithy.SchemaExtensions
-	eSuiteDefinitionInformation_protocol                         smithy.SchemaExtensions
-	eSuiteDefinitionInformation_createdAt                        smithy.SchemaExtensions
-	e_SuiteDefinitionInformationList                             smithy.SchemaExtensions
-	e_SuiteDefinitionInformationList_member                      smithy.SchemaExtensions
-	e_SuiteDefinitionName                                        smithy.SchemaExtensions
-	e_SuiteDefinitionVersion                                     smithy.SchemaExtensions
-	eSuiteRunConfiguration                                       smithy.SchemaExtensions
-	eSuiteRunConfiguration_primaryDevice                         smithy.SchemaExtensions
-	eSuiteRunConfiguration_selectedTestList                      smithy.SchemaExtensions
-	eSuiteRunConfiguration_parallelRun                           smithy.SchemaExtensions
-	eSuiteRunInformation                                         smithy.SchemaExtensions
-	eSuiteRunInformation_suiteDefinitionId                       smithy.SchemaExtensions
-	eSuiteRunInformation_suiteDefinitionVersion                  smithy.SchemaExtensions
-	eSuiteRunInformation_suiteDefinitionName                     smithy.SchemaExtensions
-	eSuiteRunInformation_suiteRunId                              smithy.SchemaExtensions
-	eSuiteRunInformation_createdAt                               smithy.SchemaExtensions
-	eSuiteRunInformation_startedAt                               smithy.SchemaExtensions
-	eSuiteRunInformation_endAt                                   smithy.SchemaExtensions
-	eSuiteRunInformation_status                                  smithy.SchemaExtensions
-	eSuiteRunInformation_passed                                  smithy.SchemaExtensions
-	eSuiteRunInformation_failed                                  smithy.SchemaExtensions
-	e_SuiteRunResultCount                                        smithy.SchemaExtensions
-	e_SuiteRunsList                                              smithy.SchemaExtensions
-	e_SuiteRunsList_member                                       smithy.SchemaExtensions
-	eSuiteRunStatus                                              smithy.SchemaExtensions
-	eSuiteRunStatus_PASS                                         smithy.SchemaExtensions
-	eSuiteRunStatus_FAIL                                         smithy.SchemaExtensions
-	eSuiteRunStatus_CANCELED                                     smithy.SchemaExtensions
-	eSuiteRunStatus_PENDING                                      smithy.SchemaExtensions
-	eSuiteRunStatus_RUNNING                                      smithy.SchemaExtensions
-	eSuiteRunStatus_STOPPING                                     smithy.SchemaExtensions
-	eSuiteRunStatus_STOPPED                                      smithy.SchemaExtensions
-	eSuiteRunStatus_PASS_WITH_WARNINGS                           smithy.SchemaExtensions
-	eSuiteRunStatus_ERROR                                        smithy.SchemaExtensions
-	e_SystemMessage                                              smithy.SchemaExtensions
-	e_TagKeyList                                                 smithy.SchemaExtensions
-	e_TagKeyList_member                                          smithy.SchemaExtensions
-	e_TagMap                                                     smithy.SchemaExtensions
-	e_TagMap_key                                                 smithy.SchemaExtensions
-	e_TagMap_value                                               smithy.SchemaExtensions
-	e_TestCaseDefinitionName                                     smithy.SchemaExtensions
-	eTestCaseRun                                                 smithy.SchemaExtensions
-	eTestCaseRun_testCaseRunId                                   smithy.SchemaExtensions
-	eTestCaseRun_testCaseDefinitionId                            smithy.SchemaExtensions
-	eTestCaseRun_testCaseDefinitionName                          smithy.SchemaExtensions
-	eTestCaseRun_status                                          smithy.SchemaExtensions
-	eTestCaseRun_startTime                                       smithy.SchemaExtensions
-	eTestCaseRun_endTime                                         smithy.SchemaExtensions
-	eTestCaseRun_logUrl                                          smithy.SchemaExtensions
-	eTestCaseRun_warnings                                        smithy.SchemaExtensions
-	eTestCaseRun_failure                                         smithy.SchemaExtensions
-	eTestCaseRun_testScenarios                                   smithy.SchemaExtensions
-	e_TestCaseRuns                                               smithy.SchemaExtensions
-	e_TestCaseRuns_member                                        smithy.SchemaExtensions
-	eTestCaseScenario                                            smithy.SchemaExtensions
-	eTestCaseScenario_testCaseScenarioId                         smithy.SchemaExtensions
-	eTestCaseScenario_testCaseScenarioType                       smithy.SchemaExtensions
-	eTestCaseScenario_status                                     smithy.SchemaExtensions
-	eTestCaseScenario_failure                                    smithy.SchemaExtensions
-	eTestCaseScenario_systemMessage                              smithy.SchemaExtensions
-	e_TestCaseScenarioId                                         smithy.SchemaExtensions
-	e_TestCaseScenariosList                                      smithy.SchemaExtensions
-	e_TestCaseScenariosList_member                               smithy.SchemaExtensions
-	eTestCaseScenarioStatus                                      smithy.SchemaExtensions
-	eTestCaseScenarioStatus_PASS                                 smithy.SchemaExtensions
-	eTestCaseScenarioStatus_FAIL                                 smithy.SchemaExtensions
-	eTestCaseScenarioStatus_CANCELED                             smithy.SchemaExtensions
-	eTestCaseScenarioStatus_PENDING                              smithy.SchemaExtensions
-	eTestCaseScenarioStatus_RUNNING                              smithy.SchemaExtensions
-	eTestCaseScenarioStatus_STOPPING                             smithy.SchemaExtensions
-	eTestCaseScenarioStatus_STOPPED                              smithy.SchemaExtensions
-	eTestCaseScenarioStatus_PASS_WITH_WARNINGS                   smithy.SchemaExtensions
-	eTestCaseScenarioStatus_ERROR                                smithy.SchemaExtensions
-	eTestCaseScenarioType                                        smithy.SchemaExtensions
-	eTestCaseScenarioType_Advanced                               smithy.SchemaExtensions
-	eTestCaseScenarioType_Basic                                  smithy.SchemaExtensions
-	eTestResult                                                  smithy.SchemaExtensions
-	eTestResult_groups                                           smithy.SchemaExtensions
-	e_Timestamp                                                  smithy.SchemaExtensions
-	e_Token                                                      smithy.SchemaExtensions
-	e_UUID                                                       smithy.SchemaExtensions
-	eValidationException                                         smithy.SchemaExtensions
-	eValidationException_message                                 smithy.SchemaExtensions
-	e_Warnings                                                   smithy.SchemaExtensions
-	eCreateSuiteDefinitionRequest                                smithy.SchemaExtensions
-	eCreateSuiteDefinitionRequest_suiteDefinitionConfiguration   smithy.SchemaExtensions
-	eCreateSuiteDefinitionRequest_tags                           smithy.SchemaExtensions
-	eCreateSuiteDefinitionRequest_clientToken                    smithy.SchemaExtensions
-	eCreateSuiteDefinitionResponse                               smithy.SchemaExtensions
-	eCreateSuiteDefinitionResponse_suiteDefinitionId             smithy.SchemaExtensions
-	eCreateSuiteDefinitionResponse_suiteDefinitionArn            smithy.SchemaExtensions
-	eCreateSuiteDefinitionResponse_suiteDefinitionName           smithy.SchemaExtensions
-	eCreateSuiteDefinitionResponse_createdAt                     smithy.SchemaExtensions
-	eDeleteSuiteDefinitionRequest                                smithy.SchemaExtensions
-	eDeleteSuiteDefinitionRequest_suiteDefinitionId              smithy.SchemaExtensions
-	eDeleteSuiteDefinitionResponse                               smithy.SchemaExtensions
-	eGetEndpointRequest                                          smithy.SchemaExtensions
-	eGetEndpointRequest_thingArn                                 smithy.SchemaExtensions
-	eGetEndpointRequest_certificateArn                           smithy.SchemaExtensions
-	eGetEndpointRequest_deviceRoleArn                            smithy.SchemaExtensions
-	eGetEndpointRequest_authenticationMethod                     smithy.SchemaExtensions
-	eGetEndpointResponse                                         smithy.SchemaExtensions
-	eGetEndpointResponse_endpoint                                smithy.SchemaExtensions
-	eGetSuiteDefinitionRequest                                   smithy.SchemaExtensions
-	eGetSuiteDefinitionRequest_suiteDefinitionId                 smithy.SchemaExtensions
-	eGetSuiteDefinitionRequest_suiteDefinitionVersion            smithy.SchemaExtensions
-	eGetSuiteDefinitionResponse                                  smithy.SchemaExtensions
-	eGetSuiteDefinitionResponse_suiteDefinitionId                smithy.SchemaExtensions
-	eGetSuiteDefinitionResponse_suiteDefinitionArn               smithy.SchemaExtensions
-	eGetSuiteDefinitionResponse_suiteDefinitionVersion           smithy.SchemaExtensions
-	eGetSuiteDefinitionResponse_latestVersion                    smithy.SchemaExtensions
-	eGetSuiteDefinitionResponse_suiteDefinitionConfiguration     smithy.SchemaExtensions
-	eGetSuiteDefinitionResponse_createdAt                        smithy.SchemaExtensions
-	eGetSuiteDefinitionResponse_lastModifiedAt                   smithy.SchemaExtensions
-	eGetSuiteDefinitionResponse_tags                             smithy.SchemaExtensions
-	eGetSuiteRunRequest                                          smithy.SchemaExtensions
-	eGetSuiteRunRequest_suiteDefinitionId                        smithy.SchemaExtensions
-	eGetSuiteRunRequest_suiteRunId                               smithy.SchemaExtensions
-	eGetSuiteRunResponse                                         smithy.SchemaExtensions
-	eGetSuiteRunResponse_suiteDefinitionId                       smithy.SchemaExtensions
-	eGetSuiteRunResponse_suiteDefinitionVersion                  smithy.SchemaExtensions
-	eGetSuiteRunResponse_suiteRunId                              smithy.SchemaExtensions
-	eGetSuiteRunResponse_suiteRunArn                             smithy.SchemaExtensions
-	eGetSuiteRunResponse_suiteRunConfiguration                   smithy.SchemaExtensions
-	eGetSuiteRunResponse_testResult                              smithy.SchemaExtensions
-	eGetSuiteRunResponse_startTime                               smithy.SchemaExtensions
-	eGetSuiteRunResponse_endTime                                 smithy.SchemaExtensions
-	eGetSuiteRunResponse_status                                  smithy.SchemaExtensions
-	eGetSuiteRunResponse_errorReason                             smithy.SchemaExtensions
-	eGetSuiteRunResponse_tags                                    smithy.SchemaExtensions
-	eGetSuiteRunReportRequest                                    smithy.SchemaExtensions
-	eGetSuiteRunReportRequest_suiteDefinitionId                  smithy.SchemaExtensions
-	eGetSuiteRunReportRequest_suiteRunId                         smithy.SchemaExtensions
-	eGetSuiteRunReportResponse                                   smithy.SchemaExtensions
-	eGetSuiteRunReportResponse_qualificationReportDownloadUrl    smithy.SchemaExtensions
-	eListSuiteDefinitionsRequest                                 smithy.SchemaExtensions
-	eListSuiteDefinitionsRequest_maxResults                      smithy.SchemaExtensions
-	eListSuiteDefinitionsRequest_nextToken                       smithy.SchemaExtensions
-	eListSuiteDefinitionsResponse                                smithy.SchemaExtensions
-	eListSuiteDefinitionsResponse_suiteDefinitionInformationList smithy.SchemaExtensions
-	eListSuiteDefinitionsResponse_nextToken                      smithy.SchemaExtensions
-	eListSuiteRunsRequest                                        smithy.SchemaExtensions
-	eListSuiteRunsRequest_suiteDefinitionId                      smithy.SchemaExtensions
-	eListSuiteRunsRequest_suiteDefinitionVersion                 smithy.SchemaExtensions
-	eListSuiteRunsRequest_maxResults                             smithy.SchemaExtensions
-	eListSuiteRunsRequest_nextToken                              smithy.SchemaExtensions
-	eListSuiteRunsResponse                                       smithy.SchemaExtensions
-	eListSuiteRunsResponse_suiteRunsList                         smithy.SchemaExtensions
-	eListSuiteRunsResponse_nextToken                             smithy.SchemaExtensions
-	eListTagsForResourceRequest                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                      smithy.SchemaExtensions
-	eListTagsForResourceResponse                                 smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                            smithy.SchemaExtensions
-	eStartSuiteRunRequest                                        smithy.SchemaExtensions
-	eStartSuiteRunRequest_suiteDefinitionId                      smithy.SchemaExtensions
-	eStartSuiteRunRequest_suiteDefinitionVersion                 smithy.SchemaExtensions
-	eStartSuiteRunRequest_suiteRunConfiguration                  smithy.SchemaExtensions
-	eStartSuiteRunRequest_tags                                   smithy.SchemaExtensions
-	eStartSuiteRunResponse                                       smithy.SchemaExtensions
-	eStartSuiteRunResponse_suiteRunId                            smithy.SchemaExtensions
-	eStartSuiteRunResponse_suiteRunArn                           smithy.SchemaExtensions
-	eStartSuiteRunResponse_createdAt                             smithy.SchemaExtensions
-	eStartSuiteRunResponse_endpoint                              smithy.SchemaExtensions
-	eStopSuiteRunRequest                                         smithy.SchemaExtensions
-	eStopSuiteRunRequest_suiteDefinitionId                       smithy.SchemaExtensions
-	eStopSuiteRunRequest_suiteRunId                              smithy.SchemaExtensions
-	eStopSuiteRunResponse                                        smithy.SchemaExtensions
-	eTagResourceRequest                                          smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                              smithy.SchemaExtensions
-	eTagResourceRequest_tags                                     smithy.SchemaExtensions
-	eTagResourceResponse                                         smithy.SchemaExtensions
-	eUntagResourceRequest                                        smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                            smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                smithy.SchemaExtensions
-	eUntagResourceResponse                                       smithy.SchemaExtensions
-	eUpdateSuiteDefinitionRequest                                smithy.SchemaExtensions
-	eUpdateSuiteDefinitionRequest_suiteDefinitionId              smithy.SchemaExtensions
-	eUpdateSuiteDefinitionRequest_suiteDefinitionConfiguration   smithy.SchemaExtensions
-	eUpdateSuiteDefinitionResponse                               smithy.SchemaExtensions
-	eUpdateSuiteDefinitionResponse_suiteDefinitionId             smithy.SchemaExtensions
-	eUpdateSuiteDefinitionResponse_suiteDefinitionArn            smithy.SchemaExtensions
-	eUpdateSuiteDefinitionResponse_suiteDefinitionName           smithy.SchemaExtensions
-	eUpdateSuiteDefinitionResponse_suiteDefinitionVersion        smithy.SchemaExtensions
-	eUpdateSuiteDefinitionResponse_createdAt                     smithy.SchemaExtensions
-	eUpdateSuiteDefinitionResponse_lastUpdatedAt                 smithy.SchemaExtensions
+const ns = "com.amazonaws.iotdeviceadvisor"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateSuiteDefinition            = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "CreateSuiteDefinition"}
-	iDeleteSuiteDefinition            = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "DeleteSuiteDefinition"}
-	iGetEndpoint                      = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetEndpoint"}
-	iGetSuiteDefinition               = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetSuiteDefinition"}
-	iGetSuiteRun                      = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetSuiteRun"}
-	iGetSuiteRunReport                = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetSuiteRunReport"}
-	iListSuiteDefinitions             = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ListSuiteDefinitions"}
-	iListSuiteRuns                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ListSuiteRuns"}
-	iListTagsForResource              = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ListTagsForResource"}
-	iStartSuiteRun                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "StartSuiteRun"}
-	iStopSuiteRun                     = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "StopSuiteRun"}
-	iTagResource                      = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TagResource"}
-	iUntagResource                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "UntagResource"}
-	iUpdateSuiteDefinition            = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "UpdateSuiteDefinition"}
-	i_IotSenateService                = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "IotSenateService"}
-	i_AmazonResourceName              = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "AmazonResourceName"}
-	iAuthenticationMethod             = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "AuthenticationMethod"}
-	i_ClientToken                     = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ClientToken"}
-	iConflictException                = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ConflictException"}
-	iDeviceUnderTest                  = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "DeviceUnderTest"}
-	i_DeviceUnderTestList             = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "DeviceUnderTestList"}
-	i_Endpoint                        = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "Endpoint"}
-	i_ErrorReason                     = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ErrorReason"}
-	i_Failure                         = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "Failure"}
-	i_GroupName                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GroupName"}
-	iGroupResult                      = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GroupResult"}
-	i_GroupResultList                 = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GroupResultList"}
-	i_IntendedForQualificationBoolean = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "IntendedForQualificationBoolean"}
-	iInternalServerException          = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "InternalServerException"}
-	i_IsLongDurationTestBoolean       = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "IsLongDurationTestBoolean"}
-	i_LogUrl                          = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "LogUrl"}
-	i_MaxResults                      = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "MaxResults"}
-	i_Message                         = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "Message"}
-	i_ParallelRun                     = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ParallelRun"}
-	iProtocol                         = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "Protocol"}
-	i_QualificationReportDownloadUrl  = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "QualificationReportDownloadUrl"}
-	iResourceNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ResourceNotFoundException"}
-	i_RootGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "RootGroup"}
-	i_SelectedTestList                = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SelectedTestList"}
-	iStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "Status"}
-	i_String128                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "String128"}
-	i_String256                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "String256"}
-	iSuiteDefinitionConfiguration     = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SuiteDefinitionConfiguration"}
-	iSuiteDefinitionInformation       = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SuiteDefinitionInformation"}
-	i_SuiteDefinitionInformationList  = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SuiteDefinitionInformationList"}
-	i_SuiteDefinitionName             = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SuiteDefinitionName"}
-	i_SuiteDefinitionVersion          = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SuiteDefinitionVersion"}
-	iSuiteRunConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SuiteRunConfiguration"}
-	iSuiteRunInformation              = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SuiteRunInformation"}
-	i_SuiteRunResultCount             = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SuiteRunResultCount"}
-	i_SuiteRunsList                   = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SuiteRunsList"}
-	iSuiteRunStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SuiteRunStatus"}
-	i_SystemMessage                   = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "SystemMessage"}
-	i_TagKeyList                      = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TagKeyList"}
-	i_TagMap                          = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TagMap"}
-	i_TestCaseDefinitionName          = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TestCaseDefinitionName"}
-	iTestCaseRun                      = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TestCaseRun"}
-	i_TestCaseRuns                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TestCaseRuns"}
-	iTestCaseScenario                 = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TestCaseScenario"}
-	i_TestCaseScenarioId              = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TestCaseScenarioId"}
-	i_TestCaseScenariosList           = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TestCaseScenariosList"}
-	iTestCaseScenarioStatus           = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TestCaseScenarioStatus"}
-	iTestCaseScenarioType             = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TestCaseScenarioType"}
-	iTestResult                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TestResult"}
-	i_Timestamp                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "Timestamp"}
-	i_Token                           = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "Token"}
-	i_UUID                            = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "UUID"}
-	iValidationException              = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ValidationException"}
-	i_Warnings                        = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "Warnings"}
-	iCreateSuiteDefinitionRequest     = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "CreateSuiteDefinitionRequest"}
-	iCreateSuiteDefinitionResponse    = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "CreateSuiteDefinitionResponse"}
-	iDeleteSuiteDefinitionRequest     = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "DeleteSuiteDefinitionRequest"}
-	iDeleteSuiteDefinitionResponse    = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "DeleteSuiteDefinitionResponse"}
-	iGetEndpointRequest               = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetEndpointRequest"}
-	iGetEndpointResponse              = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetEndpointResponse"}
-	iGetSuiteDefinitionRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetSuiteDefinitionRequest"}
-	iGetSuiteDefinitionResponse       = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetSuiteDefinitionResponse"}
-	iGetSuiteRunRequest               = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetSuiteRunRequest"}
-	iGetSuiteRunResponse              = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetSuiteRunResponse"}
-	iGetSuiteRunReportRequest         = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetSuiteRunReportRequest"}
-	iGetSuiteRunReportResponse        = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "GetSuiteRunReportResponse"}
-	iListSuiteDefinitionsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ListSuiteDefinitionsRequest"}
-	iListSuiteDefinitionsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ListSuiteDefinitionsResponse"}
-	iListSuiteRunsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ListSuiteRunsRequest"}
-	iListSuiteRunsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ListSuiteRunsResponse"}
-	iListTagsForResourceRequest       = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse      = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "ListTagsForResourceResponse"}
-	iStartSuiteRunRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "StartSuiteRunRequest"}
-	iStartSuiteRunResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "StartSuiteRunResponse"}
-	iStopSuiteRunRequest              = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "StopSuiteRunRequest"}
-	iStopSuiteRunResponse             = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "StopSuiteRunResponse"}
-	iTagResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TagResourceRequest"}
-	iTagResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "TagResourceResponse"}
-	iUntagResourceRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "UntagResourceRequest"}
-	iUntagResourceResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "UntagResourceResponse"}
-	iUpdateSuiteDefinitionRequest     = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "UpdateSuiteDefinitionRequest"}
-	iUpdateSuiteDefinitionResponse    = smithy.ShapeName{Namespace: "com.amazonaws.iotdeviceadvisor", Name: "UpdateSuiteDefinitionResponse"}
-	pUnit                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eGf0s,
+	eVqx3,
+	ew0oZ,
+	eZIvG,
+	eU0UJ,
+	etXkO,
+	eYkRq,
+	epQBz,
+	eM9Sf,
+	eYfaD,
+	eV7Ct,
+	eTF9d,
+	edZFM,
+	eD12u,
+	eAtNd,
+	e5dau,
+	e3DU6, eKtTd, e2hKA,
+	eMQq9,
+	erXRE, eXdI4,
+	e53yM, eqdNy, eYrlS, elO84,
+	eKv0m, eZHHQ,
+	efruU,
+	ey48H,
+	evZwG,
+	eqcZb,
+	eH3h6, e8juE, eXwYm, eqKhU,
+	eP3uB, eJ5RX,
+	eHuXF,
+	ew1MU, eFXmQ,
+	e1nkF,
+	eF14W,
+	eXYwW,
+	eJJJN,
+	ej10Y,
+	efxsP, eX3o5, eUyfU, eBzTP, e4VAs,
+	esTaj,
+	evunP, ezfzD,
+	eV6d3,
+	epgtC, eCrET,
+	ec8Ol, ecHVp, eGtGM, eGEog, eIajc, eS8tK, emaqv, eOTxL, eZiaN, exIP4,
+	eSLE9,
+	eZhLk,
+	eBVNI, eMBPQ, ejyHv, eZ0mm, edYiA, ekLIz, eAXyf, ekSHm,
+	eMjrk, eFlqo, e03ms, egHyK, erCJa, e50oY, eRITI, ebrEq,
+	emJwT, eGJjX,
+	e1LYY,
+	eXTDE,
+	eXwDH, eOyV2, eaUW7, eLoGu,
+	e1X49, eVNiI, e0Xwn, ezUQe, eiDXU, e5UU7, eqPzP, emfci, expQX, eI5eQ, efA3L,
+	euSYP,
+	eC8pF, eOBHg,
+	eDkne, eBHtA, e4aIg, erXqH, eqB6A, e0Jq4, eldAY, ew4wo, egFnk, ele0p,
+	eLIhP,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	ecMpN,
+	eG2JX, edS2K, egIlJ, epOu3, eI2cu, eyJQV, et4v0, ecew7, eFCXq, ebGr1, e7bQF,
+	eMQe7, efbpe,
+	erWzm, ei9Qp, eRqQW, e4XVI, eQNlA, eBrAy,
+	ersdd,
+	eSTXg, eFl7c,
+	e57Uv, ecZ8M, ezrKn, efWH0, eRqSb, el4S1, eOFUh, eAjYT, eSVng, eAI75,
+	eXF0G, eiVHi, eStHK,
+	e7TAY, emZo6,
+	enIVj,
+	eu3R1,
+	eInXU,
+	eOfYK, eCVAt,
+	exyHp,
+	ekb59, eM9wG, ePEQY, ezZPJ,
+	eDqql, euIbC, eCrtn, eqRfJ, ekLtf,
+	e9kWy, ebSa9,
+	e62i5,
+	es2fK, enp55, eehbM, ean0T, exXTL,
+	eN0Jp, eBuLe,
+	euHFi, eRjsL, evdb0,
+	eDQpy, e1U9X, egQOA, enOcV, eAgwH, e29aX, eeWkI, envhn, ed0iE,
+	ew2VZ, e7mq1, esSih,
+	eP82v, eGh13, ejMCa, e0PQw, eH2jT, e7WHw, eNwST, ebuT7, ex2Q6, e6HZH, eYnoC, eTVg2,
+	eF2sV, eHjJa, eCzDT,
+	e8yNu, eyNeb,
+	e5Hat, elfu8, eiz5V,
+	eq2yJ, erg09, eN0vX,
+	e4Mqs, eaJpz, e8zyU, eer7g, e9CEf,
+	eEdHU, e3eAN, eyxh8,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eSZEu, e2PCC, e0gEe, eD4nR, enB0W,
+	e6YTU, eOn6j, ems6H, eEAjE, e54TX,
+	eRqWF, e9sVH, eur5c,
+	enJFF,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eEkHG, eXVVA, ehbGs,
+	ea9Og, eKF8G, eFTvc, encOA, ebbM3, eEHs2, eoLml smithy.SchemaExtensions
+
+var iGf0s = n("CreateSuiteDefinition")
+var iVqx3 = n("DeleteSuiteDefinition")
+var iw0oZ = n("GetEndpoint")
+var iZIvG = n("GetSuiteDefinition")
+var iU0UJ = n("GetSuiteRun")
+var itXkO = n("GetSuiteRunReport")
+var iYkRq = n("ListSuiteDefinitions")
+var ipQBz = n("ListSuiteRuns")
+var iM9Sf = n("ListTagsForResource")
+var iYfaD = n("StartSuiteRun")
+var iV7Ct = n("StopSuiteRun")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iD12u = n("UpdateSuiteDefinition")
+var iAtNd = n("IotSenateService")
+var i5dau = n("AmazonResourceName")
+var i3DU6 = n("AuthenticationMethod")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var i53yM = n("DeviceUnderTest")
+var iKv0m = n("DeviceUnderTestList")
+var ifruU = n("Endpoint")
+var iy48H = n("ErrorReason")
+var ivZwG = n("Failure")
+var iqcZb = n("GroupName")
+var iH3h6 = n("GroupResult")
+var iP3uB = n("GroupResultList")
+var iHuXF = n("IntendedForQualificationBoolean")
+var iw1MU = n("InternalServerException")
+var i1nkF = n("IsLongDurationTestBoolean")
+var iF14W = n("LogUrl")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var ij10Y = n("ParallelRun")
+var ifxsP = n("Protocol")
+var isTaj = n("QualificationReportDownloadUrl")
+var ivunP = n("ResourceNotFoundException")
+var iV6d3 = n("RootGroup")
+var ipgtC = n("SelectedTestList")
+var ic8Ol = n("Status")
+var iSLE9 = n("String128")
+var iZhLk = n("String256")
+var iBVNI = n("SuiteDefinitionConfiguration")
+var iMjrk = n("SuiteDefinitionInformation")
+var imJwT = n("SuiteDefinitionInformationList")
+var i1LYY = n("SuiteDefinitionName")
+var iXTDE = n("SuiteDefinitionVersion")
+var iXwDH = n("SuiteRunConfiguration")
+var i1X49 = n("SuiteRunInformation")
+var iuSYP = n("SuiteRunResultCount")
+var iC8pF = n("SuiteRunsList")
+var iDkne = n("SuiteRunStatus")
+var iLIhP = n("SystemMessage")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var icMpN = n("TestCaseDefinitionName")
+var iG2JX = n("TestCaseRun")
+var iMQe7 = n("TestCaseRuns")
+var irWzm = n("TestCaseScenario")
+var irsdd = n("TestCaseScenarioId")
+var iSTXg = n("TestCaseScenariosList")
+var i57Uv = n("TestCaseScenarioStatus")
+var iXF0G = n("TestCaseScenarioType")
+var i7TAY = n("TestResult")
+var inIVj = n("Timestamp")
+var iu3R1 = n("Token")
+var iInXU = n("UUID")
+var iOfYK = n("ValidationException")
+var ixyHp = n("Warnings")
+var ikb59 = n("CreateSuiteDefinitionRequest")
+var iDqql = n("CreateSuiteDefinitionResponse")
+var i9kWy = n("DeleteSuiteDefinitionRequest")
+var i62i5 = n("DeleteSuiteDefinitionResponse")
+var is2fK = n("GetEndpointRequest")
+var iN0Jp = n("GetEndpointResponse")
+var iuHFi = n("GetSuiteDefinitionRequest")
+var iDQpy = n("GetSuiteDefinitionResponse")
+var iw2VZ = n("GetSuiteRunRequest")
+var iP82v = n("GetSuiteRunResponse")
+var iF2sV = n("GetSuiteRunReportRequest")
+var i8yNu = n("GetSuiteRunReportResponse")
+var i5Hat = n("ListSuiteDefinitionsRequest")
+var iq2yJ = n("ListSuiteDefinitionsResponse")
+var i4Mqs = n("ListSuiteRunsRequest")
+var iEdHU = n("ListSuiteRunsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iSZEu = n("StartSuiteRunRequest")
+var i6YTU = n("StartSuiteRunResponse")
+var iRqWF = n("StopSuiteRunRequest")
+var inJFF = n("StopSuiteRunResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iEkHG = n("UpdateSuiteDefinitionRequest")
+var ia9Og = n("UpdateSuiteDefinitionResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/suiteDefinitions",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/suiteDefinitions/{suiteDefinitionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/endpoint",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/suiteDefinitions/{suiteDefinitionId}",
+	URI:  "/endpoint",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}/report",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/suiteDefinitions",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/suiteRuns",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/suiteDefinitions/{suiteDefinitionId}/suiteRuns",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}/stop",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/suiteDefinitions/{suiteDefinitionId}",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "thingArn"}}, DirectMask: 0x10}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "certificateArn"}}, DirectMask: 0x10}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deviceRoleArn"}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "authenticationMethod"}}, DirectMask: 0x10}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "suiteDefinitionVersion"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "suiteDefinitionId"}}, DirectMask: 0x10}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}/report",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/suiteDefinitions",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/suiteRuns",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/suiteDefinitions/{suiteDefinitionId}/suiteRuns",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/suiteDefinitions/{suiteDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "thingArn"}}, DirectMask: 0x10}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "certificateArn"}}, DirectMask: 0x10}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deviceRoleArn"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "authenticationMethod"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "suiteDefinitionVersion"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "suiteDefinitionId"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAuthenticationMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticationMethod_X509ClientCertificate, &sAuthenticationMethod_SignatureVersion4}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mDeviceUnderTest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceUnderTest_thingArn, &sDeviceUnderTest_certificateArn, &sDeviceUnderTest_deviceRoleArn}}
-var m_DeviceUnderTestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceUnderTestList_member}}
-var mGroupResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGroupResult_groupId, &sGroupResult_groupName, &sGroupResult_tests}}
-var m_GroupResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GroupResultList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sProtocol_MqttV3_1_1, &sProtocol_MqttV5, &sProtocol_MqttV3_1_1_OverWebSocket, &sProtocol_MqttV5_OverWebSocket}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var m_SelectedTestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SelectedTestList_member}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_PASS, &sStatus_FAIL, &sStatus_CANCELED, &sStatus_PENDING, &sStatus_RUNNING, &sStatus_STOPPING, &sStatus_STOPPED, &sStatus_PASS_WITH_WARNINGS, &sStatus_ERROR}, Hash: &hStatus}
-var mSuiteDefinitionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSuiteDefinitionConfiguration_suiteDefinitionName, &sSuiteDefinitionConfiguration_devices, &sSuiteDefinitionConfiguration_intendedForQualification, &sSuiteDefinitionConfiguration_isLongDurationTest, &sSuiteDefinitionConfiguration_rootGroup, &sSuiteDefinitionConfiguration_devicePermissionRoleArn, &sSuiteDefinitionConfiguration_protocol}}
-var mSuiteDefinitionInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sSuiteDefinitionInformation_suiteDefinitionId, &sSuiteDefinitionInformation_suiteDefinitionName, &sSuiteDefinitionInformation_defaultDevices, &sSuiteDefinitionInformation_intendedForQualification, &sSuiteDefinitionInformation_isLongDurationTest, &sSuiteDefinitionInformation_protocol, &sSuiteDefinitionInformation_createdAt}}
-var m_SuiteDefinitionInformationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SuiteDefinitionInformationList_member}}
-var mSuiteRunConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSuiteRunConfiguration_primaryDevice, &sSuiteRunConfiguration_selectedTestList, &sSuiteRunConfiguration_parallelRun}}
-var mSuiteRunInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sSuiteRunInformation_suiteDefinitionId, &sSuiteRunInformation_suiteDefinitionVersion, &sSuiteRunInformation_suiteDefinitionName, &sSuiteRunInformation_suiteRunId, &sSuiteRunInformation_createdAt, &sSuiteRunInformation_startedAt, &sSuiteRunInformation_endAt, &sSuiteRunInformation_status, &sSuiteRunInformation_passed, &sSuiteRunInformation_failed}, Hash: &hSuiteRunInformation}
-var m_SuiteRunsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SuiteRunsList_member}}
-var mSuiteRunStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSuiteRunStatus_PASS, &sSuiteRunStatus_FAIL, &sSuiteRunStatus_CANCELED, &sSuiteRunStatus_PENDING, &sSuiteRunStatus_RUNNING, &sSuiteRunStatus_STOPPING, &sSuiteRunStatus_STOPPED, &sSuiteRunStatus_PASS_WITH_WARNINGS, &sSuiteRunStatus_ERROR}, Hash: &hSuiteRunStatus}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mTestCaseRun = smithy.SchemaMembers{List: []*smithy.Schema{&sTestCaseRun_testCaseRunId, &sTestCaseRun_testCaseDefinitionId, &sTestCaseRun_testCaseDefinitionName, &sTestCaseRun_status, &sTestCaseRun_startTime, &sTestCaseRun_endTime, &sTestCaseRun_logUrl, &sTestCaseRun_warnings, &sTestCaseRun_failure, &sTestCaseRun_testScenarios}, Hash: &hTestCaseRun}
-var m_TestCaseRuns = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestCaseRuns_member}}
-var mTestCaseScenario = smithy.SchemaMembers{List: []*smithy.Schema{&sTestCaseScenario_testCaseScenarioId, &sTestCaseScenario_testCaseScenarioType, &sTestCaseScenario_status, &sTestCaseScenario_failure, &sTestCaseScenario_systemMessage}}
-var m_TestCaseScenariosList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestCaseScenariosList_member}}
-var mTestCaseScenarioStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTestCaseScenarioStatus_PASS, &sTestCaseScenarioStatus_FAIL, &sTestCaseScenarioStatus_CANCELED, &sTestCaseScenarioStatus_PENDING, &sTestCaseScenarioStatus_RUNNING, &sTestCaseScenarioStatus_STOPPING, &sTestCaseScenarioStatus_STOPPED, &sTestCaseScenarioStatus_PASS_WITH_WARNINGS, &sTestCaseScenarioStatus_ERROR}, Hash: &hTestCaseScenarioStatus}
-var mTestCaseScenarioType = smithy.SchemaMembers{List: []*smithy.Schema{&sTestCaseScenarioType_Advanced, &sTestCaseScenarioType_Basic}}
-var mTestResult = smithy.SchemaMembers{List: []*smithy.Schema{&sTestResult_groups}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateSuiteDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSuiteDefinitionRequest_suiteDefinitionConfiguration, &sCreateSuiteDefinitionRequest_tags, &sCreateSuiteDefinitionRequest_clientToken}}
-var mCreateSuiteDefinitionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSuiteDefinitionResponse_suiteDefinitionId, &sCreateSuiteDefinitionResponse_suiteDefinitionArn, &sCreateSuiteDefinitionResponse_suiteDefinitionName, &sCreateSuiteDefinitionResponse_createdAt}}
-var mDeleteSuiteDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSuiteDefinitionRequest_suiteDefinitionId}}
-var mGetEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEndpointRequest_thingArn, &sGetEndpointRequest_certificateArn, &sGetEndpointRequest_deviceRoleArn, &sGetEndpointRequest_authenticationMethod}}
-var mGetEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEndpointResponse_endpoint}}
-var mGetSuiteDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSuiteDefinitionRequest_suiteDefinitionId, &sGetSuiteDefinitionRequest_suiteDefinitionVersion}}
-var mGetSuiteDefinitionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSuiteDefinitionResponse_suiteDefinitionId, &sGetSuiteDefinitionResponse_suiteDefinitionArn, &sGetSuiteDefinitionResponse_suiteDefinitionVersion, &sGetSuiteDefinitionResponse_latestVersion, &sGetSuiteDefinitionResponse_suiteDefinitionConfiguration, &sGetSuiteDefinitionResponse_createdAt, &sGetSuiteDefinitionResponse_lastModifiedAt, &sGetSuiteDefinitionResponse_tags}}
-var mGetSuiteRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSuiteRunRequest_suiteDefinitionId, &sGetSuiteRunRequest_suiteRunId}}
-var mGetSuiteRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSuiteRunResponse_suiteDefinitionId, &sGetSuiteRunResponse_suiteDefinitionVersion, &sGetSuiteRunResponse_suiteRunId, &sGetSuiteRunResponse_suiteRunArn, &sGetSuiteRunResponse_suiteRunConfiguration, &sGetSuiteRunResponse_testResult, &sGetSuiteRunResponse_startTime, &sGetSuiteRunResponse_endTime, &sGetSuiteRunResponse_status, &sGetSuiteRunResponse_errorReason, &sGetSuiteRunResponse_tags}, Hash: &hGetSuiteRunResponse}
-var mGetSuiteRunReportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSuiteRunReportRequest_suiteDefinitionId, &sGetSuiteRunReportRequest_suiteRunId}}
-var mGetSuiteRunReportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSuiteRunReportResponse_qualificationReportDownloadUrl}}
-var mListSuiteDefinitionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSuiteDefinitionsRequest_maxResults, &sListSuiteDefinitionsRequest_nextToken}}
-var mListSuiteDefinitionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSuiteDefinitionsResponse_suiteDefinitionInformationList, &sListSuiteDefinitionsResponse_nextToken}}
-var mListSuiteRunsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSuiteRunsRequest_suiteDefinitionId, &sListSuiteRunsRequest_suiteDefinitionVersion, &sListSuiteRunsRequest_maxResults, &sListSuiteRunsRequest_nextToken}}
-var mListSuiteRunsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSuiteRunsResponse_suiteRunsList, &sListSuiteRunsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mStartSuiteRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSuiteRunRequest_suiteDefinitionId, &sStartSuiteRunRequest_suiteDefinitionVersion, &sStartSuiteRunRequest_suiteRunConfiguration, &sStartSuiteRunRequest_tags}}
-var mStartSuiteRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSuiteRunResponse_suiteRunId, &sStartSuiteRunResponse_suiteRunArn, &sStartSuiteRunResponse_createdAt, &sStartSuiteRunResponse_endpoint}}
-var mStopSuiteRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopSuiteRunRequest_suiteDefinitionId, &sStopSuiteRunRequest_suiteRunId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateSuiteDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSuiteDefinitionRequest_suiteDefinitionId, &sUpdateSuiteDefinitionRequest_suiteDefinitionConfiguration}}
-var mUpdateSuiteDefinitionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSuiteDefinitionResponse_suiteDefinitionId, &sUpdateSuiteDefinitionResponse_suiteDefinitionArn, &sUpdateSuiteDefinitionResponse_suiteDefinitionName, &sUpdateSuiteDefinitionResponse_suiteDefinitionVersion, &sUpdateSuiteDefinitionResponse_createdAt, &sUpdateSuiteDefinitionResponse_lastUpdatedAt}}
+var m3DU6 = l(&sKtTd, &s2hKA)
+var mrXRE = l(&sXdI4)
+var m53yM = l(&sqdNy, &sYrlS, &slO84)
+var mKv0m = l(&sZHHQ)
+var mH3h6 = l(&s8juE, &sXwYm, &sqKhU)
+var mP3uB = l(&sJ5RX)
+var mw1MU = l(&sFXmQ)
+var mfxsP = l(&sX3o5, &sUyfU, &sBzTP, &s4VAs)
+var mvunP = l(&szfzD)
+var mpgtC = l(&sCrET)
+var mc8Ol = lh(&hc8Ol, &scHVp, &sGtGM, &sGEog, &sIajc, &sS8tK, &smaqv, &sOTxL, &sZiaN, &sxIP4)
+var mBVNI = l(&sMBPQ, &sjyHv, &sZ0mm, &sdYiA, &skLIz, &sAXyf, &skSHm)
+var mMjrk = l(&sFlqo, &s03ms, &sgHyK, &srCJa, &s50oY, &sRITI, &sbrEq)
+var mmJwT = l(&sGJjX)
+var mXwDH = l(&sOyV2, &saUW7, &sLoGu)
+var m1X49 = lh(&h1X49, &sVNiI, &s0Xwn, &szUQe, &siDXU, &s5UU7, &sqPzP, &smfci, &sxpQX, &sI5eQ, &sfA3L)
+var mC8pF = l(&sOBHg)
+var mDkne = lh(&hDkne, &sBHtA, &s4aIg, &srXqH, &sqB6A, &s0Jq4, &sldAY, &sw4wo, &sgFnk, &sle0p)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mG2JX = lh(&hG2JX, &sdS2K, &sgIlJ, &spOu3, &sI2cu, &syJQV, &st4v0, &scew7, &sFCXq, &sbGr1, &s7bQF)
+var mMQe7 = l(&sfbpe)
+var mrWzm = l(&si9Qp, &sRqQW, &s4XVI, &sQNlA, &sBrAy)
+var mSTXg = l(&sFl7c)
+var m57Uv = lh(&h57Uv, &scZ8M, &szrKn, &sfWH0, &sRqSb, &sl4S1, &sOFUh, &sAjYT, &sSVng, &sAI75)
+var mXF0G = l(&siVHi, &sStHK)
+var m7TAY = l(&smZo6)
+var mOfYK = l(&sCVAt)
+var mkb59 = l(&sM9wG, &sPEQY, &szZPJ)
+var mDqql = l(&suIbC, &sCrtn, &sqRfJ, &skLtf)
+var m9kWy = l(&sbSa9)
+var ms2fK = l(&snp55, &sehbM, &san0T, &sxXTL)
+var mN0Jp = l(&sBuLe)
+var muHFi = l(&sRjsL, &svdb0)
+var mDQpy = l(&s1U9X, &sgQOA, &snOcV, &sAgwH, &s29aX, &seWkI, &snvhn, &sd0iE)
+var mw2VZ = l(&s7mq1, &ssSih)
+var mP82v = lh(&hP82v, &sGh13, &sjMCa, &s0PQw, &sH2jT, &s7WHw, &sNwST, &sbuT7, &sx2Q6, &s6HZH, &sYnoC, &sTVg2)
+var mF2sV = l(&sHjJa, &sCzDT)
+var m8yNu = l(&syNeb)
+var m5Hat = l(&slfu8, &siz5V)
+var mq2yJ = l(&srg09, &sN0vX)
+var m4Mqs = l(&saJpz, &s8zyU, &ser7g, &s9CEf)
+var mEdHU = l(&s3eAN, &syxh8)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mSZEu = l(&s2PCC, &s0gEe, &sD4nR, &snB0W)
+var m6YTU = l(&sOn6j, &sms6H, &sEAjE, &s54TX)
+var mRqWF = l(&s9sVH, &sur5c)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mEkHG = l(&sXVVA, &shbGs)
+var ma9Og = l(&sKF8G, &sFTvc, &sncOA, &sbbM3, &sEHs2, &soLml)
 
-var hStatus = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hc8Ol = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	8, 0, 0, 6, 0, 5, 0, 3, 0, 7, 0, 0, 4, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
 	0, 9, 0, 0, 0, 0, 0, 0,
 }}
-var hSuiteRunInformation = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h1X49 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 9, 1, 10, 0, 0, 0, 0,
 	0, 7, 5, 0, 0, 6, 2, 0,
 }}
-var hSuiteRunStatus = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hDkne = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	8, 0, 0, 6, 0, 5, 0, 3, 0, 7, 0, 0, 4, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
 	0, 9, 0, 0, 0, 0, 0, 0,
 }}
-var hTestCaseRun = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hG2JX = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 6, 0, 4, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 8, 0, 1, 5, 9, 0, 0, 0,
 	2, 0, 0, 0, 0, 3, 0, 7,
 }}
-var hTestCaseScenarioStatus = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h57Uv = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	8, 0, 0, 6, 0, 5, 0, 3, 0, 7, 0, 0, 4, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
 	0, 9, 0, 0, 0, 0, 0, 0,
 }}
-var hGetSuiteRunResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hP82v = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 9, 0, 0, 11, 0, 1, 0, 0, 0, 0, 0,
 	0, 5, 7, 10, 6, 0, 2, 8,
 }}
 
-var sCreateSuiteDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSuiteDefinition, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateSuiteDefinition})
-var sDeleteSuiteDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSuiteDefinition, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSuiteDefinition})
-var sGetEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEndpoint, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetEndpoint})
-var sGetSuiteDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSuiteDefinition, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetSuiteDefinition})
-var sGetSuiteRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSuiteRun, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetSuiteRun})
-var sGetSuiteRunReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSuiteRunReport, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetSuiteRunReport})
-var sListSuiteDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSuiteDefinitions, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListSuiteDefinitions})
-var sListSuiteRuns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSuiteRuns, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListSuiteRuns})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartSuiteRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSuiteRun, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eStartSuiteRun})
-var sStopSuiteRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSuiteRun, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eStopSuiteRun})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateSuiteDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSuiteDefinition, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSuiteDefinition})
-var s_IotSenateService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IotSenateService, Type: smithy.ShapeTypeService, Ext: &e_IotSenateService})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var sAuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticationMethod, Members: &mAuthenticationMethod, Type: smithy.ShapeTypeEnum, Ext: &eAuthenticationMethod})
-var sAuthenticationMethod_X509ClientCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X509ClientCertificate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationMethod_X509ClientCertificate})
-var sAuthenticationMethod_SignatureVersion4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignatureVersion4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationMethod_SignatureVersion4})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sDeviceUnderTest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceUnderTest, Members: &mDeviceUnderTest, Type: smithy.ShapeTypeStructure, Ext: &eDeviceUnderTest})
-var sDeviceUnderTest_thingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eDeviceUnderTest_thingArn})
-var sDeviceUnderTest_certificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eDeviceUnderTest_certificateArn})
-var sDeviceUnderTest_deviceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceRoleArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eDeviceUnderTest_deviceRoleArn})
-var s_DeviceUnderTestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceUnderTestList, Members: &m_DeviceUnderTestList, Type: smithy.ShapeTypeList, Ext: &e_DeviceUnderTestList})
-var s_DeviceUnderTestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeviceUnderTest, Members: &mDeviceUnderTest, Type: smithy.ShapeTypeStructure, Ext: &e_DeviceUnderTestList_member})
-var s_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &e_Endpoint})
-var s_ErrorReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorReason, Type: smithy.ShapeTypeString, Ext: &e_ErrorReason})
-var s_Failure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Failure, Type: smithy.ShapeTypeString, Ext: &e_Failure})
-var s_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &e_GroupName})
-var sGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGroupResult, Members: &mGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eGroupResult})
-var sGroupResult_groupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGroupResult_groupId})
-var sGroupResult_groupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eGroupResult_groupName})
-var sGroupResult_tests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tests", ID: &i_TestCaseRuns, Members: &m_TestCaseRuns, Type: smithy.ShapeTypeList, Ext: &eGroupResult_tests})
-var s_GroupResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupResultList, Members: &m_GroupResultList, Type: smithy.ShapeTypeList, Ext: &e_GroupResultList})
-var s_GroupResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGroupResult, Members: &mGroupResult, Type: smithy.ShapeTypeStructure, Ext: &e_GroupResultList_member})
-var s_IntendedForQualificationBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntendedForQualificationBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_IntendedForQualificationBoolean})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_IsLongDurationTestBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsLongDurationTestBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_IsLongDurationTestBoolean})
-var s_LogUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogUrl, Type: smithy.ShapeTypeString, Ext: &e_LogUrl})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var s_ParallelRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParallelRun, Type: smithy.ShapeTypeBoolean, Ext: &e_ParallelRun})
-var sProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eProtocol})
-var sProtocol_MqttV3_1_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MqttV3_1_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocol_MqttV3_1_1})
-var sProtocol_MqttV5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MqttV5", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocol_MqttV5})
-var sProtocol_MqttV3_1_1_OverWebSocket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MqttV3_1_1_OverWebSocket", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocol_MqttV3_1_1_OverWebSocket})
-var sProtocol_MqttV5_OverWebSocket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MqttV5_OverWebSocket", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocol_MqttV5_OverWebSocket})
-var s_QualificationReportDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QualificationReportDownloadUrl, Type: smithy.ShapeTypeString, Ext: &e_QualificationReportDownloadUrl})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RootGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RootGroup, Type: smithy.ShapeTypeString, Ext: &e_RootGroup})
-var s_SelectedTestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SelectedTestList, Members: &m_SelectedTestList, Type: smithy.ShapeTypeList, Ext: &e_SelectedTestList})
-var s_SelectedTestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_SelectedTestList_member})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_PASS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_PASS})
-var sStatus_FAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_FAIL})
-var sStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_CANCELED})
-var sStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_PENDING})
-var sStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_RUNNING})
-var sStatus_STOPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_STOPPING})
-var sStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_STOPPED})
-var sStatus_PASS_WITH_WARNINGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASS_WITH_WARNINGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_PASS_WITH_WARNINGS})
-var sStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_ERROR})
-var s_String128 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String128, Type: smithy.ShapeTypeString, Ext: &e_String128})
-var s_String256 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &e_String256})
-var sSuiteDefinitionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuiteDefinitionConfiguration, Members: &mSuiteDefinitionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSuiteDefinitionConfiguration})
-var sSuiteDefinitionConfiguration_suiteDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionName", ID: &i_SuiteDefinitionName, Type: smithy.ShapeTypeString, Ext: &eSuiteDefinitionConfiguration_suiteDefinitionName})
-var sSuiteDefinitionConfiguration_devices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "devices", ID: &i_DeviceUnderTestList, Members: &m_DeviceUnderTestList, Type: smithy.ShapeTypeList, Ext: &eSuiteDefinitionConfiguration_devices})
-var sSuiteDefinitionConfiguration_intendedForQualification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intendedForQualification", ID: &i_IntendedForQualificationBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSuiteDefinitionConfiguration_intendedForQualification})
-var sSuiteDefinitionConfiguration_isLongDurationTest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isLongDurationTest", ID: &i_IsLongDurationTestBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSuiteDefinitionConfiguration_isLongDurationTest})
-var sSuiteDefinitionConfiguration_rootGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rootGroup", ID: &i_RootGroup, Type: smithy.ShapeTypeString, Ext: &eSuiteDefinitionConfiguration_rootGroup})
-var sSuiteDefinitionConfiguration_devicePermissionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "devicePermissionRoleArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eSuiteDefinitionConfiguration_devicePermissionRoleArn})
-var sSuiteDefinitionConfiguration_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eSuiteDefinitionConfiguration_protocol})
-var sSuiteDefinitionInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuiteDefinitionInformation, Members: &mSuiteDefinitionInformation, Type: smithy.ShapeTypeStructure, Ext: &eSuiteDefinitionInformation})
-var sSuiteDefinitionInformation_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSuiteDefinitionInformation_suiteDefinitionId})
-var sSuiteDefinitionInformation_suiteDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionName", ID: &i_SuiteDefinitionName, Type: smithy.ShapeTypeString, Ext: &eSuiteDefinitionInformation_suiteDefinitionName})
-var sSuiteDefinitionInformation_defaultDevices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDevices", ID: &i_DeviceUnderTestList, Members: &m_DeviceUnderTestList, Type: smithy.ShapeTypeList, Ext: &eSuiteDefinitionInformation_defaultDevices})
-var sSuiteDefinitionInformation_intendedForQualification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intendedForQualification", ID: &i_IntendedForQualificationBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSuiteDefinitionInformation_intendedForQualification})
-var sSuiteDefinitionInformation_isLongDurationTest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isLongDurationTest", ID: &i_IsLongDurationTestBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSuiteDefinitionInformation_isLongDurationTest})
-var sSuiteDefinitionInformation_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eSuiteDefinitionInformation_protocol})
-var sSuiteDefinitionInformation_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSuiteDefinitionInformation_createdAt})
-var s_SuiteDefinitionInformationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuiteDefinitionInformationList, Members: &m_SuiteDefinitionInformationList, Type: smithy.ShapeTypeList, Ext: &e_SuiteDefinitionInformationList})
-var s_SuiteDefinitionInformationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSuiteDefinitionInformation, Members: &mSuiteDefinitionInformation, Type: smithy.ShapeTypeStructure, Ext: &e_SuiteDefinitionInformationList_member})
-var s_SuiteDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuiteDefinitionName, Type: smithy.ShapeTypeString, Ext: &e_SuiteDefinitionName})
-var s_SuiteDefinitionVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuiteDefinitionVersion, Type: smithy.ShapeTypeString, Ext: &e_SuiteDefinitionVersion})
-var sSuiteRunConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuiteRunConfiguration, Members: &mSuiteRunConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunConfiguration})
-var sSuiteRunConfiguration_primaryDevice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "primaryDevice", ID: &iDeviceUnderTest, Members: &mDeviceUnderTest, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunConfiguration_primaryDevice})
-var sSuiteRunConfiguration_selectedTestList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "selectedTestList", ID: &i_SelectedTestList, Members: &m_SelectedTestList, Type: smithy.ShapeTypeList, Ext: &eSuiteRunConfiguration_selectedTestList})
-var sSuiteRunConfiguration_parallelRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parallelRun", ID: &i_ParallelRun, Type: smithy.ShapeTypeBoolean, Ext: &eSuiteRunConfiguration_parallelRun})
-var sSuiteRunInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuiteRunInformation, Members: &mSuiteRunInformation, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunInformation})
-var sSuiteRunInformation_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSuiteRunInformation_suiteDefinitionId})
-var sSuiteRunInformation_suiteDefinitionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionVersion", ID: &i_SuiteDefinitionVersion, Type: smithy.ShapeTypeString, Ext: &eSuiteRunInformation_suiteDefinitionVersion})
-var sSuiteRunInformation_suiteDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionName", ID: &i_SuiteDefinitionName, Type: smithy.ShapeTypeString, Ext: &eSuiteRunInformation_suiteDefinitionName})
-var sSuiteRunInformation_suiteRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSuiteRunInformation_suiteRunId})
-var sSuiteRunInformation_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSuiteRunInformation_createdAt})
-var sSuiteRunInformation_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSuiteRunInformation_startedAt})
-var sSuiteRunInformation_endAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSuiteRunInformation_endAt})
-var sSuiteRunInformation_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSuiteRunStatus, Members: &mSuiteRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eSuiteRunInformation_status})
-var sSuiteRunInformation_passed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "passed", ID: &i_SuiteRunResultCount, Type: smithy.ShapeTypeInteger, Ext: &eSuiteRunInformation_passed})
-var sSuiteRunInformation_failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failed", ID: &i_SuiteRunResultCount, Type: smithy.ShapeTypeInteger, Ext: &eSuiteRunInformation_failed})
-var s_SuiteRunResultCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuiteRunResultCount, Type: smithy.ShapeTypeInteger, Ext: &e_SuiteRunResultCount})
-var s_SuiteRunsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuiteRunsList, Members: &m_SuiteRunsList, Type: smithy.ShapeTypeList, Ext: &e_SuiteRunsList})
-var s_SuiteRunsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSuiteRunInformation, Members: &mSuiteRunInformation, Type: smithy.ShapeTypeStructure, Ext: &e_SuiteRunsList_member})
-var sSuiteRunStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuiteRunStatus, Members: &mSuiteRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eSuiteRunStatus})
-var sSuiteRunStatus_PASS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunStatus_PASS})
-var sSuiteRunStatus_FAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunStatus_FAIL})
-var sSuiteRunStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunStatus_CANCELED})
-var sSuiteRunStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunStatus_PENDING})
-var sSuiteRunStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunStatus_RUNNING})
-var sSuiteRunStatus_STOPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunStatus_STOPPING})
-var sSuiteRunStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunStatus_STOPPED})
-var sSuiteRunStatus_PASS_WITH_WARNINGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASS_WITH_WARNINGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunStatus_PASS_WITH_WARNINGS})
-var sSuiteRunStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuiteRunStatus_ERROR})
-var s_SystemMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemMessage, Type: smithy.ShapeTypeString, Ext: &e_SystemMessage})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String128, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String128, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TestCaseDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestCaseDefinitionName, Type: smithy.ShapeTypeString, Ext: &e_TestCaseDefinitionName})
-var sTestCaseRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestCaseRun, Members: &mTestCaseRun, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseRun})
-var sTestCaseRun_testCaseRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testCaseRunId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eTestCaseRun_testCaseRunId})
-var sTestCaseRun_testCaseDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testCaseDefinitionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eTestCaseRun_testCaseDefinitionId})
-var sTestCaseRun_testCaseDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testCaseDefinitionName", ID: &i_TestCaseDefinitionName, Type: smithy.ShapeTypeString, Ext: &eTestCaseRun_testCaseDefinitionName})
-var sTestCaseRun_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eTestCaseRun_status})
-var sTestCaseRun_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTestCaseRun_startTime})
-var sTestCaseRun_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTestCaseRun_endTime})
-var sTestCaseRun_logUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logUrl", ID: &i_LogUrl, Type: smithy.ShapeTypeString, Ext: &eTestCaseRun_logUrl})
-var sTestCaseRun_warnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "warnings", ID: &i_Warnings, Type: smithy.ShapeTypeString, Ext: &eTestCaseRun_warnings})
-var sTestCaseRun_failure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failure", ID: &i_Failure, Type: smithy.ShapeTypeString, Ext: &eTestCaseRun_failure})
-var sTestCaseRun_testScenarios = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testScenarios", ID: &i_TestCaseScenariosList, Members: &m_TestCaseScenariosList, Type: smithy.ShapeTypeList, Ext: &eTestCaseRun_testScenarios})
-var s_TestCaseRuns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestCaseRuns, Members: &m_TestCaseRuns, Type: smithy.ShapeTypeList, Ext: &e_TestCaseRuns})
-var s_TestCaseRuns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTestCaseRun, Members: &mTestCaseRun, Type: smithy.ShapeTypeStructure, Ext: &e_TestCaseRuns_member})
-var sTestCaseScenario = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestCaseScenario, Members: &mTestCaseScenario, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenario})
-var sTestCaseScenario_testCaseScenarioId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testCaseScenarioId", ID: &i_TestCaseScenarioId, Type: smithy.ShapeTypeString, Ext: &eTestCaseScenario_testCaseScenarioId})
-var sTestCaseScenario_testCaseScenarioType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testCaseScenarioType", ID: &iTestCaseScenarioType, Members: &mTestCaseScenarioType, Type: smithy.ShapeTypeEnum, Ext: &eTestCaseScenario_testCaseScenarioType})
-var sTestCaseScenario_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTestCaseScenarioStatus, Members: &mTestCaseScenarioStatus, Type: smithy.ShapeTypeEnum, Ext: &eTestCaseScenario_status})
-var sTestCaseScenario_failure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failure", ID: &i_Failure, Type: smithy.ShapeTypeString, Ext: &eTestCaseScenario_failure})
-var sTestCaseScenario_systemMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemMessage", ID: &i_SystemMessage, Type: smithy.ShapeTypeString, Ext: &eTestCaseScenario_systemMessage})
-var s_TestCaseScenarioId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestCaseScenarioId, Type: smithy.ShapeTypeString, Ext: &e_TestCaseScenarioId})
-var s_TestCaseScenariosList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestCaseScenariosList, Members: &m_TestCaseScenariosList, Type: smithy.ShapeTypeList, Ext: &e_TestCaseScenariosList})
-var s_TestCaseScenariosList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTestCaseScenario, Members: &mTestCaseScenario, Type: smithy.ShapeTypeStructure, Ext: &e_TestCaseScenariosList_member})
-var sTestCaseScenarioStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestCaseScenarioStatus, Members: &mTestCaseScenarioStatus, Type: smithy.ShapeTypeEnum, Ext: &eTestCaseScenarioStatus})
-var sTestCaseScenarioStatus_PASS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioStatus_PASS})
-var sTestCaseScenarioStatus_FAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioStatus_FAIL})
-var sTestCaseScenarioStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioStatus_CANCELED})
-var sTestCaseScenarioStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioStatus_PENDING})
-var sTestCaseScenarioStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioStatus_RUNNING})
-var sTestCaseScenarioStatus_STOPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioStatus_STOPPING})
-var sTestCaseScenarioStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioStatus_STOPPED})
-var sTestCaseScenarioStatus_PASS_WITH_WARNINGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASS_WITH_WARNINGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioStatus_PASS_WITH_WARNINGS})
-var sTestCaseScenarioStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioStatus_ERROR})
-var sTestCaseScenarioType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestCaseScenarioType, Members: &mTestCaseScenarioType, Type: smithy.ShapeTypeEnum, Ext: &eTestCaseScenarioType})
-var sTestCaseScenarioType_Advanced = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Advanced", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioType_Advanced})
-var sTestCaseScenarioType_Basic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Basic", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseScenarioType_Basic})
-var sTestResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestResult, Members: &mTestResult, Type: smithy.ShapeTypeStructure, Ext: &eTestResult})
-var sTestResult_groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groups", ID: &i_GroupResultList, Members: &m_GroupResultList, Type: smithy.ShapeTypeList, Ext: &eTestResult_groups})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_Warnings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Warnings, Type: smithy.ShapeTypeString, Ext: &e_Warnings})
-var sCreateSuiteDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSuiteDefinitionRequest, Members: &mCreateSuiteDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSuiteDefinitionRequest})
-var sCreateSuiteDefinitionRequest_suiteDefinitionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionConfiguration", ID: &iSuiteDefinitionConfiguration, Members: &mSuiteDefinitionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateSuiteDefinitionRequest_suiteDefinitionConfiguration})
-var sCreateSuiteDefinitionRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateSuiteDefinitionRequest_tags})
-var sCreateSuiteDefinitionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateSuiteDefinitionRequest_clientToken})
-var sCreateSuiteDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSuiteDefinitionResponse, Members: &mCreateSuiteDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSuiteDefinitionResponse})
-var sCreateSuiteDefinitionResponse_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateSuiteDefinitionResponse_suiteDefinitionId})
-var sCreateSuiteDefinitionResponse_suiteDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateSuiteDefinitionResponse_suiteDefinitionArn})
-var sCreateSuiteDefinitionResponse_suiteDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionName", ID: &i_SuiteDefinitionName, Type: smithy.ShapeTypeString, Ext: &eCreateSuiteDefinitionResponse_suiteDefinitionName})
-var sCreateSuiteDefinitionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSuiteDefinitionResponse_createdAt})
-var sDeleteSuiteDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSuiteDefinitionRequest, Members: &mDeleteSuiteDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSuiteDefinitionRequest})
-var sDeleteSuiteDefinitionRequest_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eDeleteSuiteDefinitionRequest_suiteDefinitionId})
-var sDeleteSuiteDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSuiteDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSuiteDefinitionResponse})
-var sGetEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEndpointRequest, Members: &mGetEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEndpointRequest})
-var sGetEndpointRequest_thingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingArn", ID: &i_AmazonResourceName, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetEndpointRequest_thingArn})
-var sGetEndpointRequest_certificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateArn", ID: &i_AmazonResourceName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetEndpointRequest_certificateArn})
-var sGetEndpointRequest_deviceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceRoleArn", ID: &i_AmazonResourceName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eGetEndpointRequest_deviceRoleArn})
-var sGetEndpointRequest_authenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authenticationMethod", ID: &iAuthenticationMethod, Members: &mAuthenticationMethod, Traits: &t21, Type: smithy.ShapeTypeEnum, Ext: &eGetEndpointRequest_authenticationMethod})
-var sGetEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEndpointResponse, Members: &mGetEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEndpointResponse})
-var sGetEndpointResponse_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eGetEndpointResponse_endpoint})
-var sGetSuiteDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSuiteDefinitionRequest, Members: &mGetSuiteDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSuiteDefinitionRequest})
-var sGetSuiteDefinitionRequest_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetSuiteDefinitionRequest_suiteDefinitionId})
-var sGetSuiteDefinitionRequest_suiteDefinitionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionVersion", ID: &i_SuiteDefinitionVersion, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetSuiteDefinitionRequest_suiteDefinitionVersion})
-var sGetSuiteDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSuiteDefinitionResponse, Members: &mGetSuiteDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSuiteDefinitionResponse})
-var sGetSuiteDefinitionResponse_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetSuiteDefinitionResponse_suiteDefinitionId})
-var sGetSuiteDefinitionResponse_suiteDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eGetSuiteDefinitionResponse_suiteDefinitionArn})
-var sGetSuiteDefinitionResponse_suiteDefinitionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionVersion", ID: &i_SuiteDefinitionVersion, Type: smithy.ShapeTypeString, Ext: &eGetSuiteDefinitionResponse_suiteDefinitionVersion})
-var sGetSuiteDefinitionResponse_latestVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestVersion", ID: &i_SuiteDefinitionVersion, Type: smithy.ShapeTypeString, Ext: &eGetSuiteDefinitionResponse_latestVersion})
-var sGetSuiteDefinitionResponse_suiteDefinitionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionConfiguration", ID: &iSuiteDefinitionConfiguration, Members: &mSuiteDefinitionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSuiteDefinitionResponse_suiteDefinitionConfiguration})
-var sGetSuiteDefinitionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSuiteDefinitionResponse_createdAt})
-var sGetSuiteDefinitionResponse_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSuiteDefinitionResponse_lastModifiedAt})
-var sGetSuiteDefinitionResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetSuiteDefinitionResponse_tags})
-var sGetSuiteRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSuiteRunRequest, Members: &mGetSuiteRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSuiteRunRequest})
-var sGetSuiteRunRequest_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetSuiteRunRequest_suiteDefinitionId})
-var sGetSuiteRunRequest_suiteRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunId", ID: &i_UUID, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetSuiteRunRequest_suiteRunId})
-var sGetSuiteRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSuiteRunResponse, Members: &mGetSuiteRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSuiteRunResponse})
-var sGetSuiteRunResponse_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetSuiteRunResponse_suiteDefinitionId})
-var sGetSuiteRunResponse_suiteDefinitionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionVersion", ID: &i_SuiteDefinitionVersion, Type: smithy.ShapeTypeString, Ext: &eGetSuiteRunResponse_suiteDefinitionVersion})
-var sGetSuiteRunResponse_suiteRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetSuiteRunResponse_suiteRunId})
-var sGetSuiteRunResponse_suiteRunArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eGetSuiteRunResponse_suiteRunArn})
-var sGetSuiteRunResponse_suiteRunConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunConfiguration", ID: &iSuiteRunConfiguration, Members: &mSuiteRunConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSuiteRunResponse_suiteRunConfiguration})
-var sGetSuiteRunResponse_testResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testResult", ID: &iTestResult, Members: &mTestResult, Type: smithy.ShapeTypeStructure, Ext: &eGetSuiteRunResponse_testResult})
-var sGetSuiteRunResponse_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSuiteRunResponse_startTime})
-var sGetSuiteRunResponse_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSuiteRunResponse_endTime})
-var sGetSuiteRunResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSuiteRunStatus, Members: &mSuiteRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetSuiteRunResponse_status})
-var sGetSuiteRunResponse_errorReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorReason", ID: &i_ErrorReason, Type: smithy.ShapeTypeString, Ext: &eGetSuiteRunResponse_errorReason})
-var sGetSuiteRunResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetSuiteRunResponse_tags})
-var sGetSuiteRunReportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSuiteRunReportRequest, Members: &mGetSuiteRunReportRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSuiteRunReportRequest})
-var sGetSuiteRunReportRequest_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetSuiteRunReportRequest_suiteDefinitionId})
-var sGetSuiteRunReportRequest_suiteRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunId", ID: &i_UUID, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetSuiteRunReportRequest_suiteRunId})
-var sGetSuiteRunReportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSuiteRunReportResponse, Members: &mGetSuiteRunReportResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSuiteRunReportResponse})
-var sGetSuiteRunReportResponse_qualificationReportDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qualificationReportDownloadUrl", ID: &i_QualificationReportDownloadUrl, Type: smithy.ShapeTypeString, Ext: &eGetSuiteRunReportResponse_qualificationReportDownloadUrl})
-var sListSuiteDefinitionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSuiteDefinitionsRequest, Members: &mListSuiteDefinitionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSuiteDefinitionsRequest})
-var sListSuiteDefinitionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eListSuiteDefinitionsRequest_maxResults})
-var sListSuiteDefinitionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListSuiteDefinitionsRequest_nextToken})
-var sListSuiteDefinitionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSuiteDefinitionsResponse, Members: &mListSuiteDefinitionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSuiteDefinitionsResponse})
-var sListSuiteDefinitionsResponse_suiteDefinitionInformationList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionInformationList", ID: &i_SuiteDefinitionInformationList, Members: &m_SuiteDefinitionInformationList, Type: smithy.ShapeTypeList, Ext: &eListSuiteDefinitionsResponse_suiteDefinitionInformationList})
-var sListSuiteDefinitionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListSuiteDefinitionsResponse_nextToken})
-var sListSuiteRunsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSuiteRunsRequest, Members: &mListSuiteRunsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSuiteRunsRequest})
-var sListSuiteRunsRequest_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eListSuiteRunsRequest_suiteDefinitionId})
-var sListSuiteRunsRequest_suiteDefinitionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionVersion", ID: &i_SuiteDefinitionVersion, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListSuiteRunsRequest_suiteDefinitionVersion})
-var sListSuiteRunsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eListSuiteRunsRequest_maxResults})
-var sListSuiteRunsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListSuiteRunsRequest_nextToken})
-var sListSuiteRunsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSuiteRunsResponse, Members: &mListSuiteRunsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSuiteRunsResponse})
-var sListSuiteRunsResponse_suiteRunsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunsList", ID: &i_SuiteRunsList, Members: &m_SuiteRunsList, Type: smithy.ShapeTypeList, Ext: &eListSuiteRunsResponse_suiteRunsList})
-var sListSuiteRunsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListSuiteRunsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sStartSuiteRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSuiteRunRequest, Members: &mStartSuiteRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartSuiteRunRequest})
-var sStartSuiteRunRequest_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eStartSuiteRunRequest_suiteDefinitionId})
-var sStartSuiteRunRequest_suiteDefinitionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionVersion", ID: &i_SuiteDefinitionVersion, Type: smithy.ShapeTypeString, Ext: &eStartSuiteRunRequest_suiteDefinitionVersion})
-var sStartSuiteRunRequest_suiteRunConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunConfiguration", ID: &iSuiteRunConfiguration, Members: &mSuiteRunConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartSuiteRunRequest_suiteRunConfiguration})
-var sStartSuiteRunRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eStartSuiteRunRequest_tags})
-var sStartSuiteRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSuiteRunResponse, Members: &mStartSuiteRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartSuiteRunResponse})
-var sStartSuiteRunResponse_suiteRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStartSuiteRunResponse_suiteRunId})
-var sStartSuiteRunResponse_suiteRunArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eStartSuiteRunResponse_suiteRunArn})
-var sStartSuiteRunResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartSuiteRunResponse_createdAt})
-var sStartSuiteRunResponse_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eStartSuiteRunResponse_endpoint})
-var sStopSuiteRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSuiteRunRequest, Members: &mStopSuiteRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopSuiteRunRequest})
-var sStopSuiteRunRequest_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eStopSuiteRunRequest_suiteDefinitionId})
-var sStopSuiteRunRequest_suiteRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteRunId", ID: &i_UUID, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eStopSuiteRunRequest_suiteRunId})
-var sStopSuiteRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSuiteRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopSuiteRunResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t26, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateSuiteDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSuiteDefinitionRequest, Members: &mUpdateSuiteDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSuiteDefinitionRequest})
-var sUpdateSuiteDefinitionRequest_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eUpdateSuiteDefinitionRequest_suiteDefinitionId})
-var sUpdateSuiteDefinitionRequest_suiteDefinitionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionConfiguration", ID: &iSuiteDefinitionConfiguration, Members: &mSuiteDefinitionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSuiteDefinitionRequest_suiteDefinitionConfiguration})
-var sUpdateSuiteDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSuiteDefinitionResponse, Members: &mUpdateSuiteDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSuiteDefinitionResponse})
-var sUpdateSuiteDefinitionResponse_suiteDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateSuiteDefinitionResponse_suiteDefinitionId})
-var sUpdateSuiteDefinitionResponse_suiteDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateSuiteDefinitionResponse_suiteDefinitionArn})
-var sUpdateSuiteDefinitionResponse_suiteDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionName", ID: &i_SuiteDefinitionName, Type: smithy.ShapeTypeString, Ext: &eUpdateSuiteDefinitionResponse_suiteDefinitionName})
-var sUpdateSuiteDefinitionResponse_suiteDefinitionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suiteDefinitionVersion", ID: &i_SuiteDefinitionVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateSuiteDefinitionResponse_suiteDefinitionVersion})
-var sUpdateSuiteDefinitionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateSuiteDefinitionResponse_createdAt})
-var sUpdateSuiteDefinitionResponse_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateSuiteDefinitionResponse_lastUpdatedAt})
-
-var CreateSuiteDefinition = &sCreateSuiteDefinition
-
-var DeleteSuiteDefinition = &sDeleteSuiteDefinition
-
-var GetEndpoint = &sGetEndpoint
-
-var GetSuiteDefinition = &sGetSuiteDefinition
-
-var GetSuiteRun = &sGetSuiteRun
-
-var GetSuiteRunReport = &sGetSuiteRunReport
-
-var ListSuiteDefinitions = &sListSuiteDefinitions
-
-var ListSuiteRuns = &sListSuiteRuns
-
-var ListTagsForResource = &sListTagsForResource
-
-var StartSuiteRun = &sStartSuiteRun
-
-var StopSuiteRun = &sStopSuiteRun
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateSuiteDefinition = &sUpdateSuiteDefinition
-
-var _IotSenateService = &s_IotSenateService
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var AuthenticationMethod = &sAuthenticationMethod
-var AuthenticationMethod_X509ClientCertificate = &sAuthenticationMethod_X509ClientCertificate
-var AuthenticationMethod_SignatureVersion4 = &sAuthenticationMethod_SignatureVersion4
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var DeviceUnderTest = &sDeviceUnderTest
-var DeviceUnderTest_thingArn = &sDeviceUnderTest_thingArn
-var DeviceUnderTest_certificateArn = &sDeviceUnderTest_certificateArn
-var DeviceUnderTest_deviceRoleArn = &sDeviceUnderTest_deviceRoleArn
-
-var _DeviceUnderTestList = &s_DeviceUnderTestList
-var _DeviceUnderTestList_member = &s_DeviceUnderTestList_member
-
-var _Endpoint = &s_Endpoint
-
-var _ErrorReason = &s_ErrorReason
-
-var _Failure = &s_Failure
-
-var _GroupName = &s_GroupName
-
-var GroupResult = &sGroupResult
-var GroupResult_groupId = &sGroupResult_groupId
-var GroupResult_groupName = &sGroupResult_groupName
-var GroupResult_tests = &sGroupResult_tests
-
-var _GroupResultList = &s_GroupResultList
-var _GroupResultList_member = &s_GroupResultList_member
-
-var _IntendedForQualificationBoolean = &s_IntendedForQualificationBoolean
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _IsLongDurationTestBoolean = &s_IsLongDurationTestBoolean
-
-var _LogUrl = &s_LogUrl
-
-var _MaxResults = &s_MaxResults
-
-var _Message = &s_Message
-
-var _ParallelRun = &s_ParallelRun
-
-var Protocol = &sProtocol
-var Protocol_MqttV3_1_1 = &sProtocol_MqttV3_1_1
-var Protocol_MqttV5 = &sProtocol_MqttV5
-var Protocol_MqttV3_1_1_OverWebSocket = &sProtocol_MqttV3_1_1_OverWebSocket
-var Protocol_MqttV5_OverWebSocket = &sProtocol_MqttV5_OverWebSocket
-
-var _QualificationReportDownloadUrl = &s_QualificationReportDownloadUrl
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RootGroup = &s_RootGroup
-
-var _SelectedTestList = &s_SelectedTestList
-var _SelectedTestList_member = &s_SelectedTestList_member
-
-var Status = &sStatus
-var Status_PASS = &sStatus_PASS
-var Status_FAIL = &sStatus_FAIL
-var Status_CANCELED = &sStatus_CANCELED
-var Status_PENDING = &sStatus_PENDING
-var Status_RUNNING = &sStatus_RUNNING
-var Status_STOPPING = &sStatus_STOPPING
-var Status_STOPPED = &sStatus_STOPPED
-var Status_PASS_WITH_WARNINGS = &sStatus_PASS_WITH_WARNINGS
-var Status_ERROR = &sStatus_ERROR
-
-var _String128 = &s_String128
-
-var _String256 = &s_String256
-
-var SuiteDefinitionConfiguration = &sSuiteDefinitionConfiguration
-var SuiteDefinitionConfiguration_suiteDefinitionName = &sSuiteDefinitionConfiguration_suiteDefinitionName
-var SuiteDefinitionConfiguration_devices = &sSuiteDefinitionConfiguration_devices
-var SuiteDefinitionConfiguration_intendedForQualification = &sSuiteDefinitionConfiguration_intendedForQualification
-var SuiteDefinitionConfiguration_isLongDurationTest = &sSuiteDefinitionConfiguration_isLongDurationTest
-var SuiteDefinitionConfiguration_rootGroup = &sSuiteDefinitionConfiguration_rootGroup
-var SuiteDefinitionConfiguration_devicePermissionRoleArn = &sSuiteDefinitionConfiguration_devicePermissionRoleArn
-var SuiteDefinitionConfiguration_protocol = &sSuiteDefinitionConfiguration_protocol
-
-var SuiteDefinitionInformation = &sSuiteDefinitionInformation
-var SuiteDefinitionInformation_suiteDefinitionId = &sSuiteDefinitionInformation_suiteDefinitionId
-var SuiteDefinitionInformation_suiteDefinitionName = &sSuiteDefinitionInformation_suiteDefinitionName
-var SuiteDefinitionInformation_defaultDevices = &sSuiteDefinitionInformation_defaultDevices
-var SuiteDefinitionInformation_intendedForQualification = &sSuiteDefinitionInformation_intendedForQualification
-var SuiteDefinitionInformation_isLongDurationTest = &sSuiteDefinitionInformation_isLongDurationTest
-var SuiteDefinitionInformation_protocol = &sSuiteDefinitionInformation_protocol
-var SuiteDefinitionInformation_createdAt = &sSuiteDefinitionInformation_createdAt
-
-var _SuiteDefinitionInformationList = &s_SuiteDefinitionInformationList
-var _SuiteDefinitionInformationList_member = &s_SuiteDefinitionInformationList_member
-
-var _SuiteDefinitionName = &s_SuiteDefinitionName
-
-var _SuiteDefinitionVersion = &s_SuiteDefinitionVersion
-
-var SuiteRunConfiguration = &sSuiteRunConfiguration
-var SuiteRunConfiguration_primaryDevice = &sSuiteRunConfiguration_primaryDevice
-var SuiteRunConfiguration_selectedTestList = &sSuiteRunConfiguration_selectedTestList
-var SuiteRunConfiguration_parallelRun = &sSuiteRunConfiguration_parallelRun
-
-var SuiteRunInformation = &sSuiteRunInformation
-var SuiteRunInformation_suiteDefinitionId = &sSuiteRunInformation_suiteDefinitionId
-var SuiteRunInformation_suiteDefinitionVersion = &sSuiteRunInformation_suiteDefinitionVersion
-var SuiteRunInformation_suiteDefinitionName = &sSuiteRunInformation_suiteDefinitionName
-var SuiteRunInformation_suiteRunId = &sSuiteRunInformation_suiteRunId
-var SuiteRunInformation_createdAt = &sSuiteRunInformation_createdAt
-var SuiteRunInformation_startedAt = &sSuiteRunInformation_startedAt
-var SuiteRunInformation_endAt = &sSuiteRunInformation_endAt
-var SuiteRunInformation_status = &sSuiteRunInformation_status
-var SuiteRunInformation_passed = &sSuiteRunInformation_passed
-var SuiteRunInformation_failed = &sSuiteRunInformation_failed
-
-var _SuiteRunResultCount = &s_SuiteRunResultCount
-
-var _SuiteRunsList = &s_SuiteRunsList
-var _SuiteRunsList_member = &s_SuiteRunsList_member
-
-var SuiteRunStatus = &sSuiteRunStatus
-var SuiteRunStatus_PASS = &sSuiteRunStatus_PASS
-var SuiteRunStatus_FAIL = &sSuiteRunStatus_FAIL
-var SuiteRunStatus_CANCELED = &sSuiteRunStatus_CANCELED
-var SuiteRunStatus_PENDING = &sSuiteRunStatus_PENDING
-var SuiteRunStatus_RUNNING = &sSuiteRunStatus_RUNNING
-var SuiteRunStatus_STOPPING = &sSuiteRunStatus_STOPPING
-var SuiteRunStatus_STOPPED = &sSuiteRunStatus_STOPPED
-var SuiteRunStatus_PASS_WITH_WARNINGS = &sSuiteRunStatus_PASS_WITH_WARNINGS
-var SuiteRunStatus_ERROR = &sSuiteRunStatus_ERROR
-
-var _SystemMessage = &s_SystemMessage
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TestCaseDefinitionName = &s_TestCaseDefinitionName
-
-var TestCaseRun = &sTestCaseRun
-var TestCaseRun_testCaseRunId = &sTestCaseRun_testCaseRunId
-var TestCaseRun_testCaseDefinitionId = &sTestCaseRun_testCaseDefinitionId
-var TestCaseRun_testCaseDefinitionName = &sTestCaseRun_testCaseDefinitionName
-var TestCaseRun_status = &sTestCaseRun_status
-var TestCaseRun_startTime = &sTestCaseRun_startTime
-var TestCaseRun_endTime = &sTestCaseRun_endTime
-var TestCaseRun_logUrl = &sTestCaseRun_logUrl
-var TestCaseRun_warnings = &sTestCaseRun_warnings
-var TestCaseRun_failure = &sTestCaseRun_failure
-var TestCaseRun_testScenarios = &sTestCaseRun_testScenarios
-
-var _TestCaseRuns = &s_TestCaseRuns
-var _TestCaseRuns_member = &s_TestCaseRuns_member
-
-var TestCaseScenario = &sTestCaseScenario
-var TestCaseScenario_testCaseScenarioId = &sTestCaseScenario_testCaseScenarioId
-var TestCaseScenario_testCaseScenarioType = &sTestCaseScenario_testCaseScenarioType
-var TestCaseScenario_status = &sTestCaseScenario_status
-var TestCaseScenario_failure = &sTestCaseScenario_failure
-var TestCaseScenario_systemMessage = &sTestCaseScenario_systemMessage
-
-var _TestCaseScenarioId = &s_TestCaseScenarioId
-
-var _TestCaseScenariosList = &s_TestCaseScenariosList
-var _TestCaseScenariosList_member = &s_TestCaseScenariosList_member
-
-var TestCaseScenarioStatus = &sTestCaseScenarioStatus
-var TestCaseScenarioStatus_PASS = &sTestCaseScenarioStatus_PASS
-var TestCaseScenarioStatus_FAIL = &sTestCaseScenarioStatus_FAIL
-var TestCaseScenarioStatus_CANCELED = &sTestCaseScenarioStatus_CANCELED
-var TestCaseScenarioStatus_PENDING = &sTestCaseScenarioStatus_PENDING
-var TestCaseScenarioStatus_RUNNING = &sTestCaseScenarioStatus_RUNNING
-var TestCaseScenarioStatus_STOPPING = &sTestCaseScenarioStatus_STOPPING
-var TestCaseScenarioStatus_STOPPED = &sTestCaseScenarioStatus_STOPPED
-var TestCaseScenarioStatus_PASS_WITH_WARNINGS = &sTestCaseScenarioStatus_PASS_WITH_WARNINGS
-var TestCaseScenarioStatus_ERROR = &sTestCaseScenarioStatus_ERROR
-
-var TestCaseScenarioType = &sTestCaseScenarioType
-var TestCaseScenarioType_Advanced = &sTestCaseScenarioType_Advanced
-var TestCaseScenarioType_Basic = &sTestCaseScenarioType_Basic
-
-var TestResult = &sTestResult
-var TestResult_groups = &sTestResult_groups
-
-var _Timestamp = &s_Timestamp
-
-var _Token = &s_Token
-
-var _UUID = &s_UUID
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _Warnings = &s_Warnings
-
-var CreateSuiteDefinitionRequest = &sCreateSuiteDefinitionRequest
-var CreateSuiteDefinitionRequest_suiteDefinitionConfiguration = &sCreateSuiteDefinitionRequest_suiteDefinitionConfiguration
-var CreateSuiteDefinitionRequest_tags = &sCreateSuiteDefinitionRequest_tags
-var CreateSuiteDefinitionRequest_clientToken = &sCreateSuiteDefinitionRequest_clientToken
-
-var CreateSuiteDefinitionResponse = &sCreateSuiteDefinitionResponse
-var CreateSuiteDefinitionResponse_suiteDefinitionId = &sCreateSuiteDefinitionResponse_suiteDefinitionId
-var CreateSuiteDefinitionResponse_suiteDefinitionArn = &sCreateSuiteDefinitionResponse_suiteDefinitionArn
-var CreateSuiteDefinitionResponse_suiteDefinitionName = &sCreateSuiteDefinitionResponse_suiteDefinitionName
-var CreateSuiteDefinitionResponse_createdAt = &sCreateSuiteDefinitionResponse_createdAt
-
-var DeleteSuiteDefinitionRequest = &sDeleteSuiteDefinitionRequest
-var DeleteSuiteDefinitionRequest_suiteDefinitionId = &sDeleteSuiteDefinitionRequest_suiteDefinitionId
-
-var DeleteSuiteDefinitionResponse = &sDeleteSuiteDefinitionResponse
-
-var GetEndpointRequest = &sGetEndpointRequest
-var GetEndpointRequest_thingArn = &sGetEndpointRequest_thingArn
-var GetEndpointRequest_certificateArn = &sGetEndpointRequest_certificateArn
-var GetEndpointRequest_deviceRoleArn = &sGetEndpointRequest_deviceRoleArn
-var GetEndpointRequest_authenticationMethod = &sGetEndpointRequest_authenticationMethod
-
-var GetEndpointResponse = &sGetEndpointResponse
-var GetEndpointResponse_endpoint = &sGetEndpointResponse_endpoint
-
-var GetSuiteDefinitionRequest = &sGetSuiteDefinitionRequest
-var GetSuiteDefinitionRequest_suiteDefinitionId = &sGetSuiteDefinitionRequest_suiteDefinitionId
-var GetSuiteDefinitionRequest_suiteDefinitionVersion = &sGetSuiteDefinitionRequest_suiteDefinitionVersion
-
-var GetSuiteDefinitionResponse = &sGetSuiteDefinitionResponse
-var GetSuiteDefinitionResponse_suiteDefinitionId = &sGetSuiteDefinitionResponse_suiteDefinitionId
-var GetSuiteDefinitionResponse_suiteDefinitionArn = &sGetSuiteDefinitionResponse_suiteDefinitionArn
-var GetSuiteDefinitionResponse_suiteDefinitionVersion = &sGetSuiteDefinitionResponse_suiteDefinitionVersion
-var GetSuiteDefinitionResponse_latestVersion = &sGetSuiteDefinitionResponse_latestVersion
-var GetSuiteDefinitionResponse_suiteDefinitionConfiguration = &sGetSuiteDefinitionResponse_suiteDefinitionConfiguration
-var GetSuiteDefinitionResponse_createdAt = &sGetSuiteDefinitionResponse_createdAt
-var GetSuiteDefinitionResponse_lastModifiedAt = &sGetSuiteDefinitionResponse_lastModifiedAt
-var GetSuiteDefinitionResponse_tags = &sGetSuiteDefinitionResponse_tags
-
-var GetSuiteRunRequest = &sGetSuiteRunRequest
-var GetSuiteRunRequest_suiteDefinitionId = &sGetSuiteRunRequest_suiteDefinitionId
-var GetSuiteRunRequest_suiteRunId = &sGetSuiteRunRequest_suiteRunId
-
-var GetSuiteRunResponse = &sGetSuiteRunResponse
-var GetSuiteRunResponse_suiteDefinitionId = &sGetSuiteRunResponse_suiteDefinitionId
-var GetSuiteRunResponse_suiteDefinitionVersion = &sGetSuiteRunResponse_suiteDefinitionVersion
-var GetSuiteRunResponse_suiteRunId = &sGetSuiteRunResponse_suiteRunId
-var GetSuiteRunResponse_suiteRunArn = &sGetSuiteRunResponse_suiteRunArn
-var GetSuiteRunResponse_suiteRunConfiguration = &sGetSuiteRunResponse_suiteRunConfiguration
-var GetSuiteRunResponse_testResult = &sGetSuiteRunResponse_testResult
-var GetSuiteRunResponse_startTime = &sGetSuiteRunResponse_startTime
-var GetSuiteRunResponse_endTime = &sGetSuiteRunResponse_endTime
-var GetSuiteRunResponse_status = &sGetSuiteRunResponse_status
-var GetSuiteRunResponse_errorReason = &sGetSuiteRunResponse_errorReason
-var GetSuiteRunResponse_tags = &sGetSuiteRunResponse_tags
-
-var GetSuiteRunReportRequest = &sGetSuiteRunReportRequest
-var GetSuiteRunReportRequest_suiteDefinitionId = &sGetSuiteRunReportRequest_suiteDefinitionId
-var GetSuiteRunReportRequest_suiteRunId = &sGetSuiteRunReportRequest_suiteRunId
-
-var GetSuiteRunReportResponse = &sGetSuiteRunReportResponse
-var GetSuiteRunReportResponse_qualificationReportDownloadUrl = &sGetSuiteRunReportResponse_qualificationReportDownloadUrl
-
-var ListSuiteDefinitionsRequest = &sListSuiteDefinitionsRequest
-var ListSuiteDefinitionsRequest_maxResults = &sListSuiteDefinitionsRequest_maxResults
-var ListSuiteDefinitionsRequest_nextToken = &sListSuiteDefinitionsRequest_nextToken
-
-var ListSuiteDefinitionsResponse = &sListSuiteDefinitionsResponse
-var ListSuiteDefinitionsResponse_suiteDefinitionInformationList = &sListSuiteDefinitionsResponse_suiteDefinitionInformationList
-var ListSuiteDefinitionsResponse_nextToken = &sListSuiteDefinitionsResponse_nextToken
-
-var ListSuiteRunsRequest = &sListSuiteRunsRequest
-var ListSuiteRunsRequest_suiteDefinitionId = &sListSuiteRunsRequest_suiteDefinitionId
-var ListSuiteRunsRequest_suiteDefinitionVersion = &sListSuiteRunsRequest_suiteDefinitionVersion
-var ListSuiteRunsRequest_maxResults = &sListSuiteRunsRequest_maxResults
-var ListSuiteRunsRequest_nextToken = &sListSuiteRunsRequest_nextToken
-
-var ListSuiteRunsResponse = &sListSuiteRunsResponse
-var ListSuiteRunsResponse_suiteRunsList = &sListSuiteRunsResponse_suiteRunsList
-var ListSuiteRunsResponse_nextToken = &sListSuiteRunsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var StartSuiteRunRequest = &sStartSuiteRunRequest
-var StartSuiteRunRequest_suiteDefinitionId = &sStartSuiteRunRequest_suiteDefinitionId
-var StartSuiteRunRequest_suiteDefinitionVersion = &sStartSuiteRunRequest_suiteDefinitionVersion
-var StartSuiteRunRequest_suiteRunConfiguration = &sStartSuiteRunRequest_suiteRunConfiguration
-var StartSuiteRunRequest_tags = &sStartSuiteRunRequest_tags
-
-var StartSuiteRunResponse = &sStartSuiteRunResponse
-var StartSuiteRunResponse_suiteRunId = &sStartSuiteRunResponse_suiteRunId
-var StartSuiteRunResponse_suiteRunArn = &sStartSuiteRunResponse_suiteRunArn
-var StartSuiteRunResponse_createdAt = &sStartSuiteRunResponse_createdAt
-var StartSuiteRunResponse_endpoint = &sStartSuiteRunResponse_endpoint
-
-var StopSuiteRunRequest = &sStopSuiteRunRequest
-var StopSuiteRunRequest_suiteDefinitionId = &sStopSuiteRunRequest_suiteDefinitionId
-var StopSuiteRunRequest_suiteRunId = &sStopSuiteRunRequest_suiteRunId
-
-var StopSuiteRunResponse = &sStopSuiteRunResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateSuiteDefinitionRequest = &sUpdateSuiteDefinitionRequest
-var UpdateSuiteDefinitionRequest_suiteDefinitionId = &sUpdateSuiteDefinitionRequest_suiteDefinitionId
-var UpdateSuiteDefinitionRequest_suiteDefinitionConfiguration = &sUpdateSuiteDefinitionRequest_suiteDefinitionConfiguration
-
-var UpdateSuiteDefinitionResponse = &sUpdateSuiteDefinitionResponse
-var UpdateSuiteDefinitionResponse_suiteDefinitionId = &sUpdateSuiteDefinitionResponse_suiteDefinitionId
-var UpdateSuiteDefinitionResponse_suiteDefinitionArn = &sUpdateSuiteDefinitionResponse_suiteDefinitionArn
-var UpdateSuiteDefinitionResponse_suiteDefinitionName = &sUpdateSuiteDefinitionResponse_suiteDefinitionName
-var UpdateSuiteDefinitionResponse_suiteDefinitionVersion = &sUpdateSuiteDefinitionResponse_suiteDefinitionVersion
-var UpdateSuiteDefinitionResponse_createdAt = &sUpdateSuiteDefinitionResponse_createdAt
-var UpdateSuiteDefinitionResponse_lastUpdatedAt = &sUpdateSuiteDefinitionResponse_lastUpdatedAt
-
-var IotSenateService = &smithy.ServiceSchema{Schema: &s_IotSenateService, Version: "2020-09-18"}
+var sGf0s = s(&iGf0s, nil, &t1, kO, &eGf0s)
+var sVqx3 = s(&iVqx3, nil, &t2, kO, &eVqx3)
+var sw0oZ = s(&iw0oZ, nil, &t3, kO, &ew0oZ)
+var sZIvG = s(&iZIvG, nil, &t4, kO, &eZIvG)
+var sU0UJ = s(&iU0UJ, nil, &t5, kO, &eU0UJ)
+var stXkO = s(&itXkO, nil, &t6, kO, &etXkO)
+var sYkRq = s(&iYkRq, nil, &t7, kO, &eYkRq)
+var spQBz = s(&ipQBz, nil, &t8, kO, &epQBz)
+var sM9Sf = s(&iM9Sf, nil, &t9, kO, &eM9Sf)
+var sYfaD = s(&iYfaD, nil, &t10, kO, &eYfaD)
+var sV7Ct = s(&iV7Ct, nil, &t11, kO, &eV7Ct)
+var sTF9d = s(&iTF9d, nil, &t12, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t13, kO, &edZFM)
+var sD12u = s(&iD12u, nil, &t14, kO, &eD12u)
+var sAtNd = s(&iAtNd, nil, nil, kV, &eAtNd)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var s3DU6 = s(&i3DU6, &m3DU6, nil, ke, &e3DU6)
+var sKtTd = f("X509ClientCertificate", &pUnit, nil, nil, kT, &eKtTd)
+var s2hKA = f("SignatureVersion4", &pUnit, nil, nil, kT, &e2hKA)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t15, kT, &erXRE)
+var sXdI4 = f("message", &iJJJN, nil, nil, ks, &eXdI4)
+var s53yM = s(&i53yM, &m53yM, nil, kT, &e53yM)
+var sqdNy = f("thingArn", &i5dau, nil, nil, ks, &eqdNy)
+var sYrlS = f("certificateArn", &i5dau, nil, nil, ks, &eYrlS)
+var slO84 = f("deviceRoleArn", &i5dau, nil, nil, ks, &elO84)
+var sKv0m = s(&iKv0m, &mKv0m, nil, kL, &eKv0m)
+var sZHHQ = f("member", &i53yM, &m53yM, nil, kT, &eZHHQ)
+var sfruU = s(&ifruU, nil, nil, ks, &efruU)
+var sy48H = s(&iy48H, nil, nil, ks, &ey48H)
+var svZwG = s(&ivZwG, nil, nil, ks, &evZwG)
+var sqcZb = s(&iqcZb, nil, nil, ks, &eqcZb)
+var sH3h6 = s(&iH3h6, &mH3h6, nil, kT, &eH3h6)
+var s8juE = f("groupId", &iInXU, nil, nil, ks, &e8juE)
+var sXwYm = f("groupName", &iqcZb, nil, nil, ks, &eXwYm)
+var sqKhU = f("tests", &iMQe7, &mMQe7, nil, kL, &eqKhU)
+var sP3uB = s(&iP3uB, &mP3uB, nil, kL, &eP3uB)
+var sJ5RX = f("member", &iH3h6, &mH3h6, nil, kT, &eJ5RX)
+var sHuXF = s(&iHuXF, nil, nil, kz, &eHuXF)
+var sw1MU = s(&iw1MU, &mw1MU, &t16, kT, &ew1MU)
+var sFXmQ = f("message", &iJJJN, nil, nil, ks, &eFXmQ)
+var s1nkF = s(&i1nkF, nil, nil, kz, &e1nkF)
+var sF14W = s(&iF14W, nil, nil, ks, &eF14W)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sj10Y = s(&ij10Y, nil, nil, kz, &ej10Y)
+var sfxsP = s(&ifxsP, &mfxsP, nil, ke, &efxsP)
+var sX3o5 = f("MqttV3_1_1", &pUnit, nil, nil, kT, &eX3o5)
+var sUyfU = f("MqttV5", &pUnit, nil, nil, kT, &eUyfU)
+var sBzTP = f("MqttV3_1_1_OverWebSocket", &pUnit, nil, nil, kT, &eBzTP)
+var s4VAs = f("MqttV5_OverWebSocket", &pUnit, nil, nil, kT, &e4VAs)
+var ssTaj = s(&isTaj, nil, nil, ks, &esTaj)
+var svunP = s(&ivunP, &mvunP, &t17, kT, &evunP)
+var szfzD = f("message", &iJJJN, nil, nil, ks, &ezfzD)
+var sV6d3 = s(&iV6d3, nil, nil, ks, &eV6d3)
+var spgtC = s(&ipgtC, &mpgtC, nil, kL, &epgtC)
+var sCrET = f("member", &iInXU, nil, nil, ks, &eCrET)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var scHVp = f("PASS", &pUnit, nil, nil, kT, &ecHVp)
+var sGtGM = f("FAIL", &pUnit, nil, nil, kT, &eGtGM)
+var sGEog = f("CANCELED", &pUnit, nil, nil, kT, &eGEog)
+var sIajc = f("PENDING", &pUnit, nil, nil, kT, &eIajc)
+var sS8tK = f("RUNNING", &pUnit, nil, nil, kT, &eS8tK)
+var smaqv = f("STOPPING", &pUnit, nil, nil, kT, &emaqv)
+var sOTxL = f("STOPPED", &pUnit, nil, nil, kT, &eOTxL)
+var sZiaN = f("PASS_WITH_WARNINGS", &pUnit, nil, nil, kT, &eZiaN)
+var sxIP4 = f("ERROR", &pUnit, nil, nil, kT, &exIP4)
+var sSLE9 = s(&iSLE9, nil, nil, ks, &eSLE9)
+var sZhLk = s(&iZhLk, nil, nil, ks, &eZhLk)
+var sBVNI = s(&iBVNI, &mBVNI, nil, kT, &eBVNI)
+var sMBPQ = f("suiteDefinitionName", &i1LYY, nil, nil, ks, &eMBPQ)
+var sjyHv = f("devices", &iKv0m, &mKv0m, nil, kL, &ejyHv)
+var sZ0mm = f("intendedForQualification", &iHuXF, nil, nil, kz, &eZ0mm)
+var sdYiA = f("isLongDurationTest", &i1nkF, nil, nil, kz, &edYiA)
+var skLIz = f("rootGroup", &iV6d3, nil, nil, ks, &ekLIz)
+var sAXyf = f("devicePermissionRoleArn", &i5dau, nil, nil, ks, &eAXyf)
+var skSHm = f("protocol", &ifxsP, &mfxsP, nil, ke, &ekSHm)
+var sMjrk = s(&iMjrk, &mMjrk, nil, kT, &eMjrk)
+var sFlqo = f("suiteDefinitionId", &iInXU, nil, nil, ks, &eFlqo)
+var s03ms = f("suiteDefinitionName", &i1LYY, nil, nil, ks, &e03ms)
+var sgHyK = f("defaultDevices", &iKv0m, &mKv0m, nil, kL, &egHyK)
+var srCJa = f("intendedForQualification", &iHuXF, nil, nil, kz, &erCJa)
+var s50oY = f("isLongDurationTest", &i1nkF, nil, nil, kz, &e50oY)
+var sRITI = f("protocol", &ifxsP, &mfxsP, nil, ke, &eRITI)
+var sbrEq = f("createdAt", &inIVj, nil, nil, kt, &ebrEq)
+var smJwT = s(&imJwT, &mmJwT, nil, kL, &emJwT)
+var sGJjX = f("member", &iMjrk, &mMjrk, nil, kT, &eGJjX)
+var s1LYY = s(&i1LYY, nil, nil, ks, &e1LYY)
+var sXTDE = s(&iXTDE, nil, nil, ks, &eXTDE)
+var sXwDH = s(&iXwDH, &mXwDH, nil, kT, &eXwDH)
+var sOyV2 = f("primaryDevice", &i53yM, &m53yM, nil, kT, &eOyV2)
+var saUW7 = f("selectedTestList", &ipgtC, &mpgtC, nil, kL, &eaUW7)
+var sLoGu = f("parallelRun", &ij10Y, nil, nil, kz, &eLoGu)
+var s1X49 = s(&i1X49, &m1X49, nil, kT, &e1X49)
+var sVNiI = f("suiteDefinitionId", &iInXU, nil, nil, ks, &eVNiI)
+var s0Xwn = f("suiteDefinitionVersion", &iXTDE, nil, nil, ks, &e0Xwn)
+var szUQe = f("suiteDefinitionName", &i1LYY, nil, nil, ks, &ezUQe)
+var siDXU = f("suiteRunId", &iInXU, nil, nil, ks, &eiDXU)
+var s5UU7 = f("createdAt", &inIVj, nil, nil, kt, &e5UU7)
+var sqPzP = f("startedAt", &inIVj, nil, nil, kt, &eqPzP)
+var smfci = f("endAt", &inIVj, nil, nil, kt, &emfci)
+var sxpQX = f("status", &iDkne, &mDkne, nil, ke, &expQX)
+var sI5eQ = f("passed", &iuSYP, nil, nil, ki, &eI5eQ)
+var sfA3L = f("failed", &iuSYP, nil, nil, ki, &efA3L)
+var suSYP = s(&iuSYP, nil, nil, ki, &euSYP)
+var sC8pF = s(&iC8pF, &mC8pF, nil, kL, &eC8pF)
+var sOBHg = f("member", &i1X49, &m1X49, nil, kT, &eOBHg)
+var sDkne = s(&iDkne, &mDkne, nil, ke, &eDkne)
+var sBHtA = f("PASS", &pUnit, nil, nil, kT, &eBHtA)
+var s4aIg = f("FAIL", &pUnit, nil, nil, kT, &e4aIg)
+var srXqH = f("CANCELED", &pUnit, nil, nil, kT, &erXqH)
+var sqB6A = f("PENDING", &pUnit, nil, nil, kT, &eqB6A)
+var s0Jq4 = f("RUNNING", &pUnit, nil, nil, kT, &e0Jq4)
+var sldAY = f("STOPPING", &pUnit, nil, nil, kT, &eldAY)
+var sw4wo = f("STOPPED", &pUnit, nil, nil, kT, &ew4wo)
+var sgFnk = f("PASS_WITH_WARNINGS", &pUnit, nil, nil, kT, &egFnk)
+var sle0p = f("ERROR", &pUnit, nil, nil, kT, &ele0p)
+var sLIhP = s(&iLIhP, nil, nil, ks, &eLIhP)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &iSLE9, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &iSLE9, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iZhLk, nil, nil, ks, &eC7qN)
+var scMpN = s(&icMpN, nil, nil, ks, &ecMpN)
+var sG2JX = s(&iG2JX, &mG2JX, nil, kT, &eG2JX)
+var sdS2K = f("testCaseRunId", &iInXU, nil, nil, ks, &edS2K)
+var sgIlJ = f("testCaseDefinitionId", &iInXU, nil, nil, ks, &egIlJ)
+var spOu3 = f("testCaseDefinitionName", &icMpN, nil, nil, ks, &epOu3)
+var sI2cu = f("status", &ic8Ol, &mc8Ol, nil, ke, &eI2cu)
+var syJQV = f("startTime", &inIVj, nil, nil, kt, &eyJQV)
+var st4v0 = f("endTime", &inIVj, nil, nil, kt, &et4v0)
+var scew7 = f("logUrl", &iF14W, nil, nil, ks, &ecew7)
+var sFCXq = f("warnings", &ixyHp, nil, nil, ks, &eFCXq)
+var sbGr1 = f("failure", &ivZwG, nil, nil, ks, &ebGr1)
+var s7bQF = f("testScenarios", &iSTXg, &mSTXg, nil, kL, &e7bQF)
+var sMQe7 = s(&iMQe7, &mMQe7, nil, kL, &eMQe7)
+var sfbpe = f("member", &iG2JX, &mG2JX, nil, kT, &efbpe)
+var srWzm = s(&irWzm, &mrWzm, nil, kT, &erWzm)
+var si9Qp = f("testCaseScenarioId", &irsdd, nil, nil, ks, &ei9Qp)
+var sRqQW = f("testCaseScenarioType", &iXF0G, &mXF0G, nil, ke, &eRqQW)
+var s4XVI = f("status", &i57Uv, &m57Uv, nil, ke, &e4XVI)
+var sQNlA = f("failure", &ivZwG, nil, nil, ks, &eQNlA)
+var sBrAy = f("systemMessage", &iLIhP, nil, nil, ks, &eBrAy)
+var srsdd = s(&irsdd, nil, nil, ks, &ersdd)
+var sSTXg = s(&iSTXg, &mSTXg, nil, kL, &eSTXg)
+var sFl7c = f("member", &irWzm, &mrWzm, nil, kT, &eFl7c)
+var s57Uv = s(&i57Uv, &m57Uv, nil, ke, &e57Uv)
+var scZ8M = f("PASS", &pUnit, nil, nil, kT, &ecZ8M)
+var szrKn = f("FAIL", &pUnit, nil, nil, kT, &ezrKn)
+var sfWH0 = f("CANCELED", &pUnit, nil, nil, kT, &efWH0)
+var sRqSb = f("PENDING", &pUnit, nil, nil, kT, &eRqSb)
+var sl4S1 = f("RUNNING", &pUnit, nil, nil, kT, &el4S1)
+var sOFUh = f("STOPPING", &pUnit, nil, nil, kT, &eOFUh)
+var sAjYT = f("STOPPED", &pUnit, nil, nil, kT, &eAjYT)
+var sSVng = f("PASS_WITH_WARNINGS", &pUnit, nil, nil, kT, &eSVng)
+var sAI75 = f("ERROR", &pUnit, nil, nil, kT, &eAI75)
+var sXF0G = s(&iXF0G, &mXF0G, nil, ke, &eXF0G)
+var siVHi = f("Advanced", &pUnit, nil, nil, kT, &eiVHi)
+var sStHK = f("Basic", &pUnit, nil, nil, kT, &eStHK)
+var s7TAY = s(&i7TAY, &m7TAY, nil, kT, &e7TAY)
+var smZo6 = f("groups", &iP3uB, &mP3uB, nil, kL, &emZo6)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sOfYK = s(&iOfYK, &mOfYK, &t15, kT, &eOfYK)
+var sCVAt = f("message", &iJJJN, nil, nil, ks, &eCVAt)
+var sxyHp = s(&ixyHp, nil, nil, ks, &exyHp)
+var skb59 = s(&ikb59, &mkb59, nil, kT, &ekb59)
+var sM9wG = f("suiteDefinitionConfiguration", &iBVNI, &mBVNI, nil, kT, &eM9wG)
+var sPEQY = f("tags", &i3suJ, &m3suJ, nil, kM, &ePEQY)
+var szZPJ = f("clientToken", &iMQq9, nil, nil, ks, &ezZPJ)
+var sDqql = s(&iDqql, &mDqql, nil, kT, &eDqql)
+var suIbC = f("suiteDefinitionId", &iInXU, nil, nil, ks, &euIbC)
+var sCrtn = f("suiteDefinitionArn", &i5dau, nil, nil, ks, &eCrtn)
+var sqRfJ = f("suiteDefinitionName", &i1LYY, nil, nil, ks, &eqRfJ)
+var skLtf = f("createdAt", &inIVj, nil, nil, kt, &ekLtf)
+var s9kWy = s(&i9kWy, &m9kWy, nil, kT, &e9kWy)
+var sbSa9 = f("suiteDefinitionId", &iInXU, nil, &t18, ks, &ebSa9)
+var s62i5 = s(&i62i5, nil, nil, kT, &e62i5)
+var ss2fK = s(&is2fK, &ms2fK, nil, kT, &es2fK)
+var snp55 = f("thingArn", &i5dau, nil, &t19, ks, &enp55)
+var sehbM = f("certificateArn", &i5dau, nil, &t20, ks, &eehbM)
+var san0T = f("deviceRoleArn", &i5dau, nil, &t21, ks, &ean0T)
+var sxXTL = f("authenticationMethod", &i3DU6, &m3DU6, &t22, ke, &exXTL)
+var sN0Jp = s(&iN0Jp, &mN0Jp, nil, kT, &eN0Jp)
+var sBuLe = f("endpoint", &ifruU, nil, nil, ks, &eBuLe)
+var suHFi = s(&iuHFi, &muHFi, nil, kT, &euHFi)
+var sRjsL = f("suiteDefinitionId", &iInXU, nil, &t18, ks, &eRjsL)
+var svdb0 = f("suiteDefinitionVersion", &iXTDE, nil, &t23, ks, &evdb0)
+var sDQpy = s(&iDQpy, &mDQpy, nil, kT, &eDQpy)
+var s1U9X = f("suiteDefinitionId", &iInXU, nil, nil, ks, &e1U9X)
+var sgQOA = f("suiteDefinitionArn", &i5dau, nil, nil, ks, &egQOA)
+var snOcV = f("suiteDefinitionVersion", &iXTDE, nil, nil, ks, &enOcV)
+var sAgwH = f("latestVersion", &iXTDE, nil, nil, ks, &eAgwH)
+var s29aX = f("suiteDefinitionConfiguration", &iBVNI, &mBVNI, nil, kT, &e29aX)
+var seWkI = f("createdAt", &inIVj, nil, nil, kt, &eeWkI)
+var snvhn = f("lastModifiedAt", &inIVj, nil, nil, kt, &envhn)
+var sd0iE = f("tags", &i3suJ, &m3suJ, nil, kM, &ed0iE)
+var sw2VZ = s(&iw2VZ, &mw2VZ, nil, kT, &ew2VZ)
+var s7mq1 = f("suiteDefinitionId", &iInXU, nil, &t18, ks, &e7mq1)
+var ssSih = f("suiteRunId", &iInXU, nil, &t18, ks, &esSih)
+var sP82v = s(&iP82v, &mP82v, nil, kT, &eP82v)
+var sGh13 = f("suiteDefinitionId", &iInXU, nil, nil, ks, &eGh13)
+var sjMCa = f("suiteDefinitionVersion", &iXTDE, nil, nil, ks, &ejMCa)
+var s0PQw = f("suiteRunId", &iInXU, nil, nil, ks, &e0PQw)
+var sH2jT = f("suiteRunArn", &i5dau, nil, nil, ks, &eH2jT)
+var s7WHw = f("suiteRunConfiguration", &iXwDH, &mXwDH, nil, kT, &e7WHw)
+var sNwST = f("testResult", &i7TAY, &m7TAY, nil, kT, &eNwST)
+var sbuT7 = f("startTime", &inIVj, nil, nil, kt, &ebuT7)
+var sx2Q6 = f("endTime", &inIVj, nil, nil, kt, &ex2Q6)
+var s6HZH = f("status", &iDkne, &mDkne, nil, ke, &e6HZH)
+var sYnoC = f("errorReason", &iy48H, nil, nil, ks, &eYnoC)
+var sTVg2 = f("tags", &i3suJ, &m3suJ, nil, kM, &eTVg2)
+var sF2sV = s(&iF2sV, &mF2sV, nil, kT, &eF2sV)
+var sHjJa = f("suiteDefinitionId", &iInXU, nil, &t18, ks, &eHjJa)
+var sCzDT = f("suiteRunId", &iInXU, nil, &t18, ks, &eCzDT)
+var s8yNu = s(&i8yNu, &m8yNu, nil, kT, &e8yNu)
+var syNeb = f("qualificationReportDownloadUrl", &isTaj, nil, nil, ks, &eyNeb)
+var s5Hat = s(&i5Hat, &m5Hat, nil, kT, &e5Hat)
+var slfu8 = f("maxResults", &iXYwW, nil, &t24, ki, &elfu8)
+var siz5V = f("nextToken", &iu3R1, nil, &t25, ks, &eiz5V)
+var sq2yJ = s(&iq2yJ, &mq2yJ, nil, kT, &eq2yJ)
+var srg09 = f("suiteDefinitionInformationList", &imJwT, &mmJwT, nil, kL, &erg09)
+var sN0vX = f("nextToken", &iu3R1, nil, nil, ks, &eN0vX)
+var s4Mqs = s(&i4Mqs, &m4Mqs, nil, kT, &e4Mqs)
+var saJpz = f("suiteDefinitionId", &iInXU, nil, &t26, ks, &eaJpz)
+var s8zyU = f("suiteDefinitionVersion", &iXTDE, nil, &t23, ks, &e8zyU)
+var ser7g = f("maxResults", &iXYwW, nil, &t24, ki, &eer7g)
+var s9CEf = f("nextToken", &iu3R1, nil, &t25, ks, &e9CEf)
+var sEdHU = s(&iEdHU, &mEdHU, nil, kT, &eEdHU)
+var s3eAN = f("suiteRunsList", &iC8pF, &mC8pF, nil, kL, &e3eAN)
+var syxh8 = f("nextToken", &iu3R1, nil, nil, ks, &eyxh8)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &i5dau, nil, &t18, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sSZEu = s(&iSZEu, &mSZEu, nil, kT, &eSZEu)
+var s2PCC = f("suiteDefinitionId", &iInXU, nil, &t18, ks, &e2PCC)
+var s0gEe = f("suiteDefinitionVersion", &iXTDE, nil, nil, ks, &e0gEe)
+var sD4nR = f("suiteRunConfiguration", &iXwDH, &mXwDH, nil, kT, &eD4nR)
+var snB0W = f("tags", &i3suJ, &m3suJ, nil, kM, &enB0W)
+var s6YTU = s(&i6YTU, &m6YTU, nil, kT, &e6YTU)
+var sOn6j = f("suiteRunId", &iInXU, nil, nil, ks, &eOn6j)
+var sms6H = f("suiteRunArn", &i5dau, nil, nil, ks, &ems6H)
+var sEAjE = f("createdAt", &inIVj, nil, nil, kt, &eEAjE)
+var s54TX = f("endpoint", &ifruU, nil, nil, ks, &e54TX)
+var sRqWF = s(&iRqWF, &mRqWF, nil, kT, &eRqWF)
+var s9sVH = f("suiteDefinitionId", &iInXU, nil, &t18, ks, &e9sVH)
+var sur5c = f("suiteRunId", &iInXU, nil, &t18, ks, &eur5c)
+var snJFF = s(&inJFF, nil, nil, kT, &enJFF)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &i5dau, nil, &t18, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &i5dau, nil, &t18, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t27, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sEkHG = s(&iEkHG, &mEkHG, nil, kT, &eEkHG)
+var sXVVA = f("suiteDefinitionId", &iInXU, nil, &t18, ks, &eXVVA)
+var shbGs = f("suiteDefinitionConfiguration", &iBVNI, &mBVNI, nil, kT, &ehbGs)
+var sa9Og = s(&ia9Og, &ma9Og, nil, kT, &ea9Og)
+var sKF8G = f("suiteDefinitionId", &iInXU, nil, nil, ks, &eKF8G)
+var sFTvc = f("suiteDefinitionArn", &i5dau, nil, nil, ks, &eFTvc)
+var sncOA = f("suiteDefinitionName", &i1LYY, nil, nil, ks, &encOA)
+var sbbM3 = f("suiteDefinitionVersion", &iXTDE, nil, nil, ks, &ebbM3)
+var sEHs2 = f("createdAt", &inIVj, nil, nil, kt, &eEHs2)
+var soLml = f("lastUpdatedAt", &inIVj, nil, nil, kt, &eoLml)
+
+var CreateSuiteDefinition = &sGf0s
+
+var DeleteSuiteDefinition = &sVqx3
+
+var GetEndpoint = &sw0oZ
+
+var GetSuiteDefinition = &sZIvG
+
+var GetSuiteRun = &sU0UJ
+
+var GetSuiteRunReport = &stXkO
+
+var ListSuiteDefinitions = &sYkRq
+
+var ListSuiteRuns = &spQBz
+
+var ListTagsForResource = &sM9Sf
+
+var StartSuiteRun = &sYfaD
+
+var StopSuiteRun = &sV7Ct
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateSuiteDefinition = &sD12u
+
+var _IotSenateService = &sAtNd
+
+var _AmazonResourceName = &s5dau
+
+var AuthenticationMethod = &s3DU6
+var AuthenticationMethod_X509ClientCertificate = &sKtTd
+var AuthenticationMethod_SignatureVersion4 = &s2hKA
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var DeviceUnderTest = &s53yM
+var DeviceUnderTest_thingArn = &sqdNy
+var DeviceUnderTest_certificateArn = &sYrlS
+var DeviceUnderTest_deviceRoleArn = &slO84
+
+var _DeviceUnderTestList = &sKv0m
+var _DeviceUnderTestList_member = &sZHHQ
+
+var _Endpoint = &sfruU
+
+var _ErrorReason = &sy48H
+
+var _Failure = &svZwG
+
+var _GroupName = &sqcZb
+
+var GroupResult = &sH3h6
+var GroupResult_groupId = &s8juE
+var GroupResult_groupName = &sXwYm
+var GroupResult_tests = &sqKhU
+
+var _GroupResultList = &sP3uB
+var _GroupResultList_member = &sJ5RX
+
+var _IntendedForQualificationBoolean = &sHuXF
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _IsLongDurationTestBoolean = &s1nkF
+
+var _LogUrl = &sF14W
+
+var _MaxResults = &sXYwW
+
+var _Message = &sJJJN
+
+var _ParallelRun = &sj10Y
+
+var Protocol = &sfxsP
+var Protocol_MqttV3_1_1 = &sX3o5
+var Protocol_MqttV5 = &sUyfU
+var Protocol_MqttV3_1_1_OverWebSocket = &sBzTP
+var Protocol_MqttV5_OverWebSocket = &s4VAs
+
+var _QualificationReportDownloadUrl = &ssTaj
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RootGroup = &sV6d3
+
+var _SelectedTestList = &spgtC
+var _SelectedTestList_member = &sCrET
+
+var Status = &sc8Ol
+var Status_PASS = &scHVp
+var Status_FAIL = &sGtGM
+var Status_CANCELED = &sGEog
+var Status_PENDING = &sIajc
+var Status_RUNNING = &sS8tK
+var Status_STOPPING = &smaqv
+var Status_STOPPED = &sOTxL
+var Status_PASS_WITH_WARNINGS = &sZiaN
+var Status_ERROR = &sxIP4
+
+var _String128 = &sSLE9
+
+var _String256 = &sZhLk
+
+var SuiteDefinitionConfiguration = &sBVNI
+var SuiteDefinitionConfiguration_suiteDefinitionName = &sMBPQ
+var SuiteDefinitionConfiguration_devices = &sjyHv
+var SuiteDefinitionConfiguration_intendedForQualification = &sZ0mm
+var SuiteDefinitionConfiguration_isLongDurationTest = &sdYiA
+var SuiteDefinitionConfiguration_rootGroup = &skLIz
+var SuiteDefinitionConfiguration_devicePermissionRoleArn = &sAXyf
+var SuiteDefinitionConfiguration_protocol = &skSHm
+
+var SuiteDefinitionInformation = &sMjrk
+var SuiteDefinitionInformation_suiteDefinitionId = &sFlqo
+var SuiteDefinitionInformation_suiteDefinitionName = &s03ms
+var SuiteDefinitionInformation_defaultDevices = &sgHyK
+var SuiteDefinitionInformation_intendedForQualification = &srCJa
+var SuiteDefinitionInformation_isLongDurationTest = &s50oY
+var SuiteDefinitionInformation_protocol = &sRITI
+var SuiteDefinitionInformation_createdAt = &sbrEq
+
+var _SuiteDefinitionInformationList = &smJwT
+var _SuiteDefinitionInformationList_member = &sGJjX
+
+var _SuiteDefinitionName = &s1LYY
+
+var _SuiteDefinitionVersion = &sXTDE
+
+var SuiteRunConfiguration = &sXwDH
+var SuiteRunConfiguration_primaryDevice = &sOyV2
+var SuiteRunConfiguration_selectedTestList = &saUW7
+var SuiteRunConfiguration_parallelRun = &sLoGu
+
+var SuiteRunInformation = &s1X49
+var SuiteRunInformation_suiteDefinitionId = &sVNiI
+var SuiteRunInformation_suiteDefinitionVersion = &s0Xwn
+var SuiteRunInformation_suiteDefinitionName = &szUQe
+var SuiteRunInformation_suiteRunId = &siDXU
+var SuiteRunInformation_createdAt = &s5UU7
+var SuiteRunInformation_startedAt = &sqPzP
+var SuiteRunInformation_endAt = &smfci
+var SuiteRunInformation_status = &sxpQX
+var SuiteRunInformation_passed = &sI5eQ
+var SuiteRunInformation_failed = &sfA3L
+
+var _SuiteRunResultCount = &suSYP
+
+var _SuiteRunsList = &sC8pF
+var _SuiteRunsList_member = &sOBHg
+
+var SuiteRunStatus = &sDkne
+var SuiteRunStatus_PASS = &sBHtA
+var SuiteRunStatus_FAIL = &s4aIg
+var SuiteRunStatus_CANCELED = &srXqH
+var SuiteRunStatus_PENDING = &sqB6A
+var SuiteRunStatus_RUNNING = &s0Jq4
+var SuiteRunStatus_STOPPING = &sldAY
+var SuiteRunStatus_STOPPED = &sw4wo
+var SuiteRunStatus_PASS_WITH_WARNINGS = &sgFnk
+var SuiteRunStatus_ERROR = &sle0p
+
+var _SystemMessage = &sLIhP
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TestCaseDefinitionName = &scMpN
+
+var TestCaseRun = &sG2JX
+var TestCaseRun_testCaseRunId = &sdS2K
+var TestCaseRun_testCaseDefinitionId = &sgIlJ
+var TestCaseRun_testCaseDefinitionName = &spOu3
+var TestCaseRun_status = &sI2cu
+var TestCaseRun_startTime = &syJQV
+var TestCaseRun_endTime = &st4v0
+var TestCaseRun_logUrl = &scew7
+var TestCaseRun_warnings = &sFCXq
+var TestCaseRun_failure = &sbGr1
+var TestCaseRun_testScenarios = &s7bQF
+
+var _TestCaseRuns = &sMQe7
+var _TestCaseRuns_member = &sfbpe
+
+var TestCaseScenario = &srWzm
+var TestCaseScenario_testCaseScenarioId = &si9Qp
+var TestCaseScenario_testCaseScenarioType = &sRqQW
+var TestCaseScenario_status = &s4XVI
+var TestCaseScenario_failure = &sQNlA
+var TestCaseScenario_systemMessage = &sBrAy
+
+var _TestCaseScenarioId = &srsdd
+
+var _TestCaseScenariosList = &sSTXg
+var _TestCaseScenariosList_member = &sFl7c
+
+var TestCaseScenarioStatus = &s57Uv
+var TestCaseScenarioStatus_PASS = &scZ8M
+var TestCaseScenarioStatus_FAIL = &szrKn
+var TestCaseScenarioStatus_CANCELED = &sfWH0
+var TestCaseScenarioStatus_PENDING = &sRqSb
+var TestCaseScenarioStatus_RUNNING = &sl4S1
+var TestCaseScenarioStatus_STOPPING = &sOFUh
+var TestCaseScenarioStatus_STOPPED = &sAjYT
+var TestCaseScenarioStatus_PASS_WITH_WARNINGS = &sSVng
+var TestCaseScenarioStatus_ERROR = &sAI75
+
+var TestCaseScenarioType = &sXF0G
+var TestCaseScenarioType_Advanced = &siVHi
+var TestCaseScenarioType_Basic = &sStHK
+
+var TestResult = &s7TAY
+var TestResult_groups = &smZo6
+
+var _Timestamp = &snIVj
+
+var _Token = &su3R1
+
+var _UUID = &sInXU
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _Warnings = &sxyHp
+
+var CreateSuiteDefinitionRequest = &skb59
+var CreateSuiteDefinitionRequest_suiteDefinitionConfiguration = &sM9wG
+var CreateSuiteDefinitionRequest_tags = &sPEQY
+var CreateSuiteDefinitionRequest_clientToken = &szZPJ
+
+var CreateSuiteDefinitionResponse = &sDqql
+var CreateSuiteDefinitionResponse_suiteDefinitionId = &suIbC
+var CreateSuiteDefinitionResponse_suiteDefinitionArn = &sCrtn
+var CreateSuiteDefinitionResponse_suiteDefinitionName = &sqRfJ
+var CreateSuiteDefinitionResponse_createdAt = &skLtf
+
+var DeleteSuiteDefinitionRequest = &s9kWy
+var DeleteSuiteDefinitionRequest_suiteDefinitionId = &sbSa9
+
+var DeleteSuiteDefinitionResponse = &s62i5
+
+var GetEndpointRequest = &ss2fK
+var GetEndpointRequest_thingArn = &snp55
+var GetEndpointRequest_certificateArn = &sehbM
+var GetEndpointRequest_deviceRoleArn = &san0T
+var GetEndpointRequest_authenticationMethod = &sxXTL
+
+var GetEndpointResponse = &sN0Jp
+var GetEndpointResponse_endpoint = &sBuLe
+
+var GetSuiteDefinitionRequest = &suHFi
+var GetSuiteDefinitionRequest_suiteDefinitionId = &sRjsL
+var GetSuiteDefinitionRequest_suiteDefinitionVersion = &svdb0
+
+var GetSuiteDefinitionResponse = &sDQpy
+var GetSuiteDefinitionResponse_suiteDefinitionId = &s1U9X
+var GetSuiteDefinitionResponse_suiteDefinitionArn = &sgQOA
+var GetSuiteDefinitionResponse_suiteDefinitionVersion = &snOcV
+var GetSuiteDefinitionResponse_latestVersion = &sAgwH
+var GetSuiteDefinitionResponse_suiteDefinitionConfiguration = &s29aX
+var GetSuiteDefinitionResponse_createdAt = &seWkI
+var GetSuiteDefinitionResponse_lastModifiedAt = &snvhn
+var GetSuiteDefinitionResponse_tags = &sd0iE
+
+var GetSuiteRunRequest = &sw2VZ
+var GetSuiteRunRequest_suiteDefinitionId = &s7mq1
+var GetSuiteRunRequest_suiteRunId = &ssSih
+
+var GetSuiteRunResponse = &sP82v
+var GetSuiteRunResponse_suiteDefinitionId = &sGh13
+var GetSuiteRunResponse_suiteDefinitionVersion = &sjMCa
+var GetSuiteRunResponse_suiteRunId = &s0PQw
+var GetSuiteRunResponse_suiteRunArn = &sH2jT
+var GetSuiteRunResponse_suiteRunConfiguration = &s7WHw
+var GetSuiteRunResponse_testResult = &sNwST
+var GetSuiteRunResponse_startTime = &sbuT7
+var GetSuiteRunResponse_endTime = &sx2Q6
+var GetSuiteRunResponse_status = &s6HZH
+var GetSuiteRunResponse_errorReason = &sYnoC
+var GetSuiteRunResponse_tags = &sTVg2
+
+var GetSuiteRunReportRequest = &sF2sV
+var GetSuiteRunReportRequest_suiteDefinitionId = &sHjJa
+var GetSuiteRunReportRequest_suiteRunId = &sCzDT
+
+var GetSuiteRunReportResponse = &s8yNu
+var GetSuiteRunReportResponse_qualificationReportDownloadUrl = &syNeb
+
+var ListSuiteDefinitionsRequest = &s5Hat
+var ListSuiteDefinitionsRequest_maxResults = &slfu8
+var ListSuiteDefinitionsRequest_nextToken = &siz5V
+
+var ListSuiteDefinitionsResponse = &sq2yJ
+var ListSuiteDefinitionsResponse_suiteDefinitionInformationList = &srg09
+var ListSuiteDefinitionsResponse_nextToken = &sN0vX
+
+var ListSuiteRunsRequest = &s4Mqs
+var ListSuiteRunsRequest_suiteDefinitionId = &saJpz
+var ListSuiteRunsRequest_suiteDefinitionVersion = &s8zyU
+var ListSuiteRunsRequest_maxResults = &ser7g
+var ListSuiteRunsRequest_nextToken = &s9CEf
+
+var ListSuiteRunsResponse = &sEdHU
+var ListSuiteRunsResponse_suiteRunsList = &s3eAN
+var ListSuiteRunsResponse_nextToken = &syxh8
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var StartSuiteRunRequest = &sSZEu
+var StartSuiteRunRequest_suiteDefinitionId = &s2PCC
+var StartSuiteRunRequest_suiteDefinitionVersion = &s0gEe
+var StartSuiteRunRequest_suiteRunConfiguration = &sD4nR
+var StartSuiteRunRequest_tags = &snB0W
+
+var StartSuiteRunResponse = &s6YTU
+var StartSuiteRunResponse_suiteRunId = &sOn6j
+var StartSuiteRunResponse_suiteRunArn = &sms6H
+var StartSuiteRunResponse_createdAt = &sEAjE
+var StartSuiteRunResponse_endpoint = &s54TX
+
+var StopSuiteRunRequest = &sRqWF
+var StopSuiteRunRequest_suiteDefinitionId = &s9sVH
+var StopSuiteRunRequest_suiteRunId = &sur5c
+
+var StopSuiteRunResponse = &snJFF
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateSuiteDefinitionRequest = &sEkHG
+var UpdateSuiteDefinitionRequest_suiteDefinitionId = &sXVVA
+var UpdateSuiteDefinitionRequest_suiteDefinitionConfiguration = &shbGs
+
+var UpdateSuiteDefinitionResponse = &sa9Og
+var UpdateSuiteDefinitionResponse_suiteDefinitionId = &sKF8G
+var UpdateSuiteDefinitionResponse_suiteDefinitionArn = &sFTvc
+var UpdateSuiteDefinitionResponse_suiteDefinitionName = &sncOA
+var UpdateSuiteDefinitionResponse_suiteDefinitionVersion = &sbbM3
+var UpdateSuiteDefinitionResponse_createdAt = &sEHs2
+var UpdateSuiteDefinitionResponse_lastUpdatedAt = &soLml
+
+var IotSenateService = &smithy.ServiceSchema{Schema: &sAtNd, Version: "2020-09-18"}

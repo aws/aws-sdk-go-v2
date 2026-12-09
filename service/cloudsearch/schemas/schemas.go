@@ -7,768 +7,489 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBuildSuggesters                                             smithy.SchemaExtensions
-	eCreateDomain                                                smithy.SchemaExtensions
-	eDefineAnalysisScheme                                        smithy.SchemaExtensions
-	eDefineExpression                                            smithy.SchemaExtensions
-	eDefineIndexField                                            smithy.SchemaExtensions
-	eDefineSuggester                                             smithy.SchemaExtensions
-	eDeleteAnalysisScheme                                        smithy.SchemaExtensions
-	eDeleteDomain                                                smithy.SchemaExtensions
-	eDeleteExpression                                            smithy.SchemaExtensions
-	eDeleteIndexField                                            smithy.SchemaExtensions
-	eDeleteSuggester                                             smithy.SchemaExtensions
-	eDescribeAnalysisSchemes                                     smithy.SchemaExtensions
-	eDescribeAvailabilityOptions                                 smithy.SchemaExtensions
-	eDescribeDomainEndpointOptions                               smithy.SchemaExtensions
-	eDescribeDomains                                             smithy.SchemaExtensions
-	eDescribeExpressions                                         smithy.SchemaExtensions
-	eDescribeIndexFields                                         smithy.SchemaExtensions
-	eDescribeScalingParameters                                   smithy.SchemaExtensions
-	eDescribeServiceAccessPolicies                               smithy.SchemaExtensions
-	eDescribeSuggesters                                          smithy.SchemaExtensions
-	eIndexDocuments                                              smithy.SchemaExtensions
-	eListDomainNames                                             smithy.SchemaExtensions
-	eUpdateAvailabilityOptions                                   smithy.SchemaExtensions
-	eUpdateDomainEndpointOptions                                 smithy.SchemaExtensions
-	eUpdateScalingParameters                                     smithy.SchemaExtensions
-	eUpdateServiceAccessPolicies                                 smithy.SchemaExtensions
-	e_A9SearchCloudConfigService2013                             smithy.SchemaExtensions
-	eAccessPoliciesStatus                                        smithy.SchemaExtensions
-	eAccessPoliciesStatus_Options                                smithy.SchemaExtensions
-	eAccessPoliciesStatus_Status                                 smithy.SchemaExtensions
-	eAlgorithmicStemming                                         smithy.SchemaExtensions
-	eAlgorithmicStemming_none                                    smithy.SchemaExtensions
-	eAlgorithmicStemming_minimal                                 smithy.SchemaExtensions
-	eAlgorithmicStemming_light                                   smithy.SchemaExtensions
-	eAlgorithmicStemming_full                                    smithy.SchemaExtensions
-	eAnalysisOptions                                             smithy.SchemaExtensions
-	eAnalysisOptions_Synonyms                                    smithy.SchemaExtensions
-	eAnalysisOptions_Stopwords                                   smithy.SchemaExtensions
-	eAnalysisOptions_StemmingDictionary                          smithy.SchemaExtensions
-	eAnalysisOptions_JapaneseTokenizationDictionary              smithy.SchemaExtensions
-	eAnalysisOptions_AlgorithmicStemming                         smithy.SchemaExtensions
-	eAnalysisScheme                                              smithy.SchemaExtensions
-	eAnalysisScheme_AnalysisSchemeName                           smithy.SchemaExtensions
-	eAnalysisScheme_AnalysisSchemeLanguage                       smithy.SchemaExtensions
-	eAnalysisScheme_AnalysisOptions                              smithy.SchemaExtensions
-	eAnalysisSchemeLanguage                                      smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_ar                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_bg                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_ca                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_cs                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_da                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_de                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_el                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_en                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_es                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_eu                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_fa                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_fi                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_fr                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_ga                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_gl                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_he                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_hi                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_hu                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_hy                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_id                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_it                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_ja                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_ko                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_lv                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_mul                                  smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_nl                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_no                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_pt                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_ro                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_ru                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_sv                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_th                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_tr                                   smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_zh_Hans                              smithy.SchemaExtensions
-	eAnalysisSchemeLanguage_zh_Hant                              smithy.SchemaExtensions
-	eAnalysisSchemeStatus                                        smithy.SchemaExtensions
-	eAnalysisSchemeStatus_Options                                smithy.SchemaExtensions
-	eAnalysisSchemeStatus_Status                                 smithy.SchemaExtensions
-	e_AnalysisSchemeStatusList                                   smithy.SchemaExtensions
-	e_AnalysisSchemeStatusList_member                            smithy.SchemaExtensions
-	e_APIVersion                                                 smithy.SchemaExtensions
-	e_ARN                                                        smithy.SchemaExtensions
-	eAvailabilityOptionsStatus                                   smithy.SchemaExtensions
-	eAvailabilityOptionsStatus_Options                           smithy.SchemaExtensions
-	eAvailabilityOptionsStatus_Status                            smithy.SchemaExtensions
-	eBaseException                                               smithy.SchemaExtensions
-	eBaseException_Code                                          smithy.SchemaExtensions
-	eBaseException_Message                                       smithy.SchemaExtensions
-	e_Boolean                                                    smithy.SchemaExtensions
-	eDateArrayOptions                                            smithy.SchemaExtensions
-	eDateArrayOptions_DefaultValue                               smithy.SchemaExtensions
-	eDateArrayOptions_SourceFields                               smithy.SchemaExtensions
-	eDateArrayOptions_FacetEnabled                               smithy.SchemaExtensions
-	eDateArrayOptions_SearchEnabled                              smithy.SchemaExtensions
-	eDateArrayOptions_ReturnEnabled                              smithy.SchemaExtensions
-	eDateOptions                                                 smithy.SchemaExtensions
-	eDateOptions_DefaultValue                                    smithy.SchemaExtensions
-	eDateOptions_SourceField                                     smithy.SchemaExtensions
-	eDateOptions_FacetEnabled                                    smithy.SchemaExtensions
-	eDateOptions_SearchEnabled                                   smithy.SchemaExtensions
-	eDateOptions_ReturnEnabled                                   smithy.SchemaExtensions
-	eDateOptions_SortEnabled                                     smithy.SchemaExtensions
-	eDisabledOperationException                                  smithy.SchemaExtensions
-	eDisabledOperationException_Code                             smithy.SchemaExtensions
-	eDisabledOperationException_Message                          smithy.SchemaExtensions
-	eDocumentSuggesterOptions                                    smithy.SchemaExtensions
-	eDocumentSuggesterOptions_SourceField                        smithy.SchemaExtensions
-	eDocumentSuggesterOptions_FuzzyMatching                      smithy.SchemaExtensions
-	eDocumentSuggesterOptions_SortExpression                     smithy.SchemaExtensions
-	eDomainEndpointOptions                                       smithy.SchemaExtensions
-	eDomainEndpointOptions_EnforceHTTPS                          smithy.SchemaExtensions
-	eDomainEndpointOptions_TLSSecurityPolicy                     smithy.SchemaExtensions
-	eDomainEndpointOptionsStatus                                 smithy.SchemaExtensions
-	eDomainEndpointOptionsStatus_Options                         smithy.SchemaExtensions
-	eDomainEndpointOptionsStatus_Status                          smithy.SchemaExtensions
-	e_DomainId                                                   smithy.SchemaExtensions
-	e_DomainName                                                 smithy.SchemaExtensions
-	e_DomainNameList                                             smithy.SchemaExtensions
-	e_DomainNameList_member                                      smithy.SchemaExtensions
-	e_DomainNameMap                                              smithy.SchemaExtensions
-	e_DomainNameMap_key                                          smithy.SchemaExtensions
-	e_DomainNameMap_value                                        smithy.SchemaExtensions
-	eDomainStatus                                                smithy.SchemaExtensions
-	eDomainStatus_DomainId                                       smithy.SchemaExtensions
-	eDomainStatus_DomainName                                     smithy.SchemaExtensions
-	eDomainStatus_ARN                                            smithy.SchemaExtensions
-	eDomainStatus_Created                                        smithy.SchemaExtensions
-	eDomainStatus_Deleted                                        smithy.SchemaExtensions
-	eDomainStatus_DocService                                     smithy.SchemaExtensions
-	eDomainStatus_SearchService                                  smithy.SchemaExtensions
-	eDomainStatus_RequiresIndexDocuments                         smithy.SchemaExtensions
-	eDomainStatus_Processing                                     smithy.SchemaExtensions
-	eDomainStatus_SearchInstanceType                             smithy.SchemaExtensions
-	eDomainStatus_SearchPartitionCount                           smithy.SchemaExtensions
-	eDomainStatus_SearchInstanceCount                            smithy.SchemaExtensions
-	eDomainStatus_Limits                                         smithy.SchemaExtensions
-	e_DomainStatusList                                           smithy.SchemaExtensions
-	e_DomainStatusList_member                                    smithy.SchemaExtensions
-	e_Double                                                     smithy.SchemaExtensions
-	eDoubleArrayOptions                                          smithy.SchemaExtensions
-	eDoubleArrayOptions_DefaultValue                             smithy.SchemaExtensions
-	eDoubleArrayOptions_SourceFields                             smithy.SchemaExtensions
-	eDoubleArrayOptions_FacetEnabled                             smithy.SchemaExtensions
-	eDoubleArrayOptions_SearchEnabled                            smithy.SchemaExtensions
-	eDoubleArrayOptions_ReturnEnabled                            smithy.SchemaExtensions
-	eDoubleOptions                                               smithy.SchemaExtensions
-	eDoubleOptions_DefaultValue                                  smithy.SchemaExtensions
-	eDoubleOptions_SourceField                                   smithy.SchemaExtensions
-	eDoubleOptions_FacetEnabled                                  smithy.SchemaExtensions
-	eDoubleOptions_SearchEnabled                                 smithy.SchemaExtensions
-	eDoubleOptions_ReturnEnabled                                 smithy.SchemaExtensions
-	eDoubleOptions_SortEnabled                                   smithy.SchemaExtensions
-	e_DynamicFieldName                                           smithy.SchemaExtensions
-	e_DynamicFieldNameList                                       smithy.SchemaExtensions
-	e_DynamicFieldNameList_member                                smithy.SchemaExtensions
-	e_ErrorCode                                                  smithy.SchemaExtensions
-	e_ErrorMessage                                               smithy.SchemaExtensions
-	eExpression                                                  smithy.SchemaExtensions
-	eExpression_ExpressionName                                   smithy.SchemaExtensions
-	eExpression_ExpressionValue                                  smithy.SchemaExtensions
-	eExpressionStatus                                            smithy.SchemaExtensions
-	eExpressionStatus_Options                                    smithy.SchemaExtensions
-	eExpressionStatus_Status                                     smithy.SchemaExtensions
-	e_ExpressionStatusList                                       smithy.SchemaExtensions
-	e_ExpressionStatusList_member                                smithy.SchemaExtensions
-	e_ExpressionValue                                            smithy.SchemaExtensions
-	e_FieldName                                                  smithy.SchemaExtensions
-	e_FieldNameCommaList                                         smithy.SchemaExtensions
-	e_FieldNameList                                              smithy.SchemaExtensions
-	e_FieldNameList_member                                       smithy.SchemaExtensions
-	e_FieldValue                                                 smithy.SchemaExtensions
-	eIndexField                                                  smithy.SchemaExtensions
-	eIndexField_IndexFieldName                                   smithy.SchemaExtensions
-	eIndexField_IndexFieldType                                   smithy.SchemaExtensions
-	eIndexField_IntOptions                                       smithy.SchemaExtensions
-	eIndexField_DoubleOptions                                    smithy.SchemaExtensions
-	eIndexField_LiteralOptions                                   smithy.SchemaExtensions
-	eIndexField_TextOptions                                      smithy.SchemaExtensions
-	eIndexField_DateOptions                                      smithy.SchemaExtensions
-	eIndexField_LatLonOptions                                    smithy.SchemaExtensions
-	eIndexField_IntArrayOptions                                  smithy.SchemaExtensions
-	eIndexField_DoubleArrayOptions                               smithy.SchemaExtensions
-	eIndexField_LiteralArrayOptions                              smithy.SchemaExtensions
-	eIndexField_TextArrayOptions                                 smithy.SchemaExtensions
-	eIndexField_DateArrayOptions                                 smithy.SchemaExtensions
-	eIndexFieldStatus                                            smithy.SchemaExtensions
-	eIndexFieldStatus_Options                                    smithy.SchemaExtensions
-	eIndexFieldStatus_Status                                     smithy.SchemaExtensions
-	e_IndexFieldStatusList                                       smithy.SchemaExtensions
-	e_IndexFieldStatusList_member                                smithy.SchemaExtensions
-	eIndexFieldType                                              smithy.SchemaExtensions
-	eIndexFieldType_int                                          smithy.SchemaExtensions
-	eIndexFieldType_double                                       smithy.SchemaExtensions
-	eIndexFieldType_literal                                      smithy.SchemaExtensions
-	eIndexFieldType_text                                         smithy.SchemaExtensions
-	eIndexFieldType_date                                         smithy.SchemaExtensions
-	eIndexFieldType_latlon                                       smithy.SchemaExtensions
-	eIndexFieldType_int_array                                    smithy.SchemaExtensions
-	eIndexFieldType_double_array                                 smithy.SchemaExtensions
-	eIndexFieldType_literal_array                                smithy.SchemaExtensions
-	eIndexFieldType_text_array                                   smithy.SchemaExtensions
-	eIndexFieldType_date_array                                   smithy.SchemaExtensions
-	e_InstanceCount                                              smithy.SchemaExtensions
-	eIntArrayOptions                                             smithy.SchemaExtensions
-	eIntArrayOptions_DefaultValue                                smithy.SchemaExtensions
-	eIntArrayOptions_SourceFields                                smithy.SchemaExtensions
-	eIntArrayOptions_FacetEnabled                                smithy.SchemaExtensions
-	eIntArrayOptions_SearchEnabled                               smithy.SchemaExtensions
-	eIntArrayOptions_ReturnEnabled                               smithy.SchemaExtensions
-	eInternalException                                           smithy.SchemaExtensions
-	eInternalException_Code                                      smithy.SchemaExtensions
-	eInternalException_Message                                   smithy.SchemaExtensions
-	eIntOptions                                                  smithy.SchemaExtensions
-	eIntOptions_DefaultValue                                     smithy.SchemaExtensions
-	eIntOptions_SourceField                                      smithy.SchemaExtensions
-	eIntOptions_FacetEnabled                                     smithy.SchemaExtensions
-	eIntOptions_SearchEnabled                                    smithy.SchemaExtensions
-	eIntOptions_ReturnEnabled                                    smithy.SchemaExtensions
-	eIntOptions_SortEnabled                                      smithy.SchemaExtensions
-	eInvalidTypeException                                        smithy.SchemaExtensions
-	eInvalidTypeException_Code                                   smithy.SchemaExtensions
-	eInvalidTypeException_Message                                smithy.SchemaExtensions
-	eLatLonOptions                                               smithy.SchemaExtensions
-	eLatLonOptions_DefaultValue                                  smithy.SchemaExtensions
-	eLatLonOptions_SourceField                                   smithy.SchemaExtensions
-	eLatLonOptions_FacetEnabled                                  smithy.SchemaExtensions
-	eLatLonOptions_SearchEnabled                                 smithy.SchemaExtensions
-	eLatLonOptions_ReturnEnabled                                 smithy.SchemaExtensions
-	eLatLonOptions_SortEnabled                                   smithy.SchemaExtensions
-	eLimitExceededException                                      smithy.SchemaExtensions
-	eLimitExceededException_Code                                 smithy.SchemaExtensions
-	eLimitExceededException_Message                              smithy.SchemaExtensions
-	eLimits                                                      smithy.SchemaExtensions
-	eLimits_MaximumReplicationCount                              smithy.SchemaExtensions
-	eLimits_MaximumPartitionCount                                smithy.SchemaExtensions
-	eLiteralArrayOptions                                         smithy.SchemaExtensions
-	eLiteralArrayOptions_DefaultValue                            smithy.SchemaExtensions
-	eLiteralArrayOptions_SourceFields                            smithy.SchemaExtensions
-	eLiteralArrayOptions_FacetEnabled                            smithy.SchemaExtensions
-	eLiteralArrayOptions_SearchEnabled                           smithy.SchemaExtensions
-	eLiteralArrayOptions_ReturnEnabled                           smithy.SchemaExtensions
-	eLiteralOptions                                              smithy.SchemaExtensions
-	eLiteralOptions_DefaultValue                                 smithy.SchemaExtensions
-	eLiteralOptions_SourceField                                  smithy.SchemaExtensions
-	eLiteralOptions_FacetEnabled                                 smithy.SchemaExtensions
-	eLiteralOptions_SearchEnabled                                smithy.SchemaExtensions
-	eLiteralOptions_ReturnEnabled                                smithy.SchemaExtensions
-	eLiteralOptions_SortEnabled                                  smithy.SchemaExtensions
-	e_Long                                                       smithy.SchemaExtensions
-	e_MaximumPartitionCount                                      smithy.SchemaExtensions
-	e_MaximumReplicationCount                                    smithy.SchemaExtensions
-	e_MultiAZ                                                    smithy.SchemaExtensions
-	eOptionState                                                 smithy.SchemaExtensions
-	eOptionState_RequiresIndexDocuments                          smithy.SchemaExtensions
-	eOptionState_Processing                                      smithy.SchemaExtensions
-	eOptionState_Active                                          smithy.SchemaExtensions
-	eOptionState_FailedToValidate                                smithy.SchemaExtensions
-	eOptionStatus                                                smithy.SchemaExtensions
-	eOptionStatus_CreationDate                                   smithy.SchemaExtensions
-	eOptionStatus_UpdateDate                                     smithy.SchemaExtensions
-	eOptionStatus_UpdateVersion                                  smithy.SchemaExtensions
-	eOptionStatus_State                                          smithy.SchemaExtensions
-	eOptionStatus_PendingDeletion                                smithy.SchemaExtensions
-	e_PartitionCount                                             smithy.SchemaExtensions
-	ePartitionInstanceType                                       smithy.SchemaExtensions
-	ePartitionInstanceType_search_m1_small                       smithy.SchemaExtensions
-	ePartitionInstanceType_search_m1_large                       smithy.SchemaExtensions
-	ePartitionInstanceType_search_m2_xlarge                      smithy.SchemaExtensions
-	ePartitionInstanceType_search_m2_2xlarge                     smithy.SchemaExtensions
-	ePartitionInstanceType_search_m3_medium                      smithy.SchemaExtensions
-	ePartitionInstanceType_search_m3_large                       smithy.SchemaExtensions
-	ePartitionInstanceType_search_m3_xlarge                      smithy.SchemaExtensions
-	ePartitionInstanceType_search_m3_2xlarge                     smithy.SchemaExtensions
-	ePartitionInstanceType_search_small                          smithy.SchemaExtensions
-	ePartitionInstanceType_search_medium                         smithy.SchemaExtensions
-	ePartitionInstanceType_search_large                          smithy.SchemaExtensions
-	ePartitionInstanceType_search_xlarge                         smithy.SchemaExtensions
-	ePartitionInstanceType_search_2xlarge                        smithy.SchemaExtensions
-	ePartitionInstanceType_search_previousgeneration_small       smithy.SchemaExtensions
-	ePartitionInstanceType_search_previousgeneration_large       smithy.SchemaExtensions
-	ePartitionInstanceType_search_previousgeneration_xlarge      smithy.SchemaExtensions
-	ePartitionInstanceType_search_previousgeneration_2xlarge     smithy.SchemaExtensions
-	e_PolicyDocument                                             smithy.SchemaExtensions
-	eResourceAlreadyExistsException                              smithy.SchemaExtensions
-	eResourceAlreadyExistsException_Code                         smithy.SchemaExtensions
-	eResourceAlreadyExistsException_Message                      smithy.SchemaExtensions
-	eResourceNotFoundException                                   smithy.SchemaExtensions
-	eResourceNotFoundException_Code                              smithy.SchemaExtensions
-	eResourceNotFoundException_Message                           smithy.SchemaExtensions
-	eScalingParameters                                           smithy.SchemaExtensions
-	eScalingParameters_DesiredInstanceType                       smithy.SchemaExtensions
-	eScalingParameters_DesiredReplicationCount                   smithy.SchemaExtensions
-	eScalingParameters_DesiredPartitionCount                     smithy.SchemaExtensions
-	eScalingParametersStatus                                     smithy.SchemaExtensions
-	eScalingParametersStatus_Options                             smithy.SchemaExtensions
-	eScalingParametersStatus_Status                              smithy.SchemaExtensions
-	e_SearchInstanceType                                         smithy.SchemaExtensions
-	eServiceEndpoint                                             smithy.SchemaExtensions
-	eServiceEndpoint_Endpoint                                    smithy.SchemaExtensions
-	e_ServiceUrl                                                 smithy.SchemaExtensions
-	e_StandardName                                               smithy.SchemaExtensions
-	e_StandardNameList                                           smithy.SchemaExtensions
-	e_StandardNameList_member                                    smithy.SchemaExtensions
-	e_String                                                     smithy.SchemaExtensions
-	eSuggester                                                   smithy.SchemaExtensions
-	eSuggester_SuggesterName                                     smithy.SchemaExtensions
-	eSuggester_DocumentSuggesterOptions                          smithy.SchemaExtensions
-	eSuggesterFuzzyMatching                                      smithy.SchemaExtensions
-	eSuggesterFuzzyMatching_none                                 smithy.SchemaExtensions
-	eSuggesterFuzzyMatching_low                                  smithy.SchemaExtensions
-	eSuggesterFuzzyMatching_high                                 smithy.SchemaExtensions
-	eSuggesterStatus                                             smithy.SchemaExtensions
-	eSuggesterStatus_Options                                     smithy.SchemaExtensions
-	eSuggesterStatus_Status                                      smithy.SchemaExtensions
-	e_SuggesterStatusList                                        smithy.SchemaExtensions
-	e_SuggesterStatusList_member                                 smithy.SchemaExtensions
-	eTextArrayOptions                                            smithy.SchemaExtensions
-	eTextArrayOptions_DefaultValue                               smithy.SchemaExtensions
-	eTextArrayOptions_SourceFields                               smithy.SchemaExtensions
-	eTextArrayOptions_ReturnEnabled                              smithy.SchemaExtensions
-	eTextArrayOptions_HighlightEnabled                           smithy.SchemaExtensions
-	eTextArrayOptions_AnalysisScheme                             smithy.SchemaExtensions
-	eTextOptions                                                 smithy.SchemaExtensions
-	eTextOptions_DefaultValue                                    smithy.SchemaExtensions
-	eTextOptions_SourceField                                     smithy.SchemaExtensions
-	eTextOptions_ReturnEnabled                                   smithy.SchemaExtensions
-	eTextOptions_SortEnabled                                     smithy.SchemaExtensions
-	eTextOptions_HighlightEnabled                                smithy.SchemaExtensions
-	eTextOptions_AnalysisScheme                                  smithy.SchemaExtensions
-	eTLSSecurityPolicy                                           smithy.SchemaExtensions
-	eTLSSecurityPolicy_POLICY_MIN_TLS_1_0_2019_07                smithy.SchemaExtensions
-	eTLSSecurityPolicy_POLICY_MIN_TLS_1_2_2019_07                smithy.SchemaExtensions
-	e_UIntValue                                                  smithy.SchemaExtensions
-	e_UpdateTimestamp                                            smithy.SchemaExtensions
-	eValidationException                                         smithy.SchemaExtensions
-	eValidationException_Code                                    smithy.SchemaExtensions
-	eValidationException_Message                                 smithy.SchemaExtensions
-	e_Word                                                       smithy.SchemaExtensions
-	eBuildSuggestersRequest                                      smithy.SchemaExtensions
-	eBuildSuggestersRequest_DomainName                           smithy.SchemaExtensions
-	eBuildSuggestersResponse                                     smithy.SchemaExtensions
-	eBuildSuggestersResponse_FieldNames                          smithy.SchemaExtensions
-	eCreateDomainRequest                                         smithy.SchemaExtensions
-	eCreateDomainRequest_DomainName                              smithy.SchemaExtensions
-	eCreateDomainResponse                                        smithy.SchemaExtensions
-	eCreateDomainResponse_DomainStatus                           smithy.SchemaExtensions
-	eDefineAnalysisSchemeRequest                                 smithy.SchemaExtensions
-	eDefineAnalysisSchemeRequest_DomainName                      smithy.SchemaExtensions
-	eDefineAnalysisSchemeRequest_AnalysisScheme                  smithy.SchemaExtensions
-	eDefineAnalysisSchemeResponse                                smithy.SchemaExtensions
-	eDefineAnalysisSchemeResponse_AnalysisScheme                 smithy.SchemaExtensions
-	eDefineExpressionRequest                                     smithy.SchemaExtensions
-	eDefineExpressionRequest_DomainName                          smithy.SchemaExtensions
-	eDefineExpressionRequest_Expression                          smithy.SchemaExtensions
-	eDefineExpressionResponse                                    smithy.SchemaExtensions
-	eDefineExpressionResponse_Expression                         smithy.SchemaExtensions
-	eDefineIndexFieldRequest                                     smithy.SchemaExtensions
-	eDefineIndexFieldRequest_DomainName                          smithy.SchemaExtensions
-	eDefineIndexFieldRequest_IndexField                          smithy.SchemaExtensions
-	eDefineIndexFieldResponse                                    smithy.SchemaExtensions
-	eDefineIndexFieldResponse_IndexField                         smithy.SchemaExtensions
-	eDefineSuggesterRequest                                      smithy.SchemaExtensions
-	eDefineSuggesterRequest_DomainName                           smithy.SchemaExtensions
-	eDefineSuggesterRequest_Suggester                            smithy.SchemaExtensions
-	eDefineSuggesterResponse                                     smithy.SchemaExtensions
-	eDefineSuggesterResponse_Suggester                           smithy.SchemaExtensions
-	eDeleteAnalysisSchemeRequest                                 smithy.SchemaExtensions
-	eDeleteAnalysisSchemeRequest_DomainName                      smithy.SchemaExtensions
-	eDeleteAnalysisSchemeRequest_AnalysisSchemeName              smithy.SchemaExtensions
-	eDeleteAnalysisSchemeResponse                                smithy.SchemaExtensions
-	eDeleteAnalysisSchemeResponse_AnalysisScheme                 smithy.SchemaExtensions
-	eDeleteDomainRequest                                         smithy.SchemaExtensions
-	eDeleteDomainRequest_DomainName                              smithy.SchemaExtensions
-	eDeleteDomainResponse                                        smithy.SchemaExtensions
-	eDeleteDomainResponse_DomainStatus                           smithy.SchemaExtensions
-	eDeleteExpressionRequest                                     smithy.SchemaExtensions
-	eDeleteExpressionRequest_DomainName                          smithy.SchemaExtensions
-	eDeleteExpressionRequest_ExpressionName                      smithy.SchemaExtensions
-	eDeleteExpressionResponse                                    smithy.SchemaExtensions
-	eDeleteExpressionResponse_Expression                         smithy.SchemaExtensions
-	eDeleteIndexFieldRequest                                     smithy.SchemaExtensions
-	eDeleteIndexFieldRequest_DomainName                          smithy.SchemaExtensions
-	eDeleteIndexFieldRequest_IndexFieldName                      smithy.SchemaExtensions
-	eDeleteIndexFieldResponse                                    smithy.SchemaExtensions
-	eDeleteIndexFieldResponse_IndexField                         smithy.SchemaExtensions
-	eDeleteSuggesterRequest                                      smithy.SchemaExtensions
-	eDeleteSuggesterRequest_DomainName                           smithy.SchemaExtensions
-	eDeleteSuggesterRequest_SuggesterName                        smithy.SchemaExtensions
-	eDeleteSuggesterResponse                                     smithy.SchemaExtensions
-	eDeleteSuggesterResponse_Suggester                           smithy.SchemaExtensions
-	eDescribeAnalysisSchemesRequest                              smithy.SchemaExtensions
-	eDescribeAnalysisSchemesRequest_DomainName                   smithy.SchemaExtensions
-	eDescribeAnalysisSchemesRequest_AnalysisSchemeNames          smithy.SchemaExtensions
-	eDescribeAnalysisSchemesRequest_Deployed                     smithy.SchemaExtensions
-	eDescribeAnalysisSchemesResponse                             smithy.SchemaExtensions
-	eDescribeAnalysisSchemesResponse_AnalysisSchemes             smithy.SchemaExtensions
-	eDescribeAvailabilityOptionsRequest                          smithy.SchemaExtensions
-	eDescribeAvailabilityOptionsRequest_DomainName               smithy.SchemaExtensions
-	eDescribeAvailabilityOptionsRequest_Deployed                 smithy.SchemaExtensions
-	eDescribeAvailabilityOptionsResponse                         smithy.SchemaExtensions
-	eDescribeAvailabilityOptionsResponse_AvailabilityOptions     smithy.SchemaExtensions
-	eDescribeDomainEndpointOptionsRequest                        smithy.SchemaExtensions
-	eDescribeDomainEndpointOptionsRequest_DomainName             smithy.SchemaExtensions
-	eDescribeDomainEndpointOptionsRequest_Deployed               smithy.SchemaExtensions
-	eDescribeDomainEndpointOptionsResponse                       smithy.SchemaExtensions
-	eDescribeDomainEndpointOptionsResponse_DomainEndpointOptions smithy.SchemaExtensions
-	eDescribeDomainsRequest                                      smithy.SchemaExtensions
-	eDescribeDomainsRequest_DomainNames                          smithy.SchemaExtensions
-	eDescribeDomainsResponse                                     smithy.SchemaExtensions
-	eDescribeDomainsResponse_DomainStatusList                    smithy.SchemaExtensions
-	eDescribeExpressionsRequest                                  smithy.SchemaExtensions
-	eDescribeExpressionsRequest_DomainName                       smithy.SchemaExtensions
-	eDescribeExpressionsRequest_ExpressionNames                  smithy.SchemaExtensions
-	eDescribeExpressionsRequest_Deployed                         smithy.SchemaExtensions
-	eDescribeExpressionsResponse                                 smithy.SchemaExtensions
-	eDescribeExpressionsResponse_Expressions                     smithy.SchemaExtensions
-	eDescribeIndexFieldsRequest                                  smithy.SchemaExtensions
-	eDescribeIndexFieldsRequest_DomainName                       smithy.SchemaExtensions
-	eDescribeIndexFieldsRequest_FieldNames                       smithy.SchemaExtensions
-	eDescribeIndexFieldsRequest_Deployed                         smithy.SchemaExtensions
-	eDescribeIndexFieldsResponse                                 smithy.SchemaExtensions
-	eDescribeIndexFieldsResponse_IndexFields                     smithy.SchemaExtensions
-	eDescribeScalingParametersRequest                            smithy.SchemaExtensions
-	eDescribeScalingParametersRequest_DomainName                 smithy.SchemaExtensions
-	eDescribeScalingParametersResponse                           smithy.SchemaExtensions
-	eDescribeScalingParametersResponse_ScalingParameters         smithy.SchemaExtensions
-	eDescribeServiceAccessPoliciesRequest                        smithy.SchemaExtensions
-	eDescribeServiceAccessPoliciesRequest_DomainName             smithy.SchemaExtensions
-	eDescribeServiceAccessPoliciesRequest_Deployed               smithy.SchemaExtensions
-	eDescribeServiceAccessPoliciesResponse                       smithy.SchemaExtensions
-	eDescribeServiceAccessPoliciesResponse_AccessPolicies        smithy.SchemaExtensions
-	eDescribeSuggestersRequest                                   smithy.SchemaExtensions
-	eDescribeSuggestersRequest_DomainName                        smithy.SchemaExtensions
-	eDescribeSuggestersRequest_SuggesterNames                    smithy.SchemaExtensions
-	eDescribeSuggestersRequest_Deployed                          smithy.SchemaExtensions
-	eDescribeSuggestersResponse                                  smithy.SchemaExtensions
-	eDescribeSuggestersResponse_Suggesters                       smithy.SchemaExtensions
-	eIndexDocumentsRequest                                       smithy.SchemaExtensions
-	eIndexDocumentsRequest_DomainName                            smithy.SchemaExtensions
-	eIndexDocumentsResponse                                      smithy.SchemaExtensions
-	eIndexDocumentsResponse_FieldNames                           smithy.SchemaExtensions
-	eListDomainNamesResponse                                     smithy.SchemaExtensions
-	eListDomainNamesResponse_DomainNames                         smithy.SchemaExtensions
-	eUpdateAvailabilityOptionsRequest                            smithy.SchemaExtensions
-	eUpdateAvailabilityOptionsRequest_DomainName                 smithy.SchemaExtensions
-	eUpdateAvailabilityOptionsRequest_MultiAZ                    smithy.SchemaExtensions
-	eUpdateAvailabilityOptionsResponse                           smithy.SchemaExtensions
-	eUpdateAvailabilityOptionsResponse_AvailabilityOptions       smithy.SchemaExtensions
-	eUpdateDomainEndpointOptionsRequest                          smithy.SchemaExtensions
-	eUpdateDomainEndpointOptionsRequest_DomainName               smithy.SchemaExtensions
-	eUpdateDomainEndpointOptionsRequest_DomainEndpointOptions    smithy.SchemaExtensions
-	eUpdateDomainEndpointOptionsResponse                         smithy.SchemaExtensions
-	eUpdateDomainEndpointOptionsResponse_DomainEndpointOptions   smithy.SchemaExtensions
-	eUpdateScalingParametersRequest                              smithy.SchemaExtensions
-	eUpdateScalingParametersRequest_DomainName                   smithy.SchemaExtensions
-	eUpdateScalingParametersRequest_ScalingParameters            smithy.SchemaExtensions
-	eUpdateScalingParametersResponse                             smithy.SchemaExtensions
-	eUpdateScalingParametersResponse_ScalingParameters           smithy.SchemaExtensions
-	eUpdateServiceAccessPoliciesRequest                          smithy.SchemaExtensions
-	eUpdateServiceAccessPoliciesRequest_DomainName               smithy.SchemaExtensions
-	eUpdateServiceAccessPoliciesRequest_AccessPolicies           smithy.SchemaExtensions
-	eUpdateServiceAccessPoliciesResponse                         smithy.SchemaExtensions
-	eUpdateServiceAccessPoliciesResponse_AccessPolicies          smithy.SchemaExtensions
+const ns = "com.amazonaws.cloudsearch"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBuildSuggesters                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "BuildSuggesters"}
-	iCreateDomain                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "CreateDomain"}
-	iDefineAnalysisScheme                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineAnalysisScheme"}
-	iDefineExpression                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineExpression"}
-	iDefineIndexField                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineIndexField"}
-	iDefineSuggester                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineSuggester"}
-	iDeleteAnalysisScheme                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteAnalysisScheme"}
-	iDeleteDomain                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteDomain"}
-	iDeleteExpression                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteExpression"}
-	iDeleteIndexField                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteIndexField"}
-	iDeleteSuggester                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteSuggester"}
-	iDescribeAnalysisSchemes               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeAnalysisSchemes"}
-	iDescribeAvailabilityOptions           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeAvailabilityOptions"}
-	iDescribeDomainEndpointOptions         = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeDomainEndpointOptions"}
-	iDescribeDomains                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeDomains"}
-	iDescribeExpressions                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeExpressions"}
-	iDescribeIndexFields                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeIndexFields"}
-	iDescribeScalingParameters             = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeScalingParameters"}
-	iDescribeServiceAccessPolicies         = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeServiceAccessPolicies"}
-	iDescribeSuggesters                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeSuggesters"}
-	iIndexDocuments                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "IndexDocuments"}
-	iListDomainNames                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ListDomainNames"}
-	iUpdateAvailabilityOptions             = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateAvailabilityOptions"}
-	iUpdateDomainEndpointOptions           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateDomainEndpointOptions"}
-	iUpdateScalingParameters               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateScalingParameters"}
-	iUpdateServiceAccessPolicies           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateServiceAccessPolicies"}
-	i_A9SearchCloudConfigService2013       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "A9SearchCloudConfigService2013"}
-	iAccessPoliciesStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "AccessPoliciesStatus"}
-	iAlgorithmicStemming                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "AlgorithmicStemming"}
-	iAnalysisOptions                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "AnalysisOptions"}
-	iAnalysisScheme                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "AnalysisScheme"}
-	iAnalysisSchemeLanguage                = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "AnalysisSchemeLanguage"}
-	iAnalysisSchemeStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "AnalysisSchemeStatus"}
-	i_AnalysisSchemeStatusList             = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "AnalysisSchemeStatusList"}
-	i_APIVersion                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "APIVersion"}
-	i_ARN                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ARN"}
-	iAvailabilityOptionsStatus             = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "AvailabilityOptionsStatus"}
-	iBaseException                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "BaseException"}
-	i_Boolean                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "Boolean"}
-	iDateArrayOptions                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DateArrayOptions"}
-	iDateOptions                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DateOptions"}
-	iDisabledOperationException            = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DisabledOperationException"}
-	iDocumentSuggesterOptions              = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DocumentSuggesterOptions"}
-	iDomainEndpointOptions                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DomainEndpointOptions"}
-	iDomainEndpointOptionsStatus           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DomainEndpointOptionsStatus"}
-	i_DomainId                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DomainId"}
-	i_DomainName                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DomainName"}
-	i_DomainNameList                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DomainNameList"}
-	i_DomainNameMap                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DomainNameMap"}
-	iDomainStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DomainStatus"}
-	i_DomainStatusList                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DomainStatusList"}
-	i_Double                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "Double"}
-	iDoubleArrayOptions                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DoubleArrayOptions"}
-	iDoubleOptions                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DoubleOptions"}
-	i_DynamicFieldName                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DynamicFieldName"}
-	i_DynamicFieldNameList                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DynamicFieldNameList"}
-	i_ErrorCode                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ErrorCode"}
-	i_ErrorMessage                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ErrorMessage"}
-	iExpression                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "Expression"}
-	iExpressionStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ExpressionStatus"}
-	i_ExpressionStatusList                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ExpressionStatusList"}
-	i_ExpressionValue                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ExpressionValue"}
-	i_FieldName                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "FieldName"}
-	i_FieldNameCommaList                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "FieldNameCommaList"}
-	i_FieldNameList                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "FieldNameList"}
-	i_FieldValue                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "FieldValue"}
-	iIndexField                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "IndexField"}
-	iIndexFieldStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "IndexFieldStatus"}
-	i_IndexFieldStatusList                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "IndexFieldStatusList"}
-	iIndexFieldType                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "IndexFieldType"}
-	i_InstanceCount                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "InstanceCount"}
-	iIntArrayOptions                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "IntArrayOptions"}
-	iInternalException                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "InternalException"}
-	iIntOptions                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "IntOptions"}
-	iInvalidTypeException                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "InvalidTypeException"}
-	iLatLonOptions                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "LatLonOptions"}
-	iLimitExceededException                = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "LimitExceededException"}
-	iLimits                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "Limits"}
-	iLiteralArrayOptions                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "LiteralArrayOptions"}
-	iLiteralOptions                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "LiteralOptions"}
-	i_Long                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "Long"}
-	i_MaximumPartitionCount                = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "MaximumPartitionCount"}
-	i_MaximumReplicationCount              = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "MaximumReplicationCount"}
-	i_MultiAZ                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "MultiAZ"}
-	iOptionState                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "OptionState"}
-	iOptionStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "OptionStatus"}
-	i_PartitionCount                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "PartitionCount"}
-	iPartitionInstanceType                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "PartitionInstanceType"}
-	i_PolicyDocument                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "PolicyDocument"}
-	iResourceAlreadyExistsException        = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ResourceAlreadyExistsException"}
-	iResourceNotFoundException             = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ResourceNotFoundException"}
-	iScalingParameters                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ScalingParameters"}
-	iScalingParametersStatus               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ScalingParametersStatus"}
-	i_SearchInstanceType                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "SearchInstanceType"}
-	iServiceEndpoint                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ServiceEndpoint"}
-	i_ServiceUrl                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ServiceUrl"}
-	i_StandardName                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "StandardName"}
-	i_StandardNameList                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "StandardNameList"}
-	i_String                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "String"}
-	iSuggester                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "Suggester"}
-	iSuggesterFuzzyMatching                = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "SuggesterFuzzyMatching"}
-	iSuggesterStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "SuggesterStatus"}
-	i_SuggesterStatusList                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "SuggesterStatusList"}
-	iTextArrayOptions                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "TextArrayOptions"}
-	iTextOptions                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "TextOptions"}
-	iTLSSecurityPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "TLSSecurityPolicy"}
-	i_UIntValue                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UIntValue"}
-	i_UpdateTimestamp                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateTimestamp"}
-	iValidationException                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ValidationException"}
-	i_Word                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "Word"}
-	iBuildSuggestersRequest                = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "BuildSuggestersRequest"}
-	iBuildSuggestersResponse               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "BuildSuggestersResponse"}
-	iCreateDomainRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "CreateDomainRequest"}
-	iCreateDomainResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "CreateDomainResponse"}
-	iDefineAnalysisSchemeRequest           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineAnalysisSchemeRequest"}
-	iDefineAnalysisSchemeResponse          = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineAnalysisSchemeResponse"}
-	iDefineExpressionRequest               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineExpressionRequest"}
-	iDefineExpressionResponse              = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineExpressionResponse"}
-	iDefineIndexFieldRequest               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineIndexFieldRequest"}
-	iDefineIndexFieldResponse              = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineIndexFieldResponse"}
-	iDefineSuggesterRequest                = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineSuggesterRequest"}
-	iDefineSuggesterResponse               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DefineSuggesterResponse"}
-	iDeleteAnalysisSchemeRequest           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteAnalysisSchemeRequest"}
-	iDeleteAnalysisSchemeResponse          = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteAnalysisSchemeResponse"}
-	iDeleteDomainRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteDomainRequest"}
-	iDeleteDomainResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteDomainResponse"}
-	iDeleteExpressionRequest               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteExpressionRequest"}
-	iDeleteExpressionResponse              = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteExpressionResponse"}
-	iDeleteIndexFieldRequest               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteIndexFieldRequest"}
-	iDeleteIndexFieldResponse              = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteIndexFieldResponse"}
-	iDeleteSuggesterRequest                = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteSuggesterRequest"}
-	iDeleteSuggesterResponse               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DeleteSuggesterResponse"}
-	iDescribeAnalysisSchemesRequest        = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeAnalysisSchemesRequest"}
-	iDescribeAnalysisSchemesResponse       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeAnalysisSchemesResponse"}
-	iDescribeAvailabilityOptionsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeAvailabilityOptionsRequest"}
-	iDescribeAvailabilityOptionsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeAvailabilityOptionsResponse"}
-	iDescribeDomainEndpointOptionsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeDomainEndpointOptionsRequest"}
-	iDescribeDomainEndpointOptionsResponse = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeDomainEndpointOptionsResponse"}
-	iDescribeDomainsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeDomainsRequest"}
-	iDescribeDomainsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeDomainsResponse"}
-	iDescribeExpressionsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeExpressionsRequest"}
-	iDescribeExpressionsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeExpressionsResponse"}
-	iDescribeIndexFieldsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeIndexFieldsRequest"}
-	iDescribeIndexFieldsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeIndexFieldsResponse"}
-	iDescribeScalingParametersRequest      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeScalingParametersRequest"}
-	iDescribeScalingParametersResponse     = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeScalingParametersResponse"}
-	iDescribeServiceAccessPoliciesRequest  = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeServiceAccessPoliciesRequest"}
-	iDescribeServiceAccessPoliciesResponse = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeServiceAccessPoliciesResponse"}
-	iDescribeSuggestersRequest             = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeSuggestersRequest"}
-	iDescribeSuggestersResponse            = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "DescribeSuggestersResponse"}
-	iIndexDocumentsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "IndexDocumentsRequest"}
-	iIndexDocumentsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "IndexDocumentsResponse"}
-	iListDomainNamesResponse               = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "ListDomainNamesResponse"}
-	iUpdateAvailabilityOptionsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateAvailabilityOptionsRequest"}
-	iUpdateAvailabilityOptionsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateAvailabilityOptionsResponse"}
-	iUpdateDomainEndpointOptionsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateDomainEndpointOptionsRequest"}
-	iUpdateDomainEndpointOptionsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateDomainEndpointOptionsResponse"}
-	iUpdateScalingParametersRequest        = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateScalingParametersRequest"}
-	iUpdateScalingParametersResponse       = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateScalingParametersResponse"}
-	iUpdateServiceAccessPoliciesRequest    = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateServiceAccessPoliciesRequest"}
-	iUpdateServiceAccessPoliciesResponse   = smithy.ShapeName{Namespace: "com.amazonaws.cloudsearch", Name: "UpdateServiceAccessPoliciesResponse"}
-	pUnit                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://cloudsearch.amazonaws.com/doc/2013-01-01/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DisabledAction",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egU30,
+	etkBq,
+	eDsfX,
+	eSlx2,
+	e39L7,
+	eZlQo,
+	eTc1J,
+	eaace,
+	ecHWZ,
+	eCj8Z,
+	eqtfb,
+	euObP,
+	eT1jr,
+	eIAew,
+	egRzR,
+	ey6xJ,
+	eItEM,
+	ecyoq,
+	eXWw3,
+	eMpQh,
+	e2gz0,
+	esrNJ,
+	eSCZt,
+	eLlzr,
+	eKfMi,
+	edyBg,
+	eCUON,
+	eNiGO, ewfQi, eey0X,
+	euarJ, ea8go, eAapp, eD5YH, eRctR,
+	eSOE1, eNx5H, eeOhw, ea8Bv, eXpY7, e4eOO,
+	e1R8x, eXHzE, ey6oE, e9do9,
+	e7J0H, e0EVa, e8PiJ, ew3WC, e7X3V, etm8U, eqLVd, eN98S, eHTVN, eSqvz, eJzXi, epsPq, eB3Ok, eRiF7, epnHO, e2KaE, eVEDZ, exGqK, e9DTP, er7yQ, e2DDU, ezIun, eQVX5, ex50R, evTYP, eoVze, e5DSP, eVZRu, euydG, eYFBc, ebZa5, eewvZ, eWNvi, ecgUm, eZstt, eliiT,
+	e6BnS, eP5YK, eY2Rv,
+	eIavm, eopFz,
+	eGSdu,
+	ev8pW,
+	eArTA, eXiyF, e0N6I,
+	e5ViY, eYFlB, en1eD,
+	eQ92R,
+	eHeaM, e31KE, eJlU2, ehQEM, eURHh, egOhs,
+	ehd7k, ex3zJ, eoSlE, ey5Se, eZKNN, efyxQ, ewAuN,
+	e2VXT, eb9lr, eKFWS,
+	eTj7G, e682B, e4dh4, eMO9C,
+	emX54, eC4U5, eESra,
+	eZKSN, eorDo, eafMb,
+	e3z67,
+	evlIr,
+	e8MSJ, enB5v,
+	es4p0, erzBn, eB0P6,
+	e1DPe, eyoxH, eDnvY, e0jZj, eQZEq, eq4Ye, ereNF, eHLge, egqpz, ezMFq, eR6af, eVrFa, eyyZs, eu3P2,
+	erTN4, e7juY,
+	ey7ad,
+	eRVUp, eiCcg, e99aj, eqEpM, enn9y, eIZhJ,
+	elw0b, e9exf, eom1S, eS1eF, euWjp, eSxo4, eULcT,
+	ew9FV,
+	eBoPS, eb6dI,
+	ew8IN,
+	euPT3,
+	eG1QZ, eLejf, eFVgE,
+	ef3X5, eGFB7, exOoM,
+	eifnV, enS9R,
+	eQr5G,
+	esd5f,
+	eSywK,
+	eKyaT, ePJ8k,
+	eFbAd,
+	e3EAx, eAo5P, erAtL, eHEYA, eGGSJ, e8ZzU, eHemk, ezQer, eGKsl, eFPcS, eKGe1, eAEWD, ea6t2, e8ZWI,
+	einPG, etsnF, epAyk,
+	ekD1J, ejhIB,
+	evmKS, eLKdk, ejdak, evvb9, enrnn, euhTv, ePtI1, eSzpm, ek3iX, ehPAL, edZLA, emVoT,
+	eERT7,
+	eCJ5B, ekcOe, erYWZ, edSqT, ex3SF, e8Kzq,
+	eWH49, ey08D, eV6C5,
+	euskZ, eQqJ0, eBTHi, e2XIZ, erMLf, eDXSD, ejljK,
+	eauym, eXT0E, eDChn,
+	eFu6W, e68p4, ebypC, ecfF5, egCzq, e4rni, enELd,
+	eeC8n, erXKc, eSrIW,
+	ewyBx, eqPjo, eWV7q,
+	eIJpp, e6j9J, e8u2C, eNWRr, eN8No, e6Aaj,
+	eiFBz, eq0Hi, efZ3a, erbVX, eybSH, eNJxS, exw2l,
+	ehAv0,
+	edavZ,
+	eNRxC,
+	eVYxx,
+	eUaBo, eu3eO, eVjm7, ej0W4, ejcGP,
+	eYQ2c, ewzmE, evqFg, eyfN1, ePtlF, ed4gp,
+	eQbsy,
+	eUc9x, ecqbJ, ev8zj, exzXT, eNffU, eehGz, eqtBZ, e38Kr, egjj0, eDUdS, e1uY2, eVFiO, e93sf, eOusf, eSCTH, egS90, ecn7x, eBgwQ,
+	eYAeA,
+	emHkZ, eZ5PC, er4tv,
+	evunP, e40ow, eYgrR,
+	ee4Xq, eviaJ, ebQuN, eaH5N,
+	efN7K, em7Ow, eaRhC,
+	ekIt0,
+	edYIT, ekjqP,
+	ezdw4,
+	eQaDc,
+	eAzlU, eE4ke,
+	eLdlk,
+	eKnUO, eNvzd, eoW9F,
+	evfqx, eJrzs, eH8Id, e4L5x,
+	ecTee, eK7hI, ehqHN,
+	e6jsT, epZfH,
+	eYsq1, esbUq, eKDch, e8BYT, edFgc, epbOQ,
+	edMcM, eTTGA, eh3th, eeBP0, e7Aok, e8Yy9, ehKhj,
+	evi4T, e3a9g, ed4Lq,
+	eWXyL,
+	exzYD,
+	eOfYK, ef5Uk, ed9Ix,
+	e9OS9,
+	ewKdw, eoWgP,
+	eTdsK, eNk3P,
+	e1D69, ehox2,
+	exWSa, e2CZj,
+	esawr, eOILJ, eimpf,
+	essb5, eHlTj,
+	eWC4k, eO982, eCtNF,
+	eaU9K, eUGqn,
+	ew8eM, ex4jr, eOGCD,
+	eQr1D, eP678,
+	e8kGT, e5LvW, e4Avt,
+	en4ee, eNg6l,
+	eGM0o, es5ls, erOF2,
+	eNuJN, epwh5,
+	ekbba, eZol1,
+	eM4bT, eZTGv,
+	eaM9U, ehkub, ejS4Z,
+	elUDf, eQRLu,
+	eRhiC, eGUMu, eB3iu,
+	eq6BO, et7Kb,
+	eGpw5, egcmb, e2pEq,
+	eqoJs, efLHM,
+	eNk8X, eooYP, e5VOQ, etN0L,
+	eA9pZ, e04uH,
+	eWzro, ej98t, e4UAW,
+	eWgg0, eIJ89,
+	eJ3KF, eP30i, e0Enm,
+	eYJcn, ejE4h,
+	eVQKl, efMI0,
+	eymjT, eyKCp,
+	ebSzC, e2lHv, ei6VZ, eY44u,
+	evzFw, eNvCE,
+	eh5Cy, eqBcZ, ev9Hy, eX6nj,
+	eXyTk, eIDhG,
+	eRexR, e0eqn,
+	elWbt, eQbti,
+	eTLYq, enpxY, eZ7wi,
+	eFPgc, eVyaq,
+	efhQq, ex4Ew, epUCO, eS86h,
+	eXdOn, e7fea,
+	eA9qF, eFRAH,
+	eFrNH, emHTj,
+	eeXdp, euL2R,
+	ev9Ba, eL8fc, eJewJ,
+	e6Cjl, ePJOI,
+	ew8oB, eHv5F, eBCjM,
+	ezrIC, eJ98k,
+	eFZks, evmOL, eZgFk,
+	eqbTk, elb6g,
+	eEAnK, eTJTf, emGVi,
+	euhFC, eBsQv smithy.SchemaExtensions
+
+var igU30 = n("BuildSuggesters")
+var itkBq = n("CreateDomain")
+var iDsfX = n("DefineAnalysisScheme")
+var iSlx2 = n("DefineExpression")
+var i39L7 = n("DefineIndexField")
+var iZlQo = n("DefineSuggester")
+var iTc1J = n("DeleteAnalysisScheme")
+var iaace = n("DeleteDomain")
+var icHWZ = n("DeleteExpression")
+var iCj8Z = n("DeleteIndexField")
+var iqtfb = n("DeleteSuggester")
+var iuObP = n("DescribeAnalysisSchemes")
+var iT1jr = n("DescribeAvailabilityOptions")
+var iIAew = n("DescribeDomainEndpointOptions")
+var igRzR = n("DescribeDomains")
+var iy6xJ = n("DescribeExpressions")
+var iItEM = n("DescribeIndexFields")
+var icyoq = n("DescribeScalingParameters")
+var iXWw3 = n("DescribeServiceAccessPolicies")
+var iMpQh = n("DescribeSuggesters")
+var i2gz0 = n("IndexDocuments")
+var isrNJ = n("ListDomainNames")
+var iSCZt = n("UpdateAvailabilityOptions")
+var iLlzr = n("UpdateDomainEndpointOptions")
+var iKfMi = n("UpdateScalingParameters")
+var idyBg = n("UpdateServiceAccessPolicies")
+var iCUON = n("A9SearchCloudConfigService2013")
+var iNiGO = n("AccessPoliciesStatus")
+var iuarJ = n("AlgorithmicStemming")
+var iSOE1 = n("AnalysisOptions")
+var i1R8x = n("AnalysisScheme")
+var i7J0H = n("AnalysisSchemeLanguage")
+var i6BnS = n("AnalysisSchemeStatus")
+var iIavm = n("AnalysisSchemeStatusList")
+var iGSdu = n("APIVersion")
+var iv8pW = n("ARN")
+var iArTA = n("AvailabilityOptionsStatus")
+var i5ViY = n("BaseException")
+var iQ92R = n("Boolean")
+var iHeaM = n("DateArrayOptions")
+var ihd7k = n("DateOptions")
+var i2VXT = n("DisabledOperationException")
+var iTj7G = n("DocumentSuggesterOptions")
+var imX54 = n("DomainEndpointOptions")
+var iZKSN = n("DomainEndpointOptionsStatus")
+var i3z67 = n("DomainId")
+var ivlIr = n("DomainName")
+var i8MSJ = n("DomainNameList")
+var is4p0 = n("DomainNameMap")
+var i1DPe = n("DomainStatus")
+var irTN4 = n("DomainStatusList")
+var iy7ad = n("Double")
+var iRVUp = n("DoubleArrayOptions")
+var ilw0b = n("DoubleOptions")
+var iw9FV = n("DynamicFieldName")
+var iBoPS = n("DynamicFieldNameList")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iG1QZ = n("Expression")
+var if3X5 = n("ExpressionStatus")
+var iifnV = n("ExpressionStatusList")
+var iQr5G = n("ExpressionValue")
+var isd5f = n("FieldName")
+var iSywK = n("FieldNameCommaList")
+var iKyaT = n("FieldNameList")
+var iFbAd = n("FieldValue")
+var i3EAx = n("IndexField")
+var iinPG = n("IndexFieldStatus")
+var ikD1J = n("IndexFieldStatusList")
+var ivmKS = n("IndexFieldType")
+var iERT7 = n("InstanceCount")
+var iCJ5B = n("IntArrayOptions")
+var iWH49 = n("InternalException")
+var iuskZ = n("IntOptions")
+var iauym = n("InvalidTypeException")
+var iFu6W = n("LatLonOptions")
+var ieC8n = n("LimitExceededException")
+var iwyBx = n("Limits")
+var iIJpp = n("LiteralArrayOptions")
+var iiFBz = n("LiteralOptions")
+var ihAv0 = n("Long")
+var idavZ = n("MaximumPartitionCount")
+var iNRxC = n("MaximumReplicationCount")
+var iVYxx = n("MultiAZ")
+var iUaBo = n("OptionState")
+var iYQ2c = n("OptionStatus")
+var iQbsy = n("PartitionCount")
+var iUc9x = n("PartitionInstanceType")
+var iYAeA = n("PolicyDocument")
+var imHkZ = n("ResourceAlreadyExistsException")
+var ivunP = n("ResourceNotFoundException")
+var ie4Xq = n("ScalingParameters")
+var ifN7K = n("ScalingParametersStatus")
+var ikIt0 = n("SearchInstanceType")
+var idYIT = n("ServiceEndpoint")
+var izdw4 = n("ServiceUrl")
+var iQaDc = n("StandardName")
+var iAzlU = n("StandardNameList")
+var iLdlk = n("String")
+var iKnUO = n("Suggester")
+var ivfqx = n("SuggesterFuzzyMatching")
+var icTee = n("SuggesterStatus")
+var i6jsT = n("SuggesterStatusList")
+var iYsq1 = n("TextArrayOptions")
+var idMcM = n("TextOptions")
+var ivi4T = n("TLSSecurityPolicy")
+var iWXyL = n("UIntValue")
+var ixzYD = n("UpdateTimestamp")
+var iOfYK = n("ValidationException")
+var i9OS9 = n("Word")
+var iwKdw = n("BuildSuggestersRequest")
+var iTdsK = n("BuildSuggestersResponse")
+var i1D69 = n("CreateDomainRequest")
+var ixWSa = n("CreateDomainResponse")
+var isawr = n("DefineAnalysisSchemeRequest")
+var issb5 = n("DefineAnalysisSchemeResponse")
+var iWC4k = n("DefineExpressionRequest")
+var iaU9K = n("DefineExpressionResponse")
+var iw8eM = n("DefineIndexFieldRequest")
+var iQr1D = n("DefineIndexFieldResponse")
+var i8kGT = n("DefineSuggesterRequest")
+var in4ee = n("DefineSuggesterResponse")
+var iGM0o = n("DeleteAnalysisSchemeRequest")
+var iNuJN = n("DeleteAnalysisSchemeResponse")
+var ikbba = n("DeleteDomainRequest")
+var iM4bT = n("DeleteDomainResponse")
+var iaM9U = n("DeleteExpressionRequest")
+var ilUDf = n("DeleteExpressionResponse")
+var iRhiC = n("DeleteIndexFieldRequest")
+var iq6BO = n("DeleteIndexFieldResponse")
+var iGpw5 = n("DeleteSuggesterRequest")
+var iqoJs = n("DeleteSuggesterResponse")
+var iNk8X = n("DescribeAnalysisSchemesRequest")
+var iA9pZ = n("DescribeAnalysisSchemesResponse")
+var iWzro = n("DescribeAvailabilityOptionsRequest")
+var iWgg0 = n("DescribeAvailabilityOptionsResponse")
+var iJ3KF = n("DescribeDomainEndpointOptionsRequest")
+var iYJcn = n("DescribeDomainEndpointOptionsResponse")
+var iVQKl = n("DescribeDomainsRequest")
+var iymjT = n("DescribeDomainsResponse")
+var ibSzC = n("DescribeExpressionsRequest")
+var ivzFw = n("DescribeExpressionsResponse")
+var ih5Cy = n("DescribeIndexFieldsRequest")
+var iXyTk = n("DescribeIndexFieldsResponse")
+var iRexR = n("DescribeScalingParametersRequest")
+var ilWbt = n("DescribeScalingParametersResponse")
+var iTLYq = n("DescribeServiceAccessPoliciesRequest")
+var iFPgc = n("DescribeServiceAccessPoliciesResponse")
+var ifhQq = n("DescribeSuggestersRequest")
+var iXdOn = n("DescribeSuggestersResponse")
+var iA9qF = n("IndexDocumentsRequest")
+var iFrNH = n("IndexDocumentsResponse")
+var ieXdp = n("ListDomainNamesResponse")
+var iv9Ba = n("UpdateAvailabilityOptionsRequest")
+var i6Cjl = n("UpdateAvailabilityOptionsResponse")
+var iw8oB = n("UpdateDomainEndpointOptionsRequest")
+var izrIC = n("UpdateDomainEndpointOptionsResponse")
+var iFZks = n("UpdateScalingParametersRequest")
+var iqbTk = n("UpdateScalingParametersResponse")
+var iEAnK = n("UpdateServiceAccessPoliciesRequest")
+var iuhFC = n("UpdateServiceAccessPoliciesResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://cloudsearch.amazonaws.com/doc/2013-01-01/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DisabledAction",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalException",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalException",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidType",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidType",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceeded",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceeded",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceAlreadyExists",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceAlreadyExists",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFound",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFound",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessPoliciesStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPoliciesStatus_Options, &sAccessPoliciesStatus_Status}}
-var mAlgorithmicStemming = smithy.SchemaMembers{List: []*smithy.Schema{&sAlgorithmicStemming_none, &sAlgorithmicStemming_minimal, &sAlgorithmicStemming_light, &sAlgorithmicStemming_full}}
-var mAnalysisOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalysisOptions_Synonyms, &sAnalysisOptions_Stopwords, &sAnalysisOptions_StemmingDictionary, &sAnalysisOptions_JapaneseTokenizationDictionary, &sAnalysisOptions_AlgorithmicStemming}}
-var mAnalysisScheme = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalysisScheme_AnalysisSchemeName, &sAnalysisScheme_AnalysisSchemeLanguage, &sAnalysisScheme_AnalysisOptions}}
-var mAnalysisSchemeLanguage = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalysisSchemeLanguage_ar, &sAnalysisSchemeLanguage_bg, &sAnalysisSchemeLanguage_ca, &sAnalysisSchemeLanguage_cs, &sAnalysisSchemeLanguage_da, &sAnalysisSchemeLanguage_de, &sAnalysisSchemeLanguage_el, &sAnalysisSchemeLanguage_en, &sAnalysisSchemeLanguage_es, &sAnalysisSchemeLanguage_eu, &sAnalysisSchemeLanguage_fa, &sAnalysisSchemeLanguage_fi, &sAnalysisSchemeLanguage_fr, &sAnalysisSchemeLanguage_ga, &sAnalysisSchemeLanguage_gl, &sAnalysisSchemeLanguage_he, &sAnalysisSchemeLanguage_hi, &sAnalysisSchemeLanguage_hu, &sAnalysisSchemeLanguage_hy, &sAnalysisSchemeLanguage_id, &sAnalysisSchemeLanguage_it, &sAnalysisSchemeLanguage_ja, &sAnalysisSchemeLanguage_ko, &sAnalysisSchemeLanguage_lv, &sAnalysisSchemeLanguage_mul, &sAnalysisSchemeLanguage_nl, &sAnalysisSchemeLanguage_no, &sAnalysisSchemeLanguage_pt, &sAnalysisSchemeLanguage_ro, &sAnalysisSchemeLanguage_ru, &sAnalysisSchemeLanguage_sv, &sAnalysisSchemeLanguage_th, &sAnalysisSchemeLanguage_tr, &sAnalysisSchemeLanguage_zh_Hans, &sAnalysisSchemeLanguage_zh_Hant}, Hash: &hAnalysisSchemeLanguage}
-var mAnalysisSchemeStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalysisSchemeStatus_Options, &sAnalysisSchemeStatus_Status}}
-var m_AnalysisSchemeStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnalysisSchemeStatusList_member}}
-var mAvailabilityOptionsStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAvailabilityOptionsStatus_Options, &sAvailabilityOptionsStatus_Status}}
-var mBaseException = smithy.SchemaMembers{List: []*smithy.Schema{&sBaseException_Code, &sBaseException_Message}}
-var mDateArrayOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sDateArrayOptions_DefaultValue, &sDateArrayOptions_SourceFields, &sDateArrayOptions_FacetEnabled, &sDateArrayOptions_SearchEnabled, &sDateArrayOptions_ReturnEnabled}}
-var mDateOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sDateOptions_DefaultValue, &sDateOptions_SourceField, &sDateOptions_FacetEnabled, &sDateOptions_SearchEnabled, &sDateOptions_ReturnEnabled, &sDateOptions_SortEnabled}}
-var mDisabledOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sDisabledOperationException_Code, &sDisabledOperationException_Message}}
-var mDocumentSuggesterOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentSuggesterOptions_SourceField, &sDocumentSuggesterOptions_FuzzyMatching, &sDocumentSuggesterOptions_SortExpression}}
-var mDomainEndpointOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainEndpointOptions_EnforceHTTPS, &sDomainEndpointOptions_TLSSecurityPolicy}}
-var mDomainEndpointOptionsStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainEndpointOptionsStatus_Options, &sDomainEndpointOptionsStatus_Status}}
-var m_DomainNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainNameList_member}}
-var m_DomainNameMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainNameMap_key, &s_DomainNameMap_value}}
-var mDomainStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainStatus_DomainId, &sDomainStatus_DomainName, &sDomainStatus_ARN, &sDomainStatus_Created, &sDomainStatus_Deleted, &sDomainStatus_DocService, &sDomainStatus_SearchService, &sDomainStatus_RequiresIndexDocuments, &sDomainStatus_Processing, &sDomainStatus_SearchInstanceType, &sDomainStatus_SearchPartitionCount, &sDomainStatus_SearchInstanceCount, &sDomainStatus_Limits}, Hash: &hDomainStatus}
-var m_DomainStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainStatusList_member}}
-var mDoubleArrayOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sDoubleArrayOptions_DefaultValue, &sDoubleArrayOptions_SourceFields, &sDoubleArrayOptions_FacetEnabled, &sDoubleArrayOptions_SearchEnabled, &sDoubleArrayOptions_ReturnEnabled}}
-var mDoubleOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sDoubleOptions_DefaultValue, &sDoubleOptions_SourceField, &sDoubleOptions_FacetEnabled, &sDoubleOptions_SearchEnabled, &sDoubleOptions_ReturnEnabled, &sDoubleOptions_SortEnabled}}
-var m_DynamicFieldNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DynamicFieldNameList_member}}
-var mExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sExpression_ExpressionName, &sExpression_ExpressionValue}}
-var mExpressionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sExpressionStatus_Options, &sExpressionStatus_Status}}
-var m_ExpressionStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExpressionStatusList_member}}
-var m_FieldNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FieldNameList_member}}
-var mIndexField = smithy.SchemaMembers{List: []*smithy.Schema{&sIndexField_IndexFieldName, &sIndexField_IndexFieldType, &sIndexField_IntOptions, &sIndexField_DoubleOptions, &sIndexField_LiteralOptions, &sIndexField_TextOptions, &sIndexField_DateOptions, &sIndexField_LatLonOptions, &sIndexField_IntArrayOptions, &sIndexField_DoubleArrayOptions, &sIndexField_LiteralArrayOptions, &sIndexField_TextArrayOptions, &sIndexField_DateArrayOptions}, Hash: &hIndexField}
-var mIndexFieldStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sIndexFieldStatus_Options, &sIndexFieldStatus_Status}}
-var m_IndexFieldStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IndexFieldStatusList_member}}
-var mIndexFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sIndexFieldType_int, &sIndexFieldType_double, &sIndexFieldType_literal, &sIndexFieldType_text, &sIndexFieldType_date, &sIndexFieldType_latlon, &sIndexFieldType_int_array, &sIndexFieldType_double_array, &sIndexFieldType_literal_array, &sIndexFieldType_text_array, &sIndexFieldType_date_array}, Hash: &hIndexFieldType}
-var mIntArrayOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sIntArrayOptions_DefaultValue, &sIntArrayOptions_SourceFields, &sIntArrayOptions_FacetEnabled, &sIntArrayOptions_SearchEnabled, &sIntArrayOptions_ReturnEnabled}}
-var mInternalException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalException_Code, &sInternalException_Message}}
-var mIntOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sIntOptions_DefaultValue, &sIntOptions_SourceField, &sIntOptions_FacetEnabled, &sIntOptions_SearchEnabled, &sIntOptions_ReturnEnabled, &sIntOptions_SortEnabled}}
-var mInvalidTypeException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTypeException_Code, &sInvalidTypeException_Message}}
-var mLatLonOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sLatLonOptions_DefaultValue, &sLatLonOptions_SourceField, &sLatLonOptions_FacetEnabled, &sLatLonOptions_SearchEnabled, &sLatLonOptions_ReturnEnabled, &sLatLonOptions_SortEnabled}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Code, &sLimitExceededException_Message}}
-var mLimits = smithy.SchemaMembers{List: []*smithy.Schema{&sLimits_MaximumReplicationCount, &sLimits_MaximumPartitionCount}}
-var mLiteralArrayOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sLiteralArrayOptions_DefaultValue, &sLiteralArrayOptions_SourceFields, &sLiteralArrayOptions_FacetEnabled, &sLiteralArrayOptions_SearchEnabled, &sLiteralArrayOptions_ReturnEnabled}}
-var mLiteralOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sLiteralOptions_DefaultValue, &sLiteralOptions_SourceField, &sLiteralOptions_FacetEnabled, &sLiteralOptions_SearchEnabled, &sLiteralOptions_ReturnEnabled, &sLiteralOptions_SortEnabled}}
-var mOptionState = smithy.SchemaMembers{List: []*smithy.Schema{&sOptionState_RequiresIndexDocuments, &sOptionState_Processing, &sOptionState_Active, &sOptionState_FailedToValidate}}
-var mOptionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOptionStatus_CreationDate, &sOptionStatus_UpdateDate, &sOptionStatus_UpdateVersion, &sOptionStatus_State, &sOptionStatus_PendingDeletion}}
-var mPartitionInstanceType = smithy.SchemaMembers{List: []*smithy.Schema{&sPartitionInstanceType_search_m1_small, &sPartitionInstanceType_search_m1_large, &sPartitionInstanceType_search_m2_xlarge, &sPartitionInstanceType_search_m2_2xlarge, &sPartitionInstanceType_search_m3_medium, &sPartitionInstanceType_search_m3_large, &sPartitionInstanceType_search_m3_xlarge, &sPartitionInstanceType_search_m3_2xlarge, &sPartitionInstanceType_search_small, &sPartitionInstanceType_search_medium, &sPartitionInstanceType_search_large, &sPartitionInstanceType_search_xlarge, &sPartitionInstanceType_search_2xlarge, &sPartitionInstanceType_search_previousgeneration_small, &sPartitionInstanceType_search_previousgeneration_large, &sPartitionInstanceType_search_previousgeneration_xlarge, &sPartitionInstanceType_search_previousgeneration_2xlarge}, Hash: &hPartitionInstanceType}
-var mResourceAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceAlreadyExistsException_Code, &sResourceAlreadyExistsException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Code, &sResourceNotFoundException_Message}}
-var mScalingParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingParameters_DesiredInstanceType, &sScalingParameters_DesiredReplicationCount, &sScalingParameters_DesiredPartitionCount}}
-var mScalingParametersStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingParametersStatus_Options, &sScalingParametersStatus_Status}}
-var mServiceEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceEndpoint_Endpoint}}
-var m_StandardNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StandardNameList_member}}
-var mSuggester = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggester_SuggesterName, &sSuggester_DocumentSuggesterOptions}}
-var mSuggesterFuzzyMatching = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggesterFuzzyMatching_none, &sSuggesterFuzzyMatching_low, &sSuggesterFuzzyMatching_high}}
-var mSuggesterStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggesterStatus_Options, &sSuggesterStatus_Status}}
-var m_SuggesterStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SuggesterStatusList_member}}
-var mTextArrayOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sTextArrayOptions_DefaultValue, &sTextArrayOptions_SourceFields, &sTextArrayOptions_ReturnEnabled, &sTextArrayOptions_HighlightEnabled, &sTextArrayOptions_AnalysisScheme}}
-var mTextOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sTextOptions_DefaultValue, &sTextOptions_SourceField, &sTextOptions_ReturnEnabled, &sTextOptions_SortEnabled, &sTextOptions_HighlightEnabled, &sTextOptions_AnalysisScheme}}
-var mTLSSecurityPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sTLSSecurityPolicy_POLICY_MIN_TLS_1_0_2019_07, &sTLSSecurityPolicy_POLICY_MIN_TLS_1_2_2019_07}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Code, &sValidationException_Message}}
-var mBuildSuggestersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildSuggestersRequest_DomainName}}
-var mBuildSuggestersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildSuggestersResponse_FieldNames}}
-var mCreateDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDomainRequest_DomainName}}
-var mCreateDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDomainResponse_DomainStatus}}
-var mDefineAnalysisSchemeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDefineAnalysisSchemeRequest_DomainName, &sDefineAnalysisSchemeRequest_AnalysisScheme}}
-var mDefineAnalysisSchemeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDefineAnalysisSchemeResponse_AnalysisScheme}}
-var mDefineExpressionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDefineExpressionRequest_DomainName, &sDefineExpressionRequest_Expression}}
-var mDefineExpressionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDefineExpressionResponse_Expression}}
-var mDefineIndexFieldRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDefineIndexFieldRequest_DomainName, &sDefineIndexFieldRequest_IndexField}}
-var mDefineIndexFieldResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDefineIndexFieldResponse_IndexField}}
-var mDefineSuggesterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDefineSuggesterRequest_DomainName, &sDefineSuggesterRequest_Suggester}}
-var mDefineSuggesterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDefineSuggesterResponse_Suggester}}
-var mDeleteAnalysisSchemeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAnalysisSchemeRequest_DomainName, &sDeleteAnalysisSchemeRequest_AnalysisSchemeName}}
-var mDeleteAnalysisSchemeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAnalysisSchemeResponse_AnalysisScheme}}
-var mDeleteDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainRequest_DomainName}}
-var mDeleteDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainResponse_DomainStatus}}
-var mDeleteExpressionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteExpressionRequest_DomainName, &sDeleteExpressionRequest_ExpressionName}}
-var mDeleteExpressionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteExpressionResponse_Expression}}
-var mDeleteIndexFieldRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIndexFieldRequest_DomainName, &sDeleteIndexFieldRequest_IndexFieldName}}
-var mDeleteIndexFieldResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIndexFieldResponse_IndexField}}
-var mDeleteSuggesterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSuggesterRequest_DomainName, &sDeleteSuggesterRequest_SuggesterName}}
-var mDeleteSuggesterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSuggesterResponse_Suggester}}
-var mDescribeAnalysisSchemesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAnalysisSchemesRequest_DomainName, &sDescribeAnalysisSchemesRequest_AnalysisSchemeNames, &sDescribeAnalysisSchemesRequest_Deployed}}
-var mDescribeAnalysisSchemesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAnalysisSchemesResponse_AnalysisSchemes}}
-var mDescribeAvailabilityOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAvailabilityOptionsRequest_DomainName, &sDescribeAvailabilityOptionsRequest_Deployed}}
-var mDescribeAvailabilityOptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAvailabilityOptionsResponse_AvailabilityOptions}}
-var mDescribeDomainEndpointOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDomainEndpointOptionsRequest_DomainName, &sDescribeDomainEndpointOptionsRequest_Deployed}}
-var mDescribeDomainEndpointOptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDomainEndpointOptionsResponse_DomainEndpointOptions}}
-var mDescribeDomainsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDomainsRequest_DomainNames}}
-var mDescribeDomainsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDomainsResponse_DomainStatusList}}
-var mDescribeExpressionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeExpressionsRequest_DomainName, &sDescribeExpressionsRequest_ExpressionNames, &sDescribeExpressionsRequest_Deployed}}
-var mDescribeExpressionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeExpressionsResponse_Expressions}}
-var mDescribeIndexFieldsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeIndexFieldsRequest_DomainName, &sDescribeIndexFieldsRequest_FieldNames, &sDescribeIndexFieldsRequest_Deployed}}
-var mDescribeIndexFieldsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeIndexFieldsResponse_IndexFields}}
-var mDescribeScalingParametersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeScalingParametersRequest_DomainName}}
-var mDescribeScalingParametersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeScalingParametersResponse_ScalingParameters}}
-var mDescribeServiceAccessPoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServiceAccessPoliciesRequest_DomainName, &sDescribeServiceAccessPoliciesRequest_Deployed}}
-var mDescribeServiceAccessPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServiceAccessPoliciesResponse_AccessPolicies}}
-var mDescribeSuggestersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSuggestersRequest_DomainName, &sDescribeSuggestersRequest_SuggesterNames, &sDescribeSuggestersRequest_Deployed}}
-var mDescribeSuggestersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSuggestersResponse_Suggesters}}
-var mIndexDocumentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sIndexDocumentsRequest_DomainName}}
-var mIndexDocumentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sIndexDocumentsResponse_FieldNames}}
-var mListDomainNamesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainNamesResponse_DomainNames}}
-var mUpdateAvailabilityOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAvailabilityOptionsRequest_DomainName, &sUpdateAvailabilityOptionsRequest_MultiAZ}}
-var mUpdateAvailabilityOptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAvailabilityOptionsResponse_AvailabilityOptions}}
-var mUpdateDomainEndpointOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDomainEndpointOptionsRequest_DomainName, &sUpdateDomainEndpointOptionsRequest_DomainEndpointOptions}}
-var mUpdateDomainEndpointOptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDomainEndpointOptionsResponse_DomainEndpointOptions}}
-var mUpdateScalingParametersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScalingParametersRequest_DomainName, &sUpdateScalingParametersRequest_ScalingParameters}}
-var mUpdateScalingParametersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScalingParametersResponse_ScalingParameters}}
-var mUpdateServiceAccessPoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceAccessPoliciesRequest_DomainName, &sUpdateServiceAccessPoliciesRequest_AccessPolicies}}
-var mUpdateServiceAccessPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceAccessPoliciesResponse_AccessPolicies}}
+var mNiGO = l(&swfQi, &sey0X)
+var muarJ = l(&sa8go, &sAapp, &sD5YH, &sRctR)
+var mSOE1 = l(&sNx5H, &seOhw, &sa8Bv, &sXpY7, &s4eOO)
+var m1R8x = l(&sXHzE, &sy6oE, &s9do9)
+var m7J0H = lh(&h7J0H, &s0EVa, &s8PiJ, &sw3WC, &s7X3V, &stm8U, &sqLVd, &sN98S, &sHTVN, &sSqvz, &sJzXi, &spsPq, &sB3Ok, &sRiF7, &spnHO, &s2KaE, &sVEDZ, &sxGqK, &s9DTP, &sr7yQ, &s2DDU, &szIun, &sQVX5, &sx50R, &svTYP, &soVze, &s5DSP, &sVZRu, &suydG, &sYFBc, &sbZa5, &sewvZ, &sWNvi, &scgUm, &sZstt, &sliiT)
+var m6BnS = l(&sP5YK, &sY2Rv)
+var mIavm = l(&sopFz)
+var mArTA = l(&sXiyF, &s0N6I)
+var m5ViY = l(&sYFlB, &sn1eD)
+var mHeaM = l(&s31KE, &sJlU2, &shQEM, &sURHh, &sgOhs)
+var mhd7k = l(&sx3zJ, &soSlE, &sy5Se, &sZKNN, &sfyxQ, &swAuN)
+var m2VXT = l(&sb9lr, &sKFWS)
+var mTj7G = l(&s682B, &s4dh4, &sMO9C)
+var mmX54 = l(&sC4U5, &sESra)
+var mZKSN = l(&sorDo, &safMb)
+var m8MSJ = l(&snB5v)
+var ms4p0 = l(&srzBn, &sB0P6)
+var m1DPe = lh(&h1DPe, &syoxH, &sDnvY, &s0jZj, &sQZEq, &sq4Ye, &sreNF, &sHLge, &sgqpz, &szMFq, &sR6af, &sVrFa, &syyZs, &su3P2)
+var mrTN4 = l(&s7juY)
+var mRVUp = l(&siCcg, &s99aj, &sqEpM, &snn9y, &sIZhJ)
+var mlw0b = l(&s9exf, &som1S, &sS1eF, &suWjp, &sSxo4, &sULcT)
+var mBoPS = l(&sb6dI)
+var mG1QZ = l(&sLejf, &sFVgE)
+var mf3X5 = l(&sGFB7, &sxOoM)
+var mifnV = l(&snS9R)
+var mKyaT = l(&sPJ8k)
+var m3EAx = lh(&h3EAx, &sAo5P, &srAtL, &sHEYA, &sGGSJ, &s8ZzU, &sHemk, &szQer, &sGKsl, &sFPcS, &sKGe1, &sAEWD, &sa6t2, &s8ZWI)
+var minPG = l(&stsnF, &spAyk)
+var mkD1J = l(&sjhIB)
+var mvmKS = lh(&hvmKS, &sLKdk, &sjdak, &svvb9, &snrnn, &suhTv, &sPtI1, &sSzpm, &sk3iX, &shPAL, &sdZLA, &smVoT)
+var mCJ5B = l(&skcOe, &srYWZ, &sdSqT, &sx3SF, &s8Kzq)
+var mWH49 = l(&sy08D, &sV6C5)
+var muskZ = l(&sQqJ0, &sBTHi, &s2XIZ, &srMLf, &sDXSD, &sjljK)
+var mauym = l(&sXT0E, &sDChn)
+var mFu6W = l(&s68p4, &sbypC, &scfF5, &sgCzq, &s4rni, &snELd)
+var meC8n = l(&srXKc, &sSrIW)
+var mwyBx = l(&sqPjo, &sWV7q)
+var mIJpp = l(&s6j9J, &s8u2C, &sNWRr, &sN8No, &s6Aaj)
+var miFBz = l(&sq0Hi, &sfZ3a, &srbVX, &sybSH, &sNJxS, &sxw2l)
+var mUaBo = l(&su3eO, &sVjm7, &sj0W4, &sjcGP)
+var mYQ2c = l(&swzmE, &svqFg, &syfN1, &sPtlF, &sd4gp)
+var mUc9x = lh(&hUc9x, &scqbJ, &sv8zj, &sxzXT, &sNffU, &sehGz, &sqtBZ, &s38Kr, &sgjj0, &sDUdS, &s1uY2, &sVFiO, &s93sf, &sOusf, &sSCTH, &sgS90, &scn7x, &sBgwQ)
+var mmHkZ = l(&sZ5PC, &sr4tv)
+var mvunP = l(&s40ow, &sYgrR)
+var me4Xq = l(&sviaJ, &sbQuN, &saH5N)
+var mfN7K = l(&sm7Ow, &saRhC)
+var mdYIT = l(&skjqP)
+var mAzlU = l(&sE4ke)
+var mKnUO = l(&sNvzd, &soW9F)
+var mvfqx = l(&sJrzs, &sH8Id, &s4L5x)
+var mcTee = l(&sK7hI, &shqHN)
+var m6jsT = l(&spZfH)
+var mYsq1 = l(&ssbUq, &sKDch, &s8BYT, &sdFgc, &spbOQ)
+var mdMcM = l(&sTTGA, &sh3th, &seBP0, &s7Aok, &s8Yy9, &shKhj)
+var mvi4T = l(&s3a9g, &sd4Lq)
+var mOfYK = l(&sf5Uk, &sd9Ix)
+var mwKdw = l(&soWgP)
+var mTdsK = l(&sNk3P)
+var m1D69 = l(&shox2)
+var mxWSa = l(&s2CZj)
+var msawr = l(&sOILJ, &simpf)
+var mssb5 = l(&sHlTj)
+var mWC4k = l(&sO982, &sCtNF)
+var maU9K = l(&sUGqn)
+var mw8eM = l(&sx4jr, &sOGCD)
+var mQr1D = l(&sP678)
+var m8kGT = l(&s5LvW, &s4Avt)
+var mn4ee = l(&sNg6l)
+var mGM0o = l(&ss5ls, &srOF2)
+var mNuJN = l(&spwh5)
+var mkbba = l(&sZol1)
+var mM4bT = l(&sZTGv)
+var maM9U = l(&shkub, &sjS4Z)
+var mlUDf = l(&sQRLu)
+var mRhiC = l(&sGUMu, &sB3iu)
+var mq6BO = l(&st7Kb)
+var mGpw5 = l(&sgcmb, &s2pEq)
+var mqoJs = l(&sfLHM)
+var mNk8X = l(&sooYP, &s5VOQ, &stN0L)
+var mA9pZ = l(&s04uH)
+var mWzro = l(&sj98t, &s4UAW)
+var mWgg0 = l(&sIJ89)
+var mJ3KF = l(&sP30i, &s0Enm)
+var mYJcn = l(&sjE4h)
+var mVQKl = l(&sfMI0)
+var mymjT = l(&syKCp)
+var mbSzC = l(&s2lHv, &si6VZ, &sY44u)
+var mvzFw = l(&sNvCE)
+var mh5Cy = l(&sqBcZ, &sv9Hy, &sX6nj)
+var mXyTk = l(&sIDhG)
+var mRexR = l(&s0eqn)
+var mlWbt = l(&sQbti)
+var mTLYq = l(&snpxY, &sZ7wi)
+var mFPgc = l(&sVyaq)
+var mfhQq = l(&sx4Ew, &spUCO, &sS86h)
+var mXdOn = l(&s7fea)
+var mA9qF = l(&sFRAH)
+var mFrNH = l(&smHTj)
+var meXdp = l(&suL2R)
+var mv9Ba = l(&sL8fc, &sJewJ)
+var m6Cjl = l(&sPJOI)
+var mw8oB = l(&sHv5F, &sBCjM)
+var mzrIC = l(&sJ98k)
+var mFZks = l(&svmOL, &sZgFk)
+var mqbTk = l(&slb6g)
+var mEAnK = l(&sTJTf, &smGVi)
+var muhFC = l(&sBsQv)
 
-var hAnalysisSchemeLanguage = smithy.MemberHash{Seed: 49, Slots: []uint16{
+var h7J0H = smithy.MemberHash{Seed: 49, Slots: []uint16{
 	0, 0, 13, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 26, 0, 0, 0, 30, 0, 0, 0,
 	0, 0, 0, 15, 0, 0, 0, 2, 0, 0, 0, 0, 0, 35, 0, 0, 0, 3, 0, 0, 0, 0, 0, 10,
 	22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 6, 0, 7, 0, 0, 21, 0, 23, 0, 0, 12, 0, 0,
@@ -776,1122 +497,1122 @@ var hAnalysisSchemeLanguage = smithy.MemberHash{Seed: 49, Slots: []uint16{
 	0, 0, 4, 32, 0, 25, 24, 20, 0, 0, 0, 0, 17, 14, 0, 0, 0, 0, 0, 1, 0, 27, 0, 16,
 	0, 0, 18, 34, 11, 0, 0, 8,
 }}
-var hDomainStatus = smithy.MemberHash{Seed: 21, Slots: []uint16{
+var h1DPe = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 0, 0, 0, 4, 3, 0, 5, 2, 13, 0, 7, 11, 0, 0, 0, 12, 0, 0, 6, 0, 0, 0, 0,
 	0, 0, 9, 0, 0, 1, 8, 10,
 }}
-var hIndexField = smithy.MemberHash{Seed: 54, Slots: []uint16{
+var h3EAx = smithy.MemberHash{Seed: 54, Slots: []uint16{
 	8, 0, 9, 0, 0, 0, 0, 0, 0, 0, 2, 0, 6, 13, 0, 0, 0, 12, 0, 0, 3, 5, 0, 10,
 	4, 0, 0, 7, 0, 0, 11, 1,
 }}
-var hIndexFieldType = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hvmKS = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 10, 0, 7, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 5, 6, 0, 11, 3, 4,
 	0, 0, 0, 0, 9, 8, 0, 0,
 }}
-var hPartitionInstanceType = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hUc9x = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 15, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 1, 0, 3, 16, 0, 0, 4, 13, 8, 0, 2,
 	0, 5, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 17, 0, 11, 0, 0, 0, 0, 0, 7, 0, 0, 0,
 	0, 6, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0,
 }}
 
-var sBuildSuggesters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildSuggesters, Type: smithy.ShapeTypeOperation, Ext: &eBuildSuggesters})
-var sCreateDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomain, Type: smithy.ShapeTypeOperation, Ext: &eCreateDomain})
-var sDefineAnalysisScheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineAnalysisScheme, Type: smithy.ShapeTypeOperation, Ext: &eDefineAnalysisScheme})
-var sDefineExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineExpression, Type: smithy.ShapeTypeOperation, Ext: &eDefineExpression})
-var sDefineIndexField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineIndexField, Type: smithy.ShapeTypeOperation, Ext: &eDefineIndexField})
-var sDefineSuggester = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineSuggester, Type: smithy.ShapeTypeOperation, Ext: &eDefineSuggester})
-var sDeleteAnalysisScheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAnalysisScheme, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAnalysisScheme})
-var sDeleteDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomain, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDomain})
-var sDeleteExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteExpression, Type: smithy.ShapeTypeOperation, Ext: &eDeleteExpression})
-var sDeleteIndexField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIndexField, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIndexField})
-var sDeleteSuggester = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSuggester, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSuggester})
-var sDescribeAnalysisSchemes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnalysisSchemes, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAnalysisSchemes})
-var sDescribeAvailabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAvailabilityOptions, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAvailabilityOptions})
-var sDescribeDomainEndpointOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainEndpointOptions, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDomainEndpointOptions})
-var sDescribeDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomains, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDomains})
-var sDescribeExpressions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeExpressions, Type: smithy.ShapeTypeOperation, Ext: &eDescribeExpressions})
-var sDescribeIndexFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIndexFields, Type: smithy.ShapeTypeOperation, Ext: &eDescribeIndexFields})
-var sDescribeScalingParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScalingParameters, Type: smithy.ShapeTypeOperation, Ext: &eDescribeScalingParameters})
-var sDescribeServiceAccessPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceAccessPolicies, Type: smithy.ShapeTypeOperation, Ext: &eDescribeServiceAccessPolicies})
-var sDescribeSuggesters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSuggesters, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSuggesters})
-var sIndexDocuments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndexDocuments, Type: smithy.ShapeTypeOperation, Ext: &eIndexDocuments})
-var sListDomainNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainNames, Type: smithy.ShapeTypeOperation, Ext: &eListDomainNames})
-var sUpdateAvailabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAvailabilityOptions, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAvailabilityOptions})
-var sUpdateDomainEndpointOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainEndpointOptions, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDomainEndpointOptions})
-var sUpdateScalingParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScalingParameters, Type: smithy.ShapeTypeOperation, Ext: &eUpdateScalingParameters})
-var sUpdateServiceAccessPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceAccessPolicies, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceAccessPolicies})
-var s_A9SearchCloudConfigService2013 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_A9SearchCloudConfigService2013, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_A9SearchCloudConfigService2013})
-var sAccessPoliciesStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPoliciesStatus, Members: &mAccessPoliciesStatus, Type: smithy.ShapeTypeStructure, Ext: &eAccessPoliciesStatus})
-var sAccessPoliciesStatus_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eAccessPoliciesStatus_Options})
-var sAccessPoliciesStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOptionStatus, Members: &mOptionStatus, Type: smithy.ShapeTypeStructure, Ext: &eAccessPoliciesStatus_Status})
-var sAlgorithmicStemming = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlgorithmicStemming, Members: &mAlgorithmicStemming, Type: smithy.ShapeTypeEnum, Ext: &eAlgorithmicStemming})
-var sAlgorithmicStemming_none = smithy.NewStaticSchema(smithy.StaticSchema{Member: "none", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmicStemming_none})
-var sAlgorithmicStemming_minimal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minimal", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmicStemming_minimal})
-var sAlgorithmicStemming_light = smithy.NewStaticSchema(smithy.StaticSchema{Member: "light", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmicStemming_light})
-var sAlgorithmicStemming_full = smithy.NewStaticSchema(smithy.StaticSchema{Member: "full", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmicStemming_full})
-var sAnalysisOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalysisOptions, Members: &mAnalysisOptions, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisOptions})
-var sAnalysisOptions_Synonyms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Synonyms", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAnalysisOptions_Synonyms})
-var sAnalysisOptions_Stopwords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stopwords", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAnalysisOptions_Stopwords})
-var sAnalysisOptions_StemmingDictionary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StemmingDictionary", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAnalysisOptions_StemmingDictionary})
-var sAnalysisOptions_JapaneseTokenizationDictionary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JapaneseTokenizationDictionary", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAnalysisOptions_JapaneseTokenizationDictionary})
-var sAnalysisOptions_AlgorithmicStemming = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlgorithmicStemming", ID: &iAlgorithmicStemming, Members: &mAlgorithmicStemming, Type: smithy.ShapeTypeEnum, Ext: &eAnalysisOptions_AlgorithmicStemming})
-var sAnalysisScheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalysisScheme, Members: &mAnalysisScheme, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisScheme})
-var sAnalysisScheme_AnalysisSchemeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisSchemeName", ID: &i_StandardName, Type: smithy.ShapeTypeString, Ext: &eAnalysisScheme_AnalysisSchemeName})
-var sAnalysisScheme_AnalysisSchemeLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisSchemeLanguage", ID: &iAnalysisSchemeLanguage, Members: &mAnalysisSchemeLanguage, Type: smithy.ShapeTypeEnum, Ext: &eAnalysisScheme_AnalysisSchemeLanguage})
-var sAnalysisScheme_AnalysisOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisOptions", ID: &iAnalysisOptions, Members: &mAnalysisOptions, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisScheme_AnalysisOptions})
-var sAnalysisSchemeLanguage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalysisSchemeLanguage, Members: &mAnalysisSchemeLanguage, Type: smithy.ShapeTypeEnum, Ext: &eAnalysisSchemeLanguage})
-var sAnalysisSchemeLanguage_ar = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ar", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_ar})
-var sAnalysisSchemeLanguage_bg = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bg", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_bg})
-var sAnalysisSchemeLanguage_ca = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ca", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_ca})
-var sAnalysisSchemeLanguage_cs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cs", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_cs})
-var sAnalysisSchemeLanguage_da = smithy.NewStaticSchema(smithy.StaticSchema{Member: "da", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_da})
-var sAnalysisSchemeLanguage_de = smithy.NewStaticSchema(smithy.StaticSchema{Member: "de", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_de})
-var sAnalysisSchemeLanguage_el = smithy.NewStaticSchema(smithy.StaticSchema{Member: "el", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_el})
-var sAnalysisSchemeLanguage_en = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_en})
-var sAnalysisSchemeLanguage_es = smithy.NewStaticSchema(smithy.StaticSchema{Member: "es", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_es})
-var sAnalysisSchemeLanguage_eu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eu", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_eu})
-var sAnalysisSchemeLanguage_fa = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fa", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_fa})
-var sAnalysisSchemeLanguage_fi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fi", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_fi})
-var sAnalysisSchemeLanguage_fr = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fr", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_fr})
-var sAnalysisSchemeLanguage_ga = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ga", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_ga})
-var sAnalysisSchemeLanguage_gl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gl", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_gl})
-var sAnalysisSchemeLanguage_he = smithy.NewStaticSchema(smithy.StaticSchema{Member: "he", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_he})
-var sAnalysisSchemeLanguage_hi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hi", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_hi})
-var sAnalysisSchemeLanguage_hu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hu", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_hu})
-var sAnalysisSchemeLanguage_hy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hy", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_hy})
-var sAnalysisSchemeLanguage_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_id})
-var sAnalysisSchemeLanguage_it = smithy.NewStaticSchema(smithy.StaticSchema{Member: "it", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_it})
-var sAnalysisSchemeLanguage_ja = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ja", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_ja})
-var sAnalysisSchemeLanguage_ko = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ko", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_ko})
-var sAnalysisSchemeLanguage_lv = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lv", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_lv})
-var sAnalysisSchemeLanguage_mul = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mul", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_mul})
-var sAnalysisSchemeLanguage_nl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nl", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_nl})
-var sAnalysisSchemeLanguage_no = smithy.NewStaticSchema(smithy.StaticSchema{Member: "no", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_no})
-var sAnalysisSchemeLanguage_pt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pt", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_pt})
-var sAnalysisSchemeLanguage_ro = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ro", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_ro})
-var sAnalysisSchemeLanguage_ru = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ru", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_ru})
-var sAnalysisSchemeLanguage_sv = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sv", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_sv})
-var sAnalysisSchemeLanguage_th = smithy.NewStaticSchema(smithy.StaticSchema{Member: "th", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_th})
-var sAnalysisSchemeLanguage_tr = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tr", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_tr})
-var sAnalysisSchemeLanguage_zh_Hans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zh_Hans", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_zh_Hans})
-var sAnalysisSchemeLanguage_zh_Hant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zh_Hant", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeLanguage_zh_Hant})
-var sAnalysisSchemeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalysisSchemeStatus, Members: &mAnalysisSchemeStatus, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeStatus})
-var sAnalysisSchemeStatus_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iAnalysisScheme, Members: &mAnalysisScheme, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeStatus_Options})
-var sAnalysisSchemeStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOptionStatus, Members: &mOptionStatus, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisSchemeStatus_Status})
-var s_AnalysisSchemeStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnalysisSchemeStatusList, Members: &m_AnalysisSchemeStatusList, Type: smithy.ShapeTypeList, Ext: &e_AnalysisSchemeStatusList})
-var s_AnalysisSchemeStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAnalysisSchemeStatus, Members: &mAnalysisSchemeStatus, Type: smithy.ShapeTypeStructure, Ext: &e_AnalysisSchemeStatusList_member})
-var s_APIVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_APIVersion, Type: smithy.ShapeTypeString, Ext: &e_APIVersion})
-var s_ARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &e_ARN})
-var sAvailabilityOptionsStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAvailabilityOptionsStatus, Members: &mAvailabilityOptionsStatus, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityOptionsStatus})
-var sAvailabilityOptionsStatus_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &i_MultiAZ, Type: smithy.ShapeTypeBoolean, Ext: &eAvailabilityOptionsStatus_Options})
-var sAvailabilityOptionsStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOptionStatus, Members: &mOptionStatus, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityOptionsStatus_Status})
-var sBaseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBaseException, Members: &mBaseException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eBaseException})
-var sBaseException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eBaseException_Code})
-var sBaseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eBaseException_Message})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sDateArrayOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDateArrayOptions, Members: &mDateArrayOptions, Type: smithy.ShapeTypeStructure, Ext: &eDateArrayOptions})
-var sDateArrayOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_FieldValue, Type: smithy.ShapeTypeString, Ext: &eDateArrayOptions_DefaultValue})
-var sDateArrayOptions_SourceFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFields", ID: &i_FieldNameCommaList, Type: smithy.ShapeTypeString, Ext: &eDateArrayOptions_SourceFields})
-var sDateArrayOptions_FacetEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDateArrayOptions_FacetEnabled})
-var sDateArrayOptions_SearchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDateArrayOptions_SearchEnabled})
-var sDateArrayOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDateArrayOptions_ReturnEnabled})
-var sDateOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDateOptions, Members: &mDateOptions, Type: smithy.ShapeTypeStructure, Ext: &eDateOptions})
-var sDateOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_FieldValue, Type: smithy.ShapeTypeString, Ext: &eDateOptions_DefaultValue})
-var sDateOptions_SourceField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceField", ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &eDateOptions_SourceField})
-var sDateOptions_FacetEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDateOptions_FacetEnabled})
-var sDateOptions_SearchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDateOptions_SearchEnabled})
-var sDateOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDateOptions_ReturnEnabled})
-var sDateOptions_SortEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDateOptions_SortEnabled})
-var sDisabledOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisabledOperationException, Members: &mDisabledOperationException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eDisabledOperationException})
-var sDisabledOperationException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eDisabledOperationException_Code})
-var sDisabledOperationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDisabledOperationException_Message})
-var sDocumentSuggesterOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentSuggesterOptions, Members: &mDocumentSuggesterOptions, Type: smithy.ShapeTypeStructure, Ext: &eDocumentSuggesterOptions})
-var sDocumentSuggesterOptions_SourceField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceField", ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &eDocumentSuggesterOptions_SourceField})
-var sDocumentSuggesterOptions_FuzzyMatching = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FuzzyMatching", ID: &iSuggesterFuzzyMatching, Members: &mSuggesterFuzzyMatching, Type: smithy.ShapeTypeEnum, Ext: &eDocumentSuggesterOptions_FuzzyMatching})
-var sDocumentSuggesterOptions_SortExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortExpression", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDocumentSuggesterOptions_SortExpression})
-var sDomainEndpointOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainEndpointOptions, Members: &mDomainEndpointOptions, Type: smithy.ShapeTypeStructure, Ext: &eDomainEndpointOptions})
-var sDomainEndpointOptions_EnforceHTTPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnforceHTTPS", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDomainEndpointOptions_EnforceHTTPS})
-var sDomainEndpointOptions_TLSSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TLSSecurityPolicy", ID: &iTLSSecurityPolicy, Members: &mTLSSecurityPolicy, Type: smithy.ShapeTypeEnum, Ext: &eDomainEndpointOptions_TLSSecurityPolicy})
-var sDomainEndpointOptionsStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainEndpointOptionsStatus, Members: &mDomainEndpointOptionsStatus, Type: smithy.ShapeTypeStructure, Ext: &eDomainEndpointOptionsStatus})
-var sDomainEndpointOptionsStatus_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iDomainEndpointOptions, Members: &mDomainEndpointOptions, Type: smithy.ShapeTypeStructure, Ext: &eDomainEndpointOptionsStatus_Options})
-var sDomainEndpointOptionsStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOptionStatus, Members: &mOptionStatus, Type: smithy.ShapeTypeStructure, Ext: &eDomainEndpointOptionsStatus_Status})
-var s_DomainId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainId, Type: smithy.ShapeTypeString, Ext: &e_DomainId})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var s_DomainNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainNameList, Members: &m_DomainNameList, Type: smithy.ShapeTypeList, Ext: &e_DomainNameList})
-var s_DomainNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainNameList_member})
-var s_DomainNameMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainNameMap, Members: &m_DomainNameMap, Type: smithy.ShapeTypeMap, Ext: &e_DomainNameMap})
-var s_DomainNameMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainNameMap_key})
-var s_DomainNameMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_APIVersion, Type: smithy.ShapeTypeString, Ext: &e_DomainNameMap_value})
-var sDomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus})
-var sDomainStatus_DomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainId", ID: &i_DomainId, Type: smithy.ShapeTypeString, Ext: &eDomainStatus_DomainId})
-var sDomainStatus_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDomainStatus_DomainName})
-var sDomainStatus_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARN", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eDomainStatus_ARN})
-var sDomainStatus_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDomainStatus_Created})
-var sDomainStatus_Deleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deleted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDomainStatus_Deleted})
-var sDomainStatus_DocService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocService", ID: &iServiceEndpoint, Members: &mServiceEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_DocService})
-var sDomainStatus_SearchService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchService", ID: &iServiceEndpoint, Members: &mServiceEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_SearchService})
-var sDomainStatus_RequiresIndexDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequiresIndexDocuments", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDomainStatus_RequiresIndexDocuments})
-var sDomainStatus_Processing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Processing", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDomainStatus_Processing})
-var sDomainStatus_SearchInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchInstanceType", ID: &i_SearchInstanceType, Type: smithy.ShapeTypeString, Ext: &eDomainStatus_SearchInstanceType})
-var sDomainStatus_SearchPartitionCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchPartitionCount", ID: &i_PartitionCount, Type: smithy.ShapeTypeInteger, Ext: &eDomainStatus_SearchPartitionCount})
-var sDomainStatus_SearchInstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchInstanceCount", ID: &i_InstanceCount, Type: smithy.ShapeTypeInteger, Ext: &eDomainStatus_SearchInstanceCount})
-var sDomainStatus_Limits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limits", ID: &iLimits, Members: &mLimits, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_Limits})
-var s_DomainStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainStatusList, Members: &m_DomainStatusList, Type: smithy.ShapeTypeList, Ext: &e_DomainStatusList})
-var s_DomainStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeStructure, Ext: &e_DomainStatusList_member})
-var s_Double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &e_Double})
-var sDoubleArrayOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDoubleArrayOptions, Members: &mDoubleArrayOptions, Type: smithy.ShapeTypeStructure, Ext: &eDoubleArrayOptions})
-var sDoubleArrayOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eDoubleArrayOptions_DefaultValue})
-var sDoubleArrayOptions_SourceFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFields", ID: &i_FieldNameCommaList, Type: smithy.ShapeTypeString, Ext: &eDoubleArrayOptions_SourceFields})
-var sDoubleArrayOptions_FacetEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDoubleArrayOptions_FacetEnabled})
-var sDoubleArrayOptions_SearchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDoubleArrayOptions_SearchEnabled})
-var sDoubleArrayOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDoubleArrayOptions_ReturnEnabled})
-var sDoubleOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDoubleOptions, Members: &mDoubleOptions, Type: smithy.ShapeTypeStructure, Ext: &eDoubleOptions})
-var sDoubleOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eDoubleOptions_DefaultValue})
-var sDoubleOptions_SourceField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceField", ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &eDoubleOptions_SourceField})
-var sDoubleOptions_FacetEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDoubleOptions_FacetEnabled})
-var sDoubleOptions_SearchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDoubleOptions_SearchEnabled})
-var sDoubleOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDoubleOptions_ReturnEnabled})
-var sDoubleOptions_SortEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDoubleOptions_SortEnabled})
-var s_DynamicFieldName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DynamicFieldName, Type: smithy.ShapeTypeString, Ext: &e_DynamicFieldName})
-var s_DynamicFieldNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DynamicFieldNameList, Members: &m_DynamicFieldNameList, Type: smithy.ShapeTypeList, Ext: &e_DynamicFieldNameList})
-var s_DynamicFieldNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DynamicFieldName, Type: smithy.ShapeTypeString, Ext: &e_DynamicFieldNameList_member})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpression, Members: &mExpression, Type: smithy.ShapeTypeStructure, Ext: &eExpression})
-var sExpression_ExpressionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpressionName", ID: &i_StandardName, Type: smithy.ShapeTypeString, Ext: &eExpression_ExpressionName})
-var sExpression_ExpressionValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpressionValue", ID: &i_ExpressionValue, Type: smithy.ShapeTypeString, Ext: &eExpression_ExpressionValue})
-var sExpressionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpressionStatus, Members: &mExpressionStatus, Type: smithy.ShapeTypeStructure, Ext: &eExpressionStatus})
-var sExpressionStatus_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iExpression, Members: &mExpression, Type: smithy.ShapeTypeStructure, Ext: &eExpressionStatus_Options})
-var sExpressionStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOptionStatus, Members: &mOptionStatus, Type: smithy.ShapeTypeStructure, Ext: &eExpressionStatus_Status})
-var s_ExpressionStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpressionStatusList, Members: &m_ExpressionStatusList, Type: smithy.ShapeTypeList, Ext: &e_ExpressionStatusList})
-var s_ExpressionStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExpressionStatus, Members: &mExpressionStatus, Type: smithy.ShapeTypeStructure, Ext: &e_ExpressionStatusList_member})
-var s_ExpressionValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpressionValue, Type: smithy.ShapeTypeString, Ext: &e_ExpressionValue})
-var s_FieldName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &e_FieldName})
-var s_FieldNameCommaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldNameCommaList, Type: smithy.ShapeTypeString, Ext: &e_FieldNameCommaList})
-var s_FieldNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldNameList, Members: &m_FieldNameList, Type: smithy.ShapeTypeList, Ext: &e_FieldNameList})
-var s_FieldNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &e_FieldNameList_member})
-var s_FieldValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldValue, Type: smithy.ShapeTypeString, Ext: &e_FieldValue})
-var sIndexField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndexField, Members: &mIndexField, Type: smithy.ShapeTypeStructure, Ext: &eIndexField})
-var sIndexField_IndexFieldName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexFieldName", ID: &i_DynamicFieldName, Type: smithy.ShapeTypeString, Ext: &eIndexField_IndexFieldName})
-var sIndexField_IndexFieldType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexFieldType", ID: &iIndexFieldType, Members: &mIndexFieldType, Type: smithy.ShapeTypeEnum, Ext: &eIndexField_IndexFieldType})
-var sIndexField_IntOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntOptions", ID: &iIntOptions, Members: &mIntOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_IntOptions})
-var sIndexField_DoubleOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DoubleOptions", ID: &iDoubleOptions, Members: &mDoubleOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_DoubleOptions})
-var sIndexField_LiteralOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LiteralOptions", ID: &iLiteralOptions, Members: &mLiteralOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_LiteralOptions})
-var sIndexField_TextOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextOptions", ID: &iTextOptions, Members: &mTextOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_TextOptions})
-var sIndexField_DateOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateOptions", ID: &iDateOptions, Members: &mDateOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_DateOptions})
-var sIndexField_LatLonOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatLonOptions", ID: &iLatLonOptions, Members: &mLatLonOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_LatLonOptions})
-var sIndexField_IntArrayOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntArrayOptions", ID: &iIntArrayOptions, Members: &mIntArrayOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_IntArrayOptions})
-var sIndexField_DoubleArrayOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DoubleArrayOptions", ID: &iDoubleArrayOptions, Members: &mDoubleArrayOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_DoubleArrayOptions})
-var sIndexField_LiteralArrayOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LiteralArrayOptions", ID: &iLiteralArrayOptions, Members: &mLiteralArrayOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_LiteralArrayOptions})
-var sIndexField_TextArrayOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextArrayOptions", ID: &iTextArrayOptions, Members: &mTextArrayOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_TextArrayOptions})
-var sIndexField_DateArrayOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateArrayOptions", ID: &iDateArrayOptions, Members: &mDateArrayOptions, Type: smithy.ShapeTypeStructure, Ext: &eIndexField_DateArrayOptions})
-var sIndexFieldStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndexFieldStatus, Members: &mIndexFieldStatus, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldStatus})
-var sIndexFieldStatus_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iIndexField, Members: &mIndexField, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldStatus_Options})
-var sIndexFieldStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOptionStatus, Members: &mOptionStatus, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldStatus_Status})
-var s_IndexFieldStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IndexFieldStatusList, Members: &m_IndexFieldStatusList, Type: smithy.ShapeTypeList, Ext: &e_IndexFieldStatusList})
-var s_IndexFieldStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIndexFieldStatus, Members: &mIndexFieldStatus, Type: smithy.ShapeTypeStructure, Ext: &e_IndexFieldStatusList_member})
-var sIndexFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndexFieldType, Members: &mIndexFieldType, Type: smithy.ShapeTypeEnum, Ext: &eIndexFieldType})
-var sIndexFieldType_int = smithy.NewStaticSchema(smithy.StaticSchema{Member: "int", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_int})
-var sIndexFieldType_double = smithy.NewStaticSchema(smithy.StaticSchema{Member: "double", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_double})
-var sIndexFieldType_literal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "literal", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_literal})
-var sIndexFieldType_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_text})
-var sIndexFieldType_date = smithy.NewStaticSchema(smithy.StaticSchema{Member: "date", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_date})
-var sIndexFieldType_latlon = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latlon", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_latlon})
-var sIndexFieldType_int_array = smithy.NewStaticSchema(smithy.StaticSchema{Member: "int_array", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_int_array})
-var sIndexFieldType_double_array = smithy.NewStaticSchema(smithy.StaticSchema{Member: "double_array", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_double_array})
-var sIndexFieldType_literal_array = smithy.NewStaticSchema(smithy.StaticSchema{Member: "literal_array", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_literal_array})
-var sIndexFieldType_text_array = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text_array", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_text_array})
-var sIndexFieldType_date_array = smithy.NewStaticSchema(smithy.StaticSchema{Member: "date_array", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexFieldType_date_array})
-var s_InstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceCount, Type: smithy.ShapeTypeInteger, Ext: &e_InstanceCount})
-var sIntArrayOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntArrayOptions, Members: &mIntArrayOptions, Type: smithy.ShapeTypeStructure, Ext: &eIntArrayOptions})
-var sIntArrayOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eIntArrayOptions_DefaultValue})
-var sIntArrayOptions_SourceFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFields", ID: &i_FieldNameCommaList, Type: smithy.ShapeTypeString, Ext: &eIntArrayOptions_SourceFields})
-var sIntArrayOptions_FacetEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eIntArrayOptions_FacetEnabled})
-var sIntArrayOptions_SearchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eIntArrayOptions_SearchEnabled})
-var sIntArrayOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eIntArrayOptions_ReturnEnabled})
-var sInternalException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalException, Members: &mInternalException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalException})
-var sInternalException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eInternalException_Code})
-var sInternalException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalException_Message})
-var sIntOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntOptions, Members: &mIntOptions, Type: smithy.ShapeTypeStructure, Ext: &eIntOptions})
-var sIntOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eIntOptions_DefaultValue})
-var sIntOptions_SourceField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceField", ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &eIntOptions_SourceField})
-var sIntOptions_FacetEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eIntOptions_FacetEnabled})
-var sIntOptions_SearchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eIntOptions_SearchEnabled})
-var sIntOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eIntOptions_ReturnEnabled})
-var sIntOptions_SortEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eIntOptions_SortEnabled})
-var sInvalidTypeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTypeException, Members: &mInvalidTypeException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTypeException})
-var sInvalidTypeException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eInvalidTypeException_Code})
-var sInvalidTypeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTypeException_Message})
-var sLatLonOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLatLonOptions, Members: &mLatLonOptions, Type: smithy.ShapeTypeStructure, Ext: &eLatLonOptions})
-var sLatLonOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_FieldValue, Type: smithy.ShapeTypeString, Ext: &eLatLonOptions_DefaultValue})
-var sLatLonOptions_SourceField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceField", ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &eLatLonOptions_SourceField})
-var sLatLonOptions_FacetEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLatLonOptions_FacetEnabled})
-var sLatLonOptions_SearchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLatLonOptions_SearchEnabled})
-var sLatLonOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLatLonOptions_ReturnEnabled})
-var sLatLonOptions_SortEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLatLonOptions_SortEnabled})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Code})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var sLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimits, Members: &mLimits, Type: smithy.ShapeTypeStructure, Ext: &eLimits})
-var sLimits_MaximumReplicationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumReplicationCount", ID: &i_MaximumReplicationCount, Type: smithy.ShapeTypeInteger, Ext: &eLimits_MaximumReplicationCount})
-var sLimits_MaximumPartitionCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumPartitionCount", ID: &i_MaximumPartitionCount, Type: smithy.ShapeTypeInteger, Ext: &eLimits_MaximumPartitionCount})
-var sLiteralArrayOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLiteralArrayOptions, Members: &mLiteralArrayOptions, Type: smithy.ShapeTypeStructure, Ext: &eLiteralArrayOptions})
-var sLiteralArrayOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_FieldValue, Type: smithy.ShapeTypeString, Ext: &eLiteralArrayOptions_DefaultValue})
-var sLiteralArrayOptions_SourceFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFields", ID: &i_FieldNameCommaList, Type: smithy.ShapeTypeString, Ext: &eLiteralArrayOptions_SourceFields})
-var sLiteralArrayOptions_FacetEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLiteralArrayOptions_FacetEnabled})
-var sLiteralArrayOptions_SearchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLiteralArrayOptions_SearchEnabled})
-var sLiteralArrayOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLiteralArrayOptions_ReturnEnabled})
-var sLiteralOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLiteralOptions, Members: &mLiteralOptions, Type: smithy.ShapeTypeStructure, Ext: &eLiteralOptions})
-var sLiteralOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_FieldValue, Type: smithy.ShapeTypeString, Ext: &eLiteralOptions_DefaultValue})
-var sLiteralOptions_SourceField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceField", ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &eLiteralOptions_SourceField})
-var sLiteralOptions_FacetEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLiteralOptions_FacetEnabled})
-var sLiteralOptions_SearchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLiteralOptions_SearchEnabled})
-var sLiteralOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLiteralOptions_ReturnEnabled})
-var sLiteralOptions_SortEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLiteralOptions_SortEnabled})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var s_MaximumPartitionCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaximumPartitionCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaximumPartitionCount})
-var s_MaximumReplicationCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaximumReplicationCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaximumReplicationCount})
-var s_MultiAZ = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MultiAZ, Type: smithy.ShapeTypeBoolean, Ext: &e_MultiAZ})
-var sOptionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptionState, Members: &mOptionState, Type: smithy.ShapeTypeEnum, Ext: &eOptionState})
-var sOptionState_RequiresIndexDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequiresIndexDocuments", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOptionState_RequiresIndexDocuments})
-var sOptionState_Processing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Processing", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOptionState_Processing})
-var sOptionState_Active = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Active", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOptionState_Active})
-var sOptionState_FailedToValidate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedToValidate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOptionState_FailedToValidate})
-var sOptionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptionStatus, Members: &mOptionStatus, Type: smithy.ShapeTypeStructure, Ext: &eOptionStatus})
-var sOptionStatus_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_UpdateTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOptionStatus_CreationDate})
-var sOptionStatus_UpdateDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateDate", ID: &i_UpdateTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOptionStatus_UpdateDate})
-var sOptionStatus_UpdateVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateVersion", ID: &i_UIntValue, Type: smithy.ShapeTypeInteger, Ext: &eOptionStatus_UpdateVersion})
-var sOptionStatus_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iOptionState, Members: &mOptionState, Type: smithy.ShapeTypeEnum, Ext: &eOptionStatus_State})
-var sOptionStatus_PendingDeletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingDeletion", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eOptionStatus_PendingDeletion})
-var s_PartitionCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartitionCount, Type: smithy.ShapeTypeInteger, Ext: &e_PartitionCount})
-var sPartitionInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartitionInstanceType, Members: &mPartitionInstanceType, Type: smithy.ShapeTypeEnum, Ext: &ePartitionInstanceType})
-var sPartitionInstanceType_search_m1_small = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_m1_small", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_m1_small})
-var sPartitionInstanceType_search_m1_large = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_m1_large", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_m1_large})
-var sPartitionInstanceType_search_m2_xlarge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_m2_xlarge", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_m2_xlarge})
-var sPartitionInstanceType_search_m2_2xlarge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_m2_2xlarge", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_m2_2xlarge})
-var sPartitionInstanceType_search_m3_medium = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_m3_medium", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_m3_medium})
-var sPartitionInstanceType_search_m3_large = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_m3_large", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_m3_large})
-var sPartitionInstanceType_search_m3_xlarge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_m3_xlarge", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_m3_xlarge})
-var sPartitionInstanceType_search_m3_2xlarge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_m3_2xlarge", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_m3_2xlarge})
-var sPartitionInstanceType_search_small = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_small", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_small})
-var sPartitionInstanceType_search_medium = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_medium", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_medium})
-var sPartitionInstanceType_search_large = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_large", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_large})
-var sPartitionInstanceType_search_xlarge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_xlarge", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_xlarge})
-var sPartitionInstanceType_search_2xlarge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_2xlarge", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_2xlarge})
-var sPartitionInstanceType_search_previousgeneration_small = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_previousgeneration_small", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_previousgeneration_small})
-var sPartitionInstanceType_search_previousgeneration_large = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_previousgeneration_large", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_previousgeneration_large})
-var sPartitionInstanceType_search_previousgeneration_xlarge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_previousgeneration_xlarge", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_previousgeneration_xlarge})
-var sPartitionInstanceType_search_previousgeneration_2xlarge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search_previousgeneration_2xlarge", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartitionInstanceType_search_previousgeneration_2xlarge})
-var s_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &e_PolicyDocument})
-var sResourceAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceAlreadyExistsException, Members: &mResourceAlreadyExistsException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eResourceAlreadyExistsException})
-var sResourceAlreadyExistsException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eResourceAlreadyExistsException_Code})
-var sResourceAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceAlreadyExistsException_Message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Code})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sScalingParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingParameters, Members: &mScalingParameters, Type: smithy.ShapeTypeStructure, Ext: &eScalingParameters})
-var sScalingParameters_DesiredInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DesiredInstanceType", ID: &iPartitionInstanceType, Members: &mPartitionInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eScalingParameters_DesiredInstanceType})
-var sScalingParameters_DesiredReplicationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DesiredReplicationCount", ID: &i_UIntValue, Type: smithy.ShapeTypeInteger, Ext: &eScalingParameters_DesiredReplicationCount})
-var sScalingParameters_DesiredPartitionCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DesiredPartitionCount", ID: &i_UIntValue, Type: smithy.ShapeTypeInteger, Ext: &eScalingParameters_DesiredPartitionCount})
-var sScalingParametersStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingParametersStatus, Members: &mScalingParametersStatus, Type: smithy.ShapeTypeStructure, Ext: &eScalingParametersStatus})
-var sScalingParametersStatus_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iScalingParameters, Members: &mScalingParameters, Type: smithy.ShapeTypeStructure, Ext: &eScalingParametersStatus_Options})
-var sScalingParametersStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOptionStatus, Members: &mOptionStatus, Type: smithy.ShapeTypeStructure, Ext: &eScalingParametersStatus_Status})
-var s_SearchInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchInstanceType, Type: smithy.ShapeTypeString, Ext: &e_SearchInstanceType})
-var sServiceEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceEndpoint, Members: &mServiceEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eServiceEndpoint})
-var sServiceEndpoint_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_ServiceUrl, Type: smithy.ShapeTypeString, Ext: &eServiceEndpoint_Endpoint})
-var s_ServiceUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceUrl, Type: smithy.ShapeTypeString, Ext: &e_ServiceUrl})
-var s_StandardName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StandardName, Type: smithy.ShapeTypeString, Ext: &e_StandardName})
-var s_StandardNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StandardNameList, Members: &m_StandardNameList, Type: smithy.ShapeTypeList, Ext: &e_StandardNameList})
-var s_StandardNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StandardName, Type: smithy.ShapeTypeString, Ext: &e_StandardNameList_member})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sSuggester = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggester, Members: &mSuggester, Type: smithy.ShapeTypeStructure, Ext: &eSuggester})
-var sSuggester_SuggesterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuggesterName", ID: &i_StandardName, Type: smithy.ShapeTypeString, Ext: &eSuggester_SuggesterName})
-var sSuggester_DocumentSuggesterOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentSuggesterOptions", ID: &iDocumentSuggesterOptions, Members: &mDocumentSuggesterOptions, Type: smithy.ShapeTypeStructure, Ext: &eSuggester_DocumentSuggesterOptions})
-var sSuggesterFuzzyMatching = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggesterFuzzyMatching, Members: &mSuggesterFuzzyMatching, Type: smithy.ShapeTypeEnum, Ext: &eSuggesterFuzzyMatching})
-var sSuggesterFuzzyMatching_none = smithy.NewStaticSchema(smithy.StaticSchema{Member: "none", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggesterFuzzyMatching_none})
-var sSuggesterFuzzyMatching_low = smithy.NewStaticSchema(smithy.StaticSchema{Member: "low", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggesterFuzzyMatching_low})
-var sSuggesterFuzzyMatching_high = smithy.NewStaticSchema(smithy.StaticSchema{Member: "high", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggesterFuzzyMatching_high})
-var sSuggesterStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggesterStatus, Members: &mSuggesterStatus, Type: smithy.ShapeTypeStructure, Ext: &eSuggesterStatus})
-var sSuggesterStatus_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iSuggester, Members: &mSuggester, Type: smithy.ShapeTypeStructure, Ext: &eSuggesterStatus_Options})
-var sSuggesterStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOptionStatus, Members: &mOptionStatus, Type: smithy.ShapeTypeStructure, Ext: &eSuggesterStatus_Status})
-var s_SuggesterStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuggesterStatusList, Members: &m_SuggesterStatusList, Type: smithy.ShapeTypeList, Ext: &e_SuggesterStatusList})
-var s_SuggesterStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSuggesterStatus, Members: &mSuggesterStatus, Type: smithy.ShapeTypeStructure, Ext: &e_SuggesterStatusList_member})
-var sTextArrayOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextArrayOptions, Members: &mTextArrayOptions, Type: smithy.ShapeTypeStructure, Ext: &eTextArrayOptions})
-var sTextArrayOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_FieldValue, Type: smithy.ShapeTypeString, Ext: &eTextArrayOptions_DefaultValue})
-var sTextArrayOptions_SourceFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFields", ID: &i_FieldNameCommaList, Type: smithy.ShapeTypeString, Ext: &eTextArrayOptions_SourceFields})
-var sTextArrayOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTextArrayOptions_ReturnEnabled})
-var sTextArrayOptions_HighlightEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HighlightEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTextArrayOptions_HighlightEnabled})
-var sTextArrayOptions_AnalysisScheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisScheme", ID: &i_Word, Type: smithy.ShapeTypeString, Ext: &eTextArrayOptions_AnalysisScheme})
-var sTextOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextOptions, Members: &mTextOptions, Type: smithy.ShapeTypeStructure, Ext: &eTextOptions})
-var sTextOptions_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_FieldValue, Type: smithy.ShapeTypeString, Ext: &eTextOptions_DefaultValue})
-var sTextOptions_SourceField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceField", ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &eTextOptions_SourceField})
-var sTextOptions_ReturnEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTextOptions_ReturnEnabled})
-var sTextOptions_SortEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTextOptions_SortEnabled})
-var sTextOptions_HighlightEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HighlightEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTextOptions_HighlightEnabled})
-var sTextOptions_AnalysisScheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisScheme", ID: &i_Word, Type: smithy.ShapeTypeString, Ext: &eTextOptions_AnalysisScheme})
-var sTLSSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTLSSecurityPolicy, Members: &mTLSSecurityPolicy, Type: smithy.ShapeTypeEnum, Ext: &eTLSSecurityPolicy})
-var sTLSSecurityPolicy_POLICY_MIN_TLS_1_0_2019_07 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLICY_MIN_TLS_1_0_2019_07", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTLSSecurityPolicy_POLICY_MIN_TLS_1_0_2019_07})
-var sTLSSecurityPolicy_POLICY_MIN_TLS_1_2_2019_07 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLICY_MIN_TLS_1_2_2019_07", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTLSSecurityPolicy_POLICY_MIN_TLS_1_2_2019_07})
-var s_UIntValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UIntValue, Type: smithy.ShapeTypeInteger, Ext: &e_UIntValue})
-var s_UpdateTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_UpdateTimestamp})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eValidationException_Code})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var s_Word = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Word, Type: smithy.ShapeTypeString, Ext: &e_Word})
-var sBuildSuggestersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildSuggestersRequest, Members: &mBuildSuggestersRequest, Type: smithy.ShapeTypeStructure, Ext: &eBuildSuggestersRequest})
-var sBuildSuggestersRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eBuildSuggestersRequest_DomainName})
-var sBuildSuggestersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildSuggestersResponse, Members: &mBuildSuggestersResponse, Type: smithy.ShapeTypeStructure, Ext: &eBuildSuggestersResponse})
-var sBuildSuggestersResponse_FieldNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldNames", ID: &i_FieldNameList, Members: &m_FieldNameList, Type: smithy.ShapeTypeList, Ext: &eBuildSuggestersResponse_FieldNames})
-var sCreateDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomainRequest, Members: &mCreateDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainRequest})
-var sCreateDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateDomainRequest_DomainName})
-var sCreateDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomainResponse, Members: &mCreateDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainResponse})
-var sCreateDomainResponse_DomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainStatus", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainResponse_DomainStatus})
-var sDefineAnalysisSchemeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineAnalysisSchemeRequest, Members: &mDefineAnalysisSchemeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDefineAnalysisSchemeRequest})
-var sDefineAnalysisSchemeRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDefineAnalysisSchemeRequest_DomainName})
-var sDefineAnalysisSchemeRequest_AnalysisScheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisScheme", ID: &iAnalysisScheme, Members: &mAnalysisScheme, Type: smithy.ShapeTypeStructure, Ext: &eDefineAnalysisSchemeRequest_AnalysisScheme})
-var sDefineAnalysisSchemeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineAnalysisSchemeResponse, Members: &mDefineAnalysisSchemeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDefineAnalysisSchemeResponse})
-var sDefineAnalysisSchemeResponse_AnalysisScheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisScheme", ID: &iAnalysisSchemeStatus, Members: &mAnalysisSchemeStatus, Type: smithy.ShapeTypeStructure, Ext: &eDefineAnalysisSchemeResponse_AnalysisScheme})
-var sDefineExpressionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineExpressionRequest, Members: &mDefineExpressionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDefineExpressionRequest})
-var sDefineExpressionRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDefineExpressionRequest_DomainName})
-var sDefineExpressionRequest_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &iExpression, Members: &mExpression, Type: smithy.ShapeTypeStructure, Ext: &eDefineExpressionRequest_Expression})
-var sDefineExpressionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineExpressionResponse, Members: &mDefineExpressionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDefineExpressionResponse})
-var sDefineExpressionResponse_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &iExpressionStatus, Members: &mExpressionStatus, Type: smithy.ShapeTypeStructure, Ext: &eDefineExpressionResponse_Expression})
-var sDefineIndexFieldRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineIndexFieldRequest, Members: &mDefineIndexFieldRequest, Type: smithy.ShapeTypeStructure, Ext: &eDefineIndexFieldRequest})
-var sDefineIndexFieldRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDefineIndexFieldRequest_DomainName})
-var sDefineIndexFieldRequest_IndexField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexField", ID: &iIndexField, Members: &mIndexField, Type: smithy.ShapeTypeStructure, Ext: &eDefineIndexFieldRequest_IndexField})
-var sDefineIndexFieldResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineIndexFieldResponse, Members: &mDefineIndexFieldResponse, Type: smithy.ShapeTypeStructure, Ext: &eDefineIndexFieldResponse})
-var sDefineIndexFieldResponse_IndexField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexField", ID: &iIndexFieldStatus, Members: &mIndexFieldStatus, Type: smithy.ShapeTypeStructure, Ext: &eDefineIndexFieldResponse_IndexField})
-var sDefineSuggesterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineSuggesterRequest, Members: &mDefineSuggesterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDefineSuggesterRequest})
-var sDefineSuggesterRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDefineSuggesterRequest_DomainName})
-var sDefineSuggesterRequest_Suggester = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Suggester", ID: &iSuggester, Members: &mSuggester, Type: smithy.ShapeTypeStructure, Ext: &eDefineSuggesterRequest_Suggester})
-var sDefineSuggesterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefineSuggesterResponse, Members: &mDefineSuggesterResponse, Type: smithy.ShapeTypeStructure, Ext: &eDefineSuggesterResponse})
-var sDefineSuggesterResponse_Suggester = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Suggester", ID: &iSuggesterStatus, Members: &mSuggesterStatus, Type: smithy.ShapeTypeStructure, Ext: &eDefineSuggesterResponse_Suggester})
-var sDeleteAnalysisSchemeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAnalysisSchemeRequest, Members: &mDeleteAnalysisSchemeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAnalysisSchemeRequest})
-var sDeleteAnalysisSchemeRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteAnalysisSchemeRequest_DomainName})
-var sDeleteAnalysisSchemeRequest_AnalysisSchemeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisSchemeName", ID: &i_StandardName, Type: smithy.ShapeTypeString, Ext: &eDeleteAnalysisSchemeRequest_AnalysisSchemeName})
-var sDeleteAnalysisSchemeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAnalysisSchemeResponse, Members: &mDeleteAnalysisSchemeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAnalysisSchemeResponse})
-var sDeleteAnalysisSchemeResponse_AnalysisScheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisScheme", ID: &iAnalysisSchemeStatus, Members: &mAnalysisSchemeStatus, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAnalysisSchemeResponse_AnalysisScheme})
-var sDeleteDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainRequest, Members: &mDeleteDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainRequest})
-var sDeleteDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainRequest_DomainName})
-var sDeleteDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainResponse, Members: &mDeleteDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainResponse})
-var sDeleteDomainResponse_DomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainStatus", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainResponse_DomainStatus})
-var sDeleteExpressionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteExpressionRequest, Members: &mDeleteExpressionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteExpressionRequest})
-var sDeleteExpressionRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteExpressionRequest_DomainName})
-var sDeleteExpressionRequest_ExpressionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpressionName", ID: &i_StandardName, Type: smithy.ShapeTypeString, Ext: &eDeleteExpressionRequest_ExpressionName})
-var sDeleteExpressionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteExpressionResponse, Members: &mDeleteExpressionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteExpressionResponse})
-var sDeleteExpressionResponse_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &iExpressionStatus, Members: &mExpressionStatus, Type: smithy.ShapeTypeStructure, Ext: &eDeleteExpressionResponse_Expression})
-var sDeleteIndexFieldRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIndexFieldRequest, Members: &mDeleteIndexFieldRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIndexFieldRequest})
-var sDeleteIndexFieldRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteIndexFieldRequest_DomainName})
-var sDeleteIndexFieldRequest_IndexFieldName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexFieldName", ID: &i_DynamicFieldName, Type: smithy.ShapeTypeString, Ext: &eDeleteIndexFieldRequest_IndexFieldName})
-var sDeleteIndexFieldResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIndexFieldResponse, Members: &mDeleteIndexFieldResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIndexFieldResponse})
-var sDeleteIndexFieldResponse_IndexField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexField", ID: &iIndexFieldStatus, Members: &mIndexFieldStatus, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIndexFieldResponse_IndexField})
-var sDeleteSuggesterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSuggesterRequest, Members: &mDeleteSuggesterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSuggesterRequest})
-var sDeleteSuggesterRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteSuggesterRequest_DomainName})
-var sDeleteSuggesterRequest_SuggesterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuggesterName", ID: &i_StandardName, Type: smithy.ShapeTypeString, Ext: &eDeleteSuggesterRequest_SuggesterName})
-var sDeleteSuggesterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSuggesterResponse, Members: &mDeleteSuggesterResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSuggesterResponse})
-var sDeleteSuggesterResponse_Suggester = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Suggester", ID: &iSuggesterStatus, Members: &mSuggesterStatus, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSuggesterResponse_Suggester})
-var sDescribeAnalysisSchemesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnalysisSchemesRequest, Members: &mDescribeAnalysisSchemesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnalysisSchemesRequest})
-var sDescribeAnalysisSchemesRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeAnalysisSchemesRequest_DomainName})
-var sDescribeAnalysisSchemesRequest_AnalysisSchemeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisSchemeNames", ID: &i_StandardNameList, Members: &m_StandardNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeAnalysisSchemesRequest_AnalysisSchemeNames})
-var sDescribeAnalysisSchemesRequest_Deployed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deployed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeAnalysisSchemesRequest_Deployed})
-var sDescribeAnalysisSchemesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnalysisSchemesResponse, Members: &mDescribeAnalysisSchemesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnalysisSchemesResponse})
-var sDescribeAnalysisSchemesResponse_AnalysisSchemes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisSchemes", ID: &i_AnalysisSchemeStatusList, Members: &m_AnalysisSchemeStatusList, Type: smithy.ShapeTypeList, Ext: &eDescribeAnalysisSchemesResponse_AnalysisSchemes})
-var sDescribeAvailabilityOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAvailabilityOptionsRequest, Members: &mDescribeAvailabilityOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAvailabilityOptionsRequest})
-var sDescribeAvailabilityOptionsRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeAvailabilityOptionsRequest_DomainName})
-var sDescribeAvailabilityOptionsRequest_Deployed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deployed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeAvailabilityOptionsRequest_Deployed})
-var sDescribeAvailabilityOptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAvailabilityOptionsResponse, Members: &mDescribeAvailabilityOptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAvailabilityOptionsResponse})
-var sDescribeAvailabilityOptionsResponse_AvailabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityOptions", ID: &iAvailabilityOptionsStatus, Members: &mAvailabilityOptionsStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAvailabilityOptionsResponse_AvailabilityOptions})
-var sDescribeDomainEndpointOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainEndpointOptionsRequest, Members: &mDescribeDomainEndpointOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainEndpointOptionsRequest})
-var sDescribeDomainEndpointOptionsRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeDomainEndpointOptionsRequest_DomainName})
-var sDescribeDomainEndpointOptionsRequest_Deployed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deployed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeDomainEndpointOptionsRequest_Deployed})
-var sDescribeDomainEndpointOptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainEndpointOptionsResponse, Members: &mDescribeDomainEndpointOptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainEndpointOptionsResponse})
-var sDescribeDomainEndpointOptionsResponse_DomainEndpointOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainEndpointOptions", ID: &iDomainEndpointOptionsStatus, Members: &mDomainEndpointOptionsStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainEndpointOptionsResponse_DomainEndpointOptions})
-var sDescribeDomainsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainsRequest, Members: &mDescribeDomainsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainsRequest})
-var sDescribeDomainsRequest_DomainNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainNames", ID: &i_DomainNameList, Members: &m_DomainNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeDomainsRequest_DomainNames})
-var sDescribeDomainsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainsResponse, Members: &mDescribeDomainsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainsResponse})
-var sDescribeDomainsResponse_DomainStatusList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainStatusList", ID: &i_DomainStatusList, Members: &m_DomainStatusList, Type: smithy.ShapeTypeList, Ext: &eDescribeDomainsResponse_DomainStatusList})
-var sDescribeExpressionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeExpressionsRequest, Members: &mDescribeExpressionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeExpressionsRequest})
-var sDescribeExpressionsRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeExpressionsRequest_DomainName})
-var sDescribeExpressionsRequest_ExpressionNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpressionNames", ID: &i_StandardNameList, Members: &m_StandardNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeExpressionsRequest_ExpressionNames})
-var sDescribeExpressionsRequest_Deployed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deployed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeExpressionsRequest_Deployed})
-var sDescribeExpressionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeExpressionsResponse, Members: &mDescribeExpressionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeExpressionsResponse})
-var sDescribeExpressionsResponse_Expressions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expressions", ID: &i_ExpressionStatusList, Members: &m_ExpressionStatusList, Type: smithy.ShapeTypeList, Ext: &eDescribeExpressionsResponse_Expressions})
-var sDescribeIndexFieldsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIndexFieldsRequest, Members: &mDescribeIndexFieldsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIndexFieldsRequest})
-var sDescribeIndexFieldsRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeIndexFieldsRequest_DomainName})
-var sDescribeIndexFieldsRequest_FieldNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldNames", ID: &i_DynamicFieldNameList, Members: &m_DynamicFieldNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeIndexFieldsRequest_FieldNames})
-var sDescribeIndexFieldsRequest_Deployed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deployed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeIndexFieldsRequest_Deployed})
-var sDescribeIndexFieldsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIndexFieldsResponse, Members: &mDescribeIndexFieldsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIndexFieldsResponse})
-var sDescribeIndexFieldsResponse_IndexFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexFields", ID: &i_IndexFieldStatusList, Members: &m_IndexFieldStatusList, Type: smithy.ShapeTypeList, Ext: &eDescribeIndexFieldsResponse_IndexFields})
-var sDescribeScalingParametersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScalingParametersRequest, Members: &mDescribeScalingParametersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScalingParametersRequest})
-var sDescribeScalingParametersRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeScalingParametersRequest_DomainName})
-var sDescribeScalingParametersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScalingParametersResponse, Members: &mDescribeScalingParametersResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScalingParametersResponse})
-var sDescribeScalingParametersResponse_ScalingParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingParameters", ID: &iScalingParametersStatus, Members: &mScalingParametersStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScalingParametersResponse_ScalingParameters})
-var sDescribeServiceAccessPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceAccessPoliciesRequest, Members: &mDescribeServiceAccessPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceAccessPoliciesRequest})
-var sDescribeServiceAccessPoliciesRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeServiceAccessPoliciesRequest_DomainName})
-var sDescribeServiceAccessPoliciesRequest_Deployed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deployed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeServiceAccessPoliciesRequest_Deployed})
-var sDescribeServiceAccessPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceAccessPoliciesResponse, Members: &mDescribeServiceAccessPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceAccessPoliciesResponse})
-var sDescribeServiceAccessPoliciesResponse_AccessPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPolicies", ID: &iAccessPoliciesStatus, Members: &mAccessPoliciesStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceAccessPoliciesResponse_AccessPolicies})
-var sDescribeSuggestersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSuggestersRequest, Members: &mDescribeSuggestersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSuggestersRequest})
-var sDescribeSuggestersRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeSuggestersRequest_DomainName})
-var sDescribeSuggestersRequest_SuggesterNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuggesterNames", ID: &i_StandardNameList, Members: &m_StandardNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeSuggestersRequest_SuggesterNames})
-var sDescribeSuggestersRequest_Deployed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deployed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeSuggestersRequest_Deployed})
-var sDescribeSuggestersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSuggestersResponse, Members: &mDescribeSuggestersResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSuggestersResponse})
-var sDescribeSuggestersResponse_Suggesters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Suggesters", ID: &i_SuggesterStatusList, Members: &m_SuggesterStatusList, Type: smithy.ShapeTypeList, Ext: &eDescribeSuggestersResponse_Suggesters})
-var sIndexDocumentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndexDocumentsRequest, Members: &mIndexDocumentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eIndexDocumentsRequest})
-var sIndexDocumentsRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eIndexDocumentsRequest_DomainName})
-var sIndexDocumentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndexDocumentsResponse, Members: &mIndexDocumentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eIndexDocumentsResponse})
-var sIndexDocumentsResponse_FieldNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldNames", ID: &i_FieldNameList, Members: &m_FieldNameList, Type: smithy.ShapeTypeList, Ext: &eIndexDocumentsResponse_FieldNames})
-var sListDomainNamesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainNamesResponse, Members: &mListDomainNamesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDomainNamesResponse})
-var sListDomainNamesResponse_DomainNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainNames", ID: &i_DomainNameMap, Members: &m_DomainNameMap, Type: smithy.ShapeTypeMap, Ext: &eListDomainNamesResponse_DomainNames})
-var sUpdateAvailabilityOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAvailabilityOptionsRequest, Members: &mUpdateAvailabilityOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAvailabilityOptionsRequest})
-var sUpdateAvailabilityOptionsRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateAvailabilityOptionsRequest_DomainName})
-var sUpdateAvailabilityOptionsRequest_MultiAZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiAZ", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateAvailabilityOptionsRequest_MultiAZ})
-var sUpdateAvailabilityOptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAvailabilityOptionsResponse, Members: &mUpdateAvailabilityOptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAvailabilityOptionsResponse})
-var sUpdateAvailabilityOptionsResponse_AvailabilityOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityOptions", ID: &iAvailabilityOptionsStatus, Members: &mAvailabilityOptionsStatus, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAvailabilityOptionsResponse_AvailabilityOptions})
-var sUpdateDomainEndpointOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainEndpointOptionsRequest, Members: &mUpdateDomainEndpointOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainEndpointOptionsRequest})
-var sUpdateDomainEndpointOptionsRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainEndpointOptionsRequest_DomainName})
-var sUpdateDomainEndpointOptionsRequest_DomainEndpointOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainEndpointOptions", ID: &iDomainEndpointOptions, Members: &mDomainEndpointOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainEndpointOptionsRequest_DomainEndpointOptions})
-var sUpdateDomainEndpointOptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainEndpointOptionsResponse, Members: &mUpdateDomainEndpointOptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainEndpointOptionsResponse})
-var sUpdateDomainEndpointOptionsResponse_DomainEndpointOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainEndpointOptions", ID: &iDomainEndpointOptionsStatus, Members: &mDomainEndpointOptionsStatus, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainEndpointOptionsResponse_DomainEndpointOptions})
-var sUpdateScalingParametersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScalingParametersRequest, Members: &mUpdateScalingParametersRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScalingParametersRequest})
-var sUpdateScalingParametersRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateScalingParametersRequest_DomainName})
-var sUpdateScalingParametersRequest_ScalingParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingParameters", ID: &iScalingParameters, Members: &mScalingParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScalingParametersRequest_ScalingParameters})
-var sUpdateScalingParametersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScalingParametersResponse, Members: &mUpdateScalingParametersResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScalingParametersResponse})
-var sUpdateScalingParametersResponse_ScalingParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingParameters", ID: &iScalingParametersStatus, Members: &mScalingParametersStatus, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScalingParametersResponse_ScalingParameters})
-var sUpdateServiceAccessPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceAccessPoliciesRequest, Members: &mUpdateServiceAccessPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceAccessPoliciesRequest})
-var sUpdateServiceAccessPoliciesRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceAccessPoliciesRequest_DomainName})
-var sUpdateServiceAccessPoliciesRequest_AccessPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPolicies", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceAccessPoliciesRequest_AccessPolicies})
-var sUpdateServiceAccessPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceAccessPoliciesResponse, Members: &mUpdateServiceAccessPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceAccessPoliciesResponse})
-var sUpdateServiceAccessPoliciesResponse_AccessPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPolicies", ID: &iAccessPoliciesStatus, Members: &mAccessPoliciesStatus, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceAccessPoliciesResponse_AccessPolicies})
-
-var BuildSuggesters = &sBuildSuggesters
-
-var CreateDomain = &sCreateDomain
-
-var DefineAnalysisScheme = &sDefineAnalysisScheme
-
-var DefineExpression = &sDefineExpression
-
-var DefineIndexField = &sDefineIndexField
-
-var DefineSuggester = &sDefineSuggester
-
-var DeleteAnalysisScheme = &sDeleteAnalysisScheme
-
-var DeleteDomain = &sDeleteDomain
-
-var DeleteExpression = &sDeleteExpression
-
-var DeleteIndexField = &sDeleteIndexField
-
-var DeleteSuggester = &sDeleteSuggester
-
-var DescribeAnalysisSchemes = &sDescribeAnalysisSchemes
-
-var DescribeAvailabilityOptions = &sDescribeAvailabilityOptions
-
-var DescribeDomainEndpointOptions = &sDescribeDomainEndpointOptions
-
-var DescribeDomains = &sDescribeDomains
-
-var DescribeExpressions = &sDescribeExpressions
-
-var DescribeIndexFields = &sDescribeIndexFields
-
-var DescribeScalingParameters = &sDescribeScalingParameters
-
-var DescribeServiceAccessPolicies = &sDescribeServiceAccessPolicies
-
-var DescribeSuggesters = &sDescribeSuggesters
-
-var IndexDocuments = &sIndexDocuments
-
-var ListDomainNames = &sListDomainNames
-
-var UpdateAvailabilityOptions = &sUpdateAvailabilityOptions
-
-var UpdateDomainEndpointOptions = &sUpdateDomainEndpointOptions
-
-var UpdateScalingParameters = &sUpdateScalingParameters
-
-var UpdateServiceAccessPolicies = &sUpdateServiceAccessPolicies
-
-var _A9SearchCloudConfigService2013 = &s_A9SearchCloudConfigService2013
-
-var AccessPoliciesStatus = &sAccessPoliciesStatus
-var AccessPoliciesStatus_Options = &sAccessPoliciesStatus_Options
-var AccessPoliciesStatus_Status = &sAccessPoliciesStatus_Status
-
-var AlgorithmicStemming = &sAlgorithmicStemming
-var AlgorithmicStemming_none = &sAlgorithmicStemming_none
-var AlgorithmicStemming_minimal = &sAlgorithmicStemming_minimal
-var AlgorithmicStemming_light = &sAlgorithmicStemming_light
-var AlgorithmicStemming_full = &sAlgorithmicStemming_full
-
-var AnalysisOptions = &sAnalysisOptions
-var AnalysisOptions_Synonyms = &sAnalysisOptions_Synonyms
-var AnalysisOptions_Stopwords = &sAnalysisOptions_Stopwords
-var AnalysisOptions_StemmingDictionary = &sAnalysisOptions_StemmingDictionary
-var AnalysisOptions_JapaneseTokenizationDictionary = &sAnalysisOptions_JapaneseTokenizationDictionary
-var AnalysisOptions_AlgorithmicStemming = &sAnalysisOptions_AlgorithmicStemming
-
-var AnalysisScheme = &sAnalysisScheme
-var AnalysisScheme_AnalysisSchemeName = &sAnalysisScheme_AnalysisSchemeName
-var AnalysisScheme_AnalysisSchemeLanguage = &sAnalysisScheme_AnalysisSchemeLanguage
-var AnalysisScheme_AnalysisOptions = &sAnalysisScheme_AnalysisOptions
-
-var AnalysisSchemeLanguage = &sAnalysisSchemeLanguage
-var AnalysisSchemeLanguage_ar = &sAnalysisSchemeLanguage_ar
-var AnalysisSchemeLanguage_bg = &sAnalysisSchemeLanguage_bg
-var AnalysisSchemeLanguage_ca = &sAnalysisSchemeLanguage_ca
-var AnalysisSchemeLanguage_cs = &sAnalysisSchemeLanguage_cs
-var AnalysisSchemeLanguage_da = &sAnalysisSchemeLanguage_da
-var AnalysisSchemeLanguage_de = &sAnalysisSchemeLanguage_de
-var AnalysisSchemeLanguage_el = &sAnalysisSchemeLanguage_el
-var AnalysisSchemeLanguage_en = &sAnalysisSchemeLanguage_en
-var AnalysisSchemeLanguage_es = &sAnalysisSchemeLanguage_es
-var AnalysisSchemeLanguage_eu = &sAnalysisSchemeLanguage_eu
-var AnalysisSchemeLanguage_fa = &sAnalysisSchemeLanguage_fa
-var AnalysisSchemeLanguage_fi = &sAnalysisSchemeLanguage_fi
-var AnalysisSchemeLanguage_fr = &sAnalysisSchemeLanguage_fr
-var AnalysisSchemeLanguage_ga = &sAnalysisSchemeLanguage_ga
-var AnalysisSchemeLanguage_gl = &sAnalysisSchemeLanguage_gl
-var AnalysisSchemeLanguage_he = &sAnalysisSchemeLanguage_he
-var AnalysisSchemeLanguage_hi = &sAnalysisSchemeLanguage_hi
-var AnalysisSchemeLanguage_hu = &sAnalysisSchemeLanguage_hu
-var AnalysisSchemeLanguage_hy = &sAnalysisSchemeLanguage_hy
-var AnalysisSchemeLanguage_id = &sAnalysisSchemeLanguage_id
-var AnalysisSchemeLanguage_it = &sAnalysisSchemeLanguage_it
-var AnalysisSchemeLanguage_ja = &sAnalysisSchemeLanguage_ja
-var AnalysisSchemeLanguage_ko = &sAnalysisSchemeLanguage_ko
-var AnalysisSchemeLanguage_lv = &sAnalysisSchemeLanguage_lv
-var AnalysisSchemeLanguage_mul = &sAnalysisSchemeLanguage_mul
-var AnalysisSchemeLanguage_nl = &sAnalysisSchemeLanguage_nl
-var AnalysisSchemeLanguage_no = &sAnalysisSchemeLanguage_no
-var AnalysisSchemeLanguage_pt = &sAnalysisSchemeLanguage_pt
-var AnalysisSchemeLanguage_ro = &sAnalysisSchemeLanguage_ro
-var AnalysisSchemeLanguage_ru = &sAnalysisSchemeLanguage_ru
-var AnalysisSchemeLanguage_sv = &sAnalysisSchemeLanguage_sv
-var AnalysisSchemeLanguage_th = &sAnalysisSchemeLanguage_th
-var AnalysisSchemeLanguage_tr = &sAnalysisSchemeLanguage_tr
-var AnalysisSchemeLanguage_zh_Hans = &sAnalysisSchemeLanguage_zh_Hans
-var AnalysisSchemeLanguage_zh_Hant = &sAnalysisSchemeLanguage_zh_Hant
-
-var AnalysisSchemeStatus = &sAnalysisSchemeStatus
-var AnalysisSchemeStatus_Options = &sAnalysisSchemeStatus_Options
-var AnalysisSchemeStatus_Status = &sAnalysisSchemeStatus_Status
-
-var _AnalysisSchemeStatusList = &s_AnalysisSchemeStatusList
-var _AnalysisSchemeStatusList_member = &s_AnalysisSchemeStatusList_member
-
-var _APIVersion = &s_APIVersion
-
-var _ARN = &s_ARN
-
-var AvailabilityOptionsStatus = &sAvailabilityOptionsStatus
-var AvailabilityOptionsStatus_Options = &sAvailabilityOptionsStatus_Options
-var AvailabilityOptionsStatus_Status = &sAvailabilityOptionsStatus_Status
-
-var BaseException = &sBaseException
-var BaseException_Code = &sBaseException_Code
-var BaseException_Message = &sBaseException_Message
-
-var _Boolean = &s_Boolean
-
-var DateArrayOptions = &sDateArrayOptions
-var DateArrayOptions_DefaultValue = &sDateArrayOptions_DefaultValue
-var DateArrayOptions_SourceFields = &sDateArrayOptions_SourceFields
-var DateArrayOptions_FacetEnabled = &sDateArrayOptions_FacetEnabled
-var DateArrayOptions_SearchEnabled = &sDateArrayOptions_SearchEnabled
-var DateArrayOptions_ReturnEnabled = &sDateArrayOptions_ReturnEnabled
-
-var DateOptions = &sDateOptions
-var DateOptions_DefaultValue = &sDateOptions_DefaultValue
-var DateOptions_SourceField = &sDateOptions_SourceField
-var DateOptions_FacetEnabled = &sDateOptions_FacetEnabled
-var DateOptions_SearchEnabled = &sDateOptions_SearchEnabled
-var DateOptions_ReturnEnabled = &sDateOptions_ReturnEnabled
-var DateOptions_SortEnabled = &sDateOptions_SortEnabled
-
-var DisabledOperationException = &sDisabledOperationException
-var DisabledOperationException_Code = &sDisabledOperationException_Code
-var DisabledOperationException_Message = &sDisabledOperationException_Message
-
-var DocumentSuggesterOptions = &sDocumentSuggesterOptions
-var DocumentSuggesterOptions_SourceField = &sDocumentSuggesterOptions_SourceField
-var DocumentSuggesterOptions_FuzzyMatching = &sDocumentSuggesterOptions_FuzzyMatching
-var DocumentSuggesterOptions_SortExpression = &sDocumentSuggesterOptions_SortExpression
-
-var DomainEndpointOptions = &sDomainEndpointOptions
-var DomainEndpointOptions_EnforceHTTPS = &sDomainEndpointOptions_EnforceHTTPS
-var DomainEndpointOptions_TLSSecurityPolicy = &sDomainEndpointOptions_TLSSecurityPolicy
-
-var DomainEndpointOptionsStatus = &sDomainEndpointOptionsStatus
-var DomainEndpointOptionsStatus_Options = &sDomainEndpointOptionsStatus_Options
-var DomainEndpointOptionsStatus_Status = &sDomainEndpointOptionsStatus_Status
-
-var _DomainId = &s_DomainId
-
-var _DomainName = &s_DomainName
-
-var _DomainNameList = &s_DomainNameList
-var _DomainNameList_member = &s_DomainNameList_member
-
-var _DomainNameMap = &s_DomainNameMap
-var _DomainNameMap_key = &s_DomainNameMap_key
-var _DomainNameMap_value = &s_DomainNameMap_value
-
-var DomainStatus = &sDomainStatus
-var DomainStatus_DomainId = &sDomainStatus_DomainId
-var DomainStatus_DomainName = &sDomainStatus_DomainName
-var DomainStatus_ARN = &sDomainStatus_ARN
-var DomainStatus_Created = &sDomainStatus_Created
-var DomainStatus_Deleted = &sDomainStatus_Deleted
-var DomainStatus_DocService = &sDomainStatus_DocService
-var DomainStatus_SearchService = &sDomainStatus_SearchService
-var DomainStatus_RequiresIndexDocuments = &sDomainStatus_RequiresIndexDocuments
-var DomainStatus_Processing = &sDomainStatus_Processing
-var DomainStatus_SearchInstanceType = &sDomainStatus_SearchInstanceType
-var DomainStatus_SearchPartitionCount = &sDomainStatus_SearchPartitionCount
-var DomainStatus_SearchInstanceCount = &sDomainStatus_SearchInstanceCount
-var DomainStatus_Limits = &sDomainStatus_Limits
-
-var _DomainStatusList = &s_DomainStatusList
-var _DomainStatusList_member = &s_DomainStatusList_member
-
-var _Double = &s_Double
-
-var DoubleArrayOptions = &sDoubleArrayOptions
-var DoubleArrayOptions_DefaultValue = &sDoubleArrayOptions_DefaultValue
-var DoubleArrayOptions_SourceFields = &sDoubleArrayOptions_SourceFields
-var DoubleArrayOptions_FacetEnabled = &sDoubleArrayOptions_FacetEnabled
-var DoubleArrayOptions_SearchEnabled = &sDoubleArrayOptions_SearchEnabled
-var DoubleArrayOptions_ReturnEnabled = &sDoubleArrayOptions_ReturnEnabled
-
-var DoubleOptions = &sDoubleOptions
-var DoubleOptions_DefaultValue = &sDoubleOptions_DefaultValue
-var DoubleOptions_SourceField = &sDoubleOptions_SourceField
-var DoubleOptions_FacetEnabled = &sDoubleOptions_FacetEnabled
-var DoubleOptions_SearchEnabled = &sDoubleOptions_SearchEnabled
-var DoubleOptions_ReturnEnabled = &sDoubleOptions_ReturnEnabled
-var DoubleOptions_SortEnabled = &sDoubleOptions_SortEnabled
-
-var _DynamicFieldName = &s_DynamicFieldName
-
-var _DynamicFieldNameList = &s_DynamicFieldNameList
-var _DynamicFieldNameList_member = &s_DynamicFieldNameList_member
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var Expression = &sExpression
-var Expression_ExpressionName = &sExpression_ExpressionName
-var Expression_ExpressionValue = &sExpression_ExpressionValue
-
-var ExpressionStatus = &sExpressionStatus
-var ExpressionStatus_Options = &sExpressionStatus_Options
-var ExpressionStatus_Status = &sExpressionStatus_Status
-
-var _ExpressionStatusList = &s_ExpressionStatusList
-var _ExpressionStatusList_member = &s_ExpressionStatusList_member
-
-var _ExpressionValue = &s_ExpressionValue
-
-var _FieldName = &s_FieldName
-
-var _FieldNameCommaList = &s_FieldNameCommaList
-
-var _FieldNameList = &s_FieldNameList
-var _FieldNameList_member = &s_FieldNameList_member
-
-var _FieldValue = &s_FieldValue
-
-var IndexField = &sIndexField
-var IndexField_IndexFieldName = &sIndexField_IndexFieldName
-var IndexField_IndexFieldType = &sIndexField_IndexFieldType
-var IndexField_IntOptions = &sIndexField_IntOptions
-var IndexField_DoubleOptions = &sIndexField_DoubleOptions
-var IndexField_LiteralOptions = &sIndexField_LiteralOptions
-var IndexField_TextOptions = &sIndexField_TextOptions
-var IndexField_DateOptions = &sIndexField_DateOptions
-var IndexField_LatLonOptions = &sIndexField_LatLonOptions
-var IndexField_IntArrayOptions = &sIndexField_IntArrayOptions
-var IndexField_DoubleArrayOptions = &sIndexField_DoubleArrayOptions
-var IndexField_LiteralArrayOptions = &sIndexField_LiteralArrayOptions
-var IndexField_TextArrayOptions = &sIndexField_TextArrayOptions
-var IndexField_DateArrayOptions = &sIndexField_DateArrayOptions
-
-var IndexFieldStatus = &sIndexFieldStatus
-var IndexFieldStatus_Options = &sIndexFieldStatus_Options
-var IndexFieldStatus_Status = &sIndexFieldStatus_Status
-
-var _IndexFieldStatusList = &s_IndexFieldStatusList
-var _IndexFieldStatusList_member = &s_IndexFieldStatusList_member
-
-var IndexFieldType = &sIndexFieldType
-var IndexFieldType_int = &sIndexFieldType_int
-var IndexFieldType_double = &sIndexFieldType_double
-var IndexFieldType_literal = &sIndexFieldType_literal
-var IndexFieldType_text = &sIndexFieldType_text
-var IndexFieldType_date = &sIndexFieldType_date
-var IndexFieldType_latlon = &sIndexFieldType_latlon
-var IndexFieldType_int_array = &sIndexFieldType_int_array
-var IndexFieldType_double_array = &sIndexFieldType_double_array
-var IndexFieldType_literal_array = &sIndexFieldType_literal_array
-var IndexFieldType_text_array = &sIndexFieldType_text_array
-var IndexFieldType_date_array = &sIndexFieldType_date_array
-
-var _InstanceCount = &s_InstanceCount
-
-var IntArrayOptions = &sIntArrayOptions
-var IntArrayOptions_DefaultValue = &sIntArrayOptions_DefaultValue
-var IntArrayOptions_SourceFields = &sIntArrayOptions_SourceFields
-var IntArrayOptions_FacetEnabled = &sIntArrayOptions_FacetEnabled
-var IntArrayOptions_SearchEnabled = &sIntArrayOptions_SearchEnabled
-var IntArrayOptions_ReturnEnabled = &sIntArrayOptions_ReturnEnabled
-
-var InternalException = &sInternalException
-var InternalException_Code = &sInternalException_Code
-var InternalException_Message = &sInternalException_Message
-
-var IntOptions = &sIntOptions
-var IntOptions_DefaultValue = &sIntOptions_DefaultValue
-var IntOptions_SourceField = &sIntOptions_SourceField
-var IntOptions_FacetEnabled = &sIntOptions_FacetEnabled
-var IntOptions_SearchEnabled = &sIntOptions_SearchEnabled
-var IntOptions_ReturnEnabled = &sIntOptions_ReturnEnabled
-var IntOptions_SortEnabled = &sIntOptions_SortEnabled
-
-var InvalidTypeException = &sInvalidTypeException
-var InvalidTypeException_Code = &sInvalidTypeException_Code
-var InvalidTypeException_Message = &sInvalidTypeException_Message
-
-var LatLonOptions = &sLatLonOptions
-var LatLonOptions_DefaultValue = &sLatLonOptions_DefaultValue
-var LatLonOptions_SourceField = &sLatLonOptions_SourceField
-var LatLonOptions_FacetEnabled = &sLatLonOptions_FacetEnabled
-var LatLonOptions_SearchEnabled = &sLatLonOptions_SearchEnabled
-var LatLonOptions_ReturnEnabled = &sLatLonOptions_ReturnEnabled
-var LatLonOptions_SortEnabled = &sLatLonOptions_SortEnabled
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Code = &sLimitExceededException_Code
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var Limits = &sLimits
-var Limits_MaximumReplicationCount = &sLimits_MaximumReplicationCount
-var Limits_MaximumPartitionCount = &sLimits_MaximumPartitionCount
-
-var LiteralArrayOptions = &sLiteralArrayOptions
-var LiteralArrayOptions_DefaultValue = &sLiteralArrayOptions_DefaultValue
-var LiteralArrayOptions_SourceFields = &sLiteralArrayOptions_SourceFields
-var LiteralArrayOptions_FacetEnabled = &sLiteralArrayOptions_FacetEnabled
-var LiteralArrayOptions_SearchEnabled = &sLiteralArrayOptions_SearchEnabled
-var LiteralArrayOptions_ReturnEnabled = &sLiteralArrayOptions_ReturnEnabled
-
-var LiteralOptions = &sLiteralOptions
-var LiteralOptions_DefaultValue = &sLiteralOptions_DefaultValue
-var LiteralOptions_SourceField = &sLiteralOptions_SourceField
-var LiteralOptions_FacetEnabled = &sLiteralOptions_FacetEnabled
-var LiteralOptions_SearchEnabled = &sLiteralOptions_SearchEnabled
-var LiteralOptions_ReturnEnabled = &sLiteralOptions_ReturnEnabled
-var LiteralOptions_SortEnabled = &sLiteralOptions_SortEnabled
-
-var _Long = &s_Long
-
-var _MaximumPartitionCount = &s_MaximumPartitionCount
-
-var _MaximumReplicationCount = &s_MaximumReplicationCount
-
-var _MultiAZ = &s_MultiAZ
-
-var OptionState = &sOptionState
-var OptionState_RequiresIndexDocuments = &sOptionState_RequiresIndexDocuments
-var OptionState_Processing = &sOptionState_Processing
-var OptionState_Active = &sOptionState_Active
-var OptionState_FailedToValidate = &sOptionState_FailedToValidate
-
-var OptionStatus = &sOptionStatus
-var OptionStatus_CreationDate = &sOptionStatus_CreationDate
-var OptionStatus_UpdateDate = &sOptionStatus_UpdateDate
-var OptionStatus_UpdateVersion = &sOptionStatus_UpdateVersion
-var OptionStatus_State = &sOptionStatus_State
-var OptionStatus_PendingDeletion = &sOptionStatus_PendingDeletion
-
-var _PartitionCount = &s_PartitionCount
-
-var PartitionInstanceType = &sPartitionInstanceType
-var PartitionInstanceType_search_m1_small = &sPartitionInstanceType_search_m1_small
-var PartitionInstanceType_search_m1_large = &sPartitionInstanceType_search_m1_large
-var PartitionInstanceType_search_m2_xlarge = &sPartitionInstanceType_search_m2_xlarge
-var PartitionInstanceType_search_m2_2xlarge = &sPartitionInstanceType_search_m2_2xlarge
-var PartitionInstanceType_search_m3_medium = &sPartitionInstanceType_search_m3_medium
-var PartitionInstanceType_search_m3_large = &sPartitionInstanceType_search_m3_large
-var PartitionInstanceType_search_m3_xlarge = &sPartitionInstanceType_search_m3_xlarge
-var PartitionInstanceType_search_m3_2xlarge = &sPartitionInstanceType_search_m3_2xlarge
-var PartitionInstanceType_search_small = &sPartitionInstanceType_search_small
-var PartitionInstanceType_search_medium = &sPartitionInstanceType_search_medium
-var PartitionInstanceType_search_large = &sPartitionInstanceType_search_large
-var PartitionInstanceType_search_xlarge = &sPartitionInstanceType_search_xlarge
-var PartitionInstanceType_search_2xlarge = &sPartitionInstanceType_search_2xlarge
-var PartitionInstanceType_search_previousgeneration_small = &sPartitionInstanceType_search_previousgeneration_small
-var PartitionInstanceType_search_previousgeneration_large = &sPartitionInstanceType_search_previousgeneration_large
-var PartitionInstanceType_search_previousgeneration_xlarge = &sPartitionInstanceType_search_previousgeneration_xlarge
-var PartitionInstanceType_search_previousgeneration_2xlarge = &sPartitionInstanceType_search_previousgeneration_2xlarge
-
-var _PolicyDocument = &s_PolicyDocument
-
-var ResourceAlreadyExistsException = &sResourceAlreadyExistsException
-var ResourceAlreadyExistsException_Code = &sResourceAlreadyExistsException_Code
-var ResourceAlreadyExistsException_Message = &sResourceAlreadyExistsException_Message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Code = &sResourceNotFoundException_Code
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var ScalingParameters = &sScalingParameters
-var ScalingParameters_DesiredInstanceType = &sScalingParameters_DesiredInstanceType
-var ScalingParameters_DesiredReplicationCount = &sScalingParameters_DesiredReplicationCount
-var ScalingParameters_DesiredPartitionCount = &sScalingParameters_DesiredPartitionCount
-
-var ScalingParametersStatus = &sScalingParametersStatus
-var ScalingParametersStatus_Options = &sScalingParametersStatus_Options
-var ScalingParametersStatus_Status = &sScalingParametersStatus_Status
-
-var _SearchInstanceType = &s_SearchInstanceType
-
-var ServiceEndpoint = &sServiceEndpoint
-var ServiceEndpoint_Endpoint = &sServiceEndpoint_Endpoint
-
-var _ServiceUrl = &s_ServiceUrl
-
-var _StandardName = &s_StandardName
-
-var _StandardNameList = &s_StandardNameList
-var _StandardNameList_member = &s_StandardNameList_member
-
-var _String = &s_String
-
-var Suggester = &sSuggester
-var Suggester_SuggesterName = &sSuggester_SuggesterName
-var Suggester_DocumentSuggesterOptions = &sSuggester_DocumentSuggesterOptions
-
-var SuggesterFuzzyMatching = &sSuggesterFuzzyMatching
-var SuggesterFuzzyMatching_none = &sSuggesterFuzzyMatching_none
-var SuggesterFuzzyMatching_low = &sSuggesterFuzzyMatching_low
-var SuggesterFuzzyMatching_high = &sSuggesterFuzzyMatching_high
-
-var SuggesterStatus = &sSuggesterStatus
-var SuggesterStatus_Options = &sSuggesterStatus_Options
-var SuggesterStatus_Status = &sSuggesterStatus_Status
-
-var _SuggesterStatusList = &s_SuggesterStatusList
-var _SuggesterStatusList_member = &s_SuggesterStatusList_member
-
-var TextArrayOptions = &sTextArrayOptions
-var TextArrayOptions_DefaultValue = &sTextArrayOptions_DefaultValue
-var TextArrayOptions_SourceFields = &sTextArrayOptions_SourceFields
-var TextArrayOptions_ReturnEnabled = &sTextArrayOptions_ReturnEnabled
-var TextArrayOptions_HighlightEnabled = &sTextArrayOptions_HighlightEnabled
-var TextArrayOptions_AnalysisScheme = &sTextArrayOptions_AnalysisScheme
-
-var TextOptions = &sTextOptions
-var TextOptions_DefaultValue = &sTextOptions_DefaultValue
-var TextOptions_SourceField = &sTextOptions_SourceField
-var TextOptions_ReturnEnabled = &sTextOptions_ReturnEnabled
-var TextOptions_SortEnabled = &sTextOptions_SortEnabled
-var TextOptions_HighlightEnabled = &sTextOptions_HighlightEnabled
-var TextOptions_AnalysisScheme = &sTextOptions_AnalysisScheme
-
-var TLSSecurityPolicy = &sTLSSecurityPolicy
-var TLSSecurityPolicy_POLICY_MIN_TLS_1_0_2019_07 = &sTLSSecurityPolicy_POLICY_MIN_TLS_1_0_2019_07
-var TLSSecurityPolicy_POLICY_MIN_TLS_1_2_2019_07 = &sTLSSecurityPolicy_POLICY_MIN_TLS_1_2_2019_07
-
-var _UIntValue = &s_UIntValue
-
-var _UpdateTimestamp = &s_UpdateTimestamp
-
-var ValidationException = &sValidationException
-var ValidationException_Code = &sValidationException_Code
-var ValidationException_Message = &sValidationException_Message
-
-var _Word = &s_Word
-
-var BuildSuggestersRequest = &sBuildSuggestersRequest
-var BuildSuggestersRequest_DomainName = &sBuildSuggestersRequest_DomainName
-
-var BuildSuggestersResponse = &sBuildSuggestersResponse
-var BuildSuggestersResponse_FieldNames = &sBuildSuggestersResponse_FieldNames
-
-var CreateDomainRequest = &sCreateDomainRequest
-var CreateDomainRequest_DomainName = &sCreateDomainRequest_DomainName
-
-var CreateDomainResponse = &sCreateDomainResponse
-var CreateDomainResponse_DomainStatus = &sCreateDomainResponse_DomainStatus
-
-var DefineAnalysisSchemeRequest = &sDefineAnalysisSchemeRequest
-var DefineAnalysisSchemeRequest_DomainName = &sDefineAnalysisSchemeRequest_DomainName
-var DefineAnalysisSchemeRequest_AnalysisScheme = &sDefineAnalysisSchemeRequest_AnalysisScheme
-
-var DefineAnalysisSchemeResponse = &sDefineAnalysisSchemeResponse
-var DefineAnalysisSchemeResponse_AnalysisScheme = &sDefineAnalysisSchemeResponse_AnalysisScheme
-
-var DefineExpressionRequest = &sDefineExpressionRequest
-var DefineExpressionRequest_DomainName = &sDefineExpressionRequest_DomainName
-var DefineExpressionRequest_Expression = &sDefineExpressionRequest_Expression
-
-var DefineExpressionResponse = &sDefineExpressionResponse
-var DefineExpressionResponse_Expression = &sDefineExpressionResponse_Expression
-
-var DefineIndexFieldRequest = &sDefineIndexFieldRequest
-var DefineIndexFieldRequest_DomainName = &sDefineIndexFieldRequest_DomainName
-var DefineIndexFieldRequest_IndexField = &sDefineIndexFieldRequest_IndexField
-
-var DefineIndexFieldResponse = &sDefineIndexFieldResponse
-var DefineIndexFieldResponse_IndexField = &sDefineIndexFieldResponse_IndexField
-
-var DefineSuggesterRequest = &sDefineSuggesterRequest
-var DefineSuggesterRequest_DomainName = &sDefineSuggesterRequest_DomainName
-var DefineSuggesterRequest_Suggester = &sDefineSuggesterRequest_Suggester
-
-var DefineSuggesterResponse = &sDefineSuggesterResponse
-var DefineSuggesterResponse_Suggester = &sDefineSuggesterResponse_Suggester
-
-var DeleteAnalysisSchemeRequest = &sDeleteAnalysisSchemeRequest
-var DeleteAnalysisSchemeRequest_DomainName = &sDeleteAnalysisSchemeRequest_DomainName
-var DeleteAnalysisSchemeRequest_AnalysisSchemeName = &sDeleteAnalysisSchemeRequest_AnalysisSchemeName
-
-var DeleteAnalysisSchemeResponse = &sDeleteAnalysisSchemeResponse
-var DeleteAnalysisSchemeResponse_AnalysisScheme = &sDeleteAnalysisSchemeResponse_AnalysisScheme
-
-var DeleteDomainRequest = &sDeleteDomainRequest
-var DeleteDomainRequest_DomainName = &sDeleteDomainRequest_DomainName
-
-var DeleteDomainResponse = &sDeleteDomainResponse
-var DeleteDomainResponse_DomainStatus = &sDeleteDomainResponse_DomainStatus
-
-var DeleteExpressionRequest = &sDeleteExpressionRequest
-var DeleteExpressionRequest_DomainName = &sDeleteExpressionRequest_DomainName
-var DeleteExpressionRequest_ExpressionName = &sDeleteExpressionRequest_ExpressionName
-
-var DeleteExpressionResponse = &sDeleteExpressionResponse
-var DeleteExpressionResponse_Expression = &sDeleteExpressionResponse_Expression
-
-var DeleteIndexFieldRequest = &sDeleteIndexFieldRequest
-var DeleteIndexFieldRequest_DomainName = &sDeleteIndexFieldRequest_DomainName
-var DeleteIndexFieldRequest_IndexFieldName = &sDeleteIndexFieldRequest_IndexFieldName
-
-var DeleteIndexFieldResponse = &sDeleteIndexFieldResponse
-var DeleteIndexFieldResponse_IndexField = &sDeleteIndexFieldResponse_IndexField
-
-var DeleteSuggesterRequest = &sDeleteSuggesterRequest
-var DeleteSuggesterRequest_DomainName = &sDeleteSuggesterRequest_DomainName
-var DeleteSuggesterRequest_SuggesterName = &sDeleteSuggesterRequest_SuggesterName
-
-var DeleteSuggesterResponse = &sDeleteSuggesterResponse
-var DeleteSuggesterResponse_Suggester = &sDeleteSuggesterResponse_Suggester
-
-var DescribeAnalysisSchemesRequest = &sDescribeAnalysisSchemesRequest
-var DescribeAnalysisSchemesRequest_DomainName = &sDescribeAnalysisSchemesRequest_DomainName
-var DescribeAnalysisSchemesRequest_AnalysisSchemeNames = &sDescribeAnalysisSchemesRequest_AnalysisSchemeNames
-var DescribeAnalysisSchemesRequest_Deployed = &sDescribeAnalysisSchemesRequest_Deployed
-
-var DescribeAnalysisSchemesResponse = &sDescribeAnalysisSchemesResponse
-var DescribeAnalysisSchemesResponse_AnalysisSchemes = &sDescribeAnalysisSchemesResponse_AnalysisSchemes
-
-var DescribeAvailabilityOptionsRequest = &sDescribeAvailabilityOptionsRequest
-var DescribeAvailabilityOptionsRequest_DomainName = &sDescribeAvailabilityOptionsRequest_DomainName
-var DescribeAvailabilityOptionsRequest_Deployed = &sDescribeAvailabilityOptionsRequest_Deployed
-
-var DescribeAvailabilityOptionsResponse = &sDescribeAvailabilityOptionsResponse
-var DescribeAvailabilityOptionsResponse_AvailabilityOptions = &sDescribeAvailabilityOptionsResponse_AvailabilityOptions
-
-var DescribeDomainEndpointOptionsRequest = &sDescribeDomainEndpointOptionsRequest
-var DescribeDomainEndpointOptionsRequest_DomainName = &sDescribeDomainEndpointOptionsRequest_DomainName
-var DescribeDomainEndpointOptionsRequest_Deployed = &sDescribeDomainEndpointOptionsRequest_Deployed
-
-var DescribeDomainEndpointOptionsResponse = &sDescribeDomainEndpointOptionsResponse
-var DescribeDomainEndpointOptionsResponse_DomainEndpointOptions = &sDescribeDomainEndpointOptionsResponse_DomainEndpointOptions
-
-var DescribeDomainsRequest = &sDescribeDomainsRequest
-var DescribeDomainsRequest_DomainNames = &sDescribeDomainsRequest_DomainNames
-
-var DescribeDomainsResponse = &sDescribeDomainsResponse
-var DescribeDomainsResponse_DomainStatusList = &sDescribeDomainsResponse_DomainStatusList
-
-var DescribeExpressionsRequest = &sDescribeExpressionsRequest
-var DescribeExpressionsRequest_DomainName = &sDescribeExpressionsRequest_DomainName
-var DescribeExpressionsRequest_ExpressionNames = &sDescribeExpressionsRequest_ExpressionNames
-var DescribeExpressionsRequest_Deployed = &sDescribeExpressionsRequest_Deployed
-
-var DescribeExpressionsResponse = &sDescribeExpressionsResponse
-var DescribeExpressionsResponse_Expressions = &sDescribeExpressionsResponse_Expressions
-
-var DescribeIndexFieldsRequest = &sDescribeIndexFieldsRequest
-var DescribeIndexFieldsRequest_DomainName = &sDescribeIndexFieldsRequest_DomainName
-var DescribeIndexFieldsRequest_FieldNames = &sDescribeIndexFieldsRequest_FieldNames
-var DescribeIndexFieldsRequest_Deployed = &sDescribeIndexFieldsRequest_Deployed
-
-var DescribeIndexFieldsResponse = &sDescribeIndexFieldsResponse
-var DescribeIndexFieldsResponse_IndexFields = &sDescribeIndexFieldsResponse_IndexFields
-
-var DescribeScalingParametersRequest = &sDescribeScalingParametersRequest
-var DescribeScalingParametersRequest_DomainName = &sDescribeScalingParametersRequest_DomainName
-
-var DescribeScalingParametersResponse = &sDescribeScalingParametersResponse
-var DescribeScalingParametersResponse_ScalingParameters = &sDescribeScalingParametersResponse_ScalingParameters
-
-var DescribeServiceAccessPoliciesRequest = &sDescribeServiceAccessPoliciesRequest
-var DescribeServiceAccessPoliciesRequest_DomainName = &sDescribeServiceAccessPoliciesRequest_DomainName
-var DescribeServiceAccessPoliciesRequest_Deployed = &sDescribeServiceAccessPoliciesRequest_Deployed
-
-var DescribeServiceAccessPoliciesResponse = &sDescribeServiceAccessPoliciesResponse
-var DescribeServiceAccessPoliciesResponse_AccessPolicies = &sDescribeServiceAccessPoliciesResponse_AccessPolicies
-
-var DescribeSuggestersRequest = &sDescribeSuggestersRequest
-var DescribeSuggestersRequest_DomainName = &sDescribeSuggestersRequest_DomainName
-var DescribeSuggestersRequest_SuggesterNames = &sDescribeSuggestersRequest_SuggesterNames
-var DescribeSuggestersRequest_Deployed = &sDescribeSuggestersRequest_Deployed
-
-var DescribeSuggestersResponse = &sDescribeSuggestersResponse
-var DescribeSuggestersResponse_Suggesters = &sDescribeSuggestersResponse_Suggesters
-
-var IndexDocumentsRequest = &sIndexDocumentsRequest
-var IndexDocumentsRequest_DomainName = &sIndexDocumentsRequest_DomainName
-
-var IndexDocumentsResponse = &sIndexDocumentsResponse
-var IndexDocumentsResponse_FieldNames = &sIndexDocumentsResponse_FieldNames
-
-var ListDomainNamesResponse = &sListDomainNamesResponse
-var ListDomainNamesResponse_DomainNames = &sListDomainNamesResponse_DomainNames
-
-var UpdateAvailabilityOptionsRequest = &sUpdateAvailabilityOptionsRequest
-var UpdateAvailabilityOptionsRequest_DomainName = &sUpdateAvailabilityOptionsRequest_DomainName
-var UpdateAvailabilityOptionsRequest_MultiAZ = &sUpdateAvailabilityOptionsRequest_MultiAZ
-
-var UpdateAvailabilityOptionsResponse = &sUpdateAvailabilityOptionsResponse
-var UpdateAvailabilityOptionsResponse_AvailabilityOptions = &sUpdateAvailabilityOptionsResponse_AvailabilityOptions
-
-var UpdateDomainEndpointOptionsRequest = &sUpdateDomainEndpointOptionsRequest
-var UpdateDomainEndpointOptionsRequest_DomainName = &sUpdateDomainEndpointOptionsRequest_DomainName
-var UpdateDomainEndpointOptionsRequest_DomainEndpointOptions = &sUpdateDomainEndpointOptionsRequest_DomainEndpointOptions
-
-var UpdateDomainEndpointOptionsResponse = &sUpdateDomainEndpointOptionsResponse
-var UpdateDomainEndpointOptionsResponse_DomainEndpointOptions = &sUpdateDomainEndpointOptionsResponse_DomainEndpointOptions
-
-var UpdateScalingParametersRequest = &sUpdateScalingParametersRequest
-var UpdateScalingParametersRequest_DomainName = &sUpdateScalingParametersRequest_DomainName
-var UpdateScalingParametersRequest_ScalingParameters = &sUpdateScalingParametersRequest_ScalingParameters
-
-var UpdateScalingParametersResponse = &sUpdateScalingParametersResponse
-var UpdateScalingParametersResponse_ScalingParameters = &sUpdateScalingParametersResponse_ScalingParameters
-
-var UpdateServiceAccessPoliciesRequest = &sUpdateServiceAccessPoliciesRequest
-var UpdateServiceAccessPoliciesRequest_DomainName = &sUpdateServiceAccessPoliciesRequest_DomainName
-var UpdateServiceAccessPoliciesRequest_AccessPolicies = &sUpdateServiceAccessPoliciesRequest_AccessPolicies
-
-var UpdateServiceAccessPoliciesResponse = &sUpdateServiceAccessPoliciesResponse
-var UpdateServiceAccessPoliciesResponse_AccessPolicies = &sUpdateServiceAccessPoliciesResponse_AccessPolicies
-
-var A9SearchCloudConfigService2013 = &smithy.ServiceSchema{Schema: &s_A9SearchCloudConfigService2013, Version: "2013-01-01"}
+var sgU30 = s(&igU30, nil, nil, kO, &egU30)
+var stkBq = s(&itkBq, nil, nil, kO, &etkBq)
+var sDsfX = s(&iDsfX, nil, nil, kO, &eDsfX)
+var sSlx2 = s(&iSlx2, nil, nil, kO, &eSlx2)
+var s39L7 = s(&i39L7, nil, nil, kO, &e39L7)
+var sZlQo = s(&iZlQo, nil, nil, kO, &eZlQo)
+var sTc1J = s(&iTc1J, nil, nil, kO, &eTc1J)
+var saace = s(&iaace, nil, nil, kO, &eaace)
+var scHWZ = s(&icHWZ, nil, nil, kO, &ecHWZ)
+var sCj8Z = s(&iCj8Z, nil, nil, kO, &eCj8Z)
+var sqtfb = s(&iqtfb, nil, nil, kO, &eqtfb)
+var suObP = s(&iuObP, nil, nil, kO, &euObP)
+var sT1jr = s(&iT1jr, nil, nil, kO, &eT1jr)
+var sIAew = s(&iIAew, nil, nil, kO, &eIAew)
+var sgRzR = s(&igRzR, nil, nil, kO, &egRzR)
+var sy6xJ = s(&iy6xJ, nil, nil, kO, &ey6xJ)
+var sItEM = s(&iItEM, nil, nil, kO, &eItEM)
+var scyoq = s(&icyoq, nil, nil, kO, &ecyoq)
+var sXWw3 = s(&iXWw3, nil, nil, kO, &eXWw3)
+var sMpQh = s(&iMpQh, nil, nil, kO, &eMpQh)
+var s2gz0 = s(&i2gz0, nil, nil, kO, &e2gz0)
+var ssrNJ = s(&isrNJ, nil, nil, kO, &esrNJ)
+var sSCZt = s(&iSCZt, nil, nil, kO, &eSCZt)
+var sLlzr = s(&iLlzr, nil, nil, kO, &eLlzr)
+var sKfMi = s(&iKfMi, nil, nil, kO, &eKfMi)
+var sdyBg = s(&idyBg, nil, nil, kO, &edyBg)
+var sCUON = s(&iCUON, nil, &t1, kV, &eCUON)
+var sNiGO = s(&iNiGO, &mNiGO, nil, kT, &eNiGO)
+var swfQi = f("Options", &iYAeA, nil, nil, ks, &ewfQi)
+var sey0X = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eey0X)
+var suarJ = s(&iuarJ, &muarJ, nil, ke, &euarJ)
+var sa8go = f("none", &pUnit, nil, nil, kT, &ea8go)
+var sAapp = f("minimal", &pUnit, nil, nil, kT, &eAapp)
+var sD5YH = f("light", &pUnit, nil, nil, kT, &eD5YH)
+var sRctR = f("full", &pUnit, nil, nil, kT, &eRctR)
+var sSOE1 = s(&iSOE1, &mSOE1, nil, kT, &eSOE1)
+var sNx5H = f("Synonyms", &iLdlk, nil, nil, ks, &eNx5H)
+var seOhw = f("Stopwords", &iLdlk, nil, nil, ks, &eeOhw)
+var sa8Bv = f("StemmingDictionary", &iLdlk, nil, nil, ks, &ea8Bv)
+var sXpY7 = f("JapaneseTokenizationDictionary", &iLdlk, nil, nil, ks, &eXpY7)
+var s4eOO = f("AlgorithmicStemming", &iuarJ, &muarJ, nil, ke, &e4eOO)
+var s1R8x = s(&i1R8x, &m1R8x, nil, kT, &e1R8x)
+var sXHzE = f("AnalysisSchemeName", &iQaDc, nil, nil, ks, &eXHzE)
+var sy6oE = f("AnalysisSchemeLanguage", &i7J0H, &m7J0H, nil, ke, &ey6oE)
+var s9do9 = f("AnalysisOptions", &iSOE1, &mSOE1, nil, kT, &e9do9)
+var s7J0H = s(&i7J0H, &m7J0H, nil, ke, &e7J0H)
+var s0EVa = f("ar", &pUnit, nil, nil, kT, &e0EVa)
+var s8PiJ = f("bg", &pUnit, nil, nil, kT, &e8PiJ)
+var sw3WC = f("ca", &pUnit, nil, nil, kT, &ew3WC)
+var s7X3V = f("cs", &pUnit, nil, nil, kT, &e7X3V)
+var stm8U = f("da", &pUnit, nil, nil, kT, &etm8U)
+var sqLVd = f("de", &pUnit, nil, nil, kT, &eqLVd)
+var sN98S = f("el", &pUnit, nil, nil, kT, &eN98S)
+var sHTVN = f("en", &pUnit, nil, nil, kT, &eHTVN)
+var sSqvz = f("es", &pUnit, nil, nil, kT, &eSqvz)
+var sJzXi = f("eu", &pUnit, nil, nil, kT, &eJzXi)
+var spsPq = f("fa", &pUnit, nil, nil, kT, &epsPq)
+var sB3Ok = f("fi", &pUnit, nil, nil, kT, &eB3Ok)
+var sRiF7 = f("fr", &pUnit, nil, nil, kT, &eRiF7)
+var spnHO = f("ga", &pUnit, nil, nil, kT, &epnHO)
+var s2KaE = f("gl", &pUnit, nil, nil, kT, &e2KaE)
+var sVEDZ = f("he", &pUnit, nil, nil, kT, &eVEDZ)
+var sxGqK = f("hi", &pUnit, nil, nil, kT, &exGqK)
+var s9DTP = f("hu", &pUnit, nil, nil, kT, &e9DTP)
+var sr7yQ = f("hy", &pUnit, nil, nil, kT, &er7yQ)
+var s2DDU = f("id", &pUnit, nil, nil, kT, &e2DDU)
+var szIun = f("it", &pUnit, nil, nil, kT, &ezIun)
+var sQVX5 = f("ja", &pUnit, nil, nil, kT, &eQVX5)
+var sx50R = f("ko", &pUnit, nil, nil, kT, &ex50R)
+var svTYP = f("lv", &pUnit, nil, nil, kT, &evTYP)
+var soVze = f("mul", &pUnit, nil, nil, kT, &eoVze)
+var s5DSP = f("nl", &pUnit, nil, nil, kT, &e5DSP)
+var sVZRu = f("no", &pUnit, nil, nil, kT, &eVZRu)
+var suydG = f("pt", &pUnit, nil, nil, kT, &euydG)
+var sYFBc = f("ro", &pUnit, nil, nil, kT, &eYFBc)
+var sbZa5 = f("ru", &pUnit, nil, nil, kT, &ebZa5)
+var sewvZ = f("sv", &pUnit, nil, nil, kT, &eewvZ)
+var sWNvi = f("th", &pUnit, nil, nil, kT, &eWNvi)
+var scgUm = f("tr", &pUnit, nil, nil, kT, &ecgUm)
+var sZstt = f("zh_Hans", &pUnit, nil, nil, kT, &eZstt)
+var sliiT = f("zh_Hant", &pUnit, nil, nil, kT, &eliiT)
+var s6BnS = s(&i6BnS, &m6BnS, nil, kT, &e6BnS)
+var sP5YK = f("Options", &i1R8x, &m1R8x, nil, kT, &eP5YK)
+var sY2Rv = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eY2Rv)
+var sIavm = s(&iIavm, &mIavm, nil, kL, &eIavm)
+var sopFz = f("member", &i6BnS, &m6BnS, nil, kT, &eopFz)
+var sGSdu = s(&iGSdu, nil, nil, ks, &eGSdu)
+var sv8pW = s(&iv8pW, nil, nil, ks, &ev8pW)
+var sArTA = s(&iArTA, &mArTA, nil, kT, &eArTA)
+var sXiyF = f("Options", &iVYxx, nil, nil, kz, &eXiyF)
+var s0N6I = f("Status", &iYQ2c, &mYQ2c, nil, kT, &e0N6I)
+var s5ViY = s(&i5ViY, &m5ViY, &t2, kT, &e5ViY)
+var sYFlB = f("Code", &iw8IN, nil, nil, ks, &eYFlB)
+var sn1eD = f("Message", &iuPT3, nil, nil, ks, &en1eD)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sHeaM = s(&iHeaM, &mHeaM, nil, kT, &eHeaM)
+var s31KE = f("DefaultValue", &iFbAd, nil, nil, ks, &e31KE)
+var sJlU2 = f("SourceFields", &iSywK, nil, nil, ks, &eJlU2)
+var shQEM = f("FacetEnabled", &iQ92R, nil, nil, kz, &ehQEM)
+var sURHh = f("SearchEnabled", &iQ92R, nil, nil, kz, &eURHh)
+var sgOhs = f("ReturnEnabled", &iQ92R, nil, nil, kz, &egOhs)
+var shd7k = s(&ihd7k, &mhd7k, nil, kT, &ehd7k)
+var sx3zJ = f("DefaultValue", &iFbAd, nil, nil, ks, &ex3zJ)
+var soSlE = f("SourceField", &isd5f, nil, nil, ks, &eoSlE)
+var sy5Se = f("FacetEnabled", &iQ92R, nil, nil, kz, &ey5Se)
+var sZKNN = f("SearchEnabled", &iQ92R, nil, nil, kz, &eZKNN)
+var sfyxQ = f("ReturnEnabled", &iQ92R, nil, nil, kz, &efyxQ)
+var swAuN = f("SortEnabled", &iQ92R, nil, nil, kz, &ewAuN)
+var s2VXT = s(&i2VXT, &m2VXT, &t3, kT, &e2VXT)
+var sb9lr = f("Code", &iw8IN, nil, nil, ks, &eb9lr)
+var sKFWS = f("Message", &iuPT3, nil, nil, ks, &eKFWS)
+var sTj7G = s(&iTj7G, &mTj7G, nil, kT, &eTj7G)
+var s682B = f("SourceField", &isd5f, nil, nil, ks, &e682B)
+var s4dh4 = f("FuzzyMatching", &ivfqx, &mvfqx, nil, ke, &e4dh4)
+var sMO9C = f("SortExpression", &iLdlk, nil, nil, ks, &eMO9C)
+var smX54 = s(&imX54, &mmX54, nil, kT, &emX54)
+var sC4U5 = f("EnforceHTTPS", &iQ92R, nil, nil, kz, &eC4U5)
+var sESra = f("TLSSecurityPolicy", &ivi4T, &mvi4T, nil, ke, &eESra)
+var sZKSN = s(&iZKSN, &mZKSN, nil, kT, &eZKSN)
+var sorDo = f("Options", &imX54, &mmX54, nil, kT, &eorDo)
+var safMb = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eafMb)
+var s3z67 = s(&i3z67, nil, nil, ks, &e3z67)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var s8MSJ = s(&i8MSJ, &m8MSJ, nil, kL, &e8MSJ)
+var snB5v = f("member", &ivlIr, nil, nil, ks, &enB5v)
+var ss4p0 = s(&is4p0, &ms4p0, nil, kM, &es4p0)
+var srzBn = f("key", &ivlIr, nil, nil, ks, &erzBn)
+var sB0P6 = f("value", &iGSdu, nil, nil, ks, &eB0P6)
+var s1DPe = s(&i1DPe, &m1DPe, nil, kT, &e1DPe)
+var syoxH = f("DomainId", &i3z67, nil, nil, ks, &eyoxH)
+var sDnvY = f("DomainName", &ivlIr, nil, nil, ks, &eDnvY)
+var s0jZj = f("ARN", &iv8pW, nil, nil, ks, &e0jZj)
+var sQZEq = f("Created", &iQ92R, nil, nil, kz, &eQZEq)
+var sq4Ye = f("Deleted", &iQ92R, nil, nil, kz, &eq4Ye)
+var sreNF = f("DocService", &idYIT, &mdYIT, nil, kT, &ereNF)
+var sHLge = f("SearchService", &idYIT, &mdYIT, nil, kT, &eHLge)
+var sgqpz = f("RequiresIndexDocuments", &iQ92R, nil, nil, kz, &egqpz)
+var szMFq = f("Processing", &iQ92R, nil, nil, kz, &ezMFq)
+var sR6af = f("SearchInstanceType", &ikIt0, nil, nil, ks, &eR6af)
+var sVrFa = f("SearchPartitionCount", &iQbsy, nil, nil, ki, &eVrFa)
+var syyZs = f("SearchInstanceCount", &iERT7, nil, nil, ki, &eyyZs)
+var su3P2 = f("Limits", &iwyBx, &mwyBx, nil, kT, &eu3P2)
+var srTN4 = s(&irTN4, &mrTN4, nil, kL, &erTN4)
+var s7juY = f("member", &i1DPe, &m1DPe, nil, kT, &e7juY)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var sRVUp = s(&iRVUp, &mRVUp, nil, kT, &eRVUp)
+var siCcg = f("DefaultValue", &iy7ad, nil, nil, kx, &eiCcg)
+var s99aj = f("SourceFields", &iSywK, nil, nil, ks, &e99aj)
+var sqEpM = f("FacetEnabled", &iQ92R, nil, nil, kz, &eqEpM)
+var snn9y = f("SearchEnabled", &iQ92R, nil, nil, kz, &enn9y)
+var sIZhJ = f("ReturnEnabled", &iQ92R, nil, nil, kz, &eIZhJ)
+var slw0b = s(&ilw0b, &mlw0b, nil, kT, &elw0b)
+var s9exf = f("DefaultValue", &iy7ad, nil, nil, kx, &e9exf)
+var som1S = f("SourceField", &isd5f, nil, nil, ks, &eom1S)
+var sS1eF = f("FacetEnabled", &iQ92R, nil, nil, kz, &eS1eF)
+var suWjp = f("SearchEnabled", &iQ92R, nil, nil, kz, &euWjp)
+var sSxo4 = f("ReturnEnabled", &iQ92R, nil, nil, kz, &eSxo4)
+var sULcT = f("SortEnabled", &iQ92R, nil, nil, kz, &eULcT)
+var sw9FV = s(&iw9FV, nil, nil, ks, &ew9FV)
+var sBoPS = s(&iBoPS, &mBoPS, nil, kL, &eBoPS)
+var sb6dI = f("member", &iw9FV, nil, nil, ks, &eb6dI)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sG1QZ = s(&iG1QZ, &mG1QZ, nil, kT, &eG1QZ)
+var sLejf = f("ExpressionName", &iQaDc, nil, nil, ks, &eLejf)
+var sFVgE = f("ExpressionValue", &iQr5G, nil, nil, ks, &eFVgE)
+var sf3X5 = s(&if3X5, &mf3X5, nil, kT, &ef3X5)
+var sGFB7 = f("Options", &iG1QZ, &mG1QZ, nil, kT, &eGFB7)
+var sxOoM = f("Status", &iYQ2c, &mYQ2c, nil, kT, &exOoM)
+var sifnV = s(&iifnV, &mifnV, nil, kL, &eifnV)
+var snS9R = f("member", &if3X5, &mf3X5, nil, kT, &enS9R)
+var sQr5G = s(&iQr5G, nil, nil, ks, &eQr5G)
+var ssd5f = s(&isd5f, nil, nil, ks, &esd5f)
+var sSywK = s(&iSywK, nil, nil, ks, &eSywK)
+var sKyaT = s(&iKyaT, &mKyaT, nil, kL, &eKyaT)
+var sPJ8k = f("member", &isd5f, nil, nil, ks, &ePJ8k)
+var sFbAd = s(&iFbAd, nil, nil, ks, &eFbAd)
+var s3EAx = s(&i3EAx, &m3EAx, nil, kT, &e3EAx)
+var sAo5P = f("IndexFieldName", &iw9FV, nil, nil, ks, &eAo5P)
+var srAtL = f("IndexFieldType", &ivmKS, &mvmKS, nil, ke, &erAtL)
+var sHEYA = f("IntOptions", &iuskZ, &muskZ, nil, kT, &eHEYA)
+var sGGSJ = f("DoubleOptions", &ilw0b, &mlw0b, nil, kT, &eGGSJ)
+var s8ZzU = f("LiteralOptions", &iiFBz, &miFBz, nil, kT, &e8ZzU)
+var sHemk = f("TextOptions", &idMcM, &mdMcM, nil, kT, &eHemk)
+var szQer = f("DateOptions", &ihd7k, &mhd7k, nil, kT, &ezQer)
+var sGKsl = f("LatLonOptions", &iFu6W, &mFu6W, nil, kT, &eGKsl)
+var sFPcS = f("IntArrayOptions", &iCJ5B, &mCJ5B, nil, kT, &eFPcS)
+var sKGe1 = f("DoubleArrayOptions", &iRVUp, &mRVUp, nil, kT, &eKGe1)
+var sAEWD = f("LiteralArrayOptions", &iIJpp, &mIJpp, nil, kT, &eAEWD)
+var sa6t2 = f("TextArrayOptions", &iYsq1, &mYsq1, nil, kT, &ea6t2)
+var s8ZWI = f("DateArrayOptions", &iHeaM, &mHeaM, nil, kT, &e8ZWI)
+var sinPG = s(&iinPG, &minPG, nil, kT, &einPG)
+var stsnF = f("Options", &i3EAx, &m3EAx, nil, kT, &etsnF)
+var spAyk = f("Status", &iYQ2c, &mYQ2c, nil, kT, &epAyk)
+var skD1J = s(&ikD1J, &mkD1J, nil, kL, &ekD1J)
+var sjhIB = f("member", &iinPG, &minPG, nil, kT, &ejhIB)
+var svmKS = s(&ivmKS, &mvmKS, nil, ke, &evmKS)
+var sLKdk = f("int", &pUnit, nil, nil, kT, &eLKdk)
+var sjdak = f("double", &pUnit, nil, nil, kT, &ejdak)
+var svvb9 = f("literal", &pUnit, nil, nil, kT, &evvb9)
+var snrnn = f("text", &pUnit, nil, nil, kT, &enrnn)
+var suhTv = f("date", &pUnit, nil, nil, kT, &euhTv)
+var sPtI1 = f("latlon", &pUnit, nil, nil, kT, &ePtI1)
+var sSzpm = f("int_array", &pUnit, nil, nil, kT, &eSzpm)
+var sk3iX = f("double_array", &pUnit, nil, nil, kT, &ek3iX)
+var shPAL = f("literal_array", &pUnit, nil, nil, kT, &ehPAL)
+var sdZLA = f("text_array", &pUnit, nil, nil, kT, &edZLA)
+var smVoT = f("date_array", &pUnit, nil, nil, kT, &emVoT)
+var sERT7 = s(&iERT7, nil, nil, ki, &eERT7)
+var sCJ5B = s(&iCJ5B, &mCJ5B, nil, kT, &eCJ5B)
+var skcOe = f("DefaultValue", &ihAv0, nil, nil, kl, &ekcOe)
+var srYWZ = f("SourceFields", &iSywK, nil, nil, ks, &erYWZ)
+var sdSqT = f("FacetEnabled", &iQ92R, nil, nil, kz, &edSqT)
+var sx3SF = f("SearchEnabled", &iQ92R, nil, nil, kz, &ex3SF)
+var s8Kzq = f("ReturnEnabled", &iQ92R, nil, nil, kz, &e8Kzq)
+var sWH49 = s(&iWH49, &mWH49, &t4, kT, &eWH49)
+var sy08D = f("Code", &iw8IN, nil, nil, ks, &ey08D)
+var sV6C5 = f("Message", &iuPT3, nil, nil, ks, &eV6C5)
+var suskZ = s(&iuskZ, &muskZ, nil, kT, &euskZ)
+var sQqJ0 = f("DefaultValue", &ihAv0, nil, nil, kl, &eQqJ0)
+var sBTHi = f("SourceField", &isd5f, nil, nil, ks, &eBTHi)
+var s2XIZ = f("FacetEnabled", &iQ92R, nil, nil, kz, &e2XIZ)
+var srMLf = f("SearchEnabled", &iQ92R, nil, nil, kz, &erMLf)
+var sDXSD = f("ReturnEnabled", &iQ92R, nil, nil, kz, &eDXSD)
+var sjljK = f("SortEnabled", &iQ92R, nil, nil, kz, &ejljK)
+var sauym = s(&iauym, &mauym, &t5, kT, &eauym)
+var sXT0E = f("Code", &iw8IN, nil, nil, ks, &eXT0E)
+var sDChn = f("Message", &iuPT3, nil, nil, ks, &eDChn)
+var sFu6W = s(&iFu6W, &mFu6W, nil, kT, &eFu6W)
+var s68p4 = f("DefaultValue", &iFbAd, nil, nil, ks, &e68p4)
+var sbypC = f("SourceField", &isd5f, nil, nil, ks, &ebypC)
+var scfF5 = f("FacetEnabled", &iQ92R, nil, nil, kz, &ecfF5)
+var sgCzq = f("SearchEnabled", &iQ92R, nil, nil, kz, &egCzq)
+var s4rni = f("ReturnEnabled", &iQ92R, nil, nil, kz, &e4rni)
+var snELd = f("SortEnabled", &iQ92R, nil, nil, kz, &enELd)
+var seC8n = s(&ieC8n, &meC8n, &t6, kT, &eeC8n)
+var srXKc = f("Code", &iw8IN, nil, nil, ks, &erXKc)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var swyBx = s(&iwyBx, &mwyBx, nil, kT, &ewyBx)
+var sqPjo = f("MaximumReplicationCount", &iNRxC, nil, nil, ki, &eqPjo)
+var sWV7q = f("MaximumPartitionCount", &idavZ, nil, nil, ki, &eWV7q)
+var sIJpp = s(&iIJpp, &mIJpp, nil, kT, &eIJpp)
+var s6j9J = f("DefaultValue", &iFbAd, nil, nil, ks, &e6j9J)
+var s8u2C = f("SourceFields", &iSywK, nil, nil, ks, &e8u2C)
+var sNWRr = f("FacetEnabled", &iQ92R, nil, nil, kz, &eNWRr)
+var sN8No = f("SearchEnabled", &iQ92R, nil, nil, kz, &eN8No)
+var s6Aaj = f("ReturnEnabled", &iQ92R, nil, nil, kz, &e6Aaj)
+var siFBz = s(&iiFBz, &miFBz, nil, kT, &eiFBz)
+var sq0Hi = f("DefaultValue", &iFbAd, nil, nil, ks, &eq0Hi)
+var sfZ3a = f("SourceField", &isd5f, nil, nil, ks, &efZ3a)
+var srbVX = f("FacetEnabled", &iQ92R, nil, nil, kz, &erbVX)
+var sybSH = f("SearchEnabled", &iQ92R, nil, nil, kz, &eybSH)
+var sNJxS = f("ReturnEnabled", &iQ92R, nil, nil, kz, &eNJxS)
+var sxw2l = f("SortEnabled", &iQ92R, nil, nil, kz, &exw2l)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sdavZ = s(&idavZ, nil, nil, ki, &edavZ)
+var sNRxC = s(&iNRxC, nil, nil, ki, &eNRxC)
+var sVYxx = s(&iVYxx, nil, nil, kz, &eVYxx)
+var sUaBo = s(&iUaBo, &mUaBo, nil, ke, &eUaBo)
+var su3eO = f("RequiresIndexDocuments", &pUnit, nil, nil, kT, &eu3eO)
+var sVjm7 = f("Processing", &pUnit, nil, nil, kT, &eVjm7)
+var sj0W4 = f("Active", &pUnit, nil, nil, kT, &ej0W4)
+var sjcGP = f("FailedToValidate", &pUnit, nil, nil, kT, &ejcGP)
+var sYQ2c = s(&iYQ2c, &mYQ2c, nil, kT, &eYQ2c)
+var swzmE = f("CreationDate", &ixzYD, nil, nil, kt, &ewzmE)
+var svqFg = f("UpdateDate", &ixzYD, nil, nil, kt, &evqFg)
+var syfN1 = f("UpdateVersion", &iWXyL, nil, nil, ki, &eyfN1)
+var sPtlF = f("State", &iUaBo, &mUaBo, nil, ke, &ePtlF)
+var sd4gp = f("PendingDeletion", &iQ92R, nil, nil, kz, &ed4gp)
+var sQbsy = s(&iQbsy, nil, nil, ki, &eQbsy)
+var sUc9x = s(&iUc9x, &mUc9x, nil, ke, &eUc9x)
+var scqbJ = f("search_m1_small", &pUnit, nil, nil, kT, &ecqbJ)
+var sv8zj = f("search_m1_large", &pUnit, nil, nil, kT, &ev8zj)
+var sxzXT = f("search_m2_xlarge", &pUnit, nil, nil, kT, &exzXT)
+var sNffU = f("search_m2_2xlarge", &pUnit, nil, nil, kT, &eNffU)
+var sehGz = f("search_m3_medium", &pUnit, nil, nil, kT, &eehGz)
+var sqtBZ = f("search_m3_large", &pUnit, nil, nil, kT, &eqtBZ)
+var s38Kr = f("search_m3_xlarge", &pUnit, nil, nil, kT, &e38Kr)
+var sgjj0 = f("search_m3_2xlarge", &pUnit, nil, nil, kT, &egjj0)
+var sDUdS = f("search_small", &pUnit, nil, nil, kT, &eDUdS)
+var s1uY2 = f("search_medium", &pUnit, nil, nil, kT, &e1uY2)
+var sVFiO = f("search_large", &pUnit, nil, nil, kT, &eVFiO)
+var s93sf = f("search_xlarge", &pUnit, nil, nil, kT, &e93sf)
+var sOusf = f("search_2xlarge", &pUnit, nil, nil, kT, &eOusf)
+var sSCTH = f("search_previousgeneration_small", &pUnit, nil, nil, kT, &eSCTH)
+var sgS90 = f("search_previousgeneration_large", &pUnit, nil, nil, kT, &egS90)
+var scn7x = f("search_previousgeneration_xlarge", &pUnit, nil, nil, kT, &ecn7x)
+var sBgwQ = f("search_previousgeneration_2xlarge", &pUnit, nil, nil, kT, &eBgwQ)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var smHkZ = s(&imHkZ, &mmHkZ, &t7, kT, &emHkZ)
+var sZ5PC = f("Code", &iw8IN, nil, nil, ks, &eZ5PC)
+var sr4tv = f("Message", &iuPT3, nil, nil, ks, &er4tv)
+var svunP = s(&ivunP, &mvunP, &t8, kT, &evunP)
+var s40ow = f("Code", &iw8IN, nil, nil, ks, &e40ow)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var se4Xq = s(&ie4Xq, &me4Xq, nil, kT, &ee4Xq)
+var sviaJ = f("DesiredInstanceType", &iUc9x, &mUc9x, nil, ke, &eviaJ)
+var sbQuN = f("DesiredReplicationCount", &iWXyL, nil, nil, ki, &ebQuN)
+var saH5N = f("DesiredPartitionCount", &iWXyL, nil, nil, ki, &eaH5N)
+var sfN7K = s(&ifN7K, &mfN7K, nil, kT, &efN7K)
+var sm7Ow = f("Options", &ie4Xq, &me4Xq, nil, kT, &em7Ow)
+var saRhC = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eaRhC)
+var skIt0 = s(&ikIt0, nil, nil, ks, &ekIt0)
+var sdYIT = s(&idYIT, &mdYIT, nil, kT, &edYIT)
+var skjqP = f("Endpoint", &izdw4, nil, nil, ks, &ekjqP)
+var szdw4 = s(&izdw4, nil, nil, ks, &ezdw4)
+var sQaDc = s(&iQaDc, nil, nil, ks, &eQaDc)
+var sAzlU = s(&iAzlU, &mAzlU, nil, kL, &eAzlU)
+var sE4ke = f("member", &iQaDc, nil, nil, ks, &eE4ke)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sKnUO = s(&iKnUO, &mKnUO, nil, kT, &eKnUO)
+var sNvzd = f("SuggesterName", &iQaDc, nil, nil, ks, &eNvzd)
+var soW9F = f("DocumentSuggesterOptions", &iTj7G, &mTj7G, nil, kT, &eoW9F)
+var svfqx = s(&ivfqx, &mvfqx, nil, ke, &evfqx)
+var sJrzs = f("none", &pUnit, nil, nil, kT, &eJrzs)
+var sH8Id = f("low", &pUnit, nil, nil, kT, &eH8Id)
+var s4L5x = f("high", &pUnit, nil, nil, kT, &e4L5x)
+var scTee = s(&icTee, &mcTee, nil, kT, &ecTee)
+var sK7hI = f("Options", &iKnUO, &mKnUO, nil, kT, &eK7hI)
+var shqHN = f("Status", &iYQ2c, &mYQ2c, nil, kT, &ehqHN)
+var s6jsT = s(&i6jsT, &m6jsT, nil, kL, &e6jsT)
+var spZfH = f("member", &icTee, &mcTee, nil, kT, &epZfH)
+var sYsq1 = s(&iYsq1, &mYsq1, nil, kT, &eYsq1)
+var ssbUq = f("DefaultValue", &iFbAd, nil, nil, ks, &esbUq)
+var sKDch = f("SourceFields", &iSywK, nil, nil, ks, &eKDch)
+var s8BYT = f("ReturnEnabled", &iQ92R, nil, nil, kz, &e8BYT)
+var sdFgc = f("HighlightEnabled", &iQ92R, nil, nil, kz, &edFgc)
+var spbOQ = f("AnalysisScheme", &i9OS9, nil, nil, ks, &epbOQ)
+var sdMcM = s(&idMcM, &mdMcM, nil, kT, &edMcM)
+var sTTGA = f("DefaultValue", &iFbAd, nil, nil, ks, &eTTGA)
+var sh3th = f("SourceField", &isd5f, nil, nil, ks, &eh3th)
+var seBP0 = f("ReturnEnabled", &iQ92R, nil, nil, kz, &eeBP0)
+var s7Aok = f("SortEnabled", &iQ92R, nil, nil, kz, &e7Aok)
+var s8Yy9 = f("HighlightEnabled", &iQ92R, nil, nil, kz, &e8Yy9)
+var shKhj = f("AnalysisScheme", &i9OS9, nil, nil, ks, &ehKhj)
+var svi4T = s(&ivi4T, &mvi4T, nil, ke, &evi4T)
+var s3a9g = f("POLICY_MIN_TLS_1_0_2019_07", &pUnit, nil, nil, kT, &e3a9g)
+var sd4Lq = f("POLICY_MIN_TLS_1_2_2019_07", &pUnit, nil, nil, kT, &ed4Lq)
+var sWXyL = s(&iWXyL, nil, nil, ki, &eWXyL)
+var sxzYD = s(&ixzYD, nil, nil, kt, &exzYD)
+var sOfYK = s(&iOfYK, &mOfYK, &t9, kT, &eOfYK)
+var sf5Uk = f("Code", &iw8IN, nil, nil, ks, &ef5Uk)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var s9OS9 = s(&i9OS9, nil, nil, ks, &e9OS9)
+var swKdw = s(&iwKdw, &mwKdw, nil, kT, &ewKdw)
+var soWgP = f("DomainName", &ivlIr, nil, nil, ks, &eoWgP)
+var sTdsK = s(&iTdsK, &mTdsK, nil, kT, &eTdsK)
+var sNk3P = f("FieldNames", &iKyaT, &mKyaT, nil, kL, &eNk3P)
+var s1D69 = s(&i1D69, &m1D69, nil, kT, &e1D69)
+var shox2 = f("DomainName", &ivlIr, nil, nil, ks, &ehox2)
+var sxWSa = s(&ixWSa, &mxWSa, nil, kT, &exWSa)
+var s2CZj = f("DomainStatus", &i1DPe, &m1DPe, nil, kT, &e2CZj)
+var ssawr = s(&isawr, &msawr, nil, kT, &esawr)
+var sOILJ = f("DomainName", &ivlIr, nil, nil, ks, &eOILJ)
+var simpf = f("AnalysisScheme", &i1R8x, &m1R8x, nil, kT, &eimpf)
+var sssb5 = s(&issb5, &mssb5, nil, kT, &essb5)
+var sHlTj = f("AnalysisScheme", &i6BnS, &m6BnS, nil, kT, &eHlTj)
+var sWC4k = s(&iWC4k, &mWC4k, nil, kT, &eWC4k)
+var sO982 = f("DomainName", &ivlIr, nil, nil, ks, &eO982)
+var sCtNF = f("Expression", &iG1QZ, &mG1QZ, nil, kT, &eCtNF)
+var saU9K = s(&iaU9K, &maU9K, nil, kT, &eaU9K)
+var sUGqn = f("Expression", &if3X5, &mf3X5, nil, kT, &eUGqn)
+var sw8eM = s(&iw8eM, &mw8eM, nil, kT, &ew8eM)
+var sx4jr = f("DomainName", &ivlIr, nil, nil, ks, &ex4jr)
+var sOGCD = f("IndexField", &i3EAx, &m3EAx, nil, kT, &eOGCD)
+var sQr1D = s(&iQr1D, &mQr1D, nil, kT, &eQr1D)
+var sP678 = f("IndexField", &iinPG, &minPG, nil, kT, &eP678)
+var s8kGT = s(&i8kGT, &m8kGT, nil, kT, &e8kGT)
+var s5LvW = f("DomainName", &ivlIr, nil, nil, ks, &e5LvW)
+var s4Avt = f("Suggester", &iKnUO, &mKnUO, nil, kT, &e4Avt)
+var sn4ee = s(&in4ee, &mn4ee, nil, kT, &en4ee)
+var sNg6l = f("Suggester", &icTee, &mcTee, nil, kT, &eNg6l)
+var sGM0o = s(&iGM0o, &mGM0o, nil, kT, &eGM0o)
+var ss5ls = f("DomainName", &ivlIr, nil, nil, ks, &es5ls)
+var srOF2 = f("AnalysisSchemeName", &iQaDc, nil, nil, ks, &erOF2)
+var sNuJN = s(&iNuJN, &mNuJN, nil, kT, &eNuJN)
+var spwh5 = f("AnalysisScheme", &i6BnS, &m6BnS, nil, kT, &epwh5)
+var skbba = s(&ikbba, &mkbba, nil, kT, &ekbba)
+var sZol1 = f("DomainName", &ivlIr, nil, nil, ks, &eZol1)
+var sM4bT = s(&iM4bT, &mM4bT, nil, kT, &eM4bT)
+var sZTGv = f("DomainStatus", &i1DPe, &m1DPe, nil, kT, &eZTGv)
+var saM9U = s(&iaM9U, &maM9U, nil, kT, &eaM9U)
+var shkub = f("DomainName", &ivlIr, nil, nil, ks, &ehkub)
+var sjS4Z = f("ExpressionName", &iQaDc, nil, nil, ks, &ejS4Z)
+var slUDf = s(&ilUDf, &mlUDf, nil, kT, &elUDf)
+var sQRLu = f("Expression", &if3X5, &mf3X5, nil, kT, &eQRLu)
+var sRhiC = s(&iRhiC, &mRhiC, nil, kT, &eRhiC)
+var sGUMu = f("DomainName", &ivlIr, nil, nil, ks, &eGUMu)
+var sB3iu = f("IndexFieldName", &iw9FV, nil, nil, ks, &eB3iu)
+var sq6BO = s(&iq6BO, &mq6BO, nil, kT, &eq6BO)
+var st7Kb = f("IndexField", &iinPG, &minPG, nil, kT, &et7Kb)
+var sGpw5 = s(&iGpw5, &mGpw5, nil, kT, &eGpw5)
+var sgcmb = f("DomainName", &ivlIr, nil, nil, ks, &egcmb)
+var s2pEq = f("SuggesterName", &iQaDc, nil, nil, ks, &e2pEq)
+var sqoJs = s(&iqoJs, &mqoJs, nil, kT, &eqoJs)
+var sfLHM = f("Suggester", &icTee, &mcTee, nil, kT, &efLHM)
+var sNk8X = s(&iNk8X, &mNk8X, nil, kT, &eNk8X)
+var sooYP = f("DomainName", &ivlIr, nil, nil, ks, &eooYP)
+var s5VOQ = f("AnalysisSchemeNames", &iAzlU, &mAzlU, nil, kL, &e5VOQ)
+var stN0L = f("Deployed", &iQ92R, nil, nil, kz, &etN0L)
+var sA9pZ = s(&iA9pZ, &mA9pZ, nil, kT, &eA9pZ)
+var s04uH = f("AnalysisSchemes", &iIavm, &mIavm, nil, kL, &e04uH)
+var sWzro = s(&iWzro, &mWzro, nil, kT, &eWzro)
+var sj98t = f("DomainName", &ivlIr, nil, nil, ks, &ej98t)
+var s4UAW = f("Deployed", &iQ92R, nil, nil, kz, &e4UAW)
+var sWgg0 = s(&iWgg0, &mWgg0, nil, kT, &eWgg0)
+var sIJ89 = f("AvailabilityOptions", &iArTA, &mArTA, nil, kT, &eIJ89)
+var sJ3KF = s(&iJ3KF, &mJ3KF, nil, kT, &eJ3KF)
+var sP30i = f("DomainName", &ivlIr, nil, nil, ks, &eP30i)
+var s0Enm = f("Deployed", &iQ92R, nil, nil, kz, &e0Enm)
+var sYJcn = s(&iYJcn, &mYJcn, nil, kT, &eYJcn)
+var sjE4h = f("DomainEndpointOptions", &iZKSN, &mZKSN, nil, kT, &ejE4h)
+var sVQKl = s(&iVQKl, &mVQKl, nil, kT, &eVQKl)
+var sfMI0 = f("DomainNames", &i8MSJ, &m8MSJ, nil, kL, &efMI0)
+var symjT = s(&iymjT, &mymjT, nil, kT, &eymjT)
+var syKCp = f("DomainStatusList", &irTN4, &mrTN4, nil, kL, &eyKCp)
+var sbSzC = s(&ibSzC, &mbSzC, nil, kT, &ebSzC)
+var s2lHv = f("DomainName", &ivlIr, nil, nil, ks, &e2lHv)
+var si6VZ = f("ExpressionNames", &iAzlU, &mAzlU, nil, kL, &ei6VZ)
+var sY44u = f("Deployed", &iQ92R, nil, nil, kz, &eY44u)
+var svzFw = s(&ivzFw, &mvzFw, nil, kT, &evzFw)
+var sNvCE = f("Expressions", &iifnV, &mifnV, nil, kL, &eNvCE)
+var sh5Cy = s(&ih5Cy, &mh5Cy, nil, kT, &eh5Cy)
+var sqBcZ = f("DomainName", &ivlIr, nil, nil, ks, &eqBcZ)
+var sv9Hy = f("FieldNames", &iBoPS, &mBoPS, nil, kL, &ev9Hy)
+var sX6nj = f("Deployed", &iQ92R, nil, nil, kz, &eX6nj)
+var sXyTk = s(&iXyTk, &mXyTk, nil, kT, &eXyTk)
+var sIDhG = f("IndexFields", &ikD1J, &mkD1J, nil, kL, &eIDhG)
+var sRexR = s(&iRexR, &mRexR, nil, kT, &eRexR)
+var s0eqn = f("DomainName", &ivlIr, nil, nil, ks, &e0eqn)
+var slWbt = s(&ilWbt, &mlWbt, nil, kT, &elWbt)
+var sQbti = f("ScalingParameters", &ifN7K, &mfN7K, nil, kT, &eQbti)
+var sTLYq = s(&iTLYq, &mTLYq, nil, kT, &eTLYq)
+var snpxY = f("DomainName", &ivlIr, nil, nil, ks, &enpxY)
+var sZ7wi = f("Deployed", &iQ92R, nil, nil, kz, &eZ7wi)
+var sFPgc = s(&iFPgc, &mFPgc, nil, kT, &eFPgc)
+var sVyaq = f("AccessPolicies", &iNiGO, &mNiGO, nil, kT, &eVyaq)
+var sfhQq = s(&ifhQq, &mfhQq, nil, kT, &efhQq)
+var sx4Ew = f("DomainName", &ivlIr, nil, nil, ks, &ex4Ew)
+var spUCO = f("SuggesterNames", &iAzlU, &mAzlU, nil, kL, &epUCO)
+var sS86h = f("Deployed", &iQ92R, nil, nil, kz, &eS86h)
+var sXdOn = s(&iXdOn, &mXdOn, nil, kT, &eXdOn)
+var s7fea = f("Suggesters", &i6jsT, &m6jsT, nil, kL, &e7fea)
+var sA9qF = s(&iA9qF, &mA9qF, nil, kT, &eA9qF)
+var sFRAH = f("DomainName", &ivlIr, nil, nil, ks, &eFRAH)
+var sFrNH = s(&iFrNH, &mFrNH, nil, kT, &eFrNH)
+var smHTj = f("FieldNames", &iKyaT, &mKyaT, nil, kL, &emHTj)
+var seXdp = s(&ieXdp, &meXdp, nil, kT, &eeXdp)
+var suL2R = f("DomainNames", &is4p0, &ms4p0, nil, kM, &euL2R)
+var sv9Ba = s(&iv9Ba, &mv9Ba, nil, kT, &ev9Ba)
+var sL8fc = f("DomainName", &ivlIr, nil, nil, ks, &eL8fc)
+var sJewJ = f("MultiAZ", &iQ92R, nil, nil, kz, &eJewJ)
+var s6Cjl = s(&i6Cjl, &m6Cjl, nil, kT, &e6Cjl)
+var sPJOI = f("AvailabilityOptions", &iArTA, &mArTA, nil, kT, &ePJOI)
+var sw8oB = s(&iw8oB, &mw8oB, nil, kT, &ew8oB)
+var sHv5F = f("DomainName", &ivlIr, nil, nil, ks, &eHv5F)
+var sBCjM = f("DomainEndpointOptions", &imX54, &mmX54, nil, kT, &eBCjM)
+var szrIC = s(&izrIC, &mzrIC, nil, kT, &ezrIC)
+var sJ98k = f("DomainEndpointOptions", &iZKSN, &mZKSN, nil, kT, &eJ98k)
+var sFZks = s(&iFZks, &mFZks, nil, kT, &eFZks)
+var svmOL = f("DomainName", &ivlIr, nil, nil, ks, &evmOL)
+var sZgFk = f("ScalingParameters", &ie4Xq, &me4Xq, nil, kT, &eZgFk)
+var sqbTk = s(&iqbTk, &mqbTk, nil, kT, &eqbTk)
+var slb6g = f("ScalingParameters", &ifN7K, &mfN7K, nil, kT, &elb6g)
+var sEAnK = s(&iEAnK, &mEAnK, nil, kT, &eEAnK)
+var sTJTf = f("DomainName", &ivlIr, nil, nil, ks, &eTJTf)
+var smGVi = f("AccessPolicies", &iYAeA, nil, nil, ks, &emGVi)
+var suhFC = s(&iuhFC, &muhFC, nil, kT, &euhFC)
+var sBsQv = f("AccessPolicies", &iNiGO, &mNiGO, nil, kT, &eBsQv)
+
+var BuildSuggesters = &sgU30
+
+var CreateDomain = &stkBq
+
+var DefineAnalysisScheme = &sDsfX
+
+var DefineExpression = &sSlx2
+
+var DefineIndexField = &s39L7
+
+var DefineSuggester = &sZlQo
+
+var DeleteAnalysisScheme = &sTc1J
+
+var DeleteDomain = &saace
+
+var DeleteExpression = &scHWZ
+
+var DeleteIndexField = &sCj8Z
+
+var DeleteSuggester = &sqtfb
+
+var DescribeAnalysisSchemes = &suObP
+
+var DescribeAvailabilityOptions = &sT1jr
+
+var DescribeDomainEndpointOptions = &sIAew
+
+var DescribeDomains = &sgRzR
+
+var DescribeExpressions = &sy6xJ
+
+var DescribeIndexFields = &sItEM
+
+var DescribeScalingParameters = &scyoq
+
+var DescribeServiceAccessPolicies = &sXWw3
+
+var DescribeSuggesters = &sMpQh
+
+var IndexDocuments = &s2gz0
+
+var ListDomainNames = &ssrNJ
+
+var UpdateAvailabilityOptions = &sSCZt
+
+var UpdateDomainEndpointOptions = &sLlzr
+
+var UpdateScalingParameters = &sKfMi
+
+var UpdateServiceAccessPolicies = &sdyBg
+
+var _A9SearchCloudConfigService2013 = &sCUON
+
+var AccessPoliciesStatus = &sNiGO
+var AccessPoliciesStatus_Options = &swfQi
+var AccessPoliciesStatus_Status = &sey0X
+
+var AlgorithmicStemming = &suarJ
+var AlgorithmicStemming_none = &sa8go
+var AlgorithmicStemming_minimal = &sAapp
+var AlgorithmicStemming_light = &sD5YH
+var AlgorithmicStemming_full = &sRctR
+
+var AnalysisOptions = &sSOE1
+var AnalysisOptions_Synonyms = &sNx5H
+var AnalysisOptions_Stopwords = &seOhw
+var AnalysisOptions_StemmingDictionary = &sa8Bv
+var AnalysisOptions_JapaneseTokenizationDictionary = &sXpY7
+var AnalysisOptions_AlgorithmicStemming = &s4eOO
+
+var AnalysisScheme = &s1R8x
+var AnalysisScheme_AnalysisSchemeName = &sXHzE
+var AnalysisScheme_AnalysisSchemeLanguage = &sy6oE
+var AnalysisScheme_AnalysisOptions = &s9do9
+
+var AnalysisSchemeLanguage = &s7J0H
+var AnalysisSchemeLanguage_ar = &s0EVa
+var AnalysisSchemeLanguage_bg = &s8PiJ
+var AnalysisSchemeLanguage_ca = &sw3WC
+var AnalysisSchemeLanguage_cs = &s7X3V
+var AnalysisSchemeLanguage_da = &stm8U
+var AnalysisSchemeLanguage_de = &sqLVd
+var AnalysisSchemeLanguage_el = &sN98S
+var AnalysisSchemeLanguage_en = &sHTVN
+var AnalysisSchemeLanguage_es = &sSqvz
+var AnalysisSchemeLanguage_eu = &sJzXi
+var AnalysisSchemeLanguage_fa = &spsPq
+var AnalysisSchemeLanguage_fi = &sB3Ok
+var AnalysisSchemeLanguage_fr = &sRiF7
+var AnalysisSchemeLanguage_ga = &spnHO
+var AnalysisSchemeLanguage_gl = &s2KaE
+var AnalysisSchemeLanguage_he = &sVEDZ
+var AnalysisSchemeLanguage_hi = &sxGqK
+var AnalysisSchemeLanguage_hu = &s9DTP
+var AnalysisSchemeLanguage_hy = &sr7yQ
+var AnalysisSchemeLanguage_id = &s2DDU
+var AnalysisSchemeLanguage_it = &szIun
+var AnalysisSchemeLanguage_ja = &sQVX5
+var AnalysisSchemeLanguage_ko = &sx50R
+var AnalysisSchemeLanguage_lv = &svTYP
+var AnalysisSchemeLanguage_mul = &soVze
+var AnalysisSchemeLanguage_nl = &s5DSP
+var AnalysisSchemeLanguage_no = &sVZRu
+var AnalysisSchemeLanguage_pt = &suydG
+var AnalysisSchemeLanguage_ro = &sYFBc
+var AnalysisSchemeLanguage_ru = &sbZa5
+var AnalysisSchemeLanguage_sv = &sewvZ
+var AnalysisSchemeLanguage_th = &sWNvi
+var AnalysisSchemeLanguage_tr = &scgUm
+var AnalysisSchemeLanguage_zh_Hans = &sZstt
+var AnalysisSchemeLanguage_zh_Hant = &sliiT
+
+var AnalysisSchemeStatus = &s6BnS
+var AnalysisSchemeStatus_Options = &sP5YK
+var AnalysisSchemeStatus_Status = &sY2Rv
+
+var _AnalysisSchemeStatusList = &sIavm
+var _AnalysisSchemeStatusList_member = &sopFz
+
+var _APIVersion = &sGSdu
+
+var _ARN = &sv8pW
+
+var AvailabilityOptionsStatus = &sArTA
+var AvailabilityOptionsStatus_Options = &sXiyF
+var AvailabilityOptionsStatus_Status = &s0N6I
+
+var BaseException = &s5ViY
+var BaseException_Code = &sYFlB
+var BaseException_Message = &sn1eD
+
+var _Boolean = &sQ92R
+
+var DateArrayOptions = &sHeaM
+var DateArrayOptions_DefaultValue = &s31KE
+var DateArrayOptions_SourceFields = &sJlU2
+var DateArrayOptions_FacetEnabled = &shQEM
+var DateArrayOptions_SearchEnabled = &sURHh
+var DateArrayOptions_ReturnEnabled = &sgOhs
+
+var DateOptions = &shd7k
+var DateOptions_DefaultValue = &sx3zJ
+var DateOptions_SourceField = &soSlE
+var DateOptions_FacetEnabled = &sy5Se
+var DateOptions_SearchEnabled = &sZKNN
+var DateOptions_ReturnEnabled = &sfyxQ
+var DateOptions_SortEnabled = &swAuN
+
+var DisabledOperationException = &s2VXT
+var DisabledOperationException_Code = &sb9lr
+var DisabledOperationException_Message = &sKFWS
+
+var DocumentSuggesterOptions = &sTj7G
+var DocumentSuggesterOptions_SourceField = &s682B
+var DocumentSuggesterOptions_FuzzyMatching = &s4dh4
+var DocumentSuggesterOptions_SortExpression = &sMO9C
+
+var DomainEndpointOptions = &smX54
+var DomainEndpointOptions_EnforceHTTPS = &sC4U5
+var DomainEndpointOptions_TLSSecurityPolicy = &sESra
+
+var DomainEndpointOptionsStatus = &sZKSN
+var DomainEndpointOptionsStatus_Options = &sorDo
+var DomainEndpointOptionsStatus_Status = &safMb
+
+var _DomainId = &s3z67
+
+var _DomainName = &svlIr
+
+var _DomainNameList = &s8MSJ
+var _DomainNameList_member = &snB5v
+
+var _DomainNameMap = &ss4p0
+var _DomainNameMap_key = &srzBn
+var _DomainNameMap_value = &sB0P6
+
+var DomainStatus = &s1DPe
+var DomainStatus_DomainId = &syoxH
+var DomainStatus_DomainName = &sDnvY
+var DomainStatus_ARN = &s0jZj
+var DomainStatus_Created = &sQZEq
+var DomainStatus_Deleted = &sq4Ye
+var DomainStatus_DocService = &sreNF
+var DomainStatus_SearchService = &sHLge
+var DomainStatus_RequiresIndexDocuments = &sgqpz
+var DomainStatus_Processing = &szMFq
+var DomainStatus_SearchInstanceType = &sR6af
+var DomainStatus_SearchPartitionCount = &sVrFa
+var DomainStatus_SearchInstanceCount = &syyZs
+var DomainStatus_Limits = &su3P2
+
+var _DomainStatusList = &srTN4
+var _DomainStatusList_member = &s7juY
+
+var _Double = &sy7ad
+
+var DoubleArrayOptions = &sRVUp
+var DoubleArrayOptions_DefaultValue = &siCcg
+var DoubleArrayOptions_SourceFields = &s99aj
+var DoubleArrayOptions_FacetEnabled = &sqEpM
+var DoubleArrayOptions_SearchEnabled = &snn9y
+var DoubleArrayOptions_ReturnEnabled = &sIZhJ
+
+var DoubleOptions = &slw0b
+var DoubleOptions_DefaultValue = &s9exf
+var DoubleOptions_SourceField = &som1S
+var DoubleOptions_FacetEnabled = &sS1eF
+var DoubleOptions_SearchEnabled = &suWjp
+var DoubleOptions_ReturnEnabled = &sSxo4
+var DoubleOptions_SortEnabled = &sULcT
+
+var _DynamicFieldName = &sw9FV
+
+var _DynamicFieldNameList = &sBoPS
+var _DynamicFieldNameList_member = &sb6dI
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var Expression = &sG1QZ
+var Expression_ExpressionName = &sLejf
+var Expression_ExpressionValue = &sFVgE
+
+var ExpressionStatus = &sf3X5
+var ExpressionStatus_Options = &sGFB7
+var ExpressionStatus_Status = &sxOoM
+
+var _ExpressionStatusList = &sifnV
+var _ExpressionStatusList_member = &snS9R
+
+var _ExpressionValue = &sQr5G
+
+var _FieldName = &ssd5f
+
+var _FieldNameCommaList = &sSywK
+
+var _FieldNameList = &sKyaT
+var _FieldNameList_member = &sPJ8k
+
+var _FieldValue = &sFbAd
+
+var IndexField = &s3EAx
+var IndexField_IndexFieldName = &sAo5P
+var IndexField_IndexFieldType = &srAtL
+var IndexField_IntOptions = &sHEYA
+var IndexField_DoubleOptions = &sGGSJ
+var IndexField_LiteralOptions = &s8ZzU
+var IndexField_TextOptions = &sHemk
+var IndexField_DateOptions = &szQer
+var IndexField_LatLonOptions = &sGKsl
+var IndexField_IntArrayOptions = &sFPcS
+var IndexField_DoubleArrayOptions = &sKGe1
+var IndexField_LiteralArrayOptions = &sAEWD
+var IndexField_TextArrayOptions = &sa6t2
+var IndexField_DateArrayOptions = &s8ZWI
+
+var IndexFieldStatus = &sinPG
+var IndexFieldStatus_Options = &stsnF
+var IndexFieldStatus_Status = &spAyk
+
+var _IndexFieldStatusList = &skD1J
+var _IndexFieldStatusList_member = &sjhIB
+
+var IndexFieldType = &svmKS
+var IndexFieldType_int = &sLKdk
+var IndexFieldType_double = &sjdak
+var IndexFieldType_literal = &svvb9
+var IndexFieldType_text = &snrnn
+var IndexFieldType_date = &suhTv
+var IndexFieldType_latlon = &sPtI1
+var IndexFieldType_int_array = &sSzpm
+var IndexFieldType_double_array = &sk3iX
+var IndexFieldType_literal_array = &shPAL
+var IndexFieldType_text_array = &sdZLA
+var IndexFieldType_date_array = &smVoT
+
+var _InstanceCount = &sERT7
+
+var IntArrayOptions = &sCJ5B
+var IntArrayOptions_DefaultValue = &skcOe
+var IntArrayOptions_SourceFields = &srYWZ
+var IntArrayOptions_FacetEnabled = &sdSqT
+var IntArrayOptions_SearchEnabled = &sx3SF
+var IntArrayOptions_ReturnEnabled = &s8Kzq
+
+var InternalException = &sWH49
+var InternalException_Code = &sy08D
+var InternalException_Message = &sV6C5
+
+var IntOptions = &suskZ
+var IntOptions_DefaultValue = &sQqJ0
+var IntOptions_SourceField = &sBTHi
+var IntOptions_FacetEnabled = &s2XIZ
+var IntOptions_SearchEnabled = &srMLf
+var IntOptions_ReturnEnabled = &sDXSD
+var IntOptions_SortEnabled = &sjljK
+
+var InvalidTypeException = &sauym
+var InvalidTypeException_Code = &sXT0E
+var InvalidTypeException_Message = &sDChn
+
+var LatLonOptions = &sFu6W
+var LatLonOptions_DefaultValue = &s68p4
+var LatLonOptions_SourceField = &sbypC
+var LatLonOptions_FacetEnabled = &scfF5
+var LatLonOptions_SearchEnabled = &sgCzq
+var LatLonOptions_ReturnEnabled = &s4rni
+var LatLonOptions_SortEnabled = &snELd
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Code = &srXKc
+var LimitExceededException_Message = &sSrIW
+
+var Limits = &swyBx
+var Limits_MaximumReplicationCount = &sqPjo
+var Limits_MaximumPartitionCount = &sWV7q
+
+var LiteralArrayOptions = &sIJpp
+var LiteralArrayOptions_DefaultValue = &s6j9J
+var LiteralArrayOptions_SourceFields = &s8u2C
+var LiteralArrayOptions_FacetEnabled = &sNWRr
+var LiteralArrayOptions_SearchEnabled = &sN8No
+var LiteralArrayOptions_ReturnEnabled = &s6Aaj
+
+var LiteralOptions = &siFBz
+var LiteralOptions_DefaultValue = &sq0Hi
+var LiteralOptions_SourceField = &sfZ3a
+var LiteralOptions_FacetEnabled = &srbVX
+var LiteralOptions_SearchEnabled = &sybSH
+var LiteralOptions_ReturnEnabled = &sNJxS
+var LiteralOptions_SortEnabled = &sxw2l
+
+var _Long = &shAv0
+
+var _MaximumPartitionCount = &sdavZ
+
+var _MaximumReplicationCount = &sNRxC
+
+var _MultiAZ = &sVYxx
+
+var OptionState = &sUaBo
+var OptionState_RequiresIndexDocuments = &su3eO
+var OptionState_Processing = &sVjm7
+var OptionState_Active = &sj0W4
+var OptionState_FailedToValidate = &sjcGP
+
+var OptionStatus = &sYQ2c
+var OptionStatus_CreationDate = &swzmE
+var OptionStatus_UpdateDate = &svqFg
+var OptionStatus_UpdateVersion = &syfN1
+var OptionStatus_State = &sPtlF
+var OptionStatus_PendingDeletion = &sd4gp
+
+var _PartitionCount = &sQbsy
+
+var PartitionInstanceType = &sUc9x
+var PartitionInstanceType_search_m1_small = &scqbJ
+var PartitionInstanceType_search_m1_large = &sv8zj
+var PartitionInstanceType_search_m2_xlarge = &sxzXT
+var PartitionInstanceType_search_m2_2xlarge = &sNffU
+var PartitionInstanceType_search_m3_medium = &sehGz
+var PartitionInstanceType_search_m3_large = &sqtBZ
+var PartitionInstanceType_search_m3_xlarge = &s38Kr
+var PartitionInstanceType_search_m3_2xlarge = &sgjj0
+var PartitionInstanceType_search_small = &sDUdS
+var PartitionInstanceType_search_medium = &s1uY2
+var PartitionInstanceType_search_large = &sVFiO
+var PartitionInstanceType_search_xlarge = &s93sf
+var PartitionInstanceType_search_2xlarge = &sOusf
+var PartitionInstanceType_search_previousgeneration_small = &sSCTH
+var PartitionInstanceType_search_previousgeneration_large = &sgS90
+var PartitionInstanceType_search_previousgeneration_xlarge = &scn7x
+var PartitionInstanceType_search_previousgeneration_2xlarge = &sBgwQ
+
+var _PolicyDocument = &sYAeA
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_Code = &sZ5PC
+var ResourceAlreadyExistsException_Message = &sr4tv
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Code = &s40ow
+var ResourceNotFoundException_Message = &sYgrR
+
+var ScalingParameters = &se4Xq
+var ScalingParameters_DesiredInstanceType = &sviaJ
+var ScalingParameters_DesiredReplicationCount = &sbQuN
+var ScalingParameters_DesiredPartitionCount = &saH5N
+
+var ScalingParametersStatus = &sfN7K
+var ScalingParametersStatus_Options = &sm7Ow
+var ScalingParametersStatus_Status = &saRhC
+
+var _SearchInstanceType = &skIt0
+
+var ServiceEndpoint = &sdYIT
+var ServiceEndpoint_Endpoint = &skjqP
+
+var _ServiceUrl = &szdw4
+
+var _StandardName = &sQaDc
+
+var _StandardNameList = &sAzlU
+var _StandardNameList_member = &sE4ke
+
+var _String = &sLdlk
+
+var Suggester = &sKnUO
+var Suggester_SuggesterName = &sNvzd
+var Suggester_DocumentSuggesterOptions = &soW9F
+
+var SuggesterFuzzyMatching = &svfqx
+var SuggesterFuzzyMatching_none = &sJrzs
+var SuggesterFuzzyMatching_low = &sH8Id
+var SuggesterFuzzyMatching_high = &s4L5x
+
+var SuggesterStatus = &scTee
+var SuggesterStatus_Options = &sK7hI
+var SuggesterStatus_Status = &shqHN
+
+var _SuggesterStatusList = &s6jsT
+var _SuggesterStatusList_member = &spZfH
+
+var TextArrayOptions = &sYsq1
+var TextArrayOptions_DefaultValue = &ssbUq
+var TextArrayOptions_SourceFields = &sKDch
+var TextArrayOptions_ReturnEnabled = &s8BYT
+var TextArrayOptions_HighlightEnabled = &sdFgc
+var TextArrayOptions_AnalysisScheme = &spbOQ
+
+var TextOptions = &sdMcM
+var TextOptions_DefaultValue = &sTTGA
+var TextOptions_SourceField = &sh3th
+var TextOptions_ReturnEnabled = &seBP0
+var TextOptions_SortEnabled = &s7Aok
+var TextOptions_HighlightEnabled = &s8Yy9
+var TextOptions_AnalysisScheme = &shKhj
+
+var TLSSecurityPolicy = &svi4T
+var TLSSecurityPolicy_POLICY_MIN_TLS_1_0_2019_07 = &s3a9g
+var TLSSecurityPolicy_POLICY_MIN_TLS_1_2_2019_07 = &sd4Lq
+
+var _UIntValue = &sWXyL
+
+var _UpdateTimestamp = &sxzYD
+
+var ValidationException = &sOfYK
+var ValidationException_Code = &sf5Uk
+var ValidationException_Message = &sd9Ix
+
+var _Word = &s9OS9
+
+var BuildSuggestersRequest = &swKdw
+var BuildSuggestersRequest_DomainName = &soWgP
+
+var BuildSuggestersResponse = &sTdsK
+var BuildSuggestersResponse_FieldNames = &sNk3P
+
+var CreateDomainRequest = &s1D69
+var CreateDomainRequest_DomainName = &shox2
+
+var CreateDomainResponse = &sxWSa
+var CreateDomainResponse_DomainStatus = &s2CZj
+
+var DefineAnalysisSchemeRequest = &ssawr
+var DefineAnalysisSchemeRequest_DomainName = &sOILJ
+var DefineAnalysisSchemeRequest_AnalysisScheme = &simpf
+
+var DefineAnalysisSchemeResponse = &sssb5
+var DefineAnalysisSchemeResponse_AnalysisScheme = &sHlTj
+
+var DefineExpressionRequest = &sWC4k
+var DefineExpressionRequest_DomainName = &sO982
+var DefineExpressionRequest_Expression = &sCtNF
+
+var DefineExpressionResponse = &saU9K
+var DefineExpressionResponse_Expression = &sUGqn
+
+var DefineIndexFieldRequest = &sw8eM
+var DefineIndexFieldRequest_DomainName = &sx4jr
+var DefineIndexFieldRequest_IndexField = &sOGCD
+
+var DefineIndexFieldResponse = &sQr1D
+var DefineIndexFieldResponse_IndexField = &sP678
+
+var DefineSuggesterRequest = &s8kGT
+var DefineSuggesterRequest_DomainName = &s5LvW
+var DefineSuggesterRequest_Suggester = &s4Avt
+
+var DefineSuggesterResponse = &sn4ee
+var DefineSuggesterResponse_Suggester = &sNg6l
+
+var DeleteAnalysisSchemeRequest = &sGM0o
+var DeleteAnalysisSchemeRequest_DomainName = &ss5ls
+var DeleteAnalysisSchemeRequest_AnalysisSchemeName = &srOF2
+
+var DeleteAnalysisSchemeResponse = &sNuJN
+var DeleteAnalysisSchemeResponse_AnalysisScheme = &spwh5
+
+var DeleteDomainRequest = &skbba
+var DeleteDomainRequest_DomainName = &sZol1
+
+var DeleteDomainResponse = &sM4bT
+var DeleteDomainResponse_DomainStatus = &sZTGv
+
+var DeleteExpressionRequest = &saM9U
+var DeleteExpressionRequest_DomainName = &shkub
+var DeleteExpressionRequest_ExpressionName = &sjS4Z
+
+var DeleteExpressionResponse = &slUDf
+var DeleteExpressionResponse_Expression = &sQRLu
+
+var DeleteIndexFieldRequest = &sRhiC
+var DeleteIndexFieldRequest_DomainName = &sGUMu
+var DeleteIndexFieldRequest_IndexFieldName = &sB3iu
+
+var DeleteIndexFieldResponse = &sq6BO
+var DeleteIndexFieldResponse_IndexField = &st7Kb
+
+var DeleteSuggesterRequest = &sGpw5
+var DeleteSuggesterRequest_DomainName = &sgcmb
+var DeleteSuggesterRequest_SuggesterName = &s2pEq
+
+var DeleteSuggesterResponse = &sqoJs
+var DeleteSuggesterResponse_Suggester = &sfLHM
+
+var DescribeAnalysisSchemesRequest = &sNk8X
+var DescribeAnalysisSchemesRequest_DomainName = &sooYP
+var DescribeAnalysisSchemesRequest_AnalysisSchemeNames = &s5VOQ
+var DescribeAnalysisSchemesRequest_Deployed = &stN0L
+
+var DescribeAnalysisSchemesResponse = &sA9pZ
+var DescribeAnalysisSchemesResponse_AnalysisSchemes = &s04uH
+
+var DescribeAvailabilityOptionsRequest = &sWzro
+var DescribeAvailabilityOptionsRequest_DomainName = &sj98t
+var DescribeAvailabilityOptionsRequest_Deployed = &s4UAW
+
+var DescribeAvailabilityOptionsResponse = &sWgg0
+var DescribeAvailabilityOptionsResponse_AvailabilityOptions = &sIJ89
+
+var DescribeDomainEndpointOptionsRequest = &sJ3KF
+var DescribeDomainEndpointOptionsRequest_DomainName = &sP30i
+var DescribeDomainEndpointOptionsRequest_Deployed = &s0Enm
+
+var DescribeDomainEndpointOptionsResponse = &sYJcn
+var DescribeDomainEndpointOptionsResponse_DomainEndpointOptions = &sjE4h
+
+var DescribeDomainsRequest = &sVQKl
+var DescribeDomainsRequest_DomainNames = &sfMI0
+
+var DescribeDomainsResponse = &symjT
+var DescribeDomainsResponse_DomainStatusList = &syKCp
+
+var DescribeExpressionsRequest = &sbSzC
+var DescribeExpressionsRequest_DomainName = &s2lHv
+var DescribeExpressionsRequest_ExpressionNames = &si6VZ
+var DescribeExpressionsRequest_Deployed = &sY44u
+
+var DescribeExpressionsResponse = &svzFw
+var DescribeExpressionsResponse_Expressions = &sNvCE
+
+var DescribeIndexFieldsRequest = &sh5Cy
+var DescribeIndexFieldsRequest_DomainName = &sqBcZ
+var DescribeIndexFieldsRequest_FieldNames = &sv9Hy
+var DescribeIndexFieldsRequest_Deployed = &sX6nj
+
+var DescribeIndexFieldsResponse = &sXyTk
+var DescribeIndexFieldsResponse_IndexFields = &sIDhG
+
+var DescribeScalingParametersRequest = &sRexR
+var DescribeScalingParametersRequest_DomainName = &s0eqn
+
+var DescribeScalingParametersResponse = &slWbt
+var DescribeScalingParametersResponse_ScalingParameters = &sQbti
+
+var DescribeServiceAccessPoliciesRequest = &sTLYq
+var DescribeServiceAccessPoliciesRequest_DomainName = &snpxY
+var DescribeServiceAccessPoliciesRequest_Deployed = &sZ7wi
+
+var DescribeServiceAccessPoliciesResponse = &sFPgc
+var DescribeServiceAccessPoliciesResponse_AccessPolicies = &sVyaq
+
+var DescribeSuggestersRequest = &sfhQq
+var DescribeSuggestersRequest_DomainName = &sx4Ew
+var DescribeSuggestersRequest_SuggesterNames = &spUCO
+var DescribeSuggestersRequest_Deployed = &sS86h
+
+var DescribeSuggestersResponse = &sXdOn
+var DescribeSuggestersResponse_Suggesters = &s7fea
+
+var IndexDocumentsRequest = &sA9qF
+var IndexDocumentsRequest_DomainName = &sFRAH
+
+var IndexDocumentsResponse = &sFrNH
+var IndexDocumentsResponse_FieldNames = &smHTj
+
+var ListDomainNamesResponse = &seXdp
+var ListDomainNamesResponse_DomainNames = &suL2R
+
+var UpdateAvailabilityOptionsRequest = &sv9Ba
+var UpdateAvailabilityOptionsRequest_DomainName = &sL8fc
+var UpdateAvailabilityOptionsRequest_MultiAZ = &sJewJ
+
+var UpdateAvailabilityOptionsResponse = &s6Cjl
+var UpdateAvailabilityOptionsResponse_AvailabilityOptions = &sPJOI
+
+var UpdateDomainEndpointOptionsRequest = &sw8oB
+var UpdateDomainEndpointOptionsRequest_DomainName = &sHv5F
+var UpdateDomainEndpointOptionsRequest_DomainEndpointOptions = &sBCjM
+
+var UpdateDomainEndpointOptionsResponse = &szrIC
+var UpdateDomainEndpointOptionsResponse_DomainEndpointOptions = &sJ98k
+
+var UpdateScalingParametersRequest = &sFZks
+var UpdateScalingParametersRequest_DomainName = &svmOL
+var UpdateScalingParametersRequest_ScalingParameters = &sZgFk
+
+var UpdateScalingParametersResponse = &sqbTk
+var UpdateScalingParametersResponse_ScalingParameters = &slb6g
+
+var UpdateServiceAccessPoliciesRequest = &sEAnK
+var UpdateServiceAccessPoliciesRequest_DomainName = &sTJTf
+var UpdateServiceAccessPoliciesRequest_AccessPolicies = &smGVi
+
+var UpdateServiceAccessPoliciesResponse = &suhFC
+var UpdateServiceAccessPoliciesResponse_AccessPolicies = &sBsQv
+
+var A9SearchCloudConfigService2013 = &smithy.ServiceSchema{Schema: &sCUON, Version: "2013-01-01"}

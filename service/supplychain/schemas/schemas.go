@@ -7,2261 +7,1962 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateBillOfMaterialsImportJob                                        smithy.SchemaExtensions
-	eCreateDataIntegrationFlow                                             smithy.SchemaExtensions
-	eCreateDataLakeDataset                                                 smithy.SchemaExtensions
-	eCreateDataLakeNamespace                                               smithy.SchemaExtensions
-	eCreateInstance                                                        smithy.SchemaExtensions
-	eDeleteDataIntegrationFlow                                             smithy.SchemaExtensions
-	eDeleteDataLakeDataset                                                 smithy.SchemaExtensions
-	eDeleteDataLakeNamespace                                               smithy.SchemaExtensions
-	eDeleteInstance                                                        smithy.SchemaExtensions
-	eGetBillOfMaterialsImportJob                                           smithy.SchemaExtensions
-	eGetDataIntegrationEvent                                               smithy.SchemaExtensions
-	eGetDataIntegrationFlow                                                smithy.SchemaExtensions
-	eGetDataIntegrationFlowExecution                                       smithy.SchemaExtensions
-	eGetDataLakeDataset                                                    smithy.SchemaExtensions
-	eGetDataLakeNamespace                                                  smithy.SchemaExtensions
-	eGetInstance                                                           smithy.SchemaExtensions
-	eListDataIntegrationEvents                                             smithy.SchemaExtensions
-	eListDataIntegrationFlowExecutions                                     smithy.SchemaExtensions
-	eListDataIntegrationFlows                                              smithy.SchemaExtensions
-	eListDataLakeDatasets                                                  smithy.SchemaExtensions
-	eListDataLakeNamespaces                                                smithy.SchemaExtensions
-	eListInstances                                                         smithy.SchemaExtensions
-	eListTagsForResource                                                   smithy.SchemaExtensions
-	eSendDataIntegrationEvent                                              smithy.SchemaExtensions
-	eTagResource                                                           smithy.SchemaExtensions
-	eUntagResource                                                         smithy.SchemaExtensions
-	eUpdateDataIntegrationFlow                                             smithy.SchemaExtensions
-	eUpdateDataLakeDataset                                                 smithy.SchemaExtensions
-	eUpdateDataLakeNamespace                                               smithy.SchemaExtensions
-	eUpdateInstance                                                        smithy.SchemaExtensions
-	e_GalaxyPublicAPIGateway                                               smithy.SchemaExtensions
-	eAccessDeniedException                                                 smithy.SchemaExtensions
-	eAccessDeniedException_message                                         smithy.SchemaExtensions
-	e_AscResourceArn                                                       smithy.SchemaExtensions
-	e_AwsAccountId                                                         smithy.SchemaExtensions
-	eBillOfMaterialsImportJob                                              smithy.SchemaExtensions
-	eBillOfMaterialsImportJob_instanceId                                   smithy.SchemaExtensions
-	eBillOfMaterialsImportJob_jobId                                        smithy.SchemaExtensions
-	eBillOfMaterialsImportJob_status                                       smithy.SchemaExtensions
-	eBillOfMaterialsImportJob_s3uri                                        smithy.SchemaExtensions
-	eBillOfMaterialsImportJob_message                                      smithy.SchemaExtensions
-	e_ClientToken                                                          smithy.SchemaExtensions
-	eConfigurationJobStatus                                                smithy.SchemaExtensions
-	eConfigurationJobStatus_NEW                                            smithy.SchemaExtensions
-	eConfigurationJobStatus_FAILED                                         smithy.SchemaExtensions
-	eConfigurationJobStatus_IN_PROGRESS                                    smithy.SchemaExtensions
-	eConfigurationJobStatus_QUEUED                                         smithy.SchemaExtensions
-	eConfigurationJobStatus_SUCCESS                                        smithy.SchemaExtensions
-	e_ConfigurationS3Uri                                                   smithy.SchemaExtensions
-	eConflictException                                                     smithy.SchemaExtensions
-	eConflictException_message                                             smithy.SchemaExtensions
-	e_DataIntegrationDatasetArn                                            smithy.SchemaExtensions
-	eDataIntegrationEvent                                                  smithy.SchemaExtensions
-	eDataIntegrationEvent_instanceId                                       smithy.SchemaExtensions
-	eDataIntegrationEvent_eventId                                          smithy.SchemaExtensions
-	eDataIntegrationEvent_eventType                                        smithy.SchemaExtensions
-	eDataIntegrationEvent_eventGroupId                                     smithy.SchemaExtensions
-	eDataIntegrationEvent_eventTimestamp                                   smithy.SchemaExtensions
-	eDataIntegrationEvent_datasetTargetDetails                             smithy.SchemaExtensions
-	e_DataIntegrationEventData                                             smithy.SchemaExtensions
-	eDataIntegrationEventDatasetLoadExecutionDetails                       smithy.SchemaExtensions
-	eDataIntegrationEventDatasetLoadExecutionDetails_status                smithy.SchemaExtensions
-	eDataIntegrationEventDatasetLoadExecutionDetails_message               smithy.SchemaExtensions
-	eDataIntegrationEventDatasetLoadStatus                                 smithy.SchemaExtensions
-	eDataIntegrationEventDatasetLoadStatus_SUCCEEDED                       smithy.SchemaExtensions
-	eDataIntegrationEventDatasetLoadStatus_IN_PROGRESS                     smithy.SchemaExtensions
-	eDataIntegrationEventDatasetLoadStatus_FAILED                          smithy.SchemaExtensions
-	eDataIntegrationEventDatasetOperationType                              smithy.SchemaExtensions
-	eDataIntegrationEventDatasetOperationType_APPEND                       smithy.SchemaExtensions
-	eDataIntegrationEventDatasetOperationType_UPSERT                       smithy.SchemaExtensions
-	eDataIntegrationEventDatasetOperationType_DELETE                       smithy.SchemaExtensions
-	eDataIntegrationEventDatasetTargetConfiguration                        smithy.SchemaExtensions
-	eDataIntegrationEventDatasetTargetConfiguration_datasetIdentifier      smithy.SchemaExtensions
-	eDataIntegrationEventDatasetTargetConfiguration_operationType          smithy.SchemaExtensions
-	eDataIntegrationEventDatasetTargetDetails                              smithy.SchemaExtensions
-	eDataIntegrationEventDatasetTargetDetails_datasetIdentifier            smithy.SchemaExtensions
-	eDataIntegrationEventDatasetTargetDetails_operationType                smithy.SchemaExtensions
-	eDataIntegrationEventDatasetTargetDetails_datasetLoadExecution         smithy.SchemaExtensions
-	e_DataIntegrationEventGroupId                                          smithy.SchemaExtensions
-	e_DataIntegrationEventList                                             smithy.SchemaExtensions
-	e_DataIntegrationEventList_member                                      smithy.SchemaExtensions
-	e_DataIntegrationEventMaxResults                                       smithy.SchemaExtensions
-	e_DataIntegrationEventNextToken                                        smithy.SchemaExtensions
-	eDataIntegrationEventType                                              smithy.SchemaExtensions
-	eDataIntegrationEventType_FORECAST                                     smithy.SchemaExtensions
-	eDataIntegrationEventType_INVENTORY_LEVEL                              smithy.SchemaExtensions
-	eDataIntegrationEventType_INBOUND_ORDER                                smithy.SchemaExtensions
-	eDataIntegrationEventType_INBOUND_ORDER_LINE                           smithy.SchemaExtensions
-	eDataIntegrationEventType_INBOUND_ORDER_LINE_SCHEDULE                  smithy.SchemaExtensions
-	eDataIntegrationEventType_OUTBOUND_ORDER_LINE                          smithy.SchemaExtensions
-	eDataIntegrationEventType_OUTBOUND_SHIPMENT                            smithy.SchemaExtensions
-	eDataIntegrationEventType_PROCESS_HEADER                               smithy.SchemaExtensions
-	eDataIntegrationEventType_PROCESS_OPERATION                            smithy.SchemaExtensions
-	eDataIntegrationEventType_PROCESS_PRODUCT                              smithy.SchemaExtensions
-	eDataIntegrationEventType_RESERVATION                                  smithy.SchemaExtensions
-	eDataIntegrationEventType_SHIPMENT                                     smithy.SchemaExtensions
-	eDataIntegrationEventType_SHIPMENT_STOP                                smithy.SchemaExtensions
-	eDataIntegrationEventType_SHIPMENT_STOP_ORDER                          smithy.SchemaExtensions
-	eDataIntegrationEventType_SUPPLY_PLAN                                  smithy.SchemaExtensions
-	eDataIntegrationEventType_DATASET                                      smithy.SchemaExtensions
-	eDataIntegrationFlow                                                   smithy.SchemaExtensions
-	eDataIntegrationFlow_instanceId                                        smithy.SchemaExtensions
-	eDataIntegrationFlow_name                                              smithy.SchemaExtensions
-	eDataIntegrationFlow_sources                                           smithy.SchemaExtensions
-	eDataIntegrationFlow_transformation                                    smithy.SchemaExtensions
-	eDataIntegrationFlow_target                                            smithy.SchemaExtensions
-	eDataIntegrationFlow_createdTime                                       smithy.SchemaExtensions
-	eDataIntegrationFlow_lastModifiedTime                                  smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetOptions                                     smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetOptions_loadType                            smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetOptions_dedupeRecords                       smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetOptions_dedupeStrategy                      smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetSource                                      smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetSource_datasetIdentifier                    smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetSourceConfiguration                         smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetSourceConfiguration_datasetIdentifier       smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetSourceConfiguration_options                 smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetTargetConfiguration                         smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetTargetConfiguration_datasetIdentifier       smithy.SchemaExtensions
-	eDataIntegrationFlowDatasetTargetConfiguration_options                 smithy.SchemaExtensions
-	eDataIntegrationFlowDedupeStrategy                                     smithy.SchemaExtensions
-	eDataIntegrationFlowDedupeStrategy_type                                smithy.SchemaExtensions
-	eDataIntegrationFlowDedupeStrategy_fieldPriority                       smithy.SchemaExtensions
-	eDataIntegrationFlowDedupeStrategyType                                 smithy.SchemaExtensions
-	eDataIntegrationFlowDedupeStrategyType_FIELD_PRIORITY                  smithy.SchemaExtensions
-	eDataIntegrationFlowExecution                                          smithy.SchemaExtensions
-	eDataIntegrationFlowExecution_instanceId                               smithy.SchemaExtensions
-	eDataIntegrationFlowExecution_flowName                                 smithy.SchemaExtensions
-	eDataIntegrationFlowExecution_executionId                              smithy.SchemaExtensions
-	eDataIntegrationFlowExecution_status                                   smithy.SchemaExtensions
-	eDataIntegrationFlowExecution_sourceInfo                               smithy.SchemaExtensions
-	eDataIntegrationFlowExecution_message                                  smithy.SchemaExtensions
-	eDataIntegrationFlowExecution_startTime                                smithy.SchemaExtensions
-	eDataIntegrationFlowExecution_endTime                                  smithy.SchemaExtensions
-	eDataIntegrationFlowExecution_outputMetadata                           smithy.SchemaExtensions
-	e_DataIntegrationFlowExecutionDiagnosticReportsRootS3URI               smithy.SchemaExtensions
-	e_DataIntegrationFlowExecutionList                                     smithy.SchemaExtensions
-	e_DataIntegrationFlowExecutionList_member                              smithy.SchemaExtensions
-	e_DataIntegrationFlowExecutionMaxResults                               smithy.SchemaExtensions
-	e_DataIntegrationFlowExecutionNextToken                                smithy.SchemaExtensions
-	eDataIntegrationFlowExecutionOutputMetadata                            smithy.SchemaExtensions
-	eDataIntegrationFlowExecutionOutputMetadata_diagnosticReportsRootS3URI smithy.SchemaExtensions
-	eDataIntegrationFlowExecutionSourceInfo                                smithy.SchemaExtensions
-	eDataIntegrationFlowExecutionSourceInfo_sourceType                     smithy.SchemaExtensions
-	eDataIntegrationFlowExecutionSourceInfo_s3Source                       smithy.SchemaExtensions
-	eDataIntegrationFlowExecutionSourceInfo_datasetSource                  smithy.SchemaExtensions
-	eDataIntegrationFlowExecutionStatus                                    smithy.SchemaExtensions
-	eDataIntegrationFlowExecutionStatus_SUCCEEDED                          smithy.SchemaExtensions
-	eDataIntegrationFlowExecutionStatus_IN_PROGRESS                        smithy.SchemaExtensions
-	eDataIntegrationFlowExecutionStatus_FAILED                             smithy.SchemaExtensions
-	eDataIntegrationFlowFieldPriorityDedupeField                           smithy.SchemaExtensions
-	eDataIntegrationFlowFieldPriorityDedupeField_name                      smithy.SchemaExtensions
-	eDataIntegrationFlowFieldPriorityDedupeField_sortOrder                 smithy.SchemaExtensions
-	e_DataIntegrationFlowFieldPriorityDedupeFieldList                      smithy.SchemaExtensions
-	e_DataIntegrationFlowFieldPriorityDedupeFieldList_member               smithy.SchemaExtensions
-	e_DataIntegrationFlowFieldPriorityDedupeFieldName                      smithy.SchemaExtensions
-	eDataIntegrationFlowFieldPriorityDedupeSortOrder                       smithy.SchemaExtensions
-	eDataIntegrationFlowFieldPriorityDedupeSortOrder_ASC                   smithy.SchemaExtensions
-	eDataIntegrationFlowFieldPriorityDedupeSortOrder_DESC                  smithy.SchemaExtensions
-	eDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration           smithy.SchemaExtensions
-	eDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration_fields    smithy.SchemaExtensions
-	eDataIntegrationFlowFileType                                           smithy.SchemaExtensions
-	eDataIntegrationFlowFileType_CSV                                       smithy.SchemaExtensions
-	eDataIntegrationFlowFileType_PARQUET                                   smithy.SchemaExtensions
-	eDataIntegrationFlowFileType_JSON                                      smithy.SchemaExtensions
-	e_DataIntegrationFlowList                                              smithy.SchemaExtensions
-	e_DataIntegrationFlowList_member                                       smithy.SchemaExtensions
-	eDataIntegrationFlowLoadType                                           smithy.SchemaExtensions
-	eDataIntegrationFlowLoadType_INCREMENTAL                               smithy.SchemaExtensions
-	eDataIntegrationFlowLoadType_REPLACE                                   smithy.SchemaExtensions
-	e_DataIntegrationFlowMaxResults                                        smithy.SchemaExtensions
-	e_DataIntegrationFlowName                                              smithy.SchemaExtensions
-	e_DataIntegrationFlowNextToken                                         smithy.SchemaExtensions
-	eDataIntegrationFlowS3Options                                          smithy.SchemaExtensions
-	eDataIntegrationFlowS3Options_fileType                                 smithy.SchemaExtensions
-	e_DataIntegrationFlowS3Prefix                                          smithy.SchemaExtensions
-	eDataIntegrationFlowS3Source                                           smithy.SchemaExtensions
-	eDataIntegrationFlowS3Source_bucketName                                smithy.SchemaExtensions
-	eDataIntegrationFlowS3Source_key                                       smithy.SchemaExtensions
-	eDataIntegrationFlowS3SourceConfiguration                              smithy.SchemaExtensions
-	eDataIntegrationFlowS3SourceConfiguration_bucketName                   smithy.SchemaExtensions
-	eDataIntegrationFlowS3SourceConfiguration_prefix                       smithy.SchemaExtensions
-	eDataIntegrationFlowS3SourceConfiguration_options                      smithy.SchemaExtensions
-	eDataIntegrationFlowS3TargetConfiguration                              smithy.SchemaExtensions
-	eDataIntegrationFlowS3TargetConfiguration_bucketName                   smithy.SchemaExtensions
-	eDataIntegrationFlowS3TargetConfiguration_prefix                       smithy.SchemaExtensions
-	eDataIntegrationFlowS3TargetConfiguration_options                      smithy.SchemaExtensions
-	eDataIntegrationFlowSource                                             smithy.SchemaExtensions
-	eDataIntegrationFlowSource_sourceType                                  smithy.SchemaExtensions
-	eDataIntegrationFlowSource_sourceName                                  smithy.SchemaExtensions
-	eDataIntegrationFlowSource_s3Source                                    smithy.SchemaExtensions
-	eDataIntegrationFlowSource_datasetSource                               smithy.SchemaExtensions
-	e_DataIntegrationFlowSourceList                                        smithy.SchemaExtensions
-	e_DataIntegrationFlowSourceList_member                                 smithy.SchemaExtensions
-	e_DataIntegrationFlowSourceName                                        smithy.SchemaExtensions
-	eDataIntegrationFlowSourceType                                         smithy.SchemaExtensions
-	eDataIntegrationFlowSourceType_S3                                      smithy.SchemaExtensions
-	eDataIntegrationFlowSourceType_DATASET                                 smithy.SchemaExtensions
-	e_DataIntegrationFlowSQLQuery                                          smithy.SchemaExtensions
-	eDataIntegrationFlowSQLTransformationConfiguration                     smithy.SchemaExtensions
-	eDataIntegrationFlowSQLTransformationConfiguration_query               smithy.SchemaExtensions
-	eDataIntegrationFlowTarget                                             smithy.SchemaExtensions
-	eDataIntegrationFlowTarget_targetType                                  smithy.SchemaExtensions
-	eDataIntegrationFlowTarget_s3Target                                    smithy.SchemaExtensions
-	eDataIntegrationFlowTarget_datasetTarget                               smithy.SchemaExtensions
-	eDataIntegrationFlowTargetType                                         smithy.SchemaExtensions
-	eDataIntegrationFlowTargetType_S3                                      smithy.SchemaExtensions
-	eDataIntegrationFlowTargetType_DATASET                                 smithy.SchemaExtensions
-	eDataIntegrationFlowTransformation                                     smithy.SchemaExtensions
-	eDataIntegrationFlowTransformation_transformationType                  smithy.SchemaExtensions
-	eDataIntegrationFlowTransformation_sqlTransformation                   smithy.SchemaExtensions
-	eDataIntegrationFlowTransformationType                                 smithy.SchemaExtensions
-	eDataIntegrationFlowTransformationType_SQL                             smithy.SchemaExtensions
-	eDataIntegrationFlowTransformationType_NONE                            smithy.SchemaExtensions
-	e_DataIntegrationS3ObjectKey                                           smithy.SchemaExtensions
-	eDataLakeDataset                                                       smithy.SchemaExtensions
-	eDataLakeDataset_instanceId                                            smithy.SchemaExtensions
-	eDataLakeDataset_namespace                                             smithy.SchemaExtensions
-	eDataLakeDataset_name                                                  smithy.SchemaExtensions
-	eDataLakeDataset_arn                                                   smithy.SchemaExtensions
-	eDataLakeDataset_schema                                                smithy.SchemaExtensions
-	eDataLakeDataset_description                                           smithy.SchemaExtensions
-	eDataLakeDataset_partitionSpec                                         smithy.SchemaExtensions
-	eDataLakeDataset_createdTime                                           smithy.SchemaExtensions
-	eDataLakeDataset_lastModifiedTime                                      smithy.SchemaExtensions
-	e_DataLakeDatasetDescription                                           smithy.SchemaExtensions
-	e_DataLakeDatasetList                                                  smithy.SchemaExtensions
-	e_DataLakeDatasetList_member                                           smithy.SchemaExtensions
-	e_DataLakeDatasetMaxResults                                            smithy.SchemaExtensions
-	e_DataLakeDatasetName                                                  smithy.SchemaExtensions
-	e_DataLakeDatasetNextToken                                             smithy.SchemaExtensions
-	eDataLakeDatasetPartitionField                                         smithy.SchemaExtensions
-	eDataLakeDatasetPartitionField_name                                    smithy.SchemaExtensions
-	eDataLakeDatasetPartitionField_transform                               smithy.SchemaExtensions
-	e_DataLakeDatasetPartitionFieldList                                    smithy.SchemaExtensions
-	e_DataLakeDatasetPartitionFieldList_member                             smithy.SchemaExtensions
-	eDataLakeDatasetPartitionFieldTransform                                smithy.SchemaExtensions
-	eDataLakeDatasetPartitionFieldTransform_type                           smithy.SchemaExtensions
-	eDataLakeDatasetPartitionSpec                                          smithy.SchemaExtensions
-	eDataLakeDatasetPartitionSpec_fields                                   smithy.SchemaExtensions
-	eDataLakeDatasetPartitionTransformType                                 smithy.SchemaExtensions
-	eDataLakeDatasetPartitionTransformType_YEAR                            smithy.SchemaExtensions
-	eDataLakeDatasetPartitionTransformType_MONTH                           smithy.SchemaExtensions
-	eDataLakeDatasetPartitionTransformType_DAY                             smithy.SchemaExtensions
-	eDataLakeDatasetPartitionTransformType_HOUR                            smithy.SchemaExtensions
-	eDataLakeDatasetPartitionTransformType_IDENTITY                        smithy.SchemaExtensions
-	eDataLakeDatasetPrimaryKeyField                                        smithy.SchemaExtensions
-	eDataLakeDatasetPrimaryKeyField_name                                   smithy.SchemaExtensions
-	e_DataLakeDatasetPrimaryKeyFieldList                                   smithy.SchemaExtensions
-	e_DataLakeDatasetPrimaryKeyFieldList_member                            smithy.SchemaExtensions
-	eDataLakeDatasetSchema                                                 smithy.SchemaExtensions
-	eDataLakeDatasetSchema_name                                            smithy.SchemaExtensions
-	eDataLakeDatasetSchema_fields                                          smithy.SchemaExtensions
-	eDataLakeDatasetSchema_primaryKeys                                     smithy.SchemaExtensions
-	eDataLakeDatasetSchemaField                                            smithy.SchemaExtensions
-	eDataLakeDatasetSchemaField_name                                       smithy.SchemaExtensions
-	eDataLakeDatasetSchemaField_type                                       smithy.SchemaExtensions
-	eDataLakeDatasetSchemaField_isRequired                                 smithy.SchemaExtensions
-	e_DataLakeDatasetSchemaFieldList                                       smithy.SchemaExtensions
-	e_DataLakeDatasetSchemaFieldList_member                                smithy.SchemaExtensions
-	e_DataLakeDatasetSchemaFieldName                                       smithy.SchemaExtensions
-	eDataLakeDatasetSchemaFieldType                                        smithy.SchemaExtensions
-	eDataLakeDatasetSchemaFieldType_INT                                    smithy.SchemaExtensions
-	eDataLakeDatasetSchemaFieldType_DOUBLE                                 smithy.SchemaExtensions
-	eDataLakeDatasetSchemaFieldType_STRING                                 smithy.SchemaExtensions
-	eDataLakeDatasetSchemaFieldType_TIMESTAMP                              smithy.SchemaExtensions
-	eDataLakeDatasetSchemaFieldType_LONG                                   smithy.SchemaExtensions
-	e_DataLakeDatasetSchemaName                                            smithy.SchemaExtensions
-	eDataLakeNamespace                                                     smithy.SchemaExtensions
-	eDataLakeNamespace_instanceId                                          smithy.SchemaExtensions
-	eDataLakeNamespace_name                                                smithy.SchemaExtensions
-	eDataLakeNamespace_arn                                                 smithy.SchemaExtensions
-	eDataLakeNamespace_description                                         smithy.SchemaExtensions
-	eDataLakeNamespace_createdTime                                         smithy.SchemaExtensions
-	eDataLakeNamespace_lastModifiedTime                                    smithy.SchemaExtensions
-	e_DataLakeNamespaceDescription                                         smithy.SchemaExtensions
-	e_DataLakeNamespaceList                                                smithy.SchemaExtensions
-	e_DataLakeNamespaceList_member                                         smithy.SchemaExtensions
-	e_DataLakeNamespaceMaxResults                                          smithy.SchemaExtensions
-	e_DataLakeNamespaceName                                                smithy.SchemaExtensions
-	e_DataLakeNamespaceNextToken                                           smithy.SchemaExtensions
-	e_DatasetIdentifier                                                    smithy.SchemaExtensions
-	eInstance                                                              smithy.SchemaExtensions
-	eInstance_instanceId                                                   smithy.SchemaExtensions
-	eInstance_awsAccountId                                                 smithy.SchemaExtensions
-	eInstance_state                                                        smithy.SchemaExtensions
-	eInstance_errorMessage                                                 smithy.SchemaExtensions
-	eInstance_webAppDnsDomain                                              smithy.SchemaExtensions
-	eInstance_createdTime                                                  smithy.SchemaExtensions
-	eInstance_lastModifiedTime                                             smithy.SchemaExtensions
-	eInstance_instanceName                                                 smithy.SchemaExtensions
-	eInstance_instanceDescription                                          smithy.SchemaExtensions
-	eInstance_kmsKeyArn                                                    smithy.SchemaExtensions
-	eInstance_versionNumber                                                smithy.SchemaExtensions
-	e_InstanceDescription                                                  smithy.SchemaExtensions
-	e_InstanceList                                                         smithy.SchemaExtensions
-	e_InstanceList_member                                                  smithy.SchemaExtensions
-	e_InstanceMaxResults                                                   smithy.SchemaExtensions
-	e_InstanceName                                                         smithy.SchemaExtensions
-	e_InstanceNameList                                                     smithy.SchemaExtensions
-	e_InstanceNameList_member                                              smithy.SchemaExtensions
-	e_InstanceNextToken                                                    smithy.SchemaExtensions
-	eInstanceState                                                         smithy.SchemaExtensions
-	eInstanceState_INITIALIZING                                            smithy.SchemaExtensions
-	eInstanceState_ACTIVE                                                  smithy.SchemaExtensions
-	eInstanceState_CREATE_FAILED                                           smithy.SchemaExtensions
-	eInstanceState_DELETE_FAILED                                           smithy.SchemaExtensions
-	eInstanceState_DELETING                                                smithy.SchemaExtensions
-	eInstanceState_DELETED                                                 smithy.SchemaExtensions
-	e_InstanceStateList                                                    smithy.SchemaExtensions
-	e_InstanceStateList_member                                             smithy.SchemaExtensions
-	e_InstanceWebAppDnsDomain                                              smithy.SchemaExtensions
-	eInternalServerException                                               smithy.SchemaExtensions
-	eInternalServerException_message                                       smithy.SchemaExtensions
-	e_KmsKeyArn                                                            smithy.SchemaExtensions
-	eResourceNotFoundException                                             smithy.SchemaExtensions
-	eResourceNotFoundException_message                                     smithy.SchemaExtensions
-	e_S3BucketName                                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                 smithy.SchemaExtensions
-	e_TagKey                                                               smithy.SchemaExtensions
-	e_TagKeyList                                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                                    smithy.SchemaExtensions
-	e_TagMap                                                               smithy.SchemaExtensions
-	e_TagMap_key                                                           smithy.SchemaExtensions
-	e_TagMap_value                                                         smithy.SchemaExtensions
-	e_TagValue                                                             smithy.SchemaExtensions
-	eThrottlingException                                                   smithy.SchemaExtensions
-	eThrottlingException_message                                           smithy.SchemaExtensions
-	e_UUID                                                                 smithy.SchemaExtensions
-	eValidationException                                                   smithy.SchemaExtensions
-	eValidationException_message                                           smithy.SchemaExtensions
-	eCreateBillOfMaterialsImportJobRequest                                 smithy.SchemaExtensions
-	eCreateBillOfMaterialsImportJobRequest_instanceId                      smithy.SchemaExtensions
-	eCreateBillOfMaterialsImportJobRequest_s3uri                           smithy.SchemaExtensions
-	eCreateBillOfMaterialsImportJobRequest_clientToken                     smithy.SchemaExtensions
-	eCreateBillOfMaterialsImportJobResponse                                smithy.SchemaExtensions
-	eCreateBillOfMaterialsImportJobResponse_jobId                          smithy.SchemaExtensions
-	eCreateDataIntegrationFlowRequest                                      smithy.SchemaExtensions
-	eCreateDataIntegrationFlowRequest_instanceId                           smithy.SchemaExtensions
-	eCreateDataIntegrationFlowRequest_name                                 smithy.SchemaExtensions
-	eCreateDataIntegrationFlowRequest_sources                              smithy.SchemaExtensions
-	eCreateDataIntegrationFlowRequest_transformation                       smithy.SchemaExtensions
-	eCreateDataIntegrationFlowRequest_target                               smithy.SchemaExtensions
-	eCreateDataIntegrationFlowRequest_tags                                 smithy.SchemaExtensions
-	eCreateDataIntegrationFlowResponse                                     smithy.SchemaExtensions
-	eCreateDataIntegrationFlowResponse_instanceId                          smithy.SchemaExtensions
-	eCreateDataIntegrationFlowResponse_name                                smithy.SchemaExtensions
-	eCreateDataLakeDatasetRequest                                          smithy.SchemaExtensions
-	eCreateDataLakeDatasetRequest_instanceId                               smithy.SchemaExtensions
-	eCreateDataLakeDatasetRequest_namespace                                smithy.SchemaExtensions
-	eCreateDataLakeDatasetRequest_name                                     smithy.SchemaExtensions
-	eCreateDataLakeDatasetRequest_schema                                   smithy.SchemaExtensions
-	eCreateDataLakeDatasetRequest_description                              smithy.SchemaExtensions
-	eCreateDataLakeDatasetRequest_partitionSpec                            smithy.SchemaExtensions
-	eCreateDataLakeDatasetRequest_tags                                     smithy.SchemaExtensions
-	eCreateDataLakeDatasetResponse                                         smithy.SchemaExtensions
-	eCreateDataLakeDatasetResponse_dataset                                 smithy.SchemaExtensions
-	eCreateDataLakeNamespaceRequest                                        smithy.SchemaExtensions
-	eCreateDataLakeNamespaceRequest_instanceId                             smithy.SchemaExtensions
-	eCreateDataLakeNamespaceRequest_name                                   smithy.SchemaExtensions
-	eCreateDataLakeNamespaceRequest_description                            smithy.SchemaExtensions
-	eCreateDataLakeNamespaceRequest_tags                                   smithy.SchemaExtensions
-	eCreateDataLakeNamespaceResponse                                       smithy.SchemaExtensions
-	eCreateDataLakeNamespaceResponse_namespace                             smithy.SchemaExtensions
-	eCreateInstanceRequest                                                 smithy.SchemaExtensions
-	eCreateInstanceRequest_instanceName                                    smithy.SchemaExtensions
-	eCreateInstanceRequest_instanceDescription                             smithy.SchemaExtensions
-	eCreateInstanceRequest_kmsKeyArn                                       smithy.SchemaExtensions
-	eCreateInstanceRequest_webAppDnsDomain                                 smithy.SchemaExtensions
-	eCreateInstanceRequest_tags                                            smithy.SchemaExtensions
-	eCreateInstanceRequest_clientToken                                     smithy.SchemaExtensions
-	eCreateInstanceResponse                                                smithy.SchemaExtensions
-	eCreateInstanceResponse_instance                                       smithy.SchemaExtensions
-	eDeleteDataIntegrationFlowRequest                                      smithy.SchemaExtensions
-	eDeleteDataIntegrationFlowRequest_instanceId                           smithy.SchemaExtensions
-	eDeleteDataIntegrationFlowRequest_name                                 smithy.SchemaExtensions
-	eDeleteDataIntegrationFlowResponse                                     smithy.SchemaExtensions
-	eDeleteDataIntegrationFlowResponse_instanceId                          smithy.SchemaExtensions
-	eDeleteDataIntegrationFlowResponse_name                                smithy.SchemaExtensions
-	eDeleteDataLakeDatasetRequest                                          smithy.SchemaExtensions
-	eDeleteDataLakeDatasetRequest_instanceId                               smithy.SchemaExtensions
-	eDeleteDataLakeDatasetRequest_namespace                                smithy.SchemaExtensions
-	eDeleteDataLakeDatasetRequest_name                                     smithy.SchemaExtensions
-	eDeleteDataLakeDatasetResponse                                         smithy.SchemaExtensions
-	eDeleteDataLakeDatasetResponse_instanceId                              smithy.SchemaExtensions
-	eDeleteDataLakeDatasetResponse_namespace                               smithy.SchemaExtensions
-	eDeleteDataLakeDatasetResponse_name                                    smithy.SchemaExtensions
-	eDeleteDataLakeNamespaceRequest                                        smithy.SchemaExtensions
-	eDeleteDataLakeNamespaceRequest_instanceId                             smithy.SchemaExtensions
-	eDeleteDataLakeNamespaceRequest_name                                   smithy.SchemaExtensions
-	eDeleteDataLakeNamespaceResponse                                       smithy.SchemaExtensions
-	eDeleteDataLakeNamespaceResponse_instanceId                            smithy.SchemaExtensions
-	eDeleteDataLakeNamespaceResponse_name                                  smithy.SchemaExtensions
-	eDeleteInstanceRequest                                                 smithy.SchemaExtensions
-	eDeleteInstanceRequest_instanceId                                      smithy.SchemaExtensions
-	eDeleteInstanceResponse                                                smithy.SchemaExtensions
-	eDeleteInstanceResponse_instance                                       smithy.SchemaExtensions
-	eGetBillOfMaterialsImportJobRequest                                    smithy.SchemaExtensions
-	eGetBillOfMaterialsImportJobRequest_instanceId                         smithy.SchemaExtensions
-	eGetBillOfMaterialsImportJobRequest_jobId                              smithy.SchemaExtensions
-	eGetBillOfMaterialsImportJobResponse                                   smithy.SchemaExtensions
-	eGetBillOfMaterialsImportJobResponse_job                               smithy.SchemaExtensions
-	eGetDataIntegrationEventRequest                                        smithy.SchemaExtensions
-	eGetDataIntegrationEventRequest_instanceId                             smithy.SchemaExtensions
-	eGetDataIntegrationEventRequest_eventId                                smithy.SchemaExtensions
-	eGetDataIntegrationEventResponse                                       smithy.SchemaExtensions
-	eGetDataIntegrationEventResponse_event                                 smithy.SchemaExtensions
-	eGetDataIntegrationFlowExecutionRequest                                smithy.SchemaExtensions
-	eGetDataIntegrationFlowExecutionRequest_instanceId                     smithy.SchemaExtensions
-	eGetDataIntegrationFlowExecutionRequest_flowName                       smithy.SchemaExtensions
-	eGetDataIntegrationFlowExecutionRequest_executionId                    smithy.SchemaExtensions
-	eGetDataIntegrationFlowExecutionResponse                               smithy.SchemaExtensions
-	eGetDataIntegrationFlowExecutionResponse_flowExecution                 smithy.SchemaExtensions
-	eGetDataIntegrationFlowRequest                                         smithy.SchemaExtensions
-	eGetDataIntegrationFlowRequest_instanceId                              smithy.SchemaExtensions
-	eGetDataIntegrationFlowRequest_name                                    smithy.SchemaExtensions
-	eGetDataIntegrationFlowResponse                                        smithy.SchemaExtensions
-	eGetDataIntegrationFlowResponse_flow                                   smithy.SchemaExtensions
-	eGetDataLakeDatasetRequest                                             smithy.SchemaExtensions
-	eGetDataLakeDatasetRequest_instanceId                                  smithy.SchemaExtensions
-	eGetDataLakeDatasetRequest_namespace                                   smithy.SchemaExtensions
-	eGetDataLakeDatasetRequest_name                                        smithy.SchemaExtensions
-	eGetDataLakeDatasetResponse                                            smithy.SchemaExtensions
-	eGetDataLakeDatasetResponse_dataset                                    smithy.SchemaExtensions
-	eGetDataLakeNamespaceRequest                                           smithy.SchemaExtensions
-	eGetDataLakeNamespaceRequest_instanceId                                smithy.SchemaExtensions
-	eGetDataLakeNamespaceRequest_name                                      smithy.SchemaExtensions
-	eGetDataLakeNamespaceResponse                                          smithy.SchemaExtensions
-	eGetDataLakeNamespaceResponse_namespace                                smithy.SchemaExtensions
-	eGetInstanceRequest                                                    smithy.SchemaExtensions
-	eGetInstanceRequest_instanceId                                         smithy.SchemaExtensions
-	eGetInstanceResponse                                                   smithy.SchemaExtensions
-	eGetInstanceResponse_instance                                          smithy.SchemaExtensions
-	eListDataIntegrationEventsRequest                                      smithy.SchemaExtensions
-	eListDataIntegrationEventsRequest_instanceId                           smithy.SchemaExtensions
-	eListDataIntegrationEventsRequest_eventType                            smithy.SchemaExtensions
-	eListDataIntegrationEventsRequest_nextToken                            smithy.SchemaExtensions
-	eListDataIntegrationEventsRequest_maxResults                           smithy.SchemaExtensions
-	eListDataIntegrationEventsResponse                                     smithy.SchemaExtensions
-	eListDataIntegrationEventsResponse_events                              smithy.SchemaExtensions
-	eListDataIntegrationEventsResponse_nextToken                           smithy.SchemaExtensions
-	eListDataIntegrationFlowExecutionsRequest                              smithy.SchemaExtensions
-	eListDataIntegrationFlowExecutionsRequest_instanceId                   smithy.SchemaExtensions
-	eListDataIntegrationFlowExecutionsRequest_flowName                     smithy.SchemaExtensions
-	eListDataIntegrationFlowExecutionsRequest_nextToken                    smithy.SchemaExtensions
-	eListDataIntegrationFlowExecutionsRequest_maxResults                   smithy.SchemaExtensions
-	eListDataIntegrationFlowExecutionsResponse                             smithy.SchemaExtensions
-	eListDataIntegrationFlowExecutionsResponse_flowExecutions              smithy.SchemaExtensions
-	eListDataIntegrationFlowExecutionsResponse_nextToken                   smithy.SchemaExtensions
-	eListDataIntegrationFlowsRequest                                       smithy.SchemaExtensions
-	eListDataIntegrationFlowsRequest_instanceId                            smithy.SchemaExtensions
-	eListDataIntegrationFlowsRequest_nextToken                             smithy.SchemaExtensions
-	eListDataIntegrationFlowsRequest_maxResults                            smithy.SchemaExtensions
-	eListDataIntegrationFlowsResponse                                      smithy.SchemaExtensions
-	eListDataIntegrationFlowsResponse_flows                                smithy.SchemaExtensions
-	eListDataIntegrationFlowsResponse_nextToken                            smithy.SchemaExtensions
-	eListDataLakeDatasetsRequest                                           smithy.SchemaExtensions
-	eListDataLakeDatasetsRequest_instanceId                                smithy.SchemaExtensions
-	eListDataLakeDatasetsRequest_namespace                                 smithy.SchemaExtensions
-	eListDataLakeDatasetsRequest_nextToken                                 smithy.SchemaExtensions
-	eListDataLakeDatasetsRequest_maxResults                                smithy.SchemaExtensions
-	eListDataLakeDatasetsResponse                                          smithy.SchemaExtensions
-	eListDataLakeDatasetsResponse_datasets                                 smithy.SchemaExtensions
-	eListDataLakeDatasetsResponse_nextToken                                smithy.SchemaExtensions
-	eListDataLakeNamespacesRequest                                         smithy.SchemaExtensions
-	eListDataLakeNamespacesRequest_instanceId                              smithy.SchemaExtensions
-	eListDataLakeNamespacesRequest_nextToken                               smithy.SchemaExtensions
-	eListDataLakeNamespacesRequest_maxResults                              smithy.SchemaExtensions
-	eListDataLakeNamespacesResponse                                        smithy.SchemaExtensions
-	eListDataLakeNamespacesResponse_namespaces                             smithy.SchemaExtensions
-	eListDataLakeNamespacesResponse_nextToken                              smithy.SchemaExtensions
-	eListInstancesRequest                                                  smithy.SchemaExtensions
-	eListInstancesRequest_nextToken                                        smithy.SchemaExtensions
-	eListInstancesRequest_maxResults                                       smithy.SchemaExtensions
-	eListInstancesRequest_instanceNameFilter                               smithy.SchemaExtensions
-	eListInstancesRequest_instanceStateFilter                              smithy.SchemaExtensions
-	eListInstancesResponse                                                 smithy.SchemaExtensions
-	eListInstancesResponse_instances                                       smithy.SchemaExtensions
-	eListInstancesResponse_nextToken                                       smithy.SchemaExtensions
-	eListTagsForResourceRequest                                            smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                smithy.SchemaExtensions
-	eListTagsForResourceResponse                                           smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                      smithy.SchemaExtensions
-	eSendDataIntegrationEventRequest                                       smithy.SchemaExtensions
-	eSendDataIntegrationEventRequest_instanceId                            smithy.SchemaExtensions
-	eSendDataIntegrationEventRequest_eventType                             smithy.SchemaExtensions
-	eSendDataIntegrationEventRequest_data                                  smithy.SchemaExtensions
-	eSendDataIntegrationEventRequest_eventGroupId                          smithy.SchemaExtensions
-	eSendDataIntegrationEventRequest_eventTimestamp                        smithy.SchemaExtensions
-	eSendDataIntegrationEventRequest_clientToken                           smithy.SchemaExtensions
-	eSendDataIntegrationEventRequest_datasetTarget                         smithy.SchemaExtensions
-	eSendDataIntegrationEventResponse                                      smithy.SchemaExtensions
-	eSendDataIntegrationEventResponse_eventId                              smithy.SchemaExtensions
-	eTagResourceRequest                                                    smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                        smithy.SchemaExtensions
-	eTagResourceRequest_tags                                               smithy.SchemaExtensions
-	eTagResourceResponse                                                   smithy.SchemaExtensions
-	eUntagResourceRequest                                                  smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                      smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                          smithy.SchemaExtensions
-	eUntagResourceResponse                                                 smithy.SchemaExtensions
-	eUpdateDataIntegrationFlowRequest                                      smithy.SchemaExtensions
-	eUpdateDataIntegrationFlowRequest_instanceId                           smithy.SchemaExtensions
-	eUpdateDataIntegrationFlowRequest_name                                 smithy.SchemaExtensions
-	eUpdateDataIntegrationFlowRequest_sources                              smithy.SchemaExtensions
-	eUpdateDataIntegrationFlowRequest_transformation                       smithy.SchemaExtensions
-	eUpdateDataIntegrationFlowRequest_target                               smithy.SchemaExtensions
-	eUpdateDataIntegrationFlowResponse                                     smithy.SchemaExtensions
-	eUpdateDataIntegrationFlowResponse_flow                                smithy.SchemaExtensions
-	eUpdateDataLakeDatasetRequest                                          smithy.SchemaExtensions
-	eUpdateDataLakeDatasetRequest_instanceId                               smithy.SchemaExtensions
-	eUpdateDataLakeDatasetRequest_namespace                                smithy.SchemaExtensions
-	eUpdateDataLakeDatasetRequest_name                                     smithy.SchemaExtensions
-	eUpdateDataLakeDatasetRequest_description                              smithy.SchemaExtensions
-	eUpdateDataLakeDatasetResponse                                         smithy.SchemaExtensions
-	eUpdateDataLakeDatasetResponse_dataset                                 smithy.SchemaExtensions
-	eUpdateDataLakeNamespaceRequest                                        smithy.SchemaExtensions
-	eUpdateDataLakeNamespaceRequest_instanceId                             smithy.SchemaExtensions
-	eUpdateDataLakeNamespaceRequest_name                                   smithy.SchemaExtensions
-	eUpdateDataLakeNamespaceRequest_description                            smithy.SchemaExtensions
-	eUpdateDataLakeNamespaceResponse                                       smithy.SchemaExtensions
-	eUpdateDataLakeNamespaceResponse_namespace                             smithy.SchemaExtensions
-	eUpdateInstanceRequest                                                 smithy.SchemaExtensions
-	eUpdateInstanceRequest_instanceId                                      smithy.SchemaExtensions
-	eUpdateInstanceRequest_instanceName                                    smithy.SchemaExtensions
-	eUpdateInstanceRequest_instanceDescription                             smithy.SchemaExtensions
-	eUpdateInstanceResponse                                                smithy.SchemaExtensions
-	eUpdateInstanceResponse_instance                                       smithy.SchemaExtensions
+const ns = "com.amazonaws.supplychain"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateBillOfMaterialsImportJob                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateBillOfMaterialsImportJob"}
-	iCreateDataIntegrationFlow                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateDataIntegrationFlow"}
-	iCreateDataLakeDataset                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateDataLakeDataset"}
-	iCreateDataLakeNamespace                                     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateDataLakeNamespace"}
-	iCreateInstance                                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateInstance"}
-	iDeleteDataIntegrationFlow                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteDataIntegrationFlow"}
-	iDeleteDataLakeDataset                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteDataLakeDataset"}
-	iDeleteDataLakeNamespace                                     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteDataLakeNamespace"}
-	iDeleteInstance                                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteInstance"}
-	iGetBillOfMaterialsImportJob                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetBillOfMaterialsImportJob"}
-	iGetDataIntegrationEvent                                     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataIntegrationEvent"}
-	iGetDataIntegrationFlow                                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataIntegrationFlow"}
-	iGetDataIntegrationFlowExecution                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataIntegrationFlowExecution"}
-	iGetDataLakeDataset                                          = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataLakeDataset"}
-	iGetDataLakeNamespace                                        = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataLakeNamespace"}
-	iGetInstance                                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetInstance"}
-	iListDataIntegrationEvents                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataIntegrationEvents"}
-	iListDataIntegrationFlowExecutions                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataIntegrationFlowExecutions"}
-	iListDataIntegrationFlows                                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataIntegrationFlows"}
-	iListDataLakeDatasets                                        = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataLakeDatasets"}
-	iListDataLakeNamespaces                                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataLakeNamespaces"}
-	iListInstances                                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListInstances"}
-	iListTagsForResource                                         = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListTagsForResource"}
-	iSendDataIntegrationEvent                                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "SendDataIntegrationEvent"}
-	iTagResource                                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "TagResource"}
-	iUntagResource                                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UntagResource"}
-	iUpdateDataIntegrationFlow                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateDataIntegrationFlow"}
-	iUpdateDataLakeDataset                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateDataLakeDataset"}
-	iUpdateDataLakeNamespace                                     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateDataLakeNamespace"}
-	iUpdateInstance                                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateInstance"}
-	i_GalaxyPublicAPIGateway                                     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GalaxyPublicAPIGateway"}
-	iAccessDeniedException                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "AccessDeniedException"}
-	i_AscResourceArn                                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "AscResourceArn"}
-	i_AwsAccountId                                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "AwsAccountId"}
-	iBillOfMaterialsImportJob                                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "BillOfMaterialsImportJob"}
-	i_ClientToken                                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ClientToken"}
-	iConfigurationJobStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ConfigurationJobStatus"}
-	i_ConfigurationS3Uri                                         = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ConfigurationS3Uri"}
-	iConflictException                                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ConflictException"}
-	i_DataIntegrationDatasetArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationDatasetArn"}
-	iDataIntegrationEvent                                        = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEvent"}
-	i_DataIntegrationEventData                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventData"}
-	iDataIntegrationEventDatasetLoadExecutionDetails             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventDatasetLoadExecutionDetails"}
-	iDataIntegrationEventDatasetLoadStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventDatasetLoadStatus"}
-	iDataIntegrationEventDatasetOperationType                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventDatasetOperationType"}
-	iDataIntegrationEventDatasetTargetConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventDatasetTargetConfiguration"}
-	iDataIntegrationEventDatasetTargetDetails                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventDatasetTargetDetails"}
-	i_DataIntegrationEventGroupId                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventGroupId"}
-	i_DataIntegrationEventList                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventList"}
-	i_DataIntegrationEventMaxResults                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventMaxResults"}
-	i_DataIntegrationEventNextToken                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventNextToken"}
-	iDataIntegrationEventType                                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationEventType"}
-	iDataIntegrationFlow                                         = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlow"}
-	iDataIntegrationFlowDatasetOptions                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowDatasetOptions"}
-	iDataIntegrationFlowDatasetSource                            = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowDatasetSource"}
-	iDataIntegrationFlowDatasetSourceConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowDatasetSourceConfiguration"}
-	iDataIntegrationFlowDatasetTargetConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowDatasetTargetConfiguration"}
-	iDataIntegrationFlowDedupeStrategy                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowDedupeStrategy"}
-	iDataIntegrationFlowDedupeStrategyType                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowDedupeStrategyType"}
-	iDataIntegrationFlowExecution                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowExecution"}
-	i_DataIntegrationFlowExecutionDiagnosticReportsRootS3URI     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowExecutionDiagnosticReportsRootS3URI"}
-	i_DataIntegrationFlowExecutionList                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowExecutionList"}
-	i_DataIntegrationFlowExecutionMaxResults                     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowExecutionMaxResults"}
-	i_DataIntegrationFlowExecutionNextToken                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowExecutionNextToken"}
-	iDataIntegrationFlowExecutionOutputMetadata                  = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowExecutionOutputMetadata"}
-	iDataIntegrationFlowExecutionSourceInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowExecutionSourceInfo"}
-	iDataIntegrationFlowExecutionStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowExecutionStatus"}
-	iDataIntegrationFlowFieldPriorityDedupeField                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowFieldPriorityDedupeField"}
-	i_DataIntegrationFlowFieldPriorityDedupeFieldList            = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowFieldPriorityDedupeFieldList"}
-	i_DataIntegrationFlowFieldPriorityDedupeFieldName            = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowFieldPriorityDedupeFieldName"}
-	iDataIntegrationFlowFieldPriorityDedupeSortOrder             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowFieldPriorityDedupeSortOrder"}
-	iDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowFieldPriorityDedupeStrategyConfiguration"}
-	iDataIntegrationFlowFileType                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowFileType"}
-	i_DataIntegrationFlowList                                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowList"}
-	iDataIntegrationFlowLoadType                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowLoadType"}
-	i_DataIntegrationFlowMaxResults                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowMaxResults"}
-	i_DataIntegrationFlowName                                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowName"}
-	i_DataIntegrationFlowNextToken                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowNextToken"}
-	iDataIntegrationFlowS3Options                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowS3Options"}
-	i_DataIntegrationFlowS3Prefix                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowS3Prefix"}
-	iDataIntegrationFlowS3Source                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowS3Source"}
-	iDataIntegrationFlowS3SourceConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowS3SourceConfiguration"}
-	iDataIntegrationFlowS3TargetConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowS3TargetConfiguration"}
-	iDataIntegrationFlowSource                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowSource"}
-	i_DataIntegrationFlowSourceList                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowSourceList"}
-	i_DataIntegrationFlowSourceName                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowSourceName"}
-	iDataIntegrationFlowSourceType                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowSourceType"}
-	i_DataIntegrationFlowSQLQuery                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowSQLQuery"}
-	iDataIntegrationFlowSQLTransformationConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowSQLTransformationConfiguration"}
-	iDataIntegrationFlowTarget                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowTarget"}
-	iDataIntegrationFlowTargetType                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowTargetType"}
-	iDataIntegrationFlowTransformation                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowTransformation"}
-	iDataIntegrationFlowTransformationType                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationFlowTransformationType"}
-	i_DataIntegrationS3ObjectKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataIntegrationS3ObjectKey"}
-	iDataLakeDataset                                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDataset"}
-	i_DataLakeDatasetDescription                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetDescription"}
-	i_DataLakeDatasetList                                        = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetList"}
-	i_DataLakeDatasetMaxResults                                  = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetMaxResults"}
-	i_DataLakeDatasetName                                        = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetName"}
-	i_DataLakeDatasetNextToken                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetNextToken"}
-	iDataLakeDatasetPartitionField                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetPartitionField"}
-	i_DataLakeDatasetPartitionFieldList                          = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetPartitionFieldList"}
-	iDataLakeDatasetPartitionFieldTransform                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetPartitionFieldTransform"}
-	iDataLakeDatasetPartitionSpec                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetPartitionSpec"}
-	iDataLakeDatasetPartitionTransformType                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetPartitionTransformType"}
-	iDataLakeDatasetPrimaryKeyField                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetPrimaryKeyField"}
-	i_DataLakeDatasetPrimaryKeyFieldList                         = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetPrimaryKeyFieldList"}
-	iDataLakeDatasetSchema                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetSchema"}
-	iDataLakeDatasetSchemaField                                  = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetSchemaField"}
-	i_DataLakeDatasetSchemaFieldList                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetSchemaFieldList"}
-	i_DataLakeDatasetSchemaFieldName                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetSchemaFieldName"}
-	iDataLakeDatasetSchemaFieldType                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetSchemaFieldType"}
-	i_DataLakeDatasetSchemaName                                  = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeDatasetSchemaName"}
-	iDataLakeNamespace                                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeNamespace"}
-	i_DataLakeNamespaceDescription                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeNamespaceDescription"}
-	i_DataLakeNamespaceList                                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeNamespaceList"}
-	i_DataLakeNamespaceMaxResults                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeNamespaceMaxResults"}
-	i_DataLakeNamespaceName                                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeNamespaceName"}
-	i_DataLakeNamespaceNextToken                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DataLakeNamespaceNextToken"}
-	i_DatasetIdentifier                                          = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DatasetIdentifier"}
-	iInstance                                                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "Instance"}
-	i_InstanceDescription                                        = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "InstanceDescription"}
-	i_InstanceList                                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "InstanceList"}
-	i_InstanceMaxResults                                         = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "InstanceMaxResults"}
-	i_InstanceName                                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "InstanceName"}
-	i_InstanceNameList                                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "InstanceNameList"}
-	i_InstanceNextToken                                          = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "InstanceNextToken"}
-	iInstanceState                                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "InstanceState"}
-	i_InstanceStateList                                          = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "InstanceStateList"}
-	i_InstanceWebAppDnsDomain                                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "InstanceWebAppDnsDomain"}
-	iInternalServerException                                     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "InternalServerException"}
-	i_KmsKeyArn                                                  = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "KmsKeyArn"}
-	iResourceNotFoundException                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ResourceNotFoundException"}
-	i_S3BucketName                                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "S3BucketName"}
-	iServiceQuotaExceededException                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ServiceQuotaExceededException"}
-	i_TagKey                                                     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "TagKey"}
-	i_TagKeyList                                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "TagKeyList"}
-	i_TagMap                                                     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "TagMap"}
-	i_TagValue                                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "TagValue"}
-	iThrottlingException                                         = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ThrottlingException"}
-	i_UUID                                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UUID"}
-	iValidationException                                         = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ValidationException"}
-	iCreateBillOfMaterialsImportJobRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateBillOfMaterialsImportJobRequest"}
-	iCreateBillOfMaterialsImportJobResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateBillOfMaterialsImportJobResponse"}
-	iCreateDataIntegrationFlowRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateDataIntegrationFlowRequest"}
-	iCreateDataIntegrationFlowResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateDataIntegrationFlowResponse"}
-	iCreateDataLakeDatasetRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateDataLakeDatasetRequest"}
-	iCreateDataLakeDatasetResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateDataLakeDatasetResponse"}
-	iCreateDataLakeNamespaceRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateDataLakeNamespaceRequest"}
-	iCreateDataLakeNamespaceResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateDataLakeNamespaceResponse"}
-	iCreateInstanceRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateInstanceRequest"}
-	iCreateInstanceResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "CreateInstanceResponse"}
-	iDeleteDataIntegrationFlowRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteDataIntegrationFlowRequest"}
-	iDeleteDataIntegrationFlowResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteDataIntegrationFlowResponse"}
-	iDeleteDataLakeDatasetRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteDataLakeDatasetRequest"}
-	iDeleteDataLakeDatasetResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteDataLakeDatasetResponse"}
-	iDeleteDataLakeNamespaceRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteDataLakeNamespaceRequest"}
-	iDeleteDataLakeNamespaceResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteDataLakeNamespaceResponse"}
-	iDeleteInstanceRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteInstanceRequest"}
-	iDeleteInstanceResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "DeleteInstanceResponse"}
-	iGetBillOfMaterialsImportJobRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetBillOfMaterialsImportJobRequest"}
-	iGetBillOfMaterialsImportJobResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetBillOfMaterialsImportJobResponse"}
-	iGetDataIntegrationEventRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataIntegrationEventRequest"}
-	iGetDataIntegrationEventResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataIntegrationEventResponse"}
-	iGetDataIntegrationFlowExecutionRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataIntegrationFlowExecutionRequest"}
-	iGetDataIntegrationFlowExecutionResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataIntegrationFlowExecutionResponse"}
-	iGetDataIntegrationFlowRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataIntegrationFlowRequest"}
-	iGetDataIntegrationFlowResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataIntegrationFlowResponse"}
-	iGetDataLakeDatasetRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataLakeDatasetRequest"}
-	iGetDataLakeDatasetResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataLakeDatasetResponse"}
-	iGetDataLakeNamespaceRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataLakeNamespaceRequest"}
-	iGetDataLakeNamespaceResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetDataLakeNamespaceResponse"}
-	iGetInstanceRequest                                          = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetInstanceRequest"}
-	iGetInstanceResponse                                         = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "GetInstanceResponse"}
-	iListDataIntegrationEventsRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataIntegrationEventsRequest"}
-	iListDataIntegrationEventsResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataIntegrationEventsResponse"}
-	iListDataIntegrationFlowExecutionsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataIntegrationFlowExecutionsRequest"}
-	iListDataIntegrationFlowExecutionsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataIntegrationFlowExecutionsResponse"}
-	iListDataIntegrationFlowsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataIntegrationFlowsRequest"}
-	iListDataIntegrationFlowsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataIntegrationFlowsResponse"}
-	iListDataLakeDatasetsRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataLakeDatasetsRequest"}
-	iListDataLakeDatasetsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataLakeDatasetsResponse"}
-	iListDataLakeNamespacesRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataLakeNamespacesRequest"}
-	iListDataLakeNamespacesResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListDataLakeNamespacesResponse"}
-	iListInstancesRequest                                        = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListInstancesRequest"}
-	iListInstancesResponse                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListInstancesResponse"}
-	iListTagsForResourceRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "ListTagsForResourceResponse"}
-	iSendDataIntegrationEventRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "SendDataIntegrationEventRequest"}
-	iSendDataIntegrationEventResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "SendDataIntegrationEventResponse"}
-	iTagResourceRequest                                          = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "TagResourceRequest"}
-	iTagResourceResponse                                         = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "TagResourceResponse"}
-	iUntagResourceRequest                                        = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UntagResourceResponse"}
-	iUpdateDataIntegrationFlowRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateDataIntegrationFlowRequest"}
-	iUpdateDataIntegrationFlowResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateDataIntegrationFlowResponse"}
-	iUpdateDataLakeDatasetRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateDataLakeDatasetRequest"}
-	iUpdateDataLakeDatasetResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateDataLakeDatasetResponse"}
-	iUpdateDataLakeNamespaceRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateDataLakeNamespaceRequest"}
-	iUpdateDataLakeNamespaceResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateDataLakeNamespaceResponse"}
-	iUpdateInstanceRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateInstanceRequest"}
-	iUpdateInstanceResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.supplychain", Name: "UpdateInstanceResponse"}
-	pString                                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pDouble                                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eHNkB,
+	eh1Fh,
+	eK23Q,
+	exsOr,
+	edXbP,
+	eP6rm,
+	eAT3n,
+	et48F,
+	eCt2N,
+	eb2lD,
+	e4qSj,
+	epoqp,
+	eChYm,
+	efLJi,
+	eLvb2,
+	elNkd,
+	eIlS5,
+	eETxa,
+	ek6ez,
+	emGXH,
+	eUnYa,
+	eqE7M,
+	eM9Sf,
+	eVMfE,
+	eTF9d,
+	edZFM,
+	e8jVB,
+	exVfo,
+	e6pfX,
+	ePYm9,
+	eEdIW,
+	erhKV, eeVOu,
+	eNtp5,
+	e4vtH,
+	eToxj, eZ8h2, et931, e0Uqh, eRYvF, eAboh,
+	eMQq9,
+	eYNsL, epPg8, ebSTz, eEYfo, eIHTN, eY4vJ,
+	e7qAU,
+	erXRE, eXdI4,
+	e4sft,
+	eChJ2, e366b, eMuHE, eGoy7, eTEvk, exYe3, evE6n,
+	elkxW,
+	epESV, eq7QX, eXR1d,
+	ekeG5, eSyar, eWPra, eXi8U,
+	e3k3x, edX98, edUB5, ehHyQ,
+	ehKa2, eAUQ3, ehqwN,
+	eaO9m, eVOGB, eIXR4, eljgr,
+	eUnn5,
+	eiJvZ, e7nZg,
+	eHlTQ,
+	e190B,
+	eb3wy, eCFNZ, eLSl9, e6iDf, e286Y, ew9fI, eWDow, eXXdX, eRoXJ, eSEGe, e50cm, exAIS, eOixR, en0qO, ewNtT, eU61T, eM01o,
+	eW8XI, esCr5, etFbl, eqjm8, eId0h, esmGn, edwim, edbFm,
+	ehJz2, eilQK, enPQq, eHLz6,
+	e4o9M, eE61x,
+	eweaV, eMyZR, evLRO,
+	eguMf, enIyJ, eixp2,
+	eaiyL, eSSqe, eoQBE,
+	evKxN, edFa4,
+	eu7Us, eknSR, e8T6U, e5nIS, e5Y44, e6VOa, eUabR, e4WOE, eVpxZ, ezfjm,
+	eK0Pz,
+	e4jWc, e0xh1,
+	eerQ1,
+	eX2Cp,
+	eWWGl, e1mLm,
+	eTgqh, epgJM, eF4tu, eSBTY,
+	eUSNS, eoh5K, exHYX, eJGK3,
+	eoOD7, eWh7B, ePWLR,
+	eaDW9, eR1Nl,
+	ellZn,
+	ePfJR, eEgQd, ew3he,
+	e03Mm, exMS3,
+	eRbRY, e8cuk, e4zFl, emDvd,
+	e8sv0, ehXSP,
+	eb5D3, ePIY4, e7h8U,
+	el7eM,
+	e2dxp,
+	eVtgH,
+	enXPe, eJZzx,
+	edjTA,
+	eaqab, eF1wL, eQWej,
+	e0oQk, eXL5G, eAXNa, e7Djd,
+	e5pVp, eq4Hn, ecgWs, eXkbE,
+	eH7Qp, eU22g, e08KT, eBxH2, eGei2,
+	esEzA, e7sRz,
+	e6gLi,
+	ekyVt, eYI7j, eNCZi,
+	e7L8z,
+	eC2vo, etbB7,
+	eF8Mk, egWem, eFubp, eAnBg,
+	enj3k, enXxt, ew7vm,
+	e5XJE, exsUO, eKJ9I,
+	eTM9W, esyFN, ei0k4,
+	eZkJa,
+	elsus, e8Li5, eqdFy, e4Dd7, eaCwq, eIszg, eJW9C, e4aRf, eHAbJ, exxS6,
+	eeRZI,
+	e9B5U, ed1r0,
+	enzby,
+	ekn62,
+	erwMB,
+	eQu43, e1tqz, eLiJp,
+	eMRFe, ehvht,
+	ev6Fl, e85EF,
+	e3Fni, egDuY,
+	eONMQ, ezvcM, eCgpS, ejfAE, ebjfJ, eXV8L,
+	emwPs, e2W0g,
+	eItwm, eGxcF,
+	eqjmQ, eVbD2, e9UoC, e8VnC,
+	e3sDc, e8niU, eCOHQ, elbho,
+	eamC6, eMfjt,
+	e2xDN,
+	euNrv, eyaeH, ePJH5, eOnr8, e34ec, eLVN6,
+	e66Ul,
+	eQzUD, eg4zK, ewrJP, eoExW, etgTU, ecz7u, e5qIm,
+	ecaxj,
+	e0YmV, ekmPd,
+	eb5Ml,
+	eW3tq,
+	ew6Lt,
+	efay4,
+	ekKj0, edGij, eb1DR, ekKuV, ecw2J, eedK0, e5ltX, ehPtI, eo3im, e4qYd, eVHQY, eAzdf,
+	eyNWG,
+	eoo4W, e8beU,
+	eJt2e,
+	ei5dn,
+	epO7w, eepSK,
+	e3v7u,
+	eU9t0, eoevy, epuHa, eLydk, eGNiR, eqAVa, e2o6W,
+	eYKbD, eI1i4,
+	eJcvR,
+	ew1MU, eFXmQ,
+	eNyb9,
+	evunP, ezfzD,
+	eoY9E,
+	e0a0b, eqpX5,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b,
+	eInXU,
+	eOfYK, eCVAt,
+	eAmKL, eIFqv, e5IjQ, ezGlp,
+	eYDjc, eZkzZ,
+	eTLEG, eV86u, eQksl, e0ia9, ebeOP, ey50m, e0sjp,
+	emjg1, eIa99, eGPMT,
+	e8oCe, eDUGf, evfwe, evziV, eH5eh, egRT6, eGFyz, eV9PN,
+	eb4Cg, eRqE9,
+	eoPMW, efXzl, ejjbo, e3xMb, e6DCl,
+	ebXge, eP2Xg,
+	eB2gY, eMuNL, ehkoo, eIwpJ, eCB2u, e25J7, e4bqh,
+	eokI9, etsvg,
+	evbPw, ewoL2, eCZeo,
+	e8ICq, eeXrt, e5jDz,
+	e7TiW, eg2l0, ecOic, elvHi,
+	eKmu6, eCosv, edCSk, e6kwl,
+	eit4u, eYSQa, eVei9,
+	eugZ3, e64cj, eUjJG,
+	eXkzs, e609v,
+	ez11l, eg9mU,
+	ews6X, epp1q, eMQgA,
+	ef7kb, ev4ih,
+	e6FAK, eknYF, eggGk,
+	eP2wO, eSAn7,
+	eX050, eyd45, epuaz, e6H3y,
+	eY5Ei, e36uY,
+	eeV8W, eWjCk, eN1rj,
+	enevn, ef4ZU,
+	ejVa0, eFbJn, edtrg, eS4Kz,
+	e56Go, eNZ46,
+	edPQG, eXWV6, edrr3,
+	e8GAl, ejJkM,
+	eYRUT, ejmkl,
+	erIjQ, ekOHa,
+	eSujZ, eqFqS, empoe, etvJf, eQBGf,
+	e1pdI, egLTF, eqtPR,
+	eI0jl, eT68O, eVBMl, eE6yo, e63Iz,
+	eKcEt, e4s78, ecL4I,
+	e4VWl, euY5q, eu4If, elavz,
+	e4YuU, evRD8, eEFQ2,
+	eNwJe, eNdFM, e5nMn, eZXum, e5AIH,
+	ehC44, e3KEG, e7ZDQ,
+	ehRXJ, eceDC, ee3Z6, ew0jZ,
+	eTXll, eGHlN, efdGN,
+	ezVpO, e78vS, eMoIt, efqAg, eCTqO,
+	ekKmj, eA25X, ehDif,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e63OX, ePbPX, efKYt, e2zxu, eDoZF, elDJJ, eblFc, e21Wf,
+	enwoM, erint,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eY6jS, eI8lr, eAcFd, eg5Iu, eyzps, ejQAy,
+	ezsg2, eYIoL,
+	ettxC, eflgU, eRuQp, eBmPr, ek0Cw,
+	eZgd0, eQtEq,
+	eczbN, eMf7t, eNt34, e2Tpm,
+	etFgz, ebZw6,
+	eEcKy, e04HV, eu3rw, e24zS,
+	eSYSb, er3TF smithy.SchemaExtensions
+
+var iHNkB = n("CreateBillOfMaterialsImportJob")
+var ih1Fh = n("CreateDataIntegrationFlow")
+var iK23Q = n("CreateDataLakeDataset")
+var ixsOr = n("CreateDataLakeNamespace")
+var idXbP = n("CreateInstance")
+var iP6rm = n("DeleteDataIntegrationFlow")
+var iAT3n = n("DeleteDataLakeDataset")
+var it48F = n("DeleteDataLakeNamespace")
+var iCt2N = n("DeleteInstance")
+var ib2lD = n("GetBillOfMaterialsImportJob")
+var i4qSj = n("GetDataIntegrationEvent")
+var ipoqp = n("GetDataIntegrationFlow")
+var iChYm = n("GetDataIntegrationFlowExecution")
+var ifLJi = n("GetDataLakeDataset")
+var iLvb2 = n("GetDataLakeNamespace")
+var ilNkd = n("GetInstance")
+var iIlS5 = n("ListDataIntegrationEvents")
+var iETxa = n("ListDataIntegrationFlowExecutions")
+var ik6ez = n("ListDataIntegrationFlows")
+var imGXH = n("ListDataLakeDatasets")
+var iUnYa = n("ListDataLakeNamespaces")
+var iqE7M = n("ListInstances")
+var iM9Sf = n("ListTagsForResource")
+var iVMfE = n("SendDataIntegrationEvent")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i8jVB = n("UpdateDataIntegrationFlow")
+var ixVfo = n("UpdateDataLakeDataset")
+var i6pfX = n("UpdateDataLakeNamespace")
+var iPYm9 = n("UpdateInstance")
+var iEdIW = n("GalaxyPublicAPIGateway")
+var irhKV = n("AccessDeniedException")
+var iNtp5 = n("AscResourceArn")
+var i4vtH = n("AwsAccountId")
+var iToxj = n("BillOfMaterialsImportJob")
+var iMQq9 = n("ClientToken")
+var iYNsL = n("ConfigurationJobStatus")
+var i7qAU = n("ConfigurationS3Uri")
+var irXRE = n("ConflictException")
+var i4sft = n("DataIntegrationDatasetArn")
+var iChJ2 = n("DataIntegrationEvent")
+var ilkxW = n("DataIntegrationEventData")
+var ipESV = n("DataIntegrationEventDatasetLoadExecutionDetails")
+var ikeG5 = n("DataIntegrationEventDatasetLoadStatus")
+var i3k3x = n("DataIntegrationEventDatasetOperationType")
+var ihKa2 = n("DataIntegrationEventDatasetTargetConfiguration")
+var iaO9m = n("DataIntegrationEventDatasetTargetDetails")
+var iUnn5 = n("DataIntegrationEventGroupId")
+var iiJvZ = n("DataIntegrationEventList")
+var iHlTQ = n("DataIntegrationEventMaxResults")
+var i190B = n("DataIntegrationEventNextToken")
+var ib3wy = n("DataIntegrationEventType")
+var iW8XI = n("DataIntegrationFlow")
+var ihJz2 = n("DataIntegrationFlowDatasetOptions")
+var i4o9M = n("DataIntegrationFlowDatasetSource")
+var iweaV = n("DataIntegrationFlowDatasetSourceConfiguration")
+var iguMf = n("DataIntegrationFlowDatasetTargetConfiguration")
+var iaiyL = n("DataIntegrationFlowDedupeStrategy")
+var ivKxN = n("DataIntegrationFlowDedupeStrategyType")
+var iu7Us = n("DataIntegrationFlowExecution")
+var iK0Pz = n("DataIntegrationFlowExecutionDiagnosticReportsRootS3URI")
+var i4jWc = n("DataIntegrationFlowExecutionList")
+var ierQ1 = n("DataIntegrationFlowExecutionMaxResults")
+var iX2Cp = n("DataIntegrationFlowExecutionNextToken")
+var iWWGl = n("DataIntegrationFlowExecutionOutputMetadata")
+var iTgqh = n("DataIntegrationFlowExecutionSourceInfo")
+var iUSNS = n("DataIntegrationFlowExecutionStatus")
+var ioOD7 = n("DataIntegrationFlowFieldPriorityDedupeField")
+var iaDW9 = n("DataIntegrationFlowFieldPriorityDedupeFieldList")
+var illZn = n("DataIntegrationFlowFieldPriorityDedupeFieldName")
+var iPfJR = n("DataIntegrationFlowFieldPriorityDedupeSortOrder")
+var i03Mm = n("DataIntegrationFlowFieldPriorityDedupeStrategyConfiguration")
+var iRbRY = n("DataIntegrationFlowFileType")
+var i8sv0 = n("DataIntegrationFlowList")
+var ib5D3 = n("DataIntegrationFlowLoadType")
+var il7eM = n("DataIntegrationFlowMaxResults")
+var i2dxp = n("DataIntegrationFlowName")
+var iVtgH = n("DataIntegrationFlowNextToken")
+var inXPe = n("DataIntegrationFlowS3Options")
+var idjTA = n("DataIntegrationFlowS3Prefix")
+var iaqab = n("DataIntegrationFlowS3Source")
+var i0oQk = n("DataIntegrationFlowS3SourceConfiguration")
+var i5pVp = n("DataIntegrationFlowS3TargetConfiguration")
+var iH7Qp = n("DataIntegrationFlowSource")
+var isEzA = n("DataIntegrationFlowSourceList")
+var i6gLi = n("DataIntegrationFlowSourceName")
+var ikyVt = n("DataIntegrationFlowSourceType")
+var i7L8z = n("DataIntegrationFlowSQLQuery")
+var iC2vo = n("DataIntegrationFlowSQLTransformationConfiguration")
+var iF8Mk = n("DataIntegrationFlowTarget")
+var inj3k = n("DataIntegrationFlowTargetType")
+var i5XJE = n("DataIntegrationFlowTransformation")
+var iTM9W = n("DataIntegrationFlowTransformationType")
+var iZkJa = n("DataIntegrationS3ObjectKey")
+var ilsus = n("DataLakeDataset")
+var ieRZI = n("DataLakeDatasetDescription")
+var i9B5U = n("DataLakeDatasetList")
+var inzby = n("DataLakeDatasetMaxResults")
+var ikn62 = n("DataLakeDatasetName")
+var irwMB = n("DataLakeDatasetNextToken")
+var iQu43 = n("DataLakeDatasetPartitionField")
+var iMRFe = n("DataLakeDatasetPartitionFieldList")
+var iv6Fl = n("DataLakeDatasetPartitionFieldTransform")
+var i3Fni = n("DataLakeDatasetPartitionSpec")
+var iONMQ = n("DataLakeDatasetPartitionTransformType")
+var imwPs = n("DataLakeDatasetPrimaryKeyField")
+var iItwm = n("DataLakeDatasetPrimaryKeyFieldList")
+var iqjmQ = n("DataLakeDatasetSchema")
+var i3sDc = n("DataLakeDatasetSchemaField")
+var iamC6 = n("DataLakeDatasetSchemaFieldList")
+var i2xDN = n("DataLakeDatasetSchemaFieldName")
+var iuNrv = n("DataLakeDatasetSchemaFieldType")
+var i66Ul = n("DataLakeDatasetSchemaName")
+var iQzUD = n("DataLakeNamespace")
+var icaxj = n("DataLakeNamespaceDescription")
+var i0YmV = n("DataLakeNamespaceList")
+var ib5Ml = n("DataLakeNamespaceMaxResults")
+var iW3tq = n("DataLakeNamespaceName")
+var iw6Lt = n("DataLakeNamespaceNextToken")
+var ifay4 = n("DatasetIdentifier")
+var ikKj0 = n("Instance")
+var iyNWG = n("InstanceDescription")
+var ioo4W = n("InstanceList")
+var iJt2e = n("InstanceMaxResults")
+var ii5dn = n("InstanceName")
+var ipO7w = n("InstanceNameList")
+var i3v7u = n("InstanceNextToken")
+var iU9t0 = n("InstanceState")
+var iYKbD = n("InstanceStateList")
+var iJcvR = n("InstanceWebAppDnsDomain")
+var iw1MU = n("InternalServerException")
+var iNyb9 = n("KmsKeyArn")
+var ivunP = n("ResourceNotFoundException")
+var ioY9E = n("S3BucketName")
+var i0a0b = n("ServiceQuotaExceededException")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iInXU = n("UUID")
+var iOfYK = n("ValidationException")
+var iAmKL = n("CreateBillOfMaterialsImportJobRequest")
+var iYDjc = n("CreateBillOfMaterialsImportJobResponse")
+var iTLEG = n("CreateDataIntegrationFlowRequest")
+var imjg1 = n("CreateDataIntegrationFlowResponse")
+var i8oCe = n("CreateDataLakeDatasetRequest")
+var ib4Cg = n("CreateDataLakeDatasetResponse")
+var ioPMW = n("CreateDataLakeNamespaceRequest")
+var ibXge = n("CreateDataLakeNamespaceResponse")
+var iB2gY = n("CreateInstanceRequest")
+var iokI9 = n("CreateInstanceResponse")
+var ivbPw = n("DeleteDataIntegrationFlowRequest")
+var i8ICq = n("DeleteDataIntegrationFlowResponse")
+var i7TiW = n("DeleteDataLakeDatasetRequest")
+var iKmu6 = n("DeleteDataLakeDatasetResponse")
+var iit4u = n("DeleteDataLakeNamespaceRequest")
+var iugZ3 = n("DeleteDataLakeNamespaceResponse")
+var iXkzs = n("DeleteInstanceRequest")
+var iz11l = n("DeleteInstanceResponse")
+var iws6X = n("GetBillOfMaterialsImportJobRequest")
+var if7kb = n("GetBillOfMaterialsImportJobResponse")
+var i6FAK = n("GetDataIntegrationEventRequest")
+var iP2wO = n("GetDataIntegrationEventResponse")
+var iX050 = n("GetDataIntegrationFlowExecutionRequest")
+var iY5Ei = n("GetDataIntegrationFlowExecutionResponse")
+var ieV8W = n("GetDataIntegrationFlowRequest")
+var inevn = n("GetDataIntegrationFlowResponse")
+var ijVa0 = n("GetDataLakeDatasetRequest")
+var i56Go = n("GetDataLakeDatasetResponse")
+var idPQG = n("GetDataLakeNamespaceRequest")
+var i8GAl = n("GetDataLakeNamespaceResponse")
+var iYRUT = n("GetInstanceRequest")
+var irIjQ = n("GetInstanceResponse")
+var iSujZ = n("ListDataIntegrationEventsRequest")
+var i1pdI = n("ListDataIntegrationEventsResponse")
+var iI0jl = n("ListDataIntegrationFlowExecutionsRequest")
+var iKcEt = n("ListDataIntegrationFlowExecutionsResponse")
+var i4VWl = n("ListDataIntegrationFlowsRequest")
+var i4YuU = n("ListDataIntegrationFlowsResponse")
+var iNwJe = n("ListDataLakeDatasetsRequest")
+var ihC44 = n("ListDataLakeDatasetsResponse")
+var ihRXJ = n("ListDataLakeNamespacesRequest")
+var iTXll = n("ListDataLakeNamespacesResponse")
+var izVpO = n("ListInstancesRequest")
+var ikKmj = n("ListInstancesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i63OX = n("SendDataIntegrationEventRequest")
+var inwoM = n("SendDataIntegrationEventResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iY6jS = n("UpdateDataIntegrationFlowRequest")
+var izsg2 = n("UpdateDataIntegrationFlowResponse")
+var ittxC = n("UpdateDataLakeDatasetRequest")
+var iZgd0 = n("UpdateDataLakeDatasetResponse")
+var iczbN = n("UpdateDataLakeNamespaceRequest")
+var itFgz = n("UpdateDataLakeNamespaceResponse")
+var iEcKy = n("UpdateInstanceRequest")
+var iSYSb = n("UpdateInstanceResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+var pDouble = p("Double")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/api/configuration/instances/{instanceId}/bill-of-materials-import-jobs",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}",
-	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}",
+	URI:  "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/api/datalake/instance/{instanceId}/namespaces/{name}",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/api/instance",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}",
+	URI:  "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/datalake/instance/{instanceId}/namespaces/{name}",
+	URI:  "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}",
 	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/instance/{instanceId}",
+	URI:  "/api/datalake/instance/{instanceId}/namespaces/{name}",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/configuration/instances/{instanceId}/bill-of-materials-import-jobs/{jobId}",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/instance/{instanceId}",
 	Code: 200}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api-data/data-integration/instance/{instanceId}/data-integration-events/{eventId}",
+	URI:  "/api/configuration/instances/{instanceId}/bill-of-materials-import-jobs/{jobId}",
 	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}",
+	URI:  "/api-data/data-integration/instance/{instanceId}/data-integration-events/{eventId}",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api-data/data-integration/instance/{instanceId}/data-integration-flows/{flowName}/executions/{executionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/datalake/instance/{instanceId}/namespaces/{name}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/instance/{instanceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api-data/data-integration/instance/{instanceId}/data-integration-events",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api-data/data-integration/instance/{instanceId}/data-integration-flows/{flowName}/executions",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/data-integration/instance/{instanceId}/data-integration-flows",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/datalake/instance/{instanceId}/namespaces",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/instance",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api-data/data-integration/instance/{instanceId}/data-integration-events",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api-data/data-integration/instance/{instanceId}/data-integration-flows/{flowName}/executions/{executionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/api/datalake/instance/{instanceId}/namespaces/{name}",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/api/instance/{instanceId}",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventType"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "instanceNameFilter"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "instanceStateFilter"}}, DirectMask: 0x10}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x400}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api-data/data-integration/instance/{instanceId}/data-integration-events",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api-data/data-integration/instance/{instanceId}/data-integration-flows/{flowName}/executions",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/data-integration/instance/{instanceId}/data-integration-flows",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/datalake/instance/{instanceId}/namespaces",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/instance",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api-data/data-integration/instance/{instanceId}/data-integration-events",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/api/datalake/instance/{instanceId}/namespaces/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/api/instance/{instanceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventType"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "instanceNameFilter"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "instanceStateFilter"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x400}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mBillOfMaterialsImportJob = smithy.SchemaMembers{List: []*smithy.Schema{&sBillOfMaterialsImportJob_instanceId, &sBillOfMaterialsImportJob_jobId, &sBillOfMaterialsImportJob_status, &sBillOfMaterialsImportJob_s3uri, &sBillOfMaterialsImportJob_message}}
-var mConfigurationJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationJobStatus_NEW, &sConfigurationJobStatus_FAILED, &sConfigurationJobStatus_IN_PROGRESS, &sConfigurationJobStatus_QUEUED, &sConfigurationJobStatus_SUCCESS}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mDataIntegrationEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationEvent_instanceId, &sDataIntegrationEvent_eventId, &sDataIntegrationEvent_eventType, &sDataIntegrationEvent_eventGroupId, &sDataIntegrationEvent_eventTimestamp, &sDataIntegrationEvent_datasetTargetDetails}}
-var mDataIntegrationEventDatasetLoadExecutionDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationEventDatasetLoadExecutionDetails_status, &sDataIntegrationEventDatasetLoadExecutionDetails_message}}
-var mDataIntegrationEventDatasetLoadStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationEventDatasetLoadStatus_SUCCEEDED, &sDataIntegrationEventDatasetLoadStatus_IN_PROGRESS, &sDataIntegrationEventDatasetLoadStatus_FAILED}}
-var mDataIntegrationEventDatasetOperationType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationEventDatasetOperationType_APPEND, &sDataIntegrationEventDatasetOperationType_UPSERT, &sDataIntegrationEventDatasetOperationType_DELETE}}
-var mDataIntegrationEventDatasetTargetConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationEventDatasetTargetConfiguration_datasetIdentifier, &sDataIntegrationEventDatasetTargetConfiguration_operationType}}
-var mDataIntegrationEventDatasetTargetDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationEventDatasetTargetDetails_datasetIdentifier, &sDataIntegrationEventDatasetTargetDetails_operationType, &sDataIntegrationEventDatasetTargetDetails_datasetLoadExecution}}
-var m_DataIntegrationEventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataIntegrationEventList_member}}
-var mDataIntegrationEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationEventType_FORECAST, &sDataIntegrationEventType_INVENTORY_LEVEL, &sDataIntegrationEventType_INBOUND_ORDER, &sDataIntegrationEventType_INBOUND_ORDER_LINE, &sDataIntegrationEventType_INBOUND_ORDER_LINE_SCHEDULE, &sDataIntegrationEventType_OUTBOUND_ORDER_LINE, &sDataIntegrationEventType_OUTBOUND_SHIPMENT, &sDataIntegrationEventType_PROCESS_HEADER, &sDataIntegrationEventType_PROCESS_OPERATION, &sDataIntegrationEventType_PROCESS_PRODUCT, &sDataIntegrationEventType_RESERVATION, &sDataIntegrationEventType_SHIPMENT, &sDataIntegrationEventType_SHIPMENT_STOP, &sDataIntegrationEventType_SHIPMENT_STOP_ORDER, &sDataIntegrationEventType_SUPPLY_PLAN, &sDataIntegrationEventType_DATASET}, Hash: &hDataIntegrationEventType}
-var mDataIntegrationFlow = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlow_instanceId, &sDataIntegrationFlow_name, &sDataIntegrationFlow_sources, &sDataIntegrationFlow_transformation, &sDataIntegrationFlow_target, &sDataIntegrationFlow_createdTime, &sDataIntegrationFlow_lastModifiedTime}}
-var mDataIntegrationFlowDatasetOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowDatasetOptions_loadType, &sDataIntegrationFlowDatasetOptions_dedupeRecords, &sDataIntegrationFlowDatasetOptions_dedupeStrategy}}
-var mDataIntegrationFlowDatasetSource = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowDatasetSource_datasetIdentifier}}
-var mDataIntegrationFlowDatasetSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowDatasetSourceConfiguration_datasetIdentifier, &sDataIntegrationFlowDatasetSourceConfiguration_options}}
-var mDataIntegrationFlowDatasetTargetConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowDatasetTargetConfiguration_datasetIdentifier, &sDataIntegrationFlowDatasetTargetConfiguration_options}}
-var mDataIntegrationFlowDedupeStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowDedupeStrategy_type, &sDataIntegrationFlowDedupeStrategy_fieldPriority}}
-var mDataIntegrationFlowDedupeStrategyType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowDedupeStrategyType_FIELD_PRIORITY}}
-var mDataIntegrationFlowExecution = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowExecution_instanceId, &sDataIntegrationFlowExecution_flowName, &sDataIntegrationFlowExecution_executionId, &sDataIntegrationFlowExecution_status, &sDataIntegrationFlowExecution_sourceInfo, &sDataIntegrationFlowExecution_message, &sDataIntegrationFlowExecution_startTime, &sDataIntegrationFlowExecution_endTime, &sDataIntegrationFlowExecution_outputMetadata}, Hash: &hDataIntegrationFlowExecution}
-var m_DataIntegrationFlowExecutionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataIntegrationFlowExecutionList_member}}
-var mDataIntegrationFlowExecutionOutputMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowExecutionOutputMetadata_diagnosticReportsRootS3URI}}
-var mDataIntegrationFlowExecutionSourceInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowExecutionSourceInfo_sourceType, &sDataIntegrationFlowExecutionSourceInfo_s3Source, &sDataIntegrationFlowExecutionSourceInfo_datasetSource}}
-var mDataIntegrationFlowExecutionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowExecutionStatus_SUCCEEDED, &sDataIntegrationFlowExecutionStatus_IN_PROGRESS, &sDataIntegrationFlowExecutionStatus_FAILED}}
-var mDataIntegrationFlowFieldPriorityDedupeField = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowFieldPriorityDedupeField_name, &sDataIntegrationFlowFieldPriorityDedupeField_sortOrder}}
-var m_DataIntegrationFlowFieldPriorityDedupeFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataIntegrationFlowFieldPriorityDedupeFieldList_member}}
-var mDataIntegrationFlowFieldPriorityDedupeSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowFieldPriorityDedupeSortOrder_ASC, &sDataIntegrationFlowFieldPriorityDedupeSortOrder_DESC}}
-var mDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration_fields}}
-var mDataIntegrationFlowFileType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowFileType_CSV, &sDataIntegrationFlowFileType_PARQUET, &sDataIntegrationFlowFileType_JSON}}
-var m_DataIntegrationFlowList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataIntegrationFlowList_member}}
-var mDataIntegrationFlowLoadType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowLoadType_INCREMENTAL, &sDataIntegrationFlowLoadType_REPLACE}}
-var mDataIntegrationFlowS3Options = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowS3Options_fileType}}
-var mDataIntegrationFlowS3Source = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowS3Source_bucketName, &sDataIntegrationFlowS3Source_key}}
-var mDataIntegrationFlowS3SourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowS3SourceConfiguration_bucketName, &sDataIntegrationFlowS3SourceConfiguration_prefix, &sDataIntegrationFlowS3SourceConfiguration_options}}
-var mDataIntegrationFlowS3TargetConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowS3TargetConfiguration_bucketName, &sDataIntegrationFlowS3TargetConfiguration_prefix, &sDataIntegrationFlowS3TargetConfiguration_options}}
-var mDataIntegrationFlowSource = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowSource_sourceType, &sDataIntegrationFlowSource_sourceName, &sDataIntegrationFlowSource_s3Source, &sDataIntegrationFlowSource_datasetSource}}
-var m_DataIntegrationFlowSourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataIntegrationFlowSourceList_member}}
-var mDataIntegrationFlowSourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowSourceType_S3, &sDataIntegrationFlowSourceType_DATASET}}
-var mDataIntegrationFlowSQLTransformationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowSQLTransformationConfiguration_query}}
-var mDataIntegrationFlowTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowTarget_targetType, &sDataIntegrationFlowTarget_s3Target, &sDataIntegrationFlowTarget_datasetTarget}}
-var mDataIntegrationFlowTargetType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowTargetType_S3, &sDataIntegrationFlowTargetType_DATASET}}
-var mDataIntegrationFlowTransformation = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowTransformation_transformationType, &sDataIntegrationFlowTransformation_sqlTransformation}}
-var mDataIntegrationFlowTransformationType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataIntegrationFlowTransformationType_SQL, &sDataIntegrationFlowTransformationType_NONE}}
-var mDataLakeDataset = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeDataset_instanceId, &sDataLakeDataset_namespace, &sDataLakeDataset_name, &sDataLakeDataset_arn, &sDataLakeDataset_schema, &sDataLakeDataset_description, &sDataLakeDataset_partitionSpec, &sDataLakeDataset_createdTime, &sDataLakeDataset_lastModifiedTime}, Hash: &hDataLakeDataset}
-var m_DataLakeDatasetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeDatasetList_member}}
-var mDataLakeDatasetPartitionField = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeDatasetPartitionField_name, &sDataLakeDatasetPartitionField_transform}}
-var m_DataLakeDatasetPartitionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeDatasetPartitionFieldList_member}}
-var mDataLakeDatasetPartitionFieldTransform = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeDatasetPartitionFieldTransform_type}}
-var mDataLakeDatasetPartitionSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeDatasetPartitionSpec_fields}}
-var mDataLakeDatasetPartitionTransformType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeDatasetPartitionTransformType_YEAR, &sDataLakeDatasetPartitionTransformType_MONTH, &sDataLakeDatasetPartitionTransformType_DAY, &sDataLakeDatasetPartitionTransformType_HOUR, &sDataLakeDatasetPartitionTransformType_IDENTITY}}
-var mDataLakeDatasetPrimaryKeyField = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeDatasetPrimaryKeyField_name}}
-var m_DataLakeDatasetPrimaryKeyFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeDatasetPrimaryKeyFieldList_member}}
-var mDataLakeDatasetSchema = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeDatasetSchema_name, &sDataLakeDatasetSchema_fields, &sDataLakeDatasetSchema_primaryKeys}}
-var mDataLakeDatasetSchemaField = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeDatasetSchemaField_name, &sDataLakeDatasetSchemaField_type, &sDataLakeDatasetSchemaField_isRequired}}
-var m_DataLakeDatasetSchemaFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeDatasetSchemaFieldList_member}}
-var mDataLakeDatasetSchemaFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeDatasetSchemaFieldType_INT, &sDataLakeDatasetSchemaFieldType_DOUBLE, &sDataLakeDatasetSchemaFieldType_STRING, &sDataLakeDatasetSchemaFieldType_TIMESTAMP, &sDataLakeDatasetSchemaFieldType_LONG}}
-var mDataLakeNamespace = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeNamespace_instanceId, &sDataLakeNamespace_name, &sDataLakeNamespace_arn, &sDataLakeNamespace_description, &sDataLakeNamespace_createdTime, &sDataLakeNamespace_lastModifiedTime}}
-var m_DataLakeNamespaceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeNamespaceList_member}}
-var mInstance = smithy.SchemaMembers{List: []*smithy.Schema{&sInstance_instanceId, &sInstance_awsAccountId, &sInstance_state, &sInstance_errorMessage, &sInstance_webAppDnsDomain, &sInstance_createdTime, &sInstance_lastModifiedTime, &sInstance_instanceName, &sInstance_instanceDescription, &sInstance_kmsKeyArn, &sInstance_versionNumber}, Hash: &hInstance}
-var m_InstanceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceList_member}}
-var m_InstanceNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceNameList_member}}
-var mInstanceState = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceState_INITIALIZING, &sInstanceState_ACTIVE, &sInstanceState_CREATE_FAILED, &sInstanceState_DELETE_FAILED, &sInstanceState_DELETING, &sInstanceState_DELETED}}
-var m_InstanceStateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceStateList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateBillOfMaterialsImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBillOfMaterialsImportJobRequest_instanceId, &sCreateBillOfMaterialsImportJobRequest_s3uri, &sCreateBillOfMaterialsImportJobRequest_clientToken}}
-var mCreateBillOfMaterialsImportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBillOfMaterialsImportJobResponse_jobId}}
-var mCreateDataIntegrationFlowRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataIntegrationFlowRequest_instanceId, &sCreateDataIntegrationFlowRequest_name, &sCreateDataIntegrationFlowRequest_sources, &sCreateDataIntegrationFlowRequest_transformation, &sCreateDataIntegrationFlowRequest_target, &sCreateDataIntegrationFlowRequest_tags}}
-var mCreateDataIntegrationFlowResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataIntegrationFlowResponse_instanceId, &sCreateDataIntegrationFlowResponse_name}}
-var mCreateDataLakeDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataLakeDatasetRequest_instanceId, &sCreateDataLakeDatasetRequest_namespace, &sCreateDataLakeDatasetRequest_name, &sCreateDataLakeDatasetRequest_schema, &sCreateDataLakeDatasetRequest_description, &sCreateDataLakeDatasetRequest_partitionSpec, &sCreateDataLakeDatasetRequest_tags}}
-var mCreateDataLakeDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataLakeDatasetResponse_dataset}}
-var mCreateDataLakeNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataLakeNamespaceRequest_instanceId, &sCreateDataLakeNamespaceRequest_name, &sCreateDataLakeNamespaceRequest_description, &sCreateDataLakeNamespaceRequest_tags}}
-var mCreateDataLakeNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataLakeNamespaceResponse_namespace}}
-var mCreateInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateInstanceRequest_instanceName, &sCreateInstanceRequest_instanceDescription, &sCreateInstanceRequest_kmsKeyArn, &sCreateInstanceRequest_webAppDnsDomain, &sCreateInstanceRequest_tags, &sCreateInstanceRequest_clientToken}}
-var mCreateInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateInstanceResponse_instance}}
-var mDeleteDataIntegrationFlowRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataIntegrationFlowRequest_instanceId, &sDeleteDataIntegrationFlowRequest_name}}
-var mDeleteDataIntegrationFlowResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataIntegrationFlowResponse_instanceId, &sDeleteDataIntegrationFlowResponse_name}}
-var mDeleteDataLakeDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataLakeDatasetRequest_instanceId, &sDeleteDataLakeDatasetRequest_namespace, &sDeleteDataLakeDatasetRequest_name}}
-var mDeleteDataLakeDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataLakeDatasetResponse_instanceId, &sDeleteDataLakeDatasetResponse_namespace, &sDeleteDataLakeDatasetResponse_name}}
-var mDeleteDataLakeNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataLakeNamespaceRequest_instanceId, &sDeleteDataLakeNamespaceRequest_name}}
-var mDeleteDataLakeNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataLakeNamespaceResponse_instanceId, &sDeleteDataLakeNamespaceResponse_name}}
-var mDeleteInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInstanceRequest_instanceId}}
-var mDeleteInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInstanceResponse_instance}}
-var mGetBillOfMaterialsImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBillOfMaterialsImportJobRequest_instanceId, &sGetBillOfMaterialsImportJobRequest_jobId}}
-var mGetBillOfMaterialsImportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBillOfMaterialsImportJobResponse_job}}
-var mGetDataIntegrationEventRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataIntegrationEventRequest_instanceId, &sGetDataIntegrationEventRequest_eventId}}
-var mGetDataIntegrationEventResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataIntegrationEventResponse_event}}
-var mGetDataIntegrationFlowExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataIntegrationFlowExecutionRequest_instanceId, &sGetDataIntegrationFlowExecutionRequest_flowName, &sGetDataIntegrationFlowExecutionRequest_executionId}}
-var mGetDataIntegrationFlowExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataIntegrationFlowExecutionResponse_flowExecution}}
-var mGetDataIntegrationFlowRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataIntegrationFlowRequest_instanceId, &sGetDataIntegrationFlowRequest_name}}
-var mGetDataIntegrationFlowResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataIntegrationFlowResponse_flow}}
-var mGetDataLakeDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataLakeDatasetRequest_instanceId, &sGetDataLakeDatasetRequest_namespace, &sGetDataLakeDatasetRequest_name}}
-var mGetDataLakeDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataLakeDatasetResponse_dataset}}
-var mGetDataLakeNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataLakeNamespaceRequest_instanceId, &sGetDataLakeNamespaceRequest_name}}
-var mGetDataLakeNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataLakeNamespaceResponse_namespace}}
-var mGetInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInstanceRequest_instanceId}}
-var mGetInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInstanceResponse_instance}}
-var mListDataIntegrationEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataIntegrationEventsRequest_instanceId, &sListDataIntegrationEventsRequest_eventType, &sListDataIntegrationEventsRequest_nextToken, &sListDataIntegrationEventsRequest_maxResults}}
-var mListDataIntegrationEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataIntegrationEventsResponse_events, &sListDataIntegrationEventsResponse_nextToken}}
-var mListDataIntegrationFlowExecutionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataIntegrationFlowExecutionsRequest_instanceId, &sListDataIntegrationFlowExecutionsRequest_flowName, &sListDataIntegrationFlowExecutionsRequest_nextToken, &sListDataIntegrationFlowExecutionsRequest_maxResults}}
-var mListDataIntegrationFlowExecutionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataIntegrationFlowExecutionsResponse_flowExecutions, &sListDataIntegrationFlowExecutionsResponse_nextToken}}
-var mListDataIntegrationFlowsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataIntegrationFlowsRequest_instanceId, &sListDataIntegrationFlowsRequest_nextToken, &sListDataIntegrationFlowsRequest_maxResults}}
-var mListDataIntegrationFlowsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataIntegrationFlowsResponse_flows, &sListDataIntegrationFlowsResponse_nextToken}}
-var mListDataLakeDatasetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataLakeDatasetsRequest_instanceId, &sListDataLakeDatasetsRequest_namespace, &sListDataLakeDatasetsRequest_nextToken, &sListDataLakeDatasetsRequest_maxResults}}
-var mListDataLakeDatasetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataLakeDatasetsResponse_datasets, &sListDataLakeDatasetsResponse_nextToken}}
-var mListDataLakeNamespacesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataLakeNamespacesRequest_instanceId, &sListDataLakeNamespacesRequest_nextToken, &sListDataLakeNamespacesRequest_maxResults}}
-var mListDataLakeNamespacesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataLakeNamespacesResponse_namespaces, &sListDataLakeNamespacesResponse_nextToken}}
-var mListInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInstancesRequest_nextToken, &sListInstancesRequest_maxResults, &sListInstancesRequest_instanceNameFilter, &sListInstancesRequest_instanceStateFilter}}
-var mListInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInstancesResponse_instances, &sListInstancesResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mSendDataIntegrationEventRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendDataIntegrationEventRequest_instanceId, &sSendDataIntegrationEventRequest_eventType, &sSendDataIntegrationEventRequest_data, &sSendDataIntegrationEventRequest_eventGroupId, &sSendDataIntegrationEventRequest_eventTimestamp, &sSendDataIntegrationEventRequest_clientToken, &sSendDataIntegrationEventRequest_datasetTarget}}
-var mSendDataIntegrationEventResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendDataIntegrationEventResponse_eventId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateDataIntegrationFlowRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataIntegrationFlowRequest_instanceId, &sUpdateDataIntegrationFlowRequest_name, &sUpdateDataIntegrationFlowRequest_sources, &sUpdateDataIntegrationFlowRequest_transformation, &sUpdateDataIntegrationFlowRequest_target}}
-var mUpdateDataIntegrationFlowResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataIntegrationFlowResponse_flow}}
-var mUpdateDataLakeDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataLakeDatasetRequest_instanceId, &sUpdateDataLakeDatasetRequest_namespace, &sUpdateDataLakeDatasetRequest_name, &sUpdateDataLakeDatasetRequest_description}}
-var mUpdateDataLakeDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataLakeDatasetResponse_dataset}}
-var mUpdateDataLakeNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataLakeNamespaceRequest_instanceId, &sUpdateDataLakeNamespaceRequest_name, &sUpdateDataLakeNamespaceRequest_description}}
-var mUpdateDataLakeNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataLakeNamespaceResponse_namespace}}
-var mUpdateInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateInstanceRequest_instanceId, &sUpdateInstanceRequest_instanceName, &sUpdateInstanceRequest_instanceDescription}}
-var mUpdateInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateInstanceResponse_instance}}
+var mrhKV = l(&seVOu)
+var mToxj = l(&sZ8h2, &st931, &s0Uqh, &sRYvF, &sAboh)
+var mYNsL = l(&spPg8, &sbSTz, &sEYfo, &sIHTN, &sY4vJ)
+var mrXRE = l(&sXdI4)
+var mChJ2 = l(&s366b, &sMuHE, &sGoy7, &sTEvk, &sxYe3, &svE6n)
+var mpESV = l(&sq7QX, &sXR1d)
+var mkeG5 = l(&sSyar, &sWPra, &sXi8U)
+var m3k3x = l(&sdX98, &sdUB5, &shHyQ)
+var mhKa2 = l(&sAUQ3, &shqwN)
+var maO9m = l(&sVOGB, &sIXR4, &sljgr)
+var miJvZ = l(&s7nZg)
+var mb3wy = lh(&hb3wy, &sCFNZ, &sLSl9, &s6iDf, &s286Y, &sw9fI, &sWDow, &sXXdX, &sRoXJ, &sSEGe, &s50cm, &sxAIS, &sOixR, &sn0qO, &swNtT, &sU61T, &sM01o)
+var mW8XI = l(&ssCr5, &stFbl, &sqjm8, &sId0h, &ssmGn, &sdwim, &sdbFm)
+var mhJz2 = l(&silQK, &snPQq, &sHLz6)
+var m4o9M = l(&sE61x)
+var mweaV = l(&sMyZR, &svLRO)
+var mguMf = l(&snIyJ, &sixp2)
+var maiyL = l(&sSSqe, &soQBE)
+var mvKxN = l(&sdFa4)
+var mu7Us = lh(&hu7Us, &sknSR, &s8T6U, &s5nIS, &s5Y44, &s6VOa, &sUabR, &s4WOE, &sVpxZ, &szfjm)
+var m4jWc = l(&s0xh1)
+var mWWGl = l(&s1mLm)
+var mTgqh = l(&spgJM, &sF4tu, &sSBTY)
+var mUSNS = l(&soh5K, &sxHYX, &sJGK3)
+var moOD7 = l(&sWh7B, &sPWLR)
+var maDW9 = l(&sR1Nl)
+var mPfJR = l(&sEgQd, &sw3he)
+var m03Mm = l(&sxMS3)
+var mRbRY = l(&s8cuk, &s4zFl, &smDvd)
+var m8sv0 = l(&shXSP)
+var mb5D3 = l(&sPIY4, &s7h8U)
+var mnXPe = l(&sJZzx)
+var maqab = l(&sF1wL, &sQWej)
+var m0oQk = l(&sXL5G, &sAXNa, &s7Djd)
+var m5pVp = l(&sq4Hn, &scgWs, &sXkbE)
+var mH7Qp = l(&sU22g, &s08KT, &sBxH2, &sGei2)
+var msEzA = l(&s7sRz)
+var mkyVt = l(&sYI7j, &sNCZi)
+var mC2vo = l(&stbB7)
+var mF8Mk = l(&sgWem, &sFubp, &sAnBg)
+var mnj3k = l(&snXxt, &sw7vm)
+var m5XJE = l(&sxsUO, &sKJ9I)
+var mTM9W = l(&ssyFN, &si0k4)
+var mlsus = lh(&hlsus, &s8Li5, &sqdFy, &s4Dd7, &saCwq, &sIszg, &sJW9C, &s4aRf, &sHAbJ, &sxxS6)
+var m9B5U = l(&sd1r0)
+var mQu43 = l(&s1tqz, &sLiJp)
+var mMRFe = l(&shvht)
+var mv6Fl = l(&s85EF)
+var m3Fni = l(&sgDuY)
+var mONMQ = l(&szvcM, &sCgpS, &sjfAE, &sbjfJ, &sXV8L)
+var mmwPs = l(&s2W0g)
+var mItwm = l(&sGxcF)
+var mqjmQ = l(&sVbD2, &s9UoC, &s8VnC)
+var m3sDc = l(&s8niU, &sCOHQ, &slbho)
+var mamC6 = l(&sMfjt)
+var muNrv = l(&syaeH, &sPJH5, &sOnr8, &s34ec, &sLVN6)
+var mQzUD = l(&sg4zK, &swrJP, &soExW, &stgTU, &scz7u, &s5qIm)
+var m0YmV = l(&skmPd)
+var mkKj0 = lh(&hkKj0, &sdGij, &sb1DR, &skKuV, &scw2J, &sedK0, &s5ltX, &shPtI, &so3im, &s4qYd, &sVHQY, &sAzdf)
+var moo4W = l(&s8beU)
+var mpO7w = l(&sepSK)
+var mU9t0 = l(&soevy, &spuHa, &sLydk, &sGNiR, &sqAVa, &s2o6W)
+var mYKbD = l(&sI1i4)
+var mw1MU = l(&sFXmQ)
+var mvunP = l(&szfzD)
+var m0a0b = l(&sqpX5)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var mAmKL = l(&sIFqv, &s5IjQ, &szGlp)
+var mYDjc = l(&sZkzZ)
+var mTLEG = l(&sV86u, &sQksl, &s0ia9, &sbeOP, &sy50m, &s0sjp)
+var mmjg1 = l(&sIa99, &sGPMT)
+var m8oCe = l(&sDUGf, &svfwe, &svziV, &sH5eh, &sgRT6, &sGFyz, &sV9PN)
+var mb4Cg = l(&sRqE9)
+var moPMW = l(&sfXzl, &sjjbo, &s3xMb, &s6DCl)
+var mbXge = l(&sP2Xg)
+var mB2gY = l(&sMuNL, &shkoo, &sIwpJ, &sCB2u, &s25J7, &s4bqh)
+var mokI9 = l(&stsvg)
+var mvbPw = l(&swoL2, &sCZeo)
+var m8ICq = l(&seXrt, &s5jDz)
+var m7TiW = l(&sg2l0, &scOic, &slvHi)
+var mKmu6 = l(&sCosv, &sdCSk, &s6kwl)
+var mit4u = l(&sYSQa, &sVei9)
+var mugZ3 = l(&s64cj, &sUjJG)
+var mXkzs = l(&s609v)
+var mz11l = l(&sg9mU)
+var mws6X = l(&spp1q, &sMQgA)
+var mf7kb = l(&sv4ih)
+var m6FAK = l(&sknYF, &sggGk)
+var mP2wO = l(&sSAn7)
+var mX050 = l(&syd45, &spuaz, &s6H3y)
+var mY5Ei = l(&s36uY)
+var meV8W = l(&sWjCk, &sN1rj)
+var mnevn = l(&sf4ZU)
+var mjVa0 = l(&sFbJn, &sdtrg, &sS4Kz)
+var m56Go = l(&sNZ46)
+var mdPQG = l(&sXWV6, &sdrr3)
+var m8GAl = l(&sjJkM)
+var mYRUT = l(&sjmkl)
+var mrIjQ = l(&skOHa)
+var mSujZ = l(&sqFqS, &smpoe, &stvJf, &sQBGf)
+var m1pdI = l(&sgLTF, &sqtPR)
+var mI0jl = l(&sT68O, &sVBMl, &sE6yo, &s63Iz)
+var mKcEt = l(&s4s78, &scL4I)
+var m4VWl = l(&suY5q, &su4If, &slavz)
+var m4YuU = l(&svRD8, &sEFQ2)
+var mNwJe = l(&sNdFM, &s5nMn, &sZXum, &s5AIH)
+var mhC44 = l(&s3KEG, &s7ZDQ)
+var mhRXJ = l(&sceDC, &se3Z6, &sw0jZ)
+var mTXll = l(&sGHlN, &sfdGN)
+var mzVpO = l(&s78vS, &sMoIt, &sfqAg, &sCTqO)
+var mkKmj = l(&sA25X, &shDif)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m63OX = l(&sPbPX, &sfKYt, &s2zxu, &sDoZF, &slDJJ, &sblFc, &s21Wf)
+var mnwoM = l(&srint)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mY6jS = l(&sI8lr, &sAcFd, &sg5Iu, &syzps, &sjQAy)
+var mzsg2 = l(&sYIoL)
+var mttxC = l(&sflgU, &sRuQp, &sBmPr, &sk0Cw)
+var mZgd0 = l(&sQtEq)
+var mczbN = l(&sMf7t, &sNt34, &s2Tpm)
+var mtFgz = l(&sbZw6)
+var mEcKy = l(&s04HV, &su3rw, &s24zS)
+var mSYSb = l(&sr3TF)
 
-var hDataIntegrationEventType = smithy.MemberHash{Seed: 158, Slots: []uint16{
+var hb3wy = smithy.MemberHash{Seed: 158, Slots: []uint16{
 	16, 10, 5, 6, 0, 0, 0, 0, 4, 14, 0, 0, 0, 13, 0, 11, 9, 0, 0, 0, 0, 15, 0, 7,
 	1, 3, 0, 0, 2, 12, 0, 8,
 }}
-var hDataIntegrationFlowExecution = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hu7Us = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 8, 0, 0, 0, 0, 6, 0, 0, 4, 0, 5, 0, 7, 0,
 	2, 0, 0, 3, 0, 9, 0, 0,
 }}
-var hDataLakeDataset = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hlsus = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	4, 0, 0, 3, 0, 1, 2, 9, 0, 5, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 8, 0, 0, 0, 7, 0,
 }}
-var hInstance = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hkKj0 = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 9, 0, 0, 0, 0, 0, 0, 11, 2, 10, 4, 8, 6, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0,
 	3, 0, 1, 0, 0, 5, 0, 0,
 }}
 
-var sCreateBillOfMaterialsImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBillOfMaterialsImportJob, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateBillOfMaterialsImportJob})
-var sCreateDataIntegrationFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataIntegrationFlow, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataIntegrationFlow})
-var sCreateDataLakeDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeDataset, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataLakeDataset})
-var sCreateDataLakeNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeNamespace, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataLakeNamespace})
-var sCreateInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInstance, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateInstance})
-var sDeleteDataIntegrationFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataIntegrationFlow, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataIntegrationFlow})
-var sDeleteDataLakeDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeDataset, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataLakeDataset})
-var sDeleteDataLakeNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeNamespace, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataLakeNamespace})
-var sDeleteInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstance, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInstance})
-var sGetBillOfMaterialsImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBillOfMaterialsImportJob, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetBillOfMaterialsImportJob})
-var sGetDataIntegrationEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataIntegrationEvent, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetDataIntegrationEvent})
-var sGetDataIntegrationFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataIntegrationFlow, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetDataIntegrationFlow})
-var sGetDataIntegrationFlowExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataIntegrationFlowExecution, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetDataIntegrationFlowExecution})
-var sGetDataLakeDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeDataset, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetDataLakeDataset})
-var sGetDataLakeNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeNamespace, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetDataLakeNamespace})
-var sGetInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstance, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetInstance})
-var sListDataIntegrationEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIntegrationEvents, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListDataIntegrationEvents})
-var sListDataIntegrationFlowExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIntegrationFlowExecutions, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListDataIntegrationFlowExecutions})
-var sListDataIntegrationFlows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIntegrationFlows, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListDataIntegrationFlows})
-var sListDataLakeDatasets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakeDatasets, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListDataLakeDatasets})
-var sListDataLakeNamespaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakeNamespaces, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListDataLakeNamespaces})
-var sListInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstances, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListInstances})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sSendDataIntegrationEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendDataIntegrationEvent, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eSendDataIntegrationEvent})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateDataIntegrationFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataIntegrationFlow, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataIntegrationFlow})
-var sUpdateDataLakeDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeDataset, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataLakeDataset})
-var sUpdateDataLakeNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeNamespace, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataLakeNamespace})
-var sUpdateInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstance, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateInstance})
-var s_GalaxyPublicAPIGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GalaxyPublicAPIGateway, Type: smithy.ShapeTypeService, Ext: &e_GalaxyPublicAPIGateway})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AscResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AscResourceArn, Type: smithy.ShapeTypeString, Ext: &e_AscResourceArn})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var sBillOfMaterialsImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBillOfMaterialsImportJob, Members: &mBillOfMaterialsImportJob, Type: smithy.ShapeTypeStructure, Ext: &eBillOfMaterialsImportJob})
-var sBillOfMaterialsImportJob_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eBillOfMaterialsImportJob_instanceId})
-var sBillOfMaterialsImportJob_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eBillOfMaterialsImportJob_jobId})
-var sBillOfMaterialsImportJob_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iConfigurationJobStatus, Members: &mConfigurationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eBillOfMaterialsImportJob_status})
-var sBillOfMaterialsImportJob_s3uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3uri", ID: &i_ConfigurationS3Uri, Type: smithy.ShapeTypeString, Ext: &eBillOfMaterialsImportJob_s3uri})
-var sBillOfMaterialsImportJob_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBillOfMaterialsImportJob_message})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConfigurationJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationJobStatus, Members: &mConfigurationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eConfigurationJobStatus})
-var sConfigurationJobStatus_NEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationJobStatus_NEW})
-var sConfigurationJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationJobStatus_FAILED})
-var sConfigurationJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationJobStatus_IN_PROGRESS})
-var sConfigurationJobStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationJobStatus_QUEUED})
-var sConfigurationJobStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationJobStatus_SUCCESS})
-var s_ConfigurationS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationS3Uri, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationS3Uri})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_DataIntegrationDatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationDatasetArn, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationDatasetArn})
-var sDataIntegrationEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationEvent, Members: &mDataIntegrationEvent, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEvent})
-var sDataIntegrationEvent_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationEvent_instanceId})
-var sDataIntegrationEvent_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationEvent_eventId})
-var sDataIntegrationEvent_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &iDataIntegrationEventType, Members: &mDataIntegrationEventType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationEvent_eventType})
-var sDataIntegrationEvent_eventGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventGroupId", ID: &i_DataIntegrationEventGroupId, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationEvent_eventGroupId})
-var sDataIntegrationEvent_eventTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataIntegrationEvent_eventTimestamp})
-var sDataIntegrationEvent_datasetTargetDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetTargetDetails", ID: &iDataIntegrationEventDatasetTargetDetails, Members: &mDataIntegrationEventDatasetTargetDetails, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEvent_datasetTargetDetails})
-var s_DataIntegrationEventData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationEventData, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationEventData})
-var sDataIntegrationEventDatasetLoadExecutionDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationEventDatasetLoadExecutionDetails, Members: &mDataIntegrationEventDatasetLoadExecutionDetails, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventDatasetLoadExecutionDetails})
-var sDataIntegrationEventDatasetLoadExecutionDetails_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDataIntegrationEventDatasetLoadStatus, Members: &mDataIntegrationEventDatasetLoadStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationEventDatasetLoadExecutionDetails_status})
-var sDataIntegrationEventDatasetLoadExecutionDetails_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationEventDatasetLoadExecutionDetails_message})
-var sDataIntegrationEventDatasetLoadStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationEventDatasetLoadStatus, Members: &mDataIntegrationEventDatasetLoadStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationEventDatasetLoadStatus})
-var sDataIntegrationEventDatasetLoadStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventDatasetLoadStatus_SUCCEEDED})
-var sDataIntegrationEventDatasetLoadStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventDatasetLoadStatus_IN_PROGRESS})
-var sDataIntegrationEventDatasetLoadStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventDatasetLoadStatus_FAILED})
-var sDataIntegrationEventDatasetOperationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationEventDatasetOperationType, Members: &mDataIntegrationEventDatasetOperationType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationEventDatasetOperationType})
-var sDataIntegrationEventDatasetOperationType_APPEND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPEND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventDatasetOperationType_APPEND})
-var sDataIntegrationEventDatasetOperationType_UPSERT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPSERT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventDatasetOperationType_UPSERT})
-var sDataIntegrationEventDatasetOperationType_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventDatasetOperationType_DELETE})
-var sDataIntegrationEventDatasetTargetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationEventDatasetTargetConfiguration, Members: &mDataIntegrationEventDatasetTargetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventDatasetTargetConfiguration})
-var sDataIntegrationEventDatasetTargetConfiguration_datasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetIdentifier", ID: &i_DataIntegrationDatasetArn, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationEventDatasetTargetConfiguration_datasetIdentifier})
-var sDataIntegrationEventDatasetTargetConfiguration_operationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationType", ID: &iDataIntegrationEventDatasetOperationType, Members: &mDataIntegrationEventDatasetOperationType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationEventDatasetTargetConfiguration_operationType})
-var sDataIntegrationEventDatasetTargetDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationEventDatasetTargetDetails, Members: &mDataIntegrationEventDatasetTargetDetails, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventDatasetTargetDetails})
-var sDataIntegrationEventDatasetTargetDetails_datasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetIdentifier", ID: &i_DataIntegrationDatasetArn, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationEventDatasetTargetDetails_datasetIdentifier})
-var sDataIntegrationEventDatasetTargetDetails_operationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationType", ID: &iDataIntegrationEventDatasetOperationType, Members: &mDataIntegrationEventDatasetOperationType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationEventDatasetTargetDetails_operationType})
-var sDataIntegrationEventDatasetTargetDetails_datasetLoadExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetLoadExecution", ID: &iDataIntegrationEventDatasetLoadExecutionDetails, Members: &mDataIntegrationEventDatasetLoadExecutionDetails, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventDatasetTargetDetails_datasetLoadExecution})
-var s_DataIntegrationEventGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationEventGroupId, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationEventGroupId})
-var s_DataIntegrationEventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationEventList, Members: &m_DataIntegrationEventList, Type: smithy.ShapeTypeList, Ext: &e_DataIntegrationEventList})
-var s_DataIntegrationEventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataIntegrationEvent, Members: &mDataIntegrationEvent, Type: smithy.ShapeTypeStructure, Ext: &e_DataIntegrationEventList_member})
-var s_DataIntegrationEventMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationEventMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_DataIntegrationEventMaxResults})
-var s_DataIntegrationEventNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationEventNextToken, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationEventNextToken})
-var sDataIntegrationEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationEventType, Members: &mDataIntegrationEventType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationEventType})
-var sDataIntegrationEventType_FORECAST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORECAST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_FORECAST})
-var sDataIntegrationEventType_INVENTORY_LEVEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVENTORY_LEVEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_INVENTORY_LEVEL})
-var sDataIntegrationEventType_INBOUND_ORDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INBOUND_ORDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_INBOUND_ORDER})
-var sDataIntegrationEventType_INBOUND_ORDER_LINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INBOUND_ORDER_LINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_INBOUND_ORDER_LINE})
-var sDataIntegrationEventType_INBOUND_ORDER_LINE_SCHEDULE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INBOUND_ORDER_LINE_SCHEDULE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_INBOUND_ORDER_LINE_SCHEDULE})
-var sDataIntegrationEventType_OUTBOUND_ORDER_LINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTBOUND_ORDER_LINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_OUTBOUND_ORDER_LINE})
-var sDataIntegrationEventType_OUTBOUND_SHIPMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTBOUND_SHIPMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_OUTBOUND_SHIPMENT})
-var sDataIntegrationEventType_PROCESS_HEADER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESS_HEADER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_PROCESS_HEADER})
-var sDataIntegrationEventType_PROCESS_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESS_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_PROCESS_OPERATION})
-var sDataIntegrationEventType_PROCESS_PRODUCT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESS_PRODUCT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_PROCESS_PRODUCT})
-var sDataIntegrationEventType_RESERVATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESERVATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_RESERVATION})
-var sDataIntegrationEventType_SHIPMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHIPMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_SHIPMENT})
-var sDataIntegrationEventType_SHIPMENT_STOP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHIPMENT_STOP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_SHIPMENT_STOP})
-var sDataIntegrationEventType_SHIPMENT_STOP_ORDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHIPMENT_STOP_ORDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_SHIPMENT_STOP_ORDER})
-var sDataIntegrationEventType_SUPPLY_PLAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPPLY_PLAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_SUPPLY_PLAN})
-var sDataIntegrationEventType_DATASET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATASET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationEventType_DATASET})
-var sDataIntegrationFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlow, Members: &mDataIntegrationFlow, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlow})
-var sDataIntegrationFlow_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlow_instanceId})
-var sDataIntegrationFlow_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataIntegrationFlowName, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlow_name})
-var sDataIntegrationFlow_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_DataIntegrationFlowSourceList, Members: &m_DataIntegrationFlowSourceList, Type: smithy.ShapeTypeList, Ext: &eDataIntegrationFlow_sources})
-var sDataIntegrationFlow_transformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformation", ID: &iDataIntegrationFlowTransformation, Members: &mDataIntegrationFlowTransformation, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlow_transformation})
-var sDataIntegrationFlow_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &iDataIntegrationFlowTarget, Members: &mDataIntegrationFlowTarget, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlow_target})
-var sDataIntegrationFlow_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataIntegrationFlow_createdTime})
-var sDataIntegrationFlow_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataIntegrationFlow_lastModifiedTime})
-var sDataIntegrationFlowDatasetOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowDatasetOptions, Members: &mDataIntegrationFlowDatasetOptions, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowDatasetOptions})
-var sDataIntegrationFlowDatasetOptions_loadType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loadType", ID: &iDataIntegrationFlowLoadType, Members: &mDataIntegrationFlowLoadType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowDatasetOptions_loadType})
-var sDataIntegrationFlowDatasetOptions_dedupeRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dedupeRecords", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDataIntegrationFlowDatasetOptions_dedupeRecords})
-var sDataIntegrationFlowDatasetOptions_dedupeStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dedupeStrategy", ID: &iDataIntegrationFlowDedupeStrategy, Members: &mDataIntegrationFlowDedupeStrategy, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowDatasetOptions_dedupeStrategy})
-var sDataIntegrationFlowDatasetSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowDatasetSource, Members: &mDataIntegrationFlowDatasetSource, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowDatasetSource})
-var sDataIntegrationFlowDatasetSource_datasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetIdentifier", ID: &i_DataIntegrationDatasetArn, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowDatasetSource_datasetIdentifier})
-var sDataIntegrationFlowDatasetSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowDatasetSourceConfiguration, Members: &mDataIntegrationFlowDatasetSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowDatasetSourceConfiguration})
-var sDataIntegrationFlowDatasetSourceConfiguration_datasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetIdentifier", ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowDatasetSourceConfiguration_datasetIdentifier})
-var sDataIntegrationFlowDatasetSourceConfiguration_options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "options", ID: &iDataIntegrationFlowDatasetOptions, Members: &mDataIntegrationFlowDatasetOptions, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowDatasetSourceConfiguration_options})
-var sDataIntegrationFlowDatasetTargetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowDatasetTargetConfiguration, Members: &mDataIntegrationFlowDatasetTargetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowDatasetTargetConfiguration})
-var sDataIntegrationFlowDatasetTargetConfiguration_datasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetIdentifier", ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowDatasetTargetConfiguration_datasetIdentifier})
-var sDataIntegrationFlowDatasetTargetConfiguration_options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "options", ID: &iDataIntegrationFlowDatasetOptions, Members: &mDataIntegrationFlowDatasetOptions, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowDatasetTargetConfiguration_options})
-var sDataIntegrationFlowDedupeStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowDedupeStrategy, Members: &mDataIntegrationFlowDedupeStrategy, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowDedupeStrategy})
-var sDataIntegrationFlowDedupeStrategy_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDataIntegrationFlowDedupeStrategyType, Members: &mDataIntegrationFlowDedupeStrategyType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowDedupeStrategy_type})
-var sDataIntegrationFlowDedupeStrategy_fieldPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldPriority", ID: &iDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration, Members: &mDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowDedupeStrategy_fieldPriority})
-var sDataIntegrationFlowDedupeStrategyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowDedupeStrategyType, Members: &mDataIntegrationFlowDedupeStrategyType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowDedupeStrategyType})
-var sDataIntegrationFlowDedupeStrategyType_FIELD_PRIORITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_PRIORITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowDedupeStrategyType_FIELD_PRIORITY})
-var sDataIntegrationFlowExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowExecution, Members: &mDataIntegrationFlowExecution, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowExecution})
-var sDataIntegrationFlowExecution_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowExecution_instanceId})
-var sDataIntegrationFlowExecution_flowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowName", ID: &i_DataIntegrationFlowName, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowExecution_flowName})
-var sDataIntegrationFlowExecution_executionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowExecution_executionId})
-var sDataIntegrationFlowExecution_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDataIntegrationFlowExecutionStatus, Members: &mDataIntegrationFlowExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowExecution_status})
-var sDataIntegrationFlowExecution_sourceInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceInfo", ID: &iDataIntegrationFlowExecutionSourceInfo, Members: &mDataIntegrationFlowExecutionSourceInfo, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowExecution_sourceInfo})
-var sDataIntegrationFlowExecution_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowExecution_message})
-var sDataIntegrationFlowExecution_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataIntegrationFlowExecution_startTime})
-var sDataIntegrationFlowExecution_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataIntegrationFlowExecution_endTime})
-var sDataIntegrationFlowExecution_outputMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputMetadata", ID: &iDataIntegrationFlowExecutionOutputMetadata, Members: &mDataIntegrationFlowExecutionOutputMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowExecution_outputMetadata})
-var s_DataIntegrationFlowExecutionDiagnosticReportsRootS3URI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowExecutionDiagnosticReportsRootS3URI, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationFlowExecutionDiagnosticReportsRootS3URI})
-var s_DataIntegrationFlowExecutionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowExecutionList, Members: &m_DataIntegrationFlowExecutionList, Type: smithy.ShapeTypeList, Ext: &e_DataIntegrationFlowExecutionList})
-var s_DataIntegrationFlowExecutionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataIntegrationFlowExecution, Members: &mDataIntegrationFlowExecution, Type: smithy.ShapeTypeStructure, Ext: &e_DataIntegrationFlowExecutionList_member})
-var s_DataIntegrationFlowExecutionMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowExecutionMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_DataIntegrationFlowExecutionMaxResults})
-var s_DataIntegrationFlowExecutionNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowExecutionNextToken, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationFlowExecutionNextToken})
-var sDataIntegrationFlowExecutionOutputMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowExecutionOutputMetadata, Members: &mDataIntegrationFlowExecutionOutputMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowExecutionOutputMetadata})
-var sDataIntegrationFlowExecutionOutputMetadata_diagnosticReportsRootS3URI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "diagnosticReportsRootS3URI", ID: &i_DataIntegrationFlowExecutionDiagnosticReportsRootS3URI, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowExecutionOutputMetadata_diagnosticReportsRootS3URI})
-var sDataIntegrationFlowExecutionSourceInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowExecutionSourceInfo, Members: &mDataIntegrationFlowExecutionSourceInfo, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowExecutionSourceInfo})
-var sDataIntegrationFlowExecutionSourceInfo_sourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceType", ID: &iDataIntegrationFlowSourceType, Members: &mDataIntegrationFlowSourceType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowExecutionSourceInfo_sourceType})
-var sDataIntegrationFlowExecutionSourceInfo_s3Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Source", ID: &iDataIntegrationFlowS3Source, Members: &mDataIntegrationFlowS3Source, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowExecutionSourceInfo_s3Source})
-var sDataIntegrationFlowExecutionSourceInfo_datasetSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetSource", ID: &iDataIntegrationFlowDatasetSource, Members: &mDataIntegrationFlowDatasetSource, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowExecutionSourceInfo_datasetSource})
-var sDataIntegrationFlowExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowExecutionStatus, Members: &mDataIntegrationFlowExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowExecutionStatus})
-var sDataIntegrationFlowExecutionStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowExecutionStatus_SUCCEEDED})
-var sDataIntegrationFlowExecutionStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowExecutionStatus_IN_PROGRESS})
-var sDataIntegrationFlowExecutionStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowExecutionStatus_FAILED})
-var sDataIntegrationFlowFieldPriorityDedupeField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowFieldPriorityDedupeField, Members: &mDataIntegrationFlowFieldPriorityDedupeField, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowFieldPriorityDedupeField})
-var sDataIntegrationFlowFieldPriorityDedupeField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataIntegrationFlowFieldPriorityDedupeFieldName, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowFieldPriorityDedupeField_name})
-var sDataIntegrationFlowFieldPriorityDedupeField_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iDataIntegrationFlowFieldPriorityDedupeSortOrder, Members: &mDataIntegrationFlowFieldPriorityDedupeSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowFieldPriorityDedupeField_sortOrder})
-var s_DataIntegrationFlowFieldPriorityDedupeFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowFieldPriorityDedupeFieldList, Members: &m_DataIntegrationFlowFieldPriorityDedupeFieldList, Type: smithy.ShapeTypeList, Ext: &e_DataIntegrationFlowFieldPriorityDedupeFieldList})
-var s_DataIntegrationFlowFieldPriorityDedupeFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataIntegrationFlowFieldPriorityDedupeField, Members: &mDataIntegrationFlowFieldPriorityDedupeField, Type: smithy.ShapeTypeStructure, Ext: &e_DataIntegrationFlowFieldPriorityDedupeFieldList_member})
-var s_DataIntegrationFlowFieldPriorityDedupeFieldName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowFieldPriorityDedupeFieldName, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationFlowFieldPriorityDedupeFieldName})
-var sDataIntegrationFlowFieldPriorityDedupeSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowFieldPriorityDedupeSortOrder, Members: &mDataIntegrationFlowFieldPriorityDedupeSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowFieldPriorityDedupeSortOrder})
-var sDataIntegrationFlowFieldPriorityDedupeSortOrder_ASC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowFieldPriorityDedupeSortOrder_ASC})
-var sDataIntegrationFlowFieldPriorityDedupeSortOrder_DESC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowFieldPriorityDedupeSortOrder_DESC})
-var sDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration, Members: &mDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration})
-var sDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_DataIntegrationFlowFieldPriorityDedupeFieldList, Members: &m_DataIntegrationFlowFieldPriorityDedupeFieldList, Type: smithy.ShapeTypeList, Ext: &eDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration_fields})
-var sDataIntegrationFlowFileType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowFileType, Members: &mDataIntegrationFlowFileType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowFileType})
-var sDataIntegrationFlowFileType_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowFileType_CSV})
-var sDataIntegrationFlowFileType_PARQUET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARQUET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowFileType_PARQUET})
-var sDataIntegrationFlowFileType_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowFileType_JSON})
-var s_DataIntegrationFlowList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowList, Members: &m_DataIntegrationFlowList, Type: smithy.ShapeTypeList, Ext: &e_DataIntegrationFlowList})
-var s_DataIntegrationFlowList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataIntegrationFlow, Members: &mDataIntegrationFlow, Type: smithy.ShapeTypeStructure, Ext: &e_DataIntegrationFlowList_member})
-var sDataIntegrationFlowLoadType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowLoadType, Members: &mDataIntegrationFlowLoadType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowLoadType})
-var sDataIntegrationFlowLoadType_INCREMENTAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCREMENTAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowLoadType_INCREMENTAL})
-var sDataIntegrationFlowLoadType_REPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowLoadType_REPLACE})
-var s_DataIntegrationFlowMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_DataIntegrationFlowMaxResults})
-var s_DataIntegrationFlowName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowName, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationFlowName})
-var s_DataIntegrationFlowNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowNextToken, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationFlowNextToken})
-var sDataIntegrationFlowS3Options = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowS3Options, Members: &mDataIntegrationFlowS3Options, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowS3Options})
-var sDataIntegrationFlowS3Options_fileType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileType", ID: &iDataIntegrationFlowFileType, Members: &mDataIntegrationFlowFileType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowS3Options_fileType})
-var s_DataIntegrationFlowS3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowS3Prefix, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationFlowS3Prefix})
-var sDataIntegrationFlowS3Source = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowS3Source, Members: &mDataIntegrationFlowS3Source, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowS3Source})
-var sDataIntegrationFlowS3Source_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowS3Source_bucketName})
-var sDataIntegrationFlowS3Source_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_DataIntegrationS3ObjectKey, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowS3Source_key})
-var sDataIntegrationFlowS3SourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowS3SourceConfiguration, Members: &mDataIntegrationFlowS3SourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowS3SourceConfiguration})
-var sDataIntegrationFlowS3SourceConfiguration_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowS3SourceConfiguration_bucketName})
-var sDataIntegrationFlowS3SourceConfiguration_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_DataIntegrationFlowS3Prefix, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowS3SourceConfiguration_prefix})
-var sDataIntegrationFlowS3SourceConfiguration_options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "options", ID: &iDataIntegrationFlowS3Options, Members: &mDataIntegrationFlowS3Options, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowS3SourceConfiguration_options})
-var sDataIntegrationFlowS3TargetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowS3TargetConfiguration, Members: &mDataIntegrationFlowS3TargetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowS3TargetConfiguration})
-var sDataIntegrationFlowS3TargetConfiguration_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowS3TargetConfiguration_bucketName})
-var sDataIntegrationFlowS3TargetConfiguration_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_DataIntegrationFlowS3Prefix, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowS3TargetConfiguration_prefix})
-var sDataIntegrationFlowS3TargetConfiguration_options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "options", ID: &iDataIntegrationFlowS3Options, Members: &mDataIntegrationFlowS3Options, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowS3TargetConfiguration_options})
-var sDataIntegrationFlowSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowSource, Members: &mDataIntegrationFlowSource, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowSource})
-var sDataIntegrationFlowSource_sourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceType", ID: &iDataIntegrationFlowSourceType, Members: &mDataIntegrationFlowSourceType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowSource_sourceType})
-var sDataIntegrationFlowSource_sourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceName", ID: &i_DataIntegrationFlowSourceName, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowSource_sourceName})
-var sDataIntegrationFlowSource_s3Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Source", ID: &iDataIntegrationFlowS3SourceConfiguration, Members: &mDataIntegrationFlowS3SourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowSource_s3Source})
-var sDataIntegrationFlowSource_datasetSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetSource", ID: &iDataIntegrationFlowDatasetSourceConfiguration, Members: &mDataIntegrationFlowDatasetSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowSource_datasetSource})
-var s_DataIntegrationFlowSourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowSourceList, Members: &m_DataIntegrationFlowSourceList, Type: smithy.ShapeTypeList, Ext: &e_DataIntegrationFlowSourceList})
-var s_DataIntegrationFlowSourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataIntegrationFlowSource, Members: &mDataIntegrationFlowSource, Type: smithy.ShapeTypeStructure, Ext: &e_DataIntegrationFlowSourceList_member})
-var s_DataIntegrationFlowSourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowSourceName, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationFlowSourceName})
-var sDataIntegrationFlowSourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowSourceType, Members: &mDataIntegrationFlowSourceType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowSourceType})
-var sDataIntegrationFlowSourceType_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowSourceType_S3})
-var sDataIntegrationFlowSourceType_DATASET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATASET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowSourceType_DATASET})
-var s_DataIntegrationFlowSQLQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationFlowSQLQuery, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationFlowSQLQuery})
-var sDataIntegrationFlowSQLTransformationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowSQLTransformationConfiguration, Members: &mDataIntegrationFlowSQLTransformationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowSQLTransformationConfiguration})
-var sDataIntegrationFlowSQLTransformationConfiguration_query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "query", ID: &i_DataIntegrationFlowSQLQuery, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDataIntegrationFlowSQLTransformationConfiguration_query})
-var sDataIntegrationFlowTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowTarget, Members: &mDataIntegrationFlowTarget, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowTarget})
-var sDataIntegrationFlowTarget_targetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetType", ID: &iDataIntegrationFlowTargetType, Members: &mDataIntegrationFlowTargetType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowTarget_targetType})
-var sDataIntegrationFlowTarget_s3Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Target", ID: &iDataIntegrationFlowS3TargetConfiguration, Members: &mDataIntegrationFlowS3TargetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowTarget_s3Target})
-var sDataIntegrationFlowTarget_datasetTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetTarget", ID: &iDataIntegrationFlowDatasetTargetConfiguration, Members: &mDataIntegrationFlowDatasetTargetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowTarget_datasetTarget})
-var sDataIntegrationFlowTargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowTargetType, Members: &mDataIntegrationFlowTargetType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowTargetType})
-var sDataIntegrationFlowTargetType_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowTargetType_S3})
-var sDataIntegrationFlowTargetType_DATASET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATASET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowTargetType_DATASET})
-var sDataIntegrationFlowTransformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowTransformation, Members: &mDataIntegrationFlowTransformation, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowTransformation})
-var sDataIntegrationFlowTransformation_transformationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformationType", ID: &iDataIntegrationFlowTransformationType, Members: &mDataIntegrationFlowTransformationType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowTransformation_transformationType})
-var sDataIntegrationFlowTransformation_sqlTransformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sqlTransformation", ID: &iDataIntegrationFlowSQLTransformationConfiguration, Members: &mDataIntegrationFlowSQLTransformationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowTransformation_sqlTransformation})
-var sDataIntegrationFlowTransformationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataIntegrationFlowTransformationType, Members: &mDataIntegrationFlowTransformationType, Type: smithy.ShapeTypeEnum, Ext: &eDataIntegrationFlowTransformationType})
-var sDataIntegrationFlowTransformationType_SQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowTransformationType_SQL})
-var sDataIntegrationFlowTransformationType_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataIntegrationFlowTransformationType_NONE})
-var s_DataIntegrationS3ObjectKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataIntegrationS3ObjectKey, Type: smithy.ShapeTypeString, Ext: &e_DataIntegrationS3ObjectKey})
-var sDataLakeDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeDataset, Members: &mDataLakeDataset, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDataset})
-var sDataLakeDataset_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDataLakeDataset_instanceId})
-var sDataLakeDataset_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_DataLakeNamespaceName, Type: smithy.ShapeTypeString, Ext: &eDataLakeDataset_namespace})
-var sDataLakeDataset_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeDatasetName, Type: smithy.ShapeTypeString, Ext: &eDataLakeDataset_name})
-var sDataLakeDataset_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AscResourceArn, Type: smithy.ShapeTypeString, Ext: &eDataLakeDataset_arn})
-var sDataLakeDataset_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &iDataLakeDatasetSchema, Members: &mDataLakeDatasetSchema, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDataset_schema})
-var sDataLakeDataset_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_DataLakeDatasetDescription, Type: smithy.ShapeTypeString, Ext: &eDataLakeDataset_description})
-var sDataLakeDataset_partitionSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partitionSpec", ID: &iDataLakeDatasetPartitionSpec, Members: &mDataLakeDatasetPartitionSpec, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDataset_partitionSpec})
-var sDataLakeDataset_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataLakeDataset_createdTime})
-var sDataLakeDataset_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataLakeDataset_lastModifiedTime})
-var s_DataLakeDatasetDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeDatasetDescription, Type: smithy.ShapeTypeString, Ext: &e_DataLakeDatasetDescription})
-var s_DataLakeDatasetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeDatasetList, Members: &m_DataLakeDatasetList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeDatasetList})
-var s_DataLakeDatasetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeDataset, Members: &mDataLakeDataset, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeDatasetList_member})
-var s_DataLakeDatasetMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeDatasetMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_DataLakeDatasetMaxResults})
-var s_DataLakeDatasetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeDatasetName, Type: smithy.ShapeTypeString, Ext: &e_DataLakeDatasetName})
-var s_DataLakeDatasetNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeDatasetNextToken, Type: smithy.ShapeTypeString, Ext: &e_DataLakeDatasetNextToken})
-var sDataLakeDatasetPartitionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeDatasetPartitionField, Members: &mDataLakeDatasetPartitionField, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetPartitionField})
-var sDataLakeDatasetPartitionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeDatasetSchemaFieldName, Type: smithy.ShapeTypeString, Ext: &eDataLakeDatasetPartitionField_name})
-var sDataLakeDatasetPartitionField_transform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transform", ID: &iDataLakeDatasetPartitionFieldTransform, Members: &mDataLakeDatasetPartitionFieldTransform, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetPartitionField_transform})
-var s_DataLakeDatasetPartitionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeDatasetPartitionFieldList, Members: &m_DataLakeDatasetPartitionFieldList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeDatasetPartitionFieldList})
-var s_DataLakeDatasetPartitionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeDatasetPartitionField, Members: &mDataLakeDatasetPartitionField, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeDatasetPartitionFieldList_member})
-var sDataLakeDatasetPartitionFieldTransform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeDatasetPartitionFieldTransform, Members: &mDataLakeDatasetPartitionFieldTransform, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetPartitionFieldTransform})
-var sDataLakeDatasetPartitionFieldTransform_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDataLakeDatasetPartitionTransformType, Members: &mDataLakeDatasetPartitionTransformType, Type: smithy.ShapeTypeEnum, Ext: &eDataLakeDatasetPartitionFieldTransform_type})
-var sDataLakeDatasetPartitionSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeDatasetPartitionSpec, Members: &mDataLakeDatasetPartitionSpec, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetPartitionSpec})
-var sDataLakeDatasetPartitionSpec_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_DataLakeDatasetPartitionFieldList, Members: &m_DataLakeDatasetPartitionFieldList, Type: smithy.ShapeTypeList, Ext: &eDataLakeDatasetPartitionSpec_fields})
-var sDataLakeDatasetPartitionTransformType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeDatasetPartitionTransformType, Members: &mDataLakeDatasetPartitionTransformType, Type: smithy.ShapeTypeEnum, Ext: &eDataLakeDatasetPartitionTransformType})
-var sDataLakeDatasetPartitionTransformType_YEAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YEAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetPartitionTransformType_YEAR})
-var sDataLakeDatasetPartitionTransformType_MONTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetPartitionTransformType_MONTH})
-var sDataLakeDatasetPartitionTransformType_DAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetPartitionTransformType_DAY})
-var sDataLakeDatasetPartitionTransformType_HOUR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOUR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetPartitionTransformType_HOUR})
-var sDataLakeDatasetPartitionTransformType_IDENTITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetPartitionTransformType_IDENTITY})
-var sDataLakeDatasetPrimaryKeyField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeDatasetPrimaryKeyField, Members: &mDataLakeDatasetPrimaryKeyField, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetPrimaryKeyField})
-var sDataLakeDatasetPrimaryKeyField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeDatasetSchemaFieldName, Type: smithy.ShapeTypeString, Ext: &eDataLakeDatasetPrimaryKeyField_name})
-var s_DataLakeDatasetPrimaryKeyFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeDatasetPrimaryKeyFieldList, Members: &m_DataLakeDatasetPrimaryKeyFieldList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeDatasetPrimaryKeyFieldList})
-var s_DataLakeDatasetPrimaryKeyFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeDatasetPrimaryKeyField, Members: &mDataLakeDatasetPrimaryKeyField, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeDatasetPrimaryKeyFieldList_member})
-var sDataLakeDatasetSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeDatasetSchema, Members: &mDataLakeDatasetSchema, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetSchema})
-var sDataLakeDatasetSchema_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeDatasetSchemaName, Type: smithy.ShapeTypeString, Ext: &eDataLakeDatasetSchema_name})
-var sDataLakeDatasetSchema_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_DataLakeDatasetSchemaFieldList, Members: &m_DataLakeDatasetSchemaFieldList, Type: smithy.ShapeTypeList, Ext: &eDataLakeDatasetSchema_fields})
-var sDataLakeDatasetSchema_primaryKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "primaryKeys", ID: &i_DataLakeDatasetPrimaryKeyFieldList, Members: &m_DataLakeDatasetPrimaryKeyFieldList, Type: smithy.ShapeTypeList, Ext: &eDataLakeDatasetSchema_primaryKeys})
-var sDataLakeDatasetSchemaField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeDatasetSchemaField, Members: &mDataLakeDatasetSchemaField, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetSchemaField})
-var sDataLakeDatasetSchemaField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeDatasetSchemaFieldName, Type: smithy.ShapeTypeString, Ext: &eDataLakeDatasetSchemaField_name})
-var sDataLakeDatasetSchemaField_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDataLakeDatasetSchemaFieldType, Members: &mDataLakeDatasetSchemaFieldType, Type: smithy.ShapeTypeEnum, Ext: &eDataLakeDatasetSchemaField_type})
-var sDataLakeDatasetSchemaField_isRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isRequired", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDataLakeDatasetSchemaField_isRequired})
-var s_DataLakeDatasetSchemaFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeDatasetSchemaFieldList, Members: &m_DataLakeDatasetSchemaFieldList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeDatasetSchemaFieldList})
-var s_DataLakeDatasetSchemaFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeDatasetSchemaField, Members: &mDataLakeDatasetSchemaField, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeDatasetSchemaFieldList_member})
-var s_DataLakeDatasetSchemaFieldName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeDatasetSchemaFieldName, Type: smithy.ShapeTypeString, Ext: &e_DataLakeDatasetSchemaFieldName})
-var sDataLakeDatasetSchemaFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeDatasetSchemaFieldType, Members: &mDataLakeDatasetSchemaFieldType, Type: smithy.ShapeTypeEnum, Ext: &eDataLakeDatasetSchemaFieldType})
-var sDataLakeDatasetSchemaFieldType_INT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetSchemaFieldType_INT})
-var sDataLakeDatasetSchemaFieldType_DOUBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOUBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetSchemaFieldType_DOUBLE})
-var sDataLakeDatasetSchemaFieldType_STRING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetSchemaFieldType_STRING})
-var sDataLakeDatasetSchemaFieldType_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetSchemaFieldType_TIMESTAMP})
-var sDataLakeDatasetSchemaFieldType_LONG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LONG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeDatasetSchemaFieldType_LONG})
-var s_DataLakeDatasetSchemaName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeDatasetSchemaName, Type: smithy.ShapeTypeString, Ext: &e_DataLakeDatasetSchemaName})
-var sDataLakeNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeNamespace, Members: &mDataLakeNamespace, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeNamespace})
-var sDataLakeNamespace_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDataLakeNamespace_instanceId})
-var sDataLakeNamespace_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeNamespaceName, Type: smithy.ShapeTypeString, Ext: &eDataLakeNamespace_name})
-var sDataLakeNamespace_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AscResourceArn, Type: smithy.ShapeTypeString, Ext: &eDataLakeNamespace_arn})
-var sDataLakeNamespace_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_DataLakeNamespaceDescription, Type: smithy.ShapeTypeString, Ext: &eDataLakeNamespace_description})
-var sDataLakeNamespace_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataLakeNamespace_createdTime})
-var sDataLakeNamespace_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataLakeNamespace_lastModifiedTime})
-var s_DataLakeNamespaceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeNamespaceDescription, Type: smithy.ShapeTypeString, Ext: &e_DataLakeNamespaceDescription})
-var s_DataLakeNamespaceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeNamespaceList, Members: &m_DataLakeNamespaceList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeNamespaceList})
-var s_DataLakeNamespaceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeNamespace, Members: &mDataLakeNamespace, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeNamespaceList_member})
-var s_DataLakeNamespaceMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeNamespaceMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_DataLakeNamespaceMaxResults})
-var s_DataLakeNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeNamespaceName, Type: smithy.ShapeTypeString, Ext: &e_DataLakeNamespaceName})
-var s_DataLakeNamespaceNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeNamespaceNextToken, Type: smithy.ShapeTypeString, Ext: &e_DataLakeNamespaceNextToken})
-var s_DatasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &e_DatasetIdentifier})
-var sInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &eInstance})
-var sInstance_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eInstance_instanceId})
-var sInstance_awsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eInstance_awsAccountId})
-var sInstance_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iInstanceState, Members: &mInstanceState, Type: smithy.ShapeTypeEnum, Ext: &eInstance_state})
-var sInstance_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_errorMessage})
-var sInstance_webAppDnsDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webAppDnsDomain", ID: &i_InstanceWebAppDnsDomain, Type: smithy.ShapeTypeString, Ext: &eInstance_webAppDnsDomain})
-var sInstance_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInstance_createdTime})
-var sInstance_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInstance_lastModifiedTime})
-var sInstance_instanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceName", ID: &i_InstanceName, Type: smithy.ShapeTypeString, Ext: &eInstance_instanceName})
-var sInstance_instanceDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceDescription", ID: &i_InstanceDescription, Type: smithy.ShapeTypeString, Ext: &eInstance_instanceDescription})
-var sInstance_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eInstance_kmsKeyArn})
-var sInstance_versionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionNumber", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eInstance_versionNumber})
-var s_InstanceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceDescription, Type: smithy.ShapeTypeString, Ext: &e_InstanceDescription})
-var s_InstanceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceList, Members: &m_InstanceList, Type: smithy.ShapeTypeList, Ext: &e_InstanceList})
-var s_InstanceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &e_InstanceList_member})
-var s_InstanceMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_InstanceMaxResults})
-var s_InstanceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceName, Type: smithy.ShapeTypeString, Ext: &e_InstanceName})
-var s_InstanceNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceNameList, Members: &m_InstanceNameList, Type: smithy.ShapeTypeList, Ext: &e_InstanceNameList})
-var s_InstanceNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_InstanceName, Type: smithy.ShapeTypeString, Ext: &e_InstanceNameList_member})
-var s_InstanceNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceNextToken, Type: smithy.ShapeTypeString, Ext: &e_InstanceNextToken})
-var sInstanceState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceState, Members: &mInstanceState, Type: smithy.ShapeTypeEnum, Ext: &eInstanceState})
-var sInstanceState_INITIALIZING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIALIZING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceState_INITIALIZING})
-var sInstanceState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceState_ACTIVE})
-var sInstanceState_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceState_CREATE_FAILED})
-var sInstanceState_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceState_DELETE_FAILED})
-var sInstanceState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceState_DELETING})
-var sInstanceState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceState_DELETED})
-var s_InstanceStateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceStateList, Members: &m_InstanceStateList, Type: smithy.ShapeTypeList, Ext: &e_InstanceStateList})
-var s_InstanceStateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceState, Members: &mInstanceState, Type: smithy.ShapeTypeEnum, Ext: &e_InstanceStateList_member})
-var s_InstanceWebAppDnsDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceWebAppDnsDomain, Type: smithy.ShapeTypeString, Ext: &e_InstanceWebAppDnsDomain})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sCreateBillOfMaterialsImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBillOfMaterialsImportJobRequest, Members: &mCreateBillOfMaterialsImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBillOfMaterialsImportJobRequest})
-var sCreateBillOfMaterialsImportJobRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateBillOfMaterialsImportJobRequest_instanceId})
-var sCreateBillOfMaterialsImportJobRequest_s3uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3uri", ID: &i_ConfigurationS3Uri, Type: smithy.ShapeTypeString, Ext: &eCreateBillOfMaterialsImportJobRequest_s3uri})
-var sCreateBillOfMaterialsImportJobRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateBillOfMaterialsImportJobRequest_clientToken})
-var sCreateBillOfMaterialsImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBillOfMaterialsImportJobResponse, Members: &mCreateBillOfMaterialsImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBillOfMaterialsImportJobResponse})
-var sCreateBillOfMaterialsImportJobResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateBillOfMaterialsImportJobResponse_jobId})
-var sCreateDataIntegrationFlowRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataIntegrationFlowRequest, Members: &mCreateDataIntegrationFlowRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataIntegrationFlowRequest})
-var sCreateDataIntegrationFlowRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateDataIntegrationFlowRequest_instanceId})
-var sCreateDataIntegrationFlowRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataIntegrationFlowName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateDataIntegrationFlowRequest_name})
-var sCreateDataIntegrationFlowRequest_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_DataIntegrationFlowSourceList, Members: &m_DataIntegrationFlowSourceList, Type: smithy.ShapeTypeList, Ext: &eCreateDataIntegrationFlowRequest_sources})
-var sCreateDataIntegrationFlowRequest_transformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformation", ID: &iDataIntegrationFlowTransformation, Members: &mDataIntegrationFlowTransformation, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataIntegrationFlowRequest_transformation})
-var sCreateDataIntegrationFlowRequest_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &iDataIntegrationFlowTarget, Members: &mDataIntegrationFlowTarget, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataIntegrationFlowRequest_target})
-var sCreateDataIntegrationFlowRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDataIntegrationFlowRequest_tags})
-var sCreateDataIntegrationFlowResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataIntegrationFlowResponse, Members: &mCreateDataIntegrationFlowResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataIntegrationFlowResponse})
-var sCreateDataIntegrationFlowResponse_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateDataIntegrationFlowResponse_instanceId})
-var sCreateDataIntegrationFlowResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataIntegrationFlowName, Type: smithy.ShapeTypeString, Ext: &eCreateDataIntegrationFlowResponse_name})
-var sCreateDataLakeDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeDatasetRequest, Members: &mCreateDataLakeDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeDatasetRequest})
-var sCreateDataLakeDatasetRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateDataLakeDatasetRequest_instanceId})
-var sCreateDataLakeDatasetRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_DataLakeNamespaceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateDataLakeDatasetRequest_namespace})
-var sCreateDataLakeDatasetRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeDatasetName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateDataLakeDatasetRequest_name})
-var sCreateDataLakeDatasetRequest_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &iDataLakeDatasetSchema, Members: &mDataLakeDatasetSchema, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeDatasetRequest_schema})
-var sCreateDataLakeDatasetRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_DataLakeDatasetDescription, Type: smithy.ShapeTypeString, Ext: &eCreateDataLakeDatasetRequest_description})
-var sCreateDataLakeDatasetRequest_partitionSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partitionSpec", ID: &iDataLakeDatasetPartitionSpec, Members: &mDataLakeDatasetPartitionSpec, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeDatasetRequest_partitionSpec})
-var sCreateDataLakeDatasetRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDataLakeDatasetRequest_tags})
-var sCreateDataLakeDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeDatasetResponse, Members: &mCreateDataLakeDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeDatasetResponse})
-var sCreateDataLakeDatasetResponse_dataset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataset", ID: &iDataLakeDataset, Members: &mDataLakeDataset, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeDatasetResponse_dataset})
-var sCreateDataLakeNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeNamespaceRequest, Members: &mCreateDataLakeNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeNamespaceRequest})
-var sCreateDataLakeNamespaceRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateDataLakeNamespaceRequest_instanceId})
-var sCreateDataLakeNamespaceRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeNamespaceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateDataLakeNamespaceRequest_name})
-var sCreateDataLakeNamespaceRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_DataLakeNamespaceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateDataLakeNamespaceRequest_description})
-var sCreateDataLakeNamespaceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDataLakeNamespaceRequest_tags})
-var sCreateDataLakeNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeNamespaceResponse, Members: &mCreateDataLakeNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeNamespaceResponse})
-var sCreateDataLakeNamespaceResponse_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &iDataLakeNamespace, Members: &mDataLakeNamespace, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeNamespaceResponse_namespace})
-var sCreateInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInstanceRequest, Members: &mCreateInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateInstanceRequest})
-var sCreateInstanceRequest_instanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceName", ID: &i_InstanceName, Type: smithy.ShapeTypeString, Ext: &eCreateInstanceRequest_instanceName})
-var sCreateInstanceRequest_instanceDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceDescription", ID: &i_InstanceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateInstanceRequest_instanceDescription})
-var sCreateInstanceRequest_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateInstanceRequest_kmsKeyArn})
-var sCreateInstanceRequest_webAppDnsDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webAppDnsDomain", ID: &i_InstanceWebAppDnsDomain, Type: smithy.ShapeTypeString, Ext: &eCreateInstanceRequest_webAppDnsDomain})
-var sCreateInstanceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateInstanceRequest_tags})
-var sCreateInstanceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateInstanceRequest_clientToken})
-var sCreateInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInstanceResponse, Members: &mCreateInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateInstanceResponse})
-var sCreateInstanceResponse_instance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instance", ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &eCreateInstanceResponse_instance})
-var sDeleteDataIntegrationFlowRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataIntegrationFlowRequest, Members: &mDeleteDataIntegrationFlowRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataIntegrationFlowRequest})
-var sDeleteDataIntegrationFlowRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteDataIntegrationFlowRequest_instanceId})
-var sDeleteDataIntegrationFlowRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataIntegrationFlowName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteDataIntegrationFlowRequest_name})
-var sDeleteDataIntegrationFlowResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataIntegrationFlowResponse, Members: &mDeleteDataIntegrationFlowResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataIntegrationFlowResponse})
-var sDeleteDataIntegrationFlowResponse_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDeleteDataIntegrationFlowResponse_instanceId})
-var sDeleteDataIntegrationFlowResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataIntegrationFlowName, Type: smithy.ShapeTypeString, Ext: &eDeleteDataIntegrationFlowResponse_name})
-var sDeleteDataLakeDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeDatasetRequest, Members: &mDeleteDataLakeDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataLakeDatasetRequest})
-var sDeleteDataLakeDatasetRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteDataLakeDatasetRequest_instanceId})
-var sDeleteDataLakeDatasetRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_DataLakeNamespaceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteDataLakeDatasetRequest_namespace})
-var sDeleteDataLakeDatasetRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeDatasetName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteDataLakeDatasetRequest_name})
-var sDeleteDataLakeDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeDatasetResponse, Members: &mDeleteDataLakeDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataLakeDatasetResponse})
-var sDeleteDataLakeDatasetResponse_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDeleteDataLakeDatasetResponse_instanceId})
-var sDeleteDataLakeDatasetResponse_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_DataLakeNamespaceName, Type: smithy.ShapeTypeString, Ext: &eDeleteDataLakeDatasetResponse_namespace})
-var sDeleteDataLakeDatasetResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeDatasetName, Type: smithy.ShapeTypeString, Ext: &eDeleteDataLakeDatasetResponse_name})
-var sDeleteDataLakeNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeNamespaceRequest, Members: &mDeleteDataLakeNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataLakeNamespaceRequest})
-var sDeleteDataLakeNamespaceRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteDataLakeNamespaceRequest_instanceId})
-var sDeleteDataLakeNamespaceRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeNamespaceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteDataLakeNamespaceRequest_name})
-var sDeleteDataLakeNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeNamespaceResponse, Members: &mDeleteDataLakeNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataLakeNamespaceResponse})
-var sDeleteDataLakeNamespaceResponse_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDeleteDataLakeNamespaceResponse_instanceId})
-var sDeleteDataLakeNamespaceResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeNamespaceName, Type: smithy.ShapeTypeString, Ext: &eDeleteDataLakeNamespaceResponse_name})
-var sDeleteInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstanceRequest, Members: &mDeleteInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInstanceRequest})
-var sDeleteInstanceRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteInstanceRequest_instanceId})
-var sDeleteInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstanceResponse, Members: &mDeleteInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInstanceResponse})
-var sDeleteInstanceResponse_instance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instance", ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInstanceResponse_instance})
-var sGetBillOfMaterialsImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBillOfMaterialsImportJobRequest, Members: &mGetBillOfMaterialsImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBillOfMaterialsImportJobRequest})
-var sGetBillOfMaterialsImportJobRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetBillOfMaterialsImportJobRequest_instanceId})
-var sGetBillOfMaterialsImportJobRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetBillOfMaterialsImportJobRequest_jobId})
-var sGetBillOfMaterialsImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBillOfMaterialsImportJobResponse, Members: &mGetBillOfMaterialsImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBillOfMaterialsImportJobResponse})
-var sGetBillOfMaterialsImportJobResponse_job = smithy.NewStaticSchema(smithy.StaticSchema{Member: "job", ID: &iBillOfMaterialsImportJob, Members: &mBillOfMaterialsImportJob, Type: smithy.ShapeTypeStructure, Ext: &eGetBillOfMaterialsImportJobResponse_job})
-var sGetDataIntegrationEventRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataIntegrationEventRequest, Members: &mGetDataIntegrationEventRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataIntegrationEventRequest})
-var sGetDataIntegrationEventRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataIntegrationEventRequest_instanceId})
-var sGetDataIntegrationEventRequest_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataIntegrationEventRequest_eventId})
-var sGetDataIntegrationEventResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataIntegrationEventResponse, Members: &mGetDataIntegrationEventResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataIntegrationEventResponse})
-var sGetDataIntegrationEventResponse_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &iDataIntegrationEvent, Members: &mDataIntegrationEvent, Type: smithy.ShapeTypeStructure, Ext: &eGetDataIntegrationEventResponse_event})
-var sGetDataIntegrationFlowExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataIntegrationFlowExecutionRequest, Members: &mGetDataIntegrationFlowExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataIntegrationFlowExecutionRequest})
-var sGetDataIntegrationFlowExecutionRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataIntegrationFlowExecutionRequest_instanceId})
-var sGetDataIntegrationFlowExecutionRequest_flowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowName", ID: &i_DataIntegrationFlowName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataIntegrationFlowExecutionRequest_flowName})
-var sGetDataIntegrationFlowExecutionRequest_executionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataIntegrationFlowExecutionRequest_executionId})
-var sGetDataIntegrationFlowExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataIntegrationFlowExecutionResponse, Members: &mGetDataIntegrationFlowExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataIntegrationFlowExecutionResponse})
-var sGetDataIntegrationFlowExecutionResponse_flowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowExecution", ID: &iDataIntegrationFlowExecution, Members: &mDataIntegrationFlowExecution, Type: smithy.ShapeTypeStructure, Ext: &eGetDataIntegrationFlowExecutionResponse_flowExecution})
-var sGetDataIntegrationFlowRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataIntegrationFlowRequest, Members: &mGetDataIntegrationFlowRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataIntegrationFlowRequest})
-var sGetDataIntegrationFlowRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataIntegrationFlowRequest_instanceId})
-var sGetDataIntegrationFlowRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataIntegrationFlowName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataIntegrationFlowRequest_name})
-var sGetDataIntegrationFlowResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataIntegrationFlowResponse, Members: &mGetDataIntegrationFlowResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataIntegrationFlowResponse})
-var sGetDataIntegrationFlowResponse_flow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flow", ID: &iDataIntegrationFlow, Members: &mDataIntegrationFlow, Type: smithy.ShapeTypeStructure, Ext: &eGetDataIntegrationFlowResponse_flow})
-var sGetDataLakeDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeDatasetRequest, Members: &mGetDataLakeDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeDatasetRequest})
-var sGetDataLakeDatasetRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataLakeDatasetRequest_instanceId})
-var sGetDataLakeDatasetRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_DataLakeNamespaceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataLakeDatasetRequest_namespace})
-var sGetDataLakeDatasetRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeDatasetName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataLakeDatasetRequest_name})
-var sGetDataLakeDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeDatasetResponse, Members: &mGetDataLakeDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeDatasetResponse})
-var sGetDataLakeDatasetResponse_dataset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataset", ID: &iDataLakeDataset, Members: &mDataLakeDataset, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeDatasetResponse_dataset})
-var sGetDataLakeNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeNamespaceRequest, Members: &mGetDataLakeNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeNamespaceRequest})
-var sGetDataLakeNamespaceRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataLakeNamespaceRequest_instanceId})
-var sGetDataLakeNamespaceRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeNamespaceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataLakeNamespaceRequest_name})
-var sGetDataLakeNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeNamespaceResponse, Members: &mGetDataLakeNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeNamespaceResponse})
-var sGetDataLakeNamespaceResponse_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &iDataLakeNamespace, Members: &mDataLakeNamespace, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeNamespaceResponse_namespace})
-var sGetInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstanceRequest, Members: &mGetInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetInstanceRequest})
-var sGetInstanceRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetInstanceRequest_instanceId})
-var sGetInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstanceResponse, Members: &mGetInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetInstanceResponse})
-var sGetInstanceResponse_instance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instance", ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &eGetInstanceResponse_instance})
-var sListDataIntegrationEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIntegrationEventsRequest, Members: &mListDataIntegrationEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataIntegrationEventsRequest})
-var sListDataIntegrationEventsRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListDataIntegrationEventsRequest_instanceId})
-var sListDataIntegrationEventsRequest_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &iDataIntegrationEventType, Members: &mDataIntegrationEventType, Traits: &t40, Type: smithy.ShapeTypeEnum, Ext: &eListDataIntegrationEventsRequest_eventType})
-var sListDataIntegrationEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DataIntegrationEventNextToken, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListDataIntegrationEventsRequest_nextToken})
-var sListDataIntegrationEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_DataIntegrationEventMaxResults, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListDataIntegrationEventsRequest_maxResults})
-var sListDataIntegrationEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIntegrationEventsResponse, Members: &mListDataIntegrationEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataIntegrationEventsResponse})
-var sListDataIntegrationEventsResponse_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_DataIntegrationEventList, Members: &m_DataIntegrationEventList, Type: smithy.ShapeTypeList, Ext: &eListDataIntegrationEventsResponse_events})
-var sListDataIntegrationEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DataIntegrationEventNextToken, Type: smithy.ShapeTypeString, Ext: &eListDataIntegrationEventsResponse_nextToken})
-var sListDataIntegrationFlowExecutionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIntegrationFlowExecutionsRequest, Members: &mListDataIntegrationFlowExecutionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataIntegrationFlowExecutionsRequest})
-var sListDataIntegrationFlowExecutionsRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListDataIntegrationFlowExecutionsRequest_instanceId})
-var sListDataIntegrationFlowExecutionsRequest_flowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowName", ID: &i_DataIntegrationFlowName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListDataIntegrationFlowExecutionsRequest_flowName})
-var sListDataIntegrationFlowExecutionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DataIntegrationFlowExecutionNextToken, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListDataIntegrationFlowExecutionsRequest_nextToken})
-var sListDataIntegrationFlowExecutionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_DataIntegrationFlowExecutionMaxResults, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListDataIntegrationFlowExecutionsRequest_maxResults})
-var sListDataIntegrationFlowExecutionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIntegrationFlowExecutionsResponse, Members: &mListDataIntegrationFlowExecutionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataIntegrationFlowExecutionsResponse})
-var sListDataIntegrationFlowExecutionsResponse_flowExecutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowExecutions", ID: &i_DataIntegrationFlowExecutionList, Members: &m_DataIntegrationFlowExecutionList, Type: smithy.ShapeTypeList, Ext: &eListDataIntegrationFlowExecutionsResponse_flowExecutions})
-var sListDataIntegrationFlowExecutionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DataIntegrationFlowExecutionNextToken, Type: smithy.ShapeTypeString, Ext: &eListDataIntegrationFlowExecutionsResponse_nextToken})
-var sListDataIntegrationFlowsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIntegrationFlowsRequest, Members: &mListDataIntegrationFlowsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataIntegrationFlowsRequest})
-var sListDataIntegrationFlowsRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListDataIntegrationFlowsRequest_instanceId})
-var sListDataIntegrationFlowsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DataIntegrationFlowNextToken, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListDataIntegrationFlowsRequest_nextToken})
-var sListDataIntegrationFlowsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_DataIntegrationFlowMaxResults, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListDataIntegrationFlowsRequest_maxResults})
-var sListDataIntegrationFlowsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataIntegrationFlowsResponse, Members: &mListDataIntegrationFlowsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataIntegrationFlowsResponse})
-var sListDataIntegrationFlowsResponse_flows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flows", ID: &i_DataIntegrationFlowList, Members: &m_DataIntegrationFlowList, Type: smithy.ShapeTypeList, Ext: &eListDataIntegrationFlowsResponse_flows})
-var sListDataIntegrationFlowsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DataIntegrationFlowNextToken, Type: smithy.ShapeTypeString, Ext: &eListDataIntegrationFlowsResponse_nextToken})
-var sListDataLakeDatasetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakeDatasetsRequest, Members: &mListDataLakeDatasetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataLakeDatasetsRequest})
-var sListDataLakeDatasetsRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListDataLakeDatasetsRequest_instanceId})
-var sListDataLakeDatasetsRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_DataLakeNamespaceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListDataLakeDatasetsRequest_namespace})
-var sListDataLakeDatasetsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DataLakeDatasetNextToken, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListDataLakeDatasetsRequest_nextToken})
-var sListDataLakeDatasetsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_DataLakeDatasetMaxResults, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListDataLakeDatasetsRequest_maxResults})
-var sListDataLakeDatasetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakeDatasetsResponse, Members: &mListDataLakeDatasetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataLakeDatasetsResponse})
-var sListDataLakeDatasetsResponse_datasets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasets", ID: &i_DataLakeDatasetList, Members: &m_DataLakeDatasetList, Type: smithy.ShapeTypeList, Ext: &eListDataLakeDatasetsResponse_datasets})
-var sListDataLakeDatasetsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DataLakeDatasetNextToken, Type: smithy.ShapeTypeString, Ext: &eListDataLakeDatasetsResponse_nextToken})
-var sListDataLakeNamespacesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakeNamespacesRequest, Members: &mListDataLakeNamespacesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataLakeNamespacesRequest})
-var sListDataLakeNamespacesRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListDataLakeNamespacesRequest_instanceId})
-var sListDataLakeNamespacesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DataLakeNamespaceNextToken, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListDataLakeNamespacesRequest_nextToken})
-var sListDataLakeNamespacesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_DataLakeNamespaceMaxResults, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListDataLakeNamespacesRequest_maxResults})
-var sListDataLakeNamespacesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakeNamespacesResponse, Members: &mListDataLakeNamespacesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataLakeNamespacesResponse})
-var sListDataLakeNamespacesResponse_namespaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaces", ID: &i_DataLakeNamespaceList, Members: &m_DataLakeNamespaceList, Type: smithy.ShapeTypeList, Ext: &eListDataLakeNamespacesResponse_namespaces})
-var sListDataLakeNamespacesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DataLakeNamespaceNextToken, Type: smithy.ShapeTypeString, Ext: &eListDataLakeNamespacesResponse_nextToken})
-var sListInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstancesRequest, Members: &mListInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInstancesRequest})
-var sListInstancesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_InstanceNextToken, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListInstancesRequest_nextToken})
-var sListInstancesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_InstanceMaxResults, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListInstancesRequest_maxResults})
-var sListInstancesRequest_instanceNameFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceNameFilter", ID: &i_InstanceNameList, Members: &m_InstanceNameList, Traits: &t43, Type: smithy.ShapeTypeList, Ext: &eListInstancesRequest_instanceNameFilter})
-var sListInstancesRequest_instanceStateFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceStateFilter", ID: &i_InstanceStateList, Members: &m_InstanceStateList, Traits: &t44, Type: smithy.ShapeTypeList, Ext: &eListInstancesRequest_instanceStateFilter})
-var sListInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstancesResponse, Members: &mListInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInstancesResponse})
-var sListInstancesResponse_instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instances", ID: &i_InstanceList, Members: &m_InstanceList, Type: smithy.ShapeTypeList, Ext: &eListInstancesResponse_instances})
-var sListInstancesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_InstanceNextToken, Type: smithy.ShapeTypeString, Ext: &eListInstancesResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AscResourceArn, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sSendDataIntegrationEventRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendDataIntegrationEventRequest, Members: &mSendDataIntegrationEventRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendDataIntegrationEventRequest})
-var sSendDataIntegrationEventRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eSendDataIntegrationEventRequest_instanceId})
-var sSendDataIntegrationEventRequest_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &iDataIntegrationEventType, Members: &mDataIntegrationEventType, Type: smithy.ShapeTypeEnum, Ext: &eSendDataIntegrationEventRequest_eventType})
-var sSendDataIntegrationEventRequest_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_DataIntegrationEventData, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eSendDataIntegrationEventRequest_data})
-var sSendDataIntegrationEventRequest_eventGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventGroupId", ID: &i_DataIntegrationEventGroupId, Type: smithy.ShapeTypeString, Ext: &eSendDataIntegrationEventRequest_eventGroupId})
-var sSendDataIntegrationEventRequest_eventTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTimestamp", ID: &pTimestamp, Traits: &t45, Type: smithy.ShapeTypeTimestamp, Ext: &eSendDataIntegrationEventRequest_eventTimestamp})
-var sSendDataIntegrationEventRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eSendDataIntegrationEventRequest_clientToken})
-var sSendDataIntegrationEventRequest_datasetTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetTarget", ID: &iDataIntegrationEventDatasetTargetConfiguration, Members: &mDataIntegrationEventDatasetTargetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSendDataIntegrationEventRequest_datasetTarget})
-var sSendDataIntegrationEventResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendDataIntegrationEventResponse, Members: &mSendDataIntegrationEventResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendDataIntegrationEventResponse})
-var sSendDataIntegrationEventResponse_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSendDataIntegrationEventResponse_eventId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AscResourceArn, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AscResourceArn, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t46, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateDataIntegrationFlowRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataIntegrationFlowRequest, Members: &mUpdateDataIntegrationFlowRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataIntegrationFlowRequest})
-var sUpdateDataIntegrationFlowRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateDataIntegrationFlowRequest_instanceId})
-var sUpdateDataIntegrationFlowRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataIntegrationFlowName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateDataIntegrationFlowRequest_name})
-var sUpdateDataIntegrationFlowRequest_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_DataIntegrationFlowSourceList, Members: &m_DataIntegrationFlowSourceList, Type: smithy.ShapeTypeList, Ext: &eUpdateDataIntegrationFlowRequest_sources})
-var sUpdateDataIntegrationFlowRequest_transformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transformation", ID: &iDataIntegrationFlowTransformation, Members: &mDataIntegrationFlowTransformation, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataIntegrationFlowRequest_transformation})
-var sUpdateDataIntegrationFlowRequest_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &iDataIntegrationFlowTarget, Members: &mDataIntegrationFlowTarget, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataIntegrationFlowRequest_target})
-var sUpdateDataIntegrationFlowResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataIntegrationFlowResponse, Members: &mUpdateDataIntegrationFlowResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataIntegrationFlowResponse})
-var sUpdateDataIntegrationFlowResponse_flow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flow", ID: &iDataIntegrationFlow, Members: &mDataIntegrationFlow, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataIntegrationFlowResponse_flow})
-var sUpdateDataLakeDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeDatasetRequest, Members: &mUpdateDataLakeDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataLakeDatasetRequest})
-var sUpdateDataLakeDatasetRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateDataLakeDatasetRequest_instanceId})
-var sUpdateDataLakeDatasetRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_DataLakeNamespaceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateDataLakeDatasetRequest_namespace})
-var sUpdateDataLakeDatasetRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeDatasetName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateDataLakeDatasetRequest_name})
-var sUpdateDataLakeDatasetRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_DataLakeDatasetDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateDataLakeDatasetRequest_description})
-var sUpdateDataLakeDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeDatasetResponse, Members: &mUpdateDataLakeDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataLakeDatasetResponse})
-var sUpdateDataLakeDatasetResponse_dataset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataset", ID: &iDataLakeDataset, Members: &mDataLakeDataset, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataLakeDatasetResponse_dataset})
-var sUpdateDataLakeNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeNamespaceRequest, Members: &mUpdateDataLakeNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataLakeNamespaceRequest})
-var sUpdateDataLakeNamespaceRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateDataLakeNamespaceRequest_instanceId})
-var sUpdateDataLakeNamespaceRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataLakeNamespaceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateDataLakeNamespaceRequest_name})
-var sUpdateDataLakeNamespaceRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_DataLakeNamespaceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateDataLakeNamespaceRequest_description})
-var sUpdateDataLakeNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeNamespaceResponse, Members: &mUpdateDataLakeNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataLakeNamespaceResponse})
-var sUpdateDataLakeNamespaceResponse_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &iDataLakeNamespace, Members: &mDataLakeNamespace, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataLakeNamespaceResponse_namespace})
-var sUpdateInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstanceRequest, Members: &mUpdateInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceRequest})
-var sUpdateInstanceRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateInstanceRequest_instanceId})
-var sUpdateInstanceRequest_instanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceName", ID: &i_InstanceName, Type: smithy.ShapeTypeString, Ext: &eUpdateInstanceRequest_instanceName})
-var sUpdateInstanceRequest_instanceDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceDescription", ID: &i_InstanceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateInstanceRequest_instanceDescription})
-var sUpdateInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstanceResponse, Members: &mUpdateInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceResponse})
-var sUpdateInstanceResponse_instance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instance", ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceResponse_instance})
-
-var CreateBillOfMaterialsImportJob = &sCreateBillOfMaterialsImportJob
-
-var CreateDataIntegrationFlow = &sCreateDataIntegrationFlow
-
-var CreateDataLakeDataset = &sCreateDataLakeDataset
-
-var CreateDataLakeNamespace = &sCreateDataLakeNamespace
-
-var CreateInstance = &sCreateInstance
-
-var DeleteDataIntegrationFlow = &sDeleteDataIntegrationFlow
-
-var DeleteDataLakeDataset = &sDeleteDataLakeDataset
-
-var DeleteDataLakeNamespace = &sDeleteDataLakeNamespace
-
-var DeleteInstance = &sDeleteInstance
-
-var GetBillOfMaterialsImportJob = &sGetBillOfMaterialsImportJob
-
-var GetDataIntegrationEvent = &sGetDataIntegrationEvent
-
-var GetDataIntegrationFlow = &sGetDataIntegrationFlow
-
-var GetDataIntegrationFlowExecution = &sGetDataIntegrationFlowExecution
-
-var GetDataLakeDataset = &sGetDataLakeDataset
-
-var GetDataLakeNamespace = &sGetDataLakeNamespace
-
-var GetInstance = &sGetInstance
-
-var ListDataIntegrationEvents = &sListDataIntegrationEvents
-
-var ListDataIntegrationFlowExecutions = &sListDataIntegrationFlowExecutions
-
-var ListDataIntegrationFlows = &sListDataIntegrationFlows
-
-var ListDataLakeDatasets = &sListDataLakeDatasets
-
-var ListDataLakeNamespaces = &sListDataLakeNamespaces
-
-var ListInstances = &sListInstances
-
-var ListTagsForResource = &sListTagsForResource
-
-var SendDataIntegrationEvent = &sSendDataIntegrationEvent
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateDataIntegrationFlow = &sUpdateDataIntegrationFlow
-
-var UpdateDataLakeDataset = &sUpdateDataLakeDataset
-
-var UpdateDataLakeNamespace = &sUpdateDataLakeNamespace
-
-var UpdateInstance = &sUpdateInstance
-
-var _GalaxyPublicAPIGateway = &s_GalaxyPublicAPIGateway
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AscResourceArn = &s_AscResourceArn
-
-var _AwsAccountId = &s_AwsAccountId
-
-var BillOfMaterialsImportJob = &sBillOfMaterialsImportJob
-var BillOfMaterialsImportJob_instanceId = &sBillOfMaterialsImportJob_instanceId
-var BillOfMaterialsImportJob_jobId = &sBillOfMaterialsImportJob_jobId
-var BillOfMaterialsImportJob_status = &sBillOfMaterialsImportJob_status
-var BillOfMaterialsImportJob_s3uri = &sBillOfMaterialsImportJob_s3uri
-var BillOfMaterialsImportJob_message = &sBillOfMaterialsImportJob_message
-
-var _ClientToken = &s_ClientToken
-
-var ConfigurationJobStatus = &sConfigurationJobStatus
-var ConfigurationJobStatus_NEW = &sConfigurationJobStatus_NEW
-var ConfigurationJobStatus_FAILED = &sConfigurationJobStatus_FAILED
-var ConfigurationJobStatus_IN_PROGRESS = &sConfigurationJobStatus_IN_PROGRESS
-var ConfigurationJobStatus_QUEUED = &sConfigurationJobStatus_QUEUED
-var ConfigurationJobStatus_SUCCESS = &sConfigurationJobStatus_SUCCESS
-
-var _ConfigurationS3Uri = &s_ConfigurationS3Uri
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _DataIntegrationDatasetArn = &s_DataIntegrationDatasetArn
-
-var DataIntegrationEvent = &sDataIntegrationEvent
-var DataIntegrationEvent_instanceId = &sDataIntegrationEvent_instanceId
-var DataIntegrationEvent_eventId = &sDataIntegrationEvent_eventId
-var DataIntegrationEvent_eventType = &sDataIntegrationEvent_eventType
-var DataIntegrationEvent_eventGroupId = &sDataIntegrationEvent_eventGroupId
-var DataIntegrationEvent_eventTimestamp = &sDataIntegrationEvent_eventTimestamp
-var DataIntegrationEvent_datasetTargetDetails = &sDataIntegrationEvent_datasetTargetDetails
-
-var _DataIntegrationEventData = &s_DataIntegrationEventData
-
-var DataIntegrationEventDatasetLoadExecutionDetails = &sDataIntegrationEventDatasetLoadExecutionDetails
-var DataIntegrationEventDatasetLoadExecutionDetails_status = &sDataIntegrationEventDatasetLoadExecutionDetails_status
-var DataIntegrationEventDatasetLoadExecutionDetails_message = &sDataIntegrationEventDatasetLoadExecutionDetails_message
-
-var DataIntegrationEventDatasetLoadStatus = &sDataIntegrationEventDatasetLoadStatus
-var DataIntegrationEventDatasetLoadStatus_SUCCEEDED = &sDataIntegrationEventDatasetLoadStatus_SUCCEEDED
-var DataIntegrationEventDatasetLoadStatus_IN_PROGRESS = &sDataIntegrationEventDatasetLoadStatus_IN_PROGRESS
-var DataIntegrationEventDatasetLoadStatus_FAILED = &sDataIntegrationEventDatasetLoadStatus_FAILED
-
-var DataIntegrationEventDatasetOperationType = &sDataIntegrationEventDatasetOperationType
-var DataIntegrationEventDatasetOperationType_APPEND = &sDataIntegrationEventDatasetOperationType_APPEND
-var DataIntegrationEventDatasetOperationType_UPSERT = &sDataIntegrationEventDatasetOperationType_UPSERT
-var DataIntegrationEventDatasetOperationType_DELETE = &sDataIntegrationEventDatasetOperationType_DELETE
-
-var DataIntegrationEventDatasetTargetConfiguration = &sDataIntegrationEventDatasetTargetConfiguration
-var DataIntegrationEventDatasetTargetConfiguration_datasetIdentifier = &sDataIntegrationEventDatasetTargetConfiguration_datasetIdentifier
-var DataIntegrationEventDatasetTargetConfiguration_operationType = &sDataIntegrationEventDatasetTargetConfiguration_operationType
-
-var DataIntegrationEventDatasetTargetDetails = &sDataIntegrationEventDatasetTargetDetails
-var DataIntegrationEventDatasetTargetDetails_datasetIdentifier = &sDataIntegrationEventDatasetTargetDetails_datasetIdentifier
-var DataIntegrationEventDatasetTargetDetails_operationType = &sDataIntegrationEventDatasetTargetDetails_operationType
-var DataIntegrationEventDatasetTargetDetails_datasetLoadExecution = &sDataIntegrationEventDatasetTargetDetails_datasetLoadExecution
-
-var _DataIntegrationEventGroupId = &s_DataIntegrationEventGroupId
-
-var _DataIntegrationEventList = &s_DataIntegrationEventList
-var _DataIntegrationEventList_member = &s_DataIntegrationEventList_member
-
-var _DataIntegrationEventMaxResults = &s_DataIntegrationEventMaxResults
-
-var _DataIntegrationEventNextToken = &s_DataIntegrationEventNextToken
-
-var DataIntegrationEventType = &sDataIntegrationEventType
-var DataIntegrationEventType_FORECAST = &sDataIntegrationEventType_FORECAST
-var DataIntegrationEventType_INVENTORY_LEVEL = &sDataIntegrationEventType_INVENTORY_LEVEL
-var DataIntegrationEventType_INBOUND_ORDER = &sDataIntegrationEventType_INBOUND_ORDER
-var DataIntegrationEventType_INBOUND_ORDER_LINE = &sDataIntegrationEventType_INBOUND_ORDER_LINE
-var DataIntegrationEventType_INBOUND_ORDER_LINE_SCHEDULE = &sDataIntegrationEventType_INBOUND_ORDER_LINE_SCHEDULE
-var DataIntegrationEventType_OUTBOUND_ORDER_LINE = &sDataIntegrationEventType_OUTBOUND_ORDER_LINE
-var DataIntegrationEventType_OUTBOUND_SHIPMENT = &sDataIntegrationEventType_OUTBOUND_SHIPMENT
-var DataIntegrationEventType_PROCESS_HEADER = &sDataIntegrationEventType_PROCESS_HEADER
-var DataIntegrationEventType_PROCESS_OPERATION = &sDataIntegrationEventType_PROCESS_OPERATION
-var DataIntegrationEventType_PROCESS_PRODUCT = &sDataIntegrationEventType_PROCESS_PRODUCT
-var DataIntegrationEventType_RESERVATION = &sDataIntegrationEventType_RESERVATION
-var DataIntegrationEventType_SHIPMENT = &sDataIntegrationEventType_SHIPMENT
-var DataIntegrationEventType_SHIPMENT_STOP = &sDataIntegrationEventType_SHIPMENT_STOP
-var DataIntegrationEventType_SHIPMENT_STOP_ORDER = &sDataIntegrationEventType_SHIPMENT_STOP_ORDER
-var DataIntegrationEventType_SUPPLY_PLAN = &sDataIntegrationEventType_SUPPLY_PLAN
-var DataIntegrationEventType_DATASET = &sDataIntegrationEventType_DATASET
-
-var DataIntegrationFlow = &sDataIntegrationFlow
-var DataIntegrationFlow_instanceId = &sDataIntegrationFlow_instanceId
-var DataIntegrationFlow_name = &sDataIntegrationFlow_name
-var DataIntegrationFlow_sources = &sDataIntegrationFlow_sources
-var DataIntegrationFlow_transformation = &sDataIntegrationFlow_transformation
-var DataIntegrationFlow_target = &sDataIntegrationFlow_target
-var DataIntegrationFlow_createdTime = &sDataIntegrationFlow_createdTime
-var DataIntegrationFlow_lastModifiedTime = &sDataIntegrationFlow_lastModifiedTime
-
-var DataIntegrationFlowDatasetOptions = &sDataIntegrationFlowDatasetOptions
-var DataIntegrationFlowDatasetOptions_loadType = &sDataIntegrationFlowDatasetOptions_loadType
-var DataIntegrationFlowDatasetOptions_dedupeRecords = &sDataIntegrationFlowDatasetOptions_dedupeRecords
-var DataIntegrationFlowDatasetOptions_dedupeStrategy = &sDataIntegrationFlowDatasetOptions_dedupeStrategy
-
-var DataIntegrationFlowDatasetSource = &sDataIntegrationFlowDatasetSource
-var DataIntegrationFlowDatasetSource_datasetIdentifier = &sDataIntegrationFlowDatasetSource_datasetIdentifier
-
-var DataIntegrationFlowDatasetSourceConfiguration = &sDataIntegrationFlowDatasetSourceConfiguration
-var DataIntegrationFlowDatasetSourceConfiguration_datasetIdentifier = &sDataIntegrationFlowDatasetSourceConfiguration_datasetIdentifier
-var DataIntegrationFlowDatasetSourceConfiguration_options = &sDataIntegrationFlowDatasetSourceConfiguration_options
-
-var DataIntegrationFlowDatasetTargetConfiguration = &sDataIntegrationFlowDatasetTargetConfiguration
-var DataIntegrationFlowDatasetTargetConfiguration_datasetIdentifier = &sDataIntegrationFlowDatasetTargetConfiguration_datasetIdentifier
-var DataIntegrationFlowDatasetTargetConfiguration_options = &sDataIntegrationFlowDatasetTargetConfiguration_options
-
-var DataIntegrationFlowDedupeStrategy = &sDataIntegrationFlowDedupeStrategy
-var DataIntegrationFlowDedupeStrategy_type = &sDataIntegrationFlowDedupeStrategy_type
-var DataIntegrationFlowDedupeStrategy_fieldPriority = &sDataIntegrationFlowDedupeStrategy_fieldPriority
-
-var DataIntegrationFlowDedupeStrategyType = &sDataIntegrationFlowDedupeStrategyType
-var DataIntegrationFlowDedupeStrategyType_FIELD_PRIORITY = &sDataIntegrationFlowDedupeStrategyType_FIELD_PRIORITY
-
-var DataIntegrationFlowExecution = &sDataIntegrationFlowExecution
-var DataIntegrationFlowExecution_instanceId = &sDataIntegrationFlowExecution_instanceId
-var DataIntegrationFlowExecution_flowName = &sDataIntegrationFlowExecution_flowName
-var DataIntegrationFlowExecution_executionId = &sDataIntegrationFlowExecution_executionId
-var DataIntegrationFlowExecution_status = &sDataIntegrationFlowExecution_status
-var DataIntegrationFlowExecution_sourceInfo = &sDataIntegrationFlowExecution_sourceInfo
-var DataIntegrationFlowExecution_message = &sDataIntegrationFlowExecution_message
-var DataIntegrationFlowExecution_startTime = &sDataIntegrationFlowExecution_startTime
-var DataIntegrationFlowExecution_endTime = &sDataIntegrationFlowExecution_endTime
-var DataIntegrationFlowExecution_outputMetadata = &sDataIntegrationFlowExecution_outputMetadata
-
-var _DataIntegrationFlowExecutionDiagnosticReportsRootS3URI = &s_DataIntegrationFlowExecutionDiagnosticReportsRootS3URI
-
-var _DataIntegrationFlowExecutionList = &s_DataIntegrationFlowExecutionList
-var _DataIntegrationFlowExecutionList_member = &s_DataIntegrationFlowExecutionList_member
-
-var _DataIntegrationFlowExecutionMaxResults = &s_DataIntegrationFlowExecutionMaxResults
-
-var _DataIntegrationFlowExecutionNextToken = &s_DataIntegrationFlowExecutionNextToken
-
-var DataIntegrationFlowExecutionOutputMetadata = &sDataIntegrationFlowExecutionOutputMetadata
-var DataIntegrationFlowExecutionOutputMetadata_diagnosticReportsRootS3URI = &sDataIntegrationFlowExecutionOutputMetadata_diagnosticReportsRootS3URI
-
-var DataIntegrationFlowExecutionSourceInfo = &sDataIntegrationFlowExecutionSourceInfo
-var DataIntegrationFlowExecutionSourceInfo_sourceType = &sDataIntegrationFlowExecutionSourceInfo_sourceType
-var DataIntegrationFlowExecutionSourceInfo_s3Source = &sDataIntegrationFlowExecutionSourceInfo_s3Source
-var DataIntegrationFlowExecutionSourceInfo_datasetSource = &sDataIntegrationFlowExecutionSourceInfo_datasetSource
-
-var DataIntegrationFlowExecutionStatus = &sDataIntegrationFlowExecutionStatus
-var DataIntegrationFlowExecutionStatus_SUCCEEDED = &sDataIntegrationFlowExecutionStatus_SUCCEEDED
-var DataIntegrationFlowExecutionStatus_IN_PROGRESS = &sDataIntegrationFlowExecutionStatus_IN_PROGRESS
-var DataIntegrationFlowExecutionStatus_FAILED = &sDataIntegrationFlowExecutionStatus_FAILED
-
-var DataIntegrationFlowFieldPriorityDedupeField = &sDataIntegrationFlowFieldPriorityDedupeField
-var DataIntegrationFlowFieldPriorityDedupeField_name = &sDataIntegrationFlowFieldPriorityDedupeField_name
-var DataIntegrationFlowFieldPriorityDedupeField_sortOrder = &sDataIntegrationFlowFieldPriorityDedupeField_sortOrder
-
-var _DataIntegrationFlowFieldPriorityDedupeFieldList = &s_DataIntegrationFlowFieldPriorityDedupeFieldList
-var _DataIntegrationFlowFieldPriorityDedupeFieldList_member = &s_DataIntegrationFlowFieldPriorityDedupeFieldList_member
-
-var _DataIntegrationFlowFieldPriorityDedupeFieldName = &s_DataIntegrationFlowFieldPriorityDedupeFieldName
-
-var DataIntegrationFlowFieldPriorityDedupeSortOrder = &sDataIntegrationFlowFieldPriorityDedupeSortOrder
-var DataIntegrationFlowFieldPriorityDedupeSortOrder_ASC = &sDataIntegrationFlowFieldPriorityDedupeSortOrder_ASC
-var DataIntegrationFlowFieldPriorityDedupeSortOrder_DESC = &sDataIntegrationFlowFieldPriorityDedupeSortOrder_DESC
-
-var DataIntegrationFlowFieldPriorityDedupeStrategyConfiguration = &sDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration
-var DataIntegrationFlowFieldPriorityDedupeStrategyConfiguration_fields = &sDataIntegrationFlowFieldPriorityDedupeStrategyConfiguration_fields
-
-var DataIntegrationFlowFileType = &sDataIntegrationFlowFileType
-var DataIntegrationFlowFileType_CSV = &sDataIntegrationFlowFileType_CSV
-var DataIntegrationFlowFileType_PARQUET = &sDataIntegrationFlowFileType_PARQUET
-var DataIntegrationFlowFileType_JSON = &sDataIntegrationFlowFileType_JSON
-
-var _DataIntegrationFlowList = &s_DataIntegrationFlowList
-var _DataIntegrationFlowList_member = &s_DataIntegrationFlowList_member
-
-var DataIntegrationFlowLoadType = &sDataIntegrationFlowLoadType
-var DataIntegrationFlowLoadType_INCREMENTAL = &sDataIntegrationFlowLoadType_INCREMENTAL
-var DataIntegrationFlowLoadType_REPLACE = &sDataIntegrationFlowLoadType_REPLACE
-
-var _DataIntegrationFlowMaxResults = &s_DataIntegrationFlowMaxResults
-
-var _DataIntegrationFlowName = &s_DataIntegrationFlowName
-
-var _DataIntegrationFlowNextToken = &s_DataIntegrationFlowNextToken
-
-var DataIntegrationFlowS3Options = &sDataIntegrationFlowS3Options
-var DataIntegrationFlowS3Options_fileType = &sDataIntegrationFlowS3Options_fileType
-
-var _DataIntegrationFlowS3Prefix = &s_DataIntegrationFlowS3Prefix
-
-var DataIntegrationFlowS3Source = &sDataIntegrationFlowS3Source
-var DataIntegrationFlowS3Source_bucketName = &sDataIntegrationFlowS3Source_bucketName
-var DataIntegrationFlowS3Source_key = &sDataIntegrationFlowS3Source_key
-
-var DataIntegrationFlowS3SourceConfiguration = &sDataIntegrationFlowS3SourceConfiguration
-var DataIntegrationFlowS3SourceConfiguration_bucketName = &sDataIntegrationFlowS3SourceConfiguration_bucketName
-var DataIntegrationFlowS3SourceConfiguration_prefix = &sDataIntegrationFlowS3SourceConfiguration_prefix
-var DataIntegrationFlowS3SourceConfiguration_options = &sDataIntegrationFlowS3SourceConfiguration_options
-
-var DataIntegrationFlowS3TargetConfiguration = &sDataIntegrationFlowS3TargetConfiguration
-var DataIntegrationFlowS3TargetConfiguration_bucketName = &sDataIntegrationFlowS3TargetConfiguration_bucketName
-var DataIntegrationFlowS3TargetConfiguration_prefix = &sDataIntegrationFlowS3TargetConfiguration_prefix
-var DataIntegrationFlowS3TargetConfiguration_options = &sDataIntegrationFlowS3TargetConfiguration_options
-
-var DataIntegrationFlowSource = &sDataIntegrationFlowSource
-var DataIntegrationFlowSource_sourceType = &sDataIntegrationFlowSource_sourceType
-var DataIntegrationFlowSource_sourceName = &sDataIntegrationFlowSource_sourceName
-var DataIntegrationFlowSource_s3Source = &sDataIntegrationFlowSource_s3Source
-var DataIntegrationFlowSource_datasetSource = &sDataIntegrationFlowSource_datasetSource
-
-var _DataIntegrationFlowSourceList = &s_DataIntegrationFlowSourceList
-var _DataIntegrationFlowSourceList_member = &s_DataIntegrationFlowSourceList_member
-
-var _DataIntegrationFlowSourceName = &s_DataIntegrationFlowSourceName
-
-var DataIntegrationFlowSourceType = &sDataIntegrationFlowSourceType
-var DataIntegrationFlowSourceType_S3 = &sDataIntegrationFlowSourceType_S3
-var DataIntegrationFlowSourceType_DATASET = &sDataIntegrationFlowSourceType_DATASET
-
-var _DataIntegrationFlowSQLQuery = &s_DataIntegrationFlowSQLQuery
-
-var DataIntegrationFlowSQLTransformationConfiguration = &sDataIntegrationFlowSQLTransformationConfiguration
-var DataIntegrationFlowSQLTransformationConfiguration_query = &sDataIntegrationFlowSQLTransformationConfiguration_query
-
-var DataIntegrationFlowTarget = &sDataIntegrationFlowTarget
-var DataIntegrationFlowTarget_targetType = &sDataIntegrationFlowTarget_targetType
-var DataIntegrationFlowTarget_s3Target = &sDataIntegrationFlowTarget_s3Target
-var DataIntegrationFlowTarget_datasetTarget = &sDataIntegrationFlowTarget_datasetTarget
-
-var DataIntegrationFlowTargetType = &sDataIntegrationFlowTargetType
-var DataIntegrationFlowTargetType_S3 = &sDataIntegrationFlowTargetType_S3
-var DataIntegrationFlowTargetType_DATASET = &sDataIntegrationFlowTargetType_DATASET
-
-var DataIntegrationFlowTransformation = &sDataIntegrationFlowTransformation
-var DataIntegrationFlowTransformation_transformationType = &sDataIntegrationFlowTransformation_transformationType
-var DataIntegrationFlowTransformation_sqlTransformation = &sDataIntegrationFlowTransformation_sqlTransformation
-
-var DataIntegrationFlowTransformationType = &sDataIntegrationFlowTransformationType
-var DataIntegrationFlowTransformationType_SQL = &sDataIntegrationFlowTransformationType_SQL
-var DataIntegrationFlowTransformationType_NONE = &sDataIntegrationFlowTransformationType_NONE
-
-var _DataIntegrationS3ObjectKey = &s_DataIntegrationS3ObjectKey
-
-var DataLakeDataset = &sDataLakeDataset
-var DataLakeDataset_instanceId = &sDataLakeDataset_instanceId
-var DataLakeDataset_namespace = &sDataLakeDataset_namespace
-var DataLakeDataset_name = &sDataLakeDataset_name
-var DataLakeDataset_arn = &sDataLakeDataset_arn
-var DataLakeDataset_schema = &sDataLakeDataset_schema
-var DataLakeDataset_description = &sDataLakeDataset_description
-var DataLakeDataset_partitionSpec = &sDataLakeDataset_partitionSpec
-var DataLakeDataset_createdTime = &sDataLakeDataset_createdTime
-var DataLakeDataset_lastModifiedTime = &sDataLakeDataset_lastModifiedTime
-
-var _DataLakeDatasetDescription = &s_DataLakeDatasetDescription
-
-var _DataLakeDatasetList = &s_DataLakeDatasetList
-var _DataLakeDatasetList_member = &s_DataLakeDatasetList_member
-
-var _DataLakeDatasetMaxResults = &s_DataLakeDatasetMaxResults
-
-var _DataLakeDatasetName = &s_DataLakeDatasetName
-
-var _DataLakeDatasetNextToken = &s_DataLakeDatasetNextToken
-
-var DataLakeDatasetPartitionField = &sDataLakeDatasetPartitionField
-var DataLakeDatasetPartitionField_name = &sDataLakeDatasetPartitionField_name
-var DataLakeDatasetPartitionField_transform = &sDataLakeDatasetPartitionField_transform
-
-var _DataLakeDatasetPartitionFieldList = &s_DataLakeDatasetPartitionFieldList
-var _DataLakeDatasetPartitionFieldList_member = &s_DataLakeDatasetPartitionFieldList_member
-
-var DataLakeDatasetPartitionFieldTransform = &sDataLakeDatasetPartitionFieldTransform
-var DataLakeDatasetPartitionFieldTransform_type = &sDataLakeDatasetPartitionFieldTransform_type
-
-var DataLakeDatasetPartitionSpec = &sDataLakeDatasetPartitionSpec
-var DataLakeDatasetPartitionSpec_fields = &sDataLakeDatasetPartitionSpec_fields
-
-var DataLakeDatasetPartitionTransformType = &sDataLakeDatasetPartitionTransformType
-var DataLakeDatasetPartitionTransformType_YEAR = &sDataLakeDatasetPartitionTransformType_YEAR
-var DataLakeDatasetPartitionTransformType_MONTH = &sDataLakeDatasetPartitionTransformType_MONTH
-var DataLakeDatasetPartitionTransformType_DAY = &sDataLakeDatasetPartitionTransformType_DAY
-var DataLakeDatasetPartitionTransformType_HOUR = &sDataLakeDatasetPartitionTransformType_HOUR
-var DataLakeDatasetPartitionTransformType_IDENTITY = &sDataLakeDatasetPartitionTransformType_IDENTITY
-
-var DataLakeDatasetPrimaryKeyField = &sDataLakeDatasetPrimaryKeyField
-var DataLakeDatasetPrimaryKeyField_name = &sDataLakeDatasetPrimaryKeyField_name
-
-var _DataLakeDatasetPrimaryKeyFieldList = &s_DataLakeDatasetPrimaryKeyFieldList
-var _DataLakeDatasetPrimaryKeyFieldList_member = &s_DataLakeDatasetPrimaryKeyFieldList_member
-
-var DataLakeDatasetSchema = &sDataLakeDatasetSchema
-var DataLakeDatasetSchema_name = &sDataLakeDatasetSchema_name
-var DataLakeDatasetSchema_fields = &sDataLakeDatasetSchema_fields
-var DataLakeDatasetSchema_primaryKeys = &sDataLakeDatasetSchema_primaryKeys
-
-var DataLakeDatasetSchemaField = &sDataLakeDatasetSchemaField
-var DataLakeDatasetSchemaField_name = &sDataLakeDatasetSchemaField_name
-var DataLakeDatasetSchemaField_type = &sDataLakeDatasetSchemaField_type
-var DataLakeDatasetSchemaField_isRequired = &sDataLakeDatasetSchemaField_isRequired
-
-var _DataLakeDatasetSchemaFieldList = &s_DataLakeDatasetSchemaFieldList
-var _DataLakeDatasetSchemaFieldList_member = &s_DataLakeDatasetSchemaFieldList_member
-
-var _DataLakeDatasetSchemaFieldName = &s_DataLakeDatasetSchemaFieldName
-
-var DataLakeDatasetSchemaFieldType = &sDataLakeDatasetSchemaFieldType
-var DataLakeDatasetSchemaFieldType_INT = &sDataLakeDatasetSchemaFieldType_INT
-var DataLakeDatasetSchemaFieldType_DOUBLE = &sDataLakeDatasetSchemaFieldType_DOUBLE
-var DataLakeDatasetSchemaFieldType_STRING = &sDataLakeDatasetSchemaFieldType_STRING
-var DataLakeDatasetSchemaFieldType_TIMESTAMP = &sDataLakeDatasetSchemaFieldType_TIMESTAMP
-var DataLakeDatasetSchemaFieldType_LONG = &sDataLakeDatasetSchemaFieldType_LONG
-
-var _DataLakeDatasetSchemaName = &s_DataLakeDatasetSchemaName
-
-var DataLakeNamespace = &sDataLakeNamespace
-var DataLakeNamespace_instanceId = &sDataLakeNamespace_instanceId
-var DataLakeNamespace_name = &sDataLakeNamespace_name
-var DataLakeNamespace_arn = &sDataLakeNamespace_arn
-var DataLakeNamespace_description = &sDataLakeNamespace_description
-var DataLakeNamespace_createdTime = &sDataLakeNamespace_createdTime
-var DataLakeNamespace_lastModifiedTime = &sDataLakeNamespace_lastModifiedTime
-
-var _DataLakeNamespaceDescription = &s_DataLakeNamespaceDescription
-
-var _DataLakeNamespaceList = &s_DataLakeNamespaceList
-var _DataLakeNamespaceList_member = &s_DataLakeNamespaceList_member
-
-var _DataLakeNamespaceMaxResults = &s_DataLakeNamespaceMaxResults
-
-var _DataLakeNamespaceName = &s_DataLakeNamespaceName
-
-var _DataLakeNamespaceNextToken = &s_DataLakeNamespaceNextToken
-
-var _DatasetIdentifier = &s_DatasetIdentifier
-
-var Instance = &sInstance
-var Instance_instanceId = &sInstance_instanceId
-var Instance_awsAccountId = &sInstance_awsAccountId
-var Instance_state = &sInstance_state
-var Instance_errorMessage = &sInstance_errorMessage
-var Instance_webAppDnsDomain = &sInstance_webAppDnsDomain
-var Instance_createdTime = &sInstance_createdTime
-var Instance_lastModifiedTime = &sInstance_lastModifiedTime
-var Instance_instanceName = &sInstance_instanceName
-var Instance_instanceDescription = &sInstance_instanceDescription
-var Instance_kmsKeyArn = &sInstance_kmsKeyArn
-var Instance_versionNumber = &sInstance_versionNumber
-
-var _InstanceDescription = &s_InstanceDescription
-
-var _InstanceList = &s_InstanceList
-var _InstanceList_member = &s_InstanceList_member
-
-var _InstanceMaxResults = &s_InstanceMaxResults
-
-var _InstanceName = &s_InstanceName
-
-var _InstanceNameList = &s_InstanceNameList
-var _InstanceNameList_member = &s_InstanceNameList_member
-
-var _InstanceNextToken = &s_InstanceNextToken
-
-var InstanceState = &sInstanceState
-var InstanceState_INITIALIZING = &sInstanceState_INITIALIZING
-var InstanceState_ACTIVE = &sInstanceState_ACTIVE
-var InstanceState_CREATE_FAILED = &sInstanceState_CREATE_FAILED
-var InstanceState_DELETE_FAILED = &sInstanceState_DELETE_FAILED
-var InstanceState_DELETING = &sInstanceState_DELETING
-var InstanceState_DELETED = &sInstanceState_DELETED
-
-var _InstanceStateList = &s_InstanceStateList
-var _InstanceStateList_member = &s_InstanceStateList_member
-
-var _InstanceWebAppDnsDomain = &s_InstanceWebAppDnsDomain
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _S3BucketName = &s_S3BucketName
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var _UUID = &s_UUID
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var CreateBillOfMaterialsImportJobRequest = &sCreateBillOfMaterialsImportJobRequest
-var CreateBillOfMaterialsImportJobRequest_instanceId = &sCreateBillOfMaterialsImportJobRequest_instanceId
-var CreateBillOfMaterialsImportJobRequest_s3uri = &sCreateBillOfMaterialsImportJobRequest_s3uri
-var CreateBillOfMaterialsImportJobRequest_clientToken = &sCreateBillOfMaterialsImportJobRequest_clientToken
-
-var CreateBillOfMaterialsImportJobResponse = &sCreateBillOfMaterialsImportJobResponse
-var CreateBillOfMaterialsImportJobResponse_jobId = &sCreateBillOfMaterialsImportJobResponse_jobId
-
-var CreateDataIntegrationFlowRequest = &sCreateDataIntegrationFlowRequest
-var CreateDataIntegrationFlowRequest_instanceId = &sCreateDataIntegrationFlowRequest_instanceId
-var CreateDataIntegrationFlowRequest_name = &sCreateDataIntegrationFlowRequest_name
-var CreateDataIntegrationFlowRequest_sources = &sCreateDataIntegrationFlowRequest_sources
-var CreateDataIntegrationFlowRequest_transformation = &sCreateDataIntegrationFlowRequest_transformation
-var CreateDataIntegrationFlowRequest_target = &sCreateDataIntegrationFlowRequest_target
-var CreateDataIntegrationFlowRequest_tags = &sCreateDataIntegrationFlowRequest_tags
-
-var CreateDataIntegrationFlowResponse = &sCreateDataIntegrationFlowResponse
-var CreateDataIntegrationFlowResponse_instanceId = &sCreateDataIntegrationFlowResponse_instanceId
-var CreateDataIntegrationFlowResponse_name = &sCreateDataIntegrationFlowResponse_name
-
-var CreateDataLakeDatasetRequest = &sCreateDataLakeDatasetRequest
-var CreateDataLakeDatasetRequest_instanceId = &sCreateDataLakeDatasetRequest_instanceId
-var CreateDataLakeDatasetRequest_namespace = &sCreateDataLakeDatasetRequest_namespace
-var CreateDataLakeDatasetRequest_name = &sCreateDataLakeDatasetRequest_name
-var CreateDataLakeDatasetRequest_schema = &sCreateDataLakeDatasetRequest_schema
-var CreateDataLakeDatasetRequest_description = &sCreateDataLakeDatasetRequest_description
-var CreateDataLakeDatasetRequest_partitionSpec = &sCreateDataLakeDatasetRequest_partitionSpec
-var CreateDataLakeDatasetRequest_tags = &sCreateDataLakeDatasetRequest_tags
-
-var CreateDataLakeDatasetResponse = &sCreateDataLakeDatasetResponse
-var CreateDataLakeDatasetResponse_dataset = &sCreateDataLakeDatasetResponse_dataset
-
-var CreateDataLakeNamespaceRequest = &sCreateDataLakeNamespaceRequest
-var CreateDataLakeNamespaceRequest_instanceId = &sCreateDataLakeNamespaceRequest_instanceId
-var CreateDataLakeNamespaceRequest_name = &sCreateDataLakeNamespaceRequest_name
-var CreateDataLakeNamespaceRequest_description = &sCreateDataLakeNamespaceRequest_description
-var CreateDataLakeNamespaceRequest_tags = &sCreateDataLakeNamespaceRequest_tags
-
-var CreateDataLakeNamespaceResponse = &sCreateDataLakeNamespaceResponse
-var CreateDataLakeNamespaceResponse_namespace = &sCreateDataLakeNamespaceResponse_namespace
-
-var CreateInstanceRequest = &sCreateInstanceRequest
-var CreateInstanceRequest_instanceName = &sCreateInstanceRequest_instanceName
-var CreateInstanceRequest_instanceDescription = &sCreateInstanceRequest_instanceDescription
-var CreateInstanceRequest_kmsKeyArn = &sCreateInstanceRequest_kmsKeyArn
-var CreateInstanceRequest_webAppDnsDomain = &sCreateInstanceRequest_webAppDnsDomain
-var CreateInstanceRequest_tags = &sCreateInstanceRequest_tags
-var CreateInstanceRequest_clientToken = &sCreateInstanceRequest_clientToken
-
-var CreateInstanceResponse = &sCreateInstanceResponse
-var CreateInstanceResponse_instance = &sCreateInstanceResponse_instance
-
-var DeleteDataIntegrationFlowRequest = &sDeleteDataIntegrationFlowRequest
-var DeleteDataIntegrationFlowRequest_instanceId = &sDeleteDataIntegrationFlowRequest_instanceId
-var DeleteDataIntegrationFlowRequest_name = &sDeleteDataIntegrationFlowRequest_name
-
-var DeleteDataIntegrationFlowResponse = &sDeleteDataIntegrationFlowResponse
-var DeleteDataIntegrationFlowResponse_instanceId = &sDeleteDataIntegrationFlowResponse_instanceId
-var DeleteDataIntegrationFlowResponse_name = &sDeleteDataIntegrationFlowResponse_name
-
-var DeleteDataLakeDatasetRequest = &sDeleteDataLakeDatasetRequest
-var DeleteDataLakeDatasetRequest_instanceId = &sDeleteDataLakeDatasetRequest_instanceId
-var DeleteDataLakeDatasetRequest_namespace = &sDeleteDataLakeDatasetRequest_namespace
-var DeleteDataLakeDatasetRequest_name = &sDeleteDataLakeDatasetRequest_name
-
-var DeleteDataLakeDatasetResponse = &sDeleteDataLakeDatasetResponse
-var DeleteDataLakeDatasetResponse_instanceId = &sDeleteDataLakeDatasetResponse_instanceId
-var DeleteDataLakeDatasetResponse_namespace = &sDeleteDataLakeDatasetResponse_namespace
-var DeleteDataLakeDatasetResponse_name = &sDeleteDataLakeDatasetResponse_name
-
-var DeleteDataLakeNamespaceRequest = &sDeleteDataLakeNamespaceRequest
-var DeleteDataLakeNamespaceRequest_instanceId = &sDeleteDataLakeNamespaceRequest_instanceId
-var DeleteDataLakeNamespaceRequest_name = &sDeleteDataLakeNamespaceRequest_name
-
-var DeleteDataLakeNamespaceResponse = &sDeleteDataLakeNamespaceResponse
-var DeleteDataLakeNamespaceResponse_instanceId = &sDeleteDataLakeNamespaceResponse_instanceId
-var DeleteDataLakeNamespaceResponse_name = &sDeleteDataLakeNamespaceResponse_name
-
-var DeleteInstanceRequest = &sDeleteInstanceRequest
-var DeleteInstanceRequest_instanceId = &sDeleteInstanceRequest_instanceId
-
-var DeleteInstanceResponse = &sDeleteInstanceResponse
-var DeleteInstanceResponse_instance = &sDeleteInstanceResponse_instance
-
-var GetBillOfMaterialsImportJobRequest = &sGetBillOfMaterialsImportJobRequest
-var GetBillOfMaterialsImportJobRequest_instanceId = &sGetBillOfMaterialsImportJobRequest_instanceId
-var GetBillOfMaterialsImportJobRequest_jobId = &sGetBillOfMaterialsImportJobRequest_jobId
-
-var GetBillOfMaterialsImportJobResponse = &sGetBillOfMaterialsImportJobResponse
-var GetBillOfMaterialsImportJobResponse_job = &sGetBillOfMaterialsImportJobResponse_job
-
-var GetDataIntegrationEventRequest = &sGetDataIntegrationEventRequest
-var GetDataIntegrationEventRequest_instanceId = &sGetDataIntegrationEventRequest_instanceId
-var GetDataIntegrationEventRequest_eventId = &sGetDataIntegrationEventRequest_eventId
-
-var GetDataIntegrationEventResponse = &sGetDataIntegrationEventResponse
-var GetDataIntegrationEventResponse_event = &sGetDataIntegrationEventResponse_event
-
-var GetDataIntegrationFlowExecutionRequest = &sGetDataIntegrationFlowExecutionRequest
-var GetDataIntegrationFlowExecutionRequest_instanceId = &sGetDataIntegrationFlowExecutionRequest_instanceId
-var GetDataIntegrationFlowExecutionRequest_flowName = &sGetDataIntegrationFlowExecutionRequest_flowName
-var GetDataIntegrationFlowExecutionRequest_executionId = &sGetDataIntegrationFlowExecutionRequest_executionId
-
-var GetDataIntegrationFlowExecutionResponse = &sGetDataIntegrationFlowExecutionResponse
-var GetDataIntegrationFlowExecutionResponse_flowExecution = &sGetDataIntegrationFlowExecutionResponse_flowExecution
-
-var GetDataIntegrationFlowRequest = &sGetDataIntegrationFlowRequest
-var GetDataIntegrationFlowRequest_instanceId = &sGetDataIntegrationFlowRequest_instanceId
-var GetDataIntegrationFlowRequest_name = &sGetDataIntegrationFlowRequest_name
-
-var GetDataIntegrationFlowResponse = &sGetDataIntegrationFlowResponse
-var GetDataIntegrationFlowResponse_flow = &sGetDataIntegrationFlowResponse_flow
-
-var GetDataLakeDatasetRequest = &sGetDataLakeDatasetRequest
-var GetDataLakeDatasetRequest_instanceId = &sGetDataLakeDatasetRequest_instanceId
-var GetDataLakeDatasetRequest_namespace = &sGetDataLakeDatasetRequest_namespace
-var GetDataLakeDatasetRequest_name = &sGetDataLakeDatasetRequest_name
-
-var GetDataLakeDatasetResponse = &sGetDataLakeDatasetResponse
-var GetDataLakeDatasetResponse_dataset = &sGetDataLakeDatasetResponse_dataset
-
-var GetDataLakeNamespaceRequest = &sGetDataLakeNamespaceRequest
-var GetDataLakeNamespaceRequest_instanceId = &sGetDataLakeNamespaceRequest_instanceId
-var GetDataLakeNamespaceRequest_name = &sGetDataLakeNamespaceRequest_name
-
-var GetDataLakeNamespaceResponse = &sGetDataLakeNamespaceResponse
-var GetDataLakeNamespaceResponse_namespace = &sGetDataLakeNamespaceResponse_namespace
-
-var GetInstanceRequest = &sGetInstanceRequest
-var GetInstanceRequest_instanceId = &sGetInstanceRequest_instanceId
-
-var GetInstanceResponse = &sGetInstanceResponse
-var GetInstanceResponse_instance = &sGetInstanceResponse_instance
-
-var ListDataIntegrationEventsRequest = &sListDataIntegrationEventsRequest
-var ListDataIntegrationEventsRequest_instanceId = &sListDataIntegrationEventsRequest_instanceId
-var ListDataIntegrationEventsRequest_eventType = &sListDataIntegrationEventsRequest_eventType
-var ListDataIntegrationEventsRequest_nextToken = &sListDataIntegrationEventsRequest_nextToken
-var ListDataIntegrationEventsRequest_maxResults = &sListDataIntegrationEventsRequest_maxResults
-
-var ListDataIntegrationEventsResponse = &sListDataIntegrationEventsResponse
-var ListDataIntegrationEventsResponse_events = &sListDataIntegrationEventsResponse_events
-var ListDataIntegrationEventsResponse_nextToken = &sListDataIntegrationEventsResponse_nextToken
-
-var ListDataIntegrationFlowExecutionsRequest = &sListDataIntegrationFlowExecutionsRequest
-var ListDataIntegrationFlowExecutionsRequest_instanceId = &sListDataIntegrationFlowExecutionsRequest_instanceId
-var ListDataIntegrationFlowExecutionsRequest_flowName = &sListDataIntegrationFlowExecutionsRequest_flowName
-var ListDataIntegrationFlowExecutionsRequest_nextToken = &sListDataIntegrationFlowExecutionsRequest_nextToken
-var ListDataIntegrationFlowExecutionsRequest_maxResults = &sListDataIntegrationFlowExecutionsRequest_maxResults
-
-var ListDataIntegrationFlowExecutionsResponse = &sListDataIntegrationFlowExecutionsResponse
-var ListDataIntegrationFlowExecutionsResponse_flowExecutions = &sListDataIntegrationFlowExecutionsResponse_flowExecutions
-var ListDataIntegrationFlowExecutionsResponse_nextToken = &sListDataIntegrationFlowExecutionsResponse_nextToken
-
-var ListDataIntegrationFlowsRequest = &sListDataIntegrationFlowsRequest
-var ListDataIntegrationFlowsRequest_instanceId = &sListDataIntegrationFlowsRequest_instanceId
-var ListDataIntegrationFlowsRequest_nextToken = &sListDataIntegrationFlowsRequest_nextToken
-var ListDataIntegrationFlowsRequest_maxResults = &sListDataIntegrationFlowsRequest_maxResults
-
-var ListDataIntegrationFlowsResponse = &sListDataIntegrationFlowsResponse
-var ListDataIntegrationFlowsResponse_flows = &sListDataIntegrationFlowsResponse_flows
-var ListDataIntegrationFlowsResponse_nextToken = &sListDataIntegrationFlowsResponse_nextToken
-
-var ListDataLakeDatasetsRequest = &sListDataLakeDatasetsRequest
-var ListDataLakeDatasetsRequest_instanceId = &sListDataLakeDatasetsRequest_instanceId
-var ListDataLakeDatasetsRequest_namespace = &sListDataLakeDatasetsRequest_namespace
-var ListDataLakeDatasetsRequest_nextToken = &sListDataLakeDatasetsRequest_nextToken
-var ListDataLakeDatasetsRequest_maxResults = &sListDataLakeDatasetsRequest_maxResults
-
-var ListDataLakeDatasetsResponse = &sListDataLakeDatasetsResponse
-var ListDataLakeDatasetsResponse_datasets = &sListDataLakeDatasetsResponse_datasets
-var ListDataLakeDatasetsResponse_nextToken = &sListDataLakeDatasetsResponse_nextToken
-
-var ListDataLakeNamespacesRequest = &sListDataLakeNamespacesRequest
-var ListDataLakeNamespacesRequest_instanceId = &sListDataLakeNamespacesRequest_instanceId
-var ListDataLakeNamespacesRequest_nextToken = &sListDataLakeNamespacesRequest_nextToken
-var ListDataLakeNamespacesRequest_maxResults = &sListDataLakeNamespacesRequest_maxResults
-
-var ListDataLakeNamespacesResponse = &sListDataLakeNamespacesResponse
-var ListDataLakeNamespacesResponse_namespaces = &sListDataLakeNamespacesResponse_namespaces
-var ListDataLakeNamespacesResponse_nextToken = &sListDataLakeNamespacesResponse_nextToken
-
-var ListInstancesRequest = &sListInstancesRequest
-var ListInstancesRequest_nextToken = &sListInstancesRequest_nextToken
-var ListInstancesRequest_maxResults = &sListInstancesRequest_maxResults
-var ListInstancesRequest_instanceNameFilter = &sListInstancesRequest_instanceNameFilter
-var ListInstancesRequest_instanceStateFilter = &sListInstancesRequest_instanceStateFilter
-
-var ListInstancesResponse = &sListInstancesResponse
-var ListInstancesResponse_instances = &sListInstancesResponse_instances
-var ListInstancesResponse_nextToken = &sListInstancesResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var SendDataIntegrationEventRequest = &sSendDataIntegrationEventRequest
-var SendDataIntegrationEventRequest_instanceId = &sSendDataIntegrationEventRequest_instanceId
-var SendDataIntegrationEventRequest_eventType = &sSendDataIntegrationEventRequest_eventType
-var SendDataIntegrationEventRequest_data = &sSendDataIntegrationEventRequest_data
-var SendDataIntegrationEventRequest_eventGroupId = &sSendDataIntegrationEventRequest_eventGroupId
-var SendDataIntegrationEventRequest_eventTimestamp = &sSendDataIntegrationEventRequest_eventTimestamp
-var SendDataIntegrationEventRequest_clientToken = &sSendDataIntegrationEventRequest_clientToken
-var SendDataIntegrationEventRequest_datasetTarget = &sSendDataIntegrationEventRequest_datasetTarget
-
-var SendDataIntegrationEventResponse = &sSendDataIntegrationEventResponse
-var SendDataIntegrationEventResponse_eventId = &sSendDataIntegrationEventResponse_eventId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateDataIntegrationFlowRequest = &sUpdateDataIntegrationFlowRequest
-var UpdateDataIntegrationFlowRequest_instanceId = &sUpdateDataIntegrationFlowRequest_instanceId
-var UpdateDataIntegrationFlowRequest_name = &sUpdateDataIntegrationFlowRequest_name
-var UpdateDataIntegrationFlowRequest_sources = &sUpdateDataIntegrationFlowRequest_sources
-var UpdateDataIntegrationFlowRequest_transformation = &sUpdateDataIntegrationFlowRequest_transformation
-var UpdateDataIntegrationFlowRequest_target = &sUpdateDataIntegrationFlowRequest_target
-
-var UpdateDataIntegrationFlowResponse = &sUpdateDataIntegrationFlowResponse
-var UpdateDataIntegrationFlowResponse_flow = &sUpdateDataIntegrationFlowResponse_flow
-
-var UpdateDataLakeDatasetRequest = &sUpdateDataLakeDatasetRequest
-var UpdateDataLakeDatasetRequest_instanceId = &sUpdateDataLakeDatasetRequest_instanceId
-var UpdateDataLakeDatasetRequest_namespace = &sUpdateDataLakeDatasetRequest_namespace
-var UpdateDataLakeDatasetRequest_name = &sUpdateDataLakeDatasetRequest_name
-var UpdateDataLakeDatasetRequest_description = &sUpdateDataLakeDatasetRequest_description
-
-var UpdateDataLakeDatasetResponse = &sUpdateDataLakeDatasetResponse
-var UpdateDataLakeDatasetResponse_dataset = &sUpdateDataLakeDatasetResponse_dataset
-
-var UpdateDataLakeNamespaceRequest = &sUpdateDataLakeNamespaceRequest
-var UpdateDataLakeNamespaceRequest_instanceId = &sUpdateDataLakeNamespaceRequest_instanceId
-var UpdateDataLakeNamespaceRequest_name = &sUpdateDataLakeNamespaceRequest_name
-var UpdateDataLakeNamespaceRequest_description = &sUpdateDataLakeNamespaceRequest_description
-
-var UpdateDataLakeNamespaceResponse = &sUpdateDataLakeNamespaceResponse
-var UpdateDataLakeNamespaceResponse_namespace = &sUpdateDataLakeNamespaceResponse_namespace
-
-var UpdateInstanceRequest = &sUpdateInstanceRequest
-var UpdateInstanceRequest_instanceId = &sUpdateInstanceRequest_instanceId
-var UpdateInstanceRequest_instanceName = &sUpdateInstanceRequest_instanceName
-var UpdateInstanceRequest_instanceDescription = &sUpdateInstanceRequest_instanceDescription
-
-var UpdateInstanceResponse = &sUpdateInstanceResponse
-var UpdateInstanceResponse_instance = &sUpdateInstanceResponse_instance
-
-var GalaxyPublicAPIGateway = &smithy.ServiceSchema{Schema: &s_GalaxyPublicAPIGateway, Version: "2024-01-01"}
+var sHNkB = s(&iHNkB, nil, &t1, kO, &eHNkB)
+var sh1Fh = s(&ih1Fh, nil, &t2, kO, &eh1Fh)
+var sK23Q = s(&iK23Q, nil, &t3, kO, &eK23Q)
+var sxsOr = s(&ixsOr, nil, &t4, kO, &exsOr)
+var sdXbP = s(&idXbP, nil, &t5, kO, &edXbP)
+var sP6rm = s(&iP6rm, nil, &t6, kO, &eP6rm)
+var sAT3n = s(&iAT3n, nil, &t7, kO, &eAT3n)
+var st48F = s(&it48F, nil, &t8, kO, &et48F)
+var sCt2N = s(&iCt2N, nil, &t9, kO, &eCt2N)
+var sb2lD = s(&ib2lD, nil, &t10, kO, &eb2lD)
+var s4qSj = s(&i4qSj, nil, &t11, kO, &e4qSj)
+var spoqp = s(&ipoqp, nil, &t12, kO, &epoqp)
+var sChYm = s(&iChYm, nil, &t13, kO, &eChYm)
+var sfLJi = s(&ifLJi, nil, &t14, kO, &efLJi)
+var sLvb2 = s(&iLvb2, nil, &t15, kO, &eLvb2)
+var slNkd = s(&ilNkd, nil, &t16, kO, &elNkd)
+var sIlS5 = s(&iIlS5, nil, &t17, kO, &eIlS5)
+var sETxa = s(&iETxa, nil, &t18, kO, &eETxa)
+var sk6ez = s(&ik6ez, nil, &t19, kO, &ek6ez)
+var smGXH = s(&imGXH, nil, &t20, kO, &emGXH)
+var sUnYa = s(&iUnYa, nil, &t21, kO, &eUnYa)
+var sqE7M = s(&iqE7M, nil, &t22, kO, &eqE7M)
+var sM9Sf = s(&iM9Sf, nil, &t23, kO, &eM9Sf)
+var sVMfE = s(&iVMfE, nil, &t24, kO, &eVMfE)
+var sTF9d = s(&iTF9d, nil, &t25, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t26, kO, &edZFM)
+var s8jVB = s(&i8jVB, nil, &t27, kO, &e8jVB)
+var sxVfo = s(&ixVfo, nil, &t28, kO, &exVfo)
+var s6pfX = s(&i6pfX, nil, &t29, kO, &e6pfX)
+var sPYm9 = s(&iPYm9, nil, &t30, kO, &ePYm9)
+var sEdIW = s(&iEdIW, nil, nil, kV, &eEdIW)
+var srhKV = s(&irhKV, &mrhKV, &t31, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sNtp5 = s(&iNtp5, nil, nil, ks, &eNtp5)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sToxj = s(&iToxj, &mToxj, nil, kT, &eToxj)
+var sZ8h2 = f("instanceId", &iInXU, nil, nil, ks, &eZ8h2)
+var st931 = f("jobId", &iInXU, nil, nil, ks, &et931)
+var s0Uqh = f("status", &iYNsL, &mYNsL, nil, ke, &e0Uqh)
+var sRYvF = f("s3uri", &i7qAU, nil, nil, ks, &eRYvF)
+var sAboh = f("message", &pString, nil, nil, ks, &eAboh)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sYNsL = s(&iYNsL, &mYNsL, nil, ke, &eYNsL)
+var spPg8 = f("NEW", &pUnit, nil, nil, kT, &epPg8)
+var sbSTz = f("FAILED", &pUnit, nil, nil, kT, &ebSTz)
+var sEYfo = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eEYfo)
+var sIHTN = f("QUEUED", &pUnit, nil, nil, kT, &eIHTN)
+var sY4vJ = f("SUCCESS", &pUnit, nil, nil, kT, &eY4vJ)
+var s7qAU = s(&i7qAU, nil, nil, ks, &e7qAU)
+var srXRE = s(&irXRE, &mrXRE, &t32, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var s4sft = s(&i4sft, nil, nil, ks, &e4sft)
+var sChJ2 = s(&iChJ2, &mChJ2, nil, kT, &eChJ2)
+var s366b = f("instanceId", &iInXU, nil, nil, ks, &e366b)
+var sMuHE = f("eventId", &iInXU, nil, nil, ks, &eMuHE)
+var sGoy7 = f("eventType", &ib3wy, &mb3wy, nil, ke, &eGoy7)
+var sTEvk = f("eventGroupId", &iUnn5, nil, nil, ks, &eTEvk)
+var sxYe3 = f("eventTimestamp", &pTimestamp, nil, nil, kt, &exYe3)
+var svE6n = f("datasetTargetDetails", &iaO9m, &maO9m, nil, kT, &evE6n)
+var slkxW = s(&ilkxW, nil, &t33, ks, &elkxW)
+var spESV = s(&ipESV, &mpESV, nil, kT, &epESV)
+var sq7QX = f("status", &ikeG5, &mkeG5, nil, ke, &eq7QX)
+var sXR1d = f("message", &pString, nil, nil, ks, &eXR1d)
+var skeG5 = s(&ikeG5, &mkeG5, nil, ke, &ekeG5)
+var sSyar = f("SUCCEEDED", &pUnit, nil, nil, kT, &eSyar)
+var sWPra = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eWPra)
+var sXi8U = f("FAILED", &pUnit, nil, nil, kT, &eXi8U)
+var s3k3x = s(&i3k3x, &m3k3x, nil, ke, &e3k3x)
+var sdX98 = f("APPEND", &pUnit, nil, nil, kT, &edX98)
+var sdUB5 = f("UPSERT", &pUnit, nil, nil, kT, &edUB5)
+var shHyQ = f("DELETE", &pUnit, nil, nil, kT, &ehHyQ)
+var shKa2 = s(&ihKa2, &mhKa2, nil, kT, &ehKa2)
+var sAUQ3 = f("datasetIdentifier", &i4sft, nil, nil, ks, &eAUQ3)
+var shqwN = f("operationType", &i3k3x, &m3k3x, nil, ke, &ehqwN)
+var saO9m = s(&iaO9m, &maO9m, nil, kT, &eaO9m)
+var sVOGB = f("datasetIdentifier", &i4sft, nil, nil, ks, &eVOGB)
+var sIXR4 = f("operationType", &i3k3x, &m3k3x, nil, ke, &eIXR4)
+var sljgr = f("datasetLoadExecution", &ipESV, &mpESV, nil, kT, &eljgr)
+var sUnn5 = s(&iUnn5, nil, nil, ks, &eUnn5)
+var siJvZ = s(&iiJvZ, &miJvZ, nil, kL, &eiJvZ)
+var s7nZg = f("member", &iChJ2, &mChJ2, nil, kT, &e7nZg)
+var sHlTQ = s(&iHlTQ, nil, nil, ki, &eHlTQ)
+var s190B = s(&i190B, nil, nil, ks, &e190B)
+var sb3wy = s(&ib3wy, &mb3wy, nil, ke, &eb3wy)
+var sCFNZ = f("FORECAST", &pUnit, nil, nil, kT, &eCFNZ)
+var sLSl9 = f("INVENTORY_LEVEL", &pUnit, nil, nil, kT, &eLSl9)
+var s6iDf = f("INBOUND_ORDER", &pUnit, nil, nil, kT, &e6iDf)
+var s286Y = f("INBOUND_ORDER_LINE", &pUnit, nil, nil, kT, &e286Y)
+var sw9fI = f("INBOUND_ORDER_LINE_SCHEDULE", &pUnit, nil, nil, kT, &ew9fI)
+var sWDow = f("OUTBOUND_ORDER_LINE", &pUnit, nil, nil, kT, &eWDow)
+var sXXdX = f("OUTBOUND_SHIPMENT", &pUnit, nil, nil, kT, &eXXdX)
+var sRoXJ = f("PROCESS_HEADER", &pUnit, nil, nil, kT, &eRoXJ)
+var sSEGe = f("PROCESS_OPERATION", &pUnit, nil, nil, kT, &eSEGe)
+var s50cm = f("PROCESS_PRODUCT", &pUnit, nil, nil, kT, &e50cm)
+var sxAIS = f("RESERVATION", &pUnit, nil, nil, kT, &exAIS)
+var sOixR = f("SHIPMENT", &pUnit, nil, nil, kT, &eOixR)
+var sn0qO = f("SHIPMENT_STOP", &pUnit, nil, nil, kT, &en0qO)
+var swNtT = f("SHIPMENT_STOP_ORDER", &pUnit, nil, nil, kT, &ewNtT)
+var sU61T = f("SUPPLY_PLAN", &pUnit, nil, nil, kT, &eU61T)
+var sM01o = f("DATASET", &pUnit, nil, nil, kT, &eM01o)
+var sW8XI = s(&iW8XI, &mW8XI, nil, kT, &eW8XI)
+var ssCr5 = f("instanceId", &iInXU, nil, nil, ks, &esCr5)
+var stFbl = f("name", &i2dxp, nil, nil, ks, &etFbl)
+var sqjm8 = f("sources", &isEzA, &msEzA, nil, kL, &eqjm8)
+var sId0h = f("transformation", &i5XJE, &m5XJE, nil, kT, &eId0h)
+var ssmGn = f("target", &iF8Mk, &mF8Mk, nil, kT, &esmGn)
+var sdwim = f("createdTime", &pTimestamp, nil, nil, kt, &edwim)
+var sdbFm = f("lastModifiedTime", &pTimestamp, nil, nil, kt, &edbFm)
+var shJz2 = s(&ihJz2, &mhJz2, nil, kT, &ehJz2)
+var silQK = f("loadType", &ib5D3, &mb5D3, nil, ke, &eilQK)
+var snPQq = f("dedupeRecords", &pBoolean, nil, nil, kz, &enPQq)
+var sHLz6 = f("dedupeStrategy", &iaiyL, &maiyL, nil, kT, &eHLz6)
+var s4o9M = s(&i4o9M, &m4o9M, nil, kT, &e4o9M)
+var sE61x = f("datasetIdentifier", &i4sft, nil, nil, ks, &eE61x)
+var sweaV = s(&iweaV, &mweaV, nil, kT, &eweaV)
+var sMyZR = f("datasetIdentifier", &ifay4, nil, nil, ks, &eMyZR)
+var svLRO = f("options", &ihJz2, &mhJz2, nil, kT, &evLRO)
+var sguMf = s(&iguMf, &mguMf, nil, kT, &eguMf)
+var snIyJ = f("datasetIdentifier", &ifay4, nil, nil, ks, &enIyJ)
+var sixp2 = f("options", &ihJz2, &mhJz2, nil, kT, &eixp2)
+var saiyL = s(&iaiyL, &maiyL, nil, kT, &eaiyL)
+var sSSqe = f("type", &ivKxN, &mvKxN, nil, ke, &eSSqe)
+var soQBE = f("fieldPriority", &i03Mm, &m03Mm, nil, kT, &eoQBE)
+var svKxN = s(&ivKxN, &mvKxN, nil, ke, &evKxN)
+var sdFa4 = f("FIELD_PRIORITY", &pUnit, nil, nil, kT, &edFa4)
+var su7Us = s(&iu7Us, &mu7Us, nil, kT, &eu7Us)
+var sknSR = f("instanceId", &iInXU, nil, nil, ks, &eknSR)
+var s8T6U = f("flowName", &i2dxp, nil, nil, ks, &e8T6U)
+var s5nIS = f("executionId", &iInXU, nil, nil, ks, &e5nIS)
+var s5Y44 = f("status", &iUSNS, &mUSNS, nil, ke, &e5Y44)
+var s6VOa = f("sourceInfo", &iTgqh, &mTgqh, nil, kT, &e6VOa)
+var sUabR = f("message", &pString, nil, nil, ks, &eUabR)
+var s4WOE = f("startTime", &pTimestamp, nil, nil, kt, &e4WOE)
+var sVpxZ = f("endTime", &pTimestamp, nil, nil, kt, &eVpxZ)
+var szfjm = f("outputMetadata", &iWWGl, &mWWGl, nil, kT, &ezfjm)
+var sK0Pz = s(&iK0Pz, nil, nil, ks, &eK0Pz)
+var s4jWc = s(&i4jWc, &m4jWc, nil, kL, &e4jWc)
+var s0xh1 = f("member", &iu7Us, &mu7Us, nil, kT, &e0xh1)
+var serQ1 = s(&ierQ1, nil, nil, ki, &eerQ1)
+var sX2Cp = s(&iX2Cp, nil, nil, ks, &eX2Cp)
+var sWWGl = s(&iWWGl, &mWWGl, nil, kT, &eWWGl)
+var s1mLm = f("diagnosticReportsRootS3URI", &iK0Pz, nil, nil, ks, &e1mLm)
+var sTgqh = s(&iTgqh, &mTgqh, nil, kT, &eTgqh)
+var spgJM = f("sourceType", &ikyVt, &mkyVt, nil, ke, &epgJM)
+var sF4tu = f("s3Source", &iaqab, &maqab, nil, kT, &eF4tu)
+var sSBTY = f("datasetSource", &i4o9M, &m4o9M, nil, kT, &eSBTY)
+var sUSNS = s(&iUSNS, &mUSNS, nil, ke, &eUSNS)
+var soh5K = f("SUCCEEDED", &pUnit, nil, nil, kT, &eoh5K)
+var sxHYX = f("IN_PROGRESS", &pUnit, nil, nil, kT, &exHYX)
+var sJGK3 = f("FAILED", &pUnit, nil, nil, kT, &eJGK3)
+var soOD7 = s(&ioOD7, &moOD7, nil, kT, &eoOD7)
+var sWh7B = f("name", &illZn, nil, nil, ks, &eWh7B)
+var sPWLR = f("sortOrder", &iPfJR, &mPfJR, nil, ke, &ePWLR)
+var saDW9 = s(&iaDW9, &maDW9, nil, kL, &eaDW9)
+var sR1Nl = f("member", &ioOD7, &moOD7, nil, kT, &eR1Nl)
+var sllZn = s(&illZn, nil, nil, ks, &ellZn)
+var sPfJR = s(&iPfJR, &mPfJR, nil, ke, &ePfJR)
+var sEgQd = f("ASC", &pUnit, nil, nil, kT, &eEgQd)
+var sw3he = f("DESC", &pUnit, nil, nil, kT, &ew3he)
+var s03Mm = s(&i03Mm, &m03Mm, nil, kT, &e03Mm)
+var sxMS3 = f("fields", &iaDW9, &maDW9, nil, kL, &exMS3)
+var sRbRY = s(&iRbRY, &mRbRY, nil, ke, &eRbRY)
+var s8cuk = f("CSV", &pUnit, nil, nil, kT, &e8cuk)
+var s4zFl = f("PARQUET", &pUnit, nil, nil, kT, &e4zFl)
+var smDvd = f("JSON", &pUnit, nil, nil, kT, &emDvd)
+var s8sv0 = s(&i8sv0, &m8sv0, nil, kL, &e8sv0)
+var shXSP = f("member", &iW8XI, &mW8XI, nil, kT, &ehXSP)
+var sb5D3 = s(&ib5D3, &mb5D3, nil, ke, &eb5D3)
+var sPIY4 = f("INCREMENTAL", &pUnit, nil, nil, kT, &ePIY4)
+var s7h8U = f("REPLACE", &pUnit, nil, nil, kT, &e7h8U)
+var sl7eM = s(&il7eM, nil, nil, ki, &el7eM)
+var s2dxp = s(&i2dxp, nil, nil, ks, &e2dxp)
+var sVtgH = s(&iVtgH, nil, nil, ks, &eVtgH)
+var snXPe = s(&inXPe, &mnXPe, nil, kT, &enXPe)
+var sJZzx = f("fileType", &iRbRY, &mRbRY, nil, ke, &eJZzx)
+var sdjTA = s(&idjTA, nil, nil, ks, &edjTA)
+var saqab = s(&iaqab, &maqab, nil, kT, &eaqab)
+var sF1wL = f("bucketName", &ioY9E, nil, nil, ks, &eF1wL)
+var sQWej = f("key", &iZkJa, nil, nil, ks, &eQWej)
+var s0oQk = s(&i0oQk, &m0oQk, nil, kT, &e0oQk)
+var sXL5G = f("bucketName", &ioY9E, nil, nil, ks, &eXL5G)
+var sAXNa = f("prefix", &idjTA, nil, nil, ks, &eAXNa)
+var s7Djd = f("options", &inXPe, &mnXPe, nil, kT, &e7Djd)
+var s5pVp = s(&i5pVp, &m5pVp, nil, kT, &e5pVp)
+var sq4Hn = f("bucketName", &ioY9E, nil, nil, ks, &eq4Hn)
+var scgWs = f("prefix", &idjTA, nil, nil, ks, &ecgWs)
+var sXkbE = f("options", &inXPe, &mnXPe, nil, kT, &eXkbE)
+var sH7Qp = s(&iH7Qp, &mH7Qp, nil, kT, &eH7Qp)
+var sU22g = f("sourceType", &ikyVt, &mkyVt, nil, ke, &eU22g)
+var s08KT = f("sourceName", &i6gLi, nil, nil, ks, &e08KT)
+var sBxH2 = f("s3Source", &i0oQk, &m0oQk, nil, kT, &eBxH2)
+var sGei2 = f("datasetSource", &iweaV, &mweaV, nil, kT, &eGei2)
+var ssEzA = s(&isEzA, &msEzA, nil, kL, &esEzA)
+var s7sRz = f("member", &iH7Qp, &mH7Qp, nil, kT, &e7sRz)
+var s6gLi = s(&i6gLi, nil, nil, ks, &e6gLi)
+var skyVt = s(&ikyVt, &mkyVt, nil, ke, &ekyVt)
+var sYI7j = f("S3", &pUnit, nil, nil, kT, &eYI7j)
+var sNCZi = f("DATASET", &pUnit, nil, nil, kT, &eNCZi)
+var s7L8z = s(&i7L8z, nil, &t33, ks, &e7L8z)
+var sC2vo = s(&iC2vo, &mC2vo, nil, kT, &eC2vo)
+var stbB7 = f("query", &i7L8z, nil, &t34, ks, &etbB7)
+var sF8Mk = s(&iF8Mk, &mF8Mk, nil, kT, &eF8Mk)
+var sgWem = f("targetType", &inj3k, &mnj3k, nil, ke, &egWem)
+var sFubp = f("s3Target", &i5pVp, &m5pVp, nil, kT, &eFubp)
+var sAnBg = f("datasetTarget", &iguMf, &mguMf, nil, kT, &eAnBg)
+var snj3k = s(&inj3k, &mnj3k, nil, ke, &enj3k)
+var snXxt = f("S3", &pUnit, nil, nil, kT, &enXxt)
+var sw7vm = f("DATASET", &pUnit, nil, nil, kT, &ew7vm)
+var s5XJE = s(&i5XJE, &m5XJE, nil, kT, &e5XJE)
+var sxsUO = f("transformationType", &iTM9W, &mTM9W, nil, ke, &exsUO)
+var sKJ9I = f("sqlTransformation", &iC2vo, &mC2vo, nil, kT, &eKJ9I)
+var sTM9W = s(&iTM9W, &mTM9W, nil, ke, &eTM9W)
+var ssyFN = f("SQL", &pUnit, nil, nil, kT, &esyFN)
+var si0k4 = f("NONE", &pUnit, nil, nil, kT, &ei0k4)
+var sZkJa = s(&iZkJa, nil, nil, ks, &eZkJa)
+var slsus = s(&ilsus, &mlsus, nil, kT, &elsus)
+var s8Li5 = f("instanceId", &iInXU, nil, nil, ks, &e8Li5)
+var sqdFy = f("namespace", &iW3tq, nil, nil, ks, &eqdFy)
+var s4Dd7 = f("name", &ikn62, nil, nil, ks, &e4Dd7)
+var saCwq = f("arn", &iNtp5, nil, nil, ks, &eaCwq)
+var sIszg = f("schema", &iqjmQ, &mqjmQ, nil, kT, &eIszg)
+var sJW9C = f("description", &ieRZI, nil, nil, ks, &eJW9C)
+var s4aRf = f("partitionSpec", &i3Fni, &m3Fni, nil, kT, &e4aRf)
+var sHAbJ = f("createdTime", &pTimestamp, nil, nil, kt, &eHAbJ)
+var sxxS6 = f("lastModifiedTime", &pTimestamp, nil, nil, kt, &exxS6)
+var seRZI = s(&ieRZI, nil, nil, ks, &eeRZI)
+var s9B5U = s(&i9B5U, &m9B5U, nil, kL, &e9B5U)
+var sd1r0 = f("member", &ilsus, &mlsus, nil, kT, &ed1r0)
+var snzby = s(&inzby, nil, nil, ki, &enzby)
+var skn62 = s(&ikn62, nil, nil, ks, &ekn62)
+var srwMB = s(&irwMB, nil, nil, ks, &erwMB)
+var sQu43 = s(&iQu43, &mQu43, nil, kT, &eQu43)
+var s1tqz = f("name", &i2xDN, nil, nil, ks, &e1tqz)
+var sLiJp = f("transform", &iv6Fl, &mv6Fl, nil, kT, &eLiJp)
+var sMRFe = s(&iMRFe, &mMRFe, nil, kL, &eMRFe)
+var shvht = f("member", &iQu43, &mQu43, nil, kT, &ehvht)
+var sv6Fl = s(&iv6Fl, &mv6Fl, nil, kT, &ev6Fl)
+var s85EF = f("type", &iONMQ, &mONMQ, nil, ke, &e85EF)
+var s3Fni = s(&i3Fni, &m3Fni, nil, kT, &e3Fni)
+var sgDuY = f("fields", &iMRFe, &mMRFe, nil, kL, &egDuY)
+var sONMQ = s(&iONMQ, &mONMQ, nil, ke, &eONMQ)
+var szvcM = f("YEAR", &pUnit, nil, nil, kT, &ezvcM)
+var sCgpS = f("MONTH", &pUnit, nil, nil, kT, &eCgpS)
+var sjfAE = f("DAY", &pUnit, nil, nil, kT, &ejfAE)
+var sbjfJ = f("HOUR", &pUnit, nil, nil, kT, &ebjfJ)
+var sXV8L = f("IDENTITY", &pUnit, nil, nil, kT, &eXV8L)
+var smwPs = s(&imwPs, &mmwPs, nil, kT, &emwPs)
+var s2W0g = f("name", &i2xDN, nil, nil, ks, &e2W0g)
+var sItwm = s(&iItwm, &mItwm, nil, kL, &eItwm)
+var sGxcF = f("member", &imwPs, &mmwPs, nil, kT, &eGxcF)
+var sqjmQ = s(&iqjmQ, &mqjmQ, nil, kT, &eqjmQ)
+var sVbD2 = f("name", &i66Ul, nil, nil, ks, &eVbD2)
+var s9UoC = f("fields", &iamC6, &mamC6, nil, kL, &e9UoC)
+var s8VnC = f("primaryKeys", &iItwm, &mItwm, nil, kL, &e8VnC)
+var s3sDc = s(&i3sDc, &m3sDc, nil, kT, &e3sDc)
+var s8niU = f("name", &i2xDN, nil, nil, ks, &e8niU)
+var sCOHQ = f("type", &iuNrv, &muNrv, nil, ke, &eCOHQ)
+var slbho = f("isRequired", &pBoolean, nil, nil, kz, &elbho)
+var samC6 = s(&iamC6, &mamC6, nil, kL, &eamC6)
+var sMfjt = f("member", &i3sDc, &m3sDc, nil, kT, &eMfjt)
+var s2xDN = s(&i2xDN, nil, nil, ks, &e2xDN)
+var suNrv = s(&iuNrv, &muNrv, nil, ke, &euNrv)
+var syaeH = f("INT", &pUnit, nil, nil, kT, &eyaeH)
+var sPJH5 = f("DOUBLE", &pUnit, nil, nil, kT, &ePJH5)
+var sOnr8 = f("STRING", &pUnit, nil, nil, kT, &eOnr8)
+var s34ec = f("TIMESTAMP", &pUnit, nil, nil, kT, &e34ec)
+var sLVN6 = f("LONG", &pUnit, nil, nil, kT, &eLVN6)
+var s66Ul = s(&i66Ul, nil, nil, ks, &e66Ul)
+var sQzUD = s(&iQzUD, &mQzUD, nil, kT, &eQzUD)
+var sg4zK = f("instanceId", &iInXU, nil, nil, ks, &eg4zK)
+var swrJP = f("name", &iW3tq, nil, nil, ks, &ewrJP)
+var soExW = f("arn", &iNtp5, nil, nil, ks, &eoExW)
+var stgTU = f("description", &icaxj, nil, nil, ks, &etgTU)
+var scz7u = f("createdTime", &pTimestamp, nil, nil, kt, &ecz7u)
+var s5qIm = f("lastModifiedTime", &pTimestamp, nil, nil, kt, &e5qIm)
+var scaxj = s(&icaxj, nil, nil, ks, &ecaxj)
+var s0YmV = s(&i0YmV, &m0YmV, nil, kL, &e0YmV)
+var skmPd = f("member", &iQzUD, &mQzUD, nil, kT, &ekmPd)
+var sb5Ml = s(&ib5Ml, nil, nil, ki, &eb5Ml)
+var sW3tq = s(&iW3tq, nil, nil, ks, &eW3tq)
+var sw6Lt = s(&iw6Lt, nil, nil, ks, &ew6Lt)
+var sfay4 = s(&ifay4, nil, nil, ks, &efay4)
+var skKj0 = s(&ikKj0, &mkKj0, nil, kT, &ekKj0)
+var sdGij = f("instanceId", &iInXU, nil, nil, ks, &edGij)
+var sb1DR = f("awsAccountId", &i4vtH, nil, nil, ks, &eb1DR)
+var skKuV = f("state", &iU9t0, &mU9t0, nil, ke, &ekKuV)
+var scw2J = f("errorMessage", &pString, nil, nil, ks, &ecw2J)
+var sedK0 = f("webAppDnsDomain", &iJcvR, nil, nil, ks, &eedK0)
+var s5ltX = f("createdTime", &pTimestamp, nil, nil, kt, &e5ltX)
+var shPtI = f("lastModifiedTime", &pTimestamp, nil, nil, kt, &ehPtI)
+var so3im = f("instanceName", &ii5dn, nil, nil, ks, &eo3im)
+var s4qYd = f("instanceDescription", &iyNWG, nil, nil, ks, &e4qYd)
+var sVHQY = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eVHQY)
+var sAzdf = f("versionNumber", &pDouble, nil, nil, kx, &eAzdf)
+var syNWG = s(&iyNWG, nil, nil, ks, &eyNWG)
+var soo4W = s(&ioo4W, &moo4W, nil, kL, &eoo4W)
+var s8beU = f("member", &ikKj0, &mkKj0, nil, kT, &e8beU)
+var sJt2e = s(&iJt2e, nil, nil, ki, &eJt2e)
+var si5dn = s(&ii5dn, nil, nil, ks, &ei5dn)
+var spO7w = s(&ipO7w, &mpO7w, nil, kL, &epO7w)
+var sepSK = f("member", &ii5dn, nil, nil, ks, &eepSK)
+var s3v7u = s(&i3v7u, nil, nil, ks, &e3v7u)
+var sU9t0 = s(&iU9t0, &mU9t0, nil, ke, &eU9t0)
+var soevy = f("INITIALIZING", &pUnit, nil, nil, kT, &eoevy)
+var spuHa = f("ACTIVE", &pUnit, nil, nil, kT, &epuHa)
+var sLydk = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eLydk)
+var sGNiR = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eGNiR)
+var sqAVa = f("DELETING", &pUnit, nil, nil, kT, &eqAVa)
+var s2o6W = f("DELETED", &pUnit, nil, nil, kT, &e2o6W)
+var sYKbD = s(&iYKbD, &mYKbD, nil, kL, &eYKbD)
+var sI1i4 = f("member", &iU9t0, &mU9t0, nil, ke, &eI1i4)
+var sJcvR = s(&iJcvR, nil, nil, ks, &eJcvR)
+var sw1MU = s(&iw1MU, &mw1MU, &t35, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var svunP = s(&ivunP, &mvunP, &t36, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var s0a0b = s(&i0a0b, &m0a0b, &t37, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t38, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sOfYK = s(&iOfYK, &mOfYK, &t39, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sAmKL = s(&iAmKL, &mAmKL, nil, kT, &eAmKL)
+var sIFqv = f("instanceId", &iInXU, nil, &t40, ks, &eIFqv)
+var s5IjQ = f("s3uri", &i7qAU, nil, nil, ks, &e5IjQ)
+var szGlp = f("clientToken", &iMQq9, nil, nil, ks, &ezGlp)
+var sYDjc = s(&iYDjc, &mYDjc, nil, kT, &eYDjc)
+var sZkzZ = f("jobId", &iInXU, nil, nil, ks, &eZkzZ)
+var sTLEG = s(&iTLEG, &mTLEG, nil, kT, &eTLEG)
+var sV86u = f("instanceId", &iInXU, nil, &t40, ks, &eV86u)
+var sQksl = f("name", &i2dxp, nil, &t40, ks, &eQksl)
+var s0ia9 = f("sources", &isEzA, &msEzA, nil, kL, &e0ia9)
+var sbeOP = f("transformation", &i5XJE, &m5XJE, nil, kT, &ebeOP)
+var sy50m = f("target", &iF8Mk, &mF8Mk, nil, kT, &ey50m)
+var s0sjp = f("tags", &i3suJ, &m3suJ, nil, kM, &e0sjp)
+var smjg1 = s(&imjg1, &mmjg1, nil, kT, &emjg1)
+var sIa99 = f("instanceId", &iInXU, nil, nil, ks, &eIa99)
+var sGPMT = f("name", &i2dxp, nil, nil, ks, &eGPMT)
+var s8oCe = s(&i8oCe, &m8oCe, nil, kT, &e8oCe)
+var sDUGf = f("instanceId", &iInXU, nil, &t40, ks, &eDUGf)
+var svfwe = f("namespace", &iW3tq, nil, &t40, ks, &evfwe)
+var svziV = f("name", &ikn62, nil, &t40, ks, &evziV)
+var sH5eh = f("schema", &iqjmQ, &mqjmQ, nil, kT, &eH5eh)
+var sgRT6 = f("description", &ieRZI, nil, nil, ks, &egRT6)
+var sGFyz = f("partitionSpec", &i3Fni, &m3Fni, nil, kT, &eGFyz)
+var sV9PN = f("tags", &i3suJ, &m3suJ, nil, kM, &eV9PN)
+var sb4Cg = s(&ib4Cg, &mb4Cg, nil, kT, &eb4Cg)
+var sRqE9 = f("dataset", &ilsus, &mlsus, nil, kT, &eRqE9)
+var soPMW = s(&ioPMW, &moPMW, nil, kT, &eoPMW)
+var sfXzl = f("instanceId", &iInXU, nil, &t40, ks, &efXzl)
+var sjjbo = f("name", &iW3tq, nil, &t40, ks, &ejjbo)
+var s3xMb = f("description", &icaxj, nil, nil, ks, &e3xMb)
+var s6DCl = f("tags", &i3suJ, &m3suJ, nil, kM, &e6DCl)
+var sbXge = s(&ibXge, &mbXge, nil, kT, &ebXge)
+var sP2Xg = f("namespace", &iQzUD, &mQzUD, nil, kT, &eP2Xg)
+var sB2gY = s(&iB2gY, &mB2gY, nil, kT, &eB2gY)
+var sMuNL = f("instanceName", &ii5dn, nil, nil, ks, &eMuNL)
+var shkoo = f("instanceDescription", &iyNWG, nil, nil, ks, &ehkoo)
+var sIwpJ = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eIwpJ)
+var sCB2u = f("webAppDnsDomain", &iJcvR, nil, nil, ks, &eCB2u)
+var s25J7 = f("tags", &i3suJ, &m3suJ, nil, kM, &e25J7)
+var s4bqh = f("clientToken", &iMQq9, nil, nil, ks, &e4bqh)
+var sokI9 = s(&iokI9, &mokI9, nil, kT, &eokI9)
+var stsvg = f("instance", &ikKj0, &mkKj0, nil, kT, &etsvg)
+var svbPw = s(&ivbPw, &mvbPw, nil, kT, &evbPw)
+var swoL2 = f("instanceId", &iInXU, nil, &t40, ks, &ewoL2)
+var sCZeo = f("name", &i2dxp, nil, &t40, ks, &eCZeo)
+var s8ICq = s(&i8ICq, &m8ICq, nil, kT, &e8ICq)
+var seXrt = f("instanceId", &iInXU, nil, nil, ks, &eeXrt)
+var s5jDz = f("name", &i2dxp, nil, nil, ks, &e5jDz)
+var s7TiW = s(&i7TiW, &m7TiW, nil, kT, &e7TiW)
+var sg2l0 = f("instanceId", &iInXU, nil, &t40, ks, &eg2l0)
+var scOic = f("namespace", &iW3tq, nil, &t40, ks, &ecOic)
+var slvHi = f("name", &ikn62, nil, &t40, ks, &elvHi)
+var sKmu6 = s(&iKmu6, &mKmu6, nil, kT, &eKmu6)
+var sCosv = f("instanceId", &iInXU, nil, nil, ks, &eCosv)
+var sdCSk = f("namespace", &iW3tq, nil, nil, ks, &edCSk)
+var s6kwl = f("name", &ikn62, nil, nil, ks, &e6kwl)
+var sit4u = s(&iit4u, &mit4u, nil, kT, &eit4u)
+var sYSQa = f("instanceId", &iInXU, nil, &t40, ks, &eYSQa)
+var sVei9 = f("name", &iW3tq, nil, &t40, ks, &eVei9)
+var sugZ3 = s(&iugZ3, &mugZ3, nil, kT, &eugZ3)
+var s64cj = f("instanceId", &iInXU, nil, nil, ks, &e64cj)
+var sUjJG = f("name", &iW3tq, nil, nil, ks, &eUjJG)
+var sXkzs = s(&iXkzs, &mXkzs, nil, kT, &eXkzs)
+var s609v = f("instanceId", &iInXU, nil, &t40, ks, &e609v)
+var sz11l = s(&iz11l, &mz11l, nil, kT, &ez11l)
+var sg9mU = f("instance", &ikKj0, &mkKj0, nil, kT, &eg9mU)
+var sws6X = s(&iws6X, &mws6X, nil, kT, &ews6X)
+var spp1q = f("instanceId", &iInXU, nil, &t40, ks, &epp1q)
+var sMQgA = f("jobId", &iInXU, nil, &t40, ks, &eMQgA)
+var sf7kb = s(&if7kb, &mf7kb, nil, kT, &ef7kb)
+var sv4ih = f("job", &iToxj, &mToxj, nil, kT, &ev4ih)
+var s6FAK = s(&i6FAK, &m6FAK, nil, kT, &e6FAK)
+var sknYF = f("instanceId", &iInXU, nil, &t40, ks, &eknYF)
+var sggGk = f("eventId", &iInXU, nil, &t40, ks, &eggGk)
+var sP2wO = s(&iP2wO, &mP2wO, nil, kT, &eP2wO)
+var sSAn7 = f("event", &iChJ2, &mChJ2, nil, kT, &eSAn7)
+var sX050 = s(&iX050, &mX050, nil, kT, &eX050)
+var syd45 = f("instanceId", &iInXU, nil, &t40, ks, &eyd45)
+var spuaz = f("flowName", &i2dxp, nil, &t40, ks, &epuaz)
+var s6H3y = f("executionId", &iInXU, nil, &t40, ks, &e6H3y)
+var sY5Ei = s(&iY5Ei, &mY5Ei, nil, kT, &eY5Ei)
+var s36uY = f("flowExecution", &iu7Us, &mu7Us, nil, kT, &e36uY)
+var seV8W = s(&ieV8W, &meV8W, nil, kT, &eeV8W)
+var sWjCk = f("instanceId", &iInXU, nil, &t40, ks, &eWjCk)
+var sN1rj = f("name", &i2dxp, nil, &t40, ks, &eN1rj)
+var snevn = s(&inevn, &mnevn, nil, kT, &enevn)
+var sf4ZU = f("flow", &iW8XI, &mW8XI, nil, kT, &ef4ZU)
+var sjVa0 = s(&ijVa0, &mjVa0, nil, kT, &ejVa0)
+var sFbJn = f("instanceId", &iInXU, nil, &t40, ks, &eFbJn)
+var sdtrg = f("namespace", &iW3tq, nil, &t40, ks, &edtrg)
+var sS4Kz = f("name", &ikn62, nil, &t40, ks, &eS4Kz)
+var s56Go = s(&i56Go, &m56Go, nil, kT, &e56Go)
+var sNZ46 = f("dataset", &ilsus, &mlsus, nil, kT, &eNZ46)
+var sdPQG = s(&idPQG, &mdPQG, nil, kT, &edPQG)
+var sXWV6 = f("instanceId", &iInXU, nil, &t40, ks, &eXWV6)
+var sdrr3 = f("name", &iW3tq, nil, &t40, ks, &edrr3)
+var s8GAl = s(&i8GAl, &m8GAl, nil, kT, &e8GAl)
+var sjJkM = f("namespace", &iQzUD, &mQzUD, nil, kT, &ejJkM)
+var sYRUT = s(&iYRUT, &mYRUT, nil, kT, &eYRUT)
+var sjmkl = f("instanceId", &iInXU, nil, &t40, ks, &ejmkl)
+var srIjQ = s(&irIjQ, &mrIjQ, nil, kT, &erIjQ)
+var skOHa = f("instance", &ikKj0, &mkKj0, nil, kT, &ekOHa)
+var sSujZ = s(&iSujZ, &mSujZ, nil, kT, &eSujZ)
+var sqFqS = f("instanceId", &iInXU, nil, &t40, ks, &eqFqS)
+var smpoe = f("eventType", &ib3wy, &mb3wy, &t41, ke, &empoe)
+var stvJf = f("nextToken", &i190B, nil, &t42, ks, &etvJf)
+var sQBGf = f("maxResults", &iHlTQ, nil, &t43, ki, &eQBGf)
+var s1pdI = s(&i1pdI, &m1pdI, nil, kT, &e1pdI)
+var sgLTF = f("events", &iiJvZ, &miJvZ, nil, kL, &egLTF)
+var sqtPR = f("nextToken", &i190B, nil, nil, ks, &eqtPR)
+var sI0jl = s(&iI0jl, &mI0jl, nil, kT, &eI0jl)
+var sT68O = f("instanceId", &iInXU, nil, &t40, ks, &eT68O)
+var sVBMl = f("flowName", &i2dxp, nil, &t40, ks, &eVBMl)
+var sE6yo = f("nextToken", &iX2Cp, nil, &t42, ks, &eE6yo)
+var s63Iz = f("maxResults", &ierQ1, nil, &t43, ki, &e63Iz)
+var sKcEt = s(&iKcEt, &mKcEt, nil, kT, &eKcEt)
+var s4s78 = f("flowExecutions", &i4jWc, &m4jWc, nil, kL, &e4s78)
+var scL4I = f("nextToken", &iX2Cp, nil, nil, ks, &ecL4I)
+var s4VWl = s(&i4VWl, &m4VWl, nil, kT, &e4VWl)
+var suY5q = f("instanceId", &iInXU, nil, &t40, ks, &euY5q)
+var su4If = f("nextToken", &iVtgH, nil, &t42, ks, &eu4If)
+var slavz = f("maxResults", &il7eM, nil, &t43, ki, &elavz)
+var s4YuU = s(&i4YuU, &m4YuU, nil, kT, &e4YuU)
+var svRD8 = f("flows", &i8sv0, &m8sv0, nil, kL, &evRD8)
+var sEFQ2 = f("nextToken", &iVtgH, nil, nil, ks, &eEFQ2)
+var sNwJe = s(&iNwJe, &mNwJe, nil, kT, &eNwJe)
+var sNdFM = f("instanceId", &iInXU, nil, &t40, ks, &eNdFM)
+var s5nMn = f("namespace", &iW3tq, nil, &t40, ks, &e5nMn)
+var sZXum = f("nextToken", &irwMB, nil, &t42, ks, &eZXum)
+var s5AIH = f("maxResults", &inzby, nil, &t43, ki, &e5AIH)
+var shC44 = s(&ihC44, &mhC44, nil, kT, &ehC44)
+var s3KEG = f("datasets", &i9B5U, &m9B5U, nil, kL, &e3KEG)
+var s7ZDQ = f("nextToken", &irwMB, nil, nil, ks, &e7ZDQ)
+var shRXJ = s(&ihRXJ, &mhRXJ, nil, kT, &ehRXJ)
+var sceDC = f("instanceId", &iInXU, nil, &t40, ks, &eceDC)
+var se3Z6 = f("nextToken", &iw6Lt, nil, &t42, ks, &ee3Z6)
+var sw0jZ = f("maxResults", &ib5Ml, nil, &t43, ki, &ew0jZ)
+var sTXll = s(&iTXll, &mTXll, nil, kT, &eTXll)
+var sGHlN = f("namespaces", &i0YmV, &m0YmV, nil, kL, &eGHlN)
+var sfdGN = f("nextToken", &iw6Lt, nil, nil, ks, &efdGN)
+var szVpO = s(&izVpO, &mzVpO, nil, kT, &ezVpO)
+var s78vS = f("nextToken", &i3v7u, nil, &t42, ks, &e78vS)
+var sMoIt = f("maxResults", &iJt2e, nil, &t43, ki, &eMoIt)
+var sfqAg = f("instanceNameFilter", &ipO7w, &mpO7w, &t44, kL, &efqAg)
+var sCTqO = f("instanceStateFilter", &iYKbD, &mYKbD, &t45, kL, &eCTqO)
+var skKmj = s(&ikKmj, &mkKmj, nil, kT, &ekKmj)
+var sA25X = f("instances", &ioo4W, &moo4W, nil, kL, &eA25X)
+var shDif = f("nextToken", &i3v7u, nil, nil, ks, &ehDif)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iNtp5, nil, &t40, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var s63OX = s(&i63OX, &m63OX, nil, kT, &e63OX)
+var sPbPX = f("instanceId", &iInXU, nil, &t40, ks, &ePbPX)
+var sfKYt = f("eventType", &ib3wy, &mb3wy, nil, ke, &efKYt)
+var s2zxu = f("data", &ilkxW, nil, &t34, ks, &e2zxu)
+var sDoZF = f("eventGroupId", &iUnn5, nil, nil, ks, &eDoZF)
+var slDJJ = f("eventTimestamp", &pTimestamp, nil, &t46, kt, &elDJJ)
+var sblFc = f("clientToken", &iMQq9, nil, nil, ks, &eblFc)
+var s21Wf = f("datasetTarget", &ihKa2, &mhKa2, nil, kT, &e21Wf)
+var snwoM = s(&inwoM, &mnwoM, nil, kT, &enwoM)
+var srint = f("eventId", &iInXU, nil, nil, ks, &erint)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iNtp5, nil, &t40, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iNtp5, nil, &t40, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t47, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sY6jS = s(&iY6jS, &mY6jS, nil, kT, &eY6jS)
+var sI8lr = f("instanceId", &iInXU, nil, &t40, ks, &eI8lr)
+var sAcFd = f("name", &i2dxp, nil, &t40, ks, &eAcFd)
+var sg5Iu = f("sources", &isEzA, &msEzA, nil, kL, &eg5Iu)
+var syzps = f("transformation", &i5XJE, &m5XJE, nil, kT, &eyzps)
+var sjQAy = f("target", &iF8Mk, &mF8Mk, nil, kT, &ejQAy)
+var szsg2 = s(&izsg2, &mzsg2, nil, kT, &ezsg2)
+var sYIoL = f("flow", &iW8XI, &mW8XI, nil, kT, &eYIoL)
+var sttxC = s(&ittxC, &mttxC, nil, kT, &ettxC)
+var sflgU = f("instanceId", &iInXU, nil, &t40, ks, &eflgU)
+var sRuQp = f("namespace", &iW3tq, nil, &t40, ks, &eRuQp)
+var sBmPr = f("name", &ikn62, nil, &t40, ks, &eBmPr)
+var sk0Cw = f("description", &ieRZI, nil, nil, ks, &ek0Cw)
+var sZgd0 = s(&iZgd0, &mZgd0, nil, kT, &eZgd0)
+var sQtEq = f("dataset", &ilsus, &mlsus, nil, kT, &eQtEq)
+var sczbN = s(&iczbN, &mczbN, nil, kT, &eczbN)
+var sMf7t = f("instanceId", &iInXU, nil, &t40, ks, &eMf7t)
+var sNt34 = f("name", &iW3tq, nil, &t40, ks, &eNt34)
+var s2Tpm = f("description", &icaxj, nil, nil, ks, &e2Tpm)
+var stFgz = s(&itFgz, &mtFgz, nil, kT, &etFgz)
+var sbZw6 = f("namespace", &iQzUD, &mQzUD, nil, kT, &ebZw6)
+var sEcKy = s(&iEcKy, &mEcKy, nil, kT, &eEcKy)
+var s04HV = f("instanceId", &iInXU, nil, &t40, ks, &e04HV)
+var su3rw = f("instanceName", &ii5dn, nil, nil, ks, &eu3rw)
+var s24zS = f("instanceDescription", &iyNWG, nil, nil, ks, &e24zS)
+var sSYSb = s(&iSYSb, &mSYSb, nil, kT, &eSYSb)
+var sr3TF = f("instance", &ikKj0, &mkKj0, nil, kT, &er3TF)
+
+var CreateBillOfMaterialsImportJob = &sHNkB
+
+var CreateDataIntegrationFlow = &sh1Fh
+
+var CreateDataLakeDataset = &sK23Q
+
+var CreateDataLakeNamespace = &sxsOr
+
+var CreateInstance = &sdXbP
+
+var DeleteDataIntegrationFlow = &sP6rm
+
+var DeleteDataLakeDataset = &sAT3n
+
+var DeleteDataLakeNamespace = &st48F
+
+var DeleteInstance = &sCt2N
+
+var GetBillOfMaterialsImportJob = &sb2lD
+
+var GetDataIntegrationEvent = &s4qSj
+
+var GetDataIntegrationFlow = &spoqp
+
+var GetDataIntegrationFlowExecution = &sChYm
+
+var GetDataLakeDataset = &sfLJi
+
+var GetDataLakeNamespace = &sLvb2
+
+var GetInstance = &slNkd
+
+var ListDataIntegrationEvents = &sIlS5
+
+var ListDataIntegrationFlowExecutions = &sETxa
+
+var ListDataIntegrationFlows = &sk6ez
+
+var ListDataLakeDatasets = &smGXH
+
+var ListDataLakeNamespaces = &sUnYa
+
+var ListInstances = &sqE7M
+
+var ListTagsForResource = &sM9Sf
+
+var SendDataIntegrationEvent = &sVMfE
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDataIntegrationFlow = &s8jVB
+
+var UpdateDataLakeDataset = &sxVfo
+
+var UpdateDataLakeNamespace = &s6pfX
+
+var UpdateInstance = &sPYm9
+
+var _GalaxyPublicAPIGateway = &sEdIW
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AscResourceArn = &sNtp5
+
+var _AwsAccountId = &s4vtH
+
+var BillOfMaterialsImportJob = &sToxj
+var BillOfMaterialsImportJob_instanceId = &sZ8h2
+var BillOfMaterialsImportJob_jobId = &st931
+var BillOfMaterialsImportJob_status = &s0Uqh
+var BillOfMaterialsImportJob_s3uri = &sRYvF
+var BillOfMaterialsImportJob_message = &sAboh
+
+var _ClientToken = &sMQq9
+
+var ConfigurationJobStatus = &sYNsL
+var ConfigurationJobStatus_NEW = &spPg8
+var ConfigurationJobStatus_FAILED = &sbSTz
+var ConfigurationJobStatus_IN_PROGRESS = &sEYfo
+var ConfigurationJobStatus_QUEUED = &sIHTN
+var ConfigurationJobStatus_SUCCESS = &sY4vJ
+
+var _ConfigurationS3Uri = &s7qAU
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _DataIntegrationDatasetArn = &s4sft
+
+var DataIntegrationEvent = &sChJ2
+var DataIntegrationEvent_instanceId = &s366b
+var DataIntegrationEvent_eventId = &sMuHE
+var DataIntegrationEvent_eventType = &sGoy7
+var DataIntegrationEvent_eventGroupId = &sTEvk
+var DataIntegrationEvent_eventTimestamp = &sxYe3
+var DataIntegrationEvent_datasetTargetDetails = &svE6n
+
+var _DataIntegrationEventData = &slkxW
+
+var DataIntegrationEventDatasetLoadExecutionDetails = &spESV
+var DataIntegrationEventDatasetLoadExecutionDetails_status = &sq7QX
+var DataIntegrationEventDatasetLoadExecutionDetails_message = &sXR1d
+
+var DataIntegrationEventDatasetLoadStatus = &skeG5
+var DataIntegrationEventDatasetLoadStatus_SUCCEEDED = &sSyar
+var DataIntegrationEventDatasetLoadStatus_IN_PROGRESS = &sWPra
+var DataIntegrationEventDatasetLoadStatus_FAILED = &sXi8U
+
+var DataIntegrationEventDatasetOperationType = &s3k3x
+var DataIntegrationEventDatasetOperationType_APPEND = &sdX98
+var DataIntegrationEventDatasetOperationType_UPSERT = &sdUB5
+var DataIntegrationEventDatasetOperationType_DELETE = &shHyQ
+
+var DataIntegrationEventDatasetTargetConfiguration = &shKa2
+var DataIntegrationEventDatasetTargetConfiguration_datasetIdentifier = &sAUQ3
+var DataIntegrationEventDatasetTargetConfiguration_operationType = &shqwN
+
+var DataIntegrationEventDatasetTargetDetails = &saO9m
+var DataIntegrationEventDatasetTargetDetails_datasetIdentifier = &sVOGB
+var DataIntegrationEventDatasetTargetDetails_operationType = &sIXR4
+var DataIntegrationEventDatasetTargetDetails_datasetLoadExecution = &sljgr
+
+var _DataIntegrationEventGroupId = &sUnn5
+
+var _DataIntegrationEventList = &siJvZ
+var _DataIntegrationEventList_member = &s7nZg
+
+var _DataIntegrationEventMaxResults = &sHlTQ
+
+var _DataIntegrationEventNextToken = &s190B
+
+var DataIntegrationEventType = &sb3wy
+var DataIntegrationEventType_FORECAST = &sCFNZ
+var DataIntegrationEventType_INVENTORY_LEVEL = &sLSl9
+var DataIntegrationEventType_INBOUND_ORDER = &s6iDf
+var DataIntegrationEventType_INBOUND_ORDER_LINE = &s286Y
+var DataIntegrationEventType_INBOUND_ORDER_LINE_SCHEDULE = &sw9fI
+var DataIntegrationEventType_OUTBOUND_ORDER_LINE = &sWDow
+var DataIntegrationEventType_OUTBOUND_SHIPMENT = &sXXdX
+var DataIntegrationEventType_PROCESS_HEADER = &sRoXJ
+var DataIntegrationEventType_PROCESS_OPERATION = &sSEGe
+var DataIntegrationEventType_PROCESS_PRODUCT = &s50cm
+var DataIntegrationEventType_RESERVATION = &sxAIS
+var DataIntegrationEventType_SHIPMENT = &sOixR
+var DataIntegrationEventType_SHIPMENT_STOP = &sn0qO
+var DataIntegrationEventType_SHIPMENT_STOP_ORDER = &swNtT
+var DataIntegrationEventType_SUPPLY_PLAN = &sU61T
+var DataIntegrationEventType_DATASET = &sM01o
+
+var DataIntegrationFlow = &sW8XI
+var DataIntegrationFlow_instanceId = &ssCr5
+var DataIntegrationFlow_name = &stFbl
+var DataIntegrationFlow_sources = &sqjm8
+var DataIntegrationFlow_transformation = &sId0h
+var DataIntegrationFlow_target = &ssmGn
+var DataIntegrationFlow_createdTime = &sdwim
+var DataIntegrationFlow_lastModifiedTime = &sdbFm
+
+var DataIntegrationFlowDatasetOptions = &shJz2
+var DataIntegrationFlowDatasetOptions_loadType = &silQK
+var DataIntegrationFlowDatasetOptions_dedupeRecords = &snPQq
+var DataIntegrationFlowDatasetOptions_dedupeStrategy = &sHLz6
+
+var DataIntegrationFlowDatasetSource = &s4o9M
+var DataIntegrationFlowDatasetSource_datasetIdentifier = &sE61x
+
+var DataIntegrationFlowDatasetSourceConfiguration = &sweaV
+var DataIntegrationFlowDatasetSourceConfiguration_datasetIdentifier = &sMyZR
+var DataIntegrationFlowDatasetSourceConfiguration_options = &svLRO
+
+var DataIntegrationFlowDatasetTargetConfiguration = &sguMf
+var DataIntegrationFlowDatasetTargetConfiguration_datasetIdentifier = &snIyJ
+var DataIntegrationFlowDatasetTargetConfiguration_options = &sixp2
+
+var DataIntegrationFlowDedupeStrategy = &saiyL
+var DataIntegrationFlowDedupeStrategy_type = &sSSqe
+var DataIntegrationFlowDedupeStrategy_fieldPriority = &soQBE
+
+var DataIntegrationFlowDedupeStrategyType = &svKxN
+var DataIntegrationFlowDedupeStrategyType_FIELD_PRIORITY = &sdFa4
+
+var DataIntegrationFlowExecution = &su7Us
+var DataIntegrationFlowExecution_instanceId = &sknSR
+var DataIntegrationFlowExecution_flowName = &s8T6U
+var DataIntegrationFlowExecution_executionId = &s5nIS
+var DataIntegrationFlowExecution_status = &s5Y44
+var DataIntegrationFlowExecution_sourceInfo = &s6VOa
+var DataIntegrationFlowExecution_message = &sUabR
+var DataIntegrationFlowExecution_startTime = &s4WOE
+var DataIntegrationFlowExecution_endTime = &sVpxZ
+var DataIntegrationFlowExecution_outputMetadata = &szfjm
+
+var _DataIntegrationFlowExecutionDiagnosticReportsRootS3URI = &sK0Pz
+
+var _DataIntegrationFlowExecutionList = &s4jWc
+var _DataIntegrationFlowExecutionList_member = &s0xh1
+
+var _DataIntegrationFlowExecutionMaxResults = &serQ1
+
+var _DataIntegrationFlowExecutionNextToken = &sX2Cp
+
+var DataIntegrationFlowExecutionOutputMetadata = &sWWGl
+var DataIntegrationFlowExecutionOutputMetadata_diagnosticReportsRootS3URI = &s1mLm
+
+var DataIntegrationFlowExecutionSourceInfo = &sTgqh
+var DataIntegrationFlowExecutionSourceInfo_sourceType = &spgJM
+var DataIntegrationFlowExecutionSourceInfo_s3Source = &sF4tu
+var DataIntegrationFlowExecutionSourceInfo_datasetSource = &sSBTY
+
+var DataIntegrationFlowExecutionStatus = &sUSNS
+var DataIntegrationFlowExecutionStatus_SUCCEEDED = &soh5K
+var DataIntegrationFlowExecutionStatus_IN_PROGRESS = &sxHYX
+var DataIntegrationFlowExecutionStatus_FAILED = &sJGK3
+
+var DataIntegrationFlowFieldPriorityDedupeField = &soOD7
+var DataIntegrationFlowFieldPriorityDedupeField_name = &sWh7B
+var DataIntegrationFlowFieldPriorityDedupeField_sortOrder = &sPWLR
+
+var _DataIntegrationFlowFieldPriorityDedupeFieldList = &saDW9
+var _DataIntegrationFlowFieldPriorityDedupeFieldList_member = &sR1Nl
+
+var _DataIntegrationFlowFieldPriorityDedupeFieldName = &sllZn
+
+var DataIntegrationFlowFieldPriorityDedupeSortOrder = &sPfJR
+var DataIntegrationFlowFieldPriorityDedupeSortOrder_ASC = &sEgQd
+var DataIntegrationFlowFieldPriorityDedupeSortOrder_DESC = &sw3he
+
+var DataIntegrationFlowFieldPriorityDedupeStrategyConfiguration = &s03Mm
+var DataIntegrationFlowFieldPriorityDedupeStrategyConfiguration_fields = &sxMS3
+
+var DataIntegrationFlowFileType = &sRbRY
+var DataIntegrationFlowFileType_CSV = &s8cuk
+var DataIntegrationFlowFileType_PARQUET = &s4zFl
+var DataIntegrationFlowFileType_JSON = &smDvd
+
+var _DataIntegrationFlowList = &s8sv0
+var _DataIntegrationFlowList_member = &shXSP
+
+var DataIntegrationFlowLoadType = &sb5D3
+var DataIntegrationFlowLoadType_INCREMENTAL = &sPIY4
+var DataIntegrationFlowLoadType_REPLACE = &s7h8U
+
+var _DataIntegrationFlowMaxResults = &sl7eM
+
+var _DataIntegrationFlowName = &s2dxp
+
+var _DataIntegrationFlowNextToken = &sVtgH
+
+var DataIntegrationFlowS3Options = &snXPe
+var DataIntegrationFlowS3Options_fileType = &sJZzx
+
+var _DataIntegrationFlowS3Prefix = &sdjTA
+
+var DataIntegrationFlowS3Source = &saqab
+var DataIntegrationFlowS3Source_bucketName = &sF1wL
+var DataIntegrationFlowS3Source_key = &sQWej
+
+var DataIntegrationFlowS3SourceConfiguration = &s0oQk
+var DataIntegrationFlowS3SourceConfiguration_bucketName = &sXL5G
+var DataIntegrationFlowS3SourceConfiguration_prefix = &sAXNa
+var DataIntegrationFlowS3SourceConfiguration_options = &s7Djd
+
+var DataIntegrationFlowS3TargetConfiguration = &s5pVp
+var DataIntegrationFlowS3TargetConfiguration_bucketName = &sq4Hn
+var DataIntegrationFlowS3TargetConfiguration_prefix = &scgWs
+var DataIntegrationFlowS3TargetConfiguration_options = &sXkbE
+
+var DataIntegrationFlowSource = &sH7Qp
+var DataIntegrationFlowSource_sourceType = &sU22g
+var DataIntegrationFlowSource_sourceName = &s08KT
+var DataIntegrationFlowSource_s3Source = &sBxH2
+var DataIntegrationFlowSource_datasetSource = &sGei2
+
+var _DataIntegrationFlowSourceList = &ssEzA
+var _DataIntegrationFlowSourceList_member = &s7sRz
+
+var _DataIntegrationFlowSourceName = &s6gLi
+
+var DataIntegrationFlowSourceType = &skyVt
+var DataIntegrationFlowSourceType_S3 = &sYI7j
+var DataIntegrationFlowSourceType_DATASET = &sNCZi
+
+var _DataIntegrationFlowSQLQuery = &s7L8z
+
+var DataIntegrationFlowSQLTransformationConfiguration = &sC2vo
+var DataIntegrationFlowSQLTransformationConfiguration_query = &stbB7
+
+var DataIntegrationFlowTarget = &sF8Mk
+var DataIntegrationFlowTarget_targetType = &sgWem
+var DataIntegrationFlowTarget_s3Target = &sFubp
+var DataIntegrationFlowTarget_datasetTarget = &sAnBg
+
+var DataIntegrationFlowTargetType = &snj3k
+var DataIntegrationFlowTargetType_S3 = &snXxt
+var DataIntegrationFlowTargetType_DATASET = &sw7vm
+
+var DataIntegrationFlowTransformation = &s5XJE
+var DataIntegrationFlowTransformation_transformationType = &sxsUO
+var DataIntegrationFlowTransformation_sqlTransformation = &sKJ9I
+
+var DataIntegrationFlowTransformationType = &sTM9W
+var DataIntegrationFlowTransformationType_SQL = &ssyFN
+var DataIntegrationFlowTransformationType_NONE = &si0k4
+
+var _DataIntegrationS3ObjectKey = &sZkJa
+
+var DataLakeDataset = &slsus
+var DataLakeDataset_instanceId = &s8Li5
+var DataLakeDataset_namespace = &sqdFy
+var DataLakeDataset_name = &s4Dd7
+var DataLakeDataset_arn = &saCwq
+var DataLakeDataset_schema = &sIszg
+var DataLakeDataset_description = &sJW9C
+var DataLakeDataset_partitionSpec = &s4aRf
+var DataLakeDataset_createdTime = &sHAbJ
+var DataLakeDataset_lastModifiedTime = &sxxS6
+
+var _DataLakeDatasetDescription = &seRZI
+
+var _DataLakeDatasetList = &s9B5U
+var _DataLakeDatasetList_member = &sd1r0
+
+var _DataLakeDatasetMaxResults = &snzby
+
+var _DataLakeDatasetName = &skn62
+
+var _DataLakeDatasetNextToken = &srwMB
+
+var DataLakeDatasetPartitionField = &sQu43
+var DataLakeDatasetPartitionField_name = &s1tqz
+var DataLakeDatasetPartitionField_transform = &sLiJp
+
+var _DataLakeDatasetPartitionFieldList = &sMRFe
+var _DataLakeDatasetPartitionFieldList_member = &shvht
+
+var DataLakeDatasetPartitionFieldTransform = &sv6Fl
+var DataLakeDatasetPartitionFieldTransform_type = &s85EF
+
+var DataLakeDatasetPartitionSpec = &s3Fni
+var DataLakeDatasetPartitionSpec_fields = &sgDuY
+
+var DataLakeDatasetPartitionTransformType = &sONMQ
+var DataLakeDatasetPartitionTransformType_YEAR = &szvcM
+var DataLakeDatasetPartitionTransformType_MONTH = &sCgpS
+var DataLakeDatasetPartitionTransformType_DAY = &sjfAE
+var DataLakeDatasetPartitionTransformType_HOUR = &sbjfJ
+var DataLakeDatasetPartitionTransformType_IDENTITY = &sXV8L
+
+var DataLakeDatasetPrimaryKeyField = &smwPs
+var DataLakeDatasetPrimaryKeyField_name = &s2W0g
+
+var _DataLakeDatasetPrimaryKeyFieldList = &sItwm
+var _DataLakeDatasetPrimaryKeyFieldList_member = &sGxcF
+
+var DataLakeDatasetSchema = &sqjmQ
+var DataLakeDatasetSchema_name = &sVbD2
+var DataLakeDatasetSchema_fields = &s9UoC
+var DataLakeDatasetSchema_primaryKeys = &s8VnC
+
+var DataLakeDatasetSchemaField = &s3sDc
+var DataLakeDatasetSchemaField_name = &s8niU
+var DataLakeDatasetSchemaField_type = &sCOHQ
+var DataLakeDatasetSchemaField_isRequired = &slbho
+
+var _DataLakeDatasetSchemaFieldList = &samC6
+var _DataLakeDatasetSchemaFieldList_member = &sMfjt
+
+var _DataLakeDatasetSchemaFieldName = &s2xDN
+
+var DataLakeDatasetSchemaFieldType = &suNrv
+var DataLakeDatasetSchemaFieldType_INT = &syaeH
+var DataLakeDatasetSchemaFieldType_DOUBLE = &sPJH5
+var DataLakeDatasetSchemaFieldType_STRING = &sOnr8
+var DataLakeDatasetSchemaFieldType_TIMESTAMP = &s34ec
+var DataLakeDatasetSchemaFieldType_LONG = &sLVN6
+
+var _DataLakeDatasetSchemaName = &s66Ul
+
+var DataLakeNamespace = &sQzUD
+var DataLakeNamespace_instanceId = &sg4zK
+var DataLakeNamespace_name = &swrJP
+var DataLakeNamespace_arn = &soExW
+var DataLakeNamespace_description = &stgTU
+var DataLakeNamespace_createdTime = &scz7u
+var DataLakeNamespace_lastModifiedTime = &s5qIm
+
+var _DataLakeNamespaceDescription = &scaxj
+
+var _DataLakeNamespaceList = &s0YmV
+var _DataLakeNamespaceList_member = &skmPd
+
+var _DataLakeNamespaceMaxResults = &sb5Ml
+
+var _DataLakeNamespaceName = &sW3tq
+
+var _DataLakeNamespaceNextToken = &sw6Lt
+
+var _DatasetIdentifier = &sfay4
+
+var Instance = &skKj0
+var Instance_instanceId = &sdGij
+var Instance_awsAccountId = &sb1DR
+var Instance_state = &skKuV
+var Instance_errorMessage = &scw2J
+var Instance_webAppDnsDomain = &sedK0
+var Instance_createdTime = &s5ltX
+var Instance_lastModifiedTime = &shPtI
+var Instance_instanceName = &so3im
+var Instance_instanceDescription = &s4qYd
+var Instance_kmsKeyArn = &sVHQY
+var Instance_versionNumber = &sAzdf
+
+var _InstanceDescription = &syNWG
+
+var _InstanceList = &soo4W
+var _InstanceList_member = &s8beU
+
+var _InstanceMaxResults = &sJt2e
+
+var _InstanceName = &si5dn
+
+var _InstanceNameList = &spO7w
+var _InstanceNameList_member = &sepSK
+
+var _InstanceNextToken = &s3v7u
+
+var InstanceState = &sU9t0
+var InstanceState_INITIALIZING = &soevy
+var InstanceState_ACTIVE = &spuHa
+var InstanceState_CREATE_FAILED = &sLydk
+var InstanceState_DELETE_FAILED = &sGNiR
+var InstanceState_DELETING = &sqAVa
+var InstanceState_DELETED = &s2o6W
+
+var _InstanceStateList = &sYKbD
+var _InstanceStateList_member = &sI1i4
+
+var _InstanceWebAppDnsDomain = &sJcvR
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _KmsKeyArn = &sNyb9
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _S3BucketName = &soY9E
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _UUID = &sInXU
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var CreateBillOfMaterialsImportJobRequest = &sAmKL
+var CreateBillOfMaterialsImportJobRequest_instanceId = &sIFqv
+var CreateBillOfMaterialsImportJobRequest_s3uri = &s5IjQ
+var CreateBillOfMaterialsImportJobRequest_clientToken = &szGlp
+
+var CreateBillOfMaterialsImportJobResponse = &sYDjc
+var CreateBillOfMaterialsImportJobResponse_jobId = &sZkzZ
+
+var CreateDataIntegrationFlowRequest = &sTLEG
+var CreateDataIntegrationFlowRequest_instanceId = &sV86u
+var CreateDataIntegrationFlowRequest_name = &sQksl
+var CreateDataIntegrationFlowRequest_sources = &s0ia9
+var CreateDataIntegrationFlowRequest_transformation = &sbeOP
+var CreateDataIntegrationFlowRequest_target = &sy50m
+var CreateDataIntegrationFlowRequest_tags = &s0sjp
+
+var CreateDataIntegrationFlowResponse = &smjg1
+var CreateDataIntegrationFlowResponse_instanceId = &sIa99
+var CreateDataIntegrationFlowResponse_name = &sGPMT
+
+var CreateDataLakeDatasetRequest = &s8oCe
+var CreateDataLakeDatasetRequest_instanceId = &sDUGf
+var CreateDataLakeDatasetRequest_namespace = &svfwe
+var CreateDataLakeDatasetRequest_name = &svziV
+var CreateDataLakeDatasetRequest_schema = &sH5eh
+var CreateDataLakeDatasetRequest_description = &sgRT6
+var CreateDataLakeDatasetRequest_partitionSpec = &sGFyz
+var CreateDataLakeDatasetRequest_tags = &sV9PN
+
+var CreateDataLakeDatasetResponse = &sb4Cg
+var CreateDataLakeDatasetResponse_dataset = &sRqE9
+
+var CreateDataLakeNamespaceRequest = &soPMW
+var CreateDataLakeNamespaceRequest_instanceId = &sfXzl
+var CreateDataLakeNamespaceRequest_name = &sjjbo
+var CreateDataLakeNamespaceRequest_description = &s3xMb
+var CreateDataLakeNamespaceRequest_tags = &s6DCl
+
+var CreateDataLakeNamespaceResponse = &sbXge
+var CreateDataLakeNamespaceResponse_namespace = &sP2Xg
+
+var CreateInstanceRequest = &sB2gY
+var CreateInstanceRequest_instanceName = &sMuNL
+var CreateInstanceRequest_instanceDescription = &shkoo
+var CreateInstanceRequest_kmsKeyArn = &sIwpJ
+var CreateInstanceRequest_webAppDnsDomain = &sCB2u
+var CreateInstanceRequest_tags = &s25J7
+var CreateInstanceRequest_clientToken = &s4bqh
+
+var CreateInstanceResponse = &sokI9
+var CreateInstanceResponse_instance = &stsvg
+
+var DeleteDataIntegrationFlowRequest = &svbPw
+var DeleteDataIntegrationFlowRequest_instanceId = &swoL2
+var DeleteDataIntegrationFlowRequest_name = &sCZeo
+
+var DeleteDataIntegrationFlowResponse = &s8ICq
+var DeleteDataIntegrationFlowResponse_instanceId = &seXrt
+var DeleteDataIntegrationFlowResponse_name = &s5jDz
+
+var DeleteDataLakeDatasetRequest = &s7TiW
+var DeleteDataLakeDatasetRequest_instanceId = &sg2l0
+var DeleteDataLakeDatasetRequest_namespace = &scOic
+var DeleteDataLakeDatasetRequest_name = &slvHi
+
+var DeleteDataLakeDatasetResponse = &sKmu6
+var DeleteDataLakeDatasetResponse_instanceId = &sCosv
+var DeleteDataLakeDatasetResponse_namespace = &sdCSk
+var DeleteDataLakeDatasetResponse_name = &s6kwl
+
+var DeleteDataLakeNamespaceRequest = &sit4u
+var DeleteDataLakeNamespaceRequest_instanceId = &sYSQa
+var DeleteDataLakeNamespaceRequest_name = &sVei9
+
+var DeleteDataLakeNamespaceResponse = &sugZ3
+var DeleteDataLakeNamespaceResponse_instanceId = &s64cj
+var DeleteDataLakeNamespaceResponse_name = &sUjJG
+
+var DeleteInstanceRequest = &sXkzs
+var DeleteInstanceRequest_instanceId = &s609v
+
+var DeleteInstanceResponse = &sz11l
+var DeleteInstanceResponse_instance = &sg9mU
+
+var GetBillOfMaterialsImportJobRequest = &sws6X
+var GetBillOfMaterialsImportJobRequest_instanceId = &spp1q
+var GetBillOfMaterialsImportJobRequest_jobId = &sMQgA
+
+var GetBillOfMaterialsImportJobResponse = &sf7kb
+var GetBillOfMaterialsImportJobResponse_job = &sv4ih
+
+var GetDataIntegrationEventRequest = &s6FAK
+var GetDataIntegrationEventRequest_instanceId = &sknYF
+var GetDataIntegrationEventRequest_eventId = &sggGk
+
+var GetDataIntegrationEventResponse = &sP2wO
+var GetDataIntegrationEventResponse_event = &sSAn7
+
+var GetDataIntegrationFlowExecutionRequest = &sX050
+var GetDataIntegrationFlowExecutionRequest_instanceId = &syd45
+var GetDataIntegrationFlowExecutionRequest_flowName = &spuaz
+var GetDataIntegrationFlowExecutionRequest_executionId = &s6H3y
+
+var GetDataIntegrationFlowExecutionResponse = &sY5Ei
+var GetDataIntegrationFlowExecutionResponse_flowExecution = &s36uY
+
+var GetDataIntegrationFlowRequest = &seV8W
+var GetDataIntegrationFlowRequest_instanceId = &sWjCk
+var GetDataIntegrationFlowRequest_name = &sN1rj
+
+var GetDataIntegrationFlowResponse = &snevn
+var GetDataIntegrationFlowResponse_flow = &sf4ZU
+
+var GetDataLakeDatasetRequest = &sjVa0
+var GetDataLakeDatasetRequest_instanceId = &sFbJn
+var GetDataLakeDatasetRequest_namespace = &sdtrg
+var GetDataLakeDatasetRequest_name = &sS4Kz
+
+var GetDataLakeDatasetResponse = &s56Go
+var GetDataLakeDatasetResponse_dataset = &sNZ46
+
+var GetDataLakeNamespaceRequest = &sdPQG
+var GetDataLakeNamespaceRequest_instanceId = &sXWV6
+var GetDataLakeNamespaceRequest_name = &sdrr3
+
+var GetDataLakeNamespaceResponse = &s8GAl
+var GetDataLakeNamespaceResponse_namespace = &sjJkM
+
+var GetInstanceRequest = &sYRUT
+var GetInstanceRequest_instanceId = &sjmkl
+
+var GetInstanceResponse = &srIjQ
+var GetInstanceResponse_instance = &skOHa
+
+var ListDataIntegrationEventsRequest = &sSujZ
+var ListDataIntegrationEventsRequest_instanceId = &sqFqS
+var ListDataIntegrationEventsRequest_eventType = &smpoe
+var ListDataIntegrationEventsRequest_nextToken = &stvJf
+var ListDataIntegrationEventsRequest_maxResults = &sQBGf
+
+var ListDataIntegrationEventsResponse = &s1pdI
+var ListDataIntegrationEventsResponse_events = &sgLTF
+var ListDataIntegrationEventsResponse_nextToken = &sqtPR
+
+var ListDataIntegrationFlowExecutionsRequest = &sI0jl
+var ListDataIntegrationFlowExecutionsRequest_instanceId = &sT68O
+var ListDataIntegrationFlowExecutionsRequest_flowName = &sVBMl
+var ListDataIntegrationFlowExecutionsRequest_nextToken = &sE6yo
+var ListDataIntegrationFlowExecutionsRequest_maxResults = &s63Iz
+
+var ListDataIntegrationFlowExecutionsResponse = &sKcEt
+var ListDataIntegrationFlowExecutionsResponse_flowExecutions = &s4s78
+var ListDataIntegrationFlowExecutionsResponse_nextToken = &scL4I
+
+var ListDataIntegrationFlowsRequest = &s4VWl
+var ListDataIntegrationFlowsRequest_instanceId = &suY5q
+var ListDataIntegrationFlowsRequest_nextToken = &su4If
+var ListDataIntegrationFlowsRequest_maxResults = &slavz
+
+var ListDataIntegrationFlowsResponse = &s4YuU
+var ListDataIntegrationFlowsResponse_flows = &svRD8
+var ListDataIntegrationFlowsResponse_nextToken = &sEFQ2
+
+var ListDataLakeDatasetsRequest = &sNwJe
+var ListDataLakeDatasetsRequest_instanceId = &sNdFM
+var ListDataLakeDatasetsRequest_namespace = &s5nMn
+var ListDataLakeDatasetsRequest_nextToken = &sZXum
+var ListDataLakeDatasetsRequest_maxResults = &s5AIH
+
+var ListDataLakeDatasetsResponse = &shC44
+var ListDataLakeDatasetsResponse_datasets = &s3KEG
+var ListDataLakeDatasetsResponse_nextToken = &s7ZDQ
+
+var ListDataLakeNamespacesRequest = &shRXJ
+var ListDataLakeNamespacesRequest_instanceId = &sceDC
+var ListDataLakeNamespacesRequest_nextToken = &se3Z6
+var ListDataLakeNamespacesRequest_maxResults = &sw0jZ
+
+var ListDataLakeNamespacesResponse = &sTXll
+var ListDataLakeNamespacesResponse_namespaces = &sGHlN
+var ListDataLakeNamespacesResponse_nextToken = &sfdGN
+
+var ListInstancesRequest = &szVpO
+var ListInstancesRequest_nextToken = &s78vS
+var ListInstancesRequest_maxResults = &sMoIt
+var ListInstancesRequest_instanceNameFilter = &sfqAg
+var ListInstancesRequest_instanceStateFilter = &sCTqO
+
+var ListInstancesResponse = &skKmj
+var ListInstancesResponse_instances = &sA25X
+var ListInstancesResponse_nextToken = &shDif
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var SendDataIntegrationEventRequest = &s63OX
+var SendDataIntegrationEventRequest_instanceId = &sPbPX
+var SendDataIntegrationEventRequest_eventType = &sfKYt
+var SendDataIntegrationEventRequest_data = &s2zxu
+var SendDataIntegrationEventRequest_eventGroupId = &sDoZF
+var SendDataIntegrationEventRequest_eventTimestamp = &slDJJ
+var SendDataIntegrationEventRequest_clientToken = &sblFc
+var SendDataIntegrationEventRequest_datasetTarget = &s21Wf
+
+var SendDataIntegrationEventResponse = &snwoM
+var SendDataIntegrationEventResponse_eventId = &srint
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateDataIntegrationFlowRequest = &sY6jS
+var UpdateDataIntegrationFlowRequest_instanceId = &sI8lr
+var UpdateDataIntegrationFlowRequest_name = &sAcFd
+var UpdateDataIntegrationFlowRequest_sources = &sg5Iu
+var UpdateDataIntegrationFlowRequest_transformation = &syzps
+var UpdateDataIntegrationFlowRequest_target = &sjQAy
+
+var UpdateDataIntegrationFlowResponse = &szsg2
+var UpdateDataIntegrationFlowResponse_flow = &sYIoL
+
+var UpdateDataLakeDatasetRequest = &sttxC
+var UpdateDataLakeDatasetRequest_instanceId = &sflgU
+var UpdateDataLakeDatasetRequest_namespace = &sRuQp
+var UpdateDataLakeDatasetRequest_name = &sBmPr
+var UpdateDataLakeDatasetRequest_description = &sk0Cw
+
+var UpdateDataLakeDatasetResponse = &sZgd0
+var UpdateDataLakeDatasetResponse_dataset = &sQtEq
+
+var UpdateDataLakeNamespaceRequest = &sczbN
+var UpdateDataLakeNamespaceRequest_instanceId = &sMf7t
+var UpdateDataLakeNamespaceRequest_name = &sNt34
+var UpdateDataLakeNamespaceRequest_description = &s2Tpm
+
+var UpdateDataLakeNamespaceResponse = &stFgz
+var UpdateDataLakeNamespaceResponse_namespace = &sbZw6
+
+var UpdateInstanceRequest = &sEcKy
+var UpdateInstanceRequest_instanceId = &s04HV
+var UpdateInstanceRequest_instanceName = &su3rw
+var UpdateInstanceRequest_instanceDescription = &s24zS
+
+var UpdateInstanceResponse = &sSYSb
+var UpdateInstanceResponse_instance = &sr3TF
+
+var GalaxyPublicAPIGateway = &smithy.ServiceSchema{Schema: &sEdIW, Version: "2024-01-01"}

@@ -7,1014 +7,873 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateScalingPlan                                                        smithy.SchemaExtensions
-	eDeleteScalingPlan                                                        smithy.SchemaExtensions
-	eDescribeScalingPlanResources                                             smithy.SchemaExtensions
-	eDescribeScalingPlans                                                     smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastData                                       smithy.SchemaExtensions
-	eUpdateScalingPlan                                                        smithy.SchemaExtensions
-	e_AnyScaleScalingPlannerFrontendService                                   smithy.SchemaExtensions
-	eApplicationSource                                                        smithy.SchemaExtensions
-	eApplicationSource_CloudFormationStackARN                                 smithy.SchemaExtensions
-	eApplicationSource_TagFilters                                             smithy.SchemaExtensions
-	e_ApplicationSources                                                      smithy.SchemaExtensions
-	e_ApplicationSources_member                                               smithy.SchemaExtensions
-	eConcurrentUpdateException                                                smithy.SchemaExtensions
-	eConcurrentUpdateException_Message                                        smithy.SchemaExtensions
-	e_Cooldown                                                                smithy.SchemaExtensions
-	eCustomizedLoadMetricSpecification                                        smithy.SchemaExtensions
-	eCustomizedLoadMetricSpecification_MetricName                             smithy.SchemaExtensions
-	eCustomizedLoadMetricSpecification_Namespace                              smithy.SchemaExtensions
-	eCustomizedLoadMetricSpecification_Dimensions                             smithy.SchemaExtensions
-	eCustomizedLoadMetricSpecification_Statistic                              smithy.SchemaExtensions
-	eCustomizedLoadMetricSpecification_Unit                                   smithy.SchemaExtensions
-	eCustomizedScalingMetricSpecification                                     smithy.SchemaExtensions
-	eCustomizedScalingMetricSpecification_MetricName                          smithy.SchemaExtensions
-	eCustomizedScalingMetricSpecification_Namespace                           smithy.SchemaExtensions
-	eCustomizedScalingMetricSpecification_Dimensions                          smithy.SchemaExtensions
-	eCustomizedScalingMetricSpecification_Statistic                           smithy.SchemaExtensions
-	eCustomizedScalingMetricSpecification_Unit                                smithy.SchemaExtensions
-	eDatapoint                                                                smithy.SchemaExtensions
-	eDatapoint_Timestamp                                                      smithy.SchemaExtensions
-	eDatapoint_Value                                                          smithy.SchemaExtensions
-	e_Datapoints                                                              smithy.SchemaExtensions
-	e_Datapoints_member                                                       smithy.SchemaExtensions
-	e_DisableDynamicScaling                                                   smithy.SchemaExtensions
-	e_DisableScaleIn                                                          smithy.SchemaExtensions
-	e_ErrorMessage                                                            smithy.SchemaExtensions
-	eForecastDataType                                                         smithy.SchemaExtensions
-	eForecastDataType_CapacityForecast                                        smithy.SchemaExtensions
-	eForecastDataType_LoadForecast                                            smithy.SchemaExtensions
-	eForecastDataType_ScheduledActionMinCapacity                              smithy.SchemaExtensions
-	eForecastDataType_ScheduledActionMaxCapacity                              smithy.SchemaExtensions
-	eInternalServiceException                                                 smithy.SchemaExtensions
-	eInternalServiceException_Message                                         smithy.SchemaExtensions
-	eInvalidNextTokenException                                                smithy.SchemaExtensions
-	eInvalidNextTokenException_Message                                        smithy.SchemaExtensions
-	eLimitExceededException                                                   smithy.SchemaExtensions
-	eLimitExceededException_Message                                           smithy.SchemaExtensions
-	eLoadMetricType                                                           smithy.SchemaExtensions
-	eLoadMetricType_ASGTotalCPUUtilization                                    smithy.SchemaExtensions
-	eLoadMetricType_ASGTotalNetworkIn                                         smithy.SchemaExtensions
-	eLoadMetricType_ASGTotalNetworkOut                                        smithy.SchemaExtensions
-	eLoadMetricType_ALBTargetGroupRequestCount                                smithy.SchemaExtensions
-	e_MaxResults                                                              smithy.SchemaExtensions
-	eMetricDimension                                                          smithy.SchemaExtensions
-	eMetricDimension_Name                                                     smithy.SchemaExtensions
-	eMetricDimension_Value                                                    smithy.SchemaExtensions
-	e_MetricDimensionName                                                     smithy.SchemaExtensions
-	e_MetricDimensions                                                        smithy.SchemaExtensions
-	e_MetricDimensions_member                                                 smithy.SchemaExtensions
-	e_MetricDimensionValue                                                    smithy.SchemaExtensions
-	e_MetricName                                                              smithy.SchemaExtensions
-	e_MetricNamespace                                                         smithy.SchemaExtensions
-	e_MetricScale                                                             smithy.SchemaExtensions
-	eMetricStatistic                                                          smithy.SchemaExtensions
-	eMetricStatistic_Average                                                  smithy.SchemaExtensions
-	eMetricStatistic_Minimum                                                  smithy.SchemaExtensions
-	eMetricStatistic_Maximum                                                  smithy.SchemaExtensions
-	eMetricStatistic_SampleCount                                              smithy.SchemaExtensions
-	eMetricStatistic_Sum                                                      smithy.SchemaExtensions
-	e_MetricUnit                                                              smithy.SchemaExtensions
-	e_NextToken                                                               smithy.SchemaExtensions
-	eObjectNotFoundException                                                  smithy.SchemaExtensions
-	eObjectNotFoundException_Message                                          smithy.SchemaExtensions
-	e_PolicyName                                                              smithy.SchemaExtensions
-	ePolicyType                                                               smithy.SchemaExtensions
-	ePolicyType_TargetTrackingScaling                                         smithy.SchemaExtensions
-	ePredefinedLoadMetricSpecification                                        smithy.SchemaExtensions
-	ePredefinedLoadMetricSpecification_PredefinedLoadMetricType               smithy.SchemaExtensions
-	ePredefinedLoadMetricSpecification_ResourceLabel                          smithy.SchemaExtensions
-	ePredefinedScalingMetricSpecification                                     smithy.SchemaExtensions
-	ePredefinedScalingMetricSpecification_PredefinedScalingMetricType         smithy.SchemaExtensions
-	ePredefinedScalingMetricSpecification_ResourceLabel                       smithy.SchemaExtensions
-	ePredictiveScalingMaxCapacityBehavior                                     smithy.SchemaExtensions
-	ePredictiveScalingMaxCapacityBehavior_SetForecastCapacityToMaxCapacity    smithy.SchemaExtensions
-	ePredictiveScalingMaxCapacityBehavior_SetMaxCapacityToForecastCapacity    smithy.SchemaExtensions
-	ePredictiveScalingMaxCapacityBehavior_SetMaxCapacityAboveForecastCapacity smithy.SchemaExtensions
-	ePredictiveScalingMode                                                    smithy.SchemaExtensions
-	ePredictiveScalingMode_ForecastAndScale                                   smithy.SchemaExtensions
-	ePredictiveScalingMode_ForecastOnly                                       smithy.SchemaExtensions
-	e_ResourceCapacity                                                        smithy.SchemaExtensions
-	e_ResourceIdMaxLen1600                                                    smithy.SchemaExtensions
-	e_ResourceLabel                                                           smithy.SchemaExtensions
-	eScalableDimension                                                        smithy.SchemaExtensions
-	eScalableDimension_AutoScalingGroupDesiredCapacity                        smithy.SchemaExtensions
-	eScalableDimension_ECSServiceDesiredCount                                 smithy.SchemaExtensions
-	eScalableDimension_EC2SpotFleetRequestTargetCapacity                      smithy.SchemaExtensions
-	eScalableDimension_RDSClusterReadReplicaCount                             smithy.SchemaExtensions
-	eScalableDimension_DynamoDBTableReadCapacityUnits                         smithy.SchemaExtensions
-	eScalableDimension_DynamoDBTableWriteCapacityUnits                        smithy.SchemaExtensions
-	eScalableDimension_DynamoDBIndexReadCapacityUnits                         smithy.SchemaExtensions
-	eScalableDimension_DynamoDBIndexWriteCapacityUnits                        smithy.SchemaExtensions
-	eScalingInstruction                                                       smithy.SchemaExtensions
-	eScalingInstruction_ServiceNamespace                                      smithy.SchemaExtensions
-	eScalingInstruction_ResourceId                                            smithy.SchemaExtensions
-	eScalingInstruction_ScalableDimension                                     smithy.SchemaExtensions
-	eScalingInstruction_MinCapacity                                           smithy.SchemaExtensions
-	eScalingInstruction_MaxCapacity                                           smithy.SchemaExtensions
-	eScalingInstruction_TargetTrackingConfigurations                          smithy.SchemaExtensions
-	eScalingInstruction_PredefinedLoadMetricSpecification                     smithy.SchemaExtensions
-	eScalingInstruction_CustomizedLoadMetricSpecification                     smithy.SchemaExtensions
-	eScalingInstruction_ScheduledActionBufferTime                             smithy.SchemaExtensions
-	eScalingInstruction_PredictiveScalingMaxCapacityBehavior                  smithy.SchemaExtensions
-	eScalingInstruction_PredictiveScalingMaxCapacityBuffer                    smithy.SchemaExtensions
-	eScalingInstruction_PredictiveScalingMode                                 smithy.SchemaExtensions
-	eScalingInstruction_ScalingPolicyUpdateBehavior                           smithy.SchemaExtensions
-	eScalingInstruction_DisableDynamicScaling                                 smithy.SchemaExtensions
-	e_ScalingInstructions                                                     smithy.SchemaExtensions
-	e_ScalingInstructions_member                                              smithy.SchemaExtensions
-	eScalingMetricType                                                        smithy.SchemaExtensions
-	eScalingMetricType_ASGAverageCPUUtilization                               smithy.SchemaExtensions
-	eScalingMetricType_ASGAverageNetworkIn                                    smithy.SchemaExtensions
-	eScalingMetricType_ASGAverageNetworkOut                                   smithy.SchemaExtensions
-	eScalingMetricType_DynamoDBReadCapacityUtilization                        smithy.SchemaExtensions
-	eScalingMetricType_DynamoDBWriteCapacityUtilization                       smithy.SchemaExtensions
-	eScalingMetricType_ECSServiceAverageCPUUtilization                        smithy.SchemaExtensions
-	eScalingMetricType_ECSServiceAverageMemoryUtilization                     smithy.SchemaExtensions
-	eScalingMetricType_ALBRequestCountPerTarget                               smithy.SchemaExtensions
-	eScalingMetricType_RDSReaderAverageCPUUtilization                         smithy.SchemaExtensions
-	eScalingMetricType_RDSReaderAverageDatabaseConnections                    smithy.SchemaExtensions
-	eScalingMetricType_EC2SpotFleetRequestAverageCPUUtilization               smithy.SchemaExtensions
-	eScalingMetricType_EC2SpotFleetRequestAverageNetworkIn                    smithy.SchemaExtensions
-	eScalingMetricType_EC2SpotFleetRequestAverageNetworkOut                   smithy.SchemaExtensions
-	eScalingPlan                                                              smithy.SchemaExtensions
-	eScalingPlan_ScalingPlanName                                              smithy.SchemaExtensions
-	eScalingPlan_ScalingPlanVersion                                           smithy.SchemaExtensions
-	eScalingPlan_ApplicationSource                                            smithy.SchemaExtensions
-	eScalingPlan_ScalingInstructions                                          smithy.SchemaExtensions
-	eScalingPlan_StatusCode                                                   smithy.SchemaExtensions
-	eScalingPlan_StatusMessage                                                smithy.SchemaExtensions
-	eScalingPlan_StatusStartTime                                              smithy.SchemaExtensions
-	eScalingPlan_CreationTime                                                 smithy.SchemaExtensions
-	e_ScalingPlanName                                                         smithy.SchemaExtensions
-	e_ScalingPlanNames                                                        smithy.SchemaExtensions
-	e_ScalingPlanNames_member                                                 smithy.SchemaExtensions
-	eScalingPlanResource                                                      smithy.SchemaExtensions
-	eScalingPlanResource_ScalingPlanName                                      smithy.SchemaExtensions
-	eScalingPlanResource_ScalingPlanVersion                                   smithy.SchemaExtensions
-	eScalingPlanResource_ServiceNamespace                                     smithy.SchemaExtensions
-	eScalingPlanResource_ResourceId                                           smithy.SchemaExtensions
-	eScalingPlanResource_ScalableDimension                                    smithy.SchemaExtensions
-	eScalingPlanResource_ScalingPolicies                                      smithy.SchemaExtensions
-	eScalingPlanResource_ScalingStatusCode                                    smithy.SchemaExtensions
-	eScalingPlanResource_ScalingStatusMessage                                 smithy.SchemaExtensions
-	e_ScalingPlanResources                                                    smithy.SchemaExtensions
-	e_ScalingPlanResources_member                                             smithy.SchemaExtensions
-	e_ScalingPlans                                                            smithy.SchemaExtensions
-	e_ScalingPlans_member                                                     smithy.SchemaExtensions
-	eScalingPlanStatusCode                                                    smithy.SchemaExtensions
-	eScalingPlanStatusCode_Active                                             smithy.SchemaExtensions
-	eScalingPlanStatusCode_ActiveWithProblems                                 smithy.SchemaExtensions
-	eScalingPlanStatusCode_CreationInProgress                                 smithy.SchemaExtensions
-	eScalingPlanStatusCode_CreationFailed                                     smithy.SchemaExtensions
-	eScalingPlanStatusCode_DeletionInProgress                                 smithy.SchemaExtensions
-	eScalingPlanStatusCode_DeletionFailed                                     smithy.SchemaExtensions
-	eScalingPlanStatusCode_UpdateInProgress                                   smithy.SchemaExtensions
-	eScalingPlanStatusCode_UpdateFailed                                       smithy.SchemaExtensions
-	e_ScalingPlanVersion                                                      smithy.SchemaExtensions
-	e_ScalingPolicies                                                         smithy.SchemaExtensions
-	e_ScalingPolicies_member                                                  smithy.SchemaExtensions
-	eScalingPolicy                                                            smithy.SchemaExtensions
-	eScalingPolicy_PolicyName                                                 smithy.SchemaExtensions
-	eScalingPolicy_PolicyType                                                 smithy.SchemaExtensions
-	eScalingPolicy_TargetTrackingConfiguration                                smithy.SchemaExtensions
-	eScalingPolicyUpdateBehavior                                              smithy.SchemaExtensions
-	eScalingPolicyUpdateBehavior_KeepExternalPolicies                         smithy.SchemaExtensions
-	eScalingPolicyUpdateBehavior_ReplaceExternalPolicies                      smithy.SchemaExtensions
-	eScalingStatusCode                                                        smithy.SchemaExtensions
-	eScalingStatusCode_Inactive                                               smithy.SchemaExtensions
-	eScalingStatusCode_PartiallyActive                                        smithy.SchemaExtensions
-	eScalingStatusCode_Active                                                 smithy.SchemaExtensions
-	e_ScheduledActionBufferTime                                               smithy.SchemaExtensions
-	eServiceNamespace                                                         smithy.SchemaExtensions
-	eServiceNamespace_AUTOSCALING                                             smithy.SchemaExtensions
-	eServiceNamespace_ECS                                                     smithy.SchemaExtensions
-	eServiceNamespace_EC2                                                     smithy.SchemaExtensions
-	eServiceNamespace_RDS                                                     smithy.SchemaExtensions
-	eServiceNamespace_DYNAMODB                                                smithy.SchemaExtensions
-	eTagFilter                                                                smithy.SchemaExtensions
-	eTagFilter_Key                                                            smithy.SchemaExtensions
-	eTagFilter_Values                                                         smithy.SchemaExtensions
-	e_TagFilters                                                              smithy.SchemaExtensions
-	e_TagFilters_member                                                       smithy.SchemaExtensions
-	e_TagValues                                                               smithy.SchemaExtensions
-	e_TagValues_member                                                        smithy.SchemaExtensions
-	eTargetTrackingConfiguration                                              smithy.SchemaExtensions
-	eTargetTrackingConfiguration_PredefinedScalingMetricSpecification         smithy.SchemaExtensions
-	eTargetTrackingConfiguration_CustomizedScalingMetricSpecification         smithy.SchemaExtensions
-	eTargetTrackingConfiguration_TargetValue                                  smithy.SchemaExtensions
-	eTargetTrackingConfiguration_DisableScaleIn                               smithy.SchemaExtensions
-	eTargetTrackingConfiguration_ScaleOutCooldown                             smithy.SchemaExtensions
-	eTargetTrackingConfiguration_ScaleInCooldown                              smithy.SchemaExtensions
-	eTargetTrackingConfiguration_EstimatedInstanceWarmup                      smithy.SchemaExtensions
-	e_TargetTrackingConfigurations                                            smithy.SchemaExtensions
-	e_TargetTrackingConfigurations_member                                     smithy.SchemaExtensions
-	e_TimestampType                                                           smithy.SchemaExtensions
-	eValidationException                                                      smithy.SchemaExtensions
-	eValidationException_Message                                              smithy.SchemaExtensions
-	e_XmlString                                                               smithy.SchemaExtensions
-	e_XmlStringMaxLen128                                                      smithy.SchemaExtensions
-	e_XmlStringMaxLen256                                                      smithy.SchemaExtensions
-	eCreateScalingPlanRequest                                                 smithy.SchemaExtensions
-	eCreateScalingPlanRequest_ScalingPlanName                                 smithy.SchemaExtensions
-	eCreateScalingPlanRequest_ApplicationSource                               smithy.SchemaExtensions
-	eCreateScalingPlanRequest_ScalingInstructions                             smithy.SchemaExtensions
-	eCreateScalingPlanResponse                                                smithy.SchemaExtensions
-	eCreateScalingPlanResponse_ScalingPlanVersion                             smithy.SchemaExtensions
-	eDeleteScalingPlanRequest                                                 smithy.SchemaExtensions
-	eDeleteScalingPlanRequest_ScalingPlanName                                 smithy.SchemaExtensions
-	eDeleteScalingPlanRequest_ScalingPlanVersion                              smithy.SchemaExtensions
-	eDeleteScalingPlanResponse                                                smithy.SchemaExtensions
-	eDescribeScalingPlanResourcesRequest                                      smithy.SchemaExtensions
-	eDescribeScalingPlanResourcesRequest_ScalingPlanName                      smithy.SchemaExtensions
-	eDescribeScalingPlanResourcesRequest_ScalingPlanVersion                   smithy.SchemaExtensions
-	eDescribeScalingPlanResourcesRequest_MaxResults                           smithy.SchemaExtensions
-	eDescribeScalingPlanResourcesRequest_NextToken                            smithy.SchemaExtensions
-	eDescribeScalingPlanResourcesResponse                                     smithy.SchemaExtensions
-	eDescribeScalingPlanResourcesResponse_ScalingPlanResources                smithy.SchemaExtensions
-	eDescribeScalingPlanResourcesResponse_NextToken                           smithy.SchemaExtensions
-	eDescribeScalingPlansRequest                                              smithy.SchemaExtensions
-	eDescribeScalingPlansRequest_ScalingPlanNames                             smithy.SchemaExtensions
-	eDescribeScalingPlansRequest_ScalingPlanVersion                           smithy.SchemaExtensions
-	eDescribeScalingPlansRequest_ApplicationSources                           smithy.SchemaExtensions
-	eDescribeScalingPlansRequest_MaxResults                                   smithy.SchemaExtensions
-	eDescribeScalingPlansRequest_NextToken                                    smithy.SchemaExtensions
-	eDescribeScalingPlansResponse                                             smithy.SchemaExtensions
-	eDescribeScalingPlansResponse_ScalingPlans                                smithy.SchemaExtensions
-	eDescribeScalingPlansResponse_NextToken                                   smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataRequest                                smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataRequest_ScalingPlanName                smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataRequest_ScalingPlanVersion             smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataRequest_ServiceNamespace               smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataRequest_ResourceId                     smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataRequest_ScalableDimension              smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataRequest_ForecastDataType               smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataRequest_StartTime                      smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataRequest_EndTime                        smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataResponse                               smithy.SchemaExtensions
-	eGetScalingPlanResourceForecastDataResponse_Datapoints                    smithy.SchemaExtensions
-	eUpdateScalingPlanRequest                                                 smithy.SchemaExtensions
-	eUpdateScalingPlanRequest_ScalingPlanName                                 smithy.SchemaExtensions
-	eUpdateScalingPlanRequest_ScalingPlanVersion                              smithy.SchemaExtensions
-	eUpdateScalingPlanRequest_ApplicationSource                               smithy.SchemaExtensions
-	eUpdateScalingPlanRequest_ScalingInstructions                             smithy.SchemaExtensions
-	eUpdateScalingPlanResponse                                                smithy.SchemaExtensions
+const ns = "com.amazonaws.autoscalingplans"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateScalingPlan                          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "CreateScalingPlan"}
-	iDeleteScalingPlan                          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DeleteScalingPlan"}
-	iDescribeScalingPlanResources               = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DescribeScalingPlanResources"}
-	iDescribeScalingPlans                       = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DescribeScalingPlans"}
-	iGetScalingPlanResourceForecastData         = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "GetScalingPlanResourceForecastData"}
-	iUpdateScalingPlan                          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "UpdateScalingPlan"}
-	i_AnyScaleScalingPlannerFrontendService     = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "AnyScaleScalingPlannerFrontendService"}
-	iApplicationSource                          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ApplicationSource"}
-	i_ApplicationSources                        = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ApplicationSources"}
-	iConcurrentUpdateException                  = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ConcurrentUpdateException"}
-	i_Cooldown                                  = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "Cooldown"}
-	iCustomizedLoadMetricSpecification          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "CustomizedLoadMetricSpecification"}
-	iCustomizedScalingMetricSpecification       = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "CustomizedScalingMetricSpecification"}
-	iDatapoint                                  = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "Datapoint"}
-	i_Datapoints                                = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "Datapoints"}
-	i_DisableDynamicScaling                     = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DisableDynamicScaling"}
-	i_DisableScaleIn                            = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DisableScaleIn"}
-	i_ErrorMessage                              = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ErrorMessage"}
-	iForecastDataType                           = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ForecastDataType"}
-	iInternalServiceException                   = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "InternalServiceException"}
-	iInvalidNextTokenException                  = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "InvalidNextTokenException"}
-	iLimitExceededException                     = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "LimitExceededException"}
-	iLoadMetricType                             = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "LoadMetricType"}
-	i_MaxResults                                = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "MaxResults"}
-	iMetricDimension                            = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "MetricDimension"}
-	i_MetricDimensionName                       = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "MetricDimensionName"}
-	i_MetricDimensions                          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "MetricDimensions"}
-	i_MetricDimensionValue                      = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "MetricDimensionValue"}
-	i_MetricName                                = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "MetricName"}
-	i_MetricNamespace                           = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "MetricNamespace"}
-	i_MetricScale                               = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "MetricScale"}
-	iMetricStatistic                            = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "MetricStatistic"}
-	i_MetricUnit                                = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "MetricUnit"}
-	i_NextToken                                 = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "NextToken"}
-	iObjectNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ObjectNotFoundException"}
-	i_PolicyName                                = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "PolicyName"}
-	iPolicyType                                 = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "PolicyType"}
-	iPredefinedLoadMetricSpecification          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "PredefinedLoadMetricSpecification"}
-	iPredefinedScalingMetricSpecification       = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "PredefinedScalingMetricSpecification"}
-	iPredictiveScalingMaxCapacityBehavior       = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "PredictiveScalingMaxCapacityBehavior"}
-	iPredictiveScalingMode                      = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "PredictiveScalingMode"}
-	i_ResourceCapacity                          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ResourceCapacity"}
-	i_ResourceIdMaxLen1600                      = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ResourceIdMaxLen1600"}
-	i_ResourceLabel                             = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ResourceLabel"}
-	iScalableDimension                          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalableDimension"}
-	iScalingInstruction                         = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingInstruction"}
-	i_ScalingInstructions                       = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingInstructions"}
-	iScalingMetricType                          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingMetricType"}
-	iScalingPlan                                = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPlan"}
-	i_ScalingPlanName                           = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPlanName"}
-	i_ScalingPlanNames                          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPlanNames"}
-	iScalingPlanResource                        = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPlanResource"}
-	i_ScalingPlanResources                      = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPlanResources"}
-	i_ScalingPlans                              = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPlans"}
-	iScalingPlanStatusCode                      = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPlanStatusCode"}
-	i_ScalingPlanVersion                        = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPlanVersion"}
-	i_ScalingPolicies                           = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPolicies"}
-	iScalingPolicy                              = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPolicy"}
-	iScalingPolicyUpdateBehavior                = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingPolicyUpdateBehavior"}
-	iScalingStatusCode                          = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScalingStatusCode"}
-	i_ScheduledActionBufferTime                 = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ScheduledActionBufferTime"}
-	iServiceNamespace                           = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ServiceNamespace"}
-	iTagFilter                                  = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "TagFilter"}
-	i_TagFilters                                = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "TagFilters"}
-	i_TagValues                                 = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "TagValues"}
-	iTargetTrackingConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "TargetTrackingConfiguration"}
-	i_TargetTrackingConfigurations              = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "TargetTrackingConfigurations"}
-	i_TimestampType                             = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "TimestampType"}
-	iValidationException                        = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "ValidationException"}
-	i_XmlString                                 = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "XmlString"}
-	i_XmlStringMaxLen128                        = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "XmlStringMaxLen128"}
-	i_XmlStringMaxLen256                        = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "XmlStringMaxLen256"}
-	iCreateScalingPlanRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "CreateScalingPlanRequest"}
-	iCreateScalingPlanResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "CreateScalingPlanResponse"}
-	iDeleteScalingPlanRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DeleteScalingPlanRequest"}
-	iDeleteScalingPlanResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DeleteScalingPlanResponse"}
-	iDescribeScalingPlanResourcesRequest        = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DescribeScalingPlanResourcesRequest"}
-	iDescribeScalingPlanResourcesResponse       = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DescribeScalingPlanResourcesResponse"}
-	iDescribeScalingPlansRequest                = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DescribeScalingPlansRequest"}
-	iDescribeScalingPlansResponse               = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "DescribeScalingPlansResponse"}
-	iGetScalingPlanResourceForecastDataRequest  = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "GetScalingPlanResourceForecastDataRequest"}
-	iGetScalingPlanResourceForecastDataResponse = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "GetScalingPlanResourceForecastDataResponse"}
-	iUpdateScalingPlanRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "UpdateScalingPlanRequest"}
-	iUpdateScalingPlanResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.autoscalingplans", Name: "UpdateScalingPlanResponse"}
-	pUnit                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentUpdateException",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eO2IS,
+	eGS0e,
+	eCY8r,
+	eGYQZ,
+	erzhx,
+	eIgA2,
+	ekKmz,
+	eLCEu, e0tbt, eDvt9,
+	eef1j, eJYl7,
+	eRCB2, eqsR3,
+	eUWqh,
+	eLfMC, ep5f2, eSCGw, ebadh, eZgVU, ej8L4,
+	eNmPM, etAPi, etgLK, e86eh, ef1UU, e7ESt,
+	ePFHi, eqC7s, e9pvo,
+	eDhuA, eAGem,
+	e9wzM,
+	eBbF5,
+	euPT3,
+	e5UQC, e5UAz, erQFe, euWnp, eJQb0,
+	eyoPS, eJENV,
+	e5b4x, eWWNk,
+	eeC8n, eSrIW,
+	eIQVx, eqp8t, eMiKR, eG1ht, e5FWL,
+	eXYwW,
+	eLm9E, eebED, ekQCi,
+	ezTEd,
+	eoTd5, eeGiN,
+	ekYDH,
+	etfSC,
+	e8RFD,
+	eTX8P,
+	efyzI, eGTrW, emzYB, eBw0u, e0zhN, eVjzi,
+	ew6OA,
+	eEW8R,
+	e7L2M, eRc8A,
+	e6xO3,
+	eKfar, eSzNc,
+	e2zZm, ePOlF, eq7Xg,
+	eZePl, e8kut, emQxT,
+	efTar, eiBTE, edWE8, eoU5F,
+	el4Od, eE2IT, eXSyX,
+	eNtkE,
+	em1oL,
+	e5xEM,
+	eG23m, etg1t, eUzMf, egFcX, eYrAM, e1r7X, eUjo0, emw9W, eJChc,
+	eL3Ng, eIOmD, eNRgB, eFCYw, eLNMc, eS1PL, eQ11H, eDbr0, esMDR, e0FNs, e30Ei, eRFdE, eCKxQ, eY0Qc, exH22,
+	eyBpa, eXzcS,
+	eBJZk, e8keg, ehp9J, eD0Z2, ev3br, eEKpZ, eYyWz, e1tRI, e0xYu, ev5wx, eIsXm, eW55U, eGcqy, ek8eW,
+	e5rWe, exkv3, eNlip, ecOFM, eCjGa, eGHMj, eS1cu, eHtnF, eberP,
+	eG2s9,
+	evR1s, eLuAI,
+	eE1AW, et42L, ekWE9, eI3qX, eVy2L, eIEUS, e5c9m, eiGRR, eUjyK,
+	eeUSl, eigfR,
+	ekq8K, e5KLc,
+	eymA7, en8uQ, eLTnL, eXzbz, ezeQ6, euEms, eKmFn, eS1s1, eEbRm,
+	epShn,
+	eID59, eq0l3,
+	edUAJ, eOcPU, eVC3O, ebLCS,
+	eMO15, eYDDI, eHyhO,
+	eiSod, eutWV, e3J5f, eCLjc,
+	eHLbX,
+	eSuyP, ePBQE, eYkhA, euuZa, eBFGw, eX4TD,
+	eANKQ, e4PXP, eOSLD,
+	eTEj8, eqfJS,
+	evlfW, en2zU,
+	eGNMT, eetz0, eccu5, elU1b, eONF7, ev1P1, ecbeq, eGnMK,
+	e4sYF, eSsJs,
+	evDoG,
+	eOfYK, ed9Ix,
+	eQWlj,
+	e34i4,
+	ePOEP,
+	erhCm, ef8ag, e2nr0, eEsFi,
+	e0XDm, ebMlx,
+	eAxHp, eiMcW, eqSnD,
+	eYGaI,
+	eOzLR, excrc, e8ICh, e7UCb, ew4RN,
+	eR8DG, eoom5, ek9uD,
+	eybas, e0nWg, eJ9is, eJowr, eQFFy, eBc3g,
+	efizY, eXPUu, eUXPc,
+	e9BIy, eJqZg, eJzp9, exSmG, eRAoA, e7F7N, epSOj, eSkPV, e5vBY,
+	eIXrS, eWmkw,
+	eTTFj, e0uSC, e5bND, enDsU, eusBe,
+	e9G8X smithy.SchemaExtensions
+
+var iO2IS = n("CreateScalingPlan")
+var iGS0e = n("DeleteScalingPlan")
+var iCY8r = n("DescribeScalingPlanResources")
+var iGYQZ = n("DescribeScalingPlans")
+var irzhx = n("GetScalingPlanResourceForecastData")
+var iIgA2 = n("UpdateScalingPlan")
+var ikKmz = n("AnyScaleScalingPlannerFrontendService")
+var iLCEu = n("ApplicationSource")
+var ief1j = n("ApplicationSources")
+var iRCB2 = n("ConcurrentUpdateException")
+var iUWqh = n("Cooldown")
+var iLfMC = n("CustomizedLoadMetricSpecification")
+var iNmPM = n("CustomizedScalingMetricSpecification")
+var iPFHi = n("Datapoint")
+var iDhuA = n("Datapoints")
+var i9wzM = n("DisableDynamicScaling")
+var iBbF5 = n("DisableScaleIn")
+var iuPT3 = n("ErrorMessage")
+var i5UQC = n("ForecastDataType")
+var iyoPS = n("InternalServiceException")
+var i5b4x = n("InvalidNextTokenException")
+var ieC8n = n("LimitExceededException")
+var iIQVx = n("LoadMetricType")
+var iXYwW = n("MaxResults")
+var iLm9E = n("MetricDimension")
+var izTEd = n("MetricDimensionName")
+var ioTd5 = n("MetricDimensions")
+var ikYDH = n("MetricDimensionValue")
+var itfSC = n("MetricName")
+var i8RFD = n("MetricNamespace")
+var iTX8P = n("MetricScale")
+var ifyzI = n("MetricStatistic")
+var iw6OA = n("MetricUnit")
+var iEW8R = n("NextToken")
+var i7L2M = n("ObjectNotFoundException")
+var i6xO3 = n("PolicyName")
+var iKfar = n("PolicyType")
+var i2zZm = n("PredefinedLoadMetricSpecification")
+var iZePl = n("PredefinedScalingMetricSpecification")
+var ifTar = n("PredictiveScalingMaxCapacityBehavior")
+var il4Od = n("PredictiveScalingMode")
+var iNtkE = n("ResourceCapacity")
+var im1oL = n("ResourceIdMaxLen1600")
+var i5xEM = n("ResourceLabel")
+var iG23m = n("ScalableDimension")
+var iL3Ng = n("ScalingInstruction")
+var iyBpa = n("ScalingInstructions")
+var iBJZk = n("ScalingMetricType")
+var i5rWe = n("ScalingPlan")
+var iG2s9 = n("ScalingPlanName")
+var ivR1s = n("ScalingPlanNames")
+var iE1AW = n("ScalingPlanResource")
+var ieUSl = n("ScalingPlanResources")
+var ikq8K = n("ScalingPlans")
+var iymA7 = n("ScalingPlanStatusCode")
+var ipShn = n("ScalingPlanVersion")
+var iID59 = n("ScalingPolicies")
+var idUAJ = n("ScalingPolicy")
+var iMO15 = n("ScalingPolicyUpdateBehavior")
+var iiSod = n("ScalingStatusCode")
+var iHLbX = n("ScheduledActionBufferTime")
+var iSuyP = n("ServiceNamespace")
+var iANKQ = n("TagFilter")
+var iTEj8 = n("TagFilters")
+var ivlfW = n("TagValues")
+var iGNMT = n("TargetTrackingConfiguration")
+var i4sYF = n("TargetTrackingConfigurations")
+var ivDoG = n("TimestampType")
+var iOfYK = n("ValidationException")
+var iQWlj = n("XmlString")
+var i34i4 = n("XmlStringMaxLen128")
+var iPOEP = n("XmlStringMaxLen256")
+var irhCm = n("CreateScalingPlanRequest")
+var i0XDm = n("CreateScalingPlanResponse")
+var iAxHp = n("DeleteScalingPlanRequest")
+var iYGaI = n("DeleteScalingPlanResponse")
+var iOzLR = n("DescribeScalingPlanResourcesRequest")
+var iR8DG = n("DescribeScalingPlanResourcesResponse")
+var iybas = n("DescribeScalingPlansRequest")
+var ifizY = n("DescribeScalingPlansResponse")
+var i9BIy = n("GetScalingPlanResourceForecastDataRequest")
+var iIXrS = n("GetScalingPlanResourceForecastDataResponse")
+var iTTFj = n("UpdateScalingPlanRequest")
+var i9G8X = n("UpdateScalingPlanResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentUpdateException",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServiceException",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServiceException",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidNextTokenException",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidNextTokenException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceededException",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceededException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ObjectNotFoundException",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ObjectNotFoundException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mApplicationSource = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationSource_CloudFormationStackARN, &sApplicationSource_TagFilters}}
-var m_ApplicationSources = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationSources_member}}
-var mConcurrentUpdateException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentUpdateException_Message}}
-var mCustomizedLoadMetricSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomizedLoadMetricSpecification_MetricName, &sCustomizedLoadMetricSpecification_Namespace, &sCustomizedLoadMetricSpecification_Dimensions, &sCustomizedLoadMetricSpecification_Statistic, &sCustomizedLoadMetricSpecification_Unit}}
-var mCustomizedScalingMetricSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomizedScalingMetricSpecification_MetricName, &sCustomizedScalingMetricSpecification_Namespace, &sCustomizedScalingMetricSpecification_Dimensions, &sCustomizedScalingMetricSpecification_Statistic, &sCustomizedScalingMetricSpecification_Unit}}
-var mDatapoint = smithy.SchemaMembers{List: []*smithy.Schema{&sDatapoint_Timestamp, &sDatapoint_Value}}
-var m_Datapoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_Datapoints_member}}
-var mForecastDataType = smithy.SchemaMembers{List: []*smithy.Schema{&sForecastDataType_CapacityForecast, &sForecastDataType_LoadForecast, &sForecastDataType_ScheduledActionMinCapacity, &sForecastDataType_ScheduledActionMaxCapacity}}
-var mInternalServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceException_Message}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_Message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mLoadMetricType = smithy.SchemaMembers{List: []*smithy.Schema{&sLoadMetricType_ASGTotalCPUUtilization, &sLoadMetricType_ASGTotalNetworkIn, &sLoadMetricType_ASGTotalNetworkOut, &sLoadMetricType_ALBTargetGroupRequestCount}}
-var mMetricDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDimension_Name, &sMetricDimension_Value}}
-var m_MetricDimensions = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDimensions_member}}
-var mMetricStatistic = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricStatistic_Average, &sMetricStatistic_Minimum, &sMetricStatistic_Maximum, &sMetricStatistic_SampleCount, &sMetricStatistic_Sum}}
-var mObjectNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectNotFoundException_Message}}
-var mPolicyType = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyType_TargetTrackingScaling}}
-var mPredefinedLoadMetricSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sPredefinedLoadMetricSpecification_PredefinedLoadMetricType, &sPredefinedLoadMetricSpecification_ResourceLabel}}
-var mPredefinedScalingMetricSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sPredefinedScalingMetricSpecification_PredefinedScalingMetricType, &sPredefinedScalingMetricSpecification_ResourceLabel}}
-var mPredictiveScalingMaxCapacityBehavior = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictiveScalingMaxCapacityBehavior_SetForecastCapacityToMaxCapacity, &sPredictiveScalingMaxCapacityBehavior_SetMaxCapacityToForecastCapacity, &sPredictiveScalingMaxCapacityBehavior_SetMaxCapacityAboveForecastCapacity}}
-var mPredictiveScalingMode = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictiveScalingMode_ForecastAndScale, &sPredictiveScalingMode_ForecastOnly}}
-var mScalableDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sScalableDimension_AutoScalingGroupDesiredCapacity, &sScalableDimension_ECSServiceDesiredCount, &sScalableDimension_EC2SpotFleetRequestTargetCapacity, &sScalableDimension_RDSClusterReadReplicaCount, &sScalableDimension_DynamoDBTableReadCapacityUnits, &sScalableDimension_DynamoDBTableWriteCapacityUnits, &sScalableDimension_DynamoDBIndexReadCapacityUnits, &sScalableDimension_DynamoDBIndexWriteCapacityUnits}}
-var mScalingInstruction = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingInstruction_ServiceNamespace, &sScalingInstruction_ResourceId, &sScalingInstruction_ScalableDimension, &sScalingInstruction_MinCapacity, &sScalingInstruction_MaxCapacity, &sScalingInstruction_TargetTrackingConfigurations, &sScalingInstruction_PredefinedLoadMetricSpecification, &sScalingInstruction_CustomizedLoadMetricSpecification, &sScalingInstruction_ScheduledActionBufferTime, &sScalingInstruction_PredictiveScalingMaxCapacityBehavior, &sScalingInstruction_PredictiveScalingMaxCapacityBuffer, &sScalingInstruction_PredictiveScalingMode, &sScalingInstruction_ScalingPolicyUpdateBehavior, &sScalingInstruction_DisableDynamicScaling}, Hash: &hScalingInstruction}
-var m_ScalingInstructions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScalingInstructions_member}}
-var mScalingMetricType = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingMetricType_ASGAverageCPUUtilization, &sScalingMetricType_ASGAverageNetworkIn, &sScalingMetricType_ASGAverageNetworkOut, &sScalingMetricType_DynamoDBReadCapacityUtilization, &sScalingMetricType_DynamoDBWriteCapacityUtilization, &sScalingMetricType_ECSServiceAverageCPUUtilization, &sScalingMetricType_ECSServiceAverageMemoryUtilization, &sScalingMetricType_ALBRequestCountPerTarget, &sScalingMetricType_RDSReaderAverageCPUUtilization, &sScalingMetricType_RDSReaderAverageDatabaseConnections, &sScalingMetricType_EC2SpotFleetRequestAverageCPUUtilization, &sScalingMetricType_EC2SpotFleetRequestAverageNetworkIn, &sScalingMetricType_EC2SpotFleetRequestAverageNetworkOut}, Hash: &hScalingMetricType}
-var mScalingPlan = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingPlan_ScalingPlanName, &sScalingPlan_ScalingPlanVersion, &sScalingPlan_ApplicationSource, &sScalingPlan_ScalingInstructions, &sScalingPlan_StatusCode, &sScalingPlan_StatusMessage, &sScalingPlan_StatusStartTime, &sScalingPlan_CreationTime}}
-var m_ScalingPlanNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScalingPlanNames_member}}
-var mScalingPlanResource = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingPlanResource_ScalingPlanName, &sScalingPlanResource_ScalingPlanVersion, &sScalingPlanResource_ServiceNamespace, &sScalingPlanResource_ResourceId, &sScalingPlanResource_ScalableDimension, &sScalingPlanResource_ScalingPolicies, &sScalingPlanResource_ScalingStatusCode, &sScalingPlanResource_ScalingStatusMessage}}
-var m_ScalingPlanResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScalingPlanResources_member}}
-var m_ScalingPlans = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScalingPlans_member}}
-var mScalingPlanStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingPlanStatusCode_Active, &sScalingPlanStatusCode_ActiveWithProblems, &sScalingPlanStatusCode_CreationInProgress, &sScalingPlanStatusCode_CreationFailed, &sScalingPlanStatusCode_DeletionInProgress, &sScalingPlanStatusCode_DeletionFailed, &sScalingPlanStatusCode_UpdateInProgress, &sScalingPlanStatusCode_UpdateFailed}}
-var m_ScalingPolicies = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScalingPolicies_member}}
-var mScalingPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingPolicy_PolicyName, &sScalingPolicy_PolicyType, &sScalingPolicy_TargetTrackingConfiguration}}
-var mScalingPolicyUpdateBehavior = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingPolicyUpdateBehavior_KeepExternalPolicies, &sScalingPolicyUpdateBehavior_ReplaceExternalPolicies}}
-var mScalingStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingStatusCode_Inactive, &sScalingStatusCode_PartiallyActive, &sScalingStatusCode_Active}}
-var mServiceNamespace = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceNamespace_AUTOSCALING, &sServiceNamespace_ECS, &sServiceNamespace_EC2, &sServiceNamespace_RDS, &sServiceNamespace_DYNAMODB}}
-var mTagFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sTagFilter_Key, &sTagFilter_Values}}
-var m_TagFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagFilters_member}}
-var m_TagValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagValues_member}}
-var mTargetTrackingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetTrackingConfiguration_PredefinedScalingMetricSpecification, &sTargetTrackingConfiguration_CustomizedScalingMetricSpecification, &sTargetTrackingConfiguration_TargetValue, &sTargetTrackingConfiguration_DisableScaleIn, &sTargetTrackingConfiguration_ScaleOutCooldown, &sTargetTrackingConfiguration_ScaleInCooldown, &sTargetTrackingConfiguration_EstimatedInstanceWarmup}}
-var m_TargetTrackingConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetTrackingConfigurations_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCreateScalingPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScalingPlanRequest_ScalingPlanName, &sCreateScalingPlanRequest_ApplicationSource, &sCreateScalingPlanRequest_ScalingInstructions}}
-var mCreateScalingPlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScalingPlanResponse_ScalingPlanVersion}}
-var mDeleteScalingPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteScalingPlanRequest_ScalingPlanName, &sDeleteScalingPlanRequest_ScalingPlanVersion}}
-var mDescribeScalingPlanResourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeScalingPlanResourcesRequest_ScalingPlanName, &sDescribeScalingPlanResourcesRequest_ScalingPlanVersion, &sDescribeScalingPlanResourcesRequest_MaxResults, &sDescribeScalingPlanResourcesRequest_NextToken}}
-var mDescribeScalingPlanResourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeScalingPlanResourcesResponse_ScalingPlanResources, &sDescribeScalingPlanResourcesResponse_NextToken}}
-var mDescribeScalingPlansRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeScalingPlansRequest_ScalingPlanNames, &sDescribeScalingPlansRequest_ScalingPlanVersion, &sDescribeScalingPlansRequest_ApplicationSources, &sDescribeScalingPlansRequest_MaxResults, &sDescribeScalingPlansRequest_NextToken}}
-var mDescribeScalingPlansResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeScalingPlansResponse_ScalingPlans, &sDescribeScalingPlansResponse_NextToken}}
-var mGetScalingPlanResourceForecastDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScalingPlanResourceForecastDataRequest_ScalingPlanName, &sGetScalingPlanResourceForecastDataRequest_ScalingPlanVersion, &sGetScalingPlanResourceForecastDataRequest_ServiceNamespace, &sGetScalingPlanResourceForecastDataRequest_ResourceId, &sGetScalingPlanResourceForecastDataRequest_ScalableDimension, &sGetScalingPlanResourceForecastDataRequest_ForecastDataType, &sGetScalingPlanResourceForecastDataRequest_StartTime, &sGetScalingPlanResourceForecastDataRequest_EndTime}}
-var mGetScalingPlanResourceForecastDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScalingPlanResourceForecastDataResponse_Datapoints}}
-var mUpdateScalingPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScalingPlanRequest_ScalingPlanName, &sUpdateScalingPlanRequest_ScalingPlanVersion, &sUpdateScalingPlanRequest_ApplicationSource, &sUpdateScalingPlanRequest_ScalingInstructions}}
+var mLCEu = l(&s0tbt, &sDvt9)
+var mef1j = l(&sJYl7)
+var mRCB2 = l(&sqsR3)
+var mLfMC = l(&sp5f2, &sSCGw, &sbadh, &sZgVU, &sj8L4)
+var mNmPM = l(&stAPi, &stgLK, &s86eh, &sf1UU, &s7ESt)
+var mPFHi = l(&sqC7s, &s9pvo)
+var mDhuA = l(&sAGem)
+var m5UQC = l(&s5UAz, &srQFe, &suWnp, &sJQb0)
+var myoPS = l(&sJENV)
+var m5b4x = l(&sWWNk)
+var meC8n = l(&sSrIW)
+var mIQVx = l(&sqp8t, &sMiKR, &sG1ht, &s5FWL)
+var mLm9E = l(&sebED, &skQCi)
+var moTd5 = l(&seGiN)
+var mfyzI = l(&sGTrW, &smzYB, &sBw0u, &s0zhN, &sVjzi)
+var m7L2M = l(&sRc8A)
+var mKfar = l(&sSzNc)
+var m2zZm = l(&sPOlF, &sq7Xg)
+var mZePl = l(&s8kut, &smQxT)
+var mfTar = l(&siBTE, &sdWE8, &soU5F)
+var ml4Od = l(&sE2IT, &sXSyX)
+var mG23m = l(&stg1t, &sUzMf, &sgFcX, &sYrAM, &s1r7X, &sUjo0, &smw9W, &sJChc)
+var mL3Ng = lh(&hL3Ng, &sIOmD, &sNRgB, &sFCYw, &sLNMc, &sS1PL, &sQ11H, &sDbr0, &ssMDR, &s0FNs, &s30Ei, &sRFdE, &sCKxQ, &sY0Qc, &sxH22)
+var myBpa = l(&sXzcS)
+var mBJZk = lh(&hBJZk, &s8keg, &shp9J, &sD0Z2, &sv3br, &sEKpZ, &sYyWz, &s1tRI, &s0xYu, &sv5wx, &sIsXm, &sW55U, &sGcqy, &sk8eW)
+var m5rWe = l(&sxkv3, &sNlip, &scOFM, &sCjGa, &sGHMj, &sS1cu, &sHtnF, &sberP)
+var mvR1s = l(&sLuAI)
+var mE1AW = l(&st42L, &skWE9, &sI3qX, &sVy2L, &sIEUS, &s5c9m, &siGRR, &sUjyK)
+var meUSl = l(&sigfR)
+var mkq8K = l(&s5KLc)
+var mymA7 = l(&sn8uQ, &sLTnL, &sXzbz, &szeQ6, &suEms, &sKmFn, &sS1s1, &sEbRm)
+var mID59 = l(&sq0l3)
+var mdUAJ = l(&sOcPU, &sVC3O, &sbLCS)
+var mMO15 = l(&sYDDI, &sHyhO)
+var miSod = l(&sutWV, &s3J5f, &sCLjc)
+var mSuyP = l(&sPBQE, &sYkhA, &suuZa, &sBFGw, &sX4TD)
+var mANKQ = l(&s4PXP, &sOSLD)
+var mTEj8 = l(&sqfJS)
+var mvlfW = l(&sn2zU)
+var mGNMT = l(&setz0, &sccu5, &slU1b, &sONF7, &sv1P1, &scbeq, &sGnMK)
+var m4sYF = l(&sSsJs)
+var mOfYK = l(&sd9Ix)
+var mrhCm = l(&sf8ag, &s2nr0, &sEsFi)
+var m0XDm = l(&sbMlx)
+var mAxHp = l(&siMcW, &sqSnD)
+var mOzLR = l(&sxcrc, &s8ICh, &s7UCb, &sw4RN)
+var mR8DG = l(&soom5, &sk9uD)
+var mybas = l(&s0nWg, &sJ9is, &sJowr, &sQFFy, &sBc3g)
+var mfizY = l(&sXPUu, &sUXPc)
+var m9BIy = l(&sJqZg, &sJzp9, &sxSmG, &sRAoA, &s7F7N, &spSOj, &sSkPV, &s5vBY)
+var mIXrS = l(&sWmkw)
+var mTTFj = l(&s0uSC, &s5bND, &snDsU, &susBe)
 
-var hScalingInstruction = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var hL3Ng = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	6, 0, 0, 0, 0, 2, 0, 13, 1, 0, 0, 0, 8, 0, 12, 0, 5, 4, 0, 0, 9, 3, 0, 10,
 	0, 14, 7, 0, 11, 0, 0, 0,
 }}
-var hScalingMetricType = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hBJZk = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	6, 0, 0, 10, 1, 4, 13, 0, 0, 9, 0, 8, 0, 0, 0, 0, 0, 5, 0, 0, 0, 12, 11, 0,
 	0, 7, 0, 3, 0, 0, 0, 2,
 }}
 
-var sCreateScalingPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScalingPlan, Type: smithy.ShapeTypeOperation, Ext: &eCreateScalingPlan})
-var sDeleteScalingPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScalingPlan, Type: smithy.ShapeTypeOperation, Ext: &eDeleteScalingPlan})
-var sDescribeScalingPlanResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScalingPlanResources, Type: smithy.ShapeTypeOperation, Ext: &eDescribeScalingPlanResources})
-var sDescribeScalingPlans = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScalingPlans, Type: smithy.ShapeTypeOperation, Ext: &eDescribeScalingPlans})
-var sGetScalingPlanResourceForecastData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScalingPlanResourceForecastData, Type: smithy.ShapeTypeOperation, Ext: &eGetScalingPlanResourceForecastData})
-var sUpdateScalingPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScalingPlan, Type: smithy.ShapeTypeOperation, Ext: &eUpdateScalingPlan})
-var s_AnyScaleScalingPlannerFrontendService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnyScaleScalingPlannerFrontendService, Type: smithy.ShapeTypeService, Ext: &e_AnyScaleScalingPlannerFrontendService})
-var sApplicationSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationSource, Members: &mApplicationSource, Type: smithy.ShapeTypeStructure, Ext: &eApplicationSource})
-var sApplicationSource_CloudFormationStackARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudFormationStackARN", ID: &i_XmlString, Type: smithy.ShapeTypeString, Ext: &eApplicationSource_CloudFormationStackARN})
-var sApplicationSource_TagFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagFilters", ID: &i_TagFilters, Members: &m_TagFilters, Type: smithy.ShapeTypeList, Ext: &eApplicationSource_TagFilters})
-var s_ApplicationSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationSources, Members: &m_ApplicationSources, Type: smithy.ShapeTypeList, Ext: &e_ApplicationSources})
-var s_ApplicationSources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationSource, Members: &mApplicationSource, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationSources_member})
-var sConcurrentUpdateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentUpdateException, Members: &mConcurrentUpdateException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentUpdateException})
-var sConcurrentUpdateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConcurrentUpdateException_Message})
-var s_Cooldown = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Cooldown, Type: smithy.ShapeTypeInteger, Ext: &e_Cooldown})
-var sCustomizedLoadMetricSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomizedLoadMetricSpecification, Members: &mCustomizedLoadMetricSpecification, Type: smithy.ShapeTypeStructure, Ext: &eCustomizedLoadMetricSpecification})
-var sCustomizedLoadMetricSpecification_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eCustomizedLoadMetricSpecification_MetricName})
-var sCustomizedLoadMetricSpecification_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_MetricNamespace, Type: smithy.ShapeTypeString, Ext: &eCustomizedLoadMetricSpecification_Namespace})
-var sCustomizedLoadMetricSpecification_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_MetricDimensions, Members: &m_MetricDimensions, Type: smithy.ShapeTypeList, Ext: &eCustomizedLoadMetricSpecification_Dimensions})
-var sCustomizedLoadMetricSpecification_Statistic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistic", ID: &iMetricStatistic, Members: &mMetricStatistic, Type: smithy.ShapeTypeEnum, Ext: &eCustomizedLoadMetricSpecification_Statistic})
-var sCustomizedLoadMetricSpecification_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &i_MetricUnit, Type: smithy.ShapeTypeString, Ext: &eCustomizedLoadMetricSpecification_Unit})
-var sCustomizedScalingMetricSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomizedScalingMetricSpecification, Members: &mCustomizedScalingMetricSpecification, Type: smithy.ShapeTypeStructure, Ext: &eCustomizedScalingMetricSpecification})
-var sCustomizedScalingMetricSpecification_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eCustomizedScalingMetricSpecification_MetricName})
-var sCustomizedScalingMetricSpecification_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_MetricNamespace, Type: smithy.ShapeTypeString, Ext: &eCustomizedScalingMetricSpecification_Namespace})
-var sCustomizedScalingMetricSpecification_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_MetricDimensions, Members: &m_MetricDimensions, Type: smithy.ShapeTypeList, Ext: &eCustomizedScalingMetricSpecification_Dimensions})
-var sCustomizedScalingMetricSpecification_Statistic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistic", ID: &iMetricStatistic, Members: &mMetricStatistic, Type: smithy.ShapeTypeEnum, Ext: &eCustomizedScalingMetricSpecification_Statistic})
-var sCustomizedScalingMetricSpecification_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &i_MetricUnit, Type: smithy.ShapeTypeString, Ext: &eCustomizedScalingMetricSpecification_Unit})
-var sDatapoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatapoint, Members: &mDatapoint, Type: smithy.ShapeTypeStructure, Ext: &eDatapoint})
-var sDatapoint_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eDatapoint_Timestamp})
-var sDatapoint_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_MetricScale, Type: smithy.ShapeTypeDouble, Ext: &eDatapoint_Value})
-var s_Datapoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Datapoints, Members: &m_Datapoints, Type: smithy.ShapeTypeList, Ext: &e_Datapoints})
-var s_Datapoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatapoint, Members: &mDatapoint, Type: smithy.ShapeTypeStructure, Ext: &e_Datapoints_member})
-var s_DisableDynamicScaling = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisableDynamicScaling, Type: smithy.ShapeTypeBoolean, Ext: &e_DisableDynamicScaling})
-var s_DisableScaleIn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisableScaleIn, Type: smithy.ShapeTypeBoolean, Ext: &e_DisableScaleIn})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sForecastDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForecastDataType, Members: &mForecastDataType, Type: smithy.ShapeTypeEnum, Ext: &eForecastDataType})
-var sForecastDataType_CapacityForecast = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityForecast", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eForecastDataType_CapacityForecast})
-var sForecastDataType_LoadForecast = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadForecast", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eForecastDataType_LoadForecast})
-var sForecastDataType_ScheduledActionMinCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledActionMinCapacity", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eForecastDataType_ScheduledActionMinCapacity})
-var sForecastDataType_ScheduledActionMaxCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledActionMaxCapacity", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eForecastDataType_ScheduledActionMaxCapacity})
-var sInternalServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceException, Members: &mInternalServiceException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceException})
-var sInternalServiceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceException_Message})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_Message})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var sLoadMetricType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoadMetricType, Members: &mLoadMetricType, Type: smithy.ShapeTypeEnum, Ext: &eLoadMetricType})
-var sLoadMetricType_ASGTotalCPUUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASGTotalCPUUtilization", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLoadMetricType_ASGTotalCPUUtilization})
-var sLoadMetricType_ASGTotalNetworkIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASGTotalNetworkIn", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLoadMetricType_ASGTotalNetworkIn})
-var sLoadMetricType_ASGTotalNetworkOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASGTotalNetworkOut", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLoadMetricType_ASGTotalNetworkOut})
-var sLoadMetricType_ALBTargetGroupRequestCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALBTargetGroupRequestCount", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLoadMetricType_ALBTargetGroupRequestCount})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMetricDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDimension, Members: &mMetricDimension, Type: smithy.ShapeTypeStructure, Ext: &eMetricDimension})
-var sMetricDimension_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MetricDimensionName, Type: smithy.ShapeTypeString, Ext: &eMetricDimension_Name})
-var sMetricDimension_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_MetricDimensionValue, Type: smithy.ShapeTypeString, Ext: &eMetricDimension_Value})
-var s_MetricDimensionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDimensionName, Type: smithy.ShapeTypeString, Ext: &e_MetricDimensionName})
-var s_MetricDimensions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDimensions, Members: &m_MetricDimensions, Type: smithy.ShapeTypeList, Ext: &e_MetricDimensions})
-var s_MetricDimensions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDimension, Members: &mMetricDimension, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDimensions_member})
-var s_MetricDimensionValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDimensionValue, Type: smithy.ShapeTypeString, Ext: &e_MetricDimensionValue})
-var s_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_MetricName})
-var s_MetricNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricNamespace, Type: smithy.ShapeTypeString, Ext: &e_MetricNamespace})
-var s_MetricScale = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricScale, Type: smithy.ShapeTypeDouble, Ext: &e_MetricScale})
-var sMetricStatistic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricStatistic, Members: &mMetricStatistic, Type: smithy.ShapeTypeEnum, Ext: &eMetricStatistic})
-var sMetricStatistic_Average = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Average", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricStatistic_Average})
-var sMetricStatistic_Minimum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Minimum", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricStatistic_Minimum})
-var sMetricStatistic_Maximum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Maximum", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricStatistic_Maximum})
-var sMetricStatistic_SampleCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleCount", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricStatistic_SampleCount})
-var sMetricStatistic_Sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sum", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricStatistic_Sum})
-var s_MetricUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricUnit, Type: smithy.ShapeTypeString, Ext: &e_MetricUnit})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sObjectNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectNotFoundException, Members: &mObjectNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eObjectNotFoundException})
-var sObjectNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eObjectNotFoundException_Message})
-var s_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &e_PolicyName})
-var sPolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &ePolicyType})
-var sPolicyType_TargetTrackingScaling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTrackingScaling", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_TargetTrackingScaling})
-var sPredefinedLoadMetricSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredefinedLoadMetricSpecification, Members: &mPredefinedLoadMetricSpecification, Type: smithy.ShapeTypeStructure, Ext: &ePredefinedLoadMetricSpecification})
-var sPredefinedLoadMetricSpecification_PredefinedLoadMetricType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredefinedLoadMetricType", ID: &iLoadMetricType, Members: &mLoadMetricType, Type: smithy.ShapeTypeEnum, Ext: &ePredefinedLoadMetricSpecification_PredefinedLoadMetricType})
-var sPredefinedLoadMetricSpecification_ResourceLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceLabel", ID: &i_ResourceLabel, Type: smithy.ShapeTypeString, Ext: &ePredefinedLoadMetricSpecification_ResourceLabel})
-var sPredefinedScalingMetricSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredefinedScalingMetricSpecification, Members: &mPredefinedScalingMetricSpecification, Type: smithy.ShapeTypeStructure, Ext: &ePredefinedScalingMetricSpecification})
-var sPredefinedScalingMetricSpecification_PredefinedScalingMetricType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredefinedScalingMetricType", ID: &iScalingMetricType, Members: &mScalingMetricType, Type: smithy.ShapeTypeEnum, Ext: &ePredefinedScalingMetricSpecification_PredefinedScalingMetricType})
-var sPredefinedScalingMetricSpecification_ResourceLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceLabel", ID: &i_ResourceLabel, Type: smithy.ShapeTypeString, Ext: &ePredefinedScalingMetricSpecification_ResourceLabel})
-var sPredictiveScalingMaxCapacityBehavior = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictiveScalingMaxCapacityBehavior, Members: &mPredictiveScalingMaxCapacityBehavior, Type: smithy.ShapeTypeEnum, Ext: &ePredictiveScalingMaxCapacityBehavior})
-var sPredictiveScalingMaxCapacityBehavior_SetForecastCapacityToMaxCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SetForecastCapacityToMaxCapacity", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredictiveScalingMaxCapacityBehavior_SetForecastCapacityToMaxCapacity})
-var sPredictiveScalingMaxCapacityBehavior_SetMaxCapacityToForecastCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SetMaxCapacityToForecastCapacity", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredictiveScalingMaxCapacityBehavior_SetMaxCapacityToForecastCapacity})
-var sPredictiveScalingMaxCapacityBehavior_SetMaxCapacityAboveForecastCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SetMaxCapacityAboveForecastCapacity", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredictiveScalingMaxCapacityBehavior_SetMaxCapacityAboveForecastCapacity})
-var sPredictiveScalingMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictiveScalingMode, Members: &mPredictiveScalingMode, Type: smithy.ShapeTypeEnum, Ext: &ePredictiveScalingMode})
-var sPredictiveScalingMode_ForecastAndScale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForecastAndScale", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredictiveScalingMode_ForecastAndScale})
-var sPredictiveScalingMode_ForecastOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForecastOnly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePredictiveScalingMode_ForecastOnly})
-var s_ResourceCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceCapacity, Type: smithy.ShapeTypeInteger, Ext: &e_ResourceCapacity})
-var s_ResourceIdMaxLen1600 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdMaxLen1600, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdMaxLen1600})
-var s_ResourceLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceLabel, Type: smithy.ShapeTypeString, Ext: &e_ResourceLabel})
-var sScalableDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalableDimension, Members: &mScalableDimension, Type: smithy.ShapeTypeEnum, Ext: &eScalableDimension})
-var sScalableDimension_AutoScalingGroupDesiredCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingGroupDesiredCapacity", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalableDimension_AutoScalingGroupDesiredCapacity})
-var sScalableDimension_ECSServiceDesiredCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECSServiceDesiredCount", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalableDimension_ECSServiceDesiredCount})
-var sScalableDimension_EC2SpotFleetRequestTargetCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2SpotFleetRequestTargetCapacity", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalableDimension_EC2SpotFleetRequestTargetCapacity})
-var sScalableDimension_RDSClusterReadReplicaCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDSClusterReadReplicaCount", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalableDimension_RDSClusterReadReplicaCount})
-var sScalableDimension_DynamoDBTableReadCapacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamoDBTableReadCapacityUnits", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalableDimension_DynamoDBTableReadCapacityUnits})
-var sScalableDimension_DynamoDBTableWriteCapacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamoDBTableWriteCapacityUnits", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalableDimension_DynamoDBTableWriteCapacityUnits})
-var sScalableDimension_DynamoDBIndexReadCapacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamoDBIndexReadCapacityUnits", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalableDimension_DynamoDBIndexReadCapacityUnits})
-var sScalableDimension_DynamoDBIndexWriteCapacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamoDBIndexWriteCapacityUnits", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalableDimension_DynamoDBIndexWriteCapacityUnits})
-var sScalingInstruction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingInstruction, Members: &mScalingInstruction, Type: smithy.ShapeTypeStructure, Ext: &eScalingInstruction})
-var sScalingInstruction_ServiceNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceNamespace", ID: &iServiceNamespace, Members: &mServiceNamespace, Type: smithy.ShapeTypeEnum, Ext: &eScalingInstruction_ServiceNamespace})
-var sScalingInstruction_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdMaxLen1600, Type: smithy.ShapeTypeString, Ext: &eScalingInstruction_ResourceId})
-var sScalingInstruction_ScalableDimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalableDimension", ID: &iScalableDimension, Members: &mScalableDimension, Type: smithy.ShapeTypeEnum, Ext: &eScalingInstruction_ScalableDimension})
-var sScalingInstruction_MinCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinCapacity", ID: &i_ResourceCapacity, Type: smithy.ShapeTypeInteger, Ext: &eScalingInstruction_MinCapacity})
-var sScalingInstruction_MaxCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxCapacity", ID: &i_ResourceCapacity, Type: smithy.ShapeTypeInteger, Ext: &eScalingInstruction_MaxCapacity})
-var sScalingInstruction_TargetTrackingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTrackingConfigurations", ID: &i_TargetTrackingConfigurations, Members: &m_TargetTrackingConfigurations, Type: smithy.ShapeTypeList, Ext: &eScalingInstruction_TargetTrackingConfigurations})
-var sScalingInstruction_PredefinedLoadMetricSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredefinedLoadMetricSpecification", ID: &iPredefinedLoadMetricSpecification, Members: &mPredefinedLoadMetricSpecification, Type: smithy.ShapeTypeStructure, Ext: &eScalingInstruction_PredefinedLoadMetricSpecification})
-var sScalingInstruction_CustomizedLoadMetricSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomizedLoadMetricSpecification", ID: &iCustomizedLoadMetricSpecification, Members: &mCustomizedLoadMetricSpecification, Type: smithy.ShapeTypeStructure, Ext: &eScalingInstruction_CustomizedLoadMetricSpecification})
-var sScalingInstruction_ScheduledActionBufferTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledActionBufferTime", ID: &i_ScheduledActionBufferTime, Type: smithy.ShapeTypeInteger, Ext: &eScalingInstruction_ScheduledActionBufferTime})
-var sScalingInstruction_PredictiveScalingMaxCapacityBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredictiveScalingMaxCapacityBehavior", ID: &iPredictiveScalingMaxCapacityBehavior, Members: &mPredictiveScalingMaxCapacityBehavior, Type: smithy.ShapeTypeEnum, Ext: &eScalingInstruction_PredictiveScalingMaxCapacityBehavior})
-var sScalingInstruction_PredictiveScalingMaxCapacityBuffer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredictiveScalingMaxCapacityBuffer", ID: &i_ResourceCapacity, Type: smithy.ShapeTypeInteger, Ext: &eScalingInstruction_PredictiveScalingMaxCapacityBuffer})
-var sScalingInstruction_PredictiveScalingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredictiveScalingMode", ID: &iPredictiveScalingMode, Members: &mPredictiveScalingMode, Type: smithy.ShapeTypeEnum, Ext: &eScalingInstruction_PredictiveScalingMode})
-var sScalingInstruction_ScalingPolicyUpdateBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPolicyUpdateBehavior", ID: &iScalingPolicyUpdateBehavior, Members: &mScalingPolicyUpdateBehavior, Type: smithy.ShapeTypeEnum, Ext: &eScalingInstruction_ScalingPolicyUpdateBehavior})
-var sScalingInstruction_DisableDynamicScaling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisableDynamicScaling", ID: &i_DisableDynamicScaling, Type: smithy.ShapeTypeBoolean, Ext: &eScalingInstruction_DisableDynamicScaling})
-var s_ScalingInstructions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScalingInstructions, Members: &m_ScalingInstructions, Type: smithy.ShapeTypeList, Ext: &e_ScalingInstructions})
-var s_ScalingInstructions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScalingInstruction, Members: &mScalingInstruction, Type: smithy.ShapeTypeStructure, Ext: &e_ScalingInstructions_member})
-var sScalingMetricType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingMetricType, Members: &mScalingMetricType, Type: smithy.ShapeTypeEnum, Ext: &eScalingMetricType})
-var sScalingMetricType_ASGAverageCPUUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASGAverageCPUUtilization", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_ASGAverageCPUUtilization})
-var sScalingMetricType_ASGAverageNetworkIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASGAverageNetworkIn", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_ASGAverageNetworkIn})
-var sScalingMetricType_ASGAverageNetworkOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASGAverageNetworkOut", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_ASGAverageNetworkOut})
-var sScalingMetricType_DynamoDBReadCapacityUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamoDBReadCapacityUtilization", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_DynamoDBReadCapacityUtilization})
-var sScalingMetricType_DynamoDBWriteCapacityUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamoDBWriteCapacityUtilization", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_DynamoDBWriteCapacityUtilization})
-var sScalingMetricType_ECSServiceAverageCPUUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECSServiceAverageCPUUtilization", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_ECSServiceAverageCPUUtilization})
-var sScalingMetricType_ECSServiceAverageMemoryUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECSServiceAverageMemoryUtilization", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_ECSServiceAverageMemoryUtilization})
-var sScalingMetricType_ALBRequestCountPerTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALBRequestCountPerTarget", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_ALBRequestCountPerTarget})
-var sScalingMetricType_RDSReaderAverageCPUUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDSReaderAverageCPUUtilization", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_RDSReaderAverageCPUUtilization})
-var sScalingMetricType_RDSReaderAverageDatabaseConnections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDSReaderAverageDatabaseConnections", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_RDSReaderAverageDatabaseConnections})
-var sScalingMetricType_EC2SpotFleetRequestAverageCPUUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2SpotFleetRequestAverageCPUUtilization", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_EC2SpotFleetRequestAverageCPUUtilization})
-var sScalingMetricType_EC2SpotFleetRequestAverageNetworkIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2SpotFleetRequestAverageNetworkIn", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_EC2SpotFleetRequestAverageNetworkIn})
-var sScalingMetricType_EC2SpotFleetRequestAverageNetworkOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2SpotFleetRequestAverageNetworkOut", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingMetricType_EC2SpotFleetRequestAverageNetworkOut})
-var sScalingPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingPlan, Members: &mScalingPlan, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlan})
-var sScalingPlan_ScalingPlanName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanName", ID: &i_ScalingPlanName, Type: smithy.ShapeTypeString, Ext: &eScalingPlan_ScalingPlanName})
-var sScalingPlan_ScalingPlanVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanVersion", ID: &i_ScalingPlanVersion, Type: smithy.ShapeTypeLong, Ext: &eScalingPlan_ScalingPlanVersion})
-var sScalingPlan_ApplicationSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationSource", ID: &iApplicationSource, Members: &mApplicationSource, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlan_ApplicationSource})
-var sScalingPlan_ScalingInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingInstructions", ID: &i_ScalingInstructions, Members: &m_ScalingInstructions, Type: smithy.ShapeTypeList, Ext: &eScalingPlan_ScalingInstructions})
-var sScalingPlan_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iScalingPlanStatusCode, Members: &mScalingPlanStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eScalingPlan_StatusCode})
-var sScalingPlan_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_XmlString, Type: smithy.ShapeTypeString, Ext: &eScalingPlan_StatusMessage})
-var sScalingPlan_StatusStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusStartTime", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eScalingPlan_StatusStartTime})
-var sScalingPlan_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eScalingPlan_CreationTime})
-var s_ScalingPlanName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScalingPlanName, Type: smithy.ShapeTypeString, Ext: &e_ScalingPlanName})
-var s_ScalingPlanNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScalingPlanNames, Members: &m_ScalingPlanNames, Type: smithy.ShapeTypeList, Ext: &e_ScalingPlanNames})
-var s_ScalingPlanNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ScalingPlanName, Type: smithy.ShapeTypeString, Ext: &e_ScalingPlanNames_member})
-var sScalingPlanResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingPlanResource, Members: &mScalingPlanResource, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlanResource})
-var sScalingPlanResource_ScalingPlanName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanName", ID: &i_ScalingPlanName, Type: smithy.ShapeTypeString, Ext: &eScalingPlanResource_ScalingPlanName})
-var sScalingPlanResource_ScalingPlanVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanVersion", ID: &i_ScalingPlanVersion, Type: smithy.ShapeTypeLong, Ext: &eScalingPlanResource_ScalingPlanVersion})
-var sScalingPlanResource_ServiceNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceNamespace", ID: &iServiceNamespace, Members: &mServiceNamespace, Type: smithy.ShapeTypeEnum, Ext: &eScalingPlanResource_ServiceNamespace})
-var sScalingPlanResource_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdMaxLen1600, Type: smithy.ShapeTypeString, Ext: &eScalingPlanResource_ResourceId})
-var sScalingPlanResource_ScalableDimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalableDimension", ID: &iScalableDimension, Members: &mScalableDimension, Type: smithy.ShapeTypeEnum, Ext: &eScalingPlanResource_ScalableDimension})
-var sScalingPlanResource_ScalingPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPolicies", ID: &i_ScalingPolicies, Members: &m_ScalingPolicies, Type: smithy.ShapeTypeList, Ext: &eScalingPlanResource_ScalingPolicies})
-var sScalingPlanResource_ScalingStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingStatusCode", ID: &iScalingStatusCode, Members: &mScalingStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eScalingPlanResource_ScalingStatusCode})
-var sScalingPlanResource_ScalingStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingStatusMessage", ID: &i_XmlString, Type: smithy.ShapeTypeString, Ext: &eScalingPlanResource_ScalingStatusMessage})
-var s_ScalingPlanResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScalingPlanResources, Members: &m_ScalingPlanResources, Type: smithy.ShapeTypeList, Ext: &e_ScalingPlanResources})
-var s_ScalingPlanResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScalingPlanResource, Members: &mScalingPlanResource, Type: smithy.ShapeTypeStructure, Ext: &e_ScalingPlanResources_member})
-var s_ScalingPlans = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScalingPlans, Members: &m_ScalingPlans, Type: smithy.ShapeTypeList, Ext: &e_ScalingPlans})
-var s_ScalingPlans_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScalingPlan, Members: &mScalingPlan, Type: smithy.ShapeTypeStructure, Ext: &e_ScalingPlans_member})
-var sScalingPlanStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingPlanStatusCode, Members: &mScalingPlanStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eScalingPlanStatusCode})
-var sScalingPlanStatusCode_Active = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Active", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlanStatusCode_Active})
-var sScalingPlanStatusCode_ActiveWithProblems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveWithProblems", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlanStatusCode_ActiveWithProblems})
-var sScalingPlanStatusCode_CreationInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlanStatusCode_CreationInProgress})
-var sScalingPlanStatusCode_CreationFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlanStatusCode_CreationFailed})
-var sScalingPlanStatusCode_DeletionInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlanStatusCode_DeletionInProgress})
-var sScalingPlanStatusCode_DeletionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlanStatusCode_DeletionFailed})
-var sScalingPlanStatusCode_UpdateInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlanStatusCode_UpdateInProgress})
-var sScalingPlanStatusCode_UpdateFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingPlanStatusCode_UpdateFailed})
-var s_ScalingPlanVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScalingPlanVersion, Type: smithy.ShapeTypeLong, Ext: &e_ScalingPlanVersion})
-var s_ScalingPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScalingPolicies, Members: &m_ScalingPolicies, Type: smithy.ShapeTypeList, Ext: &e_ScalingPolicies})
-var s_ScalingPolicies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScalingPolicy, Members: &mScalingPolicy, Type: smithy.ShapeTypeStructure, Ext: &e_ScalingPolicies_member})
-var sScalingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingPolicy, Members: &mScalingPolicy, Type: smithy.ShapeTypeStructure, Ext: &eScalingPolicy})
-var sScalingPolicy_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eScalingPolicy_PolicyName})
-var sScalingPolicy_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &eScalingPolicy_PolicyType})
-var sScalingPolicy_TargetTrackingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTrackingConfiguration", ID: &iTargetTrackingConfiguration, Members: &mTargetTrackingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eScalingPolicy_TargetTrackingConfiguration})
-var sScalingPolicyUpdateBehavior = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingPolicyUpdateBehavior, Members: &mScalingPolicyUpdateBehavior, Type: smithy.ShapeTypeEnum, Ext: &eScalingPolicyUpdateBehavior})
-var sScalingPolicyUpdateBehavior_KeepExternalPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeepExternalPolicies", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingPolicyUpdateBehavior_KeepExternalPolicies})
-var sScalingPolicyUpdateBehavior_ReplaceExternalPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplaceExternalPolicies", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingPolicyUpdateBehavior_ReplaceExternalPolicies})
-var sScalingStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingStatusCode, Members: &mScalingStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eScalingStatusCode})
-var sScalingStatusCode_Inactive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Inactive", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingStatusCode_Inactive})
-var sScalingStatusCode_PartiallyActive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartiallyActive", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingStatusCode_PartiallyActive})
-var sScalingStatusCode_Active = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Active", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScalingStatusCode_Active})
-var s_ScheduledActionBufferTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduledActionBufferTime, Type: smithy.ShapeTypeInteger, Ext: &e_ScheduledActionBufferTime})
-var sServiceNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceNamespace, Members: &mServiceNamespace, Type: smithy.ShapeTypeEnum, Ext: &eServiceNamespace})
-var sServiceNamespace_AUTOSCALING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOSCALING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceNamespace_AUTOSCALING})
-var sServiceNamespace_ECS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceNamespace_ECS})
-var sServiceNamespace_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceNamespace_EC2})
-var sServiceNamespace_RDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceNamespace_RDS})
-var sServiceNamespace_DYNAMODB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DYNAMODB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceNamespace_DYNAMODB})
-var sTagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagFilter, Members: &mTagFilter, Type: smithy.ShapeTypeStructure, Ext: &eTagFilter})
-var sTagFilter_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_XmlStringMaxLen128, Type: smithy.ShapeTypeString, Ext: &eTagFilter_Key})
-var sTagFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_TagValues, Members: &m_TagValues, Type: smithy.ShapeTypeList, Ext: &eTagFilter_Values})
-var s_TagFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagFilters, Members: &m_TagFilters, Type: smithy.ShapeTypeList, Ext: &e_TagFilters})
-var s_TagFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagFilter, Members: &mTagFilter, Type: smithy.ShapeTypeStructure, Ext: &e_TagFilters_member})
-var s_TagValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValues, Members: &m_TagValues, Type: smithy.ShapeTypeList, Ext: &e_TagValues})
-var s_TagValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_XmlStringMaxLen256, Type: smithy.ShapeTypeString, Ext: &e_TagValues_member})
-var sTargetTrackingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetTrackingConfiguration, Members: &mTargetTrackingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTargetTrackingConfiguration})
-var sTargetTrackingConfiguration_PredefinedScalingMetricSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredefinedScalingMetricSpecification", ID: &iPredefinedScalingMetricSpecification, Members: &mPredefinedScalingMetricSpecification, Type: smithy.ShapeTypeStructure, Ext: &eTargetTrackingConfiguration_PredefinedScalingMetricSpecification})
-var sTargetTrackingConfiguration_CustomizedScalingMetricSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomizedScalingMetricSpecification", ID: &iCustomizedScalingMetricSpecification, Members: &mCustomizedScalingMetricSpecification, Type: smithy.ShapeTypeStructure, Ext: &eTargetTrackingConfiguration_CustomizedScalingMetricSpecification})
-var sTargetTrackingConfiguration_TargetValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetValue", ID: &i_MetricScale, Type: smithy.ShapeTypeDouble, Ext: &eTargetTrackingConfiguration_TargetValue})
-var sTargetTrackingConfiguration_DisableScaleIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisableScaleIn", ID: &i_DisableScaleIn, Type: smithy.ShapeTypeBoolean, Ext: &eTargetTrackingConfiguration_DisableScaleIn})
-var sTargetTrackingConfiguration_ScaleOutCooldown = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScaleOutCooldown", ID: &i_Cooldown, Type: smithy.ShapeTypeInteger, Ext: &eTargetTrackingConfiguration_ScaleOutCooldown})
-var sTargetTrackingConfiguration_ScaleInCooldown = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScaleInCooldown", ID: &i_Cooldown, Type: smithy.ShapeTypeInteger, Ext: &eTargetTrackingConfiguration_ScaleInCooldown})
-var sTargetTrackingConfiguration_EstimatedInstanceWarmup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedInstanceWarmup", ID: &i_Cooldown, Type: smithy.ShapeTypeInteger, Ext: &eTargetTrackingConfiguration_EstimatedInstanceWarmup})
-var s_TargetTrackingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetTrackingConfigurations, Members: &m_TargetTrackingConfigurations, Type: smithy.ShapeTypeList, Ext: &e_TargetTrackingConfigurations})
-var s_TargetTrackingConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTargetTrackingConfiguration, Members: &mTargetTrackingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_TargetTrackingConfigurations_member})
-var s_TimestampType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &e_TimestampType})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var s_XmlString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XmlString, Type: smithy.ShapeTypeString, Ext: &e_XmlString})
-var s_XmlStringMaxLen128 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XmlStringMaxLen128, Type: smithy.ShapeTypeString, Ext: &e_XmlStringMaxLen128})
-var s_XmlStringMaxLen256 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XmlStringMaxLen256, Type: smithy.ShapeTypeString, Ext: &e_XmlStringMaxLen256})
-var sCreateScalingPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScalingPlanRequest, Members: &mCreateScalingPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateScalingPlanRequest})
-var sCreateScalingPlanRequest_ScalingPlanName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanName", ID: &i_ScalingPlanName, Type: smithy.ShapeTypeString, Ext: &eCreateScalingPlanRequest_ScalingPlanName})
-var sCreateScalingPlanRequest_ApplicationSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationSource", ID: &iApplicationSource, Members: &mApplicationSource, Type: smithy.ShapeTypeStructure, Ext: &eCreateScalingPlanRequest_ApplicationSource})
-var sCreateScalingPlanRequest_ScalingInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingInstructions", ID: &i_ScalingInstructions, Members: &m_ScalingInstructions, Type: smithy.ShapeTypeList, Ext: &eCreateScalingPlanRequest_ScalingInstructions})
-var sCreateScalingPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScalingPlanResponse, Members: &mCreateScalingPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateScalingPlanResponse})
-var sCreateScalingPlanResponse_ScalingPlanVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanVersion", ID: &i_ScalingPlanVersion, Type: smithy.ShapeTypeLong, Ext: &eCreateScalingPlanResponse_ScalingPlanVersion})
-var sDeleteScalingPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScalingPlanRequest, Members: &mDeleteScalingPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScalingPlanRequest})
-var sDeleteScalingPlanRequest_ScalingPlanName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanName", ID: &i_ScalingPlanName, Type: smithy.ShapeTypeString, Ext: &eDeleteScalingPlanRequest_ScalingPlanName})
-var sDeleteScalingPlanRequest_ScalingPlanVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanVersion", ID: &i_ScalingPlanVersion, Type: smithy.ShapeTypeLong, Ext: &eDeleteScalingPlanRequest_ScalingPlanVersion})
-var sDeleteScalingPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScalingPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScalingPlanResponse})
-var sDescribeScalingPlanResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScalingPlanResourcesRequest, Members: &mDescribeScalingPlanResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScalingPlanResourcesRequest})
-var sDescribeScalingPlanResourcesRequest_ScalingPlanName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanName", ID: &i_ScalingPlanName, Type: smithy.ShapeTypeString, Ext: &eDescribeScalingPlanResourcesRequest_ScalingPlanName})
-var sDescribeScalingPlanResourcesRequest_ScalingPlanVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanVersion", ID: &i_ScalingPlanVersion, Type: smithy.ShapeTypeLong, Ext: &eDescribeScalingPlanResourcesRequest_ScalingPlanVersion})
-var sDescribeScalingPlanResourcesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeScalingPlanResourcesRequest_MaxResults})
-var sDescribeScalingPlanResourcesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeScalingPlanResourcesRequest_NextToken})
-var sDescribeScalingPlanResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScalingPlanResourcesResponse, Members: &mDescribeScalingPlanResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScalingPlanResourcesResponse})
-var sDescribeScalingPlanResourcesResponse_ScalingPlanResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanResources", ID: &i_ScalingPlanResources, Members: &m_ScalingPlanResources, Type: smithy.ShapeTypeList, Ext: &eDescribeScalingPlanResourcesResponse_ScalingPlanResources})
-var sDescribeScalingPlanResourcesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeScalingPlanResourcesResponse_NextToken})
-var sDescribeScalingPlansRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScalingPlansRequest, Members: &mDescribeScalingPlansRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScalingPlansRequest})
-var sDescribeScalingPlansRequest_ScalingPlanNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanNames", ID: &i_ScalingPlanNames, Members: &m_ScalingPlanNames, Type: smithy.ShapeTypeList, Ext: &eDescribeScalingPlansRequest_ScalingPlanNames})
-var sDescribeScalingPlansRequest_ScalingPlanVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanVersion", ID: &i_ScalingPlanVersion, Type: smithy.ShapeTypeLong, Ext: &eDescribeScalingPlansRequest_ScalingPlanVersion})
-var sDescribeScalingPlansRequest_ApplicationSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationSources", ID: &i_ApplicationSources, Members: &m_ApplicationSources, Type: smithy.ShapeTypeList, Ext: &eDescribeScalingPlansRequest_ApplicationSources})
-var sDescribeScalingPlansRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeScalingPlansRequest_MaxResults})
-var sDescribeScalingPlansRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeScalingPlansRequest_NextToken})
-var sDescribeScalingPlansResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScalingPlansResponse, Members: &mDescribeScalingPlansResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScalingPlansResponse})
-var sDescribeScalingPlansResponse_ScalingPlans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlans", ID: &i_ScalingPlans, Members: &m_ScalingPlans, Type: smithy.ShapeTypeList, Ext: &eDescribeScalingPlansResponse_ScalingPlans})
-var sDescribeScalingPlansResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeScalingPlansResponse_NextToken})
-var sGetScalingPlanResourceForecastDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScalingPlanResourceForecastDataRequest, Members: &mGetScalingPlanResourceForecastDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetScalingPlanResourceForecastDataRequest})
-var sGetScalingPlanResourceForecastDataRequest_ScalingPlanName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanName", ID: &i_ScalingPlanName, Type: smithy.ShapeTypeString, Ext: &eGetScalingPlanResourceForecastDataRequest_ScalingPlanName})
-var sGetScalingPlanResourceForecastDataRequest_ScalingPlanVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanVersion", ID: &i_ScalingPlanVersion, Type: smithy.ShapeTypeLong, Ext: &eGetScalingPlanResourceForecastDataRequest_ScalingPlanVersion})
-var sGetScalingPlanResourceForecastDataRequest_ServiceNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceNamespace", ID: &iServiceNamespace, Members: &mServiceNamespace, Type: smithy.ShapeTypeEnum, Ext: &eGetScalingPlanResourceForecastDataRequest_ServiceNamespace})
-var sGetScalingPlanResourceForecastDataRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_XmlString, Type: smithy.ShapeTypeString, Ext: &eGetScalingPlanResourceForecastDataRequest_ResourceId})
-var sGetScalingPlanResourceForecastDataRequest_ScalableDimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalableDimension", ID: &iScalableDimension, Members: &mScalableDimension, Type: smithy.ShapeTypeEnum, Ext: &eGetScalingPlanResourceForecastDataRequest_ScalableDimension})
-var sGetScalingPlanResourceForecastDataRequest_ForecastDataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForecastDataType", ID: &iForecastDataType, Members: &mForecastDataType, Type: smithy.ShapeTypeEnum, Ext: &eGetScalingPlanResourceForecastDataRequest_ForecastDataType})
-var sGetScalingPlanResourceForecastDataRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eGetScalingPlanResourceForecastDataRequest_StartTime})
-var sGetScalingPlanResourceForecastDataRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eGetScalingPlanResourceForecastDataRequest_EndTime})
-var sGetScalingPlanResourceForecastDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScalingPlanResourceForecastDataResponse, Members: &mGetScalingPlanResourceForecastDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetScalingPlanResourceForecastDataResponse})
-var sGetScalingPlanResourceForecastDataResponse_Datapoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Datapoints", ID: &i_Datapoints, Members: &m_Datapoints, Type: smithy.ShapeTypeList, Ext: &eGetScalingPlanResourceForecastDataResponse_Datapoints})
-var sUpdateScalingPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScalingPlanRequest, Members: &mUpdateScalingPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScalingPlanRequest})
-var sUpdateScalingPlanRequest_ScalingPlanName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanName", ID: &i_ScalingPlanName, Type: smithy.ShapeTypeString, Ext: &eUpdateScalingPlanRequest_ScalingPlanName})
-var sUpdateScalingPlanRequest_ScalingPlanVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingPlanVersion", ID: &i_ScalingPlanVersion, Type: smithy.ShapeTypeLong, Ext: &eUpdateScalingPlanRequest_ScalingPlanVersion})
-var sUpdateScalingPlanRequest_ApplicationSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationSource", ID: &iApplicationSource, Members: &mApplicationSource, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScalingPlanRequest_ApplicationSource})
-var sUpdateScalingPlanRequest_ScalingInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScalingInstructions", ID: &i_ScalingInstructions, Members: &m_ScalingInstructions, Type: smithy.ShapeTypeList, Ext: &eUpdateScalingPlanRequest_ScalingInstructions})
-var sUpdateScalingPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScalingPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScalingPlanResponse})
-
-var CreateScalingPlan = &sCreateScalingPlan
-
-var DeleteScalingPlan = &sDeleteScalingPlan
-
-var DescribeScalingPlanResources = &sDescribeScalingPlanResources
-
-var DescribeScalingPlans = &sDescribeScalingPlans
-
-var GetScalingPlanResourceForecastData = &sGetScalingPlanResourceForecastData
-
-var UpdateScalingPlan = &sUpdateScalingPlan
-
-var _AnyScaleScalingPlannerFrontendService = &s_AnyScaleScalingPlannerFrontendService
-
-var ApplicationSource = &sApplicationSource
-var ApplicationSource_CloudFormationStackARN = &sApplicationSource_CloudFormationStackARN
-var ApplicationSource_TagFilters = &sApplicationSource_TagFilters
-
-var _ApplicationSources = &s_ApplicationSources
-var _ApplicationSources_member = &s_ApplicationSources_member
-
-var ConcurrentUpdateException = &sConcurrentUpdateException
-var ConcurrentUpdateException_Message = &sConcurrentUpdateException_Message
-
-var _Cooldown = &s_Cooldown
-
-var CustomizedLoadMetricSpecification = &sCustomizedLoadMetricSpecification
-var CustomizedLoadMetricSpecification_MetricName = &sCustomizedLoadMetricSpecification_MetricName
-var CustomizedLoadMetricSpecification_Namespace = &sCustomizedLoadMetricSpecification_Namespace
-var CustomizedLoadMetricSpecification_Dimensions = &sCustomizedLoadMetricSpecification_Dimensions
-var CustomizedLoadMetricSpecification_Statistic = &sCustomizedLoadMetricSpecification_Statistic
-var CustomizedLoadMetricSpecification_Unit = &sCustomizedLoadMetricSpecification_Unit
-
-var CustomizedScalingMetricSpecification = &sCustomizedScalingMetricSpecification
-var CustomizedScalingMetricSpecification_MetricName = &sCustomizedScalingMetricSpecification_MetricName
-var CustomizedScalingMetricSpecification_Namespace = &sCustomizedScalingMetricSpecification_Namespace
-var CustomizedScalingMetricSpecification_Dimensions = &sCustomizedScalingMetricSpecification_Dimensions
-var CustomizedScalingMetricSpecification_Statistic = &sCustomizedScalingMetricSpecification_Statistic
-var CustomizedScalingMetricSpecification_Unit = &sCustomizedScalingMetricSpecification_Unit
-
-var Datapoint = &sDatapoint
-var Datapoint_Timestamp = &sDatapoint_Timestamp
-var Datapoint_Value = &sDatapoint_Value
-
-var _Datapoints = &s_Datapoints
-var _Datapoints_member = &s_Datapoints_member
-
-var _DisableDynamicScaling = &s_DisableDynamicScaling
-
-var _DisableScaleIn = &s_DisableScaleIn
-
-var _ErrorMessage = &s_ErrorMessage
-
-var ForecastDataType = &sForecastDataType
-var ForecastDataType_CapacityForecast = &sForecastDataType_CapacityForecast
-var ForecastDataType_LoadForecast = &sForecastDataType_LoadForecast
-var ForecastDataType_ScheduledActionMinCapacity = &sForecastDataType_ScheduledActionMinCapacity
-var ForecastDataType_ScheduledActionMaxCapacity = &sForecastDataType_ScheduledActionMaxCapacity
-
-var InternalServiceException = &sInternalServiceException
-var InternalServiceException_Message = &sInternalServiceException_Message
-
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_Message = &sInvalidNextTokenException_Message
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var LoadMetricType = &sLoadMetricType
-var LoadMetricType_ASGTotalCPUUtilization = &sLoadMetricType_ASGTotalCPUUtilization
-var LoadMetricType_ASGTotalNetworkIn = &sLoadMetricType_ASGTotalNetworkIn
-var LoadMetricType_ASGTotalNetworkOut = &sLoadMetricType_ASGTotalNetworkOut
-var LoadMetricType_ALBTargetGroupRequestCount = &sLoadMetricType_ALBTargetGroupRequestCount
-
-var _MaxResults = &s_MaxResults
-
-var MetricDimension = &sMetricDimension
-var MetricDimension_Name = &sMetricDimension_Name
-var MetricDimension_Value = &sMetricDimension_Value
-
-var _MetricDimensionName = &s_MetricDimensionName
-
-var _MetricDimensions = &s_MetricDimensions
-var _MetricDimensions_member = &s_MetricDimensions_member
-
-var _MetricDimensionValue = &s_MetricDimensionValue
-
-var _MetricName = &s_MetricName
-
-var _MetricNamespace = &s_MetricNamespace
-
-var _MetricScale = &s_MetricScale
-
-var MetricStatistic = &sMetricStatistic
-var MetricStatistic_Average = &sMetricStatistic_Average
-var MetricStatistic_Minimum = &sMetricStatistic_Minimum
-var MetricStatistic_Maximum = &sMetricStatistic_Maximum
-var MetricStatistic_SampleCount = &sMetricStatistic_SampleCount
-var MetricStatistic_Sum = &sMetricStatistic_Sum
-
-var _MetricUnit = &s_MetricUnit
-
-var _NextToken = &s_NextToken
-
-var ObjectNotFoundException = &sObjectNotFoundException
-var ObjectNotFoundException_Message = &sObjectNotFoundException_Message
-
-var _PolicyName = &s_PolicyName
-
-var PolicyType = &sPolicyType
-var PolicyType_TargetTrackingScaling = &sPolicyType_TargetTrackingScaling
-
-var PredefinedLoadMetricSpecification = &sPredefinedLoadMetricSpecification
-var PredefinedLoadMetricSpecification_PredefinedLoadMetricType = &sPredefinedLoadMetricSpecification_PredefinedLoadMetricType
-var PredefinedLoadMetricSpecification_ResourceLabel = &sPredefinedLoadMetricSpecification_ResourceLabel
-
-var PredefinedScalingMetricSpecification = &sPredefinedScalingMetricSpecification
-var PredefinedScalingMetricSpecification_PredefinedScalingMetricType = &sPredefinedScalingMetricSpecification_PredefinedScalingMetricType
-var PredefinedScalingMetricSpecification_ResourceLabel = &sPredefinedScalingMetricSpecification_ResourceLabel
-
-var PredictiveScalingMaxCapacityBehavior = &sPredictiveScalingMaxCapacityBehavior
-var PredictiveScalingMaxCapacityBehavior_SetForecastCapacityToMaxCapacity = &sPredictiveScalingMaxCapacityBehavior_SetForecastCapacityToMaxCapacity
-var PredictiveScalingMaxCapacityBehavior_SetMaxCapacityToForecastCapacity = &sPredictiveScalingMaxCapacityBehavior_SetMaxCapacityToForecastCapacity
-var PredictiveScalingMaxCapacityBehavior_SetMaxCapacityAboveForecastCapacity = &sPredictiveScalingMaxCapacityBehavior_SetMaxCapacityAboveForecastCapacity
-
-var PredictiveScalingMode = &sPredictiveScalingMode
-var PredictiveScalingMode_ForecastAndScale = &sPredictiveScalingMode_ForecastAndScale
-var PredictiveScalingMode_ForecastOnly = &sPredictiveScalingMode_ForecastOnly
-
-var _ResourceCapacity = &s_ResourceCapacity
-
-var _ResourceIdMaxLen1600 = &s_ResourceIdMaxLen1600
-
-var _ResourceLabel = &s_ResourceLabel
-
-var ScalableDimension = &sScalableDimension
-var ScalableDimension_AutoScalingGroupDesiredCapacity = &sScalableDimension_AutoScalingGroupDesiredCapacity
-var ScalableDimension_ECSServiceDesiredCount = &sScalableDimension_ECSServiceDesiredCount
-var ScalableDimension_EC2SpotFleetRequestTargetCapacity = &sScalableDimension_EC2SpotFleetRequestTargetCapacity
-var ScalableDimension_RDSClusterReadReplicaCount = &sScalableDimension_RDSClusterReadReplicaCount
-var ScalableDimension_DynamoDBTableReadCapacityUnits = &sScalableDimension_DynamoDBTableReadCapacityUnits
-var ScalableDimension_DynamoDBTableWriteCapacityUnits = &sScalableDimension_DynamoDBTableWriteCapacityUnits
-var ScalableDimension_DynamoDBIndexReadCapacityUnits = &sScalableDimension_DynamoDBIndexReadCapacityUnits
-var ScalableDimension_DynamoDBIndexWriteCapacityUnits = &sScalableDimension_DynamoDBIndexWriteCapacityUnits
-
-var ScalingInstruction = &sScalingInstruction
-var ScalingInstruction_ServiceNamespace = &sScalingInstruction_ServiceNamespace
-var ScalingInstruction_ResourceId = &sScalingInstruction_ResourceId
-var ScalingInstruction_ScalableDimension = &sScalingInstruction_ScalableDimension
-var ScalingInstruction_MinCapacity = &sScalingInstruction_MinCapacity
-var ScalingInstruction_MaxCapacity = &sScalingInstruction_MaxCapacity
-var ScalingInstruction_TargetTrackingConfigurations = &sScalingInstruction_TargetTrackingConfigurations
-var ScalingInstruction_PredefinedLoadMetricSpecification = &sScalingInstruction_PredefinedLoadMetricSpecification
-var ScalingInstruction_CustomizedLoadMetricSpecification = &sScalingInstruction_CustomizedLoadMetricSpecification
-var ScalingInstruction_ScheduledActionBufferTime = &sScalingInstruction_ScheduledActionBufferTime
-var ScalingInstruction_PredictiveScalingMaxCapacityBehavior = &sScalingInstruction_PredictiveScalingMaxCapacityBehavior
-var ScalingInstruction_PredictiveScalingMaxCapacityBuffer = &sScalingInstruction_PredictiveScalingMaxCapacityBuffer
-var ScalingInstruction_PredictiveScalingMode = &sScalingInstruction_PredictiveScalingMode
-var ScalingInstruction_ScalingPolicyUpdateBehavior = &sScalingInstruction_ScalingPolicyUpdateBehavior
-var ScalingInstruction_DisableDynamicScaling = &sScalingInstruction_DisableDynamicScaling
-
-var _ScalingInstructions = &s_ScalingInstructions
-var _ScalingInstructions_member = &s_ScalingInstructions_member
-
-var ScalingMetricType = &sScalingMetricType
-var ScalingMetricType_ASGAverageCPUUtilization = &sScalingMetricType_ASGAverageCPUUtilization
-var ScalingMetricType_ASGAverageNetworkIn = &sScalingMetricType_ASGAverageNetworkIn
-var ScalingMetricType_ASGAverageNetworkOut = &sScalingMetricType_ASGAverageNetworkOut
-var ScalingMetricType_DynamoDBReadCapacityUtilization = &sScalingMetricType_DynamoDBReadCapacityUtilization
-var ScalingMetricType_DynamoDBWriteCapacityUtilization = &sScalingMetricType_DynamoDBWriteCapacityUtilization
-var ScalingMetricType_ECSServiceAverageCPUUtilization = &sScalingMetricType_ECSServiceAverageCPUUtilization
-var ScalingMetricType_ECSServiceAverageMemoryUtilization = &sScalingMetricType_ECSServiceAverageMemoryUtilization
-var ScalingMetricType_ALBRequestCountPerTarget = &sScalingMetricType_ALBRequestCountPerTarget
-var ScalingMetricType_RDSReaderAverageCPUUtilization = &sScalingMetricType_RDSReaderAverageCPUUtilization
-var ScalingMetricType_RDSReaderAverageDatabaseConnections = &sScalingMetricType_RDSReaderAverageDatabaseConnections
-var ScalingMetricType_EC2SpotFleetRequestAverageCPUUtilization = &sScalingMetricType_EC2SpotFleetRequestAverageCPUUtilization
-var ScalingMetricType_EC2SpotFleetRequestAverageNetworkIn = &sScalingMetricType_EC2SpotFleetRequestAverageNetworkIn
-var ScalingMetricType_EC2SpotFleetRequestAverageNetworkOut = &sScalingMetricType_EC2SpotFleetRequestAverageNetworkOut
-
-var ScalingPlan = &sScalingPlan
-var ScalingPlan_ScalingPlanName = &sScalingPlan_ScalingPlanName
-var ScalingPlan_ScalingPlanVersion = &sScalingPlan_ScalingPlanVersion
-var ScalingPlan_ApplicationSource = &sScalingPlan_ApplicationSource
-var ScalingPlan_ScalingInstructions = &sScalingPlan_ScalingInstructions
-var ScalingPlan_StatusCode = &sScalingPlan_StatusCode
-var ScalingPlan_StatusMessage = &sScalingPlan_StatusMessage
-var ScalingPlan_StatusStartTime = &sScalingPlan_StatusStartTime
-var ScalingPlan_CreationTime = &sScalingPlan_CreationTime
-
-var _ScalingPlanName = &s_ScalingPlanName
-
-var _ScalingPlanNames = &s_ScalingPlanNames
-var _ScalingPlanNames_member = &s_ScalingPlanNames_member
-
-var ScalingPlanResource = &sScalingPlanResource
-var ScalingPlanResource_ScalingPlanName = &sScalingPlanResource_ScalingPlanName
-var ScalingPlanResource_ScalingPlanVersion = &sScalingPlanResource_ScalingPlanVersion
-var ScalingPlanResource_ServiceNamespace = &sScalingPlanResource_ServiceNamespace
-var ScalingPlanResource_ResourceId = &sScalingPlanResource_ResourceId
-var ScalingPlanResource_ScalableDimension = &sScalingPlanResource_ScalableDimension
-var ScalingPlanResource_ScalingPolicies = &sScalingPlanResource_ScalingPolicies
-var ScalingPlanResource_ScalingStatusCode = &sScalingPlanResource_ScalingStatusCode
-var ScalingPlanResource_ScalingStatusMessage = &sScalingPlanResource_ScalingStatusMessage
-
-var _ScalingPlanResources = &s_ScalingPlanResources
-var _ScalingPlanResources_member = &s_ScalingPlanResources_member
-
-var _ScalingPlans = &s_ScalingPlans
-var _ScalingPlans_member = &s_ScalingPlans_member
-
-var ScalingPlanStatusCode = &sScalingPlanStatusCode
-var ScalingPlanStatusCode_Active = &sScalingPlanStatusCode_Active
-var ScalingPlanStatusCode_ActiveWithProblems = &sScalingPlanStatusCode_ActiveWithProblems
-var ScalingPlanStatusCode_CreationInProgress = &sScalingPlanStatusCode_CreationInProgress
-var ScalingPlanStatusCode_CreationFailed = &sScalingPlanStatusCode_CreationFailed
-var ScalingPlanStatusCode_DeletionInProgress = &sScalingPlanStatusCode_DeletionInProgress
-var ScalingPlanStatusCode_DeletionFailed = &sScalingPlanStatusCode_DeletionFailed
-var ScalingPlanStatusCode_UpdateInProgress = &sScalingPlanStatusCode_UpdateInProgress
-var ScalingPlanStatusCode_UpdateFailed = &sScalingPlanStatusCode_UpdateFailed
-
-var _ScalingPlanVersion = &s_ScalingPlanVersion
-
-var _ScalingPolicies = &s_ScalingPolicies
-var _ScalingPolicies_member = &s_ScalingPolicies_member
-
-var ScalingPolicy = &sScalingPolicy
-var ScalingPolicy_PolicyName = &sScalingPolicy_PolicyName
-var ScalingPolicy_PolicyType = &sScalingPolicy_PolicyType
-var ScalingPolicy_TargetTrackingConfiguration = &sScalingPolicy_TargetTrackingConfiguration
-
-var ScalingPolicyUpdateBehavior = &sScalingPolicyUpdateBehavior
-var ScalingPolicyUpdateBehavior_KeepExternalPolicies = &sScalingPolicyUpdateBehavior_KeepExternalPolicies
-var ScalingPolicyUpdateBehavior_ReplaceExternalPolicies = &sScalingPolicyUpdateBehavior_ReplaceExternalPolicies
-
-var ScalingStatusCode = &sScalingStatusCode
-var ScalingStatusCode_Inactive = &sScalingStatusCode_Inactive
-var ScalingStatusCode_PartiallyActive = &sScalingStatusCode_PartiallyActive
-var ScalingStatusCode_Active = &sScalingStatusCode_Active
-
-var _ScheduledActionBufferTime = &s_ScheduledActionBufferTime
-
-var ServiceNamespace = &sServiceNamespace
-var ServiceNamespace_AUTOSCALING = &sServiceNamespace_AUTOSCALING
-var ServiceNamespace_ECS = &sServiceNamespace_ECS
-var ServiceNamespace_EC2 = &sServiceNamespace_EC2
-var ServiceNamespace_RDS = &sServiceNamespace_RDS
-var ServiceNamespace_DYNAMODB = &sServiceNamespace_DYNAMODB
-
-var TagFilter = &sTagFilter
-var TagFilter_Key = &sTagFilter_Key
-var TagFilter_Values = &sTagFilter_Values
-
-var _TagFilters = &s_TagFilters
-var _TagFilters_member = &s_TagFilters_member
-
-var _TagValues = &s_TagValues
-var _TagValues_member = &s_TagValues_member
-
-var TargetTrackingConfiguration = &sTargetTrackingConfiguration
-var TargetTrackingConfiguration_PredefinedScalingMetricSpecification = &sTargetTrackingConfiguration_PredefinedScalingMetricSpecification
-var TargetTrackingConfiguration_CustomizedScalingMetricSpecification = &sTargetTrackingConfiguration_CustomizedScalingMetricSpecification
-var TargetTrackingConfiguration_TargetValue = &sTargetTrackingConfiguration_TargetValue
-var TargetTrackingConfiguration_DisableScaleIn = &sTargetTrackingConfiguration_DisableScaleIn
-var TargetTrackingConfiguration_ScaleOutCooldown = &sTargetTrackingConfiguration_ScaleOutCooldown
-var TargetTrackingConfiguration_ScaleInCooldown = &sTargetTrackingConfiguration_ScaleInCooldown
-var TargetTrackingConfiguration_EstimatedInstanceWarmup = &sTargetTrackingConfiguration_EstimatedInstanceWarmup
-
-var _TargetTrackingConfigurations = &s_TargetTrackingConfigurations
-var _TargetTrackingConfigurations_member = &s_TargetTrackingConfigurations_member
-
-var _TimestampType = &s_TimestampType
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var _XmlString = &s_XmlString
-
-var _XmlStringMaxLen128 = &s_XmlStringMaxLen128
-
-var _XmlStringMaxLen256 = &s_XmlStringMaxLen256
-
-var CreateScalingPlanRequest = &sCreateScalingPlanRequest
-var CreateScalingPlanRequest_ScalingPlanName = &sCreateScalingPlanRequest_ScalingPlanName
-var CreateScalingPlanRequest_ApplicationSource = &sCreateScalingPlanRequest_ApplicationSource
-var CreateScalingPlanRequest_ScalingInstructions = &sCreateScalingPlanRequest_ScalingInstructions
-
-var CreateScalingPlanResponse = &sCreateScalingPlanResponse
-var CreateScalingPlanResponse_ScalingPlanVersion = &sCreateScalingPlanResponse_ScalingPlanVersion
-
-var DeleteScalingPlanRequest = &sDeleteScalingPlanRequest
-var DeleteScalingPlanRequest_ScalingPlanName = &sDeleteScalingPlanRequest_ScalingPlanName
-var DeleteScalingPlanRequest_ScalingPlanVersion = &sDeleteScalingPlanRequest_ScalingPlanVersion
-
-var DeleteScalingPlanResponse = &sDeleteScalingPlanResponse
-
-var DescribeScalingPlanResourcesRequest = &sDescribeScalingPlanResourcesRequest
-var DescribeScalingPlanResourcesRequest_ScalingPlanName = &sDescribeScalingPlanResourcesRequest_ScalingPlanName
-var DescribeScalingPlanResourcesRequest_ScalingPlanVersion = &sDescribeScalingPlanResourcesRequest_ScalingPlanVersion
-var DescribeScalingPlanResourcesRequest_MaxResults = &sDescribeScalingPlanResourcesRequest_MaxResults
-var DescribeScalingPlanResourcesRequest_NextToken = &sDescribeScalingPlanResourcesRequest_NextToken
-
-var DescribeScalingPlanResourcesResponse = &sDescribeScalingPlanResourcesResponse
-var DescribeScalingPlanResourcesResponse_ScalingPlanResources = &sDescribeScalingPlanResourcesResponse_ScalingPlanResources
-var DescribeScalingPlanResourcesResponse_NextToken = &sDescribeScalingPlanResourcesResponse_NextToken
-
-var DescribeScalingPlansRequest = &sDescribeScalingPlansRequest
-var DescribeScalingPlansRequest_ScalingPlanNames = &sDescribeScalingPlansRequest_ScalingPlanNames
-var DescribeScalingPlansRequest_ScalingPlanVersion = &sDescribeScalingPlansRequest_ScalingPlanVersion
-var DescribeScalingPlansRequest_ApplicationSources = &sDescribeScalingPlansRequest_ApplicationSources
-var DescribeScalingPlansRequest_MaxResults = &sDescribeScalingPlansRequest_MaxResults
-var DescribeScalingPlansRequest_NextToken = &sDescribeScalingPlansRequest_NextToken
-
-var DescribeScalingPlansResponse = &sDescribeScalingPlansResponse
-var DescribeScalingPlansResponse_ScalingPlans = &sDescribeScalingPlansResponse_ScalingPlans
-var DescribeScalingPlansResponse_NextToken = &sDescribeScalingPlansResponse_NextToken
-
-var GetScalingPlanResourceForecastDataRequest = &sGetScalingPlanResourceForecastDataRequest
-var GetScalingPlanResourceForecastDataRequest_ScalingPlanName = &sGetScalingPlanResourceForecastDataRequest_ScalingPlanName
-var GetScalingPlanResourceForecastDataRequest_ScalingPlanVersion = &sGetScalingPlanResourceForecastDataRequest_ScalingPlanVersion
-var GetScalingPlanResourceForecastDataRequest_ServiceNamespace = &sGetScalingPlanResourceForecastDataRequest_ServiceNamespace
-var GetScalingPlanResourceForecastDataRequest_ResourceId = &sGetScalingPlanResourceForecastDataRequest_ResourceId
-var GetScalingPlanResourceForecastDataRequest_ScalableDimension = &sGetScalingPlanResourceForecastDataRequest_ScalableDimension
-var GetScalingPlanResourceForecastDataRequest_ForecastDataType = &sGetScalingPlanResourceForecastDataRequest_ForecastDataType
-var GetScalingPlanResourceForecastDataRequest_StartTime = &sGetScalingPlanResourceForecastDataRequest_StartTime
-var GetScalingPlanResourceForecastDataRequest_EndTime = &sGetScalingPlanResourceForecastDataRequest_EndTime
-
-var GetScalingPlanResourceForecastDataResponse = &sGetScalingPlanResourceForecastDataResponse
-var GetScalingPlanResourceForecastDataResponse_Datapoints = &sGetScalingPlanResourceForecastDataResponse_Datapoints
-
-var UpdateScalingPlanRequest = &sUpdateScalingPlanRequest
-var UpdateScalingPlanRequest_ScalingPlanName = &sUpdateScalingPlanRequest_ScalingPlanName
-var UpdateScalingPlanRequest_ScalingPlanVersion = &sUpdateScalingPlanRequest_ScalingPlanVersion
-var UpdateScalingPlanRequest_ApplicationSource = &sUpdateScalingPlanRequest_ApplicationSource
-var UpdateScalingPlanRequest_ScalingInstructions = &sUpdateScalingPlanRequest_ScalingInstructions
-
-var UpdateScalingPlanResponse = &sUpdateScalingPlanResponse
-
-var AnyScaleScalingPlannerFrontendService = &smithy.ServiceSchema{Schema: &s_AnyScaleScalingPlannerFrontendService, Version: "2018-01-06"}
+var sO2IS = s(&iO2IS, nil, nil, kO, &eO2IS)
+var sGS0e = s(&iGS0e, nil, nil, kO, &eGS0e)
+var sCY8r = s(&iCY8r, nil, nil, kO, &eCY8r)
+var sGYQZ = s(&iGYQZ, nil, nil, kO, &eGYQZ)
+var srzhx = s(&irzhx, nil, nil, kO, &erzhx)
+var sIgA2 = s(&iIgA2, nil, nil, kO, &eIgA2)
+var skKmz = s(&ikKmz, nil, nil, kV, &ekKmz)
+var sLCEu = s(&iLCEu, &mLCEu, nil, kT, &eLCEu)
+var s0tbt = f("CloudFormationStackARN", &iQWlj, nil, nil, ks, &e0tbt)
+var sDvt9 = f("TagFilters", &iTEj8, &mTEj8, nil, kL, &eDvt9)
+var sef1j = s(&ief1j, &mef1j, nil, kL, &eef1j)
+var sJYl7 = f("member", &iLCEu, &mLCEu, nil, kT, &eJYl7)
+var sRCB2 = s(&iRCB2, &mRCB2, &t1, kT, &eRCB2)
+var sqsR3 = f("Message", &iuPT3, nil, nil, ks, &eqsR3)
+var sUWqh = s(&iUWqh, nil, nil, ki, &eUWqh)
+var sLfMC = s(&iLfMC, &mLfMC, nil, kT, &eLfMC)
+var sp5f2 = f("MetricName", &itfSC, nil, nil, ks, &ep5f2)
+var sSCGw = f("Namespace", &i8RFD, nil, nil, ks, &eSCGw)
+var sbadh = f("Dimensions", &ioTd5, &moTd5, nil, kL, &ebadh)
+var sZgVU = f("Statistic", &ifyzI, &mfyzI, nil, ke, &eZgVU)
+var sj8L4 = f("Unit", &iw6OA, nil, nil, ks, &ej8L4)
+var sNmPM = s(&iNmPM, &mNmPM, nil, kT, &eNmPM)
+var stAPi = f("MetricName", &itfSC, nil, nil, ks, &etAPi)
+var stgLK = f("Namespace", &i8RFD, nil, nil, ks, &etgLK)
+var s86eh = f("Dimensions", &ioTd5, &moTd5, nil, kL, &e86eh)
+var sf1UU = f("Statistic", &ifyzI, &mfyzI, nil, ke, &ef1UU)
+var s7ESt = f("Unit", &iw6OA, nil, nil, ks, &e7ESt)
+var sPFHi = s(&iPFHi, &mPFHi, nil, kT, &ePFHi)
+var sqC7s = f("Timestamp", &ivDoG, nil, nil, kt, &eqC7s)
+var s9pvo = f("Value", &iTX8P, nil, nil, kx, &e9pvo)
+var sDhuA = s(&iDhuA, &mDhuA, nil, kL, &eDhuA)
+var sAGem = f("member", &iPFHi, &mPFHi, nil, kT, &eAGem)
+var s9wzM = s(&i9wzM, nil, nil, kz, &e9wzM)
+var sBbF5 = s(&iBbF5, nil, nil, kz, &eBbF5)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s5UQC = s(&i5UQC, &m5UQC, nil, ke, &e5UQC)
+var s5UAz = f("CapacityForecast", &pUnit, nil, nil, kT, &e5UAz)
+var srQFe = f("LoadForecast", &pUnit, nil, nil, kT, &erQFe)
+var suWnp = f("ScheduledActionMinCapacity", &pUnit, nil, nil, kT, &euWnp)
+var sJQb0 = f("ScheduledActionMaxCapacity", &pUnit, nil, nil, kT, &eJQb0)
+var syoPS = s(&iyoPS, &myoPS, &t2, kT, &eyoPS)
+var sJENV = f("Message", &iuPT3, nil, nil, ks, &eJENV)
+var s5b4x = s(&i5b4x, &m5b4x, &t3, kT, &e5b4x)
+var sWWNk = f("Message", &iuPT3, nil, nil, ks, &eWWNk)
+var seC8n = s(&ieC8n, &meC8n, &t4, kT, &eeC8n)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var sIQVx = s(&iIQVx, &mIQVx, nil, ke, &eIQVx)
+var sqp8t = f("ASGTotalCPUUtilization", &pUnit, nil, nil, kT, &eqp8t)
+var sMiKR = f("ASGTotalNetworkIn", &pUnit, nil, nil, kT, &eMiKR)
+var sG1ht = f("ASGTotalNetworkOut", &pUnit, nil, nil, kT, &eG1ht)
+var s5FWL = f("ALBTargetGroupRequestCount", &pUnit, nil, nil, kT, &e5FWL)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sLm9E = s(&iLm9E, &mLm9E, nil, kT, &eLm9E)
+var sebED = f("Name", &izTEd, nil, nil, ks, &eebED)
+var skQCi = f("Value", &ikYDH, nil, nil, ks, &ekQCi)
+var szTEd = s(&izTEd, nil, nil, ks, &ezTEd)
+var soTd5 = s(&ioTd5, &moTd5, nil, kL, &eoTd5)
+var seGiN = f("member", &iLm9E, &mLm9E, nil, kT, &eeGiN)
+var skYDH = s(&ikYDH, nil, nil, ks, &ekYDH)
+var stfSC = s(&itfSC, nil, nil, ks, &etfSC)
+var s8RFD = s(&i8RFD, nil, nil, ks, &e8RFD)
+var sTX8P = s(&iTX8P, nil, nil, kx, &eTX8P)
+var sfyzI = s(&ifyzI, &mfyzI, nil, ke, &efyzI)
+var sGTrW = f("Average", &pUnit, nil, nil, kT, &eGTrW)
+var smzYB = f("Minimum", &pUnit, nil, nil, kT, &emzYB)
+var sBw0u = f("Maximum", &pUnit, nil, nil, kT, &eBw0u)
+var s0zhN = f("SampleCount", &pUnit, nil, nil, kT, &e0zhN)
+var sVjzi = f("Sum", &pUnit, nil, nil, kT, &eVjzi)
+var sw6OA = s(&iw6OA, nil, nil, ks, &ew6OA)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s7L2M = s(&i7L2M, &m7L2M, &t5, kT, &e7L2M)
+var sRc8A = f("Message", &iuPT3, nil, nil, ks, &eRc8A)
+var s6xO3 = s(&i6xO3, nil, nil, ks, &e6xO3)
+var sKfar = s(&iKfar, &mKfar, nil, ke, &eKfar)
+var sSzNc = f("TargetTrackingScaling", &pUnit, nil, nil, kT, &eSzNc)
+var s2zZm = s(&i2zZm, &m2zZm, nil, kT, &e2zZm)
+var sPOlF = f("PredefinedLoadMetricType", &iIQVx, &mIQVx, nil, ke, &ePOlF)
+var sq7Xg = f("ResourceLabel", &i5xEM, nil, nil, ks, &eq7Xg)
+var sZePl = s(&iZePl, &mZePl, nil, kT, &eZePl)
+var s8kut = f("PredefinedScalingMetricType", &iBJZk, &mBJZk, nil, ke, &e8kut)
+var smQxT = f("ResourceLabel", &i5xEM, nil, nil, ks, &emQxT)
+var sfTar = s(&ifTar, &mfTar, nil, ke, &efTar)
+var siBTE = f("SetForecastCapacityToMaxCapacity", &pUnit, nil, nil, kT, &eiBTE)
+var sdWE8 = f("SetMaxCapacityToForecastCapacity", &pUnit, nil, nil, kT, &edWE8)
+var soU5F = f("SetMaxCapacityAboveForecastCapacity", &pUnit, nil, nil, kT, &eoU5F)
+var sl4Od = s(&il4Od, &ml4Od, nil, ke, &el4Od)
+var sE2IT = f("ForecastAndScale", &pUnit, nil, nil, kT, &eE2IT)
+var sXSyX = f("ForecastOnly", &pUnit, nil, nil, kT, &eXSyX)
+var sNtkE = s(&iNtkE, nil, nil, ki, &eNtkE)
+var sm1oL = s(&im1oL, nil, nil, ks, &em1oL)
+var s5xEM = s(&i5xEM, nil, nil, ks, &e5xEM)
+var sG23m = s(&iG23m, &mG23m, nil, ke, &eG23m)
+var stg1t = f("AutoScalingGroupDesiredCapacity", &pUnit, nil, nil, kT, &etg1t)
+var sUzMf = f("ECSServiceDesiredCount", &pUnit, nil, nil, kT, &eUzMf)
+var sgFcX = f("EC2SpotFleetRequestTargetCapacity", &pUnit, nil, nil, kT, &egFcX)
+var sYrAM = f("RDSClusterReadReplicaCount", &pUnit, nil, nil, kT, &eYrAM)
+var s1r7X = f("DynamoDBTableReadCapacityUnits", &pUnit, nil, nil, kT, &e1r7X)
+var sUjo0 = f("DynamoDBTableWriteCapacityUnits", &pUnit, nil, nil, kT, &eUjo0)
+var smw9W = f("DynamoDBIndexReadCapacityUnits", &pUnit, nil, nil, kT, &emw9W)
+var sJChc = f("DynamoDBIndexWriteCapacityUnits", &pUnit, nil, nil, kT, &eJChc)
+var sL3Ng = s(&iL3Ng, &mL3Ng, nil, kT, &eL3Ng)
+var sIOmD = f("ServiceNamespace", &iSuyP, &mSuyP, nil, ke, &eIOmD)
+var sNRgB = f("ResourceId", &im1oL, nil, nil, ks, &eNRgB)
+var sFCYw = f("ScalableDimension", &iG23m, &mG23m, nil, ke, &eFCYw)
+var sLNMc = f("MinCapacity", &iNtkE, nil, nil, ki, &eLNMc)
+var sS1PL = f("MaxCapacity", &iNtkE, nil, nil, ki, &eS1PL)
+var sQ11H = f("TargetTrackingConfigurations", &i4sYF, &m4sYF, nil, kL, &eQ11H)
+var sDbr0 = f("PredefinedLoadMetricSpecification", &i2zZm, &m2zZm, nil, kT, &eDbr0)
+var ssMDR = f("CustomizedLoadMetricSpecification", &iLfMC, &mLfMC, nil, kT, &esMDR)
+var s0FNs = f("ScheduledActionBufferTime", &iHLbX, nil, nil, ki, &e0FNs)
+var s30Ei = f("PredictiveScalingMaxCapacityBehavior", &ifTar, &mfTar, nil, ke, &e30Ei)
+var sRFdE = f("PredictiveScalingMaxCapacityBuffer", &iNtkE, nil, nil, ki, &eRFdE)
+var sCKxQ = f("PredictiveScalingMode", &il4Od, &ml4Od, nil, ke, &eCKxQ)
+var sY0Qc = f("ScalingPolicyUpdateBehavior", &iMO15, &mMO15, nil, ke, &eY0Qc)
+var sxH22 = f("DisableDynamicScaling", &i9wzM, nil, nil, kz, &exH22)
+var syBpa = s(&iyBpa, &myBpa, nil, kL, &eyBpa)
+var sXzcS = f("member", &iL3Ng, &mL3Ng, nil, kT, &eXzcS)
+var sBJZk = s(&iBJZk, &mBJZk, nil, ke, &eBJZk)
+var s8keg = f("ASGAverageCPUUtilization", &pUnit, nil, nil, kT, &e8keg)
+var shp9J = f("ASGAverageNetworkIn", &pUnit, nil, nil, kT, &ehp9J)
+var sD0Z2 = f("ASGAverageNetworkOut", &pUnit, nil, nil, kT, &eD0Z2)
+var sv3br = f("DynamoDBReadCapacityUtilization", &pUnit, nil, nil, kT, &ev3br)
+var sEKpZ = f("DynamoDBWriteCapacityUtilization", &pUnit, nil, nil, kT, &eEKpZ)
+var sYyWz = f("ECSServiceAverageCPUUtilization", &pUnit, nil, nil, kT, &eYyWz)
+var s1tRI = f("ECSServiceAverageMemoryUtilization", &pUnit, nil, nil, kT, &e1tRI)
+var s0xYu = f("ALBRequestCountPerTarget", &pUnit, nil, nil, kT, &e0xYu)
+var sv5wx = f("RDSReaderAverageCPUUtilization", &pUnit, nil, nil, kT, &ev5wx)
+var sIsXm = f("RDSReaderAverageDatabaseConnections", &pUnit, nil, nil, kT, &eIsXm)
+var sW55U = f("EC2SpotFleetRequestAverageCPUUtilization", &pUnit, nil, nil, kT, &eW55U)
+var sGcqy = f("EC2SpotFleetRequestAverageNetworkIn", &pUnit, nil, nil, kT, &eGcqy)
+var sk8eW = f("EC2SpotFleetRequestAverageNetworkOut", &pUnit, nil, nil, kT, &ek8eW)
+var s5rWe = s(&i5rWe, &m5rWe, nil, kT, &e5rWe)
+var sxkv3 = f("ScalingPlanName", &iG2s9, nil, nil, ks, &exkv3)
+var sNlip = f("ScalingPlanVersion", &ipShn, nil, nil, kl, &eNlip)
+var scOFM = f("ApplicationSource", &iLCEu, &mLCEu, nil, kT, &ecOFM)
+var sCjGa = f("ScalingInstructions", &iyBpa, &myBpa, nil, kL, &eCjGa)
+var sGHMj = f("StatusCode", &iymA7, &mymA7, nil, ke, &eGHMj)
+var sS1cu = f("StatusMessage", &iQWlj, nil, nil, ks, &eS1cu)
+var sHtnF = f("StatusStartTime", &ivDoG, nil, nil, kt, &eHtnF)
+var sberP = f("CreationTime", &ivDoG, nil, nil, kt, &eberP)
+var sG2s9 = s(&iG2s9, nil, nil, ks, &eG2s9)
+var svR1s = s(&ivR1s, &mvR1s, nil, kL, &evR1s)
+var sLuAI = f("member", &iG2s9, nil, nil, ks, &eLuAI)
+var sE1AW = s(&iE1AW, &mE1AW, nil, kT, &eE1AW)
+var st42L = f("ScalingPlanName", &iG2s9, nil, nil, ks, &et42L)
+var skWE9 = f("ScalingPlanVersion", &ipShn, nil, nil, kl, &ekWE9)
+var sI3qX = f("ServiceNamespace", &iSuyP, &mSuyP, nil, ke, &eI3qX)
+var sVy2L = f("ResourceId", &im1oL, nil, nil, ks, &eVy2L)
+var sIEUS = f("ScalableDimension", &iG23m, &mG23m, nil, ke, &eIEUS)
+var s5c9m = f("ScalingPolicies", &iID59, &mID59, nil, kL, &e5c9m)
+var siGRR = f("ScalingStatusCode", &iiSod, &miSod, nil, ke, &eiGRR)
+var sUjyK = f("ScalingStatusMessage", &iQWlj, nil, nil, ks, &eUjyK)
+var seUSl = s(&ieUSl, &meUSl, nil, kL, &eeUSl)
+var sigfR = f("member", &iE1AW, &mE1AW, nil, kT, &eigfR)
+var skq8K = s(&ikq8K, &mkq8K, nil, kL, &ekq8K)
+var s5KLc = f("member", &i5rWe, &m5rWe, nil, kT, &e5KLc)
+var symA7 = s(&iymA7, &mymA7, nil, ke, &eymA7)
+var sn8uQ = f("Active", &pUnit, nil, nil, kT, &en8uQ)
+var sLTnL = f("ActiveWithProblems", &pUnit, nil, nil, kT, &eLTnL)
+var sXzbz = f("CreationInProgress", &pUnit, nil, nil, kT, &eXzbz)
+var szeQ6 = f("CreationFailed", &pUnit, nil, nil, kT, &ezeQ6)
+var suEms = f("DeletionInProgress", &pUnit, nil, nil, kT, &euEms)
+var sKmFn = f("DeletionFailed", &pUnit, nil, nil, kT, &eKmFn)
+var sS1s1 = f("UpdateInProgress", &pUnit, nil, nil, kT, &eS1s1)
+var sEbRm = f("UpdateFailed", &pUnit, nil, nil, kT, &eEbRm)
+var spShn = s(&ipShn, nil, nil, kl, &epShn)
+var sID59 = s(&iID59, &mID59, nil, kL, &eID59)
+var sq0l3 = f("member", &idUAJ, &mdUAJ, nil, kT, &eq0l3)
+var sdUAJ = s(&idUAJ, &mdUAJ, nil, kT, &edUAJ)
+var sOcPU = f("PolicyName", &i6xO3, nil, nil, ks, &eOcPU)
+var sVC3O = f("PolicyType", &iKfar, &mKfar, nil, ke, &eVC3O)
+var sbLCS = f("TargetTrackingConfiguration", &iGNMT, &mGNMT, nil, kT, &ebLCS)
+var sMO15 = s(&iMO15, &mMO15, nil, ke, &eMO15)
+var sYDDI = f("KeepExternalPolicies", &pUnit, nil, nil, kT, &eYDDI)
+var sHyhO = f("ReplaceExternalPolicies", &pUnit, nil, nil, kT, &eHyhO)
+var siSod = s(&iiSod, &miSod, nil, ke, &eiSod)
+var sutWV = f("Inactive", &pUnit, nil, nil, kT, &eutWV)
+var s3J5f = f("PartiallyActive", &pUnit, nil, nil, kT, &e3J5f)
+var sCLjc = f("Active", &pUnit, nil, nil, kT, &eCLjc)
+var sHLbX = s(&iHLbX, nil, nil, ki, &eHLbX)
+var sSuyP = s(&iSuyP, &mSuyP, nil, ke, &eSuyP)
+var sPBQE = f("AUTOSCALING", &pUnit, nil, nil, kT, &ePBQE)
+var sYkhA = f("ECS", &pUnit, nil, nil, kT, &eYkhA)
+var suuZa = f("EC2", &pUnit, nil, nil, kT, &euuZa)
+var sBFGw = f("RDS", &pUnit, nil, nil, kT, &eBFGw)
+var sX4TD = f("DYNAMODB", &pUnit, nil, nil, kT, &eX4TD)
+var sANKQ = s(&iANKQ, &mANKQ, nil, kT, &eANKQ)
+var s4PXP = f("Key", &i34i4, nil, nil, ks, &e4PXP)
+var sOSLD = f("Values", &ivlfW, &mvlfW, nil, kL, &eOSLD)
+var sTEj8 = s(&iTEj8, &mTEj8, nil, kL, &eTEj8)
+var sqfJS = f("member", &iANKQ, &mANKQ, nil, kT, &eqfJS)
+var svlfW = s(&ivlfW, &mvlfW, nil, kL, &evlfW)
+var sn2zU = f("member", &iPOEP, nil, nil, ks, &en2zU)
+var sGNMT = s(&iGNMT, &mGNMT, nil, kT, &eGNMT)
+var setz0 = f("PredefinedScalingMetricSpecification", &iZePl, &mZePl, nil, kT, &eetz0)
+var sccu5 = f("CustomizedScalingMetricSpecification", &iNmPM, &mNmPM, nil, kT, &eccu5)
+var slU1b = f("TargetValue", &iTX8P, nil, nil, kx, &elU1b)
+var sONF7 = f("DisableScaleIn", &iBbF5, nil, nil, kz, &eONF7)
+var sv1P1 = f("ScaleOutCooldown", &iUWqh, nil, nil, ki, &ev1P1)
+var scbeq = f("ScaleInCooldown", &iUWqh, nil, nil, ki, &ecbeq)
+var sGnMK = f("EstimatedInstanceWarmup", &iUWqh, nil, nil, ki, &eGnMK)
+var s4sYF = s(&i4sYF, &m4sYF, nil, kL, &e4sYF)
+var sSsJs = f("member", &iGNMT, &mGNMT, nil, kT, &eSsJs)
+var svDoG = s(&ivDoG, nil, nil, kt, &evDoG)
+var sOfYK = s(&iOfYK, &mOfYK, &t6, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sQWlj = s(&iQWlj, nil, nil, ks, &eQWlj)
+var s34i4 = s(&i34i4, nil, nil, ks, &e34i4)
+var sPOEP = s(&iPOEP, nil, nil, ks, &ePOEP)
+var srhCm = s(&irhCm, &mrhCm, nil, kT, &erhCm)
+var sf8ag = f("ScalingPlanName", &iG2s9, nil, nil, ks, &ef8ag)
+var s2nr0 = f("ApplicationSource", &iLCEu, &mLCEu, nil, kT, &e2nr0)
+var sEsFi = f("ScalingInstructions", &iyBpa, &myBpa, nil, kL, &eEsFi)
+var s0XDm = s(&i0XDm, &m0XDm, nil, kT, &e0XDm)
+var sbMlx = f("ScalingPlanVersion", &ipShn, nil, nil, kl, &ebMlx)
+var sAxHp = s(&iAxHp, &mAxHp, nil, kT, &eAxHp)
+var siMcW = f("ScalingPlanName", &iG2s9, nil, nil, ks, &eiMcW)
+var sqSnD = f("ScalingPlanVersion", &ipShn, nil, nil, kl, &eqSnD)
+var sYGaI = s(&iYGaI, nil, nil, kT, &eYGaI)
+var sOzLR = s(&iOzLR, &mOzLR, nil, kT, &eOzLR)
+var sxcrc = f("ScalingPlanName", &iG2s9, nil, nil, ks, &excrc)
+var s8ICh = f("ScalingPlanVersion", &ipShn, nil, nil, kl, &e8ICh)
+var s7UCb = f("MaxResults", &iXYwW, nil, nil, ki, &e7UCb)
+var sw4RN = f("NextToken", &iEW8R, nil, nil, ks, &ew4RN)
+var sR8DG = s(&iR8DG, &mR8DG, nil, kT, &eR8DG)
+var soom5 = f("ScalingPlanResources", &ieUSl, &meUSl, nil, kL, &eoom5)
+var sk9uD = f("NextToken", &iEW8R, nil, nil, ks, &ek9uD)
+var sybas = s(&iybas, &mybas, nil, kT, &eybas)
+var s0nWg = f("ScalingPlanNames", &ivR1s, &mvR1s, nil, kL, &e0nWg)
+var sJ9is = f("ScalingPlanVersion", &ipShn, nil, nil, kl, &eJ9is)
+var sJowr = f("ApplicationSources", &ief1j, &mef1j, nil, kL, &eJowr)
+var sQFFy = f("MaxResults", &iXYwW, nil, nil, ki, &eQFFy)
+var sBc3g = f("NextToken", &iEW8R, nil, nil, ks, &eBc3g)
+var sfizY = s(&ifizY, &mfizY, nil, kT, &efizY)
+var sXPUu = f("ScalingPlans", &ikq8K, &mkq8K, nil, kL, &eXPUu)
+var sUXPc = f("NextToken", &iEW8R, nil, nil, ks, &eUXPc)
+var s9BIy = s(&i9BIy, &m9BIy, nil, kT, &e9BIy)
+var sJqZg = f("ScalingPlanName", &iG2s9, nil, nil, ks, &eJqZg)
+var sJzp9 = f("ScalingPlanVersion", &ipShn, nil, nil, kl, &eJzp9)
+var sxSmG = f("ServiceNamespace", &iSuyP, &mSuyP, nil, ke, &exSmG)
+var sRAoA = f("ResourceId", &iQWlj, nil, nil, ks, &eRAoA)
+var s7F7N = f("ScalableDimension", &iG23m, &mG23m, nil, ke, &e7F7N)
+var spSOj = f("ForecastDataType", &i5UQC, &m5UQC, nil, ke, &epSOj)
+var sSkPV = f("StartTime", &ivDoG, nil, nil, kt, &eSkPV)
+var s5vBY = f("EndTime", &ivDoG, nil, nil, kt, &e5vBY)
+var sIXrS = s(&iIXrS, &mIXrS, nil, kT, &eIXrS)
+var sWmkw = f("Datapoints", &iDhuA, &mDhuA, nil, kL, &eWmkw)
+var sTTFj = s(&iTTFj, &mTTFj, nil, kT, &eTTFj)
+var s0uSC = f("ScalingPlanName", &iG2s9, nil, nil, ks, &e0uSC)
+var s5bND = f("ScalingPlanVersion", &ipShn, nil, nil, kl, &e5bND)
+var snDsU = f("ApplicationSource", &iLCEu, &mLCEu, nil, kT, &enDsU)
+var susBe = f("ScalingInstructions", &iyBpa, &myBpa, nil, kL, &eusBe)
+var s9G8X = s(&i9G8X, nil, nil, kT, &e9G8X)
+
+var CreateScalingPlan = &sO2IS
+
+var DeleteScalingPlan = &sGS0e
+
+var DescribeScalingPlanResources = &sCY8r
+
+var DescribeScalingPlans = &sGYQZ
+
+var GetScalingPlanResourceForecastData = &srzhx
+
+var UpdateScalingPlan = &sIgA2
+
+var _AnyScaleScalingPlannerFrontendService = &skKmz
+
+var ApplicationSource = &sLCEu
+var ApplicationSource_CloudFormationStackARN = &s0tbt
+var ApplicationSource_TagFilters = &sDvt9
+
+var _ApplicationSources = &sef1j
+var _ApplicationSources_member = &sJYl7
+
+var ConcurrentUpdateException = &sRCB2
+var ConcurrentUpdateException_Message = &sqsR3
+
+var _Cooldown = &sUWqh
+
+var CustomizedLoadMetricSpecification = &sLfMC
+var CustomizedLoadMetricSpecification_MetricName = &sp5f2
+var CustomizedLoadMetricSpecification_Namespace = &sSCGw
+var CustomizedLoadMetricSpecification_Dimensions = &sbadh
+var CustomizedLoadMetricSpecification_Statistic = &sZgVU
+var CustomizedLoadMetricSpecification_Unit = &sj8L4
+
+var CustomizedScalingMetricSpecification = &sNmPM
+var CustomizedScalingMetricSpecification_MetricName = &stAPi
+var CustomizedScalingMetricSpecification_Namespace = &stgLK
+var CustomizedScalingMetricSpecification_Dimensions = &s86eh
+var CustomizedScalingMetricSpecification_Statistic = &sf1UU
+var CustomizedScalingMetricSpecification_Unit = &s7ESt
+
+var Datapoint = &sPFHi
+var Datapoint_Timestamp = &sqC7s
+var Datapoint_Value = &s9pvo
+
+var _Datapoints = &sDhuA
+var _Datapoints_member = &sAGem
+
+var _DisableDynamicScaling = &s9wzM
+
+var _DisableScaleIn = &sBbF5
+
+var _ErrorMessage = &suPT3
+
+var ForecastDataType = &s5UQC
+var ForecastDataType_CapacityForecast = &s5UAz
+var ForecastDataType_LoadForecast = &srQFe
+var ForecastDataType_ScheduledActionMinCapacity = &suWnp
+var ForecastDataType_ScheduledActionMaxCapacity = &sJQb0
+
+var InternalServiceException = &syoPS
+var InternalServiceException_Message = &sJENV
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var LoadMetricType = &sIQVx
+var LoadMetricType_ASGTotalCPUUtilization = &sqp8t
+var LoadMetricType_ASGTotalNetworkIn = &sMiKR
+var LoadMetricType_ASGTotalNetworkOut = &sG1ht
+var LoadMetricType_ALBTargetGroupRequestCount = &s5FWL
+
+var _MaxResults = &sXYwW
+
+var MetricDimension = &sLm9E
+var MetricDimension_Name = &sebED
+var MetricDimension_Value = &skQCi
+
+var _MetricDimensionName = &szTEd
+
+var _MetricDimensions = &soTd5
+var _MetricDimensions_member = &seGiN
+
+var _MetricDimensionValue = &skYDH
+
+var _MetricName = &stfSC
+
+var _MetricNamespace = &s8RFD
+
+var _MetricScale = &sTX8P
+
+var MetricStatistic = &sfyzI
+var MetricStatistic_Average = &sGTrW
+var MetricStatistic_Minimum = &smzYB
+var MetricStatistic_Maximum = &sBw0u
+var MetricStatistic_SampleCount = &s0zhN
+var MetricStatistic_Sum = &sVjzi
+
+var _MetricUnit = &sw6OA
+
+var _NextToken = &sEW8R
+
+var ObjectNotFoundException = &s7L2M
+var ObjectNotFoundException_Message = &sRc8A
+
+var _PolicyName = &s6xO3
+
+var PolicyType = &sKfar
+var PolicyType_TargetTrackingScaling = &sSzNc
+
+var PredefinedLoadMetricSpecification = &s2zZm
+var PredefinedLoadMetricSpecification_PredefinedLoadMetricType = &sPOlF
+var PredefinedLoadMetricSpecification_ResourceLabel = &sq7Xg
+
+var PredefinedScalingMetricSpecification = &sZePl
+var PredefinedScalingMetricSpecification_PredefinedScalingMetricType = &s8kut
+var PredefinedScalingMetricSpecification_ResourceLabel = &smQxT
+
+var PredictiveScalingMaxCapacityBehavior = &sfTar
+var PredictiveScalingMaxCapacityBehavior_SetForecastCapacityToMaxCapacity = &siBTE
+var PredictiveScalingMaxCapacityBehavior_SetMaxCapacityToForecastCapacity = &sdWE8
+var PredictiveScalingMaxCapacityBehavior_SetMaxCapacityAboveForecastCapacity = &soU5F
+
+var PredictiveScalingMode = &sl4Od
+var PredictiveScalingMode_ForecastAndScale = &sE2IT
+var PredictiveScalingMode_ForecastOnly = &sXSyX
+
+var _ResourceCapacity = &sNtkE
+
+var _ResourceIdMaxLen1600 = &sm1oL
+
+var _ResourceLabel = &s5xEM
+
+var ScalableDimension = &sG23m
+var ScalableDimension_AutoScalingGroupDesiredCapacity = &stg1t
+var ScalableDimension_ECSServiceDesiredCount = &sUzMf
+var ScalableDimension_EC2SpotFleetRequestTargetCapacity = &sgFcX
+var ScalableDimension_RDSClusterReadReplicaCount = &sYrAM
+var ScalableDimension_DynamoDBTableReadCapacityUnits = &s1r7X
+var ScalableDimension_DynamoDBTableWriteCapacityUnits = &sUjo0
+var ScalableDimension_DynamoDBIndexReadCapacityUnits = &smw9W
+var ScalableDimension_DynamoDBIndexWriteCapacityUnits = &sJChc
+
+var ScalingInstruction = &sL3Ng
+var ScalingInstruction_ServiceNamespace = &sIOmD
+var ScalingInstruction_ResourceId = &sNRgB
+var ScalingInstruction_ScalableDimension = &sFCYw
+var ScalingInstruction_MinCapacity = &sLNMc
+var ScalingInstruction_MaxCapacity = &sS1PL
+var ScalingInstruction_TargetTrackingConfigurations = &sQ11H
+var ScalingInstruction_PredefinedLoadMetricSpecification = &sDbr0
+var ScalingInstruction_CustomizedLoadMetricSpecification = &ssMDR
+var ScalingInstruction_ScheduledActionBufferTime = &s0FNs
+var ScalingInstruction_PredictiveScalingMaxCapacityBehavior = &s30Ei
+var ScalingInstruction_PredictiveScalingMaxCapacityBuffer = &sRFdE
+var ScalingInstruction_PredictiveScalingMode = &sCKxQ
+var ScalingInstruction_ScalingPolicyUpdateBehavior = &sY0Qc
+var ScalingInstruction_DisableDynamicScaling = &sxH22
+
+var _ScalingInstructions = &syBpa
+var _ScalingInstructions_member = &sXzcS
+
+var ScalingMetricType = &sBJZk
+var ScalingMetricType_ASGAverageCPUUtilization = &s8keg
+var ScalingMetricType_ASGAverageNetworkIn = &shp9J
+var ScalingMetricType_ASGAverageNetworkOut = &sD0Z2
+var ScalingMetricType_DynamoDBReadCapacityUtilization = &sv3br
+var ScalingMetricType_DynamoDBWriteCapacityUtilization = &sEKpZ
+var ScalingMetricType_ECSServiceAverageCPUUtilization = &sYyWz
+var ScalingMetricType_ECSServiceAverageMemoryUtilization = &s1tRI
+var ScalingMetricType_ALBRequestCountPerTarget = &s0xYu
+var ScalingMetricType_RDSReaderAverageCPUUtilization = &sv5wx
+var ScalingMetricType_RDSReaderAverageDatabaseConnections = &sIsXm
+var ScalingMetricType_EC2SpotFleetRequestAverageCPUUtilization = &sW55U
+var ScalingMetricType_EC2SpotFleetRequestAverageNetworkIn = &sGcqy
+var ScalingMetricType_EC2SpotFleetRequestAverageNetworkOut = &sk8eW
+
+var ScalingPlan = &s5rWe
+var ScalingPlan_ScalingPlanName = &sxkv3
+var ScalingPlan_ScalingPlanVersion = &sNlip
+var ScalingPlan_ApplicationSource = &scOFM
+var ScalingPlan_ScalingInstructions = &sCjGa
+var ScalingPlan_StatusCode = &sGHMj
+var ScalingPlan_StatusMessage = &sS1cu
+var ScalingPlan_StatusStartTime = &sHtnF
+var ScalingPlan_CreationTime = &sberP
+
+var _ScalingPlanName = &sG2s9
+
+var _ScalingPlanNames = &svR1s
+var _ScalingPlanNames_member = &sLuAI
+
+var ScalingPlanResource = &sE1AW
+var ScalingPlanResource_ScalingPlanName = &st42L
+var ScalingPlanResource_ScalingPlanVersion = &skWE9
+var ScalingPlanResource_ServiceNamespace = &sI3qX
+var ScalingPlanResource_ResourceId = &sVy2L
+var ScalingPlanResource_ScalableDimension = &sIEUS
+var ScalingPlanResource_ScalingPolicies = &s5c9m
+var ScalingPlanResource_ScalingStatusCode = &siGRR
+var ScalingPlanResource_ScalingStatusMessage = &sUjyK
+
+var _ScalingPlanResources = &seUSl
+var _ScalingPlanResources_member = &sigfR
+
+var _ScalingPlans = &skq8K
+var _ScalingPlans_member = &s5KLc
+
+var ScalingPlanStatusCode = &symA7
+var ScalingPlanStatusCode_Active = &sn8uQ
+var ScalingPlanStatusCode_ActiveWithProblems = &sLTnL
+var ScalingPlanStatusCode_CreationInProgress = &sXzbz
+var ScalingPlanStatusCode_CreationFailed = &szeQ6
+var ScalingPlanStatusCode_DeletionInProgress = &suEms
+var ScalingPlanStatusCode_DeletionFailed = &sKmFn
+var ScalingPlanStatusCode_UpdateInProgress = &sS1s1
+var ScalingPlanStatusCode_UpdateFailed = &sEbRm
+
+var _ScalingPlanVersion = &spShn
+
+var _ScalingPolicies = &sID59
+var _ScalingPolicies_member = &sq0l3
+
+var ScalingPolicy = &sdUAJ
+var ScalingPolicy_PolicyName = &sOcPU
+var ScalingPolicy_PolicyType = &sVC3O
+var ScalingPolicy_TargetTrackingConfiguration = &sbLCS
+
+var ScalingPolicyUpdateBehavior = &sMO15
+var ScalingPolicyUpdateBehavior_KeepExternalPolicies = &sYDDI
+var ScalingPolicyUpdateBehavior_ReplaceExternalPolicies = &sHyhO
+
+var ScalingStatusCode = &siSod
+var ScalingStatusCode_Inactive = &sutWV
+var ScalingStatusCode_PartiallyActive = &s3J5f
+var ScalingStatusCode_Active = &sCLjc
+
+var _ScheduledActionBufferTime = &sHLbX
+
+var ServiceNamespace = &sSuyP
+var ServiceNamespace_AUTOSCALING = &sPBQE
+var ServiceNamespace_ECS = &sYkhA
+var ServiceNamespace_EC2 = &suuZa
+var ServiceNamespace_RDS = &sBFGw
+var ServiceNamespace_DYNAMODB = &sX4TD
+
+var TagFilter = &sANKQ
+var TagFilter_Key = &s4PXP
+var TagFilter_Values = &sOSLD
+
+var _TagFilters = &sTEj8
+var _TagFilters_member = &sqfJS
+
+var _TagValues = &svlfW
+var _TagValues_member = &sn2zU
+
+var TargetTrackingConfiguration = &sGNMT
+var TargetTrackingConfiguration_PredefinedScalingMetricSpecification = &setz0
+var TargetTrackingConfiguration_CustomizedScalingMetricSpecification = &sccu5
+var TargetTrackingConfiguration_TargetValue = &slU1b
+var TargetTrackingConfiguration_DisableScaleIn = &sONF7
+var TargetTrackingConfiguration_ScaleOutCooldown = &sv1P1
+var TargetTrackingConfiguration_ScaleInCooldown = &scbeq
+var TargetTrackingConfiguration_EstimatedInstanceWarmup = &sGnMK
+
+var _TargetTrackingConfigurations = &s4sYF
+var _TargetTrackingConfigurations_member = &sSsJs
+
+var _TimestampType = &svDoG
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _XmlString = &sQWlj
+
+var _XmlStringMaxLen128 = &s34i4
+
+var _XmlStringMaxLen256 = &sPOEP
+
+var CreateScalingPlanRequest = &srhCm
+var CreateScalingPlanRequest_ScalingPlanName = &sf8ag
+var CreateScalingPlanRequest_ApplicationSource = &s2nr0
+var CreateScalingPlanRequest_ScalingInstructions = &sEsFi
+
+var CreateScalingPlanResponse = &s0XDm
+var CreateScalingPlanResponse_ScalingPlanVersion = &sbMlx
+
+var DeleteScalingPlanRequest = &sAxHp
+var DeleteScalingPlanRequest_ScalingPlanName = &siMcW
+var DeleteScalingPlanRequest_ScalingPlanVersion = &sqSnD
+
+var DeleteScalingPlanResponse = &sYGaI
+
+var DescribeScalingPlanResourcesRequest = &sOzLR
+var DescribeScalingPlanResourcesRequest_ScalingPlanName = &sxcrc
+var DescribeScalingPlanResourcesRequest_ScalingPlanVersion = &s8ICh
+var DescribeScalingPlanResourcesRequest_MaxResults = &s7UCb
+var DescribeScalingPlanResourcesRequest_NextToken = &sw4RN
+
+var DescribeScalingPlanResourcesResponse = &sR8DG
+var DescribeScalingPlanResourcesResponse_ScalingPlanResources = &soom5
+var DescribeScalingPlanResourcesResponse_NextToken = &sk9uD
+
+var DescribeScalingPlansRequest = &sybas
+var DescribeScalingPlansRequest_ScalingPlanNames = &s0nWg
+var DescribeScalingPlansRequest_ScalingPlanVersion = &sJ9is
+var DescribeScalingPlansRequest_ApplicationSources = &sJowr
+var DescribeScalingPlansRequest_MaxResults = &sQFFy
+var DescribeScalingPlansRequest_NextToken = &sBc3g
+
+var DescribeScalingPlansResponse = &sfizY
+var DescribeScalingPlansResponse_ScalingPlans = &sXPUu
+var DescribeScalingPlansResponse_NextToken = &sUXPc
+
+var GetScalingPlanResourceForecastDataRequest = &s9BIy
+var GetScalingPlanResourceForecastDataRequest_ScalingPlanName = &sJqZg
+var GetScalingPlanResourceForecastDataRequest_ScalingPlanVersion = &sJzp9
+var GetScalingPlanResourceForecastDataRequest_ServiceNamespace = &sxSmG
+var GetScalingPlanResourceForecastDataRequest_ResourceId = &sRAoA
+var GetScalingPlanResourceForecastDataRequest_ScalableDimension = &s7F7N
+var GetScalingPlanResourceForecastDataRequest_ForecastDataType = &spSOj
+var GetScalingPlanResourceForecastDataRequest_StartTime = &sSkPV
+var GetScalingPlanResourceForecastDataRequest_EndTime = &s5vBY
+
+var GetScalingPlanResourceForecastDataResponse = &sIXrS
+var GetScalingPlanResourceForecastDataResponse_Datapoints = &sWmkw
+
+var UpdateScalingPlanRequest = &sTTFj
+var UpdateScalingPlanRequest_ScalingPlanName = &s0uSC
+var UpdateScalingPlanRequest_ScalingPlanVersion = &s5bND
+var UpdateScalingPlanRequest_ApplicationSource = &snDsU
+var UpdateScalingPlanRequest_ScalingInstructions = &susBe
+
+var UpdateScalingPlanResponse = &s9G8X
+
+var AnyScaleScalingPlannerFrontendService = &smithy.ServiceSchema{Schema: &skKmz, Version: "2018-01-06"}

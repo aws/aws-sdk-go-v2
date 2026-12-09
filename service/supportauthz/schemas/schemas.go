@@ -7,890 +7,791 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateSupportPermit                                   smithy.SchemaExtensions
-	eDeleteSupportPermit                                   smithy.SchemaExtensions
-	eGetAction                                             smithy.SchemaExtensions
-	eGetSupportPermit                                      smithy.SchemaExtensions
-	eListActions                                           smithy.SchemaExtensions
-	eListSupportPermitRequests                             smithy.SchemaExtensions
-	eListSupportPermits                                    smithy.SchemaExtensions
-	eListTagsForResource                                   smithy.SchemaExtensions
-	eRejectSupportPermitRequest                            smithy.SchemaExtensions
-	eTagResource                                           smithy.SchemaExtensions
-	eUntagResource                                         smithy.SchemaExtensions
-	e_SupportAuthZ                                         smithy.SchemaExtensions
-	eAccessDeniedException                                 smithy.SchemaExtensions
-	eAccessDeniedException_message                         smithy.SchemaExtensions
-	e_Action                                               smithy.SchemaExtensions
-	e_ActionDescription                                    smithy.SchemaExtensions
-	e_Actions                                              smithy.SchemaExtensions
-	e_Actions_member                                       smithy.SchemaExtensions
-	eActionSet                                             smithy.SchemaExtensions
-	eActionSet_allActions                                  smithy.SchemaExtensions
-	eActionSet_actions                                     smithy.SchemaExtensions
-	e_ActionSummaries                                      smithy.SchemaExtensions
-	e_ActionSummaries_member                               smithy.SchemaExtensions
-	eActionSummary                                         smithy.SchemaExtensions
-	eActionSummary_action                                  smithy.SchemaExtensions
-	eActionSummary_service                                 smithy.SchemaExtensions
-	eActionSummary_description                             smithy.SchemaExtensions
-	e_Arn                                                  smithy.SchemaExtensions
-	e_ClientToken                                          smithy.SchemaExtensions
-	eCondition                                             smithy.SchemaExtensions
-	eCondition_allowAfter                                  smithy.SchemaExtensions
-	eCondition_allowBefore                                 smithy.SchemaExtensions
-	e_Conditions                                           smithy.SchemaExtensions
-	e_Conditions_member                                    smithy.SchemaExtensions
-	eConflictException                                     smithy.SchemaExtensions
-	eConflictException_message                             smithy.SchemaExtensions
-	eConflictException_resourceId                          smithy.SchemaExtensions
-	eConflictException_resourceType                        smithy.SchemaExtensions
-	e_Description                                          smithy.SchemaExtensions
-	eInternalServerException                               smithy.SchemaExtensions
-	eInternalServerException_message                       smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds             smithy.SchemaExtensions
-	e_KmsKeyArn                                            smithy.SchemaExtensions
-	e_MaxResults                                           smithy.SchemaExtensions
-	e_Name                                                 smithy.SchemaExtensions
-	e_NextToken                                            smithy.SchemaExtensions
-	ePermit                                                smithy.SchemaExtensions
-	ePermit_actions                                        smithy.SchemaExtensions
-	ePermit_resources                                      smithy.SchemaExtensions
-	ePermit_conditions                                     smithy.SchemaExtensions
-	e_RequestArn                                           smithy.SchemaExtensions
-	e_Resource                                             smithy.SchemaExtensions
-	eResourceNotFoundException                             smithy.SchemaExtensions
-	eResourceNotFoundException_message                     smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                  smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                smithy.SchemaExtensions
-	e_Resources                                            smithy.SchemaExtensions
-	e_Resources_member                                     smithy.SchemaExtensions
-	eResourceSet                                           smithy.SchemaExtensions
-	eResourceSet_allResourcesInRegion                      smithy.SchemaExtensions
-	eResourceSet_resources                                 smithy.SchemaExtensions
-	e_Service                                              smithy.SchemaExtensions
-	eServiceQuotaExceededException                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId              smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType            smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode             smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode               smithy.SchemaExtensions
-	eSigningKeyInfo                                        smithy.SchemaExtensions
-	eSigningKeyInfo_kmsKey                                 smithy.SchemaExtensions
-	e_SupportCaseDisplayId                                 smithy.SchemaExtensions
-	e_SupportPermitIdentifier                              smithy.SchemaExtensions
-	eSupportPermitRequest                                  smithy.SchemaExtensions
-	eSupportPermitRequest_requestArn                       smithy.SchemaExtensions
-	eSupportPermitRequest_permit                           smithy.SchemaExtensions
-	eSupportPermitRequest_supportCaseDisplayId             smithy.SchemaExtensions
-	eSupportPermitRequest_status                           smithy.SchemaExtensions
-	eSupportPermitRequest_createdAt                        smithy.SchemaExtensions
-	eSupportPermitRequest_updatedAt                        smithy.SchemaExtensions
-	e_SupportPermitRequests                                smithy.SchemaExtensions
-	e_SupportPermitRequests_member                         smithy.SchemaExtensions
-	eSupportPermitRequestStatus                            smithy.SchemaExtensions
-	eSupportPermitRequestStatus_PENDING                    smithy.SchemaExtensions
-	eSupportPermitRequestStatus_ACCEPTED                   smithy.SchemaExtensions
-	eSupportPermitRequestStatus_REJECTED                   smithy.SchemaExtensions
-	eSupportPermitRequestStatus_CANCELLED                  smithy.SchemaExtensions
-	eSupportPermitStatus                                   smithy.SchemaExtensions
-	eSupportPermitStatus_ACTIVE                            smithy.SchemaExtensions
-	eSupportPermitStatus_INACTIVE                          smithy.SchemaExtensions
-	eSupportPermitStatus_DELETING                          smithy.SchemaExtensions
-	e_SupportPermitStatuses                                smithy.SchemaExtensions
-	e_SupportPermitStatuses_member                         smithy.SchemaExtensions
-	e_SupportPermitSummaries                               smithy.SchemaExtensions
-	e_SupportPermitSummaries_member                        smithy.SchemaExtensions
-	eSupportPermitSummary                                  smithy.SchemaExtensions
-	eSupportPermitSummary_name                             smithy.SchemaExtensions
-	eSupportPermitSummary_arn                              smithy.SchemaExtensions
-	eSupportPermitSummary_permit                           smithy.SchemaExtensions
-	eSupportPermitSummary_status                           smithy.SchemaExtensions
-	eSupportPermitSummary_signingKeyInfo                   smithy.SchemaExtensions
-	eSupportPermitSummary_createdAt                        smithy.SchemaExtensions
-	eSupportPermitSummary_supportCaseDisplayId             smithy.SchemaExtensions
-	e_TagKey                                               smithy.SchemaExtensions
-	e_TagKeyList                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                    smithy.SchemaExtensions
-	e_Tags                                                 smithy.SchemaExtensions
-	e_Tags_key                                             smithy.SchemaExtensions
-	e_Tags_value                                           smithy.SchemaExtensions
-	e_TagValue                                             smithy.SchemaExtensions
-	eThrottlingException                                   smithy.SchemaExtensions
-	eThrottlingException_message                           smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                 smithy.SchemaExtensions
-	eValidationException                                   smithy.SchemaExtensions
-	eValidationException_message                           smithy.SchemaExtensions
-	eValidationException_fieldList                         smithy.SchemaExtensions
-	eValidationExceptionField                              smithy.SchemaExtensions
-	eValidationExceptionField_path                         smithy.SchemaExtensions
-	eValidationExceptionField_message                      smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                         smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                  smithy.SchemaExtensions
-	eCreateSupportPermitInput                              smithy.SchemaExtensions
-	eCreateSupportPermitInput_permit                       smithy.SchemaExtensions
-	eCreateSupportPermitInput_name                         smithy.SchemaExtensions
-	eCreateSupportPermitInput_description                  smithy.SchemaExtensions
-	eCreateSupportPermitInput_signingKeyInfo               smithy.SchemaExtensions
-	eCreateSupportPermitInput_supportCaseDisplayId         smithy.SchemaExtensions
-	eCreateSupportPermitInput_clientToken                  smithy.SchemaExtensions
-	eCreateSupportPermitInput_tags                         smithy.SchemaExtensions
-	eCreateSupportPermitOutput                             smithy.SchemaExtensions
-	eCreateSupportPermitOutput_name                        smithy.SchemaExtensions
-	eCreateSupportPermitOutput_arn                         smithy.SchemaExtensions
-	eCreateSupportPermitOutput_description                 smithy.SchemaExtensions
-	eCreateSupportPermitOutput_permit                      smithy.SchemaExtensions
-	eCreateSupportPermitOutput_status                      smithy.SchemaExtensions
-	eCreateSupportPermitOutput_signingKeyInfo              smithy.SchemaExtensions
-	eCreateSupportPermitOutput_createdAt                   smithy.SchemaExtensions
-	eCreateSupportPermitOutput_supportCaseDisplayId        smithy.SchemaExtensions
-	eCreateSupportPermitOutput_tags                        smithy.SchemaExtensions
-	eDeleteSupportPermitInput                              smithy.SchemaExtensions
-	eDeleteSupportPermitInput_supportPermitIdentifier      smithy.SchemaExtensions
-	eDeleteSupportPermitOutput                             smithy.SchemaExtensions
-	eDeleteSupportPermitOutput_name                        smithy.SchemaExtensions
-	eDeleteSupportPermitOutput_arn                         smithy.SchemaExtensions
-	eDeleteSupportPermitOutput_description                 smithy.SchemaExtensions
-	eDeleteSupportPermitOutput_permit                      smithy.SchemaExtensions
-	eDeleteSupportPermitOutput_status                      smithy.SchemaExtensions
-	eDeleteSupportPermitOutput_signingKeyInfo              smithy.SchemaExtensions
-	eDeleteSupportPermitOutput_createdAt                   smithy.SchemaExtensions
-	eDeleteSupportPermitOutput_supportCaseDisplayId        smithy.SchemaExtensions
-	eGetActionInput                                        smithy.SchemaExtensions
-	eGetActionInput_action                                 smithy.SchemaExtensions
-	eGetActionOutput                                       smithy.SchemaExtensions
-	eGetActionOutput_action                                smithy.SchemaExtensions
-	eGetActionOutput_service                               smithy.SchemaExtensions
-	eGetActionOutput_description                           smithy.SchemaExtensions
-	eGetSupportPermitInput                                 smithy.SchemaExtensions
-	eGetSupportPermitInput_supportPermitIdentifier         smithy.SchemaExtensions
-	eGetSupportPermitOutput                                smithy.SchemaExtensions
-	eGetSupportPermitOutput_name                           smithy.SchemaExtensions
-	eGetSupportPermitOutput_arn                            smithy.SchemaExtensions
-	eGetSupportPermitOutput_description                    smithy.SchemaExtensions
-	eGetSupportPermitOutput_permit                         smithy.SchemaExtensions
-	eGetSupportPermitOutput_status                         smithy.SchemaExtensions
-	eGetSupportPermitOutput_signingKeyInfo                 smithy.SchemaExtensions
-	eGetSupportPermitOutput_createdAt                      smithy.SchemaExtensions
-	eGetSupportPermitOutput_supportCaseDisplayId           smithy.SchemaExtensions
-	eGetSupportPermitOutput_tags                           smithy.SchemaExtensions
-	eListActionsInput                                      smithy.SchemaExtensions
-	eListActionsInput_nextToken                            smithy.SchemaExtensions
-	eListActionsInput_maxResults                           smithy.SchemaExtensions
-	eListActionsInput_service                              smithy.SchemaExtensions
-	eListActionsOutput                                     smithy.SchemaExtensions
-	eListActionsOutput_actionSummaries                     smithy.SchemaExtensions
-	eListActionsOutput_nextToken                           smithy.SchemaExtensions
-	eListSupportPermitRequestsInput                        smithy.SchemaExtensions
-	eListSupportPermitRequestsInput_nextToken              smithy.SchemaExtensions
-	eListSupportPermitRequestsInput_maxResults             smithy.SchemaExtensions
-	eListSupportPermitRequestsInput_supportCaseDisplayId   smithy.SchemaExtensions
-	eListSupportPermitRequestsOutput                       smithy.SchemaExtensions
-	eListSupportPermitRequestsOutput_supportPermitRequests smithy.SchemaExtensions
-	eListSupportPermitRequestsOutput_nextToken             smithy.SchemaExtensions
-	eListSupportPermitsInput                               smithy.SchemaExtensions
-	eListSupportPermitsInput_nextToken                     smithy.SchemaExtensions
-	eListSupportPermitsInput_maxResults                    smithy.SchemaExtensions
-	eListSupportPermitsInput_supportPermitStatuses         smithy.SchemaExtensions
-	eListSupportPermitsOutput                              smithy.SchemaExtensions
-	eListSupportPermitsOutput_supportPermits               smithy.SchemaExtensions
-	eListSupportPermitsOutput_nextToken                    smithy.SchemaExtensions
-	eListTagsForResourceInput                              smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                  smithy.SchemaExtensions
-	eListTagsForResourceOutput                             smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                        smithy.SchemaExtensions
-	eRejectSupportPermitRequestInput                       smithy.SchemaExtensions
-	eRejectSupportPermitRequestInput_requestArn            smithy.SchemaExtensions
-	eRejectSupportPermitRequestOutput                      smithy.SchemaExtensions
-	eRejectSupportPermitRequestOutput_requestArn           smithy.SchemaExtensions
-	eTagResourceInput                                      smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                          smithy.SchemaExtensions
-	eTagResourceInput_tags                                 smithy.SchemaExtensions
-	eTagResourceOutput                                     smithy.SchemaExtensions
-	eUntagResourceInput                                    smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                        smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                            smithy.SchemaExtensions
-	eUntagResourceOutput                                   smithy.SchemaExtensions
+const ns = "com.amazonaws.supportauthz"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateSupportPermit              = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "CreateSupportPermit"}
-	iDeleteSupportPermit              = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "DeleteSupportPermit"}
-	iGetAction                        = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "GetAction"}
-	iGetSupportPermit                 = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "GetSupportPermit"}
-	iListActions                      = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListActions"}
-	iListSupportPermitRequests        = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListSupportPermitRequests"}
-	iListSupportPermits               = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListSupportPermits"}
-	iListTagsForResource              = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListTagsForResource"}
-	iRejectSupportPermitRequest       = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "RejectSupportPermitRequest"}
-	iTagResource                      = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "TagResource"}
-	iUntagResource                    = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "UntagResource"}
-	i_SupportAuthZ                    = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SupportAuthZ"}
-	iAccessDeniedException            = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "AccessDeniedException"}
-	i_Action                          = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Action"}
-	i_ActionDescription               = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ActionDescription"}
-	i_Actions                         = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Actions"}
-	iActionSet                        = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ActionSet"}
-	i_ActionSummaries                 = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ActionSummaries"}
-	iActionSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ActionSummary"}
-	i_Arn                             = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Arn"}
-	i_ClientToken                     = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ClientToken"}
-	iCondition                        = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Condition"}
-	i_Conditions                      = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Conditions"}
-	iConflictException                = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ConflictException"}
-	i_Description                     = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Description"}
-	iInternalServerException          = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "InternalServerException"}
-	i_KmsKeyArn                       = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "KmsKeyArn"}
-	i_MaxResults                      = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "MaxResults"}
-	i_Name                            = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Name"}
-	i_NextToken                       = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "NextToken"}
-	iPermit                           = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Permit"}
-	i_RequestArn                      = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "RequestArn"}
-	i_Resource                        = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Resource"}
-	iResourceNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ResourceNotFoundException"}
-	i_Resources                       = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Resources"}
-	iResourceSet                      = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ResourceSet"}
-	i_Service                         = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Service"}
-	iServiceQuotaExceededException    = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ServiceQuotaExceededException"}
-	iSigningKeyInfo                   = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SigningKeyInfo"}
-	i_SupportCaseDisplayId            = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SupportCaseDisplayId"}
-	i_SupportPermitIdentifier         = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SupportPermitIdentifier"}
-	iSupportPermitRequest             = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SupportPermitRequest"}
-	i_SupportPermitRequests           = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SupportPermitRequests"}
-	iSupportPermitRequestStatus       = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SupportPermitRequestStatus"}
-	iSupportPermitStatus              = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SupportPermitStatus"}
-	i_SupportPermitStatuses           = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SupportPermitStatuses"}
-	i_SupportPermitSummaries          = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SupportPermitSummaries"}
-	iSupportPermitSummary             = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "SupportPermitSummary"}
-	i_TagKey                          = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "TagKey"}
-	i_TagKeyList                      = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "TagKeyList"}
-	i_Tags                            = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "Tags"}
-	i_TagValue                        = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "TagValue"}
-	iThrottlingException              = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ThrottlingException"}
-	iValidationException              = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ValidationException"}
-	iValidationExceptionField         = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList    = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ValidationExceptionFieldList"}
-	iCreateSupportPermitInput         = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "CreateSupportPermitInput"}
-	iCreateSupportPermitOutput        = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "CreateSupportPermitOutput"}
-	iDeleteSupportPermitInput         = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "DeleteSupportPermitInput"}
-	iDeleteSupportPermitOutput        = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "DeleteSupportPermitOutput"}
-	iGetActionInput                   = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "GetActionInput"}
-	iGetActionOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "GetActionOutput"}
-	iGetSupportPermitInput            = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "GetSupportPermitInput"}
-	iGetSupportPermitOutput           = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "GetSupportPermitOutput"}
-	iListActionsInput                 = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListActionsInput"}
-	iListActionsOutput                = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListActionsOutput"}
-	iListSupportPermitRequestsInput   = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListSupportPermitRequestsInput"}
-	iListSupportPermitRequestsOutput  = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListSupportPermitRequestsOutput"}
-	iListSupportPermitsInput          = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListSupportPermitsInput"}
-	iListSupportPermitsOutput         = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListSupportPermitsOutput"}
-	iListTagsForResourceInput         = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput        = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "ListTagsForResourceOutput"}
-	iRejectSupportPermitRequestInput  = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "RejectSupportPermitRequestInput"}
-	iRejectSupportPermitRequestOutput = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "RejectSupportPermitRequestOutput"}
-	iTagResourceInput                 = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "TagResourceInput"}
-	iTagResourceOutput                = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "TagResourceOutput"}
-	iUntagResourceInput               = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "UntagResourceInput"}
-	iUntagResourceOutput              = smithy.ShapeName{Namespace: "com.amazonaws.supportauthz", Name: "UntagResourceOutput"}
-	pString                           = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var elHUw,
+	e5gtR,
+	e2J0a,
+	ea3Dz,
+	eYcsb,
+	epesS,
+	eDKbO,
+	eM9Sf,
+	eJS7o,
+	eTF9d,
+	edZFM,
+	evCmi,
+	erhKV, eeVOu,
+	emxr0,
+	eIdra,
+	e8nBZ, eoGLT,
+	eba2s, e9Gml, e95cG,
+	e6FzF, eWmsz,
+	edD25, eAjUK, eTsfy, eWbjl,
+	ec9eP,
+	eMQq9,
+	erMfe, exjV3, eB2ZV,
+	exsLj, exfAw,
+	erXRE, eXdI4, euFRI, erLQn,
+	eaKgY,
+	ew1MU, eFXmQ, eYgVK,
+	eNyb9,
+	eXYwW,
+	eLDAO,
+	eEW8R,
+	eI7TY, e6DAh, ebXKd, e5zyl,
+	eY2Sj,
+	eyLCJ,
+	evunP, ezfzD, eZmpz, eG52Y,
+	esDox, enxlv,
+	er0AV, ePGo4, eQneE,
+	eOT2R,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eC98C, eICRD,
+	ee2KE,
+	eV3J7,
+	ejTXK, e8sS8, eBtVS, eSOAo, eyvN5, eBZIQ, eN6oX,
+	eSaPt, ejlY4,
+	e2BUk, eHngS, eI3rn, eEke6, et2X4,
+	eFEyY, efvwV, eT0J6, eIoCn,
+	eE8Og, eFsto,
+	ePN2n, ejhsr,
+	eFgjW, eyL0z, e1f6h, eB0wY, eYaRW, eoCg5, e3wr5, eJPKk,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eOkKV, eJb8b, ezMF9,
+	eOfYK, eCVAt, egzqr,
+	eaupK, eOi8Z, efV2R,
+	ein10, efRly,
+	eogQX, eZNku, e3hqf, eEQaR, eKpTa, e1Whp, eO62c, eHbrQ,
+	eWYXG, eubZT, evI2v, eoy62, euS25, ec81U, ec3X3, e9XSR, ePjXk, emY0C,
+	etEVB, e4jkB,
+	eCrbH, egA6A, eulcw, evnMc, efOQj, eftlp, eU33x, edIhU, eZjT1,
+	eQLTB, e41br,
+	e1vcZ, ezrHs, eJNzb, esPyP,
+	eFtYb, ejA9G,
+	emKnV, e9ws7, eG4ry, ehXGV, eJFeO, ek1lv, eA2MD, ewNcX, eNEUk, eNnQd,
+	e7Ttk, egAJU, eVuAM, eSvRa,
+	eZKD5, eIAuN, emZ9m,
+	e98i4, e55qK, eUZlT, eTbRX,
+	eYrPt, eToH0, eLVLa,
+	eUCRz, exuTp, eY95D, e4pqy,
+	eGe7h, edgoy, eSZyM,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	elBD6, epFew,
+	eCTlb, e5BU0,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6 smithy.SchemaExtensions
+
+var ilHUw = n("CreateSupportPermit")
+var i5gtR = n("DeleteSupportPermit")
+var i2J0a = n("GetAction")
+var ia3Dz = n("GetSupportPermit")
+var iYcsb = n("ListActions")
+var ipesS = n("ListSupportPermitRequests")
+var iDKbO = n("ListSupportPermits")
+var iM9Sf = n("ListTagsForResource")
+var iJS7o = n("RejectSupportPermitRequest")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ivCmi = n("SupportAuthZ")
+var irhKV = n("AccessDeniedException")
+var imxr0 = n("Action")
+var iIdra = n("ActionDescription")
+var i8nBZ = n("Actions")
+var iba2s = n("ActionSet")
+var i6FzF = n("ActionSummaries")
+var idD25 = n("ActionSummary")
+var ic9eP = n("Arn")
+var iMQq9 = n("ClientToken")
+var irMfe = n("Condition")
+var ixsLj = n("Conditions")
+var irXRE = n("ConflictException")
+var iaKgY = n("Description")
+var iw1MU = n("InternalServerException")
+var iNyb9 = n("KmsKeyArn")
+var iXYwW = n("MaxResults")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var iI7TY = n("Permit")
+var iY2Sj = n("RequestArn")
+var iyLCJ = n("Resource")
+var ivunP = n("ResourceNotFoundException")
+var isDox = n("Resources")
+var ir0AV = n("ResourceSet")
+var iOT2R = n("Service")
+var i0a0b = n("ServiceQuotaExceededException")
+var iC98C = n("SigningKeyInfo")
+var ie2KE = n("SupportCaseDisplayId")
+var iV3J7 = n("SupportPermitIdentifier")
+var ijTXK = n("SupportPermitRequest")
+var iSaPt = n("SupportPermitRequests")
+var i2BUk = n("SupportPermitRequestStatus")
+var iFEyY = n("SupportPermitStatus")
+var iE8Og = n("SupportPermitStatuses")
+var iPN2n = n("SupportPermitSummaries")
+var iFgjW = n("SupportPermitSummary")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iogQX = n("CreateSupportPermitInput")
+var iWYXG = n("CreateSupportPermitOutput")
+var itEVB = n("DeleteSupportPermitInput")
+var iCrbH = n("DeleteSupportPermitOutput")
+var iQLTB = n("GetActionInput")
+var i1vcZ = n("GetActionOutput")
+var iFtYb = n("GetSupportPermitInput")
+var imKnV = n("GetSupportPermitOutput")
+var i7Ttk = n("ListActionsInput")
+var iZKD5 = n("ListActionsOutput")
+var i98i4 = n("ListSupportPermitRequestsInput")
+var iYrPt = n("ListSupportPermitRequestsOutput")
+var iUCRz = n("ListSupportPermitsInput")
+var iGe7h = n("ListSupportPermitsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var ilBD6 = n("RejectSupportPermitRequestInput")
+var iCTlb = n("RejectSupportPermitRequestOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/support-permits",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/support-permits/{supportPermitIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/actions/{action}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/support-permits/{supportPermitIdentifier}",
+	URI:  "/actions/{action}",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/actions",
+	URI:  "/support-permits/{supportPermitIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/support-permit-requests",
+	URI:  "/actions",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/support-permits",
+	URI:  "/support-permit-requests",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/support-permits",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/support-permit-requests/{requestArn}/reject",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "service"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "supportCaseDisplayId"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "supportPermitStatuses"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "service"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "supportCaseDisplayId"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "supportPermitStatuses"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_Actions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Actions_member}}
-var mActionSet = smithy.SchemaMembers{List: []*smithy.Schema{&sActionSet_allActions, &sActionSet_actions}}
-var m_ActionSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActionSummaries_member}}
-var mActionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sActionSummary_action, &sActionSummary_service, &sActionSummary_description}}
-var mCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sCondition_allowAfter, &sCondition_allowBefore}}
-var m_Conditions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Conditions_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mPermit = smithy.SchemaMembers{List: []*smithy.Schema{&sPermit_actions, &sPermit_resources, &sPermit_conditions}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var m_Resources = smithy.SchemaMembers{List: []*smithy.Schema{&s_Resources_member}}
-var mResourceSet = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceSet_allResourcesInRegion, &sResourceSet_resources}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mSigningKeyInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningKeyInfo_kmsKey}}
-var mSupportPermitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportPermitRequest_requestArn, &sSupportPermitRequest_permit, &sSupportPermitRequest_supportCaseDisplayId, &sSupportPermitRequest_status, &sSupportPermitRequest_createdAt, &sSupportPermitRequest_updatedAt}}
-var m_SupportPermitRequests = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupportPermitRequests_member}}
-var mSupportPermitRequestStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportPermitRequestStatus_PENDING, &sSupportPermitRequestStatus_ACCEPTED, &sSupportPermitRequestStatus_REJECTED, &sSupportPermitRequestStatus_CANCELLED}}
-var mSupportPermitStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportPermitStatus_ACTIVE, &sSupportPermitStatus_INACTIVE, &sSupportPermitStatus_DELETING}}
-var m_SupportPermitStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupportPermitStatuses_member}}
-var m_SupportPermitSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupportPermitSummaries_member}}
-var mSupportPermitSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportPermitSummary_name, &sSupportPermitSummary_arn, &sSupportPermitSummary_permit, &sSupportPermitSummary_status, &sSupportPermitSummary_signingKeyInfo, &sSupportPermitSummary_createdAt, &sSupportPermitSummary_supportCaseDisplayId}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_path, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mCreateSupportPermitInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSupportPermitInput_permit, &sCreateSupportPermitInput_name, &sCreateSupportPermitInput_description, &sCreateSupportPermitInput_signingKeyInfo, &sCreateSupportPermitInput_supportCaseDisplayId, &sCreateSupportPermitInput_clientToken, &sCreateSupportPermitInput_tags}}
-var mCreateSupportPermitOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSupportPermitOutput_name, &sCreateSupportPermitOutput_arn, &sCreateSupportPermitOutput_description, &sCreateSupportPermitOutput_permit, &sCreateSupportPermitOutput_status, &sCreateSupportPermitOutput_signingKeyInfo, &sCreateSupportPermitOutput_createdAt, &sCreateSupportPermitOutput_supportCaseDisplayId, &sCreateSupportPermitOutput_tags}, Hash: &hCreateSupportPermitOutput}
-var mDeleteSupportPermitInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSupportPermitInput_supportPermitIdentifier}}
-var mDeleteSupportPermitOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSupportPermitOutput_name, &sDeleteSupportPermitOutput_arn, &sDeleteSupportPermitOutput_description, &sDeleteSupportPermitOutput_permit, &sDeleteSupportPermitOutput_status, &sDeleteSupportPermitOutput_signingKeyInfo, &sDeleteSupportPermitOutput_createdAt, &sDeleteSupportPermitOutput_supportCaseDisplayId}}
-var mGetActionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetActionInput_action}}
-var mGetActionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetActionOutput_action, &sGetActionOutput_service, &sGetActionOutput_description}}
-var mGetSupportPermitInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSupportPermitInput_supportPermitIdentifier}}
-var mGetSupportPermitOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSupportPermitOutput_name, &sGetSupportPermitOutput_arn, &sGetSupportPermitOutput_description, &sGetSupportPermitOutput_permit, &sGetSupportPermitOutput_status, &sGetSupportPermitOutput_signingKeyInfo, &sGetSupportPermitOutput_createdAt, &sGetSupportPermitOutput_supportCaseDisplayId, &sGetSupportPermitOutput_tags}, Hash: &hGetSupportPermitOutput}
-var mListActionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListActionsInput_nextToken, &sListActionsInput_maxResults, &sListActionsInput_service}}
-var mListActionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListActionsOutput_actionSummaries, &sListActionsOutput_nextToken}}
-var mListSupportPermitRequestsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSupportPermitRequestsInput_nextToken, &sListSupportPermitRequestsInput_maxResults, &sListSupportPermitRequestsInput_supportCaseDisplayId}}
-var mListSupportPermitRequestsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSupportPermitRequestsOutput_supportPermitRequests, &sListSupportPermitRequestsOutput_nextToken}}
-var mListSupportPermitsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSupportPermitsInput_nextToken, &sListSupportPermitsInput_maxResults, &sListSupportPermitsInput_supportPermitStatuses}}
-var mListSupportPermitsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSupportPermitsOutput_supportPermits, &sListSupportPermitsOutput_nextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mRejectSupportPermitRequestInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectSupportPermitRequestInput_requestArn}}
-var mRejectSupportPermitRequestOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectSupportPermitRequestOutput_requestArn}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
+var mrhKV = l(&seVOu)
+var m8nBZ = l(&soGLT)
+var mba2s = l(&s9Gml, &s95cG)
+var m6FzF = l(&sWmsz)
+var mdD25 = l(&sAjUK, &sTsfy, &sWbjl)
+var mrMfe = l(&sxjV3, &sB2ZV)
+var mxsLj = l(&sxfAw)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mI7TY = l(&s6DAh, &sbXKd, &s5zyl)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var msDox = l(&snxlv)
+var mr0AV = l(&sPGo4, &sQneE)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mC98C = l(&sICRD)
+var mjTXK = l(&s8sS8, &sBtVS, &sSOAo, &syvN5, &sBZIQ, &sN6oX)
+var mSaPt = l(&sjlY4)
+var m2BUk = l(&sHngS, &sI3rn, &sEke6, &st2X4)
+var mFEyY = l(&sfvwV, &sT0J6, &sIoCn)
+var mE8Og = l(&sFsto)
+var mPN2n = l(&sjhsr)
+var mFgjW = l(&syL0z, &s1f6h, &sB0wY, &sYaRW, &soCg5, &s3wr5, &sJPKk)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = l(&sJb8b, &szMF9)
+var mOfYK = l(&sCVAt, &sgzqr)
+var maupK = l(&sOi8Z, &sfV2R)
+var min10 = l(&sfRly)
+var mogQX = l(&sZNku, &s3hqf, &sEQaR, &sKpTa, &s1Whp, &sO62c, &sHbrQ)
+var mWYXG = lh(&hWYXG, &subZT, &svI2v, &soy62, &suS25, &sc81U, &sc3X3, &s9XSR, &sPjXk, &smY0C)
+var mtEVB = l(&s4jkB)
+var mCrbH = l(&sgA6A, &sulcw, &svnMc, &sfOQj, &sftlp, &sU33x, &sdIhU, &sZjT1)
+var mQLTB = l(&s41br)
+var m1vcZ = l(&szrHs, &sJNzb, &ssPyP)
+var mFtYb = l(&sjA9G)
+var mmKnV = lh(&hmKnV, &s9ws7, &sG4ry, &shXGV, &sJFeO, &sk1lv, &sA2MD, &swNcX, &sNEUk, &sNnQd)
+var m7Ttk = l(&sgAJU, &sVuAM, &sSvRa)
+var mZKD5 = l(&sIAuN, &smZ9m)
+var m98i4 = l(&s55qK, &sUZlT, &sTbRX)
+var mYrPt = l(&sToH0, &sLVLa)
+var mUCRz = l(&sxuTp, &sY95D, &s4pqy)
+var mGe7h = l(&sdgoy, &sSZyM)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mlBD6 = l(&spFew)
+var mCTlb = l(&s5BU0)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
 
-var hCreateSupportPermitOutput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hWYXG = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	3, 2, 0, 0, 5, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 7, 4, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 8, 0, 1,
 }}
-var hGetSupportPermitOutput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hmKnV = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	3, 2, 0, 0, 5, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 7, 4, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 8, 0, 1,
 }}
 
-var sCreateSupportPermit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSupportPermit, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateSupportPermit})
-var sDeleteSupportPermit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSupportPermit, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSupportPermit})
-var sGetAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAction, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetAction})
-var sGetSupportPermit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSupportPermit, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetSupportPermit})
-var sListActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActions, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListActions})
-var sListSupportPermitRequests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportPermitRequests, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListSupportPermitRequests})
-var sListSupportPermits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportPermits, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListSupportPermits})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRejectSupportPermitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectSupportPermitRequest, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eRejectSupportPermitRequest})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_SupportAuthZ = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportAuthZ, Type: smithy.ShapeTypeService, Ext: &e_SupportAuthZ})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_Action = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Action, Type: smithy.ShapeTypeString, Ext: &e_Action})
-var s_ActionDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionDescription, Type: smithy.ShapeTypeString, Ext: &e_ActionDescription})
-var s_Actions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Actions, Members: &m_Actions, Type: smithy.ShapeTypeList, Ext: &e_Actions})
-var s_Actions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Action, Type: smithy.ShapeTypeString, Ext: &e_Actions_member})
-var sActionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionSet, Members: &mActionSet, Type: smithy.ShapeTypeUnion, Ext: &eActionSet})
-var sActionSet_allActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allActions", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionSet_allActions})
-var sActionSet_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_Actions, Members: &m_Actions, Type: smithy.ShapeTypeList, Ext: &eActionSet_actions})
-var s_ActionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionSummaries, Members: &m_ActionSummaries, Type: smithy.ShapeTypeList, Ext: &e_ActionSummaries})
-var s_ActionSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iActionSummary, Members: &mActionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ActionSummaries_member})
-var sActionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionSummary, Members: &mActionSummary, Type: smithy.ShapeTypeStructure, Ext: &eActionSummary})
-var sActionSummary_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_Action, Type: smithy.ShapeTypeString, Ext: &eActionSummary_action})
-var sActionSummary_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &i_Service, Type: smithy.ShapeTypeString, Ext: &eActionSummary_service})
-var sActionSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ActionDescription, Type: smithy.ShapeTypeString, Ext: &eActionSummary_description})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCondition, Members: &mCondition, Type: smithy.ShapeTypeUnion, Ext: &eCondition})
-var sCondition_allowAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowAfter", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCondition_allowAfter})
-var sCondition_allowBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowBefore", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCondition_allowBefore})
-var s_Conditions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Conditions, Members: &m_Conditions, Type: smithy.ShapeTypeList, Ext: &e_Conditions})
-var s_Conditions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCondition, Members: &mCondition, Type: smithy.ShapeTypeUnion, Ext: &e_Conditions_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t14, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sPermit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermit, Members: &mPermit, Type: smithy.ShapeTypeStructure, Ext: &ePermit})
-var sPermit_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &iActionSet, Members: &mActionSet, Type: smithy.ShapeTypeUnion, Ext: &ePermit_actions})
-var sPermit_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &iResourceSet, Members: &mResourceSet, Type: smithy.ShapeTypeUnion, Ext: &ePermit_resources})
-var sPermit_conditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conditions", ID: &i_Conditions, Members: &m_Conditions, Type: smithy.ShapeTypeList, Ext: &ePermit_conditions})
-var s_RequestArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestArn, Type: smithy.ShapeTypeString, Ext: &e_RequestArn})
-var s_Resource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Resource, Type: smithy.ShapeTypeString, Ext: &e_Resource})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_Resources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Resources, Members: &m_Resources, Type: smithy.ShapeTypeList, Ext: &e_Resources})
-var s_Resources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Resource, Type: smithy.ShapeTypeString, Ext: &e_Resources_member})
-var sResourceSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceSet, Members: &mResourceSet, Type: smithy.ShapeTypeUnion, Ext: &eResourceSet})
-var sResourceSet_allResourcesInRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allResourcesInRegion", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceSet_allResourcesInRegion})
-var sResourceSet_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_Resources, Members: &m_Resources, Type: smithy.ShapeTypeList, Ext: &eResourceSet_resources})
-var s_Service = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Service, Type: smithy.ShapeTypeString, Ext: &e_Service})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sSigningKeyInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningKeyInfo, Members: &mSigningKeyInfo, Type: smithy.ShapeTypeUnion, Ext: &eSigningKeyInfo})
-var sSigningKeyInfo_kmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKey", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eSigningKeyInfo_kmsKey})
-var s_SupportCaseDisplayId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportCaseDisplayId, Type: smithy.ShapeTypeString, Ext: &e_SupportCaseDisplayId})
-var s_SupportPermitIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportPermitIdentifier, Type: smithy.ShapeTypeString, Ext: &e_SupportPermitIdentifier})
-var sSupportPermitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportPermitRequest, Members: &mSupportPermitRequest, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitRequest})
-var sSupportPermitRequest_requestArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestArn", ID: &i_RequestArn, Type: smithy.ShapeTypeString, Ext: &eSupportPermitRequest_requestArn})
-var sSupportPermitRequest_permit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permit", ID: &iPermit, Members: &mPermit, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitRequest_permit})
-var sSupportPermitRequest_supportCaseDisplayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportCaseDisplayId", ID: &i_SupportCaseDisplayId, Type: smithy.ShapeTypeString, Ext: &eSupportPermitRequest_supportCaseDisplayId})
-var sSupportPermitRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSupportPermitRequestStatus, Members: &mSupportPermitRequestStatus, Type: smithy.ShapeTypeEnum, Ext: &eSupportPermitRequest_status})
-var sSupportPermitRequest_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSupportPermitRequest_createdAt})
-var sSupportPermitRequest_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSupportPermitRequest_updatedAt})
-var s_SupportPermitRequests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportPermitRequests, Members: &m_SupportPermitRequests, Type: smithy.ShapeTypeList, Ext: &e_SupportPermitRequests})
-var s_SupportPermitRequests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSupportPermitRequest, Members: &mSupportPermitRequest, Type: smithy.ShapeTypeStructure, Ext: &e_SupportPermitRequests_member})
-var sSupportPermitRequestStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportPermitRequestStatus, Members: &mSupportPermitRequestStatus, Type: smithy.ShapeTypeEnum, Ext: &eSupportPermitRequestStatus})
-var sSupportPermitRequestStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitRequestStatus_PENDING})
-var sSupportPermitRequestStatus_ACCEPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCEPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitRequestStatus_ACCEPTED})
-var sSupportPermitRequestStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitRequestStatus_REJECTED})
-var sSupportPermitRequestStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitRequestStatus_CANCELLED})
-var sSupportPermitStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportPermitStatus, Members: &mSupportPermitStatus, Type: smithy.ShapeTypeEnum, Ext: &eSupportPermitStatus})
-var sSupportPermitStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitStatus_ACTIVE})
-var sSupportPermitStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitStatus_INACTIVE})
-var sSupportPermitStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitStatus_DELETING})
-var s_SupportPermitStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportPermitStatuses, Members: &m_SupportPermitStatuses, Type: smithy.ShapeTypeList, Ext: &e_SupportPermitStatuses})
-var s_SupportPermitStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSupportPermitStatus, Members: &mSupportPermitStatus, Type: smithy.ShapeTypeEnum, Ext: &e_SupportPermitStatuses_member})
-var s_SupportPermitSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportPermitSummaries, Members: &m_SupportPermitSummaries, Type: smithy.ShapeTypeList, Ext: &e_SupportPermitSummaries})
-var s_SupportPermitSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSupportPermitSummary, Members: &mSupportPermitSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SupportPermitSummaries_member})
-var sSupportPermitSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportPermitSummary, Members: &mSupportPermitSummary, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitSummary})
-var sSupportPermitSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eSupportPermitSummary_name})
-var sSupportPermitSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSupportPermitSummary_arn})
-var sSupportPermitSummary_permit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permit", ID: &iPermit, Members: &mPermit, Type: smithy.ShapeTypeStructure, Ext: &eSupportPermitSummary_permit})
-var sSupportPermitSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSupportPermitStatus, Members: &mSupportPermitStatus, Type: smithy.ShapeTypeEnum, Ext: &eSupportPermitSummary_status})
-var sSupportPermitSummary_signingKeyInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingKeyInfo", ID: &iSigningKeyInfo, Members: &mSigningKeyInfo, Type: smithy.ShapeTypeUnion, Ext: &eSupportPermitSummary_signingKeyInfo})
-var sSupportPermitSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSupportPermitSummary_createdAt})
-var sSupportPermitSummary_supportCaseDisplayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportCaseDisplayId", ID: &i_SupportCaseDisplayId, Type: smithy.ShapeTypeString, Ext: &eSupportPermitSummary_supportCaseDisplayId})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t14, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_path})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sCreateSupportPermitInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSupportPermitInput, Members: &mCreateSupportPermitInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSupportPermitInput})
-var sCreateSupportPermitInput_permit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permit", ID: &iPermit, Members: &mPermit, Type: smithy.ShapeTypeStructure, Ext: &eCreateSupportPermitInput_permit})
-var sCreateSupportPermitInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateSupportPermitInput_name})
-var sCreateSupportPermitInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateSupportPermitInput_description})
-var sCreateSupportPermitInput_signingKeyInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingKeyInfo", ID: &iSigningKeyInfo, Members: &mSigningKeyInfo, Type: smithy.ShapeTypeUnion, Ext: &eCreateSupportPermitInput_signingKeyInfo})
-var sCreateSupportPermitInput_supportCaseDisplayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportCaseDisplayId", ID: &i_SupportCaseDisplayId, Type: smithy.ShapeTypeString, Ext: &eCreateSupportPermitInput_supportCaseDisplayId})
-var sCreateSupportPermitInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateSupportPermitInput_clientToken})
-var sCreateSupportPermitInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateSupportPermitInput_tags})
-var sCreateSupportPermitOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSupportPermitOutput, Members: &mCreateSupportPermitOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSupportPermitOutput})
-var sCreateSupportPermitOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateSupportPermitOutput_name})
-var sCreateSupportPermitOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateSupportPermitOutput_arn})
-var sCreateSupportPermitOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateSupportPermitOutput_description})
-var sCreateSupportPermitOutput_permit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permit", ID: &iPermit, Members: &mPermit, Type: smithy.ShapeTypeStructure, Ext: &eCreateSupportPermitOutput_permit})
-var sCreateSupportPermitOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSupportPermitStatus, Members: &mSupportPermitStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateSupportPermitOutput_status})
-var sCreateSupportPermitOutput_signingKeyInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingKeyInfo", ID: &iSigningKeyInfo, Members: &mSigningKeyInfo, Type: smithy.ShapeTypeUnion, Ext: &eCreateSupportPermitOutput_signingKeyInfo})
-var sCreateSupportPermitOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSupportPermitOutput_createdAt})
-var sCreateSupportPermitOutput_supportCaseDisplayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportCaseDisplayId", ID: &i_SupportCaseDisplayId, Type: smithy.ShapeTypeString, Ext: &eCreateSupportPermitOutput_supportCaseDisplayId})
-var sCreateSupportPermitOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateSupportPermitOutput_tags})
-var sDeleteSupportPermitInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSupportPermitInput, Members: &mDeleteSupportPermitInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSupportPermitInput})
-var sDeleteSupportPermitInput_supportPermitIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportPermitIdentifier", ID: &i_Arn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDeleteSupportPermitInput_supportPermitIdentifier})
-var sDeleteSupportPermitOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSupportPermitOutput, Members: &mDeleteSupportPermitOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSupportPermitOutput})
-var sDeleteSupportPermitOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDeleteSupportPermitOutput_name})
-var sDeleteSupportPermitOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteSupportPermitOutput_arn})
-var sDeleteSupportPermitOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eDeleteSupportPermitOutput_description})
-var sDeleteSupportPermitOutput_permit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permit", ID: &iPermit, Members: &mPermit, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSupportPermitOutput_permit})
-var sDeleteSupportPermitOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSupportPermitStatus, Members: &mSupportPermitStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteSupportPermitOutput_status})
-var sDeleteSupportPermitOutput_signingKeyInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingKeyInfo", ID: &iSigningKeyInfo, Members: &mSigningKeyInfo, Type: smithy.ShapeTypeUnion, Ext: &eDeleteSupportPermitOutput_signingKeyInfo})
-var sDeleteSupportPermitOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeleteSupportPermitOutput_createdAt})
-var sDeleteSupportPermitOutput_supportCaseDisplayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportCaseDisplayId", ID: &i_SupportCaseDisplayId, Type: smithy.ShapeTypeString, Ext: &eDeleteSupportPermitOutput_supportCaseDisplayId})
-var sGetActionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetActionInput, Members: &mGetActionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetActionInput})
-var sGetActionInput_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_Action, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetActionInput_action})
-var sGetActionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetActionOutput, Members: &mGetActionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetActionOutput})
-var sGetActionOutput_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_Action, Type: smithy.ShapeTypeString, Ext: &eGetActionOutput_action})
-var sGetActionOutput_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &i_Service, Type: smithy.ShapeTypeString, Ext: &eGetActionOutput_service})
-var sGetActionOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ActionDescription, Type: smithy.ShapeTypeString, Ext: &eGetActionOutput_description})
-var sGetSupportPermitInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSupportPermitInput, Members: &mGetSupportPermitInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSupportPermitInput})
-var sGetSupportPermitInput_supportPermitIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportPermitIdentifier", ID: &i_SupportPermitIdentifier, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetSupportPermitInput_supportPermitIdentifier})
-var sGetSupportPermitOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSupportPermitOutput, Members: &mGetSupportPermitOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSupportPermitOutput})
-var sGetSupportPermitOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGetSupportPermitOutput_name})
-var sGetSupportPermitOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetSupportPermitOutput_arn})
-var sGetSupportPermitOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetSupportPermitOutput_description})
-var sGetSupportPermitOutput_permit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permit", ID: &iPermit, Members: &mPermit, Type: smithy.ShapeTypeStructure, Ext: &eGetSupportPermitOutput_permit})
-var sGetSupportPermitOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSupportPermitStatus, Members: &mSupportPermitStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetSupportPermitOutput_status})
-var sGetSupportPermitOutput_signingKeyInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingKeyInfo", ID: &iSigningKeyInfo, Members: &mSigningKeyInfo, Type: smithy.ShapeTypeUnion, Ext: &eGetSupportPermitOutput_signingKeyInfo})
-var sGetSupportPermitOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSupportPermitOutput_createdAt})
-var sGetSupportPermitOutput_supportCaseDisplayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportCaseDisplayId", ID: &i_SupportCaseDisplayId, Type: smithy.ShapeTypeString, Ext: &eGetSupportPermitOutput_supportCaseDisplayId})
-var sGetSupportPermitOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetSupportPermitOutput_tags})
-var sListActionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActionsInput, Members: &mListActionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListActionsInput})
-var sListActionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eListActionsInput_nextToken})
-var sListActionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &eListActionsInput_maxResults})
-var sListActionsInput_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &i_Service, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListActionsInput_service})
-var sListActionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActionsOutput, Members: &mListActionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListActionsOutput})
-var sListActionsOutput_actionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionSummaries", ID: &i_ActionSummaries, Members: &m_ActionSummaries, Type: smithy.ShapeTypeList, Ext: &eListActionsOutput_actionSummaries})
-var sListActionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListActionsOutput_nextToken})
-var sListSupportPermitRequestsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportPermitRequestsInput, Members: &mListSupportPermitRequestsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSupportPermitRequestsInput})
-var sListSupportPermitRequestsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eListSupportPermitRequestsInput_nextToken})
-var sListSupportPermitRequestsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &eListSupportPermitRequestsInput_maxResults})
-var sListSupportPermitRequestsInput_supportCaseDisplayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportCaseDisplayId", ID: &i_SupportCaseDisplayId, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListSupportPermitRequestsInput_supportCaseDisplayId})
-var sListSupportPermitRequestsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportPermitRequestsOutput, Members: &mListSupportPermitRequestsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSupportPermitRequestsOutput})
-var sListSupportPermitRequestsOutput_supportPermitRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportPermitRequests", ID: &i_SupportPermitRequests, Members: &m_SupportPermitRequests, Type: smithy.ShapeTypeList, Ext: &eListSupportPermitRequestsOutput_supportPermitRequests})
-var sListSupportPermitRequestsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSupportPermitRequestsOutput_nextToken})
-var sListSupportPermitsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportPermitsInput, Members: &mListSupportPermitsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSupportPermitsInput})
-var sListSupportPermitsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eListSupportPermitsInput_nextToken})
-var sListSupportPermitsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &eListSupportPermitsInput_maxResults})
-var sListSupportPermitsInput_supportPermitStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportPermitStatuses", ID: &i_SupportPermitStatuses, Members: &m_SupportPermitStatuses, Traits: &t24, Type: smithy.ShapeTypeList, Ext: &eListSupportPermitsInput_supportPermitStatuses})
-var sListSupportPermitsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportPermitsOutput, Members: &mListSupportPermitsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSupportPermitsOutput})
-var sListSupportPermitsOutput_supportPermits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportPermits", ID: &i_SupportPermitSummaries, Members: &m_SupportPermitSummaries, Type: smithy.ShapeTypeList, Ext: &eListSupportPermitsOutput_supportPermits})
-var sListSupportPermitsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSupportPermitsOutput_nextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_tags})
-var sRejectSupportPermitRequestInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectSupportPermitRequestInput, Members: &mRejectSupportPermitRequestInput, Type: smithy.ShapeTypeStructure, Ext: &eRejectSupportPermitRequestInput})
-var sRejectSupportPermitRequestInput_requestArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestArn", ID: &i_RequestArn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eRejectSupportPermitRequestInput_requestArn})
-var sRejectSupportPermitRequestOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectSupportPermitRequestOutput, Members: &mRejectSupportPermitRequestOutput, Type: smithy.ShapeTypeStructure, Ext: &eRejectSupportPermitRequestOutput})
-var sRejectSupportPermitRequestOutput_requestArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestArn", ID: &i_RequestArn, Type: smithy.ShapeTypeString, Ext: &eRejectSupportPermitRequestOutput_requestArn})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t25, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-
-var CreateSupportPermit = &sCreateSupportPermit
-
-var DeleteSupportPermit = &sDeleteSupportPermit
-
-var GetAction = &sGetAction
-
-var GetSupportPermit = &sGetSupportPermit
-
-var ListActions = &sListActions
-
-var ListSupportPermitRequests = &sListSupportPermitRequests
-
-var ListSupportPermits = &sListSupportPermits
-
-var ListTagsForResource = &sListTagsForResource
-
-var RejectSupportPermitRequest = &sRejectSupportPermitRequest
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _SupportAuthZ = &s_SupportAuthZ
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _Action = &s_Action
-
-var _ActionDescription = &s_ActionDescription
-
-var _Actions = &s_Actions
-var _Actions_member = &s_Actions_member
-
-var ActionSet = &sActionSet
-var ActionSet_allActions = &sActionSet_allActions
-var ActionSet_actions = &sActionSet_actions
-
-var _ActionSummaries = &s_ActionSummaries
-var _ActionSummaries_member = &s_ActionSummaries_member
-
-var ActionSummary = &sActionSummary
-var ActionSummary_action = &sActionSummary_action
-var ActionSummary_service = &sActionSummary_service
-var ActionSummary_description = &sActionSummary_description
-
-var _Arn = &s_Arn
-
-var _ClientToken = &s_ClientToken
-
-var Condition = &sCondition
-var Condition_allowAfter = &sCondition_allowAfter
-var Condition_allowBefore = &sCondition_allowBefore
-
-var _Conditions = &s_Conditions
-var _Conditions_member = &s_Conditions_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _Description = &s_Description
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _MaxResults = &s_MaxResults
-
-var _Name = &s_Name
-
-var _NextToken = &s_NextToken
-
-var Permit = &sPermit
-var Permit_actions = &sPermit_actions
-var Permit_resources = &sPermit_resources
-var Permit_conditions = &sPermit_conditions
-
-var _RequestArn = &s_RequestArn
-
-var _Resource = &s_Resource
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var _Resources = &s_Resources
-var _Resources_member = &s_Resources_member
-
-var ResourceSet = &sResourceSet
-var ResourceSet_allResourcesInRegion = &sResourceSet_allResourcesInRegion
-var ResourceSet_resources = &sResourceSet_resources
-
-var _Service = &s_Service
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var SigningKeyInfo = &sSigningKeyInfo
-var SigningKeyInfo_kmsKey = &sSigningKeyInfo_kmsKey
-
-var _SupportCaseDisplayId = &s_SupportCaseDisplayId
-
-var _SupportPermitIdentifier = &s_SupportPermitIdentifier
-
-var SupportPermitRequest = &sSupportPermitRequest
-var SupportPermitRequest_requestArn = &sSupportPermitRequest_requestArn
-var SupportPermitRequest_permit = &sSupportPermitRequest_permit
-var SupportPermitRequest_supportCaseDisplayId = &sSupportPermitRequest_supportCaseDisplayId
-var SupportPermitRequest_status = &sSupportPermitRequest_status
-var SupportPermitRequest_createdAt = &sSupportPermitRequest_createdAt
-var SupportPermitRequest_updatedAt = &sSupportPermitRequest_updatedAt
-
-var _SupportPermitRequests = &s_SupportPermitRequests
-var _SupportPermitRequests_member = &s_SupportPermitRequests_member
-
-var SupportPermitRequestStatus = &sSupportPermitRequestStatus
-var SupportPermitRequestStatus_PENDING = &sSupportPermitRequestStatus_PENDING
-var SupportPermitRequestStatus_ACCEPTED = &sSupportPermitRequestStatus_ACCEPTED
-var SupportPermitRequestStatus_REJECTED = &sSupportPermitRequestStatus_REJECTED
-var SupportPermitRequestStatus_CANCELLED = &sSupportPermitRequestStatus_CANCELLED
-
-var SupportPermitStatus = &sSupportPermitStatus
-var SupportPermitStatus_ACTIVE = &sSupportPermitStatus_ACTIVE
-var SupportPermitStatus_INACTIVE = &sSupportPermitStatus_INACTIVE
-var SupportPermitStatus_DELETING = &sSupportPermitStatus_DELETING
-
-var _SupportPermitStatuses = &s_SupportPermitStatuses
-var _SupportPermitStatuses_member = &s_SupportPermitStatuses_member
-
-var _SupportPermitSummaries = &s_SupportPermitSummaries
-var _SupportPermitSummaries_member = &s_SupportPermitSummaries_member
-
-var SupportPermitSummary = &sSupportPermitSummary
-var SupportPermitSummary_name = &sSupportPermitSummary_name
-var SupportPermitSummary_arn = &sSupportPermitSummary_arn
-var SupportPermitSummary_permit = &sSupportPermitSummary_permit
-var SupportPermitSummary_status = &sSupportPermitSummary_status
-var SupportPermitSummary_signingKeyInfo = &sSupportPermitSummary_signingKeyInfo
-var SupportPermitSummary_createdAt = &sSupportPermitSummary_createdAt
-var SupportPermitSummary_supportCaseDisplayId = &sSupportPermitSummary_supportCaseDisplayId
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_path = &sValidationExceptionField_path
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var CreateSupportPermitInput = &sCreateSupportPermitInput
-var CreateSupportPermitInput_permit = &sCreateSupportPermitInput_permit
-var CreateSupportPermitInput_name = &sCreateSupportPermitInput_name
-var CreateSupportPermitInput_description = &sCreateSupportPermitInput_description
-var CreateSupportPermitInput_signingKeyInfo = &sCreateSupportPermitInput_signingKeyInfo
-var CreateSupportPermitInput_supportCaseDisplayId = &sCreateSupportPermitInput_supportCaseDisplayId
-var CreateSupportPermitInput_clientToken = &sCreateSupportPermitInput_clientToken
-var CreateSupportPermitInput_tags = &sCreateSupportPermitInput_tags
-
-var CreateSupportPermitOutput = &sCreateSupportPermitOutput
-var CreateSupportPermitOutput_name = &sCreateSupportPermitOutput_name
-var CreateSupportPermitOutput_arn = &sCreateSupportPermitOutput_arn
-var CreateSupportPermitOutput_description = &sCreateSupportPermitOutput_description
-var CreateSupportPermitOutput_permit = &sCreateSupportPermitOutput_permit
-var CreateSupportPermitOutput_status = &sCreateSupportPermitOutput_status
-var CreateSupportPermitOutput_signingKeyInfo = &sCreateSupportPermitOutput_signingKeyInfo
-var CreateSupportPermitOutput_createdAt = &sCreateSupportPermitOutput_createdAt
-var CreateSupportPermitOutput_supportCaseDisplayId = &sCreateSupportPermitOutput_supportCaseDisplayId
-var CreateSupportPermitOutput_tags = &sCreateSupportPermitOutput_tags
-
-var DeleteSupportPermitInput = &sDeleteSupportPermitInput
-var DeleteSupportPermitInput_supportPermitIdentifier = &sDeleteSupportPermitInput_supportPermitIdentifier
-
-var DeleteSupportPermitOutput = &sDeleteSupportPermitOutput
-var DeleteSupportPermitOutput_name = &sDeleteSupportPermitOutput_name
-var DeleteSupportPermitOutput_arn = &sDeleteSupportPermitOutput_arn
-var DeleteSupportPermitOutput_description = &sDeleteSupportPermitOutput_description
-var DeleteSupportPermitOutput_permit = &sDeleteSupportPermitOutput_permit
-var DeleteSupportPermitOutput_status = &sDeleteSupportPermitOutput_status
-var DeleteSupportPermitOutput_signingKeyInfo = &sDeleteSupportPermitOutput_signingKeyInfo
-var DeleteSupportPermitOutput_createdAt = &sDeleteSupportPermitOutput_createdAt
-var DeleteSupportPermitOutput_supportCaseDisplayId = &sDeleteSupportPermitOutput_supportCaseDisplayId
-
-var GetActionInput = &sGetActionInput
-var GetActionInput_action = &sGetActionInput_action
-
-var GetActionOutput = &sGetActionOutput
-var GetActionOutput_action = &sGetActionOutput_action
-var GetActionOutput_service = &sGetActionOutput_service
-var GetActionOutput_description = &sGetActionOutput_description
-
-var GetSupportPermitInput = &sGetSupportPermitInput
-var GetSupportPermitInput_supportPermitIdentifier = &sGetSupportPermitInput_supportPermitIdentifier
-
-var GetSupportPermitOutput = &sGetSupportPermitOutput
-var GetSupportPermitOutput_name = &sGetSupportPermitOutput_name
-var GetSupportPermitOutput_arn = &sGetSupportPermitOutput_arn
-var GetSupportPermitOutput_description = &sGetSupportPermitOutput_description
-var GetSupportPermitOutput_permit = &sGetSupportPermitOutput_permit
-var GetSupportPermitOutput_status = &sGetSupportPermitOutput_status
-var GetSupportPermitOutput_signingKeyInfo = &sGetSupportPermitOutput_signingKeyInfo
-var GetSupportPermitOutput_createdAt = &sGetSupportPermitOutput_createdAt
-var GetSupportPermitOutput_supportCaseDisplayId = &sGetSupportPermitOutput_supportCaseDisplayId
-var GetSupportPermitOutput_tags = &sGetSupportPermitOutput_tags
-
-var ListActionsInput = &sListActionsInput
-var ListActionsInput_nextToken = &sListActionsInput_nextToken
-var ListActionsInput_maxResults = &sListActionsInput_maxResults
-var ListActionsInput_service = &sListActionsInput_service
-
-var ListActionsOutput = &sListActionsOutput
-var ListActionsOutput_actionSummaries = &sListActionsOutput_actionSummaries
-var ListActionsOutput_nextToken = &sListActionsOutput_nextToken
-
-var ListSupportPermitRequestsInput = &sListSupportPermitRequestsInput
-var ListSupportPermitRequestsInput_nextToken = &sListSupportPermitRequestsInput_nextToken
-var ListSupportPermitRequestsInput_maxResults = &sListSupportPermitRequestsInput_maxResults
-var ListSupportPermitRequestsInput_supportCaseDisplayId = &sListSupportPermitRequestsInput_supportCaseDisplayId
-
-var ListSupportPermitRequestsOutput = &sListSupportPermitRequestsOutput
-var ListSupportPermitRequestsOutput_supportPermitRequests = &sListSupportPermitRequestsOutput_supportPermitRequests
-var ListSupportPermitRequestsOutput_nextToken = &sListSupportPermitRequestsOutput_nextToken
-
-var ListSupportPermitsInput = &sListSupportPermitsInput
-var ListSupportPermitsInput_nextToken = &sListSupportPermitsInput_nextToken
-var ListSupportPermitsInput_maxResults = &sListSupportPermitsInput_maxResults
-var ListSupportPermitsInput_supportPermitStatuses = &sListSupportPermitsInput_supportPermitStatuses
-
-var ListSupportPermitsOutput = &sListSupportPermitsOutput
-var ListSupportPermitsOutput_supportPermits = &sListSupportPermitsOutput_supportPermits
-var ListSupportPermitsOutput_nextToken = &sListSupportPermitsOutput_nextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var RejectSupportPermitRequestInput = &sRejectSupportPermitRequestInput
-var RejectSupportPermitRequestInput_requestArn = &sRejectSupportPermitRequestInput_requestArn
-
-var RejectSupportPermitRequestOutput = &sRejectSupportPermitRequestOutput
-var RejectSupportPermitRequestOutput_requestArn = &sRejectSupportPermitRequestOutput_requestArn
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var SupportAuthZ = &smithy.ServiceSchema{Schema: &s_SupportAuthZ, Version: "2026-06-30"}
+var slHUw = s(&ilHUw, nil, &t1, kO, &elHUw)
+var s5gtR = s(&i5gtR, nil, &t2, kO, &e5gtR)
+var s2J0a = s(&i2J0a, nil, &t3, kO, &e2J0a)
+var sa3Dz = s(&ia3Dz, nil, &t4, kO, &ea3Dz)
+var sYcsb = s(&iYcsb, nil, &t5, kO, &eYcsb)
+var spesS = s(&ipesS, nil, &t6, kO, &epesS)
+var sDKbO = s(&iDKbO, nil, &t7, kO, &eDKbO)
+var sM9Sf = s(&iM9Sf, nil, &t8, kO, &eM9Sf)
+var sJS7o = s(&iJS7o, nil, &t9, kO, &eJS7o)
+var sTF9d = s(&iTF9d, nil, &t10, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t11, kO, &edZFM)
+var svCmi = s(&ivCmi, nil, nil, kV, &evCmi)
+var srhKV = s(&irhKV, &mrhKV, &t12, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var smxr0 = s(&imxr0, nil, nil, ks, &emxr0)
+var sIdra = s(&iIdra, nil, nil, ks, &eIdra)
+var s8nBZ = s(&i8nBZ, &m8nBZ, nil, kL, &e8nBZ)
+var soGLT = f("member", &imxr0, nil, nil, ks, &eoGLT)
+var sba2s = s(&iba2s, &mba2s, nil, kU, &eba2s)
+var s9Gml = f("allActions", &pUnit, nil, nil, kT, &e9Gml)
+var s95cG = f("actions", &i8nBZ, &m8nBZ, nil, kL, &e95cG)
+var s6FzF = s(&i6FzF, &m6FzF, nil, kL, &e6FzF)
+var sWmsz = f("member", &idD25, &mdD25, nil, kT, &eWmsz)
+var sdD25 = s(&idD25, &mdD25, nil, kT, &edD25)
+var sAjUK = f("action", &imxr0, nil, nil, ks, &eAjUK)
+var sTsfy = f("service", &iOT2R, nil, nil, ks, &eTsfy)
+var sWbjl = f("description", &iIdra, nil, nil, ks, &eWbjl)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srMfe = s(&irMfe, &mrMfe, nil, kU, &erMfe)
+var sxjV3 = f("allowAfter", &pTimestamp, nil, nil, kt, &exjV3)
+var sB2ZV = f("allowBefore", &pTimestamp, nil, nil, kt, &eB2ZV)
+var sxsLj = s(&ixsLj, &mxsLj, nil, kL, &exsLj)
+var sxfAw = f("member", &irMfe, &mrMfe, nil, kU, &exfAw)
+var srXRE = s(&irXRE, &mrXRE, &t13, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sw1MU = s(&iw1MU, &mw1MU, &t14, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t15, ki, &eYgVK)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sI7TY = s(&iI7TY, &mI7TY, nil, kT, &eI7TY)
+var s6DAh = f("actions", &iba2s, &mba2s, nil, kU, &e6DAh)
+var sbXKd = f("resources", &ir0AV, &mr0AV, nil, kU, &ebXKd)
+var s5zyl = f("conditions", &ixsLj, &mxsLj, nil, kL, &e5zyl)
+var sY2Sj = s(&iY2Sj, nil, nil, ks, &eY2Sj)
+var syLCJ = s(&iyLCJ, nil, nil, ks, &eyLCJ)
+var svunP = s(&ivunP, &mvunP, &t16, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var ssDox = s(&isDox, &msDox, nil, kL, &esDox)
+var snxlv = f("member", &iyLCJ, nil, nil, ks, &enxlv)
+var sr0AV = s(&ir0AV, &mr0AV, nil, kU, &er0AV)
+var sPGo4 = f("allResourcesInRegion", &pUnit, nil, nil, kT, &ePGo4)
+var sQneE = f("resources", &isDox, &msDox, nil, kL, &eQneE)
+var sOT2R = s(&iOT2R, nil, nil, ks, &eOT2R)
+var s0a0b = s(&i0a0b, &m0a0b, &t17, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sC98C = s(&iC98C, &mC98C, nil, kU, &eC98C)
+var sICRD = f("kmsKey", &iNyb9, nil, nil, ks, &eICRD)
+var se2KE = s(&ie2KE, nil, nil, ks, &ee2KE)
+var sV3J7 = s(&iV3J7, nil, nil, ks, &eV3J7)
+var sjTXK = s(&ijTXK, &mjTXK, nil, kT, &ejTXK)
+var s8sS8 = f("requestArn", &iY2Sj, nil, nil, ks, &e8sS8)
+var sBtVS = f("permit", &iI7TY, &mI7TY, nil, kT, &eBtVS)
+var sSOAo = f("supportCaseDisplayId", &ie2KE, nil, nil, ks, &eSOAo)
+var syvN5 = f("status", &i2BUk, &m2BUk, nil, ke, &eyvN5)
+var sBZIQ = f("createdAt", &pTimestamp, nil, nil, kt, &eBZIQ)
+var sN6oX = f("updatedAt", &pTimestamp, nil, nil, kt, &eN6oX)
+var sSaPt = s(&iSaPt, &mSaPt, nil, kL, &eSaPt)
+var sjlY4 = f("member", &ijTXK, &mjTXK, nil, kT, &ejlY4)
+var s2BUk = s(&i2BUk, &m2BUk, nil, ke, &e2BUk)
+var sHngS = f("PENDING", &pUnit, nil, nil, kT, &eHngS)
+var sI3rn = f("ACCEPTED", &pUnit, nil, nil, kT, &eI3rn)
+var sEke6 = f("REJECTED", &pUnit, nil, nil, kT, &eEke6)
+var st2X4 = f("CANCELLED", &pUnit, nil, nil, kT, &et2X4)
+var sFEyY = s(&iFEyY, &mFEyY, nil, ke, &eFEyY)
+var sfvwV = f("ACTIVE", &pUnit, nil, nil, kT, &efvwV)
+var sT0J6 = f("INACTIVE", &pUnit, nil, nil, kT, &eT0J6)
+var sIoCn = f("DELETING", &pUnit, nil, nil, kT, &eIoCn)
+var sE8Og = s(&iE8Og, &mE8Og, nil, kL, &eE8Og)
+var sFsto = f("member", &iFEyY, &mFEyY, nil, ke, &eFsto)
+var sPN2n = s(&iPN2n, &mPN2n, nil, kL, &ePN2n)
+var sjhsr = f("member", &iFgjW, &mFgjW, nil, kT, &ejhsr)
+var sFgjW = s(&iFgjW, &mFgjW, nil, kT, &eFgjW)
+var syL0z = f("name", &iLDAO, nil, nil, ks, &eyL0z)
+var s1f6h = f("arn", &ic9eP, nil, nil, ks, &e1f6h)
+var sB0wY = f("permit", &iI7TY, &mI7TY, nil, kT, &eB0wY)
+var sYaRW = f("status", &iFEyY, &mFEyY, nil, ke, &eYaRW)
+var soCg5 = f("signingKeyInfo", &iC98C, &mC98C, nil, kU, &eoCg5)
+var s3wr5 = f("createdAt", &pTimestamp, nil, nil, kt, &e3wr5)
+var sJPKk = f("supportCaseDisplayId", &ie2KE, nil, nil, ks, &eJPKk)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t18, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t15, ki, &ezMF9)
+var sOfYK = s(&iOfYK, &mOfYK, &t19, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOi8Z = f("path", &pString, nil, nil, ks, &eOi8Z)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sogQX = s(&iogQX, &mogQX, nil, kT, &eogQX)
+var sZNku = f("permit", &iI7TY, &mI7TY, nil, kT, &eZNku)
+var s3hqf = f("name", &iLDAO, nil, nil, ks, &e3hqf)
+var sEQaR = f("description", &iaKgY, nil, nil, ks, &eEQaR)
+var sKpTa = f("signingKeyInfo", &iC98C, &mC98C, nil, kU, &eKpTa)
+var s1Whp = f("supportCaseDisplayId", &ie2KE, nil, nil, ks, &e1Whp)
+var sO62c = f("clientToken", &iMQq9, nil, nil, ks, &eO62c)
+var sHbrQ = f("tags", &ioKcR, &moKcR, nil, kM, &eHbrQ)
+var sWYXG = s(&iWYXG, &mWYXG, nil, kT, &eWYXG)
+var subZT = f("name", &iLDAO, nil, nil, ks, &eubZT)
+var svI2v = f("arn", &ic9eP, nil, nil, ks, &evI2v)
+var soy62 = f("description", &iaKgY, nil, nil, ks, &eoy62)
+var suS25 = f("permit", &iI7TY, &mI7TY, nil, kT, &euS25)
+var sc81U = f("status", &iFEyY, &mFEyY, nil, ke, &ec81U)
+var sc3X3 = f("signingKeyInfo", &iC98C, &mC98C, nil, kU, &ec3X3)
+var s9XSR = f("createdAt", &pTimestamp, nil, nil, kt, &e9XSR)
+var sPjXk = f("supportCaseDisplayId", &ie2KE, nil, nil, ks, &ePjXk)
+var smY0C = f("tags", &ioKcR, &moKcR, nil, kM, &emY0C)
+var stEVB = s(&itEVB, &mtEVB, nil, kT, &etEVB)
+var s4jkB = f("supportPermitIdentifier", &ic9eP, nil, &t20, ks, &e4jkB)
+var sCrbH = s(&iCrbH, &mCrbH, nil, kT, &eCrbH)
+var sgA6A = f("name", &iLDAO, nil, nil, ks, &egA6A)
+var sulcw = f("arn", &ic9eP, nil, nil, ks, &eulcw)
+var svnMc = f("description", &iaKgY, nil, nil, ks, &evnMc)
+var sfOQj = f("permit", &iI7TY, &mI7TY, nil, kT, &efOQj)
+var sftlp = f("status", &iFEyY, &mFEyY, nil, ke, &eftlp)
+var sU33x = f("signingKeyInfo", &iC98C, &mC98C, nil, kU, &eU33x)
+var sdIhU = f("createdAt", &pTimestamp, nil, nil, kt, &edIhU)
+var sZjT1 = f("supportCaseDisplayId", &ie2KE, nil, nil, ks, &eZjT1)
+var sQLTB = s(&iQLTB, &mQLTB, nil, kT, &eQLTB)
+var s41br = f("action", &imxr0, nil, &t20, ks, &e41br)
+var s1vcZ = s(&i1vcZ, &m1vcZ, nil, kT, &e1vcZ)
+var szrHs = f("action", &imxr0, nil, nil, ks, &ezrHs)
+var sJNzb = f("service", &iOT2R, nil, nil, ks, &eJNzb)
+var ssPyP = f("description", &iIdra, nil, nil, ks, &esPyP)
+var sFtYb = s(&iFtYb, &mFtYb, nil, kT, &eFtYb)
+var sjA9G = f("supportPermitIdentifier", &iV3J7, nil, &t20, ks, &ejA9G)
+var smKnV = s(&imKnV, &mmKnV, nil, kT, &emKnV)
+var s9ws7 = f("name", &iLDAO, nil, nil, ks, &e9ws7)
+var sG4ry = f("arn", &ic9eP, nil, nil, ks, &eG4ry)
+var shXGV = f("description", &iaKgY, nil, nil, ks, &ehXGV)
+var sJFeO = f("permit", &iI7TY, &mI7TY, nil, kT, &eJFeO)
+var sk1lv = f("status", &iFEyY, &mFEyY, nil, ke, &ek1lv)
+var sA2MD = f("signingKeyInfo", &iC98C, &mC98C, nil, kU, &eA2MD)
+var swNcX = f("createdAt", &pTimestamp, nil, nil, kt, &ewNcX)
+var sNEUk = f("supportCaseDisplayId", &ie2KE, nil, nil, ks, &eNEUk)
+var sNnQd = f("tags", &ioKcR, &moKcR, nil, kM, &eNnQd)
+var s7Ttk = s(&i7Ttk, &m7Ttk, nil, kT, &e7Ttk)
+var sgAJU = f("nextToken", &iEW8R, nil, &t21, ks, &egAJU)
+var sVuAM = f("maxResults", &iXYwW, nil, &t22, ki, &eVuAM)
+var sSvRa = f("service", &iOT2R, nil, &t23, ks, &eSvRa)
+var sZKD5 = s(&iZKD5, &mZKD5, nil, kT, &eZKD5)
+var sIAuN = f("actionSummaries", &i6FzF, &m6FzF, nil, kL, &eIAuN)
+var smZ9m = f("nextToken", &iEW8R, nil, nil, ks, &emZ9m)
+var s98i4 = s(&i98i4, &m98i4, nil, kT, &e98i4)
+var s55qK = f("nextToken", &iEW8R, nil, &t21, ks, &e55qK)
+var sUZlT = f("maxResults", &iXYwW, nil, &t22, ki, &eUZlT)
+var sTbRX = f("supportCaseDisplayId", &ie2KE, nil, &t24, ks, &eTbRX)
+var sYrPt = s(&iYrPt, &mYrPt, nil, kT, &eYrPt)
+var sToH0 = f("supportPermitRequests", &iSaPt, &mSaPt, nil, kL, &eToH0)
+var sLVLa = f("nextToken", &iEW8R, nil, nil, ks, &eLVLa)
+var sUCRz = s(&iUCRz, &mUCRz, nil, kT, &eUCRz)
+var sxuTp = f("nextToken", &iEW8R, nil, &t21, ks, &exuTp)
+var sY95D = f("maxResults", &iXYwW, nil, &t22, ki, &eY95D)
+var s4pqy = f("supportPermitStatuses", &iE8Og, &mE8Og, &t25, kL, &e4pqy)
+var sGe7h = s(&iGe7h, &mGe7h, nil, kT, &eGe7h)
+var sdgoy = f("supportPermits", &iPN2n, &mPN2n, nil, kL, &edgoy)
+var sSZyM = f("nextToken", &iEW8R, nil, nil, ks, &eSZyM)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, &t20, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &ioKcR, &moKcR, nil, kM, &e1hHY)
+var slBD6 = s(&ilBD6, &mlBD6, nil, kT, &elBD6)
+var spFew = f("requestArn", &iY2Sj, nil, &t20, ks, &epFew)
+var sCTlb = s(&iCTlb, &mCTlb, nil, kT, &eCTlb)
+var s5BU0 = f("requestArn", &iY2Sj, nil, nil, ks, &e5BU0)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, &t20, ks, &esAPj)
+var sYvO8 = f("tags", &ioKcR, &moKcR, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, &t20, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t26, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+
+var CreateSupportPermit = &slHUw
+
+var DeleteSupportPermit = &s5gtR
+
+var GetAction = &s2J0a
+
+var GetSupportPermit = &sa3Dz
+
+var ListActions = &sYcsb
+
+var ListSupportPermitRequests = &spesS
+
+var ListSupportPermits = &sDKbO
+
+var ListTagsForResource = &sM9Sf
+
+var RejectSupportPermitRequest = &sJS7o
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _SupportAuthZ = &svCmi
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _Action = &smxr0
+
+var _ActionDescription = &sIdra
+
+var _Actions = &s8nBZ
+var _Actions_member = &soGLT
+
+var ActionSet = &sba2s
+var ActionSet_allActions = &s9Gml
+var ActionSet_actions = &s95cG
+
+var _ActionSummaries = &s6FzF
+var _ActionSummaries_member = &sWmsz
+
+var ActionSummary = &sdD25
+var ActionSummary_action = &sAjUK
+var ActionSummary_service = &sTsfy
+var ActionSummary_description = &sWbjl
+
+var _Arn = &sc9eP
+
+var _ClientToken = &sMQq9
+
+var Condition = &srMfe
+var Condition_allowAfter = &sxjV3
+var Condition_allowBefore = &sB2ZV
+
+var _Conditions = &sxsLj
+var _Conditions_member = &sxfAw
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _Description = &saKgY
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _KmsKeyArn = &sNyb9
+
+var _MaxResults = &sXYwW
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var Permit = &sI7TY
+var Permit_actions = &s6DAh
+var Permit_resources = &sbXKd
+var Permit_conditions = &s5zyl
+
+var _RequestArn = &sY2Sj
+
+var _Resource = &syLCJ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _Resources = &ssDox
+var _Resources_member = &snxlv
+
+var ResourceSet = &sr0AV
+var ResourceSet_allResourcesInRegion = &sPGo4
+var ResourceSet_resources = &sQneE
+
+var _Service = &sOT2R
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var SigningKeyInfo = &sC98C
+var SigningKeyInfo_kmsKey = &sICRD
+
+var _SupportCaseDisplayId = &se2KE
+
+var _SupportPermitIdentifier = &sV3J7
+
+var SupportPermitRequest = &sjTXK
+var SupportPermitRequest_requestArn = &s8sS8
+var SupportPermitRequest_permit = &sBtVS
+var SupportPermitRequest_supportCaseDisplayId = &sSOAo
+var SupportPermitRequest_status = &syvN5
+var SupportPermitRequest_createdAt = &sBZIQ
+var SupportPermitRequest_updatedAt = &sN6oX
+
+var _SupportPermitRequests = &sSaPt
+var _SupportPermitRequests_member = &sjlY4
+
+var SupportPermitRequestStatus = &s2BUk
+var SupportPermitRequestStatus_PENDING = &sHngS
+var SupportPermitRequestStatus_ACCEPTED = &sI3rn
+var SupportPermitRequestStatus_REJECTED = &sEke6
+var SupportPermitRequestStatus_CANCELLED = &st2X4
+
+var SupportPermitStatus = &sFEyY
+var SupportPermitStatus_ACTIVE = &sfvwV
+var SupportPermitStatus_INACTIVE = &sT0J6
+var SupportPermitStatus_DELETING = &sIoCn
+
+var _SupportPermitStatuses = &sE8Og
+var _SupportPermitStatuses_member = &sFsto
+
+var _SupportPermitSummaries = &sPN2n
+var _SupportPermitSummaries_member = &sjhsr
+
+var SupportPermitSummary = &sFgjW
+var SupportPermitSummary_name = &syL0z
+var SupportPermitSummary_arn = &s1f6h
+var SupportPermitSummary_permit = &sB0wY
+var SupportPermitSummary_status = &sYaRW
+var SupportPermitSummary_signingKeyInfo = &soCg5
+var SupportPermitSummary_createdAt = &s3wr5
+var SupportPermitSummary_supportCaseDisplayId = &sJPKk
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_path = &sOi8Z
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var CreateSupportPermitInput = &sogQX
+var CreateSupportPermitInput_permit = &sZNku
+var CreateSupportPermitInput_name = &s3hqf
+var CreateSupportPermitInput_description = &sEQaR
+var CreateSupportPermitInput_signingKeyInfo = &sKpTa
+var CreateSupportPermitInput_supportCaseDisplayId = &s1Whp
+var CreateSupportPermitInput_clientToken = &sO62c
+var CreateSupportPermitInput_tags = &sHbrQ
+
+var CreateSupportPermitOutput = &sWYXG
+var CreateSupportPermitOutput_name = &subZT
+var CreateSupportPermitOutput_arn = &svI2v
+var CreateSupportPermitOutput_description = &soy62
+var CreateSupportPermitOutput_permit = &suS25
+var CreateSupportPermitOutput_status = &sc81U
+var CreateSupportPermitOutput_signingKeyInfo = &sc3X3
+var CreateSupportPermitOutput_createdAt = &s9XSR
+var CreateSupportPermitOutput_supportCaseDisplayId = &sPjXk
+var CreateSupportPermitOutput_tags = &smY0C
+
+var DeleteSupportPermitInput = &stEVB
+var DeleteSupportPermitInput_supportPermitIdentifier = &s4jkB
+
+var DeleteSupportPermitOutput = &sCrbH
+var DeleteSupportPermitOutput_name = &sgA6A
+var DeleteSupportPermitOutput_arn = &sulcw
+var DeleteSupportPermitOutput_description = &svnMc
+var DeleteSupportPermitOutput_permit = &sfOQj
+var DeleteSupportPermitOutput_status = &sftlp
+var DeleteSupportPermitOutput_signingKeyInfo = &sU33x
+var DeleteSupportPermitOutput_createdAt = &sdIhU
+var DeleteSupportPermitOutput_supportCaseDisplayId = &sZjT1
+
+var GetActionInput = &sQLTB
+var GetActionInput_action = &s41br
+
+var GetActionOutput = &s1vcZ
+var GetActionOutput_action = &szrHs
+var GetActionOutput_service = &sJNzb
+var GetActionOutput_description = &ssPyP
+
+var GetSupportPermitInput = &sFtYb
+var GetSupportPermitInput_supportPermitIdentifier = &sjA9G
+
+var GetSupportPermitOutput = &smKnV
+var GetSupportPermitOutput_name = &s9ws7
+var GetSupportPermitOutput_arn = &sG4ry
+var GetSupportPermitOutput_description = &shXGV
+var GetSupportPermitOutput_permit = &sJFeO
+var GetSupportPermitOutput_status = &sk1lv
+var GetSupportPermitOutput_signingKeyInfo = &sA2MD
+var GetSupportPermitOutput_createdAt = &swNcX
+var GetSupportPermitOutput_supportCaseDisplayId = &sNEUk
+var GetSupportPermitOutput_tags = &sNnQd
+
+var ListActionsInput = &s7Ttk
+var ListActionsInput_nextToken = &sgAJU
+var ListActionsInput_maxResults = &sVuAM
+var ListActionsInput_service = &sSvRa
+
+var ListActionsOutput = &sZKD5
+var ListActionsOutput_actionSummaries = &sIAuN
+var ListActionsOutput_nextToken = &smZ9m
+
+var ListSupportPermitRequestsInput = &s98i4
+var ListSupportPermitRequestsInput_nextToken = &s55qK
+var ListSupportPermitRequestsInput_maxResults = &sUZlT
+var ListSupportPermitRequestsInput_supportCaseDisplayId = &sTbRX
+
+var ListSupportPermitRequestsOutput = &sYrPt
+var ListSupportPermitRequestsOutput_supportPermitRequests = &sToH0
+var ListSupportPermitRequestsOutput_nextToken = &sLVLa
+
+var ListSupportPermitsInput = &sUCRz
+var ListSupportPermitsInput_nextToken = &sxuTp
+var ListSupportPermitsInput_maxResults = &sY95D
+var ListSupportPermitsInput_supportPermitStatuses = &s4pqy
+
+var ListSupportPermitsOutput = &sGe7h
+var ListSupportPermitsOutput_supportPermits = &sdgoy
+var ListSupportPermitsOutput_nextToken = &sSZyM
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var RejectSupportPermitRequestInput = &slBD6
+var RejectSupportPermitRequestInput_requestArn = &spFew
+
+var RejectSupportPermitRequestOutput = &sCTlb
+var RejectSupportPermitRequestOutput_requestArn = &s5BU0
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var SupportAuthZ = &smithy.ServiceSchema{Schema: &svCmi, Version: "2026-06-30"}

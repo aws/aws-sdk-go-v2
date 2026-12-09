@@ -7,2053 +7,1792 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateLandingZone                                     smithy.SchemaExtensions
-	eDeleteLandingZone                                     smithy.SchemaExtensions
-	eDisableBaseline                                       smithy.SchemaExtensions
-	eDisableControl                                        smithy.SchemaExtensions
-	eEnableBaseline                                        smithy.SchemaExtensions
-	eEnableControl                                         smithy.SchemaExtensions
-	eGetBaseline                                           smithy.SchemaExtensions
-	eGetBaselineOperation                                  smithy.SchemaExtensions
-	eGetControlOperation                                   smithy.SchemaExtensions
-	eGetEnabledBaseline                                    smithy.SchemaExtensions
-	eGetEnabledControl                                     smithy.SchemaExtensions
-	eGetLandingZone                                        smithy.SchemaExtensions
-	eGetLandingZoneOperation                               smithy.SchemaExtensions
-	eListBaselines                                         smithy.SchemaExtensions
-	eListControlOperations                                 smithy.SchemaExtensions
-	eListEnabledBaselines                                  smithy.SchemaExtensions
-	eListEnabledControls                                   smithy.SchemaExtensions
-	eListLandingZoneOperations                             smithy.SchemaExtensions
-	eListLandingZones                                      smithy.SchemaExtensions
-	eListTagsForResource                                   smithy.SchemaExtensions
-	eResetEnabledBaseline                                  smithy.SchemaExtensions
-	eResetEnabledControl                                   smithy.SchemaExtensions
-	eResetLandingZone                                      smithy.SchemaExtensions
-	eTagResource                                           smithy.SchemaExtensions
-	eUntagResource                                         smithy.SchemaExtensions
-	eUpdateEnabledBaseline                                 smithy.SchemaExtensions
-	eUpdateEnabledControl                                  smithy.SchemaExtensions
-	eUpdateLandingZone                                     smithy.SchemaExtensions
-	e_AWSControlTowerApis                                  smithy.SchemaExtensions
-	eAccessDeniedException                                 smithy.SchemaExtensions
-	eAccessDeniedException_message                         smithy.SchemaExtensions
-	e_Arn                                                  smithy.SchemaExtensions
-	e_BaselineArn                                          smithy.SchemaExtensions
-	eBaselineOperation                                     smithy.SchemaExtensions
-	eBaselineOperation_operationIdentifier                 smithy.SchemaExtensions
-	eBaselineOperation_operationType                       smithy.SchemaExtensions
-	eBaselineOperation_status                              smithy.SchemaExtensions
-	eBaselineOperation_startTime                           smithy.SchemaExtensions
-	eBaselineOperation_endTime                             smithy.SchemaExtensions
-	eBaselineOperation_statusMessage                       smithy.SchemaExtensions
-	eBaselineOperationStatus                               smithy.SchemaExtensions
-	eBaselineOperationStatus_SUCCEEDED                     smithy.SchemaExtensions
-	eBaselineOperationStatus_FAILED                        smithy.SchemaExtensions
-	eBaselineOperationStatus_IN_PROGRESS                   smithy.SchemaExtensions
-	eBaselineOperationType                                 smithy.SchemaExtensions
-	eBaselineOperationType_ENABLE_BASELINE                 smithy.SchemaExtensions
-	eBaselineOperationType_DISABLE_BASELINE                smithy.SchemaExtensions
-	eBaselineOperationType_UPDATE_ENABLED_BASELINE         smithy.SchemaExtensions
-	eBaselineOperationType_RESET_ENABLED_BASELINE          smithy.SchemaExtensions
-	e_Baselines                                            smithy.SchemaExtensions
-	e_Baselines_member                                     smithy.SchemaExtensions
-	eBaselineSummary                                       smithy.SchemaExtensions
-	eBaselineSummary_arn                                   smithy.SchemaExtensions
-	eBaselineSummary_name                                  smithy.SchemaExtensions
-	eBaselineSummary_description                           smithy.SchemaExtensions
-	e_BaselineVersion                                      smithy.SchemaExtensions
-	eConflictException                                     smithy.SchemaExtensions
-	eConflictException_message                             smithy.SchemaExtensions
-	e_ControlIdentifier                                    smithy.SchemaExtensions
-	e_ControlIdentifiers                                   smithy.SchemaExtensions
-	e_ControlIdentifiers_member                            smithy.SchemaExtensions
-	eControlOperation                                      smithy.SchemaExtensions
-	eControlOperation_operationType                        smithy.SchemaExtensions
-	eControlOperation_startTime                            smithy.SchemaExtensions
-	eControlOperation_endTime                              smithy.SchemaExtensions
-	eControlOperation_status                               smithy.SchemaExtensions
-	eControlOperation_statusMessage                        smithy.SchemaExtensions
-	eControlOperation_operationIdentifier                  smithy.SchemaExtensions
-	eControlOperation_controlIdentifier                    smithy.SchemaExtensions
-	eControlOperation_targetIdentifier                     smithy.SchemaExtensions
-	eControlOperation_enabledControlIdentifier             smithy.SchemaExtensions
-	eControlOperationFilter                                smithy.SchemaExtensions
-	eControlOperationFilter_controlIdentifiers             smithy.SchemaExtensions
-	eControlOperationFilter_targetIdentifiers              smithy.SchemaExtensions
-	eControlOperationFilter_enabledControlIdentifiers      smithy.SchemaExtensions
-	eControlOperationFilter_statuses                       smithy.SchemaExtensions
-	eControlOperationFilter_controlOperationTypes          smithy.SchemaExtensions
-	e_ControlOperations                                    smithy.SchemaExtensions
-	e_ControlOperations_member                             smithy.SchemaExtensions
-	eControlOperationStatus                                smithy.SchemaExtensions
-	eControlOperationStatus_SUCCEEDED                      smithy.SchemaExtensions
-	eControlOperationStatus_FAILED                         smithy.SchemaExtensions
-	eControlOperationStatus_IN_PROGRESS                    smithy.SchemaExtensions
-	e_ControlOperationStatuses                             smithy.SchemaExtensions
-	e_ControlOperationStatuses_member                      smithy.SchemaExtensions
-	eControlOperationSummary                               smithy.SchemaExtensions
-	eControlOperationSummary_operationType                 smithy.SchemaExtensions
-	eControlOperationSummary_startTime                     smithy.SchemaExtensions
-	eControlOperationSummary_endTime                       smithy.SchemaExtensions
-	eControlOperationSummary_status                        smithy.SchemaExtensions
-	eControlOperationSummary_statusMessage                 smithy.SchemaExtensions
-	eControlOperationSummary_operationIdentifier           smithy.SchemaExtensions
-	eControlOperationSummary_controlIdentifier             smithy.SchemaExtensions
-	eControlOperationSummary_targetIdentifier              smithy.SchemaExtensions
-	eControlOperationSummary_enabledControlIdentifier      smithy.SchemaExtensions
-	eControlOperationType                                  smithy.SchemaExtensions
-	eControlOperationType_ENABLE_CONTROL                   smithy.SchemaExtensions
-	eControlOperationType_DISABLE_CONTROL                  smithy.SchemaExtensions
-	eControlOperationType_UPDATE_ENABLED_CONTROL           smithy.SchemaExtensions
-	eControlOperationType_RESET_ENABLED_CONTROL            smithy.SchemaExtensions
-	e_ControlOperationTypes                                smithy.SchemaExtensions
-	e_ControlOperationTypes_member                         smithy.SchemaExtensions
-	eDriftStatus                                           smithy.SchemaExtensions
-	eDriftStatus_DRIFTED                                   smithy.SchemaExtensions
-	eDriftStatus_IN_SYNC                                   smithy.SchemaExtensions
-	eDriftStatus_NOT_CHECKING                              smithy.SchemaExtensions
-	eDriftStatus_UNKNOWN                                   smithy.SchemaExtensions
-	e_DriftStatuses                                        smithy.SchemaExtensions
-	e_DriftStatuses_member                                 smithy.SchemaExtensions
-	eDriftStatusSummary                                    smithy.SchemaExtensions
-	eDriftStatusSummary_driftStatus                        smithy.SchemaExtensions
-	eDriftStatusSummary_types                              smithy.SchemaExtensions
-	e_EnabledBaselineBaselineIdentifiers                   smithy.SchemaExtensions
-	e_EnabledBaselineBaselineIdentifiers_member            smithy.SchemaExtensions
-	eEnabledBaselineDetails                                smithy.SchemaExtensions
-	eEnabledBaselineDetails_arn                            smithy.SchemaExtensions
-	eEnabledBaselineDetails_baselineIdentifier             smithy.SchemaExtensions
-	eEnabledBaselineDetails_baselineVersion                smithy.SchemaExtensions
-	eEnabledBaselineDetails_driftStatusSummary             smithy.SchemaExtensions
-	eEnabledBaselineDetails_targetIdentifier               smithy.SchemaExtensions
-	eEnabledBaselineDetails_parentIdentifier               smithy.SchemaExtensions
-	eEnabledBaselineDetails_statusSummary                  smithy.SchemaExtensions
-	eEnabledBaselineDetails_parameters                     smithy.SchemaExtensions
-	eEnabledBaselineDriftStatus                            smithy.SchemaExtensions
-	eEnabledBaselineDriftStatus_IN_SYNC                    smithy.SchemaExtensions
-	eEnabledBaselineDriftStatus_DRIFTED                    smithy.SchemaExtensions
-	e_EnabledBaselineDriftStatuses                         smithy.SchemaExtensions
-	e_EnabledBaselineDriftStatuses_member                  smithy.SchemaExtensions
-	eEnabledBaselineDriftStatusSummary                     smithy.SchemaExtensions
-	eEnabledBaselineDriftStatusSummary_types               smithy.SchemaExtensions
-	eEnabledBaselineDriftTypes                             smithy.SchemaExtensions
-	eEnabledBaselineDriftTypes_inheritance                 smithy.SchemaExtensions
-	eEnabledBaselineDriftTypes_source                      smithy.SchemaExtensions
-	e_EnabledBaselineEnablementStatuses                    smithy.SchemaExtensions
-	e_EnabledBaselineEnablementStatuses_member             smithy.SchemaExtensions
-	eEnabledBaselineFilter                                 smithy.SchemaExtensions
-	eEnabledBaselineFilter_targetIdentifiers               smithy.SchemaExtensions
-	eEnabledBaselineFilter_baselineIdentifiers             smithy.SchemaExtensions
-	eEnabledBaselineFilter_parentIdentifiers               smithy.SchemaExtensions
-	eEnabledBaselineFilter_statuses                        smithy.SchemaExtensions
-	eEnabledBaselineFilter_inheritanceDriftStatuses        smithy.SchemaExtensions
-	eEnabledBaselineFilter_sourceDriftStatuses             smithy.SchemaExtensions
-	eEnabledBaselineInheritanceDrift                       smithy.SchemaExtensions
-	eEnabledBaselineInheritanceDrift_status                smithy.SchemaExtensions
-	eEnabledBaselineParameter                              smithy.SchemaExtensions
-	eEnabledBaselineParameter_key                          smithy.SchemaExtensions
-	eEnabledBaselineParameter_value                        smithy.SchemaExtensions
-	e_EnabledBaselineParameterDocument                     smithy.SchemaExtensions
-	e_EnabledBaselineParameters                            smithy.SchemaExtensions
-	e_EnabledBaselineParameters_member                     smithy.SchemaExtensions
-	e_EnabledBaselineParameterSummaries                    smithy.SchemaExtensions
-	e_EnabledBaselineParameterSummaries_member             smithy.SchemaExtensions
-	eEnabledBaselineParameterSummary                       smithy.SchemaExtensions
-	eEnabledBaselineParameterSummary_key                   smithy.SchemaExtensions
-	eEnabledBaselineParameterSummary_value                 smithy.SchemaExtensions
-	e_EnabledBaselineParentIdentifiers                     smithy.SchemaExtensions
-	e_EnabledBaselineParentIdentifiers_member              smithy.SchemaExtensions
-	e_EnabledBaselines                                     smithy.SchemaExtensions
-	e_EnabledBaselines_member                              smithy.SchemaExtensions
-	eEnabledBaselineSourceDrift                            smithy.SchemaExtensions
-	eEnabledBaselineSourceDrift_status                     smithy.SchemaExtensions
-	eEnabledBaselineSummary                                smithy.SchemaExtensions
-	eEnabledBaselineSummary_arn                            smithy.SchemaExtensions
-	eEnabledBaselineSummary_baselineIdentifier             smithy.SchemaExtensions
-	eEnabledBaselineSummary_baselineVersion                smithy.SchemaExtensions
-	eEnabledBaselineSummary_driftStatusSummary             smithy.SchemaExtensions
-	eEnabledBaselineSummary_targetIdentifier               smithy.SchemaExtensions
-	eEnabledBaselineSummary_parentIdentifier               smithy.SchemaExtensions
-	eEnabledBaselineSummary_statusSummary                  smithy.SchemaExtensions
-	e_EnabledBaselineTargetIdentifiers                     smithy.SchemaExtensions
-	e_EnabledBaselineTargetIdentifiers_member              smithy.SchemaExtensions
-	eEnabledControlDetails                                 smithy.SchemaExtensions
-	eEnabledControlDetails_arn                             smithy.SchemaExtensions
-	eEnabledControlDetails_controlIdentifier               smithy.SchemaExtensions
-	eEnabledControlDetails_targetIdentifier                smithy.SchemaExtensions
-	eEnabledControlDetails_statusSummary                   smithy.SchemaExtensions
-	eEnabledControlDetails_driftStatusSummary              smithy.SchemaExtensions
-	eEnabledControlDetails_parentIdentifier                smithy.SchemaExtensions
-	eEnabledControlDetails_targetRegions                   smithy.SchemaExtensions
-	eEnabledControlDetails_parameters                      smithy.SchemaExtensions
-	eEnabledControlDriftTypes                              smithy.SchemaExtensions
-	eEnabledControlDriftTypes_inheritance                  smithy.SchemaExtensions
-	eEnabledControlDriftTypes_resource                     smithy.SchemaExtensions
-	eEnabledControlFilter                                  smithy.SchemaExtensions
-	eEnabledControlFilter_controlIdentifiers               smithy.SchemaExtensions
-	eEnabledControlFilter_statuses                         smithy.SchemaExtensions
-	eEnabledControlFilter_driftStatuses                    smithy.SchemaExtensions
-	eEnabledControlFilter_parentIdentifiers                smithy.SchemaExtensions
-	eEnabledControlFilter_inheritanceDriftStatuses         smithy.SchemaExtensions
-	eEnabledControlFilter_resourceDriftStatuses            smithy.SchemaExtensions
-	e_EnabledControlIdentifiers                            smithy.SchemaExtensions
-	e_EnabledControlIdentifiers_member                     smithy.SchemaExtensions
-	eEnabledControlInheritanceDrift                        smithy.SchemaExtensions
-	eEnabledControlInheritanceDrift_status                 smithy.SchemaExtensions
-	eEnabledControlParameter                               smithy.SchemaExtensions
-	eEnabledControlParameter_key                           smithy.SchemaExtensions
-	eEnabledControlParameter_value                         smithy.SchemaExtensions
-	e_EnabledControlParameters                             smithy.SchemaExtensions
-	e_EnabledControlParameters_member                      smithy.SchemaExtensions
-	e_EnabledControlParameterSummaries                     smithy.SchemaExtensions
-	e_EnabledControlParameterSummaries_member              smithy.SchemaExtensions
-	eEnabledControlParameterSummary                        smithy.SchemaExtensions
-	eEnabledControlParameterSummary_key                    smithy.SchemaExtensions
-	eEnabledControlParameterSummary_value                  smithy.SchemaExtensions
-	eEnabledControlResourceDrift                           smithy.SchemaExtensions
-	eEnabledControlResourceDrift_status                    smithy.SchemaExtensions
-	e_EnabledControls                                      smithy.SchemaExtensions
-	e_EnabledControls_member                               smithy.SchemaExtensions
-	eEnabledControlSummary                                 smithy.SchemaExtensions
-	eEnabledControlSummary_arn                             smithy.SchemaExtensions
-	eEnabledControlSummary_controlIdentifier               smithy.SchemaExtensions
-	eEnabledControlSummary_targetIdentifier                smithy.SchemaExtensions
-	eEnabledControlSummary_statusSummary                   smithy.SchemaExtensions
-	eEnabledControlSummary_driftStatusSummary              smithy.SchemaExtensions
-	eEnabledControlSummary_parentIdentifier                smithy.SchemaExtensions
-	eEnablementStatus                                      smithy.SchemaExtensions
-	eEnablementStatus_SUCCEEDED                            smithy.SchemaExtensions
-	eEnablementStatus_FAILED                               smithy.SchemaExtensions
-	eEnablementStatus_UNDER_CHANGE                         smithy.SchemaExtensions
-	e_EnablementStatuses                                   smithy.SchemaExtensions
-	e_EnablementStatuses_member                            smithy.SchemaExtensions
-	eEnablementStatusSummary                               smithy.SchemaExtensions
-	eEnablementStatusSummary_status                        smithy.SchemaExtensions
-	eEnablementStatusSummary_lastOperationIdentifier       smithy.SchemaExtensions
-	eInternalServerException                               smithy.SchemaExtensions
-	eInternalServerException_message                       smithy.SchemaExtensions
-	eLandingZoneDetail                                     smithy.SchemaExtensions
-	eLandingZoneDetail_version                             smithy.SchemaExtensions
-	eLandingZoneDetail_remediationTypes                    smithy.SchemaExtensions
-	eLandingZoneDetail_arn                                 smithy.SchemaExtensions
-	eLandingZoneDetail_status                              smithy.SchemaExtensions
-	eLandingZoneDetail_latestAvailableVersion              smithy.SchemaExtensions
-	eLandingZoneDetail_driftStatus                         smithy.SchemaExtensions
-	eLandingZoneDetail_manifest                            smithy.SchemaExtensions
-	eLandingZoneDriftStatus                                smithy.SchemaExtensions
-	eLandingZoneDriftStatus_DRIFTED                        smithy.SchemaExtensions
-	eLandingZoneDriftStatus_IN_SYNC                        smithy.SchemaExtensions
-	eLandingZoneDriftStatusSummary                         smithy.SchemaExtensions
-	eLandingZoneDriftStatusSummary_status                  smithy.SchemaExtensions
-	eLandingZoneOperationDetail                            smithy.SchemaExtensions
-	eLandingZoneOperationDetail_operationType              smithy.SchemaExtensions
-	eLandingZoneOperationDetail_operationIdentifier        smithy.SchemaExtensions
-	eLandingZoneOperationDetail_status                     smithy.SchemaExtensions
-	eLandingZoneOperationDetail_startTime                  smithy.SchemaExtensions
-	eLandingZoneOperationDetail_endTime                    smithy.SchemaExtensions
-	eLandingZoneOperationDetail_statusMessage              smithy.SchemaExtensions
-	eLandingZoneOperationFilter                            smithy.SchemaExtensions
-	eLandingZoneOperationFilter_types                      smithy.SchemaExtensions
-	eLandingZoneOperationFilter_statuses                   smithy.SchemaExtensions
-	e_LandingZoneOperations                                smithy.SchemaExtensions
-	e_LandingZoneOperations_member                         smithy.SchemaExtensions
-	eLandingZoneOperationStatus                            smithy.SchemaExtensions
-	eLandingZoneOperationStatus_SUCCEEDED                  smithy.SchemaExtensions
-	eLandingZoneOperationStatus_FAILED                     smithy.SchemaExtensions
-	eLandingZoneOperationStatus_IN_PROGRESS                smithy.SchemaExtensions
-	e_LandingZoneOperationStatuses                         smithy.SchemaExtensions
-	e_LandingZoneOperationStatuses_member                  smithy.SchemaExtensions
-	eLandingZoneOperationSummary                           smithy.SchemaExtensions
-	eLandingZoneOperationSummary_operationType             smithy.SchemaExtensions
-	eLandingZoneOperationSummary_operationIdentifier       smithy.SchemaExtensions
-	eLandingZoneOperationSummary_status                    smithy.SchemaExtensions
-	eLandingZoneOperationType                              smithy.SchemaExtensions
-	eLandingZoneOperationType_DELETE                       smithy.SchemaExtensions
-	eLandingZoneOperationType_CREATE                       smithy.SchemaExtensions
-	eLandingZoneOperationType_UPDATE                       smithy.SchemaExtensions
-	eLandingZoneOperationType_RESET                        smithy.SchemaExtensions
-	e_LandingZoneOperationTypes                            smithy.SchemaExtensions
-	e_LandingZoneOperationTypes_member                     smithy.SchemaExtensions
-	eLandingZoneStatus                                     smithy.SchemaExtensions
-	eLandingZoneStatus_ACTIVE                              smithy.SchemaExtensions
-	eLandingZoneStatus_PROCESSING                          smithy.SchemaExtensions
-	eLandingZoneStatus_FAILED                              smithy.SchemaExtensions
-	e_LandingZoneSummaries                                 smithy.SchemaExtensions
-	e_LandingZoneSummaries_member                          smithy.SchemaExtensions
-	eLandingZoneSummary                                    smithy.SchemaExtensions
-	eLandingZoneSummary_arn                                smithy.SchemaExtensions
-	e_LandingZoneVersion                                   smithy.SchemaExtensions
-	e_ListBaselinesMaxResults                              smithy.SchemaExtensions
-	e_ListControlOperationsMaxResults                      smithy.SchemaExtensions
-	e_ListControlOperationsNextToken                       smithy.SchemaExtensions
-	e_ListEnabledBaselinesMaxResults                       smithy.SchemaExtensions
-	e_ListEnabledBaselinesNextToken                        smithy.SchemaExtensions
-	e_ListLandingZoneOperationsMaxResults                  smithy.SchemaExtensions
-	e_ListLandingZonesMaxResults                           smithy.SchemaExtensions
-	e_Manifest                                             smithy.SchemaExtensions
-	e_MaxResults                                           smithy.SchemaExtensions
-	e_OperationIdentifier                                  smithy.SchemaExtensions
-	e_ParentIdentifier                                     smithy.SchemaExtensions
-	e_ParentIdentifiers                                    smithy.SchemaExtensions
-	e_ParentIdentifiers_member                             smithy.SchemaExtensions
-	eRegion                                                smithy.SchemaExtensions
-	eRegion_name                                           smithy.SchemaExtensions
-	e_RegionName                                           smithy.SchemaExtensions
-	eRemediationType                                       smithy.SchemaExtensions
-	eRemediationType_INHERITANCE_DRIFT                     smithy.SchemaExtensions
-	e_RemediationTypes                                     smithy.SchemaExtensions
-	e_RemediationTypes_member                              smithy.SchemaExtensions
-	eResourceNotFoundException                             smithy.SchemaExtensions
-	eResourceNotFoundException_message                     smithy.SchemaExtensions
-	eServiceQuotaExceededException                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                 smithy.SchemaExtensions
-	e_TagKey                                               smithy.SchemaExtensions
-	e_TagKeys                                              smithy.SchemaExtensions
-	e_TagKeys_member                                       smithy.SchemaExtensions
-	e_TagMap                                               smithy.SchemaExtensions
-	e_TagMap_key                                           smithy.SchemaExtensions
-	e_TagMap_value                                         smithy.SchemaExtensions
-	e_TagValue                                             smithy.SchemaExtensions
-	e_TargetIdentifier                                     smithy.SchemaExtensions
-	e_TargetIdentifiers                                    smithy.SchemaExtensions
-	e_TargetIdentifiers_member                             smithy.SchemaExtensions
-	e_TargetRegions                                        smithy.SchemaExtensions
-	e_TargetRegions_member                                 smithy.SchemaExtensions
-	eThrottlingException                                   smithy.SchemaExtensions
-	eThrottlingException_message                           smithy.SchemaExtensions
-	eThrottlingException_serviceCode                       smithy.SchemaExtensions
-	eThrottlingException_quotaCode                         smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                 smithy.SchemaExtensions
-	e_Timestamp                                            smithy.SchemaExtensions
-	eValidationException                                   smithy.SchemaExtensions
-	eValidationException_message                           smithy.SchemaExtensions
-	eCreateLandingZoneInput                                smithy.SchemaExtensions
-	eCreateLandingZoneInput_version                        smithy.SchemaExtensions
-	eCreateLandingZoneInput_remediationTypes               smithy.SchemaExtensions
-	eCreateLandingZoneInput_tags                           smithy.SchemaExtensions
-	eCreateLandingZoneInput_manifest                       smithy.SchemaExtensions
-	eCreateLandingZoneOutput                               smithy.SchemaExtensions
-	eCreateLandingZoneOutput_arn                           smithy.SchemaExtensions
-	eCreateLandingZoneOutput_operationIdentifier           smithy.SchemaExtensions
-	eDeleteLandingZoneInput                                smithy.SchemaExtensions
-	eDeleteLandingZoneInput_landingZoneIdentifier          smithy.SchemaExtensions
-	eDeleteLandingZoneOutput                               smithy.SchemaExtensions
-	eDeleteLandingZoneOutput_operationIdentifier           smithy.SchemaExtensions
-	eDisableBaselineInput                                  smithy.SchemaExtensions
-	eDisableBaselineInput_enabledBaselineIdentifier        smithy.SchemaExtensions
-	eDisableBaselineOutput                                 smithy.SchemaExtensions
-	eDisableBaselineOutput_operationIdentifier             smithy.SchemaExtensions
-	eDisableControlInput                                   smithy.SchemaExtensions
-	eDisableControlInput_controlIdentifier                 smithy.SchemaExtensions
-	eDisableControlInput_targetIdentifier                  smithy.SchemaExtensions
-	eDisableControlInput_enabledControlIdentifier          smithy.SchemaExtensions
-	eDisableControlOutput                                  smithy.SchemaExtensions
-	eDisableControlOutput_operationIdentifier              smithy.SchemaExtensions
-	eEnableBaselineInput                                   smithy.SchemaExtensions
-	eEnableBaselineInput_baselineVersion                   smithy.SchemaExtensions
-	eEnableBaselineInput_parameters                        smithy.SchemaExtensions
-	eEnableBaselineInput_baselineIdentifier                smithy.SchemaExtensions
-	eEnableBaselineInput_targetIdentifier                  smithy.SchemaExtensions
-	eEnableBaselineInput_tags                              smithy.SchemaExtensions
-	eEnableBaselineOutput                                  smithy.SchemaExtensions
-	eEnableBaselineOutput_operationIdentifier              smithy.SchemaExtensions
-	eEnableBaselineOutput_arn                              smithy.SchemaExtensions
-	eEnableControlInput                                    smithy.SchemaExtensions
-	eEnableControlInput_controlIdentifier                  smithy.SchemaExtensions
-	eEnableControlInput_targetIdentifier                   smithy.SchemaExtensions
-	eEnableControlInput_tags                               smithy.SchemaExtensions
-	eEnableControlInput_parameters                         smithy.SchemaExtensions
-	eEnableControlOutput                                   smithy.SchemaExtensions
-	eEnableControlOutput_operationIdentifier               smithy.SchemaExtensions
-	eEnableControlOutput_arn                               smithy.SchemaExtensions
-	eGetBaselineInput                                      smithy.SchemaExtensions
-	eGetBaselineInput_baselineIdentifier                   smithy.SchemaExtensions
-	eGetBaselineOperationInput                             smithy.SchemaExtensions
-	eGetBaselineOperationInput_operationIdentifier         smithy.SchemaExtensions
-	eGetBaselineOperationOutput                            smithy.SchemaExtensions
-	eGetBaselineOperationOutput_baselineOperation          smithy.SchemaExtensions
-	eGetBaselineOutput                                     smithy.SchemaExtensions
-	eGetBaselineOutput_arn                                 smithy.SchemaExtensions
-	eGetBaselineOutput_name                                smithy.SchemaExtensions
-	eGetBaselineOutput_description                         smithy.SchemaExtensions
-	eGetControlOperationInput                              smithy.SchemaExtensions
-	eGetControlOperationInput_operationIdentifier          smithy.SchemaExtensions
-	eGetControlOperationOutput                             smithy.SchemaExtensions
-	eGetControlOperationOutput_controlOperation            smithy.SchemaExtensions
-	eGetEnabledBaselineInput                               smithy.SchemaExtensions
-	eGetEnabledBaselineInput_enabledBaselineIdentifier     smithy.SchemaExtensions
-	eGetEnabledBaselineOutput                              smithy.SchemaExtensions
-	eGetEnabledBaselineOutput_enabledBaselineDetails       smithy.SchemaExtensions
-	eGetEnabledControlInput                                smithy.SchemaExtensions
-	eGetEnabledControlInput_enabledControlIdentifier       smithy.SchemaExtensions
-	eGetEnabledControlOutput                               smithy.SchemaExtensions
-	eGetEnabledControlOutput_enabledControlDetails         smithy.SchemaExtensions
-	eGetLandingZoneInput                                   smithy.SchemaExtensions
-	eGetLandingZoneInput_landingZoneIdentifier             smithy.SchemaExtensions
-	eGetLandingZoneOperationInput                          smithy.SchemaExtensions
-	eGetLandingZoneOperationInput_operationIdentifier      smithy.SchemaExtensions
-	eGetLandingZoneOperationOutput                         smithy.SchemaExtensions
-	eGetLandingZoneOperationOutput_operationDetails        smithy.SchemaExtensions
-	eGetLandingZoneOutput                                  smithy.SchemaExtensions
-	eGetLandingZoneOutput_landingZone                      smithy.SchemaExtensions
-	eListBaselinesInput                                    smithy.SchemaExtensions
-	eListBaselinesInput_nextToken                          smithy.SchemaExtensions
-	eListBaselinesInput_maxResults                         smithy.SchemaExtensions
-	eListBaselinesOutput                                   smithy.SchemaExtensions
-	eListBaselinesOutput_baselines                         smithy.SchemaExtensions
-	eListBaselinesOutput_nextToken                         smithy.SchemaExtensions
-	eListControlOperationsInput                            smithy.SchemaExtensions
-	eListControlOperationsInput_filter                     smithy.SchemaExtensions
-	eListControlOperationsInput_nextToken                  smithy.SchemaExtensions
-	eListControlOperationsInput_maxResults                 smithy.SchemaExtensions
-	eListControlOperationsOutput                           smithy.SchemaExtensions
-	eListControlOperationsOutput_controlOperations         smithy.SchemaExtensions
-	eListControlOperationsOutput_nextToken                 smithy.SchemaExtensions
-	eListEnabledBaselinesInput                             smithy.SchemaExtensions
-	eListEnabledBaselinesInput_filter                      smithy.SchemaExtensions
-	eListEnabledBaselinesInput_nextToken                   smithy.SchemaExtensions
-	eListEnabledBaselinesInput_maxResults                  smithy.SchemaExtensions
-	eListEnabledBaselinesInput_includeChildren             smithy.SchemaExtensions
-	eListEnabledBaselinesOutput                            smithy.SchemaExtensions
-	eListEnabledBaselinesOutput_enabledBaselines           smithy.SchemaExtensions
-	eListEnabledBaselinesOutput_nextToken                  smithy.SchemaExtensions
-	eListEnabledControlsInput                              smithy.SchemaExtensions
-	eListEnabledControlsInput_targetIdentifier             smithy.SchemaExtensions
-	eListEnabledControlsInput_nextToken                    smithy.SchemaExtensions
-	eListEnabledControlsInput_maxResults                   smithy.SchemaExtensions
-	eListEnabledControlsInput_filter                       smithy.SchemaExtensions
-	eListEnabledControlsInput_includeChildren              smithy.SchemaExtensions
-	eListEnabledControlsOutput                             smithy.SchemaExtensions
-	eListEnabledControlsOutput_enabledControls             smithy.SchemaExtensions
-	eListEnabledControlsOutput_nextToken                   smithy.SchemaExtensions
-	eListLandingZoneOperationsInput                        smithy.SchemaExtensions
-	eListLandingZoneOperationsInput_filter                 smithy.SchemaExtensions
-	eListLandingZoneOperationsInput_nextToken              smithy.SchemaExtensions
-	eListLandingZoneOperationsInput_maxResults             smithy.SchemaExtensions
-	eListLandingZoneOperationsOutput                       smithy.SchemaExtensions
-	eListLandingZoneOperationsOutput_landingZoneOperations smithy.SchemaExtensions
-	eListLandingZoneOperationsOutput_nextToken             smithy.SchemaExtensions
-	eListLandingZonesInput                                 smithy.SchemaExtensions
-	eListLandingZonesInput_nextToken                       smithy.SchemaExtensions
-	eListLandingZonesInput_maxResults                      smithy.SchemaExtensions
-	eListLandingZonesOutput                                smithy.SchemaExtensions
-	eListLandingZonesOutput_landingZones                   smithy.SchemaExtensions
-	eListLandingZonesOutput_nextToken                      smithy.SchemaExtensions
-	eListTagsForResourceInput                              smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                  smithy.SchemaExtensions
-	eListTagsForResourceOutput                             smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                        smithy.SchemaExtensions
-	eResetEnabledBaselineInput                             smithy.SchemaExtensions
-	eResetEnabledBaselineInput_enabledBaselineIdentifier   smithy.SchemaExtensions
-	eResetEnabledBaselineOutput                            smithy.SchemaExtensions
-	eResetEnabledBaselineOutput_operationIdentifier        smithy.SchemaExtensions
-	eResetEnabledControlInput                              smithy.SchemaExtensions
-	eResetEnabledControlInput_enabledControlIdentifier     smithy.SchemaExtensions
-	eResetEnabledControlOutput                             smithy.SchemaExtensions
-	eResetEnabledControlOutput_operationIdentifier         smithy.SchemaExtensions
-	eResetLandingZoneInput                                 smithy.SchemaExtensions
-	eResetLandingZoneInput_landingZoneIdentifier           smithy.SchemaExtensions
-	eResetLandingZoneOutput                                smithy.SchemaExtensions
-	eResetLandingZoneOutput_operationIdentifier            smithy.SchemaExtensions
-	eTagResourceInput                                      smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                          smithy.SchemaExtensions
-	eTagResourceInput_tags                                 smithy.SchemaExtensions
-	eTagResourceOutput                                     smithy.SchemaExtensions
-	eUntagResourceInput                                    smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                        smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                            smithy.SchemaExtensions
-	eUntagResourceOutput                                   smithy.SchemaExtensions
-	eUpdateEnabledBaselineInput                            smithy.SchemaExtensions
-	eUpdateEnabledBaselineInput_baselineVersion            smithy.SchemaExtensions
-	eUpdateEnabledBaselineInput_parameters                 smithy.SchemaExtensions
-	eUpdateEnabledBaselineInput_enabledBaselineIdentifier  smithy.SchemaExtensions
-	eUpdateEnabledBaselineOutput                           smithy.SchemaExtensions
-	eUpdateEnabledBaselineOutput_operationIdentifier       smithy.SchemaExtensions
-	eUpdateEnabledControlInput                             smithy.SchemaExtensions
-	eUpdateEnabledControlInput_parameters                  smithy.SchemaExtensions
-	eUpdateEnabledControlInput_enabledControlIdentifier    smithy.SchemaExtensions
-	eUpdateEnabledControlOutput                            smithy.SchemaExtensions
-	eUpdateEnabledControlOutput_operationIdentifier        smithy.SchemaExtensions
-	eUpdateLandingZoneInput                                smithy.SchemaExtensions
-	eUpdateLandingZoneInput_version                        smithy.SchemaExtensions
-	eUpdateLandingZoneInput_remediationTypes               smithy.SchemaExtensions
-	eUpdateLandingZoneInput_landingZoneIdentifier          smithy.SchemaExtensions
-	eUpdateLandingZoneInput_manifest                       smithy.SchemaExtensions
-	eUpdateLandingZoneOutput                               smithy.SchemaExtensions
-	eUpdateLandingZoneOutput_operationIdentifier           smithy.SchemaExtensions
+const ns = "com.amazonaws.controltower"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateLandingZone                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "CreateLandingZone"}
-	iDeleteLandingZone                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DeleteLandingZone"}
-	iDisableBaseline                      = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DisableBaseline"}
-	iDisableControl                       = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DisableControl"}
-	iEnableBaseline                       = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnableBaseline"}
-	iEnableControl                        = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnableControl"}
-	iGetBaseline                          = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetBaseline"}
-	iGetBaselineOperation                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetBaselineOperation"}
-	iGetControlOperation                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetControlOperation"}
-	iGetEnabledBaseline                   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetEnabledBaseline"}
-	iGetEnabledControl                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetEnabledControl"}
-	iGetLandingZone                       = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetLandingZone"}
-	iGetLandingZoneOperation              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetLandingZoneOperation"}
-	iListBaselines                        = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListBaselines"}
-	iListControlOperations                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListControlOperations"}
-	iListEnabledBaselines                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListEnabledBaselines"}
-	iListEnabledControls                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListEnabledControls"}
-	iListLandingZoneOperations            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListLandingZoneOperations"}
-	iListLandingZones                     = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListLandingZones"}
-	iListTagsForResource                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListTagsForResource"}
-	iResetEnabledBaseline                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ResetEnabledBaseline"}
-	iResetEnabledControl                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ResetEnabledControl"}
-	iResetLandingZone                     = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ResetLandingZone"}
-	iTagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "TagResource"}
-	iUntagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UntagResource"}
-	iUpdateEnabledBaseline                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UpdateEnabledBaseline"}
-	iUpdateEnabledControl                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UpdateEnabledControl"}
-	iUpdateLandingZone                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UpdateLandingZone"}
-	i_AWSControlTowerApis                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "AWSControlTowerApis"}
-	iAccessDeniedException                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "AccessDeniedException"}
-	i_Arn                                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "Arn"}
-	i_BaselineArn                         = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "BaselineArn"}
-	iBaselineOperation                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "BaselineOperation"}
-	iBaselineOperationStatus              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "BaselineOperationStatus"}
-	iBaselineOperationType                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "BaselineOperationType"}
-	i_Baselines                           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "Baselines"}
-	iBaselineSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "BaselineSummary"}
-	i_BaselineVersion                     = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "BaselineVersion"}
-	iConflictException                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ConflictException"}
-	i_ControlIdentifier                   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ControlIdentifier"}
-	i_ControlIdentifiers                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ControlIdentifiers"}
-	iControlOperation                     = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ControlOperation"}
-	iControlOperationFilter               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ControlOperationFilter"}
-	i_ControlOperations                   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ControlOperations"}
-	iControlOperationStatus               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ControlOperationStatus"}
-	i_ControlOperationStatuses            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ControlOperationStatuses"}
-	iControlOperationSummary              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ControlOperationSummary"}
-	iControlOperationType                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ControlOperationType"}
-	i_ControlOperationTypes               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ControlOperationTypes"}
-	iDriftStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DriftStatus"}
-	i_DriftStatuses                       = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DriftStatuses"}
-	iDriftStatusSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DriftStatusSummary"}
-	i_EnabledBaselineBaselineIdentifiers  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineBaselineIdentifiers"}
-	iEnabledBaselineDetails               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineDetails"}
-	iEnabledBaselineDriftStatus           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineDriftStatus"}
-	i_EnabledBaselineDriftStatuses        = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineDriftStatuses"}
-	iEnabledBaselineDriftStatusSummary    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineDriftStatusSummary"}
-	iEnabledBaselineDriftTypes            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineDriftTypes"}
-	i_EnabledBaselineEnablementStatuses   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineEnablementStatuses"}
-	iEnabledBaselineFilter                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineFilter"}
-	iEnabledBaselineInheritanceDrift      = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineInheritanceDrift"}
-	iEnabledBaselineParameter             = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineParameter"}
-	i_EnabledBaselineParameterDocument    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineParameterDocument"}
-	i_EnabledBaselineParameters           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineParameters"}
-	i_EnabledBaselineParameterSummaries   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineParameterSummaries"}
-	iEnabledBaselineParameterSummary      = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineParameterSummary"}
-	i_EnabledBaselineParentIdentifiers    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineParentIdentifiers"}
-	i_EnabledBaselines                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselines"}
-	iEnabledBaselineSourceDrift           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineSourceDrift"}
-	iEnabledBaselineSummary               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineSummary"}
-	i_EnabledBaselineTargetIdentifiers    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledBaselineTargetIdentifiers"}
-	iEnabledControlDetails                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlDetails"}
-	iEnabledControlDriftTypes             = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlDriftTypes"}
-	iEnabledControlFilter                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlFilter"}
-	i_EnabledControlIdentifiers           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlIdentifiers"}
-	iEnabledControlInheritanceDrift       = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlInheritanceDrift"}
-	iEnabledControlParameter              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlParameter"}
-	i_EnabledControlParameters            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlParameters"}
-	i_EnabledControlParameterSummaries    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlParameterSummaries"}
-	iEnabledControlParameterSummary       = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlParameterSummary"}
-	iEnabledControlResourceDrift          = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlResourceDrift"}
-	i_EnabledControls                     = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControls"}
-	iEnabledControlSummary                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnabledControlSummary"}
-	iEnablementStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnablementStatus"}
-	i_EnablementStatuses                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnablementStatuses"}
-	iEnablementStatusSummary              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnablementStatusSummary"}
-	iInternalServerException              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "InternalServerException"}
-	iLandingZoneDetail                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneDetail"}
-	iLandingZoneDriftStatus               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneDriftStatus"}
-	iLandingZoneDriftStatusSummary        = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneDriftStatusSummary"}
-	iLandingZoneOperationDetail           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneOperationDetail"}
-	iLandingZoneOperationFilter           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneOperationFilter"}
-	i_LandingZoneOperations               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneOperations"}
-	iLandingZoneOperationStatus           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneOperationStatus"}
-	i_LandingZoneOperationStatuses        = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneOperationStatuses"}
-	iLandingZoneOperationSummary          = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneOperationSummary"}
-	iLandingZoneOperationType             = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneOperationType"}
-	i_LandingZoneOperationTypes           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneOperationTypes"}
-	iLandingZoneStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneStatus"}
-	i_LandingZoneSummaries                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneSummaries"}
-	iLandingZoneSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneSummary"}
-	i_LandingZoneVersion                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "LandingZoneVersion"}
-	i_ListBaselinesMaxResults             = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListBaselinesMaxResults"}
-	i_ListControlOperationsMaxResults     = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListControlOperationsMaxResults"}
-	i_ListControlOperationsNextToken      = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListControlOperationsNextToken"}
-	i_ListEnabledBaselinesMaxResults      = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListEnabledBaselinesMaxResults"}
-	i_ListEnabledBaselinesNextToken       = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListEnabledBaselinesNextToken"}
-	i_ListLandingZoneOperationsMaxResults = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListLandingZoneOperationsMaxResults"}
-	i_ListLandingZonesMaxResults          = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListLandingZonesMaxResults"}
-	i_Manifest                            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "Manifest"}
-	i_MaxResults                          = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "MaxResults"}
-	i_OperationIdentifier                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "OperationIdentifier"}
-	i_ParentIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ParentIdentifier"}
-	i_ParentIdentifiers                   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ParentIdentifiers"}
-	iRegion                               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "Region"}
-	i_RegionName                          = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "RegionName"}
-	iRemediationType                      = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "RemediationType"}
-	i_RemediationTypes                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "RemediationTypes"}
-	iResourceNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ResourceNotFoundException"}
-	iServiceQuotaExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ServiceQuotaExceededException"}
-	i_TagKey                              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "TagKey"}
-	i_TagKeys                             = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "TagKeys"}
-	i_TagMap                              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "TagMap"}
-	i_TagValue                            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "TagValue"}
-	i_TargetIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "TargetIdentifier"}
-	i_TargetIdentifiers                   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "TargetIdentifiers"}
-	i_TargetRegions                       = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "TargetRegions"}
-	iThrottlingException                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ThrottlingException"}
-	i_Timestamp                           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "Timestamp"}
-	iValidationException                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ValidationException"}
-	iCreateLandingZoneInput               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "CreateLandingZoneInput"}
-	iCreateLandingZoneOutput              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "CreateLandingZoneOutput"}
-	iDeleteLandingZoneInput               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DeleteLandingZoneInput"}
-	iDeleteLandingZoneOutput              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DeleteLandingZoneOutput"}
-	iDisableBaselineInput                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DisableBaselineInput"}
-	iDisableBaselineOutput                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DisableBaselineOutput"}
-	iDisableControlInput                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DisableControlInput"}
-	iDisableControlOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "DisableControlOutput"}
-	iEnableBaselineInput                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnableBaselineInput"}
-	iEnableBaselineOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnableBaselineOutput"}
-	iEnableControlInput                   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnableControlInput"}
-	iEnableControlOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "EnableControlOutput"}
-	iGetBaselineInput                     = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetBaselineInput"}
-	iGetBaselineOperationInput            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetBaselineOperationInput"}
-	iGetBaselineOperationOutput           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetBaselineOperationOutput"}
-	iGetBaselineOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetBaselineOutput"}
-	iGetControlOperationInput             = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetControlOperationInput"}
-	iGetControlOperationOutput            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetControlOperationOutput"}
-	iGetEnabledBaselineInput              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetEnabledBaselineInput"}
-	iGetEnabledBaselineOutput             = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetEnabledBaselineOutput"}
-	iGetEnabledControlInput               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetEnabledControlInput"}
-	iGetEnabledControlOutput              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetEnabledControlOutput"}
-	iGetLandingZoneInput                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetLandingZoneInput"}
-	iGetLandingZoneOperationInput         = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetLandingZoneOperationInput"}
-	iGetLandingZoneOperationOutput        = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetLandingZoneOperationOutput"}
-	iGetLandingZoneOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "GetLandingZoneOutput"}
-	iListBaselinesInput                   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListBaselinesInput"}
-	iListBaselinesOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListBaselinesOutput"}
-	iListControlOperationsInput           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListControlOperationsInput"}
-	iListControlOperationsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListControlOperationsOutput"}
-	iListEnabledBaselinesInput            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListEnabledBaselinesInput"}
-	iListEnabledBaselinesOutput           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListEnabledBaselinesOutput"}
-	iListEnabledControlsInput             = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListEnabledControlsInput"}
-	iListEnabledControlsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListEnabledControlsOutput"}
-	iListLandingZoneOperationsInput       = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListLandingZoneOperationsInput"}
-	iListLandingZoneOperationsOutput      = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListLandingZoneOperationsOutput"}
-	iListLandingZonesInput                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListLandingZonesInput"}
-	iListLandingZonesOutput               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListLandingZonesOutput"}
-	iListTagsForResourceInput             = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ListTagsForResourceOutput"}
-	iResetEnabledBaselineInput            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ResetEnabledBaselineInput"}
-	iResetEnabledBaselineOutput           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ResetEnabledBaselineOutput"}
-	iResetEnabledControlInput             = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ResetEnabledControlInput"}
-	iResetEnabledControlOutput            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ResetEnabledControlOutput"}
-	iResetLandingZoneInput                = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ResetLandingZoneInput"}
-	iResetLandingZoneOutput               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "ResetLandingZoneOutput"}
-	iTagResourceInput                     = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "TagResourceInput"}
-	iTagResourceOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "TagResourceOutput"}
-	iUntagResourceInput                   = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UntagResourceInput"}
-	iUntagResourceOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UntagResourceOutput"}
-	iUpdateEnabledBaselineInput           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UpdateEnabledBaselineInput"}
-	iUpdateEnabledBaselineOutput          = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UpdateEnabledBaselineOutput"}
-	iUpdateEnabledControlInput            = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UpdateEnabledControlInput"}
-	iUpdateEnabledControlOutput           = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UpdateEnabledControlOutput"}
-	iUpdateLandingZoneInput               = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UpdateLandingZoneInput"}
-	iUpdateLandingZoneOutput              = smithy.ShapeName{Namespace: "com.amazonaws.controltower", Name: "UpdateLandingZoneOutput"}
-	pString                               = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDocument                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-	pInteger                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var efZug,
+	e1hB1,
+	eHTpW,
+	e4ksc,
+	eFDRH,
+	eS8fx,
+	enQXx,
+	epnh0,
+	eVhBo,
+	e98HZ,
+	e6yQa,
+	e1qFu,
+	emZcb,
+	eedJZ,
+	e1ior,
+	e0vMb,
+	eTLZl,
+	eEhwB,
+	e6bOI,
+	eM9Sf,
+	ehT3d,
+	eUPkp,
+	eBPWO,
+	eTF9d,
+	edZFM,
+	eJFr6,
+	ebalq,
+	eIOBv,
+	eCkLy,
+	erhKV, eeVOu,
+	ec9eP,
+	es8mL,
+	eUd2h, e1eOq, edcn0, e3QMY, eHzif, egQbR, eCmti,
+	ev8jN, e9Rv9, eyqs9, eZeqa,
+	eoza5, eruhW, epJ89, evUH8, eTSUt,
+	exiB6, ercdL,
+	eMvDD, eA8Mq, eM5Ic, extXW,
+	ev4kj,
+	erXRE, eXdI4,
+	ejmDs,
+	eM5cS, e46oF,
+	elax1, eykmx, e0YZp, eVXKX, ellfQ, ec31j, et2T4, euVSF, eDNcR, eMGPU,
+	e1MPv, erNj2, epouo, eCcQw, eXcyw, effWv,
+	e1xkc, eNW1g,
+	e5iWV, eCwCq, e16A0, echZi,
+	erDo7, e6KUr,
+	e84Hs, eP4b0, eR8uZ, etLyN, eRfxz, eGWQu, eAdTZ, etOfK, eUT4H, eh5TZ,
+	eOEXv, e0mQP, eg9Y5, e21L4, emz4A,
+	eFDB0, e1Mki,
+	euzUU, eD0Mf, e6ty3, ejiHt, eGk4T,
+	eBK2U, e0ev6,
+	eTBPy, e7ewR, e5Tbq,
+	esuhe, eApwc,
+	efK0A, eCPNY, exNis, e7OQt, ebPji, efeM3, e5TpU, eHyX9, ekr8l,
+	ey3q7, eDdQl, eCSN6,
+	eJLQU, eLzc8,
+	eBPRY, egQQz,
+	e5wCS, eFNik, eYfEh,
+	e3NDA, e3LEc,
+	eTWXS, evwO2, e5klH, eWhBO, eufDH, e91FK, e4sUM,
+	eEj5R, ehJaj,
+	ew2Be, eTkHS, e5sNe,
+	eZjgL,
+	eV0Uy, eYQPu,
+	e8CbH, egQfS,
+	eUyTZ, exCB0, ey32I,
+	ez9OY, eMNvb,
+	e7RMi, exucv,
+	enbXB, eJaPm,
+	eP11X, ewle3, e5rPD, ere2y, eVBaH, eUmWP, e1jj3, e2fDI,
+	esn8v, eahHT,
+	e4Ddf, ewUlw, e48aQ, egwTd, eScdJ, ehEId, e5rzr, ev4uu, enJ41,
+	eyCNV, e3Qta, ePJyd,
+	e5Ojv, ezwHn, ezoZP, eZ1ZK, eQqDY, ewZgJ, eNbOH,
+	ejvbZ, eFl6u,
+	eFJhX, eVcuv,
+	emjfl, eqPpn, eXIuC,
+	eirKe, eZsyg,
+	eqsLQ, etlzH,
+	eG10c, eKELW, eND3R,
+	eSrQU, elfdS,
+	eZ0r3, eCZFT,
+	epUSU, eoyXl, e4udi, ewEbE, eWQBO, eFoXa, eJe7e,
+	extjy, exeUr, ebU4E, e0tpn,
+	ex5IP, eVusE,
+	ep4Ss, e1SHI, eBrI6,
+	ew1MU, eFXmQ,
+	e2zGS, e2vj5, eaJJa, eRH8d, eWjYe, ec8Xu, eWo6q, eEMF7,
+	eJdh9, eQ3aC, erUQX,
+	eUkgB, ekg0m,
+	eiygF, eZSJn, eWIAQ, eBBjE, ehvCt, eu6mh, e6Y3f,
+	e2kQd, en6zX, eagyK,
+	eoWzV, ecK2a,
+	eHARE, e1HUp, ePH60, e03zb,
+	eO3q2, eDqY0,
+	ejS8s, ewDhR, evDpK, eqgiT,
+	edlW0, ekd1Z, eOEQW, ebjBy, eqo9L,
+	e5IID, eULbT,
+	eh5yL, ePD0K, em3ks, euSPj,
+	ev1PI, eT7GN,
+	eBNqb, eO6Mk,
+	ep9XY,
+	e37ei,
+	ePMSz,
+	exUKO,
+	erGWz,
+	eF61W,
+	eK9f9,
+	eXvzQ,
+	es9ip,
+	eXYwW,
+	e68bB,
+	e60Wf,
+	e3phU, eMcuM,
+	eUWhT, eECOU,
+	eBeaJ,
+	esE6y, ecDjl,
+	eOJW1, enC4V,
+	evunP, ezfzD,
+	e0a0b, eqpX5,
+	enU9A,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	ea7wR,
+	eZc7l, eayGV,
+	eDU3P, eFsQK,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	enIVj,
+	eOfYK, eCVAt,
+	ePlr0, eQsGV, eBLLU, er2U0, eEM9U,
+	eks4A, ebDLm, etdzM,
+	ev0SU, eMlgS,
+	erYVG, eqL6H,
+	eLgza, eeew1,
+	eslz4, ekPEU,
+	ez29X, eFzUV, eyTnJ, eWj89,
+	exh2W, ebZv3,
+	eNSjY, e4aCj, evbbi, ejv1e, eEHLa, eyY5o,
+	eIQC2, eyPm3, ekn1g,
+	euNwT, eIy2e, evLNr, e6EgK, eNot4,
+	e5eH9, eQCug, e0bpJ,
+	eRmKY, ecztA,
+	eDc1D, evEvF,
+	emh3G, eM7u3,
+	eTzgm, e0XDX, eo4Ie, eV5nw,
+	eUh3C, e6m4v,
+	eaFat, eYCxi,
+	ewbWu, e3tlC,
+	eXoUK, eKYSy,
+	esFUN, eRyc8,
+	eBtdi, eFAlx,
+	epirW, eBwAe,
+	euS0H, eoqKQ,
+	e0HwH, eoucT,
+	eQKB4, eBFCa,
+	eg8Gf, eSeel, eea5t,
+	eiOyi, eTJW1, esUtP,
+	eHIg0, eTwyl, ejoLy, eFJEL,
+	emVV2, ePqEh, e4EHe,
+	el1iH, eFhXa, e5G30, eaMqM, eWKSw,
+	eeNQH, efW9Q, edNZu,
+	eXv8b, enSD3, eCbu1, e7ToF, es9Fp, e9hsu,
+	eiKWp, eFkX6, e5D0T,
+	ekgHW, eGypH, eodrc, eqzVW,
+	erWZV, eEA4u, eIJbc,
+	ekqOj, eZACP, eM39X,
+	eRAHR, eEUO1, edwT2,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	eh29X, eQ0eb,
+	eObkb, eYyei,
+	eaRKJ, eink5,
+	eR1j8, e8Stz,
+	ePeKZ, eTF1i,
+	eTGRq, e9ZNI,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	e3Ugn, edVhg, ei8Pe, eXHGR,
+	eVSwO, eDn6C,
+	eYhjw, eKSBN, eZvr2,
+	eKgv5, eHozY,
+	ey7Q3, eI6ER, eCLHM, etYa6, eakOq,
+	epS0W, ermXI smithy.SchemaExtensions
+
+var ifZug = n("CreateLandingZone")
+var i1hB1 = n("DeleteLandingZone")
+var iHTpW = n("DisableBaseline")
+var i4ksc = n("DisableControl")
+var iFDRH = n("EnableBaseline")
+var iS8fx = n("EnableControl")
+var inQXx = n("GetBaseline")
+var ipnh0 = n("GetBaselineOperation")
+var iVhBo = n("GetControlOperation")
+var i98HZ = n("GetEnabledBaseline")
+var i6yQa = n("GetEnabledControl")
+var i1qFu = n("GetLandingZone")
+var imZcb = n("GetLandingZoneOperation")
+var iedJZ = n("ListBaselines")
+var i1ior = n("ListControlOperations")
+var i0vMb = n("ListEnabledBaselines")
+var iTLZl = n("ListEnabledControls")
+var iEhwB = n("ListLandingZoneOperations")
+var i6bOI = n("ListLandingZones")
+var iM9Sf = n("ListTagsForResource")
+var ihT3d = n("ResetEnabledBaseline")
+var iUPkp = n("ResetEnabledControl")
+var iBPWO = n("ResetLandingZone")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iJFr6 = n("UpdateEnabledBaseline")
+var ibalq = n("UpdateEnabledControl")
+var iIOBv = n("UpdateLandingZone")
+var iCkLy = n("AWSControlTowerApis")
+var irhKV = n("AccessDeniedException")
+var ic9eP = n("Arn")
+var is8mL = n("BaselineArn")
+var iUd2h = n("BaselineOperation")
+var iv8jN = n("BaselineOperationStatus")
+var ioza5 = n("BaselineOperationType")
+var ixiB6 = n("Baselines")
+var iMvDD = n("BaselineSummary")
+var iv4kj = n("BaselineVersion")
+var irXRE = n("ConflictException")
+var ijmDs = n("ControlIdentifier")
+var iM5cS = n("ControlIdentifiers")
+var ilax1 = n("ControlOperation")
+var i1MPv = n("ControlOperationFilter")
+var i1xkc = n("ControlOperations")
+var i5iWV = n("ControlOperationStatus")
+var irDo7 = n("ControlOperationStatuses")
+var i84Hs = n("ControlOperationSummary")
+var iOEXv = n("ControlOperationType")
+var iFDB0 = n("ControlOperationTypes")
+var iuzUU = n("DriftStatus")
+var iBK2U = n("DriftStatuses")
+var iTBPy = n("DriftStatusSummary")
+var isuhe = n("EnabledBaselineBaselineIdentifiers")
+var ifK0A = n("EnabledBaselineDetails")
+var iy3q7 = n("EnabledBaselineDriftStatus")
+var iJLQU = n("EnabledBaselineDriftStatuses")
+var iBPRY = n("EnabledBaselineDriftStatusSummary")
+var i5wCS = n("EnabledBaselineDriftTypes")
+var i3NDA = n("EnabledBaselineEnablementStatuses")
+var iTWXS = n("EnabledBaselineFilter")
+var iEj5R = n("EnabledBaselineInheritanceDrift")
+var iw2Be = n("EnabledBaselineParameter")
+var iZjgL = n("EnabledBaselineParameterDocument")
+var iV0Uy = n("EnabledBaselineParameters")
+var i8CbH = n("EnabledBaselineParameterSummaries")
+var iUyTZ = n("EnabledBaselineParameterSummary")
+var iz9OY = n("EnabledBaselineParentIdentifiers")
+var i7RMi = n("EnabledBaselines")
+var inbXB = n("EnabledBaselineSourceDrift")
+var iP11X = n("EnabledBaselineSummary")
+var isn8v = n("EnabledBaselineTargetIdentifiers")
+var i4Ddf = n("EnabledControlDetails")
+var iyCNV = n("EnabledControlDriftTypes")
+var i5Ojv = n("EnabledControlFilter")
+var ijvbZ = n("EnabledControlIdentifiers")
+var iFJhX = n("EnabledControlInheritanceDrift")
+var imjfl = n("EnabledControlParameter")
+var iirKe = n("EnabledControlParameters")
+var iqsLQ = n("EnabledControlParameterSummaries")
+var iG10c = n("EnabledControlParameterSummary")
+var iSrQU = n("EnabledControlResourceDrift")
+var iZ0r3 = n("EnabledControls")
+var ipUSU = n("EnabledControlSummary")
+var ixtjy = n("EnablementStatus")
+var ix5IP = n("EnablementStatuses")
+var ip4Ss = n("EnablementStatusSummary")
+var iw1MU = n("InternalServerException")
+var i2zGS = n("LandingZoneDetail")
+var iJdh9 = n("LandingZoneDriftStatus")
+var iUkgB = n("LandingZoneDriftStatusSummary")
+var iiygF = n("LandingZoneOperationDetail")
+var i2kQd = n("LandingZoneOperationFilter")
+var ioWzV = n("LandingZoneOperations")
+var iHARE = n("LandingZoneOperationStatus")
+var iO3q2 = n("LandingZoneOperationStatuses")
+var ijS8s = n("LandingZoneOperationSummary")
+var idlW0 = n("LandingZoneOperationType")
+var i5IID = n("LandingZoneOperationTypes")
+var ih5yL = n("LandingZoneStatus")
+var iv1PI = n("LandingZoneSummaries")
+var iBNqb = n("LandingZoneSummary")
+var ip9XY = n("LandingZoneVersion")
+var i37ei = n("ListBaselinesMaxResults")
+var iPMSz = n("ListControlOperationsMaxResults")
+var ixUKO = n("ListControlOperationsNextToken")
+var irGWz = n("ListEnabledBaselinesMaxResults")
+var iF61W = n("ListEnabledBaselinesNextToken")
+var iK9f9 = n("ListLandingZoneOperationsMaxResults")
+var iXvzQ = n("ListLandingZonesMaxResults")
+var is9ip = n("Manifest")
+var iXYwW = n("MaxResults")
+var i68bB = n("OperationIdentifier")
+var i60Wf = n("ParentIdentifier")
+var i3phU = n("ParentIdentifiers")
+var iUWhT = n("Region")
+var iBeaJ = n("RegionName")
+var isE6y = n("RemediationType")
+var iOJW1 = n("RemediationTypes")
+var ivunP = n("ResourceNotFoundException")
+var i0a0b = n("ServiceQuotaExceededException")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var ia7wR = n("TargetIdentifier")
+var iZc7l = n("TargetIdentifiers")
+var iDU3P = n("TargetRegions")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iOfYK = n("ValidationException")
+var iPlr0 = n("CreateLandingZoneInput")
+var iks4A = n("CreateLandingZoneOutput")
+var iv0SU = n("DeleteLandingZoneInput")
+var irYVG = n("DeleteLandingZoneOutput")
+var iLgza = n("DisableBaselineInput")
+var islz4 = n("DisableBaselineOutput")
+var iz29X = n("DisableControlInput")
+var ixh2W = n("DisableControlOutput")
+var iNSjY = n("EnableBaselineInput")
+var iIQC2 = n("EnableBaselineOutput")
+var iuNwT = n("EnableControlInput")
+var i5eH9 = n("EnableControlOutput")
+var iRmKY = n("GetBaselineInput")
+var iDc1D = n("GetBaselineOperationInput")
+var imh3G = n("GetBaselineOperationOutput")
+var iTzgm = n("GetBaselineOutput")
+var iUh3C = n("GetControlOperationInput")
+var iaFat = n("GetControlOperationOutput")
+var iwbWu = n("GetEnabledBaselineInput")
+var iXoUK = n("GetEnabledBaselineOutput")
+var isFUN = n("GetEnabledControlInput")
+var iBtdi = n("GetEnabledControlOutput")
+var ipirW = n("GetLandingZoneInput")
+var iuS0H = n("GetLandingZoneOperationInput")
+var i0HwH = n("GetLandingZoneOperationOutput")
+var iQKB4 = n("GetLandingZoneOutput")
+var ig8Gf = n("ListBaselinesInput")
+var iiOyi = n("ListBaselinesOutput")
+var iHIg0 = n("ListControlOperationsInput")
+var imVV2 = n("ListControlOperationsOutput")
+var il1iH = n("ListEnabledBaselinesInput")
+var ieNQH = n("ListEnabledBaselinesOutput")
+var iXv8b = n("ListEnabledControlsInput")
+var iiKWp = n("ListEnabledControlsOutput")
+var ikgHW = n("ListLandingZoneOperationsInput")
+var irWZV = n("ListLandingZoneOperationsOutput")
+var ikqOj = n("ListLandingZonesInput")
+var iRAHR = n("ListLandingZonesOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var ih29X = n("ResetEnabledBaselineInput")
+var iObkb = n("ResetEnabledBaselineOutput")
+var iaRKJ = n("ResetEnabledControlInput")
+var iR1j8 = n("ResetEnabledControlOutput")
+var iPeKZ = n("ResetLandingZoneInput")
+var iTGRq = n("ResetLandingZoneOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var i3Ugn = n("UpdateEnabledBaselineInput")
+var iVSwO = n("UpdateEnabledBaselineOutput")
+var iYhjw = n("UpdateEnabledControlInput")
+var iKgv5 = n("UpdateEnabledControlOutput")
+var iy7Q3 = n("UpdateLandingZoneInput")
+var ipS0W = n("UpdateLandingZoneOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pDocument = p("Document")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/create-landingzone",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/delete-landingzone",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/disable-baseline",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/disable-control",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/enable-baseline",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/enable-control",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-baseline",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-baseline-operation",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-control-operation",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-enabled-baseline",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-enabled-control",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-landingzone",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-landingzone-operation",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-baselines",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-control-operations",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-enabled-baselines",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-enabled-controls",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-landingzone-operations",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-landingzones",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/reset-enabled-baseline",
 	Code: 200}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/reset-enabled-control",
+	URI:  "/reset-enabled-baseline",
 	Code: 200}}, DirectMask: 0x2}
 var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/reset-landingzone",
+	URI:  "/reset-enabled-control",
 	Code: 200}}, DirectMask: 0x2}
 var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/reset-landingzone",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/update-enabled-baseline",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/update-enabled-control",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/update-landingzone",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mBaselineOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sBaselineOperation_operationIdentifier, &sBaselineOperation_operationType, &sBaselineOperation_status, &sBaselineOperation_startTime, &sBaselineOperation_endTime, &sBaselineOperation_statusMessage}}
-var mBaselineOperationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sBaselineOperationStatus_SUCCEEDED, &sBaselineOperationStatus_FAILED, &sBaselineOperationStatus_IN_PROGRESS}}
-var mBaselineOperationType = smithy.SchemaMembers{List: []*smithy.Schema{&sBaselineOperationType_ENABLE_BASELINE, &sBaselineOperationType_DISABLE_BASELINE, &sBaselineOperationType_UPDATE_ENABLED_BASELINE, &sBaselineOperationType_RESET_ENABLED_BASELINE}}
-var m_Baselines = smithy.SchemaMembers{List: []*smithy.Schema{&s_Baselines_member}}
-var mBaselineSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sBaselineSummary_arn, &sBaselineSummary_name, &sBaselineSummary_description}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var m_ControlIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_ControlIdentifiers_member}}
-var mControlOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sControlOperation_operationType, &sControlOperation_startTime, &sControlOperation_endTime, &sControlOperation_status, &sControlOperation_statusMessage, &sControlOperation_operationIdentifier, &sControlOperation_controlIdentifier, &sControlOperation_targetIdentifier, &sControlOperation_enabledControlIdentifier}, Hash: &hControlOperation}
-var mControlOperationFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sControlOperationFilter_controlIdentifiers, &sControlOperationFilter_targetIdentifiers, &sControlOperationFilter_enabledControlIdentifiers, &sControlOperationFilter_statuses, &sControlOperationFilter_controlOperationTypes}}
-var m_ControlOperations = smithy.SchemaMembers{List: []*smithy.Schema{&s_ControlOperations_member}}
-var mControlOperationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sControlOperationStatus_SUCCEEDED, &sControlOperationStatus_FAILED, &sControlOperationStatus_IN_PROGRESS}}
-var m_ControlOperationStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_ControlOperationStatuses_member}}
-var mControlOperationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sControlOperationSummary_operationType, &sControlOperationSummary_startTime, &sControlOperationSummary_endTime, &sControlOperationSummary_status, &sControlOperationSummary_statusMessage, &sControlOperationSummary_operationIdentifier, &sControlOperationSummary_controlIdentifier, &sControlOperationSummary_targetIdentifier, &sControlOperationSummary_enabledControlIdentifier}, Hash: &hControlOperationSummary}
-var mControlOperationType = smithy.SchemaMembers{List: []*smithy.Schema{&sControlOperationType_ENABLE_CONTROL, &sControlOperationType_DISABLE_CONTROL, &sControlOperationType_UPDATE_ENABLED_CONTROL, &sControlOperationType_RESET_ENABLED_CONTROL}}
-var m_ControlOperationTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_ControlOperationTypes_member}}
-var mDriftStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDriftStatus_DRIFTED, &sDriftStatus_IN_SYNC, &sDriftStatus_NOT_CHECKING, &sDriftStatus_UNKNOWN}}
-var m_DriftStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_DriftStatuses_member}}
-var mDriftStatusSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDriftStatusSummary_driftStatus, &sDriftStatusSummary_types}}
-var m_EnabledBaselineBaselineIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledBaselineBaselineIdentifiers_member}}
-var mEnabledBaselineDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledBaselineDetails_arn, &sEnabledBaselineDetails_baselineIdentifier, &sEnabledBaselineDetails_baselineVersion, &sEnabledBaselineDetails_driftStatusSummary, &sEnabledBaselineDetails_targetIdentifier, &sEnabledBaselineDetails_parentIdentifier, &sEnabledBaselineDetails_statusSummary, &sEnabledBaselineDetails_parameters}}
-var mEnabledBaselineDriftStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledBaselineDriftStatus_IN_SYNC, &sEnabledBaselineDriftStatus_DRIFTED}}
-var m_EnabledBaselineDriftStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledBaselineDriftStatuses_member}}
-var mEnabledBaselineDriftStatusSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledBaselineDriftStatusSummary_types}}
-var mEnabledBaselineDriftTypes = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledBaselineDriftTypes_inheritance, &sEnabledBaselineDriftTypes_source}}
-var m_EnabledBaselineEnablementStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledBaselineEnablementStatuses_member}}
-var mEnabledBaselineFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledBaselineFilter_targetIdentifiers, &sEnabledBaselineFilter_baselineIdentifiers, &sEnabledBaselineFilter_parentIdentifiers, &sEnabledBaselineFilter_statuses, &sEnabledBaselineFilter_inheritanceDriftStatuses, &sEnabledBaselineFilter_sourceDriftStatuses}}
-var mEnabledBaselineInheritanceDrift = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledBaselineInheritanceDrift_status}}
-var mEnabledBaselineParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledBaselineParameter_key, &sEnabledBaselineParameter_value}}
-var m_EnabledBaselineParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledBaselineParameters_member}}
-var m_EnabledBaselineParameterSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledBaselineParameterSummaries_member}}
-var mEnabledBaselineParameterSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledBaselineParameterSummary_key, &sEnabledBaselineParameterSummary_value}}
-var m_EnabledBaselineParentIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledBaselineParentIdentifiers_member}}
-var m_EnabledBaselines = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledBaselines_member}}
-var mEnabledBaselineSourceDrift = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledBaselineSourceDrift_status}}
-var mEnabledBaselineSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledBaselineSummary_arn, &sEnabledBaselineSummary_baselineIdentifier, &sEnabledBaselineSummary_baselineVersion, &sEnabledBaselineSummary_driftStatusSummary, &sEnabledBaselineSummary_targetIdentifier, &sEnabledBaselineSummary_parentIdentifier, &sEnabledBaselineSummary_statusSummary}}
-var m_EnabledBaselineTargetIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledBaselineTargetIdentifiers_member}}
-var mEnabledControlDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledControlDetails_arn, &sEnabledControlDetails_controlIdentifier, &sEnabledControlDetails_targetIdentifier, &sEnabledControlDetails_statusSummary, &sEnabledControlDetails_driftStatusSummary, &sEnabledControlDetails_parentIdentifier, &sEnabledControlDetails_targetRegions, &sEnabledControlDetails_parameters}}
-var mEnabledControlDriftTypes = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledControlDriftTypes_inheritance, &sEnabledControlDriftTypes_resource}}
-var mEnabledControlFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledControlFilter_controlIdentifiers, &sEnabledControlFilter_statuses, &sEnabledControlFilter_driftStatuses, &sEnabledControlFilter_parentIdentifiers, &sEnabledControlFilter_inheritanceDriftStatuses, &sEnabledControlFilter_resourceDriftStatuses}}
-var m_EnabledControlIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledControlIdentifiers_member}}
-var mEnabledControlInheritanceDrift = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledControlInheritanceDrift_status}}
-var mEnabledControlParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledControlParameter_key, &sEnabledControlParameter_value}}
-var m_EnabledControlParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledControlParameters_member}}
-var m_EnabledControlParameterSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledControlParameterSummaries_member}}
-var mEnabledControlParameterSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledControlParameterSummary_key, &sEnabledControlParameterSummary_value}}
-var mEnabledControlResourceDrift = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledControlResourceDrift_status}}
-var m_EnabledControls = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledControls_member}}
-var mEnabledControlSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledControlSummary_arn, &sEnabledControlSummary_controlIdentifier, &sEnabledControlSummary_targetIdentifier, &sEnabledControlSummary_statusSummary, &sEnabledControlSummary_driftStatusSummary, &sEnabledControlSummary_parentIdentifier}}
-var mEnablementStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEnablementStatus_SUCCEEDED, &sEnablementStatus_FAILED, &sEnablementStatus_UNDER_CHANGE}}
-var m_EnablementStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnablementStatuses_member}}
-var mEnablementStatusSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnablementStatusSummary_status, &sEnablementStatusSummary_lastOperationIdentifier}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLandingZoneDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sLandingZoneDetail_version, &sLandingZoneDetail_remediationTypes, &sLandingZoneDetail_arn, &sLandingZoneDetail_status, &sLandingZoneDetail_latestAvailableVersion, &sLandingZoneDetail_driftStatus, &sLandingZoneDetail_manifest}}
-var mLandingZoneDriftStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLandingZoneDriftStatus_DRIFTED, &sLandingZoneDriftStatus_IN_SYNC}}
-var mLandingZoneDriftStatusSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLandingZoneDriftStatusSummary_status}}
-var mLandingZoneOperationDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sLandingZoneOperationDetail_operationType, &sLandingZoneOperationDetail_operationIdentifier, &sLandingZoneOperationDetail_status, &sLandingZoneOperationDetail_startTime, &sLandingZoneOperationDetail_endTime, &sLandingZoneOperationDetail_statusMessage}}
-var mLandingZoneOperationFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sLandingZoneOperationFilter_types, &sLandingZoneOperationFilter_statuses}}
-var m_LandingZoneOperations = smithy.SchemaMembers{List: []*smithy.Schema{&s_LandingZoneOperations_member}}
-var mLandingZoneOperationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLandingZoneOperationStatus_SUCCEEDED, &sLandingZoneOperationStatus_FAILED, &sLandingZoneOperationStatus_IN_PROGRESS}}
-var m_LandingZoneOperationStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_LandingZoneOperationStatuses_member}}
-var mLandingZoneOperationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLandingZoneOperationSummary_operationType, &sLandingZoneOperationSummary_operationIdentifier, &sLandingZoneOperationSummary_status}}
-var mLandingZoneOperationType = smithy.SchemaMembers{List: []*smithy.Schema{&sLandingZoneOperationType_DELETE, &sLandingZoneOperationType_CREATE, &sLandingZoneOperationType_UPDATE, &sLandingZoneOperationType_RESET}}
-var m_LandingZoneOperationTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_LandingZoneOperationTypes_member}}
-var mLandingZoneStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLandingZoneStatus_ACTIVE, &sLandingZoneStatus_PROCESSING, &sLandingZoneStatus_FAILED}}
-var m_LandingZoneSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_LandingZoneSummaries_member}}
-var mLandingZoneSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLandingZoneSummary_arn}}
-var m_ParentIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParentIdentifiers_member}}
-var mRegion = smithy.SchemaMembers{List: []*smithy.Schema{&sRegion_name}}
-var mRemediationType = smithy.SchemaMembers{List: []*smithy.Schema{&sRemediationType_INHERITANCE_DRIFT}}
-var m_RemediationTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_RemediationTypes_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var m_TargetIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetIdentifiers_member}}
-var m_TargetRegions = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetRegions_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateLandingZoneInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLandingZoneInput_version, &sCreateLandingZoneInput_remediationTypes, &sCreateLandingZoneInput_tags, &sCreateLandingZoneInput_manifest}}
-var mCreateLandingZoneOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLandingZoneOutput_arn, &sCreateLandingZoneOutput_operationIdentifier}}
-var mDeleteLandingZoneInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLandingZoneInput_landingZoneIdentifier}}
-var mDeleteLandingZoneOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLandingZoneOutput_operationIdentifier}}
-var mDisableBaselineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableBaselineInput_enabledBaselineIdentifier}}
-var mDisableBaselineOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableBaselineOutput_operationIdentifier}}
-var mDisableControlInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableControlInput_controlIdentifier, &sDisableControlInput_targetIdentifier, &sDisableControlInput_enabledControlIdentifier}}
-var mDisableControlOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableControlOutput_operationIdentifier}}
-var mEnableBaselineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableBaselineInput_baselineVersion, &sEnableBaselineInput_parameters, &sEnableBaselineInput_baselineIdentifier, &sEnableBaselineInput_targetIdentifier, &sEnableBaselineInput_tags}}
-var mEnableBaselineOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableBaselineOutput_operationIdentifier, &sEnableBaselineOutput_arn}}
-var mEnableControlInput = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableControlInput_controlIdentifier, &sEnableControlInput_targetIdentifier, &sEnableControlInput_tags, &sEnableControlInput_parameters}}
-var mEnableControlOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableControlOutput_operationIdentifier, &sEnableControlOutput_arn}}
-var mGetBaselineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBaselineInput_baselineIdentifier}}
-var mGetBaselineOperationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBaselineOperationInput_operationIdentifier}}
-var mGetBaselineOperationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBaselineOperationOutput_baselineOperation}}
-var mGetBaselineOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBaselineOutput_arn, &sGetBaselineOutput_name, &sGetBaselineOutput_description}}
-var mGetControlOperationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetControlOperationInput_operationIdentifier}}
-var mGetControlOperationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetControlOperationOutput_controlOperation}}
-var mGetEnabledBaselineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnabledBaselineInput_enabledBaselineIdentifier}}
-var mGetEnabledBaselineOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnabledBaselineOutput_enabledBaselineDetails}}
-var mGetEnabledControlInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnabledControlInput_enabledControlIdentifier}}
-var mGetEnabledControlOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnabledControlOutput_enabledControlDetails}}
-var mGetLandingZoneInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLandingZoneInput_landingZoneIdentifier}}
-var mGetLandingZoneOperationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLandingZoneOperationInput_operationIdentifier}}
-var mGetLandingZoneOperationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLandingZoneOperationOutput_operationDetails}}
-var mGetLandingZoneOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLandingZoneOutput_landingZone}}
-var mListBaselinesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBaselinesInput_nextToken, &sListBaselinesInput_maxResults}}
-var mListBaselinesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBaselinesOutput_baselines, &sListBaselinesOutput_nextToken}}
-var mListControlOperationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListControlOperationsInput_filter, &sListControlOperationsInput_nextToken, &sListControlOperationsInput_maxResults}}
-var mListControlOperationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListControlOperationsOutput_controlOperations, &sListControlOperationsOutput_nextToken}}
-var mListEnabledBaselinesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnabledBaselinesInput_filter, &sListEnabledBaselinesInput_nextToken, &sListEnabledBaselinesInput_maxResults, &sListEnabledBaselinesInput_includeChildren}}
-var mListEnabledBaselinesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnabledBaselinesOutput_enabledBaselines, &sListEnabledBaselinesOutput_nextToken}}
-var mListEnabledControlsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnabledControlsInput_targetIdentifier, &sListEnabledControlsInput_nextToken, &sListEnabledControlsInput_maxResults, &sListEnabledControlsInput_filter, &sListEnabledControlsInput_includeChildren}}
-var mListEnabledControlsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnabledControlsOutput_enabledControls, &sListEnabledControlsOutput_nextToken}}
-var mListLandingZoneOperationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLandingZoneOperationsInput_filter, &sListLandingZoneOperationsInput_nextToken, &sListLandingZoneOperationsInput_maxResults}}
-var mListLandingZoneOperationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLandingZoneOperationsOutput_landingZoneOperations, &sListLandingZoneOperationsOutput_nextToken}}
-var mListLandingZonesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLandingZonesInput_nextToken, &sListLandingZonesInput_maxResults}}
-var mListLandingZonesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLandingZonesOutput_landingZones, &sListLandingZonesOutput_nextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mResetEnabledBaselineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sResetEnabledBaselineInput_enabledBaselineIdentifier}}
-var mResetEnabledBaselineOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sResetEnabledBaselineOutput_operationIdentifier}}
-var mResetEnabledControlInput = smithy.SchemaMembers{List: []*smithy.Schema{&sResetEnabledControlInput_enabledControlIdentifier}}
-var mResetEnabledControlOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sResetEnabledControlOutput_operationIdentifier}}
-var mResetLandingZoneInput = smithy.SchemaMembers{List: []*smithy.Schema{&sResetLandingZoneInput_landingZoneIdentifier}}
-var mResetLandingZoneOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sResetLandingZoneOutput_operationIdentifier}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
-var mUpdateEnabledBaselineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnabledBaselineInput_baselineVersion, &sUpdateEnabledBaselineInput_parameters, &sUpdateEnabledBaselineInput_enabledBaselineIdentifier}}
-var mUpdateEnabledBaselineOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnabledBaselineOutput_operationIdentifier}}
-var mUpdateEnabledControlInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnabledControlInput_parameters, &sUpdateEnabledControlInput_enabledControlIdentifier}}
-var mUpdateEnabledControlOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnabledControlOutput_operationIdentifier}}
-var mUpdateLandingZoneInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLandingZoneInput_version, &sUpdateLandingZoneInput_remediationTypes, &sUpdateLandingZoneInput_landingZoneIdentifier, &sUpdateLandingZoneInput_manifest}}
-var mUpdateLandingZoneOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLandingZoneOutput_operationIdentifier}}
+var mrhKV = l(&seVOu)
+var mUd2h = l(&s1eOq, &sdcn0, &s3QMY, &sHzif, &sgQbR, &sCmti)
+var mv8jN = l(&s9Rv9, &syqs9, &sZeqa)
+var moza5 = l(&sruhW, &spJ89, &svUH8, &sTSUt)
+var mxiB6 = l(&srcdL)
+var mMvDD = l(&sA8Mq, &sM5Ic, &sxtXW)
+var mrXRE = l(&sXdI4)
+var mM5cS = l(&s46oF)
+var mlax1 = lh(&hlax1, &sykmx, &s0YZp, &sVXKX, &sllfQ, &sc31j, &st2T4, &suVSF, &sDNcR, &sMGPU)
+var m1MPv = l(&srNj2, &spouo, &sCcQw, &sXcyw, &sffWv)
+var m1xkc = l(&sNW1g)
+var m5iWV = l(&sCwCq, &s16A0, &schZi)
+var mrDo7 = l(&s6KUr)
+var m84Hs = lh(&h84Hs, &sP4b0, &sR8uZ, &stLyN, &sRfxz, &sGWQu, &sAdTZ, &stOfK, &sUT4H, &sh5TZ)
+var mOEXv = l(&s0mQP, &sg9Y5, &s21L4, &smz4A)
+var mFDB0 = l(&s1Mki)
+var muzUU = l(&sD0Mf, &s6ty3, &sjiHt, &sGk4T)
+var mBK2U = l(&s0ev6)
+var mTBPy = l(&s7ewR, &s5Tbq)
+var msuhe = l(&sApwc)
+var mfK0A = l(&sCPNY, &sxNis, &s7OQt, &sbPji, &sfeM3, &s5TpU, &sHyX9, &skr8l)
+var my3q7 = l(&sDdQl, &sCSN6)
+var mJLQU = l(&sLzc8)
+var mBPRY = l(&sgQQz)
+var m5wCS = l(&sFNik, &sYfEh)
+var m3NDA = l(&s3LEc)
+var mTWXS = l(&svwO2, &s5klH, &sWhBO, &sufDH, &s91FK, &s4sUM)
+var mEj5R = l(&shJaj)
+var mw2Be = l(&sTkHS, &s5sNe)
+var mV0Uy = l(&sYQPu)
+var m8CbH = l(&sgQfS)
+var mUyTZ = l(&sxCB0, &sy32I)
+var mz9OY = l(&sMNvb)
+var m7RMi = l(&sxucv)
+var mnbXB = l(&sJaPm)
+var mP11X = l(&swle3, &s5rPD, &sre2y, &sVBaH, &sUmWP, &s1jj3, &s2fDI)
+var msn8v = l(&sahHT)
+var m4Ddf = l(&swUlw, &s48aQ, &sgwTd, &sScdJ, &shEId, &s5rzr, &sv4uu, &snJ41)
+var myCNV = l(&s3Qta, &sPJyd)
+var m5Ojv = l(&szwHn, &szoZP, &sZ1ZK, &sQqDY, &swZgJ, &sNbOH)
+var mjvbZ = l(&sFl6u)
+var mFJhX = l(&sVcuv)
+var mmjfl = l(&sqPpn, &sXIuC)
+var mirKe = l(&sZsyg)
+var mqsLQ = l(&stlzH)
+var mG10c = l(&sKELW, &sND3R)
+var mSrQU = l(&slfdS)
+var mZ0r3 = l(&sCZFT)
+var mpUSU = l(&soyXl, &s4udi, &swEbE, &sWQBO, &sFoXa, &sJe7e)
+var mxtjy = l(&sxeUr, &sbU4E, &s0tpn)
+var mx5IP = l(&sVusE)
+var mp4Ss = l(&s1SHI, &sBrI6)
+var mw1MU = l(&sFXmQ)
+var m2zGS = l(&s2vj5, &saJJa, &sRH8d, &sWjYe, &sc8Xu, &sWo6q, &sEMF7)
+var mJdh9 = l(&sQ3aC, &srUQX)
+var mUkgB = l(&skg0m)
+var miygF = l(&sZSJn, &sWIAQ, &sBBjE, &shvCt, &su6mh, &s6Y3f)
+var m2kQd = l(&sn6zX, &sagyK)
+var moWzV = l(&scK2a)
+var mHARE = l(&s1HUp, &sPH60, &s03zb)
+var mO3q2 = l(&sDqY0)
+var mjS8s = l(&swDhR, &svDpK, &sqgiT)
+var mdlW0 = l(&skd1Z, &sOEQW, &sbjBy, &sqo9L)
+var m5IID = l(&sULbT)
+var mh5yL = l(&sPD0K, &sm3ks, &suSPj)
+var mv1PI = l(&sT7GN)
+var mBNqb = l(&sO6Mk)
+var m3phU = l(&sMcuM)
+var mUWhT = l(&sECOU)
+var msE6y = l(&scDjl)
+var mOJW1 = l(&snC4V)
+var mvunP = l(&szfzD)
+var m0a0b = l(&sqpX5)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mZc7l = l(&sayGV)
+var mDU3P = l(&sFsQK)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mOfYK = l(&sCVAt)
+var mPlr0 = l(&sQsGV, &sBLLU, &sr2U0, &sEM9U)
+var mks4A = l(&sbDLm, &stdzM)
+var mv0SU = l(&sMlgS)
+var mrYVG = l(&sqL6H)
+var mLgza = l(&seew1)
+var mslz4 = l(&skPEU)
+var mz29X = l(&sFzUV, &syTnJ, &sWj89)
+var mxh2W = l(&sbZv3)
+var mNSjY = l(&s4aCj, &svbbi, &sjv1e, &sEHLa, &syY5o)
+var mIQC2 = l(&syPm3, &skn1g)
+var muNwT = l(&sIy2e, &svLNr, &s6EgK, &sNot4)
+var m5eH9 = l(&sQCug, &s0bpJ)
+var mRmKY = l(&scztA)
+var mDc1D = l(&svEvF)
+var mmh3G = l(&sM7u3)
+var mTzgm = l(&s0XDX, &so4Ie, &sV5nw)
+var mUh3C = l(&s6m4v)
+var maFat = l(&sYCxi)
+var mwbWu = l(&s3tlC)
+var mXoUK = l(&sKYSy)
+var msFUN = l(&sRyc8)
+var mBtdi = l(&sFAlx)
+var mpirW = l(&sBwAe)
+var muS0H = l(&soqKQ)
+var m0HwH = l(&soucT)
+var mQKB4 = l(&sBFCa)
+var mg8Gf = l(&sSeel, &sea5t)
+var miOyi = l(&sTJW1, &ssUtP)
+var mHIg0 = l(&sTwyl, &sjoLy, &sFJEL)
+var mmVV2 = l(&sPqEh, &s4EHe)
+var ml1iH = l(&sFhXa, &s5G30, &saMqM, &sWKSw)
+var meNQH = l(&sfW9Q, &sdNZu)
+var mXv8b = l(&snSD3, &sCbu1, &s7ToF, &ss9Fp, &s9hsu)
+var miKWp = l(&sFkX6, &s5D0T)
+var mkgHW = l(&sGypH, &sodrc, &sqzVW)
+var mrWZV = l(&sEA4u, &sIJbc)
+var mkqOj = l(&sZACP, &sM39X)
+var mRAHR = l(&sEUO1, &sdwT2)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mh29X = l(&sQ0eb)
+var mObkb = l(&sYyei)
+var maRKJ = l(&sink5)
+var mR1j8 = l(&s8Stz)
+var mPeKZ = l(&sTF1i)
+var mTGRq = l(&s9ZNI)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var m3Ugn = l(&sdVhg, &si8Pe, &sXHGR)
+var mVSwO = l(&sDn6C)
+var mYhjw = l(&sKSBN, &sZvr2)
+var mKgv5 = l(&sHozY)
+var my7Q3 = l(&sI6ER, &sCLHM, &stYa6, &sakOq)
+var mpS0W = l(&srmXI)
 
-var hControlOperation = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hlax1 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 0, 0, 5, 3, 0, 9, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 6, 0, 0, 0, 0, 4, 0,
 	1, 0, 0, 0, 0, 7, 0, 0,
 }}
-var hControlOperationSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h84Hs = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 0, 0, 5, 3, 0, 9, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 6, 0, 0, 0, 0, 4, 0,
 	1, 0, 0, 0, 0, 7, 0, 0,
 }}
 
-var sCreateLandingZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLandingZone, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateLandingZone})
-var sDeleteLandingZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLandingZone, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLandingZone})
-var sDisableBaseline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableBaseline, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDisableBaseline})
-var sDisableControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableControl, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDisableControl})
-var sEnableBaseline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableBaseline, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eEnableBaseline})
-var sEnableControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableControl, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eEnableControl})
-var sGetBaseline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBaseline, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetBaseline})
-var sGetBaselineOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBaselineOperation, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetBaselineOperation})
-var sGetControlOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetControlOperation, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetControlOperation})
-var sGetEnabledBaseline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnabledBaseline, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetEnabledBaseline})
-var sGetEnabledControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnabledControl, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetEnabledControl})
-var sGetLandingZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLandingZone, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetLandingZone})
-var sGetLandingZoneOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLandingZoneOperation, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetLandingZoneOperation})
-var sListBaselines = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBaselines, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListBaselines})
-var sListControlOperations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlOperations, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListControlOperations})
-var sListEnabledBaselines = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnabledBaselines, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListEnabledBaselines})
-var sListEnabledControls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnabledControls, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListEnabledControls})
-var sListLandingZoneOperations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLandingZoneOperations, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListLandingZoneOperations})
-var sListLandingZones = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLandingZones, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListLandingZones})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sResetEnabledBaseline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetEnabledBaseline, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eResetEnabledBaseline})
-var sResetEnabledControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetEnabledControl, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eResetEnabledControl})
-var sResetLandingZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetLandingZone, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eResetLandingZone})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateEnabledBaseline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnabledBaseline, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEnabledBaseline})
-var sUpdateEnabledControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnabledControl, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEnabledControl})
-var sUpdateLandingZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLandingZone, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLandingZone})
-var s_AWSControlTowerApis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSControlTowerApis, Type: smithy.ShapeTypeService, Ext: &e_AWSControlTowerApis})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_BaselineArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BaselineArn, Type: smithy.ShapeTypeString, Ext: &e_BaselineArn})
-var sBaselineOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBaselineOperation, Members: &mBaselineOperation, Type: smithy.ShapeTypeStructure, Ext: &eBaselineOperation})
-var sBaselineOperation_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eBaselineOperation_operationIdentifier})
-var sBaselineOperation_operationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationType", ID: &iBaselineOperationType, Members: &mBaselineOperationType, Type: smithy.ShapeTypeEnum, Ext: &eBaselineOperation_operationType})
-var sBaselineOperation_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iBaselineOperationStatus, Members: &mBaselineOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eBaselineOperation_status})
-var sBaselineOperation_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Traits: &t29, Type: smithy.ShapeTypeTimestamp, Ext: &eBaselineOperation_startTime})
-var sBaselineOperation_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Traits: &t29, Type: smithy.ShapeTypeTimestamp, Ext: &eBaselineOperation_endTime})
-var sBaselineOperation_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBaselineOperation_statusMessage})
-var sBaselineOperationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBaselineOperationStatus, Members: &mBaselineOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eBaselineOperationStatus})
-var sBaselineOperationStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBaselineOperationStatus_SUCCEEDED})
-var sBaselineOperationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBaselineOperationStatus_FAILED})
-var sBaselineOperationStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBaselineOperationStatus_IN_PROGRESS})
-var sBaselineOperationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBaselineOperationType, Members: &mBaselineOperationType, Type: smithy.ShapeTypeEnum, Ext: &eBaselineOperationType})
-var sBaselineOperationType_ENABLE_BASELINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLE_BASELINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBaselineOperationType_ENABLE_BASELINE})
-var sBaselineOperationType_DISABLE_BASELINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLE_BASELINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBaselineOperationType_DISABLE_BASELINE})
-var sBaselineOperationType_UPDATE_ENABLED_BASELINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_ENABLED_BASELINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBaselineOperationType_UPDATE_ENABLED_BASELINE})
-var sBaselineOperationType_RESET_ENABLED_BASELINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESET_ENABLED_BASELINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBaselineOperationType_RESET_ENABLED_BASELINE})
-var s_Baselines = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Baselines, Members: &m_Baselines, Type: smithy.ShapeTypeList, Ext: &e_Baselines})
-var s_Baselines_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBaselineSummary, Members: &mBaselineSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Baselines_member})
-var sBaselineSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBaselineSummary, Members: &mBaselineSummary, Type: smithy.ShapeTypeStructure, Ext: &eBaselineSummary})
-var sBaselineSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBaselineSummary_arn})
-var sBaselineSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBaselineSummary_name})
-var sBaselineSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBaselineSummary_description})
-var s_BaselineVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BaselineVersion, Type: smithy.ShapeTypeString, Ext: &e_BaselineVersion})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_ControlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ControlIdentifier})
-var s_ControlIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlIdentifiers, Members: &m_ControlIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_ControlIdentifiers})
-var s_ControlIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ControlIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ControlIdentifiers_member})
-var sControlOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlOperation, Members: &mControlOperation, Type: smithy.ShapeTypeStructure, Ext: &eControlOperation})
-var sControlOperation_operationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationType", ID: &iControlOperationType, Members: &mControlOperationType, Type: smithy.ShapeTypeEnum, Ext: &eControlOperation_operationType})
-var sControlOperation_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eControlOperation_startTime})
-var sControlOperation_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eControlOperation_endTime})
-var sControlOperation_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iControlOperationStatus, Members: &mControlOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eControlOperation_status})
-var sControlOperation_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eControlOperation_statusMessage})
-var sControlOperation_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eControlOperation_operationIdentifier})
-var sControlOperation_controlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlIdentifier", ID: &i_ControlIdentifier, Type: smithy.ShapeTypeString, Ext: &eControlOperation_controlIdentifier})
-var sControlOperation_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &i_TargetIdentifier, Type: smithy.ShapeTypeString, Ext: &eControlOperation_targetIdentifier})
-var sControlOperation_enabledControlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledControlIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eControlOperation_enabledControlIdentifier})
-var sControlOperationFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlOperationFilter, Members: &mControlOperationFilter, Type: smithy.ShapeTypeStructure, Ext: &eControlOperationFilter})
-var sControlOperationFilter_controlIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlIdentifiers", ID: &i_ControlIdentifiers, Members: &m_ControlIdentifiers, Type: smithy.ShapeTypeList, Ext: &eControlOperationFilter_controlIdentifiers})
-var sControlOperationFilter_targetIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifiers", ID: &i_TargetIdentifiers, Members: &m_TargetIdentifiers, Type: smithy.ShapeTypeList, Ext: &eControlOperationFilter_targetIdentifiers})
-var sControlOperationFilter_enabledControlIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledControlIdentifiers", ID: &i_EnabledControlIdentifiers, Members: &m_EnabledControlIdentifiers, Type: smithy.ShapeTypeList, Ext: &eControlOperationFilter_enabledControlIdentifiers})
-var sControlOperationFilter_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_ControlOperationStatuses, Members: &m_ControlOperationStatuses, Type: smithy.ShapeTypeList, Ext: &eControlOperationFilter_statuses})
-var sControlOperationFilter_controlOperationTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlOperationTypes", ID: &i_ControlOperationTypes, Members: &m_ControlOperationTypes, Type: smithy.ShapeTypeList, Ext: &eControlOperationFilter_controlOperationTypes})
-var s_ControlOperations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlOperations, Members: &m_ControlOperations, Type: smithy.ShapeTypeList, Ext: &e_ControlOperations})
-var s_ControlOperations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iControlOperationSummary, Members: &mControlOperationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ControlOperations_member})
-var sControlOperationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlOperationStatus, Members: &mControlOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eControlOperationStatus})
-var sControlOperationStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlOperationStatus_SUCCEEDED})
-var sControlOperationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlOperationStatus_FAILED})
-var sControlOperationStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlOperationStatus_IN_PROGRESS})
-var s_ControlOperationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlOperationStatuses, Members: &m_ControlOperationStatuses, Type: smithy.ShapeTypeList, Ext: &e_ControlOperationStatuses})
-var s_ControlOperationStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iControlOperationStatus, Members: &mControlOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &e_ControlOperationStatuses_member})
-var sControlOperationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlOperationSummary, Members: &mControlOperationSummary, Type: smithy.ShapeTypeStructure, Ext: &eControlOperationSummary})
-var sControlOperationSummary_operationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationType", ID: &iControlOperationType, Members: &mControlOperationType, Type: smithy.ShapeTypeEnum, Ext: &eControlOperationSummary_operationType})
-var sControlOperationSummary_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eControlOperationSummary_startTime})
-var sControlOperationSummary_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eControlOperationSummary_endTime})
-var sControlOperationSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iControlOperationStatus, Members: &mControlOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eControlOperationSummary_status})
-var sControlOperationSummary_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eControlOperationSummary_statusMessage})
-var sControlOperationSummary_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eControlOperationSummary_operationIdentifier})
-var sControlOperationSummary_controlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlIdentifier", ID: &i_ControlIdentifier, Type: smithy.ShapeTypeString, Ext: &eControlOperationSummary_controlIdentifier})
-var sControlOperationSummary_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &i_TargetIdentifier, Type: smithy.ShapeTypeString, Ext: &eControlOperationSummary_targetIdentifier})
-var sControlOperationSummary_enabledControlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledControlIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eControlOperationSummary_enabledControlIdentifier})
-var sControlOperationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlOperationType, Members: &mControlOperationType, Type: smithy.ShapeTypeEnum, Ext: &eControlOperationType})
-var sControlOperationType_ENABLE_CONTROL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLE_CONTROL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlOperationType_ENABLE_CONTROL})
-var sControlOperationType_DISABLE_CONTROL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLE_CONTROL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlOperationType_DISABLE_CONTROL})
-var sControlOperationType_UPDATE_ENABLED_CONTROL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_ENABLED_CONTROL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlOperationType_UPDATE_ENABLED_CONTROL})
-var sControlOperationType_RESET_ENABLED_CONTROL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESET_ENABLED_CONTROL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlOperationType_RESET_ENABLED_CONTROL})
-var s_ControlOperationTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlOperationTypes, Members: &m_ControlOperationTypes, Type: smithy.ShapeTypeList, Ext: &e_ControlOperationTypes})
-var s_ControlOperationTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iControlOperationType, Members: &mControlOperationType, Type: smithy.ShapeTypeEnum, Ext: &e_ControlOperationTypes_member})
-var sDriftStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDriftStatus, Members: &mDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &eDriftStatus})
-var sDriftStatus_DRIFTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRIFTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDriftStatus_DRIFTED})
-var sDriftStatus_IN_SYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_SYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDriftStatus_IN_SYNC})
-var sDriftStatus_NOT_CHECKING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_CHECKING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDriftStatus_NOT_CHECKING})
-var sDriftStatus_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDriftStatus_UNKNOWN})
-var s_DriftStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DriftStatuses, Members: &m_DriftStatuses, Type: smithy.ShapeTypeList, Ext: &e_DriftStatuses})
-var s_DriftStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDriftStatus, Members: &mDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &e_DriftStatuses_member})
-var sDriftStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDriftStatusSummary, Members: &mDriftStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eDriftStatusSummary})
-var sDriftStatusSummary_driftStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "driftStatus", ID: &iDriftStatus, Members: &mDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &eDriftStatusSummary_driftStatus})
-var sDriftStatusSummary_types = smithy.NewStaticSchema(smithy.StaticSchema{Member: "types", ID: &iEnabledControlDriftTypes, Members: &mEnabledControlDriftTypes, Type: smithy.ShapeTypeStructure, Ext: &eDriftStatusSummary_types})
-var s_EnabledBaselineBaselineIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledBaselineBaselineIdentifiers, Members: &m_EnabledBaselineBaselineIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_EnabledBaselineBaselineIdentifiers})
-var s_EnabledBaselineBaselineIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_EnabledBaselineBaselineIdentifiers_member})
-var sEnabledBaselineDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledBaselineDetails, Members: &mEnabledBaselineDetails, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineDetails})
-var sEnabledBaselineDetails_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineDetails_arn})
-var sEnabledBaselineDetails_baselineIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselineIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineDetails_baselineIdentifier})
-var sEnabledBaselineDetails_baselineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselineVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineDetails_baselineVersion})
-var sEnabledBaselineDetails_driftStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "driftStatusSummary", ID: &iEnabledBaselineDriftStatusSummary, Members: &mEnabledBaselineDriftStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineDetails_driftStatusSummary})
-var sEnabledBaselineDetails_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineDetails_targetIdentifier})
-var sEnabledBaselineDetails_parentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineDetails_parentIdentifier})
-var sEnabledBaselineDetails_statusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummary", ID: &iEnablementStatusSummary, Members: &mEnablementStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineDetails_statusSummary})
-var sEnabledBaselineDetails_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_EnabledBaselineParameterSummaries, Members: &m_EnabledBaselineParameterSummaries, Type: smithy.ShapeTypeList, Ext: &eEnabledBaselineDetails_parameters})
-var sEnabledBaselineDriftStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledBaselineDriftStatus, Members: &mEnabledBaselineDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &eEnabledBaselineDriftStatus})
-var sEnabledBaselineDriftStatus_IN_SYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_SYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineDriftStatus_IN_SYNC})
-var sEnabledBaselineDriftStatus_DRIFTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRIFTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineDriftStatus_DRIFTED})
-var s_EnabledBaselineDriftStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledBaselineDriftStatuses, Members: &m_EnabledBaselineDriftStatuses, Type: smithy.ShapeTypeList, Ext: &e_EnabledBaselineDriftStatuses})
-var s_EnabledBaselineDriftStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnabledBaselineDriftStatus, Members: &mEnabledBaselineDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &e_EnabledBaselineDriftStatuses_member})
-var sEnabledBaselineDriftStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledBaselineDriftStatusSummary, Members: &mEnabledBaselineDriftStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineDriftStatusSummary})
-var sEnabledBaselineDriftStatusSummary_types = smithy.NewStaticSchema(smithy.StaticSchema{Member: "types", ID: &iEnabledBaselineDriftTypes, Members: &mEnabledBaselineDriftTypes, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineDriftStatusSummary_types})
-var sEnabledBaselineDriftTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledBaselineDriftTypes, Members: &mEnabledBaselineDriftTypes, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineDriftTypes})
-var sEnabledBaselineDriftTypes_inheritance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inheritance", ID: &iEnabledBaselineInheritanceDrift, Members: &mEnabledBaselineInheritanceDrift, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineDriftTypes_inheritance})
-var sEnabledBaselineDriftTypes_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iEnabledBaselineSourceDrift, Members: &mEnabledBaselineSourceDrift, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineDriftTypes_source})
-var s_EnabledBaselineEnablementStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledBaselineEnablementStatuses, Members: &m_EnabledBaselineEnablementStatuses, Type: smithy.ShapeTypeList, Ext: &e_EnabledBaselineEnablementStatuses})
-var s_EnabledBaselineEnablementStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &e_EnabledBaselineEnablementStatuses_member})
-var sEnabledBaselineFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledBaselineFilter, Members: &mEnabledBaselineFilter, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineFilter})
-var sEnabledBaselineFilter_targetIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifiers", ID: &i_EnabledBaselineTargetIdentifiers, Members: &m_EnabledBaselineTargetIdentifiers, Type: smithy.ShapeTypeList, Ext: &eEnabledBaselineFilter_targetIdentifiers})
-var sEnabledBaselineFilter_baselineIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselineIdentifiers", ID: &i_EnabledBaselineBaselineIdentifiers, Members: &m_EnabledBaselineBaselineIdentifiers, Type: smithy.ShapeTypeList, Ext: &eEnabledBaselineFilter_baselineIdentifiers})
-var sEnabledBaselineFilter_parentIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentIdentifiers", ID: &i_EnabledBaselineParentIdentifiers, Members: &m_EnabledBaselineParentIdentifiers, Type: smithy.ShapeTypeList, Ext: &eEnabledBaselineFilter_parentIdentifiers})
-var sEnabledBaselineFilter_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_EnabledBaselineEnablementStatuses, Members: &m_EnabledBaselineEnablementStatuses, Type: smithy.ShapeTypeList, Ext: &eEnabledBaselineFilter_statuses})
-var sEnabledBaselineFilter_inheritanceDriftStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inheritanceDriftStatuses", ID: &i_EnabledBaselineDriftStatuses, Members: &m_EnabledBaselineDriftStatuses, Type: smithy.ShapeTypeList, Ext: &eEnabledBaselineFilter_inheritanceDriftStatuses})
-var sEnabledBaselineFilter_sourceDriftStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceDriftStatuses", ID: &i_EnabledBaselineDriftStatuses, Members: &m_EnabledBaselineDriftStatuses, Type: smithy.ShapeTypeList, Ext: &eEnabledBaselineFilter_sourceDriftStatuses})
-var sEnabledBaselineInheritanceDrift = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledBaselineInheritanceDrift, Members: &mEnabledBaselineInheritanceDrift, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineInheritanceDrift})
-var sEnabledBaselineInheritanceDrift_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnabledBaselineDriftStatus, Members: &mEnabledBaselineDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &eEnabledBaselineInheritanceDrift_status})
-var sEnabledBaselineParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledBaselineParameter, Members: &mEnabledBaselineParameter, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineParameter})
-var sEnabledBaselineParameter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineParameter_key})
-var sEnabledBaselineParameter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EnabledBaselineParameterDocument, Type: smithy.ShapeTypeDocument, Ext: &eEnabledBaselineParameter_value})
-var s_EnabledBaselineParameterDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledBaselineParameterDocument, Type: smithy.ShapeTypeDocument, Ext: &e_EnabledBaselineParameterDocument})
-var s_EnabledBaselineParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledBaselineParameters, Members: &m_EnabledBaselineParameters, Type: smithy.ShapeTypeList, Ext: &e_EnabledBaselineParameters})
-var s_EnabledBaselineParameters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnabledBaselineParameter, Members: &mEnabledBaselineParameter, Type: smithy.ShapeTypeStructure, Ext: &e_EnabledBaselineParameters_member})
-var s_EnabledBaselineParameterSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledBaselineParameterSummaries, Members: &m_EnabledBaselineParameterSummaries, Type: smithy.ShapeTypeList, Ext: &e_EnabledBaselineParameterSummaries})
-var s_EnabledBaselineParameterSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnabledBaselineParameterSummary, Members: &mEnabledBaselineParameterSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EnabledBaselineParameterSummaries_member})
-var sEnabledBaselineParameterSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledBaselineParameterSummary, Members: &mEnabledBaselineParameterSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineParameterSummary})
-var sEnabledBaselineParameterSummary_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineParameterSummary_key})
-var sEnabledBaselineParameterSummary_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EnabledBaselineParameterDocument, Type: smithy.ShapeTypeDocument, Ext: &eEnabledBaselineParameterSummary_value})
-var s_EnabledBaselineParentIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledBaselineParentIdentifiers, Members: &m_EnabledBaselineParentIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_EnabledBaselineParentIdentifiers})
-var s_EnabledBaselineParentIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_EnabledBaselineParentIdentifiers_member})
-var s_EnabledBaselines = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledBaselines, Members: &m_EnabledBaselines, Type: smithy.ShapeTypeList, Ext: &e_EnabledBaselines})
-var s_EnabledBaselines_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnabledBaselineSummary, Members: &mEnabledBaselineSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EnabledBaselines_member})
-var sEnabledBaselineSourceDrift = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledBaselineSourceDrift, Members: &mEnabledBaselineSourceDrift, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineSourceDrift})
-var sEnabledBaselineSourceDrift_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnabledBaselineDriftStatus, Members: &mEnabledBaselineDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &eEnabledBaselineSourceDrift_status})
-var sEnabledBaselineSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledBaselineSummary, Members: &mEnabledBaselineSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineSummary})
-var sEnabledBaselineSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineSummary_arn})
-var sEnabledBaselineSummary_baselineIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselineIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineSummary_baselineIdentifier})
-var sEnabledBaselineSummary_baselineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselineVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineSummary_baselineVersion})
-var sEnabledBaselineSummary_driftStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "driftStatusSummary", ID: &iEnabledBaselineDriftStatusSummary, Members: &mEnabledBaselineDriftStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineSummary_driftStatusSummary})
-var sEnabledBaselineSummary_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineSummary_targetIdentifier})
-var sEnabledBaselineSummary_parentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnabledBaselineSummary_parentIdentifier})
-var sEnabledBaselineSummary_statusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummary", ID: &iEnablementStatusSummary, Members: &mEnablementStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledBaselineSummary_statusSummary})
-var s_EnabledBaselineTargetIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledBaselineTargetIdentifiers, Members: &m_EnabledBaselineTargetIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_EnabledBaselineTargetIdentifiers})
-var s_EnabledBaselineTargetIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_EnabledBaselineTargetIdentifiers_member})
-var sEnabledControlDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledControlDetails, Members: &mEnabledControlDetails, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlDetails})
-var sEnabledControlDetails_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnabledControlDetails_arn})
-var sEnabledControlDetails_controlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlIdentifier", ID: &i_ControlIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnabledControlDetails_controlIdentifier})
-var sEnabledControlDetails_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &i_TargetIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnabledControlDetails_targetIdentifier})
-var sEnabledControlDetails_statusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummary", ID: &iEnablementStatusSummary, Members: &mEnablementStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlDetails_statusSummary})
-var sEnabledControlDetails_driftStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "driftStatusSummary", ID: &iDriftStatusSummary, Members: &mDriftStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlDetails_driftStatusSummary})
-var sEnabledControlDetails_parentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentIdentifier", ID: &i_ParentIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnabledControlDetails_parentIdentifier})
-var sEnabledControlDetails_targetRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetRegions", ID: &i_TargetRegions, Members: &m_TargetRegions, Type: smithy.ShapeTypeList, Ext: &eEnabledControlDetails_targetRegions})
-var sEnabledControlDetails_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_EnabledControlParameterSummaries, Members: &m_EnabledControlParameterSummaries, Type: smithy.ShapeTypeList, Ext: &eEnabledControlDetails_parameters})
-var sEnabledControlDriftTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledControlDriftTypes, Members: &mEnabledControlDriftTypes, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlDriftTypes})
-var sEnabledControlDriftTypes_inheritance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inheritance", ID: &iEnabledControlInheritanceDrift, Members: &mEnabledControlInheritanceDrift, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlDriftTypes_inheritance})
-var sEnabledControlDriftTypes_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &iEnabledControlResourceDrift, Members: &mEnabledControlResourceDrift, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlDriftTypes_resource})
-var sEnabledControlFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledControlFilter, Members: &mEnabledControlFilter, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlFilter})
-var sEnabledControlFilter_controlIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlIdentifiers", ID: &i_ControlIdentifiers, Members: &m_ControlIdentifiers, Type: smithy.ShapeTypeList, Ext: &eEnabledControlFilter_controlIdentifiers})
-var sEnabledControlFilter_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_EnablementStatuses, Members: &m_EnablementStatuses, Type: smithy.ShapeTypeList, Ext: &eEnabledControlFilter_statuses})
-var sEnabledControlFilter_driftStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "driftStatuses", ID: &i_DriftStatuses, Members: &m_DriftStatuses, Type: smithy.ShapeTypeList, Ext: &eEnabledControlFilter_driftStatuses})
-var sEnabledControlFilter_parentIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentIdentifiers", ID: &i_ParentIdentifiers, Members: &m_ParentIdentifiers, Type: smithy.ShapeTypeList, Ext: &eEnabledControlFilter_parentIdentifiers})
-var sEnabledControlFilter_inheritanceDriftStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inheritanceDriftStatuses", ID: &i_DriftStatuses, Members: &m_DriftStatuses, Type: smithy.ShapeTypeList, Ext: &eEnabledControlFilter_inheritanceDriftStatuses})
-var sEnabledControlFilter_resourceDriftStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceDriftStatuses", ID: &i_DriftStatuses, Members: &m_DriftStatuses, Type: smithy.ShapeTypeList, Ext: &eEnabledControlFilter_resourceDriftStatuses})
-var s_EnabledControlIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledControlIdentifiers, Members: &m_EnabledControlIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_EnabledControlIdentifiers})
-var s_EnabledControlIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_EnabledControlIdentifiers_member})
-var sEnabledControlInheritanceDrift = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledControlInheritanceDrift, Members: &mEnabledControlInheritanceDrift, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlInheritanceDrift})
-var sEnabledControlInheritanceDrift_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDriftStatus, Members: &mDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &eEnabledControlInheritanceDrift_status})
-var sEnabledControlParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledControlParameter, Members: &mEnabledControlParameter, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlParameter})
-var sEnabledControlParameter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnabledControlParameter_key})
-var sEnabledControlParameter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eEnabledControlParameter_value})
-var s_EnabledControlParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledControlParameters, Members: &m_EnabledControlParameters, Type: smithy.ShapeTypeList, Ext: &e_EnabledControlParameters})
-var s_EnabledControlParameters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnabledControlParameter, Members: &mEnabledControlParameter, Type: smithy.ShapeTypeStructure, Ext: &e_EnabledControlParameters_member})
-var s_EnabledControlParameterSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledControlParameterSummaries, Members: &m_EnabledControlParameterSummaries, Type: smithy.ShapeTypeList, Ext: &e_EnabledControlParameterSummaries})
-var s_EnabledControlParameterSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnabledControlParameterSummary, Members: &mEnabledControlParameterSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EnabledControlParameterSummaries_member})
-var sEnabledControlParameterSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledControlParameterSummary, Members: &mEnabledControlParameterSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlParameterSummary})
-var sEnabledControlParameterSummary_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnabledControlParameterSummary_key})
-var sEnabledControlParameterSummary_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eEnabledControlParameterSummary_value})
-var sEnabledControlResourceDrift = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledControlResourceDrift, Members: &mEnabledControlResourceDrift, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlResourceDrift})
-var sEnabledControlResourceDrift_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDriftStatus, Members: &mDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &eEnabledControlResourceDrift_status})
-var s_EnabledControls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledControls, Members: &m_EnabledControls, Type: smithy.ShapeTypeList, Ext: &e_EnabledControls})
-var s_EnabledControls_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnabledControlSummary, Members: &mEnabledControlSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EnabledControls_member})
-var sEnabledControlSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledControlSummary, Members: &mEnabledControlSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlSummary})
-var sEnabledControlSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnabledControlSummary_arn})
-var sEnabledControlSummary_controlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlIdentifier", ID: &i_ControlIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnabledControlSummary_controlIdentifier})
-var sEnabledControlSummary_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &i_TargetIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnabledControlSummary_targetIdentifier})
-var sEnabledControlSummary_statusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummary", ID: &iEnablementStatusSummary, Members: &mEnablementStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlSummary_statusSummary})
-var sEnabledControlSummary_driftStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "driftStatusSummary", ID: &iDriftStatusSummary, Members: &mDriftStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnabledControlSummary_driftStatusSummary})
-var sEnabledControlSummary_parentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentIdentifier", ID: &i_ParentIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnabledControlSummary_parentIdentifier})
-var sEnablementStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &eEnablementStatus})
-var sEnablementStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnablementStatus_SUCCEEDED})
-var sEnablementStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnablementStatus_FAILED})
-var sEnablementStatus_UNDER_CHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNDER_CHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnablementStatus_UNDER_CHANGE})
-var s_EnablementStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnablementStatuses, Members: &m_EnablementStatuses, Type: smithy.ShapeTypeList, Ext: &e_EnablementStatuses})
-var s_EnablementStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &e_EnablementStatuses_member})
-var sEnablementStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnablementStatusSummary, Members: &mEnablementStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnablementStatusSummary})
-var sEnablementStatusSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &eEnablementStatusSummary_status})
-var sEnablementStatusSummary_lastOperationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastOperationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnablementStatusSummary_lastOperationIdentifier})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sLandingZoneDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandingZoneDetail, Members: &mLandingZoneDetail, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneDetail})
-var sLandingZoneDetail_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_LandingZoneVersion, Type: smithy.ShapeTypeString, Ext: &eLandingZoneDetail_version})
-var sLandingZoneDetail_remediationTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remediationTypes", ID: &i_RemediationTypes, Members: &m_RemediationTypes, Type: smithy.ShapeTypeList, Ext: &eLandingZoneDetail_remediationTypes})
-var sLandingZoneDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eLandingZoneDetail_arn})
-var sLandingZoneDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLandingZoneStatus, Members: &mLandingZoneStatus, Type: smithy.ShapeTypeEnum, Ext: &eLandingZoneDetail_status})
-var sLandingZoneDetail_latestAvailableVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestAvailableVersion", ID: &i_LandingZoneVersion, Type: smithy.ShapeTypeString, Ext: &eLandingZoneDetail_latestAvailableVersion})
-var sLandingZoneDetail_driftStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "driftStatus", ID: &iLandingZoneDriftStatusSummary, Members: &mLandingZoneDriftStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneDetail_driftStatus})
-var sLandingZoneDetail_manifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "manifest", ID: &i_Manifest, Type: smithy.ShapeTypeDocument, Ext: &eLandingZoneDetail_manifest})
-var sLandingZoneDriftStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandingZoneDriftStatus, Members: &mLandingZoneDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &eLandingZoneDriftStatus})
-var sLandingZoneDriftStatus_DRIFTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRIFTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneDriftStatus_DRIFTED})
-var sLandingZoneDriftStatus_IN_SYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_SYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneDriftStatus_IN_SYNC})
-var sLandingZoneDriftStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandingZoneDriftStatusSummary, Members: &mLandingZoneDriftStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneDriftStatusSummary})
-var sLandingZoneDriftStatusSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLandingZoneDriftStatus, Members: &mLandingZoneDriftStatus, Type: smithy.ShapeTypeEnum, Ext: &eLandingZoneDriftStatusSummary_status})
-var sLandingZoneOperationDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandingZoneOperationDetail, Members: &mLandingZoneOperationDetail, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneOperationDetail})
-var sLandingZoneOperationDetail_operationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationType", ID: &iLandingZoneOperationType, Members: &mLandingZoneOperationType, Type: smithy.ShapeTypeEnum, Ext: &eLandingZoneOperationDetail_operationType})
-var sLandingZoneOperationDetail_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eLandingZoneOperationDetail_operationIdentifier})
-var sLandingZoneOperationDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLandingZoneOperationStatus, Members: &mLandingZoneOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eLandingZoneOperationDetail_status})
-var sLandingZoneOperationDetail_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Traits: &t29, Type: smithy.ShapeTypeTimestamp, Ext: &eLandingZoneOperationDetail_startTime})
-var sLandingZoneOperationDetail_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Traits: &t29, Type: smithy.ShapeTypeTimestamp, Ext: &eLandingZoneOperationDetail_endTime})
-var sLandingZoneOperationDetail_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLandingZoneOperationDetail_statusMessage})
-var sLandingZoneOperationFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandingZoneOperationFilter, Members: &mLandingZoneOperationFilter, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneOperationFilter})
-var sLandingZoneOperationFilter_types = smithy.NewStaticSchema(smithy.StaticSchema{Member: "types", ID: &i_LandingZoneOperationTypes, Members: &m_LandingZoneOperationTypes, Type: smithy.ShapeTypeList, Ext: &eLandingZoneOperationFilter_types})
-var sLandingZoneOperationFilter_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_LandingZoneOperationStatuses, Members: &m_LandingZoneOperationStatuses, Type: smithy.ShapeTypeList, Ext: &eLandingZoneOperationFilter_statuses})
-var s_LandingZoneOperations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LandingZoneOperations, Members: &m_LandingZoneOperations, Type: smithy.ShapeTypeList, Ext: &e_LandingZoneOperations})
-var s_LandingZoneOperations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLandingZoneOperationSummary, Members: &mLandingZoneOperationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_LandingZoneOperations_member})
-var sLandingZoneOperationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandingZoneOperationStatus, Members: &mLandingZoneOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eLandingZoneOperationStatus})
-var sLandingZoneOperationStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneOperationStatus_SUCCEEDED})
-var sLandingZoneOperationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneOperationStatus_FAILED})
-var sLandingZoneOperationStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneOperationStatus_IN_PROGRESS})
-var s_LandingZoneOperationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LandingZoneOperationStatuses, Members: &m_LandingZoneOperationStatuses, Type: smithy.ShapeTypeList, Ext: &e_LandingZoneOperationStatuses})
-var s_LandingZoneOperationStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLandingZoneOperationStatus, Members: &mLandingZoneOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &e_LandingZoneOperationStatuses_member})
-var sLandingZoneOperationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandingZoneOperationSummary, Members: &mLandingZoneOperationSummary, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneOperationSummary})
-var sLandingZoneOperationSummary_operationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationType", ID: &iLandingZoneOperationType, Members: &mLandingZoneOperationType, Type: smithy.ShapeTypeEnum, Ext: &eLandingZoneOperationSummary_operationType})
-var sLandingZoneOperationSummary_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eLandingZoneOperationSummary_operationIdentifier})
-var sLandingZoneOperationSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLandingZoneOperationStatus, Members: &mLandingZoneOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eLandingZoneOperationSummary_status})
-var sLandingZoneOperationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandingZoneOperationType, Members: &mLandingZoneOperationType, Type: smithy.ShapeTypeEnum, Ext: &eLandingZoneOperationType})
-var sLandingZoneOperationType_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneOperationType_DELETE})
-var sLandingZoneOperationType_CREATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneOperationType_CREATE})
-var sLandingZoneOperationType_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneOperationType_UPDATE})
-var sLandingZoneOperationType_RESET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneOperationType_RESET})
-var s_LandingZoneOperationTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LandingZoneOperationTypes, Members: &m_LandingZoneOperationTypes, Type: smithy.ShapeTypeList, Ext: &e_LandingZoneOperationTypes})
-var s_LandingZoneOperationTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLandingZoneOperationType, Members: &mLandingZoneOperationType, Type: smithy.ShapeTypeEnum, Ext: &e_LandingZoneOperationTypes_member})
-var sLandingZoneStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandingZoneStatus, Members: &mLandingZoneStatus, Type: smithy.ShapeTypeEnum, Ext: &eLandingZoneStatus})
-var sLandingZoneStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneStatus_ACTIVE})
-var sLandingZoneStatus_PROCESSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneStatus_PROCESSING})
-var sLandingZoneStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneStatus_FAILED})
-var s_LandingZoneSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LandingZoneSummaries, Members: &m_LandingZoneSummaries, Type: smithy.ShapeTypeList, Ext: &e_LandingZoneSummaries})
-var s_LandingZoneSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLandingZoneSummary, Members: &mLandingZoneSummary, Type: smithy.ShapeTypeStructure, Ext: &e_LandingZoneSummaries_member})
-var sLandingZoneSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandingZoneSummary, Members: &mLandingZoneSummary, Type: smithy.ShapeTypeStructure, Ext: &eLandingZoneSummary})
-var sLandingZoneSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eLandingZoneSummary_arn})
-var s_LandingZoneVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LandingZoneVersion, Type: smithy.ShapeTypeString, Ext: &e_LandingZoneVersion})
-var s_ListBaselinesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListBaselinesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListBaselinesMaxResults})
-var s_ListControlOperationsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListControlOperationsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListControlOperationsMaxResults})
-var s_ListControlOperationsNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListControlOperationsNextToken, Type: smithy.ShapeTypeString, Ext: &e_ListControlOperationsNextToken})
-var s_ListEnabledBaselinesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListEnabledBaselinesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListEnabledBaselinesMaxResults})
-var s_ListEnabledBaselinesNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListEnabledBaselinesNextToken, Type: smithy.ShapeTypeString, Ext: &e_ListEnabledBaselinesNextToken})
-var s_ListLandingZoneOperationsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListLandingZoneOperationsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListLandingZoneOperationsMaxResults})
-var s_ListLandingZonesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListLandingZonesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListLandingZonesMaxResults})
-var s_Manifest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Manifest, Type: smithy.ShapeTypeDocument, Ext: &e_Manifest})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_OperationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_OperationIdentifier})
-var s_ParentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParentIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ParentIdentifier})
-var s_ParentIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParentIdentifiers, Members: &m_ParentIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_ParentIdentifiers})
-var s_ParentIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ParentIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ParentIdentifiers_member})
-var sRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegion, Members: &mRegion, Type: smithy.ShapeTypeStructure, Ext: &eRegion})
-var sRegion_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eRegion_name})
-var s_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &e_RegionName})
-var sRemediationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemediationType, Members: &mRemediationType, Type: smithy.ShapeTypeEnum, Ext: &eRemediationType})
-var sRemediationType_INHERITANCE_DRIFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INHERITANCE_DRIFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRemediationType_INHERITANCE_DRIFT})
-var s_RemediationTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RemediationTypes, Members: &m_RemediationTypes, Type: smithy.ShapeTypeList, Ext: &e_RemediationTypes})
-var s_RemediationTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRemediationType, Members: &mRemediationType, Type: smithy.ShapeTypeEnum, Ext: &e_RemediationTypes_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TargetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetIdentifier, Type: smithy.ShapeTypeString, Ext: &e_TargetIdentifier})
-var s_TargetIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetIdentifiers, Members: &m_TargetIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_TargetIdentifiers})
-var s_TargetIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TargetIdentifier, Type: smithy.ShapeTypeString, Ext: &e_TargetIdentifiers_member})
-var s_TargetRegions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetRegions, Members: &m_TargetRegions, Type: smithy.ShapeTypeList, Ext: &e_TargetRegions})
-var s_TargetRegions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegion, Members: &mRegion, Type: smithy.ShapeTypeStructure, Ext: &e_TargetRegions_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sCreateLandingZoneInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLandingZoneInput, Members: &mCreateLandingZoneInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLandingZoneInput})
-var sCreateLandingZoneInput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_LandingZoneVersion, Type: smithy.ShapeTypeString, Ext: &eCreateLandingZoneInput_version})
-var sCreateLandingZoneInput_remediationTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remediationTypes", ID: &i_RemediationTypes, Members: &m_RemediationTypes, Type: smithy.ShapeTypeList, Ext: &eCreateLandingZoneInput_remediationTypes})
-var sCreateLandingZoneInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateLandingZoneInput_tags})
-var sCreateLandingZoneInput_manifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "manifest", ID: &i_Manifest, Type: smithy.ShapeTypeDocument, Ext: &eCreateLandingZoneInput_manifest})
-var sCreateLandingZoneOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLandingZoneOutput, Members: &mCreateLandingZoneOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLandingZoneOutput})
-var sCreateLandingZoneOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateLandingZoneOutput_arn})
-var sCreateLandingZoneOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateLandingZoneOutput_operationIdentifier})
-var sDeleteLandingZoneInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLandingZoneInput, Members: &mDeleteLandingZoneInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLandingZoneInput})
-var sDeleteLandingZoneInput_landingZoneIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "landingZoneIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteLandingZoneInput_landingZoneIdentifier})
-var sDeleteLandingZoneOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLandingZoneOutput, Members: &mDeleteLandingZoneOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLandingZoneOutput})
-var sDeleteLandingZoneOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteLandingZoneOutput_operationIdentifier})
-var sDisableBaselineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableBaselineInput, Members: &mDisableBaselineInput, Type: smithy.ShapeTypeStructure, Ext: &eDisableBaselineInput})
-var sDisableBaselineInput_enabledBaselineIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledBaselineIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDisableBaselineInput_enabledBaselineIdentifier})
-var sDisableBaselineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableBaselineOutput, Members: &mDisableBaselineOutput, Type: smithy.ShapeTypeStructure, Ext: &eDisableBaselineOutput})
-var sDisableBaselineOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisableBaselineOutput_operationIdentifier})
-var sDisableControlInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableControlInput, Members: &mDisableControlInput, Type: smithy.ShapeTypeStructure, Ext: &eDisableControlInput})
-var sDisableControlInput_controlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlIdentifier", ID: &i_ControlIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisableControlInput_controlIdentifier})
-var sDisableControlInput_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &i_TargetIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisableControlInput_targetIdentifier})
-var sDisableControlInput_enabledControlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledControlIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDisableControlInput_enabledControlIdentifier})
-var sDisableControlOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableControlOutput, Members: &mDisableControlOutput, Type: smithy.ShapeTypeStructure, Ext: &eDisableControlOutput})
-var sDisableControlOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisableControlOutput_operationIdentifier})
-var sEnableBaselineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableBaselineInput, Members: &mEnableBaselineInput, Type: smithy.ShapeTypeStructure, Ext: &eEnableBaselineInput})
-var sEnableBaselineInput_baselineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselineVersion", ID: &i_BaselineVersion, Type: smithy.ShapeTypeString, Ext: &eEnableBaselineInput_baselineVersion})
-var sEnableBaselineInput_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_EnabledBaselineParameters, Members: &m_EnabledBaselineParameters, Type: smithy.ShapeTypeList, Ext: &eEnableBaselineInput_parameters})
-var sEnableBaselineInput_baselineIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselineIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnableBaselineInput_baselineIdentifier})
-var sEnableBaselineInput_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnableBaselineInput_targetIdentifier})
-var sEnableBaselineInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eEnableBaselineInput_tags})
-var sEnableBaselineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableBaselineOutput, Members: &mEnableBaselineOutput, Type: smithy.ShapeTypeStructure, Ext: &eEnableBaselineOutput})
-var sEnableBaselineOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnableBaselineOutput_operationIdentifier})
-var sEnableBaselineOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnableBaselineOutput_arn})
-var sEnableControlInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableControlInput, Members: &mEnableControlInput, Type: smithy.ShapeTypeStructure, Ext: &eEnableControlInput})
-var sEnableControlInput_controlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlIdentifier", ID: &i_ControlIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnableControlInput_controlIdentifier})
-var sEnableControlInput_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &i_TargetIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnableControlInput_targetIdentifier})
-var sEnableControlInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eEnableControlInput_tags})
-var sEnableControlInput_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_EnabledControlParameters, Members: &m_EnabledControlParameters, Type: smithy.ShapeTypeList, Ext: &eEnableControlInput_parameters})
-var sEnableControlOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableControlOutput, Members: &mEnableControlOutput, Type: smithy.ShapeTypeStructure, Ext: &eEnableControlOutput})
-var sEnableControlOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eEnableControlOutput_operationIdentifier})
-var sEnableControlOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnableControlOutput_arn})
-var sGetBaselineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBaselineInput, Members: &mGetBaselineInput, Type: smithy.ShapeTypeStructure, Ext: &eGetBaselineInput})
-var sGetBaselineInput_baselineIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselineIdentifier", ID: &i_BaselineArn, Type: smithy.ShapeTypeString, Ext: &eGetBaselineInput_baselineIdentifier})
-var sGetBaselineOperationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBaselineOperationInput, Members: &mGetBaselineOperationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetBaselineOperationInput})
-var sGetBaselineOperationInput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetBaselineOperationInput_operationIdentifier})
-var sGetBaselineOperationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBaselineOperationOutput, Members: &mGetBaselineOperationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetBaselineOperationOutput})
-var sGetBaselineOperationOutput_baselineOperation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselineOperation", ID: &iBaselineOperation, Members: &mBaselineOperation, Type: smithy.ShapeTypeStructure, Ext: &eGetBaselineOperationOutput_baselineOperation})
-var sGetBaselineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBaselineOutput, Members: &mGetBaselineOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetBaselineOutput})
-var sGetBaselineOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_BaselineArn, Type: smithy.ShapeTypeString, Ext: &eGetBaselineOutput_arn})
-var sGetBaselineOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBaselineOutput_name})
-var sGetBaselineOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBaselineOutput_description})
-var sGetControlOperationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetControlOperationInput, Members: &mGetControlOperationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetControlOperationInput})
-var sGetControlOperationInput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetControlOperationInput_operationIdentifier})
-var sGetControlOperationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetControlOperationOutput, Members: &mGetControlOperationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetControlOperationOutput})
-var sGetControlOperationOutput_controlOperation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlOperation", ID: &iControlOperation, Members: &mControlOperation, Type: smithy.ShapeTypeStructure, Ext: &eGetControlOperationOutput_controlOperation})
-var sGetEnabledBaselineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnabledBaselineInput, Members: &mGetEnabledBaselineInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnabledBaselineInput})
-var sGetEnabledBaselineInput_enabledBaselineIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledBaselineIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetEnabledBaselineInput_enabledBaselineIdentifier})
-var sGetEnabledBaselineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnabledBaselineOutput, Members: &mGetEnabledBaselineOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnabledBaselineOutput})
-var sGetEnabledBaselineOutput_enabledBaselineDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledBaselineDetails", ID: &iEnabledBaselineDetails, Members: &mEnabledBaselineDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetEnabledBaselineOutput_enabledBaselineDetails})
-var sGetEnabledControlInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnabledControlInput, Members: &mGetEnabledControlInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnabledControlInput})
-var sGetEnabledControlInput_enabledControlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledControlIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetEnabledControlInput_enabledControlIdentifier})
-var sGetEnabledControlOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnabledControlOutput, Members: &mGetEnabledControlOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnabledControlOutput})
-var sGetEnabledControlOutput_enabledControlDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledControlDetails", ID: &iEnabledControlDetails, Members: &mEnabledControlDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetEnabledControlOutput_enabledControlDetails})
-var sGetLandingZoneInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLandingZoneInput, Members: &mGetLandingZoneInput, Type: smithy.ShapeTypeStructure, Ext: &eGetLandingZoneInput})
-var sGetLandingZoneInput_landingZoneIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "landingZoneIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetLandingZoneInput_landingZoneIdentifier})
-var sGetLandingZoneOperationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLandingZoneOperationInput, Members: &mGetLandingZoneOperationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetLandingZoneOperationInput})
-var sGetLandingZoneOperationInput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetLandingZoneOperationInput_operationIdentifier})
-var sGetLandingZoneOperationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLandingZoneOperationOutput, Members: &mGetLandingZoneOperationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetLandingZoneOperationOutput})
-var sGetLandingZoneOperationOutput_operationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationDetails", ID: &iLandingZoneOperationDetail, Members: &mLandingZoneOperationDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetLandingZoneOperationOutput_operationDetails})
-var sGetLandingZoneOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLandingZoneOutput, Members: &mGetLandingZoneOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetLandingZoneOutput})
-var sGetLandingZoneOutput_landingZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "landingZone", ID: &iLandingZoneDetail, Members: &mLandingZoneDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetLandingZoneOutput_landingZone})
-var sListBaselinesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBaselinesInput, Members: &mListBaselinesInput, Type: smithy.ShapeTypeStructure, Ext: &eListBaselinesInput})
-var sListBaselinesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListBaselinesInput_nextToken})
-var sListBaselinesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListBaselinesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListBaselinesInput_maxResults})
-var sListBaselinesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBaselinesOutput, Members: &mListBaselinesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListBaselinesOutput})
-var sListBaselinesOutput_baselines = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselines", ID: &i_Baselines, Members: &m_Baselines, Type: smithy.ShapeTypeList, Ext: &eListBaselinesOutput_baselines})
-var sListBaselinesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListBaselinesOutput_nextToken})
-var sListControlOperationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlOperationsInput, Members: &mListControlOperationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListControlOperationsInput})
-var sListControlOperationsInput_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iControlOperationFilter, Members: &mControlOperationFilter, Type: smithy.ShapeTypeStructure, Ext: &eListControlOperationsInput_filter})
-var sListControlOperationsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_ListControlOperationsNextToken, Type: smithy.ShapeTypeString, Ext: &eListControlOperationsInput_nextToken})
-var sListControlOperationsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListControlOperationsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListControlOperationsInput_maxResults})
-var sListControlOperationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlOperationsOutput, Members: &mListControlOperationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListControlOperationsOutput})
-var sListControlOperationsOutput_controlOperations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "controlOperations", ID: &i_ControlOperations, Members: &m_ControlOperations, Type: smithy.ShapeTypeList, Ext: &eListControlOperationsOutput_controlOperations})
-var sListControlOperationsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_ListControlOperationsNextToken, Type: smithy.ShapeTypeString, Ext: &eListControlOperationsOutput_nextToken})
-var sListEnabledBaselinesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnabledBaselinesInput, Members: &mListEnabledBaselinesInput, Type: smithy.ShapeTypeStructure, Ext: &eListEnabledBaselinesInput})
-var sListEnabledBaselinesInput_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iEnabledBaselineFilter, Members: &mEnabledBaselineFilter, Type: smithy.ShapeTypeStructure, Ext: &eListEnabledBaselinesInput_filter})
-var sListEnabledBaselinesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_ListEnabledBaselinesNextToken, Type: smithy.ShapeTypeString, Ext: &eListEnabledBaselinesInput_nextToken})
-var sListEnabledBaselinesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListEnabledBaselinesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEnabledBaselinesInput_maxResults})
-var sListEnabledBaselinesInput_includeChildren = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeChildren", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eListEnabledBaselinesInput_includeChildren})
-var sListEnabledBaselinesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnabledBaselinesOutput, Members: &mListEnabledBaselinesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEnabledBaselinesOutput})
-var sListEnabledBaselinesOutput_enabledBaselines = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledBaselines", ID: &i_EnabledBaselines, Members: &m_EnabledBaselines, Type: smithy.ShapeTypeList, Ext: &eListEnabledBaselinesOutput_enabledBaselines})
-var sListEnabledBaselinesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_ListEnabledBaselinesNextToken, Type: smithy.ShapeTypeString, Ext: &eListEnabledBaselinesOutput_nextToken})
-var sListEnabledControlsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnabledControlsInput, Members: &mListEnabledControlsInput, Type: smithy.ShapeTypeStructure, Ext: &eListEnabledControlsInput})
-var sListEnabledControlsInput_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &i_TargetIdentifier, Type: smithy.ShapeTypeString, Ext: &eListEnabledControlsInput_targetIdentifier})
-var sListEnabledControlsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEnabledControlsInput_nextToken})
-var sListEnabledControlsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEnabledControlsInput_maxResults})
-var sListEnabledControlsInput_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iEnabledControlFilter, Members: &mEnabledControlFilter, Type: smithy.ShapeTypeStructure, Ext: &eListEnabledControlsInput_filter})
-var sListEnabledControlsInput_includeChildren = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeChildren", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eListEnabledControlsInput_includeChildren})
-var sListEnabledControlsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnabledControlsOutput, Members: &mListEnabledControlsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEnabledControlsOutput})
-var sListEnabledControlsOutput_enabledControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledControls", ID: &i_EnabledControls, Members: &m_EnabledControls, Type: smithy.ShapeTypeList, Ext: &eListEnabledControlsOutput_enabledControls})
-var sListEnabledControlsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEnabledControlsOutput_nextToken})
-var sListLandingZoneOperationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLandingZoneOperationsInput, Members: &mListLandingZoneOperationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListLandingZoneOperationsInput})
-var sListLandingZoneOperationsInput_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iLandingZoneOperationFilter, Members: &mLandingZoneOperationFilter, Type: smithy.ShapeTypeStructure, Ext: &eListLandingZoneOperationsInput_filter})
-var sListLandingZoneOperationsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLandingZoneOperationsInput_nextToken})
-var sListLandingZoneOperationsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListLandingZoneOperationsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListLandingZoneOperationsInput_maxResults})
-var sListLandingZoneOperationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLandingZoneOperationsOutput, Members: &mListLandingZoneOperationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListLandingZoneOperationsOutput})
-var sListLandingZoneOperationsOutput_landingZoneOperations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "landingZoneOperations", ID: &i_LandingZoneOperations, Members: &m_LandingZoneOperations, Type: smithy.ShapeTypeList, Ext: &eListLandingZoneOperationsOutput_landingZoneOperations})
-var sListLandingZoneOperationsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLandingZoneOperationsOutput_nextToken})
-var sListLandingZonesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLandingZonesInput, Members: &mListLandingZonesInput, Type: smithy.ShapeTypeStructure, Ext: &eListLandingZonesInput})
-var sListLandingZonesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLandingZonesInput_nextToken})
-var sListLandingZonesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListLandingZonesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListLandingZonesInput_maxResults})
-var sListLandingZonesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLandingZonesOutput, Members: &mListLandingZonesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListLandingZonesOutput})
-var sListLandingZonesOutput_landingZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "landingZones", ID: &i_LandingZoneSummaries, Members: &m_LandingZoneSummaries, Type: smithy.ShapeTypeList, Ext: &eListLandingZonesOutput_landingZones})
-var sListLandingZonesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLandingZonesOutput_nextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_tags})
-var sResetEnabledBaselineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetEnabledBaselineInput, Members: &mResetEnabledBaselineInput, Type: smithy.ShapeTypeStructure, Ext: &eResetEnabledBaselineInput})
-var sResetEnabledBaselineInput_enabledBaselineIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledBaselineIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eResetEnabledBaselineInput_enabledBaselineIdentifier})
-var sResetEnabledBaselineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetEnabledBaselineOutput, Members: &mResetEnabledBaselineOutput, Type: smithy.ShapeTypeStructure, Ext: &eResetEnabledBaselineOutput})
-var sResetEnabledBaselineOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eResetEnabledBaselineOutput_operationIdentifier})
-var sResetEnabledControlInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetEnabledControlInput, Members: &mResetEnabledControlInput, Type: smithy.ShapeTypeStructure, Ext: &eResetEnabledControlInput})
-var sResetEnabledControlInput_enabledControlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledControlIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eResetEnabledControlInput_enabledControlIdentifier})
-var sResetEnabledControlOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetEnabledControlOutput, Members: &mResetEnabledControlOutput, Type: smithy.ShapeTypeStructure, Ext: &eResetEnabledControlOutput})
-var sResetEnabledControlOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eResetEnabledControlOutput_operationIdentifier})
-var sResetLandingZoneInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetLandingZoneInput, Members: &mResetLandingZoneInput, Type: smithy.ShapeTypeStructure, Ext: &eResetLandingZoneInput})
-var sResetLandingZoneInput_landingZoneIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "landingZoneIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResetLandingZoneInput_landingZoneIdentifier})
-var sResetLandingZoneOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetLandingZoneOutput, Members: &mResetLandingZoneOutput, Type: smithy.ShapeTypeStructure, Ext: &eResetLandingZoneOutput})
-var sResetLandingZoneOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eResetLandingZoneOutput_operationIdentifier})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t39, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateEnabledBaselineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnabledBaselineInput, Members: &mUpdateEnabledBaselineInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnabledBaselineInput})
-var sUpdateEnabledBaselineInput_baselineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baselineVersion", ID: &i_BaselineVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateEnabledBaselineInput_baselineVersion})
-var sUpdateEnabledBaselineInput_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_EnabledBaselineParameters, Members: &m_EnabledBaselineParameters, Type: smithy.ShapeTypeList, Ext: &eUpdateEnabledBaselineInput_parameters})
-var sUpdateEnabledBaselineInput_enabledBaselineIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledBaselineIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnabledBaselineInput_enabledBaselineIdentifier})
-var sUpdateEnabledBaselineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnabledBaselineOutput, Members: &mUpdateEnabledBaselineOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnabledBaselineOutput})
-var sUpdateEnabledBaselineOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateEnabledBaselineOutput_operationIdentifier})
-var sUpdateEnabledControlInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnabledControlInput, Members: &mUpdateEnabledControlInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnabledControlInput})
-var sUpdateEnabledControlInput_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_EnabledControlParameters, Members: &m_EnabledControlParameters, Type: smithy.ShapeTypeList, Ext: &eUpdateEnabledControlInput_parameters})
-var sUpdateEnabledControlInput_enabledControlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledControlIdentifier", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnabledControlInput_enabledControlIdentifier})
-var sUpdateEnabledControlOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnabledControlOutput, Members: &mUpdateEnabledControlOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnabledControlOutput})
-var sUpdateEnabledControlOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateEnabledControlOutput_operationIdentifier})
-var sUpdateLandingZoneInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLandingZoneInput, Members: &mUpdateLandingZoneInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLandingZoneInput})
-var sUpdateLandingZoneInput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_LandingZoneVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateLandingZoneInput_version})
-var sUpdateLandingZoneInput_remediationTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remediationTypes", ID: &i_RemediationTypes, Members: &m_RemediationTypes, Type: smithy.ShapeTypeList, Ext: &eUpdateLandingZoneInput_remediationTypes})
-var sUpdateLandingZoneInput_landingZoneIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "landingZoneIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLandingZoneInput_landingZoneIdentifier})
-var sUpdateLandingZoneInput_manifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "manifest", ID: &i_Manifest, Type: smithy.ShapeTypeDocument, Ext: &eUpdateLandingZoneInput_manifest})
-var sUpdateLandingZoneOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLandingZoneOutput, Members: &mUpdateLandingZoneOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLandingZoneOutput})
-var sUpdateLandingZoneOutput_operationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationIdentifier", ID: &i_OperationIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateLandingZoneOutput_operationIdentifier})
-
-var CreateLandingZone = &sCreateLandingZone
-
-var DeleteLandingZone = &sDeleteLandingZone
-
-var DisableBaseline = &sDisableBaseline
-
-var DisableControl = &sDisableControl
-
-var EnableBaseline = &sEnableBaseline
-
-var EnableControl = &sEnableControl
-
-var GetBaseline = &sGetBaseline
-
-var GetBaselineOperation = &sGetBaselineOperation
-
-var GetControlOperation = &sGetControlOperation
-
-var GetEnabledBaseline = &sGetEnabledBaseline
-
-var GetEnabledControl = &sGetEnabledControl
-
-var GetLandingZone = &sGetLandingZone
-
-var GetLandingZoneOperation = &sGetLandingZoneOperation
-
-var ListBaselines = &sListBaselines
-
-var ListControlOperations = &sListControlOperations
-
-var ListEnabledBaselines = &sListEnabledBaselines
-
-var ListEnabledControls = &sListEnabledControls
-
-var ListLandingZoneOperations = &sListLandingZoneOperations
-
-var ListLandingZones = &sListLandingZones
-
-var ListTagsForResource = &sListTagsForResource
-
-var ResetEnabledBaseline = &sResetEnabledBaseline
-
-var ResetEnabledControl = &sResetEnabledControl
-
-var ResetLandingZone = &sResetLandingZone
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateEnabledBaseline = &sUpdateEnabledBaseline
-
-var UpdateEnabledControl = &sUpdateEnabledControl
-
-var UpdateLandingZone = &sUpdateLandingZone
-
-var _AWSControlTowerApis = &s_AWSControlTowerApis
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _Arn = &s_Arn
-
-var _BaselineArn = &s_BaselineArn
-
-var BaselineOperation = &sBaselineOperation
-var BaselineOperation_operationIdentifier = &sBaselineOperation_operationIdentifier
-var BaselineOperation_operationType = &sBaselineOperation_operationType
-var BaselineOperation_status = &sBaselineOperation_status
-var BaselineOperation_startTime = &sBaselineOperation_startTime
-var BaselineOperation_endTime = &sBaselineOperation_endTime
-var BaselineOperation_statusMessage = &sBaselineOperation_statusMessage
-
-var BaselineOperationStatus = &sBaselineOperationStatus
-var BaselineOperationStatus_SUCCEEDED = &sBaselineOperationStatus_SUCCEEDED
-var BaselineOperationStatus_FAILED = &sBaselineOperationStatus_FAILED
-var BaselineOperationStatus_IN_PROGRESS = &sBaselineOperationStatus_IN_PROGRESS
-
-var BaselineOperationType = &sBaselineOperationType
-var BaselineOperationType_ENABLE_BASELINE = &sBaselineOperationType_ENABLE_BASELINE
-var BaselineOperationType_DISABLE_BASELINE = &sBaselineOperationType_DISABLE_BASELINE
-var BaselineOperationType_UPDATE_ENABLED_BASELINE = &sBaselineOperationType_UPDATE_ENABLED_BASELINE
-var BaselineOperationType_RESET_ENABLED_BASELINE = &sBaselineOperationType_RESET_ENABLED_BASELINE
-
-var _Baselines = &s_Baselines
-var _Baselines_member = &s_Baselines_member
-
-var BaselineSummary = &sBaselineSummary
-var BaselineSummary_arn = &sBaselineSummary_arn
-var BaselineSummary_name = &sBaselineSummary_name
-var BaselineSummary_description = &sBaselineSummary_description
-
-var _BaselineVersion = &s_BaselineVersion
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _ControlIdentifier = &s_ControlIdentifier
-
-var _ControlIdentifiers = &s_ControlIdentifiers
-var _ControlIdentifiers_member = &s_ControlIdentifiers_member
-
-var ControlOperation = &sControlOperation
-var ControlOperation_operationType = &sControlOperation_operationType
-var ControlOperation_startTime = &sControlOperation_startTime
-var ControlOperation_endTime = &sControlOperation_endTime
-var ControlOperation_status = &sControlOperation_status
-var ControlOperation_statusMessage = &sControlOperation_statusMessage
-var ControlOperation_operationIdentifier = &sControlOperation_operationIdentifier
-var ControlOperation_controlIdentifier = &sControlOperation_controlIdentifier
-var ControlOperation_targetIdentifier = &sControlOperation_targetIdentifier
-var ControlOperation_enabledControlIdentifier = &sControlOperation_enabledControlIdentifier
-
-var ControlOperationFilter = &sControlOperationFilter
-var ControlOperationFilter_controlIdentifiers = &sControlOperationFilter_controlIdentifiers
-var ControlOperationFilter_targetIdentifiers = &sControlOperationFilter_targetIdentifiers
-var ControlOperationFilter_enabledControlIdentifiers = &sControlOperationFilter_enabledControlIdentifiers
-var ControlOperationFilter_statuses = &sControlOperationFilter_statuses
-var ControlOperationFilter_controlOperationTypes = &sControlOperationFilter_controlOperationTypes
-
-var _ControlOperations = &s_ControlOperations
-var _ControlOperations_member = &s_ControlOperations_member
-
-var ControlOperationStatus = &sControlOperationStatus
-var ControlOperationStatus_SUCCEEDED = &sControlOperationStatus_SUCCEEDED
-var ControlOperationStatus_FAILED = &sControlOperationStatus_FAILED
-var ControlOperationStatus_IN_PROGRESS = &sControlOperationStatus_IN_PROGRESS
-
-var _ControlOperationStatuses = &s_ControlOperationStatuses
-var _ControlOperationStatuses_member = &s_ControlOperationStatuses_member
-
-var ControlOperationSummary = &sControlOperationSummary
-var ControlOperationSummary_operationType = &sControlOperationSummary_operationType
-var ControlOperationSummary_startTime = &sControlOperationSummary_startTime
-var ControlOperationSummary_endTime = &sControlOperationSummary_endTime
-var ControlOperationSummary_status = &sControlOperationSummary_status
-var ControlOperationSummary_statusMessage = &sControlOperationSummary_statusMessage
-var ControlOperationSummary_operationIdentifier = &sControlOperationSummary_operationIdentifier
-var ControlOperationSummary_controlIdentifier = &sControlOperationSummary_controlIdentifier
-var ControlOperationSummary_targetIdentifier = &sControlOperationSummary_targetIdentifier
-var ControlOperationSummary_enabledControlIdentifier = &sControlOperationSummary_enabledControlIdentifier
-
-var ControlOperationType = &sControlOperationType
-var ControlOperationType_ENABLE_CONTROL = &sControlOperationType_ENABLE_CONTROL
-var ControlOperationType_DISABLE_CONTROL = &sControlOperationType_DISABLE_CONTROL
-var ControlOperationType_UPDATE_ENABLED_CONTROL = &sControlOperationType_UPDATE_ENABLED_CONTROL
-var ControlOperationType_RESET_ENABLED_CONTROL = &sControlOperationType_RESET_ENABLED_CONTROL
-
-var _ControlOperationTypes = &s_ControlOperationTypes
-var _ControlOperationTypes_member = &s_ControlOperationTypes_member
-
-var DriftStatus = &sDriftStatus
-var DriftStatus_DRIFTED = &sDriftStatus_DRIFTED
-var DriftStatus_IN_SYNC = &sDriftStatus_IN_SYNC
-var DriftStatus_NOT_CHECKING = &sDriftStatus_NOT_CHECKING
-var DriftStatus_UNKNOWN = &sDriftStatus_UNKNOWN
-
-var _DriftStatuses = &s_DriftStatuses
-var _DriftStatuses_member = &s_DriftStatuses_member
-
-var DriftStatusSummary = &sDriftStatusSummary
-var DriftStatusSummary_driftStatus = &sDriftStatusSummary_driftStatus
-var DriftStatusSummary_types = &sDriftStatusSummary_types
-
-var _EnabledBaselineBaselineIdentifiers = &s_EnabledBaselineBaselineIdentifiers
-var _EnabledBaselineBaselineIdentifiers_member = &s_EnabledBaselineBaselineIdentifiers_member
-
-var EnabledBaselineDetails = &sEnabledBaselineDetails
-var EnabledBaselineDetails_arn = &sEnabledBaselineDetails_arn
-var EnabledBaselineDetails_baselineIdentifier = &sEnabledBaselineDetails_baselineIdentifier
-var EnabledBaselineDetails_baselineVersion = &sEnabledBaselineDetails_baselineVersion
-var EnabledBaselineDetails_driftStatusSummary = &sEnabledBaselineDetails_driftStatusSummary
-var EnabledBaselineDetails_targetIdentifier = &sEnabledBaselineDetails_targetIdentifier
-var EnabledBaselineDetails_parentIdentifier = &sEnabledBaselineDetails_parentIdentifier
-var EnabledBaselineDetails_statusSummary = &sEnabledBaselineDetails_statusSummary
-var EnabledBaselineDetails_parameters = &sEnabledBaselineDetails_parameters
-
-var EnabledBaselineDriftStatus = &sEnabledBaselineDriftStatus
-var EnabledBaselineDriftStatus_IN_SYNC = &sEnabledBaselineDriftStatus_IN_SYNC
-var EnabledBaselineDriftStatus_DRIFTED = &sEnabledBaselineDriftStatus_DRIFTED
-
-var _EnabledBaselineDriftStatuses = &s_EnabledBaselineDriftStatuses
-var _EnabledBaselineDriftStatuses_member = &s_EnabledBaselineDriftStatuses_member
-
-var EnabledBaselineDriftStatusSummary = &sEnabledBaselineDriftStatusSummary
-var EnabledBaselineDriftStatusSummary_types = &sEnabledBaselineDriftStatusSummary_types
-
-var EnabledBaselineDriftTypes = &sEnabledBaselineDriftTypes
-var EnabledBaselineDriftTypes_inheritance = &sEnabledBaselineDriftTypes_inheritance
-var EnabledBaselineDriftTypes_source = &sEnabledBaselineDriftTypes_source
-
-var _EnabledBaselineEnablementStatuses = &s_EnabledBaselineEnablementStatuses
-var _EnabledBaselineEnablementStatuses_member = &s_EnabledBaselineEnablementStatuses_member
-
-var EnabledBaselineFilter = &sEnabledBaselineFilter
-var EnabledBaselineFilter_targetIdentifiers = &sEnabledBaselineFilter_targetIdentifiers
-var EnabledBaselineFilter_baselineIdentifiers = &sEnabledBaselineFilter_baselineIdentifiers
-var EnabledBaselineFilter_parentIdentifiers = &sEnabledBaselineFilter_parentIdentifiers
-var EnabledBaselineFilter_statuses = &sEnabledBaselineFilter_statuses
-var EnabledBaselineFilter_inheritanceDriftStatuses = &sEnabledBaselineFilter_inheritanceDriftStatuses
-var EnabledBaselineFilter_sourceDriftStatuses = &sEnabledBaselineFilter_sourceDriftStatuses
-
-var EnabledBaselineInheritanceDrift = &sEnabledBaselineInheritanceDrift
-var EnabledBaselineInheritanceDrift_status = &sEnabledBaselineInheritanceDrift_status
-
-var EnabledBaselineParameter = &sEnabledBaselineParameter
-var EnabledBaselineParameter_key = &sEnabledBaselineParameter_key
-var EnabledBaselineParameter_value = &sEnabledBaselineParameter_value
-
-var _EnabledBaselineParameterDocument = &s_EnabledBaselineParameterDocument
-
-var _EnabledBaselineParameters = &s_EnabledBaselineParameters
-var _EnabledBaselineParameters_member = &s_EnabledBaselineParameters_member
-
-var _EnabledBaselineParameterSummaries = &s_EnabledBaselineParameterSummaries
-var _EnabledBaselineParameterSummaries_member = &s_EnabledBaselineParameterSummaries_member
-
-var EnabledBaselineParameterSummary = &sEnabledBaselineParameterSummary
-var EnabledBaselineParameterSummary_key = &sEnabledBaselineParameterSummary_key
-var EnabledBaselineParameterSummary_value = &sEnabledBaselineParameterSummary_value
-
-var _EnabledBaselineParentIdentifiers = &s_EnabledBaselineParentIdentifiers
-var _EnabledBaselineParentIdentifiers_member = &s_EnabledBaselineParentIdentifiers_member
-
-var _EnabledBaselines = &s_EnabledBaselines
-var _EnabledBaselines_member = &s_EnabledBaselines_member
-
-var EnabledBaselineSourceDrift = &sEnabledBaselineSourceDrift
-var EnabledBaselineSourceDrift_status = &sEnabledBaselineSourceDrift_status
-
-var EnabledBaselineSummary = &sEnabledBaselineSummary
-var EnabledBaselineSummary_arn = &sEnabledBaselineSummary_arn
-var EnabledBaselineSummary_baselineIdentifier = &sEnabledBaselineSummary_baselineIdentifier
-var EnabledBaselineSummary_baselineVersion = &sEnabledBaselineSummary_baselineVersion
-var EnabledBaselineSummary_driftStatusSummary = &sEnabledBaselineSummary_driftStatusSummary
-var EnabledBaselineSummary_targetIdentifier = &sEnabledBaselineSummary_targetIdentifier
-var EnabledBaselineSummary_parentIdentifier = &sEnabledBaselineSummary_parentIdentifier
-var EnabledBaselineSummary_statusSummary = &sEnabledBaselineSummary_statusSummary
-
-var _EnabledBaselineTargetIdentifiers = &s_EnabledBaselineTargetIdentifiers
-var _EnabledBaselineTargetIdentifiers_member = &s_EnabledBaselineTargetIdentifiers_member
-
-var EnabledControlDetails = &sEnabledControlDetails
-var EnabledControlDetails_arn = &sEnabledControlDetails_arn
-var EnabledControlDetails_controlIdentifier = &sEnabledControlDetails_controlIdentifier
-var EnabledControlDetails_targetIdentifier = &sEnabledControlDetails_targetIdentifier
-var EnabledControlDetails_statusSummary = &sEnabledControlDetails_statusSummary
-var EnabledControlDetails_driftStatusSummary = &sEnabledControlDetails_driftStatusSummary
-var EnabledControlDetails_parentIdentifier = &sEnabledControlDetails_parentIdentifier
-var EnabledControlDetails_targetRegions = &sEnabledControlDetails_targetRegions
-var EnabledControlDetails_parameters = &sEnabledControlDetails_parameters
-
-var EnabledControlDriftTypes = &sEnabledControlDriftTypes
-var EnabledControlDriftTypes_inheritance = &sEnabledControlDriftTypes_inheritance
-var EnabledControlDriftTypes_resource = &sEnabledControlDriftTypes_resource
-
-var EnabledControlFilter = &sEnabledControlFilter
-var EnabledControlFilter_controlIdentifiers = &sEnabledControlFilter_controlIdentifiers
-var EnabledControlFilter_statuses = &sEnabledControlFilter_statuses
-var EnabledControlFilter_driftStatuses = &sEnabledControlFilter_driftStatuses
-var EnabledControlFilter_parentIdentifiers = &sEnabledControlFilter_parentIdentifiers
-var EnabledControlFilter_inheritanceDriftStatuses = &sEnabledControlFilter_inheritanceDriftStatuses
-var EnabledControlFilter_resourceDriftStatuses = &sEnabledControlFilter_resourceDriftStatuses
-
-var _EnabledControlIdentifiers = &s_EnabledControlIdentifiers
-var _EnabledControlIdentifiers_member = &s_EnabledControlIdentifiers_member
-
-var EnabledControlInheritanceDrift = &sEnabledControlInheritanceDrift
-var EnabledControlInheritanceDrift_status = &sEnabledControlInheritanceDrift_status
-
-var EnabledControlParameter = &sEnabledControlParameter
-var EnabledControlParameter_key = &sEnabledControlParameter_key
-var EnabledControlParameter_value = &sEnabledControlParameter_value
-
-var _EnabledControlParameters = &s_EnabledControlParameters
-var _EnabledControlParameters_member = &s_EnabledControlParameters_member
-
-var _EnabledControlParameterSummaries = &s_EnabledControlParameterSummaries
-var _EnabledControlParameterSummaries_member = &s_EnabledControlParameterSummaries_member
-
-var EnabledControlParameterSummary = &sEnabledControlParameterSummary
-var EnabledControlParameterSummary_key = &sEnabledControlParameterSummary_key
-var EnabledControlParameterSummary_value = &sEnabledControlParameterSummary_value
-
-var EnabledControlResourceDrift = &sEnabledControlResourceDrift
-var EnabledControlResourceDrift_status = &sEnabledControlResourceDrift_status
-
-var _EnabledControls = &s_EnabledControls
-var _EnabledControls_member = &s_EnabledControls_member
-
-var EnabledControlSummary = &sEnabledControlSummary
-var EnabledControlSummary_arn = &sEnabledControlSummary_arn
-var EnabledControlSummary_controlIdentifier = &sEnabledControlSummary_controlIdentifier
-var EnabledControlSummary_targetIdentifier = &sEnabledControlSummary_targetIdentifier
-var EnabledControlSummary_statusSummary = &sEnabledControlSummary_statusSummary
-var EnabledControlSummary_driftStatusSummary = &sEnabledControlSummary_driftStatusSummary
-var EnabledControlSummary_parentIdentifier = &sEnabledControlSummary_parentIdentifier
-
-var EnablementStatus = &sEnablementStatus
-var EnablementStatus_SUCCEEDED = &sEnablementStatus_SUCCEEDED
-var EnablementStatus_FAILED = &sEnablementStatus_FAILED
-var EnablementStatus_UNDER_CHANGE = &sEnablementStatus_UNDER_CHANGE
-
-var _EnablementStatuses = &s_EnablementStatuses
-var _EnablementStatuses_member = &s_EnablementStatuses_member
-
-var EnablementStatusSummary = &sEnablementStatusSummary
-var EnablementStatusSummary_status = &sEnablementStatusSummary_status
-var EnablementStatusSummary_lastOperationIdentifier = &sEnablementStatusSummary_lastOperationIdentifier
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var LandingZoneDetail = &sLandingZoneDetail
-var LandingZoneDetail_version = &sLandingZoneDetail_version
-var LandingZoneDetail_remediationTypes = &sLandingZoneDetail_remediationTypes
-var LandingZoneDetail_arn = &sLandingZoneDetail_arn
-var LandingZoneDetail_status = &sLandingZoneDetail_status
-var LandingZoneDetail_latestAvailableVersion = &sLandingZoneDetail_latestAvailableVersion
-var LandingZoneDetail_driftStatus = &sLandingZoneDetail_driftStatus
-var LandingZoneDetail_manifest = &sLandingZoneDetail_manifest
-
-var LandingZoneDriftStatus = &sLandingZoneDriftStatus
-var LandingZoneDriftStatus_DRIFTED = &sLandingZoneDriftStatus_DRIFTED
-var LandingZoneDriftStatus_IN_SYNC = &sLandingZoneDriftStatus_IN_SYNC
-
-var LandingZoneDriftStatusSummary = &sLandingZoneDriftStatusSummary
-var LandingZoneDriftStatusSummary_status = &sLandingZoneDriftStatusSummary_status
-
-var LandingZoneOperationDetail = &sLandingZoneOperationDetail
-var LandingZoneOperationDetail_operationType = &sLandingZoneOperationDetail_operationType
-var LandingZoneOperationDetail_operationIdentifier = &sLandingZoneOperationDetail_operationIdentifier
-var LandingZoneOperationDetail_status = &sLandingZoneOperationDetail_status
-var LandingZoneOperationDetail_startTime = &sLandingZoneOperationDetail_startTime
-var LandingZoneOperationDetail_endTime = &sLandingZoneOperationDetail_endTime
-var LandingZoneOperationDetail_statusMessage = &sLandingZoneOperationDetail_statusMessage
-
-var LandingZoneOperationFilter = &sLandingZoneOperationFilter
-var LandingZoneOperationFilter_types = &sLandingZoneOperationFilter_types
-var LandingZoneOperationFilter_statuses = &sLandingZoneOperationFilter_statuses
-
-var _LandingZoneOperations = &s_LandingZoneOperations
-var _LandingZoneOperations_member = &s_LandingZoneOperations_member
-
-var LandingZoneOperationStatus = &sLandingZoneOperationStatus
-var LandingZoneOperationStatus_SUCCEEDED = &sLandingZoneOperationStatus_SUCCEEDED
-var LandingZoneOperationStatus_FAILED = &sLandingZoneOperationStatus_FAILED
-var LandingZoneOperationStatus_IN_PROGRESS = &sLandingZoneOperationStatus_IN_PROGRESS
-
-var _LandingZoneOperationStatuses = &s_LandingZoneOperationStatuses
-var _LandingZoneOperationStatuses_member = &s_LandingZoneOperationStatuses_member
-
-var LandingZoneOperationSummary = &sLandingZoneOperationSummary
-var LandingZoneOperationSummary_operationType = &sLandingZoneOperationSummary_operationType
-var LandingZoneOperationSummary_operationIdentifier = &sLandingZoneOperationSummary_operationIdentifier
-var LandingZoneOperationSummary_status = &sLandingZoneOperationSummary_status
-
-var LandingZoneOperationType = &sLandingZoneOperationType
-var LandingZoneOperationType_DELETE = &sLandingZoneOperationType_DELETE
-var LandingZoneOperationType_CREATE = &sLandingZoneOperationType_CREATE
-var LandingZoneOperationType_UPDATE = &sLandingZoneOperationType_UPDATE
-var LandingZoneOperationType_RESET = &sLandingZoneOperationType_RESET
-
-var _LandingZoneOperationTypes = &s_LandingZoneOperationTypes
-var _LandingZoneOperationTypes_member = &s_LandingZoneOperationTypes_member
-
-var LandingZoneStatus = &sLandingZoneStatus
-var LandingZoneStatus_ACTIVE = &sLandingZoneStatus_ACTIVE
-var LandingZoneStatus_PROCESSING = &sLandingZoneStatus_PROCESSING
-var LandingZoneStatus_FAILED = &sLandingZoneStatus_FAILED
-
-var _LandingZoneSummaries = &s_LandingZoneSummaries
-var _LandingZoneSummaries_member = &s_LandingZoneSummaries_member
-
-var LandingZoneSummary = &sLandingZoneSummary
-var LandingZoneSummary_arn = &sLandingZoneSummary_arn
-
-var _LandingZoneVersion = &s_LandingZoneVersion
-
-var _ListBaselinesMaxResults = &s_ListBaselinesMaxResults
-
-var _ListControlOperationsMaxResults = &s_ListControlOperationsMaxResults
-
-var _ListControlOperationsNextToken = &s_ListControlOperationsNextToken
-
-var _ListEnabledBaselinesMaxResults = &s_ListEnabledBaselinesMaxResults
-
-var _ListEnabledBaselinesNextToken = &s_ListEnabledBaselinesNextToken
-
-var _ListLandingZoneOperationsMaxResults = &s_ListLandingZoneOperationsMaxResults
-
-var _ListLandingZonesMaxResults = &s_ListLandingZonesMaxResults
-
-var _Manifest = &s_Manifest
-
-var _MaxResults = &s_MaxResults
-
-var _OperationIdentifier = &s_OperationIdentifier
-
-var _ParentIdentifier = &s_ParentIdentifier
-
-var _ParentIdentifiers = &s_ParentIdentifiers
-var _ParentIdentifiers_member = &s_ParentIdentifiers_member
-
-var Region = &sRegion
-var Region_name = &sRegion_name
-
-var _RegionName = &s_RegionName
-
-var RemediationType = &sRemediationType
-var RemediationType_INHERITANCE_DRIFT = &sRemediationType_INHERITANCE_DRIFT
-
-var _RemediationTypes = &s_RemediationTypes
-var _RemediationTypes_member = &s_RemediationTypes_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var _TargetIdentifier = &s_TargetIdentifier
-
-var _TargetIdentifiers = &s_TargetIdentifiers
-var _TargetIdentifiers_member = &s_TargetIdentifiers_member
-
-var _TargetRegions = &s_TargetRegions
-var _TargetRegions_member = &s_TargetRegions_member
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _Timestamp = &s_Timestamp
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var CreateLandingZoneInput = &sCreateLandingZoneInput
-var CreateLandingZoneInput_version = &sCreateLandingZoneInput_version
-var CreateLandingZoneInput_remediationTypes = &sCreateLandingZoneInput_remediationTypes
-var CreateLandingZoneInput_tags = &sCreateLandingZoneInput_tags
-var CreateLandingZoneInput_manifest = &sCreateLandingZoneInput_manifest
-
-var CreateLandingZoneOutput = &sCreateLandingZoneOutput
-var CreateLandingZoneOutput_arn = &sCreateLandingZoneOutput_arn
-var CreateLandingZoneOutput_operationIdentifier = &sCreateLandingZoneOutput_operationIdentifier
-
-var DeleteLandingZoneInput = &sDeleteLandingZoneInput
-var DeleteLandingZoneInput_landingZoneIdentifier = &sDeleteLandingZoneInput_landingZoneIdentifier
-
-var DeleteLandingZoneOutput = &sDeleteLandingZoneOutput
-var DeleteLandingZoneOutput_operationIdentifier = &sDeleteLandingZoneOutput_operationIdentifier
-
-var DisableBaselineInput = &sDisableBaselineInput
-var DisableBaselineInput_enabledBaselineIdentifier = &sDisableBaselineInput_enabledBaselineIdentifier
-
-var DisableBaselineOutput = &sDisableBaselineOutput
-var DisableBaselineOutput_operationIdentifier = &sDisableBaselineOutput_operationIdentifier
-
-var DisableControlInput = &sDisableControlInput
-var DisableControlInput_controlIdentifier = &sDisableControlInput_controlIdentifier
-var DisableControlInput_targetIdentifier = &sDisableControlInput_targetIdentifier
-var DisableControlInput_enabledControlIdentifier = &sDisableControlInput_enabledControlIdentifier
-
-var DisableControlOutput = &sDisableControlOutput
-var DisableControlOutput_operationIdentifier = &sDisableControlOutput_operationIdentifier
-
-var EnableBaselineInput = &sEnableBaselineInput
-var EnableBaselineInput_baselineVersion = &sEnableBaselineInput_baselineVersion
-var EnableBaselineInput_parameters = &sEnableBaselineInput_parameters
-var EnableBaselineInput_baselineIdentifier = &sEnableBaselineInput_baselineIdentifier
-var EnableBaselineInput_targetIdentifier = &sEnableBaselineInput_targetIdentifier
-var EnableBaselineInput_tags = &sEnableBaselineInput_tags
-
-var EnableBaselineOutput = &sEnableBaselineOutput
-var EnableBaselineOutput_operationIdentifier = &sEnableBaselineOutput_operationIdentifier
-var EnableBaselineOutput_arn = &sEnableBaselineOutput_arn
-
-var EnableControlInput = &sEnableControlInput
-var EnableControlInput_controlIdentifier = &sEnableControlInput_controlIdentifier
-var EnableControlInput_targetIdentifier = &sEnableControlInput_targetIdentifier
-var EnableControlInput_tags = &sEnableControlInput_tags
-var EnableControlInput_parameters = &sEnableControlInput_parameters
-
-var EnableControlOutput = &sEnableControlOutput
-var EnableControlOutput_operationIdentifier = &sEnableControlOutput_operationIdentifier
-var EnableControlOutput_arn = &sEnableControlOutput_arn
-
-var GetBaselineInput = &sGetBaselineInput
-var GetBaselineInput_baselineIdentifier = &sGetBaselineInput_baselineIdentifier
-
-var GetBaselineOperationInput = &sGetBaselineOperationInput
-var GetBaselineOperationInput_operationIdentifier = &sGetBaselineOperationInput_operationIdentifier
-
-var GetBaselineOperationOutput = &sGetBaselineOperationOutput
-var GetBaselineOperationOutput_baselineOperation = &sGetBaselineOperationOutput_baselineOperation
-
-var GetBaselineOutput = &sGetBaselineOutput
-var GetBaselineOutput_arn = &sGetBaselineOutput_arn
-var GetBaselineOutput_name = &sGetBaselineOutput_name
-var GetBaselineOutput_description = &sGetBaselineOutput_description
-
-var GetControlOperationInput = &sGetControlOperationInput
-var GetControlOperationInput_operationIdentifier = &sGetControlOperationInput_operationIdentifier
-
-var GetControlOperationOutput = &sGetControlOperationOutput
-var GetControlOperationOutput_controlOperation = &sGetControlOperationOutput_controlOperation
-
-var GetEnabledBaselineInput = &sGetEnabledBaselineInput
-var GetEnabledBaselineInput_enabledBaselineIdentifier = &sGetEnabledBaselineInput_enabledBaselineIdentifier
-
-var GetEnabledBaselineOutput = &sGetEnabledBaselineOutput
-var GetEnabledBaselineOutput_enabledBaselineDetails = &sGetEnabledBaselineOutput_enabledBaselineDetails
-
-var GetEnabledControlInput = &sGetEnabledControlInput
-var GetEnabledControlInput_enabledControlIdentifier = &sGetEnabledControlInput_enabledControlIdentifier
-
-var GetEnabledControlOutput = &sGetEnabledControlOutput
-var GetEnabledControlOutput_enabledControlDetails = &sGetEnabledControlOutput_enabledControlDetails
-
-var GetLandingZoneInput = &sGetLandingZoneInput
-var GetLandingZoneInput_landingZoneIdentifier = &sGetLandingZoneInput_landingZoneIdentifier
-
-var GetLandingZoneOperationInput = &sGetLandingZoneOperationInput
-var GetLandingZoneOperationInput_operationIdentifier = &sGetLandingZoneOperationInput_operationIdentifier
-
-var GetLandingZoneOperationOutput = &sGetLandingZoneOperationOutput
-var GetLandingZoneOperationOutput_operationDetails = &sGetLandingZoneOperationOutput_operationDetails
-
-var GetLandingZoneOutput = &sGetLandingZoneOutput
-var GetLandingZoneOutput_landingZone = &sGetLandingZoneOutput_landingZone
-
-var ListBaselinesInput = &sListBaselinesInput
-var ListBaselinesInput_nextToken = &sListBaselinesInput_nextToken
-var ListBaselinesInput_maxResults = &sListBaselinesInput_maxResults
-
-var ListBaselinesOutput = &sListBaselinesOutput
-var ListBaselinesOutput_baselines = &sListBaselinesOutput_baselines
-var ListBaselinesOutput_nextToken = &sListBaselinesOutput_nextToken
-
-var ListControlOperationsInput = &sListControlOperationsInput
-var ListControlOperationsInput_filter = &sListControlOperationsInput_filter
-var ListControlOperationsInput_nextToken = &sListControlOperationsInput_nextToken
-var ListControlOperationsInput_maxResults = &sListControlOperationsInput_maxResults
-
-var ListControlOperationsOutput = &sListControlOperationsOutput
-var ListControlOperationsOutput_controlOperations = &sListControlOperationsOutput_controlOperations
-var ListControlOperationsOutput_nextToken = &sListControlOperationsOutput_nextToken
-
-var ListEnabledBaselinesInput = &sListEnabledBaselinesInput
-var ListEnabledBaselinesInput_filter = &sListEnabledBaselinesInput_filter
-var ListEnabledBaselinesInput_nextToken = &sListEnabledBaselinesInput_nextToken
-var ListEnabledBaselinesInput_maxResults = &sListEnabledBaselinesInput_maxResults
-var ListEnabledBaselinesInput_includeChildren = &sListEnabledBaselinesInput_includeChildren
-
-var ListEnabledBaselinesOutput = &sListEnabledBaselinesOutput
-var ListEnabledBaselinesOutput_enabledBaselines = &sListEnabledBaselinesOutput_enabledBaselines
-var ListEnabledBaselinesOutput_nextToken = &sListEnabledBaselinesOutput_nextToken
-
-var ListEnabledControlsInput = &sListEnabledControlsInput
-var ListEnabledControlsInput_targetIdentifier = &sListEnabledControlsInput_targetIdentifier
-var ListEnabledControlsInput_nextToken = &sListEnabledControlsInput_nextToken
-var ListEnabledControlsInput_maxResults = &sListEnabledControlsInput_maxResults
-var ListEnabledControlsInput_filter = &sListEnabledControlsInput_filter
-var ListEnabledControlsInput_includeChildren = &sListEnabledControlsInput_includeChildren
-
-var ListEnabledControlsOutput = &sListEnabledControlsOutput
-var ListEnabledControlsOutput_enabledControls = &sListEnabledControlsOutput_enabledControls
-var ListEnabledControlsOutput_nextToken = &sListEnabledControlsOutput_nextToken
-
-var ListLandingZoneOperationsInput = &sListLandingZoneOperationsInput
-var ListLandingZoneOperationsInput_filter = &sListLandingZoneOperationsInput_filter
-var ListLandingZoneOperationsInput_nextToken = &sListLandingZoneOperationsInput_nextToken
-var ListLandingZoneOperationsInput_maxResults = &sListLandingZoneOperationsInput_maxResults
-
-var ListLandingZoneOperationsOutput = &sListLandingZoneOperationsOutput
-var ListLandingZoneOperationsOutput_landingZoneOperations = &sListLandingZoneOperationsOutput_landingZoneOperations
-var ListLandingZoneOperationsOutput_nextToken = &sListLandingZoneOperationsOutput_nextToken
-
-var ListLandingZonesInput = &sListLandingZonesInput
-var ListLandingZonesInput_nextToken = &sListLandingZonesInput_nextToken
-var ListLandingZonesInput_maxResults = &sListLandingZonesInput_maxResults
-
-var ListLandingZonesOutput = &sListLandingZonesOutput
-var ListLandingZonesOutput_landingZones = &sListLandingZonesOutput_landingZones
-var ListLandingZonesOutput_nextToken = &sListLandingZonesOutput_nextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var ResetEnabledBaselineInput = &sResetEnabledBaselineInput
-var ResetEnabledBaselineInput_enabledBaselineIdentifier = &sResetEnabledBaselineInput_enabledBaselineIdentifier
-
-var ResetEnabledBaselineOutput = &sResetEnabledBaselineOutput
-var ResetEnabledBaselineOutput_operationIdentifier = &sResetEnabledBaselineOutput_operationIdentifier
-
-var ResetEnabledControlInput = &sResetEnabledControlInput
-var ResetEnabledControlInput_enabledControlIdentifier = &sResetEnabledControlInput_enabledControlIdentifier
-
-var ResetEnabledControlOutput = &sResetEnabledControlOutput
-var ResetEnabledControlOutput_operationIdentifier = &sResetEnabledControlOutput_operationIdentifier
-
-var ResetLandingZoneInput = &sResetLandingZoneInput
-var ResetLandingZoneInput_landingZoneIdentifier = &sResetLandingZoneInput_landingZoneIdentifier
-
-var ResetLandingZoneOutput = &sResetLandingZoneOutput
-var ResetLandingZoneOutput_operationIdentifier = &sResetLandingZoneOutput_operationIdentifier
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateEnabledBaselineInput = &sUpdateEnabledBaselineInput
-var UpdateEnabledBaselineInput_baselineVersion = &sUpdateEnabledBaselineInput_baselineVersion
-var UpdateEnabledBaselineInput_parameters = &sUpdateEnabledBaselineInput_parameters
-var UpdateEnabledBaselineInput_enabledBaselineIdentifier = &sUpdateEnabledBaselineInput_enabledBaselineIdentifier
-
-var UpdateEnabledBaselineOutput = &sUpdateEnabledBaselineOutput
-var UpdateEnabledBaselineOutput_operationIdentifier = &sUpdateEnabledBaselineOutput_operationIdentifier
-
-var UpdateEnabledControlInput = &sUpdateEnabledControlInput
-var UpdateEnabledControlInput_parameters = &sUpdateEnabledControlInput_parameters
-var UpdateEnabledControlInput_enabledControlIdentifier = &sUpdateEnabledControlInput_enabledControlIdentifier
-
-var UpdateEnabledControlOutput = &sUpdateEnabledControlOutput
-var UpdateEnabledControlOutput_operationIdentifier = &sUpdateEnabledControlOutput_operationIdentifier
-
-var UpdateLandingZoneInput = &sUpdateLandingZoneInput
-var UpdateLandingZoneInput_version = &sUpdateLandingZoneInput_version
-var UpdateLandingZoneInput_remediationTypes = &sUpdateLandingZoneInput_remediationTypes
-var UpdateLandingZoneInput_landingZoneIdentifier = &sUpdateLandingZoneInput_landingZoneIdentifier
-var UpdateLandingZoneInput_manifest = &sUpdateLandingZoneInput_manifest
-
-var UpdateLandingZoneOutput = &sUpdateLandingZoneOutput
-var UpdateLandingZoneOutput_operationIdentifier = &sUpdateLandingZoneOutput_operationIdentifier
-
-var AWSControlTowerApis = &smithy.ServiceSchema{Schema: &s_AWSControlTowerApis, Version: "2018-05-10"}
+var sfZug = s(&ifZug, nil, &t1, kO, &efZug)
+var s1hB1 = s(&i1hB1, nil, &t2, kO, &e1hB1)
+var sHTpW = s(&iHTpW, nil, &t3, kO, &eHTpW)
+var s4ksc = s(&i4ksc, nil, &t4, kO, &e4ksc)
+var sFDRH = s(&iFDRH, nil, &t5, kO, &eFDRH)
+var sS8fx = s(&iS8fx, nil, &t6, kO, &eS8fx)
+var snQXx = s(&inQXx, nil, &t7, kO, &enQXx)
+var spnh0 = s(&ipnh0, nil, &t8, kO, &epnh0)
+var sVhBo = s(&iVhBo, nil, &t9, kO, &eVhBo)
+var s98HZ = s(&i98HZ, nil, &t10, kO, &e98HZ)
+var s6yQa = s(&i6yQa, nil, &t11, kO, &e6yQa)
+var s1qFu = s(&i1qFu, nil, &t12, kO, &e1qFu)
+var smZcb = s(&imZcb, nil, &t13, kO, &emZcb)
+var sedJZ = s(&iedJZ, nil, &t14, kO, &eedJZ)
+var s1ior = s(&i1ior, nil, &t15, kO, &e1ior)
+var s0vMb = s(&i0vMb, nil, &t16, kO, &e0vMb)
+var sTLZl = s(&iTLZl, nil, &t17, kO, &eTLZl)
+var sEhwB = s(&iEhwB, nil, &t18, kO, &eEhwB)
+var s6bOI = s(&i6bOI, nil, &t19, kO, &e6bOI)
+var sM9Sf = s(&iM9Sf, nil, &t20, kO, &eM9Sf)
+var shT3d = s(&ihT3d, nil, &t21, kO, &ehT3d)
+var sUPkp = s(&iUPkp, nil, &t22, kO, &eUPkp)
+var sBPWO = s(&iBPWO, nil, &t23, kO, &eBPWO)
+var sTF9d = s(&iTF9d, nil, &t24, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t25, kO, &edZFM)
+var sJFr6 = s(&iJFr6, nil, &t26, kO, &eJFr6)
+var sbalq = s(&ibalq, nil, &t27, kO, &ebalq)
+var sIOBv = s(&iIOBv, nil, &t28, kO, &eIOBv)
+var sCkLy = s(&iCkLy, nil, nil, kV, &eCkLy)
+var srhKV = s(&irhKV, &mrhKV, &t29, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var ss8mL = s(&is8mL, nil, nil, ks, &es8mL)
+var sUd2h = s(&iUd2h, &mUd2h, nil, kT, &eUd2h)
+var s1eOq = f("operationIdentifier", &i68bB, nil, nil, ks, &e1eOq)
+var sdcn0 = f("operationType", &ioza5, &moza5, nil, ke, &edcn0)
+var s3QMY = f("status", &iv8jN, &mv8jN, nil, ke, &e3QMY)
+var sHzif = f("startTime", &inIVj, nil, &t30, kt, &eHzif)
+var sgQbR = f("endTime", &inIVj, nil, &t30, kt, &egQbR)
+var sCmti = f("statusMessage", &pString, nil, nil, ks, &eCmti)
+var sv8jN = s(&iv8jN, &mv8jN, nil, ke, &ev8jN)
+var s9Rv9 = f("SUCCEEDED", &pUnit, nil, nil, kT, &e9Rv9)
+var syqs9 = f("FAILED", &pUnit, nil, nil, kT, &eyqs9)
+var sZeqa = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eZeqa)
+var soza5 = s(&ioza5, &moza5, nil, ke, &eoza5)
+var sruhW = f("ENABLE_BASELINE", &pUnit, nil, nil, kT, &eruhW)
+var spJ89 = f("DISABLE_BASELINE", &pUnit, nil, nil, kT, &epJ89)
+var svUH8 = f("UPDATE_ENABLED_BASELINE", &pUnit, nil, nil, kT, &evUH8)
+var sTSUt = f("RESET_ENABLED_BASELINE", &pUnit, nil, nil, kT, &eTSUt)
+var sxiB6 = s(&ixiB6, &mxiB6, nil, kL, &exiB6)
+var srcdL = f("member", &iMvDD, &mMvDD, nil, kT, &ercdL)
+var sMvDD = s(&iMvDD, &mMvDD, nil, kT, &eMvDD)
+var sA8Mq = f("arn", &pString, nil, nil, ks, &eA8Mq)
+var sM5Ic = f("name", &pString, nil, nil, ks, &eM5Ic)
+var sxtXW = f("description", &pString, nil, nil, ks, &extXW)
+var sv4kj = s(&iv4kj, nil, nil, ks, &ev4kj)
+var srXRE = s(&irXRE, &mrXRE, &t31, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sjmDs = s(&ijmDs, nil, nil, ks, &ejmDs)
+var sM5cS = s(&iM5cS, &mM5cS, nil, kL, &eM5cS)
+var s46oF = f("member", &ijmDs, nil, nil, ks, &e46oF)
+var slax1 = s(&ilax1, &mlax1, nil, kT, &elax1)
+var sykmx = f("operationType", &iOEXv, &mOEXv, nil, ke, &eykmx)
+var s0YZp = f("startTime", &inIVj, nil, &t32, kt, &e0YZp)
+var sVXKX = f("endTime", &inIVj, nil, &t32, kt, &eVXKX)
+var sllfQ = f("status", &i5iWV, &m5iWV, nil, ke, &ellfQ)
+var sc31j = f("statusMessage", &pString, nil, nil, ks, &ec31j)
+var st2T4 = f("operationIdentifier", &i68bB, nil, nil, ks, &et2T4)
+var suVSF = f("controlIdentifier", &ijmDs, nil, nil, ks, &euVSF)
+var sDNcR = f("targetIdentifier", &ia7wR, nil, nil, ks, &eDNcR)
+var sMGPU = f("enabledControlIdentifier", &ic9eP, nil, nil, ks, &eMGPU)
+var s1MPv = s(&i1MPv, &m1MPv, nil, kT, &e1MPv)
+var srNj2 = f("controlIdentifiers", &iM5cS, &mM5cS, nil, kL, &erNj2)
+var spouo = f("targetIdentifiers", &iZc7l, &mZc7l, nil, kL, &epouo)
+var sCcQw = f("enabledControlIdentifiers", &ijvbZ, &mjvbZ, nil, kL, &eCcQw)
+var sXcyw = f("statuses", &irDo7, &mrDo7, nil, kL, &eXcyw)
+var sffWv = f("controlOperationTypes", &iFDB0, &mFDB0, nil, kL, &effWv)
+var s1xkc = s(&i1xkc, &m1xkc, nil, kL, &e1xkc)
+var sNW1g = f("member", &i84Hs, &m84Hs, nil, kT, &eNW1g)
+var s5iWV = s(&i5iWV, &m5iWV, nil, ke, &e5iWV)
+var sCwCq = f("SUCCEEDED", &pUnit, nil, nil, kT, &eCwCq)
+var s16A0 = f("FAILED", &pUnit, nil, nil, kT, &e16A0)
+var schZi = f("IN_PROGRESS", &pUnit, nil, nil, kT, &echZi)
+var srDo7 = s(&irDo7, &mrDo7, nil, kL, &erDo7)
+var s6KUr = f("member", &i5iWV, &m5iWV, nil, ke, &e6KUr)
+var s84Hs = s(&i84Hs, &m84Hs, nil, kT, &e84Hs)
+var sP4b0 = f("operationType", &iOEXv, &mOEXv, nil, ke, &eP4b0)
+var sR8uZ = f("startTime", &inIVj, nil, &t32, kt, &eR8uZ)
+var stLyN = f("endTime", &inIVj, nil, &t32, kt, &etLyN)
+var sRfxz = f("status", &i5iWV, &m5iWV, nil, ke, &eRfxz)
+var sGWQu = f("statusMessage", &pString, nil, nil, ks, &eGWQu)
+var sAdTZ = f("operationIdentifier", &i68bB, nil, nil, ks, &eAdTZ)
+var stOfK = f("controlIdentifier", &ijmDs, nil, nil, ks, &etOfK)
+var sUT4H = f("targetIdentifier", &ia7wR, nil, nil, ks, &eUT4H)
+var sh5TZ = f("enabledControlIdentifier", &ic9eP, nil, nil, ks, &eh5TZ)
+var sOEXv = s(&iOEXv, &mOEXv, nil, ke, &eOEXv)
+var s0mQP = f("ENABLE_CONTROL", &pUnit, nil, nil, kT, &e0mQP)
+var sg9Y5 = f("DISABLE_CONTROL", &pUnit, nil, nil, kT, &eg9Y5)
+var s21L4 = f("UPDATE_ENABLED_CONTROL", &pUnit, nil, nil, kT, &e21L4)
+var smz4A = f("RESET_ENABLED_CONTROL", &pUnit, nil, nil, kT, &emz4A)
+var sFDB0 = s(&iFDB0, &mFDB0, nil, kL, &eFDB0)
+var s1Mki = f("member", &iOEXv, &mOEXv, nil, ke, &e1Mki)
+var suzUU = s(&iuzUU, &muzUU, nil, ke, &euzUU)
+var sD0Mf = f("DRIFTED", &pUnit, nil, nil, kT, &eD0Mf)
+var s6ty3 = f("IN_SYNC", &pUnit, nil, nil, kT, &e6ty3)
+var sjiHt = f("NOT_CHECKING", &pUnit, nil, nil, kT, &ejiHt)
+var sGk4T = f("UNKNOWN", &pUnit, nil, nil, kT, &eGk4T)
+var sBK2U = s(&iBK2U, &mBK2U, nil, kL, &eBK2U)
+var s0ev6 = f("member", &iuzUU, &muzUU, nil, ke, &e0ev6)
+var sTBPy = s(&iTBPy, &mTBPy, nil, kT, &eTBPy)
+var s7ewR = f("driftStatus", &iuzUU, &muzUU, nil, ke, &e7ewR)
+var s5Tbq = f("types", &iyCNV, &myCNV, nil, kT, &e5Tbq)
+var ssuhe = s(&isuhe, &msuhe, nil, kL, &esuhe)
+var sApwc = f("member", &ic9eP, nil, nil, ks, &eApwc)
+var sfK0A = s(&ifK0A, &mfK0A, nil, kT, &efK0A)
+var sCPNY = f("arn", &ic9eP, nil, nil, ks, &eCPNY)
+var sxNis = f("baselineIdentifier", &pString, nil, nil, ks, &exNis)
+var s7OQt = f("baselineVersion", &pString, nil, nil, ks, &e7OQt)
+var sbPji = f("driftStatusSummary", &iBPRY, &mBPRY, nil, kT, &ebPji)
+var sfeM3 = f("targetIdentifier", &pString, nil, nil, ks, &efeM3)
+var s5TpU = f("parentIdentifier", &ic9eP, nil, nil, ks, &e5TpU)
+var sHyX9 = f("statusSummary", &ip4Ss, &mp4Ss, nil, kT, &eHyX9)
+var skr8l = f("parameters", &i8CbH, &m8CbH, nil, kL, &ekr8l)
+var sy3q7 = s(&iy3q7, &my3q7, nil, ke, &ey3q7)
+var sDdQl = f("IN_SYNC", &pUnit, nil, nil, kT, &eDdQl)
+var sCSN6 = f("DRIFTED", &pUnit, nil, nil, kT, &eCSN6)
+var sJLQU = s(&iJLQU, &mJLQU, nil, kL, &eJLQU)
+var sLzc8 = f("member", &iy3q7, &my3q7, nil, ke, &eLzc8)
+var sBPRY = s(&iBPRY, &mBPRY, nil, kT, &eBPRY)
+var sgQQz = f("types", &i5wCS, &m5wCS, nil, kT, &egQQz)
+var s5wCS = s(&i5wCS, &m5wCS, nil, kT, &e5wCS)
+var sFNik = f("inheritance", &iEj5R, &mEj5R, nil, kT, &eFNik)
+var sYfEh = f("source", &inbXB, &mnbXB, nil, kT, &eYfEh)
+var s3NDA = s(&i3NDA, &m3NDA, nil, kL, &e3NDA)
+var s3LEc = f("member", &ixtjy, &mxtjy, nil, ke, &e3LEc)
+var sTWXS = s(&iTWXS, &mTWXS, nil, kT, &eTWXS)
+var svwO2 = f("targetIdentifiers", &isn8v, &msn8v, nil, kL, &evwO2)
+var s5klH = f("baselineIdentifiers", &isuhe, &msuhe, nil, kL, &e5klH)
+var sWhBO = f("parentIdentifiers", &iz9OY, &mz9OY, nil, kL, &eWhBO)
+var sufDH = f("statuses", &i3NDA, &m3NDA, nil, kL, &eufDH)
+var s91FK = f("inheritanceDriftStatuses", &iJLQU, &mJLQU, nil, kL, &e91FK)
+var s4sUM = f("sourceDriftStatuses", &iJLQU, &mJLQU, nil, kL, &e4sUM)
+var sEj5R = s(&iEj5R, &mEj5R, nil, kT, &eEj5R)
+var shJaj = f("status", &iy3q7, &my3q7, nil, ke, &ehJaj)
+var sw2Be = s(&iw2Be, &mw2Be, nil, kT, &ew2Be)
+var sTkHS = f("key", &pString, nil, nil, ks, &eTkHS)
+var s5sNe = f("value", &iZjgL, nil, nil, kd, &e5sNe)
+var sZjgL = s(&iZjgL, nil, nil, kd, &eZjgL)
+var sV0Uy = s(&iV0Uy, &mV0Uy, nil, kL, &eV0Uy)
+var sYQPu = f("member", &iw2Be, &mw2Be, nil, kT, &eYQPu)
+var s8CbH = s(&i8CbH, &m8CbH, nil, kL, &e8CbH)
+var sgQfS = f("member", &iUyTZ, &mUyTZ, nil, kT, &egQfS)
+var sUyTZ = s(&iUyTZ, &mUyTZ, nil, kT, &eUyTZ)
+var sxCB0 = f("key", &pString, nil, nil, ks, &exCB0)
+var sy32I = f("value", &iZjgL, nil, nil, kd, &ey32I)
+var sz9OY = s(&iz9OY, &mz9OY, nil, kL, &ez9OY)
+var sMNvb = f("member", &ic9eP, nil, nil, ks, &eMNvb)
+var s7RMi = s(&i7RMi, &m7RMi, nil, kL, &e7RMi)
+var sxucv = f("member", &iP11X, &mP11X, nil, kT, &exucv)
+var snbXB = s(&inbXB, &mnbXB, nil, kT, &enbXB)
+var sJaPm = f("status", &iy3q7, &my3q7, nil, ke, &eJaPm)
+var sP11X = s(&iP11X, &mP11X, nil, kT, &eP11X)
+var swle3 = f("arn", &ic9eP, nil, nil, ks, &ewle3)
+var s5rPD = f("baselineIdentifier", &pString, nil, nil, ks, &e5rPD)
+var sre2y = f("baselineVersion", &pString, nil, nil, ks, &ere2y)
+var sVBaH = f("driftStatusSummary", &iBPRY, &mBPRY, nil, kT, &eVBaH)
+var sUmWP = f("targetIdentifier", &pString, nil, nil, ks, &eUmWP)
+var s1jj3 = f("parentIdentifier", &ic9eP, nil, nil, ks, &e1jj3)
+var s2fDI = f("statusSummary", &ip4Ss, &mp4Ss, nil, kT, &e2fDI)
+var ssn8v = s(&isn8v, &msn8v, nil, kL, &esn8v)
+var sahHT = f("member", &ic9eP, nil, nil, ks, &eahHT)
+var s4Ddf = s(&i4Ddf, &m4Ddf, nil, kT, &e4Ddf)
+var swUlw = f("arn", &ic9eP, nil, nil, ks, &ewUlw)
+var s48aQ = f("controlIdentifier", &ijmDs, nil, nil, ks, &e48aQ)
+var sgwTd = f("targetIdentifier", &ia7wR, nil, nil, ks, &egwTd)
+var sScdJ = f("statusSummary", &ip4Ss, &mp4Ss, nil, kT, &eScdJ)
+var shEId = f("driftStatusSummary", &iTBPy, &mTBPy, nil, kT, &ehEId)
+var s5rzr = f("parentIdentifier", &i60Wf, nil, nil, ks, &e5rzr)
+var sv4uu = f("targetRegions", &iDU3P, &mDU3P, nil, kL, &ev4uu)
+var snJ41 = f("parameters", &iqsLQ, &mqsLQ, nil, kL, &enJ41)
+var syCNV = s(&iyCNV, &myCNV, nil, kT, &eyCNV)
+var s3Qta = f("inheritance", &iFJhX, &mFJhX, nil, kT, &e3Qta)
+var sPJyd = f("resource", &iSrQU, &mSrQU, nil, kT, &ePJyd)
+var s5Ojv = s(&i5Ojv, &m5Ojv, nil, kT, &e5Ojv)
+var szwHn = f("controlIdentifiers", &iM5cS, &mM5cS, nil, kL, &ezwHn)
+var szoZP = f("statuses", &ix5IP, &mx5IP, nil, kL, &ezoZP)
+var sZ1ZK = f("driftStatuses", &iBK2U, &mBK2U, nil, kL, &eZ1ZK)
+var sQqDY = f("parentIdentifiers", &i3phU, &m3phU, nil, kL, &eQqDY)
+var swZgJ = f("inheritanceDriftStatuses", &iBK2U, &mBK2U, nil, kL, &ewZgJ)
+var sNbOH = f("resourceDriftStatuses", &iBK2U, &mBK2U, nil, kL, &eNbOH)
+var sjvbZ = s(&ijvbZ, &mjvbZ, nil, kL, &ejvbZ)
+var sFl6u = f("member", &ic9eP, nil, nil, ks, &eFl6u)
+var sFJhX = s(&iFJhX, &mFJhX, nil, kT, &eFJhX)
+var sVcuv = f("status", &iuzUU, &muzUU, nil, ke, &eVcuv)
+var smjfl = s(&imjfl, &mmjfl, nil, kT, &emjfl)
+var sqPpn = f("key", &pString, nil, nil, ks, &eqPpn)
+var sXIuC = f("value", &pDocument, nil, nil, kd, &eXIuC)
+var sirKe = s(&iirKe, &mirKe, nil, kL, &eirKe)
+var sZsyg = f("member", &imjfl, &mmjfl, nil, kT, &eZsyg)
+var sqsLQ = s(&iqsLQ, &mqsLQ, nil, kL, &eqsLQ)
+var stlzH = f("member", &iG10c, &mG10c, nil, kT, &etlzH)
+var sG10c = s(&iG10c, &mG10c, nil, kT, &eG10c)
+var sKELW = f("key", &pString, nil, nil, ks, &eKELW)
+var sND3R = f("value", &pDocument, nil, nil, kd, &eND3R)
+var sSrQU = s(&iSrQU, &mSrQU, nil, kT, &eSrQU)
+var slfdS = f("status", &iuzUU, &muzUU, nil, ke, &elfdS)
+var sZ0r3 = s(&iZ0r3, &mZ0r3, nil, kL, &eZ0r3)
+var sCZFT = f("member", &ipUSU, &mpUSU, nil, kT, &eCZFT)
+var spUSU = s(&ipUSU, &mpUSU, nil, kT, &epUSU)
+var soyXl = f("arn", &ic9eP, nil, nil, ks, &eoyXl)
+var s4udi = f("controlIdentifier", &ijmDs, nil, nil, ks, &e4udi)
+var swEbE = f("targetIdentifier", &ia7wR, nil, nil, ks, &ewEbE)
+var sWQBO = f("statusSummary", &ip4Ss, &mp4Ss, nil, kT, &eWQBO)
+var sFoXa = f("driftStatusSummary", &iTBPy, &mTBPy, nil, kT, &eFoXa)
+var sJe7e = f("parentIdentifier", &i60Wf, nil, nil, ks, &eJe7e)
+var sxtjy = s(&ixtjy, &mxtjy, nil, ke, &extjy)
+var sxeUr = f("SUCCEEDED", &pUnit, nil, nil, kT, &exeUr)
+var sbU4E = f("FAILED", &pUnit, nil, nil, kT, &ebU4E)
+var s0tpn = f("UNDER_CHANGE", &pUnit, nil, nil, kT, &e0tpn)
+var sx5IP = s(&ix5IP, &mx5IP, nil, kL, &ex5IP)
+var sVusE = f("member", &ixtjy, &mxtjy, nil, ke, &eVusE)
+var sp4Ss = s(&ip4Ss, &mp4Ss, nil, kT, &ep4Ss)
+var s1SHI = f("status", &ixtjy, &mxtjy, nil, ke, &e1SHI)
+var sBrI6 = f("lastOperationIdentifier", &i68bB, nil, nil, ks, &eBrI6)
+var sw1MU = s(&iw1MU, &mw1MU, &t33, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var s2zGS = s(&i2zGS, &m2zGS, nil, kT, &e2zGS)
+var s2vj5 = f("version", &ip9XY, nil, nil, ks, &e2vj5)
+var saJJa = f("remediationTypes", &iOJW1, &mOJW1, nil, kL, &eaJJa)
+var sRH8d = f("arn", &ic9eP, nil, nil, ks, &eRH8d)
+var sWjYe = f("status", &ih5yL, &mh5yL, nil, ke, &eWjYe)
+var sc8Xu = f("latestAvailableVersion", &ip9XY, nil, nil, ks, &ec8Xu)
+var sWo6q = f("driftStatus", &iUkgB, &mUkgB, nil, kT, &eWo6q)
+var sEMF7 = f("manifest", &is9ip, nil, nil, kd, &eEMF7)
+var sJdh9 = s(&iJdh9, &mJdh9, nil, ke, &eJdh9)
+var sQ3aC = f("DRIFTED", &pUnit, nil, nil, kT, &eQ3aC)
+var srUQX = f("IN_SYNC", &pUnit, nil, nil, kT, &erUQX)
+var sUkgB = s(&iUkgB, &mUkgB, nil, kT, &eUkgB)
+var skg0m = f("status", &iJdh9, &mJdh9, nil, ke, &ekg0m)
+var siygF = s(&iiygF, &miygF, nil, kT, &eiygF)
+var sZSJn = f("operationType", &idlW0, &mdlW0, nil, ke, &eZSJn)
+var sWIAQ = f("operationIdentifier", &i68bB, nil, nil, ks, &eWIAQ)
+var sBBjE = f("status", &iHARE, &mHARE, nil, ke, &eBBjE)
+var shvCt = f("startTime", &inIVj, nil, &t30, kt, &ehvCt)
+var su6mh = f("endTime", &inIVj, nil, &t30, kt, &eu6mh)
+var s6Y3f = f("statusMessage", &pString, nil, nil, ks, &e6Y3f)
+var s2kQd = s(&i2kQd, &m2kQd, nil, kT, &e2kQd)
+var sn6zX = f("types", &i5IID, &m5IID, nil, kL, &en6zX)
+var sagyK = f("statuses", &iO3q2, &mO3q2, nil, kL, &eagyK)
+var soWzV = s(&ioWzV, &moWzV, nil, kL, &eoWzV)
+var scK2a = f("member", &ijS8s, &mjS8s, nil, kT, &ecK2a)
+var sHARE = s(&iHARE, &mHARE, nil, ke, &eHARE)
+var s1HUp = f("SUCCEEDED", &pUnit, nil, nil, kT, &e1HUp)
+var sPH60 = f("FAILED", &pUnit, nil, nil, kT, &ePH60)
+var s03zb = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e03zb)
+var sO3q2 = s(&iO3q2, &mO3q2, nil, kL, &eO3q2)
+var sDqY0 = f("member", &iHARE, &mHARE, nil, ke, &eDqY0)
+var sjS8s = s(&ijS8s, &mjS8s, nil, kT, &ejS8s)
+var swDhR = f("operationType", &idlW0, &mdlW0, nil, ke, &ewDhR)
+var svDpK = f("operationIdentifier", &i68bB, nil, nil, ks, &evDpK)
+var sqgiT = f("status", &iHARE, &mHARE, nil, ke, &eqgiT)
+var sdlW0 = s(&idlW0, &mdlW0, nil, ke, &edlW0)
+var skd1Z = f("DELETE", &pUnit, nil, nil, kT, &ekd1Z)
+var sOEQW = f("CREATE", &pUnit, nil, nil, kT, &eOEQW)
+var sbjBy = f("UPDATE", &pUnit, nil, nil, kT, &ebjBy)
+var sqo9L = f("RESET", &pUnit, nil, nil, kT, &eqo9L)
+var s5IID = s(&i5IID, &m5IID, nil, kL, &e5IID)
+var sULbT = f("member", &idlW0, &mdlW0, nil, ke, &eULbT)
+var sh5yL = s(&ih5yL, &mh5yL, nil, ke, &eh5yL)
+var sPD0K = f("ACTIVE", &pUnit, nil, nil, kT, &ePD0K)
+var sm3ks = f("PROCESSING", &pUnit, nil, nil, kT, &em3ks)
+var suSPj = f("FAILED", &pUnit, nil, nil, kT, &euSPj)
+var sv1PI = s(&iv1PI, &mv1PI, nil, kL, &ev1PI)
+var sT7GN = f("member", &iBNqb, &mBNqb, nil, kT, &eT7GN)
+var sBNqb = s(&iBNqb, &mBNqb, nil, kT, &eBNqb)
+var sO6Mk = f("arn", &ic9eP, nil, nil, ks, &eO6Mk)
+var sp9XY = s(&ip9XY, nil, nil, ks, &ep9XY)
+var s37ei = s(&i37ei, nil, nil, ki, &e37ei)
+var sPMSz = s(&iPMSz, nil, nil, ki, &ePMSz)
+var sxUKO = s(&ixUKO, nil, nil, ks, &exUKO)
+var srGWz = s(&irGWz, nil, nil, ki, &erGWz)
+var sF61W = s(&iF61W, nil, nil, ks, &eF61W)
+var sK9f9 = s(&iK9f9, nil, nil, ki, &eK9f9)
+var sXvzQ = s(&iXvzQ, nil, nil, ki, &eXvzQ)
+var ss9ip = s(&is9ip, nil, nil, kd, &es9ip)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s68bB = s(&i68bB, nil, nil, ks, &e68bB)
+var s60Wf = s(&i60Wf, nil, nil, ks, &e60Wf)
+var s3phU = s(&i3phU, &m3phU, nil, kL, &e3phU)
+var sMcuM = f("member", &i60Wf, nil, nil, ks, &eMcuM)
+var sUWhT = s(&iUWhT, &mUWhT, nil, kT, &eUWhT)
+var sECOU = f("name", &iBeaJ, nil, nil, ks, &eECOU)
+var sBeaJ = s(&iBeaJ, nil, nil, ks, &eBeaJ)
+var ssE6y = s(&isE6y, &msE6y, nil, ke, &esE6y)
+var scDjl = f("INHERITANCE_DRIFT", &pUnit, nil, nil, kT, &ecDjl)
+var sOJW1 = s(&iOJW1, &mOJW1, nil, kL, &eOJW1)
+var snC4V = f("member", &isE6y, &msE6y, nil, ke, &enC4V)
+var svunP = s(&ivunP, &mvunP, &t34, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var s0a0b = s(&i0a0b, &m0a0b, &t35, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sa7wR = s(&ia7wR, nil, nil, ks, &ea7wR)
+var sZc7l = s(&iZc7l, &mZc7l, nil, kL, &eZc7l)
+var sayGV = f("member", &ia7wR, nil, nil, ks, &eayGV)
+var sDU3P = s(&iDU3P, &mDU3P, nil, kL, &eDU3P)
+var sFsQK = f("member", &iUWhT, &mUWhT, nil, kT, &eFsQK)
+var sOkKV = s(&iOkKV, &mOkKV, &t36, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t37, ki, &ezMF9)
+var snIVj = s(&inIVj, nil, &t32, kt, &enIVj)
+var sOfYK = s(&iOfYK, &mOfYK, &t38, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sPlr0 = s(&iPlr0, &mPlr0, nil, kT, &ePlr0)
+var sQsGV = f("version", &ip9XY, nil, nil, ks, &eQsGV)
+var sBLLU = f("remediationTypes", &iOJW1, &mOJW1, nil, kL, &eBLLU)
+var sr2U0 = f("tags", &i3suJ, &m3suJ, nil, kM, &er2U0)
+var sEM9U = f("manifest", &is9ip, nil, nil, kd, &eEM9U)
+var sks4A = s(&iks4A, &mks4A, nil, kT, &eks4A)
+var sbDLm = f("arn", &ic9eP, nil, nil, ks, &ebDLm)
+var stdzM = f("operationIdentifier", &i68bB, nil, nil, ks, &etdzM)
+var sv0SU = s(&iv0SU, &mv0SU, nil, kT, &ev0SU)
+var sMlgS = f("landingZoneIdentifier", &pString, nil, nil, ks, &eMlgS)
+var srYVG = s(&irYVG, &mrYVG, nil, kT, &erYVG)
+var sqL6H = f("operationIdentifier", &i68bB, nil, nil, ks, &eqL6H)
+var sLgza = s(&iLgza, &mLgza, nil, kT, &eLgza)
+var seew1 = f("enabledBaselineIdentifier", &ic9eP, nil, nil, ks, &eeew1)
+var sslz4 = s(&islz4, &mslz4, nil, kT, &eslz4)
+var skPEU = f("operationIdentifier", &i68bB, nil, nil, ks, &ekPEU)
+var sz29X = s(&iz29X, &mz29X, nil, kT, &ez29X)
+var sFzUV = f("controlIdentifier", &ijmDs, nil, nil, ks, &eFzUV)
+var syTnJ = f("targetIdentifier", &ia7wR, nil, nil, ks, &eyTnJ)
+var sWj89 = f("enabledControlIdentifier", &ic9eP, nil, nil, ks, &eWj89)
+var sxh2W = s(&ixh2W, &mxh2W, nil, kT, &exh2W)
+var sbZv3 = f("operationIdentifier", &i68bB, nil, nil, ks, &ebZv3)
+var sNSjY = s(&iNSjY, &mNSjY, nil, kT, &eNSjY)
+var s4aCj = f("baselineVersion", &iv4kj, nil, nil, ks, &e4aCj)
+var svbbi = f("parameters", &iV0Uy, &mV0Uy, nil, kL, &evbbi)
+var sjv1e = f("baselineIdentifier", &ic9eP, nil, nil, ks, &ejv1e)
+var sEHLa = f("targetIdentifier", &ic9eP, nil, nil, ks, &eEHLa)
+var syY5o = f("tags", &i3suJ, &m3suJ, nil, kM, &eyY5o)
+var sIQC2 = s(&iIQC2, &mIQC2, nil, kT, &eIQC2)
+var syPm3 = f("operationIdentifier", &i68bB, nil, nil, ks, &eyPm3)
+var skn1g = f("arn", &ic9eP, nil, nil, ks, &ekn1g)
+var suNwT = s(&iuNwT, &muNwT, nil, kT, &euNwT)
+var sIy2e = f("controlIdentifier", &ijmDs, nil, nil, ks, &eIy2e)
+var svLNr = f("targetIdentifier", &ia7wR, nil, nil, ks, &evLNr)
+var s6EgK = f("tags", &i3suJ, &m3suJ, nil, kM, &e6EgK)
+var sNot4 = f("parameters", &iirKe, &mirKe, nil, kL, &eNot4)
+var s5eH9 = s(&i5eH9, &m5eH9, nil, kT, &e5eH9)
+var sQCug = f("operationIdentifier", &i68bB, nil, nil, ks, &eQCug)
+var s0bpJ = f("arn", &ic9eP, nil, nil, ks, &e0bpJ)
+var sRmKY = s(&iRmKY, &mRmKY, nil, kT, &eRmKY)
+var scztA = f("baselineIdentifier", &is8mL, nil, nil, ks, &ecztA)
+var sDc1D = s(&iDc1D, &mDc1D, nil, kT, &eDc1D)
+var svEvF = f("operationIdentifier", &i68bB, nil, nil, ks, &evEvF)
+var smh3G = s(&imh3G, &mmh3G, nil, kT, &emh3G)
+var sM7u3 = f("baselineOperation", &iUd2h, &mUd2h, nil, kT, &eM7u3)
+var sTzgm = s(&iTzgm, &mTzgm, nil, kT, &eTzgm)
+var s0XDX = f("arn", &is8mL, nil, nil, ks, &e0XDX)
+var so4Ie = f("name", &pString, nil, nil, ks, &eo4Ie)
+var sV5nw = f("description", &pString, nil, nil, ks, &eV5nw)
+var sUh3C = s(&iUh3C, &mUh3C, nil, kT, &eUh3C)
+var s6m4v = f("operationIdentifier", &i68bB, nil, nil, ks, &e6m4v)
+var saFat = s(&iaFat, &maFat, nil, kT, &eaFat)
+var sYCxi = f("controlOperation", &ilax1, &mlax1, nil, kT, &eYCxi)
+var swbWu = s(&iwbWu, &mwbWu, nil, kT, &ewbWu)
+var s3tlC = f("enabledBaselineIdentifier", &ic9eP, nil, nil, ks, &e3tlC)
+var sXoUK = s(&iXoUK, &mXoUK, nil, kT, &eXoUK)
+var sKYSy = f("enabledBaselineDetails", &ifK0A, &mfK0A, nil, kT, &eKYSy)
+var ssFUN = s(&isFUN, &msFUN, nil, kT, &esFUN)
+var sRyc8 = f("enabledControlIdentifier", &ic9eP, nil, nil, ks, &eRyc8)
+var sBtdi = s(&iBtdi, &mBtdi, nil, kT, &eBtdi)
+var sFAlx = f("enabledControlDetails", &i4Ddf, &m4Ddf, nil, kT, &eFAlx)
+var spirW = s(&ipirW, &mpirW, nil, kT, &epirW)
+var sBwAe = f("landingZoneIdentifier", &pString, nil, nil, ks, &eBwAe)
+var suS0H = s(&iuS0H, &muS0H, nil, kT, &euS0H)
+var soqKQ = f("operationIdentifier", &i68bB, nil, nil, ks, &eoqKQ)
+var s0HwH = s(&i0HwH, &m0HwH, nil, kT, &e0HwH)
+var soucT = f("operationDetails", &iiygF, &miygF, nil, kT, &eoucT)
+var sQKB4 = s(&iQKB4, &mQKB4, nil, kT, &eQKB4)
+var sBFCa = f("landingZone", &i2zGS, &m2zGS, nil, kT, &eBFCa)
+var sg8Gf = s(&ig8Gf, &mg8Gf, nil, kT, &eg8Gf)
+var sSeel = f("nextToken", &pString, nil, nil, ks, &eSeel)
+var sea5t = f("maxResults", &i37ei, nil, nil, ki, &eea5t)
+var siOyi = s(&iiOyi, &miOyi, nil, kT, &eiOyi)
+var sTJW1 = f("baselines", &ixiB6, &mxiB6, nil, kL, &eTJW1)
+var ssUtP = f("nextToken", &pString, nil, nil, ks, &esUtP)
+var sHIg0 = s(&iHIg0, &mHIg0, nil, kT, &eHIg0)
+var sTwyl = f("filter", &i1MPv, &m1MPv, nil, kT, &eTwyl)
+var sjoLy = f("nextToken", &ixUKO, nil, nil, ks, &ejoLy)
+var sFJEL = f("maxResults", &iPMSz, nil, nil, ki, &eFJEL)
+var smVV2 = s(&imVV2, &mmVV2, nil, kT, &emVV2)
+var sPqEh = f("controlOperations", &i1xkc, &m1xkc, nil, kL, &ePqEh)
+var s4EHe = f("nextToken", &ixUKO, nil, nil, ks, &e4EHe)
+var sl1iH = s(&il1iH, &ml1iH, nil, kT, &el1iH)
+var sFhXa = f("filter", &iTWXS, &mTWXS, nil, kT, &eFhXa)
+var s5G30 = f("nextToken", &iF61W, nil, nil, ks, &e5G30)
+var saMqM = f("maxResults", &irGWz, nil, nil, ki, &eaMqM)
+var sWKSw = f("includeChildren", &pBoolean, nil, nil, kz, &eWKSw)
+var seNQH = s(&ieNQH, &meNQH, nil, kT, &eeNQH)
+var sfW9Q = f("enabledBaselines", &i7RMi, &m7RMi, nil, kL, &efW9Q)
+var sdNZu = f("nextToken", &iF61W, nil, nil, ks, &edNZu)
+var sXv8b = s(&iXv8b, &mXv8b, nil, kT, &eXv8b)
+var snSD3 = f("targetIdentifier", &ia7wR, nil, nil, ks, &enSD3)
+var sCbu1 = f("nextToken", &pString, nil, nil, ks, &eCbu1)
+var s7ToF = f("maxResults", &iXYwW, nil, nil, ki, &e7ToF)
+var ss9Fp = f("filter", &i5Ojv, &m5Ojv, nil, kT, &es9Fp)
+var s9hsu = f("includeChildren", &pBoolean, nil, nil, kz, &e9hsu)
+var siKWp = s(&iiKWp, &miKWp, nil, kT, &eiKWp)
+var sFkX6 = f("enabledControls", &iZ0r3, &mZ0r3, nil, kL, &eFkX6)
+var s5D0T = f("nextToken", &pString, nil, nil, ks, &e5D0T)
+var skgHW = s(&ikgHW, &mkgHW, nil, kT, &ekgHW)
+var sGypH = f("filter", &i2kQd, &m2kQd, nil, kT, &eGypH)
+var sodrc = f("nextToken", &pString, nil, nil, ks, &eodrc)
+var sqzVW = f("maxResults", &iK9f9, nil, nil, ki, &eqzVW)
+var srWZV = s(&irWZV, &mrWZV, nil, kT, &erWZV)
+var sEA4u = f("landingZoneOperations", &ioWzV, &moWzV, nil, kL, &eEA4u)
+var sIJbc = f("nextToken", &pString, nil, nil, ks, &eIJbc)
+var skqOj = s(&ikqOj, &mkqOj, nil, kT, &ekqOj)
+var sZACP = f("nextToken", &pString, nil, nil, ks, &eZACP)
+var sM39X = f("maxResults", &iXvzQ, nil, nil, ki, &eM39X)
+var sRAHR = s(&iRAHR, &mRAHR, nil, kT, &eRAHR)
+var sEUO1 = f("landingZones", &iv1PI, &mv1PI, nil, kL, &eEUO1)
+var sdwT2 = f("nextToken", &pString, nil, nil, ks, &edwT2)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, &t39, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var sh29X = s(&ih29X, &mh29X, nil, kT, &eh29X)
+var sQ0eb = f("enabledBaselineIdentifier", &ic9eP, nil, nil, ks, &eQ0eb)
+var sObkb = s(&iObkb, &mObkb, nil, kT, &eObkb)
+var sYyei = f("operationIdentifier", &i68bB, nil, nil, ks, &eYyei)
+var saRKJ = s(&iaRKJ, &maRKJ, nil, kT, &eaRKJ)
+var sink5 = f("enabledControlIdentifier", &ic9eP, nil, nil, ks, &eink5)
+var sR1j8 = s(&iR1j8, &mR1j8, nil, kT, &eR1j8)
+var s8Stz = f("operationIdentifier", &i68bB, nil, nil, ks, &e8Stz)
+var sPeKZ = s(&iPeKZ, &mPeKZ, nil, kT, &ePeKZ)
+var sTF1i = f("landingZoneIdentifier", &pString, nil, nil, ks, &eTF1i)
+var sTGRq = s(&iTGRq, &mTGRq, nil, kT, &eTGRq)
+var s9ZNI = f("operationIdentifier", &i68bB, nil, nil, ks, &e9ZNI)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, &t39, ks, &esAPj)
+var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, &t39, ks, &era5Z)
+var stH3x = f("tagKeys", &iZ7sN, &mZ7sN, &t40, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var s3Ugn = s(&i3Ugn, &m3Ugn, nil, kT, &e3Ugn)
+var sdVhg = f("baselineVersion", &iv4kj, nil, nil, ks, &edVhg)
+var si8Pe = f("parameters", &iV0Uy, &mV0Uy, nil, kL, &ei8Pe)
+var sXHGR = f("enabledBaselineIdentifier", &ic9eP, nil, nil, ks, &eXHGR)
+var sVSwO = s(&iVSwO, &mVSwO, nil, kT, &eVSwO)
+var sDn6C = f("operationIdentifier", &i68bB, nil, nil, ks, &eDn6C)
+var sYhjw = s(&iYhjw, &mYhjw, nil, kT, &eYhjw)
+var sKSBN = f("parameters", &iirKe, &mirKe, nil, kL, &eKSBN)
+var sZvr2 = f("enabledControlIdentifier", &ic9eP, nil, nil, ks, &eZvr2)
+var sKgv5 = s(&iKgv5, &mKgv5, nil, kT, &eKgv5)
+var sHozY = f("operationIdentifier", &i68bB, nil, nil, ks, &eHozY)
+var sy7Q3 = s(&iy7Q3, &my7Q3, nil, kT, &ey7Q3)
+var sI6ER = f("version", &ip9XY, nil, nil, ks, &eI6ER)
+var sCLHM = f("remediationTypes", &iOJW1, &mOJW1, nil, kL, &eCLHM)
+var stYa6 = f("landingZoneIdentifier", &pString, nil, nil, ks, &etYa6)
+var sakOq = f("manifest", &is9ip, nil, nil, kd, &eakOq)
+var spS0W = s(&ipS0W, &mpS0W, nil, kT, &epS0W)
+var srmXI = f("operationIdentifier", &i68bB, nil, nil, ks, &ermXI)
+
+var CreateLandingZone = &sfZug
+
+var DeleteLandingZone = &s1hB1
+
+var DisableBaseline = &sHTpW
+
+var DisableControl = &s4ksc
+
+var EnableBaseline = &sFDRH
+
+var EnableControl = &sS8fx
+
+var GetBaseline = &snQXx
+
+var GetBaselineOperation = &spnh0
+
+var GetControlOperation = &sVhBo
+
+var GetEnabledBaseline = &s98HZ
+
+var GetEnabledControl = &s6yQa
+
+var GetLandingZone = &s1qFu
+
+var GetLandingZoneOperation = &smZcb
+
+var ListBaselines = &sedJZ
+
+var ListControlOperations = &s1ior
+
+var ListEnabledBaselines = &s0vMb
+
+var ListEnabledControls = &sTLZl
+
+var ListLandingZoneOperations = &sEhwB
+
+var ListLandingZones = &s6bOI
+
+var ListTagsForResource = &sM9Sf
+
+var ResetEnabledBaseline = &shT3d
+
+var ResetEnabledControl = &sUPkp
+
+var ResetLandingZone = &sBPWO
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateEnabledBaseline = &sJFr6
+
+var UpdateEnabledControl = &sbalq
+
+var UpdateLandingZone = &sIOBv
+
+var _AWSControlTowerApis = &sCkLy
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _Arn = &sc9eP
+
+var _BaselineArn = &ss8mL
+
+var BaselineOperation = &sUd2h
+var BaselineOperation_operationIdentifier = &s1eOq
+var BaselineOperation_operationType = &sdcn0
+var BaselineOperation_status = &s3QMY
+var BaselineOperation_startTime = &sHzif
+var BaselineOperation_endTime = &sgQbR
+var BaselineOperation_statusMessage = &sCmti
+
+var BaselineOperationStatus = &sv8jN
+var BaselineOperationStatus_SUCCEEDED = &s9Rv9
+var BaselineOperationStatus_FAILED = &syqs9
+var BaselineOperationStatus_IN_PROGRESS = &sZeqa
+
+var BaselineOperationType = &soza5
+var BaselineOperationType_ENABLE_BASELINE = &sruhW
+var BaselineOperationType_DISABLE_BASELINE = &spJ89
+var BaselineOperationType_UPDATE_ENABLED_BASELINE = &svUH8
+var BaselineOperationType_RESET_ENABLED_BASELINE = &sTSUt
+
+var _Baselines = &sxiB6
+var _Baselines_member = &srcdL
+
+var BaselineSummary = &sMvDD
+var BaselineSummary_arn = &sA8Mq
+var BaselineSummary_name = &sM5Ic
+var BaselineSummary_description = &sxtXW
+
+var _BaselineVersion = &sv4kj
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _ControlIdentifier = &sjmDs
+
+var _ControlIdentifiers = &sM5cS
+var _ControlIdentifiers_member = &s46oF
+
+var ControlOperation = &slax1
+var ControlOperation_operationType = &sykmx
+var ControlOperation_startTime = &s0YZp
+var ControlOperation_endTime = &sVXKX
+var ControlOperation_status = &sllfQ
+var ControlOperation_statusMessage = &sc31j
+var ControlOperation_operationIdentifier = &st2T4
+var ControlOperation_controlIdentifier = &suVSF
+var ControlOperation_targetIdentifier = &sDNcR
+var ControlOperation_enabledControlIdentifier = &sMGPU
+
+var ControlOperationFilter = &s1MPv
+var ControlOperationFilter_controlIdentifiers = &srNj2
+var ControlOperationFilter_targetIdentifiers = &spouo
+var ControlOperationFilter_enabledControlIdentifiers = &sCcQw
+var ControlOperationFilter_statuses = &sXcyw
+var ControlOperationFilter_controlOperationTypes = &sffWv
+
+var _ControlOperations = &s1xkc
+var _ControlOperations_member = &sNW1g
+
+var ControlOperationStatus = &s5iWV
+var ControlOperationStatus_SUCCEEDED = &sCwCq
+var ControlOperationStatus_FAILED = &s16A0
+var ControlOperationStatus_IN_PROGRESS = &schZi
+
+var _ControlOperationStatuses = &srDo7
+var _ControlOperationStatuses_member = &s6KUr
+
+var ControlOperationSummary = &s84Hs
+var ControlOperationSummary_operationType = &sP4b0
+var ControlOperationSummary_startTime = &sR8uZ
+var ControlOperationSummary_endTime = &stLyN
+var ControlOperationSummary_status = &sRfxz
+var ControlOperationSummary_statusMessage = &sGWQu
+var ControlOperationSummary_operationIdentifier = &sAdTZ
+var ControlOperationSummary_controlIdentifier = &stOfK
+var ControlOperationSummary_targetIdentifier = &sUT4H
+var ControlOperationSummary_enabledControlIdentifier = &sh5TZ
+
+var ControlOperationType = &sOEXv
+var ControlOperationType_ENABLE_CONTROL = &s0mQP
+var ControlOperationType_DISABLE_CONTROL = &sg9Y5
+var ControlOperationType_UPDATE_ENABLED_CONTROL = &s21L4
+var ControlOperationType_RESET_ENABLED_CONTROL = &smz4A
+
+var _ControlOperationTypes = &sFDB0
+var _ControlOperationTypes_member = &s1Mki
+
+var DriftStatus = &suzUU
+var DriftStatus_DRIFTED = &sD0Mf
+var DriftStatus_IN_SYNC = &s6ty3
+var DriftStatus_NOT_CHECKING = &sjiHt
+var DriftStatus_UNKNOWN = &sGk4T
+
+var _DriftStatuses = &sBK2U
+var _DriftStatuses_member = &s0ev6
+
+var DriftStatusSummary = &sTBPy
+var DriftStatusSummary_driftStatus = &s7ewR
+var DriftStatusSummary_types = &s5Tbq
+
+var _EnabledBaselineBaselineIdentifiers = &ssuhe
+var _EnabledBaselineBaselineIdentifiers_member = &sApwc
+
+var EnabledBaselineDetails = &sfK0A
+var EnabledBaselineDetails_arn = &sCPNY
+var EnabledBaselineDetails_baselineIdentifier = &sxNis
+var EnabledBaselineDetails_baselineVersion = &s7OQt
+var EnabledBaselineDetails_driftStatusSummary = &sbPji
+var EnabledBaselineDetails_targetIdentifier = &sfeM3
+var EnabledBaselineDetails_parentIdentifier = &s5TpU
+var EnabledBaselineDetails_statusSummary = &sHyX9
+var EnabledBaselineDetails_parameters = &skr8l
+
+var EnabledBaselineDriftStatus = &sy3q7
+var EnabledBaselineDriftStatus_IN_SYNC = &sDdQl
+var EnabledBaselineDriftStatus_DRIFTED = &sCSN6
+
+var _EnabledBaselineDriftStatuses = &sJLQU
+var _EnabledBaselineDriftStatuses_member = &sLzc8
+
+var EnabledBaselineDriftStatusSummary = &sBPRY
+var EnabledBaselineDriftStatusSummary_types = &sgQQz
+
+var EnabledBaselineDriftTypes = &s5wCS
+var EnabledBaselineDriftTypes_inheritance = &sFNik
+var EnabledBaselineDriftTypes_source = &sYfEh
+
+var _EnabledBaselineEnablementStatuses = &s3NDA
+var _EnabledBaselineEnablementStatuses_member = &s3LEc
+
+var EnabledBaselineFilter = &sTWXS
+var EnabledBaselineFilter_targetIdentifiers = &svwO2
+var EnabledBaselineFilter_baselineIdentifiers = &s5klH
+var EnabledBaselineFilter_parentIdentifiers = &sWhBO
+var EnabledBaselineFilter_statuses = &sufDH
+var EnabledBaselineFilter_inheritanceDriftStatuses = &s91FK
+var EnabledBaselineFilter_sourceDriftStatuses = &s4sUM
+
+var EnabledBaselineInheritanceDrift = &sEj5R
+var EnabledBaselineInheritanceDrift_status = &shJaj
+
+var EnabledBaselineParameter = &sw2Be
+var EnabledBaselineParameter_key = &sTkHS
+var EnabledBaselineParameter_value = &s5sNe
+
+var _EnabledBaselineParameterDocument = &sZjgL
+
+var _EnabledBaselineParameters = &sV0Uy
+var _EnabledBaselineParameters_member = &sYQPu
+
+var _EnabledBaselineParameterSummaries = &s8CbH
+var _EnabledBaselineParameterSummaries_member = &sgQfS
+
+var EnabledBaselineParameterSummary = &sUyTZ
+var EnabledBaselineParameterSummary_key = &sxCB0
+var EnabledBaselineParameterSummary_value = &sy32I
+
+var _EnabledBaselineParentIdentifiers = &sz9OY
+var _EnabledBaselineParentIdentifiers_member = &sMNvb
+
+var _EnabledBaselines = &s7RMi
+var _EnabledBaselines_member = &sxucv
+
+var EnabledBaselineSourceDrift = &snbXB
+var EnabledBaselineSourceDrift_status = &sJaPm
+
+var EnabledBaselineSummary = &sP11X
+var EnabledBaselineSummary_arn = &swle3
+var EnabledBaselineSummary_baselineIdentifier = &s5rPD
+var EnabledBaselineSummary_baselineVersion = &sre2y
+var EnabledBaselineSummary_driftStatusSummary = &sVBaH
+var EnabledBaselineSummary_targetIdentifier = &sUmWP
+var EnabledBaselineSummary_parentIdentifier = &s1jj3
+var EnabledBaselineSummary_statusSummary = &s2fDI
+
+var _EnabledBaselineTargetIdentifiers = &ssn8v
+var _EnabledBaselineTargetIdentifiers_member = &sahHT
+
+var EnabledControlDetails = &s4Ddf
+var EnabledControlDetails_arn = &swUlw
+var EnabledControlDetails_controlIdentifier = &s48aQ
+var EnabledControlDetails_targetIdentifier = &sgwTd
+var EnabledControlDetails_statusSummary = &sScdJ
+var EnabledControlDetails_driftStatusSummary = &shEId
+var EnabledControlDetails_parentIdentifier = &s5rzr
+var EnabledControlDetails_targetRegions = &sv4uu
+var EnabledControlDetails_parameters = &snJ41
+
+var EnabledControlDriftTypes = &syCNV
+var EnabledControlDriftTypes_inheritance = &s3Qta
+var EnabledControlDriftTypes_resource = &sPJyd
+
+var EnabledControlFilter = &s5Ojv
+var EnabledControlFilter_controlIdentifiers = &szwHn
+var EnabledControlFilter_statuses = &szoZP
+var EnabledControlFilter_driftStatuses = &sZ1ZK
+var EnabledControlFilter_parentIdentifiers = &sQqDY
+var EnabledControlFilter_inheritanceDriftStatuses = &swZgJ
+var EnabledControlFilter_resourceDriftStatuses = &sNbOH
+
+var _EnabledControlIdentifiers = &sjvbZ
+var _EnabledControlIdentifiers_member = &sFl6u
+
+var EnabledControlInheritanceDrift = &sFJhX
+var EnabledControlInheritanceDrift_status = &sVcuv
+
+var EnabledControlParameter = &smjfl
+var EnabledControlParameter_key = &sqPpn
+var EnabledControlParameter_value = &sXIuC
+
+var _EnabledControlParameters = &sirKe
+var _EnabledControlParameters_member = &sZsyg
+
+var _EnabledControlParameterSummaries = &sqsLQ
+var _EnabledControlParameterSummaries_member = &stlzH
+
+var EnabledControlParameterSummary = &sG10c
+var EnabledControlParameterSummary_key = &sKELW
+var EnabledControlParameterSummary_value = &sND3R
+
+var EnabledControlResourceDrift = &sSrQU
+var EnabledControlResourceDrift_status = &slfdS
+
+var _EnabledControls = &sZ0r3
+var _EnabledControls_member = &sCZFT
+
+var EnabledControlSummary = &spUSU
+var EnabledControlSummary_arn = &soyXl
+var EnabledControlSummary_controlIdentifier = &s4udi
+var EnabledControlSummary_targetIdentifier = &swEbE
+var EnabledControlSummary_statusSummary = &sWQBO
+var EnabledControlSummary_driftStatusSummary = &sFoXa
+var EnabledControlSummary_parentIdentifier = &sJe7e
+
+var EnablementStatus = &sxtjy
+var EnablementStatus_SUCCEEDED = &sxeUr
+var EnablementStatus_FAILED = &sbU4E
+var EnablementStatus_UNDER_CHANGE = &s0tpn
+
+var _EnablementStatuses = &sx5IP
+var _EnablementStatuses_member = &sVusE
+
+var EnablementStatusSummary = &sp4Ss
+var EnablementStatusSummary_status = &s1SHI
+var EnablementStatusSummary_lastOperationIdentifier = &sBrI6
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LandingZoneDetail = &s2zGS
+var LandingZoneDetail_version = &s2vj5
+var LandingZoneDetail_remediationTypes = &saJJa
+var LandingZoneDetail_arn = &sRH8d
+var LandingZoneDetail_status = &sWjYe
+var LandingZoneDetail_latestAvailableVersion = &sc8Xu
+var LandingZoneDetail_driftStatus = &sWo6q
+var LandingZoneDetail_manifest = &sEMF7
+
+var LandingZoneDriftStatus = &sJdh9
+var LandingZoneDriftStatus_DRIFTED = &sQ3aC
+var LandingZoneDriftStatus_IN_SYNC = &srUQX
+
+var LandingZoneDriftStatusSummary = &sUkgB
+var LandingZoneDriftStatusSummary_status = &skg0m
+
+var LandingZoneOperationDetail = &siygF
+var LandingZoneOperationDetail_operationType = &sZSJn
+var LandingZoneOperationDetail_operationIdentifier = &sWIAQ
+var LandingZoneOperationDetail_status = &sBBjE
+var LandingZoneOperationDetail_startTime = &shvCt
+var LandingZoneOperationDetail_endTime = &su6mh
+var LandingZoneOperationDetail_statusMessage = &s6Y3f
+
+var LandingZoneOperationFilter = &s2kQd
+var LandingZoneOperationFilter_types = &sn6zX
+var LandingZoneOperationFilter_statuses = &sagyK
+
+var _LandingZoneOperations = &soWzV
+var _LandingZoneOperations_member = &scK2a
+
+var LandingZoneOperationStatus = &sHARE
+var LandingZoneOperationStatus_SUCCEEDED = &s1HUp
+var LandingZoneOperationStatus_FAILED = &sPH60
+var LandingZoneOperationStatus_IN_PROGRESS = &s03zb
+
+var _LandingZoneOperationStatuses = &sO3q2
+var _LandingZoneOperationStatuses_member = &sDqY0
+
+var LandingZoneOperationSummary = &sjS8s
+var LandingZoneOperationSummary_operationType = &swDhR
+var LandingZoneOperationSummary_operationIdentifier = &svDpK
+var LandingZoneOperationSummary_status = &sqgiT
+
+var LandingZoneOperationType = &sdlW0
+var LandingZoneOperationType_DELETE = &skd1Z
+var LandingZoneOperationType_CREATE = &sOEQW
+var LandingZoneOperationType_UPDATE = &sbjBy
+var LandingZoneOperationType_RESET = &sqo9L
+
+var _LandingZoneOperationTypes = &s5IID
+var _LandingZoneOperationTypes_member = &sULbT
+
+var LandingZoneStatus = &sh5yL
+var LandingZoneStatus_ACTIVE = &sPD0K
+var LandingZoneStatus_PROCESSING = &sm3ks
+var LandingZoneStatus_FAILED = &suSPj
+
+var _LandingZoneSummaries = &sv1PI
+var _LandingZoneSummaries_member = &sT7GN
+
+var LandingZoneSummary = &sBNqb
+var LandingZoneSummary_arn = &sO6Mk
+
+var _LandingZoneVersion = &sp9XY
+
+var _ListBaselinesMaxResults = &s37ei
+
+var _ListControlOperationsMaxResults = &sPMSz
+
+var _ListControlOperationsNextToken = &sxUKO
+
+var _ListEnabledBaselinesMaxResults = &srGWz
+
+var _ListEnabledBaselinesNextToken = &sF61W
+
+var _ListLandingZoneOperationsMaxResults = &sK9f9
+
+var _ListLandingZonesMaxResults = &sXvzQ
+
+var _Manifest = &ss9ip
+
+var _MaxResults = &sXYwW
+
+var _OperationIdentifier = &s68bB
+
+var _ParentIdentifier = &s60Wf
+
+var _ParentIdentifiers = &s3phU
+var _ParentIdentifiers_member = &sMcuM
+
+var Region = &sUWhT
+var Region_name = &sECOU
+
+var _RegionName = &sBeaJ
+
+var RemediationType = &ssE6y
+var RemediationType_INHERITANCE_DRIFT = &scDjl
+
+var _RemediationTypes = &sOJW1
+var _RemediationTypes_member = &snC4V
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _TargetIdentifier = &sa7wR
+
+var _TargetIdentifiers = &sZc7l
+var _TargetIdentifiers_member = &sayGV
+
+var _TargetRegions = &sDU3P
+var _TargetRegions_member = &sFsQK
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _Timestamp = &snIVj
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var CreateLandingZoneInput = &sPlr0
+var CreateLandingZoneInput_version = &sQsGV
+var CreateLandingZoneInput_remediationTypes = &sBLLU
+var CreateLandingZoneInput_tags = &sr2U0
+var CreateLandingZoneInput_manifest = &sEM9U
+
+var CreateLandingZoneOutput = &sks4A
+var CreateLandingZoneOutput_arn = &sbDLm
+var CreateLandingZoneOutput_operationIdentifier = &stdzM
+
+var DeleteLandingZoneInput = &sv0SU
+var DeleteLandingZoneInput_landingZoneIdentifier = &sMlgS
+
+var DeleteLandingZoneOutput = &srYVG
+var DeleteLandingZoneOutput_operationIdentifier = &sqL6H
+
+var DisableBaselineInput = &sLgza
+var DisableBaselineInput_enabledBaselineIdentifier = &seew1
+
+var DisableBaselineOutput = &sslz4
+var DisableBaselineOutput_operationIdentifier = &skPEU
+
+var DisableControlInput = &sz29X
+var DisableControlInput_controlIdentifier = &sFzUV
+var DisableControlInput_targetIdentifier = &syTnJ
+var DisableControlInput_enabledControlIdentifier = &sWj89
+
+var DisableControlOutput = &sxh2W
+var DisableControlOutput_operationIdentifier = &sbZv3
+
+var EnableBaselineInput = &sNSjY
+var EnableBaselineInput_baselineVersion = &s4aCj
+var EnableBaselineInput_parameters = &svbbi
+var EnableBaselineInput_baselineIdentifier = &sjv1e
+var EnableBaselineInput_targetIdentifier = &sEHLa
+var EnableBaselineInput_tags = &syY5o
+
+var EnableBaselineOutput = &sIQC2
+var EnableBaselineOutput_operationIdentifier = &syPm3
+var EnableBaselineOutput_arn = &skn1g
+
+var EnableControlInput = &suNwT
+var EnableControlInput_controlIdentifier = &sIy2e
+var EnableControlInput_targetIdentifier = &svLNr
+var EnableControlInput_tags = &s6EgK
+var EnableControlInput_parameters = &sNot4
+
+var EnableControlOutput = &s5eH9
+var EnableControlOutput_operationIdentifier = &sQCug
+var EnableControlOutput_arn = &s0bpJ
+
+var GetBaselineInput = &sRmKY
+var GetBaselineInput_baselineIdentifier = &scztA
+
+var GetBaselineOperationInput = &sDc1D
+var GetBaselineOperationInput_operationIdentifier = &svEvF
+
+var GetBaselineOperationOutput = &smh3G
+var GetBaselineOperationOutput_baselineOperation = &sM7u3
+
+var GetBaselineOutput = &sTzgm
+var GetBaselineOutput_arn = &s0XDX
+var GetBaselineOutput_name = &so4Ie
+var GetBaselineOutput_description = &sV5nw
+
+var GetControlOperationInput = &sUh3C
+var GetControlOperationInput_operationIdentifier = &s6m4v
+
+var GetControlOperationOutput = &saFat
+var GetControlOperationOutput_controlOperation = &sYCxi
+
+var GetEnabledBaselineInput = &swbWu
+var GetEnabledBaselineInput_enabledBaselineIdentifier = &s3tlC
+
+var GetEnabledBaselineOutput = &sXoUK
+var GetEnabledBaselineOutput_enabledBaselineDetails = &sKYSy
+
+var GetEnabledControlInput = &ssFUN
+var GetEnabledControlInput_enabledControlIdentifier = &sRyc8
+
+var GetEnabledControlOutput = &sBtdi
+var GetEnabledControlOutput_enabledControlDetails = &sFAlx
+
+var GetLandingZoneInput = &spirW
+var GetLandingZoneInput_landingZoneIdentifier = &sBwAe
+
+var GetLandingZoneOperationInput = &suS0H
+var GetLandingZoneOperationInput_operationIdentifier = &soqKQ
+
+var GetLandingZoneOperationOutput = &s0HwH
+var GetLandingZoneOperationOutput_operationDetails = &soucT
+
+var GetLandingZoneOutput = &sQKB4
+var GetLandingZoneOutput_landingZone = &sBFCa
+
+var ListBaselinesInput = &sg8Gf
+var ListBaselinesInput_nextToken = &sSeel
+var ListBaselinesInput_maxResults = &sea5t
+
+var ListBaselinesOutput = &siOyi
+var ListBaselinesOutput_baselines = &sTJW1
+var ListBaselinesOutput_nextToken = &ssUtP
+
+var ListControlOperationsInput = &sHIg0
+var ListControlOperationsInput_filter = &sTwyl
+var ListControlOperationsInput_nextToken = &sjoLy
+var ListControlOperationsInput_maxResults = &sFJEL
+
+var ListControlOperationsOutput = &smVV2
+var ListControlOperationsOutput_controlOperations = &sPqEh
+var ListControlOperationsOutput_nextToken = &s4EHe
+
+var ListEnabledBaselinesInput = &sl1iH
+var ListEnabledBaselinesInput_filter = &sFhXa
+var ListEnabledBaselinesInput_nextToken = &s5G30
+var ListEnabledBaselinesInput_maxResults = &saMqM
+var ListEnabledBaselinesInput_includeChildren = &sWKSw
+
+var ListEnabledBaselinesOutput = &seNQH
+var ListEnabledBaselinesOutput_enabledBaselines = &sfW9Q
+var ListEnabledBaselinesOutput_nextToken = &sdNZu
+
+var ListEnabledControlsInput = &sXv8b
+var ListEnabledControlsInput_targetIdentifier = &snSD3
+var ListEnabledControlsInput_nextToken = &sCbu1
+var ListEnabledControlsInput_maxResults = &s7ToF
+var ListEnabledControlsInput_filter = &ss9Fp
+var ListEnabledControlsInput_includeChildren = &s9hsu
+
+var ListEnabledControlsOutput = &siKWp
+var ListEnabledControlsOutput_enabledControls = &sFkX6
+var ListEnabledControlsOutput_nextToken = &s5D0T
+
+var ListLandingZoneOperationsInput = &skgHW
+var ListLandingZoneOperationsInput_filter = &sGypH
+var ListLandingZoneOperationsInput_nextToken = &sodrc
+var ListLandingZoneOperationsInput_maxResults = &sqzVW
+
+var ListLandingZoneOperationsOutput = &srWZV
+var ListLandingZoneOperationsOutput_landingZoneOperations = &sEA4u
+var ListLandingZoneOperationsOutput_nextToken = &sIJbc
+
+var ListLandingZonesInput = &skqOj
+var ListLandingZonesInput_nextToken = &sZACP
+var ListLandingZonesInput_maxResults = &sM39X
+
+var ListLandingZonesOutput = &sRAHR
+var ListLandingZonesOutput_landingZones = &sEUO1
+var ListLandingZonesOutput_nextToken = &sdwT2
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var ResetEnabledBaselineInput = &sh29X
+var ResetEnabledBaselineInput_enabledBaselineIdentifier = &sQ0eb
+
+var ResetEnabledBaselineOutput = &sObkb
+var ResetEnabledBaselineOutput_operationIdentifier = &sYyei
+
+var ResetEnabledControlInput = &saRKJ
+var ResetEnabledControlInput_enabledControlIdentifier = &sink5
+
+var ResetEnabledControlOutput = &sR1j8
+var ResetEnabledControlOutput_operationIdentifier = &s8Stz
+
+var ResetLandingZoneInput = &sPeKZ
+var ResetLandingZoneInput_landingZoneIdentifier = &sTF1i
+
+var ResetLandingZoneOutput = &sTGRq
+var ResetLandingZoneOutput_operationIdentifier = &s9ZNI
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateEnabledBaselineInput = &s3Ugn
+var UpdateEnabledBaselineInput_baselineVersion = &sdVhg
+var UpdateEnabledBaselineInput_parameters = &si8Pe
+var UpdateEnabledBaselineInput_enabledBaselineIdentifier = &sXHGR
+
+var UpdateEnabledBaselineOutput = &sVSwO
+var UpdateEnabledBaselineOutput_operationIdentifier = &sDn6C
+
+var UpdateEnabledControlInput = &sYhjw
+var UpdateEnabledControlInput_parameters = &sKSBN
+var UpdateEnabledControlInput_enabledControlIdentifier = &sZvr2
+
+var UpdateEnabledControlOutput = &sKgv5
+var UpdateEnabledControlOutput_operationIdentifier = &sHozY
+
+var UpdateLandingZoneInput = &sy7Q3
+var UpdateLandingZoneInput_version = &sI6ER
+var UpdateLandingZoneInput_remediationTypes = &sCLHM
+var UpdateLandingZoneInput_landingZoneIdentifier = &stYa6
+var UpdateLandingZoneInput_manifest = &sakOq
+
+var UpdateLandingZoneOutput = &spS0W
+var UpdateLandingZoneOutput_operationIdentifier = &srmXI
+
+var AWSControlTowerApis = &smithy.ServiceSchema{Schema: &sCkLy, Version: "2018-05-10"}

@@ -7,2029 +7,1706 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateCredentialProvider                                                             smithy.SchemaExtensions
-	eCreateCredentialProviderPool                                                         smithy.SchemaExtensions
-	eDeleteCredentialProvider                                                             smithy.SchemaExtensions
-	eDeleteCredentialProviderPool                                                         smithy.SchemaExtensions
-	eGetCredentialProvider                                                                smithy.SchemaExtensions
-	eGetCredentialProviderPool                                                            smithy.SchemaExtensions
-	eListCredentialProviderPools                                                          smithy.SchemaExtensions
-	eListCredentialProviders                                                              smithy.SchemaExtensions
-	eListTagsForResource                                                                  smithy.SchemaExtensions
-	eTagResource                                                                          smithy.SchemaExtensions
-	eUntagResource                                                                        smithy.SchemaExtensions
-	eUpdateCredentialProvider                                                             smithy.SchemaExtensions
-	eUpdateCredentialProviderPool                                                         smithy.SchemaExtensions
-	e_AWSTesseraControlPlane                                                              smithy.SchemaExtensions
-	eAccessDeniedException                                                                smithy.SchemaExtensions
-	eAccessDeniedException_message                                                        smithy.SchemaExtensions
-	eAccessDeniedException_reason                                                         smithy.SchemaExtensions
-	eAccessDeniedReason                                                                   smithy.SchemaExtensions
-	eAccessDeniedReason_SECRET_ACCESS_DENIED                                              smithy.SchemaExtensions
-	eAccessDeniedReason_IDENTITY_CENTER_ACCESS_DENIED                                     smithy.SchemaExtensions
-	eAccessDeniedReason_KMS_KEY_ACCESS_DENIED                                             smithy.SchemaExtensions
-	eAccessDeniedReason_IDENTITY_CENTER_GRANT_MISSING                                     smithy.SchemaExtensions
-	eAccessDeniedReason_IDENTITY_CENTER_SESSION_EXPIRED                                   smithy.SchemaExtensions
-	eAccessDeniedReason_EXTERNAL_IDP_INVALID_REQUEST                                      smithy.SchemaExtensions
-	eAccessDeniedReason_EXTERNAL_IDP_INVALID_CLIENT                                       smithy.SchemaExtensions
-	eAccessDeniedReason_EXTERNAL_IDP_UNAUTHORIZED_CLIENT                                  smithy.SchemaExtensions
-	eAccessDeniedReason_EXTERNAL_IDP_INVALID_GRANT                                        smithy.SchemaExtensions
-	eAccessDeniedReason_EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE                               smithy.SchemaExtensions
-	eAccessDeniedReason_EXTERNAL_IDP_INVALID_SCOPE                                        smithy.SchemaExtensions
-	eAccessDeniedReason_EXTERNAL_IDP_INVALID_TARGET                                       smithy.SchemaExtensions
-	eAccessDeniedReason_EXTERNAL_IDP_REQUEST_DENIED                                       smithy.SchemaExtensions
-	eAccessDeniedReason_IDENTITY_CENTER_SESSION_ACCESS_DENIED                             smithy.SchemaExtensions
-	eAccessDeniedReason_SESSION_BINDING_IDENTITY_MISMATCH                                 smithy.SchemaExtensions
-	eAccessDeniedReason_SUBJECT_TOKEN_MISSING                                             smithy.SchemaExtensions
-	eActorTokenContent                                                                    smithy.SchemaExtensions
-	eActorTokenContent_NONE                                                               smithy.SchemaExtensions
-	eActorTokenContent_M2M                                                                smithy.SchemaExtensions
-	e_AllowedGrantTypes                                                                   smithy.SchemaExtensions
-	e_AllowedGrantTypes_member                                                            smithy.SchemaExtensions
-	e_AllowedSessionBindingUrls                                                           smithy.SchemaExtensions
-	e_AllowedSessionBindingUrls_member                                                    smithy.SchemaExtensions
-	e_ApiKey                                                                              smithy.SchemaExtensions
-	eApiKeyCredentialProviderConfigurationInput                                           smithy.SchemaExtensions
-	eApiKeyCredentialProviderConfigurationInput_apiKeySecretInput                         smithy.SchemaExtensions
-	eApiKeyCredentialProviderConfigurationOutput                                          smithy.SchemaExtensions
-	eApiKeyCredentialProviderConfigurationOutput_apiKeySecretOutput                       smithy.SchemaExtensions
-	eApiKeySecretInput                                                                    smithy.SchemaExtensions
-	eApiKeySecretInput_apiKey                                                             smithy.SchemaExtensions
-	eApiKeySecretInput_apiKeySecretReference                                              smithy.SchemaExtensions
-	eApiKeySecretOutput                                                                   smithy.SchemaExtensions
-	eApiKeySecretOutput_apiKeySecretArn                                                   smithy.SchemaExtensions
-	eApiKeySecretOutput_apiKeySecretSource                                                smithy.SchemaExtensions
-	eApiKeySecretOutput_apiKeySecretJsonKey                                               smithy.SchemaExtensions
-	eAtlassianOAuthConfigurationInput                                                     smithy.SchemaExtensions
-	eAtlassianOAuthConfigurationInput_clientAuthenticationConfiguration                   smithy.SchemaExtensions
-	eAtlassianOAuthConfigurationOutput                                                    smithy.SchemaExtensions
-	eAtlassianOAuthConfigurationOutput_oauthDiscovery                                     smithy.SchemaExtensions
-	eAtlassianOAuthConfigurationOutput_clientAuthenticationConfiguration                  smithy.SchemaExtensions
-	eAuthorizationServerMetadata                                                          smithy.SchemaExtensions
-	eAuthorizationServerMetadata_issuer                                                   smithy.SchemaExtensions
-	eAuthorizationServerMetadata_tokenEndpoint                                            smithy.SchemaExtensions
-	eAuthorizationServerMetadata_authorizationEndpoint                                    smithy.SchemaExtensions
-	e_AuthorizationServerUrl                                                              smithy.SchemaExtensions
-	e_CallbackUrl                                                                         smithy.SchemaExtensions
-	e_CallbackUrls                                                                        smithy.SchemaExtensions
-	e_CallbackUrls_member                                                                 smithy.SchemaExtensions
-	eClientAuthenticationConfigurationInput                                               smithy.SchemaExtensions
-	eClientAuthenticationConfigurationInput_clientAuthenticationMethod                    smithy.SchemaExtensions
-	eClientAuthenticationConfigurationInput_clientId                                      smithy.SchemaExtensions
-	eClientAuthenticationConfigurationInput_clientSecret                                  smithy.SchemaExtensions
-	eClientAuthenticationConfigurationOutput                                              smithy.SchemaExtensions
-	eClientAuthenticationConfigurationOutput_clientAuthenticationMethod                   smithy.SchemaExtensions
-	eClientAuthenticationConfigurationOutput_clientId                                     smithy.SchemaExtensions
-	eClientAuthenticationConfigurationOutput_clientSecretArn                              smithy.SchemaExtensions
-	eClientAuthenticationConfigurationOutput_clientSecretJsonKey                          smithy.SchemaExtensions
-	eClientAuthenticationConfigurationOutput_clientSecretSource                           smithy.SchemaExtensions
-	eClientAuthenticationMethod                                                           smithy.SchemaExtensions
-	eClientAuthenticationMethod_CLIENT_SECRET_BASIC                                       smithy.SchemaExtensions
-	eClientAuthenticationMethod_CLIENT_SECRET_POST                                        smithy.SchemaExtensions
-	eClientAuthenticationMethod_NONE                                                      smithy.SchemaExtensions
-	e_ClientId                                                                            smithy.SchemaExtensions
-	e_ClientSecret                                                                        smithy.SchemaExtensions
-	eClientSecretInput                                                                    smithy.SchemaExtensions
-	eClientSecretInput_clientSecret                                                       smithy.SchemaExtensions
-	eClientSecretInput_clientSecretReference                                              smithy.SchemaExtensions
-	eClientSecretSource                                                                   smithy.SchemaExtensions
-	eClientSecretSource_MANAGED                                                           smithy.SchemaExtensions
-	eClientSecretSource_EXTERNAL                                                          smithy.SchemaExtensions
-	e_ClientToken                                                                         smithy.SchemaExtensions
-	eCognitoOAuthConfigurationInput                                                       smithy.SchemaExtensions
-	eCognitoOAuthConfigurationInput_clientAuthenticationConfiguration                     smithy.SchemaExtensions
-	eCognitoOAuthConfigurationInput_userPoolId                                            smithy.SchemaExtensions
-	eCognitoOAuthConfigurationInput_cognitoRegion                                         smithy.SchemaExtensions
-	eCognitoOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration                  smithy.SchemaExtensions
-	eCognitoOAuthConfigurationOutput                                                      smithy.SchemaExtensions
-	eCognitoOAuthConfigurationOutput_oauthDiscovery                                       smithy.SchemaExtensions
-	eCognitoOAuthConfigurationOutput_clientAuthenticationConfiguration                    smithy.SchemaExtensions
-	eCognitoOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration                 smithy.SchemaExtensions
-	e_CognitoRegion                                                                       smithy.SchemaExtensions
-	eConflictException                                                                    smithy.SchemaExtensions
-	eConflictException_message                                                            smithy.SchemaExtensions
-	eConflictException_resourceId                                                         smithy.SchemaExtensions
-	eConflictException_resourceType                                                       smithy.SchemaExtensions
-	eConflictException_reason                                                             smithy.SchemaExtensions
-	eConflictExceptionReason                                                              smithy.SchemaExtensions
-	eConflictExceptionReason_RESOURCE_ALREADY_EXISTS                                      smithy.SchemaExtensions
-	eConflictExceptionReason_CONCURRENT_MODIFICATION                                      smithy.SchemaExtensions
-	eConflictExceptionReason_RESOURCE_STATE_CONFLICT                                      smithy.SchemaExtensions
-	eConflictExceptionReason_KEY_TRANSITION_IN_PROGRESS                                   smithy.SchemaExtensions
-	eConflictExceptionReason_SESSION_STATE_CONFLICT                                       smithy.SchemaExtensions
-	eCredentialBrokerSelfSubjectTokenSource                                               smithy.SchemaExtensions
-	e_CredentialProviderArn                                                               smithy.SchemaExtensions
-	eCredentialProviderConfigurationInput                                                 smithy.SchemaExtensions
-	eCredentialProviderConfigurationInput_oauthConfiguration                              smithy.SchemaExtensions
-	eCredentialProviderConfigurationInput_apiKeyConfiguration                             smithy.SchemaExtensions
-	eCredentialProviderConfigurationOutput                                                smithy.SchemaExtensions
-	eCredentialProviderConfigurationOutput_oauthConfiguration                             smithy.SchemaExtensions
-	eCredentialProviderConfigurationOutput_apiKeyConfiguration                            smithy.SchemaExtensions
-	e_CredentialProviderId                                                                smithy.SchemaExtensions
-	e_CredentialProviderIdentifier                                                        smithy.SchemaExtensions
-	e_CredentialProviderPoolArn                                                           smithy.SchemaExtensions
-	e_CredentialProviderPoolId                                                            smithy.SchemaExtensions
-	e_CredentialProviderPoolIdentifier                                                    smithy.SchemaExtensions
-	e_CredentialProviderPoolSummaries                                                     smithy.SchemaExtensions
-	e_CredentialProviderPoolSummaries_member                                              smithy.SchemaExtensions
-	eCredentialProviderPoolSummary                                                        smithy.SchemaExtensions
-	eCredentialProviderPoolSummary_credentialProviderPoolArn                              smithy.SchemaExtensions
-	eCredentialProviderPoolSummary_credentialProviderPoolId                               smithy.SchemaExtensions
-	eCredentialProviderPoolSummary_name                                                   smithy.SchemaExtensions
-	eCredentialProviderPoolSummary_status                                                 smithy.SchemaExtensions
-	eCredentialProviderPoolSummary_createdAt                                              smithy.SchemaExtensions
-	eCredentialProviderPoolSummary_updatedAt                                              smithy.SchemaExtensions
-	e_CredentialProviderSummaries                                                         smithy.SchemaExtensions
-	e_CredentialProviderSummaries_member                                                  smithy.SchemaExtensions
-	eCredentialProviderSummary                                                            smithy.SchemaExtensions
-	eCredentialProviderSummary_credentialProviderArn                                      smithy.SchemaExtensions
-	eCredentialProviderSummary_credentialProviderId                                       smithy.SchemaExtensions
-	eCredentialProviderSummary_credentialProviderPoolId                                   smithy.SchemaExtensions
-	eCredentialProviderSummary_name                                                       smithy.SchemaExtensions
-	eCredentialProviderSummary_providerType                                               smithy.SchemaExtensions
-	eCredentialProviderSummary_status                                                     smithy.SchemaExtensions
-	eCredentialProviderSummary_statusReason                                               smithy.SchemaExtensions
-	eCredentialProviderSummary_createdAt                                                  smithy.SchemaExtensions
-	eCredentialProviderSummary_updatedAt                                                  smithy.SchemaExtensions
-	eCustomerManagedEncryption                                                            smithy.SchemaExtensions
-	eCustomerManagedEncryption_kmsKeyIdentifier                                           smithy.SchemaExtensions
-	eCustomOAuthConfigurationInput                                                        smithy.SchemaExtensions
-	eCustomOAuthConfigurationInput_clientAuthenticationConfiguration                      smithy.SchemaExtensions
-	eCustomOAuthConfigurationInput_oauthDiscovery                                         smithy.SchemaExtensions
-	eCustomOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration                   smithy.SchemaExtensions
-	eCustomOAuthConfigurationOutput                                                       smithy.SchemaExtensions
-	eCustomOAuthConfigurationOutput_oauthDiscovery                                        smithy.SchemaExtensions
-	eCustomOAuthConfigurationOutput_clientAuthenticationConfiguration                     smithy.SchemaExtensions
-	eCustomOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration                  smithy.SchemaExtensions
-	e_DiscoveryUrl                                                                        smithy.SchemaExtensions
-	eEncryptionConfiguration                                                              smithy.SchemaExtensions
-	eEncryptionConfiguration_customerManaged                                              smithy.SchemaExtensions
-	eEncryptionConfiguration_serviceManaged                                               smithy.SchemaExtensions
-	eEncryptionSource                                                                     smithy.SchemaExtensions
-	eEncryptionSource_INHERITED                                                           smithy.SchemaExtensions
-	eEncryptionSource_PROVIDER_OVERRIDE                                                   smithy.SchemaExtensions
-	eGithubOAuthConfigurationInput                                                        smithy.SchemaExtensions
-	eGithubOAuthConfigurationInput_clientAuthenticationConfiguration                      smithy.SchemaExtensions
-	eGithubOAuthConfigurationOutput                                                       smithy.SchemaExtensions
-	eGithubOAuthConfigurationOutput_oauthDiscovery                                        smithy.SchemaExtensions
-	eGithubOAuthConfigurationOutput_clientAuthenticationConfiguration                     smithy.SchemaExtensions
-	eGoogleOAuthConfigurationInput                                                        smithy.SchemaExtensions
-	eGoogleOAuthConfigurationInput_clientAuthenticationConfiguration                      smithy.SchemaExtensions
-	eGoogleOAuthConfigurationOutput                                                       smithy.SchemaExtensions
-	eGoogleOAuthConfigurationOutput_oauthDiscovery                                        smithy.SchemaExtensions
-	eGoogleOAuthConfigurationOutput_clientAuthenticationConfiguration                     smithy.SchemaExtensions
-	eGrantType                                                                            smithy.SchemaExtensions
-	eGrantType_CLIENT_CREDENTIALS                                                         smithy.SchemaExtensions
-	eGrantType_TOKEN_EXCHANGE                                                             smithy.SchemaExtensions
-	eGrantType_JWT_AUTHORIZATION_GRANT                                                    smithy.SchemaExtensions
-	eGrantType_AUTHORIZATION_CODE                                                         smithy.SchemaExtensions
-	e_IdcInstanceArn                                                                      smithy.SchemaExtensions
-	e_IdentityCenterApplicationArn                                                        smithy.SchemaExtensions
-	eIdentityCenterConfiguration                                                          smithy.SchemaExtensions
-	eIdentityCenterConfiguration_idcInstanceArn                                           smithy.SchemaExtensions
-	eIdentityCenterUpdate                                                                 smithy.SchemaExtensions
-	eIdentityCenterUpdate_associate                                                       smithy.SchemaExtensions
-	eIdentityCenterUpdate_disassociate                                                    smithy.SchemaExtensions
-	e_InstanceUrl                                                                         smithy.SchemaExtensions
-	eInternalServerException                                                              smithy.SchemaExtensions
-	eInternalServerException_message                                                      smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                                            smithy.SchemaExtensions
-	e_KmsKeyIdentifier                                                                    smithy.SchemaExtensions
-	eLinkedinOAuthConfigurationInput                                                      smithy.SchemaExtensions
-	eLinkedinOAuthConfigurationInput_clientAuthenticationConfiguration                    smithy.SchemaExtensions
-	eLinkedinOAuthConfigurationOutput                                                     smithy.SchemaExtensions
-	eLinkedinOAuthConfigurationOutput_oauthDiscovery                                      smithy.SchemaExtensions
-	eLinkedinOAuthConfigurationOutput_clientAuthenticationConfiguration                   smithy.SchemaExtensions
-	eMicrosoftOAuthConfigurationInput                                                     smithy.SchemaExtensions
-	eMicrosoftOAuthConfigurationInput_clientAuthenticationConfiguration                   smithy.SchemaExtensions
-	eMicrosoftOAuthConfigurationInput_tenantId                                            smithy.SchemaExtensions
-	eMicrosoftOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration                smithy.SchemaExtensions
-	eMicrosoftOAuthConfigurationOutput                                                    smithy.SchemaExtensions
-	eMicrosoftOAuthConfigurationOutput_oauthDiscovery                                     smithy.SchemaExtensions
-	eMicrosoftOAuthConfigurationOutput_clientAuthenticationConfiguration                  smithy.SchemaExtensions
-	eMicrosoftOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration               smithy.SchemaExtensions
-	e_NameFilter                                                                          smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationInput                                            smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationInput_allowedGrantTypes                          smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationInput_vendorConfigurationInput                   smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationInput_allowedSessionBindingUrls                  smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationInput_providerEncryptionConfiguration            smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationOutput                                           smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationOutput_allowedGrantTypes                         smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationOutput_vendorConfigurationOutput                 smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationOutput_encryptionConfiguration                   smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationOutput_encryptionSource                          smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationOutput_identityCenterApplicationArn              smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationOutput_idcInstanceArn                            smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationOutput_allowedSessionBindingUrls                 smithy.SchemaExtensions
-	eOAuthCredentialProviderConfigurationOutput_callbackUrls                              smithy.SchemaExtensions
-	eOAuthDiscovery                                                                       smithy.SchemaExtensions
-	eOAuthDiscovery_discoveryUrl                                                          smithy.SchemaExtensions
-	eOAuthDiscovery_authorizationServerMetadata                                           smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput                                                        smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput_githubConfiguration                                    smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput_googleConfiguration                                    smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput_cognitoConfiguration                                   smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput_microsoftConfiguration                                 smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput_atlassianConfiguration                                 smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput_oktaConfiguration                                      smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput_slackConfiguration                                     smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput_salesforceConfiguration                                smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput_linkedinConfiguration                                  smithy.SchemaExtensions
-	eOAuthVendorConfigurationInput_customConfiguration                                    smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput                                                       smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput_githubConfiguration                                   smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput_googleConfiguration                                   smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput_cognitoConfiguration                                  smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput_microsoftConfiguration                                smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput_atlassianConfiguration                                smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput_oktaConfiguration                                     smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput_slackConfiguration                                    smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput_salesforceConfiguration                               smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput_linkedinConfiguration                                 smithy.SchemaExtensions
-	eOAuthVendorConfigurationOutput_customConfiguration                                   smithy.SchemaExtensions
-	e_OktaDomain                                                                          smithy.SchemaExtensions
-	eOktaOAuthConfigurationInput                                                          smithy.SchemaExtensions
-	eOktaOAuthConfigurationInput_clientAuthenticationConfiguration                        smithy.SchemaExtensions
-	eOktaOAuthConfigurationInput_oktaDomain                                               smithy.SchemaExtensions
-	eOktaOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration                     smithy.SchemaExtensions
-	eOktaOAuthConfigurationOutput                                                         smithy.SchemaExtensions
-	eOktaOAuthConfigurationOutput_oauthDiscovery                                          smithy.SchemaExtensions
-	eOktaOAuthConfigurationOutput_clientAuthenticationConfiguration                       smithy.SchemaExtensions
-	eOktaOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration                    smithy.SchemaExtensions
-	eOnBehalfOfTokenExchangeConfigurationInput                                            smithy.SchemaExtensions
-	eOnBehalfOfTokenExchangeConfigurationInput_subjectTokenSource                         smithy.SchemaExtensions
-	eOnBehalfOfTokenExchangeConfigurationInput_tokenExchangeActorConfiguration            smithy.SchemaExtensions
-	eOnBehalfOfTokenExchangeConfigurationInput_tokenExchangeRequesterConfiguration        smithy.SchemaExtensions
-	eOnBehalfOfTokenExchangeConfigurationOutput                                           smithy.SchemaExtensions
-	eOnBehalfOfTokenExchangeConfigurationOutput_subjectTokenSource                        smithy.SchemaExtensions
-	eOnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeActorConfiguration           smithy.SchemaExtensions
-	eOnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeRequesterConfiguration       smithy.SchemaExtensions
-	e_PaginationToken                                                                     smithy.SchemaExtensions
-	e_PoolName                                                                            smithy.SchemaExtensions
-	eProviderEncryptionConfiguration                                                      smithy.SchemaExtensions
-	eProviderEncryptionConfiguration_customerManaged                                      smithy.SchemaExtensions
-	eProviderEncryptionConfiguration_inheritFromPool                                      smithy.SchemaExtensions
-	e_ProviderName                                                                        smithy.SchemaExtensions
-	eProviderStatus                                                                       smithy.SchemaExtensions
-	eProviderStatus_CREATING                                                              smithy.SchemaExtensions
-	eProviderStatus_UPDATING                                                              smithy.SchemaExtensions
-	eProviderStatus_DELETING                                                              smithy.SchemaExtensions
-	eProviderStatus_READY                                                                 smithy.SchemaExtensions
-	eProviderStatus_FAILED                                                                smithy.SchemaExtensions
-	eProviderType                                                                         smithy.SchemaExtensions
-	eProviderType_OAUTH                                                                   smithy.SchemaExtensions
-	eProviderType_API_KEY                                                                 smithy.SchemaExtensions
-	e_ProviderTypeFilter                                                                  smithy.SchemaExtensions
-	e_ProviderTypeFilter_member                                                           smithy.SchemaExtensions
-	e_ResourceArn                                                                         smithy.SchemaExtensions
-	eResourceNotFoundException                                                            smithy.SchemaExtensions
-	eResourceNotFoundException_message                                                    smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                                 smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                                               smithy.SchemaExtensions
-	eSalesforceOAuthConfigurationInput                                                    smithy.SchemaExtensions
-	eSalesforceOAuthConfigurationInput_clientAuthenticationConfiguration                  smithy.SchemaExtensions
-	eSalesforceOAuthConfigurationInput_instanceUrl                                        smithy.SchemaExtensions
-	eSalesforceOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration               smithy.SchemaExtensions
-	eSalesforceOAuthConfigurationOutput                                                   smithy.SchemaExtensions
-	eSalesforceOAuthConfigurationOutput_oauthDiscovery                                    smithy.SchemaExtensions
-	eSalesforceOAuthConfigurationOutput_clientAuthenticationConfiguration                 smithy.SchemaExtensions
-	eSalesforceOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration              smithy.SchemaExtensions
-	e_ScopeList                                                                           smithy.SchemaExtensions
-	e_ScopeList_member                                                                    smithy.SchemaExtensions
-	e_ScopeType                                                                           smithy.SchemaExtensions
-	e_SecretArn                                                                           smithy.SchemaExtensions
-	e_SecretId                                                                            smithy.SchemaExtensions
-	e_SecretJsonKey                                                                       smithy.SchemaExtensions
-	eSecretReference                                                                      smithy.SchemaExtensions
-	eSecretReference_secretId                                                             smithy.SchemaExtensions
-	eSecretReference_jsonKey                                                              smithy.SchemaExtensions
-	eSecretSource                                                                         smithy.SchemaExtensions
-	eSecretSource_MANAGED                                                                 smithy.SchemaExtensions
-	eSecretSource_EXTERNAL                                                                smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                        smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                                smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                                             smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                                            smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                                              smithy.SchemaExtensions
-	e_SessionBindingUrl                                                                   smithy.SchemaExtensions
-	eSlackOAuthConfigurationInput                                                         smithy.SchemaExtensions
-	eSlackOAuthConfigurationInput_clientAuthenticationConfiguration                       smithy.SchemaExtensions
-	eSlackOAuthConfigurationOutput                                                        smithy.SchemaExtensions
-	eSlackOAuthConfigurationOutput_oauthDiscovery                                         smithy.SchemaExtensions
-	eSlackOAuthConfigurationOutput_clientAuthenticationConfiguration                      smithy.SchemaExtensions
-	eStatus                                                                               smithy.SchemaExtensions
-	eStatus_CREATING                                                                      smithy.SchemaExtensions
-	eStatus_UPDATING                                                                      smithy.SchemaExtensions
-	eStatus_DELETING                                                                      smithy.SchemaExtensions
-	eStatus_READY                                                                         smithy.SchemaExtensions
-	eStatus_FAILED                                                                        smithy.SchemaExtensions
-	e_StatusReason                                                                        smithy.SchemaExtensions
-	eSubjectTokenSourceConfiguration                                                      smithy.SchemaExtensions
-	eSubjectTokenSourceConfiguration_iamIdentityCenter                                    smithy.SchemaExtensions
-	eSubjectTokenSourceConfiguration_credentialProvider                                   smithy.SchemaExtensions
-	eSubjectTokenSourceConfiguration_credentialProviderSelf                               smithy.SchemaExtensions
-	e_TagKey                                                                              smithy.SchemaExtensions
-	e_TagKeyList                                                                          smithy.SchemaExtensions
-	e_TagKeyList_member                                                                   smithy.SchemaExtensions
-	e_TagMap                                                                              smithy.SchemaExtensions
-	e_TagMap_key                                                                          smithy.SchemaExtensions
-	e_TagMap_value                                                                        smithy.SchemaExtensions
-	e_TagValue                                                                            smithy.SchemaExtensions
-	e_TenantId                                                                            smithy.SchemaExtensions
-	eThrottlingException                                                                  smithy.SchemaExtensions
-	eThrottlingException_message                                                          smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                                                smithy.SchemaExtensions
-	eTokenExchangeActorConfigurationInput                                                 smithy.SchemaExtensions
-	eTokenExchangeActorConfigurationInput_actorTokenContent                               smithy.SchemaExtensions
-	eTokenExchangeActorConfigurationInput_actorTokenScopes                                smithy.SchemaExtensions
-	eTokenExchangeActorConfigurationOutput                                                smithy.SchemaExtensions
-	eTokenExchangeActorConfigurationOutput_actorTokenContent                              smithy.SchemaExtensions
-	eTokenExchangeActorConfigurationOutput_actorTokenScopes                               smithy.SchemaExtensions
-	eTokenExchangeRequesterConfigurationInput                                             smithy.SchemaExtensions
-	eTokenExchangeRequesterConfigurationInput_requesterClientAuthenticationConfiguration  smithy.SchemaExtensions
-	eTokenExchangeRequesterConfigurationInput_noClient                                    smithy.SchemaExtensions
-	eTokenExchangeRequesterConfigurationOutput                                            smithy.SchemaExtensions
-	eTokenExchangeRequesterConfigurationOutput_requesterClientAuthenticationConfiguration smithy.SchemaExtensions
-	eTokenExchangeRequesterConfigurationOutput_noClient                                   smithy.SchemaExtensions
-	e_UserPoolId                                                                          smithy.SchemaExtensions
-	eValidationException                                                                  smithy.SchemaExtensions
-	eValidationException_message                                                          smithy.SchemaExtensions
-	eValidationException_reason                                                           smithy.SchemaExtensions
-	eValidationExceptionReason                                                            smithy.SchemaExtensions
-	eValidationExceptionReason_MISSING_REQUIRED_FIELD                                     smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_FIELD_VALUE                                        smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_SECRET_REFERENCE                                   smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_COMBINATION_INVALID                                  smithy.SchemaExtensions
-	eValidationExceptionReason_UNSUPPORTED_CONFIGURATION                                  smithy.SchemaExtensions
-	eValidationExceptionReason_IMMUTABLE_FIELD_CHANGE                                     smithy.SchemaExtensions
-	eValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH                              smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE                 smithy.SchemaExtensions
-	eValidationExceptionReason_KMS_KEY_NOT_FOUND                                          smithy.SchemaExtensions
-	eValidationExceptionReason_KMS_KEY_DISABLED                                           smithy.SchemaExtensions
-	eValidationExceptionReason_KMS_KEY_INVALID_STATE                                      smithy.SchemaExtensions
-	eValidationExceptionReason_KMS_KEY_INVALID_USAGE                                      smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_DISCOVERY_METADATA                                 smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_IDP_RESPONSE                                       smithy.SchemaExtensions
-	eValidationExceptionReason_SESSION_BINDING_URL_NOT_ALLOWED                            smithy.SchemaExtensions
-	eValidationExceptionReason_GRANT_TYPE_NOT_ALLOWED                                     smithy.SchemaExtensions
-	eValidationExceptionReason_EXTERNAL_IDP_UNAVAILABLE                                   smithy.SchemaExtensions
-	eCreateCredentialProviderRequest                                                      smithy.SchemaExtensions
-	eCreateCredentialProviderRequest_credentialProviderPoolIdentifier                     smithy.SchemaExtensions
-	eCreateCredentialProviderRequest_name                                                 smithy.SchemaExtensions
-	eCreateCredentialProviderRequest_clientToken                                          smithy.SchemaExtensions
-	eCreateCredentialProviderRequest_providerConfigurationInput                           smithy.SchemaExtensions
-	eCreateCredentialProviderRequest_tags                                                 smithy.SchemaExtensions
-	eCreateCredentialProviderResponse                                                     smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_credentialProviderArn                               smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_credentialProviderId                                smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_credentialProviderPoolId                            smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_name                                                smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_providerType                                        smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_status                                              smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_providerConfiguration                               smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_statusReason                                        smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_createdAt                                           smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_updatedAt                                           smithy.SchemaExtensions
-	eCreateCredentialProviderResponse_tags                                                smithy.SchemaExtensions
-	eCreateCredentialProviderPoolRequest                                                  smithy.SchemaExtensions
-	eCreateCredentialProviderPoolRequest_name                                             smithy.SchemaExtensions
-	eCreateCredentialProviderPoolRequest_clientToken                                      smithy.SchemaExtensions
-	eCreateCredentialProviderPoolRequest_encryptionConfiguration                          smithy.SchemaExtensions
-	eCreateCredentialProviderPoolRequest_identityCenterConfiguration                      smithy.SchemaExtensions
-	eCreateCredentialProviderPoolRequest_tags                                             smithy.SchemaExtensions
-	eCreateCredentialProviderPoolResponse                                                 smithy.SchemaExtensions
-	eCreateCredentialProviderPoolResponse_credentialProviderPoolArn                       smithy.SchemaExtensions
-	eCreateCredentialProviderPoolResponse_credentialProviderPoolId                        smithy.SchemaExtensions
-	eCreateCredentialProviderPoolResponse_name                                            smithy.SchemaExtensions
-	eCreateCredentialProviderPoolResponse_status                                          smithy.SchemaExtensions
-	eCreateCredentialProviderPoolResponse_encryptionConfiguration                         smithy.SchemaExtensions
-	eCreateCredentialProviderPoolResponse_identityCenterConfiguration                     smithy.SchemaExtensions
-	eCreateCredentialProviderPoolResponse_identityCenterApplicationArn                    smithy.SchemaExtensions
-	eCreateCredentialProviderPoolResponse_createdAt                                       smithy.SchemaExtensions
-	eCreateCredentialProviderPoolResponse_updatedAt                                       smithy.SchemaExtensions
-	eDeleteCredentialProviderRequest                                                      smithy.SchemaExtensions
-	eDeleteCredentialProviderRequest_credentialProviderPoolIdentifier                     smithy.SchemaExtensions
-	eDeleteCredentialProviderRequest_credentialProviderIdentifier                         smithy.SchemaExtensions
-	eDeleteCredentialProviderResponse                                                     smithy.SchemaExtensions
-	eDeleteCredentialProviderResponse_credentialProviderArn                               smithy.SchemaExtensions
-	eDeleteCredentialProviderResponse_credentialProviderId                                smithy.SchemaExtensions
-	eDeleteCredentialProviderResponse_credentialProviderPoolId                            smithy.SchemaExtensions
-	eDeleteCredentialProviderResponse_providerType                                        smithy.SchemaExtensions
-	eDeleteCredentialProviderResponse_status                                              smithy.SchemaExtensions
-	eDeleteCredentialProviderPoolRequest                                                  smithy.SchemaExtensions
-	eDeleteCredentialProviderPoolRequest_credentialProviderPoolIdentifier                 smithy.SchemaExtensions
-	eDeleteCredentialProviderPoolResponse                                                 smithy.SchemaExtensions
-	eDeleteCredentialProviderPoolResponse_credentialProviderPoolArn                       smithy.SchemaExtensions
-	eDeleteCredentialProviderPoolResponse_credentialProviderPoolId                        smithy.SchemaExtensions
-	eDeleteCredentialProviderPoolResponse_status                                          smithy.SchemaExtensions
-	eGetCredentialProviderRequest                                                         smithy.SchemaExtensions
-	eGetCredentialProviderRequest_credentialProviderPoolIdentifier                        smithy.SchemaExtensions
-	eGetCredentialProviderRequest_credentialProviderIdentifier                            smithy.SchemaExtensions
-	eGetCredentialProviderResponse                                                        smithy.SchemaExtensions
-	eGetCredentialProviderResponse_credentialProviderArn                                  smithy.SchemaExtensions
-	eGetCredentialProviderResponse_credentialProviderId                                   smithy.SchemaExtensions
-	eGetCredentialProviderResponse_credentialProviderPoolId                               smithy.SchemaExtensions
-	eGetCredentialProviderResponse_name                                                   smithy.SchemaExtensions
-	eGetCredentialProviderResponse_providerType                                           smithy.SchemaExtensions
-	eGetCredentialProviderResponse_status                                                 smithy.SchemaExtensions
-	eGetCredentialProviderResponse_providerConfiguration                                  smithy.SchemaExtensions
-	eGetCredentialProviderResponse_statusReason                                           smithy.SchemaExtensions
-	eGetCredentialProviderResponse_createdAt                                              smithy.SchemaExtensions
-	eGetCredentialProviderResponse_updatedAt                                              smithy.SchemaExtensions
-	eGetCredentialProviderPoolRequest                                                     smithy.SchemaExtensions
-	eGetCredentialProviderPoolRequest_credentialProviderPoolIdentifier                    smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse                                                    smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse_credentialProviderPoolArn                          smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse_credentialProviderPoolId                           smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse_name                                               smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse_status                                             smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse_encryptionConfiguration                            smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse_identityCenterConfiguration                        smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse_identityCenterApplicationArn                       smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse_statusReason                                       smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse_createdAt                                          smithy.SchemaExtensions
-	eGetCredentialProviderPoolResponse_updatedAt                                          smithy.SchemaExtensions
-	eListCredentialProviderPoolsRequest                                                   smithy.SchemaExtensions
-	eListCredentialProviderPoolsRequest_nameContains                                      smithy.SchemaExtensions
-	eListCredentialProviderPoolsRequest_nextToken                                         smithy.SchemaExtensions
-	eListCredentialProviderPoolsRequest_maxResults                                        smithy.SchemaExtensions
-	eListCredentialProviderPoolsResponse                                                  smithy.SchemaExtensions
-	eListCredentialProviderPoolsResponse_items                                            smithy.SchemaExtensions
-	eListCredentialProviderPoolsResponse_nextToken                                        smithy.SchemaExtensions
-	eListCredentialProvidersRequest                                                       smithy.SchemaExtensions
-	eListCredentialProvidersRequest_credentialProviderPoolIdentifier                      smithy.SchemaExtensions
-	eListCredentialProvidersRequest_nameContains                                          smithy.SchemaExtensions
-	eListCredentialProvidersRequest_providerTypes                                         smithy.SchemaExtensions
-	eListCredentialProvidersRequest_maxResults                                            smithy.SchemaExtensions
-	eListCredentialProvidersRequest_nextToken                                             smithy.SchemaExtensions
-	eListCredentialProvidersResponse                                                      smithy.SchemaExtensions
-	eListCredentialProvidersResponse_items                                                smithy.SchemaExtensions
-	eListCredentialProvidersResponse_nextToken                                            smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                           smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                               smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                          smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                                     smithy.SchemaExtensions
-	eTagResourceRequest                                                                   smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                                       smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                              smithy.SchemaExtensions
-	eTagResourceResponse                                                                  smithy.SchemaExtensions
-	eUntagResourceRequest                                                                 smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                                     smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                                         smithy.SchemaExtensions
-	eUntagResourceResponse                                                                smithy.SchemaExtensions
-	eUpdateCredentialProviderRequest                                                      smithy.SchemaExtensions
-	eUpdateCredentialProviderRequest_credentialProviderPoolIdentifier                     smithy.SchemaExtensions
-	eUpdateCredentialProviderRequest_credentialProviderIdentifier                         smithy.SchemaExtensions
-	eUpdateCredentialProviderRequest_name                                                 smithy.SchemaExtensions
-	eUpdateCredentialProviderRequest_providerConfigurationInput                           smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse                                                     smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse_credentialProviderArn                               smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse_credentialProviderId                                smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse_credentialProviderPoolId                            smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse_name                                                smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse_providerType                                        smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse_status                                              smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse_providerConfiguration                               smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse_statusReason                                        smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse_createdAt                                           smithy.SchemaExtensions
-	eUpdateCredentialProviderResponse_updatedAt                                           smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolRequest                                                  smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolRequest_credentialProviderPoolIdentifier                 smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolRequest_name                                             smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolRequest_encryptionConfiguration                          smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolRequest_identityCenterUpdate                             smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolResponse                                                 smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolResponse_credentialProviderPoolArn                       smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolResponse_credentialProviderPoolId                        smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolResponse_name                                            smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolResponse_status                                          smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolResponse_encryptionConfiguration                         smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolResponse_identityCenterConfiguration                     smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolResponse_identityCenterApplicationArn                    smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolResponse_createdAt                                       smithy.SchemaExtensions
-	eUpdateCredentialProviderPoolResponse_updatedAt                                       smithy.SchemaExtensions
+const ns = "com.amazonaws.credentialbrokercontrol"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateCredentialProvider                    = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CreateCredentialProvider"}
-	iCreateCredentialProviderPool                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CreateCredentialProviderPool"}
-	iDeleteCredentialProvider                    = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "DeleteCredentialProvider"}
-	iDeleteCredentialProviderPool                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "DeleteCredentialProviderPool"}
-	iGetCredentialProvider                       = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GetCredentialProvider"}
-	iGetCredentialProviderPool                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GetCredentialProviderPool"}
-	iListCredentialProviderPools                 = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ListCredentialProviderPools"}
-	iListCredentialProviders                     = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ListCredentialProviders"}
-	iListTagsForResource                         = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ListTagsForResource"}
-	iTagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TagResource"}
-	iUntagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "UntagResource"}
-	iUpdateCredentialProvider                    = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "UpdateCredentialProvider"}
-	iUpdateCredentialProviderPool                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "UpdateCredentialProviderPool"}
-	i_AWSTesseraControlPlane                     = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "AWSTesseraControlPlane"}
-	iAccessDeniedException                       = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "AccessDeniedException"}
-	iAccessDeniedReason                          = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "AccessDeniedReason"}
-	iActorTokenContent                           = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ActorTokenContent"}
-	i_AllowedGrantTypes                          = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "AllowedGrantTypes"}
-	i_AllowedSessionBindingUrls                  = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "AllowedSessionBindingUrls"}
-	i_ApiKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ApiKey"}
-	iApiKeyCredentialProviderConfigurationInput  = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ApiKeyCredentialProviderConfigurationInput"}
-	iApiKeyCredentialProviderConfigurationOutput = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ApiKeyCredentialProviderConfigurationOutput"}
-	iApiKeySecretInput                           = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ApiKeySecretInput"}
-	iApiKeySecretOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ApiKeySecretOutput"}
-	iAtlassianOAuthConfigurationInput            = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "AtlassianOAuthConfigurationInput"}
-	iAtlassianOAuthConfigurationOutput           = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "AtlassianOAuthConfigurationOutput"}
-	iAuthorizationServerMetadata                 = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "AuthorizationServerMetadata"}
-	i_AuthorizationServerUrl                     = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "AuthorizationServerUrl"}
-	i_CallbackUrl                                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CallbackUrl"}
-	i_CallbackUrls                               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CallbackUrls"}
-	iClientAuthenticationConfigurationInput      = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ClientAuthenticationConfigurationInput"}
-	iClientAuthenticationConfigurationOutput     = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ClientAuthenticationConfigurationOutput"}
-	iClientAuthenticationMethod                  = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ClientAuthenticationMethod"}
-	i_ClientId                                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ClientId"}
-	i_ClientSecret                               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ClientSecret"}
-	iClientSecretInput                           = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ClientSecretInput"}
-	iClientSecretSource                          = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ClientSecretSource"}
-	i_ClientToken                                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ClientToken"}
-	iCognitoOAuthConfigurationInput              = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CognitoOAuthConfigurationInput"}
-	iCognitoOAuthConfigurationOutput             = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CognitoOAuthConfigurationOutput"}
-	i_CognitoRegion                              = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CognitoRegion"}
-	iConflictException                           = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ConflictException"}
-	iConflictExceptionReason                     = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ConflictExceptionReason"}
-	iCredentialBrokerSelfSubjectTokenSource      = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialBrokerSelfSubjectTokenSource"}
-	i_CredentialProviderArn                      = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderArn"}
-	iCredentialProviderConfigurationInput        = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderConfigurationInput"}
-	iCredentialProviderConfigurationOutput       = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderConfigurationOutput"}
-	i_CredentialProviderId                       = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderId"}
-	i_CredentialProviderIdentifier               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderIdentifier"}
-	i_CredentialProviderPoolArn                  = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderPoolArn"}
-	i_CredentialProviderPoolId                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderPoolId"}
-	i_CredentialProviderPoolIdentifier           = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderPoolIdentifier"}
-	i_CredentialProviderPoolSummaries            = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderPoolSummaries"}
-	iCredentialProviderPoolSummary               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderPoolSummary"}
-	i_CredentialProviderSummaries                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderSummaries"}
-	iCredentialProviderSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CredentialProviderSummary"}
-	iCustomerManagedEncryption                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CustomerManagedEncryption"}
-	iCustomOAuthConfigurationInput               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CustomOAuthConfigurationInput"}
-	iCustomOAuthConfigurationOutput              = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CustomOAuthConfigurationOutput"}
-	i_DiscoveryUrl                               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "DiscoveryUrl"}
-	iEncryptionConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "EncryptionConfiguration"}
-	iEncryptionSource                            = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "EncryptionSource"}
-	iGithubOAuthConfigurationInput               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GithubOAuthConfigurationInput"}
-	iGithubOAuthConfigurationOutput              = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GithubOAuthConfigurationOutput"}
-	iGoogleOAuthConfigurationInput               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GoogleOAuthConfigurationInput"}
-	iGoogleOAuthConfigurationOutput              = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GoogleOAuthConfigurationOutput"}
-	iGrantType                                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GrantType"}
-	i_IdcInstanceArn                             = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "IdcInstanceArn"}
-	i_IdentityCenterApplicationArn               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "IdentityCenterApplicationArn"}
-	iIdentityCenterConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "IdentityCenterConfiguration"}
-	iIdentityCenterUpdate                        = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "IdentityCenterUpdate"}
-	i_InstanceUrl                                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "InstanceUrl"}
-	iInternalServerException                     = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "InternalServerException"}
-	i_KmsKeyIdentifier                           = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "KmsKeyIdentifier"}
-	iLinkedinOAuthConfigurationInput             = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "LinkedinOAuthConfigurationInput"}
-	iLinkedinOAuthConfigurationOutput            = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "LinkedinOAuthConfigurationOutput"}
-	iMicrosoftOAuthConfigurationInput            = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "MicrosoftOAuthConfigurationInput"}
-	iMicrosoftOAuthConfigurationOutput           = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "MicrosoftOAuthConfigurationOutput"}
-	i_NameFilter                                 = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "NameFilter"}
-	iOAuthCredentialProviderConfigurationInput   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "OAuthCredentialProviderConfigurationInput"}
-	iOAuthCredentialProviderConfigurationOutput  = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "OAuthCredentialProviderConfigurationOutput"}
-	iOAuthDiscovery                              = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "OAuthDiscovery"}
-	iOAuthVendorConfigurationInput               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "OAuthVendorConfigurationInput"}
-	iOAuthVendorConfigurationOutput              = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "OAuthVendorConfigurationOutput"}
-	i_OktaDomain                                 = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "OktaDomain"}
-	iOktaOAuthConfigurationInput                 = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "OktaOAuthConfigurationInput"}
-	iOktaOAuthConfigurationOutput                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "OktaOAuthConfigurationOutput"}
-	iOnBehalfOfTokenExchangeConfigurationInput   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "OnBehalfOfTokenExchangeConfigurationInput"}
-	iOnBehalfOfTokenExchangeConfigurationOutput  = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "OnBehalfOfTokenExchangeConfigurationOutput"}
-	i_PaginationToken                            = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "PaginationToken"}
-	i_PoolName                                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "PoolName"}
-	iProviderEncryptionConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ProviderEncryptionConfiguration"}
-	i_ProviderName                               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ProviderName"}
-	iProviderStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ProviderStatus"}
-	iProviderType                                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ProviderType"}
-	i_ProviderTypeFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ProviderTypeFilter"}
-	i_ResourceArn                                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ResourceArn"}
-	iResourceNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ResourceNotFoundException"}
-	iSalesforceOAuthConfigurationInput           = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SalesforceOAuthConfigurationInput"}
-	iSalesforceOAuthConfigurationOutput          = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SalesforceOAuthConfigurationOutput"}
-	i_ScopeList                                  = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ScopeList"}
-	i_ScopeType                                  = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ScopeType"}
-	i_SecretArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SecretArn"}
-	i_SecretId                                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SecretId"}
-	i_SecretJsonKey                              = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SecretJsonKey"}
-	iSecretReference                             = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SecretReference"}
-	iSecretSource                                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SecretSource"}
-	iServiceQuotaExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ServiceQuotaExceededException"}
-	i_SessionBindingUrl                          = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SessionBindingUrl"}
-	iSlackOAuthConfigurationInput                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SlackOAuthConfigurationInput"}
-	iSlackOAuthConfigurationOutput               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SlackOAuthConfigurationOutput"}
-	iStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "Status"}
-	i_StatusReason                               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "StatusReason"}
-	iSubjectTokenSourceConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "SubjectTokenSourceConfiguration"}
-	i_TagKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TagKey"}
-	i_TagKeyList                                 = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TagKeyList"}
-	i_TagMap                                     = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TagMap"}
-	i_TagValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TagValue"}
-	i_TenantId                                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TenantId"}
-	iThrottlingException                         = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ThrottlingException"}
-	iTokenExchangeActorConfigurationInput        = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TokenExchangeActorConfigurationInput"}
-	iTokenExchangeActorConfigurationOutput       = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TokenExchangeActorConfigurationOutput"}
-	iTokenExchangeRequesterConfigurationInput    = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TokenExchangeRequesterConfigurationInput"}
-	iTokenExchangeRequesterConfigurationOutput   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TokenExchangeRequesterConfigurationOutput"}
-	i_UserPoolId                                 = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "UserPoolId"}
-	iValidationException                         = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ValidationException"}
-	iValidationExceptionReason                   = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ValidationExceptionReason"}
-	iCreateCredentialProviderRequest             = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CreateCredentialProviderRequest"}
-	iCreateCredentialProviderResponse            = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CreateCredentialProviderResponse"}
-	iCreateCredentialProviderPoolRequest         = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CreateCredentialProviderPoolRequest"}
-	iCreateCredentialProviderPoolResponse        = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "CreateCredentialProviderPoolResponse"}
-	iDeleteCredentialProviderRequest             = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "DeleteCredentialProviderRequest"}
-	iDeleteCredentialProviderResponse            = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "DeleteCredentialProviderResponse"}
-	iDeleteCredentialProviderPoolRequest         = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "DeleteCredentialProviderPoolRequest"}
-	iDeleteCredentialProviderPoolResponse        = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "DeleteCredentialProviderPoolResponse"}
-	iGetCredentialProviderRequest                = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GetCredentialProviderRequest"}
-	iGetCredentialProviderResponse               = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GetCredentialProviderResponse"}
-	iGetCredentialProviderPoolRequest            = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GetCredentialProviderPoolRequest"}
-	iGetCredentialProviderPoolResponse           = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "GetCredentialProviderPoolResponse"}
-	iListCredentialProviderPoolsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ListCredentialProviderPoolsRequest"}
-	iListCredentialProviderPoolsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ListCredentialProviderPoolsResponse"}
-	iListCredentialProvidersRequest              = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ListCredentialProvidersRequest"}
-	iListCredentialProvidersResponse             = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ListCredentialProvidersResponse"}
-	iListTagsForResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "ListTagsForResourceResponse"}
-	iTagResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TagResourceRequest"}
-	iTagResourceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "TagResourceResponse"}
-	iUntagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "UntagResourceResponse"}
-	iUpdateCredentialProviderRequest             = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "UpdateCredentialProviderRequest"}
-	iUpdateCredentialProviderResponse            = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "UpdateCredentialProviderResponse"}
-	iUpdateCredentialProviderPoolRequest         = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "UpdateCredentialProviderPoolRequest"}
-	iUpdateCredentialProviderPoolResponse        = smithy.ShapeName{Namespace: "com.amazonaws.credentialbrokercontrol", Name: "UpdateCredentialProviderPoolResponse"}
-	pString                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eTCnI,
+	eL4D5,
+	eCTcn,
+	emM3V,
+	eFkPP,
+	eaNvv,
+	e8exU,
+	e5Hz8,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	eJgOu,
+	en7rV,
+	eePfC,
+	erhKV, eeVOu, eJlvb,
+	ekBVA, eR9MS, eI0AQ, eaWaR, eUHn2, edSfP, eR3uY, e5EU0, eyAsm, e7sK5, eY48E, eFjEn, eMOAx, eunsj, ebeLN, euCAa, eBjjY,
+	eSvTL, eHHlW, ewPHa,
+	emrHe, eAemO,
+	eedPe, ezOv6,
+	efvLd,
+	e5461, ecqsk,
+	eEAXB, e40dn,
+	eaKvd, eiHEn, eOFJL,
+	eIYTJ, e2toc, eBUUM, eiBft,
+	eDVor, eilTC,
+	eIdS9, eVchJ, elRkn,
+	e9hBh, eDnYw, eKtDt, eVqiK,
+	ejgKt,
+	ebfNG,
+	eAtho, eRGkK,
+	eOOPV, eqlar, e7sDe, e3lRE,
+	edezp, eR9ev, eFiiy, e428R, eKub3, e7INP,
+	eMKbY, ec7iD, eCGIa, ecjKU,
+	eMLTc,
+	eZJia,
+	edRAj, eah4U, ePsuZ,
+	eUU4Q, eYDRT, eecXv,
+	eMQq9,
+	ePUiN, eGtrQ, eZsS1, ehiKU, e4Tva,
+	esFW3, eMgIm, ebGbo, eea04,
+	eIHLC,
+	erXRE, eXdI4, euFRI, erLQn, ejEja,
+	ee7bz, eCgni, eJV2X, ejXQU, et5Pj, eOH2z,
+	e6fzj,
+	eITZF,
+	eKUKt, eNQEh, ePhqj,
+	eLLHm, eqNg9, ezWe1,
+	ecwMl,
+	eTS0I,
+	eihMh,
+	e2uK2,
+	eWSUw,
+	ecHfn, eSHK6,
+	eu7RC, eFBpK, ecOvH, eC3x6, eky97, ezL9Y, eYOKD,
+	eds2I, e1Sfl,
+	ey5wC, eCKbb, edJQE, ek377, eoZEF, eKYQu, epvEF, eL1qN, eilfi, e3Mtu,
+	emP72, eDvAx,
+	eiXkO, e3Z5s, eXrem, eTb4k,
+	erQYl, eU6qi, eUSD9, eNNyI,
+	eqoCh,
+	eNS4F, ebpjz, egkdZ,
+	emFWk, eTzKH, enE6t,
+	ellCw, eXByd,
+	edVyS, eMooH, eFi3r,
+	euvRo, eanc0,
+	eFoZo, eU7S6, evVFm,
+	eG8vX, eGLS3, e5gmq, ehEb5, edNhv,
+	euCAn,
+	eKj5w,
+	eHks5, eH5k8,
+	e8Ysf, e8e46, e4WeN,
+	eIxYi,
+	ew1MU, eFXmQ, eYgVK,
+	eBctP,
+	e6Z3n, eXQUv,
+	enUTK, enNfH, eJxaL,
+	eSgGK, e53HH, eN4hE, eKcK1,
+	eQQ50, euGMB, eNinu, esTNt,
+	ephd3,
+	euxac, eQYIU, eCLWi, ewp7Y, eWUI3,
+	eJ0yx, eGlLb, ecrhe, e3Y43, ehjdV, e2Ufb, eXmNB, e6c4P, eksa2,
+	eCyNa, eNZRY, eOvaG,
+	eeOub, e0Oa2, eSMt9, e3nPZ, efEGk, ePN55, eJvDw, eHF24, ePEJj, e5hxf, euFgv,
+	ekEeA, emeDK, ejpV7, eEiSL, eSs7f, eabVl, eXptB, ecIWo, eS9UM, eSbYv, eStRq,
+	ets1Q,
+	ea8il, ePE6e, eZtaA, es4ES,
+	ejwU6, el1Ei, edZOp, ea7My,
+	emcHd, eupDG, eKWTb, eIRq4,
+	eEUBO, e15gG, eRRWv, eCLCY,
+	eMfLZ,
+	eENRl,
+	eH6oT, e0HjP, ei3Cm,
+	eFuRv,
+	eEaNs, eXSP3, eNzGz, ec6pr, eH0hn, eHz8z,
+	e0gw9, eY4ln, eSkIi,
+	e5Qiw, euac1,
+	eL3Ec,
+	evunP, ezfzD, eZmpz, eG52Y,
+	ex0BM, eW723, e2wMs, eV9gT,
+	eJnQE, ebLAy, epX8j, eDxDz,
+	eWEeY, eNfF4,
+	eFdnv,
+	eyanT,
+	euP5G,
+	eId9r,
+	e7JmX, eVjym, e4FMs,
+	eFaYs, eQ6wx, edZ08,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eyex1,
+	eJ69p, e2Qor,
+	e9Grh, ewRuz, enHY8,
+	ec8Ol, eux75, e3GSM, eMV68, eaUBd, efTdt,
+	eFQg1,
+	e5BeL, eRO1u, eyu6j, eOchv,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eJ6lH,
+	eOkKV, eJb8b, ezMF9,
+	eLNLl, eiIyN, eAECJ,
+	el4pw, eTZfR, ebeCQ,
+	eJRd9, eIrJ7, emtjM,
+	ePD1T, eLLT7, evmRT,
+	e08sP,
+	eOfYK, eCVAt, epjkU,
+	eKUWJ, e5t3p, eHNni, ecL3r, ekMjy, ebfk7, eYREn, eaK43, eqkA6, ei0y7, eqd6z, eIMYa, ewVUa, e8J80, eqmZn, enQoN, ezJw8, eW9xy,
+	ezNJr, eY9Jx, eWvx2, e4g1B, eHmpi, eN0dT,
+	e9X4i, eXtLa, eJjgp, eBz4w, eLlMB, eF5gy, eWosc, ePwil, eS8Li, e1luo, e5DLs, evQTH,
+	eQp6Y, eY050, eKw8E, euKsM, e3iyx, eELOm,
+	en6aA, esIHm, evSMs, eZnPm, eMoyP, eRLGu, er3Z0, eLaFD, eQeG3, ecs8s,
+	efx4k, eRX3D, eWCCN,
+	eaZMq, eeDkE, eBIKA, eyzzM, eTB6f, epOs0,
+	eO0BO, eQFTR,
+	eHbcC, e28bo, eS3hJ, etddv,
+	e1AMG, erewO, eZUr2,
+	ed96l, esu4u, exepl, epFvJ, eNSO1, eZYAK, esLCH, eciJx, elOni, eE5UC, eb6vP,
+	ep9kD, eYT2a,
+	epqui, e386w, eKFbU, ejpw9, eamq7, ecCu4, epv6g, eiXE8, eVYP0, eLVM1, eFJIY,
+	ew9Oh, eQ3A5, eLxwl, eJ0y5,
+	eTogg, eD312, epUHd,
+	eFwox, e9m2o, eX0Ch, e61Ay, euPFP, ehUc5,
+	eDdj8, egnH7, e1qH0,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eolNl, eY0c0, elK1e, ea7Pj, ertf2,
+	eAAaS, ez0ej, eKk6q, ezw6h, eLfN2, e9jCz, ep7wL, eDhOa, eiHVD, eZJX9, ex650,
+	erdRp, ebE7S, eMIvx, eAoNR, eg8g7,
+	eEMDc, eAtJv, eET2x, etZIi, eLE22, eVOu4, eNeeg, eq8t6, eBffU, eLn5d smithy.SchemaExtensions
+
+var iTCnI = n("CreateCredentialProvider")
+var iL4D5 = n("CreateCredentialProviderPool")
+var iCTcn = n("DeleteCredentialProvider")
+var imM3V = n("DeleteCredentialProviderPool")
+var iFkPP = n("GetCredentialProvider")
+var iaNvv = n("GetCredentialProviderPool")
+var i8exU = n("ListCredentialProviderPools")
+var i5Hz8 = n("ListCredentialProviders")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iJgOu = n("UpdateCredentialProvider")
+var in7rV = n("UpdateCredentialProviderPool")
+var iePfC = n("AWSTesseraControlPlane")
+var irhKV = n("AccessDeniedException")
+var ikBVA = n("AccessDeniedReason")
+var iSvTL = n("ActorTokenContent")
+var imrHe = n("AllowedGrantTypes")
+var iedPe = n("AllowedSessionBindingUrls")
+var ifvLd = n("ApiKey")
+var i5461 = n("ApiKeyCredentialProviderConfigurationInput")
+var iEAXB = n("ApiKeyCredentialProviderConfigurationOutput")
+var iaKvd = n("ApiKeySecretInput")
+var iIYTJ = n("ApiKeySecretOutput")
+var iDVor = n("AtlassianOAuthConfigurationInput")
+var iIdS9 = n("AtlassianOAuthConfigurationOutput")
+var i9hBh = n("AuthorizationServerMetadata")
+var ijgKt = n("AuthorizationServerUrl")
+var ibfNG = n("CallbackUrl")
+var iAtho = n("CallbackUrls")
+var iOOPV = n("ClientAuthenticationConfigurationInput")
+var idezp = n("ClientAuthenticationConfigurationOutput")
+var iMKbY = n("ClientAuthenticationMethod")
+var iMLTc = n("ClientId")
+var iZJia = n("ClientSecret")
+var idRAj = n("ClientSecretInput")
+var iUU4Q = n("ClientSecretSource")
+var iMQq9 = n("ClientToken")
+var iPUiN = n("CognitoOAuthConfigurationInput")
+var isFW3 = n("CognitoOAuthConfigurationOutput")
+var iIHLC = n("CognitoRegion")
+var irXRE = n("ConflictException")
+var ie7bz = n("ConflictExceptionReason")
+var i6fzj = n("CredentialBrokerSelfSubjectTokenSource")
+var iITZF = n("CredentialProviderArn")
+var iKUKt = n("CredentialProviderConfigurationInput")
+var iLLHm = n("CredentialProviderConfigurationOutput")
+var icwMl = n("CredentialProviderId")
+var iTS0I = n("CredentialProviderIdentifier")
+var iihMh = n("CredentialProviderPoolArn")
+var i2uK2 = n("CredentialProviderPoolId")
+var iWSUw = n("CredentialProviderPoolIdentifier")
+var icHfn = n("CredentialProviderPoolSummaries")
+var iu7RC = n("CredentialProviderPoolSummary")
+var ids2I = n("CredentialProviderSummaries")
+var iy5wC = n("CredentialProviderSummary")
+var imP72 = n("CustomerManagedEncryption")
+var iiXkO = n("CustomOAuthConfigurationInput")
+var irQYl = n("CustomOAuthConfigurationOutput")
+var iqoCh = n("DiscoveryUrl")
+var iNS4F = n("EncryptionConfiguration")
+var imFWk = n("EncryptionSource")
+var illCw = n("GithubOAuthConfigurationInput")
+var idVyS = n("GithubOAuthConfigurationOutput")
+var iuvRo = n("GoogleOAuthConfigurationInput")
+var iFoZo = n("GoogleOAuthConfigurationOutput")
+var iG8vX = n("GrantType")
+var iuCAn = n("IdcInstanceArn")
+var iKj5w = n("IdentityCenterApplicationArn")
+var iHks5 = n("IdentityCenterConfiguration")
+var i8Ysf = n("IdentityCenterUpdate")
+var iIxYi = n("InstanceUrl")
+var iw1MU = n("InternalServerException")
+var iBctP = n("KmsKeyIdentifier")
+var i6Z3n = n("LinkedinOAuthConfigurationInput")
+var inUTK = n("LinkedinOAuthConfigurationOutput")
+var iSgGK = n("MicrosoftOAuthConfigurationInput")
+var iQQ50 = n("MicrosoftOAuthConfigurationOutput")
+var iphd3 = n("NameFilter")
+var iuxac = n("OAuthCredentialProviderConfigurationInput")
+var iJ0yx = n("OAuthCredentialProviderConfigurationOutput")
+var iCyNa = n("OAuthDiscovery")
+var ieOub = n("OAuthVendorConfigurationInput")
+var ikEeA = n("OAuthVendorConfigurationOutput")
+var its1Q = n("OktaDomain")
+var ia8il = n("OktaOAuthConfigurationInput")
+var ijwU6 = n("OktaOAuthConfigurationOutput")
+var imcHd = n("OnBehalfOfTokenExchangeConfigurationInput")
+var iEUBO = n("OnBehalfOfTokenExchangeConfigurationOutput")
+var iMfLZ = n("PaginationToken")
+var iENRl = n("PoolName")
+var iH6oT = n("ProviderEncryptionConfiguration")
+var iFuRv = n("ProviderName")
+var iEaNs = n("ProviderStatus")
+var i0gw9 = n("ProviderType")
+var i5Qiw = n("ProviderTypeFilter")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var ix0BM = n("SalesforceOAuthConfigurationInput")
+var iJnQE = n("SalesforceOAuthConfigurationOutput")
+var iWEeY = n("ScopeList")
+var iFdnv = n("ScopeType")
+var iyanT = n("SecretArn")
+var iuP5G = n("SecretId")
+var iId9r = n("SecretJsonKey")
+var i7JmX = n("SecretReference")
+var iFaYs = n("SecretSource")
+var i0a0b = n("ServiceQuotaExceededException")
+var iyex1 = n("SessionBindingUrl")
+var iJ69p = n("SlackOAuthConfigurationInput")
+var i9Grh = n("SlackOAuthConfigurationOutput")
+var ic8Ol = n("Status")
+var iFQg1 = n("StatusReason")
+var i5BeL = n("SubjectTokenSourceConfiguration")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iJ6lH = n("TenantId")
+var iOkKV = n("ThrottlingException")
+var iLNLl = n("TokenExchangeActorConfigurationInput")
+var il4pw = n("TokenExchangeActorConfigurationOutput")
+var iJRd9 = n("TokenExchangeRequesterConfigurationInput")
+var iPD1T = n("TokenExchangeRequesterConfigurationOutput")
+var i08sP = n("UserPoolId")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var izNJr = n("CreateCredentialProviderRequest")
+var i9X4i = n("CreateCredentialProviderResponse")
+var iQp6Y = n("CreateCredentialProviderPoolRequest")
+var in6aA = n("CreateCredentialProviderPoolResponse")
+var ifx4k = n("DeleteCredentialProviderRequest")
+var iaZMq = n("DeleteCredentialProviderResponse")
+var iO0BO = n("DeleteCredentialProviderPoolRequest")
+var iHbcC = n("DeleteCredentialProviderPoolResponse")
+var i1AMG = n("GetCredentialProviderRequest")
+var id96l = n("GetCredentialProviderResponse")
+var ip9kD = n("GetCredentialProviderPoolRequest")
+var ipqui = n("GetCredentialProviderPoolResponse")
+var iw9Oh = n("ListCredentialProviderPoolsRequest")
+var iTogg = n("ListCredentialProviderPoolsResponse")
+var iFwox = n("ListCredentialProvidersRequest")
+var iDdj8 = n("ListCredentialProvidersResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iolNl = n("UpdateCredentialProviderRequest")
+var iAAaS = n("UpdateCredentialProviderResponse")
+var irdRp = n("UpdateCredentialProviderPoolRequest")
+var iEMDc = n("UpdateCredentialProviderPoolResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateCredentialProvider",
 	Code: 202}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateCredentialProviderPool",
 	Code: 202}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteCredentialProvider",
 	Code: 202}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteCredentialProviderPool",
 	Code: 202}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetCredentialProvider",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetCredentialProviderPool",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListCredentialProviderPools",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListCredentialProviders",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListTagsForResource",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/TagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UntagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateCredentialProvider",
 	Code: 202}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateCredentialProviderPool",
 	Code: 202}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message, &sAccessDeniedException_reason}}
-var mAccessDeniedReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedReason_SECRET_ACCESS_DENIED, &sAccessDeniedReason_IDENTITY_CENTER_ACCESS_DENIED, &sAccessDeniedReason_KMS_KEY_ACCESS_DENIED, &sAccessDeniedReason_IDENTITY_CENTER_GRANT_MISSING, &sAccessDeniedReason_IDENTITY_CENTER_SESSION_EXPIRED, &sAccessDeniedReason_EXTERNAL_IDP_INVALID_REQUEST, &sAccessDeniedReason_EXTERNAL_IDP_INVALID_CLIENT, &sAccessDeniedReason_EXTERNAL_IDP_UNAUTHORIZED_CLIENT, &sAccessDeniedReason_EXTERNAL_IDP_INVALID_GRANT, &sAccessDeniedReason_EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE, &sAccessDeniedReason_EXTERNAL_IDP_INVALID_SCOPE, &sAccessDeniedReason_EXTERNAL_IDP_INVALID_TARGET, &sAccessDeniedReason_EXTERNAL_IDP_REQUEST_DENIED, &sAccessDeniedReason_IDENTITY_CENTER_SESSION_ACCESS_DENIED, &sAccessDeniedReason_SESSION_BINDING_IDENTITY_MISMATCH, &sAccessDeniedReason_SUBJECT_TOKEN_MISSING}, Hash: &hAccessDeniedReason}
-var mActorTokenContent = smithy.SchemaMembers{List: []*smithy.Schema{&sActorTokenContent_NONE, &sActorTokenContent_M2M}}
-var m_AllowedGrantTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_AllowedGrantTypes_member}}
-var m_AllowedSessionBindingUrls = smithy.SchemaMembers{List: []*smithy.Schema{&s_AllowedSessionBindingUrls_member}}
-var mApiKeyCredentialProviderConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sApiKeyCredentialProviderConfigurationInput_apiKeySecretInput}}
-var mApiKeyCredentialProviderConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sApiKeyCredentialProviderConfigurationOutput_apiKeySecretOutput}}
-var mApiKeySecretInput = smithy.SchemaMembers{List: []*smithy.Schema{&sApiKeySecretInput_apiKey, &sApiKeySecretInput_apiKeySecretReference}}
-var mApiKeySecretOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sApiKeySecretOutput_apiKeySecretArn, &sApiKeySecretOutput_apiKeySecretSource, &sApiKeySecretOutput_apiKeySecretJsonKey}}
-var mAtlassianOAuthConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAtlassianOAuthConfigurationInput_clientAuthenticationConfiguration}}
-var mAtlassianOAuthConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAtlassianOAuthConfigurationOutput_oauthDiscovery, &sAtlassianOAuthConfigurationOutput_clientAuthenticationConfiguration}}
-var mAuthorizationServerMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthorizationServerMetadata_issuer, &sAuthorizationServerMetadata_tokenEndpoint, &sAuthorizationServerMetadata_authorizationEndpoint}}
-var m_CallbackUrls = smithy.SchemaMembers{List: []*smithy.Schema{&s_CallbackUrls_member}}
-var mClientAuthenticationConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sClientAuthenticationConfigurationInput_clientAuthenticationMethod, &sClientAuthenticationConfigurationInput_clientId, &sClientAuthenticationConfigurationInput_clientSecret}}
-var mClientAuthenticationConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sClientAuthenticationConfigurationOutput_clientAuthenticationMethod, &sClientAuthenticationConfigurationOutput_clientId, &sClientAuthenticationConfigurationOutput_clientSecretArn, &sClientAuthenticationConfigurationOutput_clientSecretJsonKey, &sClientAuthenticationConfigurationOutput_clientSecretSource}}
-var mClientAuthenticationMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sClientAuthenticationMethod_CLIENT_SECRET_BASIC, &sClientAuthenticationMethod_CLIENT_SECRET_POST, &sClientAuthenticationMethod_NONE}}
-var mClientSecretInput = smithy.SchemaMembers{List: []*smithy.Schema{&sClientSecretInput_clientSecret, &sClientSecretInput_clientSecretReference}}
-var mClientSecretSource = smithy.SchemaMembers{List: []*smithy.Schema{&sClientSecretSource_MANAGED, &sClientSecretSource_EXTERNAL}}
-var mCognitoOAuthConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCognitoOAuthConfigurationInput_clientAuthenticationConfiguration, &sCognitoOAuthConfigurationInput_userPoolId, &sCognitoOAuthConfigurationInput_cognitoRegion, &sCognitoOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration}}
-var mCognitoOAuthConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCognitoOAuthConfigurationOutput_oauthDiscovery, &sCognitoOAuthConfigurationOutput_clientAuthenticationConfiguration, &sCognitoOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType, &sConflictException_reason}}
-var mConflictExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictExceptionReason_RESOURCE_ALREADY_EXISTS, &sConflictExceptionReason_CONCURRENT_MODIFICATION, &sConflictExceptionReason_RESOURCE_STATE_CONFLICT, &sConflictExceptionReason_KEY_TRANSITION_IN_PROGRESS, &sConflictExceptionReason_SESSION_STATE_CONFLICT}}
-var mCredentialProviderConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCredentialProviderConfigurationInput_oauthConfiguration, &sCredentialProviderConfigurationInput_apiKeyConfiguration}}
-var mCredentialProviderConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCredentialProviderConfigurationOutput_oauthConfiguration, &sCredentialProviderConfigurationOutput_apiKeyConfiguration}}
-var m_CredentialProviderPoolSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_CredentialProviderPoolSummaries_member}}
-var mCredentialProviderPoolSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCredentialProviderPoolSummary_credentialProviderPoolArn, &sCredentialProviderPoolSummary_credentialProviderPoolId, &sCredentialProviderPoolSummary_name, &sCredentialProviderPoolSummary_status, &sCredentialProviderPoolSummary_createdAt, &sCredentialProviderPoolSummary_updatedAt}}
-var m_CredentialProviderSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_CredentialProviderSummaries_member}}
-var mCredentialProviderSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCredentialProviderSummary_credentialProviderArn, &sCredentialProviderSummary_credentialProviderId, &sCredentialProviderSummary_credentialProviderPoolId, &sCredentialProviderSummary_name, &sCredentialProviderSummary_providerType, &sCredentialProviderSummary_status, &sCredentialProviderSummary_statusReason, &sCredentialProviderSummary_createdAt, &sCredentialProviderSummary_updatedAt}, Hash: &hCredentialProviderSummary}
-var mCustomerManagedEncryption = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerManagedEncryption_kmsKeyIdentifier}}
-var mCustomOAuthConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomOAuthConfigurationInput_clientAuthenticationConfiguration, &sCustomOAuthConfigurationInput_oauthDiscovery, &sCustomOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration}}
-var mCustomOAuthConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomOAuthConfigurationOutput_oauthDiscovery, &sCustomOAuthConfigurationOutput_clientAuthenticationConfiguration, &sCustomOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_customerManaged, &sEncryptionConfiguration_serviceManaged}}
-var mEncryptionSource = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionSource_INHERITED, &sEncryptionSource_PROVIDER_OVERRIDE}}
-var mGithubOAuthConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGithubOAuthConfigurationInput_clientAuthenticationConfiguration}}
-var mGithubOAuthConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGithubOAuthConfigurationOutput_oauthDiscovery, &sGithubOAuthConfigurationOutput_clientAuthenticationConfiguration}}
-var mGoogleOAuthConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGoogleOAuthConfigurationInput_clientAuthenticationConfiguration}}
-var mGoogleOAuthConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGoogleOAuthConfigurationOutput_oauthDiscovery, &sGoogleOAuthConfigurationOutput_clientAuthenticationConfiguration}}
-var mGrantType = smithy.SchemaMembers{List: []*smithy.Schema{&sGrantType_CLIENT_CREDENTIALS, &sGrantType_TOKEN_EXCHANGE, &sGrantType_JWT_AUTHORIZATION_GRANT, &sGrantType_AUTHORIZATION_CODE}}
-var mIdentityCenterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenterConfiguration_idcInstanceArn}}
-var mIdentityCenterUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenterUpdate_associate, &sIdentityCenterUpdate_disassociate}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mLinkedinOAuthConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkedinOAuthConfigurationInput_clientAuthenticationConfiguration}}
-var mLinkedinOAuthConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkedinOAuthConfigurationOutput_oauthDiscovery, &sLinkedinOAuthConfigurationOutput_clientAuthenticationConfiguration}}
-var mMicrosoftOAuthConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrosoftOAuthConfigurationInput_clientAuthenticationConfiguration, &sMicrosoftOAuthConfigurationInput_tenantId, &sMicrosoftOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration}}
-var mMicrosoftOAuthConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrosoftOAuthConfigurationOutput_oauthDiscovery, &sMicrosoftOAuthConfigurationOutput_clientAuthenticationConfiguration, &sMicrosoftOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration}}
-var mOAuthCredentialProviderConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sOAuthCredentialProviderConfigurationInput_allowedGrantTypes, &sOAuthCredentialProviderConfigurationInput_vendorConfigurationInput, &sOAuthCredentialProviderConfigurationInput_allowedSessionBindingUrls, &sOAuthCredentialProviderConfigurationInput_providerEncryptionConfiguration}}
-var mOAuthCredentialProviderConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sOAuthCredentialProviderConfigurationOutput_allowedGrantTypes, &sOAuthCredentialProviderConfigurationOutput_vendorConfigurationOutput, &sOAuthCredentialProviderConfigurationOutput_encryptionConfiguration, &sOAuthCredentialProviderConfigurationOutput_encryptionSource, &sOAuthCredentialProviderConfigurationOutput_identityCenterApplicationArn, &sOAuthCredentialProviderConfigurationOutput_idcInstanceArn, &sOAuthCredentialProviderConfigurationOutput_allowedSessionBindingUrls, &sOAuthCredentialProviderConfigurationOutput_callbackUrls}}
-var mOAuthDiscovery = smithy.SchemaMembers{List: []*smithy.Schema{&sOAuthDiscovery_discoveryUrl, &sOAuthDiscovery_authorizationServerMetadata}}
-var mOAuthVendorConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sOAuthVendorConfigurationInput_githubConfiguration, &sOAuthVendorConfigurationInput_googleConfiguration, &sOAuthVendorConfigurationInput_cognitoConfiguration, &sOAuthVendorConfigurationInput_microsoftConfiguration, &sOAuthVendorConfigurationInput_atlassianConfiguration, &sOAuthVendorConfigurationInput_oktaConfiguration, &sOAuthVendorConfigurationInput_slackConfiguration, &sOAuthVendorConfigurationInput_salesforceConfiguration, &sOAuthVendorConfigurationInput_linkedinConfiguration, &sOAuthVendorConfigurationInput_customConfiguration}, Hash: &hOAuthVendorConfigurationInput}
-var mOAuthVendorConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sOAuthVendorConfigurationOutput_githubConfiguration, &sOAuthVendorConfigurationOutput_googleConfiguration, &sOAuthVendorConfigurationOutput_cognitoConfiguration, &sOAuthVendorConfigurationOutput_microsoftConfiguration, &sOAuthVendorConfigurationOutput_atlassianConfiguration, &sOAuthVendorConfigurationOutput_oktaConfiguration, &sOAuthVendorConfigurationOutput_slackConfiguration, &sOAuthVendorConfigurationOutput_salesforceConfiguration, &sOAuthVendorConfigurationOutput_linkedinConfiguration, &sOAuthVendorConfigurationOutput_customConfiguration}, Hash: &hOAuthVendorConfigurationOutput}
-var mOktaOAuthConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sOktaOAuthConfigurationInput_clientAuthenticationConfiguration, &sOktaOAuthConfigurationInput_oktaDomain, &sOktaOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration}}
-var mOktaOAuthConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sOktaOAuthConfigurationOutput_oauthDiscovery, &sOktaOAuthConfigurationOutput_clientAuthenticationConfiguration, &sOktaOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration}}
-var mOnBehalfOfTokenExchangeConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sOnBehalfOfTokenExchangeConfigurationInput_subjectTokenSource, &sOnBehalfOfTokenExchangeConfigurationInput_tokenExchangeActorConfiguration, &sOnBehalfOfTokenExchangeConfigurationInput_tokenExchangeRequesterConfiguration}}
-var mOnBehalfOfTokenExchangeConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sOnBehalfOfTokenExchangeConfigurationOutput_subjectTokenSource, &sOnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeActorConfiguration, &sOnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeRequesterConfiguration}}
-var mProviderEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderEncryptionConfiguration_customerManaged, &sProviderEncryptionConfiguration_inheritFromPool}}
-var mProviderStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderStatus_CREATING, &sProviderStatus_UPDATING, &sProviderStatus_DELETING, &sProviderStatus_READY, &sProviderStatus_FAILED}}
-var mProviderType = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderType_OAUTH, &sProviderType_API_KEY}}
-var m_ProviderTypeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProviderTypeFilter_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mSalesforceOAuthConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSalesforceOAuthConfigurationInput_clientAuthenticationConfiguration, &sSalesforceOAuthConfigurationInput_instanceUrl, &sSalesforceOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration}}
-var mSalesforceOAuthConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSalesforceOAuthConfigurationOutput_oauthDiscovery, &sSalesforceOAuthConfigurationOutput_clientAuthenticationConfiguration, &sSalesforceOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration}}
-var m_ScopeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScopeList_member}}
-var mSecretReference = smithy.SchemaMembers{List: []*smithy.Schema{&sSecretReference_secretId, &sSecretReference_jsonKey}}
-var mSecretSource = smithy.SchemaMembers{List: []*smithy.Schema{&sSecretSource_MANAGED, &sSecretSource_EXTERNAL}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mSlackOAuthConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSlackOAuthConfigurationInput_clientAuthenticationConfiguration}}
-var mSlackOAuthConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSlackOAuthConfigurationOutput_oauthDiscovery, &sSlackOAuthConfigurationOutput_clientAuthenticationConfiguration}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_CREATING, &sStatus_UPDATING, &sStatus_DELETING, &sStatus_READY, &sStatus_FAILED}}
-var mSubjectTokenSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSubjectTokenSourceConfiguration_iamIdentityCenter, &sSubjectTokenSourceConfiguration_credentialProvider, &sSubjectTokenSourceConfiguration_credentialProviderSelf}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mTokenExchangeActorConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTokenExchangeActorConfigurationInput_actorTokenContent, &sTokenExchangeActorConfigurationInput_actorTokenScopes}}
-var mTokenExchangeActorConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sTokenExchangeActorConfigurationOutput_actorTokenContent, &sTokenExchangeActorConfigurationOutput_actorTokenScopes}}
-var mTokenExchangeRequesterConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTokenExchangeRequesterConfigurationInput_requesterClientAuthenticationConfiguration, &sTokenExchangeRequesterConfigurationInput_noClient}}
-var mTokenExchangeRequesterConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sTokenExchangeRequesterConfigurationOutput_requesterClientAuthenticationConfiguration, &sTokenExchangeRequesterConfigurationOutput_noClient}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_MISSING_REQUIRED_FIELD, &sValidationExceptionReason_INVALID_FIELD_VALUE, &sValidationExceptionReason_INVALID_SECRET_REFERENCE, &sValidationExceptionReason_FIELD_COMBINATION_INVALID, &sValidationExceptionReason_UNSUPPORTED_CONFIGURATION, &sValidationExceptionReason_IMMUTABLE_FIELD_CHANGE, &sValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH, &sValidationExceptionReason_INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE, &sValidationExceptionReason_KMS_KEY_NOT_FOUND, &sValidationExceptionReason_KMS_KEY_DISABLED, &sValidationExceptionReason_KMS_KEY_INVALID_STATE, &sValidationExceptionReason_KMS_KEY_INVALID_USAGE, &sValidationExceptionReason_INVALID_DISCOVERY_METADATA, &sValidationExceptionReason_INVALID_IDP_RESPONSE, &sValidationExceptionReason_SESSION_BINDING_URL_NOT_ALLOWED, &sValidationExceptionReason_GRANT_TYPE_NOT_ALLOWED, &sValidationExceptionReason_EXTERNAL_IDP_UNAVAILABLE}, Hash: &hValidationExceptionReason}
-var mCreateCredentialProviderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCredentialProviderRequest_credentialProviderPoolIdentifier, &sCreateCredentialProviderRequest_name, &sCreateCredentialProviderRequest_clientToken, &sCreateCredentialProviderRequest_providerConfigurationInput, &sCreateCredentialProviderRequest_tags}}
-var mCreateCredentialProviderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCredentialProviderResponse_credentialProviderArn, &sCreateCredentialProviderResponse_credentialProviderId, &sCreateCredentialProviderResponse_credentialProviderPoolId, &sCreateCredentialProviderResponse_name, &sCreateCredentialProviderResponse_providerType, &sCreateCredentialProviderResponse_status, &sCreateCredentialProviderResponse_providerConfiguration, &sCreateCredentialProviderResponse_statusReason, &sCreateCredentialProviderResponse_createdAt, &sCreateCredentialProviderResponse_updatedAt, &sCreateCredentialProviderResponse_tags}, Hash: &hCreateCredentialProviderResponse}
-var mCreateCredentialProviderPoolRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCredentialProviderPoolRequest_name, &sCreateCredentialProviderPoolRequest_clientToken, &sCreateCredentialProviderPoolRequest_encryptionConfiguration, &sCreateCredentialProviderPoolRequest_identityCenterConfiguration, &sCreateCredentialProviderPoolRequest_tags}}
-var mCreateCredentialProviderPoolResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCredentialProviderPoolResponse_credentialProviderPoolArn, &sCreateCredentialProviderPoolResponse_credentialProviderPoolId, &sCreateCredentialProviderPoolResponse_name, &sCreateCredentialProviderPoolResponse_status, &sCreateCredentialProviderPoolResponse_encryptionConfiguration, &sCreateCredentialProviderPoolResponse_identityCenterConfiguration, &sCreateCredentialProviderPoolResponse_identityCenterApplicationArn, &sCreateCredentialProviderPoolResponse_createdAt, &sCreateCredentialProviderPoolResponse_updatedAt}, Hash: &hCreateCredentialProviderPoolResponse}
-var mDeleteCredentialProviderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCredentialProviderRequest_credentialProviderPoolIdentifier, &sDeleteCredentialProviderRequest_credentialProviderIdentifier}}
-var mDeleteCredentialProviderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCredentialProviderResponse_credentialProviderArn, &sDeleteCredentialProviderResponse_credentialProviderId, &sDeleteCredentialProviderResponse_credentialProviderPoolId, &sDeleteCredentialProviderResponse_providerType, &sDeleteCredentialProviderResponse_status}}
-var mDeleteCredentialProviderPoolRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCredentialProviderPoolRequest_credentialProviderPoolIdentifier}}
-var mDeleteCredentialProviderPoolResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCredentialProviderPoolResponse_credentialProviderPoolArn, &sDeleteCredentialProviderPoolResponse_credentialProviderPoolId, &sDeleteCredentialProviderPoolResponse_status}}
-var mGetCredentialProviderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCredentialProviderRequest_credentialProviderPoolIdentifier, &sGetCredentialProviderRequest_credentialProviderIdentifier}}
-var mGetCredentialProviderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCredentialProviderResponse_credentialProviderArn, &sGetCredentialProviderResponse_credentialProviderId, &sGetCredentialProviderResponse_credentialProviderPoolId, &sGetCredentialProviderResponse_name, &sGetCredentialProviderResponse_providerType, &sGetCredentialProviderResponse_status, &sGetCredentialProviderResponse_providerConfiguration, &sGetCredentialProviderResponse_statusReason, &sGetCredentialProviderResponse_createdAt, &sGetCredentialProviderResponse_updatedAt}, Hash: &hGetCredentialProviderResponse}
-var mGetCredentialProviderPoolRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCredentialProviderPoolRequest_credentialProviderPoolIdentifier}}
-var mGetCredentialProviderPoolResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCredentialProviderPoolResponse_credentialProviderPoolArn, &sGetCredentialProviderPoolResponse_credentialProviderPoolId, &sGetCredentialProviderPoolResponse_name, &sGetCredentialProviderPoolResponse_status, &sGetCredentialProviderPoolResponse_encryptionConfiguration, &sGetCredentialProviderPoolResponse_identityCenterConfiguration, &sGetCredentialProviderPoolResponse_identityCenterApplicationArn, &sGetCredentialProviderPoolResponse_statusReason, &sGetCredentialProviderPoolResponse_createdAt, &sGetCredentialProviderPoolResponse_updatedAt}, Hash: &hGetCredentialProviderPoolResponse}
-var mListCredentialProviderPoolsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCredentialProviderPoolsRequest_nameContains, &sListCredentialProviderPoolsRequest_nextToken, &sListCredentialProviderPoolsRequest_maxResults}}
-var mListCredentialProviderPoolsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCredentialProviderPoolsResponse_items, &sListCredentialProviderPoolsResponse_nextToken}}
-var mListCredentialProvidersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCredentialProvidersRequest_credentialProviderPoolIdentifier, &sListCredentialProvidersRequest_nameContains, &sListCredentialProvidersRequest_providerTypes, &sListCredentialProvidersRequest_maxResults, &sListCredentialProvidersRequest_nextToken}}
-var mListCredentialProvidersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCredentialProvidersResponse_items, &sListCredentialProvidersResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateCredentialProviderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCredentialProviderRequest_credentialProviderPoolIdentifier, &sUpdateCredentialProviderRequest_credentialProviderIdentifier, &sUpdateCredentialProviderRequest_name, &sUpdateCredentialProviderRequest_providerConfigurationInput}}
-var mUpdateCredentialProviderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCredentialProviderResponse_credentialProviderArn, &sUpdateCredentialProviderResponse_credentialProviderId, &sUpdateCredentialProviderResponse_credentialProviderPoolId, &sUpdateCredentialProviderResponse_name, &sUpdateCredentialProviderResponse_providerType, &sUpdateCredentialProviderResponse_status, &sUpdateCredentialProviderResponse_providerConfiguration, &sUpdateCredentialProviderResponse_statusReason, &sUpdateCredentialProviderResponse_createdAt, &sUpdateCredentialProviderResponse_updatedAt}, Hash: &hUpdateCredentialProviderResponse}
-var mUpdateCredentialProviderPoolRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCredentialProviderPoolRequest_credentialProviderPoolIdentifier, &sUpdateCredentialProviderPoolRequest_name, &sUpdateCredentialProviderPoolRequest_encryptionConfiguration, &sUpdateCredentialProviderPoolRequest_identityCenterUpdate}}
-var mUpdateCredentialProviderPoolResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCredentialProviderPoolResponse_credentialProviderPoolArn, &sUpdateCredentialProviderPoolResponse_credentialProviderPoolId, &sUpdateCredentialProviderPoolResponse_name, &sUpdateCredentialProviderPoolResponse_status, &sUpdateCredentialProviderPoolResponse_encryptionConfiguration, &sUpdateCredentialProviderPoolResponse_identityCenterConfiguration, &sUpdateCredentialProviderPoolResponse_identityCenterApplicationArn, &sUpdateCredentialProviderPoolResponse_createdAt, &sUpdateCredentialProviderPoolResponse_updatedAt}, Hash: &hUpdateCredentialProviderPoolResponse}
+var mrhKV = l(&seVOu, &sJlvb)
+var mkBVA = lh(&hkBVA, &sR9MS, &sI0AQ, &saWaR, &sUHn2, &sdSfP, &sR3uY, &s5EU0, &syAsm, &s7sK5, &sY48E, &sFjEn, &sMOAx, &sunsj, &sbeLN, &suCAa, &sBjjY)
+var mSvTL = l(&sHHlW, &swPHa)
+var mmrHe = l(&sAemO)
+var medPe = l(&szOv6)
+var m5461 = l(&scqsk)
+var mEAXB = l(&s40dn)
+var maKvd = l(&siHEn, &sOFJL)
+var mIYTJ = l(&s2toc, &sBUUM, &siBft)
+var mDVor = l(&silTC)
+var mIdS9 = l(&sVchJ, &slRkn)
+var m9hBh = l(&sDnYw, &sKtDt, &sVqiK)
+var mAtho = l(&sRGkK)
+var mOOPV = l(&sqlar, &s7sDe, &s3lRE)
+var mdezp = l(&sR9ev, &sFiiy, &s428R, &sKub3, &s7INP)
+var mMKbY = l(&sc7iD, &sCGIa, &scjKU)
+var mdRAj = l(&sah4U, &sPsuZ)
+var mUU4Q = l(&sYDRT, &secXv)
+var mPUiN = l(&sGtrQ, &sZsS1, &shiKU, &s4Tva)
+var msFW3 = l(&sMgIm, &sbGbo, &sea04)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn, &sjEja)
+var me7bz = l(&sCgni, &sJV2X, &sjXQU, &st5Pj, &sOH2z)
+var mKUKt = l(&sNQEh, &sPhqj)
+var mLLHm = l(&sqNg9, &szWe1)
+var mcHfn = l(&sSHK6)
+var mu7RC = l(&sFBpK, &scOvH, &sC3x6, &sky97, &szL9Y, &sYOKD)
+var mds2I = l(&s1Sfl)
+var my5wC = lh(&hy5wC, &sCKbb, &sdJQE, &sk377, &soZEF, &sKYQu, &spvEF, &sL1qN, &silfi, &s3Mtu)
+var mmP72 = l(&sDvAx)
+var miXkO = l(&s3Z5s, &sXrem, &sTb4k)
+var mrQYl = l(&sU6qi, &sUSD9, &sNNyI)
+var mNS4F = l(&sbpjz, &sgkdZ)
+var mmFWk = l(&sTzKH, &snE6t)
+var mllCw = l(&sXByd)
+var mdVyS = l(&sMooH, &sFi3r)
+var muvRo = l(&sanc0)
+var mFoZo = l(&sU7S6, &svVFm)
+var mG8vX = l(&sGLS3, &s5gmq, &shEb5, &sdNhv)
+var mHks5 = l(&sH5k8)
+var m8Ysf = l(&s8e46, &s4WeN)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var m6Z3n = l(&sXQUv)
+var mnUTK = l(&snNfH, &sJxaL)
+var mSgGK = l(&s53HH, &sN4hE, &sKcK1)
+var mQQ50 = l(&suGMB, &sNinu, &ssTNt)
+var muxac = l(&sQYIU, &sCLWi, &swp7Y, &sWUI3)
+var mJ0yx = l(&sGlLb, &scrhe, &s3Y43, &shjdV, &s2Ufb, &sXmNB, &s6c4P, &sksa2)
+var mCyNa = l(&sNZRY, &sOvaG)
+var meOub = lh(&heOub, &s0Oa2, &sSMt9, &s3nPZ, &sfEGk, &sPN55, &sJvDw, &sHF24, &sPEJj, &s5hxf, &suFgv)
+var mkEeA = lh(&hkEeA, &smeDK, &sjpV7, &sEiSL, &sSs7f, &sabVl, &sXptB, &scIWo, &sS9UM, &sSbYv, &sStRq)
+var ma8il = l(&sPE6e, &sZtaA, &ss4ES)
+var mjwU6 = l(&sl1Ei, &sdZOp, &sa7My)
+var mmcHd = l(&supDG, &sKWTb, &sIRq4)
+var mEUBO = l(&s15gG, &sRRWv, &sCLCY)
+var mH6oT = l(&s0HjP, &si3Cm)
+var mEaNs = l(&sXSP3, &sNzGz, &sc6pr, &sH0hn, &sHz8z)
+var m0gw9 = l(&sY4ln, &sSkIi)
+var m5Qiw = l(&suac1)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mx0BM = l(&sW723, &s2wMs, &sV9gT)
+var mJnQE = l(&sbLAy, &spX8j, &sDxDz)
+var mWEeY = l(&sNfF4)
+var m7JmX = l(&sVjym, &s4FMs)
+var mFaYs = l(&sQ6wx, &sdZ08)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mJ69p = l(&s2Qor)
+var m9Grh = l(&swRuz, &snHY8)
+var mc8Ol = l(&sux75, &s3GSM, &sMV68, &saUBd, &sfTdt)
+var m5BeL = l(&sRO1u, &syu6j, &sOchv)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b, &szMF9)
+var mLNLl = l(&siIyN, &sAECJ)
+var ml4pw = l(&sTZfR, &sbeCQ)
+var mJRd9 = l(&sIrJ7, &smtjM)
+var mPD1T = l(&sLLT7, &svmRT)
+var mOfYK = l(&sCVAt, &spjkU)
+var mKUWJ = lh(&hKUWJ, &s5t3p, &sHNni, &scL3r, &skMjy, &sbfk7, &sYREn, &saK43, &sqkA6, &si0y7, &sqd6z, &sIMYa, &swVUa, &s8J80, &sqmZn, &snQoN, &szJw8, &sW9xy)
+var mzNJr = l(&sY9Jx, &sWvx2, &s4g1B, &sHmpi, &sN0dT)
+var m9X4i = lh(&h9X4i, &sXtLa, &sJjgp, &sBz4w, &sLlMB, &sF5gy, &sWosc, &sPwil, &sS8Li, &s1luo, &s5DLs, &svQTH)
+var mQp6Y = l(&sY050, &sKw8E, &suKsM, &s3iyx, &sELOm)
+var mn6aA = lh(&hn6aA, &ssIHm, &svSMs, &sZnPm, &sMoyP, &sRLGu, &sr3Z0, &sLaFD, &sQeG3, &scs8s)
+var mfx4k = l(&sRX3D, &sWCCN)
+var maZMq = l(&seDkE, &sBIKA, &syzzM, &sTB6f, &spOs0)
+var mO0BO = l(&sQFTR)
+var mHbcC = l(&s28bo, &sS3hJ, &stddv)
+var m1AMG = l(&srewO, &sZUr2)
+var md96l = lh(&hd96l, &ssu4u, &sxepl, &spFvJ, &sNSO1, &sZYAK, &ssLCH, &sciJx, &slOni, &sE5UC, &sb6vP)
+var mp9kD = l(&sYT2a)
+var mpqui = lh(&hpqui, &s386w, &sKFbU, &sjpw9, &samq7, &scCu4, &spv6g, &siXE8, &sVYP0, &sLVM1, &sFJIY)
+var mw9Oh = l(&sQ3A5, &sLxwl, &sJ0y5)
+var mTogg = l(&sD312, &spUHd)
+var mFwox = l(&s9m2o, &sX0Ch, &s61Ay, &suPFP, &shUc5)
+var mDdj8 = l(&sgnH7, &s1qH0)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var molNl = l(&sY0c0, &slK1e, &sa7Pj, &srtf2)
+var mAAaS = lh(&hAAaS, &sz0ej, &sKk6q, &szw6h, &sLfN2, &s9jCz, &sp7wL, &sDhOa, &siHVD, &sZJX9, &sx650)
+var mrdRp = l(&sbE7S, &sMIvx, &sAoNR, &sg8g7)
+var mEMDc = lh(&hEMDc, &sAtJv, &sET2x, &stZIi, &sLE22, &sVOu4, &sNeeg, &sq8t6, &sBffU, &sLn5d)
 
-var hAccessDeniedReason = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hkBVA = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	8, 0, 0, 3, 0, 0, 1, 2, 6, 4, 0, 10, 0, 0, 0, 0, 7, 12, 0, 14, 16, 13, 15, 11,
 	0, 0, 0, 0, 9, 0, 5, 0,
 }}
-var hCredentialProviderSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hy5wC = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 8, 0, 0, 4, 0, 0, 9, 0, 0, 0, 0, 3, 0, 0, 1, 0, 0, 5, 0, 6, 7,
 	0, 0, 2, 0, 0, 0, 0, 0,
 }}
-var hOAuthVendorConfigurationInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var heOub = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 7, 0, 8, 0, 2, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 6, 10, 3, 1, 0,
 	0, 0, 0, 0, 0, 0, 0, 4,
 }}
-var hOAuthVendorConfigurationOutput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hkEeA = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 7, 0, 8, 0, 2, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 6, 10, 3, 1, 0,
 	0, 0, 0, 0, 0, 0, 0, 4,
 }}
-var hValidationExceptionReason = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hKUWJ = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	10, 0, 0, 0, 0, 0, 9, 8, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 4, 0, 0, 0, 1, 0,
 	13, 6, 0, 0, 0, 0, 0, 16, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0,
 	3, 0, 0, 0, 12, 0, 15, 17, 0, 5, 0, 0, 14, 0, 0, 0,
 }}
-var hCreateCredentialProviderResponse = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var h9X4i = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	5, 2, 0, 0, 7, 0, 4, 8, 0, 0, 0, 11, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6, 0, 0,
 	0, 0, 0, 10, 0, 0, 3, 9,
 }}
-var hCreateCredentialProviderPoolResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hn6aA = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 7, 0, 4, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 1, 0, 0, 0, 0, 0, 0,
 	0, 0, 6, 2, 0, 9, 0, 3,
 }}
-var hGetCredentialProviderResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hd96l = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 2, 0, 0, 6, 5, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 9, 0, 0, 0, 7, 0, 0, 0,
 	0, 0, 0, 3, 1, 10, 0, 4,
 }}
-var hGetCredentialProviderPoolResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hpqui = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 7, 0, 4, 0, 5, 0, 0, 0, 8, 0, 0, 0, 0, 0, 9, 1, 0, 0, 0, 0, 0, 0,
 	0, 0, 6, 2, 0, 10, 0, 3,
 }}
-var hUpdateCredentialProviderResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hAAaS = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 2, 0, 0, 6, 5, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 9, 0, 0, 0, 7, 0, 0, 0,
 	0, 0, 0, 3, 1, 10, 0, 4,
 }}
-var hUpdateCredentialProviderPoolResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hEMDc = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 7, 0, 4, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 1, 0, 0, 0, 0, 0, 0,
 	0, 0, 6, 2, 0, 9, 0, 3,
 }}
 
-var sCreateCredentialProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCredentialProvider, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateCredentialProvider})
-var sCreateCredentialProviderPool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCredentialProviderPool, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateCredentialProviderPool})
-var sDeleteCredentialProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCredentialProvider, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCredentialProvider})
-var sDeleteCredentialProviderPool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCredentialProviderPool, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCredentialProviderPool})
-var sGetCredentialProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCredentialProvider, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetCredentialProvider})
-var sGetCredentialProviderPool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCredentialProviderPool, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetCredentialProviderPool})
-var sListCredentialProviderPools = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCredentialProviderPools, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListCredentialProviderPools})
-var sListCredentialProviders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCredentialProviders, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListCredentialProviders})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCredentialProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCredentialProvider, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCredentialProvider})
-var sUpdateCredentialProviderPool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCredentialProviderPool, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCredentialProviderPool})
-var s_AWSTesseraControlPlane = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSTesseraControlPlane, Type: smithy.ShapeTypeService, Ext: &e_AWSTesseraControlPlane})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDeniedException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iAccessDeniedReason, Members: &mAccessDeniedReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedException_reason})
-var sAccessDeniedReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedReason, Members: &mAccessDeniedReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedReason})
-var sAccessDeniedReason_SECRET_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECRET_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_SECRET_ACCESS_DENIED})
-var sAccessDeniedReason_IDENTITY_CENTER_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY_CENTER_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_IDENTITY_CENTER_ACCESS_DENIED})
-var sAccessDeniedReason_KMS_KEY_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_KEY_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_KMS_KEY_ACCESS_DENIED})
-var sAccessDeniedReason_IDENTITY_CENTER_GRANT_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY_CENTER_GRANT_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_IDENTITY_CENTER_GRANT_MISSING})
-var sAccessDeniedReason_IDENTITY_CENTER_SESSION_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY_CENTER_SESSION_EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_IDENTITY_CENTER_SESSION_EXPIRED})
-var sAccessDeniedReason_EXTERNAL_IDP_INVALID_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_IDP_INVALID_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_EXTERNAL_IDP_INVALID_REQUEST})
-var sAccessDeniedReason_EXTERNAL_IDP_INVALID_CLIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_IDP_INVALID_CLIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_EXTERNAL_IDP_INVALID_CLIENT})
-var sAccessDeniedReason_EXTERNAL_IDP_UNAUTHORIZED_CLIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_IDP_UNAUTHORIZED_CLIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_EXTERNAL_IDP_UNAUTHORIZED_CLIENT})
-var sAccessDeniedReason_EXTERNAL_IDP_INVALID_GRANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_IDP_INVALID_GRANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_EXTERNAL_IDP_INVALID_GRANT})
-var sAccessDeniedReason_EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE})
-var sAccessDeniedReason_EXTERNAL_IDP_INVALID_SCOPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_IDP_INVALID_SCOPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_EXTERNAL_IDP_INVALID_SCOPE})
-var sAccessDeniedReason_EXTERNAL_IDP_INVALID_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_IDP_INVALID_TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_EXTERNAL_IDP_INVALID_TARGET})
-var sAccessDeniedReason_EXTERNAL_IDP_REQUEST_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_IDP_REQUEST_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_EXTERNAL_IDP_REQUEST_DENIED})
-var sAccessDeniedReason_IDENTITY_CENTER_SESSION_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY_CENTER_SESSION_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_IDENTITY_CENTER_SESSION_ACCESS_DENIED})
-var sAccessDeniedReason_SESSION_BINDING_IDENTITY_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SESSION_BINDING_IDENTITY_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_SESSION_BINDING_IDENTITY_MISMATCH})
-var sAccessDeniedReason_SUBJECT_TOKEN_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBJECT_TOKEN_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_SUBJECT_TOKEN_MISSING})
-var sActorTokenContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActorTokenContent, Members: &mActorTokenContent, Type: smithy.ShapeTypeEnum, Ext: &eActorTokenContent})
-var sActorTokenContent_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActorTokenContent_NONE})
-var sActorTokenContent_M2M = smithy.NewStaticSchema(smithy.StaticSchema{Member: "M2M", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActorTokenContent_M2M})
-var s_AllowedGrantTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedGrantTypes, Members: &m_AllowedGrantTypes, Type: smithy.ShapeTypeList, Ext: &e_AllowedGrantTypes})
-var s_AllowedGrantTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGrantType, Members: &mGrantType, Type: smithy.ShapeTypeEnum, Ext: &e_AllowedGrantTypes_member})
-var s_AllowedSessionBindingUrls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedSessionBindingUrls, Members: &m_AllowedSessionBindingUrls, Type: smithy.ShapeTypeList, Ext: &e_AllowedSessionBindingUrls})
-var s_AllowedSessionBindingUrls_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SessionBindingUrl, Type: smithy.ShapeTypeString, Ext: &e_AllowedSessionBindingUrls_member})
-var s_ApiKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiKey, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &e_ApiKey})
-var sApiKeyCredentialProviderConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiKeyCredentialProviderConfigurationInput, Members: &mApiKeyCredentialProviderConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eApiKeyCredentialProviderConfigurationInput})
-var sApiKeyCredentialProviderConfigurationInput_apiKeySecretInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKeySecretInput", ID: &iApiKeySecretInput, Members: &mApiKeySecretInput, Type: smithy.ShapeTypeUnion, Ext: &eApiKeyCredentialProviderConfigurationInput_apiKeySecretInput})
-var sApiKeyCredentialProviderConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiKeyCredentialProviderConfigurationOutput, Members: &mApiKeyCredentialProviderConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eApiKeyCredentialProviderConfigurationOutput})
-var sApiKeyCredentialProviderConfigurationOutput_apiKeySecretOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKeySecretOutput", ID: &iApiKeySecretOutput, Members: &mApiKeySecretOutput, Type: smithy.ShapeTypeStructure, Ext: &eApiKeyCredentialProviderConfigurationOutput_apiKeySecretOutput})
-var sApiKeySecretInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiKeySecretInput, Members: &mApiKeySecretInput, Type: smithy.ShapeTypeUnion, Ext: &eApiKeySecretInput})
-var sApiKeySecretInput_apiKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKey", ID: &i_ApiKey, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eApiKeySecretInput_apiKey})
-var sApiKeySecretInput_apiKeySecretReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKeySecretReference", ID: &iSecretReference, Members: &mSecretReference, Type: smithy.ShapeTypeStructure, Ext: &eApiKeySecretInput_apiKeySecretReference})
-var sApiKeySecretOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiKeySecretOutput, Members: &mApiKeySecretOutput, Type: smithy.ShapeTypeStructure, Ext: &eApiKeySecretOutput})
-var sApiKeySecretOutput_apiKeySecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKeySecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eApiKeySecretOutput_apiKeySecretArn})
-var sApiKeySecretOutput_apiKeySecretSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKeySecretSource", ID: &iSecretSource, Members: &mSecretSource, Type: smithy.ShapeTypeEnum, Ext: &eApiKeySecretOutput_apiKeySecretSource})
-var sApiKeySecretOutput_apiKeySecretJsonKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKeySecretJsonKey", ID: &i_SecretJsonKey, Type: smithy.ShapeTypeString, Ext: &eApiKeySecretOutput_apiKeySecretJsonKey})
-var sAtlassianOAuthConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAtlassianOAuthConfigurationInput, Members: &mAtlassianOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eAtlassianOAuthConfigurationInput})
-var sAtlassianOAuthConfigurationInput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eAtlassianOAuthConfigurationInput_clientAuthenticationConfiguration})
-var sAtlassianOAuthConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAtlassianOAuthConfigurationOutput, Members: &mAtlassianOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eAtlassianOAuthConfigurationOutput})
-var sAtlassianOAuthConfigurationOutput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eAtlassianOAuthConfigurationOutput_oauthDiscovery})
-var sAtlassianOAuthConfigurationOutput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eAtlassianOAuthConfigurationOutput_clientAuthenticationConfiguration})
-var sAuthorizationServerMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthorizationServerMetadata, Members: &mAuthorizationServerMetadata, Type: smithy.ShapeTypeStructure, Ext: &eAuthorizationServerMetadata})
-var sAuthorizationServerMetadata_issuer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issuer", ID: &i_AuthorizationServerUrl, Type: smithy.ShapeTypeString, Ext: &eAuthorizationServerMetadata_issuer})
-var sAuthorizationServerMetadata_tokenEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenEndpoint", ID: &i_AuthorizationServerUrl, Type: smithy.ShapeTypeString, Ext: &eAuthorizationServerMetadata_tokenEndpoint})
-var sAuthorizationServerMetadata_authorizationEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorizationEndpoint", ID: &i_AuthorizationServerUrl, Type: smithy.ShapeTypeString, Ext: &eAuthorizationServerMetadata_authorizationEndpoint})
-var s_AuthorizationServerUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthorizationServerUrl, Type: smithy.ShapeTypeString, Ext: &e_AuthorizationServerUrl})
-var s_CallbackUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallbackUrl, Type: smithy.ShapeTypeString, Ext: &e_CallbackUrl})
-var s_CallbackUrls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallbackUrls, Members: &m_CallbackUrls, Type: smithy.ShapeTypeList, Ext: &e_CallbackUrls})
-var s_CallbackUrls_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CallbackUrl, Type: smithy.ShapeTypeString, Ext: &e_CallbackUrls_member})
-var sClientAuthenticationConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eClientAuthenticationConfigurationInput})
-var sClientAuthenticationConfigurationInput_clientAuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationMethod", ID: &iClientAuthenticationMethod, Members: &mClientAuthenticationMethod, Type: smithy.ShapeTypeEnum, Ext: &eClientAuthenticationConfigurationInput_clientAuthenticationMethod})
-var sClientAuthenticationConfigurationInput_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &eClientAuthenticationConfigurationInput_clientId})
-var sClientAuthenticationConfigurationInput_clientSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSecret", ID: &iClientSecretInput, Members: &mClientSecretInput, Type: smithy.ShapeTypeUnion, Ext: &eClientAuthenticationConfigurationInput_clientSecret})
-var sClientAuthenticationConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eClientAuthenticationConfigurationOutput})
-var sClientAuthenticationConfigurationOutput_clientAuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationMethod", ID: &iClientAuthenticationMethod, Members: &mClientAuthenticationMethod, Type: smithy.ShapeTypeEnum, Ext: &eClientAuthenticationConfigurationOutput_clientAuthenticationMethod})
-var sClientAuthenticationConfigurationOutput_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &eClientAuthenticationConfigurationOutput_clientId})
-var sClientAuthenticationConfigurationOutput_clientSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eClientAuthenticationConfigurationOutput_clientSecretArn})
-var sClientAuthenticationConfigurationOutput_clientSecretJsonKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSecretJsonKey", ID: &i_SecretJsonKey, Type: smithy.ShapeTypeString, Ext: &eClientAuthenticationConfigurationOutput_clientSecretJsonKey})
-var sClientAuthenticationConfigurationOutput_clientSecretSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSecretSource", ID: &iClientSecretSource, Members: &mClientSecretSource, Type: smithy.ShapeTypeEnum, Ext: &eClientAuthenticationConfigurationOutput_clientSecretSource})
-var sClientAuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientAuthenticationMethod, Members: &mClientAuthenticationMethod, Type: smithy.ShapeTypeEnum, Ext: &eClientAuthenticationMethod})
-var sClientAuthenticationMethod_CLIENT_SECRET_BASIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT_SECRET_BASIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientAuthenticationMethod_CLIENT_SECRET_BASIC})
-var sClientAuthenticationMethod_CLIENT_SECRET_POST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT_SECRET_POST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientAuthenticationMethod_CLIENT_SECRET_POST})
-var sClientAuthenticationMethod_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientAuthenticationMethod_NONE})
-var s_ClientId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &e_ClientId})
-var s_ClientSecret = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientSecret, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &e_ClientSecret})
-var sClientSecretInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientSecretInput, Members: &mClientSecretInput, Type: smithy.ShapeTypeUnion, Ext: &eClientSecretInput})
-var sClientSecretInput_clientSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSecret", ID: &i_ClientSecret, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eClientSecretInput_clientSecret})
-var sClientSecretInput_clientSecretReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSecretReference", ID: &iSecretReference, Members: &mSecretReference, Type: smithy.ShapeTypeStructure, Ext: &eClientSecretInput_clientSecretReference})
-var sClientSecretSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientSecretSource, Members: &mClientSecretSource, Type: smithy.ShapeTypeEnum, Ext: &eClientSecretSource})
-var sClientSecretSource_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientSecretSource_MANAGED})
-var sClientSecretSource_EXTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientSecretSource_EXTERNAL})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sCognitoOAuthConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCognitoOAuthConfigurationInput, Members: &mCognitoOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCognitoOAuthConfigurationInput})
-var sCognitoOAuthConfigurationInput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCognitoOAuthConfigurationInput_clientAuthenticationConfiguration})
-var sCognitoOAuthConfigurationInput_userPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userPoolId", ID: &i_UserPoolId, Type: smithy.ShapeTypeString, Ext: &eCognitoOAuthConfigurationInput_userPoolId})
-var sCognitoOAuthConfigurationInput_cognitoRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cognitoRegion", ID: &i_CognitoRegion, Type: smithy.ShapeTypeString, Ext: &eCognitoOAuthConfigurationInput_cognitoRegion})
-var sCognitoOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onBehalfOfTokenExchangeConfiguration", ID: &iOnBehalfOfTokenExchangeConfigurationInput, Members: &mOnBehalfOfTokenExchangeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCognitoOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration})
-var sCognitoOAuthConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCognitoOAuthConfigurationOutput, Members: &mCognitoOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCognitoOAuthConfigurationOutput})
-var sCognitoOAuthConfigurationOutput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eCognitoOAuthConfigurationOutput_oauthDiscovery})
-var sCognitoOAuthConfigurationOutput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCognitoOAuthConfigurationOutput_clientAuthenticationConfiguration})
-var sCognitoOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onBehalfOfTokenExchangeConfiguration", ID: &iOnBehalfOfTokenExchangeConfigurationOutput, Members: &mOnBehalfOfTokenExchangeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCognitoOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration})
-var s_CognitoRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CognitoRegion, Type: smithy.ShapeTypeString, Ext: &e_CognitoRegion})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sConflictException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iConflictExceptionReason, Members: &mConflictExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eConflictException_reason})
-var sConflictExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictExceptionReason, Members: &mConflictExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eConflictExceptionReason})
-var sConflictExceptionReason_RESOURCE_ALREADY_EXISTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_ALREADY_EXISTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_RESOURCE_ALREADY_EXISTS})
-var sConflictExceptionReason_CONCURRENT_MODIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONCURRENT_MODIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_CONCURRENT_MODIFICATION})
-var sConflictExceptionReason_RESOURCE_STATE_CONFLICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_STATE_CONFLICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_RESOURCE_STATE_CONFLICT})
-var sConflictExceptionReason_KEY_TRANSITION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_TRANSITION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_KEY_TRANSITION_IN_PROGRESS})
-var sConflictExceptionReason_SESSION_STATE_CONFLICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SESSION_STATE_CONFLICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_SESSION_STATE_CONFLICT})
-var sCredentialBrokerSelfSubjectTokenSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentialBrokerSelfSubjectTokenSource, Type: smithy.ShapeTypeStructure, Ext: &eCredentialBrokerSelfSubjectTokenSource})
-var s_CredentialProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialProviderArn, Type: smithy.ShapeTypeString, Ext: &e_CredentialProviderArn})
-var sCredentialProviderConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentialProviderConfigurationInput, Members: &mCredentialProviderConfigurationInput, Type: smithy.ShapeTypeUnion, Ext: &eCredentialProviderConfigurationInput})
-var sCredentialProviderConfigurationInput_oauthConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthConfiguration", ID: &iOAuthCredentialProviderConfigurationInput, Members: &mOAuthCredentialProviderConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCredentialProviderConfigurationInput_oauthConfiguration})
-var sCredentialProviderConfigurationInput_apiKeyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKeyConfiguration", ID: &iApiKeyCredentialProviderConfigurationInput, Members: &mApiKeyCredentialProviderConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCredentialProviderConfigurationInput_apiKeyConfiguration})
-var sCredentialProviderConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentialProviderConfigurationOutput, Members: &mCredentialProviderConfigurationOutput, Type: smithy.ShapeTypeUnion, Ext: &eCredentialProviderConfigurationOutput})
-var sCredentialProviderConfigurationOutput_oauthConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthConfiguration", ID: &iOAuthCredentialProviderConfigurationOutput, Members: &mOAuthCredentialProviderConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCredentialProviderConfigurationOutput_oauthConfiguration})
-var sCredentialProviderConfigurationOutput_apiKeyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKeyConfiguration", ID: &iApiKeyCredentialProviderConfigurationOutput, Members: &mApiKeyCredentialProviderConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCredentialProviderConfigurationOutput_apiKeyConfiguration})
-var s_CredentialProviderId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialProviderId, Type: smithy.ShapeTypeString, Ext: &e_CredentialProviderId})
-var s_CredentialProviderIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialProviderIdentifier, Type: smithy.ShapeTypeString, Ext: &e_CredentialProviderIdentifier})
-var s_CredentialProviderPoolArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialProviderPoolArn, Type: smithy.ShapeTypeString, Ext: &e_CredentialProviderPoolArn})
-var s_CredentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &e_CredentialProviderPoolId})
-var s_CredentialProviderPoolIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialProviderPoolIdentifier, Type: smithy.ShapeTypeString, Ext: &e_CredentialProviderPoolIdentifier})
-var s_CredentialProviderPoolSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialProviderPoolSummaries, Members: &m_CredentialProviderPoolSummaries, Type: smithy.ShapeTypeList, Ext: &e_CredentialProviderPoolSummaries})
-var s_CredentialProviderPoolSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCredentialProviderPoolSummary, Members: &mCredentialProviderPoolSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CredentialProviderPoolSummaries_member})
-var sCredentialProviderPoolSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentialProviderPoolSummary, Members: &mCredentialProviderPoolSummary, Type: smithy.ShapeTypeStructure, Ext: &eCredentialProviderPoolSummary})
-var sCredentialProviderPoolSummary_credentialProviderPoolArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolArn", ID: &i_CredentialProviderPoolArn, Type: smithy.ShapeTypeString, Ext: &eCredentialProviderPoolSummary_credentialProviderPoolArn})
-var sCredentialProviderPoolSummary_credentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolId", ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &eCredentialProviderPoolSummary_credentialProviderPoolId})
-var sCredentialProviderPoolSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &eCredentialProviderPoolSummary_name})
-var sCredentialProviderPoolSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eCredentialProviderPoolSummary_status})
-var sCredentialProviderPoolSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCredentialProviderPoolSummary_createdAt})
-var sCredentialProviderPoolSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCredentialProviderPoolSummary_updatedAt})
-var s_CredentialProviderSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialProviderSummaries, Members: &m_CredentialProviderSummaries, Type: smithy.ShapeTypeList, Ext: &e_CredentialProviderSummaries})
-var s_CredentialProviderSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCredentialProviderSummary, Members: &mCredentialProviderSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CredentialProviderSummaries_member})
-var sCredentialProviderSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentialProviderSummary, Members: &mCredentialProviderSummary, Type: smithy.ShapeTypeStructure, Ext: &eCredentialProviderSummary})
-var sCredentialProviderSummary_credentialProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderArn", ID: &i_CredentialProviderArn, Type: smithy.ShapeTypeString, Ext: &eCredentialProviderSummary_credentialProviderArn})
-var sCredentialProviderSummary_credentialProviderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderId", ID: &i_CredentialProviderId, Type: smithy.ShapeTypeString, Ext: &eCredentialProviderSummary_credentialProviderId})
-var sCredentialProviderSummary_credentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolId", ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &eCredentialProviderSummary_credentialProviderPoolId})
-var sCredentialProviderSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProviderName, Type: smithy.ShapeTypeString, Ext: &eCredentialProviderSummary_name})
-var sCredentialProviderSummary_providerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eCredentialProviderSummary_providerType})
-var sCredentialProviderSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProviderStatus, Members: &mProviderStatus, Type: smithy.ShapeTypeEnum, Ext: &eCredentialProviderSummary_status})
-var sCredentialProviderSummary_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eCredentialProviderSummary_statusReason})
-var sCredentialProviderSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCredentialProviderSummary_createdAt})
-var sCredentialProviderSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCredentialProviderSummary_updatedAt})
-var sCustomerManagedEncryption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerManagedEncryption, Members: &mCustomerManagedEncryption, Type: smithy.ShapeTypeStructure, Ext: &eCustomerManagedEncryption})
-var sCustomerManagedEncryption_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eCustomerManagedEncryption_kmsKeyIdentifier})
-var sCustomOAuthConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomOAuthConfigurationInput, Members: &mCustomOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCustomOAuthConfigurationInput})
-var sCustomOAuthConfigurationInput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCustomOAuthConfigurationInput_clientAuthenticationConfiguration})
-var sCustomOAuthConfigurationInput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eCustomOAuthConfigurationInput_oauthDiscovery})
-var sCustomOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onBehalfOfTokenExchangeConfiguration", ID: &iOnBehalfOfTokenExchangeConfigurationInput, Members: &mOnBehalfOfTokenExchangeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCustomOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration})
-var sCustomOAuthConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomOAuthConfigurationOutput, Members: &mCustomOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCustomOAuthConfigurationOutput})
-var sCustomOAuthConfigurationOutput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eCustomOAuthConfigurationOutput_oauthDiscovery})
-var sCustomOAuthConfigurationOutput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCustomOAuthConfigurationOutput_clientAuthenticationConfiguration})
-var sCustomOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onBehalfOfTokenExchangeConfiguration", ID: &iOnBehalfOfTokenExchangeConfigurationOutput, Members: &mOnBehalfOfTokenExchangeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCustomOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration})
-var s_DiscoveryUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoveryUrl, Type: smithy.ShapeTypeString, Ext: &e_DiscoveryUrl})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_customerManaged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerManaged", ID: &iCustomerManagedEncryption, Members: &mCustomerManagedEncryption, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration_customerManaged})
-var sEncryptionConfiguration_serviceManaged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceManaged", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration_serviceManaged})
-var sEncryptionSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionSource, Members: &mEncryptionSource, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionSource})
-var sEncryptionSource_INHERITED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INHERITED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionSource_INHERITED})
-var sEncryptionSource_PROVIDER_OVERRIDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVIDER_OVERRIDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionSource_PROVIDER_OVERRIDE})
-var sGithubOAuthConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGithubOAuthConfigurationInput, Members: &mGithubOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eGithubOAuthConfigurationInput})
-var sGithubOAuthConfigurationInput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eGithubOAuthConfigurationInput_clientAuthenticationConfiguration})
-var sGithubOAuthConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGithubOAuthConfigurationOutput, Members: &mGithubOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGithubOAuthConfigurationOutput})
-var sGithubOAuthConfigurationOutput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eGithubOAuthConfigurationOutput_oauthDiscovery})
-var sGithubOAuthConfigurationOutput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGithubOAuthConfigurationOutput_clientAuthenticationConfiguration})
-var sGoogleOAuthConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGoogleOAuthConfigurationInput, Members: &mGoogleOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eGoogleOAuthConfigurationInput})
-var sGoogleOAuthConfigurationInput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eGoogleOAuthConfigurationInput_clientAuthenticationConfiguration})
-var sGoogleOAuthConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGoogleOAuthConfigurationOutput, Members: &mGoogleOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGoogleOAuthConfigurationOutput})
-var sGoogleOAuthConfigurationOutput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eGoogleOAuthConfigurationOutput_oauthDiscovery})
-var sGoogleOAuthConfigurationOutput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGoogleOAuthConfigurationOutput_clientAuthenticationConfiguration})
-var sGrantType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGrantType, Members: &mGrantType, Type: smithy.ShapeTypeEnum, Ext: &eGrantType})
-var sGrantType_CLIENT_CREDENTIALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT_CREDENTIALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantType_CLIENT_CREDENTIALS})
-var sGrantType_TOKEN_EXCHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOKEN_EXCHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantType_TOKEN_EXCHANGE})
-var sGrantType_JWT_AUTHORIZATION_GRANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JWT_AUTHORIZATION_GRANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantType_JWT_AUTHORIZATION_GRANT})
-var sGrantType_AUTHORIZATION_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTHORIZATION_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantType_AUTHORIZATION_CODE})
-var s_IdcInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdcInstanceArn, Type: smithy.ShapeTypeString, Ext: &e_IdcInstanceArn})
-var s_IdentityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_IdentityCenterApplicationArn})
-var sIdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIdentityCenterConfiguration})
-var sIdentityCenterConfiguration_idcInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idcInstanceArn", ID: &i_IdcInstanceArn, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterConfiguration_idcInstanceArn})
-var sIdentityCenterUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenterUpdate, Members: &mIdentityCenterUpdate, Type: smithy.ShapeTypeUnion, Ext: &eIdentityCenterUpdate})
-var sIdentityCenterUpdate_associate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associate", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIdentityCenterUpdate_associate})
-var sIdentityCenterUpdate_disassociate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disassociate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentityCenterUpdate_disassociate})
-var s_InstanceUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceUrl, Type: smithy.ShapeTypeString, Ext: &e_InstanceUrl})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t18, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var s_KmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyIdentifier})
-var sLinkedinOAuthConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkedinOAuthConfigurationInput, Members: &mLinkedinOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eLinkedinOAuthConfigurationInput})
-var sLinkedinOAuthConfigurationInput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eLinkedinOAuthConfigurationInput_clientAuthenticationConfiguration})
-var sLinkedinOAuthConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkedinOAuthConfigurationOutput, Members: &mLinkedinOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eLinkedinOAuthConfigurationOutput})
-var sLinkedinOAuthConfigurationOutput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eLinkedinOAuthConfigurationOutput_oauthDiscovery})
-var sLinkedinOAuthConfigurationOutput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eLinkedinOAuthConfigurationOutput_clientAuthenticationConfiguration})
-var sMicrosoftOAuthConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrosoftOAuthConfigurationInput, Members: &mMicrosoftOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eMicrosoftOAuthConfigurationInput})
-var sMicrosoftOAuthConfigurationInput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eMicrosoftOAuthConfigurationInput_clientAuthenticationConfiguration})
-var sMicrosoftOAuthConfigurationInput_tenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantId", ID: &i_TenantId, Type: smithy.ShapeTypeString, Ext: &eMicrosoftOAuthConfigurationInput_tenantId})
-var sMicrosoftOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onBehalfOfTokenExchangeConfiguration", ID: &iOnBehalfOfTokenExchangeConfigurationInput, Members: &mOnBehalfOfTokenExchangeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eMicrosoftOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration})
-var sMicrosoftOAuthConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrosoftOAuthConfigurationOutput, Members: &mMicrosoftOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eMicrosoftOAuthConfigurationOutput})
-var sMicrosoftOAuthConfigurationOutput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eMicrosoftOAuthConfigurationOutput_oauthDiscovery})
-var sMicrosoftOAuthConfigurationOutput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eMicrosoftOAuthConfigurationOutput_clientAuthenticationConfiguration})
-var sMicrosoftOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onBehalfOfTokenExchangeConfiguration", ID: &iOnBehalfOfTokenExchangeConfigurationOutput, Members: &mOnBehalfOfTokenExchangeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eMicrosoftOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration})
-var s_NameFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NameFilter, Type: smithy.ShapeTypeString, Ext: &e_NameFilter})
-var sOAuthCredentialProviderConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOAuthCredentialProviderConfigurationInput, Members: &mOAuthCredentialProviderConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthCredentialProviderConfigurationInput})
-var sOAuthCredentialProviderConfigurationInput_allowedGrantTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedGrantTypes", ID: &i_AllowedGrantTypes, Members: &m_AllowedGrantTypes, Type: smithy.ShapeTypeList, Ext: &eOAuthCredentialProviderConfigurationInput_allowedGrantTypes})
-var sOAuthCredentialProviderConfigurationInput_vendorConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vendorConfigurationInput", ID: &iOAuthVendorConfigurationInput, Members: &mOAuthVendorConfigurationInput, Type: smithy.ShapeTypeUnion, Ext: &eOAuthCredentialProviderConfigurationInput_vendorConfigurationInput})
-var sOAuthCredentialProviderConfigurationInput_allowedSessionBindingUrls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedSessionBindingUrls", ID: &i_AllowedSessionBindingUrls, Members: &m_AllowedSessionBindingUrls, Type: smithy.ShapeTypeList, Ext: &eOAuthCredentialProviderConfigurationInput_allowedSessionBindingUrls})
-var sOAuthCredentialProviderConfigurationInput_providerEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerEncryptionConfiguration", ID: &iProviderEncryptionConfiguration, Members: &mProviderEncryptionConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eOAuthCredentialProviderConfigurationInput_providerEncryptionConfiguration})
-var sOAuthCredentialProviderConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOAuthCredentialProviderConfigurationOutput, Members: &mOAuthCredentialProviderConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthCredentialProviderConfigurationOutput})
-var sOAuthCredentialProviderConfigurationOutput_allowedGrantTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedGrantTypes", ID: &i_AllowedGrantTypes, Members: &m_AllowedGrantTypes, Type: smithy.ShapeTypeList, Ext: &eOAuthCredentialProviderConfigurationOutput_allowedGrantTypes})
-var sOAuthCredentialProviderConfigurationOutput_vendorConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vendorConfigurationOutput", ID: &iOAuthVendorConfigurationOutput, Members: &mOAuthVendorConfigurationOutput, Type: smithy.ShapeTypeUnion, Ext: &eOAuthCredentialProviderConfigurationOutput_vendorConfigurationOutput})
-var sOAuthCredentialProviderConfigurationOutput_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eOAuthCredentialProviderConfigurationOutput_encryptionConfiguration})
-var sOAuthCredentialProviderConfigurationOutput_encryptionSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionSource", ID: &iEncryptionSource, Members: &mEncryptionSource, Type: smithy.ShapeTypeEnum, Ext: &eOAuthCredentialProviderConfigurationOutput_encryptionSource})
-var sOAuthCredentialProviderConfigurationOutput_identityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterApplicationArn", ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &eOAuthCredentialProviderConfigurationOutput_identityCenterApplicationArn})
-var sOAuthCredentialProviderConfigurationOutput_idcInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idcInstanceArn", ID: &i_IdcInstanceArn, Type: smithy.ShapeTypeString, Ext: &eOAuthCredentialProviderConfigurationOutput_idcInstanceArn})
-var sOAuthCredentialProviderConfigurationOutput_allowedSessionBindingUrls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedSessionBindingUrls", ID: &i_AllowedSessionBindingUrls, Members: &m_AllowedSessionBindingUrls, Type: smithy.ShapeTypeList, Ext: &eOAuthCredentialProviderConfigurationOutput_allowedSessionBindingUrls})
-var sOAuthCredentialProviderConfigurationOutput_callbackUrls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callbackUrls", ID: &i_CallbackUrls, Members: &m_CallbackUrls, Type: smithy.ShapeTypeList, Ext: &eOAuthCredentialProviderConfigurationOutput_callbackUrls})
-var sOAuthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eOAuthDiscovery})
-var sOAuthDiscovery_discoveryUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoveryUrl", ID: &i_DiscoveryUrl, Type: smithy.ShapeTypeString, Ext: &eOAuthDiscovery_discoveryUrl})
-var sOAuthDiscovery_authorizationServerMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorizationServerMetadata", ID: &iAuthorizationServerMetadata, Members: &mAuthorizationServerMetadata, Type: smithy.ShapeTypeStructure, Ext: &eOAuthDiscovery_authorizationServerMetadata})
-var sOAuthVendorConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOAuthVendorConfigurationInput, Members: &mOAuthVendorConfigurationInput, Type: smithy.ShapeTypeUnion, Ext: &eOAuthVendorConfigurationInput})
-var sOAuthVendorConfigurationInput_githubConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "githubConfiguration", ID: &iGithubOAuthConfigurationInput, Members: &mGithubOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationInput_githubConfiguration})
-var sOAuthVendorConfigurationInput_googleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "googleConfiguration", ID: &iGoogleOAuthConfigurationInput, Members: &mGoogleOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationInput_googleConfiguration})
-var sOAuthVendorConfigurationInput_cognitoConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cognitoConfiguration", ID: &iCognitoOAuthConfigurationInput, Members: &mCognitoOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationInput_cognitoConfiguration})
-var sOAuthVendorConfigurationInput_microsoftConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microsoftConfiguration", ID: &iMicrosoftOAuthConfigurationInput, Members: &mMicrosoftOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationInput_microsoftConfiguration})
-var sOAuthVendorConfigurationInput_atlassianConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "atlassianConfiguration", ID: &iAtlassianOAuthConfigurationInput, Members: &mAtlassianOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationInput_atlassianConfiguration})
-var sOAuthVendorConfigurationInput_oktaConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oktaConfiguration", ID: &iOktaOAuthConfigurationInput, Members: &mOktaOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationInput_oktaConfiguration})
-var sOAuthVendorConfigurationInput_slackConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slackConfiguration", ID: &iSlackOAuthConfigurationInput, Members: &mSlackOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationInput_slackConfiguration})
-var sOAuthVendorConfigurationInput_salesforceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "salesforceConfiguration", ID: &iSalesforceOAuthConfigurationInput, Members: &mSalesforceOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationInput_salesforceConfiguration})
-var sOAuthVendorConfigurationInput_linkedinConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkedinConfiguration", ID: &iLinkedinOAuthConfigurationInput, Members: &mLinkedinOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationInput_linkedinConfiguration})
-var sOAuthVendorConfigurationInput_customConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customConfiguration", ID: &iCustomOAuthConfigurationInput, Members: &mCustomOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationInput_customConfiguration})
-var sOAuthVendorConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOAuthVendorConfigurationOutput, Members: &mOAuthVendorConfigurationOutput, Type: smithy.ShapeTypeUnion, Ext: &eOAuthVendorConfigurationOutput})
-var sOAuthVendorConfigurationOutput_githubConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "githubConfiguration", ID: &iGithubOAuthConfigurationOutput, Members: &mGithubOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationOutput_githubConfiguration})
-var sOAuthVendorConfigurationOutput_googleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "googleConfiguration", ID: &iGoogleOAuthConfigurationOutput, Members: &mGoogleOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationOutput_googleConfiguration})
-var sOAuthVendorConfigurationOutput_cognitoConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cognitoConfiguration", ID: &iCognitoOAuthConfigurationOutput, Members: &mCognitoOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationOutput_cognitoConfiguration})
-var sOAuthVendorConfigurationOutput_microsoftConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microsoftConfiguration", ID: &iMicrosoftOAuthConfigurationOutput, Members: &mMicrosoftOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationOutput_microsoftConfiguration})
-var sOAuthVendorConfigurationOutput_atlassianConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "atlassianConfiguration", ID: &iAtlassianOAuthConfigurationOutput, Members: &mAtlassianOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationOutput_atlassianConfiguration})
-var sOAuthVendorConfigurationOutput_oktaConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oktaConfiguration", ID: &iOktaOAuthConfigurationOutput, Members: &mOktaOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationOutput_oktaConfiguration})
-var sOAuthVendorConfigurationOutput_slackConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slackConfiguration", ID: &iSlackOAuthConfigurationOutput, Members: &mSlackOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationOutput_slackConfiguration})
-var sOAuthVendorConfigurationOutput_salesforceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "salesforceConfiguration", ID: &iSalesforceOAuthConfigurationOutput, Members: &mSalesforceOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationOutput_salesforceConfiguration})
-var sOAuthVendorConfigurationOutput_linkedinConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkedinConfiguration", ID: &iLinkedinOAuthConfigurationOutput, Members: &mLinkedinOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationOutput_linkedinConfiguration})
-var sOAuthVendorConfigurationOutput_customConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customConfiguration", ID: &iCustomOAuthConfigurationOutput, Members: &mCustomOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOAuthVendorConfigurationOutput_customConfiguration})
-var s_OktaDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OktaDomain, Type: smithy.ShapeTypeString, Ext: &e_OktaDomain})
-var sOktaOAuthConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOktaOAuthConfigurationInput, Members: &mOktaOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOktaOAuthConfigurationInput})
-var sOktaOAuthConfigurationInput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOktaOAuthConfigurationInput_clientAuthenticationConfiguration})
-var sOktaOAuthConfigurationInput_oktaDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oktaDomain", ID: &i_OktaDomain, Type: smithy.ShapeTypeString, Ext: &eOktaOAuthConfigurationInput_oktaDomain})
-var sOktaOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onBehalfOfTokenExchangeConfiguration", ID: &iOnBehalfOfTokenExchangeConfigurationInput, Members: &mOnBehalfOfTokenExchangeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOktaOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration})
-var sOktaOAuthConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOktaOAuthConfigurationOutput, Members: &mOktaOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOktaOAuthConfigurationOutput})
-var sOktaOAuthConfigurationOutput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eOktaOAuthConfigurationOutput_oauthDiscovery})
-var sOktaOAuthConfigurationOutput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOktaOAuthConfigurationOutput_clientAuthenticationConfiguration})
-var sOktaOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onBehalfOfTokenExchangeConfiguration", ID: &iOnBehalfOfTokenExchangeConfigurationOutput, Members: &mOnBehalfOfTokenExchangeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOktaOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration})
-var sOnBehalfOfTokenExchangeConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOnBehalfOfTokenExchangeConfigurationInput, Members: &mOnBehalfOfTokenExchangeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOnBehalfOfTokenExchangeConfigurationInput})
-var sOnBehalfOfTokenExchangeConfigurationInput_subjectTokenSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectTokenSource", ID: &iSubjectTokenSourceConfiguration, Members: &mSubjectTokenSourceConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eOnBehalfOfTokenExchangeConfigurationInput_subjectTokenSource})
-var sOnBehalfOfTokenExchangeConfigurationInput_tokenExchangeActorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenExchangeActorConfiguration", ID: &iTokenExchangeActorConfigurationInput, Members: &mTokenExchangeActorConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eOnBehalfOfTokenExchangeConfigurationInput_tokenExchangeActorConfiguration})
-var sOnBehalfOfTokenExchangeConfigurationInput_tokenExchangeRequesterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenExchangeRequesterConfiguration", ID: &iTokenExchangeRequesterConfigurationInput, Members: &mTokenExchangeRequesterConfigurationInput, Type: smithy.ShapeTypeUnion, Ext: &eOnBehalfOfTokenExchangeConfigurationInput_tokenExchangeRequesterConfiguration})
-var sOnBehalfOfTokenExchangeConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOnBehalfOfTokenExchangeConfigurationOutput, Members: &mOnBehalfOfTokenExchangeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOnBehalfOfTokenExchangeConfigurationOutput})
-var sOnBehalfOfTokenExchangeConfigurationOutput_subjectTokenSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectTokenSource", ID: &iSubjectTokenSourceConfiguration, Members: &mSubjectTokenSourceConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eOnBehalfOfTokenExchangeConfigurationOutput_subjectTokenSource})
-var sOnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeActorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenExchangeActorConfiguration", ID: &iTokenExchangeActorConfigurationOutput, Members: &mTokenExchangeActorConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eOnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeActorConfiguration})
-var sOnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeRequesterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenExchangeRequesterConfiguration", ID: &iTokenExchangeRequesterConfigurationOutput, Members: &mTokenExchangeRequesterConfigurationOutput, Type: smithy.ShapeTypeUnion, Ext: &eOnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeRequesterConfiguration})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var s_PoolName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &e_PoolName})
-var sProviderEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderEncryptionConfiguration, Members: &mProviderEncryptionConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eProviderEncryptionConfiguration})
-var sProviderEncryptionConfiguration_customerManaged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerManaged", ID: &iCustomerManagedEncryption, Members: &mCustomerManagedEncryption, Type: smithy.ShapeTypeStructure, Ext: &eProviderEncryptionConfiguration_customerManaged})
-var sProviderEncryptionConfiguration_inheritFromPool = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inheritFromPool", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderEncryptionConfiguration_inheritFromPool})
-var s_ProviderName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProviderName, Type: smithy.ShapeTypeString, Ext: &e_ProviderName})
-var sProviderStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderStatus, Members: &mProviderStatus, Type: smithy.ShapeTypeEnum, Ext: &eProviderStatus})
-var sProviderStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderStatus_CREATING})
-var sProviderStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderStatus_UPDATING})
-var sProviderStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderStatus_DELETING})
-var sProviderStatus_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderStatus_READY})
-var sProviderStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderStatus_FAILED})
-var sProviderType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eProviderType})
-var sProviderType_OAUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderType_OAUTH})
-var sProviderType_API_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderType_API_KEY})
-var s_ProviderTypeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProviderTypeFilter, Members: &m_ProviderTypeFilter, Type: smithy.ShapeTypeList, Ext: &e_ProviderTypeFilter})
-var s_ProviderTypeFilter_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &e_ProviderTypeFilter_member})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sSalesforceOAuthConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSalesforceOAuthConfigurationInput, Members: &mSalesforceOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eSalesforceOAuthConfigurationInput})
-var sSalesforceOAuthConfigurationInput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eSalesforceOAuthConfigurationInput_clientAuthenticationConfiguration})
-var sSalesforceOAuthConfigurationInput_instanceUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceUrl", ID: &i_InstanceUrl, Type: smithy.ShapeTypeString, Ext: &eSalesforceOAuthConfigurationInput_instanceUrl})
-var sSalesforceOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onBehalfOfTokenExchangeConfiguration", ID: &iOnBehalfOfTokenExchangeConfigurationInput, Members: &mOnBehalfOfTokenExchangeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eSalesforceOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration})
-var sSalesforceOAuthConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSalesforceOAuthConfigurationOutput, Members: &mSalesforceOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eSalesforceOAuthConfigurationOutput})
-var sSalesforceOAuthConfigurationOutput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eSalesforceOAuthConfigurationOutput_oauthDiscovery})
-var sSalesforceOAuthConfigurationOutput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eSalesforceOAuthConfigurationOutput_clientAuthenticationConfiguration})
-var sSalesforceOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onBehalfOfTokenExchangeConfiguration", ID: &iOnBehalfOfTokenExchangeConfigurationOutput, Members: &mOnBehalfOfTokenExchangeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eSalesforceOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration})
-var s_ScopeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeList, Members: &m_ScopeList, Type: smithy.ShapeTypeList, Ext: &e_ScopeList})
-var s_ScopeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ScopeType, Type: smithy.ShapeTypeString, Ext: &e_ScopeList_member})
-var s_ScopeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeType, Type: smithy.ShapeTypeString, Ext: &e_ScopeType})
-var s_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &e_SecretArn})
-var s_SecretId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretId, Type: smithy.ShapeTypeString, Ext: &e_SecretId})
-var s_SecretJsonKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretJsonKey, Type: smithy.ShapeTypeString, Ext: &e_SecretJsonKey})
-var sSecretReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecretReference, Members: &mSecretReference, Type: smithy.ShapeTypeStructure, Ext: &eSecretReference})
-var sSecretReference_secretId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretId", ID: &i_SecretId, Type: smithy.ShapeTypeString, Ext: &eSecretReference_secretId})
-var sSecretReference_jsonKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jsonKey", ID: &i_SecretJsonKey, Type: smithy.ShapeTypeString, Ext: &eSecretReference_jsonKey})
-var sSecretSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecretSource, Members: &mSecretSource, Type: smithy.ShapeTypeEnum, Ext: &eSecretSource})
-var sSecretSource_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSecretSource_MANAGED})
-var sSecretSource_EXTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSecretSource_EXTERNAL})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_SessionBindingUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionBindingUrl, Type: smithy.ShapeTypeString, Ext: &e_SessionBindingUrl})
-var sSlackOAuthConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlackOAuthConfigurationInput, Members: &mSlackOAuthConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eSlackOAuthConfigurationInput})
-var sSlackOAuthConfigurationInput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eSlackOAuthConfigurationInput_clientAuthenticationConfiguration})
-var sSlackOAuthConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlackOAuthConfigurationOutput, Members: &mSlackOAuthConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eSlackOAuthConfigurationOutput})
-var sSlackOAuthConfigurationOutput_oauthDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthDiscovery", ID: &iOAuthDiscovery, Members: &mOAuthDiscovery, Type: smithy.ShapeTypeUnion, Ext: &eSlackOAuthConfigurationOutput_oauthDiscovery})
-var sSlackOAuthConfigurationOutput_clientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eSlackOAuthConfigurationOutput_clientAuthenticationConfiguration})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_CREATING})
-var sStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_UPDATING})
-var sStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_DELETING})
-var sStatus_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_READY})
-var sStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_FAILED})
-var s_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &e_StatusReason})
-var sSubjectTokenSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubjectTokenSourceConfiguration, Members: &mSubjectTokenSourceConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eSubjectTokenSourceConfiguration})
-var sSubjectTokenSourceConfiguration_iamIdentityCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamIdentityCenter", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubjectTokenSourceConfiguration_iamIdentityCenter})
-var sSubjectTokenSourceConfiguration_credentialProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProvider", ID: &i_CredentialProviderArn, Type: smithy.ShapeTypeString, Ext: &eSubjectTokenSourceConfiguration_credentialProvider})
-var sSubjectTokenSourceConfiguration_credentialProviderSelf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderSelf", ID: &iCredentialBrokerSelfSubjectTokenSource, Type: smithy.ShapeTypeStructure, Ext: &eSubjectTokenSourceConfiguration_credentialProviderSelf})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TenantId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TenantId, Type: smithy.ShapeTypeString, Ext: &e_TenantId})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t18, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sTokenExchangeActorConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTokenExchangeActorConfigurationInput, Members: &mTokenExchangeActorConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eTokenExchangeActorConfigurationInput})
-var sTokenExchangeActorConfigurationInput_actorTokenContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorTokenContent", ID: &iActorTokenContent, Members: &mActorTokenContent, Type: smithy.ShapeTypeEnum, Ext: &eTokenExchangeActorConfigurationInput_actorTokenContent})
-var sTokenExchangeActorConfigurationInput_actorTokenScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorTokenScopes", ID: &i_ScopeList, Members: &m_ScopeList, Type: smithy.ShapeTypeList, Ext: &eTokenExchangeActorConfigurationInput_actorTokenScopes})
-var sTokenExchangeActorConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTokenExchangeActorConfigurationOutput, Members: &mTokenExchangeActorConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eTokenExchangeActorConfigurationOutput})
-var sTokenExchangeActorConfigurationOutput_actorTokenContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorTokenContent", ID: &iActorTokenContent, Members: &mActorTokenContent, Type: smithy.ShapeTypeEnum, Ext: &eTokenExchangeActorConfigurationOutput_actorTokenContent})
-var sTokenExchangeActorConfigurationOutput_actorTokenScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorTokenScopes", ID: &i_ScopeList, Members: &m_ScopeList, Type: smithy.ShapeTypeList, Ext: &eTokenExchangeActorConfigurationOutput_actorTokenScopes})
-var sTokenExchangeRequesterConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTokenExchangeRequesterConfigurationInput, Members: &mTokenExchangeRequesterConfigurationInput, Type: smithy.ShapeTypeUnion, Ext: &eTokenExchangeRequesterConfigurationInput})
-var sTokenExchangeRequesterConfigurationInput_requesterClientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requesterClientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationInput, Members: &mClientAuthenticationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eTokenExchangeRequesterConfigurationInput_requesterClientAuthenticationConfiguration})
-var sTokenExchangeRequesterConfigurationInput_noClient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noClient", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTokenExchangeRequesterConfigurationInput_noClient})
-var sTokenExchangeRequesterConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTokenExchangeRequesterConfigurationOutput, Members: &mTokenExchangeRequesterConfigurationOutput, Type: smithy.ShapeTypeUnion, Ext: &eTokenExchangeRequesterConfigurationOutput})
-var sTokenExchangeRequesterConfigurationOutput_requesterClientAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requesterClientAuthenticationConfiguration", ID: &iClientAuthenticationConfigurationOutput, Members: &mClientAuthenticationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eTokenExchangeRequesterConfigurationOutput_requesterClientAuthenticationConfiguration})
-var sTokenExchangeRequesterConfigurationOutput_noClient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noClient", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTokenExchangeRequesterConfigurationOutput_noClient})
-var s_UserPoolId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserPoolId, Type: smithy.ShapeTypeString, Ext: &e_UserPoolId})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_MISSING_REQUIRED_FIELD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_REQUIRED_FIELD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_MISSING_REQUIRED_FIELD})
-var sValidationExceptionReason_INVALID_FIELD_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_FIELD_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_FIELD_VALUE})
-var sValidationExceptionReason_INVALID_SECRET_REFERENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SECRET_REFERENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_SECRET_REFERENCE})
-var sValidationExceptionReason_FIELD_COMBINATION_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_COMBINATION_INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_COMBINATION_INVALID})
-var sValidationExceptionReason_UNSUPPORTED_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNSUPPORTED_CONFIGURATION})
-var sValidationExceptionReason_IMMUTABLE_FIELD_CHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMMUTABLE_FIELD_CHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_IMMUTABLE_FIELD_CHANGE})
-var sValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDEMPOTENT_PARAMETER_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH})
-var sValidationExceptionReason_INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE})
-var sValidationExceptionReason_KMS_KEY_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_KEY_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_KMS_KEY_NOT_FOUND})
-var sValidationExceptionReason_KMS_KEY_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_KEY_DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_KMS_KEY_DISABLED})
-var sValidationExceptionReason_KMS_KEY_INVALID_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_KEY_INVALID_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_KMS_KEY_INVALID_STATE})
-var sValidationExceptionReason_KMS_KEY_INVALID_USAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_KEY_INVALID_USAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_KMS_KEY_INVALID_USAGE})
-var sValidationExceptionReason_INVALID_DISCOVERY_METADATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_DISCOVERY_METADATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_DISCOVERY_METADATA})
-var sValidationExceptionReason_INVALID_IDP_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_IDP_RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_IDP_RESPONSE})
-var sValidationExceptionReason_SESSION_BINDING_URL_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SESSION_BINDING_URL_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_SESSION_BINDING_URL_NOT_ALLOWED})
-var sValidationExceptionReason_GRANT_TYPE_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GRANT_TYPE_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_GRANT_TYPE_NOT_ALLOWED})
-var sValidationExceptionReason_EXTERNAL_IDP_UNAVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_IDP_UNAVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_EXTERNAL_IDP_UNAVAILABLE})
-var sCreateCredentialProviderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCredentialProviderRequest, Members: &mCreateCredentialProviderRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCredentialProviderRequest})
-var sCreateCredentialProviderRequest_credentialProviderPoolIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolIdentifier", ID: &i_CredentialProviderPoolIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderRequest_credentialProviderPoolIdentifier})
-var sCreateCredentialProviderRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProviderName, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderRequest_name})
-var sCreateCredentialProviderRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderRequest_clientToken})
-var sCreateCredentialProviderRequest_providerConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerConfigurationInput", ID: &iCredentialProviderConfigurationInput, Members: &mCredentialProviderConfigurationInput, Type: smithy.ShapeTypeUnion, Ext: &eCreateCredentialProviderRequest_providerConfigurationInput})
-var sCreateCredentialProviderRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateCredentialProviderRequest_tags})
-var sCreateCredentialProviderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCredentialProviderResponse, Members: &mCreateCredentialProviderResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCredentialProviderResponse})
-var sCreateCredentialProviderResponse_credentialProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderArn", ID: &i_CredentialProviderArn, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderResponse_credentialProviderArn})
-var sCreateCredentialProviderResponse_credentialProviderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderId", ID: &i_CredentialProviderId, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderResponse_credentialProviderId})
-var sCreateCredentialProviderResponse_credentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolId", ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderResponse_credentialProviderPoolId})
-var sCreateCredentialProviderResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProviderName, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderResponse_name})
-var sCreateCredentialProviderResponse_providerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eCreateCredentialProviderResponse_providerType})
-var sCreateCredentialProviderResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProviderStatus, Members: &mProviderStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateCredentialProviderResponse_status})
-var sCreateCredentialProviderResponse_providerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerConfiguration", ID: &iCredentialProviderConfigurationOutput, Members: &mCredentialProviderConfigurationOutput, Type: smithy.ShapeTypeUnion, Ext: &eCreateCredentialProviderResponse_providerConfiguration})
-var sCreateCredentialProviderResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderResponse_statusReason})
-var sCreateCredentialProviderResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateCredentialProviderResponse_createdAt})
-var sCreateCredentialProviderResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateCredentialProviderResponse_updatedAt})
-var sCreateCredentialProviderResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateCredentialProviderResponse_tags})
-var sCreateCredentialProviderPoolRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCredentialProviderPoolRequest, Members: &mCreateCredentialProviderPoolRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCredentialProviderPoolRequest})
-var sCreateCredentialProviderPoolRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderPoolRequest_name})
-var sCreateCredentialProviderPoolRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderPoolRequest_clientToken})
-var sCreateCredentialProviderPoolRequest_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateCredentialProviderPoolRequest_encryptionConfiguration})
-var sCreateCredentialProviderPoolRequest_identityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateCredentialProviderPoolRequest_identityCenterConfiguration})
-var sCreateCredentialProviderPoolRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateCredentialProviderPoolRequest_tags})
-var sCreateCredentialProviderPoolResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCredentialProviderPoolResponse, Members: &mCreateCredentialProviderPoolResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCredentialProviderPoolResponse})
-var sCreateCredentialProviderPoolResponse_credentialProviderPoolArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolArn", ID: &i_CredentialProviderPoolArn, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderPoolResponse_credentialProviderPoolArn})
-var sCreateCredentialProviderPoolResponse_credentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolId", ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderPoolResponse_credentialProviderPoolId})
-var sCreateCredentialProviderPoolResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderPoolResponse_name})
-var sCreateCredentialProviderPoolResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateCredentialProviderPoolResponse_status})
-var sCreateCredentialProviderPoolResponse_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateCredentialProviderPoolResponse_encryptionConfiguration})
-var sCreateCredentialProviderPoolResponse_identityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateCredentialProviderPoolResponse_identityCenterConfiguration})
-var sCreateCredentialProviderPoolResponse_identityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterApplicationArn", ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialProviderPoolResponse_identityCenterApplicationArn})
-var sCreateCredentialProviderPoolResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateCredentialProviderPoolResponse_createdAt})
-var sCreateCredentialProviderPoolResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateCredentialProviderPoolResponse_updatedAt})
-var sDeleteCredentialProviderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCredentialProviderRequest, Members: &mDeleteCredentialProviderRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCredentialProviderRequest})
-var sDeleteCredentialProviderRequest_credentialProviderPoolIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolIdentifier", ID: &i_CredentialProviderPoolIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteCredentialProviderRequest_credentialProviderPoolIdentifier})
-var sDeleteCredentialProviderRequest_credentialProviderIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderIdentifier", ID: &i_CredentialProviderIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteCredentialProviderRequest_credentialProviderIdentifier})
-var sDeleteCredentialProviderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCredentialProviderResponse, Members: &mDeleteCredentialProviderResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCredentialProviderResponse})
-var sDeleteCredentialProviderResponse_credentialProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderArn", ID: &i_CredentialProviderArn, Type: smithy.ShapeTypeString, Ext: &eDeleteCredentialProviderResponse_credentialProviderArn})
-var sDeleteCredentialProviderResponse_credentialProviderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderId", ID: &i_CredentialProviderId, Type: smithy.ShapeTypeString, Ext: &eDeleteCredentialProviderResponse_credentialProviderId})
-var sDeleteCredentialProviderResponse_credentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolId", ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &eDeleteCredentialProviderResponse_credentialProviderPoolId})
-var sDeleteCredentialProviderResponse_providerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteCredentialProviderResponse_providerType})
-var sDeleteCredentialProviderResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProviderStatus, Members: &mProviderStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteCredentialProviderResponse_status})
-var sDeleteCredentialProviderPoolRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCredentialProviderPoolRequest, Members: &mDeleteCredentialProviderPoolRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCredentialProviderPoolRequest})
-var sDeleteCredentialProviderPoolRequest_credentialProviderPoolIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolIdentifier", ID: &i_CredentialProviderPoolIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteCredentialProviderPoolRequest_credentialProviderPoolIdentifier})
-var sDeleteCredentialProviderPoolResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCredentialProviderPoolResponse, Members: &mDeleteCredentialProviderPoolResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCredentialProviderPoolResponse})
-var sDeleteCredentialProviderPoolResponse_credentialProviderPoolArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolArn", ID: &i_CredentialProviderPoolArn, Type: smithy.ShapeTypeString, Ext: &eDeleteCredentialProviderPoolResponse_credentialProviderPoolArn})
-var sDeleteCredentialProviderPoolResponse_credentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolId", ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &eDeleteCredentialProviderPoolResponse_credentialProviderPoolId})
-var sDeleteCredentialProviderPoolResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteCredentialProviderPoolResponse_status})
-var sGetCredentialProviderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCredentialProviderRequest, Members: &mGetCredentialProviderRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCredentialProviderRequest})
-var sGetCredentialProviderRequest_credentialProviderPoolIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolIdentifier", ID: &i_CredentialProviderPoolIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderRequest_credentialProviderPoolIdentifier})
-var sGetCredentialProviderRequest_credentialProviderIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderIdentifier", ID: &i_CredentialProviderIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderRequest_credentialProviderIdentifier})
-var sGetCredentialProviderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCredentialProviderResponse, Members: &mGetCredentialProviderResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCredentialProviderResponse})
-var sGetCredentialProviderResponse_credentialProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderArn", ID: &i_CredentialProviderArn, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderResponse_credentialProviderArn})
-var sGetCredentialProviderResponse_credentialProviderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderId", ID: &i_CredentialProviderId, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderResponse_credentialProviderId})
-var sGetCredentialProviderResponse_credentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolId", ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderResponse_credentialProviderPoolId})
-var sGetCredentialProviderResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProviderName, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderResponse_name})
-var sGetCredentialProviderResponse_providerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eGetCredentialProviderResponse_providerType})
-var sGetCredentialProviderResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProviderStatus, Members: &mProviderStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetCredentialProviderResponse_status})
-var sGetCredentialProviderResponse_providerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerConfiguration", ID: &iCredentialProviderConfigurationOutput, Members: &mCredentialProviderConfigurationOutput, Type: smithy.ShapeTypeUnion, Ext: &eGetCredentialProviderResponse_providerConfiguration})
-var sGetCredentialProviderResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderResponse_statusReason})
-var sGetCredentialProviderResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCredentialProviderResponse_createdAt})
-var sGetCredentialProviderResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCredentialProviderResponse_updatedAt})
-var sGetCredentialProviderPoolRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCredentialProviderPoolRequest, Members: &mGetCredentialProviderPoolRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCredentialProviderPoolRequest})
-var sGetCredentialProviderPoolRequest_credentialProviderPoolIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolIdentifier", ID: &i_CredentialProviderPoolIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderPoolRequest_credentialProviderPoolIdentifier})
-var sGetCredentialProviderPoolResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCredentialProviderPoolResponse, Members: &mGetCredentialProviderPoolResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCredentialProviderPoolResponse})
-var sGetCredentialProviderPoolResponse_credentialProviderPoolArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolArn", ID: &i_CredentialProviderPoolArn, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderPoolResponse_credentialProviderPoolArn})
-var sGetCredentialProviderPoolResponse_credentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolId", ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderPoolResponse_credentialProviderPoolId})
-var sGetCredentialProviderPoolResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderPoolResponse_name})
-var sGetCredentialProviderPoolResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetCredentialProviderPoolResponse_status})
-var sGetCredentialProviderPoolResponse_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetCredentialProviderPoolResponse_encryptionConfiguration})
-var sGetCredentialProviderPoolResponse_identityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetCredentialProviderPoolResponse_identityCenterConfiguration})
-var sGetCredentialProviderPoolResponse_identityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterApplicationArn", ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderPoolResponse_identityCenterApplicationArn})
-var sGetCredentialProviderPoolResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eGetCredentialProviderPoolResponse_statusReason})
-var sGetCredentialProviderPoolResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCredentialProviderPoolResponse_createdAt})
-var sGetCredentialProviderPoolResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCredentialProviderPoolResponse_updatedAt})
-var sListCredentialProviderPoolsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCredentialProviderPoolsRequest, Members: &mListCredentialProviderPoolsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCredentialProviderPoolsRequest})
-var sListCredentialProviderPoolsRequest_nameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nameContains", ID: &i_NameFilter, Type: smithy.ShapeTypeString, Ext: &eListCredentialProviderPoolsRequest_nameContains})
-var sListCredentialProviderPoolsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListCredentialProviderPoolsRequest_nextToken})
-var sListCredentialProviderPoolsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListCredentialProviderPoolsRequest_maxResults})
-var sListCredentialProviderPoolsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCredentialProviderPoolsResponse, Members: &mListCredentialProviderPoolsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCredentialProviderPoolsResponse})
-var sListCredentialProviderPoolsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_CredentialProviderPoolSummaries, Members: &m_CredentialProviderPoolSummaries, Type: smithy.ShapeTypeList, Ext: &eListCredentialProviderPoolsResponse_items})
-var sListCredentialProviderPoolsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListCredentialProviderPoolsResponse_nextToken})
-var sListCredentialProvidersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCredentialProvidersRequest, Members: &mListCredentialProvidersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCredentialProvidersRequest})
-var sListCredentialProvidersRequest_credentialProviderPoolIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolIdentifier", ID: &i_CredentialProviderPoolIdentifier, Type: smithy.ShapeTypeString, Ext: &eListCredentialProvidersRequest_credentialProviderPoolIdentifier})
-var sListCredentialProvidersRequest_nameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nameContains", ID: &i_NameFilter, Type: smithy.ShapeTypeString, Ext: &eListCredentialProvidersRequest_nameContains})
-var sListCredentialProvidersRequest_providerTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerTypes", ID: &i_ProviderTypeFilter, Members: &m_ProviderTypeFilter, Type: smithy.ShapeTypeList, Ext: &eListCredentialProvidersRequest_providerTypes})
-var sListCredentialProvidersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListCredentialProvidersRequest_maxResults})
-var sListCredentialProvidersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListCredentialProvidersRequest_nextToken})
-var sListCredentialProvidersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCredentialProvidersResponse, Members: &mListCredentialProvidersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCredentialProvidersResponse})
-var sListCredentialProvidersResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_CredentialProviderSummaries, Members: &m_CredentialProviderSummaries, Type: smithy.ShapeTypeList, Ext: &eListCredentialProvidersResponse_items})
-var sListCredentialProvidersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListCredentialProvidersResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateCredentialProviderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCredentialProviderRequest, Members: &mUpdateCredentialProviderRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCredentialProviderRequest})
-var sUpdateCredentialProviderRequest_credentialProviderPoolIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolIdentifier", ID: &i_CredentialProviderPoolIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderRequest_credentialProviderPoolIdentifier})
-var sUpdateCredentialProviderRequest_credentialProviderIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderIdentifier", ID: &i_CredentialProviderIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderRequest_credentialProviderIdentifier})
-var sUpdateCredentialProviderRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProviderName, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderRequest_name})
-var sUpdateCredentialProviderRequest_providerConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerConfigurationInput", ID: &iCredentialProviderConfigurationInput, Members: &mCredentialProviderConfigurationInput, Type: smithy.ShapeTypeUnion, Ext: &eUpdateCredentialProviderRequest_providerConfigurationInput})
-var sUpdateCredentialProviderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCredentialProviderResponse, Members: &mUpdateCredentialProviderResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCredentialProviderResponse})
-var sUpdateCredentialProviderResponse_credentialProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderArn", ID: &i_CredentialProviderArn, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderResponse_credentialProviderArn})
-var sUpdateCredentialProviderResponse_credentialProviderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderId", ID: &i_CredentialProviderId, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderResponse_credentialProviderId})
-var sUpdateCredentialProviderResponse_credentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolId", ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderResponse_credentialProviderPoolId})
-var sUpdateCredentialProviderResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProviderName, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderResponse_name})
-var sUpdateCredentialProviderResponse_providerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCredentialProviderResponse_providerType})
-var sUpdateCredentialProviderResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProviderStatus, Members: &mProviderStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCredentialProviderResponse_status})
-var sUpdateCredentialProviderResponse_providerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerConfiguration", ID: &iCredentialProviderConfigurationOutput, Members: &mCredentialProviderConfigurationOutput, Type: smithy.ShapeTypeUnion, Ext: &eUpdateCredentialProviderResponse_providerConfiguration})
-var sUpdateCredentialProviderResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderResponse_statusReason})
-var sUpdateCredentialProviderResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateCredentialProviderResponse_createdAt})
-var sUpdateCredentialProviderResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateCredentialProviderResponse_updatedAt})
-var sUpdateCredentialProviderPoolRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCredentialProviderPoolRequest, Members: &mUpdateCredentialProviderPoolRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCredentialProviderPoolRequest})
-var sUpdateCredentialProviderPoolRequest_credentialProviderPoolIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolIdentifier", ID: &i_CredentialProviderPoolIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderPoolRequest_credentialProviderPoolIdentifier})
-var sUpdateCredentialProviderPoolRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderPoolRequest_name})
-var sUpdateCredentialProviderPoolRequest_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateCredentialProviderPoolRequest_encryptionConfiguration})
-var sUpdateCredentialProviderPoolRequest_identityCenterUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterUpdate", ID: &iIdentityCenterUpdate, Members: &mIdentityCenterUpdate, Type: smithy.ShapeTypeUnion, Ext: &eUpdateCredentialProviderPoolRequest_identityCenterUpdate})
-var sUpdateCredentialProviderPoolResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCredentialProviderPoolResponse, Members: &mUpdateCredentialProviderPoolResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCredentialProviderPoolResponse})
-var sUpdateCredentialProviderPoolResponse_credentialProviderPoolArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolArn", ID: &i_CredentialProviderPoolArn, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderPoolResponse_credentialProviderPoolArn})
-var sUpdateCredentialProviderPoolResponse_credentialProviderPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProviderPoolId", ID: &i_CredentialProviderPoolId, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderPoolResponse_credentialProviderPoolId})
-var sUpdateCredentialProviderPoolResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderPoolResponse_name})
-var sUpdateCredentialProviderPoolResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCredentialProviderPoolResponse_status})
-var sUpdateCredentialProviderPoolResponse_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateCredentialProviderPoolResponse_encryptionConfiguration})
-var sUpdateCredentialProviderPoolResponse_identityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCredentialProviderPoolResponse_identityCenterConfiguration})
-var sUpdateCredentialProviderPoolResponse_identityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterApplicationArn", ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateCredentialProviderPoolResponse_identityCenterApplicationArn})
-var sUpdateCredentialProviderPoolResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateCredentialProviderPoolResponse_createdAt})
-var sUpdateCredentialProviderPoolResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateCredentialProviderPoolResponse_updatedAt})
-
-var CreateCredentialProvider = &sCreateCredentialProvider
-
-var CreateCredentialProviderPool = &sCreateCredentialProviderPool
-
-var DeleteCredentialProvider = &sDeleteCredentialProvider
-
-var DeleteCredentialProviderPool = &sDeleteCredentialProviderPool
-
-var GetCredentialProvider = &sGetCredentialProvider
-
-var GetCredentialProviderPool = &sGetCredentialProviderPool
-
-var ListCredentialProviderPools = &sListCredentialProviderPools
-
-var ListCredentialProviders = &sListCredentialProviders
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateCredentialProvider = &sUpdateCredentialProvider
-
-var UpdateCredentialProviderPool = &sUpdateCredentialProviderPool
-
-var _AWSTesseraControlPlane = &s_AWSTesseraControlPlane
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-var AccessDeniedException_reason = &sAccessDeniedException_reason
-
-var AccessDeniedReason = &sAccessDeniedReason
-var AccessDeniedReason_SECRET_ACCESS_DENIED = &sAccessDeniedReason_SECRET_ACCESS_DENIED
-var AccessDeniedReason_IDENTITY_CENTER_ACCESS_DENIED = &sAccessDeniedReason_IDENTITY_CENTER_ACCESS_DENIED
-var AccessDeniedReason_KMS_KEY_ACCESS_DENIED = &sAccessDeniedReason_KMS_KEY_ACCESS_DENIED
-var AccessDeniedReason_IDENTITY_CENTER_GRANT_MISSING = &sAccessDeniedReason_IDENTITY_CENTER_GRANT_MISSING
-var AccessDeniedReason_IDENTITY_CENTER_SESSION_EXPIRED = &sAccessDeniedReason_IDENTITY_CENTER_SESSION_EXPIRED
-var AccessDeniedReason_EXTERNAL_IDP_INVALID_REQUEST = &sAccessDeniedReason_EXTERNAL_IDP_INVALID_REQUEST
-var AccessDeniedReason_EXTERNAL_IDP_INVALID_CLIENT = &sAccessDeniedReason_EXTERNAL_IDP_INVALID_CLIENT
-var AccessDeniedReason_EXTERNAL_IDP_UNAUTHORIZED_CLIENT = &sAccessDeniedReason_EXTERNAL_IDP_UNAUTHORIZED_CLIENT
-var AccessDeniedReason_EXTERNAL_IDP_INVALID_GRANT = &sAccessDeniedReason_EXTERNAL_IDP_INVALID_GRANT
-var AccessDeniedReason_EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE = &sAccessDeniedReason_EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE
-var AccessDeniedReason_EXTERNAL_IDP_INVALID_SCOPE = &sAccessDeniedReason_EXTERNAL_IDP_INVALID_SCOPE
-var AccessDeniedReason_EXTERNAL_IDP_INVALID_TARGET = &sAccessDeniedReason_EXTERNAL_IDP_INVALID_TARGET
-var AccessDeniedReason_EXTERNAL_IDP_REQUEST_DENIED = &sAccessDeniedReason_EXTERNAL_IDP_REQUEST_DENIED
-var AccessDeniedReason_IDENTITY_CENTER_SESSION_ACCESS_DENIED = &sAccessDeniedReason_IDENTITY_CENTER_SESSION_ACCESS_DENIED
-var AccessDeniedReason_SESSION_BINDING_IDENTITY_MISMATCH = &sAccessDeniedReason_SESSION_BINDING_IDENTITY_MISMATCH
-var AccessDeniedReason_SUBJECT_TOKEN_MISSING = &sAccessDeniedReason_SUBJECT_TOKEN_MISSING
-
-var ActorTokenContent = &sActorTokenContent
-var ActorTokenContent_NONE = &sActorTokenContent_NONE
-var ActorTokenContent_M2M = &sActorTokenContent_M2M
-
-var _AllowedGrantTypes = &s_AllowedGrantTypes
-var _AllowedGrantTypes_member = &s_AllowedGrantTypes_member
-
-var _AllowedSessionBindingUrls = &s_AllowedSessionBindingUrls
-var _AllowedSessionBindingUrls_member = &s_AllowedSessionBindingUrls_member
-
-var _ApiKey = &s_ApiKey
-
-var ApiKeyCredentialProviderConfigurationInput = &sApiKeyCredentialProviderConfigurationInput
-var ApiKeyCredentialProviderConfigurationInput_apiKeySecretInput = &sApiKeyCredentialProviderConfigurationInput_apiKeySecretInput
-
-var ApiKeyCredentialProviderConfigurationOutput = &sApiKeyCredentialProviderConfigurationOutput
-var ApiKeyCredentialProviderConfigurationOutput_apiKeySecretOutput = &sApiKeyCredentialProviderConfigurationOutput_apiKeySecretOutput
-
-var ApiKeySecretInput = &sApiKeySecretInput
-var ApiKeySecretInput_apiKey = &sApiKeySecretInput_apiKey
-var ApiKeySecretInput_apiKeySecretReference = &sApiKeySecretInput_apiKeySecretReference
-
-var ApiKeySecretOutput = &sApiKeySecretOutput
-var ApiKeySecretOutput_apiKeySecretArn = &sApiKeySecretOutput_apiKeySecretArn
-var ApiKeySecretOutput_apiKeySecretSource = &sApiKeySecretOutput_apiKeySecretSource
-var ApiKeySecretOutput_apiKeySecretJsonKey = &sApiKeySecretOutput_apiKeySecretJsonKey
-
-var AtlassianOAuthConfigurationInput = &sAtlassianOAuthConfigurationInput
-var AtlassianOAuthConfigurationInput_clientAuthenticationConfiguration = &sAtlassianOAuthConfigurationInput_clientAuthenticationConfiguration
-
-var AtlassianOAuthConfigurationOutput = &sAtlassianOAuthConfigurationOutput
-var AtlassianOAuthConfigurationOutput_oauthDiscovery = &sAtlassianOAuthConfigurationOutput_oauthDiscovery
-var AtlassianOAuthConfigurationOutput_clientAuthenticationConfiguration = &sAtlassianOAuthConfigurationOutput_clientAuthenticationConfiguration
-
-var AuthorizationServerMetadata = &sAuthorizationServerMetadata
-var AuthorizationServerMetadata_issuer = &sAuthorizationServerMetadata_issuer
-var AuthorizationServerMetadata_tokenEndpoint = &sAuthorizationServerMetadata_tokenEndpoint
-var AuthorizationServerMetadata_authorizationEndpoint = &sAuthorizationServerMetadata_authorizationEndpoint
-
-var _AuthorizationServerUrl = &s_AuthorizationServerUrl
-
-var _CallbackUrl = &s_CallbackUrl
-
-var _CallbackUrls = &s_CallbackUrls
-var _CallbackUrls_member = &s_CallbackUrls_member
-
-var ClientAuthenticationConfigurationInput = &sClientAuthenticationConfigurationInput
-var ClientAuthenticationConfigurationInput_clientAuthenticationMethod = &sClientAuthenticationConfigurationInput_clientAuthenticationMethod
-var ClientAuthenticationConfigurationInput_clientId = &sClientAuthenticationConfigurationInput_clientId
-var ClientAuthenticationConfigurationInput_clientSecret = &sClientAuthenticationConfigurationInput_clientSecret
-
-var ClientAuthenticationConfigurationOutput = &sClientAuthenticationConfigurationOutput
-var ClientAuthenticationConfigurationOutput_clientAuthenticationMethod = &sClientAuthenticationConfigurationOutput_clientAuthenticationMethod
-var ClientAuthenticationConfigurationOutput_clientId = &sClientAuthenticationConfigurationOutput_clientId
-var ClientAuthenticationConfigurationOutput_clientSecretArn = &sClientAuthenticationConfigurationOutput_clientSecretArn
-var ClientAuthenticationConfigurationOutput_clientSecretJsonKey = &sClientAuthenticationConfigurationOutput_clientSecretJsonKey
-var ClientAuthenticationConfigurationOutput_clientSecretSource = &sClientAuthenticationConfigurationOutput_clientSecretSource
-
-var ClientAuthenticationMethod = &sClientAuthenticationMethod
-var ClientAuthenticationMethod_CLIENT_SECRET_BASIC = &sClientAuthenticationMethod_CLIENT_SECRET_BASIC
-var ClientAuthenticationMethod_CLIENT_SECRET_POST = &sClientAuthenticationMethod_CLIENT_SECRET_POST
-var ClientAuthenticationMethod_NONE = &sClientAuthenticationMethod_NONE
-
-var _ClientId = &s_ClientId
-
-var _ClientSecret = &s_ClientSecret
-
-var ClientSecretInput = &sClientSecretInput
-var ClientSecretInput_clientSecret = &sClientSecretInput_clientSecret
-var ClientSecretInput_clientSecretReference = &sClientSecretInput_clientSecretReference
-
-var ClientSecretSource = &sClientSecretSource
-var ClientSecretSource_MANAGED = &sClientSecretSource_MANAGED
-var ClientSecretSource_EXTERNAL = &sClientSecretSource_EXTERNAL
-
-var _ClientToken = &s_ClientToken
-
-var CognitoOAuthConfigurationInput = &sCognitoOAuthConfigurationInput
-var CognitoOAuthConfigurationInput_clientAuthenticationConfiguration = &sCognitoOAuthConfigurationInput_clientAuthenticationConfiguration
-var CognitoOAuthConfigurationInput_userPoolId = &sCognitoOAuthConfigurationInput_userPoolId
-var CognitoOAuthConfigurationInput_cognitoRegion = &sCognitoOAuthConfigurationInput_cognitoRegion
-var CognitoOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = &sCognitoOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration
-
-var CognitoOAuthConfigurationOutput = &sCognitoOAuthConfigurationOutput
-var CognitoOAuthConfigurationOutput_oauthDiscovery = &sCognitoOAuthConfigurationOutput_oauthDiscovery
-var CognitoOAuthConfigurationOutput_clientAuthenticationConfiguration = &sCognitoOAuthConfigurationOutput_clientAuthenticationConfiguration
-var CognitoOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = &sCognitoOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration
-
-var _CognitoRegion = &s_CognitoRegion
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-var ConflictException_reason = &sConflictException_reason
-
-var ConflictExceptionReason = &sConflictExceptionReason
-var ConflictExceptionReason_RESOURCE_ALREADY_EXISTS = &sConflictExceptionReason_RESOURCE_ALREADY_EXISTS
-var ConflictExceptionReason_CONCURRENT_MODIFICATION = &sConflictExceptionReason_CONCURRENT_MODIFICATION
-var ConflictExceptionReason_RESOURCE_STATE_CONFLICT = &sConflictExceptionReason_RESOURCE_STATE_CONFLICT
-var ConflictExceptionReason_KEY_TRANSITION_IN_PROGRESS = &sConflictExceptionReason_KEY_TRANSITION_IN_PROGRESS
-var ConflictExceptionReason_SESSION_STATE_CONFLICT = &sConflictExceptionReason_SESSION_STATE_CONFLICT
-
-var CredentialBrokerSelfSubjectTokenSource = &sCredentialBrokerSelfSubjectTokenSource
-
-var _CredentialProviderArn = &s_CredentialProviderArn
-
-var CredentialProviderConfigurationInput = &sCredentialProviderConfigurationInput
-var CredentialProviderConfigurationInput_oauthConfiguration = &sCredentialProviderConfigurationInput_oauthConfiguration
-var CredentialProviderConfigurationInput_apiKeyConfiguration = &sCredentialProviderConfigurationInput_apiKeyConfiguration
-
-var CredentialProviderConfigurationOutput = &sCredentialProviderConfigurationOutput
-var CredentialProviderConfigurationOutput_oauthConfiguration = &sCredentialProviderConfigurationOutput_oauthConfiguration
-var CredentialProviderConfigurationOutput_apiKeyConfiguration = &sCredentialProviderConfigurationOutput_apiKeyConfiguration
-
-var _CredentialProviderId = &s_CredentialProviderId
-
-var _CredentialProviderIdentifier = &s_CredentialProviderIdentifier
-
-var _CredentialProviderPoolArn = &s_CredentialProviderPoolArn
-
-var _CredentialProviderPoolId = &s_CredentialProviderPoolId
-
-var _CredentialProviderPoolIdentifier = &s_CredentialProviderPoolIdentifier
-
-var _CredentialProviderPoolSummaries = &s_CredentialProviderPoolSummaries
-var _CredentialProviderPoolSummaries_member = &s_CredentialProviderPoolSummaries_member
-
-var CredentialProviderPoolSummary = &sCredentialProviderPoolSummary
-var CredentialProviderPoolSummary_credentialProviderPoolArn = &sCredentialProviderPoolSummary_credentialProviderPoolArn
-var CredentialProviderPoolSummary_credentialProviderPoolId = &sCredentialProviderPoolSummary_credentialProviderPoolId
-var CredentialProviderPoolSummary_name = &sCredentialProviderPoolSummary_name
-var CredentialProviderPoolSummary_status = &sCredentialProviderPoolSummary_status
-var CredentialProviderPoolSummary_createdAt = &sCredentialProviderPoolSummary_createdAt
-var CredentialProviderPoolSummary_updatedAt = &sCredentialProviderPoolSummary_updatedAt
-
-var _CredentialProviderSummaries = &s_CredentialProviderSummaries
-var _CredentialProviderSummaries_member = &s_CredentialProviderSummaries_member
-
-var CredentialProviderSummary = &sCredentialProviderSummary
-var CredentialProviderSummary_credentialProviderArn = &sCredentialProviderSummary_credentialProviderArn
-var CredentialProviderSummary_credentialProviderId = &sCredentialProviderSummary_credentialProviderId
-var CredentialProviderSummary_credentialProviderPoolId = &sCredentialProviderSummary_credentialProviderPoolId
-var CredentialProviderSummary_name = &sCredentialProviderSummary_name
-var CredentialProviderSummary_providerType = &sCredentialProviderSummary_providerType
-var CredentialProviderSummary_status = &sCredentialProviderSummary_status
-var CredentialProviderSummary_statusReason = &sCredentialProviderSummary_statusReason
-var CredentialProviderSummary_createdAt = &sCredentialProviderSummary_createdAt
-var CredentialProviderSummary_updatedAt = &sCredentialProviderSummary_updatedAt
-
-var CustomerManagedEncryption = &sCustomerManagedEncryption
-var CustomerManagedEncryption_kmsKeyIdentifier = &sCustomerManagedEncryption_kmsKeyIdentifier
-
-var CustomOAuthConfigurationInput = &sCustomOAuthConfigurationInput
-var CustomOAuthConfigurationInput_clientAuthenticationConfiguration = &sCustomOAuthConfigurationInput_clientAuthenticationConfiguration
-var CustomOAuthConfigurationInput_oauthDiscovery = &sCustomOAuthConfigurationInput_oauthDiscovery
-var CustomOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = &sCustomOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration
-
-var CustomOAuthConfigurationOutput = &sCustomOAuthConfigurationOutput
-var CustomOAuthConfigurationOutput_oauthDiscovery = &sCustomOAuthConfigurationOutput_oauthDiscovery
-var CustomOAuthConfigurationOutput_clientAuthenticationConfiguration = &sCustomOAuthConfigurationOutput_clientAuthenticationConfiguration
-var CustomOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = &sCustomOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration
-
-var _DiscoveryUrl = &s_DiscoveryUrl
-
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_customerManaged = &sEncryptionConfiguration_customerManaged
-var EncryptionConfiguration_serviceManaged = &sEncryptionConfiguration_serviceManaged
-
-var EncryptionSource = &sEncryptionSource
-var EncryptionSource_INHERITED = &sEncryptionSource_INHERITED
-var EncryptionSource_PROVIDER_OVERRIDE = &sEncryptionSource_PROVIDER_OVERRIDE
-
-var GithubOAuthConfigurationInput = &sGithubOAuthConfigurationInput
-var GithubOAuthConfigurationInput_clientAuthenticationConfiguration = &sGithubOAuthConfigurationInput_clientAuthenticationConfiguration
-
-var GithubOAuthConfigurationOutput = &sGithubOAuthConfigurationOutput
-var GithubOAuthConfigurationOutput_oauthDiscovery = &sGithubOAuthConfigurationOutput_oauthDiscovery
-var GithubOAuthConfigurationOutput_clientAuthenticationConfiguration = &sGithubOAuthConfigurationOutput_clientAuthenticationConfiguration
-
-var GoogleOAuthConfigurationInput = &sGoogleOAuthConfigurationInput
-var GoogleOAuthConfigurationInput_clientAuthenticationConfiguration = &sGoogleOAuthConfigurationInput_clientAuthenticationConfiguration
-
-var GoogleOAuthConfigurationOutput = &sGoogleOAuthConfigurationOutput
-var GoogleOAuthConfigurationOutput_oauthDiscovery = &sGoogleOAuthConfigurationOutput_oauthDiscovery
-var GoogleOAuthConfigurationOutput_clientAuthenticationConfiguration = &sGoogleOAuthConfigurationOutput_clientAuthenticationConfiguration
-
-var GrantType = &sGrantType
-var GrantType_CLIENT_CREDENTIALS = &sGrantType_CLIENT_CREDENTIALS
-var GrantType_TOKEN_EXCHANGE = &sGrantType_TOKEN_EXCHANGE
-var GrantType_JWT_AUTHORIZATION_GRANT = &sGrantType_JWT_AUTHORIZATION_GRANT
-var GrantType_AUTHORIZATION_CODE = &sGrantType_AUTHORIZATION_CODE
-
-var _IdcInstanceArn = &s_IdcInstanceArn
-
-var _IdentityCenterApplicationArn = &s_IdentityCenterApplicationArn
-
-var IdentityCenterConfiguration = &sIdentityCenterConfiguration
-var IdentityCenterConfiguration_idcInstanceArn = &sIdentityCenterConfiguration_idcInstanceArn
-
-var IdentityCenterUpdate = &sIdentityCenterUpdate
-var IdentityCenterUpdate_associate = &sIdentityCenterUpdate_associate
-var IdentityCenterUpdate_disassociate = &sIdentityCenterUpdate_disassociate
-
-var _InstanceUrl = &s_InstanceUrl
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var _KmsKeyIdentifier = &s_KmsKeyIdentifier
-
-var LinkedinOAuthConfigurationInput = &sLinkedinOAuthConfigurationInput
-var LinkedinOAuthConfigurationInput_clientAuthenticationConfiguration = &sLinkedinOAuthConfigurationInput_clientAuthenticationConfiguration
-
-var LinkedinOAuthConfigurationOutput = &sLinkedinOAuthConfigurationOutput
-var LinkedinOAuthConfigurationOutput_oauthDiscovery = &sLinkedinOAuthConfigurationOutput_oauthDiscovery
-var LinkedinOAuthConfigurationOutput_clientAuthenticationConfiguration = &sLinkedinOAuthConfigurationOutput_clientAuthenticationConfiguration
-
-var MicrosoftOAuthConfigurationInput = &sMicrosoftOAuthConfigurationInput
-var MicrosoftOAuthConfigurationInput_clientAuthenticationConfiguration = &sMicrosoftOAuthConfigurationInput_clientAuthenticationConfiguration
-var MicrosoftOAuthConfigurationInput_tenantId = &sMicrosoftOAuthConfigurationInput_tenantId
-var MicrosoftOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = &sMicrosoftOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration
-
-var MicrosoftOAuthConfigurationOutput = &sMicrosoftOAuthConfigurationOutput
-var MicrosoftOAuthConfigurationOutput_oauthDiscovery = &sMicrosoftOAuthConfigurationOutput_oauthDiscovery
-var MicrosoftOAuthConfigurationOutput_clientAuthenticationConfiguration = &sMicrosoftOAuthConfigurationOutput_clientAuthenticationConfiguration
-var MicrosoftOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = &sMicrosoftOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration
-
-var _NameFilter = &s_NameFilter
-
-var OAuthCredentialProviderConfigurationInput = &sOAuthCredentialProviderConfigurationInput
-var OAuthCredentialProviderConfigurationInput_allowedGrantTypes = &sOAuthCredentialProviderConfigurationInput_allowedGrantTypes
-var OAuthCredentialProviderConfigurationInput_vendorConfigurationInput = &sOAuthCredentialProviderConfigurationInput_vendorConfigurationInput
-var OAuthCredentialProviderConfigurationInput_allowedSessionBindingUrls = &sOAuthCredentialProviderConfigurationInput_allowedSessionBindingUrls
-var OAuthCredentialProviderConfigurationInput_providerEncryptionConfiguration = &sOAuthCredentialProviderConfigurationInput_providerEncryptionConfiguration
-
-var OAuthCredentialProviderConfigurationOutput = &sOAuthCredentialProviderConfigurationOutput
-var OAuthCredentialProviderConfigurationOutput_allowedGrantTypes = &sOAuthCredentialProviderConfigurationOutput_allowedGrantTypes
-var OAuthCredentialProviderConfigurationOutput_vendorConfigurationOutput = &sOAuthCredentialProviderConfigurationOutput_vendorConfigurationOutput
-var OAuthCredentialProviderConfigurationOutput_encryptionConfiguration = &sOAuthCredentialProviderConfigurationOutput_encryptionConfiguration
-var OAuthCredentialProviderConfigurationOutput_encryptionSource = &sOAuthCredentialProviderConfigurationOutput_encryptionSource
-var OAuthCredentialProviderConfigurationOutput_identityCenterApplicationArn = &sOAuthCredentialProviderConfigurationOutput_identityCenterApplicationArn
-var OAuthCredentialProviderConfigurationOutput_idcInstanceArn = &sOAuthCredentialProviderConfigurationOutput_idcInstanceArn
-var OAuthCredentialProviderConfigurationOutput_allowedSessionBindingUrls = &sOAuthCredentialProviderConfigurationOutput_allowedSessionBindingUrls
-var OAuthCredentialProviderConfigurationOutput_callbackUrls = &sOAuthCredentialProviderConfigurationOutput_callbackUrls
-
-var OAuthDiscovery = &sOAuthDiscovery
-var OAuthDiscovery_discoveryUrl = &sOAuthDiscovery_discoveryUrl
-var OAuthDiscovery_authorizationServerMetadata = &sOAuthDiscovery_authorizationServerMetadata
-
-var OAuthVendorConfigurationInput = &sOAuthVendorConfigurationInput
-var OAuthVendorConfigurationInput_githubConfiguration = &sOAuthVendorConfigurationInput_githubConfiguration
-var OAuthVendorConfigurationInput_googleConfiguration = &sOAuthVendorConfigurationInput_googleConfiguration
-var OAuthVendorConfigurationInput_cognitoConfiguration = &sOAuthVendorConfigurationInput_cognitoConfiguration
-var OAuthVendorConfigurationInput_microsoftConfiguration = &sOAuthVendorConfigurationInput_microsoftConfiguration
-var OAuthVendorConfigurationInput_atlassianConfiguration = &sOAuthVendorConfigurationInput_atlassianConfiguration
-var OAuthVendorConfigurationInput_oktaConfiguration = &sOAuthVendorConfigurationInput_oktaConfiguration
-var OAuthVendorConfigurationInput_slackConfiguration = &sOAuthVendorConfigurationInput_slackConfiguration
-var OAuthVendorConfigurationInput_salesforceConfiguration = &sOAuthVendorConfigurationInput_salesforceConfiguration
-var OAuthVendorConfigurationInput_linkedinConfiguration = &sOAuthVendorConfigurationInput_linkedinConfiguration
-var OAuthVendorConfigurationInput_customConfiguration = &sOAuthVendorConfigurationInput_customConfiguration
-
-var OAuthVendorConfigurationOutput = &sOAuthVendorConfigurationOutput
-var OAuthVendorConfigurationOutput_githubConfiguration = &sOAuthVendorConfigurationOutput_githubConfiguration
-var OAuthVendorConfigurationOutput_googleConfiguration = &sOAuthVendorConfigurationOutput_googleConfiguration
-var OAuthVendorConfigurationOutput_cognitoConfiguration = &sOAuthVendorConfigurationOutput_cognitoConfiguration
-var OAuthVendorConfigurationOutput_microsoftConfiguration = &sOAuthVendorConfigurationOutput_microsoftConfiguration
-var OAuthVendorConfigurationOutput_atlassianConfiguration = &sOAuthVendorConfigurationOutput_atlassianConfiguration
-var OAuthVendorConfigurationOutput_oktaConfiguration = &sOAuthVendorConfigurationOutput_oktaConfiguration
-var OAuthVendorConfigurationOutput_slackConfiguration = &sOAuthVendorConfigurationOutput_slackConfiguration
-var OAuthVendorConfigurationOutput_salesforceConfiguration = &sOAuthVendorConfigurationOutput_salesforceConfiguration
-var OAuthVendorConfigurationOutput_linkedinConfiguration = &sOAuthVendorConfigurationOutput_linkedinConfiguration
-var OAuthVendorConfigurationOutput_customConfiguration = &sOAuthVendorConfigurationOutput_customConfiguration
-
-var _OktaDomain = &s_OktaDomain
-
-var OktaOAuthConfigurationInput = &sOktaOAuthConfigurationInput
-var OktaOAuthConfigurationInput_clientAuthenticationConfiguration = &sOktaOAuthConfigurationInput_clientAuthenticationConfiguration
-var OktaOAuthConfigurationInput_oktaDomain = &sOktaOAuthConfigurationInput_oktaDomain
-var OktaOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = &sOktaOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration
-
-var OktaOAuthConfigurationOutput = &sOktaOAuthConfigurationOutput
-var OktaOAuthConfigurationOutput_oauthDiscovery = &sOktaOAuthConfigurationOutput_oauthDiscovery
-var OktaOAuthConfigurationOutput_clientAuthenticationConfiguration = &sOktaOAuthConfigurationOutput_clientAuthenticationConfiguration
-var OktaOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = &sOktaOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration
-
-var OnBehalfOfTokenExchangeConfigurationInput = &sOnBehalfOfTokenExchangeConfigurationInput
-var OnBehalfOfTokenExchangeConfigurationInput_subjectTokenSource = &sOnBehalfOfTokenExchangeConfigurationInput_subjectTokenSource
-var OnBehalfOfTokenExchangeConfigurationInput_tokenExchangeActorConfiguration = &sOnBehalfOfTokenExchangeConfigurationInput_tokenExchangeActorConfiguration
-var OnBehalfOfTokenExchangeConfigurationInput_tokenExchangeRequesterConfiguration = &sOnBehalfOfTokenExchangeConfigurationInput_tokenExchangeRequesterConfiguration
-
-var OnBehalfOfTokenExchangeConfigurationOutput = &sOnBehalfOfTokenExchangeConfigurationOutput
-var OnBehalfOfTokenExchangeConfigurationOutput_subjectTokenSource = &sOnBehalfOfTokenExchangeConfigurationOutput_subjectTokenSource
-var OnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeActorConfiguration = &sOnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeActorConfiguration
-var OnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeRequesterConfiguration = &sOnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeRequesterConfiguration
-
-var _PaginationToken = &s_PaginationToken
-
-var _PoolName = &s_PoolName
-
-var ProviderEncryptionConfiguration = &sProviderEncryptionConfiguration
-var ProviderEncryptionConfiguration_customerManaged = &sProviderEncryptionConfiguration_customerManaged
-var ProviderEncryptionConfiguration_inheritFromPool = &sProviderEncryptionConfiguration_inheritFromPool
-
-var _ProviderName = &s_ProviderName
-
-var ProviderStatus = &sProviderStatus
-var ProviderStatus_CREATING = &sProviderStatus_CREATING
-var ProviderStatus_UPDATING = &sProviderStatus_UPDATING
-var ProviderStatus_DELETING = &sProviderStatus_DELETING
-var ProviderStatus_READY = &sProviderStatus_READY
-var ProviderStatus_FAILED = &sProviderStatus_FAILED
-
-var ProviderType = &sProviderType
-var ProviderType_OAUTH = &sProviderType_OAUTH
-var ProviderType_API_KEY = &sProviderType_API_KEY
-
-var _ProviderTypeFilter = &s_ProviderTypeFilter
-var _ProviderTypeFilter_member = &s_ProviderTypeFilter_member
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var SalesforceOAuthConfigurationInput = &sSalesforceOAuthConfigurationInput
-var SalesforceOAuthConfigurationInput_clientAuthenticationConfiguration = &sSalesforceOAuthConfigurationInput_clientAuthenticationConfiguration
-var SalesforceOAuthConfigurationInput_instanceUrl = &sSalesforceOAuthConfigurationInput_instanceUrl
-var SalesforceOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = &sSalesforceOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration
-
-var SalesforceOAuthConfigurationOutput = &sSalesforceOAuthConfigurationOutput
-var SalesforceOAuthConfigurationOutput_oauthDiscovery = &sSalesforceOAuthConfigurationOutput_oauthDiscovery
-var SalesforceOAuthConfigurationOutput_clientAuthenticationConfiguration = &sSalesforceOAuthConfigurationOutput_clientAuthenticationConfiguration
-var SalesforceOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = &sSalesforceOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration
-
-var _ScopeList = &s_ScopeList
-var _ScopeList_member = &s_ScopeList_member
-
-var _ScopeType = &s_ScopeType
-
-var _SecretArn = &s_SecretArn
-
-var _SecretId = &s_SecretId
-
-var _SecretJsonKey = &s_SecretJsonKey
-
-var SecretReference = &sSecretReference
-var SecretReference_secretId = &sSecretReference_secretId
-var SecretReference_jsonKey = &sSecretReference_jsonKey
-
-var SecretSource = &sSecretSource
-var SecretSource_MANAGED = &sSecretSource_MANAGED
-var SecretSource_EXTERNAL = &sSecretSource_EXTERNAL
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _SessionBindingUrl = &s_SessionBindingUrl
-
-var SlackOAuthConfigurationInput = &sSlackOAuthConfigurationInput
-var SlackOAuthConfigurationInput_clientAuthenticationConfiguration = &sSlackOAuthConfigurationInput_clientAuthenticationConfiguration
-
-var SlackOAuthConfigurationOutput = &sSlackOAuthConfigurationOutput
-var SlackOAuthConfigurationOutput_oauthDiscovery = &sSlackOAuthConfigurationOutput_oauthDiscovery
-var SlackOAuthConfigurationOutput_clientAuthenticationConfiguration = &sSlackOAuthConfigurationOutput_clientAuthenticationConfiguration
-
-var Status = &sStatus
-var Status_CREATING = &sStatus_CREATING
-var Status_UPDATING = &sStatus_UPDATING
-var Status_DELETING = &sStatus_DELETING
-var Status_READY = &sStatus_READY
-var Status_FAILED = &sStatus_FAILED
-
-var _StatusReason = &s_StatusReason
-
-var SubjectTokenSourceConfiguration = &sSubjectTokenSourceConfiguration
-var SubjectTokenSourceConfiguration_iamIdentityCenter = &sSubjectTokenSourceConfiguration_iamIdentityCenter
-var SubjectTokenSourceConfiguration_credentialProvider = &sSubjectTokenSourceConfiguration_credentialProvider
-var SubjectTokenSourceConfiguration_credentialProviderSelf = &sSubjectTokenSourceConfiguration_credentialProviderSelf
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var _TenantId = &s_TenantId
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var TokenExchangeActorConfigurationInput = &sTokenExchangeActorConfigurationInput
-var TokenExchangeActorConfigurationInput_actorTokenContent = &sTokenExchangeActorConfigurationInput_actorTokenContent
-var TokenExchangeActorConfigurationInput_actorTokenScopes = &sTokenExchangeActorConfigurationInput_actorTokenScopes
-
-var TokenExchangeActorConfigurationOutput = &sTokenExchangeActorConfigurationOutput
-var TokenExchangeActorConfigurationOutput_actorTokenContent = &sTokenExchangeActorConfigurationOutput_actorTokenContent
-var TokenExchangeActorConfigurationOutput_actorTokenScopes = &sTokenExchangeActorConfigurationOutput_actorTokenScopes
-
-var TokenExchangeRequesterConfigurationInput = &sTokenExchangeRequesterConfigurationInput
-var TokenExchangeRequesterConfigurationInput_requesterClientAuthenticationConfiguration = &sTokenExchangeRequesterConfigurationInput_requesterClientAuthenticationConfiguration
-var TokenExchangeRequesterConfigurationInput_noClient = &sTokenExchangeRequesterConfigurationInput_noClient
-
-var TokenExchangeRequesterConfigurationOutput = &sTokenExchangeRequesterConfigurationOutput
-var TokenExchangeRequesterConfigurationOutput_requesterClientAuthenticationConfiguration = &sTokenExchangeRequesterConfigurationOutput_requesterClientAuthenticationConfiguration
-var TokenExchangeRequesterConfigurationOutput_noClient = &sTokenExchangeRequesterConfigurationOutput_noClient
-
-var _UserPoolId = &s_UserPoolId
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_MISSING_REQUIRED_FIELD = &sValidationExceptionReason_MISSING_REQUIRED_FIELD
-var ValidationExceptionReason_INVALID_FIELD_VALUE = &sValidationExceptionReason_INVALID_FIELD_VALUE
-var ValidationExceptionReason_INVALID_SECRET_REFERENCE = &sValidationExceptionReason_INVALID_SECRET_REFERENCE
-var ValidationExceptionReason_FIELD_COMBINATION_INVALID = &sValidationExceptionReason_FIELD_COMBINATION_INVALID
-var ValidationExceptionReason_UNSUPPORTED_CONFIGURATION = &sValidationExceptionReason_UNSUPPORTED_CONFIGURATION
-var ValidationExceptionReason_IMMUTABLE_FIELD_CHANGE = &sValidationExceptionReason_IMMUTABLE_FIELD_CHANGE
-var ValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH = &sValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH
-var ValidationExceptionReason_INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE = &sValidationExceptionReason_INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE
-var ValidationExceptionReason_KMS_KEY_NOT_FOUND = &sValidationExceptionReason_KMS_KEY_NOT_FOUND
-var ValidationExceptionReason_KMS_KEY_DISABLED = &sValidationExceptionReason_KMS_KEY_DISABLED
-var ValidationExceptionReason_KMS_KEY_INVALID_STATE = &sValidationExceptionReason_KMS_KEY_INVALID_STATE
-var ValidationExceptionReason_KMS_KEY_INVALID_USAGE = &sValidationExceptionReason_KMS_KEY_INVALID_USAGE
-var ValidationExceptionReason_INVALID_DISCOVERY_METADATA = &sValidationExceptionReason_INVALID_DISCOVERY_METADATA
-var ValidationExceptionReason_INVALID_IDP_RESPONSE = &sValidationExceptionReason_INVALID_IDP_RESPONSE
-var ValidationExceptionReason_SESSION_BINDING_URL_NOT_ALLOWED = &sValidationExceptionReason_SESSION_BINDING_URL_NOT_ALLOWED
-var ValidationExceptionReason_GRANT_TYPE_NOT_ALLOWED = &sValidationExceptionReason_GRANT_TYPE_NOT_ALLOWED
-var ValidationExceptionReason_EXTERNAL_IDP_UNAVAILABLE = &sValidationExceptionReason_EXTERNAL_IDP_UNAVAILABLE
-
-var CreateCredentialProviderRequest = &sCreateCredentialProviderRequest
-var CreateCredentialProviderRequest_credentialProviderPoolIdentifier = &sCreateCredentialProviderRequest_credentialProviderPoolIdentifier
-var CreateCredentialProviderRequest_name = &sCreateCredentialProviderRequest_name
-var CreateCredentialProviderRequest_clientToken = &sCreateCredentialProviderRequest_clientToken
-var CreateCredentialProviderRequest_providerConfigurationInput = &sCreateCredentialProviderRequest_providerConfigurationInput
-var CreateCredentialProviderRequest_tags = &sCreateCredentialProviderRequest_tags
-
-var CreateCredentialProviderResponse = &sCreateCredentialProviderResponse
-var CreateCredentialProviderResponse_credentialProviderArn = &sCreateCredentialProviderResponse_credentialProviderArn
-var CreateCredentialProviderResponse_credentialProviderId = &sCreateCredentialProviderResponse_credentialProviderId
-var CreateCredentialProviderResponse_credentialProviderPoolId = &sCreateCredentialProviderResponse_credentialProviderPoolId
-var CreateCredentialProviderResponse_name = &sCreateCredentialProviderResponse_name
-var CreateCredentialProviderResponse_providerType = &sCreateCredentialProviderResponse_providerType
-var CreateCredentialProviderResponse_status = &sCreateCredentialProviderResponse_status
-var CreateCredentialProviderResponse_providerConfiguration = &sCreateCredentialProviderResponse_providerConfiguration
-var CreateCredentialProviderResponse_statusReason = &sCreateCredentialProviderResponse_statusReason
-var CreateCredentialProviderResponse_createdAt = &sCreateCredentialProviderResponse_createdAt
-var CreateCredentialProviderResponse_updatedAt = &sCreateCredentialProviderResponse_updatedAt
-var CreateCredentialProviderResponse_tags = &sCreateCredentialProviderResponse_tags
-
-var CreateCredentialProviderPoolRequest = &sCreateCredentialProviderPoolRequest
-var CreateCredentialProviderPoolRequest_name = &sCreateCredentialProviderPoolRequest_name
-var CreateCredentialProviderPoolRequest_clientToken = &sCreateCredentialProviderPoolRequest_clientToken
-var CreateCredentialProviderPoolRequest_encryptionConfiguration = &sCreateCredentialProviderPoolRequest_encryptionConfiguration
-var CreateCredentialProviderPoolRequest_identityCenterConfiguration = &sCreateCredentialProviderPoolRequest_identityCenterConfiguration
-var CreateCredentialProviderPoolRequest_tags = &sCreateCredentialProviderPoolRequest_tags
-
-var CreateCredentialProviderPoolResponse = &sCreateCredentialProviderPoolResponse
-var CreateCredentialProviderPoolResponse_credentialProviderPoolArn = &sCreateCredentialProviderPoolResponse_credentialProviderPoolArn
-var CreateCredentialProviderPoolResponse_credentialProviderPoolId = &sCreateCredentialProviderPoolResponse_credentialProviderPoolId
-var CreateCredentialProviderPoolResponse_name = &sCreateCredentialProviderPoolResponse_name
-var CreateCredentialProviderPoolResponse_status = &sCreateCredentialProviderPoolResponse_status
-var CreateCredentialProviderPoolResponse_encryptionConfiguration = &sCreateCredentialProviderPoolResponse_encryptionConfiguration
-var CreateCredentialProviderPoolResponse_identityCenterConfiguration = &sCreateCredentialProviderPoolResponse_identityCenterConfiguration
-var CreateCredentialProviderPoolResponse_identityCenterApplicationArn = &sCreateCredentialProviderPoolResponse_identityCenterApplicationArn
-var CreateCredentialProviderPoolResponse_createdAt = &sCreateCredentialProviderPoolResponse_createdAt
-var CreateCredentialProviderPoolResponse_updatedAt = &sCreateCredentialProviderPoolResponse_updatedAt
-
-var DeleteCredentialProviderRequest = &sDeleteCredentialProviderRequest
-var DeleteCredentialProviderRequest_credentialProviderPoolIdentifier = &sDeleteCredentialProviderRequest_credentialProviderPoolIdentifier
-var DeleteCredentialProviderRequest_credentialProviderIdentifier = &sDeleteCredentialProviderRequest_credentialProviderIdentifier
-
-var DeleteCredentialProviderResponse = &sDeleteCredentialProviderResponse
-var DeleteCredentialProviderResponse_credentialProviderArn = &sDeleteCredentialProviderResponse_credentialProviderArn
-var DeleteCredentialProviderResponse_credentialProviderId = &sDeleteCredentialProviderResponse_credentialProviderId
-var DeleteCredentialProviderResponse_credentialProviderPoolId = &sDeleteCredentialProviderResponse_credentialProviderPoolId
-var DeleteCredentialProviderResponse_providerType = &sDeleteCredentialProviderResponse_providerType
-var DeleteCredentialProviderResponse_status = &sDeleteCredentialProviderResponse_status
-
-var DeleteCredentialProviderPoolRequest = &sDeleteCredentialProviderPoolRequest
-var DeleteCredentialProviderPoolRequest_credentialProviderPoolIdentifier = &sDeleteCredentialProviderPoolRequest_credentialProviderPoolIdentifier
-
-var DeleteCredentialProviderPoolResponse = &sDeleteCredentialProviderPoolResponse
-var DeleteCredentialProviderPoolResponse_credentialProviderPoolArn = &sDeleteCredentialProviderPoolResponse_credentialProviderPoolArn
-var DeleteCredentialProviderPoolResponse_credentialProviderPoolId = &sDeleteCredentialProviderPoolResponse_credentialProviderPoolId
-var DeleteCredentialProviderPoolResponse_status = &sDeleteCredentialProviderPoolResponse_status
-
-var GetCredentialProviderRequest = &sGetCredentialProviderRequest
-var GetCredentialProviderRequest_credentialProviderPoolIdentifier = &sGetCredentialProviderRequest_credentialProviderPoolIdentifier
-var GetCredentialProviderRequest_credentialProviderIdentifier = &sGetCredentialProviderRequest_credentialProviderIdentifier
-
-var GetCredentialProviderResponse = &sGetCredentialProviderResponse
-var GetCredentialProviderResponse_credentialProviderArn = &sGetCredentialProviderResponse_credentialProviderArn
-var GetCredentialProviderResponse_credentialProviderId = &sGetCredentialProviderResponse_credentialProviderId
-var GetCredentialProviderResponse_credentialProviderPoolId = &sGetCredentialProviderResponse_credentialProviderPoolId
-var GetCredentialProviderResponse_name = &sGetCredentialProviderResponse_name
-var GetCredentialProviderResponse_providerType = &sGetCredentialProviderResponse_providerType
-var GetCredentialProviderResponse_status = &sGetCredentialProviderResponse_status
-var GetCredentialProviderResponse_providerConfiguration = &sGetCredentialProviderResponse_providerConfiguration
-var GetCredentialProviderResponse_statusReason = &sGetCredentialProviderResponse_statusReason
-var GetCredentialProviderResponse_createdAt = &sGetCredentialProviderResponse_createdAt
-var GetCredentialProviderResponse_updatedAt = &sGetCredentialProviderResponse_updatedAt
-
-var GetCredentialProviderPoolRequest = &sGetCredentialProviderPoolRequest
-var GetCredentialProviderPoolRequest_credentialProviderPoolIdentifier = &sGetCredentialProviderPoolRequest_credentialProviderPoolIdentifier
-
-var GetCredentialProviderPoolResponse = &sGetCredentialProviderPoolResponse
-var GetCredentialProviderPoolResponse_credentialProviderPoolArn = &sGetCredentialProviderPoolResponse_credentialProviderPoolArn
-var GetCredentialProviderPoolResponse_credentialProviderPoolId = &sGetCredentialProviderPoolResponse_credentialProviderPoolId
-var GetCredentialProviderPoolResponse_name = &sGetCredentialProviderPoolResponse_name
-var GetCredentialProviderPoolResponse_status = &sGetCredentialProviderPoolResponse_status
-var GetCredentialProviderPoolResponse_encryptionConfiguration = &sGetCredentialProviderPoolResponse_encryptionConfiguration
-var GetCredentialProviderPoolResponse_identityCenterConfiguration = &sGetCredentialProviderPoolResponse_identityCenterConfiguration
-var GetCredentialProviderPoolResponse_identityCenterApplicationArn = &sGetCredentialProviderPoolResponse_identityCenterApplicationArn
-var GetCredentialProviderPoolResponse_statusReason = &sGetCredentialProviderPoolResponse_statusReason
-var GetCredentialProviderPoolResponse_createdAt = &sGetCredentialProviderPoolResponse_createdAt
-var GetCredentialProviderPoolResponse_updatedAt = &sGetCredentialProviderPoolResponse_updatedAt
-
-var ListCredentialProviderPoolsRequest = &sListCredentialProviderPoolsRequest
-var ListCredentialProviderPoolsRequest_nameContains = &sListCredentialProviderPoolsRequest_nameContains
-var ListCredentialProviderPoolsRequest_nextToken = &sListCredentialProviderPoolsRequest_nextToken
-var ListCredentialProviderPoolsRequest_maxResults = &sListCredentialProviderPoolsRequest_maxResults
-
-var ListCredentialProviderPoolsResponse = &sListCredentialProviderPoolsResponse
-var ListCredentialProviderPoolsResponse_items = &sListCredentialProviderPoolsResponse_items
-var ListCredentialProviderPoolsResponse_nextToken = &sListCredentialProviderPoolsResponse_nextToken
-
-var ListCredentialProvidersRequest = &sListCredentialProvidersRequest
-var ListCredentialProvidersRequest_credentialProviderPoolIdentifier = &sListCredentialProvidersRequest_credentialProviderPoolIdentifier
-var ListCredentialProvidersRequest_nameContains = &sListCredentialProvidersRequest_nameContains
-var ListCredentialProvidersRequest_providerTypes = &sListCredentialProvidersRequest_providerTypes
-var ListCredentialProvidersRequest_maxResults = &sListCredentialProvidersRequest_maxResults
-var ListCredentialProvidersRequest_nextToken = &sListCredentialProvidersRequest_nextToken
-
-var ListCredentialProvidersResponse = &sListCredentialProvidersResponse
-var ListCredentialProvidersResponse_items = &sListCredentialProvidersResponse_items
-var ListCredentialProvidersResponse_nextToken = &sListCredentialProvidersResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateCredentialProviderRequest = &sUpdateCredentialProviderRequest
-var UpdateCredentialProviderRequest_credentialProviderPoolIdentifier = &sUpdateCredentialProviderRequest_credentialProviderPoolIdentifier
-var UpdateCredentialProviderRequest_credentialProviderIdentifier = &sUpdateCredentialProviderRequest_credentialProviderIdentifier
-var UpdateCredentialProviderRequest_name = &sUpdateCredentialProviderRequest_name
-var UpdateCredentialProviderRequest_providerConfigurationInput = &sUpdateCredentialProviderRequest_providerConfigurationInput
-
-var UpdateCredentialProviderResponse = &sUpdateCredentialProviderResponse
-var UpdateCredentialProviderResponse_credentialProviderArn = &sUpdateCredentialProviderResponse_credentialProviderArn
-var UpdateCredentialProviderResponse_credentialProviderId = &sUpdateCredentialProviderResponse_credentialProviderId
-var UpdateCredentialProviderResponse_credentialProviderPoolId = &sUpdateCredentialProviderResponse_credentialProviderPoolId
-var UpdateCredentialProviderResponse_name = &sUpdateCredentialProviderResponse_name
-var UpdateCredentialProviderResponse_providerType = &sUpdateCredentialProviderResponse_providerType
-var UpdateCredentialProviderResponse_status = &sUpdateCredentialProviderResponse_status
-var UpdateCredentialProviderResponse_providerConfiguration = &sUpdateCredentialProviderResponse_providerConfiguration
-var UpdateCredentialProviderResponse_statusReason = &sUpdateCredentialProviderResponse_statusReason
-var UpdateCredentialProviderResponse_createdAt = &sUpdateCredentialProviderResponse_createdAt
-var UpdateCredentialProviderResponse_updatedAt = &sUpdateCredentialProviderResponse_updatedAt
-
-var UpdateCredentialProviderPoolRequest = &sUpdateCredentialProviderPoolRequest
-var UpdateCredentialProviderPoolRequest_credentialProviderPoolIdentifier = &sUpdateCredentialProviderPoolRequest_credentialProviderPoolIdentifier
-var UpdateCredentialProviderPoolRequest_name = &sUpdateCredentialProviderPoolRequest_name
-var UpdateCredentialProviderPoolRequest_encryptionConfiguration = &sUpdateCredentialProviderPoolRequest_encryptionConfiguration
-var UpdateCredentialProviderPoolRequest_identityCenterUpdate = &sUpdateCredentialProviderPoolRequest_identityCenterUpdate
-
-var UpdateCredentialProviderPoolResponse = &sUpdateCredentialProviderPoolResponse
-var UpdateCredentialProviderPoolResponse_credentialProviderPoolArn = &sUpdateCredentialProviderPoolResponse_credentialProviderPoolArn
-var UpdateCredentialProviderPoolResponse_credentialProviderPoolId = &sUpdateCredentialProviderPoolResponse_credentialProviderPoolId
-var UpdateCredentialProviderPoolResponse_name = &sUpdateCredentialProviderPoolResponse_name
-var UpdateCredentialProviderPoolResponse_status = &sUpdateCredentialProviderPoolResponse_status
-var UpdateCredentialProviderPoolResponse_encryptionConfiguration = &sUpdateCredentialProviderPoolResponse_encryptionConfiguration
-var UpdateCredentialProviderPoolResponse_identityCenterConfiguration = &sUpdateCredentialProviderPoolResponse_identityCenterConfiguration
-var UpdateCredentialProviderPoolResponse_identityCenterApplicationArn = &sUpdateCredentialProviderPoolResponse_identityCenterApplicationArn
-var UpdateCredentialProviderPoolResponse_createdAt = &sUpdateCredentialProviderPoolResponse_createdAt
-var UpdateCredentialProviderPoolResponse_updatedAt = &sUpdateCredentialProviderPoolResponse_updatedAt
-
-var AWSTesseraControlPlane = &smithy.ServiceSchema{Schema: &s_AWSTesseraControlPlane, Version: "2026-09-30"}
+var sTCnI = s(&iTCnI, nil, &t1, kO, &eTCnI)
+var sL4D5 = s(&iL4D5, nil, &t2, kO, &eL4D5)
+var sCTcn = s(&iCTcn, nil, &t3, kO, &eCTcn)
+var smM3V = s(&imM3V, nil, &t4, kO, &emM3V)
+var sFkPP = s(&iFkPP, nil, &t5, kO, &eFkPP)
+var saNvv = s(&iaNvv, nil, &t6, kO, &eaNvv)
+var s8exU = s(&i8exU, nil, &t7, kO, &e8exU)
+var s5Hz8 = s(&i5Hz8, nil, &t8, kO, &e5Hz8)
+var sM9Sf = s(&iM9Sf, nil, &t9, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t10, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t11, kO, &edZFM)
+var sJgOu = s(&iJgOu, nil, &t12, kO, &eJgOu)
+var sn7rV = s(&in7rV, nil, &t13, kO, &en7rV)
+var sePfC = s(&iePfC, nil, nil, kV, &eePfC)
+var srhKV = s(&irhKV, &mrhKV, &t14, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sJlvb = f("reason", &ikBVA, &mkBVA, nil, ke, &eJlvb)
+var skBVA = s(&ikBVA, &mkBVA, nil, ke, &ekBVA)
+var sR9MS = f("SECRET_ACCESS_DENIED", &pUnit, nil, nil, kT, &eR9MS)
+var sI0AQ = f("IDENTITY_CENTER_ACCESS_DENIED", &pUnit, nil, nil, kT, &eI0AQ)
+var saWaR = f("KMS_KEY_ACCESS_DENIED", &pUnit, nil, nil, kT, &eaWaR)
+var sUHn2 = f("IDENTITY_CENTER_GRANT_MISSING", &pUnit, nil, nil, kT, &eUHn2)
+var sdSfP = f("IDENTITY_CENTER_SESSION_EXPIRED", &pUnit, nil, nil, kT, &edSfP)
+var sR3uY = f("EXTERNAL_IDP_INVALID_REQUEST", &pUnit, nil, nil, kT, &eR3uY)
+var s5EU0 = f("EXTERNAL_IDP_INVALID_CLIENT", &pUnit, nil, nil, kT, &e5EU0)
+var syAsm = f("EXTERNAL_IDP_UNAUTHORIZED_CLIENT", &pUnit, nil, nil, kT, &eyAsm)
+var s7sK5 = f("EXTERNAL_IDP_INVALID_GRANT", &pUnit, nil, nil, kT, &e7sK5)
+var sY48E = f("EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE", &pUnit, nil, nil, kT, &eY48E)
+var sFjEn = f("EXTERNAL_IDP_INVALID_SCOPE", &pUnit, nil, nil, kT, &eFjEn)
+var sMOAx = f("EXTERNAL_IDP_INVALID_TARGET", &pUnit, nil, nil, kT, &eMOAx)
+var sunsj = f("EXTERNAL_IDP_REQUEST_DENIED", &pUnit, nil, nil, kT, &eunsj)
+var sbeLN = f("IDENTITY_CENTER_SESSION_ACCESS_DENIED", &pUnit, nil, nil, kT, &ebeLN)
+var suCAa = f("SESSION_BINDING_IDENTITY_MISMATCH", &pUnit, nil, nil, kT, &euCAa)
+var sBjjY = f("SUBJECT_TOKEN_MISSING", &pUnit, nil, nil, kT, &eBjjY)
+var sSvTL = s(&iSvTL, &mSvTL, nil, ke, &eSvTL)
+var sHHlW = f("NONE", &pUnit, nil, nil, kT, &eHHlW)
+var swPHa = f("M2M", &pUnit, nil, nil, kT, &ewPHa)
+var smrHe = s(&imrHe, &mmrHe, nil, kL, &emrHe)
+var sAemO = f("member", &iG8vX, &mG8vX, nil, ke, &eAemO)
+var sedPe = s(&iedPe, &medPe, nil, kL, &eedPe)
+var szOv6 = f("member", &iyex1, nil, nil, ks, &ezOv6)
+var sfvLd = s(&ifvLd, nil, &t15, ks, &efvLd)
+var s5461 = s(&i5461, &m5461, nil, kT, &e5461)
+var scqsk = f("apiKeySecretInput", &iaKvd, &maKvd, nil, kU, &ecqsk)
+var sEAXB = s(&iEAXB, &mEAXB, nil, kT, &eEAXB)
+var s40dn = f("apiKeySecretOutput", &iIYTJ, &mIYTJ, nil, kT, &e40dn)
+var saKvd = s(&iaKvd, &maKvd, nil, kU, &eaKvd)
+var siHEn = f("apiKey", &ifvLd, nil, &t16, ks, &eiHEn)
+var sOFJL = f("apiKeySecretReference", &i7JmX, &m7JmX, nil, kT, &eOFJL)
+var sIYTJ = s(&iIYTJ, &mIYTJ, nil, kT, &eIYTJ)
+var s2toc = f("apiKeySecretArn", &iyanT, nil, nil, ks, &e2toc)
+var sBUUM = f("apiKeySecretSource", &iFaYs, &mFaYs, nil, ke, &eBUUM)
+var siBft = f("apiKeySecretJsonKey", &iId9r, nil, nil, ks, &eiBft)
+var sDVor = s(&iDVor, &mDVor, nil, kT, &eDVor)
+var silTC = f("clientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &eilTC)
+var sIdS9 = s(&iIdS9, &mIdS9, nil, kT, &eIdS9)
+var sVchJ = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &eVchJ)
+var slRkn = f("clientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &elRkn)
+var s9hBh = s(&i9hBh, &m9hBh, nil, kT, &e9hBh)
+var sDnYw = f("issuer", &ijgKt, nil, nil, ks, &eDnYw)
+var sKtDt = f("tokenEndpoint", &ijgKt, nil, nil, ks, &eKtDt)
+var sVqiK = f("authorizationEndpoint", &ijgKt, nil, nil, ks, &eVqiK)
+var sjgKt = s(&ijgKt, nil, nil, ks, &ejgKt)
+var sbfNG = s(&ibfNG, nil, nil, ks, &ebfNG)
+var sAtho = s(&iAtho, &mAtho, nil, kL, &eAtho)
+var sRGkK = f("member", &ibfNG, nil, nil, ks, &eRGkK)
+var sOOPV = s(&iOOPV, &mOOPV, nil, kT, &eOOPV)
+var sqlar = f("clientAuthenticationMethod", &iMKbY, &mMKbY, nil, ke, &eqlar)
+var s7sDe = f("clientId", &iMLTc, nil, nil, ks, &e7sDe)
+var s3lRE = f("clientSecret", &idRAj, &mdRAj, nil, kU, &e3lRE)
+var sdezp = s(&idezp, &mdezp, nil, kT, &edezp)
+var sR9ev = f("clientAuthenticationMethod", &iMKbY, &mMKbY, nil, ke, &eR9ev)
+var sFiiy = f("clientId", &iMLTc, nil, nil, ks, &eFiiy)
+var s428R = f("clientSecretArn", &iyanT, nil, nil, ks, &e428R)
+var sKub3 = f("clientSecretJsonKey", &iId9r, nil, nil, ks, &eKub3)
+var s7INP = f("clientSecretSource", &iUU4Q, &mUU4Q, nil, ke, &e7INP)
+var sMKbY = s(&iMKbY, &mMKbY, nil, ke, &eMKbY)
+var sc7iD = f("CLIENT_SECRET_BASIC", &pUnit, nil, nil, kT, &ec7iD)
+var sCGIa = f("CLIENT_SECRET_POST", &pUnit, nil, nil, kT, &eCGIa)
+var scjKU = f("NONE", &pUnit, nil, nil, kT, &ecjKU)
+var sMLTc = s(&iMLTc, nil, nil, ks, &eMLTc)
+var sZJia = s(&iZJia, nil, &t15, ks, &eZJia)
+var sdRAj = s(&idRAj, &mdRAj, nil, kU, &edRAj)
+var sah4U = f("clientSecret", &iZJia, nil, &t16, ks, &eah4U)
+var sPsuZ = f("clientSecretReference", &i7JmX, &m7JmX, nil, kT, &ePsuZ)
+var sUU4Q = s(&iUU4Q, &mUU4Q, nil, ke, &eUU4Q)
+var sYDRT = f("MANAGED", &pUnit, nil, nil, kT, &eYDRT)
+var secXv = f("EXTERNAL", &pUnit, nil, nil, kT, &eecXv)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sPUiN = s(&iPUiN, &mPUiN, nil, kT, &ePUiN)
+var sGtrQ = f("clientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &eGtrQ)
+var sZsS1 = f("userPoolId", &i08sP, nil, nil, ks, &eZsS1)
+var shiKU = f("cognitoRegion", &iIHLC, nil, nil, ks, &ehiKU)
+var s4Tva = f("onBehalfOfTokenExchangeConfiguration", &imcHd, &mmcHd, nil, kT, &e4Tva)
+var ssFW3 = s(&isFW3, &msFW3, nil, kT, &esFW3)
+var sMgIm = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &eMgIm)
+var sbGbo = f("clientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &ebGbo)
+var sea04 = f("onBehalfOfTokenExchangeConfiguration", &iEUBO, &mEUBO, nil, kT, &eea04)
+var sIHLC = s(&iIHLC, nil, nil, ks, &eIHLC)
+var srXRE = s(&irXRE, &mrXRE, &t17, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sjEja = f("reason", &ie7bz, &me7bz, nil, ke, &ejEja)
+var se7bz = s(&ie7bz, &me7bz, nil, ke, &ee7bz)
+var sCgni = f("RESOURCE_ALREADY_EXISTS", &pUnit, nil, nil, kT, &eCgni)
+var sJV2X = f("CONCURRENT_MODIFICATION", &pUnit, nil, nil, kT, &eJV2X)
+var sjXQU = f("RESOURCE_STATE_CONFLICT", &pUnit, nil, nil, kT, &ejXQU)
+var st5Pj = f("KEY_TRANSITION_IN_PROGRESS", &pUnit, nil, nil, kT, &et5Pj)
+var sOH2z = f("SESSION_STATE_CONFLICT", &pUnit, nil, nil, kT, &eOH2z)
+var s6fzj = s(&i6fzj, nil, nil, kT, &e6fzj)
+var sITZF = s(&iITZF, nil, nil, ks, &eITZF)
+var sKUKt = s(&iKUKt, &mKUKt, nil, kU, &eKUKt)
+var sNQEh = f("oauthConfiguration", &iuxac, &muxac, nil, kT, &eNQEh)
+var sPhqj = f("apiKeyConfiguration", &i5461, &m5461, nil, kT, &ePhqj)
+var sLLHm = s(&iLLHm, &mLLHm, nil, kU, &eLLHm)
+var sqNg9 = f("oauthConfiguration", &iJ0yx, &mJ0yx, nil, kT, &eqNg9)
+var szWe1 = f("apiKeyConfiguration", &iEAXB, &mEAXB, nil, kT, &ezWe1)
+var scwMl = s(&icwMl, nil, nil, ks, &ecwMl)
+var sTS0I = s(&iTS0I, nil, nil, ks, &eTS0I)
+var sihMh = s(&iihMh, nil, nil, ks, &eihMh)
+var s2uK2 = s(&i2uK2, nil, nil, ks, &e2uK2)
+var sWSUw = s(&iWSUw, nil, nil, ks, &eWSUw)
+var scHfn = s(&icHfn, &mcHfn, nil, kL, &ecHfn)
+var sSHK6 = f("member", &iu7RC, &mu7RC, nil, kT, &eSHK6)
+var su7RC = s(&iu7RC, &mu7RC, nil, kT, &eu7RC)
+var sFBpK = f("credentialProviderPoolArn", &iihMh, nil, nil, ks, &eFBpK)
+var scOvH = f("credentialProviderPoolId", &i2uK2, nil, nil, ks, &ecOvH)
+var sC3x6 = f("name", &iENRl, nil, nil, ks, &eC3x6)
+var sky97 = f("status", &ic8Ol, &mc8Ol, nil, ke, &eky97)
+var szL9Y = f("createdAt", &pTimestamp, nil, nil, kt, &ezL9Y)
+var sYOKD = f("updatedAt", &pTimestamp, nil, nil, kt, &eYOKD)
+var sds2I = s(&ids2I, &mds2I, nil, kL, &eds2I)
+var s1Sfl = f("member", &iy5wC, &my5wC, nil, kT, &e1Sfl)
+var sy5wC = s(&iy5wC, &my5wC, nil, kT, &ey5wC)
+var sCKbb = f("credentialProviderArn", &iITZF, nil, nil, ks, &eCKbb)
+var sdJQE = f("credentialProviderId", &icwMl, nil, nil, ks, &edJQE)
+var sk377 = f("credentialProviderPoolId", &i2uK2, nil, nil, ks, &ek377)
+var soZEF = f("name", &iFuRv, nil, nil, ks, &eoZEF)
+var sKYQu = f("providerType", &i0gw9, &m0gw9, nil, ke, &eKYQu)
+var spvEF = f("status", &iEaNs, &mEaNs, nil, ke, &epvEF)
+var sL1qN = f("statusReason", &iFQg1, nil, nil, ks, &eL1qN)
+var silfi = f("createdAt", &pTimestamp, nil, nil, kt, &eilfi)
+var s3Mtu = f("updatedAt", &pTimestamp, nil, nil, kt, &e3Mtu)
+var smP72 = s(&imP72, &mmP72, nil, kT, &emP72)
+var sDvAx = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &eDvAx)
+var siXkO = s(&iiXkO, &miXkO, nil, kT, &eiXkO)
+var s3Z5s = f("clientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &e3Z5s)
+var sXrem = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &eXrem)
+var sTb4k = f("onBehalfOfTokenExchangeConfiguration", &imcHd, &mmcHd, nil, kT, &eTb4k)
+var srQYl = s(&irQYl, &mrQYl, nil, kT, &erQYl)
+var sU6qi = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &eU6qi)
+var sUSD9 = f("clientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &eUSD9)
+var sNNyI = f("onBehalfOfTokenExchangeConfiguration", &iEUBO, &mEUBO, nil, kT, &eNNyI)
+var sqoCh = s(&iqoCh, nil, nil, ks, &eqoCh)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kU, &eNS4F)
+var sbpjz = f("customerManaged", &imP72, &mmP72, nil, kT, &ebpjz)
+var sgkdZ = f("serviceManaged", &pUnit, nil, nil, kT, &egkdZ)
+var smFWk = s(&imFWk, &mmFWk, nil, ke, &emFWk)
+var sTzKH = f("INHERITED", &pUnit, nil, nil, kT, &eTzKH)
+var snE6t = f("PROVIDER_OVERRIDE", &pUnit, nil, nil, kT, &enE6t)
+var sllCw = s(&illCw, &mllCw, nil, kT, &ellCw)
+var sXByd = f("clientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &eXByd)
+var sdVyS = s(&idVyS, &mdVyS, nil, kT, &edVyS)
+var sMooH = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &eMooH)
+var sFi3r = f("clientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &eFi3r)
+var suvRo = s(&iuvRo, &muvRo, nil, kT, &euvRo)
+var sanc0 = f("clientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &eanc0)
+var sFoZo = s(&iFoZo, &mFoZo, nil, kT, &eFoZo)
+var sU7S6 = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &eU7S6)
+var svVFm = f("clientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &evVFm)
+var sG8vX = s(&iG8vX, &mG8vX, nil, ke, &eG8vX)
+var sGLS3 = f("CLIENT_CREDENTIALS", &pUnit, nil, nil, kT, &eGLS3)
+var s5gmq = f("TOKEN_EXCHANGE", &pUnit, nil, nil, kT, &e5gmq)
+var shEb5 = f("JWT_AUTHORIZATION_GRANT", &pUnit, nil, nil, kT, &ehEb5)
+var sdNhv = f("AUTHORIZATION_CODE", &pUnit, nil, nil, kT, &edNhv)
+var suCAn = s(&iuCAn, nil, nil, ks, &euCAn)
+var sKj5w = s(&iKj5w, nil, nil, ks, &eKj5w)
+var sHks5 = s(&iHks5, &mHks5, nil, kT, &eHks5)
+var sH5k8 = f("idcInstanceArn", &iuCAn, nil, nil, ks, &eH5k8)
+var s8Ysf = s(&i8Ysf, &m8Ysf, nil, kU, &e8Ysf)
+var s8e46 = f("associate", &iHks5, &mHks5, nil, kT, &e8e46)
+var s4WeN = f("disassociate", &pUnit, nil, nil, kT, &e4WeN)
+var sIxYi = s(&iIxYi, nil, nil, ks, &eIxYi)
+var sw1MU = s(&iw1MU, &mw1MU, &t18, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t19, ki, &eYgVK)
+var sBctP = s(&iBctP, nil, nil, ks, &eBctP)
+var s6Z3n = s(&i6Z3n, &m6Z3n, nil, kT, &e6Z3n)
+var sXQUv = f("clientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &eXQUv)
+var snUTK = s(&inUTK, &mnUTK, nil, kT, &enUTK)
+var snNfH = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &enNfH)
+var sJxaL = f("clientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &eJxaL)
+var sSgGK = s(&iSgGK, &mSgGK, nil, kT, &eSgGK)
+var s53HH = f("clientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &e53HH)
+var sN4hE = f("tenantId", &iJ6lH, nil, nil, ks, &eN4hE)
+var sKcK1 = f("onBehalfOfTokenExchangeConfiguration", &imcHd, &mmcHd, nil, kT, &eKcK1)
+var sQQ50 = s(&iQQ50, &mQQ50, nil, kT, &eQQ50)
+var suGMB = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &euGMB)
+var sNinu = f("clientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &eNinu)
+var ssTNt = f("onBehalfOfTokenExchangeConfiguration", &iEUBO, &mEUBO, nil, kT, &esTNt)
+var sphd3 = s(&iphd3, nil, nil, ks, &ephd3)
+var suxac = s(&iuxac, &muxac, nil, kT, &euxac)
+var sQYIU = f("allowedGrantTypes", &imrHe, &mmrHe, nil, kL, &eQYIU)
+var sCLWi = f("vendorConfigurationInput", &ieOub, &meOub, nil, kU, &eCLWi)
+var swp7Y = f("allowedSessionBindingUrls", &iedPe, &medPe, nil, kL, &ewp7Y)
+var sWUI3 = f("providerEncryptionConfiguration", &iH6oT, &mH6oT, nil, kU, &eWUI3)
+var sJ0yx = s(&iJ0yx, &mJ0yx, nil, kT, &eJ0yx)
+var sGlLb = f("allowedGrantTypes", &imrHe, &mmrHe, nil, kL, &eGlLb)
+var scrhe = f("vendorConfigurationOutput", &ikEeA, &mkEeA, nil, kU, &ecrhe)
+var s3Y43 = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kU, &e3Y43)
+var shjdV = f("encryptionSource", &imFWk, &mmFWk, nil, ke, &ehjdV)
+var s2Ufb = f("identityCenterApplicationArn", &iKj5w, nil, nil, ks, &e2Ufb)
+var sXmNB = f("idcInstanceArn", &iuCAn, nil, nil, ks, &eXmNB)
+var s6c4P = f("allowedSessionBindingUrls", &iedPe, &medPe, nil, kL, &e6c4P)
+var sksa2 = f("callbackUrls", &iAtho, &mAtho, nil, kL, &eksa2)
+var sCyNa = s(&iCyNa, &mCyNa, nil, kU, &eCyNa)
+var sNZRY = f("discoveryUrl", &iqoCh, nil, nil, ks, &eNZRY)
+var sOvaG = f("authorizationServerMetadata", &i9hBh, &m9hBh, nil, kT, &eOvaG)
+var seOub = s(&ieOub, &meOub, nil, kU, &eeOub)
+var s0Oa2 = f("githubConfiguration", &illCw, &mllCw, nil, kT, &e0Oa2)
+var sSMt9 = f("googleConfiguration", &iuvRo, &muvRo, nil, kT, &eSMt9)
+var s3nPZ = f("cognitoConfiguration", &iPUiN, &mPUiN, nil, kT, &e3nPZ)
+var sfEGk = f("microsoftConfiguration", &iSgGK, &mSgGK, nil, kT, &efEGk)
+var sPN55 = f("atlassianConfiguration", &iDVor, &mDVor, nil, kT, &ePN55)
+var sJvDw = f("oktaConfiguration", &ia8il, &ma8il, nil, kT, &eJvDw)
+var sHF24 = f("slackConfiguration", &iJ69p, &mJ69p, nil, kT, &eHF24)
+var sPEJj = f("salesforceConfiguration", &ix0BM, &mx0BM, nil, kT, &ePEJj)
+var s5hxf = f("linkedinConfiguration", &i6Z3n, &m6Z3n, nil, kT, &e5hxf)
+var suFgv = f("customConfiguration", &iiXkO, &miXkO, nil, kT, &euFgv)
+var skEeA = s(&ikEeA, &mkEeA, nil, kU, &ekEeA)
+var smeDK = f("githubConfiguration", &idVyS, &mdVyS, nil, kT, &emeDK)
+var sjpV7 = f("googleConfiguration", &iFoZo, &mFoZo, nil, kT, &ejpV7)
+var sEiSL = f("cognitoConfiguration", &isFW3, &msFW3, nil, kT, &eEiSL)
+var sSs7f = f("microsoftConfiguration", &iQQ50, &mQQ50, nil, kT, &eSs7f)
+var sabVl = f("atlassianConfiguration", &iIdS9, &mIdS9, nil, kT, &eabVl)
+var sXptB = f("oktaConfiguration", &ijwU6, &mjwU6, nil, kT, &eXptB)
+var scIWo = f("slackConfiguration", &i9Grh, &m9Grh, nil, kT, &ecIWo)
+var sS9UM = f("salesforceConfiguration", &iJnQE, &mJnQE, nil, kT, &eS9UM)
+var sSbYv = f("linkedinConfiguration", &inUTK, &mnUTK, nil, kT, &eSbYv)
+var sStRq = f("customConfiguration", &irQYl, &mrQYl, nil, kT, &eStRq)
+var sts1Q = s(&its1Q, nil, nil, ks, &ets1Q)
+var sa8il = s(&ia8il, &ma8il, nil, kT, &ea8il)
+var sPE6e = f("clientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &ePE6e)
+var sZtaA = f("oktaDomain", &its1Q, nil, nil, ks, &eZtaA)
+var ss4ES = f("onBehalfOfTokenExchangeConfiguration", &imcHd, &mmcHd, nil, kT, &es4ES)
+var sjwU6 = s(&ijwU6, &mjwU6, nil, kT, &ejwU6)
+var sl1Ei = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &el1Ei)
+var sdZOp = f("clientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &edZOp)
+var sa7My = f("onBehalfOfTokenExchangeConfiguration", &iEUBO, &mEUBO, nil, kT, &ea7My)
+var smcHd = s(&imcHd, &mmcHd, nil, kT, &emcHd)
+var supDG = f("subjectTokenSource", &i5BeL, &m5BeL, nil, kU, &eupDG)
+var sKWTb = f("tokenExchangeActorConfiguration", &iLNLl, &mLNLl, nil, kT, &eKWTb)
+var sIRq4 = f("tokenExchangeRequesterConfiguration", &iJRd9, &mJRd9, nil, kU, &eIRq4)
+var sEUBO = s(&iEUBO, &mEUBO, nil, kT, &eEUBO)
+var s15gG = f("subjectTokenSource", &i5BeL, &m5BeL, nil, kU, &e15gG)
+var sRRWv = f("tokenExchangeActorConfiguration", &il4pw, &ml4pw, nil, kT, &eRRWv)
+var sCLCY = f("tokenExchangeRequesterConfiguration", &iPD1T, &mPD1T, nil, kU, &eCLCY)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sENRl = s(&iENRl, nil, nil, ks, &eENRl)
+var sH6oT = s(&iH6oT, &mH6oT, nil, kU, &eH6oT)
+var s0HjP = f("customerManaged", &imP72, &mmP72, nil, kT, &e0HjP)
+var si3Cm = f("inheritFromPool", &pUnit, nil, nil, kT, &ei3Cm)
+var sFuRv = s(&iFuRv, nil, nil, ks, &eFuRv)
+var sEaNs = s(&iEaNs, &mEaNs, nil, ke, &eEaNs)
+var sXSP3 = f("CREATING", &pUnit, nil, nil, kT, &eXSP3)
+var sNzGz = f("UPDATING", &pUnit, nil, nil, kT, &eNzGz)
+var sc6pr = f("DELETING", &pUnit, nil, nil, kT, &ec6pr)
+var sH0hn = f("READY", &pUnit, nil, nil, kT, &eH0hn)
+var sHz8z = f("FAILED", &pUnit, nil, nil, kT, &eHz8z)
+var s0gw9 = s(&i0gw9, &m0gw9, nil, ke, &e0gw9)
+var sY4ln = f("OAUTH", &pUnit, nil, nil, kT, &eY4ln)
+var sSkIi = f("API_KEY", &pUnit, nil, nil, kT, &eSkIi)
+var s5Qiw = s(&i5Qiw, &m5Qiw, nil, kL, &e5Qiw)
+var suac1 = f("member", &i0gw9, &m0gw9, nil, ke, &euac1)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t20, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var sx0BM = s(&ix0BM, &mx0BM, nil, kT, &ex0BM)
+var sW723 = f("clientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &eW723)
+var s2wMs = f("instanceUrl", &iIxYi, nil, nil, ks, &e2wMs)
+var sV9gT = f("onBehalfOfTokenExchangeConfiguration", &imcHd, &mmcHd, nil, kT, &eV9gT)
+var sJnQE = s(&iJnQE, &mJnQE, nil, kT, &eJnQE)
+var sbLAy = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &ebLAy)
+var spX8j = f("clientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &epX8j)
+var sDxDz = f("onBehalfOfTokenExchangeConfiguration", &iEUBO, &mEUBO, nil, kT, &eDxDz)
+var sWEeY = s(&iWEeY, &mWEeY, nil, kL, &eWEeY)
+var sNfF4 = f("member", &iFdnv, nil, nil, ks, &eNfF4)
+var sFdnv = s(&iFdnv, nil, nil, ks, &eFdnv)
+var syanT = s(&iyanT, nil, nil, ks, &eyanT)
+var suP5G = s(&iuP5G, nil, nil, ks, &euP5G)
+var sId9r = s(&iId9r, nil, nil, ks, &eId9r)
+var s7JmX = s(&i7JmX, &m7JmX, nil, kT, &e7JmX)
+var sVjym = f("secretId", &iuP5G, nil, nil, ks, &eVjym)
+var s4FMs = f("jsonKey", &iId9r, nil, nil, ks, &e4FMs)
+var sFaYs = s(&iFaYs, &mFaYs, nil, ke, &eFaYs)
+var sQ6wx = f("MANAGED", &pUnit, nil, nil, kT, &eQ6wx)
+var sdZ08 = f("EXTERNAL", &pUnit, nil, nil, kT, &edZ08)
+var s0a0b = s(&i0a0b, &m0a0b, &t21, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var syex1 = s(&iyex1, nil, nil, ks, &eyex1)
+var sJ69p = s(&iJ69p, &mJ69p, nil, kT, &eJ69p)
+var s2Qor = f("clientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &e2Qor)
+var s9Grh = s(&i9Grh, &m9Grh, nil, kT, &e9Grh)
+var swRuz = f("oauthDiscovery", &iCyNa, &mCyNa, nil, kU, &ewRuz)
+var snHY8 = f("clientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &enHY8)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sux75 = f("CREATING", &pUnit, nil, nil, kT, &eux75)
+var s3GSM = f("UPDATING", &pUnit, nil, nil, kT, &e3GSM)
+var sMV68 = f("DELETING", &pUnit, nil, nil, kT, &eMV68)
+var saUBd = f("READY", &pUnit, nil, nil, kT, &eaUBd)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sFQg1 = s(&iFQg1, nil, nil, ks, &eFQg1)
+var s5BeL = s(&i5BeL, &m5BeL, nil, kU, &e5BeL)
+var sRO1u = f("iamIdentityCenter", &pUnit, nil, nil, kT, &eRO1u)
+var syu6j = f("credentialProvider", &iITZF, nil, nil, ks, &eyu6j)
+var sOchv = f("credentialProviderSelf", &i6fzj, nil, nil, kT, &eOchv)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sJ6lH = s(&iJ6lH, nil, nil, ks, &eJ6lH)
+var sOkKV = s(&iOkKV, &mOkKV, &t22, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t19, ki, &ezMF9)
+var sLNLl = s(&iLNLl, &mLNLl, nil, kT, &eLNLl)
+var siIyN = f("actorTokenContent", &iSvTL, &mSvTL, nil, ke, &eiIyN)
+var sAECJ = f("actorTokenScopes", &iWEeY, &mWEeY, nil, kL, &eAECJ)
+var sl4pw = s(&il4pw, &ml4pw, nil, kT, &el4pw)
+var sTZfR = f("actorTokenContent", &iSvTL, &mSvTL, nil, ke, &eTZfR)
+var sbeCQ = f("actorTokenScopes", &iWEeY, &mWEeY, nil, kL, &ebeCQ)
+var sJRd9 = s(&iJRd9, &mJRd9, nil, kU, &eJRd9)
+var sIrJ7 = f("requesterClientAuthenticationConfiguration", &iOOPV, &mOOPV, nil, kT, &eIrJ7)
+var smtjM = f("noClient", &pUnit, nil, nil, kT, &emtjM)
+var sPD1T = s(&iPD1T, &mPD1T, nil, kU, &ePD1T)
+var sLLT7 = f("requesterClientAuthenticationConfiguration", &idezp, &mdezp, nil, kT, &eLLT7)
+var svmRT = f("noClient", &pUnit, nil, nil, kT, &evmRT)
+var s08sP = s(&i08sP, nil, nil, ks, &e08sP)
+var sOfYK = s(&iOfYK, &mOfYK, &t23, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var s5t3p = f("MISSING_REQUIRED_FIELD", &pUnit, nil, nil, kT, &e5t3p)
+var sHNni = f("INVALID_FIELD_VALUE", &pUnit, nil, nil, kT, &eHNni)
+var scL3r = f("INVALID_SECRET_REFERENCE", &pUnit, nil, nil, kT, &ecL3r)
+var skMjy = f("FIELD_COMBINATION_INVALID", &pUnit, nil, nil, kT, &ekMjy)
+var sbfk7 = f("UNSUPPORTED_CONFIGURATION", &pUnit, nil, nil, kT, &ebfk7)
+var sYREn = f("IMMUTABLE_FIELD_CHANGE", &pUnit, nil, nil, kT, &eYREn)
+var saK43 = f("IDEMPOTENT_PARAMETER_MISMATCH", &pUnit, nil, nil, kT, &eaK43)
+var sqkA6 = f("INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE", &pUnit, nil, nil, kT, &eqkA6)
+var si0y7 = f("KMS_KEY_NOT_FOUND", &pUnit, nil, nil, kT, &ei0y7)
+var sqd6z = f("KMS_KEY_DISABLED", &pUnit, nil, nil, kT, &eqd6z)
+var sIMYa = f("KMS_KEY_INVALID_STATE", &pUnit, nil, nil, kT, &eIMYa)
+var swVUa = f("KMS_KEY_INVALID_USAGE", &pUnit, nil, nil, kT, &ewVUa)
+var s8J80 = f("INVALID_DISCOVERY_METADATA", &pUnit, nil, nil, kT, &e8J80)
+var sqmZn = f("INVALID_IDP_RESPONSE", &pUnit, nil, nil, kT, &eqmZn)
+var snQoN = f("SESSION_BINDING_URL_NOT_ALLOWED", &pUnit, nil, nil, kT, &enQoN)
+var szJw8 = f("GRANT_TYPE_NOT_ALLOWED", &pUnit, nil, nil, kT, &ezJw8)
+var sW9xy = f("EXTERNAL_IDP_UNAVAILABLE", &pUnit, nil, nil, kT, &eW9xy)
+var szNJr = s(&izNJr, &mzNJr, nil, kT, &ezNJr)
+var sY9Jx = f("credentialProviderPoolIdentifier", &iWSUw, nil, nil, ks, &eY9Jx)
+var sWvx2 = f("name", &iFuRv, nil, nil, ks, &eWvx2)
+var s4g1B = f("clientToken", &iMQq9, nil, nil, ks, &e4g1B)
+var sHmpi = f("providerConfigurationInput", &iKUKt, &mKUKt, nil, kU, &eHmpi)
+var sN0dT = f("tags", &i3suJ, &m3suJ, nil, kM, &eN0dT)
+var s9X4i = s(&i9X4i, &m9X4i, nil, kT, &e9X4i)
+var sXtLa = f("credentialProviderArn", &iITZF, nil, nil, ks, &eXtLa)
+var sJjgp = f("credentialProviderId", &icwMl, nil, nil, ks, &eJjgp)
+var sBz4w = f("credentialProviderPoolId", &i2uK2, nil, nil, ks, &eBz4w)
+var sLlMB = f("name", &iFuRv, nil, nil, ks, &eLlMB)
+var sF5gy = f("providerType", &i0gw9, &m0gw9, nil, ke, &eF5gy)
+var sWosc = f("status", &iEaNs, &mEaNs, nil, ke, &eWosc)
+var sPwil = f("providerConfiguration", &iLLHm, &mLLHm, nil, kU, &ePwil)
+var sS8Li = f("statusReason", &iFQg1, nil, nil, ks, &eS8Li)
+var s1luo = f("createdAt", &pTimestamp, nil, nil, kt, &e1luo)
+var s5DLs = f("updatedAt", &pTimestamp, nil, nil, kt, &e5DLs)
+var svQTH = f("tags", &i3suJ, &m3suJ, nil, kM, &evQTH)
+var sQp6Y = s(&iQp6Y, &mQp6Y, nil, kT, &eQp6Y)
+var sY050 = f("name", &iENRl, nil, nil, ks, &eY050)
+var sKw8E = f("clientToken", &iMQq9, nil, nil, ks, &eKw8E)
+var suKsM = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kU, &euKsM)
+var s3iyx = f("identityCenterConfiguration", &iHks5, &mHks5, nil, kT, &e3iyx)
+var sELOm = f("tags", &i3suJ, &m3suJ, nil, kM, &eELOm)
+var sn6aA = s(&in6aA, &mn6aA, nil, kT, &en6aA)
+var ssIHm = f("credentialProviderPoolArn", &iihMh, nil, nil, ks, &esIHm)
+var svSMs = f("credentialProviderPoolId", &i2uK2, nil, nil, ks, &evSMs)
+var sZnPm = f("name", &iENRl, nil, nil, ks, &eZnPm)
+var sMoyP = f("status", &ic8Ol, &mc8Ol, nil, ke, &eMoyP)
+var sRLGu = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kU, &eRLGu)
+var sr3Z0 = f("identityCenterConfiguration", &iHks5, &mHks5, nil, kT, &er3Z0)
+var sLaFD = f("identityCenterApplicationArn", &iKj5w, nil, nil, ks, &eLaFD)
+var sQeG3 = f("createdAt", &pTimestamp, nil, nil, kt, &eQeG3)
+var scs8s = f("updatedAt", &pTimestamp, nil, nil, kt, &ecs8s)
+var sfx4k = s(&ifx4k, &mfx4k, nil, kT, &efx4k)
+var sRX3D = f("credentialProviderPoolIdentifier", &iWSUw, nil, nil, ks, &eRX3D)
+var sWCCN = f("credentialProviderIdentifier", &iTS0I, nil, nil, ks, &eWCCN)
+var saZMq = s(&iaZMq, &maZMq, nil, kT, &eaZMq)
+var seDkE = f("credentialProviderArn", &iITZF, nil, nil, ks, &eeDkE)
+var sBIKA = f("credentialProviderId", &icwMl, nil, nil, ks, &eBIKA)
+var syzzM = f("credentialProviderPoolId", &i2uK2, nil, nil, ks, &eyzzM)
+var sTB6f = f("providerType", &i0gw9, &m0gw9, nil, ke, &eTB6f)
+var spOs0 = f("status", &iEaNs, &mEaNs, nil, ke, &epOs0)
+var sO0BO = s(&iO0BO, &mO0BO, nil, kT, &eO0BO)
+var sQFTR = f("credentialProviderPoolIdentifier", &iWSUw, nil, nil, ks, &eQFTR)
+var sHbcC = s(&iHbcC, &mHbcC, nil, kT, &eHbcC)
+var s28bo = f("credentialProviderPoolArn", &iihMh, nil, nil, ks, &e28bo)
+var sS3hJ = f("credentialProviderPoolId", &i2uK2, nil, nil, ks, &eS3hJ)
+var stddv = f("status", &ic8Ol, &mc8Ol, nil, ke, &etddv)
+var s1AMG = s(&i1AMG, &m1AMG, nil, kT, &e1AMG)
+var srewO = f("credentialProviderPoolIdentifier", &iWSUw, nil, nil, ks, &erewO)
+var sZUr2 = f("credentialProviderIdentifier", &iTS0I, nil, nil, ks, &eZUr2)
+var sd96l = s(&id96l, &md96l, nil, kT, &ed96l)
+var ssu4u = f("credentialProviderArn", &iITZF, nil, nil, ks, &esu4u)
+var sxepl = f("credentialProviderId", &icwMl, nil, nil, ks, &exepl)
+var spFvJ = f("credentialProviderPoolId", &i2uK2, nil, nil, ks, &epFvJ)
+var sNSO1 = f("name", &iFuRv, nil, nil, ks, &eNSO1)
+var sZYAK = f("providerType", &i0gw9, &m0gw9, nil, ke, &eZYAK)
+var ssLCH = f("status", &iEaNs, &mEaNs, nil, ke, &esLCH)
+var sciJx = f("providerConfiguration", &iLLHm, &mLLHm, nil, kU, &eciJx)
+var slOni = f("statusReason", &iFQg1, nil, nil, ks, &elOni)
+var sE5UC = f("createdAt", &pTimestamp, nil, nil, kt, &eE5UC)
+var sb6vP = f("updatedAt", &pTimestamp, nil, nil, kt, &eb6vP)
+var sp9kD = s(&ip9kD, &mp9kD, nil, kT, &ep9kD)
+var sYT2a = f("credentialProviderPoolIdentifier", &iWSUw, nil, nil, ks, &eYT2a)
+var spqui = s(&ipqui, &mpqui, nil, kT, &epqui)
+var s386w = f("credentialProviderPoolArn", &iihMh, nil, nil, ks, &e386w)
+var sKFbU = f("credentialProviderPoolId", &i2uK2, nil, nil, ks, &eKFbU)
+var sjpw9 = f("name", &iENRl, nil, nil, ks, &ejpw9)
+var samq7 = f("status", &ic8Ol, &mc8Ol, nil, ke, &eamq7)
+var scCu4 = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kU, &ecCu4)
+var spv6g = f("identityCenterConfiguration", &iHks5, &mHks5, nil, kT, &epv6g)
+var siXE8 = f("identityCenterApplicationArn", &iKj5w, nil, nil, ks, &eiXE8)
+var sVYP0 = f("statusReason", &iFQg1, nil, nil, ks, &eVYP0)
+var sLVM1 = f("createdAt", &pTimestamp, nil, nil, kt, &eLVM1)
+var sFJIY = f("updatedAt", &pTimestamp, nil, nil, kt, &eFJIY)
+var sw9Oh = s(&iw9Oh, &mw9Oh, nil, kT, &ew9Oh)
+var sQ3A5 = f("nameContains", &iphd3, nil, nil, ks, &eQ3A5)
+var sLxwl = f("nextToken", &iMfLZ, nil, nil, ks, &eLxwl)
+var sJ0y5 = f("maxResults", &pInteger, nil, nil, ki, &eJ0y5)
+var sTogg = s(&iTogg, &mTogg, nil, kT, &eTogg)
+var sD312 = f("items", &icHfn, &mcHfn, nil, kL, &eD312)
+var spUHd = f("nextToken", &iMfLZ, nil, nil, ks, &epUHd)
+var sFwox = s(&iFwox, &mFwox, nil, kT, &eFwox)
+var s9m2o = f("credentialProviderPoolIdentifier", &iWSUw, nil, nil, ks, &e9m2o)
+var sX0Ch = f("nameContains", &iphd3, nil, nil, ks, &eX0Ch)
+var s61Ay = f("providerTypes", &i5Qiw, &m5Qiw, nil, kL, &e61Ay)
+var suPFP = f("maxResults", &pInteger, nil, nil, ki, &euPFP)
+var shUc5 = f("nextToken", &iMfLZ, nil, nil, ks, &ehUc5)
+var sDdj8 = s(&iDdj8, &mDdj8, nil, kT, &eDdj8)
+var sgnH7 = f("items", &ids2I, &mds2I, nil, kL, &egnH7)
+var s1qH0 = f("nextToken", &iMfLZ, nil, nil, ks, &e1qH0)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iL3Ec, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var solNl = s(&iolNl, &molNl, nil, kT, &eolNl)
+var sY0c0 = f("credentialProviderPoolIdentifier", &iWSUw, nil, nil, ks, &eY0c0)
+var slK1e = f("credentialProviderIdentifier", &iTS0I, nil, nil, ks, &elK1e)
+var sa7Pj = f("name", &iFuRv, nil, nil, ks, &ea7Pj)
+var srtf2 = f("providerConfigurationInput", &iKUKt, &mKUKt, nil, kU, &ertf2)
+var sAAaS = s(&iAAaS, &mAAaS, nil, kT, &eAAaS)
+var sz0ej = f("credentialProviderArn", &iITZF, nil, nil, ks, &ez0ej)
+var sKk6q = f("credentialProviderId", &icwMl, nil, nil, ks, &eKk6q)
+var szw6h = f("credentialProviderPoolId", &i2uK2, nil, nil, ks, &ezw6h)
+var sLfN2 = f("name", &iFuRv, nil, nil, ks, &eLfN2)
+var s9jCz = f("providerType", &i0gw9, &m0gw9, nil, ke, &e9jCz)
+var sp7wL = f("status", &iEaNs, &mEaNs, nil, ke, &ep7wL)
+var sDhOa = f("providerConfiguration", &iLLHm, &mLLHm, nil, kU, &eDhOa)
+var siHVD = f("statusReason", &iFQg1, nil, nil, ks, &eiHVD)
+var sZJX9 = f("createdAt", &pTimestamp, nil, nil, kt, &eZJX9)
+var sx650 = f("updatedAt", &pTimestamp, nil, nil, kt, &ex650)
+var srdRp = s(&irdRp, &mrdRp, nil, kT, &erdRp)
+var sbE7S = f("credentialProviderPoolIdentifier", &iWSUw, nil, nil, ks, &ebE7S)
+var sMIvx = f("name", &iENRl, nil, nil, ks, &eMIvx)
+var sAoNR = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kU, &eAoNR)
+var sg8g7 = f("identityCenterUpdate", &i8Ysf, &m8Ysf, nil, kU, &eg8g7)
+var sEMDc = s(&iEMDc, &mEMDc, nil, kT, &eEMDc)
+var sAtJv = f("credentialProviderPoolArn", &iihMh, nil, nil, ks, &eAtJv)
+var sET2x = f("credentialProviderPoolId", &i2uK2, nil, nil, ks, &eET2x)
+var stZIi = f("name", &iENRl, nil, nil, ks, &etZIi)
+var sLE22 = f("status", &ic8Ol, &mc8Ol, nil, ke, &eLE22)
+var sVOu4 = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kU, &eVOu4)
+var sNeeg = f("identityCenterConfiguration", &iHks5, &mHks5, nil, kT, &eNeeg)
+var sq8t6 = f("identityCenterApplicationArn", &iKj5w, nil, nil, ks, &eq8t6)
+var sBffU = f("createdAt", &pTimestamp, nil, nil, kt, &eBffU)
+var sLn5d = f("updatedAt", &pTimestamp, nil, nil, kt, &eLn5d)
+
+var CreateCredentialProvider = &sTCnI
+
+var CreateCredentialProviderPool = &sL4D5
+
+var DeleteCredentialProvider = &sCTcn
+
+var DeleteCredentialProviderPool = &smM3V
+
+var GetCredentialProvider = &sFkPP
+
+var GetCredentialProviderPool = &saNvv
+
+var ListCredentialProviderPools = &s8exU
+
+var ListCredentialProviders = &s5Hz8
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCredentialProvider = &sJgOu
+
+var UpdateCredentialProviderPool = &sn7rV
+
+var _AWSTesseraControlPlane = &sePfC
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_reason = &sJlvb
+
+var AccessDeniedReason = &skBVA
+var AccessDeniedReason_SECRET_ACCESS_DENIED = &sR9MS
+var AccessDeniedReason_IDENTITY_CENTER_ACCESS_DENIED = &sI0AQ
+var AccessDeniedReason_KMS_KEY_ACCESS_DENIED = &saWaR
+var AccessDeniedReason_IDENTITY_CENTER_GRANT_MISSING = &sUHn2
+var AccessDeniedReason_IDENTITY_CENTER_SESSION_EXPIRED = &sdSfP
+var AccessDeniedReason_EXTERNAL_IDP_INVALID_REQUEST = &sR3uY
+var AccessDeniedReason_EXTERNAL_IDP_INVALID_CLIENT = &s5EU0
+var AccessDeniedReason_EXTERNAL_IDP_UNAUTHORIZED_CLIENT = &syAsm
+var AccessDeniedReason_EXTERNAL_IDP_INVALID_GRANT = &s7sK5
+var AccessDeniedReason_EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE = &sY48E
+var AccessDeniedReason_EXTERNAL_IDP_INVALID_SCOPE = &sFjEn
+var AccessDeniedReason_EXTERNAL_IDP_INVALID_TARGET = &sMOAx
+var AccessDeniedReason_EXTERNAL_IDP_REQUEST_DENIED = &sunsj
+var AccessDeniedReason_IDENTITY_CENTER_SESSION_ACCESS_DENIED = &sbeLN
+var AccessDeniedReason_SESSION_BINDING_IDENTITY_MISMATCH = &suCAa
+var AccessDeniedReason_SUBJECT_TOKEN_MISSING = &sBjjY
+
+var ActorTokenContent = &sSvTL
+var ActorTokenContent_NONE = &sHHlW
+var ActorTokenContent_M2M = &swPHa
+
+var _AllowedGrantTypes = &smrHe
+var _AllowedGrantTypes_member = &sAemO
+
+var _AllowedSessionBindingUrls = &sedPe
+var _AllowedSessionBindingUrls_member = &szOv6
+
+var _ApiKey = &sfvLd
+
+var ApiKeyCredentialProviderConfigurationInput = &s5461
+var ApiKeyCredentialProviderConfigurationInput_apiKeySecretInput = &scqsk
+
+var ApiKeyCredentialProviderConfigurationOutput = &sEAXB
+var ApiKeyCredentialProviderConfigurationOutput_apiKeySecretOutput = &s40dn
+
+var ApiKeySecretInput = &saKvd
+var ApiKeySecretInput_apiKey = &siHEn
+var ApiKeySecretInput_apiKeySecretReference = &sOFJL
+
+var ApiKeySecretOutput = &sIYTJ
+var ApiKeySecretOutput_apiKeySecretArn = &s2toc
+var ApiKeySecretOutput_apiKeySecretSource = &sBUUM
+var ApiKeySecretOutput_apiKeySecretJsonKey = &siBft
+
+var AtlassianOAuthConfigurationInput = &sDVor
+var AtlassianOAuthConfigurationInput_clientAuthenticationConfiguration = &silTC
+
+var AtlassianOAuthConfigurationOutput = &sIdS9
+var AtlassianOAuthConfigurationOutput_oauthDiscovery = &sVchJ
+var AtlassianOAuthConfigurationOutput_clientAuthenticationConfiguration = &slRkn
+
+var AuthorizationServerMetadata = &s9hBh
+var AuthorizationServerMetadata_issuer = &sDnYw
+var AuthorizationServerMetadata_tokenEndpoint = &sKtDt
+var AuthorizationServerMetadata_authorizationEndpoint = &sVqiK
+
+var _AuthorizationServerUrl = &sjgKt
+
+var _CallbackUrl = &sbfNG
+
+var _CallbackUrls = &sAtho
+var _CallbackUrls_member = &sRGkK
+
+var ClientAuthenticationConfigurationInput = &sOOPV
+var ClientAuthenticationConfigurationInput_clientAuthenticationMethod = &sqlar
+var ClientAuthenticationConfigurationInput_clientId = &s7sDe
+var ClientAuthenticationConfigurationInput_clientSecret = &s3lRE
+
+var ClientAuthenticationConfigurationOutput = &sdezp
+var ClientAuthenticationConfigurationOutput_clientAuthenticationMethod = &sR9ev
+var ClientAuthenticationConfigurationOutput_clientId = &sFiiy
+var ClientAuthenticationConfigurationOutput_clientSecretArn = &s428R
+var ClientAuthenticationConfigurationOutput_clientSecretJsonKey = &sKub3
+var ClientAuthenticationConfigurationOutput_clientSecretSource = &s7INP
+
+var ClientAuthenticationMethod = &sMKbY
+var ClientAuthenticationMethod_CLIENT_SECRET_BASIC = &sc7iD
+var ClientAuthenticationMethod_CLIENT_SECRET_POST = &sCGIa
+var ClientAuthenticationMethod_NONE = &scjKU
+
+var _ClientId = &sMLTc
+
+var _ClientSecret = &sZJia
+
+var ClientSecretInput = &sdRAj
+var ClientSecretInput_clientSecret = &sah4U
+var ClientSecretInput_clientSecretReference = &sPsuZ
+
+var ClientSecretSource = &sUU4Q
+var ClientSecretSource_MANAGED = &sYDRT
+var ClientSecretSource_EXTERNAL = &secXv
+
+var _ClientToken = &sMQq9
+
+var CognitoOAuthConfigurationInput = &sPUiN
+var CognitoOAuthConfigurationInput_clientAuthenticationConfiguration = &sGtrQ
+var CognitoOAuthConfigurationInput_userPoolId = &sZsS1
+var CognitoOAuthConfigurationInput_cognitoRegion = &shiKU
+var CognitoOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = &s4Tva
+
+var CognitoOAuthConfigurationOutput = &ssFW3
+var CognitoOAuthConfigurationOutput_oauthDiscovery = &sMgIm
+var CognitoOAuthConfigurationOutput_clientAuthenticationConfiguration = &sbGbo
+var CognitoOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = &sea04
+
+var _CognitoRegion = &sIHLC
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+var ConflictException_reason = &sjEja
+
+var ConflictExceptionReason = &se7bz
+var ConflictExceptionReason_RESOURCE_ALREADY_EXISTS = &sCgni
+var ConflictExceptionReason_CONCURRENT_MODIFICATION = &sJV2X
+var ConflictExceptionReason_RESOURCE_STATE_CONFLICT = &sjXQU
+var ConflictExceptionReason_KEY_TRANSITION_IN_PROGRESS = &st5Pj
+var ConflictExceptionReason_SESSION_STATE_CONFLICT = &sOH2z
+
+var CredentialBrokerSelfSubjectTokenSource = &s6fzj
+
+var _CredentialProviderArn = &sITZF
+
+var CredentialProviderConfigurationInput = &sKUKt
+var CredentialProviderConfigurationInput_oauthConfiguration = &sNQEh
+var CredentialProviderConfigurationInput_apiKeyConfiguration = &sPhqj
+
+var CredentialProviderConfigurationOutput = &sLLHm
+var CredentialProviderConfigurationOutput_oauthConfiguration = &sqNg9
+var CredentialProviderConfigurationOutput_apiKeyConfiguration = &szWe1
+
+var _CredentialProviderId = &scwMl
+
+var _CredentialProviderIdentifier = &sTS0I
+
+var _CredentialProviderPoolArn = &sihMh
+
+var _CredentialProviderPoolId = &s2uK2
+
+var _CredentialProviderPoolIdentifier = &sWSUw
+
+var _CredentialProviderPoolSummaries = &scHfn
+var _CredentialProviderPoolSummaries_member = &sSHK6
+
+var CredentialProviderPoolSummary = &su7RC
+var CredentialProviderPoolSummary_credentialProviderPoolArn = &sFBpK
+var CredentialProviderPoolSummary_credentialProviderPoolId = &scOvH
+var CredentialProviderPoolSummary_name = &sC3x6
+var CredentialProviderPoolSummary_status = &sky97
+var CredentialProviderPoolSummary_createdAt = &szL9Y
+var CredentialProviderPoolSummary_updatedAt = &sYOKD
+
+var _CredentialProviderSummaries = &sds2I
+var _CredentialProviderSummaries_member = &s1Sfl
+
+var CredentialProviderSummary = &sy5wC
+var CredentialProviderSummary_credentialProviderArn = &sCKbb
+var CredentialProviderSummary_credentialProviderId = &sdJQE
+var CredentialProviderSummary_credentialProviderPoolId = &sk377
+var CredentialProviderSummary_name = &soZEF
+var CredentialProviderSummary_providerType = &sKYQu
+var CredentialProviderSummary_status = &spvEF
+var CredentialProviderSummary_statusReason = &sL1qN
+var CredentialProviderSummary_createdAt = &silfi
+var CredentialProviderSummary_updatedAt = &s3Mtu
+
+var CustomerManagedEncryption = &smP72
+var CustomerManagedEncryption_kmsKeyIdentifier = &sDvAx
+
+var CustomOAuthConfigurationInput = &siXkO
+var CustomOAuthConfigurationInput_clientAuthenticationConfiguration = &s3Z5s
+var CustomOAuthConfigurationInput_oauthDiscovery = &sXrem
+var CustomOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = &sTb4k
+
+var CustomOAuthConfigurationOutput = &srQYl
+var CustomOAuthConfigurationOutput_oauthDiscovery = &sU6qi
+var CustomOAuthConfigurationOutput_clientAuthenticationConfiguration = &sUSD9
+var CustomOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = &sNNyI
+
+var _DiscoveryUrl = &sqoCh
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_customerManaged = &sbpjz
+var EncryptionConfiguration_serviceManaged = &sgkdZ
+
+var EncryptionSource = &smFWk
+var EncryptionSource_INHERITED = &sTzKH
+var EncryptionSource_PROVIDER_OVERRIDE = &snE6t
+
+var GithubOAuthConfigurationInput = &sllCw
+var GithubOAuthConfigurationInput_clientAuthenticationConfiguration = &sXByd
+
+var GithubOAuthConfigurationOutput = &sdVyS
+var GithubOAuthConfigurationOutput_oauthDiscovery = &sMooH
+var GithubOAuthConfigurationOutput_clientAuthenticationConfiguration = &sFi3r
+
+var GoogleOAuthConfigurationInput = &suvRo
+var GoogleOAuthConfigurationInput_clientAuthenticationConfiguration = &sanc0
+
+var GoogleOAuthConfigurationOutput = &sFoZo
+var GoogleOAuthConfigurationOutput_oauthDiscovery = &sU7S6
+var GoogleOAuthConfigurationOutput_clientAuthenticationConfiguration = &svVFm
+
+var GrantType = &sG8vX
+var GrantType_CLIENT_CREDENTIALS = &sGLS3
+var GrantType_TOKEN_EXCHANGE = &s5gmq
+var GrantType_JWT_AUTHORIZATION_GRANT = &shEb5
+var GrantType_AUTHORIZATION_CODE = &sdNhv
+
+var _IdcInstanceArn = &suCAn
+
+var _IdentityCenterApplicationArn = &sKj5w
+
+var IdentityCenterConfiguration = &sHks5
+var IdentityCenterConfiguration_idcInstanceArn = &sH5k8
+
+var IdentityCenterUpdate = &s8Ysf
+var IdentityCenterUpdate_associate = &s8e46
+var IdentityCenterUpdate_disassociate = &s4WeN
+
+var _InstanceUrl = &sIxYi
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _KmsKeyIdentifier = &sBctP
+
+var LinkedinOAuthConfigurationInput = &s6Z3n
+var LinkedinOAuthConfigurationInput_clientAuthenticationConfiguration = &sXQUv
+
+var LinkedinOAuthConfigurationOutput = &snUTK
+var LinkedinOAuthConfigurationOutput_oauthDiscovery = &snNfH
+var LinkedinOAuthConfigurationOutput_clientAuthenticationConfiguration = &sJxaL
+
+var MicrosoftOAuthConfigurationInput = &sSgGK
+var MicrosoftOAuthConfigurationInput_clientAuthenticationConfiguration = &s53HH
+var MicrosoftOAuthConfigurationInput_tenantId = &sN4hE
+var MicrosoftOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = &sKcK1
+
+var MicrosoftOAuthConfigurationOutput = &sQQ50
+var MicrosoftOAuthConfigurationOutput_oauthDiscovery = &suGMB
+var MicrosoftOAuthConfigurationOutput_clientAuthenticationConfiguration = &sNinu
+var MicrosoftOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = &ssTNt
+
+var _NameFilter = &sphd3
+
+var OAuthCredentialProviderConfigurationInput = &suxac
+var OAuthCredentialProviderConfigurationInput_allowedGrantTypes = &sQYIU
+var OAuthCredentialProviderConfigurationInput_vendorConfigurationInput = &sCLWi
+var OAuthCredentialProviderConfigurationInput_allowedSessionBindingUrls = &swp7Y
+var OAuthCredentialProviderConfigurationInput_providerEncryptionConfiguration = &sWUI3
+
+var OAuthCredentialProviderConfigurationOutput = &sJ0yx
+var OAuthCredentialProviderConfigurationOutput_allowedGrantTypes = &sGlLb
+var OAuthCredentialProviderConfigurationOutput_vendorConfigurationOutput = &scrhe
+var OAuthCredentialProviderConfigurationOutput_encryptionConfiguration = &s3Y43
+var OAuthCredentialProviderConfigurationOutput_encryptionSource = &shjdV
+var OAuthCredentialProviderConfigurationOutput_identityCenterApplicationArn = &s2Ufb
+var OAuthCredentialProviderConfigurationOutput_idcInstanceArn = &sXmNB
+var OAuthCredentialProviderConfigurationOutput_allowedSessionBindingUrls = &s6c4P
+var OAuthCredentialProviderConfigurationOutput_callbackUrls = &sksa2
+
+var OAuthDiscovery = &sCyNa
+var OAuthDiscovery_discoveryUrl = &sNZRY
+var OAuthDiscovery_authorizationServerMetadata = &sOvaG
+
+var OAuthVendorConfigurationInput = &seOub
+var OAuthVendorConfigurationInput_githubConfiguration = &s0Oa2
+var OAuthVendorConfigurationInput_googleConfiguration = &sSMt9
+var OAuthVendorConfigurationInput_cognitoConfiguration = &s3nPZ
+var OAuthVendorConfigurationInput_microsoftConfiguration = &sfEGk
+var OAuthVendorConfigurationInput_atlassianConfiguration = &sPN55
+var OAuthVendorConfigurationInput_oktaConfiguration = &sJvDw
+var OAuthVendorConfigurationInput_slackConfiguration = &sHF24
+var OAuthVendorConfigurationInput_salesforceConfiguration = &sPEJj
+var OAuthVendorConfigurationInput_linkedinConfiguration = &s5hxf
+var OAuthVendorConfigurationInput_customConfiguration = &suFgv
+
+var OAuthVendorConfigurationOutput = &skEeA
+var OAuthVendorConfigurationOutput_githubConfiguration = &smeDK
+var OAuthVendorConfigurationOutput_googleConfiguration = &sjpV7
+var OAuthVendorConfigurationOutput_cognitoConfiguration = &sEiSL
+var OAuthVendorConfigurationOutput_microsoftConfiguration = &sSs7f
+var OAuthVendorConfigurationOutput_atlassianConfiguration = &sabVl
+var OAuthVendorConfigurationOutput_oktaConfiguration = &sXptB
+var OAuthVendorConfigurationOutput_slackConfiguration = &scIWo
+var OAuthVendorConfigurationOutput_salesforceConfiguration = &sS9UM
+var OAuthVendorConfigurationOutput_linkedinConfiguration = &sSbYv
+var OAuthVendorConfigurationOutput_customConfiguration = &sStRq
+
+var _OktaDomain = &sts1Q
+
+var OktaOAuthConfigurationInput = &sa8il
+var OktaOAuthConfigurationInput_clientAuthenticationConfiguration = &sPE6e
+var OktaOAuthConfigurationInput_oktaDomain = &sZtaA
+var OktaOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = &ss4ES
+
+var OktaOAuthConfigurationOutput = &sjwU6
+var OktaOAuthConfigurationOutput_oauthDiscovery = &sl1Ei
+var OktaOAuthConfigurationOutput_clientAuthenticationConfiguration = &sdZOp
+var OktaOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = &sa7My
+
+var OnBehalfOfTokenExchangeConfigurationInput = &smcHd
+var OnBehalfOfTokenExchangeConfigurationInput_subjectTokenSource = &supDG
+var OnBehalfOfTokenExchangeConfigurationInput_tokenExchangeActorConfiguration = &sKWTb
+var OnBehalfOfTokenExchangeConfigurationInput_tokenExchangeRequesterConfiguration = &sIRq4
+
+var OnBehalfOfTokenExchangeConfigurationOutput = &sEUBO
+var OnBehalfOfTokenExchangeConfigurationOutput_subjectTokenSource = &s15gG
+var OnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeActorConfiguration = &sRRWv
+var OnBehalfOfTokenExchangeConfigurationOutput_tokenExchangeRequesterConfiguration = &sCLCY
+
+var _PaginationToken = &sMfLZ
+
+var _PoolName = &sENRl
+
+var ProviderEncryptionConfiguration = &sH6oT
+var ProviderEncryptionConfiguration_customerManaged = &s0HjP
+var ProviderEncryptionConfiguration_inheritFromPool = &si3Cm
+
+var _ProviderName = &sFuRv
+
+var ProviderStatus = &sEaNs
+var ProviderStatus_CREATING = &sXSP3
+var ProviderStatus_UPDATING = &sNzGz
+var ProviderStatus_DELETING = &sc6pr
+var ProviderStatus_READY = &sH0hn
+var ProviderStatus_FAILED = &sHz8z
+
+var ProviderType = &s0gw9
+var ProviderType_OAUTH = &sY4ln
+var ProviderType_API_KEY = &sSkIi
+
+var _ProviderTypeFilter = &s5Qiw
+var _ProviderTypeFilter_member = &suac1
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var SalesforceOAuthConfigurationInput = &sx0BM
+var SalesforceOAuthConfigurationInput_clientAuthenticationConfiguration = &sW723
+var SalesforceOAuthConfigurationInput_instanceUrl = &s2wMs
+var SalesforceOAuthConfigurationInput_onBehalfOfTokenExchangeConfiguration = &sV9gT
+
+var SalesforceOAuthConfigurationOutput = &sJnQE
+var SalesforceOAuthConfigurationOutput_oauthDiscovery = &sbLAy
+var SalesforceOAuthConfigurationOutput_clientAuthenticationConfiguration = &spX8j
+var SalesforceOAuthConfigurationOutput_onBehalfOfTokenExchangeConfiguration = &sDxDz
+
+var _ScopeList = &sWEeY
+var _ScopeList_member = &sNfF4
+
+var _ScopeType = &sFdnv
+
+var _SecretArn = &syanT
+
+var _SecretId = &suP5G
+
+var _SecretJsonKey = &sId9r
+
+var SecretReference = &s7JmX
+var SecretReference_secretId = &sVjym
+var SecretReference_jsonKey = &s4FMs
+
+var SecretSource = &sFaYs
+var SecretSource_MANAGED = &sQ6wx
+var SecretSource_EXTERNAL = &sdZ08
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SessionBindingUrl = &syex1
+
+var SlackOAuthConfigurationInput = &sJ69p
+var SlackOAuthConfigurationInput_clientAuthenticationConfiguration = &s2Qor
+
+var SlackOAuthConfigurationOutput = &s9Grh
+var SlackOAuthConfigurationOutput_oauthDiscovery = &swRuz
+var SlackOAuthConfigurationOutput_clientAuthenticationConfiguration = &snHY8
+
+var Status = &sc8Ol
+var Status_CREATING = &sux75
+var Status_UPDATING = &s3GSM
+var Status_DELETING = &sMV68
+var Status_READY = &saUBd
+var Status_FAILED = &sfTdt
+
+var _StatusReason = &sFQg1
+
+var SubjectTokenSourceConfiguration = &s5BeL
+var SubjectTokenSourceConfiguration_iamIdentityCenter = &sRO1u
+var SubjectTokenSourceConfiguration_credentialProvider = &syu6j
+var SubjectTokenSourceConfiguration_credentialProviderSelf = &sOchv
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _TenantId = &sJ6lH
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var TokenExchangeActorConfigurationInput = &sLNLl
+var TokenExchangeActorConfigurationInput_actorTokenContent = &siIyN
+var TokenExchangeActorConfigurationInput_actorTokenScopes = &sAECJ
+
+var TokenExchangeActorConfigurationOutput = &sl4pw
+var TokenExchangeActorConfigurationOutput_actorTokenContent = &sTZfR
+var TokenExchangeActorConfigurationOutput_actorTokenScopes = &sbeCQ
+
+var TokenExchangeRequesterConfigurationInput = &sJRd9
+var TokenExchangeRequesterConfigurationInput_requesterClientAuthenticationConfiguration = &sIrJ7
+var TokenExchangeRequesterConfigurationInput_noClient = &smtjM
+
+var TokenExchangeRequesterConfigurationOutput = &sPD1T
+var TokenExchangeRequesterConfigurationOutput_requesterClientAuthenticationConfiguration = &sLLT7
+var TokenExchangeRequesterConfigurationOutput_noClient = &svmRT
+
+var _UserPoolId = &s08sP
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_MISSING_REQUIRED_FIELD = &s5t3p
+var ValidationExceptionReason_INVALID_FIELD_VALUE = &sHNni
+var ValidationExceptionReason_INVALID_SECRET_REFERENCE = &scL3r
+var ValidationExceptionReason_FIELD_COMBINATION_INVALID = &skMjy
+var ValidationExceptionReason_UNSUPPORTED_CONFIGURATION = &sbfk7
+var ValidationExceptionReason_IMMUTABLE_FIELD_CHANGE = &sYREn
+var ValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH = &saK43
+var ValidationExceptionReason_INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE = &sqkA6
+var ValidationExceptionReason_KMS_KEY_NOT_FOUND = &si0y7
+var ValidationExceptionReason_KMS_KEY_DISABLED = &sqd6z
+var ValidationExceptionReason_KMS_KEY_INVALID_STATE = &sIMYa
+var ValidationExceptionReason_KMS_KEY_INVALID_USAGE = &swVUa
+var ValidationExceptionReason_INVALID_DISCOVERY_METADATA = &s8J80
+var ValidationExceptionReason_INVALID_IDP_RESPONSE = &sqmZn
+var ValidationExceptionReason_SESSION_BINDING_URL_NOT_ALLOWED = &snQoN
+var ValidationExceptionReason_GRANT_TYPE_NOT_ALLOWED = &szJw8
+var ValidationExceptionReason_EXTERNAL_IDP_UNAVAILABLE = &sW9xy
+
+var CreateCredentialProviderRequest = &szNJr
+var CreateCredentialProviderRequest_credentialProviderPoolIdentifier = &sY9Jx
+var CreateCredentialProviderRequest_name = &sWvx2
+var CreateCredentialProviderRequest_clientToken = &s4g1B
+var CreateCredentialProviderRequest_providerConfigurationInput = &sHmpi
+var CreateCredentialProviderRequest_tags = &sN0dT
+
+var CreateCredentialProviderResponse = &s9X4i
+var CreateCredentialProviderResponse_credentialProviderArn = &sXtLa
+var CreateCredentialProviderResponse_credentialProviderId = &sJjgp
+var CreateCredentialProviderResponse_credentialProviderPoolId = &sBz4w
+var CreateCredentialProviderResponse_name = &sLlMB
+var CreateCredentialProviderResponse_providerType = &sF5gy
+var CreateCredentialProviderResponse_status = &sWosc
+var CreateCredentialProviderResponse_providerConfiguration = &sPwil
+var CreateCredentialProviderResponse_statusReason = &sS8Li
+var CreateCredentialProviderResponse_createdAt = &s1luo
+var CreateCredentialProviderResponse_updatedAt = &s5DLs
+var CreateCredentialProviderResponse_tags = &svQTH
+
+var CreateCredentialProviderPoolRequest = &sQp6Y
+var CreateCredentialProviderPoolRequest_name = &sY050
+var CreateCredentialProviderPoolRequest_clientToken = &sKw8E
+var CreateCredentialProviderPoolRequest_encryptionConfiguration = &suKsM
+var CreateCredentialProviderPoolRequest_identityCenterConfiguration = &s3iyx
+var CreateCredentialProviderPoolRequest_tags = &sELOm
+
+var CreateCredentialProviderPoolResponse = &sn6aA
+var CreateCredentialProviderPoolResponse_credentialProviderPoolArn = &ssIHm
+var CreateCredentialProviderPoolResponse_credentialProviderPoolId = &svSMs
+var CreateCredentialProviderPoolResponse_name = &sZnPm
+var CreateCredentialProviderPoolResponse_status = &sMoyP
+var CreateCredentialProviderPoolResponse_encryptionConfiguration = &sRLGu
+var CreateCredentialProviderPoolResponse_identityCenterConfiguration = &sr3Z0
+var CreateCredentialProviderPoolResponse_identityCenterApplicationArn = &sLaFD
+var CreateCredentialProviderPoolResponse_createdAt = &sQeG3
+var CreateCredentialProviderPoolResponse_updatedAt = &scs8s
+
+var DeleteCredentialProviderRequest = &sfx4k
+var DeleteCredentialProviderRequest_credentialProviderPoolIdentifier = &sRX3D
+var DeleteCredentialProviderRequest_credentialProviderIdentifier = &sWCCN
+
+var DeleteCredentialProviderResponse = &saZMq
+var DeleteCredentialProviderResponse_credentialProviderArn = &seDkE
+var DeleteCredentialProviderResponse_credentialProviderId = &sBIKA
+var DeleteCredentialProviderResponse_credentialProviderPoolId = &syzzM
+var DeleteCredentialProviderResponse_providerType = &sTB6f
+var DeleteCredentialProviderResponse_status = &spOs0
+
+var DeleteCredentialProviderPoolRequest = &sO0BO
+var DeleteCredentialProviderPoolRequest_credentialProviderPoolIdentifier = &sQFTR
+
+var DeleteCredentialProviderPoolResponse = &sHbcC
+var DeleteCredentialProviderPoolResponse_credentialProviderPoolArn = &s28bo
+var DeleteCredentialProviderPoolResponse_credentialProviderPoolId = &sS3hJ
+var DeleteCredentialProviderPoolResponse_status = &stddv
+
+var GetCredentialProviderRequest = &s1AMG
+var GetCredentialProviderRequest_credentialProviderPoolIdentifier = &srewO
+var GetCredentialProviderRequest_credentialProviderIdentifier = &sZUr2
+
+var GetCredentialProviderResponse = &sd96l
+var GetCredentialProviderResponse_credentialProviderArn = &ssu4u
+var GetCredentialProviderResponse_credentialProviderId = &sxepl
+var GetCredentialProviderResponse_credentialProviderPoolId = &spFvJ
+var GetCredentialProviderResponse_name = &sNSO1
+var GetCredentialProviderResponse_providerType = &sZYAK
+var GetCredentialProviderResponse_status = &ssLCH
+var GetCredentialProviderResponse_providerConfiguration = &sciJx
+var GetCredentialProviderResponse_statusReason = &slOni
+var GetCredentialProviderResponse_createdAt = &sE5UC
+var GetCredentialProviderResponse_updatedAt = &sb6vP
+
+var GetCredentialProviderPoolRequest = &sp9kD
+var GetCredentialProviderPoolRequest_credentialProviderPoolIdentifier = &sYT2a
+
+var GetCredentialProviderPoolResponse = &spqui
+var GetCredentialProviderPoolResponse_credentialProviderPoolArn = &s386w
+var GetCredentialProviderPoolResponse_credentialProviderPoolId = &sKFbU
+var GetCredentialProviderPoolResponse_name = &sjpw9
+var GetCredentialProviderPoolResponse_status = &samq7
+var GetCredentialProviderPoolResponse_encryptionConfiguration = &scCu4
+var GetCredentialProviderPoolResponse_identityCenterConfiguration = &spv6g
+var GetCredentialProviderPoolResponse_identityCenterApplicationArn = &siXE8
+var GetCredentialProviderPoolResponse_statusReason = &sVYP0
+var GetCredentialProviderPoolResponse_createdAt = &sLVM1
+var GetCredentialProviderPoolResponse_updatedAt = &sFJIY
+
+var ListCredentialProviderPoolsRequest = &sw9Oh
+var ListCredentialProviderPoolsRequest_nameContains = &sQ3A5
+var ListCredentialProviderPoolsRequest_nextToken = &sLxwl
+var ListCredentialProviderPoolsRequest_maxResults = &sJ0y5
+
+var ListCredentialProviderPoolsResponse = &sTogg
+var ListCredentialProviderPoolsResponse_items = &sD312
+var ListCredentialProviderPoolsResponse_nextToken = &spUHd
+
+var ListCredentialProvidersRequest = &sFwox
+var ListCredentialProvidersRequest_credentialProviderPoolIdentifier = &s9m2o
+var ListCredentialProvidersRequest_nameContains = &sX0Ch
+var ListCredentialProvidersRequest_providerTypes = &s61Ay
+var ListCredentialProvidersRequest_maxResults = &suPFP
+var ListCredentialProvidersRequest_nextToken = &shUc5
+
+var ListCredentialProvidersResponse = &sDdj8
+var ListCredentialProvidersResponse_items = &sgnH7
+var ListCredentialProvidersResponse_nextToken = &s1qH0
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateCredentialProviderRequest = &solNl
+var UpdateCredentialProviderRequest_credentialProviderPoolIdentifier = &sY0c0
+var UpdateCredentialProviderRequest_credentialProviderIdentifier = &slK1e
+var UpdateCredentialProviderRequest_name = &sa7Pj
+var UpdateCredentialProviderRequest_providerConfigurationInput = &srtf2
+
+var UpdateCredentialProviderResponse = &sAAaS
+var UpdateCredentialProviderResponse_credentialProviderArn = &sz0ej
+var UpdateCredentialProviderResponse_credentialProviderId = &sKk6q
+var UpdateCredentialProviderResponse_credentialProviderPoolId = &szw6h
+var UpdateCredentialProviderResponse_name = &sLfN2
+var UpdateCredentialProviderResponse_providerType = &s9jCz
+var UpdateCredentialProviderResponse_status = &sp7wL
+var UpdateCredentialProviderResponse_providerConfiguration = &sDhOa
+var UpdateCredentialProviderResponse_statusReason = &siHVD
+var UpdateCredentialProviderResponse_createdAt = &sZJX9
+var UpdateCredentialProviderResponse_updatedAt = &sx650
+
+var UpdateCredentialProviderPoolRequest = &srdRp
+var UpdateCredentialProviderPoolRequest_credentialProviderPoolIdentifier = &sbE7S
+var UpdateCredentialProviderPoolRequest_name = &sMIvx
+var UpdateCredentialProviderPoolRequest_encryptionConfiguration = &sAoNR
+var UpdateCredentialProviderPoolRequest_identityCenterUpdate = &sg8g7
+
+var UpdateCredentialProviderPoolResponse = &sEMDc
+var UpdateCredentialProviderPoolResponse_credentialProviderPoolArn = &sAtJv
+var UpdateCredentialProviderPoolResponse_credentialProviderPoolId = &sET2x
+var UpdateCredentialProviderPoolResponse_name = &stZIi
+var UpdateCredentialProviderPoolResponse_status = &sLE22
+var UpdateCredentialProviderPoolResponse_encryptionConfiguration = &sVOu4
+var UpdateCredentialProviderPoolResponse_identityCenterConfiguration = &sNeeg
+var UpdateCredentialProviderPoolResponse_identityCenterApplicationArn = &sq8t6
+var UpdateCredentialProviderPoolResponse_createdAt = &sBffU
+var UpdateCredentialProviderPoolResponse_updatedAt = &sLn5d
+
+var AWSTesseraControlPlane = &smithy.ServiceSchema{Schema: &sePfC, Version: "2026-09-30"}

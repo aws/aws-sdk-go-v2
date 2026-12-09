@@ -7,949 +7,579 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateVoice                                                         smithy.SchemaExtensions
-	eDeleteLexicon                                                       smithy.SchemaExtensions
-	eDeleteVoice                                                         smithy.SchemaExtensions
-	eDescribeVoices                                                      smithy.SchemaExtensions
-	eGetLexicon                                                          smithy.SchemaExtensions
-	eGetSpeechSynthesisTask                                              smithy.SchemaExtensions
-	eGetVoice                                                            smithy.SchemaExtensions
-	eListLexicons                                                        smithy.SchemaExtensions
-	eListSpeechSynthesisTasks                                            smithy.SchemaExtensions
-	eListTagsForResource                                                 smithy.SchemaExtensions
-	ePutLexicon                                                          smithy.SchemaExtensions
-	eStartSpeechSynthesisStream                                          smithy.SchemaExtensions
-	eStartSpeechSynthesisTask                                            smithy.SchemaExtensions
-	eSynthesizeSpeech                                                    smithy.SchemaExtensions
-	eTagResource                                                         smithy.SchemaExtensions
-	eUntagResource                                                       smithy.SchemaExtensions
-	e_Parrot_v1                                                          smithy.SchemaExtensions
-	eAccessDeniedException                                               smithy.SchemaExtensions
-	eAccessDeniedException_Message                                       smithy.SchemaExtensions
-	e_Alphabet                                                           smithy.SchemaExtensions
-	e_AmazonResourceName                                                 smithy.SchemaExtensions
-	e_AudioChunk                                                         smithy.SchemaExtensions
-	eAudioEvent                                                          smithy.SchemaExtensions
-	eAudioEvent_AudioChunk                                               smithy.SchemaExtensions
-	eAudioFormat                                                         smithy.SchemaExtensions
-	eAudioFormat_WAV                                                     smithy.SchemaExtensions
-	eAudioFormat_FLAC                                                    smithy.SchemaExtensions
-	eAudioFormat_OGG_VORBIS                                              smithy.SchemaExtensions
-	eAudioFormat_MP3                                                     smithy.SchemaExtensions
-	e_AudioStream                                                        smithy.SchemaExtensions
-	e_AvailabilityErrorMessage                                           smithy.SchemaExtensions
-	e_ClientToken                                                        smithy.SchemaExtensions
-	eCloseStreamEvent                                                    smithy.SchemaExtensions
-	eConflictException                                                   smithy.SchemaExtensions
-	eConflictException_message                                           smithy.SchemaExtensions
-	eConflictException_resourceId                                        smithy.SchemaExtensions
-	eConflictException_resourceType                                      smithy.SchemaExtensions
-	e_ContentType                                                        smithy.SchemaExtensions
-	e_CoralAvailabilityThrottledResource                                 smithy.SchemaExtensions
-	e_CoralAvailabilityThrottlingReason                                  smithy.SchemaExtensions
-	eCustomerManagedEncryption                                           smithy.SchemaExtensions
-	eCustomerManagedEncryption_KmsKeyArn                                 smithy.SchemaExtensions
-	eCustomerManagedEncryption_EncryptionContext                         smithy.SchemaExtensions
-	e_CustomVoiceId                                                      smithy.SchemaExtensions
-	eCustomVoiceLanguageCode                                             smithy.SchemaExtensions
-	eCustomVoiceLanguageCode_DE_DE                                       smithy.SchemaExtensions
-	eCustomVoiceLanguageCode_EN_US                                       smithy.SchemaExtensions
-	eCustomVoiceLanguageCode_ES_US                                       smithy.SchemaExtensions
-	eCustomVoiceLanguageCode_FR_FR                                       smithy.SchemaExtensions
-	eCustomVoiceLanguageCode_HI_IN                                       smithy.SchemaExtensions
-	eCustomVoiceLanguageCode_IT_IT                                       smithy.SchemaExtensions
-	eCustomVoiceLanguageCode_PT_BR                                       smithy.SchemaExtensions
-	e_CustomVoiceName                                                    smithy.SchemaExtensions
-	e_DateTime                                                           smithy.SchemaExtensions
-	e_EncryptionContext                                                  smithy.SchemaExtensions
-	e_EncryptionContext_key                                              smithy.SchemaExtensions
-	e_EncryptionContext_value                                            smithy.SchemaExtensions
-	e_EncryptionContextKey                                               smithy.SchemaExtensions
-	e_EncryptionContextValue                                             smithy.SchemaExtensions
-	eEngine                                                              smithy.SchemaExtensions
-	eEngine_STANDARD                                                     smithy.SchemaExtensions
-	eEngine_NEURAL                                                       smithy.SchemaExtensions
-	eEngine_LONG_FORM                                                    smithy.SchemaExtensions
-	eEngine_GENERATIVE                                                   smithy.SchemaExtensions
-	e_EngineList                                                         smithy.SchemaExtensions
-	e_EngineList_member                                                  smithy.SchemaExtensions
-	eEngineNotSupportedException                                         smithy.SchemaExtensions
-	eEngineNotSupportedException_message                                 smithy.SchemaExtensions
-	e_ErrorMessage                                                       smithy.SchemaExtensions
-	e_ExceptionMessage                                                   smithy.SchemaExtensions
-	eFlushStreamConfiguration                                            smithy.SchemaExtensions
-	eFlushStreamConfiguration_Force                                      smithy.SchemaExtensions
-	e_Force                                                              smithy.SchemaExtensions
-	eGender                                                              smithy.SchemaExtensions
-	eGender_Female                                                       smithy.SchemaExtensions
-	eGender_Male                                                         smithy.SchemaExtensions
-	e_IncludeAdditionalLanguageCodes                                     smithy.SchemaExtensions
-	eInvalidLexiconException                                             smithy.SchemaExtensions
-	eInvalidLexiconException_message                                     smithy.SchemaExtensions
-	eInvalidNextTokenException                                           smithy.SchemaExtensions
-	eInvalidNextTokenException_message                                   smithy.SchemaExtensions
-	eInvalidS3BucketException                                            smithy.SchemaExtensions
-	eInvalidS3BucketException_message                                    smithy.SchemaExtensions
-	eInvalidS3KeyException                                               smithy.SchemaExtensions
-	eInvalidS3KeyException_message                                       smithy.SchemaExtensions
-	eInvalidSampleRateException                                          smithy.SchemaExtensions
-	eInvalidSampleRateException_message                                  smithy.SchemaExtensions
-	eInvalidSnsTopicArnException                                         smithy.SchemaExtensions
-	eInvalidSnsTopicArnException_message                                 smithy.SchemaExtensions
-	eInvalidSsmlException                                                smithy.SchemaExtensions
-	eInvalidSsmlException_message                                        smithy.SchemaExtensions
-	eInvalidTagParameterException                                        smithy.SchemaExtensions
-	eInvalidTagParameterException_message                                smithy.SchemaExtensions
-	eInvalidTaskIdException                                              smithy.SchemaExtensions
-	eInvalidTaskIdException_message                                      smithy.SchemaExtensions
-	e_KmsKeyArn                                                          smithy.SchemaExtensions
-	eLanguageCode                                                        smithy.SchemaExtensions
-	eLanguageCode_arb                                                    smithy.SchemaExtensions
-	eLanguageCode_cmn_CN                                                 smithy.SchemaExtensions
-	eLanguageCode_cy_GB                                                  smithy.SchemaExtensions
-	eLanguageCode_da_DK                                                  smithy.SchemaExtensions
-	eLanguageCode_de_DE                                                  smithy.SchemaExtensions
-	eLanguageCode_en_AU                                                  smithy.SchemaExtensions
-	eLanguageCode_en_GB                                                  smithy.SchemaExtensions
-	eLanguageCode_en_GB_WLS                                              smithy.SchemaExtensions
-	eLanguageCode_en_IN                                                  smithy.SchemaExtensions
-	eLanguageCode_en_US                                                  smithy.SchemaExtensions
-	eLanguageCode_es_ES                                                  smithy.SchemaExtensions
-	eLanguageCode_es_MX                                                  smithy.SchemaExtensions
-	eLanguageCode_es_US                                                  smithy.SchemaExtensions
-	eLanguageCode_fr_CA                                                  smithy.SchemaExtensions
-	eLanguageCode_fr_FR                                                  smithy.SchemaExtensions
-	eLanguageCode_is_IS                                                  smithy.SchemaExtensions
-	eLanguageCode_it_IT                                                  smithy.SchemaExtensions
-	eLanguageCode_ja_JP                                                  smithy.SchemaExtensions
-	eLanguageCode_hi_IN                                                  smithy.SchemaExtensions
-	eLanguageCode_ko_KR                                                  smithy.SchemaExtensions
-	eLanguageCode_nb_NO                                                  smithy.SchemaExtensions
-	eLanguageCode_nl_NL                                                  smithy.SchemaExtensions
-	eLanguageCode_pl_PL                                                  smithy.SchemaExtensions
-	eLanguageCode_pt_BR                                                  smithy.SchemaExtensions
-	eLanguageCode_pt_PT                                                  smithy.SchemaExtensions
-	eLanguageCode_ro_RO                                                  smithy.SchemaExtensions
-	eLanguageCode_ru_RU                                                  smithy.SchemaExtensions
-	eLanguageCode_sv_SE                                                  smithy.SchemaExtensions
-	eLanguageCode_tr_TR                                                  smithy.SchemaExtensions
-	eLanguageCode_en_NZ                                                  smithy.SchemaExtensions
-	eLanguageCode_en_ZA                                                  smithy.SchemaExtensions
-	eLanguageCode_ca_ES                                                  smithy.SchemaExtensions
-	eLanguageCode_de_AT                                                  smithy.SchemaExtensions
-	eLanguageCode_yue_CN                                                 smithy.SchemaExtensions
-	eLanguageCode_ar_AE                                                  smithy.SchemaExtensions
-	eLanguageCode_fi_FI                                                  smithy.SchemaExtensions
-	eLanguageCode_en_IE                                                  smithy.SchemaExtensions
-	eLanguageCode_nl_BE                                                  smithy.SchemaExtensions
-	eLanguageCode_fr_BE                                                  smithy.SchemaExtensions
-	eLanguageCode_cs_CZ                                                  smithy.SchemaExtensions
-	eLanguageCode_de_CH                                                  smithy.SchemaExtensions
-	eLanguageCode_en_SG                                                  smithy.SchemaExtensions
-	e_LanguageCodeList                                                   smithy.SchemaExtensions
-	e_LanguageCodeList_member                                            smithy.SchemaExtensions
-	e_LanguageName                                                       smithy.SchemaExtensions
-	eLanguageNotSupportedException                                       smithy.SchemaExtensions
-	eLanguageNotSupportedException_message                               smithy.SchemaExtensions
-	e_LastModified                                                       smithy.SchemaExtensions
-	e_LexemesCount                                                       smithy.SchemaExtensions
-	eLexicon                                                             smithy.SchemaExtensions
-	eLexicon_Content                                                     smithy.SchemaExtensions
-	eLexicon_Name                                                        smithy.SchemaExtensions
-	e_LexiconArn                                                         smithy.SchemaExtensions
-	eLexiconAttributes                                                   smithy.SchemaExtensions
-	eLexiconAttributes_Alphabet                                          smithy.SchemaExtensions
-	eLexiconAttributes_LanguageCode                                      smithy.SchemaExtensions
-	eLexiconAttributes_LastModified                                      smithy.SchemaExtensions
-	eLexiconAttributes_LexiconArn                                        smithy.SchemaExtensions
-	eLexiconAttributes_LexemesCount                                      smithy.SchemaExtensions
-	eLexiconAttributes_Size                                              smithy.SchemaExtensions
-	e_LexiconContent                                                     smithy.SchemaExtensions
-	eLexiconDescription                                                  smithy.SchemaExtensions
-	eLexiconDescription_Name                                             smithy.SchemaExtensions
-	eLexiconDescription_Attributes                                       smithy.SchemaExtensions
-	e_LexiconDescriptionList                                             smithy.SchemaExtensions
-	e_LexiconDescriptionList_member                                      smithy.SchemaExtensions
-	e_LexiconName                                                        smithy.SchemaExtensions
-	e_LexiconNameList                                                    smithy.SchemaExtensions
-	e_LexiconNameList_member                                             smithy.SchemaExtensions
-	eLexiconNotFoundException                                            smithy.SchemaExtensions
-	eLexiconNotFoundException_message                                    smithy.SchemaExtensions
-	eLexiconSizeExceededException                                        smithy.SchemaExtensions
-	eLexiconSizeExceededException_message                                smithy.SchemaExtensions
-	eMarksNotSupportedForFormatException                                 smithy.SchemaExtensions
-	eMarksNotSupportedForFormatException_message                         smithy.SchemaExtensions
-	eMaxLexemeLengthExceededException                                    smithy.SchemaExtensions
-	eMaxLexemeLengthExceededException_message                            smithy.SchemaExtensions
-	eMaxLexiconsNumberExceededException                                  smithy.SchemaExtensions
-	eMaxLexiconsNumberExceededException_message                          smithy.SchemaExtensions
-	e_MaxResults                                                         smithy.SchemaExtensions
-	e_NextToken                                                          smithy.SchemaExtensions
-	eOutputFormat                                                        smithy.SchemaExtensions
-	eOutputFormat_JSON                                                   smithy.SchemaExtensions
-	eOutputFormat_MP3                                                    smithy.SchemaExtensions
-	eOutputFormat_OGG_OPUS                                               smithy.SchemaExtensions
-	eOutputFormat_OGG_VORBIS                                             smithy.SchemaExtensions
-	eOutputFormat_PCM                                                    smithy.SchemaExtensions
-	eOutputFormat_MULAW                                                  smithy.SchemaExtensions
-	eOutputFormat_ALAW                                                   smithy.SchemaExtensions
-	e_OutputS3BucketName                                                 smithy.SchemaExtensions
-	e_OutputS3KeyPrefix                                                  smithy.SchemaExtensions
-	e_OutputUri                                                          smithy.SchemaExtensions
-	eQuotaCode                                                           smithy.SchemaExtensions
-	eQuotaCode_INPUT_STREAM_INBOUND_EVENT_TIMEOUT                        smithy.SchemaExtensions
-	eQuotaCode_INPUT_STREAM_TIMEOUT                                      smithy.SchemaExtensions
-	eQuotaCode_CUSTOM_VOICE_MAX_COUNT                                    smithy.SchemaExtensions
-	eRecording                                                           smithy.SchemaExtensions
-	eRecording_Format                                                    smithy.SchemaExtensions
-	eRecording_Data                                                      smithy.SchemaExtensions
-	e_RecordingBytes                                                     smithy.SchemaExtensions
-	eRecordingData                                                       smithy.SchemaExtensions
-	eRecordingData_S3Url                                                 smithy.SchemaExtensions
-	eRecordingData_Bytes                                                 smithy.SchemaExtensions
-	e_RecordingList                                                      smithy.SchemaExtensions
-	e_RecordingList_member                                               smithy.SchemaExtensions
-	e_RequestCharacters                                                  smithy.SchemaExtensions
-	e_ResourceId                                                         smithy.SchemaExtensions
-	eResourceNotFoundException                                           smithy.SchemaExtensions
-	eResourceNotFoundException_message                                   smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                              smithy.SchemaExtensions
-	eResourceType                                                        smithy.SchemaExtensions
-	eResourceType_LEXICON                                                smithy.SchemaExtensions
-	eResourceType_VOICE                                                  smithy.SchemaExtensions
-	e_S3Url                                                              smithy.SchemaExtensions
-	e_SampleRate                                                         smithy.SchemaExtensions
-	eServiceCode                                                         smithy.SchemaExtensions
-	eServiceCode_POLLY                                                   smithy.SchemaExtensions
-	e_ServiceErrorMessage                                                smithy.SchemaExtensions
-	eServiceFailureException                                             smithy.SchemaExtensions
-	eServiceFailureException_message                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException                                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                             smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                           smithy.SchemaExtensions
-	e_Size                                                               smithy.SchemaExtensions
-	e_SnsTopicArn                                                        smithy.SchemaExtensions
-	eSpeechMarkType                                                      smithy.SchemaExtensions
-	eSpeechMarkType_SENTENCE                                             smithy.SchemaExtensions
-	eSpeechMarkType_SSML                                                 smithy.SchemaExtensions
-	eSpeechMarkType_VISEME                                               smithy.SchemaExtensions
-	eSpeechMarkType_WORD                                                 smithy.SchemaExtensions
-	e_SpeechMarkTypeList                                                 smithy.SchemaExtensions
-	e_SpeechMarkTypeList_member                                          smithy.SchemaExtensions
-	eSsmlMarksNotSupportedForTextTypeException                           smithy.SchemaExtensions
-	eSsmlMarksNotSupportedForTextTypeException_message                   smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamActionStream                              smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamActionStream_TextEvent                    smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamActionStream_CloseStreamEvent             smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamEventStream                               smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamEventStream_AudioEvent                    smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamEventStream_StreamClosedEvent             smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamEventStream_ValidationException           smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamEventStream_ServiceQuotaExceededException smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamEventStream_ServiceFailureException       smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamEventStream_ThrottlingException           smithy.SchemaExtensions
-	e_StatusReason                                                       smithy.SchemaExtensions
-	eStreamClosedEvent                                                   smithy.SchemaExtensions
-	eStreamClosedEvent_RequestCharacters                                 smithy.SchemaExtensions
-	eSynthesisTask                                                       smithy.SchemaExtensions
-	eSynthesisTask_Engine                                                smithy.SchemaExtensions
-	eSynthesisTask_TaskId                                                smithy.SchemaExtensions
-	eSynthesisTask_TaskStatus                                            smithy.SchemaExtensions
-	eSynthesisTask_TaskStatusReason                                      smithy.SchemaExtensions
-	eSynthesisTask_OutputUri                                             smithy.SchemaExtensions
-	eSynthesisTask_CreationTime                                          smithy.SchemaExtensions
-	eSynthesisTask_RequestCharacters                                     smithy.SchemaExtensions
-	eSynthesisTask_SnsTopicArn                                           smithy.SchemaExtensions
-	eSynthesisTask_LexiconNames                                          smithy.SchemaExtensions
-	eSynthesisTask_OutputFormat                                          smithy.SchemaExtensions
-	eSynthesisTask_SampleRate                                            smithy.SchemaExtensions
-	eSynthesisTask_SpeechMarkTypes                                       smithy.SchemaExtensions
-	eSynthesisTask_TextType                                              smithy.SchemaExtensions
-	eSynthesisTask_VoiceId                                               smithy.SchemaExtensions
-	eSynthesisTask_LanguageCode                                          smithy.SchemaExtensions
-	eSynthesisTaskNotFoundException                                      smithy.SchemaExtensions
-	eSynthesisTaskNotFoundException_message                              smithy.SchemaExtensions
-	e_SynthesisTasks                                                     smithy.SchemaExtensions
-	e_SynthesisTasks_member                                              smithy.SchemaExtensions
-	e_TagKey                                                             smithy.SchemaExtensions
-	e_TagKeyList                                                         smithy.SchemaExtensions
-	e_TagKeyList_member                                                  smithy.SchemaExtensions
-	e_TagMap                                                             smithy.SchemaExtensions
-	e_TagMap_key                                                         smithy.SchemaExtensions
-	e_TagMap_value                                                       smithy.SchemaExtensions
-	e_TagValue                                                           smithy.SchemaExtensions
-	e_TaskId                                                             smithy.SchemaExtensions
-	eTaskStatus                                                          smithy.SchemaExtensions
-	eTaskStatus_SCHEDULED                                                smithy.SchemaExtensions
-	eTaskStatus_IN_PROGRESS                                              smithy.SchemaExtensions
-	eTaskStatus_COMPLETED                                                smithy.SchemaExtensions
-	eTaskStatus_FAILED                                                   smithy.SchemaExtensions
-	e_TaskStatusReason                                                   smithy.SchemaExtensions
-	e_TermsAccepted                                                      smithy.SchemaExtensions
-	e_Text                                                               smithy.SchemaExtensions
-	eTextEvent                                                           smithy.SchemaExtensions
-	eTextEvent_Text                                                      smithy.SchemaExtensions
-	eTextEvent_TextType                                                  smithy.SchemaExtensions
-	eTextEvent_FlushStreamConfiguration                                  smithy.SchemaExtensions
-	eTextLengthExceededException                                         smithy.SchemaExtensions
-	eTextLengthExceededException_message                                 smithy.SchemaExtensions
-	eTextType                                                            smithy.SchemaExtensions
-	eTextType_SSML                                                       smithy.SchemaExtensions
-	eTextType_TEXT                                                       smithy.SchemaExtensions
-	eThrottlingException                                                 smithy.SchemaExtensions
-	eThrottlingException_message                                         smithy.SchemaExtensions
-	eThrottlingException_throttlingReasons                               smithy.SchemaExtensions
-	eThrottlingReason                                                    smithy.SchemaExtensions
-	eThrottlingReason_reason                                             smithy.SchemaExtensions
-	eThrottlingReason_resource                                           smithy.SchemaExtensions
-	e_ThrottlingReasonList                                               smithy.SchemaExtensions
-	e_ThrottlingReasonList_member                                        smithy.SchemaExtensions
-	eTooManyTagsException                                                smithy.SchemaExtensions
-	eTooManyTagsException_message                                        smithy.SchemaExtensions
-	eUnsupportedPlsAlphabetException                                     smithy.SchemaExtensions
-	eUnsupportedPlsAlphabetException_message                             smithy.SchemaExtensions
-	eUnsupportedPlsLanguageException                                     smithy.SchemaExtensions
-	eUnsupportedPlsLanguageException_message                             smithy.SchemaExtensions
-	eValidationException                                                 smithy.SchemaExtensions
-	eValidationException_message                                         smithy.SchemaExtensions
-	eValidationException_reason                                          smithy.SchemaExtensions
-	eValidationException_fields                                          smithy.SchemaExtensions
-	eValidationExceptionField                                            smithy.SchemaExtensions
-	eValidationExceptionField_name                                       smithy.SchemaExtensions
-	eValidationExceptionField_message                                    smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                       smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                smithy.SchemaExtensions
-	e_ValidationExceptionFieldMessage                                    smithy.SchemaExtensions
-	e_ValidationExceptionFieldName                                       smithy.SchemaExtensions
-	eValidationExceptionReason                                           smithy.SchemaExtensions
-	eValidationExceptionReason_UNSUPPORTED_OPERATION                     smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                   smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                     smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_INBOUND_EVENT                     smithy.SchemaExtensions
-	eValidationExceptionReason_KMS_KEY_NOT_FOUND                         smithy.SchemaExtensions
-	eValidationExceptionReason_KMS_KEY_UNUSABLE                          smithy.SchemaExtensions
-	eVoice                                                               smithy.SchemaExtensions
-	eVoice_Arn                                                           smithy.SchemaExtensions
-	eVoice_Gender                                                        smithy.SchemaExtensions
-	eVoice_Id                                                            smithy.SchemaExtensions
-	eVoice_LanguageCode                                                  smithy.SchemaExtensions
-	eVoice_LanguageName                                                  smithy.SchemaExtensions
-	eVoice_Name                                                          smithy.SchemaExtensions
-	eVoice_Origin                                                        smithy.SchemaExtensions
-	eVoice_Status                                                        smithy.SchemaExtensions
-	eVoice_StatusReason                                                  smithy.SchemaExtensions
-	eVoice_AdditionalLanguageCodes                                       smithy.SchemaExtensions
-	eVoice_SupportedEngines                                              smithy.SchemaExtensions
-	eVoice_VoiceCreationData                                             smithy.SchemaExtensions
-	eVoice_CustomerManagedEncryption                                     smithy.SchemaExtensions
-	eVoice_CreationTime                                                  smithy.SchemaExtensions
-	e_VoiceArn                                                           smithy.SchemaExtensions
-	eVoiceCreationData                                                   smithy.SchemaExtensions
-	eVoiceCreationData_Recordings                                        smithy.SchemaExtensions
-	eVoiceId                                                             smithy.SchemaExtensions
-	eVoiceId_Aditi                                                       smithy.SchemaExtensions
-	eVoiceId_Amy                                                         smithy.SchemaExtensions
-	eVoiceId_Astrid                                                      smithy.SchemaExtensions
-	eVoiceId_Bianca                                                      smithy.SchemaExtensions
-	eVoiceId_Brian                                                       smithy.SchemaExtensions
-	eVoiceId_Camila                                                      smithy.SchemaExtensions
-	eVoiceId_Carla                                                       smithy.SchemaExtensions
-	eVoiceId_Carmen                                                      smithy.SchemaExtensions
-	eVoiceId_Celine                                                      smithy.SchemaExtensions
-	eVoiceId_Chantal                                                     smithy.SchemaExtensions
-	eVoiceId_Conchita                                                    smithy.SchemaExtensions
-	eVoiceId_Cristiano                                                   smithy.SchemaExtensions
-	eVoiceId_Dora                                                        smithy.SchemaExtensions
-	eVoiceId_Emma                                                        smithy.SchemaExtensions
-	eVoiceId_Enrique                                                     smithy.SchemaExtensions
-	eVoiceId_Ewa                                                         smithy.SchemaExtensions
-	eVoiceId_Filiz                                                       smithy.SchemaExtensions
-	eVoiceId_Gabrielle                                                   smithy.SchemaExtensions
-	eVoiceId_Geraint                                                     smithy.SchemaExtensions
-	eVoiceId_Giorgio                                                     smithy.SchemaExtensions
-	eVoiceId_Gwyneth                                                     smithy.SchemaExtensions
-	eVoiceId_Hans                                                        smithy.SchemaExtensions
-	eVoiceId_Ines                                                        smithy.SchemaExtensions
-	eVoiceId_Ivy                                                         smithy.SchemaExtensions
-	eVoiceId_Jacek                                                       smithy.SchemaExtensions
-	eVoiceId_Jan                                                         smithy.SchemaExtensions
-	eVoiceId_Joanna                                                      smithy.SchemaExtensions
-	eVoiceId_Joey                                                        smithy.SchemaExtensions
-	eVoiceId_Justin                                                      smithy.SchemaExtensions
-	eVoiceId_Karl                                                        smithy.SchemaExtensions
-	eVoiceId_Kendra                                                      smithy.SchemaExtensions
-	eVoiceId_Kevin                                                       smithy.SchemaExtensions
-	eVoiceId_Kimberly                                                    smithy.SchemaExtensions
-	eVoiceId_Lea                                                         smithy.SchemaExtensions
-	eVoiceId_Liv                                                         smithy.SchemaExtensions
-	eVoiceId_Lotte                                                       smithy.SchemaExtensions
-	eVoiceId_Lucia                                                       smithy.SchemaExtensions
-	eVoiceId_Lupe                                                        smithy.SchemaExtensions
-	eVoiceId_Mads                                                        smithy.SchemaExtensions
-	eVoiceId_Maja                                                        smithy.SchemaExtensions
-	eVoiceId_Marlene                                                     smithy.SchemaExtensions
-	eVoiceId_Mathieu                                                     smithy.SchemaExtensions
-	eVoiceId_Matthew                                                     smithy.SchemaExtensions
-	eVoiceId_Maxim                                                       smithy.SchemaExtensions
-	eVoiceId_Mia                                                         smithy.SchemaExtensions
-	eVoiceId_Miguel                                                      smithy.SchemaExtensions
-	eVoiceId_Mizuki                                                      smithy.SchemaExtensions
-	eVoiceId_Naja                                                        smithy.SchemaExtensions
-	eVoiceId_Nicole                                                      smithy.SchemaExtensions
-	eVoiceId_Olivia                                                      smithy.SchemaExtensions
-	eVoiceId_Penelope                                                    smithy.SchemaExtensions
-	eVoiceId_Raveena                                                     smithy.SchemaExtensions
-	eVoiceId_Ricardo                                                     smithy.SchemaExtensions
-	eVoiceId_Ruben                                                       smithy.SchemaExtensions
-	eVoiceId_Russell                                                     smithy.SchemaExtensions
-	eVoiceId_Salli                                                       smithy.SchemaExtensions
-	eVoiceId_Seoyeon                                                     smithy.SchemaExtensions
-	eVoiceId_Takumi                                                      smithy.SchemaExtensions
-	eVoiceId_Tatyana                                                     smithy.SchemaExtensions
-	eVoiceId_Vicki                                                       smithy.SchemaExtensions
-	eVoiceId_Vitoria                                                     smithy.SchemaExtensions
-	eVoiceId_Zeina                                                       smithy.SchemaExtensions
-	eVoiceId_Zhiyu                                                       smithy.SchemaExtensions
-	eVoiceId_Aria                                                        smithy.SchemaExtensions
-	eVoiceId_Ayanda                                                      smithy.SchemaExtensions
-	eVoiceId_Arlet                                                       smithy.SchemaExtensions
-	eVoiceId_Hannah                                                      smithy.SchemaExtensions
-	eVoiceId_Arthur                                                      smithy.SchemaExtensions
-	eVoiceId_Daniel                                                      smithy.SchemaExtensions
-	eVoiceId_Liam                                                        smithy.SchemaExtensions
-	eVoiceId_Pedro                                                       smithy.SchemaExtensions
-	eVoiceId_Kajal                                                       smithy.SchemaExtensions
-	eVoiceId_Hiujin                                                      smithy.SchemaExtensions
-	eVoiceId_Laura                                                       smithy.SchemaExtensions
-	eVoiceId_Elin                                                        smithy.SchemaExtensions
-	eVoiceId_Ida                                                         smithy.SchemaExtensions
-	eVoiceId_Suvi                                                        smithy.SchemaExtensions
-	eVoiceId_Ola                                                         smithy.SchemaExtensions
-	eVoiceId_Hala                                                        smithy.SchemaExtensions
-	eVoiceId_Andres                                                      smithy.SchemaExtensions
-	eVoiceId_Sergio                                                      smithy.SchemaExtensions
-	eVoiceId_Remi                                                        smithy.SchemaExtensions
-	eVoiceId_Adriano                                                     smithy.SchemaExtensions
-	eVoiceId_Thiago                                                      smithy.SchemaExtensions
-	eVoiceId_Ruth                                                        smithy.SchemaExtensions
-	eVoiceId_Stephen                                                     smithy.SchemaExtensions
-	eVoiceId_Kazuha                                                      smithy.SchemaExtensions
-	eVoiceId_Tomoko                                                      smithy.SchemaExtensions
-	eVoiceId_Niamh                                                       smithy.SchemaExtensions
-	eVoiceId_Sofie                                                       smithy.SchemaExtensions
-	eVoiceId_Lisa                                                        smithy.SchemaExtensions
-	eVoiceId_Isabelle                                                    smithy.SchemaExtensions
-	eVoiceId_Zayd                                                        smithy.SchemaExtensions
-	eVoiceId_Danielle                                                    smithy.SchemaExtensions
-	eVoiceId_Gregory                                                     smithy.SchemaExtensions
-	eVoiceId_Burcu                                                       smithy.SchemaExtensions
-	eVoiceId_Jitka                                                       smithy.SchemaExtensions
-	eVoiceId_Sabrina                                                     smithy.SchemaExtensions
-	eVoiceId_Jasmine                                                     smithy.SchemaExtensions
-	eVoiceId_Jihye                                                       smithy.SchemaExtensions
-	eVoiceId_Ambre                                                       smithy.SchemaExtensions
-	eVoiceId_Beatrice                                                    smithy.SchemaExtensions
-	eVoiceId_Florian                                                     smithy.SchemaExtensions
-	eVoiceId_Lennart                                                     smithy.SchemaExtensions
-	eVoiceId_Lorenzo                                                     smithy.SchemaExtensions
-	eVoiceId_Tiffany                                                     smithy.SchemaExtensions
-	eVoiceId_Arjun                                                       smithy.SchemaExtensions
-	eVoiceId_Carlos                                                      smithy.SchemaExtensions
-	eVoiceId_Carolina                                                    smithy.SchemaExtensions
-	eVoiceId_Curtis                                                      smithy.SchemaExtensions
-	eVoiceId_Hyunduk                                                     smithy.SchemaExtensions
-	eVoiceId_Kenneth                                                     smithy.SchemaExtensions
-	eVoiceId_Kiara                                                       smithy.SchemaExtensions
-	eVoiceId_Leo                                                         smithy.SchemaExtensions
-	eVoiceId_Nate                                                        smithy.SchemaExtensions
-	eVoiceId_Tina                                                        smithy.SchemaExtensions
-	e_VoiceList                                                          smithy.SchemaExtensions
-	e_VoiceList_member                                                   smithy.SchemaExtensions
-	e_VoiceName                                                          smithy.SchemaExtensions
-	eVoiceOrigin                                                         smithy.SchemaExtensions
-	eVoiceOrigin_AWS                                                     smithy.SchemaExtensions
-	eVoiceOrigin_CUSTOMER                                                smithy.SchemaExtensions
-	eVoiceStatus                                                         smithy.SchemaExtensions
-	eVoiceStatus_PENDING                                                 smithy.SchemaExtensions
-	eVoiceStatus_ACTIVE                                                  smithy.SchemaExtensions
-	eVoiceStatus_FAILED                                                  smithy.SchemaExtensions
-	eCreateVoiceInput                                                    smithy.SchemaExtensions
-	eCreateVoiceInput_Name                                               smithy.SchemaExtensions
-	eCreateVoiceInput_LanguageCode                                       smithy.SchemaExtensions
-	eCreateVoiceInput_TermsAccepted                                      smithy.SchemaExtensions
-	eCreateVoiceInput_VoiceCreationData                                  smithy.SchemaExtensions
-	eCreateVoiceInput_CustomerManagedEncryption                          smithy.SchemaExtensions
-	eCreateVoiceInput_Tags                                               smithy.SchemaExtensions
-	eCreateVoiceInput_ClientToken                                        smithy.SchemaExtensions
-	eCreateVoiceOutput                                                   smithy.SchemaExtensions
-	eCreateVoiceOutput_Voice                                             smithy.SchemaExtensions
-	eDeleteLexiconInput                                                  smithy.SchemaExtensions
-	eDeleteLexiconInput_Name                                             smithy.SchemaExtensions
-	eDeleteLexiconOutput                                                 smithy.SchemaExtensions
-	eDeleteVoiceInput                                                    smithy.SchemaExtensions
-	eDeleteVoiceInput_VoiceId                                            smithy.SchemaExtensions
-	eDeleteVoiceOutput                                                   smithy.SchemaExtensions
-	eDescribeVoicesInput                                                 smithy.SchemaExtensions
-	eDescribeVoicesInput_Engine                                          smithy.SchemaExtensions
-	eDescribeVoicesInput_LanguageCode                                    smithy.SchemaExtensions
-	eDescribeVoicesInput_IncludeAdditionalLanguageCodes                  smithy.SchemaExtensions
-	eDescribeVoicesInput_NextToken                                       smithy.SchemaExtensions
-	eDescribeVoicesOutput                                                smithy.SchemaExtensions
-	eDescribeVoicesOutput_Voices                                         smithy.SchemaExtensions
-	eDescribeVoicesOutput_NextToken                                      smithy.SchemaExtensions
-	eGetLexiconInput                                                     smithy.SchemaExtensions
-	eGetLexiconInput_Name                                                smithy.SchemaExtensions
-	eGetLexiconOutput                                                    smithy.SchemaExtensions
-	eGetLexiconOutput_Lexicon                                            smithy.SchemaExtensions
-	eGetLexiconOutput_LexiconAttributes                                  smithy.SchemaExtensions
-	eGetSpeechSynthesisTaskInput                                         smithy.SchemaExtensions
-	eGetSpeechSynthesisTaskInput_TaskId                                  smithy.SchemaExtensions
-	eGetSpeechSynthesisTaskOutput                                        smithy.SchemaExtensions
-	eGetSpeechSynthesisTaskOutput_SynthesisTask                          smithy.SchemaExtensions
-	eGetVoiceInput                                                       smithy.SchemaExtensions
-	eGetVoiceInput_VoiceId                                               smithy.SchemaExtensions
-	eGetVoiceOutput                                                      smithy.SchemaExtensions
-	eGetVoiceOutput_Voice                                                smithy.SchemaExtensions
-	eListLexiconsInput                                                   smithy.SchemaExtensions
-	eListLexiconsInput_NextToken                                         smithy.SchemaExtensions
-	eListLexiconsOutput                                                  smithy.SchemaExtensions
-	eListLexiconsOutput_Lexicons                                         smithy.SchemaExtensions
-	eListLexiconsOutput_NextToken                                        smithy.SchemaExtensions
-	eListSpeechSynthesisTasksInput                                       smithy.SchemaExtensions
-	eListSpeechSynthesisTasksInput_MaxResults                            smithy.SchemaExtensions
-	eListSpeechSynthesisTasksInput_NextToken                             smithy.SchemaExtensions
-	eListSpeechSynthesisTasksInput_Status                                smithy.SchemaExtensions
-	eListSpeechSynthesisTasksOutput                                      smithy.SchemaExtensions
-	eListSpeechSynthesisTasksOutput_NextToken                            smithy.SchemaExtensions
-	eListSpeechSynthesisTasksOutput_SynthesisTasks                       smithy.SchemaExtensions
-	eListTagsForResourceInput                                            smithy.SchemaExtensions
-	eListTagsForResourceInput_ResourceArn                                smithy.SchemaExtensions
-	eListTagsForResourceOutput                                           smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags                                      smithy.SchemaExtensions
-	ePutLexiconInput                                                     smithy.SchemaExtensions
-	ePutLexiconInput_Name                                                smithy.SchemaExtensions
-	ePutLexiconInput_Content                                             smithy.SchemaExtensions
-	ePutLexiconInput_Tags                                                smithy.SchemaExtensions
-	ePutLexiconOutput                                                    smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamInput                                     smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamInput_Engine                              smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamInput_LanguageCode                        smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamInput_LexiconNames                        smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamInput_OutputFormat                        smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamInput_SampleRate                          smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamInput_VoiceId                             smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamInput_ActionStream                        smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamOutput                                    smithy.SchemaExtensions
-	eStartSpeechSynthesisStreamOutput_EventStream                        smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput                                       smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_Engine                                smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_LanguageCode                          smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_LexiconNames                          smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_OutputFormat                          smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_OutputS3BucketName                    smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_OutputS3KeyPrefix                     smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_SampleRate                            smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_SnsTopicArn                           smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_SpeechMarkTypes                       smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_Text                                  smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_TextType                              smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskInput_VoiceId                               smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskOutput                                      smithy.SchemaExtensions
-	eStartSpeechSynthesisTaskOutput_SynthesisTask                        smithy.SchemaExtensions
-	eSynthesizeSpeechInput                                               smithy.SchemaExtensions
-	eSynthesizeSpeechInput_Engine                                        smithy.SchemaExtensions
-	eSynthesizeSpeechInput_LanguageCode                                  smithy.SchemaExtensions
-	eSynthesizeSpeechInput_LexiconNames                                  smithy.SchemaExtensions
-	eSynthesizeSpeechInput_OutputFormat                                  smithy.SchemaExtensions
-	eSynthesizeSpeechInput_SampleRate                                    smithy.SchemaExtensions
-	eSynthesizeSpeechInput_SpeechMarkTypes                               smithy.SchemaExtensions
-	eSynthesizeSpeechInput_Text                                          smithy.SchemaExtensions
-	eSynthesizeSpeechInput_TextType                                      smithy.SchemaExtensions
-	eSynthesizeSpeechInput_VoiceId                                       smithy.SchemaExtensions
-	eSynthesizeSpeechOutput                                              smithy.SchemaExtensions
-	eSynthesizeSpeechOutput_AudioStream                                  smithy.SchemaExtensions
-	eSynthesizeSpeechOutput_ContentType                                  smithy.SchemaExtensions
-	eSynthesizeSpeechOutput_RequestCharacters                            smithy.SchemaExtensions
-	eTagResourceInput                                                    smithy.SchemaExtensions
-	eTagResourceInput_ResourceArn                                        smithy.SchemaExtensions
-	eTagResourceInput_Tags                                               smithy.SchemaExtensions
-	eTagResourceOutput                                                   smithy.SchemaExtensions
-	eUntagResourceInput                                                  smithy.SchemaExtensions
-	eUntagResourceInput_ResourceArn                                      smithy.SchemaExtensions
-	eUntagResourceInput_TagKeys                                          smithy.SchemaExtensions
-	eUntagResourceOutput                                                 smithy.SchemaExtensions
+const ns = "com.amazonaws.polly"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateVoice                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "CreateVoice"}
-	iDeleteLexicon                             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "DeleteLexicon"}
-	iDeleteVoice                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "DeleteVoice"}
-	iDescribeVoices                            = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "DescribeVoices"}
-	iGetLexicon                                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "GetLexicon"}
-	iGetSpeechSynthesisTask                    = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "GetSpeechSynthesisTask"}
-	iGetVoice                                  = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "GetVoice"}
-	iListLexicons                              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ListLexicons"}
-	iListSpeechSynthesisTasks                  = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ListSpeechSynthesisTasks"}
-	iListTagsForResource                       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ListTagsForResource"}
-	iPutLexicon                                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "PutLexicon"}
-	iStartSpeechSynthesisStream                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "StartSpeechSynthesisStream"}
-	iStartSpeechSynthesisTask                  = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "StartSpeechSynthesisTask"}
-	iSynthesizeSpeech                          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SynthesizeSpeech"}
-	iTagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TagResource"}
-	iUntagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "UntagResource"}
-	i_Parrot_v1                                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "Parrot_v1"}
-	iAccessDeniedException                     = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "AccessDeniedException"}
-	i_Alphabet                                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "Alphabet"}
-	i_AmazonResourceName                       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "AmazonResourceName"}
-	i_AudioChunk                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "AudioChunk"}
-	iAudioEvent                                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "AudioEvent"}
-	iAudioFormat                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "AudioFormat"}
-	i_AudioStream                              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "AudioStream"}
-	i_AvailabilityErrorMessage                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "AvailabilityErrorMessage"}
-	i_ClientToken                              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ClientToken"}
-	iCloseStreamEvent                          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "CloseStreamEvent"}
-	iConflictException                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ConflictException"}
-	i_ContentType                              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ContentType"}
-	i_CoralAvailabilityThrottledResource       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "CoralAvailabilityThrottledResource"}
-	i_CoralAvailabilityThrottlingReason        = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "CoralAvailabilityThrottlingReason"}
-	iCustomerManagedEncryption                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "CustomerManagedEncryption"}
-	i_CustomVoiceId                            = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "CustomVoiceId"}
-	iCustomVoiceLanguageCode                   = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "CustomVoiceLanguageCode"}
-	i_CustomVoiceName                          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "CustomVoiceName"}
-	i_DateTime                                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "DateTime"}
-	i_EncryptionContext                        = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "EncryptionContext"}
-	i_EncryptionContextKey                     = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "EncryptionContextKey"}
-	i_EncryptionContextValue                   = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "EncryptionContextValue"}
-	iEngine                                    = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "Engine"}
-	i_EngineList                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "EngineList"}
-	iEngineNotSupportedException               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "EngineNotSupportedException"}
-	i_ErrorMessage                             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ErrorMessage"}
-	i_ExceptionMessage                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ExceptionMessage"}
-	iFlushStreamConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "FlushStreamConfiguration"}
-	i_Force                                    = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "Force"}
-	iGender                                    = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "Gender"}
-	i_IncludeAdditionalLanguageCodes           = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "IncludeAdditionalLanguageCodes"}
-	iInvalidLexiconException                   = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "InvalidLexiconException"}
-	iInvalidNextTokenException                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "InvalidNextTokenException"}
-	iInvalidS3BucketException                  = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "InvalidS3BucketException"}
-	iInvalidS3KeyException                     = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "InvalidS3KeyException"}
-	iInvalidSampleRateException                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "InvalidSampleRateException"}
-	iInvalidSnsTopicArnException               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "InvalidSnsTopicArnException"}
-	iInvalidSsmlException                      = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "InvalidSsmlException"}
-	iInvalidTagParameterException              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "InvalidTagParameterException"}
-	iInvalidTaskIdException                    = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "InvalidTaskIdException"}
-	i_KmsKeyArn                                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "KmsKeyArn"}
-	iLanguageCode                              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LanguageCode"}
-	i_LanguageCodeList                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LanguageCodeList"}
-	i_LanguageName                             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LanguageName"}
-	iLanguageNotSupportedException             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LanguageNotSupportedException"}
-	i_LastModified                             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LastModified"}
-	i_LexemesCount                             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LexemesCount"}
-	iLexicon                                   = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "Lexicon"}
-	i_LexiconArn                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LexiconArn"}
-	iLexiconAttributes                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LexiconAttributes"}
-	i_LexiconContent                           = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LexiconContent"}
-	iLexiconDescription                        = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LexiconDescription"}
-	i_LexiconDescriptionList                   = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LexiconDescriptionList"}
-	i_LexiconName                              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LexiconName"}
-	i_LexiconNameList                          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LexiconNameList"}
-	iLexiconNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LexiconNotFoundException"}
-	iLexiconSizeExceededException              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "LexiconSizeExceededException"}
-	iMarksNotSupportedForFormatException       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "MarksNotSupportedForFormatException"}
-	iMaxLexemeLengthExceededException          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "MaxLexemeLengthExceededException"}
-	iMaxLexiconsNumberExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "MaxLexiconsNumberExceededException"}
-	i_MaxResults                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "MaxResults"}
-	i_NextToken                                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "NextToken"}
-	iOutputFormat                              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "OutputFormat"}
-	i_OutputS3BucketName                       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "OutputS3BucketName"}
-	i_OutputS3KeyPrefix                        = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "OutputS3KeyPrefix"}
-	i_OutputUri                                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "OutputUri"}
-	iQuotaCode                                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "QuotaCode"}
-	iRecording                                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "Recording"}
-	i_RecordingBytes                           = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "RecordingBytes"}
-	iRecordingData                             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "RecordingData"}
-	i_RecordingList                            = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "RecordingList"}
-	i_RequestCharacters                        = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "RequestCharacters"}
-	i_ResourceId                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ResourceId"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ResourceNotFoundException"}
-	iResourceType                              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ResourceType"}
-	i_S3Url                                    = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "S3Url"}
-	i_SampleRate                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SampleRate"}
-	iServiceCode                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ServiceCode"}
-	i_ServiceErrorMessage                      = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ServiceErrorMessage"}
-	iServiceFailureException                   = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ServiceFailureException"}
-	iServiceQuotaExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ServiceQuotaExceededException"}
-	i_Size                                     = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "Size"}
-	i_SnsTopicArn                              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SnsTopicArn"}
-	iSpeechMarkType                            = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SpeechMarkType"}
-	i_SpeechMarkTypeList                       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SpeechMarkTypeList"}
-	iSsmlMarksNotSupportedForTextTypeException = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SsmlMarksNotSupportedForTextTypeException"}
-	iStartSpeechSynthesisStreamActionStream    = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "StartSpeechSynthesisStreamActionStream"}
-	iStartSpeechSynthesisStreamEventStream     = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "StartSpeechSynthesisStreamEventStream"}
-	i_StatusReason                             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "StatusReason"}
-	iStreamClosedEvent                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "StreamClosedEvent"}
-	iSynthesisTask                             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SynthesisTask"}
-	iSynthesisTaskNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SynthesisTaskNotFoundException"}
-	i_SynthesisTasks                           = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SynthesisTasks"}
-	i_TagKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TagKey"}
-	i_TagKeyList                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TagKeyList"}
-	i_TagMap                                   = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TagMap"}
-	i_TagValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TagValue"}
-	i_TaskId                                   = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TaskId"}
-	iTaskStatus                                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TaskStatus"}
-	i_TaskStatusReason                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TaskStatusReason"}
-	i_TermsAccepted                            = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TermsAccepted"}
-	i_Text                                     = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "Text"}
-	iTextEvent                                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TextEvent"}
-	iTextLengthExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TextLengthExceededException"}
-	iTextType                                  = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TextType"}
-	iThrottlingException                       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ThrottlingException"}
-	iThrottlingReason                          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ThrottlingReason"}
-	i_ThrottlingReasonList                     = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ThrottlingReasonList"}
-	iTooManyTagsException                      = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TooManyTagsException"}
-	iUnsupportedPlsAlphabetException           = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "UnsupportedPlsAlphabetException"}
-	iUnsupportedPlsLanguageException           = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "UnsupportedPlsLanguageException"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ValidationException"}
-	iValidationExceptionField                  = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionFieldMessage          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ValidationExceptionFieldMessage"}
-	i_ValidationExceptionFieldName             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ValidationExceptionFieldName"}
-	iValidationExceptionReason                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ValidationExceptionReason"}
-	iVoice                                     = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "Voice"}
-	i_VoiceArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "VoiceArn"}
-	iVoiceCreationData                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "VoiceCreationData"}
-	iVoiceId                                   = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "VoiceId"}
-	i_VoiceList                                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "VoiceList"}
-	i_VoiceName                                = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "VoiceName"}
-	iVoiceOrigin                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "VoiceOrigin"}
-	iVoiceStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "VoiceStatus"}
-	iCreateVoiceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "CreateVoiceInput"}
-	iCreateVoiceOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "CreateVoiceOutput"}
-	iDeleteLexiconInput                        = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "DeleteLexiconInput"}
-	iDeleteLexiconOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "DeleteLexiconOutput"}
-	iDeleteVoiceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "DeleteVoiceInput"}
-	iDeleteVoiceOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "DeleteVoiceOutput"}
-	iDescribeVoicesInput                       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "DescribeVoicesInput"}
-	iDescribeVoicesOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "DescribeVoicesOutput"}
-	iGetLexiconInput                           = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "GetLexiconInput"}
-	iGetLexiconOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "GetLexiconOutput"}
-	iGetSpeechSynthesisTaskInput               = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "GetSpeechSynthesisTaskInput"}
-	iGetSpeechSynthesisTaskOutput              = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "GetSpeechSynthesisTaskOutput"}
-	iGetVoiceInput                             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "GetVoiceInput"}
-	iGetVoiceOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "GetVoiceOutput"}
-	iListLexiconsInput                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ListLexiconsInput"}
-	iListLexiconsOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ListLexiconsOutput"}
-	iListSpeechSynthesisTasksInput             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ListSpeechSynthesisTasksInput"}
-	iListSpeechSynthesisTasksOutput            = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ListSpeechSynthesisTasksOutput"}
-	iListTagsForResourceInput                  = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "ListTagsForResourceOutput"}
-	iPutLexiconInput                           = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "PutLexiconInput"}
-	iPutLexiconOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "PutLexiconOutput"}
-	iStartSpeechSynthesisStreamInput           = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "StartSpeechSynthesisStreamInput"}
-	iStartSpeechSynthesisStreamOutput          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "StartSpeechSynthesisStreamOutput"}
-	iStartSpeechSynthesisTaskInput             = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "StartSpeechSynthesisTaskInput"}
-	iStartSpeechSynthesisTaskOutput            = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "StartSpeechSynthesisTaskOutput"}
-	iSynthesizeSpeechInput                     = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SynthesizeSpeechInput"}
-	iSynthesizeSpeechOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "SynthesizeSpeechOutput"}
-	iTagResourceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TagResourceInput"}
-	iTagResourceOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "TagResourceOutput"}
-	iUntagResourceInput                        = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "UntagResourceInput"}
-	iUntagResourceOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.polly", Name: "UntagResourceOutput"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eJxdp,
+	eJu0l,
+	eA5PC,
+	eeD97,
+	eIeMq,
+	ebirB,
+	ej0hB,
+	e8N8D,
+	ewp3K,
+	eM9Sf,
+	e0ahm,
+	ejNs0,
+	ebmPZ,
+	e0J2q,
+	eTF9d,
+	edZFM,
+	ex1mU,
+	erhKV, exSnA,
+	e6PTF,
+	e5dau,
+	eNcvf,
+	edAgN, eFcsR,
+	e2VRR, eaVY8, eSf0r, eMgvW, ex0P4,
+	esAFJ,
+	eZ3Kc,
+	eMQq9,
+	edZDy,
+	erXRE, eXdI4, euFRI, erLQn,
+	euBZk,
+	efGnq,
+	eOl3o,
+	emP72, eAVSF, erXwb,
+	eguKv,
+	er9jZ, eocmM, e7lDH, eGFPE, eXPBe, e3QyY, exqVw, ecn77,
+	eNKuy,
+	eQBxG,
+	emVhV, eetpu, e1Jsv,
+	ewlxS,
+	ePyOF,
+	eb0IO, ehugF, e6Fye, eWJEr, euIMg,
+	eFU7Y, eFb0l,
+	eD0eb, e01IM,
+	euPT3,
+	e9iqi,
+	ekRNH, e7hlW,
+	eLMea,
+	eXfhW, e1RAE, eNnbv,
+	eEIoB,
+	eGFKG, eTCcN,
+	e5b4x, elbzb,
+	ewiBV, ebbYl,
+	eAhKg, ez28y,
+	e9erp, elhRK,
+	efTmB, eRzPu,
+	eXPU0, en7iz,
+	e9LOS, eIJlz,
+	eJJrO, e6M5G,
+	eNyb9,
+	eKspc, e1eq5, ekWwM, eGjRu, eY0U3, eDxxq, e4tys, e905M, eHwfm, eNcuK, ebmls, enImS, evAsZ, ed1Gi, e0l1G, eiajn, eHZZl, eULk5, eZHby, ebYrm, eNrRm, ezbRj, eHOOh, ebM6l, eichS, eZMuf, eCjaz, e5y0R, eny67, eAqZs, eV0tT, ezQ4j, eBBnz, eiRpa, eJGe2, e9siD, eHu8p, eklAE, emggF, eTb6M, ePcJo, eg3yN, eJHLc,
+	eOTUY, ei7Jt,
+	eUhrh,
+	eL8St, ejQmm,
+	eL8My,
+	erIpY,
+	eQjZO, e8DqB, eY0UZ,
+	eOVPW,
+	e6bEg, e1csJ, eTvvy, eiT1o, eLac6, e3H5H, ePiIO,
+	ee33E,
+	eILaX, e1EyX, eBTJY,
+	e0ZwG, eUaev,
+	esga4,
+	e010B, eTRnn,
+	eZMZu, egdLW,
+	evV3K, eUV7c,
+	eaUxM, eKkY1,
+	eDA9w, eVMJc,
+	eIz2t, e586Y,
+	eXYwW,
+	eEW8R,
+	efU9f, eDVEv, eRk7t, esZ0t, e5rPv, eHJig, eqfW9, eiRoZ,
+	eVeJt,
+	ergTy,
+	ePmjH,
+	ecyfm, eNBlB, enx3S, eHEph,
+	e5ECb, e6u4u, e3hMs,
+	e5O3f,
+	e2JhQ, ejxrQ, e142L,
+	eLDeI, e2lxI,
+	eKiOA,
+	eeUog,
+	evunP, ezfzD, eZmpz, eG52Y,
+	e7i0o, etg6u, eBz0e,
+	e3UjR,
+	ejJxf,
+	e4IkB, eftqr,
+	e5qlG,
+	eIBXE, eIBht,
+	e0a0b, eqpX5, eIfFT, ecihz,
+	eFKzM,
+	eCCH1,
+	eS825, eUlDX, eg15O, eM29U, eibWr,
+	ed4q0, elk8L,
+	eDO7D, euGr1,
+	ehX6E, eff8x, eLe1C,
+	eWXcm, ebBDq, esSbm, eDXkL, e0T4p, eo05z, etQk2,
+	eFQg1,
+	eaOBA, elbsV,
+	ett2F, eVbE2, eN9Cf, eOH0D, eQb0U, ejO61, eCnHg, eVXLJ, eGcid, eOr6d, ePmUx, ew6G1, exEN6, eNOIL, euzTF, e2nrB,
+	e6MOd, e4OeS,
+	e78ZJ, eutAx,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eHgxQ,
+	eBzcd, eVgAt, eztAz, exdGh, eZneK,
+	etnWy,
+	eTIYS,
+	eCkTb,
+	eJoEz, edfxm, eVZFj, ehDdc,
+	evF4B, eSIlg,
+	eFZpu, eS4oh, ezOVs,
+	eOkKV, eJb8b, eHv7m,
+	esUTj, eRXJZ, ehG5J,
+	eKokf, e2lYN,
+	eMPOC, ej1Vo,
+	eirHJ, eXRO5,
+	ePj3f, eBEwA,
+	eOfYK, eCVAt, epjkU, eTDeQ,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	e1CD4,
+	ejrCM,
+	eKUWJ, epeSz, eY0BF, eaUct, epipP, ei0y7, euSVm,
+	evYEl, en0IJ, eR4jq, eHWsY, eochE, eJORt, eCmvU, etuCx, eatJ5, eynDX, e5Xei, exf4I, egUlO, eKlm0, ebQE5,
+	eS3Qa,
+	eDgfw, eXZ0K,
+	ekcwq, e73eQ, eo1Ln, e6qYa, eqJ8Z, e5dBj, eF3uk, eZmml, elqAT, e5ePX, enmBV, erVks, e9wdQ, eWoTA, eQcZv, ePVEb, eRf88, eSRb5, eJYmd, eI6Qa, ebjjI, evnhh, ew9OZ, eCa0D, eBqYQ, eSWCv, eB9Kd, evGpZ, eVhQa, eAlcc, eldQ4, eOiHc, e6dTT, eMMLM, eoDJr, eORTh, ekfKE, ePVMM, ehtb9, eIXEb, eil0W, etmQU, e4fgL, eOfiK, eEXid, e3HSV, efIOL, eNvSu, e75WC, eoLLy, eXQHV, eyY1R, e1ieo, eWRLM, ew1yh, ek86R, ejfVR, epfFD, ejH5w, eHffN, e9gt5, e1811, eTkLu, eOEI6, ecXaV, eUPvA, eEwIa, ePr0R, eSMy9, eUpR0, e0o3R, ePWLN, euZ3H, ekZWw, eST1a, ekXfO, ehXYc, ejXHe, eCCij, eEn3C, euwW7, eJZVu, e0wNO, eR7jz, ehSW4, eT5FL, eh0e1, eDhdJ, eF11W, eBi6h, e9vlT, eWP6Y, ezhyn, easyZ, erumM, eAK7S, edZXK, e0pSd, eIhUq, evLTR, eoAsw, eL4mk, eQ4Bs, edbsH, errPx, ehqxI, eFAit, eDtbh, eAQUQ, eGgwS, e5ivP, ezUyN, ercAo, eEwVu, e0ME4, eeBCE, eCaDE,
+	en9M5, edOBG,
+	e1wbU,
+	eVJoP, esk8T, egpOv,
+	eRltP, eJQ3A, eqrkZ, eykGA,
+	ejOuu, ey1Dz, e25J0, e400t, eebT6, et3HJ, e1S1A, et1ZE,
+	eS8By, eZR0B,
+	epgJv, eqRdQ,
+	esVRz,
+	euxDE, eXMjm,
+	eyIPC,
+	eBOPD, eXA0L, eR6fc, ea7hz, eJIQb,
+	esqIN, eT84z, ezunV,
+	eWGFN, egtkY,
+	eZqje, e4gSv, ewWVR,
+	ebic1, etJjO,
+	eYdAv, ecv3o,
+	e5iAq, er8fv,
+	euhIu, ezSq8,
+	eC5Pa, eiNX1,
+	eih6q, exPsW, eqLjb,
+	e1CnN, eo1vG, ePdnv, ejTQW,
+	eGnde, e0qzz, en9zQ,
+	eICp0, ee0xn,
+	e1Zyj, ei1yv,
+	eD6Py, eSFdZ, eS21U, ekBge,
+	esAZo,
+	eKaFz, ew6SS, eJMeY, eutkY, epElI, eWLTh, eOVmB, ex7eL,
+	ePPCj, e6vBL,
+	eNryY, e4UCd, eoCCU, eQ1ba, eFNhn, ekxMk, eJw1Z, eio06, e1RM4, eCpvG, e9wqH, eUm7n, epoOp,
+	eHtVK, eG7se,
+	e13TA, e2s6I, eOEfI, etSPy, exhDz, e09Cj, e4NLB, enNEj, eWXqQ, eQpCv,
+	eTMJT, eeABS, ehHG9, ebzcb,
+	eC116, e1qS3, eKSNS,
+	eSplO,
+	esgWv, esuQ9, e6zNB,
+	eXYR6 smithy.SchemaExtensions
+
+var iJxdp = n("CreateVoice")
+var iJu0l = n("DeleteLexicon")
+var iA5PC = n("DeleteVoice")
+var ieD97 = n("DescribeVoices")
+var iIeMq = n("GetLexicon")
+var ibirB = n("GetSpeechSynthesisTask")
+var ij0hB = n("GetVoice")
+var i8N8D = n("ListLexicons")
+var iwp3K = n("ListSpeechSynthesisTasks")
+var iM9Sf = n("ListTagsForResource")
+var i0ahm = n("PutLexicon")
+var ijNs0 = n("StartSpeechSynthesisStream")
+var ibmPZ = n("StartSpeechSynthesisTask")
+var i0J2q = n("SynthesizeSpeech")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ix1mU = n("Parrot_v1")
+var irhKV = n("AccessDeniedException")
+var i6PTF = n("Alphabet")
+var i5dau = n("AmazonResourceName")
+var iNcvf = n("AudioChunk")
+var idAgN = n("AudioEvent")
+var i2VRR = n("AudioFormat")
+var isAFJ = n("AudioStream")
+var iZ3Kc = n("AvailabilityErrorMessage")
+var iMQq9 = n("ClientToken")
+var idZDy = n("CloseStreamEvent")
+var irXRE = n("ConflictException")
+var iuBZk = n("ContentType")
+var ifGnq = n("CoralAvailabilityThrottledResource")
+var iOl3o = n("CoralAvailabilityThrottlingReason")
+var imP72 = n("CustomerManagedEncryption")
+var iguKv = n("CustomVoiceId")
+var ir9jZ = n("CustomVoiceLanguageCode")
+var iNKuy = n("CustomVoiceName")
+var iQBxG = n("DateTime")
+var imVhV = n("EncryptionContext")
+var iwlxS = n("EncryptionContextKey")
+var iPyOF = n("EncryptionContextValue")
+var ib0IO = n("Engine")
+var iFU7Y = n("EngineList")
+var iD0eb = n("EngineNotSupportedException")
+var iuPT3 = n("ErrorMessage")
+var i9iqi = n("ExceptionMessage")
+var ikRNH = n("FlushStreamConfiguration")
+var iLMea = n("Force")
+var iXfhW = n("Gender")
+var iEIoB = n("IncludeAdditionalLanguageCodes")
+var iGFKG = n("InvalidLexiconException")
+var i5b4x = n("InvalidNextTokenException")
+var iwiBV = n("InvalidS3BucketException")
+var iAhKg = n("InvalidS3KeyException")
+var i9erp = n("InvalidSampleRateException")
+var ifTmB = n("InvalidSnsTopicArnException")
+var iXPU0 = n("InvalidSsmlException")
+var i9LOS = n("InvalidTagParameterException")
+var iJJrO = n("InvalidTaskIdException")
+var iNyb9 = n("KmsKeyArn")
+var iKspc = n("LanguageCode")
+var iOTUY = n("LanguageCodeList")
+var iUhrh = n("LanguageName")
+var iL8St = n("LanguageNotSupportedException")
+var iL8My = n("LastModified")
+var irIpY = n("LexemesCount")
+var iQjZO = n("Lexicon")
+var iOVPW = n("LexiconArn")
+var i6bEg = n("LexiconAttributes")
+var ie33E = n("LexiconContent")
+var iILaX = n("LexiconDescription")
+var i0ZwG = n("LexiconDescriptionList")
+var isga4 = n("LexiconName")
+var i010B = n("LexiconNameList")
+var iZMZu = n("LexiconNotFoundException")
+var ivV3K = n("LexiconSizeExceededException")
+var iaUxM = n("MarksNotSupportedForFormatException")
+var iDA9w = n("MaxLexemeLengthExceededException")
+var iIz2t = n("MaxLexiconsNumberExceededException")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var ifU9f = n("OutputFormat")
+var iVeJt = n("OutputS3BucketName")
+var irgTy = n("OutputS3KeyPrefix")
+var iPmjH = n("OutputUri")
+var icyfm = n("QuotaCode")
+var i5ECb = n("Recording")
+var i5O3f = n("RecordingBytes")
+var i2JhQ = n("RecordingData")
+var iLDeI = n("RecordingList")
+var iKiOA = n("RequestCharacters")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var i7i0o = n("ResourceType")
+var i3UjR = n("S3Url")
+var ijJxf = n("SampleRate")
+var i4IkB = n("ServiceCode")
+var i5qlG = n("ServiceErrorMessage")
+var iIBXE = n("ServiceFailureException")
+var i0a0b = n("ServiceQuotaExceededException")
+var iFKzM = n("Size")
+var iCCH1 = n("SnsTopicArn")
+var iS825 = n("SpeechMarkType")
+var id4q0 = n("SpeechMarkTypeList")
+var iDO7D = n("SsmlMarksNotSupportedForTextTypeException")
+var ihX6E = n("StartSpeechSynthesisStreamActionStream")
+var iWXcm = n("StartSpeechSynthesisStreamEventStream")
+var iFQg1 = n("StatusReason")
+var iaOBA = n("StreamClosedEvent")
+var itt2F = n("SynthesisTask")
+var i6MOd = n("SynthesisTaskNotFoundException")
+var i78ZJ = n("SynthesisTasks")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iHgxQ = n("TaskId")
+var iBzcd = n("TaskStatus")
+var itnWy = n("TaskStatusReason")
+var iTIYS = n("TermsAccepted")
+var iCkTb = n("Text")
+var iJoEz = n("TextEvent")
+var ivF4B = n("TextLengthExceededException")
+var iFZpu = n("TextType")
+var iOkKV = n("ThrottlingException")
+var isUTj = n("ThrottlingReason")
+var iKokf = n("ThrottlingReasonList")
+var iMPOC = n("TooManyTagsException")
+var iirHJ = n("UnsupportedPlsAlphabetException")
+var iPj3f = n("UnsupportedPlsLanguageException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var i1CD4 = n("ValidationExceptionFieldMessage")
+var ijrCM = n("ValidationExceptionFieldName")
+var iKUWJ = n("ValidationExceptionReason")
+var ivYEl = n("Voice")
+var iS3Qa = n("VoiceArn")
+var iDgfw = n("VoiceCreationData")
+var ikcwq = n("VoiceId")
+var in9M5 = n("VoiceList")
+var i1wbU = n("VoiceName")
+var iVJoP = n("VoiceOrigin")
+var iRltP = n("VoiceStatus")
+var ijOuu = n("CreateVoiceInput")
+var iS8By = n("CreateVoiceOutput")
+var ipgJv = n("DeleteLexiconInput")
+var isVRz = n("DeleteLexiconOutput")
+var iuxDE = n("DeleteVoiceInput")
+var iyIPC = n("DeleteVoiceOutput")
+var iBOPD = n("DescribeVoicesInput")
+var isqIN = n("DescribeVoicesOutput")
+var iWGFN = n("GetLexiconInput")
+var iZqje = n("GetLexiconOutput")
+var ibic1 = n("GetSpeechSynthesisTaskInput")
+var iYdAv = n("GetSpeechSynthesisTaskOutput")
+var i5iAq = n("GetVoiceInput")
+var iuhIu = n("GetVoiceOutput")
+var iC5Pa = n("ListLexiconsInput")
+var iih6q = n("ListLexiconsOutput")
+var i1CnN = n("ListSpeechSynthesisTasksInput")
+var iGnde = n("ListSpeechSynthesisTasksOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iD6Py = n("PutLexiconInput")
+var isAZo = n("PutLexiconOutput")
+var iKaFz = n("StartSpeechSynthesisStreamInput")
+var iPPCj = n("StartSpeechSynthesisStreamOutput")
+var iNryY = n("StartSpeechSynthesisTaskInput")
+var iHtVK = n("StartSpeechSynthesisTaskOutput")
+var i13TA = n("SynthesizeSpeechInput")
+var iTMJT = n("SynthesizeSpeechOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/voices",
-	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/lexicons/{Name}",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/voices/{VoiceId}",
+	URI:  "/v1/lexicons/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/voices",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/voices/{VoiceId}",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/lexicons/{Name}",
+	URI:  "/v1/voices",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/synthesisTasks/{TaskId}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/voices/{VoiceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/lexicons",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/synthesisTasks",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/listTagsForResource",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/v1/lexicons/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/synthesisStream",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/synthesisTasks/{TaskId}",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/voices/{VoiceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/lexicons",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/synthesisTasks",
 	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/listTagsForResource",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/lexicons/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/synthesisStream",
+	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/speech",
+	URI:  "/v1/synthesisTasks",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/tagResource",
+	URI:  "/v1/speech",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/tagResource",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/untagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://polly.amazonaws.com/doc/v1"}}, DirectMask: 0x8000}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccessDenied",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://polly.amazonaws.com/doc/v1"}}, DirectMask: 0x8000}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccessDenied",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.EventPayload{}}, DirectMask: 0x100000}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Throttling",
-	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.EventPayload{}}, DirectMask: 0x100000}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
 var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Throttling",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Throttling",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Engine"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LanguageCode"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IncludeAdditionalLanguageCodes"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Status"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-Engine"}}, DirectMask: 0x80}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-LanguageCode"}}, DirectMask: 0x80}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-LexiconNames"}}, DirectMask: 0x80}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-OutputFormat"}}, DirectMask: 0x80}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-SampleRate"}}, DirectMask: 0x80}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-VoiceId"}}, DirectMask: 0x80}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-RequestCharacters"}}, DirectMask: 0x80}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Engine"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LanguageCode"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IncludeAdditionalLanguageCodes"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Status"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-Engine"}}, DirectMask: 0x80}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-LanguageCode"}}, DirectMask: 0x80}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-LexiconNames"}}, DirectMask: 0x80}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-OutputFormat"}}, DirectMask: 0x80}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-SampleRate"}}, DirectMask: 0x80}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-VoiceId"}}, DirectMask: 0x80}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-RequestCharacters"}}, DirectMask: 0x80}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAudioEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sAudioEvent_AudioChunk}}
-var mAudioFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sAudioFormat_WAV, &sAudioFormat_FLAC, &sAudioFormat_OGG_VORBIS, &sAudioFormat_MP3}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mCustomerManagedEncryption = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerManagedEncryption_KmsKeyArn, &sCustomerManagedEncryption_EncryptionContext}}
-var mCustomVoiceLanguageCode = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomVoiceLanguageCode_DE_DE, &sCustomVoiceLanguageCode_EN_US, &sCustomVoiceLanguageCode_ES_US, &sCustomVoiceLanguageCode_FR_FR, &sCustomVoiceLanguageCode_HI_IN, &sCustomVoiceLanguageCode_IT_IT, &sCustomVoiceLanguageCode_PT_BR}}
-var m_EncryptionContext = smithy.SchemaMembers{List: []*smithy.Schema{&s_EncryptionContext_key, &s_EncryptionContext_value}}
-var mEngine = smithy.SchemaMembers{List: []*smithy.Schema{&sEngine_STANDARD, &sEngine_NEURAL, &sEngine_LONG_FORM, &sEngine_GENERATIVE}}
-var m_EngineList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EngineList_member}}
-var mEngineNotSupportedException = smithy.SchemaMembers{List: []*smithy.Schema{&sEngineNotSupportedException_message}}
-var mFlushStreamConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sFlushStreamConfiguration_Force}}
-var mGender = smithy.SchemaMembers{List: []*smithy.Schema{&sGender_Female, &sGender_Male}}
-var mInvalidLexiconException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidLexiconException_message}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_message}}
-var mInvalidS3BucketException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidS3BucketException_message}}
-var mInvalidS3KeyException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidS3KeyException_message}}
-var mInvalidSampleRateException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSampleRateException_message}}
-var mInvalidSnsTopicArnException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSnsTopicArnException_message}}
-var mInvalidSsmlException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSsmlException_message}}
-var mInvalidTagParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTagParameterException_message}}
-var mInvalidTaskIdException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTaskIdException_message}}
-var mLanguageCode = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageCode_arb, &sLanguageCode_cmn_CN, &sLanguageCode_cy_GB, &sLanguageCode_da_DK, &sLanguageCode_de_DE, &sLanguageCode_en_AU, &sLanguageCode_en_GB, &sLanguageCode_en_GB_WLS, &sLanguageCode_en_IN, &sLanguageCode_en_US, &sLanguageCode_es_ES, &sLanguageCode_es_MX, &sLanguageCode_es_US, &sLanguageCode_fr_CA, &sLanguageCode_fr_FR, &sLanguageCode_is_IS, &sLanguageCode_it_IT, &sLanguageCode_ja_JP, &sLanguageCode_hi_IN, &sLanguageCode_ko_KR, &sLanguageCode_nb_NO, &sLanguageCode_nl_NL, &sLanguageCode_pl_PL, &sLanguageCode_pt_BR, &sLanguageCode_pt_PT, &sLanguageCode_ro_RO, &sLanguageCode_ru_RU, &sLanguageCode_sv_SE, &sLanguageCode_tr_TR, &sLanguageCode_en_NZ, &sLanguageCode_en_ZA, &sLanguageCode_ca_ES, &sLanguageCode_de_AT, &sLanguageCode_yue_CN, &sLanguageCode_ar_AE, &sLanguageCode_fi_FI, &sLanguageCode_en_IE, &sLanguageCode_nl_BE, &sLanguageCode_fr_BE, &sLanguageCode_cs_CZ, &sLanguageCode_de_CH, &sLanguageCode_en_SG}, Hash: &hLanguageCode}
-var m_LanguageCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LanguageCodeList_member}}
-var mLanguageNotSupportedException = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageNotSupportedException_message}}
-var mLexicon = smithy.SchemaMembers{List: []*smithy.Schema{&sLexicon_Content, &sLexicon_Name}}
-var mLexiconAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sLexiconAttributes_Alphabet, &sLexiconAttributes_LanguageCode, &sLexiconAttributes_LastModified, &sLexiconAttributes_LexiconArn, &sLexiconAttributes_LexemesCount, &sLexiconAttributes_Size}}
-var mLexiconDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sLexiconDescription_Name, &sLexiconDescription_Attributes}}
-var m_LexiconDescriptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LexiconDescriptionList_member}}
-var m_LexiconNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LexiconNameList_member}}
-var mLexiconNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sLexiconNotFoundException_message}}
-var mLexiconSizeExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLexiconSizeExceededException_message}}
-var mMarksNotSupportedForFormatException = smithy.SchemaMembers{List: []*smithy.Schema{&sMarksNotSupportedForFormatException_message}}
-var mMaxLexemeLengthExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sMaxLexemeLengthExceededException_message}}
-var mMaxLexiconsNumberExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sMaxLexiconsNumberExceededException_message}}
-var mOutputFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputFormat_JSON, &sOutputFormat_MP3, &sOutputFormat_OGG_OPUS, &sOutputFormat_OGG_VORBIS, &sOutputFormat_PCM, &sOutputFormat_MULAW, &sOutputFormat_ALAW}}
-var mQuotaCode = smithy.SchemaMembers{List: []*smithy.Schema{&sQuotaCode_INPUT_STREAM_INBOUND_EVENT_TIMEOUT, &sQuotaCode_INPUT_STREAM_TIMEOUT, &sQuotaCode_CUSTOM_VOICE_MAX_COUNT}}
-var mRecording = smithy.SchemaMembers{List: []*smithy.Schema{&sRecording_Format, &sRecording_Data}}
-var mRecordingData = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordingData_S3Url, &sRecordingData_Bytes}}
-var m_RecordingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecordingList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_LEXICON, &sResourceType_VOICE}}
-var mServiceCode = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceCode_POLLY}}
-var mServiceFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceFailureException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_quotaCode, &sServiceQuotaExceededException_serviceCode}}
-var mSpeechMarkType = smithy.SchemaMembers{List: []*smithy.Schema{&sSpeechMarkType_SENTENCE, &sSpeechMarkType_SSML, &sSpeechMarkType_VISEME, &sSpeechMarkType_WORD}}
-var m_SpeechMarkTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SpeechMarkTypeList_member}}
-var mSsmlMarksNotSupportedForTextTypeException = smithy.SchemaMembers{List: []*smithy.Schema{&sSsmlMarksNotSupportedForTextTypeException_message}}
-var mStartSpeechSynthesisStreamActionStream = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSpeechSynthesisStreamActionStream_TextEvent, &sStartSpeechSynthesisStreamActionStream_CloseStreamEvent}}
-var mStartSpeechSynthesisStreamEventStream = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSpeechSynthesisStreamEventStream_AudioEvent, &sStartSpeechSynthesisStreamEventStream_StreamClosedEvent, &sStartSpeechSynthesisStreamEventStream_ValidationException, &sStartSpeechSynthesisStreamEventStream_ServiceQuotaExceededException, &sStartSpeechSynthesisStreamEventStream_ServiceFailureException, &sStartSpeechSynthesisStreamEventStream_ThrottlingException}}
-var mStreamClosedEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamClosedEvent_RequestCharacters}}
-var mSynthesisTask = smithy.SchemaMembers{List: []*smithy.Schema{&sSynthesisTask_Engine, &sSynthesisTask_TaskId, &sSynthesisTask_TaskStatus, &sSynthesisTask_TaskStatusReason, &sSynthesisTask_OutputUri, &sSynthesisTask_CreationTime, &sSynthesisTask_RequestCharacters, &sSynthesisTask_SnsTopicArn, &sSynthesisTask_LexiconNames, &sSynthesisTask_OutputFormat, &sSynthesisTask_SampleRate, &sSynthesisTask_SpeechMarkTypes, &sSynthesisTask_TextType, &sSynthesisTask_VoiceId, &sSynthesisTask_LanguageCode}, Hash: &hSynthesisTask}
-var mSynthesisTaskNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sSynthesisTaskNotFoundException_message}}
-var m_SynthesisTasks = smithy.SchemaMembers{List: []*smithy.Schema{&s_SynthesisTasks_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mTaskStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskStatus_SCHEDULED, &sTaskStatus_IN_PROGRESS, &sTaskStatus_COMPLETED, &sTaskStatus_FAILED}}
-var mTextEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sTextEvent_Text, &sTextEvent_TextType, &sTextEvent_FlushStreamConfiguration}}
-var mTextLengthExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sTextLengthExceededException_message}}
-var mTextType = smithy.SchemaMembers{List: []*smithy.Schema{&sTextType_SSML, &sTextType_TEXT}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_throttlingReasons}}
-var mThrottlingReason = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingReason_reason, &sThrottlingReason_resource}}
-var m_ThrottlingReasonList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ThrottlingReasonList_member}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_message}}
-var mUnsupportedPlsAlphabetException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedPlsAlphabetException_message}}
-var mUnsupportedPlsLanguageException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedPlsLanguageException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fields}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNSUPPORTED_OPERATION, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER, &sValidationExceptionReason_INVALID_INBOUND_EVENT, &sValidationExceptionReason_KMS_KEY_NOT_FOUND, &sValidationExceptionReason_KMS_KEY_UNUSABLE}}
-var mVoice = smithy.SchemaMembers{List: []*smithy.Schema{&sVoice_Arn, &sVoice_Gender, &sVoice_Id, &sVoice_LanguageCode, &sVoice_LanguageName, &sVoice_Name, &sVoice_Origin, &sVoice_Status, &sVoice_StatusReason, &sVoice_AdditionalLanguageCodes, &sVoice_SupportedEngines, &sVoice_VoiceCreationData, &sVoice_CustomerManagedEncryption, &sVoice_CreationTime}, Hash: &hVoice}
-var mVoiceCreationData = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceCreationData_Recordings}}
-var mVoiceId = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceId_Aditi, &sVoiceId_Amy, &sVoiceId_Astrid, &sVoiceId_Bianca, &sVoiceId_Brian, &sVoiceId_Camila, &sVoiceId_Carla, &sVoiceId_Carmen, &sVoiceId_Celine, &sVoiceId_Chantal, &sVoiceId_Conchita, &sVoiceId_Cristiano, &sVoiceId_Dora, &sVoiceId_Emma, &sVoiceId_Enrique, &sVoiceId_Ewa, &sVoiceId_Filiz, &sVoiceId_Gabrielle, &sVoiceId_Geraint, &sVoiceId_Giorgio, &sVoiceId_Gwyneth, &sVoiceId_Hans, &sVoiceId_Ines, &sVoiceId_Ivy, &sVoiceId_Jacek, &sVoiceId_Jan, &sVoiceId_Joanna, &sVoiceId_Joey, &sVoiceId_Justin, &sVoiceId_Karl, &sVoiceId_Kendra, &sVoiceId_Kevin, &sVoiceId_Kimberly, &sVoiceId_Lea, &sVoiceId_Liv, &sVoiceId_Lotte, &sVoiceId_Lucia, &sVoiceId_Lupe, &sVoiceId_Mads, &sVoiceId_Maja, &sVoiceId_Marlene, &sVoiceId_Mathieu, &sVoiceId_Matthew, &sVoiceId_Maxim, &sVoiceId_Mia, &sVoiceId_Miguel, &sVoiceId_Mizuki, &sVoiceId_Naja, &sVoiceId_Nicole, &sVoiceId_Olivia, &sVoiceId_Penelope, &sVoiceId_Raveena, &sVoiceId_Ricardo, &sVoiceId_Ruben, &sVoiceId_Russell, &sVoiceId_Salli, &sVoiceId_Seoyeon, &sVoiceId_Takumi, &sVoiceId_Tatyana, &sVoiceId_Vicki, &sVoiceId_Vitoria, &sVoiceId_Zeina, &sVoiceId_Zhiyu, &sVoiceId_Aria, &sVoiceId_Ayanda, &sVoiceId_Arlet, &sVoiceId_Hannah, &sVoiceId_Arthur, &sVoiceId_Daniel, &sVoiceId_Liam, &sVoiceId_Pedro, &sVoiceId_Kajal, &sVoiceId_Hiujin, &sVoiceId_Laura, &sVoiceId_Elin, &sVoiceId_Ida, &sVoiceId_Suvi, &sVoiceId_Ola, &sVoiceId_Hala, &sVoiceId_Andres, &sVoiceId_Sergio, &sVoiceId_Remi, &sVoiceId_Adriano, &sVoiceId_Thiago, &sVoiceId_Ruth, &sVoiceId_Stephen, &sVoiceId_Kazuha, &sVoiceId_Tomoko, &sVoiceId_Niamh, &sVoiceId_Sofie, &sVoiceId_Lisa, &sVoiceId_Isabelle, &sVoiceId_Zayd, &sVoiceId_Danielle, &sVoiceId_Gregory, &sVoiceId_Burcu, &sVoiceId_Jitka, &sVoiceId_Sabrina, &sVoiceId_Jasmine, &sVoiceId_Jihye, &sVoiceId_Ambre, &sVoiceId_Beatrice, &sVoiceId_Florian, &sVoiceId_Lennart, &sVoiceId_Lorenzo, &sVoiceId_Tiffany, &sVoiceId_Arjun, &sVoiceId_Carlos, &sVoiceId_Carolina, &sVoiceId_Curtis, &sVoiceId_Hyunduk, &sVoiceId_Kenneth, &sVoiceId_Kiara, &sVoiceId_Leo, &sVoiceId_Nate, &sVoiceId_Tina}, Hash: &hVoiceId}
-var m_VoiceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VoiceList_member}}
-var mVoiceOrigin = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceOrigin_AWS, &sVoiceOrigin_CUSTOMER}}
-var mVoiceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceStatus_PENDING, &sVoiceStatus_ACTIVE, &sVoiceStatus_FAILED}}
-var mCreateVoiceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVoiceInput_Name, &sCreateVoiceInput_LanguageCode, &sCreateVoiceInput_TermsAccepted, &sCreateVoiceInput_VoiceCreationData, &sCreateVoiceInput_CustomerManagedEncryption, &sCreateVoiceInput_Tags, &sCreateVoiceInput_ClientToken}}
-var mCreateVoiceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVoiceOutput_Voice}}
-var mDeleteLexiconInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLexiconInput_Name}}
-var mDeleteVoiceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceInput_VoiceId}}
-var mDescribeVoicesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeVoicesInput_Engine, &sDescribeVoicesInput_LanguageCode, &sDescribeVoicesInput_IncludeAdditionalLanguageCodes, &sDescribeVoicesInput_NextToken}}
-var mDescribeVoicesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeVoicesOutput_Voices, &sDescribeVoicesOutput_NextToken}}
-var mGetLexiconInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLexiconInput_Name}}
-var mGetLexiconOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLexiconOutput_Lexicon, &sGetLexiconOutput_LexiconAttributes}}
-var mGetSpeechSynthesisTaskInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpeechSynthesisTaskInput_TaskId}}
-var mGetSpeechSynthesisTaskOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpeechSynthesisTaskOutput_SynthesisTask}}
-var mGetVoiceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceInput_VoiceId}}
-var mGetVoiceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceOutput_Voice}}
-var mListLexiconsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLexiconsInput_NextToken}}
-var mListLexiconsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLexiconsOutput_Lexicons, &sListLexiconsOutput_NextToken}}
-var mListSpeechSynthesisTasksInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSpeechSynthesisTasksInput_MaxResults, &sListSpeechSynthesisTasksInput_NextToken, &sListSpeechSynthesisTasksInput_Status}}
-var mListSpeechSynthesisTasksOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSpeechSynthesisTasksOutput_NextToken, &sListSpeechSynthesisTasksOutput_SynthesisTasks}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_ResourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_Tags}}
-var mPutLexiconInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLexiconInput_Name, &sPutLexiconInput_Content, &sPutLexiconInput_Tags}}
-var mStartSpeechSynthesisStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSpeechSynthesisStreamInput_Engine, &sStartSpeechSynthesisStreamInput_LanguageCode, &sStartSpeechSynthesisStreamInput_LexiconNames, &sStartSpeechSynthesisStreamInput_OutputFormat, &sStartSpeechSynthesisStreamInput_SampleRate, &sStartSpeechSynthesisStreamInput_VoiceId, &sStartSpeechSynthesisStreamInput_ActionStream}}
-var mStartSpeechSynthesisStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSpeechSynthesisStreamOutput_EventStream}}
-var mStartSpeechSynthesisTaskInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSpeechSynthesisTaskInput_Engine, &sStartSpeechSynthesisTaskInput_LanguageCode, &sStartSpeechSynthesisTaskInput_LexiconNames, &sStartSpeechSynthesisTaskInput_OutputFormat, &sStartSpeechSynthesisTaskInput_OutputS3BucketName, &sStartSpeechSynthesisTaskInput_OutputS3KeyPrefix, &sStartSpeechSynthesisTaskInput_SampleRate, &sStartSpeechSynthesisTaskInput_SnsTopicArn, &sStartSpeechSynthesisTaskInput_SpeechMarkTypes, &sStartSpeechSynthesisTaskInput_Text, &sStartSpeechSynthesisTaskInput_TextType, &sStartSpeechSynthesisTaskInput_VoiceId}, Hash: &hStartSpeechSynthesisTaskInput}
-var mStartSpeechSynthesisTaskOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSpeechSynthesisTaskOutput_SynthesisTask}}
-var mSynthesizeSpeechInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSynthesizeSpeechInput_Engine, &sSynthesizeSpeechInput_LanguageCode, &sSynthesizeSpeechInput_LexiconNames, &sSynthesizeSpeechInput_OutputFormat, &sSynthesizeSpeechInput_SampleRate, &sSynthesizeSpeechInput_SpeechMarkTypes, &sSynthesizeSpeechInput_Text, &sSynthesizeSpeechInput_TextType, &sSynthesizeSpeechInput_VoiceId}, Hash: &hSynthesizeSpeechInput}
-var mSynthesizeSpeechOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSynthesizeSpeechOutput_AudioStream, &sSynthesizeSpeechOutput_ContentType, &sSynthesizeSpeechOutput_RequestCharacters}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_ResourceArn, &sTagResourceInput_Tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_ResourceArn, &sUntagResourceInput_TagKeys}}
+var mrhKV = l(&sxSnA)
+var mdAgN = l(&sFcsR)
+var m2VRR = l(&saVY8, &sSf0r, &sMgvW, &sx0P4)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mmP72 = l(&sAVSF, &srXwb)
+var mr9jZ = l(&socmM, &s7lDH, &sGFPE, &sXPBe, &s3QyY, &sxqVw, &scn77)
+var mmVhV = l(&setpu, &s1Jsv)
+var mb0IO = l(&shugF, &s6Fye, &sWJEr, &suIMg)
+var mFU7Y = l(&sFb0l)
+var mD0eb = l(&s01IM)
+var mkRNH = l(&s7hlW)
+var mXfhW = l(&s1RAE, &sNnbv)
+var mGFKG = l(&sTCcN)
+var m5b4x = l(&slbzb)
+var mwiBV = l(&sbbYl)
+var mAhKg = l(&sz28y)
+var m9erp = l(&slhRK)
+var mfTmB = l(&sRzPu)
+var mXPU0 = l(&sn7iz)
+var m9LOS = l(&sIJlz)
+var mJJrO = l(&s6M5G)
+var mKspc = lh(&hKspc, &s1eq5, &skWwM, &sGjRu, &sY0U3, &sDxxq, &s4tys, &s905M, &sHwfm, &sNcuK, &sbmls, &snImS, &svAsZ, &sd1Gi, &s0l1G, &siajn, &sHZZl, &sULk5, &sZHby, &sbYrm, &sNrRm, &szbRj, &sHOOh, &sbM6l, &sichS, &sZMuf, &sCjaz, &s5y0R, &sny67, &sAqZs, &sV0tT, &szQ4j, &sBBnz, &siRpa, &sJGe2, &s9siD, &sHu8p, &sklAE, &smggF, &sTb6M, &sPcJo, &sg3yN, &sJHLc)
+var mOTUY = l(&si7Jt)
+var mL8St = l(&sjQmm)
+var mQjZO = l(&s8DqB, &sY0UZ)
+var m6bEg = l(&s1csJ, &sTvvy, &siT1o, &sLac6, &s3H5H, &sPiIO)
+var mILaX = l(&s1EyX, &sBTJY)
+var m0ZwG = l(&sUaev)
+var m010B = l(&sTRnn)
+var mZMZu = l(&sgdLW)
+var mvV3K = l(&sUV7c)
+var maUxM = l(&sKkY1)
+var mDA9w = l(&sVMJc)
+var mIz2t = l(&s586Y)
+var mfU9f = l(&sDVEv, &sRk7t, &ssZ0t, &s5rPv, &sHJig, &sqfW9, &siRoZ)
+var mcyfm = l(&sNBlB, &snx3S, &sHEph)
+var m5ECb = l(&s6u4u, &s3hMs)
+var m2JhQ = l(&sjxrQ, &s142L)
+var mLDeI = l(&s2lxI)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m7i0o = l(&stg6u, &sBz0e)
+var m4IkB = l(&sftqr)
+var mIBXE = l(&sIBht)
+var m0a0b = l(&sqpX5, &sIfFT, &scihz)
+var mS825 = l(&sUlDX, &sg15O, &sM29U, &sibWr)
+var md4q0 = l(&slk8L)
+var mDO7D = l(&suGr1)
+var mhX6E = l(&sff8x, &sLe1C)
+var mWXcm = l(&sbBDq, &ssSbm, &sDXkL, &s0T4p, &so05z, &stQk2)
+var maOBA = l(&slbsV)
+var mtt2F = lh(&htt2F, &sVbE2, &sN9Cf, &sOH0D, &sQb0U, &sjO61, &sCnHg, &sVXLJ, &sGcid, &sOr6d, &sPmUx, &sw6G1, &sxEN6, &sNOIL, &suzTF, &s2nrB)
+var m6MOd = l(&s4OeS)
+var m78ZJ = l(&sutAx)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mBzcd = l(&sVgAt, &sztAz, &sxdGh, &sZneK)
+var mJoEz = l(&sdfxm, &sVZFj, &shDdc)
+var mvF4B = l(&sSIlg)
+var mFZpu = l(&sS4oh, &szOVs)
+var mOkKV = l(&sJb8b, &sHv7m)
+var msUTj = l(&sRXJZ, &shG5J)
+var mKokf = l(&s2lYN)
+var mMPOC = l(&sj1Vo)
+var mirHJ = l(&sXRO5)
+var mPj3f = l(&sBEwA)
+var mOfYK = l(&sCVAt, &spjkU, &sTDeQ)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&speSz, &sY0BF, &saUct, &spipP, &si0y7, &suSVm)
+var mvYEl = lh(&hvYEl, &sn0IJ, &sR4jq, &sHWsY, &sochE, &sJORt, &sCmvU, &stuCx, &satJ5, &synDX, &s5Xei, &sxf4I, &sgUlO, &sKlm0, &sbQE5)
+var mDgfw = l(&sXZ0K)
+var mkcwq = lh(&hkcwq, &s73eQ, &so1Ln, &s6qYa, &sqJ8Z, &s5dBj, &sF3uk, &sZmml, &slqAT, &s5ePX, &snmBV, &srVks, &s9wdQ, &sWoTA, &sQcZv, &sPVEb, &sRf88, &sSRb5, &sJYmd, &sI6Qa, &sbjjI, &svnhh, &sw9OZ, &sCa0D, &sBqYQ, &sSWCv, &sB9Kd, &svGpZ, &sVhQa, &sAlcc, &sldQ4, &sOiHc, &s6dTT, &sMMLM, &soDJr, &sORTh, &skfKE, &sPVMM, &shtb9, &sIXEb, &sil0W, &stmQU, &s4fgL, &sOfiK, &sEXid, &s3HSV, &sfIOL, &sNvSu, &s75WC, &soLLy, &sXQHV, &syY1R, &s1ieo, &sWRLM, &sw1yh, &sk86R, &sjfVR, &spfFD, &sjH5w, &sHffN, &s9gt5, &s1811, &sTkLu, &sOEI6, &scXaV, &sUPvA, &sEwIa, &sPr0R, &sSMy9, &sUpR0, &s0o3R, &sPWLN, &suZ3H, &skZWw, &sST1a, &skXfO, &shXYc, &sjXHe, &sCCij, &sEn3C, &suwW7, &sJZVu, &s0wNO, &sR7jz, &shSW4, &sT5FL, &sh0e1, &sDhdJ, &sF11W, &sBi6h, &s9vlT, &sWP6Y, &szhyn, &sasyZ, &srumM, &sAK7S, &sdZXK, &s0pSd, &sIhUq, &svLTR, &soAsw, &sL4mk, &sQ4Bs, &sdbsH, &srrPx, &shqxI, &sFAit, &sDtbh, &sAQUQ, &sGgwS, &s5ivP, &szUyN, &srcAo, &sEwVu, &s0ME4, &seBCE, &sCaDE)
+var mn9M5 = l(&sdOBG)
+var mVJoP = l(&ssk8T, &sgpOv)
+var mRltP = l(&sJQ3A, &sqrkZ, &sykGA)
+var mjOuu = l(&sy1Dz, &s25J0, &s400t, &sebT6, &st3HJ, &s1S1A, &st1ZE)
+var mS8By = l(&sZR0B)
+var mpgJv = l(&sqRdQ)
+var muxDE = l(&sXMjm)
+var mBOPD = l(&sXA0L, &sR6fc, &sa7hz, &sJIQb)
+var msqIN = l(&sT84z, &szunV)
+var mWGFN = l(&sgtkY)
+var mZqje = l(&s4gSv, &swWVR)
+var mbic1 = l(&stJjO)
+var mYdAv = l(&scv3o)
+var m5iAq = l(&sr8fv)
+var muhIu = l(&szSq8)
+var mC5Pa = l(&siNX1)
+var mih6q = l(&sxPsW, &sqLjb)
+var m1CnN = l(&so1vG, &sPdnv, &sjTQW)
+var mGnde = l(&s0qzz, &sn9zQ)
+var mICp0 = l(&se0xn)
+var m1Zyj = l(&si1yv)
+var mD6Py = l(&sSFdZ, &sS21U, &skBge)
+var mKaFz = l(&sw6SS, &sJMeY, &sutkY, &spElI, &sWLTh, &sOVmB, &sx7eL)
+var mPPCj = l(&s6vBL)
+var mNryY = lh(&hNryY, &s4UCd, &soCCU, &sQ1ba, &sFNhn, &skxMk, &sJw1Z, &sio06, &s1RM4, &sCpvG, &s9wqH, &sUm7n, &spoOp)
+var mHtVK = l(&sG7se)
+var m13TA = lh(&h13TA, &s2s6I, &sOEfI, &stSPy, &sxhDz, &s09Cj, &s4NLB, &snNEj, &sWXqQ, &sQpCv)
+var mTMJT = l(&seABS, &shHG9, &sbzcb)
+var mC116 = l(&s1qS3, &sKSNS)
+var msgWv = l(&ssuQ9, &s6zNB)
 
-var hLanguageCode = smithy.MemberHash{Seed: 517, Slots: []uint16{
+var hKspc = smithy.MemberHash{Seed: 517, Slots: []uint16{
 	4, 0, 0, 0, 0, 0, 0, 0, 5, 15, 0, 42, 13, 0, 0, 0, 0, 0, 0, 11, 0, 9, 0, 22,
 	36, 7, 0, 0, 20, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 23, 19, 0, 0, 39, 10,
 	0, 0, 0, 0, 1, 30, 0, 0, 12, 24, 18, 31, 0, 0, 0, 0, 0, 0, 0, 0, 21, 29, 0, 33,
@@ -957,15 +587,15 @@ var hLanguageCode = smithy.MemberHash{Seed: 517, Slots: []uint16{
 	26, 0, 14, 17, 0, 0, 0, 32, 0, 0, 0, 0, 3, 0, 35, 25, 0, 0, 0, 8, 0, 0, 28, 0,
 	0, 0, 0, 0, 27, 0, 0, 0,
 }}
-var hSynthesisTask = smithy.MemberHash{Seed: 82, Slots: []uint16{
+var htt2F = smithy.MemberHash{Seed: 82, Slots: []uint16{
 	0, 5, 4, 0, 14, 0, 0, 0, 0, 15, 0, 7, 11, 12, 0, 0, 0, 0, 0, 0, 10, 8, 1, 13,
 	2, 0, 0, 0, 6, 3, 0, 9,
 }}
-var hVoice = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hvYEl = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	14, 9, 6, 0, 5, 0, 0, 8, 11, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 4, 10, 0, 1, 0,
 	0, 0, 0, 2, 12, 3, 7, 0,
 }}
-var hVoiceId = smithy.MemberHash{Seed: 136, Slots: []uint16{
+var hkcwq = smithy.MemberHash{Seed: 136, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 99, 0, 0, 0, 0, 91, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 101, 108, 0, 0, 0, 79, 95, 0, 0, 0, 0, 0, 114, 0, 0, 0, 0, 0, 0, 0,
@@ -1010,1334 +640,1334 @@ var hVoiceId = smithy.MemberHash{Seed: 136, Slots: []uint16{
 	0, 0, 70, 0, 0, 0, 0, 0, 93, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 96, 0, 0, 0, 0, 0, 0, 0, 59, 0, 0, 0, 0,
 }}
-var hStartSpeechSynthesisTaskInput = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hNryY = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	4, 0, 9, 0, 0, 0, 6, 10, 2, 0, 11, 1, 0, 0, 0, 0, 0, 5, 0, 0, 0, 12, 0, 8,
 	3, 0, 0, 0, 0, 0, 0, 7,
 }}
-var hSynthesizeSpeechInput = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h13TA = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 3, 0, 0, 0, 7, 0, 0, 0, 4, 0, 0, 0, 0, 2, 0, 0, 5, 9, 0, 0, 0,
 	0, 1, 0, 0, 0, 6, 0, 8,
 }}
 
-var sCreateVoice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoice, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateVoice})
-var sDeleteLexicon = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLexicon, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLexicon})
-var sDeleteVoice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoice, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoice})
-var sDescribeVoices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVoices, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDescribeVoices})
-var sGetLexicon = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLexicon, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetLexicon})
-var sGetSpeechSynthesisTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpeechSynthesisTask, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetSpeechSynthesisTask})
-var sGetVoice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoice, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetVoice})
-var sListLexicons = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLexicons, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListLexicons})
-var sListSpeechSynthesisTasks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSpeechSynthesisTasks, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListSpeechSynthesisTasks})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutLexicon = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLexicon, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &ePutLexicon})
-var sStartSpeechSynthesisStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeechSynthesisStream, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eStartSpeechSynthesisStream})
-var sStartSpeechSynthesisTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeechSynthesisTask, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eStartSpeechSynthesisTask})
-var sSynthesizeSpeech = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSynthesizeSpeech, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eSynthesizeSpeech})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_Parrot_v1 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Parrot_v1, Traits: &t16, Type: smithy.ShapeTypeService, Ext: &e_Parrot_v1})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ServiceErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_Alphabet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Alphabet, Type: smithy.ShapeTypeString, Ext: &e_Alphabet})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_AudioChunk = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AudioChunk, Type: smithy.ShapeTypeBlob, Ext: &e_AudioChunk})
-var sAudioEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAudioEvent, Members: &mAudioEvent, Type: smithy.ShapeTypeStructure, Ext: &eAudioEvent})
-var sAudioEvent_AudioChunk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AudioChunk", ID: &i_AudioChunk, Traits: &t18, Type: smithy.ShapeTypeBlob, Ext: &eAudioEvent_AudioChunk})
-var sAudioFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAudioFormat, Members: &mAudioFormat, Type: smithy.ShapeTypeEnum, Ext: &eAudioFormat})
-var sAudioFormat_WAV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_WAV})
-var sAudioFormat_FLAC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLAC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_FLAC})
-var sAudioFormat_OGG_VORBIS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OGG_VORBIS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_OGG_VORBIS})
-var sAudioFormat_MP3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MP3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAudioFormat_MP3})
-var s_AudioStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AudioStream, Traits: &t19, Type: smithy.ShapeTypeBlob, Ext: &e_AudioStream})
-var s_AvailabilityErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityErrorMessage})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sCloseStreamEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloseStreamEvent, Type: smithy.ShapeTypeStructure, Ext: &eCloseStreamEvent})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eConflictException_resourceType})
-var s_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentType, Type: smithy.ShapeTypeString, Ext: &e_ContentType})
-var s_CoralAvailabilityThrottledResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CoralAvailabilityThrottledResource, Type: smithy.ShapeTypeString, Ext: &e_CoralAvailabilityThrottledResource})
-var s_CoralAvailabilityThrottlingReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CoralAvailabilityThrottlingReason, Type: smithy.ShapeTypeString, Ext: &e_CoralAvailabilityThrottlingReason})
-var sCustomerManagedEncryption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerManagedEncryption, Members: &mCustomerManagedEncryption, Type: smithy.ShapeTypeStructure, Ext: &eCustomerManagedEncryption})
-var sCustomerManagedEncryption_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCustomerManagedEncryption_KmsKeyArn})
-var sCustomerManagedEncryption_EncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionContext", ID: &i_EncryptionContext, Members: &m_EncryptionContext, Type: smithy.ShapeTypeMap, Ext: &eCustomerManagedEncryption_EncryptionContext})
-var s_CustomVoiceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomVoiceId, Type: smithy.ShapeTypeString, Ext: &e_CustomVoiceId})
-var sCustomVoiceLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomVoiceLanguageCode, Members: &mCustomVoiceLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCustomVoiceLanguageCode})
-var sCustomVoiceLanguageCode_DE_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE_DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomVoiceLanguageCode_DE_DE})
-var sCustomVoiceLanguageCode_EN_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomVoiceLanguageCode_EN_US})
-var sCustomVoiceLanguageCode_ES_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomVoiceLanguageCode_ES_US})
-var sCustomVoiceLanguageCode_FR_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR_FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomVoiceLanguageCode_FR_FR})
-var sCustomVoiceLanguageCode_HI_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HI_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomVoiceLanguageCode_HI_IN})
-var sCustomVoiceLanguageCode_IT_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT_IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomVoiceLanguageCode_IT_IT})
-var sCustomVoiceLanguageCode_PT_BR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT_BR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomVoiceLanguageCode_PT_BR})
-var s_CustomVoiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomVoiceName, Type: smithy.ShapeTypeString, Ext: &e_CustomVoiceName})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTime})
-var s_EncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContext, Members: &m_EncryptionContext, Type: smithy.ShapeTypeMap, Ext: &e_EncryptionContext})
-var s_EncryptionContext_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EncryptionContextKey, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContext_key})
-var s_EncryptionContext_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EncryptionContextValue, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContext_value})
-var s_EncryptionContextKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextKey, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextKey})
-var s_EncryptionContextValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextValue, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextValue})
-var sEngine = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEngine, Members: &mEngine, Type: smithy.ShapeTypeEnum, Ext: &eEngine})
-var sEngine_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEngine_STANDARD})
-var sEngine_NEURAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEURAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEngine_NEURAL})
-var sEngine_LONG_FORM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LONG_FORM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEngine_LONG_FORM})
-var sEngine_GENERATIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERATIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEngine_GENERATIVE})
-var s_EngineList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EngineList, Members: &m_EngineList, Type: smithy.ShapeTypeList, Ext: &e_EngineList})
-var s_EngineList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEngine, Members: &mEngine, Type: smithy.ShapeTypeEnum, Ext: &e_EngineList_member})
-var sEngineNotSupportedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEngineNotSupportedException, Members: &mEngineNotSupportedException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eEngineNotSupportedException})
-var sEngineNotSupportedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eEngineNotSupportedException_message})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var sFlushStreamConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlushStreamConfiguration, Members: &mFlushStreamConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFlushStreamConfiguration})
-var sFlushStreamConfiguration_Force = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Force", ID: &i_Force, Type: smithy.ShapeTypeBoolean, Ext: &eFlushStreamConfiguration_Force})
-var s_Force = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Force, Type: smithy.ShapeTypeBoolean, Ext: &e_Force})
-var sGender = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGender, Members: &mGender, Type: smithy.ShapeTypeEnum, Ext: &eGender})
-var sGender_Female = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Female", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGender_Female})
-var sGender_Male = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Male", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGender_Male})
-var s_IncludeAdditionalLanguageCodes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncludeAdditionalLanguageCodes, Type: smithy.ShapeTypeBoolean, Ext: &e_IncludeAdditionalLanguageCodes})
-var sInvalidLexiconException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidLexiconException, Members: &mInvalidLexiconException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvalidLexiconException})
-var sInvalidLexiconException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidLexiconException_message})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_message})
-var sInvalidS3BucketException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidS3BucketException, Members: &mInvalidS3BucketException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvalidS3BucketException})
-var sInvalidS3BucketException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidS3BucketException_message})
-var sInvalidS3KeyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidS3KeyException, Members: &mInvalidS3KeyException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvalidS3KeyException})
-var sInvalidS3KeyException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidS3KeyException_message})
-var sInvalidSampleRateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSampleRateException, Members: &mInvalidSampleRateException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSampleRateException})
-var sInvalidSampleRateException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidSampleRateException_message})
-var sInvalidSnsTopicArnException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSnsTopicArnException, Members: &mInvalidSnsTopicArnException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSnsTopicArnException})
-var sInvalidSnsTopicArnException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidSnsTopicArnException_message})
-var sInvalidSsmlException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSsmlException, Members: &mInvalidSsmlException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSsmlException})
-var sInvalidSsmlException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidSsmlException_message})
-var sInvalidTagParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTagParameterException, Members: &mInvalidTagParameterException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTagParameterException})
-var sInvalidTagParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTagParameterException_message})
-var sInvalidTaskIdException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTaskIdException, Members: &mInvalidTaskIdException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTaskIdException})
-var sInvalidTaskIdException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTaskIdException_message})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var sLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eLanguageCode})
-var sLanguageCode_arb = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arb", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_arb})
-var sLanguageCode_cmn_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cmn_CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_cmn_CN})
-var sLanguageCode_cy_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cy_GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_cy_GB})
-var sLanguageCode_da_DK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "da_DK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_da_DK})
-var sLanguageCode_de_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "de_DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_de_DE})
-var sLanguageCode_en_AU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_AU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_en_AU})
-var sLanguageCode_en_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_en_GB})
-var sLanguageCode_en_GB_WLS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_GB_WLS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_en_GB_WLS})
-var sLanguageCode_en_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_en_IN})
-var sLanguageCode_en_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_en_US})
-var sLanguageCode_es_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "es_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_es_ES})
-var sLanguageCode_es_MX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "es_MX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_es_MX})
-var sLanguageCode_es_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "es_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_es_US})
-var sLanguageCode_fr_CA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fr_CA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_fr_CA})
-var sLanguageCode_fr_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fr_FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_fr_FR})
-var sLanguageCode_is_IS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "is_IS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_is_IS})
-var sLanguageCode_it_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "it_IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_it_IT})
-var sLanguageCode_ja_JP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ja_JP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ja_JP})
-var sLanguageCode_hi_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hi_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_hi_IN})
-var sLanguageCode_ko_KR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ko_KR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ko_KR})
-var sLanguageCode_nb_NO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nb_NO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_nb_NO})
-var sLanguageCode_nl_NL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nl_NL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_nl_NL})
-var sLanguageCode_pl_PL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pl_PL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_pl_PL})
-var sLanguageCode_pt_BR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pt_BR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_pt_BR})
-var sLanguageCode_pt_PT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pt_PT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_pt_PT})
-var sLanguageCode_ro_RO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ro_RO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ro_RO})
-var sLanguageCode_ru_RU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ru_RU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ru_RU})
-var sLanguageCode_sv_SE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sv_SE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_sv_SE})
-var sLanguageCode_tr_TR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tr_TR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_tr_TR})
-var sLanguageCode_en_NZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_NZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_en_NZ})
-var sLanguageCode_en_ZA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_ZA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_en_ZA})
-var sLanguageCode_ca_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ca_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ca_ES})
-var sLanguageCode_de_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "de_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_de_AT})
-var sLanguageCode_yue_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "yue_CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_yue_CN})
-var sLanguageCode_ar_AE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ar_AE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ar_AE})
-var sLanguageCode_fi_FI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fi_FI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_fi_FI})
-var sLanguageCode_en_IE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_IE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_en_IE})
-var sLanguageCode_nl_BE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nl_BE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_nl_BE})
-var sLanguageCode_fr_BE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fr_BE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_fr_BE})
-var sLanguageCode_cs_CZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cs_CZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_cs_CZ})
-var sLanguageCode_de_CH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "de_CH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_de_CH})
-var sLanguageCode_en_SG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_SG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_en_SG})
-var s_LanguageCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageCodeList, Members: &m_LanguageCodeList, Type: smithy.ShapeTypeList, Ext: &e_LanguageCodeList})
-var s_LanguageCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &e_LanguageCodeList_member})
-var s_LanguageName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageName, Type: smithy.ShapeTypeString, Ext: &e_LanguageName})
-var sLanguageNotSupportedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageNotSupportedException, Members: &mLanguageNotSupportedException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eLanguageNotSupportedException})
-var sLanguageNotSupportedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLanguageNotSupportedException_message})
-var s_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastModified, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastModified})
-var s_LexemesCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LexemesCount, Type: smithy.ShapeTypeInteger, Ext: &e_LexemesCount})
-var sLexicon = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLexicon, Members: &mLexicon, Type: smithy.ShapeTypeStructure, Ext: &eLexicon})
-var sLexicon_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_LexiconContent, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eLexicon_Content})
-var sLexicon_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_LexiconName, Type: smithy.ShapeTypeString, Ext: &eLexicon_Name})
-var s_LexiconArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LexiconArn, Type: smithy.ShapeTypeString, Ext: &e_LexiconArn})
-var sLexiconAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLexiconAttributes, Members: &mLexiconAttributes, Type: smithy.ShapeTypeStructure, Ext: &eLexiconAttributes})
-var sLexiconAttributes_Alphabet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alphabet", ID: &i_Alphabet, Type: smithy.ShapeTypeString, Ext: &eLexiconAttributes_Alphabet})
-var sLexiconAttributes_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eLexiconAttributes_LanguageCode})
-var sLexiconAttributes_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_LastModified, Type: smithy.ShapeTypeTimestamp, Ext: &eLexiconAttributes_LastModified})
-var sLexiconAttributes_LexiconArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LexiconArn", ID: &i_LexiconArn, Type: smithy.ShapeTypeString, Ext: &eLexiconAttributes_LexiconArn})
-var sLexiconAttributes_LexemesCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LexemesCount", ID: &i_LexemesCount, Type: smithy.ShapeTypeInteger, Ext: &eLexiconAttributes_LexemesCount})
-var sLexiconAttributes_Size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Size", ID: &i_Size, Type: smithy.ShapeTypeInteger, Ext: &eLexiconAttributes_Size})
-var s_LexiconContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LexiconContent, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &e_LexiconContent})
-var sLexiconDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLexiconDescription, Members: &mLexiconDescription, Type: smithy.ShapeTypeStructure, Ext: &eLexiconDescription})
-var sLexiconDescription_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_LexiconName, Type: smithy.ShapeTypeString, Ext: &eLexiconDescription_Name})
-var sLexiconDescription_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &iLexiconAttributes, Members: &mLexiconAttributes, Type: smithy.ShapeTypeStructure, Ext: &eLexiconDescription_Attributes})
-var s_LexiconDescriptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LexiconDescriptionList, Members: &m_LexiconDescriptionList, Type: smithy.ShapeTypeList, Ext: &e_LexiconDescriptionList})
-var s_LexiconDescriptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLexiconDescription, Members: &mLexiconDescription, Type: smithy.ShapeTypeStructure, Ext: &e_LexiconDescriptionList_member})
-var s_LexiconName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LexiconName, Type: smithy.ShapeTypeString, Ext: &e_LexiconName})
-var s_LexiconNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LexiconNameList, Members: &m_LexiconNameList, Type: smithy.ShapeTypeList, Ext: &e_LexiconNameList})
-var s_LexiconNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LexiconName, Type: smithy.ShapeTypeString, Ext: &e_LexiconNameList_member})
-var sLexiconNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLexiconNotFoundException, Members: &mLexiconNotFoundException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eLexiconNotFoundException})
-var sLexiconNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLexiconNotFoundException_message})
-var sLexiconSizeExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLexiconSizeExceededException, Members: &mLexiconSizeExceededException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eLexiconSizeExceededException})
-var sLexiconSizeExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLexiconSizeExceededException_message})
-var sMarksNotSupportedForFormatException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarksNotSupportedForFormatException, Members: &mMarksNotSupportedForFormatException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eMarksNotSupportedForFormatException})
-var sMarksNotSupportedForFormatException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eMarksNotSupportedForFormatException_message})
-var sMaxLexemeLengthExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaxLexemeLengthExceededException, Members: &mMaxLexemeLengthExceededException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eMaxLexemeLengthExceededException})
-var sMaxLexemeLengthExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eMaxLexemeLengthExceededException_message})
-var sMaxLexiconsNumberExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaxLexiconsNumberExceededException, Members: &mMaxLexiconsNumberExceededException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eMaxLexiconsNumberExceededException})
-var sMaxLexiconsNumberExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eMaxLexiconsNumberExceededException_message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sOutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputFormat, Members: &mOutputFormat, Type: smithy.ShapeTypeEnum, Ext: &eOutputFormat})
-var sOutputFormat_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_JSON})
-var sOutputFormat_MP3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MP3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_MP3})
-var sOutputFormat_OGG_OPUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OGG_OPUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_OGG_OPUS})
-var sOutputFormat_OGG_VORBIS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OGG_VORBIS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_OGG_VORBIS})
-var sOutputFormat_PCM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_PCM})
-var sOutputFormat_MULAW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULAW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_MULAW})
-var sOutputFormat_ALAW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALAW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_ALAW})
-var s_OutputS3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputS3BucketName, Type: smithy.ShapeTypeString, Ext: &e_OutputS3BucketName})
-var s_OutputS3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputS3KeyPrefix, Type: smithy.ShapeTypeString, Ext: &e_OutputS3KeyPrefix})
-var s_OutputUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputUri, Type: smithy.ShapeTypeString, Ext: &e_OutputUri})
-var sQuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQuotaCode, Members: &mQuotaCode, Type: smithy.ShapeTypeEnum, Ext: &eQuotaCode})
-var sQuotaCode_INPUT_STREAM_INBOUND_EVENT_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INPUT_STREAM_INBOUND_EVENT_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQuotaCode_INPUT_STREAM_INBOUND_EVENT_TIMEOUT})
-var sQuotaCode_INPUT_STREAM_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INPUT_STREAM_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQuotaCode_INPUT_STREAM_TIMEOUT})
-var sQuotaCode_CUSTOM_VOICE_MAX_COUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_VOICE_MAX_COUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQuotaCode_CUSTOM_VOICE_MAX_COUNT})
-var sRecording = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecording, Members: &mRecording, Type: smithy.ShapeTypeStructure, Ext: &eRecording})
-var sRecording_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iAudioFormat, Members: &mAudioFormat, Type: smithy.ShapeTypeEnum, Ext: &eRecording_Format})
-var sRecording_Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Data", ID: &iRecordingData, Members: &mRecordingData, Type: smithy.ShapeTypeStructure, Ext: &eRecording_Data})
-var s_RecordingBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordingBytes, Traits: &t23, Type: smithy.ShapeTypeBlob, Ext: &e_RecordingBytes})
-var sRecordingData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordingData, Members: &mRecordingData, Type: smithy.ShapeTypeStructure, Ext: &eRecordingData})
-var sRecordingData_S3Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Url", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eRecordingData_S3Url})
-var sRecordingData_Bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bytes", ID: &i_RecordingBytes, Traits: &t22, Type: smithy.ShapeTypeBlob, Ext: &eRecordingData_Bytes})
-var s_RecordingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordingList, Members: &m_RecordingList, Type: smithy.ShapeTypeList, Ext: &e_RecordingList})
-var s_RecordingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecording, Members: &mRecording, Type: smithy.ShapeTypeStructure, Ext: &e_RecordingList_member})
-var s_RequestCharacters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestCharacters, Type: smithy.ShapeTypeInteger, Ext: &e_RequestCharacters})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundException_resourceType})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_LEXICON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LEXICON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_LEXICON})
-var sResourceType_VOICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_VOICE})
-var s_S3Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &e_S3Url})
-var s_SampleRate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampleRate, Type: smithy.ShapeTypeString, Ext: &e_SampleRate})
-var sServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceCode, Members: &mServiceCode, Type: smithy.ShapeTypeEnum, Ext: &eServiceCode})
-var sServiceCode_POLLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceCode_POLLY})
-var s_ServiceErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ServiceErrorMessage})
-var sServiceFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceFailureException, Members: &mServiceFailureException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eServiceFailureException})
-var sServiceFailureException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceFailureException_message})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &iQuotaCode, Members: &mQuotaCode, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaExceededException_quotaCode})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &iServiceCode, Members: &mServiceCode, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaExceededException_serviceCode})
-var s_Size = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Size, Type: smithy.ShapeTypeInteger, Ext: &e_Size})
-var s_SnsTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnsTopicArn, Type: smithy.ShapeTypeString, Ext: &e_SnsTopicArn})
-var sSpeechMarkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpeechMarkType, Members: &mSpeechMarkType, Type: smithy.ShapeTypeEnum, Ext: &eSpeechMarkType})
-var sSpeechMarkType_SENTENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENTENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpeechMarkType_SENTENCE})
-var sSpeechMarkType_SSML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpeechMarkType_SSML})
-var sSpeechMarkType_VISEME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VISEME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpeechMarkType_VISEME})
-var sSpeechMarkType_WORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpeechMarkType_WORD})
-var s_SpeechMarkTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpeechMarkTypeList, Members: &m_SpeechMarkTypeList, Type: smithy.ShapeTypeList, Ext: &e_SpeechMarkTypeList})
-var s_SpeechMarkTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSpeechMarkType, Members: &mSpeechMarkType, Type: smithy.ShapeTypeEnum, Ext: &e_SpeechMarkTypeList_member})
-var sSsmlMarksNotSupportedForTextTypeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSsmlMarksNotSupportedForTextTypeException, Members: &mSsmlMarksNotSupportedForTextTypeException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eSsmlMarksNotSupportedForTextTypeException})
-var sSsmlMarksNotSupportedForTextTypeException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eSsmlMarksNotSupportedForTextTypeException_message})
-var sStartSpeechSynthesisStreamActionStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeechSynthesisStreamActionStream, Members: &mStartSpeechSynthesisStreamActionStream, Traits: &t19, Type: smithy.ShapeTypeUnion, Ext: &eStartSpeechSynthesisStreamActionStream})
-var sStartSpeechSynthesisStreamActionStream_TextEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextEvent", ID: &iTextEvent, Members: &mTextEvent, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisStreamActionStream_TextEvent})
-var sStartSpeechSynthesisStreamActionStream_CloseStreamEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloseStreamEvent", ID: &iCloseStreamEvent, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisStreamActionStream_CloseStreamEvent})
-var sStartSpeechSynthesisStreamEventStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeechSynthesisStreamEventStream, Members: &mStartSpeechSynthesisStreamEventStream, Traits: &t19, Type: smithy.ShapeTypeUnion, Ext: &eStartSpeechSynthesisStreamEventStream})
-var sStartSpeechSynthesisStreamEventStream_AudioEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AudioEvent", ID: &iAudioEvent, Members: &mAudioEvent, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisStreamEventStream_AudioEvent})
-var sStartSpeechSynthesisStreamEventStream_StreamClosedEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamClosedEvent", ID: &iStreamClosedEvent, Members: &mStreamClosedEvent, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisStreamEventStream_StreamClosedEvent})
-var sStartSpeechSynthesisStreamEventStream_ValidationException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationException", ID: &iValidationException, Members: &mValidationException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisStreamEventStream_ValidationException})
-var sStartSpeechSynthesisStreamEventStream_ServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceQuotaExceededException", ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisStreamEventStream_ServiceQuotaExceededException})
-var sStartSpeechSynthesisStreamEventStream_ServiceFailureException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceFailureException", ID: &iServiceFailureException, Members: &mServiceFailureException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisStreamEventStream_ServiceFailureException})
-var sStartSpeechSynthesisStreamEventStream_ThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThrottlingException", ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisStreamEventStream_ThrottlingException})
-var s_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &e_StatusReason})
-var sStreamClosedEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamClosedEvent, Members: &mStreamClosedEvent, Type: smithy.ShapeTypeStructure, Ext: &eStreamClosedEvent})
-var sStreamClosedEvent_RequestCharacters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCharacters", ID: &i_RequestCharacters, Type: smithy.ShapeTypeInteger, Ext: &eStreamClosedEvent_RequestCharacters})
-var sSynthesisTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSynthesisTask, Members: &mSynthesisTask, Type: smithy.ShapeTypeStructure, Ext: &eSynthesisTask})
-var sSynthesisTask_Engine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Engine", ID: &iEngine, Members: &mEngine, Type: smithy.ShapeTypeEnum, Ext: &eSynthesisTask_Engine})
-var sSynthesisTask_TaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskId", ID: &i_TaskId, Type: smithy.ShapeTypeString, Ext: &eSynthesisTask_TaskId})
-var sSynthesisTask_TaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskStatus", ID: &iTaskStatus, Members: &mTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eSynthesisTask_TaskStatus})
-var sSynthesisTask_TaskStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskStatusReason", ID: &i_TaskStatusReason, Type: smithy.ShapeTypeString, Ext: &eSynthesisTask_TaskStatusReason})
-var sSynthesisTask_OutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputUri", ID: &i_OutputUri, Type: smithy.ShapeTypeString, Ext: &eSynthesisTask_OutputUri})
-var sSynthesisTask_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eSynthesisTask_CreationTime})
-var sSynthesisTask_RequestCharacters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCharacters", ID: &i_RequestCharacters, Type: smithy.ShapeTypeInteger, Ext: &eSynthesisTask_RequestCharacters})
-var sSynthesisTask_SnsTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArn", ID: &i_SnsTopicArn, Type: smithy.ShapeTypeString, Ext: &eSynthesisTask_SnsTopicArn})
-var sSynthesisTask_LexiconNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LexiconNames", ID: &i_LexiconNameList, Members: &m_LexiconNameList, Type: smithy.ShapeTypeList, Ext: &eSynthesisTask_LexiconNames})
-var sSynthesisTask_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormat", ID: &iOutputFormat, Members: &mOutputFormat, Type: smithy.ShapeTypeEnum, Ext: &eSynthesisTask_OutputFormat})
-var sSynthesisTask_SampleRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleRate", ID: &i_SampleRate, Type: smithy.ShapeTypeString, Ext: &eSynthesisTask_SampleRate})
-var sSynthesisTask_SpeechMarkTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeechMarkTypes", ID: &i_SpeechMarkTypeList, Members: &m_SpeechMarkTypeList, Type: smithy.ShapeTypeList, Ext: &eSynthesisTask_SpeechMarkTypes})
-var sSynthesisTask_TextType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextType", ID: &iTextType, Members: &mTextType, Type: smithy.ShapeTypeEnum, Ext: &eSynthesisTask_TextType})
-var sSynthesisTask_VoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceId", ID: &iVoiceId, Members: &mVoiceId, Type: smithy.ShapeTypeEnum, Ext: &eSynthesisTask_VoiceId})
-var sSynthesisTask_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eSynthesisTask_LanguageCode})
-var sSynthesisTaskNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSynthesisTaskNotFoundException, Members: &mSynthesisTaskNotFoundException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eSynthesisTaskNotFoundException})
-var sSynthesisTaskNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eSynthesisTaskNotFoundException_message})
-var s_SynthesisTasks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SynthesisTasks, Members: &m_SynthesisTasks, Type: smithy.ShapeTypeList, Ext: &e_SynthesisTasks})
-var s_SynthesisTasks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSynthesisTask, Members: &mSynthesisTask, Type: smithy.ShapeTypeStructure, Ext: &e_SynthesisTasks_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TaskId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskId, Type: smithy.ShapeTypeString, Ext: &e_TaskId})
-var sTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskStatus, Members: &mTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaskStatus})
-var sTaskStatus_SCHEDULED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCHEDULED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_SCHEDULED})
-var sTaskStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_IN_PROGRESS})
-var sTaskStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_COMPLETED})
-var sTaskStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_FAILED})
-var s_TaskStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskStatusReason, Type: smithy.ShapeTypeString, Ext: &e_TaskStatusReason})
-var s_TermsAccepted = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TermsAccepted, Type: smithy.ShapeTypeBoolean, Ext: &e_TermsAccepted})
-var s_Text = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Text, Type: smithy.ShapeTypeString, Ext: &e_Text})
-var sTextEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextEvent, Members: &mTextEvent, Type: smithy.ShapeTypeStructure, Ext: &eTextEvent})
-var sTextEvent_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_Text, Type: smithy.ShapeTypeString, Ext: &eTextEvent_Text})
-var sTextEvent_TextType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextType", ID: &iTextType, Members: &mTextType, Type: smithy.ShapeTypeEnum, Ext: &eTextEvent_TextType})
-var sTextEvent_FlushStreamConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FlushStreamConfiguration", ID: &iFlushStreamConfiguration, Members: &mFlushStreamConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTextEvent_FlushStreamConfiguration})
-var sTextLengthExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextLengthExceededException, Members: &mTextLengthExceededException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eTextLengthExceededException})
-var sTextLengthExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTextLengthExceededException_message})
-var sTextType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextType, Members: &mTextType, Type: smithy.ShapeTypeEnum, Ext: &eTextType})
-var sTextType_SSML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTextType_SSML})
-var sTextType_TEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTextType_TEXT})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AvailabilityErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_throttlingReasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttlingReasons", ID: &i_ThrottlingReasonList, Members: &m_ThrottlingReasonList, Type: smithy.ShapeTypeList, Ext: &eThrottlingException_throttlingReasons})
-var sThrottlingReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingReason, Members: &mThrottlingReason, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingReason})
-var sThrottlingReason_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_CoralAvailabilityThrottlingReason, Type: smithy.ShapeTypeString, Ext: &eThrottlingReason_reason})
-var sThrottlingReason_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_CoralAvailabilityThrottledResource, Type: smithy.ShapeTypeString, Ext: &eThrottlingReason_resource})
-var s_ThrottlingReasonList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThrottlingReasonList, Members: &m_ThrottlingReasonList, Type: smithy.ShapeTypeList, Ext: &e_ThrottlingReasonList})
-var s_ThrottlingReasonList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iThrottlingReason, Members: &mThrottlingReason, Type: smithy.ShapeTypeStructure, Ext: &e_ThrottlingReasonList_member})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_message})
-var sUnsupportedPlsAlphabetException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedPlsAlphabetException, Members: &mUnsupportedPlsAlphabetException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedPlsAlphabetException})
-var sUnsupportedPlsAlphabetException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedPlsAlphabetException_message})
-var sUnsupportedPlsLanguageException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedPlsLanguageException, Members: &mUnsupportedPlsLanguageException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedPlsLanguageException})
-var sUnsupportedPlsLanguageException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedPlsLanguageException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fields})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ValidationExceptionFieldName, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ValidationExceptionFieldMessage, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionFieldMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldMessage, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionFieldMessage})
-var s_ValidationExceptionFieldName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldName, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionFieldName})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNSUPPORTED_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNSUPPORTED_OPERATION})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sValidationExceptionReason_INVALID_INBOUND_EVENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_INBOUND_EVENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_INBOUND_EVENT})
-var sValidationExceptionReason_KMS_KEY_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_KEY_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_KMS_KEY_NOT_FOUND})
-var sValidationExceptionReason_KMS_KEY_UNUSABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_KEY_UNUSABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_KMS_KEY_UNUSABLE})
-var sVoice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoice, Members: &mVoice, Type: smithy.ShapeTypeStructure, Ext: &eVoice})
-var sVoice_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_VoiceArn, Type: smithy.ShapeTypeString, Ext: &eVoice_Arn})
-var sVoice_Gender = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gender", ID: &iGender, Members: &mGender, Type: smithy.ShapeTypeEnum, Ext: &eVoice_Gender})
-var sVoice_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &iVoiceId, Members: &mVoiceId, Type: smithy.ShapeTypeEnum, Ext: &eVoice_Id})
-var sVoice_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eVoice_LanguageCode})
-var sVoice_LanguageName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageName", ID: &i_LanguageName, Type: smithy.ShapeTypeString, Ext: &eVoice_LanguageName})
-var sVoice_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceName, Type: smithy.ShapeTypeString, Ext: &eVoice_Name})
-var sVoice_Origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origin", ID: &iVoiceOrigin, Members: &mVoiceOrigin, Type: smithy.ShapeTypeEnum, Ext: &eVoice_Origin})
-var sVoice_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iVoiceStatus, Members: &mVoiceStatus, Type: smithy.ShapeTypeEnum, Ext: &eVoice_Status})
-var sVoice_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eVoice_StatusReason})
-var sVoice_AdditionalLanguageCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalLanguageCodes", ID: &i_LanguageCodeList, Members: &m_LanguageCodeList, Type: smithy.ShapeTypeList, Ext: &eVoice_AdditionalLanguageCodes})
-var sVoice_SupportedEngines = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedEngines", ID: &i_EngineList, Members: &m_EngineList, Type: smithy.ShapeTypeList, Ext: &eVoice_SupportedEngines})
-var sVoice_VoiceCreationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceCreationData", ID: &iVoiceCreationData, Members: &mVoiceCreationData, Type: smithy.ShapeTypeStructure, Ext: &eVoice_VoiceCreationData})
-var sVoice_CustomerManagedEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerManagedEncryption", ID: &iCustomerManagedEncryption, Members: &mCustomerManagedEncryption, Type: smithy.ShapeTypeStructure, Ext: &eVoice_CustomerManagedEncryption})
-var sVoice_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eVoice_CreationTime})
-var s_VoiceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceArn, Type: smithy.ShapeTypeString, Ext: &e_VoiceArn})
-var sVoiceCreationData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceCreationData, Members: &mVoiceCreationData, Type: smithy.ShapeTypeStructure, Ext: &eVoiceCreationData})
-var sVoiceCreationData_Recordings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recordings", ID: &i_RecordingList, Members: &m_RecordingList, Type: smithy.ShapeTypeList, Ext: &eVoiceCreationData_Recordings})
-var sVoiceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceId, Members: &mVoiceId, Type: smithy.ShapeTypeEnum, Ext: &eVoiceId})
-var sVoiceId_Aditi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aditi", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Aditi})
-var sVoiceId_Amy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Amy", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Amy})
-var sVoiceId_Astrid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Astrid", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Astrid})
-var sVoiceId_Bianca = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bianca", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Bianca})
-var sVoiceId_Brian = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Brian", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Brian})
-var sVoiceId_Camila = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Camila", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Camila})
-var sVoiceId_Carla = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Carla", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Carla})
-var sVoiceId_Carmen = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Carmen", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Carmen})
-var sVoiceId_Celine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Celine", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Celine})
-var sVoiceId_Chantal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Chantal", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Chantal})
-var sVoiceId_Conchita = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Conchita", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Conchita})
-var sVoiceId_Cristiano = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cristiano", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Cristiano})
-var sVoiceId_Dora = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dora", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Dora})
-var sVoiceId_Emma = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Emma", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Emma})
-var sVoiceId_Enrique = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enrique", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Enrique})
-var sVoiceId_Ewa = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ewa", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Ewa})
-var sVoiceId_Filiz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filiz", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Filiz})
-var sVoiceId_Gabrielle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gabrielle", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Gabrielle})
-var sVoiceId_Geraint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geraint", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Geraint})
-var sVoiceId_Giorgio = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Giorgio", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Giorgio})
-var sVoiceId_Gwyneth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gwyneth", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Gwyneth})
-var sVoiceId_Hans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hans", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Hans})
-var sVoiceId_Ines = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ines", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Ines})
-var sVoiceId_Ivy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ivy", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Ivy})
-var sVoiceId_Jacek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Jacek", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Jacek})
-var sVoiceId_Jan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Jan", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Jan})
-var sVoiceId_Joanna = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Joanna", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Joanna})
-var sVoiceId_Joey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Joey", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Joey})
-var sVoiceId_Justin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Justin", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Justin})
-var sVoiceId_Karl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Karl", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Karl})
-var sVoiceId_Kendra = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kendra", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Kendra})
-var sVoiceId_Kevin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kevin", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Kevin})
-var sVoiceId_Kimberly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kimberly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Kimberly})
-var sVoiceId_Lea = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Lea", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Lea})
-var sVoiceId_Liv = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Liv", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Liv})
-var sVoiceId_Lotte = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Lotte", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Lotte})
-var sVoiceId_Lucia = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Lucia", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Lucia})
-var sVoiceId_Lupe = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Lupe", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Lupe})
-var sVoiceId_Mads = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mads", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Mads})
-var sVoiceId_Maja = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Maja", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Maja})
-var sVoiceId_Marlene = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marlene", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Marlene})
-var sVoiceId_Mathieu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mathieu", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Mathieu})
-var sVoiceId_Matthew = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Matthew", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Matthew})
-var sVoiceId_Maxim = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Maxim", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Maxim})
-var sVoiceId_Mia = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mia", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Mia})
-var sVoiceId_Miguel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Miguel", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Miguel})
-var sVoiceId_Mizuki = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mizuki", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Mizuki})
-var sVoiceId_Naja = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Naja", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Naja})
-var sVoiceId_Nicole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nicole", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Nicole})
-var sVoiceId_Olivia = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Olivia", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Olivia})
-var sVoiceId_Penelope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Penelope", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Penelope})
-var sVoiceId_Raveena = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Raveena", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Raveena})
-var sVoiceId_Ricardo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ricardo", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Ricardo})
-var sVoiceId_Ruben = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ruben", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Ruben})
-var sVoiceId_Russell = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Russell", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Russell})
-var sVoiceId_Salli = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Salli", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Salli})
-var sVoiceId_Seoyeon = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Seoyeon", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Seoyeon})
-var sVoiceId_Takumi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Takumi", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Takumi})
-var sVoiceId_Tatyana = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tatyana", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Tatyana})
-var sVoiceId_Vicki = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Vicki", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Vicki})
-var sVoiceId_Vitoria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Vitoria", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Vitoria})
-var sVoiceId_Zeina = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Zeina", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Zeina})
-var sVoiceId_Zhiyu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Zhiyu", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Zhiyu})
-var sVoiceId_Aria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aria", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Aria})
-var sVoiceId_Ayanda = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ayanda", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Ayanda})
-var sVoiceId_Arlet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arlet", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Arlet})
-var sVoiceId_Hannah = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hannah", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Hannah})
-var sVoiceId_Arthur = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arthur", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Arthur})
-var sVoiceId_Daniel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Daniel", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Daniel})
-var sVoiceId_Liam = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Liam", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Liam})
-var sVoiceId_Pedro = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pedro", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Pedro})
-var sVoiceId_Kajal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kajal", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Kajal})
-var sVoiceId_Hiujin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hiujin", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Hiujin})
-var sVoiceId_Laura = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Laura", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Laura})
-var sVoiceId_Elin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Elin", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Elin})
-var sVoiceId_Ida = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ida", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Ida})
-var sVoiceId_Suvi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Suvi", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Suvi})
-var sVoiceId_Ola = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ola", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Ola})
-var sVoiceId_Hala = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hala", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Hala})
-var sVoiceId_Andres = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Andres", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Andres})
-var sVoiceId_Sergio = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sergio", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Sergio})
-var sVoiceId_Remi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Remi", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Remi})
-var sVoiceId_Adriano = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Adriano", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Adriano})
-var sVoiceId_Thiago = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Thiago", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Thiago})
-var sVoiceId_Ruth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ruth", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Ruth})
-var sVoiceId_Stephen = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stephen", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Stephen})
-var sVoiceId_Kazuha = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kazuha", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Kazuha})
-var sVoiceId_Tomoko = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tomoko", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Tomoko})
-var sVoiceId_Niamh = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Niamh", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Niamh})
-var sVoiceId_Sofie = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sofie", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Sofie})
-var sVoiceId_Lisa = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Lisa", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Lisa})
-var sVoiceId_Isabelle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Isabelle", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Isabelle})
-var sVoiceId_Zayd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Zayd", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Zayd})
-var sVoiceId_Danielle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Danielle", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Danielle})
-var sVoiceId_Gregory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gregory", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Gregory})
-var sVoiceId_Burcu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Burcu", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Burcu})
-var sVoiceId_Jitka = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Jitka", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Jitka})
-var sVoiceId_Sabrina = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sabrina", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Sabrina})
-var sVoiceId_Jasmine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Jasmine", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Jasmine})
-var sVoiceId_Jihye = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Jihye", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Jihye})
-var sVoiceId_Ambre = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ambre", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Ambre})
-var sVoiceId_Beatrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Beatrice", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Beatrice})
-var sVoiceId_Florian = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Florian", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Florian})
-var sVoiceId_Lennart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Lennart", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Lennart})
-var sVoiceId_Lorenzo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Lorenzo", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Lorenzo})
-var sVoiceId_Tiffany = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tiffany", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Tiffany})
-var sVoiceId_Arjun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arjun", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Arjun})
-var sVoiceId_Carlos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Carlos", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Carlos})
-var sVoiceId_Carolina = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Carolina", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Carolina})
-var sVoiceId_Curtis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Curtis", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Curtis})
-var sVoiceId_Hyunduk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hyunduk", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Hyunduk})
-var sVoiceId_Kenneth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kenneth", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Kenneth})
-var sVoiceId_Kiara = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kiara", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Kiara})
-var sVoiceId_Leo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Leo", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Leo})
-var sVoiceId_Nate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Nate})
-var sVoiceId_Tina = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tina", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceId_Tina})
-var s_VoiceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceList, Members: &m_VoiceList, Type: smithy.ShapeTypeList, Ext: &e_VoiceList})
-var s_VoiceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVoice, Members: &mVoice, Type: smithy.ShapeTypeStructure, Ext: &e_VoiceList_member})
-var s_VoiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceName, Type: smithy.ShapeTypeString, Ext: &e_VoiceName})
-var sVoiceOrigin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceOrigin, Members: &mVoiceOrigin, Type: smithy.ShapeTypeEnum, Ext: &eVoiceOrigin})
-var sVoiceOrigin_AWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceOrigin_AWS})
-var sVoiceOrigin_CUSTOMER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceOrigin_CUSTOMER})
-var sVoiceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceStatus, Members: &mVoiceStatus, Type: smithy.ShapeTypeEnum, Ext: &eVoiceStatus})
-var sVoiceStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceStatus_PENDING})
-var sVoiceStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceStatus_ACTIVE})
-var sVoiceStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceStatus_FAILED})
-var sCreateVoiceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceInput, Members: &mCreateVoiceInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceInput})
-var sCreateVoiceInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CustomVoiceName, Type: smithy.ShapeTypeString, Ext: &eCreateVoiceInput_Name})
-var sCreateVoiceInput_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iCustomVoiceLanguageCode, Members: &mCustomVoiceLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCreateVoiceInput_LanguageCode})
-var sCreateVoiceInput_TermsAccepted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TermsAccepted", ID: &i_TermsAccepted, Type: smithy.ShapeTypeBoolean, Ext: &eCreateVoiceInput_TermsAccepted})
-var sCreateVoiceInput_VoiceCreationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceCreationData", ID: &iVoiceCreationData, Members: &mVoiceCreationData, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceInput_VoiceCreationData})
-var sCreateVoiceInput_CustomerManagedEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerManagedEncryption", ID: &iCustomerManagedEncryption, Members: &mCustomerManagedEncryption, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceInput_CustomerManagedEncryption})
-var sCreateVoiceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateVoiceInput_Tags})
-var sCreateVoiceInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateVoiceInput_ClientToken})
-var sCreateVoiceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceOutput, Members: &mCreateVoiceOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceOutput})
-var sCreateVoiceOutput_Voice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Voice", ID: &iVoice, Members: &mVoice, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceOutput_Voice})
-var sDeleteLexiconInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLexiconInput, Members: &mDeleteLexiconInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLexiconInput})
-var sDeleteLexiconInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_LexiconName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eDeleteLexiconInput_Name})
-var sDeleteLexiconOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLexiconOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLexiconOutput})
-var sDeleteVoiceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceInput, Members: &mDeleteVoiceInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceInput})
-var sDeleteVoiceInput_VoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceId", ID: &i_CustomVoiceId, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceInput_VoiceId})
-var sDeleteVoiceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceOutput})
-var sDescribeVoicesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVoicesInput, Members: &mDescribeVoicesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVoicesInput})
-var sDescribeVoicesInput_Engine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Engine", ID: &iEngine, Members: &mEngine, Traits: &t33, Type: smithy.ShapeTypeEnum, Ext: &eDescribeVoicesInput_Engine})
-var sDescribeVoicesInput_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Traits: &t34, Type: smithy.ShapeTypeEnum, Ext: &eDescribeVoicesInput_LanguageCode})
-var sDescribeVoicesInput_IncludeAdditionalLanguageCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeAdditionalLanguageCodes", ID: &i_IncludeAdditionalLanguageCodes, Traits: &t35, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeVoicesInput_IncludeAdditionalLanguageCodes})
-var sDescribeVoicesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDescribeVoicesInput_NextToken})
-var sDescribeVoicesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVoicesOutput, Members: &mDescribeVoicesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVoicesOutput})
-var sDescribeVoicesOutput_Voices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Voices", ID: &i_VoiceList, Members: &m_VoiceList, Type: smithy.ShapeTypeList, Ext: &eDescribeVoicesOutput_Voices})
-var sDescribeVoicesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeVoicesOutput_NextToken})
-var sGetLexiconInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLexiconInput, Members: &mGetLexiconInput, Type: smithy.ShapeTypeStructure, Ext: &eGetLexiconInput})
-var sGetLexiconInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_LexiconName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetLexiconInput_Name})
-var sGetLexiconOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLexiconOutput, Members: &mGetLexiconOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetLexiconOutput})
-var sGetLexiconOutput_Lexicon = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Lexicon", ID: &iLexicon, Members: &mLexicon, Type: smithy.ShapeTypeStructure, Ext: &eGetLexiconOutput_Lexicon})
-var sGetLexiconOutput_LexiconAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LexiconAttributes", ID: &iLexiconAttributes, Members: &mLexiconAttributes, Type: smithy.ShapeTypeStructure, Ext: &eGetLexiconOutput_LexiconAttributes})
-var sGetSpeechSynthesisTaskInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpeechSynthesisTaskInput, Members: &mGetSpeechSynthesisTaskInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSpeechSynthesisTaskInput})
-var sGetSpeechSynthesisTaskInput_TaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskId", ID: &i_TaskId, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetSpeechSynthesisTaskInput_TaskId})
-var sGetSpeechSynthesisTaskOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpeechSynthesisTaskOutput, Members: &mGetSpeechSynthesisTaskOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSpeechSynthesisTaskOutput})
-var sGetSpeechSynthesisTaskOutput_SynthesisTask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SynthesisTask", ID: &iSynthesisTask, Members: &mSynthesisTask, Type: smithy.ShapeTypeStructure, Ext: &eGetSpeechSynthesisTaskOutput_SynthesisTask})
-var sGetVoiceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceInput, Members: &mGetVoiceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceInput})
-var sGetVoiceInput_VoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceId", ID: &i_CustomVoiceId, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetVoiceInput_VoiceId})
-var sGetVoiceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceOutput, Members: &mGetVoiceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceOutput})
-var sGetVoiceOutput_Voice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Voice", ID: &iVoice, Members: &mVoice, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceOutput_Voice})
-var sListLexiconsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLexiconsInput, Members: &mListLexiconsInput, Type: smithy.ShapeTypeStructure, Ext: &eListLexiconsInput})
-var sListLexiconsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListLexiconsInput_NextToken})
-var sListLexiconsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLexiconsOutput, Members: &mListLexiconsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListLexiconsOutput})
-var sListLexiconsOutput_Lexicons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Lexicons", ID: &i_LexiconDescriptionList, Members: &m_LexiconDescriptionList, Type: smithy.ShapeTypeList, Ext: &eListLexiconsOutput_Lexicons})
-var sListLexiconsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLexiconsOutput_NextToken})
-var sListSpeechSynthesisTasksInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSpeechSynthesisTasksInput, Members: &mListSpeechSynthesisTasksInput, Type: smithy.ShapeTypeStructure, Ext: &eListSpeechSynthesisTasksInput})
-var sListSpeechSynthesisTasksInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t37, Type: smithy.ShapeTypeInteger, Ext: &eListSpeechSynthesisTasksInput_MaxResults})
-var sListSpeechSynthesisTasksInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListSpeechSynthesisTasksInput_NextToken})
-var sListSpeechSynthesisTasksInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTaskStatus, Members: &mTaskStatus, Traits: &t38, Type: smithy.ShapeTypeEnum, Ext: &eListSpeechSynthesisTasksInput_Status})
-var sListSpeechSynthesisTasksOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSpeechSynthesisTasksOutput, Members: &mListSpeechSynthesisTasksOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSpeechSynthesisTasksOutput})
-var sListSpeechSynthesisTasksOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSpeechSynthesisTasksOutput_NextToken})
-var sListSpeechSynthesisTasksOutput_SynthesisTasks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SynthesisTasks", ID: &i_SynthesisTasks, Members: &m_SynthesisTasks, Type: smithy.ShapeTypeList, Ext: &eListSpeechSynthesisTasksOutput_SynthesisTasks})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_ResourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_Tags})
-var sPutLexiconInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLexiconInput, Members: &mPutLexiconInput, Type: smithy.ShapeTypeStructure, Ext: &ePutLexiconInput})
-var sPutLexiconInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_LexiconName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &ePutLexiconInput_Name})
-var sPutLexiconInput_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_LexiconContent, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePutLexiconInput_Content})
-var sPutLexiconInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &ePutLexiconInput_Tags})
-var sPutLexiconOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLexiconOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutLexiconOutput})
-var sStartSpeechSynthesisStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeechSynthesisStreamInput, Members: &mStartSpeechSynthesisStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisStreamInput})
-var sStartSpeechSynthesisStreamInput_Engine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Engine", ID: &iEngine, Members: &mEngine, Traits: &t40, Type: smithy.ShapeTypeEnum, Ext: &eStartSpeechSynthesisStreamInput_Engine})
-var sStartSpeechSynthesisStreamInput_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Traits: &t41, Type: smithy.ShapeTypeEnum, Ext: &eStartSpeechSynthesisStreamInput_LanguageCode})
-var sStartSpeechSynthesisStreamInput_LexiconNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LexiconNames", ID: &i_LexiconNameList, Members: &m_LexiconNameList, Traits: &t42, Type: smithy.ShapeTypeList, Ext: &eStartSpeechSynthesisStreamInput_LexiconNames})
-var sStartSpeechSynthesisStreamInput_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormat", ID: &iOutputFormat, Members: &mOutputFormat, Traits: &t43, Type: smithy.ShapeTypeEnum, Ext: &eStartSpeechSynthesisStreamInput_OutputFormat})
-var sStartSpeechSynthesisStreamInput_SampleRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleRate", ID: &i_SampleRate, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eStartSpeechSynthesisStreamInput_SampleRate})
-var sStartSpeechSynthesisStreamInput_VoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceId", ID: &iVoiceId, Members: &mVoiceId, Traits: &t45, Type: smithy.ShapeTypeEnum, Ext: &eStartSpeechSynthesisStreamInput_VoiceId})
-var sStartSpeechSynthesisStreamInput_ActionStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionStream", ID: &iStartSpeechSynthesisStreamActionStream, Members: &mStartSpeechSynthesisStreamActionStream, Traits: &t46, Type: smithy.ShapeTypeUnion, Ext: &eStartSpeechSynthesisStreamInput_ActionStream})
-var sStartSpeechSynthesisStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeechSynthesisStreamOutput, Members: &mStartSpeechSynthesisStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisStreamOutput})
-var sStartSpeechSynthesisStreamOutput_EventStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventStream", ID: &iStartSpeechSynthesisStreamEventStream, Members: &mStartSpeechSynthesisStreamEventStream, Traits: &t46, Type: smithy.ShapeTypeUnion, Ext: &eStartSpeechSynthesisStreamOutput_EventStream})
-var sStartSpeechSynthesisTaskInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeechSynthesisTaskInput, Members: &mStartSpeechSynthesisTaskInput, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisTaskInput})
-var sStartSpeechSynthesisTaskInput_Engine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Engine", ID: &iEngine, Members: &mEngine, Type: smithy.ShapeTypeEnum, Ext: &eStartSpeechSynthesisTaskInput_Engine})
-var sStartSpeechSynthesisTaskInput_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eStartSpeechSynthesisTaskInput_LanguageCode})
-var sStartSpeechSynthesisTaskInput_LexiconNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LexiconNames", ID: &i_LexiconNameList, Members: &m_LexiconNameList, Type: smithy.ShapeTypeList, Ext: &eStartSpeechSynthesisTaskInput_LexiconNames})
-var sStartSpeechSynthesisTaskInput_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormat", ID: &iOutputFormat, Members: &mOutputFormat, Type: smithy.ShapeTypeEnum, Ext: &eStartSpeechSynthesisTaskInput_OutputFormat})
-var sStartSpeechSynthesisTaskInput_OutputS3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputS3BucketName", ID: &i_OutputS3BucketName, Type: smithy.ShapeTypeString, Ext: &eStartSpeechSynthesisTaskInput_OutputS3BucketName})
-var sStartSpeechSynthesisTaskInput_OutputS3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputS3KeyPrefix", ID: &i_OutputS3KeyPrefix, Type: smithy.ShapeTypeString, Ext: &eStartSpeechSynthesisTaskInput_OutputS3KeyPrefix})
-var sStartSpeechSynthesisTaskInput_SampleRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleRate", ID: &i_SampleRate, Type: smithy.ShapeTypeString, Ext: &eStartSpeechSynthesisTaskInput_SampleRate})
-var sStartSpeechSynthesisTaskInput_SnsTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArn", ID: &i_SnsTopicArn, Type: smithy.ShapeTypeString, Ext: &eStartSpeechSynthesisTaskInput_SnsTopicArn})
-var sStartSpeechSynthesisTaskInput_SpeechMarkTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeechMarkTypes", ID: &i_SpeechMarkTypeList, Members: &m_SpeechMarkTypeList, Type: smithy.ShapeTypeList, Ext: &eStartSpeechSynthesisTaskInput_SpeechMarkTypes})
-var sStartSpeechSynthesisTaskInput_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_Text, Type: smithy.ShapeTypeString, Ext: &eStartSpeechSynthesisTaskInput_Text})
-var sStartSpeechSynthesisTaskInput_TextType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextType", ID: &iTextType, Members: &mTextType, Type: smithy.ShapeTypeEnum, Ext: &eStartSpeechSynthesisTaskInput_TextType})
-var sStartSpeechSynthesisTaskInput_VoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceId", ID: &iVoiceId, Members: &mVoiceId, Type: smithy.ShapeTypeEnum, Ext: &eStartSpeechSynthesisTaskInput_VoiceId})
-var sStartSpeechSynthesisTaskOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeechSynthesisTaskOutput, Members: &mStartSpeechSynthesisTaskOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisTaskOutput})
-var sStartSpeechSynthesisTaskOutput_SynthesisTask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SynthesisTask", ID: &iSynthesisTask, Members: &mSynthesisTask, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeechSynthesisTaskOutput_SynthesisTask})
-var sSynthesizeSpeechInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSynthesizeSpeechInput, Members: &mSynthesizeSpeechInput, Type: smithy.ShapeTypeStructure, Ext: &eSynthesizeSpeechInput})
-var sSynthesizeSpeechInput_Engine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Engine", ID: &iEngine, Members: &mEngine, Type: smithy.ShapeTypeEnum, Ext: &eSynthesizeSpeechInput_Engine})
-var sSynthesizeSpeechInput_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eSynthesizeSpeechInput_LanguageCode})
-var sSynthesizeSpeechInput_LexiconNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LexiconNames", ID: &i_LexiconNameList, Members: &m_LexiconNameList, Type: smithy.ShapeTypeList, Ext: &eSynthesizeSpeechInput_LexiconNames})
-var sSynthesizeSpeechInput_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormat", ID: &iOutputFormat, Members: &mOutputFormat, Type: smithy.ShapeTypeEnum, Ext: &eSynthesizeSpeechInput_OutputFormat})
-var sSynthesizeSpeechInput_SampleRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleRate", ID: &i_SampleRate, Type: smithy.ShapeTypeString, Ext: &eSynthesizeSpeechInput_SampleRate})
-var sSynthesizeSpeechInput_SpeechMarkTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeechMarkTypes", ID: &i_SpeechMarkTypeList, Members: &m_SpeechMarkTypeList, Type: smithy.ShapeTypeList, Ext: &eSynthesizeSpeechInput_SpeechMarkTypes})
-var sSynthesizeSpeechInput_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_Text, Type: smithy.ShapeTypeString, Ext: &eSynthesizeSpeechInput_Text})
-var sSynthesizeSpeechInput_TextType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextType", ID: &iTextType, Members: &mTextType, Type: smithy.ShapeTypeEnum, Ext: &eSynthesizeSpeechInput_TextType})
-var sSynthesizeSpeechInput_VoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceId", ID: &iVoiceId, Members: &mVoiceId, Type: smithy.ShapeTypeEnum, Ext: &eSynthesizeSpeechInput_VoiceId})
-var sSynthesizeSpeechOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSynthesizeSpeechOutput, Members: &mSynthesizeSpeechOutput, Type: smithy.ShapeTypeStructure, Ext: &eSynthesizeSpeechOutput})
-var sSynthesizeSpeechOutput_AudioStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AudioStream", ID: &i_AudioStream, Traits: &t46, Type: smithy.ShapeTypeBlob, Ext: &eSynthesizeSpeechOutput_AudioStream})
-var sSynthesizeSpeechOutput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_ContentType, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eSynthesizeSpeechOutput_ContentType})
-var sSynthesizeSpeechOutput_RequestCharacters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCharacters", ID: &i_RequestCharacters, Traits: &t48, Type: smithy.ShapeTypeInteger, Ext: &eSynthesizeSpeechOutput_RequestCharacters})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_ResourceArn})
-var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_Tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_ResourceArn})
-var sUntagResourceInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_TagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-
-var CreateVoice = &sCreateVoice
-
-var DeleteLexicon = &sDeleteLexicon
-
-var DeleteVoice = &sDeleteVoice
-
-var DescribeVoices = &sDescribeVoices
-
-var GetLexicon = &sGetLexicon
-
-var GetSpeechSynthesisTask = &sGetSpeechSynthesisTask
-
-var GetVoice = &sGetVoice
-
-var ListLexicons = &sListLexicons
-
-var ListSpeechSynthesisTasks = &sListSpeechSynthesisTasks
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutLexicon = &sPutLexicon
-
-var StartSpeechSynthesisStream = &sStartSpeechSynthesisStream
-
-var StartSpeechSynthesisTask = &sStartSpeechSynthesisTask
-
-var SynthesizeSpeech = &sSynthesizeSpeech
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _Parrot_v1 = &s_Parrot_v1
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _Alphabet = &s_Alphabet
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var _AudioChunk = &s_AudioChunk
-
-var AudioEvent = &sAudioEvent
-var AudioEvent_AudioChunk = &sAudioEvent_AudioChunk
-
-var AudioFormat = &sAudioFormat
-var AudioFormat_WAV = &sAudioFormat_WAV
-var AudioFormat_FLAC = &sAudioFormat_FLAC
-var AudioFormat_OGG_VORBIS = &sAudioFormat_OGG_VORBIS
-var AudioFormat_MP3 = &sAudioFormat_MP3
-
-var _AudioStream = &s_AudioStream
-
-var _AvailabilityErrorMessage = &s_AvailabilityErrorMessage
-
-var _ClientToken = &s_ClientToken
-
-var CloseStreamEvent = &sCloseStreamEvent
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _ContentType = &s_ContentType
-
-var _CoralAvailabilityThrottledResource = &s_CoralAvailabilityThrottledResource
-
-var _CoralAvailabilityThrottlingReason = &s_CoralAvailabilityThrottlingReason
-
-var CustomerManagedEncryption = &sCustomerManagedEncryption
-var CustomerManagedEncryption_KmsKeyArn = &sCustomerManagedEncryption_KmsKeyArn
-var CustomerManagedEncryption_EncryptionContext = &sCustomerManagedEncryption_EncryptionContext
-
-var _CustomVoiceId = &s_CustomVoiceId
-
-var CustomVoiceLanguageCode = &sCustomVoiceLanguageCode
-var CustomVoiceLanguageCode_DE_DE = &sCustomVoiceLanguageCode_DE_DE
-var CustomVoiceLanguageCode_EN_US = &sCustomVoiceLanguageCode_EN_US
-var CustomVoiceLanguageCode_ES_US = &sCustomVoiceLanguageCode_ES_US
-var CustomVoiceLanguageCode_FR_FR = &sCustomVoiceLanguageCode_FR_FR
-var CustomVoiceLanguageCode_HI_IN = &sCustomVoiceLanguageCode_HI_IN
-var CustomVoiceLanguageCode_IT_IT = &sCustomVoiceLanguageCode_IT_IT
-var CustomVoiceLanguageCode_PT_BR = &sCustomVoiceLanguageCode_PT_BR
-
-var _CustomVoiceName = &s_CustomVoiceName
-
-var _DateTime = &s_DateTime
-
-var _EncryptionContext = &s_EncryptionContext
-var _EncryptionContext_key = &s_EncryptionContext_key
-var _EncryptionContext_value = &s_EncryptionContext_value
-
-var _EncryptionContextKey = &s_EncryptionContextKey
-
-var _EncryptionContextValue = &s_EncryptionContextValue
-
-var Engine = &sEngine
-var Engine_STANDARD = &sEngine_STANDARD
-var Engine_NEURAL = &sEngine_NEURAL
-var Engine_LONG_FORM = &sEngine_LONG_FORM
-var Engine_GENERATIVE = &sEngine_GENERATIVE
-
-var _EngineList = &s_EngineList
-var _EngineList_member = &s_EngineList_member
-
-var EngineNotSupportedException = &sEngineNotSupportedException
-var EngineNotSupportedException_message = &sEngineNotSupportedException_message
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var FlushStreamConfiguration = &sFlushStreamConfiguration
-var FlushStreamConfiguration_Force = &sFlushStreamConfiguration_Force
-
-var _Force = &s_Force
-
-var Gender = &sGender
-var Gender_Female = &sGender_Female
-var Gender_Male = &sGender_Male
-
-var _IncludeAdditionalLanguageCodes = &s_IncludeAdditionalLanguageCodes
-
-var InvalidLexiconException = &sInvalidLexiconException
-var InvalidLexiconException_message = &sInvalidLexiconException_message
-
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_message = &sInvalidNextTokenException_message
-
-var InvalidS3BucketException = &sInvalidS3BucketException
-var InvalidS3BucketException_message = &sInvalidS3BucketException_message
-
-var InvalidS3KeyException = &sInvalidS3KeyException
-var InvalidS3KeyException_message = &sInvalidS3KeyException_message
-
-var InvalidSampleRateException = &sInvalidSampleRateException
-var InvalidSampleRateException_message = &sInvalidSampleRateException_message
-
-var InvalidSnsTopicArnException = &sInvalidSnsTopicArnException
-var InvalidSnsTopicArnException_message = &sInvalidSnsTopicArnException_message
-
-var InvalidSsmlException = &sInvalidSsmlException
-var InvalidSsmlException_message = &sInvalidSsmlException_message
-
-var InvalidTagParameterException = &sInvalidTagParameterException
-var InvalidTagParameterException_message = &sInvalidTagParameterException_message
-
-var InvalidTaskIdException = &sInvalidTaskIdException
-var InvalidTaskIdException_message = &sInvalidTaskIdException_message
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var LanguageCode = &sLanguageCode
-var LanguageCode_arb = &sLanguageCode_arb
-var LanguageCode_cmn_CN = &sLanguageCode_cmn_CN
-var LanguageCode_cy_GB = &sLanguageCode_cy_GB
-var LanguageCode_da_DK = &sLanguageCode_da_DK
-var LanguageCode_de_DE = &sLanguageCode_de_DE
-var LanguageCode_en_AU = &sLanguageCode_en_AU
-var LanguageCode_en_GB = &sLanguageCode_en_GB
-var LanguageCode_en_GB_WLS = &sLanguageCode_en_GB_WLS
-var LanguageCode_en_IN = &sLanguageCode_en_IN
-var LanguageCode_en_US = &sLanguageCode_en_US
-var LanguageCode_es_ES = &sLanguageCode_es_ES
-var LanguageCode_es_MX = &sLanguageCode_es_MX
-var LanguageCode_es_US = &sLanguageCode_es_US
-var LanguageCode_fr_CA = &sLanguageCode_fr_CA
-var LanguageCode_fr_FR = &sLanguageCode_fr_FR
-var LanguageCode_is_IS = &sLanguageCode_is_IS
-var LanguageCode_it_IT = &sLanguageCode_it_IT
-var LanguageCode_ja_JP = &sLanguageCode_ja_JP
-var LanguageCode_hi_IN = &sLanguageCode_hi_IN
-var LanguageCode_ko_KR = &sLanguageCode_ko_KR
-var LanguageCode_nb_NO = &sLanguageCode_nb_NO
-var LanguageCode_nl_NL = &sLanguageCode_nl_NL
-var LanguageCode_pl_PL = &sLanguageCode_pl_PL
-var LanguageCode_pt_BR = &sLanguageCode_pt_BR
-var LanguageCode_pt_PT = &sLanguageCode_pt_PT
-var LanguageCode_ro_RO = &sLanguageCode_ro_RO
-var LanguageCode_ru_RU = &sLanguageCode_ru_RU
-var LanguageCode_sv_SE = &sLanguageCode_sv_SE
-var LanguageCode_tr_TR = &sLanguageCode_tr_TR
-var LanguageCode_en_NZ = &sLanguageCode_en_NZ
-var LanguageCode_en_ZA = &sLanguageCode_en_ZA
-var LanguageCode_ca_ES = &sLanguageCode_ca_ES
-var LanguageCode_de_AT = &sLanguageCode_de_AT
-var LanguageCode_yue_CN = &sLanguageCode_yue_CN
-var LanguageCode_ar_AE = &sLanguageCode_ar_AE
-var LanguageCode_fi_FI = &sLanguageCode_fi_FI
-var LanguageCode_en_IE = &sLanguageCode_en_IE
-var LanguageCode_nl_BE = &sLanguageCode_nl_BE
-var LanguageCode_fr_BE = &sLanguageCode_fr_BE
-var LanguageCode_cs_CZ = &sLanguageCode_cs_CZ
-var LanguageCode_de_CH = &sLanguageCode_de_CH
-var LanguageCode_en_SG = &sLanguageCode_en_SG
-
-var _LanguageCodeList = &s_LanguageCodeList
-var _LanguageCodeList_member = &s_LanguageCodeList_member
-
-var _LanguageName = &s_LanguageName
-
-var LanguageNotSupportedException = &sLanguageNotSupportedException
-var LanguageNotSupportedException_message = &sLanguageNotSupportedException_message
-
-var _LastModified = &s_LastModified
-
-var _LexemesCount = &s_LexemesCount
-
-var Lexicon = &sLexicon
-var Lexicon_Content = &sLexicon_Content
-var Lexicon_Name = &sLexicon_Name
-
-var _LexiconArn = &s_LexiconArn
-
-var LexiconAttributes = &sLexiconAttributes
-var LexiconAttributes_Alphabet = &sLexiconAttributes_Alphabet
-var LexiconAttributes_LanguageCode = &sLexiconAttributes_LanguageCode
-var LexiconAttributes_LastModified = &sLexiconAttributes_LastModified
-var LexiconAttributes_LexiconArn = &sLexiconAttributes_LexiconArn
-var LexiconAttributes_LexemesCount = &sLexiconAttributes_LexemesCount
-var LexiconAttributes_Size = &sLexiconAttributes_Size
-
-var _LexiconContent = &s_LexiconContent
-
-var LexiconDescription = &sLexiconDescription
-var LexiconDescription_Name = &sLexiconDescription_Name
-var LexiconDescription_Attributes = &sLexiconDescription_Attributes
-
-var _LexiconDescriptionList = &s_LexiconDescriptionList
-var _LexiconDescriptionList_member = &s_LexiconDescriptionList_member
-
-var _LexiconName = &s_LexiconName
-
-var _LexiconNameList = &s_LexiconNameList
-var _LexiconNameList_member = &s_LexiconNameList_member
-
-var LexiconNotFoundException = &sLexiconNotFoundException
-var LexiconNotFoundException_message = &sLexiconNotFoundException_message
-
-var LexiconSizeExceededException = &sLexiconSizeExceededException
-var LexiconSizeExceededException_message = &sLexiconSizeExceededException_message
-
-var MarksNotSupportedForFormatException = &sMarksNotSupportedForFormatException
-var MarksNotSupportedForFormatException_message = &sMarksNotSupportedForFormatException_message
-
-var MaxLexemeLengthExceededException = &sMaxLexemeLengthExceededException
-var MaxLexemeLengthExceededException_message = &sMaxLexemeLengthExceededException_message
-
-var MaxLexiconsNumberExceededException = &sMaxLexiconsNumberExceededException
-var MaxLexiconsNumberExceededException_message = &sMaxLexiconsNumberExceededException_message
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var OutputFormat = &sOutputFormat
-var OutputFormat_JSON = &sOutputFormat_JSON
-var OutputFormat_MP3 = &sOutputFormat_MP3
-var OutputFormat_OGG_OPUS = &sOutputFormat_OGG_OPUS
-var OutputFormat_OGG_VORBIS = &sOutputFormat_OGG_VORBIS
-var OutputFormat_PCM = &sOutputFormat_PCM
-var OutputFormat_MULAW = &sOutputFormat_MULAW
-var OutputFormat_ALAW = &sOutputFormat_ALAW
-
-var _OutputS3BucketName = &s_OutputS3BucketName
-
-var _OutputS3KeyPrefix = &s_OutputS3KeyPrefix
-
-var _OutputUri = &s_OutputUri
-
-var QuotaCode = &sQuotaCode
-var QuotaCode_INPUT_STREAM_INBOUND_EVENT_TIMEOUT = &sQuotaCode_INPUT_STREAM_INBOUND_EVENT_TIMEOUT
-var QuotaCode_INPUT_STREAM_TIMEOUT = &sQuotaCode_INPUT_STREAM_TIMEOUT
-var QuotaCode_CUSTOM_VOICE_MAX_COUNT = &sQuotaCode_CUSTOM_VOICE_MAX_COUNT
-
-var Recording = &sRecording
-var Recording_Format = &sRecording_Format
-var Recording_Data = &sRecording_Data
-
-var _RecordingBytes = &s_RecordingBytes
-
-var RecordingData = &sRecordingData
-var RecordingData_S3Url = &sRecordingData_S3Url
-var RecordingData_Bytes = &sRecordingData_Bytes
-
-var _RecordingList = &s_RecordingList
-var _RecordingList_member = &s_RecordingList_member
-
-var _RequestCharacters = &s_RequestCharacters
-
-var _ResourceId = &s_ResourceId
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var ResourceType = &sResourceType
-var ResourceType_LEXICON = &sResourceType_LEXICON
-var ResourceType_VOICE = &sResourceType_VOICE
-
-var _S3Url = &s_S3Url
-
-var _SampleRate = &s_SampleRate
-
-var ServiceCode = &sServiceCode
-var ServiceCode_POLLY = &sServiceCode_POLLY
-
-var _ServiceErrorMessage = &s_ServiceErrorMessage
-
-var ServiceFailureException = &sServiceFailureException
-var ServiceFailureException_message = &sServiceFailureException_message
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-
-var _Size = &s_Size
-
-var _SnsTopicArn = &s_SnsTopicArn
-
-var SpeechMarkType = &sSpeechMarkType
-var SpeechMarkType_SENTENCE = &sSpeechMarkType_SENTENCE
-var SpeechMarkType_SSML = &sSpeechMarkType_SSML
-var SpeechMarkType_VISEME = &sSpeechMarkType_VISEME
-var SpeechMarkType_WORD = &sSpeechMarkType_WORD
-
-var _SpeechMarkTypeList = &s_SpeechMarkTypeList
-var _SpeechMarkTypeList_member = &s_SpeechMarkTypeList_member
-
-var SsmlMarksNotSupportedForTextTypeException = &sSsmlMarksNotSupportedForTextTypeException
-var SsmlMarksNotSupportedForTextTypeException_message = &sSsmlMarksNotSupportedForTextTypeException_message
-
-var StartSpeechSynthesisStreamActionStream = &sStartSpeechSynthesisStreamActionStream
-var StartSpeechSynthesisStreamActionStream_TextEvent = &sStartSpeechSynthesisStreamActionStream_TextEvent
-var StartSpeechSynthesisStreamActionStream_CloseStreamEvent = &sStartSpeechSynthesisStreamActionStream_CloseStreamEvent
-
-var StartSpeechSynthesisStreamEventStream = &sStartSpeechSynthesisStreamEventStream
-var StartSpeechSynthesisStreamEventStream_AudioEvent = &sStartSpeechSynthesisStreamEventStream_AudioEvent
-var StartSpeechSynthesisStreamEventStream_StreamClosedEvent = &sStartSpeechSynthesisStreamEventStream_StreamClosedEvent
-var StartSpeechSynthesisStreamEventStream_ValidationException = &sStartSpeechSynthesisStreamEventStream_ValidationException
-var StartSpeechSynthesisStreamEventStream_ServiceQuotaExceededException = &sStartSpeechSynthesisStreamEventStream_ServiceQuotaExceededException
-var StartSpeechSynthesisStreamEventStream_ServiceFailureException = &sStartSpeechSynthesisStreamEventStream_ServiceFailureException
-var StartSpeechSynthesisStreamEventStream_ThrottlingException = &sStartSpeechSynthesisStreamEventStream_ThrottlingException
-
-var _StatusReason = &s_StatusReason
-
-var StreamClosedEvent = &sStreamClosedEvent
-var StreamClosedEvent_RequestCharacters = &sStreamClosedEvent_RequestCharacters
-
-var SynthesisTask = &sSynthesisTask
-var SynthesisTask_Engine = &sSynthesisTask_Engine
-var SynthesisTask_TaskId = &sSynthesisTask_TaskId
-var SynthesisTask_TaskStatus = &sSynthesisTask_TaskStatus
-var SynthesisTask_TaskStatusReason = &sSynthesisTask_TaskStatusReason
-var SynthesisTask_OutputUri = &sSynthesisTask_OutputUri
-var SynthesisTask_CreationTime = &sSynthesisTask_CreationTime
-var SynthesisTask_RequestCharacters = &sSynthesisTask_RequestCharacters
-var SynthesisTask_SnsTopicArn = &sSynthesisTask_SnsTopicArn
-var SynthesisTask_LexiconNames = &sSynthesisTask_LexiconNames
-var SynthesisTask_OutputFormat = &sSynthesisTask_OutputFormat
-var SynthesisTask_SampleRate = &sSynthesisTask_SampleRate
-var SynthesisTask_SpeechMarkTypes = &sSynthesisTask_SpeechMarkTypes
-var SynthesisTask_TextType = &sSynthesisTask_TextType
-var SynthesisTask_VoiceId = &sSynthesisTask_VoiceId
-var SynthesisTask_LanguageCode = &sSynthesisTask_LanguageCode
-
-var SynthesisTaskNotFoundException = &sSynthesisTaskNotFoundException
-var SynthesisTaskNotFoundException_message = &sSynthesisTaskNotFoundException_message
-
-var _SynthesisTasks = &s_SynthesisTasks
-var _SynthesisTasks_member = &s_SynthesisTasks_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var _TaskId = &s_TaskId
-
-var TaskStatus = &sTaskStatus
-var TaskStatus_SCHEDULED = &sTaskStatus_SCHEDULED
-var TaskStatus_IN_PROGRESS = &sTaskStatus_IN_PROGRESS
-var TaskStatus_COMPLETED = &sTaskStatus_COMPLETED
-var TaskStatus_FAILED = &sTaskStatus_FAILED
-
-var _TaskStatusReason = &s_TaskStatusReason
-
-var _TermsAccepted = &s_TermsAccepted
-
-var _Text = &s_Text
-
-var TextEvent = &sTextEvent
-var TextEvent_Text = &sTextEvent_Text
-var TextEvent_TextType = &sTextEvent_TextType
-var TextEvent_FlushStreamConfiguration = &sTextEvent_FlushStreamConfiguration
-
-var TextLengthExceededException = &sTextLengthExceededException
-var TextLengthExceededException_message = &sTextLengthExceededException_message
-
-var TextType = &sTextType
-var TextType_SSML = &sTextType_SSML
-var TextType_TEXT = &sTextType_TEXT
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_throttlingReasons = &sThrottlingException_throttlingReasons
-
-var ThrottlingReason = &sThrottlingReason
-var ThrottlingReason_reason = &sThrottlingReason_reason
-var ThrottlingReason_resource = &sThrottlingReason_resource
-
-var _ThrottlingReasonList = &s_ThrottlingReasonList
-var _ThrottlingReasonList_member = &s_ThrottlingReasonList_member
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_message = &sTooManyTagsException_message
-
-var UnsupportedPlsAlphabetException = &sUnsupportedPlsAlphabetException
-var UnsupportedPlsAlphabetException_message = &sUnsupportedPlsAlphabetException_message
-
-var UnsupportedPlsLanguageException = &sUnsupportedPlsLanguageException
-var UnsupportedPlsLanguageException_message = &sUnsupportedPlsLanguageException_message
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fields = &sValidationException_fields
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionFieldMessage = &s_ValidationExceptionFieldMessage
-
-var _ValidationExceptionFieldName = &s_ValidationExceptionFieldName
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNSUPPORTED_OPERATION = &sValidationExceptionReason_UNSUPPORTED_OPERATION
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-var ValidationExceptionReason_INVALID_INBOUND_EVENT = &sValidationExceptionReason_INVALID_INBOUND_EVENT
-var ValidationExceptionReason_KMS_KEY_NOT_FOUND = &sValidationExceptionReason_KMS_KEY_NOT_FOUND
-var ValidationExceptionReason_KMS_KEY_UNUSABLE = &sValidationExceptionReason_KMS_KEY_UNUSABLE
-
-var Voice = &sVoice
-var Voice_Arn = &sVoice_Arn
-var Voice_Gender = &sVoice_Gender
-var Voice_Id = &sVoice_Id
-var Voice_LanguageCode = &sVoice_LanguageCode
-var Voice_LanguageName = &sVoice_LanguageName
-var Voice_Name = &sVoice_Name
-var Voice_Origin = &sVoice_Origin
-var Voice_Status = &sVoice_Status
-var Voice_StatusReason = &sVoice_StatusReason
-var Voice_AdditionalLanguageCodes = &sVoice_AdditionalLanguageCodes
-var Voice_SupportedEngines = &sVoice_SupportedEngines
-var Voice_VoiceCreationData = &sVoice_VoiceCreationData
-var Voice_CustomerManagedEncryption = &sVoice_CustomerManagedEncryption
-var Voice_CreationTime = &sVoice_CreationTime
-
-var _VoiceArn = &s_VoiceArn
-
-var VoiceCreationData = &sVoiceCreationData
-var VoiceCreationData_Recordings = &sVoiceCreationData_Recordings
-
-var VoiceId = &sVoiceId
-var VoiceId_Aditi = &sVoiceId_Aditi
-var VoiceId_Amy = &sVoiceId_Amy
-var VoiceId_Astrid = &sVoiceId_Astrid
-var VoiceId_Bianca = &sVoiceId_Bianca
-var VoiceId_Brian = &sVoiceId_Brian
-var VoiceId_Camila = &sVoiceId_Camila
-var VoiceId_Carla = &sVoiceId_Carla
-var VoiceId_Carmen = &sVoiceId_Carmen
-var VoiceId_Celine = &sVoiceId_Celine
-var VoiceId_Chantal = &sVoiceId_Chantal
-var VoiceId_Conchita = &sVoiceId_Conchita
-var VoiceId_Cristiano = &sVoiceId_Cristiano
-var VoiceId_Dora = &sVoiceId_Dora
-var VoiceId_Emma = &sVoiceId_Emma
-var VoiceId_Enrique = &sVoiceId_Enrique
-var VoiceId_Ewa = &sVoiceId_Ewa
-var VoiceId_Filiz = &sVoiceId_Filiz
-var VoiceId_Gabrielle = &sVoiceId_Gabrielle
-var VoiceId_Geraint = &sVoiceId_Geraint
-var VoiceId_Giorgio = &sVoiceId_Giorgio
-var VoiceId_Gwyneth = &sVoiceId_Gwyneth
-var VoiceId_Hans = &sVoiceId_Hans
-var VoiceId_Ines = &sVoiceId_Ines
-var VoiceId_Ivy = &sVoiceId_Ivy
-var VoiceId_Jacek = &sVoiceId_Jacek
-var VoiceId_Jan = &sVoiceId_Jan
-var VoiceId_Joanna = &sVoiceId_Joanna
-var VoiceId_Joey = &sVoiceId_Joey
-var VoiceId_Justin = &sVoiceId_Justin
-var VoiceId_Karl = &sVoiceId_Karl
-var VoiceId_Kendra = &sVoiceId_Kendra
-var VoiceId_Kevin = &sVoiceId_Kevin
-var VoiceId_Kimberly = &sVoiceId_Kimberly
-var VoiceId_Lea = &sVoiceId_Lea
-var VoiceId_Liv = &sVoiceId_Liv
-var VoiceId_Lotte = &sVoiceId_Lotte
-var VoiceId_Lucia = &sVoiceId_Lucia
-var VoiceId_Lupe = &sVoiceId_Lupe
-var VoiceId_Mads = &sVoiceId_Mads
-var VoiceId_Maja = &sVoiceId_Maja
-var VoiceId_Marlene = &sVoiceId_Marlene
-var VoiceId_Mathieu = &sVoiceId_Mathieu
-var VoiceId_Matthew = &sVoiceId_Matthew
-var VoiceId_Maxim = &sVoiceId_Maxim
-var VoiceId_Mia = &sVoiceId_Mia
-var VoiceId_Miguel = &sVoiceId_Miguel
-var VoiceId_Mizuki = &sVoiceId_Mizuki
-var VoiceId_Naja = &sVoiceId_Naja
-var VoiceId_Nicole = &sVoiceId_Nicole
-var VoiceId_Olivia = &sVoiceId_Olivia
-var VoiceId_Penelope = &sVoiceId_Penelope
-var VoiceId_Raveena = &sVoiceId_Raveena
-var VoiceId_Ricardo = &sVoiceId_Ricardo
-var VoiceId_Ruben = &sVoiceId_Ruben
-var VoiceId_Russell = &sVoiceId_Russell
-var VoiceId_Salli = &sVoiceId_Salli
-var VoiceId_Seoyeon = &sVoiceId_Seoyeon
-var VoiceId_Takumi = &sVoiceId_Takumi
-var VoiceId_Tatyana = &sVoiceId_Tatyana
-var VoiceId_Vicki = &sVoiceId_Vicki
-var VoiceId_Vitoria = &sVoiceId_Vitoria
-var VoiceId_Zeina = &sVoiceId_Zeina
-var VoiceId_Zhiyu = &sVoiceId_Zhiyu
-var VoiceId_Aria = &sVoiceId_Aria
-var VoiceId_Ayanda = &sVoiceId_Ayanda
-var VoiceId_Arlet = &sVoiceId_Arlet
-var VoiceId_Hannah = &sVoiceId_Hannah
-var VoiceId_Arthur = &sVoiceId_Arthur
-var VoiceId_Daniel = &sVoiceId_Daniel
-var VoiceId_Liam = &sVoiceId_Liam
-var VoiceId_Pedro = &sVoiceId_Pedro
-var VoiceId_Kajal = &sVoiceId_Kajal
-var VoiceId_Hiujin = &sVoiceId_Hiujin
-var VoiceId_Laura = &sVoiceId_Laura
-var VoiceId_Elin = &sVoiceId_Elin
-var VoiceId_Ida = &sVoiceId_Ida
-var VoiceId_Suvi = &sVoiceId_Suvi
-var VoiceId_Ola = &sVoiceId_Ola
-var VoiceId_Hala = &sVoiceId_Hala
-var VoiceId_Andres = &sVoiceId_Andres
-var VoiceId_Sergio = &sVoiceId_Sergio
-var VoiceId_Remi = &sVoiceId_Remi
-var VoiceId_Adriano = &sVoiceId_Adriano
-var VoiceId_Thiago = &sVoiceId_Thiago
-var VoiceId_Ruth = &sVoiceId_Ruth
-var VoiceId_Stephen = &sVoiceId_Stephen
-var VoiceId_Kazuha = &sVoiceId_Kazuha
-var VoiceId_Tomoko = &sVoiceId_Tomoko
-var VoiceId_Niamh = &sVoiceId_Niamh
-var VoiceId_Sofie = &sVoiceId_Sofie
-var VoiceId_Lisa = &sVoiceId_Lisa
-var VoiceId_Isabelle = &sVoiceId_Isabelle
-var VoiceId_Zayd = &sVoiceId_Zayd
-var VoiceId_Danielle = &sVoiceId_Danielle
-var VoiceId_Gregory = &sVoiceId_Gregory
-var VoiceId_Burcu = &sVoiceId_Burcu
-var VoiceId_Jitka = &sVoiceId_Jitka
-var VoiceId_Sabrina = &sVoiceId_Sabrina
-var VoiceId_Jasmine = &sVoiceId_Jasmine
-var VoiceId_Jihye = &sVoiceId_Jihye
-var VoiceId_Ambre = &sVoiceId_Ambre
-var VoiceId_Beatrice = &sVoiceId_Beatrice
-var VoiceId_Florian = &sVoiceId_Florian
-var VoiceId_Lennart = &sVoiceId_Lennart
-var VoiceId_Lorenzo = &sVoiceId_Lorenzo
-var VoiceId_Tiffany = &sVoiceId_Tiffany
-var VoiceId_Arjun = &sVoiceId_Arjun
-var VoiceId_Carlos = &sVoiceId_Carlos
-var VoiceId_Carolina = &sVoiceId_Carolina
-var VoiceId_Curtis = &sVoiceId_Curtis
-var VoiceId_Hyunduk = &sVoiceId_Hyunduk
-var VoiceId_Kenneth = &sVoiceId_Kenneth
-var VoiceId_Kiara = &sVoiceId_Kiara
-var VoiceId_Leo = &sVoiceId_Leo
-var VoiceId_Nate = &sVoiceId_Nate
-var VoiceId_Tina = &sVoiceId_Tina
-
-var _VoiceList = &s_VoiceList
-var _VoiceList_member = &s_VoiceList_member
-
-var _VoiceName = &s_VoiceName
-
-var VoiceOrigin = &sVoiceOrigin
-var VoiceOrigin_AWS = &sVoiceOrigin_AWS
-var VoiceOrigin_CUSTOMER = &sVoiceOrigin_CUSTOMER
-
-var VoiceStatus = &sVoiceStatus
-var VoiceStatus_PENDING = &sVoiceStatus_PENDING
-var VoiceStatus_ACTIVE = &sVoiceStatus_ACTIVE
-var VoiceStatus_FAILED = &sVoiceStatus_FAILED
-
-var CreateVoiceInput = &sCreateVoiceInput
-var CreateVoiceInput_Name = &sCreateVoiceInput_Name
-var CreateVoiceInput_LanguageCode = &sCreateVoiceInput_LanguageCode
-var CreateVoiceInput_TermsAccepted = &sCreateVoiceInput_TermsAccepted
-var CreateVoiceInput_VoiceCreationData = &sCreateVoiceInput_VoiceCreationData
-var CreateVoiceInput_CustomerManagedEncryption = &sCreateVoiceInput_CustomerManagedEncryption
-var CreateVoiceInput_Tags = &sCreateVoiceInput_Tags
-var CreateVoiceInput_ClientToken = &sCreateVoiceInput_ClientToken
-
-var CreateVoiceOutput = &sCreateVoiceOutput
-var CreateVoiceOutput_Voice = &sCreateVoiceOutput_Voice
-
-var DeleteLexiconInput = &sDeleteLexiconInput
-var DeleteLexiconInput_Name = &sDeleteLexiconInput_Name
-
-var DeleteLexiconOutput = &sDeleteLexiconOutput
-
-var DeleteVoiceInput = &sDeleteVoiceInput
-var DeleteVoiceInput_VoiceId = &sDeleteVoiceInput_VoiceId
-
-var DeleteVoiceOutput = &sDeleteVoiceOutput
-
-var DescribeVoicesInput = &sDescribeVoicesInput
-var DescribeVoicesInput_Engine = &sDescribeVoicesInput_Engine
-var DescribeVoicesInput_LanguageCode = &sDescribeVoicesInput_LanguageCode
-var DescribeVoicesInput_IncludeAdditionalLanguageCodes = &sDescribeVoicesInput_IncludeAdditionalLanguageCodes
-var DescribeVoicesInput_NextToken = &sDescribeVoicesInput_NextToken
-
-var DescribeVoicesOutput = &sDescribeVoicesOutput
-var DescribeVoicesOutput_Voices = &sDescribeVoicesOutput_Voices
-var DescribeVoicesOutput_NextToken = &sDescribeVoicesOutput_NextToken
-
-var GetLexiconInput = &sGetLexiconInput
-var GetLexiconInput_Name = &sGetLexiconInput_Name
-
-var GetLexiconOutput = &sGetLexiconOutput
-var GetLexiconOutput_Lexicon = &sGetLexiconOutput_Lexicon
-var GetLexiconOutput_LexiconAttributes = &sGetLexiconOutput_LexiconAttributes
-
-var GetSpeechSynthesisTaskInput = &sGetSpeechSynthesisTaskInput
-var GetSpeechSynthesisTaskInput_TaskId = &sGetSpeechSynthesisTaskInput_TaskId
-
-var GetSpeechSynthesisTaskOutput = &sGetSpeechSynthesisTaskOutput
-var GetSpeechSynthesisTaskOutput_SynthesisTask = &sGetSpeechSynthesisTaskOutput_SynthesisTask
-
-var GetVoiceInput = &sGetVoiceInput
-var GetVoiceInput_VoiceId = &sGetVoiceInput_VoiceId
-
-var GetVoiceOutput = &sGetVoiceOutput
-var GetVoiceOutput_Voice = &sGetVoiceOutput_Voice
-
-var ListLexiconsInput = &sListLexiconsInput
-var ListLexiconsInput_NextToken = &sListLexiconsInput_NextToken
-
-var ListLexiconsOutput = &sListLexiconsOutput
-var ListLexiconsOutput_Lexicons = &sListLexiconsOutput_Lexicons
-var ListLexiconsOutput_NextToken = &sListLexiconsOutput_NextToken
-
-var ListSpeechSynthesisTasksInput = &sListSpeechSynthesisTasksInput
-var ListSpeechSynthesisTasksInput_MaxResults = &sListSpeechSynthesisTasksInput_MaxResults
-var ListSpeechSynthesisTasksInput_NextToken = &sListSpeechSynthesisTasksInput_NextToken
-var ListSpeechSynthesisTasksInput_Status = &sListSpeechSynthesisTasksInput_Status
-
-var ListSpeechSynthesisTasksOutput = &sListSpeechSynthesisTasksOutput
-var ListSpeechSynthesisTasksOutput_NextToken = &sListSpeechSynthesisTasksOutput_NextToken
-var ListSpeechSynthesisTasksOutput_SynthesisTasks = &sListSpeechSynthesisTasksOutput_SynthesisTasks
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_ResourceArn = &sListTagsForResourceInput_ResourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-
-var PutLexiconInput = &sPutLexiconInput
-var PutLexiconInput_Name = &sPutLexiconInput_Name
-var PutLexiconInput_Content = &sPutLexiconInput_Content
-var PutLexiconInput_Tags = &sPutLexiconInput_Tags
-
-var PutLexiconOutput = &sPutLexiconOutput
-
-var StartSpeechSynthesisStreamInput = &sStartSpeechSynthesisStreamInput
-var StartSpeechSynthesisStreamInput_Engine = &sStartSpeechSynthesisStreamInput_Engine
-var StartSpeechSynthesisStreamInput_LanguageCode = &sStartSpeechSynthesisStreamInput_LanguageCode
-var StartSpeechSynthesisStreamInput_LexiconNames = &sStartSpeechSynthesisStreamInput_LexiconNames
-var StartSpeechSynthesisStreamInput_OutputFormat = &sStartSpeechSynthesisStreamInput_OutputFormat
-var StartSpeechSynthesisStreamInput_SampleRate = &sStartSpeechSynthesisStreamInput_SampleRate
-var StartSpeechSynthesisStreamInput_VoiceId = &sStartSpeechSynthesisStreamInput_VoiceId
-var StartSpeechSynthesisStreamInput_ActionStream = &sStartSpeechSynthesisStreamInput_ActionStream
-
-var StartSpeechSynthesisStreamOutput = &sStartSpeechSynthesisStreamOutput
-var StartSpeechSynthesisStreamOutput_EventStream = &sStartSpeechSynthesisStreamOutput_EventStream
-
-var StartSpeechSynthesisTaskInput = &sStartSpeechSynthesisTaskInput
-var StartSpeechSynthesisTaskInput_Engine = &sStartSpeechSynthesisTaskInput_Engine
-var StartSpeechSynthesisTaskInput_LanguageCode = &sStartSpeechSynthesisTaskInput_LanguageCode
-var StartSpeechSynthesisTaskInput_LexiconNames = &sStartSpeechSynthesisTaskInput_LexiconNames
-var StartSpeechSynthesisTaskInput_OutputFormat = &sStartSpeechSynthesisTaskInput_OutputFormat
-var StartSpeechSynthesisTaskInput_OutputS3BucketName = &sStartSpeechSynthesisTaskInput_OutputS3BucketName
-var StartSpeechSynthesisTaskInput_OutputS3KeyPrefix = &sStartSpeechSynthesisTaskInput_OutputS3KeyPrefix
-var StartSpeechSynthesisTaskInput_SampleRate = &sStartSpeechSynthesisTaskInput_SampleRate
-var StartSpeechSynthesisTaskInput_SnsTopicArn = &sStartSpeechSynthesisTaskInput_SnsTopicArn
-var StartSpeechSynthesisTaskInput_SpeechMarkTypes = &sStartSpeechSynthesisTaskInput_SpeechMarkTypes
-var StartSpeechSynthesisTaskInput_Text = &sStartSpeechSynthesisTaskInput_Text
-var StartSpeechSynthesisTaskInput_TextType = &sStartSpeechSynthesisTaskInput_TextType
-var StartSpeechSynthesisTaskInput_VoiceId = &sStartSpeechSynthesisTaskInput_VoiceId
-
-var StartSpeechSynthesisTaskOutput = &sStartSpeechSynthesisTaskOutput
-var StartSpeechSynthesisTaskOutput_SynthesisTask = &sStartSpeechSynthesisTaskOutput_SynthesisTask
-
-var SynthesizeSpeechInput = &sSynthesizeSpeechInput
-var SynthesizeSpeechInput_Engine = &sSynthesizeSpeechInput_Engine
-var SynthesizeSpeechInput_LanguageCode = &sSynthesizeSpeechInput_LanguageCode
-var SynthesizeSpeechInput_LexiconNames = &sSynthesizeSpeechInput_LexiconNames
-var SynthesizeSpeechInput_OutputFormat = &sSynthesizeSpeechInput_OutputFormat
-var SynthesizeSpeechInput_SampleRate = &sSynthesizeSpeechInput_SampleRate
-var SynthesizeSpeechInput_SpeechMarkTypes = &sSynthesizeSpeechInput_SpeechMarkTypes
-var SynthesizeSpeechInput_Text = &sSynthesizeSpeechInput_Text
-var SynthesizeSpeechInput_TextType = &sSynthesizeSpeechInput_TextType
-var SynthesizeSpeechInput_VoiceId = &sSynthesizeSpeechInput_VoiceId
-
-var SynthesizeSpeechOutput = &sSynthesizeSpeechOutput
-var SynthesizeSpeechOutput_AudioStream = &sSynthesizeSpeechOutput_AudioStream
-var SynthesizeSpeechOutput_ContentType = &sSynthesizeSpeechOutput_ContentType
-var SynthesizeSpeechOutput_RequestCharacters = &sSynthesizeSpeechOutput_RequestCharacters
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_ResourceArn = &sTagResourceInput_ResourceArn
-var TagResourceInput_Tags = &sTagResourceInput_Tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_ResourceArn = &sUntagResourceInput_ResourceArn
-var UntagResourceInput_TagKeys = &sUntagResourceInput_TagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var Parrot_v1 = &smithy.ServiceSchema{Schema: &s_Parrot_v1, Version: "2016-06-10"}
+var sJxdp = s(&iJxdp, nil, &t1, kO, &eJxdp)
+var sJu0l = s(&iJu0l, nil, &t2, kO, &eJu0l)
+var sA5PC = s(&iA5PC, nil, &t3, kO, &eA5PC)
+var seD97 = s(&ieD97, nil, &t4, kO, &eeD97)
+var sIeMq = s(&iIeMq, nil, &t5, kO, &eIeMq)
+var sbirB = s(&ibirB, nil, &t6, kO, &ebirB)
+var sj0hB = s(&ij0hB, nil, &t7, kO, &ej0hB)
+var s8N8D = s(&i8N8D, nil, &t8, kO, &e8N8D)
+var swp3K = s(&iwp3K, nil, &t9, kO, &ewp3K)
+var sM9Sf = s(&iM9Sf, nil, &t10, kO, &eM9Sf)
+var s0ahm = s(&i0ahm, nil, &t11, kO, &e0ahm)
+var sjNs0 = s(&ijNs0, nil, &t12, kO, &ejNs0)
+var sbmPZ = s(&ibmPZ, nil, &t13, kO, &ebmPZ)
+var s0J2q = s(&i0J2q, nil, &t14, kO, &e0J2q)
+var sTF9d = s(&iTF9d, nil, &t15, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t16, kO, &edZFM)
+var sx1mU = s(&ix1mU, nil, &t17, kV, &ex1mU)
+var srhKV = s(&irhKV, &mrhKV, &t18, kT, &erhKV)
+var sxSnA = f("Message", &i5qlG, nil, nil, ks, &exSnA)
+var s6PTF = s(&i6PTF, nil, nil, ks, &e6PTF)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sNcvf = s(&iNcvf, nil, nil, kb, &eNcvf)
+var sdAgN = s(&idAgN, &mdAgN, nil, kT, &edAgN)
+var sFcsR = f("AudioChunk", &iNcvf, nil, &t19, kb, &eFcsR)
+var s2VRR = s(&i2VRR, &m2VRR, nil, ke, &e2VRR)
+var saVY8 = f("WAV", &pUnit, nil, nil, kT, &eaVY8)
+var sSf0r = f("FLAC", &pUnit, nil, nil, kT, &eSf0r)
+var sMgvW = f("OGG_VORBIS", &pUnit, nil, nil, kT, &eMgvW)
+var sx0P4 = f("MP3", &pUnit, nil, nil, kT, &ex0P4)
+var ssAFJ = s(&isAFJ, nil, &t20, kb, &esAFJ)
+var sZ3Kc = s(&iZ3Kc, nil, nil, ks, &eZ3Kc)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sdZDy = s(&idZDy, nil, nil, kT, &edZDy)
+var srXRE = s(&irXRE, &mrXRE, &t21, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &ieUog, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &i7i0o, &m7i0o, nil, ke, &erLQn)
+var suBZk = s(&iuBZk, nil, nil, ks, &euBZk)
+var sfGnq = s(&ifGnq, nil, nil, ks, &efGnq)
+var sOl3o = s(&iOl3o, nil, nil, ks, &eOl3o)
+var smP72 = s(&imP72, &mmP72, nil, kT, &emP72)
+var sAVSF = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eAVSF)
+var srXwb = f("EncryptionContext", &imVhV, &mmVhV, nil, kM, &erXwb)
+var sguKv = s(&iguKv, nil, nil, ks, &eguKv)
+var sr9jZ = s(&ir9jZ, &mr9jZ, nil, ke, &er9jZ)
+var socmM = f("DE_DE", &pUnit, nil, nil, kT, &eocmM)
+var s7lDH = f("EN_US", &pUnit, nil, nil, kT, &e7lDH)
+var sGFPE = f("ES_US", &pUnit, nil, nil, kT, &eGFPE)
+var sXPBe = f("FR_FR", &pUnit, nil, nil, kT, &eXPBe)
+var s3QyY = f("HI_IN", &pUnit, nil, nil, kT, &e3QyY)
+var sxqVw = f("IT_IT", &pUnit, nil, nil, kT, &exqVw)
+var scn77 = f("PT_BR", &pUnit, nil, nil, kT, &ecn77)
+var sNKuy = s(&iNKuy, nil, nil, ks, &eNKuy)
+var sQBxG = s(&iQBxG, nil, nil, kt, &eQBxG)
+var smVhV = s(&imVhV, &mmVhV, nil, kM, &emVhV)
+var setpu = f("key", &iwlxS, nil, nil, ks, &eetpu)
+var s1Jsv = f("value", &iPyOF, nil, nil, ks, &e1Jsv)
+var swlxS = s(&iwlxS, nil, nil, ks, &ewlxS)
+var sPyOF = s(&iPyOF, nil, nil, ks, &ePyOF)
+var sb0IO = s(&ib0IO, &mb0IO, nil, ke, &eb0IO)
+var shugF = f("STANDARD", &pUnit, nil, nil, kT, &ehugF)
+var s6Fye = f("NEURAL", &pUnit, nil, nil, kT, &e6Fye)
+var sWJEr = f("LONG_FORM", &pUnit, nil, nil, kT, &eWJEr)
+var suIMg = f("GENERATIVE", &pUnit, nil, nil, kT, &euIMg)
+var sFU7Y = s(&iFU7Y, &mFU7Y, nil, kL, &eFU7Y)
+var sFb0l = f("member", &ib0IO, &mb0IO, nil, ke, &eFb0l)
+var sD0eb = s(&iD0eb, &mD0eb, &t22, kT, &eD0eb)
+var s01IM = f("message", &iuPT3, nil, nil, ks, &e01IM)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var skRNH = s(&ikRNH, &mkRNH, nil, kT, &ekRNH)
+var s7hlW = f("Force", &iLMea, nil, nil, kz, &e7hlW)
+var sLMea = s(&iLMea, nil, nil, kz, &eLMea)
+var sXfhW = s(&iXfhW, &mXfhW, nil, ke, &eXfhW)
+var s1RAE = f("Female", &pUnit, nil, nil, kT, &e1RAE)
+var sNnbv = f("Male", &pUnit, nil, nil, kT, &eNnbv)
+var sEIoB = s(&iEIoB, nil, nil, kz, &eEIoB)
+var sGFKG = s(&iGFKG, &mGFKG, &t22, kT, &eGFKG)
+var sTCcN = f("message", &iuPT3, nil, nil, ks, &eTCcN)
+var s5b4x = s(&i5b4x, &m5b4x, &t22, kT, &e5b4x)
+var slbzb = f("message", &iuPT3, nil, nil, ks, &elbzb)
+var swiBV = s(&iwiBV, &mwiBV, &t22, kT, &ewiBV)
+var sbbYl = f("message", &iuPT3, nil, nil, ks, &ebbYl)
+var sAhKg = s(&iAhKg, &mAhKg, &t22, kT, &eAhKg)
+var sz28y = f("message", &iuPT3, nil, nil, ks, &ez28y)
+var s9erp = s(&i9erp, &m9erp, &t22, kT, &e9erp)
+var slhRK = f("message", &iuPT3, nil, nil, ks, &elhRK)
+var sfTmB = s(&ifTmB, &mfTmB, &t22, kT, &efTmB)
+var sRzPu = f("message", &iuPT3, nil, nil, ks, &eRzPu)
+var sXPU0 = s(&iXPU0, &mXPU0, &t22, kT, &eXPU0)
+var sn7iz = f("message", &iuPT3, nil, nil, ks, &en7iz)
+var s9LOS = s(&i9LOS, &m9LOS, &t22, kT, &e9LOS)
+var sIJlz = f("message", &i9iqi, nil, nil, ks, &eIJlz)
+var sJJrO = s(&iJJrO, &mJJrO, &t22, kT, &eJJrO)
+var s6M5G = f("message", &iuPT3, nil, nil, ks, &e6M5G)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sKspc = s(&iKspc, &mKspc, nil, ke, &eKspc)
+var s1eq5 = f("arb", &pUnit, nil, nil, kT, &e1eq5)
+var skWwM = f("cmn_CN", &pUnit, nil, nil, kT, &ekWwM)
+var sGjRu = f("cy_GB", &pUnit, nil, nil, kT, &eGjRu)
+var sY0U3 = f("da_DK", &pUnit, nil, nil, kT, &eY0U3)
+var sDxxq = f("de_DE", &pUnit, nil, nil, kT, &eDxxq)
+var s4tys = f("en_AU", &pUnit, nil, nil, kT, &e4tys)
+var s905M = f("en_GB", &pUnit, nil, nil, kT, &e905M)
+var sHwfm = f("en_GB_WLS", &pUnit, nil, nil, kT, &eHwfm)
+var sNcuK = f("en_IN", &pUnit, nil, nil, kT, &eNcuK)
+var sbmls = f("en_US", &pUnit, nil, nil, kT, &ebmls)
+var snImS = f("es_ES", &pUnit, nil, nil, kT, &enImS)
+var svAsZ = f("es_MX", &pUnit, nil, nil, kT, &evAsZ)
+var sd1Gi = f("es_US", &pUnit, nil, nil, kT, &ed1Gi)
+var s0l1G = f("fr_CA", &pUnit, nil, nil, kT, &e0l1G)
+var siajn = f("fr_FR", &pUnit, nil, nil, kT, &eiajn)
+var sHZZl = f("is_IS", &pUnit, nil, nil, kT, &eHZZl)
+var sULk5 = f("it_IT", &pUnit, nil, nil, kT, &eULk5)
+var sZHby = f("ja_JP", &pUnit, nil, nil, kT, &eZHby)
+var sbYrm = f("hi_IN", &pUnit, nil, nil, kT, &ebYrm)
+var sNrRm = f("ko_KR", &pUnit, nil, nil, kT, &eNrRm)
+var szbRj = f("nb_NO", &pUnit, nil, nil, kT, &ezbRj)
+var sHOOh = f("nl_NL", &pUnit, nil, nil, kT, &eHOOh)
+var sbM6l = f("pl_PL", &pUnit, nil, nil, kT, &ebM6l)
+var sichS = f("pt_BR", &pUnit, nil, nil, kT, &eichS)
+var sZMuf = f("pt_PT", &pUnit, nil, nil, kT, &eZMuf)
+var sCjaz = f("ro_RO", &pUnit, nil, nil, kT, &eCjaz)
+var s5y0R = f("ru_RU", &pUnit, nil, nil, kT, &e5y0R)
+var sny67 = f("sv_SE", &pUnit, nil, nil, kT, &eny67)
+var sAqZs = f("tr_TR", &pUnit, nil, nil, kT, &eAqZs)
+var sV0tT = f("en_NZ", &pUnit, nil, nil, kT, &eV0tT)
+var szQ4j = f("en_ZA", &pUnit, nil, nil, kT, &ezQ4j)
+var sBBnz = f("ca_ES", &pUnit, nil, nil, kT, &eBBnz)
+var siRpa = f("de_AT", &pUnit, nil, nil, kT, &eiRpa)
+var sJGe2 = f("yue_CN", &pUnit, nil, nil, kT, &eJGe2)
+var s9siD = f("ar_AE", &pUnit, nil, nil, kT, &e9siD)
+var sHu8p = f("fi_FI", &pUnit, nil, nil, kT, &eHu8p)
+var sklAE = f("en_IE", &pUnit, nil, nil, kT, &eklAE)
+var smggF = f("nl_BE", &pUnit, nil, nil, kT, &emggF)
+var sTb6M = f("fr_BE", &pUnit, nil, nil, kT, &eTb6M)
+var sPcJo = f("cs_CZ", &pUnit, nil, nil, kT, &ePcJo)
+var sg3yN = f("de_CH", &pUnit, nil, nil, kT, &eg3yN)
+var sJHLc = f("en_SG", &pUnit, nil, nil, kT, &eJHLc)
+var sOTUY = s(&iOTUY, &mOTUY, nil, kL, &eOTUY)
+var si7Jt = f("member", &iKspc, &mKspc, nil, ke, &ei7Jt)
+var sUhrh = s(&iUhrh, nil, nil, ks, &eUhrh)
+var sL8St = s(&iL8St, &mL8St, &t22, kT, &eL8St)
+var sjQmm = f("message", &iuPT3, nil, nil, ks, &ejQmm)
+var sL8My = s(&iL8My, nil, nil, kt, &eL8My)
+var srIpY = s(&irIpY, nil, nil, ki, &erIpY)
+var sQjZO = s(&iQjZO, &mQjZO, nil, kT, &eQjZO)
+var s8DqB = f("Content", &ie33E, nil, &t23, ks, &e8DqB)
+var sY0UZ = f("Name", &isga4, nil, nil, ks, &eY0UZ)
+var sOVPW = s(&iOVPW, nil, nil, ks, &eOVPW)
+var s6bEg = s(&i6bEg, &m6bEg, nil, kT, &e6bEg)
+var s1csJ = f("Alphabet", &i6PTF, nil, nil, ks, &e1csJ)
+var sTvvy = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eTvvy)
+var siT1o = f("LastModified", &iL8My, nil, nil, kt, &eiT1o)
+var sLac6 = f("LexiconArn", &iOVPW, nil, nil, ks, &eLac6)
+var s3H5H = f("LexemesCount", &irIpY, nil, nil, ki, &e3H5H)
+var sPiIO = f("Size", &iFKzM, nil, nil, ki, &ePiIO)
+var se33E = s(&ie33E, nil, &t24, ks, &ee33E)
+var sILaX = s(&iILaX, &mILaX, nil, kT, &eILaX)
+var s1EyX = f("Name", &isga4, nil, nil, ks, &e1EyX)
+var sBTJY = f("Attributes", &i6bEg, &m6bEg, nil, kT, &eBTJY)
+var s0ZwG = s(&i0ZwG, &m0ZwG, nil, kL, &e0ZwG)
+var sUaev = f("member", &iILaX, &mILaX, nil, kT, &eUaev)
+var ssga4 = s(&isga4, nil, nil, ks, &esga4)
+var s010B = s(&i010B, &m010B, nil, kL, &e010B)
+var sTRnn = f("member", &isga4, nil, nil, ks, &eTRnn)
+var sZMZu = s(&iZMZu, &mZMZu, &t25, kT, &eZMZu)
+var sgdLW = f("message", &iuPT3, nil, nil, ks, &egdLW)
+var svV3K = s(&ivV3K, &mvV3K, &t22, kT, &evV3K)
+var sUV7c = f("message", &iuPT3, nil, nil, ks, &eUV7c)
+var saUxM = s(&iaUxM, &maUxM, &t22, kT, &eaUxM)
+var sKkY1 = f("message", &iuPT3, nil, nil, ks, &eKkY1)
+var sDA9w = s(&iDA9w, &mDA9w, &t22, kT, &eDA9w)
+var sVMJc = f("message", &iuPT3, nil, nil, ks, &eVMJc)
+var sIz2t = s(&iIz2t, &mIz2t, &t22, kT, &eIz2t)
+var s586Y = f("message", &iuPT3, nil, nil, ks, &e586Y)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sfU9f = s(&ifU9f, &mfU9f, nil, ke, &efU9f)
+var sDVEv = f("JSON", &pUnit, nil, nil, kT, &eDVEv)
+var sRk7t = f("MP3", &pUnit, nil, nil, kT, &eRk7t)
+var ssZ0t = f("OGG_OPUS", &pUnit, nil, nil, kT, &esZ0t)
+var s5rPv = f("OGG_VORBIS", &pUnit, nil, nil, kT, &e5rPv)
+var sHJig = f("PCM", &pUnit, nil, nil, kT, &eHJig)
+var sqfW9 = f("MULAW", &pUnit, nil, nil, kT, &eqfW9)
+var siRoZ = f("ALAW", &pUnit, nil, nil, kT, &eiRoZ)
+var sVeJt = s(&iVeJt, nil, nil, ks, &eVeJt)
+var srgTy = s(&irgTy, nil, nil, ks, &ergTy)
+var sPmjH = s(&iPmjH, nil, nil, ks, &ePmjH)
+var scyfm = s(&icyfm, &mcyfm, nil, ke, &ecyfm)
+var sNBlB = f("INPUT_STREAM_INBOUND_EVENT_TIMEOUT", &pUnit, nil, nil, kT, &eNBlB)
+var snx3S = f("INPUT_STREAM_TIMEOUT", &pUnit, nil, nil, kT, &enx3S)
+var sHEph = f("CUSTOM_VOICE_MAX_COUNT", &pUnit, nil, nil, kT, &eHEph)
+var s5ECb = s(&i5ECb, &m5ECb, nil, kT, &e5ECb)
+var s6u4u = f("Format", &i2VRR, &m2VRR, nil, ke, &e6u4u)
+var s3hMs = f("Data", &i2JhQ, &m2JhQ, nil, kT, &e3hMs)
+var s5O3f = s(&i5O3f, nil, &t24, kb, &e5O3f)
+var s2JhQ = s(&i2JhQ, &m2JhQ, nil, kT, &e2JhQ)
+var sjxrQ = f("S3Url", &i3UjR, nil, nil, ks, &ejxrQ)
+var s142L = f("Bytes", &i5O3f, nil, &t23, kb, &e142L)
+var sLDeI = s(&iLDeI, &mLDeI, nil, kL, &eLDeI)
+var s2lxI = f("member", &i5ECb, &m5ECb, nil, kT, &e2lxI)
+var sKiOA = s(&iKiOA, nil, nil, ki, &eKiOA)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t25, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &ieUog, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eG52Y)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var stg6u = f("LEXICON", &pUnit, nil, nil, kT, &etg6u)
+var sBz0e = f("VOICE", &pUnit, nil, nil, kT, &eBz0e)
+var s3UjR = s(&i3UjR, nil, nil, ks, &e3UjR)
+var sjJxf = s(&ijJxf, nil, nil, ks, &ejJxf)
+var s4IkB = s(&i4IkB, &m4IkB, nil, ke, &e4IkB)
+var sftqr = f("POLLY", &pUnit, nil, nil, kT, &eftqr)
+var s5qlG = s(&i5qlG, nil, nil, ks, &e5qlG)
+var sIBXE = s(&iIBXE, &mIBXE, &t26, kT, &eIBXE)
+var sIBht = f("message", &iuPT3, nil, nil, ks, &eIBht)
+var s0a0b = s(&i0a0b, &m0a0b, &t27, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var sIfFT = f("quotaCode", &icyfm, &mcyfm, nil, ke, &eIfFT)
+var scihz = f("serviceCode", &i4IkB, &m4IkB, nil, ke, &ecihz)
+var sFKzM = s(&iFKzM, nil, nil, ki, &eFKzM)
+var sCCH1 = s(&iCCH1, nil, nil, ks, &eCCH1)
+var sS825 = s(&iS825, &mS825, nil, ke, &eS825)
+var sUlDX = f("SENTENCE", &pUnit, nil, nil, kT, &eUlDX)
+var sg15O = f("SSML", &pUnit, nil, nil, kT, &eg15O)
+var sM29U = f("VISEME", &pUnit, nil, nil, kT, &eM29U)
+var sibWr = f("WORD", &pUnit, nil, nil, kT, &eibWr)
+var sd4q0 = s(&id4q0, &md4q0, nil, kL, &ed4q0)
+var slk8L = f("member", &iS825, &mS825, nil, ke, &elk8L)
+var sDO7D = s(&iDO7D, &mDO7D, &t22, kT, &eDO7D)
+var suGr1 = f("message", &iuPT3, nil, nil, ks, &euGr1)
+var shX6E = s(&ihX6E, &mhX6E, &t20, kU, &ehX6E)
+var sff8x = f("TextEvent", &iJoEz, &mJoEz, nil, kT, &eff8x)
+var sLe1C = f("CloseStreamEvent", &idZDy, nil, nil, kT, &eLe1C)
+var sWXcm = s(&iWXcm, &mWXcm, &t20, kU, &eWXcm)
+var sbBDq = f("AudioEvent", &idAgN, &mdAgN, nil, kT, &ebBDq)
+var ssSbm = f("StreamClosedEvent", &iaOBA, &maOBA, nil, kT, &esSbm)
+var sDXkL = f("ValidationException", &iOfYK, &mOfYK, &t28, kT, &eDXkL)
+var s0T4p = f("ServiceQuotaExceededException", &i0a0b, &m0a0b, &t29, kT, &e0T4p)
+var so05z = f("ServiceFailureException", &iIBXE, &mIBXE, &t30, kT, &eo05z)
+var stQk2 = f("ThrottlingException", &iOkKV, &mOkKV, &t31, kT, &etQk2)
+var sFQg1 = s(&iFQg1, nil, nil, ks, &eFQg1)
+var saOBA = s(&iaOBA, &maOBA, nil, kT, &eaOBA)
+var slbsV = f("RequestCharacters", &iKiOA, nil, nil, ki, &elbsV)
+var stt2F = s(&itt2F, &mtt2F, nil, kT, &ett2F)
+var sVbE2 = f("Engine", &ib0IO, &mb0IO, nil, ke, &eVbE2)
+var sN9Cf = f("TaskId", &iHgxQ, nil, nil, ks, &eN9Cf)
+var sOH0D = f("TaskStatus", &iBzcd, &mBzcd, nil, ke, &eOH0D)
+var sQb0U = f("TaskStatusReason", &itnWy, nil, nil, ks, &eQb0U)
+var sjO61 = f("OutputUri", &iPmjH, nil, nil, ks, &ejO61)
+var sCnHg = f("CreationTime", &iQBxG, nil, nil, kt, &eCnHg)
+var sVXLJ = f("RequestCharacters", &iKiOA, nil, nil, ki, &eVXLJ)
+var sGcid = f("SnsTopicArn", &iCCH1, nil, nil, ks, &eGcid)
+var sOr6d = f("LexiconNames", &i010B, &m010B, nil, kL, &eOr6d)
+var sPmUx = f("OutputFormat", &ifU9f, &mfU9f, nil, ke, &ePmUx)
+var sw6G1 = f("SampleRate", &ijJxf, nil, nil, ks, &ew6G1)
+var sxEN6 = f("SpeechMarkTypes", &id4q0, &md4q0, nil, kL, &exEN6)
+var sNOIL = f("TextType", &iFZpu, &mFZpu, nil, ke, &eNOIL)
+var suzTF = f("VoiceId", &ikcwq, &mkcwq, nil, ke, &euzTF)
+var s2nrB = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e2nrB)
+var s6MOd = s(&i6MOd, &m6MOd, &t22, kT, &e6MOd)
+var s4OeS = f("message", &iuPT3, nil, nil, ks, &e4OeS)
+var s78ZJ = s(&i78ZJ, &m78ZJ, nil, kL, &e78ZJ)
+var sutAx = f("member", &itt2F, &mtt2F, nil, kT, &eutAx)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sHgxQ = s(&iHgxQ, nil, nil, ks, &eHgxQ)
+var sBzcd = s(&iBzcd, &mBzcd, nil, ke, &eBzcd)
+var sVgAt = f("SCHEDULED", &pUnit, nil, nil, kT, &eVgAt)
+var sztAz = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eztAz)
+var sxdGh = f("COMPLETED", &pUnit, nil, nil, kT, &exdGh)
+var sZneK = f("FAILED", &pUnit, nil, nil, kT, &eZneK)
+var stnWy = s(&itnWy, nil, nil, ks, &etnWy)
+var sTIYS = s(&iTIYS, nil, nil, kz, &eTIYS)
+var sCkTb = s(&iCkTb, nil, nil, ks, &eCkTb)
+var sJoEz = s(&iJoEz, &mJoEz, nil, kT, &eJoEz)
+var sdfxm = f("Text", &iCkTb, nil, nil, ks, &edfxm)
+var sVZFj = f("TextType", &iFZpu, &mFZpu, nil, ke, &eVZFj)
+var shDdc = f("FlushStreamConfiguration", &ikRNH, &mkRNH, nil, kT, &ehDdc)
+var svF4B = s(&ivF4B, &mvF4B, &t22, kT, &evF4B)
+var sSIlg = f("message", &iuPT3, nil, nil, ks, &eSIlg)
+var sFZpu = s(&iFZpu, &mFZpu, nil, ke, &eFZpu)
+var sS4oh = f("SSML", &pUnit, nil, nil, kT, &eS4oh)
+var szOVs = f("TEXT", &pUnit, nil, nil, kT, &ezOVs)
+var sOkKV = s(&iOkKV, &mOkKV, &t32, kT, &eOkKV)
+var sJb8b = f("message", &iZ3Kc, nil, nil, ks, &eJb8b)
+var sHv7m = f("throttlingReasons", &iKokf, &mKokf, nil, kL, &eHv7m)
+var ssUTj = s(&isUTj, &msUTj, nil, kT, &esUTj)
+var sRXJZ = f("reason", &iOl3o, nil, nil, ks, &eRXJZ)
+var shG5J = f("resource", &ifGnq, nil, nil, ks, &ehG5J)
+var sKokf = s(&iKokf, &mKokf, nil, kL, &eKokf)
+var s2lYN = f("member", &isUTj, &msUTj, nil, kT, &e2lYN)
+var sMPOC = s(&iMPOC, &mMPOC, &t22, kT, &eMPOC)
+var sj1Vo = f("message", &i9iqi, nil, nil, ks, &ej1Vo)
+var sirHJ = s(&iirHJ, &mirHJ, &t22, kT, &eirHJ)
+var sXRO5 = f("message", &iuPT3, nil, nil, ks, &eXRO5)
+var sPj3f = s(&iPj3f, &mPj3f, &t22, kT, &ePj3f)
+var sBEwA = f("message", &iuPT3, nil, nil, ks, &eBEwA)
+var sOfYK = s(&iOfYK, &mOfYK, &t22, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sTDeQ = f("fields", &iin10, &min10, nil, kL, &eTDeQ)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &ijrCM, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &i1CD4, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var s1CD4 = s(&i1CD4, nil, nil, ks, &e1CD4)
+var sjrCM = s(&ijrCM, nil, nil, ks, &ejrCM)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var speSz = f("UNSUPPORTED_OPERATION", &pUnit, nil, nil, kT, &epeSz)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var spipP = f("INVALID_INBOUND_EVENT", &pUnit, nil, nil, kT, &epipP)
+var si0y7 = f("KMS_KEY_NOT_FOUND", &pUnit, nil, nil, kT, &ei0y7)
+var suSVm = f("KMS_KEY_UNUSABLE", &pUnit, nil, nil, kT, &euSVm)
+var svYEl = s(&ivYEl, &mvYEl, nil, kT, &evYEl)
+var sn0IJ = f("Arn", &iS3Qa, nil, nil, ks, &en0IJ)
+var sR4jq = f("Gender", &iXfhW, &mXfhW, nil, ke, &eR4jq)
+var sHWsY = f("Id", &ikcwq, &mkcwq, nil, ke, &eHWsY)
+var sochE = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eochE)
+var sJORt = f("LanguageName", &iUhrh, nil, nil, ks, &eJORt)
+var sCmvU = f("Name", &i1wbU, nil, nil, ks, &eCmvU)
+var stuCx = f("Origin", &iVJoP, &mVJoP, nil, ke, &etuCx)
+var satJ5 = f("Status", &iRltP, &mRltP, nil, ke, &eatJ5)
+var synDX = f("StatusReason", &iFQg1, nil, nil, ks, &eynDX)
+var s5Xei = f("AdditionalLanguageCodes", &iOTUY, &mOTUY, nil, kL, &e5Xei)
+var sxf4I = f("SupportedEngines", &iFU7Y, &mFU7Y, nil, kL, &exf4I)
+var sgUlO = f("VoiceCreationData", &iDgfw, &mDgfw, nil, kT, &egUlO)
+var sKlm0 = f("CustomerManagedEncryption", &imP72, &mmP72, nil, kT, &eKlm0)
+var sbQE5 = f("CreationTime", &iQBxG, nil, nil, kt, &ebQE5)
+var sS3Qa = s(&iS3Qa, nil, nil, ks, &eS3Qa)
+var sDgfw = s(&iDgfw, &mDgfw, nil, kT, &eDgfw)
+var sXZ0K = f("Recordings", &iLDeI, &mLDeI, nil, kL, &eXZ0K)
+var skcwq = s(&ikcwq, &mkcwq, nil, ke, &ekcwq)
+var s73eQ = f("Aditi", &pUnit, nil, nil, kT, &e73eQ)
+var so1Ln = f("Amy", &pUnit, nil, nil, kT, &eo1Ln)
+var s6qYa = f("Astrid", &pUnit, nil, nil, kT, &e6qYa)
+var sqJ8Z = f("Bianca", &pUnit, nil, nil, kT, &eqJ8Z)
+var s5dBj = f("Brian", &pUnit, nil, nil, kT, &e5dBj)
+var sF3uk = f("Camila", &pUnit, nil, nil, kT, &eF3uk)
+var sZmml = f("Carla", &pUnit, nil, nil, kT, &eZmml)
+var slqAT = f("Carmen", &pUnit, nil, nil, kT, &elqAT)
+var s5ePX = f("Celine", &pUnit, nil, nil, kT, &e5ePX)
+var snmBV = f("Chantal", &pUnit, nil, nil, kT, &enmBV)
+var srVks = f("Conchita", &pUnit, nil, nil, kT, &erVks)
+var s9wdQ = f("Cristiano", &pUnit, nil, nil, kT, &e9wdQ)
+var sWoTA = f("Dora", &pUnit, nil, nil, kT, &eWoTA)
+var sQcZv = f("Emma", &pUnit, nil, nil, kT, &eQcZv)
+var sPVEb = f("Enrique", &pUnit, nil, nil, kT, &ePVEb)
+var sRf88 = f("Ewa", &pUnit, nil, nil, kT, &eRf88)
+var sSRb5 = f("Filiz", &pUnit, nil, nil, kT, &eSRb5)
+var sJYmd = f("Gabrielle", &pUnit, nil, nil, kT, &eJYmd)
+var sI6Qa = f("Geraint", &pUnit, nil, nil, kT, &eI6Qa)
+var sbjjI = f("Giorgio", &pUnit, nil, nil, kT, &ebjjI)
+var svnhh = f("Gwyneth", &pUnit, nil, nil, kT, &evnhh)
+var sw9OZ = f("Hans", &pUnit, nil, nil, kT, &ew9OZ)
+var sCa0D = f("Ines", &pUnit, nil, nil, kT, &eCa0D)
+var sBqYQ = f("Ivy", &pUnit, nil, nil, kT, &eBqYQ)
+var sSWCv = f("Jacek", &pUnit, nil, nil, kT, &eSWCv)
+var sB9Kd = f("Jan", &pUnit, nil, nil, kT, &eB9Kd)
+var svGpZ = f("Joanna", &pUnit, nil, nil, kT, &evGpZ)
+var sVhQa = f("Joey", &pUnit, nil, nil, kT, &eVhQa)
+var sAlcc = f("Justin", &pUnit, nil, nil, kT, &eAlcc)
+var sldQ4 = f("Karl", &pUnit, nil, nil, kT, &eldQ4)
+var sOiHc = f("Kendra", &pUnit, nil, nil, kT, &eOiHc)
+var s6dTT = f("Kevin", &pUnit, nil, nil, kT, &e6dTT)
+var sMMLM = f("Kimberly", &pUnit, nil, nil, kT, &eMMLM)
+var soDJr = f("Lea", &pUnit, nil, nil, kT, &eoDJr)
+var sORTh = f("Liv", &pUnit, nil, nil, kT, &eORTh)
+var skfKE = f("Lotte", &pUnit, nil, nil, kT, &ekfKE)
+var sPVMM = f("Lucia", &pUnit, nil, nil, kT, &ePVMM)
+var shtb9 = f("Lupe", &pUnit, nil, nil, kT, &ehtb9)
+var sIXEb = f("Mads", &pUnit, nil, nil, kT, &eIXEb)
+var sil0W = f("Maja", &pUnit, nil, nil, kT, &eil0W)
+var stmQU = f("Marlene", &pUnit, nil, nil, kT, &etmQU)
+var s4fgL = f("Mathieu", &pUnit, nil, nil, kT, &e4fgL)
+var sOfiK = f("Matthew", &pUnit, nil, nil, kT, &eOfiK)
+var sEXid = f("Maxim", &pUnit, nil, nil, kT, &eEXid)
+var s3HSV = f("Mia", &pUnit, nil, nil, kT, &e3HSV)
+var sfIOL = f("Miguel", &pUnit, nil, nil, kT, &efIOL)
+var sNvSu = f("Mizuki", &pUnit, nil, nil, kT, &eNvSu)
+var s75WC = f("Naja", &pUnit, nil, nil, kT, &e75WC)
+var soLLy = f("Nicole", &pUnit, nil, nil, kT, &eoLLy)
+var sXQHV = f("Olivia", &pUnit, nil, nil, kT, &eXQHV)
+var syY1R = f("Penelope", &pUnit, nil, nil, kT, &eyY1R)
+var s1ieo = f("Raveena", &pUnit, nil, nil, kT, &e1ieo)
+var sWRLM = f("Ricardo", &pUnit, nil, nil, kT, &eWRLM)
+var sw1yh = f("Ruben", &pUnit, nil, nil, kT, &ew1yh)
+var sk86R = f("Russell", &pUnit, nil, nil, kT, &ek86R)
+var sjfVR = f("Salli", &pUnit, nil, nil, kT, &ejfVR)
+var spfFD = f("Seoyeon", &pUnit, nil, nil, kT, &epfFD)
+var sjH5w = f("Takumi", &pUnit, nil, nil, kT, &ejH5w)
+var sHffN = f("Tatyana", &pUnit, nil, nil, kT, &eHffN)
+var s9gt5 = f("Vicki", &pUnit, nil, nil, kT, &e9gt5)
+var s1811 = f("Vitoria", &pUnit, nil, nil, kT, &e1811)
+var sTkLu = f("Zeina", &pUnit, nil, nil, kT, &eTkLu)
+var sOEI6 = f("Zhiyu", &pUnit, nil, nil, kT, &eOEI6)
+var scXaV = f("Aria", &pUnit, nil, nil, kT, &ecXaV)
+var sUPvA = f("Ayanda", &pUnit, nil, nil, kT, &eUPvA)
+var sEwIa = f("Arlet", &pUnit, nil, nil, kT, &eEwIa)
+var sPr0R = f("Hannah", &pUnit, nil, nil, kT, &ePr0R)
+var sSMy9 = f("Arthur", &pUnit, nil, nil, kT, &eSMy9)
+var sUpR0 = f("Daniel", &pUnit, nil, nil, kT, &eUpR0)
+var s0o3R = f("Liam", &pUnit, nil, nil, kT, &e0o3R)
+var sPWLN = f("Pedro", &pUnit, nil, nil, kT, &ePWLN)
+var suZ3H = f("Kajal", &pUnit, nil, nil, kT, &euZ3H)
+var skZWw = f("Hiujin", &pUnit, nil, nil, kT, &ekZWw)
+var sST1a = f("Laura", &pUnit, nil, nil, kT, &eST1a)
+var skXfO = f("Elin", &pUnit, nil, nil, kT, &ekXfO)
+var shXYc = f("Ida", &pUnit, nil, nil, kT, &ehXYc)
+var sjXHe = f("Suvi", &pUnit, nil, nil, kT, &ejXHe)
+var sCCij = f("Ola", &pUnit, nil, nil, kT, &eCCij)
+var sEn3C = f("Hala", &pUnit, nil, nil, kT, &eEn3C)
+var suwW7 = f("Andres", &pUnit, nil, nil, kT, &euwW7)
+var sJZVu = f("Sergio", &pUnit, nil, nil, kT, &eJZVu)
+var s0wNO = f("Remi", &pUnit, nil, nil, kT, &e0wNO)
+var sR7jz = f("Adriano", &pUnit, nil, nil, kT, &eR7jz)
+var shSW4 = f("Thiago", &pUnit, nil, nil, kT, &ehSW4)
+var sT5FL = f("Ruth", &pUnit, nil, nil, kT, &eT5FL)
+var sh0e1 = f("Stephen", &pUnit, nil, nil, kT, &eh0e1)
+var sDhdJ = f("Kazuha", &pUnit, nil, nil, kT, &eDhdJ)
+var sF11W = f("Tomoko", &pUnit, nil, nil, kT, &eF11W)
+var sBi6h = f("Niamh", &pUnit, nil, nil, kT, &eBi6h)
+var s9vlT = f("Sofie", &pUnit, nil, nil, kT, &e9vlT)
+var sWP6Y = f("Lisa", &pUnit, nil, nil, kT, &eWP6Y)
+var szhyn = f("Isabelle", &pUnit, nil, nil, kT, &ezhyn)
+var sasyZ = f("Zayd", &pUnit, nil, nil, kT, &easyZ)
+var srumM = f("Danielle", &pUnit, nil, nil, kT, &erumM)
+var sAK7S = f("Gregory", &pUnit, nil, nil, kT, &eAK7S)
+var sdZXK = f("Burcu", &pUnit, nil, nil, kT, &edZXK)
+var s0pSd = f("Jitka", &pUnit, nil, nil, kT, &e0pSd)
+var sIhUq = f("Sabrina", &pUnit, nil, nil, kT, &eIhUq)
+var svLTR = f("Jasmine", &pUnit, nil, nil, kT, &evLTR)
+var soAsw = f("Jihye", &pUnit, nil, nil, kT, &eoAsw)
+var sL4mk = f("Ambre", &pUnit, nil, nil, kT, &eL4mk)
+var sQ4Bs = f("Beatrice", &pUnit, nil, nil, kT, &eQ4Bs)
+var sdbsH = f("Florian", &pUnit, nil, nil, kT, &edbsH)
+var srrPx = f("Lennart", &pUnit, nil, nil, kT, &errPx)
+var shqxI = f("Lorenzo", &pUnit, nil, nil, kT, &ehqxI)
+var sFAit = f("Tiffany", &pUnit, nil, nil, kT, &eFAit)
+var sDtbh = f("Arjun", &pUnit, nil, nil, kT, &eDtbh)
+var sAQUQ = f("Carlos", &pUnit, nil, nil, kT, &eAQUQ)
+var sGgwS = f("Carolina", &pUnit, nil, nil, kT, &eGgwS)
+var s5ivP = f("Curtis", &pUnit, nil, nil, kT, &e5ivP)
+var szUyN = f("Hyunduk", &pUnit, nil, nil, kT, &ezUyN)
+var srcAo = f("Kenneth", &pUnit, nil, nil, kT, &ercAo)
+var sEwVu = f("Kiara", &pUnit, nil, nil, kT, &eEwVu)
+var s0ME4 = f("Leo", &pUnit, nil, nil, kT, &e0ME4)
+var seBCE = f("Nate", &pUnit, nil, nil, kT, &eeBCE)
+var sCaDE = f("Tina", &pUnit, nil, nil, kT, &eCaDE)
+var sn9M5 = s(&in9M5, &mn9M5, nil, kL, &en9M5)
+var sdOBG = f("member", &ivYEl, &mvYEl, nil, kT, &edOBG)
+var s1wbU = s(&i1wbU, nil, nil, ks, &e1wbU)
+var sVJoP = s(&iVJoP, &mVJoP, nil, ke, &eVJoP)
+var ssk8T = f("AWS", &pUnit, nil, nil, kT, &esk8T)
+var sgpOv = f("CUSTOMER", &pUnit, nil, nil, kT, &egpOv)
+var sRltP = s(&iRltP, &mRltP, nil, ke, &eRltP)
+var sJQ3A = f("PENDING", &pUnit, nil, nil, kT, &eJQ3A)
+var sqrkZ = f("ACTIVE", &pUnit, nil, nil, kT, &eqrkZ)
+var sykGA = f("FAILED", &pUnit, nil, nil, kT, &eykGA)
+var sjOuu = s(&ijOuu, &mjOuu, nil, kT, &ejOuu)
+var sy1Dz = f("Name", &iNKuy, nil, nil, ks, &ey1Dz)
+var s25J0 = f("LanguageCode", &ir9jZ, &mr9jZ, nil, ke, &e25J0)
+var s400t = f("TermsAccepted", &iTIYS, nil, nil, kz, &e400t)
+var sebT6 = f("VoiceCreationData", &iDgfw, &mDgfw, nil, kT, &eebT6)
+var st3HJ = f("CustomerManagedEncryption", &imP72, &mmP72, nil, kT, &et3HJ)
+var s1S1A = f("Tags", &i3suJ, &m3suJ, nil, kM, &e1S1A)
+var st1ZE = f("ClientToken", &iMQq9, nil, nil, ks, &et1ZE)
+var sS8By = s(&iS8By, &mS8By, nil, kT, &eS8By)
+var sZR0B = f("Voice", &ivYEl, &mvYEl, nil, kT, &eZR0B)
+var spgJv = s(&ipgJv, &mpgJv, nil, kT, &epgJv)
+var sqRdQ = f("Name", &isga4, nil, &t33, ks, &eqRdQ)
+var ssVRz = s(&isVRz, nil, nil, kT, &esVRz)
+var suxDE = s(&iuxDE, &muxDE, nil, kT, &euxDE)
+var sXMjm = f("VoiceId", &iguKv, nil, &t33, ks, &eXMjm)
+var syIPC = s(&iyIPC, nil, nil, kT, &eyIPC)
+var sBOPD = s(&iBOPD, &mBOPD, nil, kT, &eBOPD)
+var sXA0L = f("Engine", &ib0IO, &mb0IO, &t34, ke, &eXA0L)
+var sR6fc = f("LanguageCode", &iKspc, &mKspc, &t35, ke, &eR6fc)
+var sa7hz = f("IncludeAdditionalLanguageCodes", &iEIoB, nil, &t36, kz, &ea7hz)
+var sJIQb = f("NextToken", &iEW8R, nil, &t37, ks, &eJIQb)
+var ssqIN = s(&isqIN, &msqIN, nil, kT, &esqIN)
+var sT84z = f("Voices", &in9M5, &mn9M5, nil, kL, &eT84z)
+var szunV = f("NextToken", &iEW8R, nil, nil, ks, &ezunV)
+var sWGFN = s(&iWGFN, &mWGFN, nil, kT, &eWGFN)
+var sgtkY = f("Name", &isga4, nil, &t33, ks, &egtkY)
+var sZqje = s(&iZqje, &mZqje, nil, kT, &eZqje)
+var s4gSv = f("Lexicon", &iQjZO, &mQjZO, nil, kT, &e4gSv)
+var swWVR = f("LexiconAttributes", &i6bEg, &m6bEg, nil, kT, &ewWVR)
+var sbic1 = s(&ibic1, &mbic1, nil, kT, &ebic1)
+var stJjO = f("TaskId", &iHgxQ, nil, &t33, ks, &etJjO)
+var sYdAv = s(&iYdAv, &mYdAv, nil, kT, &eYdAv)
+var scv3o = f("SynthesisTask", &itt2F, &mtt2F, nil, kT, &ecv3o)
+var s5iAq = s(&i5iAq, &m5iAq, nil, kT, &e5iAq)
+var sr8fv = f("VoiceId", &iguKv, nil, &t33, ks, &er8fv)
+var suhIu = s(&iuhIu, &muhIu, nil, kT, &euhIu)
+var szSq8 = f("Voice", &ivYEl, &mvYEl, nil, kT, &ezSq8)
+var sC5Pa = s(&iC5Pa, &mC5Pa, nil, kT, &eC5Pa)
+var siNX1 = f("NextToken", &iEW8R, nil, &t37, ks, &eiNX1)
+var sih6q = s(&iih6q, &mih6q, nil, kT, &eih6q)
+var sxPsW = f("Lexicons", &i0ZwG, &m0ZwG, nil, kL, &exPsW)
+var sqLjb = f("NextToken", &iEW8R, nil, nil, ks, &eqLjb)
+var s1CnN = s(&i1CnN, &m1CnN, nil, kT, &e1CnN)
+var so1vG = f("MaxResults", &iXYwW, nil, &t38, ki, &eo1vG)
+var sPdnv = f("NextToken", &iEW8R, nil, &t37, ks, &ePdnv)
+var sjTQW = f("Status", &iBzcd, &mBzcd, &t39, ke, &ejTQW)
+var sGnde = s(&iGnde, &mGnde, nil, kT, &eGnde)
+var s0qzz = f("NextToken", &iEW8R, nil, nil, ks, &e0qzz)
+var sn9zQ = f("SynthesisTasks", &i78ZJ, &m78ZJ, nil, kL, &en9zQ)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var se0xn = f("ResourceArn", &i5dau, nil, &t40, ks, &ee0xn)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &i3suJ, &m3suJ, nil, kM, &ei1yv)
+var sD6Py = s(&iD6Py, &mD6Py, nil, kT, &eD6Py)
+var sSFdZ = f("Name", &isga4, nil, &t33, ks, &eSFdZ)
+var sS21U = f("Content", &ie33E, nil, &t23, ks, &eS21U)
+var skBge = f("Tags", &i3suJ, &m3suJ, nil, kM, &ekBge)
+var ssAZo = s(&isAZo, nil, nil, kT, &esAZo)
+var sKaFz = s(&iKaFz, &mKaFz, nil, kT, &eKaFz)
+var sw6SS = f("Engine", &ib0IO, &mb0IO, &t41, ke, &ew6SS)
+var sJMeY = f("LanguageCode", &iKspc, &mKspc, &t42, ke, &eJMeY)
+var sutkY = f("LexiconNames", &i010B, &m010B, &t43, kL, &eutkY)
+var spElI = f("OutputFormat", &ifU9f, &mfU9f, &t44, ke, &epElI)
+var sWLTh = f("SampleRate", &ijJxf, nil, &t45, ks, &eWLTh)
+var sOVmB = f("VoiceId", &ikcwq, &mkcwq, &t46, ke, &eOVmB)
+var sx7eL = f("ActionStream", &ihX6E, &mhX6E, &t47, kU, &ex7eL)
+var sPPCj = s(&iPPCj, &mPPCj, nil, kT, &ePPCj)
+var s6vBL = f("EventStream", &iWXcm, &mWXcm, &t47, kU, &e6vBL)
+var sNryY = s(&iNryY, &mNryY, nil, kT, &eNryY)
+var s4UCd = f("Engine", &ib0IO, &mb0IO, nil, ke, &e4UCd)
+var soCCU = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eoCCU)
+var sQ1ba = f("LexiconNames", &i010B, &m010B, nil, kL, &eQ1ba)
+var sFNhn = f("OutputFormat", &ifU9f, &mfU9f, nil, ke, &eFNhn)
+var skxMk = f("OutputS3BucketName", &iVeJt, nil, nil, ks, &ekxMk)
+var sJw1Z = f("OutputS3KeyPrefix", &irgTy, nil, nil, ks, &eJw1Z)
+var sio06 = f("SampleRate", &ijJxf, nil, nil, ks, &eio06)
+var s1RM4 = f("SnsTopicArn", &iCCH1, nil, nil, ks, &e1RM4)
+var sCpvG = f("SpeechMarkTypes", &id4q0, &md4q0, nil, kL, &eCpvG)
+var s9wqH = f("Text", &iCkTb, nil, nil, ks, &e9wqH)
+var sUm7n = f("TextType", &iFZpu, &mFZpu, nil, ke, &eUm7n)
+var spoOp = f("VoiceId", &ikcwq, &mkcwq, nil, ke, &epoOp)
+var sHtVK = s(&iHtVK, &mHtVK, nil, kT, &eHtVK)
+var sG7se = f("SynthesisTask", &itt2F, &mtt2F, nil, kT, &eG7se)
+var s13TA = s(&i13TA, &m13TA, nil, kT, &e13TA)
+var s2s6I = f("Engine", &ib0IO, &mb0IO, nil, ke, &e2s6I)
+var sOEfI = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eOEfI)
+var stSPy = f("LexiconNames", &i010B, &m010B, nil, kL, &etSPy)
+var sxhDz = f("OutputFormat", &ifU9f, &mfU9f, nil, ke, &exhDz)
+var s09Cj = f("SampleRate", &ijJxf, nil, nil, ks, &e09Cj)
+var s4NLB = f("SpeechMarkTypes", &id4q0, &md4q0, nil, kL, &e4NLB)
+var snNEj = f("Text", &iCkTb, nil, nil, ks, &enNEj)
+var sWXqQ = f("TextType", &iFZpu, &mFZpu, nil, ke, &eWXqQ)
+var sQpCv = f("VoiceId", &ikcwq, &mkcwq, nil, ke, &eQpCv)
+var sTMJT = s(&iTMJT, &mTMJT, nil, kT, &eTMJT)
+var seABS = f("AudioStream", &isAFJ, nil, &t47, kb, &eeABS)
+var shHG9 = f("ContentType", &iuBZk, nil, &t48, ks, &ehHG9)
+var sbzcb = f("RequestCharacters", &iKiOA, nil, &t49, ki, &ebzcb)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var s1qS3 = f("ResourceArn", &i5dau, nil, nil, ks, &e1qS3)
+var sKSNS = f("Tags", &i3suJ, &m3suJ, nil, kM, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var ssuQ9 = f("ResourceArn", &i5dau, nil, nil, ks, &esuQ9)
+var s6zNB = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+
+var CreateVoice = &sJxdp
+
+var DeleteLexicon = &sJu0l
+
+var DeleteVoice = &sA5PC
+
+var DescribeVoices = &seD97
+
+var GetLexicon = &sIeMq
+
+var GetSpeechSynthesisTask = &sbirB
+
+var GetVoice = &sj0hB
+
+var ListLexicons = &s8N8D
+
+var ListSpeechSynthesisTasks = &swp3K
+
+var ListTagsForResource = &sM9Sf
+
+var PutLexicon = &s0ahm
+
+var StartSpeechSynthesisStream = &sjNs0
+
+var StartSpeechSynthesisTask = &sbmPZ
+
+var SynthesizeSpeech = &s0J2q
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _Parrot_v1 = &sx1mU
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _Alphabet = &s6PTF
+
+var _AmazonResourceName = &s5dau
+
+var _AudioChunk = &sNcvf
+
+var AudioEvent = &sdAgN
+var AudioEvent_AudioChunk = &sFcsR
+
+var AudioFormat = &s2VRR
+var AudioFormat_WAV = &saVY8
+var AudioFormat_FLAC = &sSf0r
+var AudioFormat_OGG_VORBIS = &sMgvW
+var AudioFormat_MP3 = &sx0P4
+
+var _AudioStream = &ssAFJ
+
+var _AvailabilityErrorMessage = &sZ3Kc
+
+var _ClientToken = &sMQq9
+
+var CloseStreamEvent = &sdZDy
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _ContentType = &suBZk
+
+var _CoralAvailabilityThrottledResource = &sfGnq
+
+var _CoralAvailabilityThrottlingReason = &sOl3o
+
+var CustomerManagedEncryption = &smP72
+var CustomerManagedEncryption_KmsKeyArn = &sAVSF
+var CustomerManagedEncryption_EncryptionContext = &srXwb
+
+var _CustomVoiceId = &sguKv
+
+var CustomVoiceLanguageCode = &sr9jZ
+var CustomVoiceLanguageCode_DE_DE = &socmM
+var CustomVoiceLanguageCode_EN_US = &s7lDH
+var CustomVoiceLanguageCode_ES_US = &sGFPE
+var CustomVoiceLanguageCode_FR_FR = &sXPBe
+var CustomVoiceLanguageCode_HI_IN = &s3QyY
+var CustomVoiceLanguageCode_IT_IT = &sxqVw
+var CustomVoiceLanguageCode_PT_BR = &scn77
+
+var _CustomVoiceName = &sNKuy
+
+var _DateTime = &sQBxG
+
+var _EncryptionContext = &smVhV
+var _EncryptionContext_key = &setpu
+var _EncryptionContext_value = &s1Jsv
+
+var _EncryptionContextKey = &swlxS
+
+var _EncryptionContextValue = &sPyOF
+
+var Engine = &sb0IO
+var Engine_STANDARD = &shugF
+var Engine_NEURAL = &s6Fye
+var Engine_LONG_FORM = &sWJEr
+var Engine_GENERATIVE = &suIMg
+
+var _EngineList = &sFU7Y
+var _EngineList_member = &sFb0l
+
+var EngineNotSupportedException = &sD0eb
+var EngineNotSupportedException_message = &s01IM
+
+var _ErrorMessage = &suPT3
+
+var _ExceptionMessage = &s9iqi
+
+var FlushStreamConfiguration = &skRNH
+var FlushStreamConfiguration_Force = &s7hlW
+
+var _Force = &sLMea
+
+var Gender = &sXfhW
+var Gender_Female = &s1RAE
+var Gender_Male = &sNnbv
+
+var _IncludeAdditionalLanguageCodes = &sEIoB
+
+var InvalidLexiconException = &sGFKG
+var InvalidLexiconException_message = &sTCcN
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_message = &slbzb
+
+var InvalidS3BucketException = &swiBV
+var InvalidS3BucketException_message = &sbbYl
+
+var InvalidS3KeyException = &sAhKg
+var InvalidS3KeyException_message = &sz28y
+
+var InvalidSampleRateException = &s9erp
+var InvalidSampleRateException_message = &slhRK
+
+var InvalidSnsTopicArnException = &sfTmB
+var InvalidSnsTopicArnException_message = &sRzPu
+
+var InvalidSsmlException = &sXPU0
+var InvalidSsmlException_message = &sn7iz
+
+var InvalidTagParameterException = &s9LOS
+var InvalidTagParameterException_message = &sIJlz
+
+var InvalidTaskIdException = &sJJrO
+var InvalidTaskIdException_message = &s6M5G
+
+var _KmsKeyArn = &sNyb9
+
+var LanguageCode = &sKspc
+var LanguageCode_arb = &s1eq5
+var LanguageCode_cmn_CN = &skWwM
+var LanguageCode_cy_GB = &sGjRu
+var LanguageCode_da_DK = &sY0U3
+var LanguageCode_de_DE = &sDxxq
+var LanguageCode_en_AU = &s4tys
+var LanguageCode_en_GB = &s905M
+var LanguageCode_en_GB_WLS = &sHwfm
+var LanguageCode_en_IN = &sNcuK
+var LanguageCode_en_US = &sbmls
+var LanguageCode_es_ES = &snImS
+var LanguageCode_es_MX = &svAsZ
+var LanguageCode_es_US = &sd1Gi
+var LanguageCode_fr_CA = &s0l1G
+var LanguageCode_fr_FR = &siajn
+var LanguageCode_is_IS = &sHZZl
+var LanguageCode_it_IT = &sULk5
+var LanguageCode_ja_JP = &sZHby
+var LanguageCode_hi_IN = &sbYrm
+var LanguageCode_ko_KR = &sNrRm
+var LanguageCode_nb_NO = &szbRj
+var LanguageCode_nl_NL = &sHOOh
+var LanguageCode_pl_PL = &sbM6l
+var LanguageCode_pt_BR = &sichS
+var LanguageCode_pt_PT = &sZMuf
+var LanguageCode_ro_RO = &sCjaz
+var LanguageCode_ru_RU = &s5y0R
+var LanguageCode_sv_SE = &sny67
+var LanguageCode_tr_TR = &sAqZs
+var LanguageCode_en_NZ = &sV0tT
+var LanguageCode_en_ZA = &szQ4j
+var LanguageCode_ca_ES = &sBBnz
+var LanguageCode_de_AT = &siRpa
+var LanguageCode_yue_CN = &sJGe2
+var LanguageCode_ar_AE = &s9siD
+var LanguageCode_fi_FI = &sHu8p
+var LanguageCode_en_IE = &sklAE
+var LanguageCode_nl_BE = &smggF
+var LanguageCode_fr_BE = &sTb6M
+var LanguageCode_cs_CZ = &sPcJo
+var LanguageCode_de_CH = &sg3yN
+var LanguageCode_en_SG = &sJHLc
+
+var _LanguageCodeList = &sOTUY
+var _LanguageCodeList_member = &si7Jt
+
+var _LanguageName = &sUhrh
+
+var LanguageNotSupportedException = &sL8St
+var LanguageNotSupportedException_message = &sjQmm
+
+var _LastModified = &sL8My
+
+var _LexemesCount = &srIpY
+
+var Lexicon = &sQjZO
+var Lexicon_Content = &s8DqB
+var Lexicon_Name = &sY0UZ
+
+var _LexiconArn = &sOVPW
+
+var LexiconAttributes = &s6bEg
+var LexiconAttributes_Alphabet = &s1csJ
+var LexiconAttributes_LanguageCode = &sTvvy
+var LexiconAttributes_LastModified = &siT1o
+var LexiconAttributes_LexiconArn = &sLac6
+var LexiconAttributes_LexemesCount = &s3H5H
+var LexiconAttributes_Size = &sPiIO
+
+var _LexiconContent = &se33E
+
+var LexiconDescription = &sILaX
+var LexiconDescription_Name = &s1EyX
+var LexiconDescription_Attributes = &sBTJY
+
+var _LexiconDescriptionList = &s0ZwG
+var _LexiconDescriptionList_member = &sUaev
+
+var _LexiconName = &ssga4
+
+var _LexiconNameList = &s010B
+var _LexiconNameList_member = &sTRnn
+
+var LexiconNotFoundException = &sZMZu
+var LexiconNotFoundException_message = &sgdLW
+
+var LexiconSizeExceededException = &svV3K
+var LexiconSizeExceededException_message = &sUV7c
+
+var MarksNotSupportedForFormatException = &saUxM
+var MarksNotSupportedForFormatException_message = &sKkY1
+
+var MaxLexemeLengthExceededException = &sDA9w
+var MaxLexemeLengthExceededException_message = &sVMJc
+
+var MaxLexiconsNumberExceededException = &sIz2t
+var MaxLexiconsNumberExceededException_message = &s586Y
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var OutputFormat = &sfU9f
+var OutputFormat_JSON = &sDVEv
+var OutputFormat_MP3 = &sRk7t
+var OutputFormat_OGG_OPUS = &ssZ0t
+var OutputFormat_OGG_VORBIS = &s5rPv
+var OutputFormat_PCM = &sHJig
+var OutputFormat_MULAW = &sqfW9
+var OutputFormat_ALAW = &siRoZ
+
+var _OutputS3BucketName = &sVeJt
+
+var _OutputS3KeyPrefix = &srgTy
+
+var _OutputUri = &sPmjH
+
+var QuotaCode = &scyfm
+var QuotaCode_INPUT_STREAM_INBOUND_EVENT_TIMEOUT = &sNBlB
+var QuotaCode_INPUT_STREAM_TIMEOUT = &snx3S
+var QuotaCode_CUSTOM_VOICE_MAX_COUNT = &sHEph
+
+var Recording = &s5ECb
+var Recording_Format = &s6u4u
+var Recording_Data = &s3hMs
+
+var _RecordingBytes = &s5O3f
+
+var RecordingData = &s2JhQ
+var RecordingData_S3Url = &sjxrQ
+var RecordingData_Bytes = &s142L
+
+var _RecordingList = &sLDeI
+var _RecordingList_member = &s2lxI
+
+var _RequestCharacters = &sKiOA
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResourceType = &s7i0o
+var ResourceType_LEXICON = &stg6u
+var ResourceType_VOICE = &sBz0e
+
+var _S3Url = &s3UjR
+
+var _SampleRate = &sjJxf
+
+var ServiceCode = &s4IkB
+var ServiceCode_POLLY = &sftqr
+
+var _ServiceErrorMessage = &s5qlG
+
+var ServiceFailureException = &sIBXE
+var ServiceFailureException_message = &sIBht
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+var ServiceQuotaExceededException_serviceCode = &scihz
+
+var _Size = &sFKzM
+
+var _SnsTopicArn = &sCCH1
+
+var SpeechMarkType = &sS825
+var SpeechMarkType_SENTENCE = &sUlDX
+var SpeechMarkType_SSML = &sg15O
+var SpeechMarkType_VISEME = &sM29U
+var SpeechMarkType_WORD = &sibWr
+
+var _SpeechMarkTypeList = &sd4q0
+var _SpeechMarkTypeList_member = &slk8L
+
+var SsmlMarksNotSupportedForTextTypeException = &sDO7D
+var SsmlMarksNotSupportedForTextTypeException_message = &suGr1
+
+var StartSpeechSynthesisStreamActionStream = &shX6E
+var StartSpeechSynthesisStreamActionStream_TextEvent = &sff8x
+var StartSpeechSynthesisStreamActionStream_CloseStreamEvent = &sLe1C
+
+var StartSpeechSynthesisStreamEventStream = &sWXcm
+var StartSpeechSynthesisStreamEventStream_AudioEvent = &sbBDq
+var StartSpeechSynthesisStreamEventStream_StreamClosedEvent = &ssSbm
+var StartSpeechSynthesisStreamEventStream_ValidationException = &sDXkL
+var StartSpeechSynthesisStreamEventStream_ServiceQuotaExceededException = &s0T4p
+var StartSpeechSynthesisStreamEventStream_ServiceFailureException = &so05z
+var StartSpeechSynthesisStreamEventStream_ThrottlingException = &stQk2
+
+var _StatusReason = &sFQg1
+
+var StreamClosedEvent = &saOBA
+var StreamClosedEvent_RequestCharacters = &slbsV
+
+var SynthesisTask = &stt2F
+var SynthesisTask_Engine = &sVbE2
+var SynthesisTask_TaskId = &sN9Cf
+var SynthesisTask_TaskStatus = &sOH0D
+var SynthesisTask_TaskStatusReason = &sQb0U
+var SynthesisTask_OutputUri = &sjO61
+var SynthesisTask_CreationTime = &sCnHg
+var SynthesisTask_RequestCharacters = &sVXLJ
+var SynthesisTask_SnsTopicArn = &sGcid
+var SynthesisTask_LexiconNames = &sOr6d
+var SynthesisTask_OutputFormat = &sPmUx
+var SynthesisTask_SampleRate = &sw6G1
+var SynthesisTask_SpeechMarkTypes = &sxEN6
+var SynthesisTask_TextType = &sNOIL
+var SynthesisTask_VoiceId = &suzTF
+var SynthesisTask_LanguageCode = &s2nrB
+
+var SynthesisTaskNotFoundException = &s6MOd
+var SynthesisTaskNotFoundException_message = &s4OeS
+
+var _SynthesisTasks = &s78ZJ
+var _SynthesisTasks_member = &sutAx
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _TaskId = &sHgxQ
+
+var TaskStatus = &sBzcd
+var TaskStatus_SCHEDULED = &sVgAt
+var TaskStatus_IN_PROGRESS = &sztAz
+var TaskStatus_COMPLETED = &sxdGh
+var TaskStatus_FAILED = &sZneK
+
+var _TaskStatusReason = &stnWy
+
+var _TermsAccepted = &sTIYS
+
+var _Text = &sCkTb
+
+var TextEvent = &sJoEz
+var TextEvent_Text = &sdfxm
+var TextEvent_TextType = &sVZFj
+var TextEvent_FlushStreamConfiguration = &shDdc
+
+var TextLengthExceededException = &svF4B
+var TextLengthExceededException_message = &sSIlg
+
+var TextType = &sFZpu
+var TextType_SSML = &sS4oh
+var TextType_TEXT = &szOVs
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_throttlingReasons = &sHv7m
+
+var ThrottlingReason = &ssUTj
+var ThrottlingReason_reason = &sRXJZ
+var ThrottlingReason_resource = &shG5J
+
+var _ThrottlingReasonList = &sKokf
+var _ThrottlingReasonList_member = &s2lYN
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+
+var UnsupportedPlsAlphabetException = &sirHJ
+var UnsupportedPlsAlphabetException_message = &sXRO5
+
+var UnsupportedPlsLanguageException = &sPj3f
+var UnsupportedPlsLanguageException_message = &sBEwA
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fields = &sTDeQ
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionFieldMessage = &s1CD4
+
+var _ValidationExceptionFieldName = &sjrCM
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNSUPPORTED_OPERATION = &speSz
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+var ValidationExceptionReason_INVALID_INBOUND_EVENT = &spipP
+var ValidationExceptionReason_KMS_KEY_NOT_FOUND = &si0y7
+var ValidationExceptionReason_KMS_KEY_UNUSABLE = &suSVm
+
+var Voice = &svYEl
+var Voice_Arn = &sn0IJ
+var Voice_Gender = &sR4jq
+var Voice_Id = &sHWsY
+var Voice_LanguageCode = &sochE
+var Voice_LanguageName = &sJORt
+var Voice_Name = &sCmvU
+var Voice_Origin = &stuCx
+var Voice_Status = &satJ5
+var Voice_StatusReason = &synDX
+var Voice_AdditionalLanguageCodes = &s5Xei
+var Voice_SupportedEngines = &sxf4I
+var Voice_VoiceCreationData = &sgUlO
+var Voice_CustomerManagedEncryption = &sKlm0
+var Voice_CreationTime = &sbQE5
+
+var _VoiceArn = &sS3Qa
+
+var VoiceCreationData = &sDgfw
+var VoiceCreationData_Recordings = &sXZ0K
+
+var VoiceId = &skcwq
+var VoiceId_Aditi = &s73eQ
+var VoiceId_Amy = &so1Ln
+var VoiceId_Astrid = &s6qYa
+var VoiceId_Bianca = &sqJ8Z
+var VoiceId_Brian = &s5dBj
+var VoiceId_Camila = &sF3uk
+var VoiceId_Carla = &sZmml
+var VoiceId_Carmen = &slqAT
+var VoiceId_Celine = &s5ePX
+var VoiceId_Chantal = &snmBV
+var VoiceId_Conchita = &srVks
+var VoiceId_Cristiano = &s9wdQ
+var VoiceId_Dora = &sWoTA
+var VoiceId_Emma = &sQcZv
+var VoiceId_Enrique = &sPVEb
+var VoiceId_Ewa = &sRf88
+var VoiceId_Filiz = &sSRb5
+var VoiceId_Gabrielle = &sJYmd
+var VoiceId_Geraint = &sI6Qa
+var VoiceId_Giorgio = &sbjjI
+var VoiceId_Gwyneth = &svnhh
+var VoiceId_Hans = &sw9OZ
+var VoiceId_Ines = &sCa0D
+var VoiceId_Ivy = &sBqYQ
+var VoiceId_Jacek = &sSWCv
+var VoiceId_Jan = &sB9Kd
+var VoiceId_Joanna = &svGpZ
+var VoiceId_Joey = &sVhQa
+var VoiceId_Justin = &sAlcc
+var VoiceId_Karl = &sldQ4
+var VoiceId_Kendra = &sOiHc
+var VoiceId_Kevin = &s6dTT
+var VoiceId_Kimberly = &sMMLM
+var VoiceId_Lea = &soDJr
+var VoiceId_Liv = &sORTh
+var VoiceId_Lotte = &skfKE
+var VoiceId_Lucia = &sPVMM
+var VoiceId_Lupe = &shtb9
+var VoiceId_Mads = &sIXEb
+var VoiceId_Maja = &sil0W
+var VoiceId_Marlene = &stmQU
+var VoiceId_Mathieu = &s4fgL
+var VoiceId_Matthew = &sOfiK
+var VoiceId_Maxim = &sEXid
+var VoiceId_Mia = &s3HSV
+var VoiceId_Miguel = &sfIOL
+var VoiceId_Mizuki = &sNvSu
+var VoiceId_Naja = &s75WC
+var VoiceId_Nicole = &soLLy
+var VoiceId_Olivia = &sXQHV
+var VoiceId_Penelope = &syY1R
+var VoiceId_Raveena = &s1ieo
+var VoiceId_Ricardo = &sWRLM
+var VoiceId_Ruben = &sw1yh
+var VoiceId_Russell = &sk86R
+var VoiceId_Salli = &sjfVR
+var VoiceId_Seoyeon = &spfFD
+var VoiceId_Takumi = &sjH5w
+var VoiceId_Tatyana = &sHffN
+var VoiceId_Vicki = &s9gt5
+var VoiceId_Vitoria = &s1811
+var VoiceId_Zeina = &sTkLu
+var VoiceId_Zhiyu = &sOEI6
+var VoiceId_Aria = &scXaV
+var VoiceId_Ayanda = &sUPvA
+var VoiceId_Arlet = &sEwIa
+var VoiceId_Hannah = &sPr0R
+var VoiceId_Arthur = &sSMy9
+var VoiceId_Daniel = &sUpR0
+var VoiceId_Liam = &s0o3R
+var VoiceId_Pedro = &sPWLN
+var VoiceId_Kajal = &suZ3H
+var VoiceId_Hiujin = &skZWw
+var VoiceId_Laura = &sST1a
+var VoiceId_Elin = &skXfO
+var VoiceId_Ida = &shXYc
+var VoiceId_Suvi = &sjXHe
+var VoiceId_Ola = &sCCij
+var VoiceId_Hala = &sEn3C
+var VoiceId_Andres = &suwW7
+var VoiceId_Sergio = &sJZVu
+var VoiceId_Remi = &s0wNO
+var VoiceId_Adriano = &sR7jz
+var VoiceId_Thiago = &shSW4
+var VoiceId_Ruth = &sT5FL
+var VoiceId_Stephen = &sh0e1
+var VoiceId_Kazuha = &sDhdJ
+var VoiceId_Tomoko = &sF11W
+var VoiceId_Niamh = &sBi6h
+var VoiceId_Sofie = &s9vlT
+var VoiceId_Lisa = &sWP6Y
+var VoiceId_Isabelle = &szhyn
+var VoiceId_Zayd = &sasyZ
+var VoiceId_Danielle = &srumM
+var VoiceId_Gregory = &sAK7S
+var VoiceId_Burcu = &sdZXK
+var VoiceId_Jitka = &s0pSd
+var VoiceId_Sabrina = &sIhUq
+var VoiceId_Jasmine = &svLTR
+var VoiceId_Jihye = &soAsw
+var VoiceId_Ambre = &sL4mk
+var VoiceId_Beatrice = &sQ4Bs
+var VoiceId_Florian = &sdbsH
+var VoiceId_Lennart = &srrPx
+var VoiceId_Lorenzo = &shqxI
+var VoiceId_Tiffany = &sFAit
+var VoiceId_Arjun = &sDtbh
+var VoiceId_Carlos = &sAQUQ
+var VoiceId_Carolina = &sGgwS
+var VoiceId_Curtis = &s5ivP
+var VoiceId_Hyunduk = &szUyN
+var VoiceId_Kenneth = &srcAo
+var VoiceId_Kiara = &sEwVu
+var VoiceId_Leo = &s0ME4
+var VoiceId_Nate = &seBCE
+var VoiceId_Tina = &sCaDE
+
+var _VoiceList = &sn9M5
+var _VoiceList_member = &sdOBG
+
+var _VoiceName = &s1wbU
+
+var VoiceOrigin = &sVJoP
+var VoiceOrigin_AWS = &ssk8T
+var VoiceOrigin_CUSTOMER = &sgpOv
+
+var VoiceStatus = &sRltP
+var VoiceStatus_PENDING = &sJQ3A
+var VoiceStatus_ACTIVE = &sqrkZ
+var VoiceStatus_FAILED = &sykGA
+
+var CreateVoiceInput = &sjOuu
+var CreateVoiceInput_Name = &sy1Dz
+var CreateVoiceInput_LanguageCode = &s25J0
+var CreateVoiceInput_TermsAccepted = &s400t
+var CreateVoiceInput_VoiceCreationData = &sebT6
+var CreateVoiceInput_CustomerManagedEncryption = &st3HJ
+var CreateVoiceInput_Tags = &s1S1A
+var CreateVoiceInput_ClientToken = &st1ZE
+
+var CreateVoiceOutput = &sS8By
+var CreateVoiceOutput_Voice = &sZR0B
+
+var DeleteLexiconInput = &spgJv
+var DeleteLexiconInput_Name = &sqRdQ
+
+var DeleteLexiconOutput = &ssVRz
+
+var DeleteVoiceInput = &suxDE
+var DeleteVoiceInput_VoiceId = &sXMjm
+
+var DeleteVoiceOutput = &syIPC
+
+var DescribeVoicesInput = &sBOPD
+var DescribeVoicesInput_Engine = &sXA0L
+var DescribeVoicesInput_LanguageCode = &sR6fc
+var DescribeVoicesInput_IncludeAdditionalLanguageCodes = &sa7hz
+var DescribeVoicesInput_NextToken = &sJIQb
+
+var DescribeVoicesOutput = &ssqIN
+var DescribeVoicesOutput_Voices = &sT84z
+var DescribeVoicesOutput_NextToken = &szunV
+
+var GetLexiconInput = &sWGFN
+var GetLexiconInput_Name = &sgtkY
+
+var GetLexiconOutput = &sZqje
+var GetLexiconOutput_Lexicon = &s4gSv
+var GetLexiconOutput_LexiconAttributes = &swWVR
+
+var GetSpeechSynthesisTaskInput = &sbic1
+var GetSpeechSynthesisTaskInput_TaskId = &stJjO
+
+var GetSpeechSynthesisTaskOutput = &sYdAv
+var GetSpeechSynthesisTaskOutput_SynthesisTask = &scv3o
+
+var GetVoiceInput = &s5iAq
+var GetVoiceInput_VoiceId = &sr8fv
+
+var GetVoiceOutput = &suhIu
+var GetVoiceOutput_Voice = &szSq8
+
+var ListLexiconsInput = &sC5Pa
+var ListLexiconsInput_NextToken = &siNX1
+
+var ListLexiconsOutput = &sih6q
+var ListLexiconsOutput_Lexicons = &sxPsW
+var ListLexiconsOutput_NextToken = &sqLjb
+
+var ListSpeechSynthesisTasksInput = &s1CnN
+var ListSpeechSynthesisTasksInput_MaxResults = &so1vG
+var ListSpeechSynthesisTasksInput_NextToken = &sPdnv
+var ListSpeechSynthesisTasksInput_Status = &sjTQW
+
+var ListSpeechSynthesisTasksOutput = &sGnde
+var ListSpeechSynthesisTasksOutput_NextToken = &s0qzz
+var ListSpeechSynthesisTasksOutput_SynthesisTasks = &sn9zQ
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceArn = &se0xn
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var PutLexiconInput = &sD6Py
+var PutLexiconInput_Name = &sSFdZ
+var PutLexiconInput_Content = &sS21U
+var PutLexiconInput_Tags = &skBge
+
+var PutLexiconOutput = &ssAZo
+
+var StartSpeechSynthesisStreamInput = &sKaFz
+var StartSpeechSynthesisStreamInput_Engine = &sw6SS
+var StartSpeechSynthesisStreamInput_LanguageCode = &sJMeY
+var StartSpeechSynthesisStreamInput_LexiconNames = &sutkY
+var StartSpeechSynthesisStreamInput_OutputFormat = &spElI
+var StartSpeechSynthesisStreamInput_SampleRate = &sWLTh
+var StartSpeechSynthesisStreamInput_VoiceId = &sOVmB
+var StartSpeechSynthesisStreamInput_ActionStream = &sx7eL
+
+var StartSpeechSynthesisStreamOutput = &sPPCj
+var StartSpeechSynthesisStreamOutput_EventStream = &s6vBL
+
+var StartSpeechSynthesisTaskInput = &sNryY
+var StartSpeechSynthesisTaskInput_Engine = &s4UCd
+var StartSpeechSynthesisTaskInput_LanguageCode = &soCCU
+var StartSpeechSynthesisTaskInput_LexiconNames = &sQ1ba
+var StartSpeechSynthesisTaskInput_OutputFormat = &sFNhn
+var StartSpeechSynthesisTaskInput_OutputS3BucketName = &skxMk
+var StartSpeechSynthesisTaskInput_OutputS3KeyPrefix = &sJw1Z
+var StartSpeechSynthesisTaskInput_SampleRate = &sio06
+var StartSpeechSynthesisTaskInput_SnsTopicArn = &s1RM4
+var StartSpeechSynthesisTaskInput_SpeechMarkTypes = &sCpvG
+var StartSpeechSynthesisTaskInput_Text = &s9wqH
+var StartSpeechSynthesisTaskInput_TextType = &sUm7n
+var StartSpeechSynthesisTaskInput_VoiceId = &spoOp
+
+var StartSpeechSynthesisTaskOutput = &sHtVK
+var StartSpeechSynthesisTaskOutput_SynthesisTask = &sG7se
+
+var SynthesizeSpeechInput = &s13TA
+var SynthesizeSpeechInput_Engine = &s2s6I
+var SynthesizeSpeechInput_LanguageCode = &sOEfI
+var SynthesizeSpeechInput_LexiconNames = &stSPy
+var SynthesizeSpeechInput_OutputFormat = &sxhDz
+var SynthesizeSpeechInput_SampleRate = &s09Cj
+var SynthesizeSpeechInput_SpeechMarkTypes = &s4NLB
+var SynthesizeSpeechInput_Text = &snNEj
+var SynthesizeSpeechInput_TextType = &sWXqQ
+var SynthesizeSpeechInput_VoiceId = &sQpCv
+
+var SynthesizeSpeechOutput = &sTMJT
+var SynthesizeSpeechOutput_AudioStream = &seABS
+var SynthesizeSpeechOutput_ContentType = &shHG9
+var SynthesizeSpeechOutput_RequestCharacters = &sbzcb
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceArn = &s1qS3
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceArn = &ssuQ9
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+
+var Parrot_v1 = &smithy.ServiceSchema{Schema: &sx1mU, Version: "2016-06-10"}

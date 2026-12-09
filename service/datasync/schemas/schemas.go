@@ -7,1699 +7,1000 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCancelTaskExecution                                       smithy.SchemaExtensions
-	eCreateAgent                                               smithy.SchemaExtensions
-	eCreateLocationAzureBlob                                   smithy.SchemaExtensions
-	eCreateLocationEfs                                         smithy.SchemaExtensions
-	eCreateLocationFsxLustre                                   smithy.SchemaExtensions
-	eCreateLocationFsxOntap                                    smithy.SchemaExtensions
-	eCreateLocationFsxOpenZfs                                  smithy.SchemaExtensions
-	eCreateLocationFsxWindows                                  smithy.SchemaExtensions
-	eCreateLocationHdfs                                        smithy.SchemaExtensions
-	eCreateLocationNfs                                         smithy.SchemaExtensions
-	eCreateLocationObjectStorage                               smithy.SchemaExtensions
-	eCreateLocationS3                                          smithy.SchemaExtensions
-	eCreateLocationSmb                                         smithy.SchemaExtensions
-	eCreateTask                                                smithy.SchemaExtensions
-	eDeleteAgent                                               smithy.SchemaExtensions
-	eDeleteLocation                                            smithy.SchemaExtensions
-	eDeleteTask                                                smithy.SchemaExtensions
-	eDescribeAgent                                             smithy.SchemaExtensions
-	eDescribeLocationAzureBlob                                 smithy.SchemaExtensions
-	eDescribeLocationEfs                                       smithy.SchemaExtensions
-	eDescribeLocationFsxLustre                                 smithy.SchemaExtensions
-	eDescribeLocationFsxOntap                                  smithy.SchemaExtensions
-	eDescribeLocationFsxOpenZfs                                smithy.SchemaExtensions
-	eDescribeLocationFsxWindows                                smithy.SchemaExtensions
-	eDescribeLocationHdfs                                      smithy.SchemaExtensions
-	eDescribeLocationNfs                                       smithy.SchemaExtensions
-	eDescribeLocationObjectStorage                             smithy.SchemaExtensions
-	eDescribeLocationS3                                        smithy.SchemaExtensions
-	eDescribeLocationSmb                                       smithy.SchemaExtensions
-	eDescribeTask                                              smithy.SchemaExtensions
-	eDescribeTaskExecution                                     smithy.SchemaExtensions
-	eListAgents                                                smithy.SchemaExtensions
-	eListLocations                                             smithy.SchemaExtensions
-	eListTagsForResource                                       smithy.SchemaExtensions
-	eListTaskExecutions                                        smithy.SchemaExtensions
-	eListTasks                                                 smithy.SchemaExtensions
-	eStartTaskExecution                                        smithy.SchemaExtensions
-	eTagResource                                               smithy.SchemaExtensions
-	eUntagResource                                             smithy.SchemaExtensions
-	eUpdateAgent                                               smithy.SchemaExtensions
-	eUpdateLocationAzureBlob                                   smithy.SchemaExtensions
-	eUpdateLocationEfs                                         smithy.SchemaExtensions
-	eUpdateLocationFsxLustre                                   smithy.SchemaExtensions
-	eUpdateLocationFsxOntap                                    smithy.SchemaExtensions
-	eUpdateLocationFsxOpenZfs                                  smithy.SchemaExtensions
-	eUpdateLocationFsxWindows                                  smithy.SchemaExtensions
-	eUpdateLocationHdfs                                        smithy.SchemaExtensions
-	eUpdateLocationNfs                                         smithy.SchemaExtensions
-	eUpdateLocationObjectStorage                               smithy.SchemaExtensions
-	eUpdateLocationS3                                          smithy.SchemaExtensions
-	eUpdateLocationSmb                                         smithy.SchemaExtensions
-	eUpdateTask                                                smithy.SchemaExtensions
-	eUpdateTaskExecution                                       smithy.SchemaExtensions
-	e_FmrsService                                              smithy.SchemaExtensions
-	e_ActivationKey                                            smithy.SchemaExtensions
-	e_AgentArn                                                 smithy.SchemaExtensions
-	e_AgentArnList                                             smithy.SchemaExtensions
-	e_AgentArnList_member                                      smithy.SchemaExtensions
-	e_AgentList                                                smithy.SchemaExtensions
-	e_AgentList_member                                         smithy.SchemaExtensions
-	eAgentListEntry                                            smithy.SchemaExtensions
-	eAgentListEntry_AgentArn                                   smithy.SchemaExtensions
-	eAgentListEntry_Name                                       smithy.SchemaExtensions
-	eAgentListEntry_Status                                     smithy.SchemaExtensions
-	eAgentListEntry_Platform                                   smithy.SchemaExtensions
-	eAgentStatus                                               smithy.SchemaExtensions
-	eAgentStatus_ONLINE                                        smithy.SchemaExtensions
-	eAgentStatus_OFFLINE                                       smithy.SchemaExtensions
-	e_AgentVersion                                             smithy.SchemaExtensions
-	eAtime                                                     smithy.SchemaExtensions
-	eAtime_NONE                                                smithy.SchemaExtensions
-	eAtime_BEST_EFFORT                                         smithy.SchemaExtensions
-	eAzureAccessTier                                           smithy.SchemaExtensions
-	eAzureAccessTier_HOT                                       smithy.SchemaExtensions
-	eAzureAccessTier_COOL                                      smithy.SchemaExtensions
-	eAzureAccessTier_ARCHIVE                                   smithy.SchemaExtensions
-	eAzureBlobAuthenticationType                               smithy.SchemaExtensions
-	eAzureBlobAuthenticationType_SAS                           smithy.SchemaExtensions
-	eAzureBlobAuthenticationType_NONE                          smithy.SchemaExtensions
-	eAzureBlobAuthenticationType_OIDC                          smithy.SchemaExtensions
-	e_AzureBlobContainerUrl                                    smithy.SchemaExtensions
-	eAzureBlobSasConfiguration                                 smithy.SchemaExtensions
-	eAzureBlobSasConfiguration_Token                           smithy.SchemaExtensions
-	e_AzureBlobSasToken                                        smithy.SchemaExtensions
-	e_AzureBlobSubdirectory                                    smithy.SchemaExtensions
-	eAzureBlobType                                             smithy.SchemaExtensions
-	eAzureBlobType_BLOCK                                       smithy.SchemaExtensions
-	eAzureFederatedIdentityConfig                              smithy.SchemaExtensions
-	eAzureFederatedIdentityConfig_AwsIamRole                   smithy.SchemaExtensions
-	eAzureFederatedIdentityConfig_AzureOidc                    smithy.SchemaExtensions
-	e_AzureGuidString                                          smithy.SchemaExtensions
-	eAzureOidcConfig                                           smithy.SchemaExtensions
-	eAzureOidcConfig_TenantId                                  smithy.SchemaExtensions
-	eAzureOidcConfig_ClientId                                  smithy.SchemaExtensions
-	e_BytesPerSecond                                           smithy.SchemaExtensions
-	eCmkSecretConfig                                           smithy.SchemaExtensions
-	eCmkSecretConfig_SecretArn                                 smithy.SchemaExtensions
-	eCmkSecretConfig_KmsKeyArn                                 smithy.SchemaExtensions
-	eCustomSecretConfig                                        smithy.SchemaExtensions
-	eCustomSecretConfig_SecretArn                              smithy.SchemaExtensions
-	eCustomSecretConfig_SecretAccessRoleArn                    smithy.SchemaExtensions
-	e_DestinationNetworkInterfaceArns                          smithy.SchemaExtensions
-	e_DestinationNetworkInterfaceArns_member                   smithy.SchemaExtensions
-	e_DnsIpList                                                smithy.SchemaExtensions
-	e_DnsIpList_member                                         smithy.SchemaExtensions
-	e_Duration                                                 smithy.SchemaExtensions
-	eEc2Config                                                 smithy.SchemaExtensions
-	eEc2Config_SubnetArn                                       smithy.SchemaExtensions
-	eEc2Config_SecurityGroupArns                               smithy.SchemaExtensions
-	e_Ec2SecurityGroupArn                                      smithy.SchemaExtensions
-	e_Ec2SecurityGroupArnList                                  smithy.SchemaExtensions
-	e_Ec2SecurityGroupArnList_member                           smithy.SchemaExtensions
-	e_Ec2SubnetArn                                             smithy.SchemaExtensions
-	e_EfsAccessPointArn                                        smithy.SchemaExtensions
-	e_EfsFilesystemArn                                         smithy.SchemaExtensions
-	eEfsInTransitEncryption                                    smithy.SchemaExtensions
-	eEfsInTransitEncryption_NONE                               smithy.SchemaExtensions
-	eEfsInTransitEncryption_TLS1_2                             smithy.SchemaExtensions
-	e_EfsSubdirectory                                          smithy.SchemaExtensions
-	e_Endpoint                                                 smithy.SchemaExtensions
-	eEndpointType                                              smithy.SchemaExtensions
-	eEndpointType_PUBLIC                                       smithy.SchemaExtensions
-	eEndpointType_PRIVATE_LINK                                 smithy.SchemaExtensions
-	eEndpointType_FIPS                                         smithy.SchemaExtensions
-	eEndpointType_FIPS_PRIVATE_LINK                            smithy.SchemaExtensions
-	e_FilterAttributeValue                                     smithy.SchemaExtensions
-	e_FilterList                                               smithy.SchemaExtensions
-	e_FilterList_member                                        smithy.SchemaExtensions
-	eFilterRule                                                smithy.SchemaExtensions
-	eFilterRule_FilterType                                     smithy.SchemaExtensions
-	eFilterRule_Value                                          smithy.SchemaExtensions
-	eFilterType                                                smithy.SchemaExtensions
-	eFilterType_SIMPLE_PATTERN                                 smithy.SchemaExtensions
-	e_FilterValue                                              smithy.SchemaExtensions
-	e_FilterValues                                             smithy.SchemaExtensions
-	e_FilterValues_member                                      smithy.SchemaExtensions
-	e_FsxFilesystemArn                                         smithy.SchemaExtensions
-	e_FsxLustreSubdirectory                                    smithy.SchemaExtensions
-	e_FsxOntapSubdirectory                                     smithy.SchemaExtensions
-	e_FsxOpenZfsSubdirectory                                   smithy.SchemaExtensions
-	eFsxProtocol                                               smithy.SchemaExtensions
-	eFsxProtocol_NFS                                           smithy.SchemaExtensions
-	eFsxProtocol_SMB                                           smithy.SchemaExtensions
-	eFsxProtocolNfs                                            smithy.SchemaExtensions
-	eFsxProtocolNfs_MountOptions                               smithy.SchemaExtensions
-	eFsxProtocolSmb                                            smithy.SchemaExtensions
-	eFsxProtocolSmb_Domain                                     smithy.SchemaExtensions
-	eFsxProtocolSmb_MountOptions                               smithy.SchemaExtensions
-	eFsxProtocolSmb_Password                                   smithy.SchemaExtensions
-	eFsxProtocolSmb_User                                       smithy.SchemaExtensions
-	eFsxProtocolSmb_ManagedSecretConfig                        smithy.SchemaExtensions
-	eFsxProtocolSmb_CmkSecretConfig                            smithy.SchemaExtensions
-	eFsxProtocolSmb_CustomSecretConfig                         smithy.SchemaExtensions
-	eFsxUpdateProtocol                                         smithy.SchemaExtensions
-	eFsxUpdateProtocol_NFS                                     smithy.SchemaExtensions
-	eFsxUpdateProtocol_SMB                                     smithy.SchemaExtensions
-	eFsxUpdateProtocolSmb                                      smithy.SchemaExtensions
-	eFsxUpdateProtocolSmb_Domain                               smithy.SchemaExtensions
-	eFsxUpdateProtocolSmb_MountOptions                         smithy.SchemaExtensions
-	eFsxUpdateProtocolSmb_Password                             smithy.SchemaExtensions
-	eFsxUpdateProtocolSmb_User                                 smithy.SchemaExtensions
-	eFsxUpdateProtocolSmb_CmkSecretConfig                      smithy.SchemaExtensions
-	eFsxUpdateProtocolSmb_CustomSecretConfig                   smithy.SchemaExtensions
-	e_FsxWindowsSubdirectory                                   smithy.SchemaExtensions
-	eGid                                                       smithy.SchemaExtensions
-	eGid_NONE                                                  smithy.SchemaExtensions
-	eGid_INT_VALUE                                             smithy.SchemaExtensions
-	eGid_NAME                                                  smithy.SchemaExtensions
-	eGid_BOTH                                                  smithy.SchemaExtensions
-	e_GoogleIdentityFederationResourceString                   smithy.SchemaExtensions
-	eGoogleOidcConfig                                          smithy.SchemaExtensions
-	eGoogleOidcConfig_ProjectName                              smithy.SchemaExtensions
-	eGoogleOidcConfig_ProjectNumber                            smithy.SchemaExtensions
-	eGoogleOidcConfig_IdentityPoolName                         smithy.SchemaExtensions
-	eGoogleOidcConfig_IdentityProviderName                     smithy.SchemaExtensions
-	eHdfsAuthenticationType                                    smithy.SchemaExtensions
-	eHdfsAuthenticationType_SIMPLE                             smithy.SchemaExtensions
-	eHdfsAuthenticationType_KERBEROS                           smithy.SchemaExtensions
-	e_HdfsBlockSize                                            smithy.SchemaExtensions
-	eHdfsDataTransferProtection                                smithy.SchemaExtensions
-	eHdfsDataTransferProtection_DISABLED                       smithy.SchemaExtensions
-	eHdfsDataTransferProtection_AUTHENTICATION                 smithy.SchemaExtensions
-	eHdfsDataTransferProtection_INTEGRITY                      smithy.SchemaExtensions
-	eHdfsDataTransferProtection_PRIVACY                        smithy.SchemaExtensions
-	eHdfsNameNode                                              smithy.SchemaExtensions
-	eHdfsNameNode_Hostname                                     smithy.SchemaExtensions
-	eHdfsNameNode_Port                                         smithy.SchemaExtensions
-	e_HdfsNameNodeList                                         smithy.SchemaExtensions
-	e_HdfsNameNodeList_member                                  smithy.SchemaExtensions
-	e_HdfsReplicationFactor                                    smithy.SchemaExtensions
-	eHdfsRpcProtection                                         smithy.SchemaExtensions
-	eHdfsRpcProtection_DISABLED                                smithy.SchemaExtensions
-	eHdfsRpcProtection_AUTHENTICATION                          smithy.SchemaExtensions
-	eHdfsRpcProtection_INTEGRITY                               smithy.SchemaExtensions
-	eHdfsRpcProtection_PRIVACY                                 smithy.SchemaExtensions
-	e_HdfsServerHostname                                       smithy.SchemaExtensions
-	e_HdfsServerPort                                           smithy.SchemaExtensions
-	e_HdfsSubdirectory                                         smithy.SchemaExtensions
-	e_HdfsUser                                                 smithy.SchemaExtensions
-	e_IamRoleArn                                               smithy.SchemaExtensions
-	e_IamRoleArnOrEmptyString                                  smithy.SchemaExtensions
-	e_InputTagList                                             smithy.SchemaExtensions
-	e_InputTagList_member                                      smithy.SchemaExtensions
-	eInternalException                                         smithy.SchemaExtensions
-	eInternalException_message                                 smithy.SchemaExtensions
-	eInternalException_errorCode                               smithy.SchemaExtensions
-	eInvalidRequestException                                   smithy.SchemaExtensions
-	eInvalidRequestException_message                           smithy.SchemaExtensions
-	eInvalidRequestException_errorCode                         smithy.SchemaExtensions
-	eInvalidRequestException_datasyncErrorCode                 smithy.SchemaExtensions
-	e_ItemCount                                                smithy.SchemaExtensions
-	e_KerberosKeytabFile                                       smithy.SchemaExtensions
-	e_KerberosKrb5ConfFile                                     smithy.SchemaExtensions
-	e_KerberosPrincipal                                        smithy.SchemaExtensions
-	e_KmsKeyArn                                                smithy.SchemaExtensions
-	e_KmsKeyProviderUri                                        smithy.SchemaExtensions
-	e_LocationArn                                              smithy.SchemaExtensions
-	eLocationFilter                                            smithy.SchemaExtensions
-	eLocationFilter_Name                                       smithy.SchemaExtensions
-	eLocationFilter_Values                                     smithy.SchemaExtensions
-	eLocationFilter_Operator                                   smithy.SchemaExtensions
-	eLocationFilterName                                        smithy.SchemaExtensions
-	eLocationFilterName_LocationUri                            smithy.SchemaExtensions
-	eLocationFilterName_LocationType                           smithy.SchemaExtensions
-	eLocationFilterName_CreationTime                           smithy.SchemaExtensions
-	e_LocationFilters                                          smithy.SchemaExtensions
-	e_LocationFilters_member                                   smithy.SchemaExtensions
-	e_LocationList                                             smithy.SchemaExtensions
-	e_LocationList_member                                      smithy.SchemaExtensions
-	eLocationListEntry                                         smithy.SchemaExtensions
-	eLocationListEntry_LocationArn                             smithy.SchemaExtensions
-	eLocationListEntry_LocationUri                             smithy.SchemaExtensions
-	e_LocationUri                                              smithy.SchemaExtensions
-	e_LogGroupArn                                              smithy.SchemaExtensions
-	eLogLevel                                                  smithy.SchemaExtensions
-	eLogLevel_OFF                                              smithy.SchemaExtensions
-	eLogLevel_BASIC                                            smithy.SchemaExtensions
-	eLogLevel_TRANSFER                                         smithy.SchemaExtensions
-	e_long                                                     smithy.SchemaExtensions
-	eManagedSecretConfig                                       smithy.SchemaExtensions
-	eManagedSecretConfig_SecretArn                             smithy.SchemaExtensions
-	eManifestAction                                            smithy.SchemaExtensions
-	eManifestAction_TRANSFER                                   smithy.SchemaExtensions
-	eManifestConfig                                            smithy.SchemaExtensions
-	eManifestConfig_Action                                     smithy.SchemaExtensions
-	eManifestConfig_Format                                     smithy.SchemaExtensions
-	eManifestConfig_Source                                     smithy.SchemaExtensions
-	eManifestFormat                                            smithy.SchemaExtensions
-	eManifestFormat_CSV                                        smithy.SchemaExtensions
-	e_MaxResults                                               smithy.SchemaExtensions
-	eMtime                                                     smithy.SchemaExtensions
-	eMtime_NONE                                                smithy.SchemaExtensions
-	eMtime_PRESERVE                                            smithy.SchemaExtensions
-	e_NetworkInterfaceArn                                      smithy.SchemaExtensions
-	e_NextToken                                                smithy.SchemaExtensions
-	eNfsMountOptions                                           smithy.SchemaExtensions
-	eNfsMountOptions_Version                                   smithy.SchemaExtensions
-	e_NfsSubdirectory                                          smithy.SchemaExtensions
-	eNfsVersion                                                smithy.SchemaExtensions
-	eNfsVersion_AUTOMATIC                                      smithy.SchemaExtensions
-	eNfsVersion_NFS3                                           smithy.SchemaExtensions
-	eNfsVersion_NFS4_0                                         smithy.SchemaExtensions
-	eNfsVersion_NFS4_1                                         smithy.SchemaExtensions
-	eNfsVersion_NFS4_2                                         smithy.SchemaExtensions
-	eObjectMetadata                                            smithy.SchemaExtensions
-	eObjectMetadata_PRESERVE                                   smithy.SchemaExtensions
-	eObjectMetadata_NONE                                       smithy.SchemaExtensions
-	e_ObjectStorageAccessKey                                   smithy.SchemaExtensions
-	e_ObjectStorageBucketName                                  smithy.SchemaExtensions
-	e_ObjectStorageCertificate                                 smithy.SchemaExtensions
-	eObjectStorageExternalIdentityConfig                       smithy.SchemaExtensions
-	eObjectStorageExternalIdentityConfig_GoogleOidc            smithy.SchemaExtensions
-	eObjectStorageFederatedIdentityConfig                      smithy.SchemaExtensions
-	eObjectStorageFederatedIdentityConfig_AwsIamRole           smithy.SchemaExtensions
-	eObjectStorageFederatedIdentityConfig_ExternalIdentity     smithy.SchemaExtensions
-	e_ObjectStorageSecretKey                                   smithy.SchemaExtensions
-	e_ObjectStorageServerPort                                  smithy.SchemaExtensions
-	eObjectStorageServerProtocol                               smithy.SchemaExtensions
-	eObjectStorageServerProtocol_HTTPS                         smithy.SchemaExtensions
-	eObjectStorageServerProtocol_HTTP                          smithy.SchemaExtensions
-	eObjectTags                                                smithy.SchemaExtensions
-	eObjectTags_PRESERVE                                       smithy.SchemaExtensions
-	eObjectTags_NONE                                           smithy.SchemaExtensions
-	eObjectVersionIds                                          smithy.SchemaExtensions
-	eObjectVersionIds_INCLUDE                                  smithy.SchemaExtensions
-	eObjectVersionIds_NONE                                     smithy.SchemaExtensions
-	eOnPremConfig                                              smithy.SchemaExtensions
-	eOnPremConfig_AgentArns                                    smithy.SchemaExtensions
-	eOperator                                                  smithy.SchemaExtensions
-	eOperator_EQ                                               smithy.SchemaExtensions
-	eOperator_NE                                               smithy.SchemaExtensions
-	eOperator_IN                                               smithy.SchemaExtensions
-	eOperator_LE                                               smithy.SchemaExtensions
-	eOperator_LT                                               smithy.SchemaExtensions
-	eOperator_GE                                               smithy.SchemaExtensions
-	eOperator_GT                                               smithy.SchemaExtensions
-	eOperator_CONTAINS                                         smithy.SchemaExtensions
-	eOperator_NOT_CONTAINS                                     smithy.SchemaExtensions
-	eOperator_BEGINS_WITH                                      smithy.SchemaExtensions
-	eOptions                                                   smithy.SchemaExtensions
-	eOptions_VerifyMode                                        smithy.SchemaExtensions
-	eOptions_OverwriteMode                                     smithy.SchemaExtensions
-	eOptions_Atime                                             smithy.SchemaExtensions
-	eOptions_Mtime                                             smithy.SchemaExtensions
-	eOptions_Uid                                               smithy.SchemaExtensions
-	eOptions_Gid                                               smithy.SchemaExtensions
-	eOptions_PreserveDeletedFiles                              smithy.SchemaExtensions
-	eOptions_PreserveDevices                                   smithy.SchemaExtensions
-	eOptions_PosixPermissions                                  smithy.SchemaExtensions
-	eOptions_BytesPerSecond                                    smithy.SchemaExtensions
-	eOptions_TaskQueueing                                      smithy.SchemaExtensions
-	eOptions_LogLevel                                          smithy.SchemaExtensions
-	eOptions_TransferMode                                      smithy.SchemaExtensions
-	eOptions_SecurityDescriptorCopyFlags                       smithy.SchemaExtensions
-	eOptions_ObjectTags                                        smithy.SchemaExtensions
-	eOptions_ObjectMetadata                                    smithy.SchemaExtensions
-	e_OutputTagList                                            smithy.SchemaExtensions
-	e_OutputTagList_member                                     smithy.SchemaExtensions
-	eOverwriteMode                                             smithy.SchemaExtensions
-	eOverwriteMode_ALWAYS                                      smithy.SchemaExtensions
-	eOverwriteMode_NEVER                                       smithy.SchemaExtensions
-	ePhaseStatus                                               smithy.SchemaExtensions
-	ePhaseStatus_PENDING                                       smithy.SchemaExtensions
-	ePhaseStatus_SUCCESS                                       smithy.SchemaExtensions
-	ePhaseStatus_ERROR                                         smithy.SchemaExtensions
-	ePlatform                                                  smithy.SchemaExtensions
-	ePlatform_Version                                          smithy.SchemaExtensions
-	e_PLSecurityGroupArnList                                   smithy.SchemaExtensions
-	e_PLSecurityGroupArnList_member                            smithy.SchemaExtensions
-	e_PLSubnetArnList                                          smithy.SchemaExtensions
-	e_PLSubnetArnList_member                                   smithy.SchemaExtensions
-	ePosixPermissions                                          smithy.SchemaExtensions
-	ePosixPermissions_NONE                                     smithy.SchemaExtensions
-	ePosixPermissions_PRESERVE                                 smithy.SchemaExtensions
-	ePreserveDeletedFiles                                      smithy.SchemaExtensions
-	ePreserveDeletedFiles_PRESERVE                             smithy.SchemaExtensions
-	ePreserveDeletedFiles_REMOVE                               smithy.SchemaExtensions
-	ePreserveDevices                                           smithy.SchemaExtensions
-	ePreserveDevices_NONE                                      smithy.SchemaExtensions
-	ePreserveDevices_PRESERVE                                  smithy.SchemaExtensions
-	ePrivateLinkConfig                                         smithy.SchemaExtensions
-	ePrivateLinkConfig_VpcEndpointId                           smithy.SchemaExtensions
-	ePrivateLinkConfig_PrivateLinkEndpoint                     smithy.SchemaExtensions
-	ePrivateLinkConfig_SubnetArns                              smithy.SchemaExtensions
-	ePrivateLinkConfig_SecurityGroupArns                       smithy.SchemaExtensions
-	e_ProjectNameString                                        smithy.SchemaExtensions
-	e_ProjectNumberString                                      smithy.SchemaExtensions
-	eQopConfiguration                                          smithy.SchemaExtensions
-	eQopConfiguration_RpcProtection                            smithy.SchemaExtensions
-	eQopConfiguration_DataTransferProtection                   smithy.SchemaExtensions
-	eReportDestination                                         smithy.SchemaExtensions
-	eReportDestination_S3                                      smithy.SchemaExtensions
-	eReportDestinationS3                                       smithy.SchemaExtensions
-	eReportDestinationS3_Subdirectory                          smithy.SchemaExtensions
-	eReportDestinationS3_S3BucketArn                           smithy.SchemaExtensions
-	eReportDestinationS3_BucketAccessRoleArn                   smithy.SchemaExtensions
-	eReportLevel                                               smithy.SchemaExtensions
-	eReportLevel_ERRORS_ONLY                                   smithy.SchemaExtensions
-	eReportLevel_SUCCESSES_AND_ERRORS                          smithy.SchemaExtensions
-	eReportOutputType                                          smithy.SchemaExtensions
-	eReportOutputType_SUMMARY_ONLY                             smithy.SchemaExtensions
-	eReportOutputType_STANDARD                                 smithy.SchemaExtensions
-	eReportOverride                                            smithy.SchemaExtensions
-	eReportOverride_ReportLevel                                smithy.SchemaExtensions
-	eReportOverrides                                           smithy.SchemaExtensions
-	eReportOverrides_Transferred                               smithy.SchemaExtensions
-	eReportOverrides_Verified                                  smithy.SchemaExtensions
-	eReportOverrides_Deleted                                   smithy.SchemaExtensions
-	eReportOverrides_Skipped                                   smithy.SchemaExtensions
-	eReportResult                                              smithy.SchemaExtensions
-	eReportResult_Status                                       smithy.SchemaExtensions
-	eReportResult_ErrorCode                                    smithy.SchemaExtensions
-	eReportResult_ErrorDetail                                  smithy.SchemaExtensions
-	e_S3BucketArn                                              smithy.SchemaExtensions
-	eS3Config                                                  smithy.SchemaExtensions
-	eS3Config_BucketAccessRoleArn                              smithy.SchemaExtensions
-	eS3ManifestConfig                                          smithy.SchemaExtensions
-	eS3ManifestConfig_ManifestObjectPath                       smithy.SchemaExtensions
-	eS3ManifestConfig_BucketAccessRoleArn                      smithy.SchemaExtensions
-	eS3ManifestConfig_S3BucketArn                              smithy.SchemaExtensions
-	eS3ManifestConfig_ManifestObjectVersionId                  smithy.SchemaExtensions
-	e_S3ObjectVersionId                                        smithy.SchemaExtensions
-	eS3StorageClass                                            smithy.SchemaExtensions
-	eS3StorageClass_STANDARD                                   smithy.SchemaExtensions
-	eS3StorageClass_STANDARD_IA                                smithy.SchemaExtensions
-	eS3StorageClass_ONEZONE_IA                                 smithy.SchemaExtensions
-	eS3StorageClass_INTELLIGENT_TIERING                        smithy.SchemaExtensions
-	eS3StorageClass_GLACIER                                    smithy.SchemaExtensions
-	eS3StorageClass_DEEP_ARCHIVE                               smithy.SchemaExtensions
-	eS3StorageClass_OUTPOSTS                                   smithy.SchemaExtensions
-	eS3StorageClass_GLACIER_INSTANT_RETRIEVAL                  smithy.SchemaExtensions
-	e_S3Subdirectory                                           smithy.SchemaExtensions
-	eScheduleDisabledBy                                        smithy.SchemaExtensions
-	eScheduleDisabledBy_USER                                   smithy.SchemaExtensions
-	eScheduleDisabledBy_SERVICE                                smithy.SchemaExtensions
-	e_ScheduleDisabledReason                                   smithy.SchemaExtensions
-	e_ScheduleExpressionCron                                   smithy.SchemaExtensions
-	eScheduleStatus                                            smithy.SchemaExtensions
-	eScheduleStatus_ENABLED                                    smithy.SchemaExtensions
-	eScheduleStatus_DISABLED                                   smithy.SchemaExtensions
-	e_SecretArn                                                smithy.SchemaExtensions
-	e_ServerHostname                                           smithy.SchemaExtensions
-	e_ServerIpAddress                                          smithy.SchemaExtensions
-	eSmbAuthenticationType                                     smithy.SchemaExtensions
-	eSmbAuthenticationType_NTLM                                smithy.SchemaExtensions
-	eSmbAuthenticationType_KERBEROS                            smithy.SchemaExtensions
-	e_SmbDomain                                                smithy.SchemaExtensions
-	eSmbMountOptions                                           smithy.SchemaExtensions
-	eSmbMountOptions_Version                                   smithy.SchemaExtensions
-	e_SmbPassword                                              smithy.SchemaExtensions
-	eSmbSecurityDescriptorCopyFlags                            smithy.SchemaExtensions
-	eSmbSecurityDescriptorCopyFlags_NONE                       smithy.SchemaExtensions
-	eSmbSecurityDescriptorCopyFlags_OWNER_DACL                 smithy.SchemaExtensions
-	eSmbSecurityDescriptorCopyFlags_OWNER_DACL_SACL            smithy.SchemaExtensions
-	e_SmbSubdirectory                                          smithy.SchemaExtensions
-	e_SmbUser                                                  smithy.SchemaExtensions
-	eSmbVersion                                                smithy.SchemaExtensions
-	eSmbVersion_AUTOMATIC                                      smithy.SchemaExtensions
-	eSmbVersion_SMB2                                           smithy.SchemaExtensions
-	eSmbVersion_SMB3                                           smithy.SchemaExtensions
-	eSmbVersion_SMB1                                           smithy.SchemaExtensions
-	eSmbVersion_SMB2_0                                         smithy.SchemaExtensions
-	eSourceManifestConfig                                      smithy.SchemaExtensions
-	eSourceManifestConfig_S3                                   smithy.SchemaExtensions
-	e_SourceNetworkInterfaceArns                               smithy.SchemaExtensions
-	e_SourceNetworkInterfaceArns_member                        smithy.SchemaExtensions
-	e_StorageVirtualMachineArn                                 smithy.SchemaExtensions
-	e_string                                                   smithy.SchemaExtensions
-	e_TaggableResourceArn                                      smithy.SchemaExtensions
-	e_TagKey                                                   smithy.SchemaExtensions
-	e_TagKeyList                                               smithy.SchemaExtensions
-	e_TagKeyList_member                                        smithy.SchemaExtensions
-	eTagListEntry                                              smithy.SchemaExtensions
-	eTagListEntry_Key                                          smithy.SchemaExtensions
-	eTagListEntry_Value                                        smithy.SchemaExtensions
-	e_TagValue                                                 smithy.SchemaExtensions
-	e_TaskArn                                                  smithy.SchemaExtensions
-	e_TaskExecutionArn                                         smithy.SchemaExtensions
-	eTaskExecutionFilesFailedDetail                            smithy.SchemaExtensions
-	eTaskExecutionFilesFailedDetail_Prepare                    smithy.SchemaExtensions
-	eTaskExecutionFilesFailedDetail_Transfer                   smithy.SchemaExtensions
-	eTaskExecutionFilesFailedDetail_Verify                     smithy.SchemaExtensions
-	eTaskExecutionFilesFailedDetail_Delete                     smithy.SchemaExtensions
-	eTaskExecutionFilesListedDetail                            smithy.SchemaExtensions
-	eTaskExecutionFilesListedDetail_AtSource                   smithy.SchemaExtensions
-	eTaskExecutionFilesListedDetail_AtDestinationForDelete     smithy.SchemaExtensions
-	eTaskExecutionFoldersFailedDetail                          smithy.SchemaExtensions
-	eTaskExecutionFoldersFailedDetail_List                     smithy.SchemaExtensions
-	eTaskExecutionFoldersFailedDetail_Prepare                  smithy.SchemaExtensions
-	eTaskExecutionFoldersFailedDetail_Transfer                 smithy.SchemaExtensions
-	eTaskExecutionFoldersFailedDetail_Verify                   smithy.SchemaExtensions
-	eTaskExecutionFoldersFailedDetail_Delete                   smithy.SchemaExtensions
-	eTaskExecutionFoldersListedDetail                          smithy.SchemaExtensions
-	eTaskExecutionFoldersListedDetail_AtSource                 smithy.SchemaExtensions
-	eTaskExecutionFoldersListedDetail_AtDestinationForDelete   smithy.SchemaExtensions
-	e_TaskExecutionList                                        smithy.SchemaExtensions
-	e_TaskExecutionList_member                                 smithy.SchemaExtensions
-	eTaskExecutionListEntry                                    smithy.SchemaExtensions
-	eTaskExecutionListEntry_TaskExecutionArn                   smithy.SchemaExtensions
-	eTaskExecutionListEntry_Status                             smithy.SchemaExtensions
-	eTaskExecutionListEntry_TaskMode                           smithy.SchemaExtensions
-	eTaskExecutionResultDetail                                 smithy.SchemaExtensions
-	eTaskExecutionResultDetail_PrepareDuration                 smithy.SchemaExtensions
-	eTaskExecutionResultDetail_PrepareStatus                   smithy.SchemaExtensions
-	eTaskExecutionResultDetail_TotalDuration                   smithy.SchemaExtensions
-	eTaskExecutionResultDetail_TransferDuration                smithy.SchemaExtensions
-	eTaskExecutionResultDetail_TransferStatus                  smithy.SchemaExtensions
-	eTaskExecutionResultDetail_VerifyDuration                  smithy.SchemaExtensions
-	eTaskExecutionResultDetail_VerifyStatus                    smithy.SchemaExtensions
-	eTaskExecutionResultDetail_ErrorCode                       smithy.SchemaExtensions
-	eTaskExecutionResultDetail_ErrorDetail                     smithy.SchemaExtensions
-	eTaskExecutionStatus                                       smithy.SchemaExtensions
-	eTaskExecutionStatus_QUEUED                                smithy.SchemaExtensions
-	eTaskExecutionStatus_CANCELLING                            smithy.SchemaExtensions
-	eTaskExecutionStatus_LAUNCHING                             smithy.SchemaExtensions
-	eTaskExecutionStatus_PREPARING                             smithy.SchemaExtensions
-	eTaskExecutionStatus_TRANSFERRING                          smithy.SchemaExtensions
-	eTaskExecutionStatus_VERIFYING                             smithy.SchemaExtensions
-	eTaskExecutionStatus_SUCCESS                               smithy.SchemaExtensions
-	eTaskExecutionStatus_ERROR                                 smithy.SchemaExtensions
-	eTaskFilter                                                smithy.SchemaExtensions
-	eTaskFilter_Name                                           smithy.SchemaExtensions
-	eTaskFilter_Values                                         smithy.SchemaExtensions
-	eTaskFilter_Operator                                       smithy.SchemaExtensions
-	eTaskFilterName                                            smithy.SchemaExtensions
-	eTaskFilterName_LocationId                                 smithy.SchemaExtensions
-	eTaskFilterName_CreationTime                               smithy.SchemaExtensions
-	e_TaskFilters                                              smithy.SchemaExtensions
-	e_TaskFilters_member                                       smithy.SchemaExtensions
-	e_TaskList                                                 smithy.SchemaExtensions
-	e_TaskList_member                                          smithy.SchemaExtensions
-	eTaskListEntry                                             smithy.SchemaExtensions
-	eTaskListEntry_TaskArn                                     smithy.SchemaExtensions
-	eTaskListEntry_Status                                      smithy.SchemaExtensions
-	eTaskListEntry_Name                                        smithy.SchemaExtensions
-	eTaskListEntry_TaskMode                                    smithy.SchemaExtensions
-	eTaskMode                                                  smithy.SchemaExtensions
-	eTaskMode_BASIC                                            smithy.SchemaExtensions
-	eTaskMode_ENHANCED                                         smithy.SchemaExtensions
-	eTaskQueueing                                              smithy.SchemaExtensions
-	eTaskQueueing_ENABLED                                      smithy.SchemaExtensions
-	eTaskQueueing_DISABLED                                     smithy.SchemaExtensions
-	eTaskReportConfig                                          smithy.SchemaExtensions
-	eTaskReportConfig_Destination                              smithy.SchemaExtensions
-	eTaskReportConfig_OutputType                               smithy.SchemaExtensions
-	eTaskReportConfig_ReportLevel                              smithy.SchemaExtensions
-	eTaskReportConfig_ObjectVersionIds                         smithy.SchemaExtensions
-	eTaskReportConfig_Overrides                                smithy.SchemaExtensions
-	eTaskSchedule                                              smithy.SchemaExtensions
-	eTaskSchedule_ScheduleExpression                           smithy.SchemaExtensions
-	eTaskSchedule_Status                                       smithy.SchemaExtensions
-	eTaskScheduleDetails                                       smithy.SchemaExtensions
-	eTaskScheduleDetails_StatusUpdateTime                      smithy.SchemaExtensions
-	eTaskScheduleDetails_DisabledReason                        smithy.SchemaExtensions
-	eTaskScheduleDetails_DisabledBy                            smithy.SchemaExtensions
-	eTaskStatus                                                smithy.SchemaExtensions
-	eTaskStatus_AVAILABLE                                      smithy.SchemaExtensions
-	eTaskStatus_CREATING                                       smithy.SchemaExtensions
-	eTaskStatus_QUEUED                                         smithy.SchemaExtensions
-	eTaskStatus_RUNNING                                        smithy.SchemaExtensions
-	eTaskStatus_UNAVAILABLE                                    smithy.SchemaExtensions
-	e_Time                                                     smithy.SchemaExtensions
-	eTransferMode                                              smithy.SchemaExtensions
-	eTransferMode_CHANGED                                      smithy.SchemaExtensions
-	eTransferMode_ALL                                          smithy.SchemaExtensions
-	eUid                                                       smithy.SchemaExtensions
-	eUid_NONE                                                  smithy.SchemaExtensions
-	eUid_INT_VALUE                                             smithy.SchemaExtensions
-	eUid_NAME                                                  smithy.SchemaExtensions
-	eUid_BOTH                                                  smithy.SchemaExtensions
-	e_UpdatedEfsAccessPointArn                                 smithy.SchemaExtensions
-	e_UpdatedEfsIamRoleArn                                     smithy.SchemaExtensions
-	e_UpdateSmbDomain                                          smithy.SchemaExtensions
-	eVerifyMode                                                smithy.SchemaExtensions
-	eVerifyMode_POINT_IN_TIME_CONSISTENT                       smithy.SchemaExtensions
-	eVerifyMode_ONLY_FILES_TRANSFERRED                         smithy.SchemaExtensions
-	eVerifyMode_NONE                                           smithy.SchemaExtensions
-	e_VpcEndpointId                                            smithy.SchemaExtensions
-	eCancelTaskExecutionRequest                                smithy.SchemaExtensions
-	eCancelTaskExecutionRequest_TaskExecutionArn               smithy.SchemaExtensions
-	eCancelTaskExecutionResponse                               smithy.SchemaExtensions
-	eCreateAgentRequest                                        smithy.SchemaExtensions
-	eCreateAgentRequest_ActivationKey                          smithy.SchemaExtensions
-	eCreateAgentRequest_AgentName                              smithy.SchemaExtensions
-	eCreateAgentRequest_Tags                                   smithy.SchemaExtensions
-	eCreateAgentRequest_VpcEndpointId                          smithy.SchemaExtensions
-	eCreateAgentRequest_SubnetArns                             smithy.SchemaExtensions
-	eCreateAgentRequest_SecurityGroupArns                      smithy.SchemaExtensions
-	eCreateAgentResponse                                       smithy.SchemaExtensions
-	eCreateAgentResponse_AgentArn                              smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest                            smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_ContainerUrl               smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_AuthenticationType         smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_SasConfiguration           smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_FederatedIdentity          smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_BlobType                   smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_AccessTier                 smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_Subdirectory               smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_AgentArns                  smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_Tags                       smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_CmkSecretConfig            smithy.SchemaExtensions
-	eCreateLocationAzureBlobRequest_CustomSecretConfig         smithy.SchemaExtensions
-	eCreateLocationAzureBlobResponse                           smithy.SchemaExtensions
-	eCreateLocationAzureBlobResponse_LocationArn               smithy.SchemaExtensions
-	eCreateLocationEfsRequest                                  smithy.SchemaExtensions
-	eCreateLocationEfsRequest_Subdirectory                     smithy.SchemaExtensions
-	eCreateLocationEfsRequest_EfsFilesystemArn                 smithy.SchemaExtensions
-	eCreateLocationEfsRequest_Ec2Config                        smithy.SchemaExtensions
-	eCreateLocationEfsRequest_Tags                             smithy.SchemaExtensions
-	eCreateLocationEfsRequest_AccessPointArn                   smithy.SchemaExtensions
-	eCreateLocationEfsRequest_FileSystemAccessRoleArn          smithy.SchemaExtensions
-	eCreateLocationEfsRequest_InTransitEncryption              smithy.SchemaExtensions
-	eCreateLocationEfsResponse                                 smithy.SchemaExtensions
-	eCreateLocationEfsResponse_LocationArn                     smithy.SchemaExtensions
-	eCreateLocationFsxLustreRequest                            smithy.SchemaExtensions
-	eCreateLocationFsxLustreRequest_FsxFilesystemArn           smithy.SchemaExtensions
-	eCreateLocationFsxLustreRequest_SecurityGroupArns          smithy.SchemaExtensions
-	eCreateLocationFsxLustreRequest_Subdirectory               smithy.SchemaExtensions
-	eCreateLocationFsxLustreRequest_Tags                       smithy.SchemaExtensions
-	eCreateLocationFsxLustreResponse                           smithy.SchemaExtensions
-	eCreateLocationFsxLustreResponse_LocationArn               smithy.SchemaExtensions
-	eCreateLocationFsxOntapRequest                             smithy.SchemaExtensions
-	eCreateLocationFsxOntapRequest_Protocol                    smithy.SchemaExtensions
-	eCreateLocationFsxOntapRequest_SecurityGroupArns           smithy.SchemaExtensions
-	eCreateLocationFsxOntapRequest_StorageVirtualMachineArn    smithy.SchemaExtensions
-	eCreateLocationFsxOntapRequest_Subdirectory                smithy.SchemaExtensions
-	eCreateLocationFsxOntapRequest_Tags                        smithy.SchemaExtensions
-	eCreateLocationFsxOntapResponse                            smithy.SchemaExtensions
-	eCreateLocationFsxOntapResponse_LocationArn                smithy.SchemaExtensions
-	eCreateLocationFsxOpenZfsRequest                           smithy.SchemaExtensions
-	eCreateLocationFsxOpenZfsRequest_FsxFilesystemArn          smithy.SchemaExtensions
-	eCreateLocationFsxOpenZfsRequest_Protocol                  smithy.SchemaExtensions
-	eCreateLocationFsxOpenZfsRequest_SecurityGroupArns         smithy.SchemaExtensions
-	eCreateLocationFsxOpenZfsRequest_Subdirectory              smithy.SchemaExtensions
-	eCreateLocationFsxOpenZfsRequest_Tags                      smithy.SchemaExtensions
-	eCreateLocationFsxOpenZfsResponse                          smithy.SchemaExtensions
-	eCreateLocationFsxOpenZfsResponse_LocationArn              smithy.SchemaExtensions
-	eCreateLocationFsxWindowsRequest                           smithy.SchemaExtensions
-	eCreateLocationFsxWindowsRequest_Subdirectory              smithy.SchemaExtensions
-	eCreateLocationFsxWindowsRequest_FsxFilesystemArn          smithy.SchemaExtensions
-	eCreateLocationFsxWindowsRequest_SecurityGroupArns         smithy.SchemaExtensions
-	eCreateLocationFsxWindowsRequest_Tags                      smithy.SchemaExtensions
-	eCreateLocationFsxWindowsRequest_User                      smithy.SchemaExtensions
-	eCreateLocationFsxWindowsRequest_Domain                    smithy.SchemaExtensions
-	eCreateLocationFsxWindowsRequest_Password                  smithy.SchemaExtensions
-	eCreateLocationFsxWindowsRequest_CmkSecretConfig           smithy.SchemaExtensions
-	eCreateLocationFsxWindowsRequest_CustomSecretConfig        smithy.SchemaExtensions
-	eCreateLocationFsxWindowsResponse                          smithy.SchemaExtensions
-	eCreateLocationFsxWindowsResponse_LocationArn              smithy.SchemaExtensions
-	eCreateLocationHdfsRequest                                 smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_Subdirectory                    smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_NameNodes                       smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_BlockSize                       smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_ReplicationFactor               smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_KmsKeyProviderUri               smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_QopConfiguration                smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_AuthenticationType              smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_SimpleUser                      smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_KerberosPrincipal               smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_KerberosKeytab                  smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_KerberosKrb5Conf                smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_AgentArns                       smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_Tags                            smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_CmkSecretConfig                 smithy.SchemaExtensions
-	eCreateLocationHdfsRequest_CustomSecretConfig              smithy.SchemaExtensions
-	eCreateLocationHdfsResponse                                smithy.SchemaExtensions
-	eCreateLocationHdfsResponse_LocationArn                    smithy.SchemaExtensions
-	eCreateLocationNfsRequest                                  smithy.SchemaExtensions
-	eCreateLocationNfsRequest_Subdirectory                     smithy.SchemaExtensions
-	eCreateLocationNfsRequest_ServerHostname                   smithy.SchemaExtensions
-	eCreateLocationNfsRequest_OnPremConfig                     smithy.SchemaExtensions
-	eCreateLocationNfsRequest_MountOptions                     smithy.SchemaExtensions
-	eCreateLocationNfsRequest_Tags                             smithy.SchemaExtensions
-	eCreateLocationNfsResponse                                 smithy.SchemaExtensions
-	eCreateLocationNfsResponse_LocationArn                     smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest                        smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_ServerHostname         smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_ServerPort             smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_ServerProtocol         smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_Subdirectory           smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_BucketName             smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_AccessKey              smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_SecretKey              smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_FederatedIdentity      smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_AgentArns              smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_Tags                   smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_ServerCertificate      smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_CmkSecretConfig        smithy.SchemaExtensions
-	eCreateLocationObjectStorageRequest_CustomSecretConfig     smithy.SchemaExtensions
-	eCreateLocationObjectStorageResponse                       smithy.SchemaExtensions
-	eCreateLocationObjectStorageResponse_LocationArn           smithy.SchemaExtensions
-	eCreateLocationS3Request                                   smithy.SchemaExtensions
-	eCreateLocationS3Request_Subdirectory                      smithy.SchemaExtensions
-	eCreateLocationS3Request_S3BucketArn                       smithy.SchemaExtensions
-	eCreateLocationS3Request_S3StorageClass                    smithy.SchemaExtensions
-	eCreateLocationS3Request_S3Config                          smithy.SchemaExtensions
-	eCreateLocationS3Request_AgentArns                         smithy.SchemaExtensions
-	eCreateLocationS3Request_Tags                              smithy.SchemaExtensions
-	eCreateLocationS3Response                                  smithy.SchemaExtensions
-	eCreateLocationS3Response_LocationArn                      smithy.SchemaExtensions
-	eCreateLocationSmbRequest                                  smithy.SchemaExtensions
-	eCreateLocationSmbRequest_Subdirectory                     smithy.SchemaExtensions
-	eCreateLocationSmbRequest_ServerHostname                   smithy.SchemaExtensions
-	eCreateLocationSmbRequest_User                             smithy.SchemaExtensions
-	eCreateLocationSmbRequest_Domain                           smithy.SchemaExtensions
-	eCreateLocationSmbRequest_Password                         smithy.SchemaExtensions
-	eCreateLocationSmbRequest_CmkSecretConfig                  smithy.SchemaExtensions
-	eCreateLocationSmbRequest_CustomSecretConfig               smithy.SchemaExtensions
-	eCreateLocationSmbRequest_AgentArns                        smithy.SchemaExtensions
-	eCreateLocationSmbRequest_MountOptions                     smithy.SchemaExtensions
-	eCreateLocationSmbRequest_Tags                             smithy.SchemaExtensions
-	eCreateLocationSmbRequest_AuthenticationType               smithy.SchemaExtensions
-	eCreateLocationSmbRequest_DnsIpAddresses                   smithy.SchemaExtensions
-	eCreateLocationSmbRequest_KerberosPrincipal                smithy.SchemaExtensions
-	eCreateLocationSmbRequest_KerberosKeytab                   smithy.SchemaExtensions
-	eCreateLocationSmbRequest_KerberosKrb5Conf                 smithy.SchemaExtensions
-	eCreateLocationSmbResponse                                 smithy.SchemaExtensions
-	eCreateLocationSmbResponse_LocationArn                     smithy.SchemaExtensions
-	eCreateTaskRequest                                         smithy.SchemaExtensions
-	eCreateTaskRequest_SourceLocationArn                       smithy.SchemaExtensions
-	eCreateTaskRequest_DestinationLocationArn                  smithy.SchemaExtensions
-	eCreateTaskRequest_CloudWatchLogGroupArn                   smithy.SchemaExtensions
-	eCreateTaskRequest_Name                                    smithy.SchemaExtensions
-	eCreateTaskRequest_Options                                 smithy.SchemaExtensions
-	eCreateTaskRequest_Excludes                                smithy.SchemaExtensions
-	eCreateTaskRequest_Schedule                                smithy.SchemaExtensions
-	eCreateTaskRequest_Tags                                    smithy.SchemaExtensions
-	eCreateTaskRequest_Includes                                smithy.SchemaExtensions
-	eCreateTaskRequest_ManifestConfig                          smithy.SchemaExtensions
-	eCreateTaskRequest_TaskReportConfig                        smithy.SchemaExtensions
-	eCreateTaskRequest_TaskMode                                smithy.SchemaExtensions
-	eCreateTaskResponse                                        smithy.SchemaExtensions
-	eCreateTaskResponse_TaskArn                                smithy.SchemaExtensions
-	eDeleteAgentRequest                                        smithy.SchemaExtensions
-	eDeleteAgentRequest_AgentArn                               smithy.SchemaExtensions
-	eDeleteAgentResponse                                       smithy.SchemaExtensions
-	eDeleteLocationRequest                                     smithy.SchemaExtensions
-	eDeleteLocationRequest_LocationArn                         smithy.SchemaExtensions
-	eDeleteLocationResponse                                    smithy.SchemaExtensions
-	eDeleteTaskRequest                                         smithy.SchemaExtensions
-	eDeleteTaskRequest_TaskArn                                 smithy.SchemaExtensions
-	eDeleteTaskResponse                                        smithy.SchemaExtensions
-	eDescribeAgentRequest                                      smithy.SchemaExtensions
-	eDescribeAgentRequest_AgentArn                             smithy.SchemaExtensions
-	eDescribeAgentResponse                                     smithy.SchemaExtensions
-	eDescribeAgentResponse_AgentArn                            smithy.SchemaExtensions
-	eDescribeAgentResponse_Name                                smithy.SchemaExtensions
-	eDescribeAgentResponse_Status                              smithy.SchemaExtensions
-	eDescribeAgentResponse_LastConnectionTime                  smithy.SchemaExtensions
-	eDescribeAgentResponse_CreationTime                        smithy.SchemaExtensions
-	eDescribeAgentResponse_EndpointType                        smithy.SchemaExtensions
-	eDescribeAgentResponse_PrivateLinkConfig                   smithy.SchemaExtensions
-	eDescribeAgentResponse_Platform                            smithy.SchemaExtensions
-	eDescribeLocationAzureBlobRequest                          smithy.SchemaExtensions
-	eDescribeLocationAzureBlobRequest_LocationArn              smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse                         smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_LocationArn             smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_LocationUri             smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_AuthenticationType      smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_FederatedIdentity       smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_BlobType                smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_AccessTier              smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_AgentArns               smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_CreationTime            smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_ManagedSecretConfig     smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_CmkSecretConfig         smithy.SchemaExtensions
-	eDescribeLocationAzureBlobResponse_CustomSecretConfig      smithy.SchemaExtensions
-	eDescribeLocationEfsRequest                                smithy.SchemaExtensions
-	eDescribeLocationEfsRequest_LocationArn                    smithy.SchemaExtensions
-	eDescribeLocationEfsResponse                               smithy.SchemaExtensions
-	eDescribeLocationEfsResponse_LocationArn                   smithy.SchemaExtensions
-	eDescribeLocationEfsResponse_LocationUri                   smithy.SchemaExtensions
-	eDescribeLocationEfsResponse_Ec2Config                     smithy.SchemaExtensions
-	eDescribeLocationEfsResponse_CreationTime                  smithy.SchemaExtensions
-	eDescribeLocationEfsResponse_AccessPointArn                smithy.SchemaExtensions
-	eDescribeLocationEfsResponse_FileSystemAccessRoleArn       smithy.SchemaExtensions
-	eDescribeLocationEfsResponse_InTransitEncryption           smithy.SchemaExtensions
-	eDescribeLocationFsxLustreRequest                          smithy.SchemaExtensions
-	eDescribeLocationFsxLustreRequest_LocationArn              smithy.SchemaExtensions
-	eDescribeLocationFsxLustreResponse                         smithy.SchemaExtensions
-	eDescribeLocationFsxLustreResponse_LocationArn             smithy.SchemaExtensions
-	eDescribeLocationFsxLustreResponse_LocationUri             smithy.SchemaExtensions
-	eDescribeLocationFsxLustreResponse_SecurityGroupArns       smithy.SchemaExtensions
-	eDescribeLocationFsxLustreResponse_CreationTime            smithy.SchemaExtensions
-	eDescribeLocationFsxOntapRequest                           smithy.SchemaExtensions
-	eDescribeLocationFsxOntapRequest_LocationArn               smithy.SchemaExtensions
-	eDescribeLocationFsxOntapResponse                          smithy.SchemaExtensions
-	eDescribeLocationFsxOntapResponse_CreationTime             smithy.SchemaExtensions
-	eDescribeLocationFsxOntapResponse_LocationArn              smithy.SchemaExtensions
-	eDescribeLocationFsxOntapResponse_LocationUri              smithy.SchemaExtensions
-	eDescribeLocationFsxOntapResponse_Protocol                 smithy.SchemaExtensions
-	eDescribeLocationFsxOntapResponse_SecurityGroupArns        smithy.SchemaExtensions
-	eDescribeLocationFsxOntapResponse_StorageVirtualMachineArn smithy.SchemaExtensions
-	eDescribeLocationFsxOntapResponse_FsxFilesystemArn         smithy.SchemaExtensions
-	eDescribeLocationFsxOpenZfsRequest                         smithy.SchemaExtensions
-	eDescribeLocationFsxOpenZfsRequest_LocationArn             smithy.SchemaExtensions
-	eDescribeLocationFsxOpenZfsResponse                        smithy.SchemaExtensions
-	eDescribeLocationFsxOpenZfsResponse_LocationArn            smithy.SchemaExtensions
-	eDescribeLocationFsxOpenZfsResponse_LocationUri            smithy.SchemaExtensions
-	eDescribeLocationFsxOpenZfsResponse_SecurityGroupArns      smithy.SchemaExtensions
-	eDescribeLocationFsxOpenZfsResponse_Protocol               smithy.SchemaExtensions
-	eDescribeLocationFsxOpenZfsResponse_CreationTime           smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsRequest                         smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsRequest_LocationArn             smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsResponse                        smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsResponse_LocationArn            smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsResponse_LocationUri            smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsResponse_SecurityGroupArns      smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsResponse_CreationTime           smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsResponse_User                   smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsResponse_Domain                 smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsResponse_ManagedSecretConfig    smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsResponse_CmkSecretConfig        smithy.SchemaExtensions
-	eDescribeLocationFsxWindowsResponse_CustomSecretConfig     smithy.SchemaExtensions
-	eDescribeLocationHdfsRequest                               smithy.SchemaExtensions
-	eDescribeLocationHdfsRequest_LocationArn                   smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse                              smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_LocationArn                  smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_LocationUri                  smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_NameNodes                    smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_BlockSize                    smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_ReplicationFactor            smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_KmsKeyProviderUri            smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_QopConfiguration             smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_AuthenticationType           smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_SimpleUser                   smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_KerberosPrincipal            smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_AgentArns                    smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_CreationTime                 smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_ManagedSecretConfig          smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_CmkSecretConfig              smithy.SchemaExtensions
-	eDescribeLocationHdfsResponse_CustomSecretConfig           smithy.SchemaExtensions
-	eDescribeLocationNfsRequest                                smithy.SchemaExtensions
-	eDescribeLocationNfsRequest_LocationArn                    smithy.SchemaExtensions
-	eDescribeLocationNfsResponse                               smithy.SchemaExtensions
-	eDescribeLocationNfsResponse_LocationArn                   smithy.SchemaExtensions
-	eDescribeLocationNfsResponse_LocationUri                   smithy.SchemaExtensions
-	eDescribeLocationNfsResponse_OnPremConfig                  smithy.SchemaExtensions
-	eDescribeLocationNfsResponse_MountOptions                  smithy.SchemaExtensions
-	eDescribeLocationNfsResponse_CreationTime                  smithy.SchemaExtensions
-	eDescribeLocationObjectStorageRequest                      smithy.SchemaExtensions
-	eDescribeLocationObjectStorageRequest_LocationArn          smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse                     smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_LocationArn         smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_LocationUri         smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_AccessKey           smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_FederatedIdentity   smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_ServerPort          smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_ServerProtocol      smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_AgentArns           smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_CreationTime        smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_ServerCertificate   smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_ManagedSecretConfig smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_CmkSecretConfig     smithy.SchemaExtensions
-	eDescribeLocationObjectStorageResponse_CustomSecretConfig  smithy.SchemaExtensions
-	eDescribeLocationS3Request                                 smithy.SchemaExtensions
-	eDescribeLocationS3Request_LocationArn                     smithy.SchemaExtensions
-	eDescribeLocationS3Response                                smithy.SchemaExtensions
-	eDescribeLocationS3Response_LocationArn                    smithy.SchemaExtensions
-	eDescribeLocationS3Response_LocationUri                    smithy.SchemaExtensions
-	eDescribeLocationS3Response_S3StorageClass                 smithy.SchemaExtensions
-	eDescribeLocationS3Response_S3Config                       smithy.SchemaExtensions
-	eDescribeLocationS3Response_AgentArns                      smithy.SchemaExtensions
-	eDescribeLocationS3Response_CreationTime                   smithy.SchemaExtensions
-	eDescribeLocationSmbRequest                                smithy.SchemaExtensions
-	eDescribeLocationSmbRequest_LocationArn                    smithy.SchemaExtensions
-	eDescribeLocationSmbResponse                               smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_LocationArn                   smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_LocationUri                   smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_AgentArns                     smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_User                          smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_Domain                        smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_MountOptions                  smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_CreationTime                  smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_DnsIpAddresses                smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_KerberosPrincipal             smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_AuthenticationType            smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_ManagedSecretConfig           smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_CmkSecretConfig               smithy.SchemaExtensions
-	eDescribeLocationSmbResponse_CustomSecretConfig            smithy.SchemaExtensions
-	eDescribeTaskExecutionRequest                              smithy.SchemaExtensions
-	eDescribeTaskExecutionRequest_TaskExecutionArn             smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse                             smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_TaskExecutionArn            smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_Status                      smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_Options                     smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_Excludes                    smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_Includes                    smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_ManifestConfig              smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_StartTime                   smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_EstimatedFilesToTransfer    smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_EstimatedBytesToTransfer    smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FilesTransferred            smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_BytesWritten                smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_BytesTransferred            smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_BytesCompressed             smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_Result                      smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_TaskReportConfig            smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FilesDeleted                smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FilesSkipped                smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FilesVerified               smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_ReportResult                smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_EstimatedFilesToDelete      smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_TaskMode                    smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FilesPrepared               smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FilesListed                 smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FilesFailed                 smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_EstimatedFoldersToDelete    smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_EstimatedFoldersToTransfer  smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FoldersSkipped              smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FoldersPrepared             smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FoldersTransferred          smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FoldersVerified             smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FoldersDeleted              smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FoldersListed               smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_FoldersFailed               smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_LaunchTime                  smithy.SchemaExtensions
-	eDescribeTaskExecutionResponse_EndTime                     smithy.SchemaExtensions
-	eDescribeTaskRequest                                       smithy.SchemaExtensions
-	eDescribeTaskRequest_TaskArn                               smithy.SchemaExtensions
-	eDescribeTaskResponse                                      smithy.SchemaExtensions
-	eDescribeTaskResponse_TaskArn                              smithy.SchemaExtensions
-	eDescribeTaskResponse_Status                               smithy.SchemaExtensions
-	eDescribeTaskResponse_Name                                 smithy.SchemaExtensions
-	eDescribeTaskResponse_CurrentTaskExecutionArn              smithy.SchemaExtensions
-	eDescribeTaskResponse_SourceLocationArn                    smithy.SchemaExtensions
-	eDescribeTaskResponse_DestinationLocationArn               smithy.SchemaExtensions
-	eDescribeTaskResponse_CloudWatchLogGroupArn                smithy.SchemaExtensions
-	eDescribeTaskResponse_SourceNetworkInterfaceArns           smithy.SchemaExtensions
-	eDescribeTaskResponse_DestinationNetworkInterfaceArns      smithy.SchemaExtensions
-	eDescribeTaskResponse_Options                              smithy.SchemaExtensions
-	eDescribeTaskResponse_Excludes                             smithy.SchemaExtensions
-	eDescribeTaskResponse_Schedule                             smithy.SchemaExtensions
-	eDescribeTaskResponse_ErrorCode                            smithy.SchemaExtensions
-	eDescribeTaskResponse_ErrorDetail                          smithy.SchemaExtensions
-	eDescribeTaskResponse_CreationTime                         smithy.SchemaExtensions
-	eDescribeTaskResponse_Includes                             smithy.SchemaExtensions
-	eDescribeTaskResponse_ManifestConfig                       smithy.SchemaExtensions
-	eDescribeTaskResponse_TaskReportConfig                     smithy.SchemaExtensions
-	eDescribeTaskResponse_ScheduleDetails                      smithy.SchemaExtensions
-	eDescribeTaskResponse_TaskMode                             smithy.SchemaExtensions
-	eListAgentsRequest                                         smithy.SchemaExtensions
-	eListAgentsRequest_MaxResults                              smithy.SchemaExtensions
-	eListAgentsRequest_NextToken                               smithy.SchemaExtensions
-	eListAgentsResponse                                        smithy.SchemaExtensions
-	eListAgentsResponse_Agents                                 smithy.SchemaExtensions
-	eListAgentsResponse_NextToken                              smithy.SchemaExtensions
-	eListLocationsRequest                                      smithy.SchemaExtensions
-	eListLocationsRequest_MaxResults                           smithy.SchemaExtensions
-	eListLocationsRequest_NextToken                            smithy.SchemaExtensions
-	eListLocationsRequest_Filters                              smithy.SchemaExtensions
-	eListLocationsResponse                                     smithy.SchemaExtensions
-	eListLocationsResponse_Locations                           smithy.SchemaExtensions
-	eListLocationsResponse_NextToken                           smithy.SchemaExtensions
-	eListTagsForResourceRequest                                smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                    smithy.SchemaExtensions
-	eListTagsForResourceRequest_MaxResults                     smithy.SchemaExtensions
-	eListTagsForResourceRequest_NextToken                      smithy.SchemaExtensions
-	eListTagsForResourceResponse                               smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                          smithy.SchemaExtensions
-	eListTagsForResourceResponse_NextToken                     smithy.SchemaExtensions
-	eListTaskExecutionsRequest                                 smithy.SchemaExtensions
-	eListTaskExecutionsRequest_TaskArn                         smithy.SchemaExtensions
-	eListTaskExecutionsRequest_MaxResults                      smithy.SchemaExtensions
-	eListTaskExecutionsRequest_NextToken                       smithy.SchemaExtensions
-	eListTaskExecutionsResponse                                smithy.SchemaExtensions
-	eListTaskExecutionsResponse_TaskExecutions                 smithy.SchemaExtensions
-	eListTaskExecutionsResponse_NextToken                      smithy.SchemaExtensions
-	eListTasksRequest                                          smithy.SchemaExtensions
-	eListTasksRequest_MaxResults                               smithy.SchemaExtensions
-	eListTasksRequest_NextToken                                smithy.SchemaExtensions
-	eListTasksRequest_Filters                                  smithy.SchemaExtensions
-	eListTasksResponse                                         smithy.SchemaExtensions
-	eListTasksResponse_Tasks                                   smithy.SchemaExtensions
-	eListTasksResponse_NextToken                               smithy.SchemaExtensions
-	eStartTaskExecutionRequest                                 smithy.SchemaExtensions
-	eStartTaskExecutionRequest_TaskArn                         smithy.SchemaExtensions
-	eStartTaskExecutionRequest_OverrideOptions                 smithy.SchemaExtensions
-	eStartTaskExecutionRequest_Includes                        smithy.SchemaExtensions
-	eStartTaskExecutionRequest_Excludes                        smithy.SchemaExtensions
-	eStartTaskExecutionRequest_ManifestConfig                  smithy.SchemaExtensions
-	eStartTaskExecutionRequest_TaskReportConfig                smithy.SchemaExtensions
-	eStartTaskExecutionRequest_Tags                            smithy.SchemaExtensions
-	eStartTaskExecutionResponse                                smithy.SchemaExtensions
-	eStartTaskExecutionResponse_TaskExecutionArn               smithy.SchemaExtensions
-	eTagResourceRequest                                        smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                            smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                   smithy.SchemaExtensions
-	eTagResourceResponse                                       smithy.SchemaExtensions
-	eUntagResourceRequest                                      smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                          smithy.SchemaExtensions
-	eUntagResourceRequest_Keys                                 smithy.SchemaExtensions
-	eUntagResourceResponse                                     smithy.SchemaExtensions
-	eUpdateAgentRequest                                        smithy.SchemaExtensions
-	eUpdateAgentRequest_AgentArn                               smithy.SchemaExtensions
-	eUpdateAgentRequest_Name                                   smithy.SchemaExtensions
-	eUpdateAgentResponse                                       smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest                            smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest_LocationArn                smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest_Subdirectory               smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest_AuthenticationType         smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest_SasConfiguration           smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest_FederatedIdentity          smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest_BlobType                   smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest_AccessTier                 smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest_AgentArns                  smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest_CmkSecretConfig            smithy.SchemaExtensions
-	eUpdateLocationAzureBlobRequest_CustomSecretConfig         smithy.SchemaExtensions
-	eUpdateLocationAzureBlobResponse                           smithy.SchemaExtensions
-	eUpdateLocationEfsRequest                                  smithy.SchemaExtensions
-	eUpdateLocationEfsRequest_LocationArn                      smithy.SchemaExtensions
-	eUpdateLocationEfsRequest_Subdirectory                     smithy.SchemaExtensions
-	eUpdateLocationEfsRequest_AccessPointArn                   smithy.SchemaExtensions
-	eUpdateLocationEfsRequest_FileSystemAccessRoleArn          smithy.SchemaExtensions
-	eUpdateLocationEfsRequest_InTransitEncryption              smithy.SchemaExtensions
-	eUpdateLocationEfsResponse                                 smithy.SchemaExtensions
-	eUpdateLocationFsxLustreRequest                            smithy.SchemaExtensions
-	eUpdateLocationFsxLustreRequest_LocationArn                smithy.SchemaExtensions
-	eUpdateLocationFsxLustreRequest_Subdirectory               smithy.SchemaExtensions
-	eUpdateLocationFsxLustreResponse                           smithy.SchemaExtensions
-	eUpdateLocationFsxOntapRequest                             smithy.SchemaExtensions
-	eUpdateLocationFsxOntapRequest_LocationArn                 smithy.SchemaExtensions
-	eUpdateLocationFsxOntapRequest_Protocol                    smithy.SchemaExtensions
-	eUpdateLocationFsxOntapRequest_Subdirectory                smithy.SchemaExtensions
-	eUpdateLocationFsxOntapResponse                            smithy.SchemaExtensions
-	eUpdateLocationFsxOpenZfsRequest                           smithy.SchemaExtensions
-	eUpdateLocationFsxOpenZfsRequest_LocationArn               smithy.SchemaExtensions
-	eUpdateLocationFsxOpenZfsRequest_Protocol                  smithy.SchemaExtensions
-	eUpdateLocationFsxOpenZfsRequest_Subdirectory              smithy.SchemaExtensions
-	eUpdateLocationFsxOpenZfsResponse                          smithy.SchemaExtensions
-	eUpdateLocationFsxWindowsRequest                           smithy.SchemaExtensions
-	eUpdateLocationFsxWindowsRequest_LocationArn               smithy.SchemaExtensions
-	eUpdateLocationFsxWindowsRequest_Subdirectory              smithy.SchemaExtensions
-	eUpdateLocationFsxWindowsRequest_Domain                    smithy.SchemaExtensions
-	eUpdateLocationFsxWindowsRequest_User                      smithy.SchemaExtensions
-	eUpdateLocationFsxWindowsRequest_Password                  smithy.SchemaExtensions
-	eUpdateLocationFsxWindowsRequest_CmkSecretConfig           smithy.SchemaExtensions
-	eUpdateLocationFsxWindowsRequest_CustomSecretConfig        smithy.SchemaExtensions
-	eUpdateLocationFsxWindowsResponse                          smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest                                 smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_LocationArn                     smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_Subdirectory                    smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_NameNodes                       smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_BlockSize                       smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_ReplicationFactor               smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_KmsKeyProviderUri               smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_QopConfiguration                smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_AuthenticationType              smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_SimpleUser                      smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_KerberosPrincipal               smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_KerberosKeytab                  smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_KerberosKrb5Conf                smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_AgentArns                       smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_CmkSecretConfig                 smithy.SchemaExtensions
-	eUpdateLocationHdfsRequest_CustomSecretConfig              smithy.SchemaExtensions
-	eUpdateLocationHdfsResponse                                smithy.SchemaExtensions
-	eUpdateLocationNfsRequest                                  smithy.SchemaExtensions
-	eUpdateLocationNfsRequest_LocationArn                      smithy.SchemaExtensions
-	eUpdateLocationNfsRequest_Subdirectory                     smithy.SchemaExtensions
-	eUpdateLocationNfsRequest_ServerHostname                   smithy.SchemaExtensions
-	eUpdateLocationNfsRequest_OnPremConfig                     smithy.SchemaExtensions
-	eUpdateLocationNfsRequest_MountOptions                     smithy.SchemaExtensions
-	eUpdateLocationNfsResponse                                 smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest                        smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_LocationArn            smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_ServerPort             smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_ServerProtocol         smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_Subdirectory           smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_ServerHostname         smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_AccessKey              smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_SecretKey              smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_FederatedIdentity      smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_AgentArns              smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_ServerCertificate      smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_CmkSecretConfig        smithy.SchemaExtensions
-	eUpdateLocationObjectStorageRequest_CustomSecretConfig     smithy.SchemaExtensions
-	eUpdateLocationObjectStorageResponse                       smithy.SchemaExtensions
-	eUpdateLocationS3Request                                   smithy.SchemaExtensions
-	eUpdateLocationS3Request_LocationArn                       smithy.SchemaExtensions
-	eUpdateLocationS3Request_Subdirectory                      smithy.SchemaExtensions
-	eUpdateLocationS3Request_S3StorageClass                    smithy.SchemaExtensions
-	eUpdateLocationS3Request_S3Config                          smithy.SchemaExtensions
-	eUpdateLocationS3Response                                  smithy.SchemaExtensions
-	eUpdateLocationSmbRequest                                  smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_LocationArn                      smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_Subdirectory                     smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_ServerHostname                   smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_User                             smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_Domain                           smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_Password                         smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_CmkSecretConfig                  smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_CustomSecretConfig               smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_AgentArns                        smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_MountOptions                     smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_AuthenticationType               smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_DnsIpAddresses                   smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_KerberosPrincipal                smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_KerberosKeytab                   smithy.SchemaExtensions
-	eUpdateLocationSmbRequest_KerberosKrb5Conf                 smithy.SchemaExtensions
-	eUpdateLocationSmbResponse                                 smithy.SchemaExtensions
-	eUpdateTaskExecutionRequest                                smithy.SchemaExtensions
-	eUpdateTaskExecutionRequest_TaskExecutionArn               smithy.SchemaExtensions
-	eUpdateTaskExecutionRequest_Options                        smithy.SchemaExtensions
-	eUpdateTaskExecutionResponse                               smithy.SchemaExtensions
-	eUpdateTaskRequest                                         smithy.SchemaExtensions
-	eUpdateTaskRequest_TaskArn                                 smithy.SchemaExtensions
-	eUpdateTaskRequest_Options                                 smithy.SchemaExtensions
-	eUpdateTaskRequest_Excludes                                smithy.SchemaExtensions
-	eUpdateTaskRequest_Schedule                                smithy.SchemaExtensions
-	eUpdateTaskRequest_Name                                    smithy.SchemaExtensions
-	eUpdateTaskRequest_CloudWatchLogGroupArn                   smithy.SchemaExtensions
-	eUpdateTaskRequest_Includes                                smithy.SchemaExtensions
-	eUpdateTaskRequest_ManifestConfig                          smithy.SchemaExtensions
-	eUpdateTaskRequest_TaskReportConfig                        smithy.SchemaExtensions
-	eUpdateTaskResponse                                        smithy.SchemaExtensions
+const ns = "com.amazonaws.datasync"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCancelTaskExecution                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CancelTaskExecution"}
-	iCreateAgent                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateAgent"}
-	iCreateLocationAzureBlob                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationAzureBlob"}
-	iCreateLocationEfs                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationEfs"}
-	iCreateLocationFsxLustre                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxLustre"}
-	iCreateLocationFsxOntap                  = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxOntap"}
-	iCreateLocationFsxOpenZfs                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxOpenZfs"}
-	iCreateLocationFsxWindows                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxWindows"}
-	iCreateLocationHdfs                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationHdfs"}
-	iCreateLocationNfs                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationNfs"}
-	iCreateLocationObjectStorage             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationObjectStorage"}
-	iCreateLocationS3                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationS3"}
-	iCreateLocationSmb                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationSmb"}
-	iCreateTask                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateTask"}
-	iDeleteAgent                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DeleteAgent"}
-	iDeleteLocation                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DeleteLocation"}
-	iDeleteTask                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DeleteTask"}
-	iDescribeAgent                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeAgent"}
-	iDescribeLocationAzureBlob               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationAzureBlob"}
-	iDescribeLocationEfs                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationEfs"}
-	iDescribeLocationFsxLustre               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxLustre"}
-	iDescribeLocationFsxOntap                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxOntap"}
-	iDescribeLocationFsxOpenZfs              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxOpenZfs"}
-	iDescribeLocationFsxWindows              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxWindows"}
-	iDescribeLocationHdfs                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationHdfs"}
-	iDescribeLocationNfs                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationNfs"}
-	iDescribeLocationObjectStorage           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationObjectStorage"}
-	iDescribeLocationS3                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationS3"}
-	iDescribeLocationSmb                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationSmb"}
-	iDescribeTask                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeTask"}
-	iDescribeTaskExecution                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeTaskExecution"}
-	iListAgents                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListAgents"}
-	iListLocations                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListLocations"}
-	iListTagsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListTagsForResource"}
-	iListTaskExecutions                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListTaskExecutions"}
-	iListTasks                               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListTasks"}
-	iStartTaskExecution                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "StartTaskExecution"}
-	iTagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TagResource"}
-	iUntagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UntagResource"}
-	iUpdateAgent                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateAgent"}
-	iUpdateLocationAzureBlob                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationAzureBlob"}
-	iUpdateLocationEfs                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationEfs"}
-	iUpdateLocationFsxLustre                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxLustre"}
-	iUpdateLocationFsxOntap                  = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxOntap"}
-	iUpdateLocationFsxOpenZfs                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxOpenZfs"}
-	iUpdateLocationFsxWindows                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxWindows"}
-	iUpdateLocationHdfs                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationHdfs"}
-	iUpdateLocationNfs                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationNfs"}
-	iUpdateLocationObjectStorage             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationObjectStorage"}
-	iUpdateLocationS3                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationS3"}
-	iUpdateLocationSmb                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationSmb"}
-	iUpdateTask                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateTask"}
-	iUpdateTaskExecution                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateTaskExecution"}
-	i_FmrsService                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FmrsService"}
-	i_ActivationKey                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ActivationKey"}
-	i_AgentArn                               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AgentArn"}
-	i_AgentArnList                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AgentArnList"}
-	i_AgentList                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AgentList"}
-	iAgentListEntry                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AgentListEntry"}
-	iAgentStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AgentStatus"}
-	i_AgentVersion                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AgentVersion"}
-	iAtime                                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Atime"}
-	iAzureAccessTier                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AzureAccessTier"}
-	iAzureBlobAuthenticationType             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AzureBlobAuthenticationType"}
-	i_AzureBlobContainerUrl                  = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AzureBlobContainerUrl"}
-	iAzureBlobSasConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AzureBlobSasConfiguration"}
-	i_AzureBlobSasToken                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AzureBlobSasToken"}
-	i_AzureBlobSubdirectory                  = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AzureBlobSubdirectory"}
-	iAzureBlobType                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AzureBlobType"}
-	iAzureFederatedIdentityConfig            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AzureFederatedIdentityConfig"}
-	i_AzureGuidString                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AzureGuidString"}
-	iAzureOidcConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "AzureOidcConfig"}
-	i_BytesPerSecond                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "BytesPerSecond"}
-	iCmkSecretConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CmkSecretConfig"}
-	iCustomSecretConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CustomSecretConfig"}
-	i_DestinationNetworkInterfaceArns        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DestinationNetworkInterfaceArns"}
-	i_DnsIpList                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DnsIpList"}
-	i_Duration                               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Duration"}
-	iEc2Config                               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Ec2Config"}
-	i_Ec2SecurityGroupArn                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Ec2SecurityGroupArn"}
-	i_Ec2SecurityGroupArnList                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Ec2SecurityGroupArnList"}
-	i_Ec2SubnetArn                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Ec2SubnetArn"}
-	i_EfsAccessPointArn                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "EfsAccessPointArn"}
-	i_EfsFilesystemArn                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "EfsFilesystemArn"}
-	iEfsInTransitEncryption                  = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "EfsInTransitEncryption"}
-	i_EfsSubdirectory                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "EfsSubdirectory"}
-	i_Endpoint                               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Endpoint"}
-	iEndpointType                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "EndpointType"}
-	i_FilterAttributeValue                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FilterAttributeValue"}
-	i_FilterList                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FilterList"}
-	iFilterRule                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FilterRule"}
-	iFilterType                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FilterType"}
-	i_FilterValue                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FilterValue"}
-	i_FilterValues                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FilterValues"}
-	i_FsxFilesystemArn                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FsxFilesystemArn"}
-	i_FsxLustreSubdirectory                  = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FsxLustreSubdirectory"}
-	i_FsxOntapSubdirectory                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FsxOntapSubdirectory"}
-	i_FsxOpenZfsSubdirectory                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FsxOpenZfsSubdirectory"}
-	iFsxProtocol                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FsxProtocol"}
-	iFsxProtocolNfs                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FsxProtocolNfs"}
-	iFsxProtocolSmb                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FsxProtocolSmb"}
-	iFsxUpdateProtocol                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FsxUpdateProtocol"}
-	iFsxUpdateProtocolSmb                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FsxUpdateProtocolSmb"}
-	i_FsxWindowsSubdirectory                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "FsxWindowsSubdirectory"}
-	iGid                                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Gid"}
-	i_GoogleIdentityFederationResourceString = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "GoogleIdentityFederationResourceString"}
-	iGoogleOidcConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "GoogleOidcConfig"}
-	iHdfsAuthenticationType                  = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsAuthenticationType"}
-	i_HdfsBlockSize                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsBlockSize"}
-	iHdfsDataTransferProtection              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsDataTransferProtection"}
-	iHdfsNameNode                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsNameNode"}
-	i_HdfsNameNodeList                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsNameNodeList"}
-	i_HdfsReplicationFactor                  = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsReplicationFactor"}
-	iHdfsRpcProtection                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsRpcProtection"}
-	i_HdfsServerHostname                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsServerHostname"}
-	i_HdfsServerPort                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsServerPort"}
-	i_HdfsSubdirectory                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsSubdirectory"}
-	i_HdfsUser                               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "HdfsUser"}
-	i_IamRoleArn                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "IamRoleArn"}
-	i_IamRoleArnOrEmptyString                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "IamRoleArnOrEmptyString"}
-	i_InputTagList                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "InputTagList"}
-	iInternalException                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "InternalException"}
-	iInvalidRequestException                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "InvalidRequestException"}
-	i_ItemCount                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ItemCount"}
-	i_KerberosKeytabFile                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "KerberosKeytabFile"}
-	i_KerberosKrb5ConfFile                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "KerberosKrb5ConfFile"}
-	i_KerberosPrincipal                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "KerberosPrincipal"}
-	i_KmsKeyArn                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "KmsKeyArn"}
-	i_KmsKeyProviderUri                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "KmsKeyProviderUri"}
-	i_LocationArn                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "LocationArn"}
-	iLocationFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "LocationFilter"}
-	iLocationFilterName                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "LocationFilterName"}
-	i_LocationFilters                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "LocationFilters"}
-	i_LocationList                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "LocationList"}
-	iLocationListEntry                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "LocationListEntry"}
-	i_LocationUri                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "LocationUri"}
-	i_LogGroupArn                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "LogGroupArn"}
-	iLogLevel                                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "LogLevel"}
-	i_long                                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "long"}
-	iManagedSecretConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ManagedSecretConfig"}
-	iManifestAction                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ManifestAction"}
-	iManifestConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ManifestConfig"}
-	iManifestFormat                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ManifestFormat"}
-	i_MaxResults                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "MaxResults"}
-	iMtime                                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Mtime"}
-	i_NetworkInterfaceArn                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "NetworkInterfaceArn"}
-	i_NextToken                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "NextToken"}
-	iNfsMountOptions                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "NfsMountOptions"}
-	i_NfsSubdirectory                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "NfsSubdirectory"}
-	iNfsVersion                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "NfsVersion"}
-	iObjectMetadata                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectMetadata"}
-	i_ObjectStorageAccessKey                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectStorageAccessKey"}
-	i_ObjectStorageBucketName                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectStorageBucketName"}
-	i_ObjectStorageCertificate               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectStorageCertificate"}
-	iObjectStorageExternalIdentityConfig     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectStorageExternalIdentityConfig"}
-	iObjectStorageFederatedIdentityConfig    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectStorageFederatedIdentityConfig"}
-	i_ObjectStorageSecretKey                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectStorageSecretKey"}
-	i_ObjectStorageServerPort                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectStorageServerPort"}
-	iObjectStorageServerProtocol             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectStorageServerProtocol"}
-	iObjectTags                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectTags"}
-	iObjectVersionIds                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ObjectVersionIds"}
-	iOnPremConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "OnPremConfig"}
-	iOperator                                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Operator"}
-	iOptions                                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Options"}
-	i_OutputTagList                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "OutputTagList"}
-	iOverwriteMode                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "OverwriteMode"}
-	iPhaseStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "PhaseStatus"}
-	iPlatform                                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Platform"}
-	i_PLSecurityGroupArnList                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "PLSecurityGroupArnList"}
-	i_PLSubnetArnList                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "PLSubnetArnList"}
-	iPosixPermissions                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "PosixPermissions"}
-	iPreserveDeletedFiles                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "PreserveDeletedFiles"}
-	iPreserveDevices                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "PreserveDevices"}
-	iPrivateLinkConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "PrivateLinkConfig"}
-	i_ProjectNameString                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ProjectNameString"}
-	i_ProjectNumberString                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ProjectNumberString"}
-	iQopConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "QopConfiguration"}
-	iReportDestination                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ReportDestination"}
-	iReportDestinationS3                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ReportDestinationS3"}
-	iReportLevel                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ReportLevel"}
-	iReportOutputType                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ReportOutputType"}
-	iReportOverride                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ReportOverride"}
-	iReportOverrides                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ReportOverrides"}
-	iReportResult                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ReportResult"}
-	i_S3BucketArn                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "S3BucketArn"}
-	iS3Config                                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "S3Config"}
-	iS3ManifestConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "S3ManifestConfig"}
-	i_S3ObjectVersionId                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "S3ObjectVersionId"}
-	iS3StorageClass                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "S3StorageClass"}
-	i_S3Subdirectory                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "S3Subdirectory"}
-	iScheduleDisabledBy                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ScheduleDisabledBy"}
-	i_ScheduleDisabledReason                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ScheduleDisabledReason"}
-	i_ScheduleExpressionCron                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ScheduleExpressionCron"}
-	iScheduleStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ScheduleStatus"}
-	i_SecretArn                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SecretArn"}
-	i_ServerHostname                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ServerHostname"}
-	i_ServerIpAddress                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ServerIpAddress"}
-	iSmbAuthenticationType                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SmbAuthenticationType"}
-	i_SmbDomain                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SmbDomain"}
-	iSmbMountOptions                         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SmbMountOptions"}
-	i_SmbPassword                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SmbPassword"}
-	iSmbSecurityDescriptorCopyFlags          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SmbSecurityDescriptorCopyFlags"}
-	i_SmbSubdirectory                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SmbSubdirectory"}
-	i_SmbUser                                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SmbUser"}
-	iSmbVersion                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SmbVersion"}
-	iSourceManifestConfig                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SourceManifestConfig"}
-	i_SourceNetworkInterfaceArns             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "SourceNetworkInterfaceArns"}
-	i_StorageVirtualMachineArn               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "StorageVirtualMachineArn"}
-	i_string                                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "string"}
-	i_TaggableResourceArn                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaggableResourceArn"}
-	i_TagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TagKey"}
-	i_TagKeyList                             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TagKeyList"}
-	iTagListEntry                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TagListEntry"}
-	i_TagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TagValue"}
-	i_TaskArn                                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskArn"}
-	i_TaskExecutionArn                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskExecutionArn"}
-	iTaskExecutionFilesFailedDetail          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskExecutionFilesFailedDetail"}
-	iTaskExecutionFilesListedDetail          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskExecutionFilesListedDetail"}
-	iTaskExecutionFoldersFailedDetail        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskExecutionFoldersFailedDetail"}
-	iTaskExecutionFoldersListedDetail        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskExecutionFoldersListedDetail"}
-	i_TaskExecutionList                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskExecutionList"}
-	iTaskExecutionListEntry                  = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskExecutionListEntry"}
-	iTaskExecutionResultDetail               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskExecutionResultDetail"}
-	iTaskExecutionStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskExecutionStatus"}
-	iTaskFilter                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskFilter"}
-	iTaskFilterName                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskFilterName"}
-	i_TaskFilters                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskFilters"}
-	i_TaskList                               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskList"}
-	iTaskListEntry                           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskListEntry"}
-	iTaskMode                                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskMode"}
-	iTaskQueueing                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskQueueing"}
-	iTaskReportConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskReportConfig"}
-	iTaskSchedule                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskSchedule"}
-	iTaskScheduleDetails                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskScheduleDetails"}
-	iTaskStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TaskStatus"}
-	i_Time                                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Time"}
-	iTransferMode                            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TransferMode"}
-	iUid                                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "Uid"}
-	i_UpdatedEfsAccessPointArn               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdatedEfsAccessPointArn"}
-	i_UpdatedEfsIamRoleArn                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdatedEfsIamRoleArn"}
-	i_UpdateSmbDomain                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateSmbDomain"}
-	iVerifyMode                              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "VerifyMode"}
-	i_VpcEndpointId                          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "VpcEndpointId"}
-	iCancelTaskExecutionRequest              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CancelTaskExecutionRequest"}
-	iCancelTaskExecutionResponse             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CancelTaskExecutionResponse"}
-	iCreateAgentRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateAgentRequest"}
-	iCreateAgentResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateAgentResponse"}
-	iCreateLocationAzureBlobRequest          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationAzureBlobRequest"}
-	iCreateLocationAzureBlobResponse         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationAzureBlobResponse"}
-	iCreateLocationEfsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationEfsRequest"}
-	iCreateLocationEfsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationEfsResponse"}
-	iCreateLocationFsxLustreRequest          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxLustreRequest"}
-	iCreateLocationFsxLustreResponse         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxLustreResponse"}
-	iCreateLocationFsxOntapRequest           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxOntapRequest"}
-	iCreateLocationFsxOntapResponse          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxOntapResponse"}
-	iCreateLocationFsxOpenZfsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxOpenZfsRequest"}
-	iCreateLocationFsxOpenZfsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxOpenZfsResponse"}
-	iCreateLocationFsxWindowsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxWindowsRequest"}
-	iCreateLocationFsxWindowsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationFsxWindowsResponse"}
-	iCreateLocationHdfsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationHdfsRequest"}
-	iCreateLocationHdfsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationHdfsResponse"}
-	iCreateLocationNfsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationNfsRequest"}
-	iCreateLocationNfsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationNfsResponse"}
-	iCreateLocationObjectStorageRequest      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationObjectStorageRequest"}
-	iCreateLocationObjectStorageResponse     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationObjectStorageResponse"}
-	iCreateLocationS3Request                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationS3Request"}
-	iCreateLocationS3Response                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationS3Response"}
-	iCreateLocationSmbRequest                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationSmbRequest"}
-	iCreateLocationSmbResponse               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateLocationSmbResponse"}
-	iCreateTaskRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateTaskRequest"}
-	iCreateTaskResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "CreateTaskResponse"}
-	iDeleteAgentRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DeleteAgentRequest"}
-	iDeleteAgentResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DeleteAgentResponse"}
-	iDeleteLocationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DeleteLocationRequest"}
-	iDeleteLocationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DeleteLocationResponse"}
-	iDeleteTaskRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DeleteTaskRequest"}
-	iDeleteTaskResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DeleteTaskResponse"}
-	iDescribeAgentRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeAgentRequest"}
-	iDescribeAgentResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeAgentResponse"}
-	iDescribeLocationAzureBlobRequest        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationAzureBlobRequest"}
-	iDescribeLocationAzureBlobResponse       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationAzureBlobResponse"}
-	iDescribeLocationEfsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationEfsRequest"}
-	iDescribeLocationEfsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationEfsResponse"}
-	iDescribeLocationFsxLustreRequest        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxLustreRequest"}
-	iDescribeLocationFsxLustreResponse       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxLustreResponse"}
-	iDescribeLocationFsxOntapRequest         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxOntapRequest"}
-	iDescribeLocationFsxOntapResponse        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxOntapResponse"}
-	iDescribeLocationFsxOpenZfsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxOpenZfsRequest"}
-	iDescribeLocationFsxOpenZfsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxOpenZfsResponse"}
-	iDescribeLocationFsxWindowsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxWindowsRequest"}
-	iDescribeLocationFsxWindowsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationFsxWindowsResponse"}
-	iDescribeLocationHdfsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationHdfsRequest"}
-	iDescribeLocationHdfsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationHdfsResponse"}
-	iDescribeLocationNfsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationNfsRequest"}
-	iDescribeLocationNfsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationNfsResponse"}
-	iDescribeLocationObjectStorageRequest    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationObjectStorageRequest"}
-	iDescribeLocationObjectStorageResponse   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationObjectStorageResponse"}
-	iDescribeLocationS3Request               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationS3Request"}
-	iDescribeLocationS3Response              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationS3Response"}
-	iDescribeLocationSmbRequest              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationSmbRequest"}
-	iDescribeLocationSmbResponse             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeLocationSmbResponse"}
-	iDescribeTaskExecutionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeTaskExecutionRequest"}
-	iDescribeTaskExecutionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeTaskExecutionResponse"}
-	iDescribeTaskRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeTaskRequest"}
-	iDescribeTaskResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "DescribeTaskResponse"}
-	iListAgentsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListAgentsRequest"}
-	iListAgentsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListAgentsResponse"}
-	iListLocationsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListLocationsRequest"}
-	iListLocationsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListLocationsResponse"}
-	iListTagsForResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListTagsForResourceResponse"}
-	iListTaskExecutionsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListTaskExecutionsRequest"}
-	iListTaskExecutionsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListTaskExecutionsResponse"}
-	iListTasksRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListTasksRequest"}
-	iListTasksResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "ListTasksResponse"}
-	iStartTaskExecutionRequest               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "StartTaskExecutionRequest"}
-	iStartTaskExecutionResponse              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "StartTaskExecutionResponse"}
-	iTagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TagResourceRequest"}
-	iTagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "TagResourceResponse"}
-	iUntagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UntagResourceResponse"}
-	iUpdateAgentRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateAgentRequest"}
-	iUpdateAgentResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateAgentResponse"}
-	iUpdateLocationAzureBlobRequest          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationAzureBlobRequest"}
-	iUpdateLocationAzureBlobResponse         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationAzureBlobResponse"}
-	iUpdateLocationEfsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationEfsRequest"}
-	iUpdateLocationEfsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationEfsResponse"}
-	iUpdateLocationFsxLustreRequest          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxLustreRequest"}
-	iUpdateLocationFsxLustreResponse         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxLustreResponse"}
-	iUpdateLocationFsxOntapRequest           = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxOntapRequest"}
-	iUpdateLocationFsxOntapResponse          = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxOntapResponse"}
-	iUpdateLocationFsxOpenZfsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxOpenZfsRequest"}
-	iUpdateLocationFsxOpenZfsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxOpenZfsResponse"}
-	iUpdateLocationFsxWindowsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxWindowsRequest"}
-	iUpdateLocationFsxWindowsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationFsxWindowsResponse"}
-	iUpdateLocationHdfsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationHdfsRequest"}
-	iUpdateLocationHdfsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationHdfsResponse"}
-	iUpdateLocationNfsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationNfsRequest"}
-	iUpdateLocationNfsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationNfsResponse"}
-	iUpdateLocationObjectStorageRequest      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationObjectStorageRequest"}
-	iUpdateLocationObjectStorageResponse     = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationObjectStorageResponse"}
-	iUpdateLocationS3Request                 = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationS3Request"}
-	iUpdateLocationS3Response                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationS3Response"}
-	iUpdateLocationSmbRequest                = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationSmbRequest"}
-	iUpdateLocationSmbResponse               = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateLocationSmbResponse"}
-	iUpdateTaskExecutionRequest              = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateTaskExecutionRequest"}
-	iUpdateTaskExecutionResponse             = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateTaskExecutionResponse"}
-	iUpdateTaskRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateTaskRequest"}
-	iUpdateTaskResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.datasync", Name: "UpdateTaskResponse"}
-	pUnit                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var m_AgentArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AgentArnList_member}}
-var m_AgentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AgentList_member}}
-var mAgentListEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentListEntry_AgentArn, &sAgentListEntry_Name, &sAgentListEntry_Status, &sAgentListEntry_Platform}}
-var mAgentStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentStatus_ONLINE, &sAgentStatus_OFFLINE}}
-var mAtime = smithy.SchemaMembers{List: []*smithy.Schema{&sAtime_NONE, &sAtime_BEST_EFFORT}}
-var mAzureAccessTier = smithy.SchemaMembers{List: []*smithy.Schema{&sAzureAccessTier_HOT, &sAzureAccessTier_COOL, &sAzureAccessTier_ARCHIVE}}
-var mAzureBlobAuthenticationType = smithy.SchemaMembers{List: []*smithy.Schema{&sAzureBlobAuthenticationType_SAS, &sAzureBlobAuthenticationType_NONE, &sAzureBlobAuthenticationType_OIDC}}
-var mAzureBlobSasConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAzureBlobSasConfiguration_Token}}
-var mAzureBlobType = smithy.SchemaMembers{List: []*smithy.Schema{&sAzureBlobType_BLOCK}}
-var mAzureFederatedIdentityConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAzureFederatedIdentityConfig_AwsIamRole, &sAzureFederatedIdentityConfig_AzureOidc}}
-var mAzureOidcConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAzureOidcConfig_TenantId, &sAzureOidcConfig_ClientId}}
-var mCmkSecretConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCmkSecretConfig_SecretArn, &sCmkSecretConfig_KmsKeyArn}}
-var mCustomSecretConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomSecretConfig_SecretArn, &sCustomSecretConfig_SecretAccessRoleArn}}
-var m_DestinationNetworkInterfaceArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_DestinationNetworkInterfaceArns_member}}
-var m_DnsIpList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DnsIpList_member}}
-var mEc2Config = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2Config_SubnetArn, &sEc2Config_SecurityGroupArns}}
-var m_Ec2SecurityGroupArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_Ec2SecurityGroupArnList_member}}
-var mEfsInTransitEncryption = smithy.SchemaMembers{List: []*smithy.Schema{&sEfsInTransitEncryption_NONE, &sEfsInTransitEncryption_TLS1_2}}
-var mEndpointType = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointType_PUBLIC, &sEndpointType_PRIVATE_LINK, &sEndpointType_FIPS, &sEndpointType_FIPS_PRIVATE_LINK}}
-var m_FilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterList_member}}
-var mFilterRule = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterRule_FilterType, &sFilterRule_Value}}
-var mFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterType_SIMPLE_PATTERN}}
-var m_FilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterValues_member}}
-var mFsxProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sFsxProtocol_NFS, &sFsxProtocol_SMB}}
-var mFsxProtocolNfs = smithy.SchemaMembers{List: []*smithy.Schema{&sFsxProtocolNfs_MountOptions}}
-var mFsxProtocolSmb = smithy.SchemaMembers{List: []*smithy.Schema{&sFsxProtocolSmb_Domain, &sFsxProtocolSmb_MountOptions, &sFsxProtocolSmb_Password, &sFsxProtocolSmb_User, &sFsxProtocolSmb_ManagedSecretConfig, &sFsxProtocolSmb_CmkSecretConfig, &sFsxProtocolSmb_CustomSecretConfig}}
-var mFsxUpdateProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sFsxUpdateProtocol_NFS, &sFsxUpdateProtocol_SMB}}
-var mFsxUpdateProtocolSmb = smithy.SchemaMembers{List: []*smithy.Schema{&sFsxUpdateProtocolSmb_Domain, &sFsxUpdateProtocolSmb_MountOptions, &sFsxUpdateProtocolSmb_Password, &sFsxUpdateProtocolSmb_User, &sFsxUpdateProtocolSmb_CmkSecretConfig, &sFsxUpdateProtocolSmb_CustomSecretConfig}}
-var mGid = smithy.SchemaMembers{List: []*smithy.Schema{&sGid_NONE, &sGid_INT_VALUE, &sGid_NAME, &sGid_BOTH}}
-var mGoogleOidcConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGoogleOidcConfig_ProjectName, &sGoogleOidcConfig_ProjectNumber, &sGoogleOidcConfig_IdentityPoolName, &sGoogleOidcConfig_IdentityProviderName}}
-var mHdfsAuthenticationType = smithy.SchemaMembers{List: []*smithy.Schema{&sHdfsAuthenticationType_SIMPLE, &sHdfsAuthenticationType_KERBEROS}}
-var mHdfsDataTransferProtection = smithy.SchemaMembers{List: []*smithy.Schema{&sHdfsDataTransferProtection_DISABLED, &sHdfsDataTransferProtection_AUTHENTICATION, &sHdfsDataTransferProtection_INTEGRITY, &sHdfsDataTransferProtection_PRIVACY}}
-var mHdfsNameNode = smithy.SchemaMembers{List: []*smithy.Schema{&sHdfsNameNode_Hostname, &sHdfsNameNode_Port}}
-var m_HdfsNameNodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HdfsNameNodeList_member}}
-var mHdfsRpcProtection = smithy.SchemaMembers{List: []*smithy.Schema{&sHdfsRpcProtection_DISABLED, &sHdfsRpcProtection_AUTHENTICATION, &sHdfsRpcProtection_INTEGRITY, &sHdfsRpcProtection_PRIVACY}}
-var m_InputTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InputTagList_member}}
-var mInternalException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalException_message, &sInternalException_errorCode}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_message, &sInvalidRequestException_errorCode, &sInvalidRequestException_datasyncErrorCode}}
-var mLocationFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sLocationFilter_Name, &sLocationFilter_Values, &sLocationFilter_Operator}}
-var mLocationFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sLocationFilterName_LocationUri, &sLocationFilterName_LocationType, &sLocationFilterName_CreationTime}}
-var m_LocationFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_LocationFilters_member}}
-var m_LocationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LocationList_member}}
-var mLocationListEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sLocationListEntry_LocationArn, &sLocationListEntry_LocationUri}}
-var mLogLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sLogLevel_OFF, &sLogLevel_BASIC, &sLogLevel_TRANSFER}}
-var mManagedSecretConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedSecretConfig_SecretArn}}
-var mManifestAction = smithy.SchemaMembers{List: []*smithy.Schema{&sManifestAction_TRANSFER}}
-var mManifestConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sManifestConfig_Action, &sManifestConfig_Format, &sManifestConfig_Source}}
-var mManifestFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sManifestFormat_CSV}}
-var mMtime = smithy.SchemaMembers{List: []*smithy.Schema{&sMtime_NONE, &sMtime_PRESERVE}}
-var mNfsMountOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sNfsMountOptions_Version}}
-var mNfsVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sNfsVersion_AUTOMATIC, &sNfsVersion_NFS3, &sNfsVersion_NFS4_0, &sNfsVersion_NFS4_1, &sNfsVersion_NFS4_2}}
-var mObjectMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectMetadata_PRESERVE, &sObjectMetadata_NONE}}
-var mObjectStorageExternalIdentityConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectStorageExternalIdentityConfig_GoogleOidc}}
-var mObjectStorageFederatedIdentityConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectStorageFederatedIdentityConfig_AwsIamRole, &sObjectStorageFederatedIdentityConfig_ExternalIdentity}}
-var mObjectStorageServerProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectStorageServerProtocol_HTTPS, &sObjectStorageServerProtocol_HTTP}}
-var mObjectTags = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectTags_PRESERVE, &sObjectTags_NONE}}
-var mObjectVersionIds = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectVersionIds_INCLUDE, &sObjectVersionIds_NONE}}
-var mOnPremConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOnPremConfig_AgentArns}}
-var mOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sOperator_EQ, &sOperator_NE, &sOperator_IN, &sOperator_LE, &sOperator_LT, &sOperator_GE, &sOperator_GT, &sOperator_CONTAINS, &sOperator_NOT_CONTAINS, &sOperator_BEGINS_WITH}, Hash: &hOperator}
-var mOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sOptions_VerifyMode, &sOptions_OverwriteMode, &sOptions_Atime, &sOptions_Mtime, &sOptions_Uid, &sOptions_Gid, &sOptions_PreserveDeletedFiles, &sOptions_PreserveDevices, &sOptions_PosixPermissions, &sOptions_BytesPerSecond, &sOptions_TaskQueueing, &sOptions_LogLevel, &sOptions_TransferMode, &sOptions_SecurityDescriptorCopyFlags, &sOptions_ObjectTags, &sOptions_ObjectMetadata}, Hash: &hOptions}
-var m_OutputTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OutputTagList_member}}
-var mOverwriteMode = smithy.SchemaMembers{List: []*smithy.Schema{&sOverwriteMode_ALWAYS, &sOverwriteMode_NEVER}}
-var mPhaseStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPhaseStatus_PENDING, &sPhaseStatus_SUCCESS, &sPhaseStatus_ERROR}}
-var mPlatform = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatform_Version}}
-var m_PLSecurityGroupArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PLSecurityGroupArnList_member}}
-var m_PLSubnetArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PLSubnetArnList_member}}
-var mPosixPermissions = smithy.SchemaMembers{List: []*smithy.Schema{&sPosixPermissions_NONE, &sPosixPermissions_PRESERVE}}
-var mPreserveDeletedFiles = smithy.SchemaMembers{List: []*smithy.Schema{&sPreserveDeletedFiles_PRESERVE, &sPreserveDeletedFiles_REMOVE}}
-var mPreserveDevices = smithy.SchemaMembers{List: []*smithy.Schema{&sPreserveDevices_NONE, &sPreserveDevices_PRESERVE}}
-var mPrivateLinkConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateLinkConfig_VpcEndpointId, &sPrivateLinkConfig_PrivateLinkEndpoint, &sPrivateLinkConfig_SubnetArns, &sPrivateLinkConfig_SecurityGroupArns}}
-var mQopConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sQopConfiguration_RpcProtection, &sQopConfiguration_DataTransferProtection}}
-var mReportDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sReportDestination_S3}}
-var mReportDestinationS3 = smithy.SchemaMembers{List: []*smithy.Schema{&sReportDestinationS3_Subdirectory, &sReportDestinationS3_S3BucketArn, &sReportDestinationS3_BucketAccessRoleArn}}
-var mReportLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sReportLevel_ERRORS_ONLY, &sReportLevel_SUCCESSES_AND_ERRORS}}
-var mReportOutputType = smithy.SchemaMembers{List: []*smithy.Schema{&sReportOutputType_SUMMARY_ONLY, &sReportOutputType_STANDARD}}
-var mReportOverride = smithy.SchemaMembers{List: []*smithy.Schema{&sReportOverride_ReportLevel}}
-var mReportOverrides = smithy.SchemaMembers{List: []*smithy.Schema{&sReportOverrides_Transferred, &sReportOverrides_Verified, &sReportOverrides_Deleted, &sReportOverrides_Skipped}}
-var mReportResult = smithy.SchemaMembers{List: []*smithy.Schema{&sReportResult_Status, &sReportResult_ErrorCode, &sReportResult_ErrorDetail}}
-var mS3Config = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Config_BucketAccessRoleArn}}
-var mS3ManifestConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ManifestConfig_ManifestObjectPath, &sS3ManifestConfig_BucketAccessRoleArn, &sS3ManifestConfig_S3BucketArn, &sS3ManifestConfig_ManifestObjectVersionId}}
-var mS3StorageClass = smithy.SchemaMembers{List: []*smithy.Schema{&sS3StorageClass_STANDARD, &sS3StorageClass_STANDARD_IA, &sS3StorageClass_ONEZONE_IA, &sS3StorageClass_INTELLIGENT_TIERING, &sS3StorageClass_GLACIER, &sS3StorageClass_DEEP_ARCHIVE, &sS3StorageClass_OUTPOSTS, &sS3StorageClass_GLACIER_INSTANT_RETRIEVAL}}
-var mScheduleDisabledBy = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleDisabledBy_USER, &sScheduleDisabledBy_SERVICE}}
-var mScheduleStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleStatus_ENABLED, &sScheduleStatus_DISABLED}}
-var mSmbAuthenticationType = smithy.SchemaMembers{List: []*smithy.Schema{&sSmbAuthenticationType_NTLM, &sSmbAuthenticationType_KERBEROS}}
-var mSmbMountOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sSmbMountOptions_Version}}
-var mSmbSecurityDescriptorCopyFlags = smithy.SchemaMembers{List: []*smithy.Schema{&sSmbSecurityDescriptorCopyFlags_NONE, &sSmbSecurityDescriptorCopyFlags_OWNER_DACL, &sSmbSecurityDescriptorCopyFlags_OWNER_DACL_SACL}}
-var mSmbVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sSmbVersion_AUTOMATIC, &sSmbVersion_SMB2, &sSmbVersion_SMB3, &sSmbVersion_SMB1, &sSmbVersion_SMB2_0}}
-var mSourceManifestConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceManifestConfig_S3}}
-var m_SourceNetworkInterfaceArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_SourceNetworkInterfaceArns_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var mTagListEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sTagListEntry_Key, &sTagListEntry_Value}}
-var mTaskExecutionFilesFailedDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskExecutionFilesFailedDetail_Prepare, &sTaskExecutionFilesFailedDetail_Transfer, &sTaskExecutionFilesFailedDetail_Verify, &sTaskExecutionFilesFailedDetail_Delete}}
-var mTaskExecutionFilesListedDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskExecutionFilesListedDetail_AtSource, &sTaskExecutionFilesListedDetail_AtDestinationForDelete}}
-var mTaskExecutionFoldersFailedDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskExecutionFoldersFailedDetail_List, &sTaskExecutionFoldersFailedDetail_Prepare, &sTaskExecutionFoldersFailedDetail_Transfer, &sTaskExecutionFoldersFailedDetail_Verify, &sTaskExecutionFoldersFailedDetail_Delete}}
-var mTaskExecutionFoldersListedDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskExecutionFoldersListedDetail_AtSource, &sTaskExecutionFoldersListedDetail_AtDestinationForDelete}}
-var m_TaskExecutionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TaskExecutionList_member}}
-var mTaskExecutionListEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskExecutionListEntry_TaskExecutionArn, &sTaskExecutionListEntry_Status, &sTaskExecutionListEntry_TaskMode}}
-var mTaskExecutionResultDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskExecutionResultDetail_PrepareDuration, &sTaskExecutionResultDetail_PrepareStatus, &sTaskExecutionResultDetail_TotalDuration, &sTaskExecutionResultDetail_TransferDuration, &sTaskExecutionResultDetail_TransferStatus, &sTaskExecutionResultDetail_VerifyDuration, &sTaskExecutionResultDetail_VerifyStatus, &sTaskExecutionResultDetail_ErrorCode, &sTaskExecutionResultDetail_ErrorDetail}, Hash: &hTaskExecutionResultDetail}
-var mTaskExecutionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskExecutionStatus_QUEUED, &sTaskExecutionStatus_CANCELLING, &sTaskExecutionStatus_LAUNCHING, &sTaskExecutionStatus_PREPARING, &sTaskExecutionStatus_TRANSFERRING, &sTaskExecutionStatus_VERIFYING, &sTaskExecutionStatus_SUCCESS, &sTaskExecutionStatus_ERROR}}
-var mTaskFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskFilter_Name, &sTaskFilter_Values, &sTaskFilter_Operator}}
-var mTaskFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskFilterName_LocationId, &sTaskFilterName_CreationTime}}
-var m_TaskFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_TaskFilters_member}}
-var m_TaskList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TaskList_member}}
-var mTaskListEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskListEntry_TaskArn, &sTaskListEntry_Status, &sTaskListEntry_Name, &sTaskListEntry_TaskMode}}
-var mTaskMode = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskMode_BASIC, &sTaskMode_ENHANCED}}
-var mTaskQueueing = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskQueueing_ENABLED, &sTaskQueueing_DISABLED}}
-var mTaskReportConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskReportConfig_Destination, &sTaskReportConfig_OutputType, &sTaskReportConfig_ReportLevel, &sTaskReportConfig_ObjectVersionIds, &sTaskReportConfig_Overrides}}
-var mTaskSchedule = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskSchedule_ScheduleExpression, &sTaskSchedule_Status}}
-var mTaskScheduleDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskScheduleDetails_StatusUpdateTime, &sTaskScheduleDetails_DisabledReason, &sTaskScheduleDetails_DisabledBy}}
-var mTaskStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskStatus_AVAILABLE, &sTaskStatus_CREATING, &sTaskStatus_QUEUED, &sTaskStatus_RUNNING, &sTaskStatus_UNAVAILABLE}}
-var mTransferMode = smithy.SchemaMembers{List: []*smithy.Schema{&sTransferMode_CHANGED, &sTransferMode_ALL}}
-var mUid = smithy.SchemaMembers{List: []*smithy.Schema{&sUid_NONE, &sUid_INT_VALUE, &sUid_NAME, &sUid_BOTH}}
-var mVerifyMode = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyMode_POINT_IN_TIME_CONSISTENT, &sVerifyMode_ONLY_FILES_TRANSFERRED, &sVerifyMode_NONE}}
-var mCancelTaskExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelTaskExecutionRequest_TaskExecutionArn}}
-var mCreateAgentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAgentRequest_ActivationKey, &sCreateAgentRequest_AgentName, &sCreateAgentRequest_Tags, &sCreateAgentRequest_VpcEndpointId, &sCreateAgentRequest_SubnetArns, &sCreateAgentRequest_SecurityGroupArns}}
-var mCreateAgentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAgentResponse_AgentArn}}
-var mCreateLocationAzureBlobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationAzureBlobRequest_ContainerUrl, &sCreateLocationAzureBlobRequest_AuthenticationType, &sCreateLocationAzureBlobRequest_SasConfiguration, &sCreateLocationAzureBlobRequest_FederatedIdentity, &sCreateLocationAzureBlobRequest_BlobType, &sCreateLocationAzureBlobRequest_AccessTier, &sCreateLocationAzureBlobRequest_Subdirectory, &sCreateLocationAzureBlobRequest_AgentArns, &sCreateLocationAzureBlobRequest_Tags, &sCreateLocationAzureBlobRequest_CmkSecretConfig, &sCreateLocationAzureBlobRequest_CustomSecretConfig}, Hash: &hCreateLocationAzureBlobRequest}
-var mCreateLocationAzureBlobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationAzureBlobResponse_LocationArn}}
-var mCreateLocationEfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationEfsRequest_Subdirectory, &sCreateLocationEfsRequest_EfsFilesystemArn, &sCreateLocationEfsRequest_Ec2Config, &sCreateLocationEfsRequest_Tags, &sCreateLocationEfsRequest_AccessPointArn, &sCreateLocationEfsRequest_FileSystemAccessRoleArn, &sCreateLocationEfsRequest_InTransitEncryption}}
-var mCreateLocationEfsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationEfsResponse_LocationArn}}
-var mCreateLocationFsxLustreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationFsxLustreRequest_FsxFilesystemArn, &sCreateLocationFsxLustreRequest_SecurityGroupArns, &sCreateLocationFsxLustreRequest_Subdirectory, &sCreateLocationFsxLustreRequest_Tags}}
-var mCreateLocationFsxLustreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationFsxLustreResponse_LocationArn}}
-var mCreateLocationFsxOntapRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationFsxOntapRequest_Protocol, &sCreateLocationFsxOntapRequest_SecurityGroupArns, &sCreateLocationFsxOntapRequest_StorageVirtualMachineArn, &sCreateLocationFsxOntapRequest_Subdirectory, &sCreateLocationFsxOntapRequest_Tags}}
-var mCreateLocationFsxOntapResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationFsxOntapResponse_LocationArn}}
-var mCreateLocationFsxOpenZfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationFsxOpenZfsRequest_FsxFilesystemArn, &sCreateLocationFsxOpenZfsRequest_Protocol, &sCreateLocationFsxOpenZfsRequest_SecurityGroupArns, &sCreateLocationFsxOpenZfsRequest_Subdirectory, &sCreateLocationFsxOpenZfsRequest_Tags}}
-var mCreateLocationFsxOpenZfsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationFsxOpenZfsResponse_LocationArn}}
-var mCreateLocationFsxWindowsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationFsxWindowsRequest_Subdirectory, &sCreateLocationFsxWindowsRequest_FsxFilesystemArn, &sCreateLocationFsxWindowsRequest_SecurityGroupArns, &sCreateLocationFsxWindowsRequest_Tags, &sCreateLocationFsxWindowsRequest_User, &sCreateLocationFsxWindowsRequest_Domain, &sCreateLocationFsxWindowsRequest_Password, &sCreateLocationFsxWindowsRequest_CmkSecretConfig, &sCreateLocationFsxWindowsRequest_CustomSecretConfig}, Hash: &hCreateLocationFsxWindowsRequest}
-var mCreateLocationFsxWindowsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationFsxWindowsResponse_LocationArn}}
-var mCreateLocationHdfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationHdfsRequest_Subdirectory, &sCreateLocationHdfsRequest_NameNodes, &sCreateLocationHdfsRequest_BlockSize, &sCreateLocationHdfsRequest_ReplicationFactor, &sCreateLocationHdfsRequest_KmsKeyProviderUri, &sCreateLocationHdfsRequest_QopConfiguration, &sCreateLocationHdfsRequest_AuthenticationType, &sCreateLocationHdfsRequest_SimpleUser, &sCreateLocationHdfsRequest_KerberosPrincipal, &sCreateLocationHdfsRequest_KerberosKeytab, &sCreateLocationHdfsRequest_KerberosKrb5Conf, &sCreateLocationHdfsRequest_AgentArns, &sCreateLocationHdfsRequest_Tags, &sCreateLocationHdfsRequest_CmkSecretConfig, &sCreateLocationHdfsRequest_CustomSecretConfig}, Hash: &hCreateLocationHdfsRequest}
-var mCreateLocationHdfsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationHdfsResponse_LocationArn}}
-var mCreateLocationNfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationNfsRequest_Subdirectory, &sCreateLocationNfsRequest_ServerHostname, &sCreateLocationNfsRequest_OnPremConfig, &sCreateLocationNfsRequest_MountOptions, &sCreateLocationNfsRequest_Tags}}
-var mCreateLocationNfsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationNfsResponse_LocationArn}}
-var mCreateLocationObjectStorageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationObjectStorageRequest_ServerHostname, &sCreateLocationObjectStorageRequest_ServerPort, &sCreateLocationObjectStorageRequest_ServerProtocol, &sCreateLocationObjectStorageRequest_Subdirectory, &sCreateLocationObjectStorageRequest_BucketName, &sCreateLocationObjectStorageRequest_AccessKey, &sCreateLocationObjectStorageRequest_SecretKey, &sCreateLocationObjectStorageRequest_FederatedIdentity, &sCreateLocationObjectStorageRequest_AgentArns, &sCreateLocationObjectStorageRequest_Tags, &sCreateLocationObjectStorageRequest_ServerCertificate, &sCreateLocationObjectStorageRequest_CmkSecretConfig, &sCreateLocationObjectStorageRequest_CustomSecretConfig}, Hash: &hCreateLocationObjectStorageRequest}
-var mCreateLocationObjectStorageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationObjectStorageResponse_LocationArn}}
-var mCreateLocationS3Request = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationS3Request_Subdirectory, &sCreateLocationS3Request_S3BucketArn, &sCreateLocationS3Request_S3StorageClass, &sCreateLocationS3Request_S3Config, &sCreateLocationS3Request_AgentArns, &sCreateLocationS3Request_Tags}}
-var mCreateLocationS3Response = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationS3Response_LocationArn}}
-var mCreateLocationSmbRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationSmbRequest_Subdirectory, &sCreateLocationSmbRequest_ServerHostname, &sCreateLocationSmbRequest_User, &sCreateLocationSmbRequest_Domain, &sCreateLocationSmbRequest_Password, &sCreateLocationSmbRequest_CmkSecretConfig, &sCreateLocationSmbRequest_CustomSecretConfig, &sCreateLocationSmbRequest_AgentArns, &sCreateLocationSmbRequest_MountOptions, &sCreateLocationSmbRequest_Tags, &sCreateLocationSmbRequest_AuthenticationType, &sCreateLocationSmbRequest_DnsIpAddresses, &sCreateLocationSmbRequest_KerberosPrincipal, &sCreateLocationSmbRequest_KerberosKeytab, &sCreateLocationSmbRequest_KerberosKrb5Conf}, Hash: &hCreateLocationSmbRequest}
-var mCreateLocationSmbResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLocationSmbResponse_LocationArn}}
-var mCreateTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTaskRequest_SourceLocationArn, &sCreateTaskRequest_DestinationLocationArn, &sCreateTaskRequest_CloudWatchLogGroupArn, &sCreateTaskRequest_Name, &sCreateTaskRequest_Options, &sCreateTaskRequest_Excludes, &sCreateTaskRequest_Schedule, &sCreateTaskRequest_Tags, &sCreateTaskRequest_Includes, &sCreateTaskRequest_ManifestConfig, &sCreateTaskRequest_TaskReportConfig, &sCreateTaskRequest_TaskMode}, Hash: &hCreateTaskRequest}
-var mCreateTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTaskResponse_TaskArn}}
-var mDeleteAgentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAgentRequest_AgentArn}}
-var mDeleteLocationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLocationRequest_LocationArn}}
-var mDeleteTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTaskRequest_TaskArn}}
-var mDescribeAgentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAgentRequest_AgentArn}}
-var mDescribeAgentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAgentResponse_AgentArn, &sDescribeAgentResponse_Name, &sDescribeAgentResponse_Status, &sDescribeAgentResponse_LastConnectionTime, &sDescribeAgentResponse_CreationTime, &sDescribeAgentResponse_EndpointType, &sDescribeAgentResponse_PrivateLinkConfig, &sDescribeAgentResponse_Platform}}
-var mDescribeLocationAzureBlobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationAzureBlobRequest_LocationArn}}
-var mDescribeLocationAzureBlobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationAzureBlobResponse_LocationArn, &sDescribeLocationAzureBlobResponse_LocationUri, &sDescribeLocationAzureBlobResponse_AuthenticationType, &sDescribeLocationAzureBlobResponse_FederatedIdentity, &sDescribeLocationAzureBlobResponse_BlobType, &sDescribeLocationAzureBlobResponse_AccessTier, &sDescribeLocationAzureBlobResponse_AgentArns, &sDescribeLocationAzureBlobResponse_CreationTime, &sDescribeLocationAzureBlobResponse_ManagedSecretConfig, &sDescribeLocationAzureBlobResponse_CmkSecretConfig, &sDescribeLocationAzureBlobResponse_CustomSecretConfig}, Hash: &hDescribeLocationAzureBlobResponse}
-var mDescribeLocationEfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationEfsRequest_LocationArn}}
-var mDescribeLocationEfsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationEfsResponse_LocationArn, &sDescribeLocationEfsResponse_LocationUri, &sDescribeLocationEfsResponse_Ec2Config, &sDescribeLocationEfsResponse_CreationTime, &sDescribeLocationEfsResponse_AccessPointArn, &sDescribeLocationEfsResponse_FileSystemAccessRoleArn, &sDescribeLocationEfsResponse_InTransitEncryption}}
-var mDescribeLocationFsxLustreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationFsxLustreRequest_LocationArn}}
-var mDescribeLocationFsxLustreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationFsxLustreResponse_LocationArn, &sDescribeLocationFsxLustreResponse_LocationUri, &sDescribeLocationFsxLustreResponse_SecurityGroupArns, &sDescribeLocationFsxLustreResponse_CreationTime}}
-var mDescribeLocationFsxOntapRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationFsxOntapRequest_LocationArn}}
-var mDescribeLocationFsxOntapResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationFsxOntapResponse_CreationTime, &sDescribeLocationFsxOntapResponse_LocationArn, &sDescribeLocationFsxOntapResponse_LocationUri, &sDescribeLocationFsxOntapResponse_Protocol, &sDescribeLocationFsxOntapResponse_SecurityGroupArns, &sDescribeLocationFsxOntapResponse_StorageVirtualMachineArn, &sDescribeLocationFsxOntapResponse_FsxFilesystemArn}}
-var mDescribeLocationFsxOpenZfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationFsxOpenZfsRequest_LocationArn}}
-var mDescribeLocationFsxOpenZfsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationFsxOpenZfsResponse_LocationArn, &sDescribeLocationFsxOpenZfsResponse_LocationUri, &sDescribeLocationFsxOpenZfsResponse_SecurityGroupArns, &sDescribeLocationFsxOpenZfsResponse_Protocol, &sDescribeLocationFsxOpenZfsResponse_CreationTime}}
-var mDescribeLocationFsxWindowsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationFsxWindowsRequest_LocationArn}}
-var mDescribeLocationFsxWindowsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationFsxWindowsResponse_LocationArn, &sDescribeLocationFsxWindowsResponse_LocationUri, &sDescribeLocationFsxWindowsResponse_SecurityGroupArns, &sDescribeLocationFsxWindowsResponse_CreationTime, &sDescribeLocationFsxWindowsResponse_User, &sDescribeLocationFsxWindowsResponse_Domain, &sDescribeLocationFsxWindowsResponse_ManagedSecretConfig, &sDescribeLocationFsxWindowsResponse_CmkSecretConfig, &sDescribeLocationFsxWindowsResponse_CustomSecretConfig}, Hash: &hDescribeLocationFsxWindowsResponse}
-var mDescribeLocationHdfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationHdfsRequest_LocationArn}}
-var mDescribeLocationHdfsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationHdfsResponse_LocationArn, &sDescribeLocationHdfsResponse_LocationUri, &sDescribeLocationHdfsResponse_NameNodes, &sDescribeLocationHdfsResponse_BlockSize, &sDescribeLocationHdfsResponse_ReplicationFactor, &sDescribeLocationHdfsResponse_KmsKeyProviderUri, &sDescribeLocationHdfsResponse_QopConfiguration, &sDescribeLocationHdfsResponse_AuthenticationType, &sDescribeLocationHdfsResponse_SimpleUser, &sDescribeLocationHdfsResponse_KerberosPrincipal, &sDescribeLocationHdfsResponse_AgentArns, &sDescribeLocationHdfsResponse_CreationTime, &sDescribeLocationHdfsResponse_ManagedSecretConfig, &sDescribeLocationHdfsResponse_CmkSecretConfig, &sDescribeLocationHdfsResponse_CustomSecretConfig}, Hash: &hDescribeLocationHdfsResponse}
-var mDescribeLocationNfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationNfsRequest_LocationArn}}
-var mDescribeLocationNfsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationNfsResponse_LocationArn, &sDescribeLocationNfsResponse_LocationUri, &sDescribeLocationNfsResponse_OnPremConfig, &sDescribeLocationNfsResponse_MountOptions, &sDescribeLocationNfsResponse_CreationTime}}
-var mDescribeLocationObjectStorageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationObjectStorageRequest_LocationArn}}
-var mDescribeLocationObjectStorageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationObjectStorageResponse_LocationArn, &sDescribeLocationObjectStorageResponse_LocationUri, &sDescribeLocationObjectStorageResponse_AccessKey, &sDescribeLocationObjectStorageResponse_FederatedIdentity, &sDescribeLocationObjectStorageResponse_ServerPort, &sDescribeLocationObjectStorageResponse_ServerProtocol, &sDescribeLocationObjectStorageResponse_AgentArns, &sDescribeLocationObjectStorageResponse_CreationTime, &sDescribeLocationObjectStorageResponse_ServerCertificate, &sDescribeLocationObjectStorageResponse_ManagedSecretConfig, &sDescribeLocationObjectStorageResponse_CmkSecretConfig, &sDescribeLocationObjectStorageResponse_CustomSecretConfig}, Hash: &hDescribeLocationObjectStorageResponse}
-var mDescribeLocationS3Request = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationS3Request_LocationArn}}
-var mDescribeLocationS3Response = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationS3Response_LocationArn, &sDescribeLocationS3Response_LocationUri, &sDescribeLocationS3Response_S3StorageClass, &sDescribeLocationS3Response_S3Config, &sDescribeLocationS3Response_AgentArns, &sDescribeLocationS3Response_CreationTime}}
-var mDescribeLocationSmbRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationSmbRequest_LocationArn}}
-var mDescribeLocationSmbResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLocationSmbResponse_LocationArn, &sDescribeLocationSmbResponse_LocationUri, &sDescribeLocationSmbResponse_AgentArns, &sDescribeLocationSmbResponse_User, &sDescribeLocationSmbResponse_Domain, &sDescribeLocationSmbResponse_MountOptions, &sDescribeLocationSmbResponse_CreationTime, &sDescribeLocationSmbResponse_DnsIpAddresses, &sDescribeLocationSmbResponse_KerberosPrincipal, &sDescribeLocationSmbResponse_AuthenticationType, &sDescribeLocationSmbResponse_ManagedSecretConfig, &sDescribeLocationSmbResponse_CmkSecretConfig, &sDescribeLocationSmbResponse_CustomSecretConfig}, Hash: &hDescribeLocationSmbResponse}
-var mDescribeTaskExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTaskExecutionRequest_TaskExecutionArn}}
-var mDescribeTaskExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTaskExecutionResponse_TaskExecutionArn, &sDescribeTaskExecutionResponse_Status, &sDescribeTaskExecutionResponse_Options, &sDescribeTaskExecutionResponse_Excludes, &sDescribeTaskExecutionResponse_Includes, &sDescribeTaskExecutionResponse_ManifestConfig, &sDescribeTaskExecutionResponse_StartTime, &sDescribeTaskExecutionResponse_EstimatedFilesToTransfer, &sDescribeTaskExecutionResponse_EstimatedBytesToTransfer, &sDescribeTaskExecutionResponse_FilesTransferred, &sDescribeTaskExecutionResponse_BytesWritten, &sDescribeTaskExecutionResponse_BytesTransferred, &sDescribeTaskExecutionResponse_BytesCompressed, &sDescribeTaskExecutionResponse_Result, &sDescribeTaskExecutionResponse_TaskReportConfig, &sDescribeTaskExecutionResponse_FilesDeleted, &sDescribeTaskExecutionResponse_FilesSkipped, &sDescribeTaskExecutionResponse_FilesVerified, &sDescribeTaskExecutionResponse_ReportResult, &sDescribeTaskExecutionResponse_EstimatedFilesToDelete, &sDescribeTaskExecutionResponse_TaskMode, &sDescribeTaskExecutionResponse_FilesPrepared, &sDescribeTaskExecutionResponse_FilesListed, &sDescribeTaskExecutionResponse_FilesFailed, &sDescribeTaskExecutionResponse_EstimatedFoldersToDelete, &sDescribeTaskExecutionResponse_EstimatedFoldersToTransfer, &sDescribeTaskExecutionResponse_FoldersSkipped, &sDescribeTaskExecutionResponse_FoldersPrepared, &sDescribeTaskExecutionResponse_FoldersTransferred, &sDescribeTaskExecutionResponse_FoldersVerified, &sDescribeTaskExecutionResponse_FoldersDeleted, &sDescribeTaskExecutionResponse_FoldersListed, &sDescribeTaskExecutionResponse_FoldersFailed, &sDescribeTaskExecutionResponse_LaunchTime, &sDescribeTaskExecutionResponse_EndTime}, Hash: &hDescribeTaskExecutionResponse}
-var mDescribeTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTaskRequest_TaskArn}}
-var mDescribeTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTaskResponse_TaskArn, &sDescribeTaskResponse_Status, &sDescribeTaskResponse_Name, &sDescribeTaskResponse_CurrentTaskExecutionArn, &sDescribeTaskResponse_SourceLocationArn, &sDescribeTaskResponse_DestinationLocationArn, &sDescribeTaskResponse_CloudWatchLogGroupArn, &sDescribeTaskResponse_SourceNetworkInterfaceArns, &sDescribeTaskResponse_DestinationNetworkInterfaceArns, &sDescribeTaskResponse_Options, &sDescribeTaskResponse_Excludes, &sDescribeTaskResponse_Schedule, &sDescribeTaskResponse_ErrorCode, &sDescribeTaskResponse_ErrorDetail, &sDescribeTaskResponse_CreationTime, &sDescribeTaskResponse_Includes, &sDescribeTaskResponse_ManifestConfig, &sDescribeTaskResponse_TaskReportConfig, &sDescribeTaskResponse_ScheduleDetails, &sDescribeTaskResponse_TaskMode}, Hash: &hDescribeTaskResponse}
-var mListAgentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAgentsRequest_MaxResults, &sListAgentsRequest_NextToken}}
-var mListAgentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAgentsResponse_Agents, &sListAgentsResponse_NextToken}}
-var mListLocationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLocationsRequest_MaxResults, &sListLocationsRequest_NextToken, &sListLocationsRequest_Filters}}
-var mListLocationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLocationsResponse_Locations, &sListLocationsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn, &sListTagsForResourceRequest_MaxResults, &sListTagsForResourceRequest_NextToken}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags, &sListTagsForResourceResponse_NextToken}}
-var mListTaskExecutionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTaskExecutionsRequest_TaskArn, &sListTaskExecutionsRequest_MaxResults, &sListTaskExecutionsRequest_NextToken}}
-var mListTaskExecutionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTaskExecutionsResponse_TaskExecutions, &sListTaskExecutionsResponse_NextToken}}
-var mListTasksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTasksRequest_MaxResults, &sListTasksRequest_NextToken, &sListTasksRequest_Filters}}
-var mListTasksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTasksResponse_Tasks, &sListTasksResponse_NextToken}}
-var mStartTaskExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTaskExecutionRequest_TaskArn, &sStartTaskExecutionRequest_OverrideOptions, &sStartTaskExecutionRequest_Includes, &sStartTaskExecutionRequest_Excludes, &sStartTaskExecutionRequest_ManifestConfig, &sStartTaskExecutionRequest_TaskReportConfig, &sStartTaskExecutionRequest_Tags}}
-var mStartTaskExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTaskExecutionResponse_TaskExecutionArn}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_Keys}}
-var mUpdateAgentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAgentRequest_AgentArn, &sUpdateAgentRequest_Name}}
-var mUpdateLocationAzureBlobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationAzureBlobRequest_LocationArn, &sUpdateLocationAzureBlobRequest_Subdirectory, &sUpdateLocationAzureBlobRequest_AuthenticationType, &sUpdateLocationAzureBlobRequest_SasConfiguration, &sUpdateLocationAzureBlobRequest_FederatedIdentity, &sUpdateLocationAzureBlobRequest_BlobType, &sUpdateLocationAzureBlobRequest_AccessTier, &sUpdateLocationAzureBlobRequest_AgentArns, &sUpdateLocationAzureBlobRequest_CmkSecretConfig, &sUpdateLocationAzureBlobRequest_CustomSecretConfig}, Hash: &hUpdateLocationAzureBlobRequest}
-var mUpdateLocationEfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationEfsRequest_LocationArn, &sUpdateLocationEfsRequest_Subdirectory, &sUpdateLocationEfsRequest_AccessPointArn, &sUpdateLocationEfsRequest_FileSystemAccessRoleArn, &sUpdateLocationEfsRequest_InTransitEncryption}}
-var mUpdateLocationFsxLustreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationFsxLustreRequest_LocationArn, &sUpdateLocationFsxLustreRequest_Subdirectory}}
-var mUpdateLocationFsxOntapRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationFsxOntapRequest_LocationArn, &sUpdateLocationFsxOntapRequest_Protocol, &sUpdateLocationFsxOntapRequest_Subdirectory}}
-var mUpdateLocationFsxOpenZfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationFsxOpenZfsRequest_LocationArn, &sUpdateLocationFsxOpenZfsRequest_Protocol, &sUpdateLocationFsxOpenZfsRequest_Subdirectory}}
-var mUpdateLocationFsxWindowsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationFsxWindowsRequest_LocationArn, &sUpdateLocationFsxWindowsRequest_Subdirectory, &sUpdateLocationFsxWindowsRequest_Domain, &sUpdateLocationFsxWindowsRequest_User, &sUpdateLocationFsxWindowsRequest_Password, &sUpdateLocationFsxWindowsRequest_CmkSecretConfig, &sUpdateLocationFsxWindowsRequest_CustomSecretConfig}}
-var mUpdateLocationHdfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationHdfsRequest_LocationArn, &sUpdateLocationHdfsRequest_Subdirectory, &sUpdateLocationHdfsRequest_NameNodes, &sUpdateLocationHdfsRequest_BlockSize, &sUpdateLocationHdfsRequest_ReplicationFactor, &sUpdateLocationHdfsRequest_KmsKeyProviderUri, &sUpdateLocationHdfsRequest_QopConfiguration, &sUpdateLocationHdfsRequest_AuthenticationType, &sUpdateLocationHdfsRequest_SimpleUser, &sUpdateLocationHdfsRequest_KerberosPrincipal, &sUpdateLocationHdfsRequest_KerberosKeytab, &sUpdateLocationHdfsRequest_KerberosKrb5Conf, &sUpdateLocationHdfsRequest_AgentArns, &sUpdateLocationHdfsRequest_CmkSecretConfig, &sUpdateLocationHdfsRequest_CustomSecretConfig}, Hash: &hUpdateLocationHdfsRequest}
-var mUpdateLocationNfsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationNfsRequest_LocationArn, &sUpdateLocationNfsRequest_Subdirectory, &sUpdateLocationNfsRequest_ServerHostname, &sUpdateLocationNfsRequest_OnPremConfig, &sUpdateLocationNfsRequest_MountOptions}}
-var mUpdateLocationObjectStorageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationObjectStorageRequest_LocationArn, &sUpdateLocationObjectStorageRequest_ServerPort, &sUpdateLocationObjectStorageRequest_ServerProtocol, &sUpdateLocationObjectStorageRequest_Subdirectory, &sUpdateLocationObjectStorageRequest_ServerHostname, &sUpdateLocationObjectStorageRequest_AccessKey, &sUpdateLocationObjectStorageRequest_SecretKey, &sUpdateLocationObjectStorageRequest_FederatedIdentity, &sUpdateLocationObjectStorageRequest_AgentArns, &sUpdateLocationObjectStorageRequest_ServerCertificate, &sUpdateLocationObjectStorageRequest_CmkSecretConfig, &sUpdateLocationObjectStorageRequest_CustomSecretConfig}, Hash: &hUpdateLocationObjectStorageRequest}
-var mUpdateLocationS3Request = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationS3Request_LocationArn, &sUpdateLocationS3Request_Subdirectory, &sUpdateLocationS3Request_S3StorageClass, &sUpdateLocationS3Request_S3Config}}
-var mUpdateLocationSmbRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLocationSmbRequest_LocationArn, &sUpdateLocationSmbRequest_Subdirectory, &sUpdateLocationSmbRequest_ServerHostname, &sUpdateLocationSmbRequest_User, &sUpdateLocationSmbRequest_Domain, &sUpdateLocationSmbRequest_Password, &sUpdateLocationSmbRequest_CmkSecretConfig, &sUpdateLocationSmbRequest_CustomSecretConfig, &sUpdateLocationSmbRequest_AgentArns, &sUpdateLocationSmbRequest_MountOptions, &sUpdateLocationSmbRequest_AuthenticationType, &sUpdateLocationSmbRequest_DnsIpAddresses, &sUpdateLocationSmbRequest_KerberosPrincipal, &sUpdateLocationSmbRequest_KerberosKeytab, &sUpdateLocationSmbRequest_KerberosKrb5Conf}, Hash: &hUpdateLocationSmbRequest}
-var mUpdateTaskExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTaskExecutionRequest_TaskExecutionArn, &sUpdateTaskExecutionRequest_Options}}
-var mUpdateTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTaskRequest_TaskArn, &sUpdateTaskRequest_Options, &sUpdateTaskRequest_Excludes, &sUpdateTaskRequest_Schedule, &sUpdateTaskRequest_Name, &sUpdateTaskRequest_CloudWatchLogGroupArn, &sUpdateTaskRequest_Includes, &sUpdateTaskRequest_ManifestConfig, &sUpdateTaskRequest_TaskReportConfig}, Hash: &hUpdateTaskRequest}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hOperator = smithy.MemberHash{Seed: 3, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e2AWW,
+	e1vO8,
+	e7uHC,
+	eLqdJ,
+	eHh3f,
+	eaqkd,
+	eNliK,
+	eltxI,
+	eehZq,
+	eRNc0,
+	eO9Kt,
+	eQkjs,
+	eXMN9,
+	e7upZ,
+	e01oW,
+	eh4nV,
+	eGO4i,
+	ecRK5,
+	eSmbe,
+	e8nDj,
+	eMJnw,
+	euL6O,
+	efgnx,
+	eb2A3,
+	egmDf,
+	em5sj,
+	ehPms,
+	eqexA,
+	ewzxl,
+	eQ0lY,
+	eYigm,
+	eD1ts,
+	eHAxG,
+	eM9Sf,
+	eD6wz,
+	eppHE,
+	edBus,
+	eTF9d,
+	edZFM,
+	eD95k,
+	e9Wn2,
+	eSeyz,
+	eBB4K,
+	eLJKl,
+	eNKSZ,
+	eEhmc,
+	eVcQo,
+	eYczF,
+	e8Enf,
+	eLDLj,
+	eO6Ez,
+	edxg4,
+	eOt3E,
+	eZvqn,
+	edNiZ,
+	eNqza,
+	e2tlD, ewTbJ,
+	e0skI, ehSV6,
+	erIr4, eNTsb, exgLb, eb012, e7AFb,
+	em12M, eQp7b, e2cEQ,
+	eNugr,
+	eUSU9, eByWw, es79Z,
+	egqEh, euFNR, ezYTH, eDOpx,
+	eyjua, el4GY, eEe9L, eTFdQ,
+	eUKpl,
+	eypmu, eY217,
+	e0Atr,
+	elAkK,
+	eQdu8, eTGjI,
+	edrDI, eIYI6, euQkx,
+	evZV5,
+	e6b2i, eZTgK, e3Adi,
+	eVier,
+	e6WiQ, eymql, eKXUN,
+	eFMoi, eRGrb, e8y76,
+	ex11v, eyjJ9,
+	eJeE0, eq0Pw,
+	e56P8,
+	epE0a, ezbqe, eLxB7,
+	ePR7t,
+	e4lsU, eEyjm,
+	evJ9V,
+	epUFc,
+	eppRm,
+	ek4Lu, eKTwT, exiwo,
+	eG3vu,
+	efruU,
+	eRWh6, e6ZBJ, ezDu8, e0LJv, eOR67,
+	ebIOU,
+	eWXeG, eYLE4,
+	eVtHG, eXfH1, eqPMu,
+	eZShn, ex0GH,
+	eRotc,
+	eCagl, egy5m,
+	eeco9,
+	ePlLj,
+	e20NA,
+	ec4Pu,
+	eWqc8, eQVZl, ezsaH,
+	eqbAk, ehWMg,
+	ewRud, eUpaN, emtBv, egT4G, eYbBx, euzVW, enRWG, e5Lqe,
+	eHz2y, e5K4Y, egQ6I,
+	eIeQU, eT8Nb, ekD5O, ebfhL, eE6ro, eMui5, eOim9,
+	eLh3X,
+	e4Zz9, eOHwh, e3QxY, eiMoJ, evwqC,
+	eWPsG,
+	ehMsz, eUsf9, e7IXl, eozJA, eYJ6N,
+	e4LQX, ePnKS, erY1c,
+	emTly,
+	egdXm, eyWdb, eWvao, e9d4E, eFSMw,
+	eU80h, ePhfC, e4nKD,
+	e7hXW, eNgKn,
+	eSKtn,
+	eL7pV, ejvuA, e9gxp, e0ANN, eaw1v,
+	eqaUO,
+	ecSYH,
+	eef8T,
+	eoWJG,
+	eXW48,
+	eqssS,
+	evkq0, eKpT2,
+	eWH49, elXjA, eEcA6,
+	eZR0K, eqwdQ, eQ9xe, edHiu,
+	e76Ft,
+	eRSwk,
+	e7JEk,
+	ejsfo,
+	eNyb9,
+	ePM1N,
+	ewC9C,
+	eKuVg, eAP8L, eAe8g, eWSDy,
+	e5ibG, eWAzT, erBQf, ebGNR,
+	eJAgy, eDxoO,
+	evnSc, eOI8p,
+	eUKpg, eW1DN, eYbrw,
+	eca9t,
+	e99Z9,
+	eEq02, e8WSX, e773M, ezVor,
+	ehHyw,
+	ejsXi, eAdkP,
+	eGech, eDZ6X,
+	e1zov, edP8q, eCLLr, ebAfo,
+	e4UY6, eeujD,
+	eXYwW,
+	eOMHo, eavkq, e6O3u,
+	e8hHA,
+	eEW8R,
+	eAf1l, ex9lj,
+	e6J4P,
+	eAxYf, ecAXA, ez2UN, eQBXF, eXjnR, eKPRK,
+	epCJi, eijB2, enmf6,
+	eWG0Z,
+	eXAeK,
+	esGb9,
+	ewPj4, ehi8X,
+	eDhjW, epbNO, eR2c5,
+	eq7Gq,
+	e8AAN,
+	e81Qc, e1CgW, eURLd,
+	e7uh1, egR1w, eBfYy,
+	eBhYc, exY5O, e5Uyt,
+	eEGhP, eGtXu,
+	eTQcV, efjfR, enbEB, eUS3y, eT7F9, eyiyM, eEOAJ, eVkpl, eiLB9, e83Y2, eaiuA,
+	eV4XT, eFwiN, eUSrW, exvUe, ec4Ej, egluL, enWRH, emQz6, ekCid, eTupF, ewokB, ecTRU, eXCXx, eLVwL, ebpSS, e10Rd, eSdDK,
+	e9jNu, ego9t,
+	eoSec, eMMuL, eZI6c,
+	eKYsm, efdBD, eyZKh, eg5hT,
+	ewEgH, eDgPR,
+	eiMPd, eg5P3,
+	ewYFD, e1XQx,
+	eGzeu, etWvR, efCD5,
+	eqHwJ, e4F52, ePtY9,
+	eMIKm, eMt6X, ekxPM,
+	eQQv4, ecCds, ePBtT, eNNxe, eR7j8,
+	eOv8R,
+	ebclh,
+	eAbKP, eS8zG, e44Aj,
+	enLVh, eA0l6,
+	eEO3L, eM4Wx, emh0f, e79mh,
+	eBSNi, e2u2k, eNJwX,
+	ewHjA, e9Ly9, eGMj5,
+	enwrY, efFAg,
+	ek0vq, e1PiP, eMzBC, eNUN3, ey5u8,
+	eOjtS, eJYLz, e7w5H, eB3bR,
+	eNCdc,
+	egIOO, eC5br,
+	e7NqS, etnU1, ewn6v, eenec, e3sfl,
+	eJDbc,
+	eTe93, eqFjG, eFvjy, ePQVI, eqABz, eujlS, ezcrH, ewIZP, eguYg,
+	eslwA,
+	eJWuV, efOsk, e8VGO,
+	eqBSG,
+	epMc8,
+	ex5Rj, eyOBY, eBliP,
+	eyanT,
+	eWrNf,
+	e9x8r,
+	eIvLh, e5g7E, eF4HW,
+	e1I59,
+	esOCV, eM9JO,
+	eGJ4Q,
+	e5S18, efagp, ey4vt, ew3kY,
+	eqefg,
+	eYMXd,
+	eruLy, eVKu6, eFF8b, eArQK, e4vXf, eaUYa,
+	eCQb8, eFz2g,
+	elzzu, ezBzU,
+	ei7hO,
+	e3cUl,
+	evEEy,
+	enU9A,
+	eB7IJ, euv5f,
+	e4wmT, eJQ7o, eg8KA,
+	eH8rv,
+	e6B7I,
+	eFFB5,
+	eHRtZ, e0AX8, eO6i3, eDVF5, eKKrO,
+	eIJKH, ekcu2, ehP0z,
+	eBVe4, ewvQM, ehsV2, eAmYB, e8XxJ, eLBZf,
+	e703g, eIY21, e0ouc,
+	enrwe, eKzuT,
+	ePypS, eUVhr, eD2l3, epbgb,
+	e7BrP, e0Ai7, eBX6G, eJwWc, ewPd0, e32eI, eosW5, ePkgl, eojXT, eyOTi,
+	eBNEv, eYEr2, e5eiY, eoyRP, eknoc, eI2Rg, eVOxe, efp4f, evrz5,
+	eMDfd, eAD79, etYt1, ekUhG,
+	eGlGk, etYEi, evH8z,
+	ej4gn, ebBst,
+	eDpQl, eh3zl,
+	e4rPx, eAnPw, edPIO, eJChc, eUOSu,
+	eP0yn, eo5QA, ejN5I,
+	eaQJm, eAK8E, eJlUp,
+	ejscf, ep42g, eOkdZ, eSSzT, easUH, eiX3w,
+	ef8gk, eshwM, eV7Q4,
+	eviPp, eONKA, eae0K, e73Vj,
+	eBzcd, eBDND, evcaL, elZ3Z, eK0Lm, esBBM,
+	elmv1,
+	eK0vM, eINht, eYmIM,
+	eBnHk, enJbK, e3kgF, eUFx8, eEJ1A,
+	eEv8m,
+	euxsM,
+	eVjnS,
+	eN2cG, eoVg9, eYjJT, e2dRh,
+	eFV0Q,
+	ek1lI, eZMMV,
+	e983I,
+	eCZBo, erSCt, ee4Sk, eLWDx, e0S3u, ebKdS, e3jQQ,
+	eT6nJ, eFzq0,
+	eClXs, ejukq, eS6gx, e9Wdf, easp0, eKh7t, eAQFK, ezchz, eQnLJ, esHV5, ezzgQ, eLFBk,
+	ebPmP, eNAEy,
+	ebhhO, ex78Y, egL63, e3j5A, eGWlr, etgLl, eC2Fe, eROSA,
+	ewepr, erc2A,
+	e63KM, ecypk, esJ1q, e0Fb1, ejGIO,
+	ewbZU, eKOZe,
+	efMFS, e9I1u, evByQ, eit3l, eetwx, eTxYZ,
+	ebZci, eYLXV,
+	e5yqo, eFhDG, e9VNy, eJXxF, eXOOP, eBJvW,
+	eKpLz, ei80S,
+	el8lT, eqLcb, edMAc, e2PEI, e2InK, e7UT7, eAH2b, exK94, etToa, eT8OP,
+	eOOxW, eBsKX,
+	eb7yo, eMCjq, eSX02, emSSH, euM0b, eyMVD, eIidH, e0zWb, e4EA4, e6Fe6, eVZb2, eR0Mi, eJnLI, eZuht, eYbHV, eKNeL,
+	e0zHF, eNsGT,
+	e4xS5, eZwy0, e8Sgu, eb9nF, eQLiP, ef0ws,
+	eQYf8, ep4Gj,
+	ekbNS, elI8y, efDEM, eFWD3, eEfvW, eaPU8, eUPWB, e5QZe, ed5EF, encnk, egYUQ, eSyxs, es2OT, e793M,
+	eMWhx, e8J5d,
+	esrnM, egc93, eI06y, e60sF, eNiCB, e91ly, eUOJs,
+	ehFhY, ewZnY,
+	elpsq, e4DeL, efAUi, eWbXY, e6rzH, ew3Gj, eHH42, eGId8, ejDso, eRdlI, enFiu, eGOjj, es0Y6, e8FY9, eNH4O, eS2wO,
+	ec3qF, e4Ixb,
+	edBMP, erUeQ, efTAR, eOk6I, eZ3SA, e1q44, eRhy3, e454V, e8puh, eCrPi, eLjvx, eSw8g, e23YE,
+	eNK5v, e2d27,
+	eWVa0, ezY3D,
+	eEXdw,
+	eEZSR, evXpD,
+	eh909,
+	euOIo, eh2n7,
+	ekCg5,
+	eZiCw, eYmPM,
+	eyhjj, eCtv2, ewFiJ, ebqiF, e15No, eWPKo, efRmc, eht93, exQTJ,
+	e0weT, e7tWi,
+	ekbSi, et9FC, epzg7, eDYqV, eDqdU, eoSg0, ehJt4, eiU0H, eTFW4, eo8WZ, ejY0s, ek57b,
+	e2LuF, ea73f,
+	eTsER, eRlnK, ePRhA, eGUKU, e3BWz, enQyE, e6Nqf, eBbIt,
+	eOnaU, edhGX,
+	eLYuw, eW7BE, eHbxP, e00H8, eiTqd,
+	e8uEb, eqFFD,
+	e7SXY, e6ql2, eW7Qs, eYjWr, eeF3t, elhca, eJZih, ezXCY,
+	egR7H, enmeM,
+	ejoPc, eHbmd, e4Mip, eudyW, ejtTt, ehgXv,
+	eEzQi, eOpyo,
+	eQnRi, eql02, ekxRV, eTP6g, ednjR, eZSq3, e9RKg, emyBj, eoQZI, eSB70,
+	eih6p, eAx29,
+	eMhKb, eAlX3, eoFA1, eksni, ePkg9, ekn9u, eUQOR, eRmCA, ej5F6, epJzc, eEf9I, eaz4d, e7ZYa, ea7Js, etVPP, eUbSC,
+	e8xyu, eO9IZ,
+	edkCp, edYfe, e7bRx, ed8xI, e6o3Y, eRQjK,
+	eEL77, eprEh,
+	e0iwC, e5KEx, eqa8H, egm8w, eI1YD, e0Dvu, eISnx, eS6ir, eivMI, elY77, evxZ0, eSvaD, en2nR,
+	eaYk7, eHow5,
+	eKrzn, eIlxP, eO8tg, ewkHl, esMMj, exDEZ, ehTnX,
+	e3iPb, eysOG,
+	e6li8, e3igl, e9ftD, e9Unp, eLOLu, e09L9, eN4F5, exn2s, eArwa, edAOR, ey52w, ejB0q, eP6hs, ePcij,
+	ebuef, eLsiP,
+	eNHpG, eHQ6Q, e3rhb, elxM0, efMxN, evFeS, evtNl, e6jDg, eFSfV, eEzBZ, epYew, eq51X, e2OjQ, ezocC, ek0Vo, ee8RB, ehVVP, eK8DA, epnwH, e11vq, ekhph, eD9mx, eW2hJ, ebkWN, eTUGO, ePwwQ, esk6x, eIOwd, ehecE, euij6, e76Rz, eTh6o, eeAqU, ewbrF, exYac, e5lWu,
+	eTzOm, ePeyH,
+	eXPlS, eLVL8, e93Gh, eWvug, epggb, e70X1, eyboS, egnMl, esTbH, e6qr3, enRjw, ecPiW, eMF74, eutUu, ecuMj, e8KM9, e3Swh, ek7NF, eTV7M, e8VNo, eyVIX,
+	e5jI9, e4KTg, eFarF,
+	eoAFD, eFKbk, eu35z,
+	e6r7v, ePO4Z, e7xNC, eUB6q,
+	ed6VM, eMP8m, et108,
+	ehTxW, ecWhG, egT4H, efPPX,
+	eafXZ, eXaSM, ep5cC,
+	esa9r, eW7lT, eEiDi, eB7hO,
+	e1SiT, etQuE, etI5h,
+	eFuLv, e4MpI, e88HE, eTnQm,
+	e7vmG, erKZ9, e6DFp,
+	eCXQ7, e4uC3, eFB2S, eq3TD, eUsEh, eyTdT, efDF4, eLctn,
+	evcA8, e0l6k,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, e5pys,
+	eR4oi,
+	ePod2, esCI8, egdt2,
+	emM1c,
+	e7gvW, eohui, eLBhw, eMSz2, ev7ub, eryJZ, eeDUF, e1KjJ, exC4Q, eoIpS, e4Xsx,
+	eF1Qm,
+	ezL4f, efSOa, euyEO, ejYw0, eYTOK, eip3t,
+	efLae,
+	eiCJK, eGtl8, eO5EE,
+	eN5bX,
+	e5bx8, el8d0, e2n2X, eBAr8,
+	eCHKE,
+	eD0iU, eht3i, eVDqH, eh5af,
+	ensCp,
+	em7pv, esj4R, eKvGA, e4oO2, ejjiB, eMPo6, eNJmT, ecvIH,
+	eetp8,
+	eO12Q, e8cQV, eBfxq, e055S, errqw, eNimf, e28of, e5zFO, e023W, eDc55, eADSI, elTZk, enGDc, eMEmu, e4wa3, ew7Ar,
+	eUaTY,
+	eCChL, eehP1, eacuV, eQ4jL, ewTOe, eoam3,
+	eJIAa,
+	e3lk4, eQaHL, ena7D, ex1iM, eBQr3, ewCFr, emNHp, eJTsP, ewJtd, eWmiA, ecGfd, eaCwd, e058H,
+	eoeLF,
+	e2SnN, ekThD, eoTY8, eMU5Q, e9LC6,
+	e8rWS,
+	eJIxX, eLi0q, eagup, emFmf, eBJPM, engEa, eTmKV, eKOaE, eulxQ, ePioC, eCgYt, eUfuS, ebG8k, e4Siq, eA7lv, erNDm,
+	eYg2I,
+	ekfOi, elioF, egYnc,
+	e8oDC,
+	eEntW, e2MTj, e7UK1, etV74, eNntd, e44S1, eaLKV, e5OmD, e7tcz, ezk6B,
+	ezNmF smithy.SchemaExtensions
+
+var i2AWW = n("CancelTaskExecution")
+var i1vO8 = n("CreateAgent")
+var i7uHC = n("CreateLocationAzureBlob")
+var iLqdJ = n("CreateLocationEfs")
+var iHh3f = n("CreateLocationFsxLustre")
+var iaqkd = n("CreateLocationFsxOntap")
+var iNliK = n("CreateLocationFsxOpenZfs")
+var iltxI = n("CreateLocationFsxWindows")
+var iehZq = n("CreateLocationHdfs")
+var iRNc0 = n("CreateLocationNfs")
+var iO9Kt = n("CreateLocationObjectStorage")
+var iQkjs = n("CreateLocationS3")
+var iXMN9 = n("CreateLocationSmb")
+var i7upZ = n("CreateTask")
+var i01oW = n("DeleteAgent")
+var ih4nV = n("DeleteLocation")
+var iGO4i = n("DeleteTask")
+var icRK5 = n("DescribeAgent")
+var iSmbe = n("DescribeLocationAzureBlob")
+var i8nDj = n("DescribeLocationEfs")
+var iMJnw = n("DescribeLocationFsxLustre")
+var iuL6O = n("DescribeLocationFsxOntap")
+var ifgnx = n("DescribeLocationFsxOpenZfs")
+var ib2A3 = n("DescribeLocationFsxWindows")
+var igmDf = n("DescribeLocationHdfs")
+var im5sj = n("DescribeLocationNfs")
+var ihPms = n("DescribeLocationObjectStorage")
+var iqexA = n("DescribeLocationS3")
+var iwzxl = n("DescribeLocationSmb")
+var iQ0lY = n("DescribeTask")
+var iYigm = n("DescribeTaskExecution")
+var iD1ts = n("ListAgents")
+var iHAxG = n("ListLocations")
+var iM9Sf = n("ListTagsForResource")
+var iD6wz = n("ListTaskExecutions")
+var ippHE = n("ListTasks")
+var idBus = n("StartTaskExecution")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iD95k = n("UpdateAgent")
+var i9Wn2 = n("UpdateLocationAzureBlob")
+var iSeyz = n("UpdateLocationEfs")
+var iBB4K = n("UpdateLocationFsxLustre")
+var iLJKl = n("UpdateLocationFsxOntap")
+var iNKSZ = n("UpdateLocationFsxOpenZfs")
+var iEhmc = n("UpdateLocationFsxWindows")
+var iVcQo = n("UpdateLocationHdfs")
+var iYczF = n("UpdateLocationNfs")
+var i8Enf = n("UpdateLocationObjectStorage")
+var iLDLj = n("UpdateLocationS3")
+var iO6Ez = n("UpdateLocationSmb")
+var idxg4 = n("UpdateTask")
+var iOt3E = n("UpdateTaskExecution")
+var iZvqn = n("FmrsService")
+var idNiZ = n("ActivationKey")
+var iNqza = n("AgentArn")
+var i2tlD = n("AgentArnList")
+var i0skI = n("AgentList")
+var irIr4 = n("AgentListEntry")
+var im12M = n("AgentStatus")
+var iNugr = n("AgentVersion")
+var iUSU9 = n("Atime")
+var igqEh = n("AzureAccessTier")
+var iyjua = n("AzureBlobAuthenticationType")
+var iUKpl = n("AzureBlobContainerUrl")
+var iypmu = n("AzureBlobSasConfiguration")
+var i0Atr = n("AzureBlobSasToken")
+var ilAkK = n("AzureBlobSubdirectory")
+var iQdu8 = n("AzureBlobType")
+var idrDI = n("AzureFederatedIdentityConfig")
+var ivZV5 = n("AzureGuidString")
+var i6b2i = n("AzureOidcConfig")
+var iVier = n("BytesPerSecond")
+var i6WiQ = n("CmkSecretConfig")
+var iFMoi = n("CustomSecretConfig")
+var ix11v = n("DestinationNetworkInterfaceArns")
+var iJeE0 = n("DnsIpList")
+var i56P8 = n("Duration")
+var ipE0a = n("Ec2Config")
+var iPR7t = n("Ec2SecurityGroupArn")
+var i4lsU = n("Ec2SecurityGroupArnList")
+var ivJ9V = n("Ec2SubnetArn")
+var ipUFc = n("EfsAccessPointArn")
+var ippRm = n("EfsFilesystemArn")
+var ik4Lu = n("EfsInTransitEncryption")
+var iG3vu = n("EfsSubdirectory")
+var ifruU = n("Endpoint")
+var iRWh6 = n("EndpointType")
+var ibIOU = n("FilterAttributeValue")
+var iWXeG = n("FilterList")
+var iVtHG = n("FilterRule")
+var iZShn = n("FilterType")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var ieco9 = n("FsxFilesystemArn")
+var iPlLj = n("FsxLustreSubdirectory")
+var i20NA = n("FsxOntapSubdirectory")
+var ic4Pu = n("FsxOpenZfsSubdirectory")
+var iWqc8 = n("FsxProtocol")
+var iqbAk = n("FsxProtocolNfs")
+var iwRud = n("FsxProtocolSmb")
+var iHz2y = n("FsxUpdateProtocol")
+var iIeQU = n("FsxUpdateProtocolSmb")
+var iLh3X = n("FsxWindowsSubdirectory")
+var i4Zz9 = n("Gid")
+var iWPsG = n("GoogleIdentityFederationResourceString")
+var ihMsz = n("GoogleOidcConfig")
+var i4LQX = n("HdfsAuthenticationType")
+var imTly = n("HdfsBlockSize")
+var igdXm = n("HdfsDataTransferProtection")
+var iU80h = n("HdfsNameNode")
+var i7hXW = n("HdfsNameNodeList")
+var iSKtn = n("HdfsReplicationFactor")
+var iL7pV = n("HdfsRpcProtection")
+var iqaUO = n("HdfsServerHostname")
+var icSYH = n("HdfsServerPort")
+var ief8T = n("HdfsSubdirectory")
+var ioWJG = n("HdfsUser")
+var iXW48 = n("IamRoleArn")
+var iqssS = n("IamRoleArnOrEmptyString")
+var ivkq0 = n("InputTagList")
+var iWH49 = n("InternalException")
+var iZR0K = n("InvalidRequestException")
+var i76Ft = n("ItemCount")
+var iRSwk = n("KerberosKeytabFile")
+var i7JEk = n("KerberosKrb5ConfFile")
+var ijsfo = n("KerberosPrincipal")
+var iNyb9 = n("KmsKeyArn")
+var iPM1N = n("KmsKeyProviderUri")
+var iwC9C = n("LocationArn")
+var iKuVg = n("LocationFilter")
+var i5ibG = n("LocationFilterName")
+var iJAgy = n("LocationFilters")
+var ivnSc = n("LocationList")
+var iUKpg = n("LocationListEntry")
+var ica9t = n("LocationUri")
+var i99Z9 = n("LogGroupArn")
+var iEq02 = n("LogLevel")
+var ihHyw = n("long")
+var ijsXi = n("ManagedSecretConfig")
+var iGech = n("ManifestAction")
+var i1zov = n("ManifestConfig")
+var i4UY6 = n("ManifestFormat")
+var iXYwW = n("MaxResults")
+var iOMHo = n("Mtime")
+var i8hHA = n("NetworkInterfaceArn")
+var iEW8R = n("NextToken")
+var iAf1l = n("NfsMountOptions")
+var i6J4P = n("NfsSubdirectory")
+var iAxYf = n("NfsVersion")
+var ipCJi = n("ObjectMetadata")
+var iWG0Z = n("ObjectStorageAccessKey")
+var iXAeK = n("ObjectStorageBucketName")
+var isGb9 = n("ObjectStorageCertificate")
+var iwPj4 = n("ObjectStorageExternalIdentityConfig")
+var iDhjW = n("ObjectStorageFederatedIdentityConfig")
+var iq7Gq = n("ObjectStorageSecretKey")
+var i8AAN = n("ObjectStorageServerPort")
+var i81Qc = n("ObjectStorageServerProtocol")
+var i7uh1 = n("ObjectTags")
+var iBhYc = n("ObjectVersionIds")
+var iEGhP = n("OnPremConfig")
+var iTQcV = n("Operator")
+var iV4XT = n("Options")
+var i9jNu = n("OutputTagList")
+var ioSec = n("OverwriteMode")
+var iKYsm = n("PhaseStatus")
+var iwEgH = n("Platform")
+var iiMPd = n("PLSecurityGroupArnList")
+var iwYFD = n("PLSubnetArnList")
+var iGzeu = n("PosixPermissions")
+var iqHwJ = n("PreserveDeletedFiles")
+var iMIKm = n("PreserveDevices")
+var iQQv4 = n("PrivateLinkConfig")
+var iOv8R = n("ProjectNameString")
+var ibclh = n("ProjectNumberString")
+var iAbKP = n("QopConfiguration")
+var inLVh = n("ReportDestination")
+var iEO3L = n("ReportDestinationS3")
+var iBSNi = n("ReportLevel")
+var iwHjA = n("ReportOutputType")
+var inwrY = n("ReportOverride")
+var ik0vq = n("ReportOverrides")
+var iOjtS = n("ReportResult")
+var iNCdc = n("S3BucketArn")
+var igIOO = n("S3Config")
+var i7NqS = n("S3ManifestConfig")
+var iJDbc = n("S3ObjectVersionId")
+var iTe93 = n("S3StorageClass")
+var islwA = n("S3Subdirectory")
+var iJWuV = n("ScheduleDisabledBy")
+var iqBSG = n("ScheduleDisabledReason")
+var ipMc8 = n("ScheduleExpressionCron")
+var ix5Rj = n("ScheduleStatus")
+var iyanT = n("SecretArn")
+var iWrNf = n("ServerHostname")
+var i9x8r = n("ServerIpAddress")
+var iIvLh = n("SmbAuthenticationType")
+var i1I59 = n("SmbDomain")
+var isOCV = n("SmbMountOptions")
+var iGJ4Q = n("SmbPassword")
+var i5S18 = n("SmbSecurityDescriptorCopyFlags")
+var iqefg = n("SmbSubdirectory")
+var iYMXd = n("SmbUser")
+var iruLy = n("SmbVersion")
+var iCQb8 = n("SourceManifestConfig")
+var ilzzu = n("SourceNetworkInterfaceArns")
+var ii7hO = n("StorageVirtualMachineArn")
+var i3cUl = n("string")
+var ivEEy = n("TaggableResourceArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i4wmT = n("TagListEntry")
+var iH8rv = n("TagValue")
+var i6B7I = n("TaskArn")
+var iFFB5 = n("TaskExecutionArn")
+var iHRtZ = n("TaskExecutionFilesFailedDetail")
+var iIJKH = n("TaskExecutionFilesListedDetail")
+var iBVe4 = n("TaskExecutionFoldersFailedDetail")
+var i703g = n("TaskExecutionFoldersListedDetail")
+var inrwe = n("TaskExecutionList")
+var iPypS = n("TaskExecutionListEntry")
+var i7BrP = n("TaskExecutionResultDetail")
+var iBNEv = n("TaskExecutionStatus")
+var iMDfd = n("TaskFilter")
+var iGlGk = n("TaskFilterName")
+var ij4gn = n("TaskFilters")
+var iDpQl = n("TaskList")
+var i4rPx = n("TaskListEntry")
+var iP0yn = n("TaskMode")
+var iaQJm = n("TaskQueueing")
+var ijscf = n("TaskReportConfig")
+var if8gk = n("TaskSchedule")
+var iviPp = n("TaskScheduleDetails")
+var iBzcd = n("TaskStatus")
+var ilmv1 = n("Time")
+var iK0vM = n("TransferMode")
+var iBnHk = n("Uid")
+var iEv8m = n("UpdatedEfsAccessPointArn")
+var iuxsM = n("UpdatedEfsIamRoleArn")
+var iVjnS = n("UpdateSmbDomain")
+var iN2cG = n("VerifyMode")
+var iFV0Q = n("VpcEndpointId")
+var ik1lI = n("CancelTaskExecutionRequest")
+var i983I = n("CancelTaskExecutionResponse")
+var iCZBo = n("CreateAgentRequest")
+var iT6nJ = n("CreateAgentResponse")
+var iClXs = n("CreateLocationAzureBlobRequest")
+var ibPmP = n("CreateLocationAzureBlobResponse")
+var ibhhO = n("CreateLocationEfsRequest")
+var iwepr = n("CreateLocationEfsResponse")
+var i63KM = n("CreateLocationFsxLustreRequest")
+var iwbZU = n("CreateLocationFsxLustreResponse")
+var ifMFS = n("CreateLocationFsxOntapRequest")
+var ibZci = n("CreateLocationFsxOntapResponse")
+var i5yqo = n("CreateLocationFsxOpenZfsRequest")
+var iKpLz = n("CreateLocationFsxOpenZfsResponse")
+var il8lT = n("CreateLocationFsxWindowsRequest")
+var iOOxW = n("CreateLocationFsxWindowsResponse")
+var ib7yo = n("CreateLocationHdfsRequest")
+var i0zHF = n("CreateLocationHdfsResponse")
+var i4xS5 = n("CreateLocationNfsRequest")
+var iQYf8 = n("CreateLocationNfsResponse")
+var ikbNS = n("CreateLocationObjectStorageRequest")
+var iMWhx = n("CreateLocationObjectStorageResponse")
+var isrnM = n("CreateLocationS3Request")
+var ihFhY = n("CreateLocationS3Response")
+var ilpsq = n("CreateLocationSmbRequest")
+var ic3qF = n("CreateLocationSmbResponse")
+var idBMP = n("CreateTaskRequest")
+var iNK5v = n("CreateTaskResponse")
+var iWVa0 = n("DeleteAgentRequest")
+var iEXdw = n("DeleteAgentResponse")
+var iEZSR = n("DeleteLocationRequest")
+var ih909 = n("DeleteLocationResponse")
+var iuOIo = n("DeleteTaskRequest")
+var ikCg5 = n("DeleteTaskResponse")
+var iZiCw = n("DescribeAgentRequest")
+var iyhjj = n("DescribeAgentResponse")
+var i0weT = n("DescribeLocationAzureBlobRequest")
+var ikbSi = n("DescribeLocationAzureBlobResponse")
+var i2LuF = n("DescribeLocationEfsRequest")
+var iTsER = n("DescribeLocationEfsResponse")
+var iOnaU = n("DescribeLocationFsxLustreRequest")
+var iLYuw = n("DescribeLocationFsxLustreResponse")
+var i8uEb = n("DescribeLocationFsxOntapRequest")
+var i7SXY = n("DescribeLocationFsxOntapResponse")
+var igR7H = n("DescribeLocationFsxOpenZfsRequest")
+var ijoPc = n("DescribeLocationFsxOpenZfsResponse")
+var iEzQi = n("DescribeLocationFsxWindowsRequest")
+var iQnRi = n("DescribeLocationFsxWindowsResponse")
+var iih6p = n("DescribeLocationHdfsRequest")
+var iMhKb = n("DescribeLocationHdfsResponse")
+var i8xyu = n("DescribeLocationNfsRequest")
+var idkCp = n("DescribeLocationNfsResponse")
+var iEL77 = n("DescribeLocationObjectStorageRequest")
+var i0iwC = n("DescribeLocationObjectStorageResponse")
+var iaYk7 = n("DescribeLocationS3Request")
+var iKrzn = n("DescribeLocationS3Response")
+var i3iPb = n("DescribeLocationSmbRequest")
+var i6li8 = n("DescribeLocationSmbResponse")
+var ibuef = n("DescribeTaskExecutionRequest")
+var iNHpG = n("DescribeTaskExecutionResponse")
+var iTzOm = n("DescribeTaskRequest")
+var iXPlS = n("DescribeTaskResponse")
+var i5jI9 = n("ListAgentsRequest")
+var ioAFD = n("ListAgentsResponse")
+var i6r7v = n("ListLocationsRequest")
+var id6VM = n("ListLocationsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var isa9r = n("ListTaskExecutionsRequest")
+var i1SiT = n("ListTaskExecutionsResponse")
+var iFuLv = n("ListTasksRequest")
+var i7vmG = n("ListTasksResponse")
+var iCXQ7 = n("StartTaskExecutionRequest")
+var ivcA8 = n("StartTaskExecutionResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iPod2 = n("UpdateAgentRequest")
+var imM1c = n("UpdateAgentResponse")
+var i7gvW = n("UpdateLocationAzureBlobRequest")
+var iF1Qm = n("UpdateLocationAzureBlobResponse")
+var izL4f = n("UpdateLocationEfsRequest")
+var ifLae = n("UpdateLocationEfsResponse")
+var iiCJK = n("UpdateLocationFsxLustreRequest")
+var iN5bX = n("UpdateLocationFsxLustreResponse")
+var i5bx8 = n("UpdateLocationFsxOntapRequest")
+var iCHKE = n("UpdateLocationFsxOntapResponse")
+var iD0iU = n("UpdateLocationFsxOpenZfsRequest")
+var insCp = n("UpdateLocationFsxOpenZfsResponse")
+var im7pv = n("UpdateLocationFsxWindowsRequest")
+var ietp8 = n("UpdateLocationFsxWindowsResponse")
+var iO12Q = n("UpdateLocationHdfsRequest")
+var iUaTY = n("UpdateLocationHdfsResponse")
+var iCChL = n("UpdateLocationNfsRequest")
+var iJIAa = n("UpdateLocationNfsResponse")
+var i3lk4 = n("UpdateLocationObjectStorageRequest")
+var ioeLF = n("UpdateLocationObjectStorageResponse")
+var i2SnN = n("UpdateLocationS3Request")
+var i8rWS = n("UpdateLocationS3Response")
+var iJIxX = n("UpdateLocationSmbRequest")
+var iYg2I = n("UpdateLocationSmbResponse")
+var ikfOi = n("UpdateTaskExecutionRequest")
+var i8oDC = n("UpdateTaskExecutionResponse")
+var iEntW = n("UpdateTaskRequest")
+var izNmF = n("UpdateTaskResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t4 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+
+var m2tlD = l(&swTbJ)
+var m0skI = l(&shSV6)
+var mrIr4 = l(&sNTsb, &sxgLb, &sb012, &s7AFb)
+var mm12M = l(&sQp7b, &s2cEQ)
+var mUSU9 = l(&sByWw, &ss79Z)
+var mgqEh = l(&suFNR, &szYTH, &sDOpx)
+var myjua = l(&sl4GY, &sEe9L, &sTFdQ)
+var mypmu = l(&sY217)
+var mQdu8 = l(&sTGjI)
+var mdrDI = l(&sIYI6, &suQkx)
+var m6b2i = l(&sZTgK, &s3Adi)
+var m6WiQ = l(&symql, &sKXUN)
+var mFMoi = l(&sRGrb, &s8y76)
+var mx11v = l(&syjJ9)
+var mJeE0 = l(&sq0Pw)
+var mpE0a = l(&szbqe, &sLxB7)
+var m4lsU = l(&sEyjm)
+var mk4Lu = l(&sKTwT, &sxiwo)
+var mRWh6 = l(&s6ZBJ, &szDu8, &s0LJv, &sOR67)
+var mWXeG = l(&sYLE4)
+var mVtHG = l(&sXfH1, &sqPMu)
+var mZShn = l(&sx0GH)
+var mCagl = l(&sgy5m)
+var mWqc8 = l(&sQVZl, &szsaH)
+var mqbAk = l(&shWMg)
+var mwRud = l(&sUpaN, &smtBv, &sgT4G, &sYbBx, &suzVW, &snRWG, &s5Lqe)
+var mHz2y = l(&s5K4Y, &sgQ6I)
+var mIeQU = l(&sT8Nb, &skD5O, &sbfhL, &sE6ro, &sMui5, &sOim9)
+var m4Zz9 = l(&sOHwh, &s3QxY, &siMoJ, &svwqC)
+var mhMsz = l(&sUsf9, &s7IXl, &sozJA, &sYJ6N)
+var m4LQX = l(&sPnKS, &srY1c)
+var mgdXm = l(&syWdb, &sWvao, &s9d4E, &sFSMw)
+var mU80h = l(&sPhfC, &s4nKD)
+var m7hXW = l(&sNgKn)
+var mL7pV = l(&sjvuA, &s9gxp, &s0ANN, &saw1v)
+var mvkq0 = l(&sKpT2)
+var mWH49 = l(&slXjA, &sEcA6)
+var mZR0K = l(&sqwdQ, &sQ9xe, &sdHiu)
+var mKuVg = l(&sAP8L, &sAe8g, &sWSDy)
+var m5ibG = l(&sWAzT, &srBQf, &sbGNR)
+var mJAgy = l(&sDxoO)
+var mvnSc = l(&sOI8p)
+var mUKpg = l(&sW1DN, &sYbrw)
+var mEq02 = l(&s8WSX, &s773M, &szVor)
+var mjsXi = l(&sAdkP)
+var mGech = l(&sDZ6X)
+var m1zov = l(&sdP8q, &sCLLr, &sbAfo)
+var m4UY6 = l(&seujD)
+var mOMHo = l(&savkq, &s6O3u)
+var mAf1l = l(&sx9lj)
+var mAxYf = l(&scAXA, &sz2UN, &sQBXF, &sXjnR, &sKPRK)
+var mpCJi = l(&sijB2, &snmf6)
+var mwPj4 = l(&shi8X)
+var mDhjW = l(&spbNO, &sR2c5)
+var m81Qc = l(&s1CgW, &sURLd)
+var m7uh1 = l(&sgR1w, &sBfYy)
+var mBhYc = l(&sxY5O, &s5Uyt)
+var mEGhP = l(&sGtXu)
+var mTQcV = lh(&hTQcV, &sfjfR, &snbEB, &sUS3y, &sT7F9, &syiyM, &sEOAJ, &sVkpl, &siLB9, &s83Y2, &saiuA)
+var mV4XT = lh(&hV4XT, &sFwiN, &sUSrW, &sxvUe, &sc4Ej, &sgluL, &snWRH, &smQz6, &skCid, &sTupF, &swokB, &scTRU, &sXCXx, &sLVwL, &sbpSS, &s10Rd, &sSdDK)
+var m9jNu = l(&sgo9t)
+var moSec = l(&sMMuL, &sZI6c)
+var mKYsm = l(&sfdBD, &syZKh, &sg5hT)
+var mwEgH = l(&sDgPR)
+var miMPd = l(&sg5P3)
+var mwYFD = l(&s1XQx)
+var mGzeu = l(&stWvR, &sfCD5)
+var mqHwJ = l(&s4F52, &sPtY9)
+var mMIKm = l(&sMt6X, &skxPM)
+var mQQv4 = l(&scCds, &sPBtT, &sNNxe, &sR7j8)
+var mAbKP = l(&sS8zG, &s44Aj)
+var mnLVh = l(&sA0l6)
+var mEO3L = l(&sM4Wx, &smh0f, &s79mh)
+var mBSNi = l(&s2u2k, &sNJwX)
+var mwHjA = l(&s9Ly9, &sGMj5)
+var mnwrY = l(&sfFAg)
+var mk0vq = l(&s1PiP, &sMzBC, &sNUN3, &sy5u8)
+var mOjtS = l(&sJYLz, &s7w5H, &sB3bR)
+var mgIOO = l(&sC5br)
+var m7NqS = l(&stnU1, &swn6v, &senec, &s3sfl)
+var mTe93 = l(&sqFjG, &sFvjy, &sPQVI, &sqABz, &sujlS, &szcrH, &swIZP, &sguYg)
+var mJWuV = l(&sfOsk, &s8VGO)
+var mx5Rj = l(&syOBY, &sBliP)
+var mIvLh = l(&s5g7E, &sF4HW)
+var msOCV = l(&sM9JO)
+var m5S18 = l(&sfagp, &sy4vt, &sw3kY)
+var mruLy = l(&sVKu6, &sFF8b, &sArQK, &s4vXf, &saUYa)
+var mCQb8 = l(&sFz2g)
+var mlzzu = l(&szBzU)
+var mB7IJ = l(&suv5f)
+var m4wmT = l(&sJQ7o, &sg8KA)
+var mHRtZ = l(&s0AX8, &sO6i3, &sDVF5, &sKKrO)
+var mIJKH = l(&skcu2, &shP0z)
+var mBVe4 = l(&swvQM, &shsV2, &sAmYB, &s8XxJ, &sLBZf)
+var m703g = l(&sIY21, &s0ouc)
+var mnrwe = l(&sKzuT)
+var mPypS = l(&sUVhr, &sD2l3, &spbgb)
+var m7BrP = lh(&h7BrP, &s0Ai7, &sBX6G, &sJwWc, &swPd0, &s32eI, &sosW5, &sPkgl, &sojXT, &syOTi)
+var mBNEv = l(&sYEr2, &s5eiY, &soyRP, &sknoc, &sI2Rg, &sVOxe, &sfp4f, &svrz5)
+var mMDfd = l(&sAD79, &stYt1, &skUhG)
+var mGlGk = l(&stYEi, &svH8z)
+var mj4gn = l(&sbBst)
+var mDpQl = l(&sh3zl)
+var m4rPx = l(&sAnPw, &sdPIO, &sJChc, &sUOSu)
+var mP0yn = l(&so5QA, &sjN5I)
+var maQJm = l(&sAK8E, &sJlUp)
+var mjscf = l(&sp42g, &sOkdZ, &sSSzT, &sasUH, &siX3w)
+var mf8gk = l(&sshwM, &sV7Q4)
+var mviPp = l(&sONKA, &sae0K, &s73Vj)
+var mBzcd = l(&sBDND, &svcaL, &slZ3Z, &sK0Lm, &ssBBM)
+var mK0vM = l(&sINht, &sYmIM)
+var mBnHk = l(&snJbK, &s3kgF, &sUFx8, &sEJ1A)
+var mN2cG = l(&soVg9, &sYjJT, &s2dRh)
+var mk1lI = l(&sZMMV)
+var mCZBo = l(&srSCt, &se4Sk, &sLWDx, &s0S3u, &sbKdS, &s3jQQ)
+var mT6nJ = l(&sFzq0)
+var mClXs = lh(&hClXs, &sjukq, &sS6gx, &s9Wdf, &sasp0, &sKh7t, &sAQFK, &szchz, &sQnLJ, &ssHV5, &szzgQ, &sLFBk)
+var mbPmP = l(&sNAEy)
+var mbhhO = l(&sx78Y, &sgL63, &s3j5A, &sGWlr, &stgLl, &sC2Fe, &sROSA)
+var mwepr = l(&src2A)
+var m63KM = l(&scypk, &ssJ1q, &s0Fb1, &sjGIO)
+var mwbZU = l(&sKOZe)
+var mfMFS = l(&s9I1u, &svByQ, &sit3l, &setwx, &sTxYZ)
+var mbZci = l(&sYLXV)
+var m5yqo = l(&sFhDG, &s9VNy, &sJXxF, &sXOOP, &sBJvW)
+var mKpLz = l(&si80S)
+var ml8lT = lh(&hl8lT, &sqLcb, &sdMAc, &s2PEI, &s2InK, &s7UT7, &sAH2b, &sxK94, &stToa, &sT8OP)
+var mOOxW = l(&sBsKX)
+var mb7yo = lh(&hb7yo, &sMCjq, &sSX02, &smSSH, &suM0b, &syMVD, &sIidH, &s0zWb, &s4EA4, &s6Fe6, &sVZb2, &sR0Mi, &sJnLI, &sZuht, &sYbHV, &sKNeL)
+var m0zHF = l(&sNsGT)
+var m4xS5 = l(&sZwy0, &s8Sgu, &sb9nF, &sQLiP, &sf0ws)
+var mQYf8 = l(&sp4Gj)
+var mkbNS = lh(&hkbNS, &slI8y, &sfDEM, &sFWD3, &sEfvW, &saPU8, &sUPWB, &s5QZe, &sd5EF, &sncnk, &sgYUQ, &sSyxs, &ss2OT, &s793M)
+var mMWhx = l(&s8J5d)
+var msrnM = l(&sgc93, &sI06y, &s60sF, &sNiCB, &s91ly, &sUOJs)
+var mhFhY = l(&swZnY)
+var mlpsq = lh(&hlpsq, &s4DeL, &sfAUi, &sWbXY, &s6rzH, &sw3Gj, &sHH42, &sGId8, &sjDso, &sRdlI, &snFiu, &sGOjj, &ss0Y6, &s8FY9, &sNH4O, &sS2wO)
+var mc3qF = l(&s4Ixb)
+var mdBMP = lh(&hdBMP, &srUeQ, &sfTAR, &sOk6I, &sZ3SA, &s1q44, &sRhy3, &s454V, &s8puh, &sCrPi, &sLjvx, &sSw8g, &s23YE)
+var mNK5v = l(&s2d27)
+var mWVa0 = l(&szY3D)
+var mEZSR = l(&svXpD)
+var muOIo = l(&sh2n7)
+var mZiCw = l(&sYmPM)
+var myhjj = l(&sCtv2, &swFiJ, &sbqiF, &s15No, &sWPKo, &sfRmc, &sht93, &sxQTJ)
+var m0weT = l(&s7tWi)
+var mkbSi = lh(&hkbSi, &st9FC, &spzg7, &sDYqV, &sDqdU, &soSg0, &shJt4, &siU0H, &sTFW4, &so8WZ, &sjY0s, &sk57b)
+var m2LuF = l(&sa73f)
+var mTsER = l(&sRlnK, &sPRhA, &sGUKU, &s3BWz, &snQyE, &s6Nqf, &sBbIt)
+var mOnaU = l(&sdhGX)
+var mLYuw = l(&sW7BE, &sHbxP, &s00H8, &siTqd)
+var m8uEb = l(&sqFFD)
+var m7SXY = l(&s6ql2, &sW7Qs, &sYjWr, &seF3t, &slhca, &sJZih, &szXCY)
+var mgR7H = l(&snmeM)
+var mjoPc = l(&sHbmd, &s4Mip, &sudyW, &sjtTt, &shgXv)
+var mEzQi = l(&sOpyo)
+var mQnRi = lh(&hQnRi, &sql02, &skxRV, &sTP6g, &sdnjR, &sZSq3, &s9RKg, &smyBj, &soQZI, &sSB70)
+var mih6p = l(&sAx29)
+var mMhKb = lh(&hMhKb, &sAlX3, &soFA1, &sksni, &sPkg9, &skn9u, &sUQOR, &sRmCA, &sj5F6, &spJzc, &sEf9I, &saz4d, &s7ZYa, &sa7Js, &stVPP, &sUbSC)
+var m8xyu = l(&sO9IZ)
+var mdkCp = l(&sdYfe, &s7bRx, &sd8xI, &s6o3Y, &sRQjK)
+var mEL77 = l(&sprEh)
+var m0iwC = lh(&h0iwC, &s5KEx, &sqa8H, &sgm8w, &sI1YD, &s0Dvu, &sISnx, &sS6ir, &sivMI, &slY77, &svxZ0, &sSvaD, &sn2nR)
+var maYk7 = l(&sHow5)
+var mKrzn = l(&sIlxP, &sO8tg, &swkHl, &ssMMj, &sxDEZ, &shTnX)
+var m3iPb = l(&sysOG)
+var m6li8 = lh(&h6li8, &s3igl, &s9ftD, &s9Unp, &sLOLu, &s09L9, &sN4F5, &sxn2s, &sArwa, &sdAOR, &sy52w, &sjB0q, &sP6hs, &sPcij)
+var mbuef = l(&sLsiP)
+var mNHpG = lh(&hNHpG, &sHQ6Q, &s3rhb, &slxM0, &sfMxN, &svFeS, &svtNl, &s6jDg, &sFSfV, &sEzBZ, &spYew, &sq51X, &s2OjQ, &szocC, &sk0Vo, &se8RB, &shVVP, &sK8DA, &spnwH, &s11vq, &skhph, &sD9mx, &sW2hJ, &sbkWN, &sTUGO, &sPwwQ, &ssk6x, &sIOwd, &shecE, &suij6, &s76Rz, &sTh6o, &seAqU, &swbrF, &sxYac, &s5lWu)
+var mTzOm = l(&sPeyH)
+var mXPlS = lh(&hXPlS, &sLVL8, &s93Gh, &sWvug, &spggb, &s70X1, &syboS, &sgnMl, &ssTbH, &s6qr3, &snRjw, &scPiW, &sMF74, &sutUu, &scuMj, &s8KM9, &s3Swh, &sk7NF, &sTV7M, &s8VNo, &syVIX)
+var m5jI9 = l(&s4KTg, &sFarF)
+var moAFD = l(&sFKbk, &su35z)
+var m6r7v = l(&sPO4Z, &s7xNC, &sUB6q)
+var md6VM = l(&sMP8m, &st108)
+var mhTxW = l(&scWhG, &sgT4H, &sfPPX)
+var mafXZ = l(&sXaSM, &sp5cC)
+var msa9r = l(&sW7lT, &sEiDi, &sB7hO)
+var m1SiT = l(&stQuE, &stI5h)
+var mFuLv = l(&s4MpI, &s88HE, &sTnQm)
+var m7vmG = l(&srKZ9, &s6DFp)
+var mCXQ7 = l(&s4uC3, &sFB2S, &sq3TD, &sUsEh, &syTdT, &sfDF4, &sLctn)
+var mvcA8 = l(&s0l6k)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &s5pys)
+var mPod2 = l(&ssCI8, &sgdt2)
+var m7gvW = lh(&h7gvW, &sohui, &sLBhw, &sMSz2, &sv7ub, &sryJZ, &seDUF, &s1KjJ, &sxC4Q, &soIpS, &s4Xsx)
+var mzL4f = l(&sfSOa, &suyEO, &sjYw0, &sYTOK, &sip3t)
+var miCJK = l(&sGtl8, &sO5EE)
+var m5bx8 = l(&sl8d0, &s2n2X, &sBAr8)
+var mD0iU = l(&sht3i, &sVDqH, &sh5af)
+var mm7pv = l(&ssj4R, &sKvGA, &s4oO2, &sjjiB, &sMPo6, &sNJmT, &scvIH)
+var mO12Q = lh(&hO12Q, &s8cQV, &sBfxq, &s055S, &srrqw, &sNimf, &s28of, &s5zFO, &s023W, &sDc55, &sADSI, &slTZk, &snGDc, &sMEmu, &s4wa3, &sw7Ar)
+var mCChL = l(&sehP1, &sacuV, &sQ4jL, &swTOe, &soam3)
+var m3lk4 = lh(&h3lk4, &sQaHL, &sna7D, &sx1iM, &sBQr3, &swCFr, &smNHp, &sJTsP, &swJtd, &sWmiA, &scGfd, &saCwd, &s058H)
+var m2SnN = l(&skThD, &soTY8, &sMU5Q, &s9LC6)
+var mJIxX = lh(&hJIxX, &sLi0q, &sagup, &smFmf, &sBJPM, &sngEa, &sTmKV, &sKOaE, &sulxQ, &sPioC, &sCgYt, &sUfuS, &sbG8k, &s4Siq, &sA7lv, &srNDm)
+var mkfOi = l(&slioF, &sgYnc)
+var mEntW = lh(&hEntW, &s2MTj, &s7UK1, &stV74, &sNntd, &s44S1, &saLKV, &s5OmD, &s7tcz, &szk6B)
+
+var hTQcV = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	4, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 9, 0, 0, 0, 0, 0, 0, 0,
 	10, 0, 5, 6, 7, 8, 0, 0,
 }}
-var hOptions = smithy.MemberHash{Seed: 39, Slots: []uint16{
+var hV4XT = smithy.MemberHash{Seed: 39, Slots: []uint16{
 	0, 7, 0, 15, 5, 0, 9, 0, 16, 8, 3, 0, 0, 2, 11, 0, 0, 4, 0, 0, 12, 14, 0, 6,
 	0, 10, 1, 0, 0, 0, 13, 0,
 }}
-var hTaskExecutionResultDetail = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h7BrP = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 6, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 9, 0, 4, 0, 0, 0, 0, 3, 8, 7, 0, 0,
 	2, 0, 0, 1, 0, 0, 0, 0,
 }}
-var hCreateLocationAzureBlobRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hClXs = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 9, 8, 6, 10, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 7, 0, 0, 5,
 	2, 0, 0, 4, 11, 0, 0, 0,
 }}
-var hCreateLocationFsxWindowsRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hl8lT = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 3, 9, 0, 0, 5, 0, 6, 0, 0, 0, 0, 2, 0, 7, 4, 0, 0, 0, 8, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 1, 0,
 }}
-var hCreateLocationHdfsRequest = smithy.MemberHash{Seed: 59, Slots: []uint16{
+var hb7yo = smithy.MemberHash{Seed: 59, Slots: []uint16{
 	0, 3, 5, 0, 0, 9, 13, 0, 14, 0, 0, 0, 0, 0, 0, 2, 1, 6, 4, 12, 0, 10, 0, 0,
 	7, 15, 0, 0, 8, 0, 0, 11,
 }}
-var hCreateLocationObjectStorageRequest = smithy.MemberHash{Seed: 17, Slots: []uint16{
+var hkbNS = smithy.MemberHash{Seed: 17, Slots: []uint16{
 	13, 7, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 2, 0, 1, 10, 0, 0, 0, 0, 0, 8, 9, 12,
 	6, 3, 0, 11, 0, 0, 0, 0,
 }}
-var hCreateLocationSmbRequest = smithy.MemberHash{Seed: 177, Slots: []uint16{
+var hlpsq = smithy.MemberHash{Seed: 177, Slots: []uint16{
 	0, 0, 10, 0, 8, 11, 0, 0, 0, 0, 0, 6, 14, 9, 0, 3, 0, 0, 0, 2, 13, 5, 0, 7,
 	15, 0, 4, 0, 0, 0, 12, 1,
 }}
-var hCreateTaskRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hdBMP = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 3, 8, 0, 0, 2, 4, 12, 0, 11, 10, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0,
 	0, 1, 0, 0, 0, 5, 0, 7,
 }}
-var hDescribeLocationAzureBlobResponse = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hkbSi = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 11, 0, 0, 1, 3, 0, 0, 4, 0, 0, 0, 0, 9, 0, 8, 0, 0, 0, 0, 5, 0, 0,
 	7, 2, 6, 0, 0, 0, 10, 0,
 }}
-var hDescribeLocationFsxWindowsResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hQnRi = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	4, 6, 0, 2, 0, 9, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 8, 0, 0, 0, 5, 0,
 	0, 0, 0, 0, 0, 0, 7, 0,
 }}
-var hDescribeLocationHdfsResponse = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hMhKb = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 5, 0, 0, 14, 0, 0, 0, 12, 4, 3, 11, 0, 9, 0, 0, 0, 0, 7, 0, 10, 0, 2, 0,
 	8, 13, 0, 1, 6, 0, 15, 0,
 }}
-var hDescribeLocationObjectStorageResponse = smithy.MemberHash{Seed: 16, Slots: []uint16{
+var h0iwC = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 9, 7, 0, 4, 0, 11, 1, 3, 8, 5, 12, 0, 0, 0, 6, 0, 0, 0,
 	2, 10, 0, 0, 0, 0, 0, 0,
 }}
-var hDescribeLocationSmbResponse = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var h6li8 = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	2, 0, 7, 0, 10, 8, 5, 13, 0, 6, 3, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0,
 	12, 0, 0, 9, 0, 1, 0, 0,
 }}
-var hDescribeTaskExecutionResponse = smithy.MemberHash{Seed: 33, Slots: []uint16{
+var hNHpG = smithy.MemberHash{Seed: 33, Slots: []uint16{
 	0, 2, 8, 0, 0, 11, 0, 0, 0, 0, 26, 0, 18, 19, 0, 24, 0, 0, 5, 16, 0, 0, 0, 27,
 	23, 0, 0, 0, 0, 0, 31, 0, 22, 0, 0, 6, 0, 0, 29, 0, 3, 0, 0, 0, 0, 0, 17, 0,
 	0, 0, 0, 34, 10, 21, 1, 0, 0, 0, 0, 33, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -1707,2530 +1008,2530 @@ var hDescribeTaskExecutionResponse = smithy.MemberHash{Seed: 33, Slots: []uint16
 	15, 0, 0, 0, 0, 0, 0, 9, 0, 4, 0, 35, 12, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 7,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hDescribeTaskResponse = smithy.MemberHash{Seed: 50, Slots: []uint16{
+var hXPlS = smithy.MemberHash{Seed: 50, Slots: []uint16{
 	0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 5,
 	0, 0, 14, 0, 0, 0, 13, 0, 0, 0, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 18, 1, 6, 17,
 	16, 0, 0, 2, 0, 20, 11, 8, 0, 0, 9, 12, 10, 0, 0, 0,
 }}
-var hUpdateLocationAzureBlobRequest = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var h7gvW = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 3, 9, 0, 1, 7, 0, 2, 0, 0, 0, 0, 0, 0, 6, 0, 10, 0, 0, 0, 5, 0, 0, 8,
 	0, 0, 0, 0, 0, 0, 4, 0,
 }}
-var hUpdateLocationHdfsRequest = smithy.MemberHash{Seed: 59, Slots: []uint16{
+var hO12Q = smithy.MemberHash{Seed: 59, Slots: []uint16{
 	0, 4, 6, 0, 0, 10, 0, 0, 14, 0, 0, 0, 0, 0, 0, 3, 2, 7, 5, 13, 0, 11, 0, 0,
 	8, 15, 1, 0, 9, 0, 0, 12,
 }}
-var hUpdateLocationObjectStorageRequest = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var h3lk4 = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 1, 0, 5, 12, 0, 0, 4, 0, 0, 0, 8, 0, 0, 0, 9, 0, 2, 0, 0, 0, 6, 11,
 	0, 0, 10, 0, 7, 0, 0, 3,
 }}
-var hUpdateLocationSmbRequest = smithy.MemberHash{Seed: 112, Slots: []uint16{
+var hJIxX = smithy.MemberHash{Seed: 112, Slots: []uint16{
 	0, 0, 7, 0, 5, 11, 8, 0, 0, 0, 14, 6, 0, 10, 2, 0, 15, 0, 4, 3, 0, 0, 0, 0,
 	0, 1, 12, 0, 0, 9, 13, 0,
 }}
-var hUpdateTaskRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hEntW = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 1, 5, 0, 0, 0, 0, 0, 0, 6, 0, 0, 7, 0, 0, 0, 0, 0, 3, 0, 4, 0, 0,
 	0, 8, 9, 0, 2, 0, 0, 0,
 }}
 
-var sCancelTaskExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelTaskExecution, Type: smithy.ShapeTypeOperation, Ext: &eCancelTaskExecution})
-var sCreateAgent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAgent, Type: smithy.ShapeTypeOperation, Ext: &eCreateAgent})
-var sCreateLocationAzureBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationAzureBlob, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationAzureBlob})
-var sCreateLocationEfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationEfs, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationEfs})
-var sCreateLocationFsxLustre = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxLustre, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationFsxLustre})
-var sCreateLocationFsxOntap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxOntap, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationFsxOntap})
-var sCreateLocationFsxOpenZfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxOpenZfs, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationFsxOpenZfs})
-var sCreateLocationFsxWindows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxWindows, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationFsxWindows})
-var sCreateLocationHdfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationHdfs, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationHdfs})
-var sCreateLocationNfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationNfs, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationNfs})
-var sCreateLocationObjectStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationObjectStorage, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationObjectStorage})
-var sCreateLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationS3, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationS3})
-var sCreateLocationSmb = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationSmb, Type: smithy.ShapeTypeOperation, Ext: &eCreateLocationSmb})
-var sCreateTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTask, Type: smithy.ShapeTypeOperation, Ext: &eCreateTask})
-var sDeleteAgent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAgent, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAgent})
-var sDeleteLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLocation, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLocation})
-var sDeleteTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTask, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTask})
-var sDescribeAgent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAgent, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAgent})
-var sDescribeLocationAzureBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationAzureBlob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationAzureBlob})
-var sDescribeLocationEfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationEfs, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationEfs})
-var sDescribeLocationFsxLustre = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxLustre, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationFsxLustre})
-var sDescribeLocationFsxOntap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxOntap, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationFsxOntap})
-var sDescribeLocationFsxOpenZfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxOpenZfs, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationFsxOpenZfs})
-var sDescribeLocationFsxWindows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxWindows, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationFsxWindows})
-var sDescribeLocationHdfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationHdfs, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationHdfs})
-var sDescribeLocationNfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationNfs, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationNfs})
-var sDescribeLocationObjectStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationObjectStorage, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationObjectStorage})
-var sDescribeLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationS3, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationS3})
-var sDescribeLocationSmb = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationSmb, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLocationSmb})
-var sDescribeTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTask, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTask})
-var sDescribeTaskExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTaskExecution, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTaskExecution})
-var sListAgents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAgents, Type: smithy.ShapeTypeOperation, Ext: &eListAgents})
-var sListLocations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLocations, Type: smithy.ShapeTypeOperation, Ext: &eListLocations})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTaskExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTaskExecutions, Type: smithy.ShapeTypeOperation, Ext: &eListTaskExecutions})
-var sListTasks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTasks, Type: smithy.ShapeTypeOperation, Ext: &eListTasks})
-var sStartTaskExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTaskExecution, Type: smithy.ShapeTypeOperation, Ext: &eStartTaskExecution})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAgent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAgent, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAgent})
-var sUpdateLocationAzureBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationAzureBlob, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationAzureBlob})
-var sUpdateLocationEfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationEfs, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationEfs})
-var sUpdateLocationFsxLustre = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxLustre, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationFsxLustre})
-var sUpdateLocationFsxOntap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxOntap, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationFsxOntap})
-var sUpdateLocationFsxOpenZfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxOpenZfs, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationFsxOpenZfs})
-var sUpdateLocationFsxWindows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxWindows, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationFsxWindows})
-var sUpdateLocationHdfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationHdfs, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationHdfs})
-var sUpdateLocationNfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationNfs, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationNfs})
-var sUpdateLocationObjectStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationObjectStorage, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationObjectStorage})
-var sUpdateLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationS3, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationS3})
-var sUpdateLocationSmb = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationSmb, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLocationSmb})
-var sUpdateTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTask, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTask})
-var sUpdateTaskExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTaskExecution, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTaskExecution})
-var s_FmrsService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FmrsService, Type: smithy.ShapeTypeService, Ext: &e_FmrsService})
-var s_ActivationKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivationKey, Type: smithy.ShapeTypeString, Ext: &e_ActivationKey})
-var s_AgentArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AgentArn, Type: smithy.ShapeTypeString, Ext: &e_AgentArn})
-var s_AgentArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &e_AgentArnList})
-var s_AgentArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AgentArn, Type: smithy.ShapeTypeString, Ext: &e_AgentArnList_member})
-var s_AgentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AgentList, Members: &m_AgentList, Type: smithy.ShapeTypeList, Ext: &e_AgentList})
-var s_AgentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAgentListEntry, Members: &mAgentListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_AgentList_member})
-var sAgentListEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentListEntry, Members: &mAgentListEntry, Type: smithy.ShapeTypeStructure, Ext: &eAgentListEntry})
-var sAgentListEntry_AgentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArn", ID: &i_AgentArn, Type: smithy.ShapeTypeString, Ext: &eAgentListEntry_AgentArn})
-var sAgentListEntry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eAgentListEntry_Name})
-var sAgentListEntry_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAgentStatus, Members: &mAgentStatus, Type: smithy.ShapeTypeEnum, Ext: &eAgentListEntry_Status})
-var sAgentListEntry_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeStructure, Ext: &eAgentListEntry_Platform})
-var sAgentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentStatus, Members: &mAgentStatus, Type: smithy.ShapeTypeEnum, Ext: &eAgentStatus})
-var sAgentStatus_ONLINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONLINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentStatus_ONLINE})
-var sAgentStatus_OFFLINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFFLINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentStatus_OFFLINE})
-var s_AgentVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AgentVersion, Type: smithy.ShapeTypeString, Ext: &e_AgentVersion})
-var sAtime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAtime, Members: &mAtime, Type: smithy.ShapeTypeEnum, Ext: &eAtime})
-var sAtime_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAtime_NONE})
-var sAtime_BEST_EFFORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEST_EFFORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAtime_BEST_EFFORT})
-var sAzureAccessTier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAzureAccessTier, Members: &mAzureAccessTier, Type: smithy.ShapeTypeEnum, Ext: &eAzureAccessTier})
-var sAzureAccessTier_HOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAzureAccessTier_HOT})
-var sAzureAccessTier_COOL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COOL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAzureAccessTier_COOL})
-var sAzureAccessTier_ARCHIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAzureAccessTier_ARCHIVE})
-var sAzureBlobAuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAzureBlobAuthenticationType, Members: &mAzureBlobAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eAzureBlobAuthenticationType})
-var sAzureBlobAuthenticationType_SAS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAzureBlobAuthenticationType_SAS})
-var sAzureBlobAuthenticationType_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAzureBlobAuthenticationType_NONE})
-var sAzureBlobAuthenticationType_OIDC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OIDC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAzureBlobAuthenticationType_OIDC})
-var s_AzureBlobContainerUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AzureBlobContainerUrl, Type: smithy.ShapeTypeString, Ext: &e_AzureBlobContainerUrl})
-var sAzureBlobSasConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAzureBlobSasConfiguration, Members: &mAzureBlobSasConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAzureBlobSasConfiguration})
-var sAzureBlobSasConfiguration_Token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Token", ID: &i_AzureBlobSasToken, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eAzureBlobSasConfiguration_Token})
-var s_AzureBlobSasToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AzureBlobSasToken, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_AzureBlobSasToken})
-var s_AzureBlobSubdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AzureBlobSubdirectory, Type: smithy.ShapeTypeString, Ext: &e_AzureBlobSubdirectory})
-var sAzureBlobType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAzureBlobType, Members: &mAzureBlobType, Type: smithy.ShapeTypeEnum, Ext: &eAzureBlobType})
-var sAzureBlobType_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAzureBlobType_BLOCK})
-var sAzureFederatedIdentityConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAzureFederatedIdentityConfig, Members: &mAzureFederatedIdentityConfig, Type: smithy.ShapeTypeStructure, Ext: &eAzureFederatedIdentityConfig})
-var sAzureFederatedIdentityConfig_AwsIamRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsIamRole", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eAzureFederatedIdentityConfig_AwsIamRole})
-var sAzureFederatedIdentityConfig_AzureOidc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AzureOidc", ID: &iAzureOidcConfig, Members: &mAzureOidcConfig, Type: smithy.ShapeTypeStructure, Ext: &eAzureFederatedIdentityConfig_AzureOidc})
-var s_AzureGuidString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AzureGuidString, Type: smithy.ShapeTypeString, Ext: &e_AzureGuidString})
-var sAzureOidcConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAzureOidcConfig, Members: &mAzureOidcConfig, Type: smithy.ShapeTypeStructure, Ext: &eAzureOidcConfig})
-var sAzureOidcConfig_TenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TenantId", ID: &i_AzureGuidString, Type: smithy.ShapeTypeString, Ext: &eAzureOidcConfig_TenantId})
-var sAzureOidcConfig_ClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientId", ID: &i_AzureGuidString, Type: smithy.ShapeTypeString, Ext: &eAzureOidcConfig_ClientId})
-var s_BytesPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BytesPerSecond, Type: smithy.ShapeTypeLong, Ext: &e_BytesPerSecond})
-var sCmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCmkSecretConfig})
-var sCmkSecretConfig_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eCmkSecretConfig_SecretArn})
-var sCmkSecretConfig_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCmkSecretConfig_KmsKeyArn})
-var sCustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCustomSecretConfig})
-var sCustomSecretConfig_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eCustomSecretConfig_SecretArn})
-var sCustomSecretConfig_SecretAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretAccessRoleArn", ID: &i_IamRoleArnOrEmptyString, Type: smithy.ShapeTypeString, Ext: &eCustomSecretConfig_SecretAccessRoleArn})
-var s_DestinationNetworkInterfaceArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationNetworkInterfaceArns, Members: &m_DestinationNetworkInterfaceArns, Type: smithy.ShapeTypeList, Ext: &e_DestinationNetworkInterfaceArns})
-var s_DestinationNetworkInterfaceArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NetworkInterfaceArn, Type: smithy.ShapeTypeString, Ext: &e_DestinationNetworkInterfaceArns_member})
-var s_DnsIpList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DnsIpList, Members: &m_DnsIpList, Type: smithy.ShapeTypeList, Ext: &e_DnsIpList})
-var s_DnsIpList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ServerIpAddress, Type: smithy.ShapeTypeString, Ext: &e_DnsIpList_member})
-var s_Duration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Duration, Type: smithy.ShapeTypeLong, Ext: &e_Duration})
-var sEc2Config = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2Config, Members: &mEc2Config, Type: smithy.ShapeTypeStructure, Ext: &eEc2Config})
-var sEc2Config_SubnetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetArn", ID: &i_Ec2SubnetArn, Type: smithy.ShapeTypeString, Ext: &eEc2Config_SubnetArn})
-var sEc2Config_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_Ec2SecurityGroupArnList, Members: &m_Ec2SecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &eEc2Config_SecurityGroupArns})
-var s_Ec2SecurityGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ec2SecurityGroupArn, Type: smithy.ShapeTypeString, Ext: &e_Ec2SecurityGroupArn})
-var s_Ec2SecurityGroupArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ec2SecurityGroupArnList, Members: &m_Ec2SecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &e_Ec2SecurityGroupArnList})
-var s_Ec2SecurityGroupArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Ec2SecurityGroupArn, Type: smithy.ShapeTypeString, Ext: &e_Ec2SecurityGroupArnList_member})
-var s_Ec2SubnetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ec2SubnetArn, Type: smithy.ShapeTypeString, Ext: &e_Ec2SubnetArn})
-var s_EfsAccessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EfsAccessPointArn, Type: smithy.ShapeTypeString, Ext: &e_EfsAccessPointArn})
-var s_EfsFilesystemArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EfsFilesystemArn, Type: smithy.ShapeTypeString, Ext: &e_EfsFilesystemArn})
-var sEfsInTransitEncryption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEfsInTransitEncryption, Members: &mEfsInTransitEncryption, Type: smithy.ShapeTypeEnum, Ext: &eEfsInTransitEncryption})
-var sEfsInTransitEncryption_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEfsInTransitEncryption_NONE})
-var sEfsInTransitEncryption_TLS1_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TLS1_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEfsInTransitEncryption_TLS1_2})
-var s_EfsSubdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &e_EfsSubdirectory})
-var s_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &e_Endpoint})
-var sEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eEndpointType})
-var sEndpointType_PUBLIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_PUBLIC})
-var sEndpointType_PRIVATE_LINK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE_LINK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_PRIVATE_LINK})
-var sEndpointType_FIPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_FIPS})
-var sEndpointType_FIPS_PRIVATE_LINK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIPS_PRIVATE_LINK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_FIPS_PRIVATE_LINK})
-var s_FilterAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterAttributeValue, Type: smithy.ShapeTypeString, Ext: &e_FilterAttributeValue})
-var s_FilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &e_FilterList})
-var s_FilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilterRule, Members: &mFilterRule, Type: smithy.ShapeTypeStructure, Ext: &e_FilterList_member})
-var sFilterRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterRule, Members: &mFilterRule, Type: smithy.ShapeTypeStructure, Ext: &eFilterRule})
-var sFilterRule_FilterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterType", ID: &iFilterType, Members: &mFilterType, Type: smithy.ShapeTypeEnum, Ext: &eFilterRule_FilterType})
-var sFilterRule_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &eFilterRule_Value})
-var sFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterType, Members: &mFilterType, Type: smithy.ShapeTypeEnum, Ext: &eFilterType})
-var sFilterType_SIMPLE_PATTERN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIMPLE_PATTERN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterType_SIMPLE_PATTERN})
-var s_FilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValue})
-var s_FilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_FilterValues})
-var s_FilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FilterAttributeValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValues_member})
-var s_FsxFilesystemArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FsxFilesystemArn, Type: smithy.ShapeTypeString, Ext: &e_FsxFilesystemArn})
-var s_FsxLustreSubdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FsxLustreSubdirectory, Type: smithy.ShapeTypeString, Ext: &e_FsxLustreSubdirectory})
-var s_FsxOntapSubdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FsxOntapSubdirectory, Type: smithy.ShapeTypeString, Ext: &e_FsxOntapSubdirectory})
-var s_FsxOpenZfsSubdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FsxOpenZfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &e_FsxOpenZfsSubdirectory})
-var sFsxProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFsxProtocol, Members: &mFsxProtocol, Type: smithy.ShapeTypeStructure, Ext: &eFsxProtocol})
-var sFsxProtocol_NFS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFS", ID: &iFsxProtocolNfs, Members: &mFsxProtocolNfs, Type: smithy.ShapeTypeStructure, Ext: &eFsxProtocol_NFS})
-var sFsxProtocol_SMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMB", ID: &iFsxProtocolSmb, Members: &mFsxProtocolSmb, Type: smithy.ShapeTypeStructure, Ext: &eFsxProtocol_SMB})
-var sFsxProtocolNfs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFsxProtocolNfs, Members: &mFsxProtocolNfs, Type: smithy.ShapeTypeStructure, Ext: &eFsxProtocolNfs})
-var sFsxProtocolNfs_MountOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MountOptions", ID: &iNfsMountOptions, Members: &mNfsMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eFsxProtocolNfs_MountOptions})
-var sFsxProtocolSmb = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFsxProtocolSmb, Members: &mFsxProtocolSmb, Type: smithy.ShapeTypeStructure, Ext: &eFsxProtocolSmb})
-var sFsxProtocolSmb_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_SmbDomain, Type: smithy.ShapeTypeString, Ext: &eFsxProtocolSmb_Domain})
-var sFsxProtocolSmb_MountOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MountOptions", ID: &iSmbMountOptions, Members: &mSmbMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eFsxProtocolSmb_MountOptions})
-var sFsxProtocolSmb_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_SmbPassword, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eFsxProtocolSmb_Password})
-var sFsxProtocolSmb_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SmbUser, Type: smithy.ShapeTypeString, Ext: &eFsxProtocolSmb_User})
-var sFsxProtocolSmb_ManagedSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedSecretConfig", ID: &iManagedSecretConfig, Members: &mManagedSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eFsxProtocolSmb_ManagedSecretConfig})
-var sFsxProtocolSmb_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eFsxProtocolSmb_CmkSecretConfig})
-var sFsxProtocolSmb_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eFsxProtocolSmb_CustomSecretConfig})
-var sFsxUpdateProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFsxUpdateProtocol, Members: &mFsxUpdateProtocol, Type: smithy.ShapeTypeStructure, Ext: &eFsxUpdateProtocol})
-var sFsxUpdateProtocol_NFS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFS", ID: &iFsxProtocolNfs, Members: &mFsxProtocolNfs, Type: smithy.ShapeTypeStructure, Ext: &eFsxUpdateProtocol_NFS})
-var sFsxUpdateProtocol_SMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMB", ID: &iFsxUpdateProtocolSmb, Members: &mFsxUpdateProtocolSmb, Type: smithy.ShapeTypeStructure, Ext: &eFsxUpdateProtocol_SMB})
-var sFsxUpdateProtocolSmb = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFsxUpdateProtocolSmb, Members: &mFsxUpdateProtocolSmb, Type: smithy.ShapeTypeStructure, Ext: &eFsxUpdateProtocolSmb})
-var sFsxUpdateProtocolSmb_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_UpdateSmbDomain, Type: smithy.ShapeTypeString, Ext: &eFsxUpdateProtocolSmb_Domain})
-var sFsxUpdateProtocolSmb_MountOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MountOptions", ID: &iSmbMountOptions, Members: &mSmbMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eFsxUpdateProtocolSmb_MountOptions})
-var sFsxUpdateProtocolSmb_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_SmbPassword, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eFsxUpdateProtocolSmb_Password})
-var sFsxUpdateProtocolSmb_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SmbUser, Type: smithy.ShapeTypeString, Ext: &eFsxUpdateProtocolSmb_User})
-var sFsxUpdateProtocolSmb_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eFsxUpdateProtocolSmb_CmkSecretConfig})
-var sFsxUpdateProtocolSmb_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eFsxUpdateProtocolSmb_CustomSecretConfig})
-var s_FsxWindowsSubdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FsxWindowsSubdirectory, Type: smithy.ShapeTypeString, Ext: &e_FsxWindowsSubdirectory})
-var sGid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGid, Members: &mGid, Type: smithy.ShapeTypeEnum, Ext: &eGid})
-var sGid_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGid_NONE})
-var sGid_INT_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INT_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGid_INT_VALUE})
-var sGid_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGid_NAME})
-var sGid_BOTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGid_BOTH})
-var s_GoogleIdentityFederationResourceString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GoogleIdentityFederationResourceString, Type: smithy.ShapeTypeString, Ext: &e_GoogleIdentityFederationResourceString})
-var sGoogleOidcConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGoogleOidcConfig, Members: &mGoogleOidcConfig, Type: smithy.ShapeTypeStructure, Ext: &eGoogleOidcConfig})
-var sGoogleOidcConfig_ProjectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectName", ID: &i_ProjectNameString, Type: smithy.ShapeTypeString, Ext: &eGoogleOidcConfig_ProjectName})
-var sGoogleOidcConfig_ProjectNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectNumber", ID: &i_ProjectNumberString, Type: smithy.ShapeTypeString, Ext: &eGoogleOidcConfig_ProjectNumber})
-var sGoogleOidcConfig_IdentityPoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolName", ID: &i_GoogleIdentityFederationResourceString, Type: smithy.ShapeTypeString, Ext: &eGoogleOidcConfig_IdentityPoolName})
-var sGoogleOidcConfig_IdentityProviderName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderName", ID: &i_GoogleIdentityFederationResourceString, Type: smithy.ShapeTypeString, Ext: &eGoogleOidcConfig_IdentityProviderName})
-var sHdfsAuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHdfsAuthenticationType, Members: &mHdfsAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eHdfsAuthenticationType})
-var sHdfsAuthenticationType_SIMPLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIMPLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHdfsAuthenticationType_SIMPLE})
-var sHdfsAuthenticationType_KERBEROS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KERBEROS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHdfsAuthenticationType_KERBEROS})
-var s_HdfsBlockSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HdfsBlockSize, Type: smithy.ShapeTypeInteger, Ext: &e_HdfsBlockSize})
-var sHdfsDataTransferProtection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHdfsDataTransferProtection, Members: &mHdfsDataTransferProtection, Type: smithy.ShapeTypeEnum, Ext: &eHdfsDataTransferProtection})
-var sHdfsDataTransferProtection_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHdfsDataTransferProtection_DISABLED})
-var sHdfsDataTransferProtection_AUTHENTICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTHENTICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHdfsDataTransferProtection_AUTHENTICATION})
-var sHdfsDataTransferProtection_INTEGRITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTEGRITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHdfsDataTransferProtection_INTEGRITY})
-var sHdfsDataTransferProtection_PRIVACY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVACY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHdfsDataTransferProtection_PRIVACY})
-var sHdfsNameNode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHdfsNameNode, Members: &mHdfsNameNode, Type: smithy.ShapeTypeStructure, Ext: &eHdfsNameNode})
-var sHdfsNameNode_Hostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hostname", ID: &i_HdfsServerHostname, Type: smithy.ShapeTypeString, Ext: &eHdfsNameNode_Hostname})
-var sHdfsNameNode_Port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Port", ID: &i_HdfsServerPort, Type: smithy.ShapeTypeInteger, Ext: &eHdfsNameNode_Port})
-var s_HdfsNameNodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HdfsNameNodeList, Members: &m_HdfsNameNodeList, Type: smithy.ShapeTypeList, Ext: &e_HdfsNameNodeList})
-var s_HdfsNameNodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHdfsNameNode, Members: &mHdfsNameNode, Type: smithy.ShapeTypeStructure, Ext: &e_HdfsNameNodeList_member})
-var s_HdfsReplicationFactor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HdfsReplicationFactor, Type: smithy.ShapeTypeInteger, Ext: &e_HdfsReplicationFactor})
-var sHdfsRpcProtection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHdfsRpcProtection, Members: &mHdfsRpcProtection, Type: smithy.ShapeTypeEnum, Ext: &eHdfsRpcProtection})
-var sHdfsRpcProtection_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHdfsRpcProtection_DISABLED})
-var sHdfsRpcProtection_AUTHENTICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTHENTICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHdfsRpcProtection_AUTHENTICATION})
-var sHdfsRpcProtection_INTEGRITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTEGRITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHdfsRpcProtection_INTEGRITY})
-var sHdfsRpcProtection_PRIVACY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVACY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHdfsRpcProtection_PRIVACY})
-var s_HdfsServerHostname = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HdfsServerHostname, Type: smithy.ShapeTypeString, Ext: &e_HdfsServerHostname})
-var s_HdfsServerPort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HdfsServerPort, Type: smithy.ShapeTypeInteger, Ext: &e_HdfsServerPort})
-var s_HdfsSubdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HdfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &e_HdfsSubdirectory})
-var s_HdfsUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HdfsUser, Type: smithy.ShapeTypeString, Ext: &e_HdfsUser})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var s_IamRoleArnOrEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArnOrEmptyString, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArnOrEmptyString})
-var s_InputTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &e_InputTagList})
-var s_InputTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagListEntry, Members: &mTagListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_InputTagList_member})
-var sInternalException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalException, Members: &mInternalException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalException})
-var sInternalException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInternalException_message})
-var sInternalException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInternalException_errorCode})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_message})
-var sInvalidRequestException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_errorCode})
-var sInvalidRequestException_datasyncErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasyncErrorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_datasyncErrorCode})
-var s_ItemCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ItemCount, Type: smithy.ShapeTypeLong, Ext: &e_ItemCount})
-var s_KerberosKeytabFile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KerberosKeytabFile, Type: smithy.ShapeTypeBlob, Ext: &e_KerberosKeytabFile})
-var s_KerberosKrb5ConfFile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KerberosKrb5ConfFile, Type: smithy.ShapeTypeBlob, Ext: &e_KerberosKrb5ConfFile})
-var s_KerberosPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KerberosPrincipal, Type: smithy.ShapeTypeString, Ext: &e_KerberosPrincipal})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_KmsKeyProviderUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyProviderUri, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyProviderUri})
-var s_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &e_LocationArn})
-var sLocationFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocationFilter, Members: &mLocationFilter, Type: smithy.ShapeTypeStructure, Ext: &eLocationFilter})
-var sLocationFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iLocationFilterName, Members: &mLocationFilterName, Type: smithy.ShapeTypeEnum, Ext: &eLocationFilter_Name})
-var sLocationFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &eLocationFilter_Values})
-var sLocationFilter_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeEnum, Ext: &eLocationFilter_Operator})
-var sLocationFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocationFilterName, Members: &mLocationFilterName, Type: smithy.ShapeTypeEnum, Ext: &eLocationFilterName})
-var sLocationFilterName_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocationFilterName_LocationUri})
-var sLocationFilterName_LocationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationType", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocationFilterName_LocationType})
-var sLocationFilterName_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocationFilterName_CreationTime})
-var s_LocationFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationFilters, Members: &m_LocationFilters, Type: smithy.ShapeTypeList, Ext: &e_LocationFilters})
-var s_LocationFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLocationFilter, Members: &mLocationFilter, Type: smithy.ShapeTypeStructure, Ext: &e_LocationFilters_member})
-var s_LocationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationList, Members: &m_LocationList, Type: smithy.ShapeTypeList, Ext: &e_LocationList})
-var s_LocationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLocationListEntry, Members: &mLocationListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_LocationList_member})
-var sLocationListEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocationListEntry, Members: &mLocationListEntry, Type: smithy.ShapeTypeStructure, Ext: &eLocationListEntry})
-var sLocationListEntry_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eLocationListEntry_LocationArn})
-var sLocationListEntry_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eLocationListEntry_LocationUri})
-var s_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &e_LocationUri})
-var s_LogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &e_LogGroupArn})
-var sLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eLogLevel})
-var sLogLevel_OFF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogLevel_OFF})
-var sLogLevel_BASIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogLevel_BASIC})
-var sLogLevel_TRANSFER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogLevel_TRANSFER})
-var s_long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &e_long})
-var sManagedSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedSecretConfig, Members: &mManagedSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eManagedSecretConfig})
-var sManagedSecretConfig_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eManagedSecretConfig_SecretArn})
-var sManifestAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManifestAction, Members: &mManifestAction, Type: smithy.ShapeTypeEnum, Ext: &eManifestAction})
-var sManifestAction_TRANSFER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManifestAction_TRANSFER})
-var sManifestConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManifestConfig, Members: &mManifestConfig, Type: smithy.ShapeTypeStructure, Ext: &eManifestConfig})
-var sManifestConfig_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iManifestAction, Members: &mManifestAction, Type: smithy.ShapeTypeEnum, Ext: &eManifestConfig_Action})
-var sManifestConfig_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iManifestFormat, Members: &mManifestFormat, Type: smithy.ShapeTypeEnum, Ext: &eManifestConfig_Format})
-var sManifestConfig_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &iSourceManifestConfig, Members: &mSourceManifestConfig, Type: smithy.ShapeTypeStructure, Ext: &eManifestConfig_Source})
-var sManifestFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManifestFormat, Members: &mManifestFormat, Type: smithy.ShapeTypeEnum, Ext: &eManifestFormat})
-var sManifestFormat_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManifestFormat_CSV})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMtime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMtime, Members: &mMtime, Type: smithy.ShapeTypeEnum, Ext: &eMtime})
-var sMtime_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMtime_NONE})
-var sMtime_PRESERVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESERVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMtime_PRESERVE})
-var s_NetworkInterfaceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkInterfaceArn, Type: smithy.ShapeTypeString, Ext: &e_NetworkInterfaceArn})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNfsMountOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNfsMountOptions, Members: &mNfsMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eNfsMountOptions})
-var sNfsMountOptions_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &iNfsVersion, Members: &mNfsVersion, Type: smithy.ShapeTypeEnum, Ext: &eNfsMountOptions_Version})
-var s_NfsSubdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &e_NfsSubdirectory})
-var sNfsVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNfsVersion, Members: &mNfsVersion, Type: smithy.ShapeTypeEnum, Ext: &eNfsVersion})
-var sNfsVersion_AUTOMATIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOMATIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNfsVersion_AUTOMATIC})
-var sNfsVersion_NFS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFS3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNfsVersion_NFS3})
-var sNfsVersion_NFS4_0 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFS4_0", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNfsVersion_NFS4_0})
-var sNfsVersion_NFS4_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFS4_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNfsVersion_NFS4_1})
-var sNfsVersion_NFS4_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFS4_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNfsVersion_NFS4_2})
-var sObjectMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectMetadata, Members: &mObjectMetadata, Type: smithy.ShapeTypeEnum, Ext: &eObjectMetadata})
-var sObjectMetadata_PRESERVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESERVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectMetadata_PRESERVE})
-var sObjectMetadata_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectMetadata_NONE})
-var s_ObjectStorageAccessKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectStorageAccessKey, Type: smithy.ShapeTypeString, Ext: &e_ObjectStorageAccessKey})
-var s_ObjectStorageBucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectStorageBucketName, Type: smithy.ShapeTypeString, Ext: &e_ObjectStorageBucketName})
-var s_ObjectStorageCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectStorageCertificate, Type: smithy.ShapeTypeBlob, Ext: &e_ObjectStorageCertificate})
-var sObjectStorageExternalIdentityConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectStorageExternalIdentityConfig, Members: &mObjectStorageExternalIdentityConfig, Type: smithy.ShapeTypeStructure, Ext: &eObjectStorageExternalIdentityConfig})
-var sObjectStorageExternalIdentityConfig_GoogleOidc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GoogleOidc", ID: &iGoogleOidcConfig, Members: &mGoogleOidcConfig, Type: smithy.ShapeTypeStructure, Ext: &eObjectStorageExternalIdentityConfig_GoogleOidc})
-var sObjectStorageFederatedIdentityConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectStorageFederatedIdentityConfig, Members: &mObjectStorageFederatedIdentityConfig, Type: smithy.ShapeTypeStructure, Ext: &eObjectStorageFederatedIdentityConfig})
-var sObjectStorageFederatedIdentityConfig_AwsIamRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsIamRole", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eObjectStorageFederatedIdentityConfig_AwsIamRole})
-var sObjectStorageFederatedIdentityConfig_ExternalIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalIdentity", ID: &iObjectStorageExternalIdentityConfig, Members: &mObjectStorageExternalIdentityConfig, Type: smithy.ShapeTypeStructure, Ext: &eObjectStorageFederatedIdentityConfig_ExternalIdentity})
-var s_ObjectStorageSecretKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectStorageSecretKey, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_ObjectStorageSecretKey})
-var s_ObjectStorageServerPort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectStorageServerPort, Type: smithy.ShapeTypeInteger, Ext: &e_ObjectStorageServerPort})
-var sObjectStorageServerProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectStorageServerProtocol, Members: &mObjectStorageServerProtocol, Type: smithy.ShapeTypeEnum, Ext: &eObjectStorageServerProtocol})
-var sObjectStorageServerProtocol_HTTPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectStorageServerProtocol_HTTPS})
-var sObjectStorageServerProtocol_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectStorageServerProtocol_HTTP})
-var sObjectTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectTags, Members: &mObjectTags, Type: smithy.ShapeTypeEnum, Ext: &eObjectTags})
-var sObjectTags_PRESERVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESERVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectTags_PRESERVE})
-var sObjectTags_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectTags_NONE})
-var sObjectVersionIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectVersionIds, Members: &mObjectVersionIds, Type: smithy.ShapeTypeEnum, Ext: &eObjectVersionIds})
-var sObjectVersionIds_INCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectVersionIds_INCLUDE})
-var sObjectVersionIds_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectVersionIds_NONE})
-var sOnPremConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOnPremConfig, Members: &mOnPremConfig, Type: smithy.ShapeTypeStructure, Ext: &eOnPremConfig})
-var sOnPremConfig_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eOnPremConfig_AgentArns})
-var sOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeEnum, Ext: &eOperator})
-var sOperator_EQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_EQ})
-var sOperator_NE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_NE})
-var sOperator_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_IN})
-var sOperator_LE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_LE})
-var sOperator_LT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_LT})
-var sOperator_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_GE})
-var sOperator_GT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_GT})
-var sOperator_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_CONTAINS})
-var sOperator_NOT_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_NOT_CONTAINS})
-var sOperator_BEGINS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEGINS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_BEGINS_WITH})
-var sOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptions, Members: &mOptions, Type: smithy.ShapeTypeStructure, Ext: &eOptions})
-var sOptions_VerifyMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerifyMode", ID: &iVerifyMode, Members: &mVerifyMode, Type: smithy.ShapeTypeEnum, Ext: &eOptions_VerifyMode})
-var sOptions_OverwriteMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OverwriteMode", ID: &iOverwriteMode, Members: &mOverwriteMode, Type: smithy.ShapeTypeEnum, Ext: &eOptions_OverwriteMode})
-var sOptions_Atime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Atime", ID: &iAtime, Members: &mAtime, Type: smithy.ShapeTypeEnum, Ext: &eOptions_Atime})
-var sOptions_Mtime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mtime", ID: &iMtime, Members: &mMtime, Type: smithy.ShapeTypeEnum, Ext: &eOptions_Mtime})
-var sOptions_Uid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Uid", ID: &iUid, Members: &mUid, Type: smithy.ShapeTypeEnum, Ext: &eOptions_Uid})
-var sOptions_Gid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gid", ID: &iGid, Members: &mGid, Type: smithy.ShapeTypeEnum, Ext: &eOptions_Gid})
-var sOptions_PreserveDeletedFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreserveDeletedFiles", ID: &iPreserveDeletedFiles, Members: &mPreserveDeletedFiles, Type: smithy.ShapeTypeEnum, Ext: &eOptions_PreserveDeletedFiles})
-var sOptions_PreserveDevices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreserveDevices", ID: &iPreserveDevices, Members: &mPreserveDevices, Type: smithy.ShapeTypeEnum, Ext: &eOptions_PreserveDevices})
-var sOptions_PosixPermissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PosixPermissions", ID: &iPosixPermissions, Members: &mPosixPermissions, Type: smithy.ShapeTypeEnum, Ext: &eOptions_PosixPermissions})
-var sOptions_BytesPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BytesPerSecond", ID: &i_BytesPerSecond, Type: smithy.ShapeTypeLong, Ext: &eOptions_BytesPerSecond})
-var sOptions_TaskQueueing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskQueueing", ID: &iTaskQueueing, Members: &mTaskQueueing, Type: smithy.ShapeTypeEnum, Ext: &eOptions_TaskQueueing})
-var sOptions_LogLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogLevel", ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eOptions_LogLevel})
-var sOptions_TransferMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransferMode", ID: &iTransferMode, Members: &mTransferMode, Type: smithy.ShapeTypeEnum, Ext: &eOptions_TransferMode})
-var sOptions_SecurityDescriptorCopyFlags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityDescriptorCopyFlags", ID: &iSmbSecurityDescriptorCopyFlags, Members: &mSmbSecurityDescriptorCopyFlags, Type: smithy.ShapeTypeEnum, Ext: &eOptions_SecurityDescriptorCopyFlags})
-var sOptions_ObjectTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectTags", ID: &iObjectTags, Members: &mObjectTags, Type: smithy.ShapeTypeEnum, Ext: &eOptions_ObjectTags})
-var sOptions_ObjectMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectMetadata", ID: &iObjectMetadata, Members: &mObjectMetadata, Type: smithy.ShapeTypeEnum, Ext: &eOptions_ObjectMetadata})
-var s_OutputTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputTagList, Members: &m_OutputTagList, Type: smithy.ShapeTypeList, Ext: &e_OutputTagList})
-var s_OutputTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagListEntry, Members: &mTagListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_OutputTagList_member})
-var sOverwriteMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOverwriteMode, Members: &mOverwriteMode, Type: smithy.ShapeTypeEnum, Ext: &eOverwriteMode})
-var sOverwriteMode_ALWAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALWAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOverwriteMode_ALWAYS})
-var sOverwriteMode_NEVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOverwriteMode_NEVER})
-var sPhaseStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhaseStatus, Members: &mPhaseStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhaseStatus})
-var sPhaseStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhaseStatus_PENDING})
-var sPhaseStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhaseStatus_SUCCESS})
-var sPhaseStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhaseStatus_ERROR})
-var sPlatform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeStructure, Ext: &ePlatform})
-var sPlatform_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_AgentVersion, Type: smithy.ShapeTypeString, Ext: &ePlatform_Version})
-var s_PLSecurityGroupArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PLSecurityGroupArnList, Members: &m_PLSecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &e_PLSecurityGroupArnList})
-var s_PLSecurityGroupArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Ec2SecurityGroupArn, Type: smithy.ShapeTypeString, Ext: &e_PLSecurityGroupArnList_member})
-var s_PLSubnetArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PLSubnetArnList, Members: &m_PLSubnetArnList, Type: smithy.ShapeTypeList, Ext: &e_PLSubnetArnList})
-var s_PLSubnetArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Ec2SubnetArn, Type: smithy.ShapeTypeString, Ext: &e_PLSubnetArnList_member})
-var sPosixPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPosixPermissions, Members: &mPosixPermissions, Type: smithy.ShapeTypeEnum, Ext: &ePosixPermissions})
-var sPosixPermissions_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePosixPermissions_NONE})
-var sPosixPermissions_PRESERVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESERVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePosixPermissions_PRESERVE})
-var sPreserveDeletedFiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreserveDeletedFiles, Members: &mPreserveDeletedFiles, Type: smithy.ShapeTypeEnum, Ext: &ePreserveDeletedFiles})
-var sPreserveDeletedFiles_PRESERVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESERVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePreserveDeletedFiles_PRESERVE})
-var sPreserveDeletedFiles_REMOVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePreserveDeletedFiles_REMOVE})
-var sPreserveDevices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreserveDevices, Members: &mPreserveDevices, Type: smithy.ShapeTypeEnum, Ext: &ePreserveDevices})
-var sPreserveDevices_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePreserveDevices_NONE})
-var sPreserveDevices_PRESERVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESERVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePreserveDevices_PRESERVE})
-var sPrivateLinkConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateLinkConfig, Members: &mPrivateLinkConfig, Type: smithy.ShapeTypeStructure, Ext: &ePrivateLinkConfig})
-var sPrivateLinkConfig_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEndpointId", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &ePrivateLinkConfig_VpcEndpointId})
-var sPrivateLinkConfig_PrivateLinkEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateLinkEndpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &ePrivateLinkConfig_PrivateLinkEndpoint})
-var sPrivateLinkConfig_SubnetArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetArns", ID: &i_PLSubnetArnList, Members: &m_PLSubnetArnList, Type: smithy.ShapeTypeList, Ext: &ePrivateLinkConfig_SubnetArns})
-var sPrivateLinkConfig_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_PLSecurityGroupArnList, Members: &m_PLSecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &ePrivateLinkConfig_SecurityGroupArns})
-var s_ProjectNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectNameString, Type: smithy.ShapeTypeString, Ext: &e_ProjectNameString})
-var s_ProjectNumberString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectNumberString, Type: smithy.ShapeTypeString, Ext: &e_ProjectNumberString})
-var sQopConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQopConfiguration, Members: &mQopConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eQopConfiguration})
-var sQopConfiguration_RpcProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RpcProtection", ID: &iHdfsRpcProtection, Members: &mHdfsRpcProtection, Type: smithy.ShapeTypeEnum, Ext: &eQopConfiguration_RpcProtection})
-var sQopConfiguration_DataTransferProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataTransferProtection", ID: &iHdfsDataTransferProtection, Members: &mHdfsDataTransferProtection, Type: smithy.ShapeTypeEnum, Ext: &eQopConfiguration_DataTransferProtection})
-var sReportDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportDestination, Members: &mReportDestination, Type: smithy.ShapeTypeStructure, Ext: &eReportDestination})
-var sReportDestination_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &iReportDestinationS3, Members: &mReportDestinationS3, Type: smithy.ShapeTypeStructure, Ext: &eReportDestination_S3})
-var sReportDestinationS3 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportDestinationS3, Members: &mReportDestinationS3, Type: smithy.ShapeTypeStructure, Ext: &eReportDestinationS3})
-var sReportDestinationS3_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_S3Subdirectory, Type: smithy.ShapeTypeString, Ext: &eReportDestinationS3_Subdirectory})
-var sReportDestinationS3_S3BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketArn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eReportDestinationS3_S3BucketArn})
-var sReportDestinationS3_BucketAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eReportDestinationS3_BucketAccessRoleArn})
-var sReportLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportLevel, Members: &mReportLevel, Type: smithy.ShapeTypeEnum, Ext: &eReportLevel})
-var sReportLevel_ERRORS_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERRORS_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportLevel_ERRORS_ONLY})
-var sReportLevel_SUCCESSES_AND_ERRORS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESSES_AND_ERRORS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportLevel_SUCCESSES_AND_ERRORS})
-var sReportOutputType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportOutputType, Members: &mReportOutputType, Type: smithy.ShapeTypeEnum, Ext: &eReportOutputType})
-var sReportOutputType_SUMMARY_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUMMARY_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportOutputType_SUMMARY_ONLY})
-var sReportOutputType_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportOutputType_STANDARD})
-var sReportOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportOverride, Members: &mReportOverride, Type: smithy.ShapeTypeStructure, Ext: &eReportOverride})
-var sReportOverride_ReportLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportLevel", ID: &iReportLevel, Members: &mReportLevel, Type: smithy.ShapeTypeEnum, Ext: &eReportOverride_ReportLevel})
-var sReportOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportOverrides, Members: &mReportOverrides, Type: smithy.ShapeTypeStructure, Ext: &eReportOverrides})
-var sReportOverrides_Transferred = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transferred", ID: &iReportOverride, Members: &mReportOverride, Type: smithy.ShapeTypeStructure, Ext: &eReportOverrides_Transferred})
-var sReportOverrides_Verified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Verified", ID: &iReportOverride, Members: &mReportOverride, Type: smithy.ShapeTypeStructure, Ext: &eReportOverrides_Verified})
-var sReportOverrides_Deleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deleted", ID: &iReportOverride, Members: &mReportOverride, Type: smithy.ShapeTypeStructure, Ext: &eReportOverrides_Deleted})
-var sReportOverrides_Skipped = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Skipped", ID: &iReportOverride, Members: &mReportOverride, Type: smithy.ShapeTypeStructure, Ext: &eReportOverrides_Skipped})
-var sReportResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportResult, Members: &mReportResult, Type: smithy.ShapeTypeStructure, Ext: &eReportResult})
-var sReportResult_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPhaseStatus, Members: &mPhaseStatus, Type: smithy.ShapeTypeEnum, Ext: &eReportResult_Status})
-var sReportResult_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eReportResult_ErrorCode})
-var sReportResult_ErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorDetail", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eReportResult_ErrorDetail})
-var s_S3BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &e_S3BucketArn})
-var sS3Config = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Config, Members: &mS3Config, Type: smithy.ShapeTypeStructure, Ext: &eS3Config})
-var sS3Config_BucketAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eS3Config_BucketAccessRoleArn})
-var sS3ManifestConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3ManifestConfig, Members: &mS3ManifestConfig, Type: smithy.ShapeTypeStructure, Ext: &eS3ManifestConfig})
-var sS3ManifestConfig_ManifestObjectPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestObjectPath", ID: &i_S3Subdirectory, Type: smithy.ShapeTypeString, Ext: &eS3ManifestConfig_ManifestObjectPath})
-var sS3ManifestConfig_BucketAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eS3ManifestConfig_BucketAccessRoleArn})
-var sS3ManifestConfig_S3BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketArn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eS3ManifestConfig_S3BucketArn})
-var sS3ManifestConfig_ManifestObjectVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestObjectVersionId", ID: &i_S3ObjectVersionId, Type: smithy.ShapeTypeString, Ext: &eS3ManifestConfig_ManifestObjectVersionId})
-var s_S3ObjectVersionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3ObjectVersionId, Type: smithy.ShapeTypeString, Ext: &e_S3ObjectVersionId})
-var sS3StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3StorageClass, Members: &mS3StorageClass, Type: smithy.ShapeTypeEnum, Ext: &eS3StorageClass})
-var sS3StorageClass_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3StorageClass_STANDARD})
-var sS3StorageClass_STANDARD_IA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD_IA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3StorageClass_STANDARD_IA})
-var sS3StorageClass_ONEZONE_IA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONEZONE_IA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3StorageClass_ONEZONE_IA})
-var sS3StorageClass_INTELLIGENT_TIERING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTELLIGENT_TIERING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3StorageClass_INTELLIGENT_TIERING})
-var sS3StorageClass_GLACIER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GLACIER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3StorageClass_GLACIER})
-var sS3StorageClass_DEEP_ARCHIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEEP_ARCHIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3StorageClass_DEEP_ARCHIVE})
-var sS3StorageClass_OUTPOSTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTPOSTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3StorageClass_OUTPOSTS})
-var sS3StorageClass_GLACIER_INSTANT_RETRIEVAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GLACIER_INSTANT_RETRIEVAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3StorageClass_GLACIER_INSTANT_RETRIEVAL})
-var s_S3Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Subdirectory, Type: smithy.ShapeTypeString, Ext: &e_S3Subdirectory})
-var sScheduleDisabledBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleDisabledBy, Members: &mScheduleDisabledBy, Type: smithy.ShapeTypeEnum, Ext: &eScheduleDisabledBy})
-var sScheduleDisabledBy_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleDisabledBy_USER})
-var sScheduleDisabledBy_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleDisabledBy_SERVICE})
-var s_ScheduleDisabledReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleDisabledReason, Type: smithy.ShapeTypeString, Ext: &e_ScheduleDisabledReason})
-var s_ScheduleExpressionCron = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleExpressionCron, Type: smithy.ShapeTypeString, Ext: &e_ScheduleExpressionCron})
-var sScheduleStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleStatus, Members: &mScheduleStatus, Type: smithy.ShapeTypeEnum, Ext: &eScheduleStatus})
-var sScheduleStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleStatus_ENABLED})
-var sScheduleStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleStatus_DISABLED})
-var s_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &e_SecretArn})
-var s_ServerHostname = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServerHostname, Type: smithy.ShapeTypeString, Ext: &e_ServerHostname})
-var s_ServerIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServerIpAddress, Type: smithy.ShapeTypeString, Ext: &e_ServerIpAddress})
-var sSmbAuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSmbAuthenticationType, Members: &mSmbAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eSmbAuthenticationType})
-var sSmbAuthenticationType_NTLM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NTLM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSmbAuthenticationType_NTLM})
-var sSmbAuthenticationType_KERBEROS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KERBEROS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSmbAuthenticationType_KERBEROS})
-var s_SmbDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SmbDomain, Type: smithy.ShapeTypeString, Ext: &e_SmbDomain})
-var sSmbMountOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSmbMountOptions, Members: &mSmbMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eSmbMountOptions})
-var sSmbMountOptions_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &iSmbVersion, Members: &mSmbVersion, Type: smithy.ShapeTypeEnum, Ext: &eSmbMountOptions_Version})
-var s_SmbPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SmbPassword, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_SmbPassword})
-var sSmbSecurityDescriptorCopyFlags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSmbSecurityDescriptorCopyFlags, Members: &mSmbSecurityDescriptorCopyFlags, Type: smithy.ShapeTypeEnum, Ext: &eSmbSecurityDescriptorCopyFlags})
-var sSmbSecurityDescriptorCopyFlags_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSmbSecurityDescriptorCopyFlags_NONE})
-var sSmbSecurityDescriptorCopyFlags_OWNER_DACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OWNER_DACL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSmbSecurityDescriptorCopyFlags_OWNER_DACL})
-var sSmbSecurityDescriptorCopyFlags_OWNER_DACL_SACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OWNER_DACL_SACL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSmbSecurityDescriptorCopyFlags_OWNER_DACL_SACL})
-var s_SmbSubdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SmbSubdirectory, Type: smithy.ShapeTypeString, Ext: &e_SmbSubdirectory})
-var s_SmbUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SmbUser, Type: smithy.ShapeTypeString, Ext: &e_SmbUser})
-var sSmbVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSmbVersion, Members: &mSmbVersion, Type: smithy.ShapeTypeEnum, Ext: &eSmbVersion})
-var sSmbVersion_AUTOMATIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOMATIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSmbVersion_AUTOMATIC})
-var sSmbVersion_SMB2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMB2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSmbVersion_SMB2})
-var sSmbVersion_SMB3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMB3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSmbVersion_SMB3})
-var sSmbVersion_SMB1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMB1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSmbVersion_SMB1})
-var sSmbVersion_SMB2_0 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMB2_0", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSmbVersion_SMB2_0})
-var sSourceManifestConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceManifestConfig, Members: &mSourceManifestConfig, Type: smithy.ShapeTypeStructure, Ext: &eSourceManifestConfig})
-var sSourceManifestConfig_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &iS3ManifestConfig, Members: &mS3ManifestConfig, Type: smithy.ShapeTypeStructure, Ext: &eSourceManifestConfig_S3})
-var s_SourceNetworkInterfaceArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceNetworkInterfaceArns, Members: &m_SourceNetworkInterfaceArns, Type: smithy.ShapeTypeList, Ext: &e_SourceNetworkInterfaceArns})
-var s_SourceNetworkInterfaceArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NetworkInterfaceArn, Type: smithy.ShapeTypeString, Ext: &e_SourceNetworkInterfaceArns_member})
-var s_StorageVirtualMachineArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StorageVirtualMachineArn, Type: smithy.ShapeTypeString, Ext: &e_StorageVirtualMachineArn})
-var s_string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_string})
-var s_TaggableResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &e_TaggableResourceArn})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var sTagListEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagListEntry, Members: &mTagListEntry, Type: smithy.ShapeTypeStructure, Ext: &eTagListEntry})
-var sTagListEntry_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTagListEntry_Key})
-var sTagListEntry_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTagListEntry_Value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskArn, Type: smithy.ShapeTypeString, Ext: &e_TaskArn})
-var s_TaskExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskExecutionArn, Type: smithy.ShapeTypeString, Ext: &e_TaskExecutionArn})
-var sTaskExecutionFilesFailedDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskExecutionFilesFailedDetail, Members: &mTaskExecutionFilesFailedDetail, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionFilesFailedDetail})
-var sTaskExecutionFilesFailedDetail_Prepare = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prepare", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFilesFailedDetail_Prepare})
-var sTaskExecutionFilesFailedDetail_Transfer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transfer", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFilesFailedDetail_Transfer})
-var sTaskExecutionFilesFailedDetail_Verify = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Verify", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFilesFailedDetail_Verify})
-var sTaskExecutionFilesFailedDetail_Delete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Delete", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFilesFailedDetail_Delete})
-var sTaskExecutionFilesListedDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskExecutionFilesListedDetail, Members: &mTaskExecutionFilesListedDetail, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionFilesListedDetail})
-var sTaskExecutionFilesListedDetail_AtSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AtSource", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFilesListedDetail_AtSource})
-var sTaskExecutionFilesListedDetail_AtDestinationForDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AtDestinationForDelete", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFilesListedDetail_AtDestinationForDelete})
-var sTaskExecutionFoldersFailedDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskExecutionFoldersFailedDetail, Members: &mTaskExecutionFoldersFailedDetail, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionFoldersFailedDetail})
-var sTaskExecutionFoldersFailedDetail_List = smithy.NewStaticSchema(smithy.StaticSchema{Member: "List", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFoldersFailedDetail_List})
-var sTaskExecutionFoldersFailedDetail_Prepare = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prepare", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFoldersFailedDetail_Prepare})
-var sTaskExecutionFoldersFailedDetail_Transfer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transfer", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFoldersFailedDetail_Transfer})
-var sTaskExecutionFoldersFailedDetail_Verify = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Verify", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFoldersFailedDetail_Verify})
-var sTaskExecutionFoldersFailedDetail_Delete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Delete", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFoldersFailedDetail_Delete})
-var sTaskExecutionFoldersListedDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskExecutionFoldersListedDetail, Members: &mTaskExecutionFoldersListedDetail, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionFoldersListedDetail})
-var sTaskExecutionFoldersListedDetail_AtSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AtSource", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFoldersListedDetail_AtSource})
-var sTaskExecutionFoldersListedDetail_AtDestinationForDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AtDestinationForDelete", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionFoldersListedDetail_AtDestinationForDelete})
-var s_TaskExecutionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskExecutionList, Members: &m_TaskExecutionList, Type: smithy.ShapeTypeList, Ext: &e_TaskExecutionList})
-var s_TaskExecutionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTaskExecutionListEntry, Members: &mTaskExecutionListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_TaskExecutionList_member})
-var sTaskExecutionListEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskExecutionListEntry, Members: &mTaskExecutionListEntry, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionListEntry})
-var sTaskExecutionListEntry_TaskExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskExecutionArn", ID: &i_TaskExecutionArn, Type: smithy.ShapeTypeString, Ext: &eTaskExecutionListEntry_TaskExecutionArn})
-var sTaskExecutionListEntry_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTaskExecutionStatus, Members: &mTaskExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaskExecutionListEntry_Status})
-var sTaskExecutionListEntry_TaskMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskMode", ID: &iTaskMode, Members: &mTaskMode, Type: smithy.ShapeTypeEnum, Ext: &eTaskExecutionListEntry_TaskMode})
-var sTaskExecutionResultDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskExecutionResultDetail, Members: &mTaskExecutionResultDetail, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionResultDetail})
-var sTaskExecutionResultDetail_PrepareDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrepareDuration", ID: &i_Duration, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionResultDetail_PrepareDuration})
-var sTaskExecutionResultDetail_PrepareStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrepareStatus", ID: &iPhaseStatus, Members: &mPhaseStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaskExecutionResultDetail_PrepareStatus})
-var sTaskExecutionResultDetail_TotalDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalDuration", ID: &i_Duration, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionResultDetail_TotalDuration})
-var sTaskExecutionResultDetail_TransferDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransferDuration", ID: &i_Duration, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionResultDetail_TransferDuration})
-var sTaskExecutionResultDetail_TransferStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransferStatus", ID: &iPhaseStatus, Members: &mPhaseStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaskExecutionResultDetail_TransferStatus})
-var sTaskExecutionResultDetail_VerifyDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerifyDuration", ID: &i_Duration, Type: smithy.ShapeTypeLong, Ext: &eTaskExecutionResultDetail_VerifyDuration})
-var sTaskExecutionResultDetail_VerifyStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerifyStatus", ID: &iPhaseStatus, Members: &mPhaseStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaskExecutionResultDetail_VerifyStatus})
-var sTaskExecutionResultDetail_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eTaskExecutionResultDetail_ErrorCode})
-var sTaskExecutionResultDetail_ErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorDetail", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eTaskExecutionResultDetail_ErrorDetail})
-var sTaskExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskExecutionStatus, Members: &mTaskExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaskExecutionStatus})
-var sTaskExecutionStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionStatus_QUEUED})
-var sTaskExecutionStatus_CANCELLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionStatus_CANCELLING})
-var sTaskExecutionStatus_LAUNCHING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAUNCHING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionStatus_LAUNCHING})
-var sTaskExecutionStatus_PREPARING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREPARING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionStatus_PREPARING})
-var sTaskExecutionStatus_TRANSFERRING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFERRING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionStatus_TRANSFERRING})
-var sTaskExecutionStatus_VERIFYING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERIFYING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionStatus_VERIFYING})
-var sTaskExecutionStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionStatus_SUCCESS})
-var sTaskExecutionStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskExecutionStatus_ERROR})
-var sTaskFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskFilter, Members: &mTaskFilter, Type: smithy.ShapeTypeStructure, Ext: &eTaskFilter})
-var sTaskFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iTaskFilterName, Members: &mTaskFilterName, Type: smithy.ShapeTypeEnum, Ext: &eTaskFilter_Name})
-var sTaskFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &eTaskFilter_Values})
-var sTaskFilter_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeEnum, Ext: &eTaskFilter_Operator})
-var sTaskFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskFilterName, Members: &mTaskFilterName, Type: smithy.ShapeTypeEnum, Ext: &eTaskFilterName})
-var sTaskFilterName_LocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationId", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskFilterName_LocationId})
-var sTaskFilterName_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskFilterName_CreationTime})
-var s_TaskFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskFilters, Members: &m_TaskFilters, Type: smithy.ShapeTypeList, Ext: &e_TaskFilters})
-var s_TaskFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTaskFilter, Members: &mTaskFilter, Type: smithy.ShapeTypeStructure, Ext: &e_TaskFilters_member})
-var s_TaskList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskList, Members: &m_TaskList, Type: smithy.ShapeTypeList, Ext: &e_TaskList})
-var s_TaskList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTaskListEntry, Members: &mTaskListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_TaskList_member})
-var sTaskListEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskListEntry, Members: &mTaskListEntry, Type: smithy.ShapeTypeStructure, Ext: &eTaskListEntry})
-var sTaskListEntry_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_TaskArn, Type: smithy.ShapeTypeString, Ext: &eTaskListEntry_TaskArn})
-var sTaskListEntry_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTaskStatus, Members: &mTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaskListEntry_Status})
-var sTaskListEntry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTaskListEntry_Name})
-var sTaskListEntry_TaskMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskMode", ID: &iTaskMode, Members: &mTaskMode, Type: smithy.ShapeTypeEnum, Ext: &eTaskListEntry_TaskMode})
-var sTaskMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskMode, Members: &mTaskMode, Type: smithy.ShapeTypeEnum, Ext: &eTaskMode})
-var sTaskMode_BASIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskMode_BASIC})
-var sTaskMode_ENHANCED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENHANCED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskMode_ENHANCED})
-var sTaskQueueing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskQueueing, Members: &mTaskQueueing, Type: smithy.ShapeTypeEnum, Ext: &eTaskQueueing})
-var sTaskQueueing_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskQueueing_ENABLED})
-var sTaskQueueing_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskQueueing_DISABLED})
-var sTaskReportConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskReportConfig, Members: &mTaskReportConfig, Type: smithy.ShapeTypeStructure, Ext: &eTaskReportConfig})
-var sTaskReportConfig_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &iReportDestination, Members: &mReportDestination, Type: smithy.ShapeTypeStructure, Ext: &eTaskReportConfig_Destination})
-var sTaskReportConfig_OutputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputType", ID: &iReportOutputType, Members: &mReportOutputType, Type: smithy.ShapeTypeEnum, Ext: &eTaskReportConfig_OutputType})
-var sTaskReportConfig_ReportLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportLevel", ID: &iReportLevel, Members: &mReportLevel, Type: smithy.ShapeTypeEnum, Ext: &eTaskReportConfig_ReportLevel})
-var sTaskReportConfig_ObjectVersionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectVersionIds", ID: &iObjectVersionIds, Members: &mObjectVersionIds, Type: smithy.ShapeTypeEnum, Ext: &eTaskReportConfig_ObjectVersionIds})
-var sTaskReportConfig_Overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Overrides", ID: &iReportOverrides, Members: &mReportOverrides, Type: smithy.ShapeTypeStructure, Ext: &eTaskReportConfig_Overrides})
-var sTaskSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskSchedule, Members: &mTaskSchedule, Type: smithy.ShapeTypeStructure, Ext: &eTaskSchedule})
-var sTaskSchedule_ScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleExpression", ID: &i_ScheduleExpressionCron, Type: smithy.ShapeTypeString, Ext: &eTaskSchedule_ScheduleExpression})
-var sTaskSchedule_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iScheduleStatus, Members: &mScheduleStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaskSchedule_Status})
-var sTaskScheduleDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskScheduleDetails, Members: &mTaskScheduleDetails, Type: smithy.ShapeTypeStructure, Ext: &eTaskScheduleDetails})
-var sTaskScheduleDetails_StatusUpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusUpdateTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTaskScheduleDetails_StatusUpdateTime})
-var sTaskScheduleDetails_DisabledReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisabledReason", ID: &i_ScheduleDisabledReason, Type: smithy.ShapeTypeString, Ext: &eTaskScheduleDetails_DisabledReason})
-var sTaskScheduleDetails_DisabledBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisabledBy", ID: &iScheduleDisabledBy, Members: &mScheduleDisabledBy, Type: smithy.ShapeTypeEnum, Ext: &eTaskScheduleDetails_DisabledBy})
-var sTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskStatus, Members: &mTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaskStatus})
-var sTaskStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_AVAILABLE})
-var sTaskStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_CREATING})
-var sTaskStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_QUEUED})
-var sTaskStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_RUNNING})
-var sTaskStatus_UNAVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNAVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_UNAVAILABLE})
-var s_Time = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &e_Time})
-var sTransferMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransferMode, Members: &mTransferMode, Type: smithy.ShapeTypeEnum, Ext: &eTransferMode})
-var sTransferMode_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransferMode_CHANGED})
-var sTransferMode_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransferMode_ALL})
-var sUid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUid, Members: &mUid, Type: smithy.ShapeTypeEnum, Ext: &eUid})
-var sUid_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUid_NONE})
-var sUid_INT_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INT_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUid_INT_VALUE})
-var sUid_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUid_NAME})
-var sUid_BOTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUid_BOTH})
-var s_UpdatedEfsAccessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdatedEfsAccessPointArn, Type: smithy.ShapeTypeString, Ext: &e_UpdatedEfsAccessPointArn})
-var s_UpdatedEfsIamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdatedEfsIamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_UpdatedEfsIamRoleArn})
-var s_UpdateSmbDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateSmbDomain, Type: smithy.ShapeTypeString, Ext: &e_UpdateSmbDomain})
-var sVerifyMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyMode, Members: &mVerifyMode, Type: smithy.ShapeTypeEnum, Ext: &eVerifyMode})
-var sVerifyMode_POINT_IN_TIME_CONSISTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POINT_IN_TIME_CONSISTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVerifyMode_POINT_IN_TIME_CONSISTENT})
-var sVerifyMode_ONLY_FILES_TRANSFERRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONLY_FILES_TRANSFERRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVerifyMode_ONLY_FILES_TRANSFERRED})
-var sVerifyMode_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVerifyMode_NONE})
-var s_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpointId})
-var sCancelTaskExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelTaskExecutionRequest, Members: &mCancelTaskExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelTaskExecutionRequest})
-var sCancelTaskExecutionRequest_TaskExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskExecutionArn", ID: &i_TaskExecutionArn, Type: smithy.ShapeTypeString, Ext: &eCancelTaskExecutionRequest_TaskExecutionArn})
-var sCancelTaskExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelTaskExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelTaskExecutionResponse})
-var sCreateAgentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAgentRequest, Members: &mCreateAgentRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAgentRequest})
-var sCreateAgentRequest_ActivationKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationKey", ID: &i_ActivationKey, Type: smithy.ShapeTypeString, Ext: &eCreateAgentRequest_ActivationKey})
-var sCreateAgentRequest_AgentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentName", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eCreateAgentRequest_AgentName})
-var sCreateAgentRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateAgentRequest_Tags})
-var sCreateAgentRequest_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEndpointId", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eCreateAgentRequest_VpcEndpointId})
-var sCreateAgentRequest_SubnetArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetArns", ID: &i_PLSubnetArnList, Members: &m_PLSubnetArnList, Type: smithy.ShapeTypeList, Ext: &eCreateAgentRequest_SubnetArns})
-var sCreateAgentRequest_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_PLSecurityGroupArnList, Members: &m_PLSecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &eCreateAgentRequest_SecurityGroupArns})
-var sCreateAgentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAgentResponse, Members: &mCreateAgentResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAgentResponse})
-var sCreateAgentResponse_AgentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArn", ID: &i_AgentArn, Type: smithy.ShapeTypeString, Ext: &eCreateAgentResponse_AgentArn})
-var sCreateLocationAzureBlobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationAzureBlobRequest, Members: &mCreateLocationAzureBlobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationAzureBlobRequest})
-var sCreateLocationAzureBlobRequest_ContainerUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerUrl", ID: &i_AzureBlobContainerUrl, Type: smithy.ShapeTypeString, Ext: &eCreateLocationAzureBlobRequest_ContainerUrl})
-var sCreateLocationAzureBlobRequest_AuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationType", ID: &iAzureBlobAuthenticationType, Members: &mAzureBlobAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eCreateLocationAzureBlobRequest_AuthenticationType})
-var sCreateLocationAzureBlobRequest_SasConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SasConfiguration", ID: &iAzureBlobSasConfiguration, Members: &mAzureBlobSasConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationAzureBlobRequest_SasConfiguration})
-var sCreateLocationAzureBlobRequest_FederatedIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederatedIdentity", ID: &iAzureFederatedIdentityConfig, Members: &mAzureFederatedIdentityConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationAzureBlobRequest_FederatedIdentity})
-var sCreateLocationAzureBlobRequest_BlobType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlobType", ID: &iAzureBlobType, Members: &mAzureBlobType, Type: smithy.ShapeTypeEnum, Ext: &eCreateLocationAzureBlobRequest_BlobType})
-var sCreateLocationAzureBlobRequest_AccessTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessTier", ID: &iAzureAccessTier, Members: &mAzureAccessTier, Type: smithy.ShapeTypeEnum, Ext: &eCreateLocationAzureBlobRequest_AccessTier})
-var sCreateLocationAzureBlobRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_AzureBlobSubdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationAzureBlobRequest_Subdirectory})
-var sCreateLocationAzureBlobRequest_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationAzureBlobRequest_AgentArns})
-var sCreateLocationAzureBlobRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationAzureBlobRequest_Tags})
-var sCreateLocationAzureBlobRequest_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationAzureBlobRequest_CmkSecretConfig})
-var sCreateLocationAzureBlobRequest_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationAzureBlobRequest_CustomSecretConfig})
-var sCreateLocationAzureBlobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationAzureBlobResponse, Members: &mCreateLocationAzureBlobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationAzureBlobResponse})
-var sCreateLocationAzureBlobResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationAzureBlobResponse_LocationArn})
-var sCreateLocationEfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationEfsRequest, Members: &mCreateLocationEfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationEfsRequest})
-var sCreateLocationEfsRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_EfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationEfsRequest_Subdirectory})
-var sCreateLocationEfsRequest_EfsFilesystemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EfsFilesystemArn", ID: &i_EfsFilesystemArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationEfsRequest_EfsFilesystemArn})
-var sCreateLocationEfsRequest_Ec2Config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ec2Config", ID: &iEc2Config, Members: &mEc2Config, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationEfsRequest_Ec2Config})
-var sCreateLocationEfsRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationEfsRequest_Tags})
-var sCreateLocationEfsRequest_AccessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPointArn", ID: &i_EfsAccessPointArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationEfsRequest_AccessPointArn})
-var sCreateLocationEfsRequest_FileSystemAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationEfsRequest_FileSystemAccessRoleArn})
-var sCreateLocationEfsRequest_InTransitEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InTransitEncryption", ID: &iEfsInTransitEncryption, Members: &mEfsInTransitEncryption, Type: smithy.ShapeTypeEnum, Ext: &eCreateLocationEfsRequest_InTransitEncryption})
-var sCreateLocationEfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationEfsResponse, Members: &mCreateLocationEfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationEfsResponse})
-var sCreateLocationEfsResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationEfsResponse_LocationArn})
-var sCreateLocationFsxLustreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxLustreRequest, Members: &mCreateLocationFsxLustreRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxLustreRequest})
-var sCreateLocationFsxLustreRequest_FsxFilesystemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FsxFilesystemArn", ID: &i_FsxFilesystemArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxLustreRequest_FsxFilesystemArn})
-var sCreateLocationFsxLustreRequest_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_Ec2SecurityGroupArnList, Members: &m_Ec2SecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationFsxLustreRequest_SecurityGroupArns})
-var sCreateLocationFsxLustreRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_FsxLustreSubdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxLustreRequest_Subdirectory})
-var sCreateLocationFsxLustreRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationFsxLustreRequest_Tags})
-var sCreateLocationFsxLustreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxLustreResponse, Members: &mCreateLocationFsxLustreResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxLustreResponse})
-var sCreateLocationFsxLustreResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxLustreResponse_LocationArn})
-var sCreateLocationFsxOntapRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxOntapRequest, Members: &mCreateLocationFsxOntapRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxOntapRequest})
-var sCreateLocationFsxOntapRequest_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iFsxProtocol, Members: &mFsxProtocol, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxOntapRequest_Protocol})
-var sCreateLocationFsxOntapRequest_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_Ec2SecurityGroupArnList, Members: &m_Ec2SecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationFsxOntapRequest_SecurityGroupArns})
-var sCreateLocationFsxOntapRequest_StorageVirtualMachineArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageVirtualMachineArn", ID: &i_StorageVirtualMachineArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxOntapRequest_StorageVirtualMachineArn})
-var sCreateLocationFsxOntapRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_FsxOntapSubdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxOntapRequest_Subdirectory})
-var sCreateLocationFsxOntapRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationFsxOntapRequest_Tags})
-var sCreateLocationFsxOntapResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxOntapResponse, Members: &mCreateLocationFsxOntapResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxOntapResponse})
-var sCreateLocationFsxOntapResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxOntapResponse_LocationArn})
-var sCreateLocationFsxOpenZfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxOpenZfsRequest, Members: &mCreateLocationFsxOpenZfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxOpenZfsRequest})
-var sCreateLocationFsxOpenZfsRequest_FsxFilesystemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FsxFilesystemArn", ID: &i_FsxFilesystemArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxOpenZfsRequest_FsxFilesystemArn})
-var sCreateLocationFsxOpenZfsRequest_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iFsxProtocol, Members: &mFsxProtocol, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxOpenZfsRequest_Protocol})
-var sCreateLocationFsxOpenZfsRequest_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_Ec2SecurityGroupArnList, Members: &m_Ec2SecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationFsxOpenZfsRequest_SecurityGroupArns})
-var sCreateLocationFsxOpenZfsRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_FsxOpenZfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxOpenZfsRequest_Subdirectory})
-var sCreateLocationFsxOpenZfsRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationFsxOpenZfsRequest_Tags})
-var sCreateLocationFsxOpenZfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxOpenZfsResponse, Members: &mCreateLocationFsxOpenZfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxOpenZfsResponse})
-var sCreateLocationFsxOpenZfsResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxOpenZfsResponse_LocationArn})
-var sCreateLocationFsxWindowsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxWindowsRequest, Members: &mCreateLocationFsxWindowsRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxWindowsRequest})
-var sCreateLocationFsxWindowsRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_FsxWindowsSubdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxWindowsRequest_Subdirectory})
-var sCreateLocationFsxWindowsRequest_FsxFilesystemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FsxFilesystemArn", ID: &i_FsxFilesystemArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxWindowsRequest_FsxFilesystemArn})
-var sCreateLocationFsxWindowsRequest_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_Ec2SecurityGroupArnList, Members: &m_Ec2SecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationFsxWindowsRequest_SecurityGroupArns})
-var sCreateLocationFsxWindowsRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationFsxWindowsRequest_Tags})
-var sCreateLocationFsxWindowsRequest_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SmbUser, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxWindowsRequest_User})
-var sCreateLocationFsxWindowsRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_SmbDomain, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxWindowsRequest_Domain})
-var sCreateLocationFsxWindowsRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_SmbPassword, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxWindowsRequest_Password})
-var sCreateLocationFsxWindowsRequest_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxWindowsRequest_CmkSecretConfig})
-var sCreateLocationFsxWindowsRequest_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxWindowsRequest_CustomSecretConfig})
-var sCreateLocationFsxWindowsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationFsxWindowsResponse, Members: &mCreateLocationFsxWindowsResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationFsxWindowsResponse})
-var sCreateLocationFsxWindowsResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationFsxWindowsResponse_LocationArn})
-var sCreateLocationHdfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationHdfsRequest, Members: &mCreateLocationHdfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationHdfsRequest})
-var sCreateLocationHdfsRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_HdfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationHdfsRequest_Subdirectory})
-var sCreateLocationHdfsRequest_NameNodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NameNodes", ID: &i_HdfsNameNodeList, Members: &m_HdfsNameNodeList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationHdfsRequest_NameNodes})
-var sCreateLocationHdfsRequest_BlockSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockSize", ID: &i_HdfsBlockSize, Type: smithy.ShapeTypeInteger, Ext: &eCreateLocationHdfsRequest_BlockSize})
-var sCreateLocationHdfsRequest_ReplicationFactor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicationFactor", ID: &i_HdfsReplicationFactor, Type: smithy.ShapeTypeInteger, Ext: &eCreateLocationHdfsRequest_ReplicationFactor})
-var sCreateLocationHdfsRequest_KmsKeyProviderUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyProviderUri", ID: &i_KmsKeyProviderUri, Type: smithy.ShapeTypeString, Ext: &eCreateLocationHdfsRequest_KmsKeyProviderUri})
-var sCreateLocationHdfsRequest_QopConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QopConfiguration", ID: &iQopConfiguration, Members: &mQopConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationHdfsRequest_QopConfiguration})
-var sCreateLocationHdfsRequest_AuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationType", ID: &iHdfsAuthenticationType, Members: &mHdfsAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eCreateLocationHdfsRequest_AuthenticationType})
-var sCreateLocationHdfsRequest_SimpleUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SimpleUser", ID: &i_HdfsUser, Type: smithy.ShapeTypeString, Ext: &eCreateLocationHdfsRequest_SimpleUser})
-var sCreateLocationHdfsRequest_KerberosPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosPrincipal", ID: &i_KerberosPrincipal, Type: smithy.ShapeTypeString, Ext: &eCreateLocationHdfsRequest_KerberosPrincipal})
-var sCreateLocationHdfsRequest_KerberosKeytab = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosKeytab", ID: &i_KerberosKeytabFile, Type: smithy.ShapeTypeBlob, Ext: &eCreateLocationHdfsRequest_KerberosKeytab})
-var sCreateLocationHdfsRequest_KerberosKrb5Conf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosKrb5Conf", ID: &i_KerberosKrb5ConfFile, Type: smithy.ShapeTypeBlob, Ext: &eCreateLocationHdfsRequest_KerberosKrb5Conf})
-var sCreateLocationHdfsRequest_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationHdfsRequest_AgentArns})
-var sCreateLocationHdfsRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationHdfsRequest_Tags})
-var sCreateLocationHdfsRequest_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationHdfsRequest_CmkSecretConfig})
-var sCreateLocationHdfsRequest_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationHdfsRequest_CustomSecretConfig})
-var sCreateLocationHdfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationHdfsResponse, Members: &mCreateLocationHdfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationHdfsResponse})
-var sCreateLocationHdfsResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationHdfsResponse_LocationArn})
-var sCreateLocationNfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationNfsRequest, Members: &mCreateLocationNfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationNfsRequest})
-var sCreateLocationNfsRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_NfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationNfsRequest_Subdirectory})
-var sCreateLocationNfsRequest_ServerHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerHostname", ID: &i_ServerHostname, Type: smithy.ShapeTypeString, Ext: &eCreateLocationNfsRequest_ServerHostname})
-var sCreateLocationNfsRequest_OnPremConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OnPremConfig", ID: &iOnPremConfig, Members: &mOnPremConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationNfsRequest_OnPremConfig})
-var sCreateLocationNfsRequest_MountOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MountOptions", ID: &iNfsMountOptions, Members: &mNfsMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationNfsRequest_MountOptions})
-var sCreateLocationNfsRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationNfsRequest_Tags})
-var sCreateLocationNfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationNfsResponse, Members: &mCreateLocationNfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationNfsResponse})
-var sCreateLocationNfsResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationNfsResponse_LocationArn})
-var sCreateLocationObjectStorageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationObjectStorageRequest, Members: &mCreateLocationObjectStorageRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationObjectStorageRequest})
-var sCreateLocationObjectStorageRequest_ServerHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerHostname", ID: &i_ServerHostname, Type: smithy.ShapeTypeString, Ext: &eCreateLocationObjectStorageRequest_ServerHostname})
-var sCreateLocationObjectStorageRequest_ServerPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerPort", ID: &i_ObjectStorageServerPort, Type: smithy.ShapeTypeInteger, Ext: &eCreateLocationObjectStorageRequest_ServerPort})
-var sCreateLocationObjectStorageRequest_ServerProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerProtocol", ID: &iObjectStorageServerProtocol, Members: &mObjectStorageServerProtocol, Type: smithy.ShapeTypeEnum, Ext: &eCreateLocationObjectStorageRequest_ServerProtocol})
-var sCreateLocationObjectStorageRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_S3Subdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationObjectStorageRequest_Subdirectory})
-var sCreateLocationObjectStorageRequest_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketName", ID: &i_ObjectStorageBucketName, Type: smithy.ShapeTypeString, Ext: &eCreateLocationObjectStorageRequest_BucketName})
-var sCreateLocationObjectStorageRequest_AccessKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessKey", ID: &i_ObjectStorageAccessKey, Type: smithy.ShapeTypeString, Ext: &eCreateLocationObjectStorageRequest_AccessKey})
-var sCreateLocationObjectStorageRequest_SecretKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretKey", ID: &i_ObjectStorageSecretKey, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eCreateLocationObjectStorageRequest_SecretKey})
-var sCreateLocationObjectStorageRequest_FederatedIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederatedIdentity", ID: &iObjectStorageFederatedIdentityConfig, Members: &mObjectStorageFederatedIdentityConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationObjectStorageRequest_FederatedIdentity})
-var sCreateLocationObjectStorageRequest_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationObjectStorageRequest_AgentArns})
-var sCreateLocationObjectStorageRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationObjectStorageRequest_Tags})
-var sCreateLocationObjectStorageRequest_ServerCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerCertificate", ID: &i_ObjectStorageCertificate, Type: smithy.ShapeTypeBlob, Ext: &eCreateLocationObjectStorageRequest_ServerCertificate})
-var sCreateLocationObjectStorageRequest_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationObjectStorageRequest_CmkSecretConfig})
-var sCreateLocationObjectStorageRequest_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationObjectStorageRequest_CustomSecretConfig})
-var sCreateLocationObjectStorageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationObjectStorageResponse, Members: &mCreateLocationObjectStorageResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationObjectStorageResponse})
-var sCreateLocationObjectStorageResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationObjectStorageResponse_LocationArn})
-var sCreateLocationS3Request = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationS3Request, Members: &mCreateLocationS3Request, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationS3Request})
-var sCreateLocationS3Request_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_S3Subdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationS3Request_Subdirectory})
-var sCreateLocationS3Request_S3BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketArn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationS3Request_S3BucketArn})
-var sCreateLocationS3Request_S3StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3StorageClass", ID: &iS3StorageClass, Members: &mS3StorageClass, Type: smithy.ShapeTypeEnum, Ext: &eCreateLocationS3Request_S3StorageClass})
-var sCreateLocationS3Request_S3Config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Config", ID: &iS3Config, Members: &mS3Config, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationS3Request_S3Config})
-var sCreateLocationS3Request_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationS3Request_AgentArns})
-var sCreateLocationS3Request_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationS3Request_Tags})
-var sCreateLocationS3Response = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationS3Response, Members: &mCreateLocationS3Response, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationS3Response})
-var sCreateLocationS3Response_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationS3Response_LocationArn})
-var sCreateLocationSmbRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationSmbRequest, Members: &mCreateLocationSmbRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationSmbRequest})
-var sCreateLocationSmbRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_SmbSubdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateLocationSmbRequest_Subdirectory})
-var sCreateLocationSmbRequest_ServerHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerHostname", ID: &i_ServerHostname, Type: smithy.ShapeTypeString, Ext: &eCreateLocationSmbRequest_ServerHostname})
-var sCreateLocationSmbRequest_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SmbUser, Type: smithy.ShapeTypeString, Ext: &eCreateLocationSmbRequest_User})
-var sCreateLocationSmbRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_SmbDomain, Type: smithy.ShapeTypeString, Ext: &eCreateLocationSmbRequest_Domain})
-var sCreateLocationSmbRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_SmbPassword, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eCreateLocationSmbRequest_Password})
-var sCreateLocationSmbRequest_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationSmbRequest_CmkSecretConfig})
-var sCreateLocationSmbRequest_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationSmbRequest_CustomSecretConfig})
-var sCreateLocationSmbRequest_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationSmbRequest_AgentArns})
-var sCreateLocationSmbRequest_MountOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MountOptions", ID: &iSmbMountOptions, Members: &mSmbMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationSmbRequest_MountOptions})
-var sCreateLocationSmbRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationSmbRequest_Tags})
-var sCreateLocationSmbRequest_AuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationType", ID: &iSmbAuthenticationType, Members: &mSmbAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eCreateLocationSmbRequest_AuthenticationType})
-var sCreateLocationSmbRequest_DnsIpAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpAddresses", ID: &i_DnsIpList, Members: &m_DnsIpList, Type: smithy.ShapeTypeList, Ext: &eCreateLocationSmbRequest_DnsIpAddresses})
-var sCreateLocationSmbRequest_KerberosPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosPrincipal", ID: &i_KerberosPrincipal, Type: smithy.ShapeTypeString, Ext: &eCreateLocationSmbRequest_KerberosPrincipal})
-var sCreateLocationSmbRequest_KerberosKeytab = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosKeytab", ID: &i_KerberosKeytabFile, Type: smithy.ShapeTypeBlob, Ext: &eCreateLocationSmbRequest_KerberosKeytab})
-var sCreateLocationSmbRequest_KerberosKrb5Conf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosKrb5Conf", ID: &i_KerberosKrb5ConfFile, Type: smithy.ShapeTypeBlob, Ext: &eCreateLocationSmbRequest_KerberosKrb5Conf})
-var sCreateLocationSmbResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLocationSmbResponse, Members: &mCreateLocationSmbResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLocationSmbResponse})
-var sCreateLocationSmbResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLocationSmbResponse_LocationArn})
-var sCreateTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTaskRequest, Members: &mCreateTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTaskRequest})
-var sCreateTaskRequest_SourceLocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateTaskRequest_SourceLocationArn})
-var sCreateTaskRequest_DestinationLocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationLocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eCreateTaskRequest_DestinationLocationArn})
-var sCreateTaskRequest_CloudWatchLogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &eCreateTaskRequest_CloudWatchLogGroupArn})
-var sCreateTaskRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eCreateTaskRequest_Name})
-var sCreateTaskRequest_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iOptions, Members: &mOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateTaskRequest_Options})
-var sCreateTaskRequest_Excludes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Excludes", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eCreateTaskRequest_Excludes})
-var sCreateTaskRequest_Schedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schedule", ID: &iTaskSchedule, Members: &mTaskSchedule, Type: smithy.ShapeTypeStructure, Ext: &eCreateTaskRequest_Schedule})
-var sCreateTaskRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateTaskRequest_Tags})
-var sCreateTaskRequest_Includes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Includes", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eCreateTaskRequest_Includes})
-var sCreateTaskRequest_ManifestConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestConfig", ID: &iManifestConfig, Members: &mManifestConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateTaskRequest_ManifestConfig})
-var sCreateTaskRequest_TaskReportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskReportConfig", ID: &iTaskReportConfig, Members: &mTaskReportConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateTaskRequest_TaskReportConfig})
-var sCreateTaskRequest_TaskMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskMode", ID: &iTaskMode, Members: &mTaskMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateTaskRequest_TaskMode})
-var sCreateTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTaskResponse, Members: &mCreateTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTaskResponse})
-var sCreateTaskResponse_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_TaskArn, Type: smithy.ShapeTypeString, Ext: &eCreateTaskResponse_TaskArn})
-var sDeleteAgentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAgentRequest, Members: &mDeleteAgentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAgentRequest})
-var sDeleteAgentRequest_AgentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArn", ID: &i_AgentArn, Type: smithy.ShapeTypeString, Ext: &eDeleteAgentRequest_AgentArn})
-var sDeleteAgentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAgentResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAgentResponse})
-var sDeleteLocationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLocationRequest, Members: &mDeleteLocationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLocationRequest})
-var sDeleteLocationRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteLocationRequest_LocationArn})
-var sDeleteLocationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLocationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLocationResponse})
-var sDeleteTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTaskRequest, Members: &mDeleteTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTaskRequest})
-var sDeleteTaskRequest_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_TaskArn, Type: smithy.ShapeTypeString, Ext: &eDeleteTaskRequest_TaskArn})
-var sDeleteTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTaskResponse})
-var sDescribeAgentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAgentRequest, Members: &mDescribeAgentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAgentRequest})
-var sDescribeAgentRequest_AgentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArn", ID: &i_AgentArn, Type: smithy.ShapeTypeString, Ext: &eDescribeAgentRequest_AgentArn})
-var sDescribeAgentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAgentResponse, Members: &mDescribeAgentResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAgentResponse})
-var sDescribeAgentResponse_AgentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArn", ID: &i_AgentArn, Type: smithy.ShapeTypeString, Ext: &eDescribeAgentResponse_AgentArn})
-var sDescribeAgentResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eDescribeAgentResponse_Name})
-var sDescribeAgentResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAgentStatus, Members: &mAgentStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeAgentResponse_Status})
-var sDescribeAgentResponse_LastConnectionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastConnectionTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeAgentResponse_LastConnectionTime})
-var sDescribeAgentResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeAgentResponse_CreationTime})
-var sDescribeAgentResponse_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeAgentResponse_EndpointType})
-var sDescribeAgentResponse_PrivateLinkConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateLinkConfig", ID: &iPrivateLinkConfig, Members: &mPrivateLinkConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAgentResponse_PrivateLinkConfig})
-var sDescribeAgentResponse_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAgentResponse_Platform})
-var sDescribeLocationAzureBlobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationAzureBlobRequest, Members: &mDescribeLocationAzureBlobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationAzureBlobRequest})
-var sDescribeLocationAzureBlobRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationAzureBlobRequest_LocationArn})
-var sDescribeLocationAzureBlobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationAzureBlobResponse, Members: &mDescribeLocationAzureBlobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationAzureBlobResponse})
-var sDescribeLocationAzureBlobResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationAzureBlobResponse_LocationArn})
-var sDescribeLocationAzureBlobResponse_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationAzureBlobResponse_LocationUri})
-var sDescribeLocationAzureBlobResponse_AuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationType", ID: &iAzureBlobAuthenticationType, Members: &mAzureBlobAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeLocationAzureBlobResponse_AuthenticationType})
-var sDescribeLocationAzureBlobResponse_FederatedIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederatedIdentity", ID: &iAzureFederatedIdentityConfig, Members: &mAzureFederatedIdentityConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationAzureBlobResponse_FederatedIdentity})
-var sDescribeLocationAzureBlobResponse_BlobType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlobType", ID: &iAzureBlobType, Members: &mAzureBlobType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeLocationAzureBlobResponse_BlobType})
-var sDescribeLocationAzureBlobResponse_AccessTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessTier", ID: &iAzureAccessTier, Members: &mAzureAccessTier, Type: smithy.ShapeTypeEnum, Ext: &eDescribeLocationAzureBlobResponse_AccessTier})
-var sDescribeLocationAzureBlobResponse_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationAzureBlobResponse_AgentArns})
-var sDescribeLocationAzureBlobResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationAzureBlobResponse_CreationTime})
-var sDescribeLocationAzureBlobResponse_ManagedSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedSecretConfig", ID: &iManagedSecretConfig, Members: &mManagedSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationAzureBlobResponse_ManagedSecretConfig})
-var sDescribeLocationAzureBlobResponse_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationAzureBlobResponse_CmkSecretConfig})
-var sDescribeLocationAzureBlobResponse_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationAzureBlobResponse_CustomSecretConfig})
-var sDescribeLocationEfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationEfsRequest, Members: &mDescribeLocationEfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationEfsRequest})
-var sDescribeLocationEfsRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationEfsRequest_LocationArn})
-var sDescribeLocationEfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationEfsResponse, Members: &mDescribeLocationEfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationEfsResponse})
-var sDescribeLocationEfsResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationEfsResponse_LocationArn})
-var sDescribeLocationEfsResponse_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationEfsResponse_LocationUri})
-var sDescribeLocationEfsResponse_Ec2Config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ec2Config", ID: &iEc2Config, Members: &mEc2Config, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationEfsResponse_Ec2Config})
-var sDescribeLocationEfsResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationEfsResponse_CreationTime})
-var sDescribeLocationEfsResponse_AccessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPointArn", ID: &i_EfsAccessPointArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationEfsResponse_AccessPointArn})
-var sDescribeLocationEfsResponse_FileSystemAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationEfsResponse_FileSystemAccessRoleArn})
-var sDescribeLocationEfsResponse_InTransitEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InTransitEncryption", ID: &iEfsInTransitEncryption, Members: &mEfsInTransitEncryption, Type: smithy.ShapeTypeEnum, Ext: &eDescribeLocationEfsResponse_InTransitEncryption})
-var sDescribeLocationFsxLustreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxLustreRequest, Members: &mDescribeLocationFsxLustreRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxLustreRequest})
-var sDescribeLocationFsxLustreRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxLustreRequest_LocationArn})
-var sDescribeLocationFsxLustreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxLustreResponse, Members: &mDescribeLocationFsxLustreResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxLustreResponse})
-var sDescribeLocationFsxLustreResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxLustreResponse_LocationArn})
-var sDescribeLocationFsxLustreResponse_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxLustreResponse_LocationUri})
-var sDescribeLocationFsxLustreResponse_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_Ec2SecurityGroupArnList, Members: &m_Ec2SecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationFsxLustreResponse_SecurityGroupArns})
-var sDescribeLocationFsxLustreResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationFsxLustreResponse_CreationTime})
-var sDescribeLocationFsxOntapRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxOntapRequest, Members: &mDescribeLocationFsxOntapRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxOntapRequest})
-var sDescribeLocationFsxOntapRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxOntapRequest_LocationArn})
-var sDescribeLocationFsxOntapResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxOntapResponse, Members: &mDescribeLocationFsxOntapResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxOntapResponse})
-var sDescribeLocationFsxOntapResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationFsxOntapResponse_CreationTime})
-var sDescribeLocationFsxOntapResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxOntapResponse_LocationArn})
-var sDescribeLocationFsxOntapResponse_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxOntapResponse_LocationUri})
-var sDescribeLocationFsxOntapResponse_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iFsxProtocol, Members: &mFsxProtocol, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxOntapResponse_Protocol})
-var sDescribeLocationFsxOntapResponse_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_Ec2SecurityGroupArnList, Members: &m_Ec2SecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationFsxOntapResponse_SecurityGroupArns})
-var sDescribeLocationFsxOntapResponse_StorageVirtualMachineArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageVirtualMachineArn", ID: &i_StorageVirtualMachineArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxOntapResponse_StorageVirtualMachineArn})
-var sDescribeLocationFsxOntapResponse_FsxFilesystemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FsxFilesystemArn", ID: &i_FsxFilesystemArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxOntapResponse_FsxFilesystemArn})
-var sDescribeLocationFsxOpenZfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxOpenZfsRequest, Members: &mDescribeLocationFsxOpenZfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxOpenZfsRequest})
-var sDescribeLocationFsxOpenZfsRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxOpenZfsRequest_LocationArn})
-var sDescribeLocationFsxOpenZfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxOpenZfsResponse, Members: &mDescribeLocationFsxOpenZfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxOpenZfsResponse})
-var sDescribeLocationFsxOpenZfsResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxOpenZfsResponse_LocationArn})
-var sDescribeLocationFsxOpenZfsResponse_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxOpenZfsResponse_LocationUri})
-var sDescribeLocationFsxOpenZfsResponse_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_Ec2SecurityGroupArnList, Members: &m_Ec2SecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationFsxOpenZfsResponse_SecurityGroupArns})
-var sDescribeLocationFsxOpenZfsResponse_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iFsxProtocol, Members: &mFsxProtocol, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxOpenZfsResponse_Protocol})
-var sDescribeLocationFsxOpenZfsResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationFsxOpenZfsResponse_CreationTime})
-var sDescribeLocationFsxWindowsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxWindowsRequest, Members: &mDescribeLocationFsxWindowsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxWindowsRequest})
-var sDescribeLocationFsxWindowsRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxWindowsRequest_LocationArn})
-var sDescribeLocationFsxWindowsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationFsxWindowsResponse, Members: &mDescribeLocationFsxWindowsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxWindowsResponse})
-var sDescribeLocationFsxWindowsResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxWindowsResponse_LocationArn})
-var sDescribeLocationFsxWindowsResponse_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxWindowsResponse_LocationUri})
-var sDescribeLocationFsxWindowsResponse_SecurityGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupArns", ID: &i_Ec2SecurityGroupArnList, Members: &m_Ec2SecurityGroupArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationFsxWindowsResponse_SecurityGroupArns})
-var sDescribeLocationFsxWindowsResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationFsxWindowsResponse_CreationTime})
-var sDescribeLocationFsxWindowsResponse_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SmbUser, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxWindowsResponse_User})
-var sDescribeLocationFsxWindowsResponse_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_SmbDomain, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationFsxWindowsResponse_Domain})
-var sDescribeLocationFsxWindowsResponse_ManagedSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedSecretConfig", ID: &iManagedSecretConfig, Members: &mManagedSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxWindowsResponse_ManagedSecretConfig})
-var sDescribeLocationFsxWindowsResponse_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxWindowsResponse_CmkSecretConfig})
-var sDescribeLocationFsxWindowsResponse_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationFsxWindowsResponse_CustomSecretConfig})
-var sDescribeLocationHdfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationHdfsRequest, Members: &mDescribeLocationHdfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationHdfsRequest})
-var sDescribeLocationHdfsRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationHdfsRequest_LocationArn})
-var sDescribeLocationHdfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationHdfsResponse, Members: &mDescribeLocationHdfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationHdfsResponse})
-var sDescribeLocationHdfsResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationHdfsResponse_LocationArn})
-var sDescribeLocationHdfsResponse_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationHdfsResponse_LocationUri})
-var sDescribeLocationHdfsResponse_NameNodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NameNodes", ID: &i_HdfsNameNodeList, Members: &m_HdfsNameNodeList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationHdfsResponse_NameNodes})
-var sDescribeLocationHdfsResponse_BlockSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockSize", ID: &i_HdfsBlockSize, Type: smithy.ShapeTypeInteger, Ext: &eDescribeLocationHdfsResponse_BlockSize})
-var sDescribeLocationHdfsResponse_ReplicationFactor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicationFactor", ID: &i_HdfsReplicationFactor, Type: smithy.ShapeTypeInteger, Ext: &eDescribeLocationHdfsResponse_ReplicationFactor})
-var sDescribeLocationHdfsResponse_KmsKeyProviderUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyProviderUri", ID: &i_KmsKeyProviderUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationHdfsResponse_KmsKeyProviderUri})
-var sDescribeLocationHdfsResponse_QopConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QopConfiguration", ID: &iQopConfiguration, Members: &mQopConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationHdfsResponse_QopConfiguration})
-var sDescribeLocationHdfsResponse_AuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationType", ID: &iHdfsAuthenticationType, Members: &mHdfsAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeLocationHdfsResponse_AuthenticationType})
-var sDescribeLocationHdfsResponse_SimpleUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SimpleUser", ID: &i_HdfsUser, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationHdfsResponse_SimpleUser})
-var sDescribeLocationHdfsResponse_KerberosPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosPrincipal", ID: &i_KerberosPrincipal, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationHdfsResponse_KerberosPrincipal})
-var sDescribeLocationHdfsResponse_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationHdfsResponse_AgentArns})
-var sDescribeLocationHdfsResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationHdfsResponse_CreationTime})
-var sDescribeLocationHdfsResponse_ManagedSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedSecretConfig", ID: &iManagedSecretConfig, Members: &mManagedSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationHdfsResponse_ManagedSecretConfig})
-var sDescribeLocationHdfsResponse_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationHdfsResponse_CmkSecretConfig})
-var sDescribeLocationHdfsResponse_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationHdfsResponse_CustomSecretConfig})
-var sDescribeLocationNfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationNfsRequest, Members: &mDescribeLocationNfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationNfsRequest})
-var sDescribeLocationNfsRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationNfsRequest_LocationArn})
-var sDescribeLocationNfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationNfsResponse, Members: &mDescribeLocationNfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationNfsResponse})
-var sDescribeLocationNfsResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationNfsResponse_LocationArn})
-var sDescribeLocationNfsResponse_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationNfsResponse_LocationUri})
-var sDescribeLocationNfsResponse_OnPremConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OnPremConfig", ID: &iOnPremConfig, Members: &mOnPremConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationNfsResponse_OnPremConfig})
-var sDescribeLocationNfsResponse_MountOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MountOptions", ID: &iNfsMountOptions, Members: &mNfsMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationNfsResponse_MountOptions})
-var sDescribeLocationNfsResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationNfsResponse_CreationTime})
-var sDescribeLocationObjectStorageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationObjectStorageRequest, Members: &mDescribeLocationObjectStorageRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationObjectStorageRequest})
-var sDescribeLocationObjectStorageRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationObjectStorageRequest_LocationArn})
-var sDescribeLocationObjectStorageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationObjectStorageResponse, Members: &mDescribeLocationObjectStorageResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationObjectStorageResponse})
-var sDescribeLocationObjectStorageResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationObjectStorageResponse_LocationArn})
-var sDescribeLocationObjectStorageResponse_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationObjectStorageResponse_LocationUri})
-var sDescribeLocationObjectStorageResponse_AccessKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessKey", ID: &i_ObjectStorageAccessKey, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationObjectStorageResponse_AccessKey})
-var sDescribeLocationObjectStorageResponse_FederatedIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederatedIdentity", ID: &iObjectStorageFederatedIdentityConfig, Members: &mObjectStorageFederatedIdentityConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationObjectStorageResponse_FederatedIdentity})
-var sDescribeLocationObjectStorageResponse_ServerPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerPort", ID: &i_ObjectStorageServerPort, Type: smithy.ShapeTypeInteger, Ext: &eDescribeLocationObjectStorageResponse_ServerPort})
-var sDescribeLocationObjectStorageResponse_ServerProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerProtocol", ID: &iObjectStorageServerProtocol, Members: &mObjectStorageServerProtocol, Type: smithy.ShapeTypeEnum, Ext: &eDescribeLocationObjectStorageResponse_ServerProtocol})
-var sDescribeLocationObjectStorageResponse_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationObjectStorageResponse_AgentArns})
-var sDescribeLocationObjectStorageResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationObjectStorageResponse_CreationTime})
-var sDescribeLocationObjectStorageResponse_ServerCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerCertificate", ID: &i_ObjectStorageCertificate, Type: smithy.ShapeTypeBlob, Ext: &eDescribeLocationObjectStorageResponse_ServerCertificate})
-var sDescribeLocationObjectStorageResponse_ManagedSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedSecretConfig", ID: &iManagedSecretConfig, Members: &mManagedSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationObjectStorageResponse_ManagedSecretConfig})
-var sDescribeLocationObjectStorageResponse_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationObjectStorageResponse_CmkSecretConfig})
-var sDescribeLocationObjectStorageResponse_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationObjectStorageResponse_CustomSecretConfig})
-var sDescribeLocationS3Request = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationS3Request, Members: &mDescribeLocationS3Request, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationS3Request})
-var sDescribeLocationS3Request_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationS3Request_LocationArn})
-var sDescribeLocationS3Response = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationS3Response, Members: &mDescribeLocationS3Response, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationS3Response})
-var sDescribeLocationS3Response_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationS3Response_LocationArn})
-var sDescribeLocationS3Response_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationS3Response_LocationUri})
-var sDescribeLocationS3Response_S3StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3StorageClass", ID: &iS3StorageClass, Members: &mS3StorageClass, Type: smithy.ShapeTypeEnum, Ext: &eDescribeLocationS3Response_S3StorageClass})
-var sDescribeLocationS3Response_S3Config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Config", ID: &iS3Config, Members: &mS3Config, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationS3Response_S3Config})
-var sDescribeLocationS3Response_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationS3Response_AgentArns})
-var sDescribeLocationS3Response_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationS3Response_CreationTime})
-var sDescribeLocationSmbRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationSmbRequest, Members: &mDescribeLocationSmbRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationSmbRequest})
-var sDescribeLocationSmbRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationSmbRequest_LocationArn})
-var sDescribeLocationSmbResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLocationSmbResponse, Members: &mDescribeLocationSmbResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationSmbResponse})
-var sDescribeLocationSmbResponse_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationSmbResponse_LocationArn})
-var sDescribeLocationSmbResponse_LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationUri", ID: &i_LocationUri, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationSmbResponse_LocationUri})
-var sDescribeLocationSmbResponse_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationSmbResponse_AgentArns})
-var sDescribeLocationSmbResponse_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SmbUser, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationSmbResponse_User})
-var sDescribeLocationSmbResponse_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_SmbDomain, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationSmbResponse_Domain})
-var sDescribeLocationSmbResponse_MountOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MountOptions", ID: &iSmbMountOptions, Members: &mSmbMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationSmbResponse_MountOptions})
-var sDescribeLocationSmbResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeLocationSmbResponse_CreationTime})
-var sDescribeLocationSmbResponse_DnsIpAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpAddresses", ID: &i_DnsIpList, Members: &m_DnsIpList, Type: smithy.ShapeTypeList, Ext: &eDescribeLocationSmbResponse_DnsIpAddresses})
-var sDescribeLocationSmbResponse_KerberosPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosPrincipal", ID: &i_KerberosPrincipal, Type: smithy.ShapeTypeString, Ext: &eDescribeLocationSmbResponse_KerberosPrincipal})
-var sDescribeLocationSmbResponse_AuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationType", ID: &iSmbAuthenticationType, Members: &mSmbAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeLocationSmbResponse_AuthenticationType})
-var sDescribeLocationSmbResponse_ManagedSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedSecretConfig", ID: &iManagedSecretConfig, Members: &mManagedSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationSmbResponse_ManagedSecretConfig})
-var sDescribeLocationSmbResponse_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationSmbResponse_CmkSecretConfig})
-var sDescribeLocationSmbResponse_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLocationSmbResponse_CustomSecretConfig})
-var sDescribeTaskExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTaskExecutionRequest, Members: &mDescribeTaskExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionRequest})
-var sDescribeTaskExecutionRequest_TaskExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskExecutionArn", ID: &i_TaskExecutionArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskExecutionRequest_TaskExecutionArn})
-var sDescribeTaskExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTaskExecutionResponse, Members: &mDescribeTaskExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionResponse})
-var sDescribeTaskExecutionResponse_TaskExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskExecutionArn", ID: &i_TaskExecutionArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskExecutionResponse_TaskExecutionArn})
-var sDescribeTaskExecutionResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTaskExecutionStatus, Members: &mTaskExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeTaskExecutionResponse_Status})
-var sDescribeTaskExecutionResponse_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iOptions, Members: &mOptions, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionResponse_Options})
-var sDescribeTaskExecutionResponse_Excludes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Excludes", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eDescribeTaskExecutionResponse_Excludes})
-var sDescribeTaskExecutionResponse_Includes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Includes", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eDescribeTaskExecutionResponse_Includes})
-var sDescribeTaskExecutionResponse_ManifestConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestConfig", ID: &iManifestConfig, Members: &mManifestConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionResponse_ManifestConfig})
-var sDescribeTaskExecutionResponse_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeTaskExecutionResponse_StartTime})
-var sDescribeTaskExecutionResponse_EstimatedFilesToTransfer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedFilesToTransfer", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_EstimatedFilesToTransfer})
-var sDescribeTaskExecutionResponse_EstimatedBytesToTransfer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedBytesToTransfer", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_EstimatedBytesToTransfer})
-var sDescribeTaskExecutionResponse_FilesTransferred = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilesTransferred", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_FilesTransferred})
-var sDescribeTaskExecutionResponse_BytesWritten = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BytesWritten", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_BytesWritten})
-var sDescribeTaskExecutionResponse_BytesTransferred = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BytesTransferred", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_BytesTransferred})
-var sDescribeTaskExecutionResponse_BytesCompressed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BytesCompressed", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_BytesCompressed})
-var sDescribeTaskExecutionResponse_Result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Result", ID: &iTaskExecutionResultDetail, Members: &mTaskExecutionResultDetail, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionResponse_Result})
-var sDescribeTaskExecutionResponse_TaskReportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskReportConfig", ID: &iTaskReportConfig, Members: &mTaskReportConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionResponse_TaskReportConfig})
-var sDescribeTaskExecutionResponse_FilesDeleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilesDeleted", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_FilesDeleted})
-var sDescribeTaskExecutionResponse_FilesSkipped = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilesSkipped", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_FilesSkipped})
-var sDescribeTaskExecutionResponse_FilesVerified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilesVerified", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_FilesVerified})
-var sDescribeTaskExecutionResponse_ReportResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportResult", ID: &iReportResult, Members: &mReportResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionResponse_ReportResult})
-var sDescribeTaskExecutionResponse_EstimatedFilesToDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedFilesToDelete", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_EstimatedFilesToDelete})
-var sDescribeTaskExecutionResponse_TaskMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskMode", ID: &iTaskMode, Members: &mTaskMode, Type: smithy.ShapeTypeEnum, Ext: &eDescribeTaskExecutionResponse_TaskMode})
-var sDescribeTaskExecutionResponse_FilesPrepared = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilesPrepared", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_FilesPrepared})
-var sDescribeTaskExecutionResponse_FilesListed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilesListed", ID: &iTaskExecutionFilesListedDetail, Members: &mTaskExecutionFilesListedDetail, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionResponse_FilesListed})
-var sDescribeTaskExecutionResponse_FilesFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilesFailed", ID: &iTaskExecutionFilesFailedDetail, Members: &mTaskExecutionFilesFailedDetail, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionResponse_FilesFailed})
-var sDescribeTaskExecutionResponse_EstimatedFoldersToDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedFoldersToDelete", ID: &i_ItemCount, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_EstimatedFoldersToDelete})
-var sDescribeTaskExecutionResponse_EstimatedFoldersToTransfer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedFoldersToTransfer", ID: &i_ItemCount, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_EstimatedFoldersToTransfer})
-var sDescribeTaskExecutionResponse_FoldersSkipped = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoldersSkipped", ID: &i_ItemCount, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_FoldersSkipped})
-var sDescribeTaskExecutionResponse_FoldersPrepared = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoldersPrepared", ID: &i_ItemCount, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_FoldersPrepared})
-var sDescribeTaskExecutionResponse_FoldersTransferred = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoldersTransferred", ID: &i_ItemCount, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_FoldersTransferred})
-var sDescribeTaskExecutionResponse_FoldersVerified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoldersVerified", ID: &i_ItemCount, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_FoldersVerified})
-var sDescribeTaskExecutionResponse_FoldersDeleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoldersDeleted", ID: &i_ItemCount, Type: smithy.ShapeTypeLong, Ext: &eDescribeTaskExecutionResponse_FoldersDeleted})
-var sDescribeTaskExecutionResponse_FoldersListed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoldersListed", ID: &iTaskExecutionFoldersListedDetail, Members: &mTaskExecutionFoldersListedDetail, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionResponse_FoldersListed})
-var sDescribeTaskExecutionResponse_FoldersFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoldersFailed", ID: &iTaskExecutionFoldersFailedDetail, Members: &mTaskExecutionFoldersFailedDetail, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskExecutionResponse_FoldersFailed})
-var sDescribeTaskExecutionResponse_LaunchTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LaunchTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeTaskExecutionResponse_LaunchTime})
-var sDescribeTaskExecutionResponse_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeTaskExecutionResponse_EndTime})
-var sDescribeTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTaskRequest, Members: &mDescribeTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskRequest})
-var sDescribeTaskRequest_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_TaskArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskRequest_TaskArn})
-var sDescribeTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTaskResponse, Members: &mDescribeTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskResponse})
-var sDescribeTaskResponse_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_TaskArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskResponse_TaskArn})
-var sDescribeTaskResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTaskStatus, Members: &mTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeTaskResponse_Status})
-var sDescribeTaskResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskResponse_Name})
-var sDescribeTaskResponse_CurrentTaskExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentTaskExecutionArn", ID: &i_TaskExecutionArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskResponse_CurrentTaskExecutionArn})
-var sDescribeTaskResponse_SourceLocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskResponse_SourceLocationArn})
-var sDescribeTaskResponse_DestinationLocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationLocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskResponse_DestinationLocationArn})
-var sDescribeTaskResponse_CloudWatchLogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskResponse_CloudWatchLogGroupArn})
-var sDescribeTaskResponse_SourceNetworkInterfaceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceNetworkInterfaceArns", ID: &i_SourceNetworkInterfaceArns, Members: &m_SourceNetworkInterfaceArns, Type: smithy.ShapeTypeList, Ext: &eDescribeTaskResponse_SourceNetworkInterfaceArns})
-var sDescribeTaskResponse_DestinationNetworkInterfaceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationNetworkInterfaceArns", ID: &i_DestinationNetworkInterfaceArns, Members: &m_DestinationNetworkInterfaceArns, Type: smithy.ShapeTypeList, Ext: &eDescribeTaskResponse_DestinationNetworkInterfaceArns})
-var sDescribeTaskResponse_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iOptions, Members: &mOptions, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskResponse_Options})
-var sDescribeTaskResponse_Excludes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Excludes", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eDescribeTaskResponse_Excludes})
-var sDescribeTaskResponse_Schedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schedule", ID: &iTaskSchedule, Members: &mTaskSchedule, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskResponse_Schedule})
-var sDescribeTaskResponse_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskResponse_ErrorCode})
-var sDescribeTaskResponse_ErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorDetail", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDescribeTaskResponse_ErrorDetail})
-var sDescribeTaskResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeTaskResponse_CreationTime})
-var sDescribeTaskResponse_Includes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Includes", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eDescribeTaskResponse_Includes})
-var sDescribeTaskResponse_ManifestConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestConfig", ID: &iManifestConfig, Members: &mManifestConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskResponse_ManifestConfig})
-var sDescribeTaskResponse_TaskReportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskReportConfig", ID: &iTaskReportConfig, Members: &mTaskReportConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskResponse_TaskReportConfig})
-var sDescribeTaskResponse_ScheduleDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleDetails", ID: &iTaskScheduleDetails, Members: &mTaskScheduleDetails, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTaskResponse_ScheduleDetails})
-var sDescribeTaskResponse_TaskMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskMode", ID: &iTaskMode, Members: &mTaskMode, Type: smithy.ShapeTypeEnum, Ext: &eDescribeTaskResponse_TaskMode})
-var sListAgentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAgentsRequest, Members: &mListAgentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAgentsRequest})
-var sListAgentsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAgentsRequest_MaxResults})
-var sListAgentsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAgentsRequest_NextToken})
-var sListAgentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAgentsResponse, Members: &mListAgentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAgentsResponse})
-var sListAgentsResponse_Agents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Agents", ID: &i_AgentList, Members: &m_AgentList, Type: smithy.ShapeTypeList, Ext: &eListAgentsResponse_Agents})
-var sListAgentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAgentsResponse_NextToken})
-var sListLocationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLocationsRequest, Members: &mListLocationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLocationsRequest})
-var sListLocationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListLocationsRequest_MaxResults})
-var sListLocationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLocationsRequest_NextToken})
-var sListLocationsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_LocationFilters, Members: &m_LocationFilters, Type: smithy.ShapeTypeList, Ext: &eListLocationsRequest_Filters})
-var sListLocationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLocationsResponse, Members: &mListLocationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLocationsResponse})
-var sListLocationsResponse_Locations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locations", ID: &i_LocationList, Members: &m_LocationList, Type: smithy.ShapeTypeList, Ext: &eListLocationsResponse_Locations})
-var sListLocationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLocationsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceRequest_MaxResults})
-var sListTagsForResourceRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_NextToken})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_OutputTagList, Members: &m_OutputTagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListTagsForResourceResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_NextToken})
-var sListTaskExecutionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTaskExecutionsRequest, Members: &mListTaskExecutionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTaskExecutionsRequest})
-var sListTaskExecutionsRequest_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_TaskArn, Type: smithy.ShapeTypeString, Ext: &eListTaskExecutionsRequest_TaskArn})
-var sListTaskExecutionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTaskExecutionsRequest_MaxResults})
-var sListTaskExecutionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTaskExecutionsRequest_NextToken})
-var sListTaskExecutionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTaskExecutionsResponse, Members: &mListTaskExecutionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTaskExecutionsResponse})
-var sListTaskExecutionsResponse_TaskExecutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskExecutions", ID: &i_TaskExecutionList, Members: &m_TaskExecutionList, Type: smithy.ShapeTypeList, Ext: &eListTaskExecutionsResponse_TaskExecutions})
-var sListTaskExecutionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTaskExecutionsResponse_NextToken})
-var sListTasksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTasksRequest, Members: &mListTasksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTasksRequest})
-var sListTasksRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTasksRequest_MaxResults})
-var sListTasksRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTasksRequest_NextToken})
-var sListTasksRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_TaskFilters, Members: &m_TaskFilters, Type: smithy.ShapeTypeList, Ext: &eListTasksRequest_Filters})
-var sListTasksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTasksResponse, Members: &mListTasksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTasksResponse})
-var sListTasksResponse_Tasks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tasks", ID: &i_TaskList, Members: &m_TaskList, Type: smithy.ShapeTypeList, Ext: &eListTasksResponse_Tasks})
-var sListTasksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTasksResponse_NextToken})
-var sStartTaskExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTaskExecutionRequest, Members: &mStartTaskExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartTaskExecutionRequest})
-var sStartTaskExecutionRequest_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_TaskArn, Type: smithy.ShapeTypeString, Ext: &eStartTaskExecutionRequest_TaskArn})
-var sStartTaskExecutionRequest_OverrideOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OverrideOptions", ID: &iOptions, Members: &mOptions, Type: smithy.ShapeTypeStructure, Ext: &eStartTaskExecutionRequest_OverrideOptions})
-var sStartTaskExecutionRequest_Includes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Includes", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eStartTaskExecutionRequest_Includes})
-var sStartTaskExecutionRequest_Excludes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Excludes", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eStartTaskExecutionRequest_Excludes})
-var sStartTaskExecutionRequest_ManifestConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestConfig", ID: &iManifestConfig, Members: &mManifestConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartTaskExecutionRequest_ManifestConfig})
-var sStartTaskExecutionRequest_TaskReportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskReportConfig", ID: &iTaskReportConfig, Members: &mTaskReportConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartTaskExecutionRequest_TaskReportConfig})
-var sStartTaskExecutionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eStartTaskExecutionRequest_Tags})
-var sStartTaskExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTaskExecutionResponse, Members: &mStartTaskExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartTaskExecutionResponse})
-var sStartTaskExecutionResponse_TaskExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskExecutionArn", ID: &i_TaskExecutionArn, Type: smithy.ShapeTypeString, Ext: &eStartTaskExecutionResponse_TaskExecutionArn})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_InputTagList, Members: &m_InputTagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_Keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_Keys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateAgentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAgentRequest, Members: &mUpdateAgentRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAgentRequest})
-var sUpdateAgentRequest_AgentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArn", ID: &i_AgentArn, Type: smithy.ShapeTypeString, Ext: &eUpdateAgentRequest_AgentArn})
-var sUpdateAgentRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eUpdateAgentRequest_Name})
-var sUpdateAgentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAgentResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAgentResponse})
-var sUpdateLocationAzureBlobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationAzureBlobRequest, Members: &mUpdateLocationAzureBlobRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationAzureBlobRequest})
-var sUpdateLocationAzureBlobRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationAzureBlobRequest_LocationArn})
-var sUpdateLocationAzureBlobRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_AzureBlobSubdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationAzureBlobRequest_Subdirectory})
-var sUpdateLocationAzureBlobRequest_AuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationType", ID: &iAzureBlobAuthenticationType, Members: &mAzureBlobAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLocationAzureBlobRequest_AuthenticationType})
-var sUpdateLocationAzureBlobRequest_SasConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SasConfiguration", ID: &iAzureBlobSasConfiguration, Members: &mAzureBlobSasConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationAzureBlobRequest_SasConfiguration})
-var sUpdateLocationAzureBlobRequest_FederatedIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederatedIdentity", ID: &iAzureFederatedIdentityConfig, Members: &mAzureFederatedIdentityConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationAzureBlobRequest_FederatedIdentity})
-var sUpdateLocationAzureBlobRequest_BlobType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlobType", ID: &iAzureBlobType, Members: &mAzureBlobType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLocationAzureBlobRequest_BlobType})
-var sUpdateLocationAzureBlobRequest_AccessTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessTier", ID: &iAzureAccessTier, Members: &mAzureAccessTier, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLocationAzureBlobRequest_AccessTier})
-var sUpdateLocationAzureBlobRequest_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateLocationAzureBlobRequest_AgentArns})
-var sUpdateLocationAzureBlobRequest_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationAzureBlobRequest_CmkSecretConfig})
-var sUpdateLocationAzureBlobRequest_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationAzureBlobRequest_CustomSecretConfig})
-var sUpdateLocationAzureBlobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationAzureBlobResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationAzureBlobResponse})
-var sUpdateLocationEfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationEfsRequest, Members: &mUpdateLocationEfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationEfsRequest})
-var sUpdateLocationEfsRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationEfsRequest_LocationArn})
-var sUpdateLocationEfsRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_EfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationEfsRequest_Subdirectory})
-var sUpdateLocationEfsRequest_AccessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPointArn", ID: &i_UpdatedEfsAccessPointArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationEfsRequest_AccessPointArn})
-var sUpdateLocationEfsRequest_FileSystemAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAccessRoleArn", ID: &i_UpdatedEfsIamRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationEfsRequest_FileSystemAccessRoleArn})
-var sUpdateLocationEfsRequest_InTransitEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InTransitEncryption", ID: &iEfsInTransitEncryption, Members: &mEfsInTransitEncryption, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLocationEfsRequest_InTransitEncryption})
-var sUpdateLocationEfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationEfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationEfsResponse})
-var sUpdateLocationFsxLustreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxLustreRequest, Members: &mUpdateLocationFsxLustreRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxLustreRequest})
-var sUpdateLocationFsxLustreRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxLustreRequest_LocationArn})
-var sUpdateLocationFsxLustreRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_SmbSubdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxLustreRequest_Subdirectory})
-var sUpdateLocationFsxLustreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxLustreResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxLustreResponse})
-var sUpdateLocationFsxOntapRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxOntapRequest, Members: &mUpdateLocationFsxOntapRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxOntapRequest})
-var sUpdateLocationFsxOntapRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxOntapRequest_LocationArn})
-var sUpdateLocationFsxOntapRequest_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iFsxUpdateProtocol, Members: &mFsxUpdateProtocol, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxOntapRequest_Protocol})
-var sUpdateLocationFsxOntapRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_FsxOntapSubdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxOntapRequest_Subdirectory})
-var sUpdateLocationFsxOntapResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxOntapResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxOntapResponse})
-var sUpdateLocationFsxOpenZfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxOpenZfsRequest, Members: &mUpdateLocationFsxOpenZfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxOpenZfsRequest})
-var sUpdateLocationFsxOpenZfsRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxOpenZfsRequest_LocationArn})
-var sUpdateLocationFsxOpenZfsRequest_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iFsxProtocol, Members: &mFsxProtocol, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxOpenZfsRequest_Protocol})
-var sUpdateLocationFsxOpenZfsRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_SmbSubdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxOpenZfsRequest_Subdirectory})
-var sUpdateLocationFsxOpenZfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxOpenZfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxOpenZfsResponse})
-var sUpdateLocationFsxWindowsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxWindowsRequest, Members: &mUpdateLocationFsxWindowsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxWindowsRequest})
-var sUpdateLocationFsxWindowsRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxWindowsRequest_LocationArn})
-var sUpdateLocationFsxWindowsRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_FsxWindowsSubdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxWindowsRequest_Subdirectory})
-var sUpdateLocationFsxWindowsRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_UpdateSmbDomain, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxWindowsRequest_Domain})
-var sUpdateLocationFsxWindowsRequest_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SmbUser, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxWindowsRequest_User})
-var sUpdateLocationFsxWindowsRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_SmbPassword, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationFsxWindowsRequest_Password})
-var sUpdateLocationFsxWindowsRequest_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxWindowsRequest_CmkSecretConfig})
-var sUpdateLocationFsxWindowsRequest_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxWindowsRequest_CustomSecretConfig})
-var sUpdateLocationFsxWindowsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationFsxWindowsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationFsxWindowsResponse})
-var sUpdateLocationHdfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationHdfsRequest, Members: &mUpdateLocationHdfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationHdfsRequest})
-var sUpdateLocationHdfsRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationHdfsRequest_LocationArn})
-var sUpdateLocationHdfsRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_HdfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationHdfsRequest_Subdirectory})
-var sUpdateLocationHdfsRequest_NameNodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NameNodes", ID: &i_HdfsNameNodeList, Members: &m_HdfsNameNodeList, Type: smithy.ShapeTypeList, Ext: &eUpdateLocationHdfsRequest_NameNodes})
-var sUpdateLocationHdfsRequest_BlockSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockSize", ID: &i_HdfsBlockSize, Type: smithy.ShapeTypeInteger, Ext: &eUpdateLocationHdfsRequest_BlockSize})
-var sUpdateLocationHdfsRequest_ReplicationFactor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicationFactor", ID: &i_HdfsReplicationFactor, Type: smithy.ShapeTypeInteger, Ext: &eUpdateLocationHdfsRequest_ReplicationFactor})
-var sUpdateLocationHdfsRequest_KmsKeyProviderUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyProviderUri", ID: &i_KmsKeyProviderUri, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationHdfsRequest_KmsKeyProviderUri})
-var sUpdateLocationHdfsRequest_QopConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QopConfiguration", ID: &iQopConfiguration, Members: &mQopConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationHdfsRequest_QopConfiguration})
-var sUpdateLocationHdfsRequest_AuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationType", ID: &iHdfsAuthenticationType, Members: &mHdfsAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLocationHdfsRequest_AuthenticationType})
-var sUpdateLocationHdfsRequest_SimpleUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SimpleUser", ID: &i_HdfsUser, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationHdfsRequest_SimpleUser})
-var sUpdateLocationHdfsRequest_KerberosPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosPrincipal", ID: &i_KerberosPrincipal, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationHdfsRequest_KerberosPrincipal})
-var sUpdateLocationHdfsRequest_KerberosKeytab = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosKeytab", ID: &i_KerberosKeytabFile, Type: smithy.ShapeTypeBlob, Ext: &eUpdateLocationHdfsRequest_KerberosKeytab})
-var sUpdateLocationHdfsRequest_KerberosKrb5Conf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosKrb5Conf", ID: &i_KerberosKrb5ConfFile, Type: smithy.ShapeTypeBlob, Ext: &eUpdateLocationHdfsRequest_KerberosKrb5Conf})
-var sUpdateLocationHdfsRequest_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateLocationHdfsRequest_AgentArns})
-var sUpdateLocationHdfsRequest_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationHdfsRequest_CmkSecretConfig})
-var sUpdateLocationHdfsRequest_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationHdfsRequest_CustomSecretConfig})
-var sUpdateLocationHdfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationHdfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationHdfsResponse})
-var sUpdateLocationNfsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationNfsRequest, Members: &mUpdateLocationNfsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationNfsRequest})
-var sUpdateLocationNfsRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationNfsRequest_LocationArn})
-var sUpdateLocationNfsRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_NfsSubdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationNfsRequest_Subdirectory})
-var sUpdateLocationNfsRequest_ServerHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerHostname", ID: &i_ServerHostname, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationNfsRequest_ServerHostname})
-var sUpdateLocationNfsRequest_OnPremConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OnPremConfig", ID: &iOnPremConfig, Members: &mOnPremConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationNfsRequest_OnPremConfig})
-var sUpdateLocationNfsRequest_MountOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MountOptions", ID: &iNfsMountOptions, Members: &mNfsMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationNfsRequest_MountOptions})
-var sUpdateLocationNfsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationNfsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationNfsResponse})
-var sUpdateLocationObjectStorageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationObjectStorageRequest, Members: &mUpdateLocationObjectStorageRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationObjectStorageRequest})
-var sUpdateLocationObjectStorageRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationObjectStorageRequest_LocationArn})
-var sUpdateLocationObjectStorageRequest_ServerPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerPort", ID: &i_ObjectStorageServerPort, Type: smithy.ShapeTypeInteger, Ext: &eUpdateLocationObjectStorageRequest_ServerPort})
-var sUpdateLocationObjectStorageRequest_ServerProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerProtocol", ID: &iObjectStorageServerProtocol, Members: &mObjectStorageServerProtocol, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLocationObjectStorageRequest_ServerProtocol})
-var sUpdateLocationObjectStorageRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_S3Subdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationObjectStorageRequest_Subdirectory})
-var sUpdateLocationObjectStorageRequest_ServerHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerHostname", ID: &i_ServerHostname, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationObjectStorageRequest_ServerHostname})
-var sUpdateLocationObjectStorageRequest_AccessKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessKey", ID: &i_ObjectStorageAccessKey, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationObjectStorageRequest_AccessKey})
-var sUpdateLocationObjectStorageRequest_SecretKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretKey", ID: &i_ObjectStorageSecretKey, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationObjectStorageRequest_SecretKey})
-var sUpdateLocationObjectStorageRequest_FederatedIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederatedIdentity", ID: &iObjectStorageFederatedIdentityConfig, Members: &mObjectStorageFederatedIdentityConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationObjectStorageRequest_FederatedIdentity})
-var sUpdateLocationObjectStorageRequest_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateLocationObjectStorageRequest_AgentArns})
-var sUpdateLocationObjectStorageRequest_ServerCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerCertificate", ID: &i_ObjectStorageCertificate, Type: smithy.ShapeTypeBlob, Ext: &eUpdateLocationObjectStorageRequest_ServerCertificate})
-var sUpdateLocationObjectStorageRequest_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationObjectStorageRequest_CmkSecretConfig})
-var sUpdateLocationObjectStorageRequest_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationObjectStorageRequest_CustomSecretConfig})
-var sUpdateLocationObjectStorageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationObjectStorageResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationObjectStorageResponse})
-var sUpdateLocationS3Request = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationS3Request, Members: &mUpdateLocationS3Request, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationS3Request})
-var sUpdateLocationS3Request_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationS3Request_LocationArn})
-var sUpdateLocationS3Request_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_S3Subdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationS3Request_Subdirectory})
-var sUpdateLocationS3Request_S3StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3StorageClass", ID: &iS3StorageClass, Members: &mS3StorageClass, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLocationS3Request_S3StorageClass})
-var sUpdateLocationS3Request_S3Config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Config", ID: &iS3Config, Members: &mS3Config, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationS3Request_S3Config})
-var sUpdateLocationS3Response = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationS3Response, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationS3Response})
-var sUpdateLocationSmbRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationSmbRequest, Members: &mUpdateLocationSmbRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationSmbRequest})
-var sUpdateLocationSmbRequest_LocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationArn", ID: &i_LocationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationSmbRequest_LocationArn})
-var sUpdateLocationSmbRequest_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdirectory", ID: &i_SmbSubdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationSmbRequest_Subdirectory})
-var sUpdateLocationSmbRequest_ServerHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerHostname", ID: &i_ServerHostname, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationSmbRequest_ServerHostname})
-var sUpdateLocationSmbRequest_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SmbUser, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationSmbRequest_User})
-var sUpdateLocationSmbRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_SmbDomain, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationSmbRequest_Domain})
-var sUpdateLocationSmbRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_SmbPassword, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationSmbRequest_Password})
-var sUpdateLocationSmbRequest_CmkSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkSecretConfig", ID: &iCmkSecretConfig, Members: &mCmkSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationSmbRequest_CmkSecretConfig})
-var sUpdateLocationSmbRequest_CustomSecretConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomSecretConfig", ID: &iCustomSecretConfig, Members: &mCustomSecretConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationSmbRequest_CustomSecretConfig})
-var sUpdateLocationSmbRequest_AgentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentArns", ID: &i_AgentArnList, Members: &m_AgentArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateLocationSmbRequest_AgentArns})
-var sUpdateLocationSmbRequest_MountOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MountOptions", ID: &iSmbMountOptions, Members: &mSmbMountOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationSmbRequest_MountOptions})
-var sUpdateLocationSmbRequest_AuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationType", ID: &iSmbAuthenticationType, Members: &mSmbAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLocationSmbRequest_AuthenticationType})
-var sUpdateLocationSmbRequest_DnsIpAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpAddresses", ID: &i_DnsIpList, Members: &m_DnsIpList, Type: smithy.ShapeTypeList, Ext: &eUpdateLocationSmbRequest_DnsIpAddresses})
-var sUpdateLocationSmbRequest_KerberosPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosPrincipal", ID: &i_KerberosPrincipal, Type: smithy.ShapeTypeString, Ext: &eUpdateLocationSmbRequest_KerberosPrincipal})
-var sUpdateLocationSmbRequest_KerberosKeytab = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosKeytab", ID: &i_KerberosKeytabFile, Type: smithy.ShapeTypeBlob, Ext: &eUpdateLocationSmbRequest_KerberosKeytab})
-var sUpdateLocationSmbRequest_KerberosKrb5Conf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KerberosKrb5Conf", ID: &i_KerberosKrb5ConfFile, Type: smithy.ShapeTypeBlob, Ext: &eUpdateLocationSmbRequest_KerberosKrb5Conf})
-var sUpdateLocationSmbResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLocationSmbResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLocationSmbResponse})
-var sUpdateTaskExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTaskExecutionRequest, Members: &mUpdateTaskExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTaskExecutionRequest})
-var sUpdateTaskExecutionRequest_TaskExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskExecutionArn", ID: &i_TaskExecutionArn, Type: smithy.ShapeTypeString, Ext: &eUpdateTaskExecutionRequest_TaskExecutionArn})
-var sUpdateTaskExecutionRequest_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iOptions, Members: &mOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTaskExecutionRequest_Options})
-var sUpdateTaskExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTaskExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTaskExecutionResponse})
-var sUpdateTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTaskRequest, Members: &mUpdateTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTaskRequest})
-var sUpdateTaskRequest_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_TaskArn, Type: smithy.ShapeTypeString, Ext: &eUpdateTaskRequest_TaskArn})
-var sUpdateTaskRequest_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iOptions, Members: &mOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTaskRequest_Options})
-var sUpdateTaskRequest_Excludes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Excludes", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eUpdateTaskRequest_Excludes})
-var sUpdateTaskRequest_Schedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schedule", ID: &iTaskSchedule, Members: &mTaskSchedule, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTaskRequest_Schedule})
-var sUpdateTaskRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eUpdateTaskRequest_Name})
-var sUpdateTaskRequest_CloudWatchLogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &eUpdateTaskRequest_CloudWatchLogGroupArn})
-var sUpdateTaskRequest_Includes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Includes", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eUpdateTaskRequest_Includes})
-var sUpdateTaskRequest_ManifestConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestConfig", ID: &iManifestConfig, Members: &mManifestConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTaskRequest_ManifestConfig})
-var sUpdateTaskRequest_TaskReportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskReportConfig", ID: &iTaskReportConfig, Members: &mTaskReportConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTaskRequest_TaskReportConfig})
-var sUpdateTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTaskResponse})
-
-var CancelTaskExecution = &sCancelTaskExecution
-
-var CreateAgent = &sCreateAgent
-
-var CreateLocationAzureBlob = &sCreateLocationAzureBlob
-
-var CreateLocationEfs = &sCreateLocationEfs
-
-var CreateLocationFsxLustre = &sCreateLocationFsxLustre
-
-var CreateLocationFsxOntap = &sCreateLocationFsxOntap
-
-var CreateLocationFsxOpenZfs = &sCreateLocationFsxOpenZfs
-
-var CreateLocationFsxWindows = &sCreateLocationFsxWindows
-
-var CreateLocationHdfs = &sCreateLocationHdfs
-
-var CreateLocationNfs = &sCreateLocationNfs
-
-var CreateLocationObjectStorage = &sCreateLocationObjectStorage
-
-var CreateLocationS3 = &sCreateLocationS3
-
-var CreateLocationSmb = &sCreateLocationSmb
-
-var CreateTask = &sCreateTask
-
-var DeleteAgent = &sDeleteAgent
-
-var DeleteLocation = &sDeleteLocation
-
-var DeleteTask = &sDeleteTask
-
-var DescribeAgent = &sDescribeAgent
-
-var DescribeLocationAzureBlob = &sDescribeLocationAzureBlob
-
-var DescribeLocationEfs = &sDescribeLocationEfs
-
-var DescribeLocationFsxLustre = &sDescribeLocationFsxLustre
-
-var DescribeLocationFsxOntap = &sDescribeLocationFsxOntap
-
-var DescribeLocationFsxOpenZfs = &sDescribeLocationFsxOpenZfs
-
-var DescribeLocationFsxWindows = &sDescribeLocationFsxWindows
-
-var DescribeLocationHdfs = &sDescribeLocationHdfs
-
-var DescribeLocationNfs = &sDescribeLocationNfs
-
-var DescribeLocationObjectStorage = &sDescribeLocationObjectStorage
-
-var DescribeLocationS3 = &sDescribeLocationS3
-
-var DescribeLocationSmb = &sDescribeLocationSmb
-
-var DescribeTask = &sDescribeTask
-
-var DescribeTaskExecution = &sDescribeTaskExecution
-
-var ListAgents = &sListAgents
-
-var ListLocations = &sListLocations
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTaskExecutions = &sListTaskExecutions
-
-var ListTasks = &sListTasks
-
-var StartTaskExecution = &sStartTaskExecution
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAgent = &sUpdateAgent
-
-var UpdateLocationAzureBlob = &sUpdateLocationAzureBlob
-
-var UpdateLocationEfs = &sUpdateLocationEfs
-
-var UpdateLocationFsxLustre = &sUpdateLocationFsxLustre
-
-var UpdateLocationFsxOntap = &sUpdateLocationFsxOntap
-
-var UpdateLocationFsxOpenZfs = &sUpdateLocationFsxOpenZfs
-
-var UpdateLocationFsxWindows = &sUpdateLocationFsxWindows
-
-var UpdateLocationHdfs = &sUpdateLocationHdfs
-
-var UpdateLocationNfs = &sUpdateLocationNfs
-
-var UpdateLocationObjectStorage = &sUpdateLocationObjectStorage
-
-var UpdateLocationS3 = &sUpdateLocationS3
-
-var UpdateLocationSmb = &sUpdateLocationSmb
-
-var UpdateTask = &sUpdateTask
-
-var UpdateTaskExecution = &sUpdateTaskExecution
-
-var _FmrsService = &s_FmrsService
-
-var _ActivationKey = &s_ActivationKey
-
-var _AgentArn = &s_AgentArn
-
-var _AgentArnList = &s_AgentArnList
-var _AgentArnList_member = &s_AgentArnList_member
-
-var _AgentList = &s_AgentList
-var _AgentList_member = &s_AgentList_member
-
-var AgentListEntry = &sAgentListEntry
-var AgentListEntry_AgentArn = &sAgentListEntry_AgentArn
-var AgentListEntry_Name = &sAgentListEntry_Name
-var AgentListEntry_Status = &sAgentListEntry_Status
-var AgentListEntry_Platform = &sAgentListEntry_Platform
-
-var AgentStatus = &sAgentStatus
-var AgentStatus_ONLINE = &sAgentStatus_ONLINE
-var AgentStatus_OFFLINE = &sAgentStatus_OFFLINE
-
-var _AgentVersion = &s_AgentVersion
-
-var Atime = &sAtime
-var Atime_NONE = &sAtime_NONE
-var Atime_BEST_EFFORT = &sAtime_BEST_EFFORT
-
-var AzureAccessTier = &sAzureAccessTier
-var AzureAccessTier_HOT = &sAzureAccessTier_HOT
-var AzureAccessTier_COOL = &sAzureAccessTier_COOL
-var AzureAccessTier_ARCHIVE = &sAzureAccessTier_ARCHIVE
-
-var AzureBlobAuthenticationType = &sAzureBlobAuthenticationType
-var AzureBlobAuthenticationType_SAS = &sAzureBlobAuthenticationType_SAS
-var AzureBlobAuthenticationType_NONE = &sAzureBlobAuthenticationType_NONE
-var AzureBlobAuthenticationType_OIDC = &sAzureBlobAuthenticationType_OIDC
-
-var _AzureBlobContainerUrl = &s_AzureBlobContainerUrl
-
-var AzureBlobSasConfiguration = &sAzureBlobSasConfiguration
-var AzureBlobSasConfiguration_Token = &sAzureBlobSasConfiguration_Token
-
-var _AzureBlobSasToken = &s_AzureBlobSasToken
-
-var _AzureBlobSubdirectory = &s_AzureBlobSubdirectory
-
-var AzureBlobType = &sAzureBlobType
-var AzureBlobType_BLOCK = &sAzureBlobType_BLOCK
-
-var AzureFederatedIdentityConfig = &sAzureFederatedIdentityConfig
-var AzureFederatedIdentityConfig_AwsIamRole = &sAzureFederatedIdentityConfig_AwsIamRole
-var AzureFederatedIdentityConfig_AzureOidc = &sAzureFederatedIdentityConfig_AzureOidc
-
-var _AzureGuidString = &s_AzureGuidString
-
-var AzureOidcConfig = &sAzureOidcConfig
-var AzureOidcConfig_TenantId = &sAzureOidcConfig_TenantId
-var AzureOidcConfig_ClientId = &sAzureOidcConfig_ClientId
-
-var _BytesPerSecond = &s_BytesPerSecond
-
-var CmkSecretConfig = &sCmkSecretConfig
-var CmkSecretConfig_SecretArn = &sCmkSecretConfig_SecretArn
-var CmkSecretConfig_KmsKeyArn = &sCmkSecretConfig_KmsKeyArn
-
-var CustomSecretConfig = &sCustomSecretConfig
-var CustomSecretConfig_SecretArn = &sCustomSecretConfig_SecretArn
-var CustomSecretConfig_SecretAccessRoleArn = &sCustomSecretConfig_SecretAccessRoleArn
-
-var _DestinationNetworkInterfaceArns = &s_DestinationNetworkInterfaceArns
-var _DestinationNetworkInterfaceArns_member = &s_DestinationNetworkInterfaceArns_member
-
-var _DnsIpList = &s_DnsIpList
-var _DnsIpList_member = &s_DnsIpList_member
-
-var _Duration = &s_Duration
-
-var Ec2Config = &sEc2Config
-var Ec2Config_SubnetArn = &sEc2Config_SubnetArn
-var Ec2Config_SecurityGroupArns = &sEc2Config_SecurityGroupArns
-
-var _Ec2SecurityGroupArn = &s_Ec2SecurityGroupArn
-
-var _Ec2SecurityGroupArnList = &s_Ec2SecurityGroupArnList
-var _Ec2SecurityGroupArnList_member = &s_Ec2SecurityGroupArnList_member
-
-var _Ec2SubnetArn = &s_Ec2SubnetArn
-
-var _EfsAccessPointArn = &s_EfsAccessPointArn
-
-var _EfsFilesystemArn = &s_EfsFilesystemArn
-
-var EfsInTransitEncryption = &sEfsInTransitEncryption
-var EfsInTransitEncryption_NONE = &sEfsInTransitEncryption_NONE
-var EfsInTransitEncryption_TLS1_2 = &sEfsInTransitEncryption_TLS1_2
-
-var _EfsSubdirectory = &s_EfsSubdirectory
-
-var _Endpoint = &s_Endpoint
-
-var EndpointType = &sEndpointType
-var EndpointType_PUBLIC = &sEndpointType_PUBLIC
-var EndpointType_PRIVATE_LINK = &sEndpointType_PRIVATE_LINK
-var EndpointType_FIPS = &sEndpointType_FIPS
-var EndpointType_FIPS_PRIVATE_LINK = &sEndpointType_FIPS_PRIVATE_LINK
-
-var _FilterAttributeValue = &s_FilterAttributeValue
-
-var _FilterList = &s_FilterList
-var _FilterList_member = &s_FilterList_member
-
-var FilterRule = &sFilterRule
-var FilterRule_FilterType = &sFilterRule_FilterType
-var FilterRule_Value = &sFilterRule_Value
-
-var FilterType = &sFilterType
-var FilterType_SIMPLE_PATTERN = &sFilterType_SIMPLE_PATTERN
-
-var _FilterValue = &s_FilterValue
-
-var _FilterValues = &s_FilterValues
-var _FilterValues_member = &s_FilterValues_member
-
-var _FsxFilesystemArn = &s_FsxFilesystemArn
-
-var _FsxLustreSubdirectory = &s_FsxLustreSubdirectory
-
-var _FsxOntapSubdirectory = &s_FsxOntapSubdirectory
-
-var _FsxOpenZfsSubdirectory = &s_FsxOpenZfsSubdirectory
-
-var FsxProtocol = &sFsxProtocol
-var FsxProtocol_NFS = &sFsxProtocol_NFS
-var FsxProtocol_SMB = &sFsxProtocol_SMB
-
-var FsxProtocolNfs = &sFsxProtocolNfs
-var FsxProtocolNfs_MountOptions = &sFsxProtocolNfs_MountOptions
-
-var FsxProtocolSmb = &sFsxProtocolSmb
-var FsxProtocolSmb_Domain = &sFsxProtocolSmb_Domain
-var FsxProtocolSmb_MountOptions = &sFsxProtocolSmb_MountOptions
-var FsxProtocolSmb_Password = &sFsxProtocolSmb_Password
-var FsxProtocolSmb_User = &sFsxProtocolSmb_User
-var FsxProtocolSmb_ManagedSecretConfig = &sFsxProtocolSmb_ManagedSecretConfig
-var FsxProtocolSmb_CmkSecretConfig = &sFsxProtocolSmb_CmkSecretConfig
-var FsxProtocolSmb_CustomSecretConfig = &sFsxProtocolSmb_CustomSecretConfig
-
-var FsxUpdateProtocol = &sFsxUpdateProtocol
-var FsxUpdateProtocol_NFS = &sFsxUpdateProtocol_NFS
-var FsxUpdateProtocol_SMB = &sFsxUpdateProtocol_SMB
-
-var FsxUpdateProtocolSmb = &sFsxUpdateProtocolSmb
-var FsxUpdateProtocolSmb_Domain = &sFsxUpdateProtocolSmb_Domain
-var FsxUpdateProtocolSmb_MountOptions = &sFsxUpdateProtocolSmb_MountOptions
-var FsxUpdateProtocolSmb_Password = &sFsxUpdateProtocolSmb_Password
-var FsxUpdateProtocolSmb_User = &sFsxUpdateProtocolSmb_User
-var FsxUpdateProtocolSmb_CmkSecretConfig = &sFsxUpdateProtocolSmb_CmkSecretConfig
-var FsxUpdateProtocolSmb_CustomSecretConfig = &sFsxUpdateProtocolSmb_CustomSecretConfig
-
-var _FsxWindowsSubdirectory = &s_FsxWindowsSubdirectory
-
-var Gid = &sGid
-var Gid_NONE = &sGid_NONE
-var Gid_INT_VALUE = &sGid_INT_VALUE
-var Gid_NAME = &sGid_NAME
-var Gid_BOTH = &sGid_BOTH
-
-var _GoogleIdentityFederationResourceString = &s_GoogleIdentityFederationResourceString
-
-var GoogleOidcConfig = &sGoogleOidcConfig
-var GoogleOidcConfig_ProjectName = &sGoogleOidcConfig_ProjectName
-var GoogleOidcConfig_ProjectNumber = &sGoogleOidcConfig_ProjectNumber
-var GoogleOidcConfig_IdentityPoolName = &sGoogleOidcConfig_IdentityPoolName
-var GoogleOidcConfig_IdentityProviderName = &sGoogleOidcConfig_IdentityProviderName
-
-var HdfsAuthenticationType = &sHdfsAuthenticationType
-var HdfsAuthenticationType_SIMPLE = &sHdfsAuthenticationType_SIMPLE
-var HdfsAuthenticationType_KERBEROS = &sHdfsAuthenticationType_KERBEROS
-
-var _HdfsBlockSize = &s_HdfsBlockSize
-
-var HdfsDataTransferProtection = &sHdfsDataTransferProtection
-var HdfsDataTransferProtection_DISABLED = &sHdfsDataTransferProtection_DISABLED
-var HdfsDataTransferProtection_AUTHENTICATION = &sHdfsDataTransferProtection_AUTHENTICATION
-var HdfsDataTransferProtection_INTEGRITY = &sHdfsDataTransferProtection_INTEGRITY
-var HdfsDataTransferProtection_PRIVACY = &sHdfsDataTransferProtection_PRIVACY
-
-var HdfsNameNode = &sHdfsNameNode
-var HdfsNameNode_Hostname = &sHdfsNameNode_Hostname
-var HdfsNameNode_Port = &sHdfsNameNode_Port
-
-var _HdfsNameNodeList = &s_HdfsNameNodeList
-var _HdfsNameNodeList_member = &s_HdfsNameNodeList_member
-
-var _HdfsReplicationFactor = &s_HdfsReplicationFactor
-
-var HdfsRpcProtection = &sHdfsRpcProtection
-var HdfsRpcProtection_DISABLED = &sHdfsRpcProtection_DISABLED
-var HdfsRpcProtection_AUTHENTICATION = &sHdfsRpcProtection_AUTHENTICATION
-var HdfsRpcProtection_INTEGRITY = &sHdfsRpcProtection_INTEGRITY
-var HdfsRpcProtection_PRIVACY = &sHdfsRpcProtection_PRIVACY
-
-var _HdfsServerHostname = &s_HdfsServerHostname
-
-var _HdfsServerPort = &s_HdfsServerPort
-
-var _HdfsSubdirectory = &s_HdfsSubdirectory
-
-var _HdfsUser = &s_HdfsUser
-
-var _IamRoleArn = &s_IamRoleArn
-
-var _IamRoleArnOrEmptyString = &s_IamRoleArnOrEmptyString
-
-var _InputTagList = &s_InputTagList
-var _InputTagList_member = &s_InputTagList_member
-
-var InternalException = &sInternalException
-var InternalException_message = &sInternalException_message
-var InternalException_errorCode = &sInternalException_errorCode
-
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_message = &sInvalidRequestException_message
-var InvalidRequestException_errorCode = &sInvalidRequestException_errorCode
-var InvalidRequestException_datasyncErrorCode = &sInvalidRequestException_datasyncErrorCode
-
-var _ItemCount = &s_ItemCount
-
-var _KerberosKeytabFile = &s_KerberosKeytabFile
-
-var _KerberosKrb5ConfFile = &s_KerberosKrb5ConfFile
-
-var _KerberosPrincipal = &s_KerberosPrincipal
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _KmsKeyProviderUri = &s_KmsKeyProviderUri
-
-var _LocationArn = &s_LocationArn
-
-var LocationFilter = &sLocationFilter
-var LocationFilter_Name = &sLocationFilter_Name
-var LocationFilter_Values = &sLocationFilter_Values
-var LocationFilter_Operator = &sLocationFilter_Operator
-
-var LocationFilterName = &sLocationFilterName
-var LocationFilterName_LocationUri = &sLocationFilterName_LocationUri
-var LocationFilterName_LocationType = &sLocationFilterName_LocationType
-var LocationFilterName_CreationTime = &sLocationFilterName_CreationTime
-
-var _LocationFilters = &s_LocationFilters
-var _LocationFilters_member = &s_LocationFilters_member
-
-var _LocationList = &s_LocationList
-var _LocationList_member = &s_LocationList_member
-
-var LocationListEntry = &sLocationListEntry
-var LocationListEntry_LocationArn = &sLocationListEntry_LocationArn
-var LocationListEntry_LocationUri = &sLocationListEntry_LocationUri
-
-var _LocationUri = &s_LocationUri
-
-var _LogGroupArn = &s_LogGroupArn
-
-var LogLevel = &sLogLevel
-var LogLevel_OFF = &sLogLevel_OFF
-var LogLevel_BASIC = &sLogLevel_BASIC
-var LogLevel_TRANSFER = &sLogLevel_TRANSFER
-
-var _long = &s_long
-
-var ManagedSecretConfig = &sManagedSecretConfig
-var ManagedSecretConfig_SecretArn = &sManagedSecretConfig_SecretArn
-
-var ManifestAction = &sManifestAction
-var ManifestAction_TRANSFER = &sManifestAction_TRANSFER
-
-var ManifestConfig = &sManifestConfig
-var ManifestConfig_Action = &sManifestConfig_Action
-var ManifestConfig_Format = &sManifestConfig_Format
-var ManifestConfig_Source = &sManifestConfig_Source
-
-var ManifestFormat = &sManifestFormat
-var ManifestFormat_CSV = &sManifestFormat_CSV
-
-var _MaxResults = &s_MaxResults
-
-var Mtime = &sMtime
-var Mtime_NONE = &sMtime_NONE
-var Mtime_PRESERVE = &sMtime_PRESERVE
-
-var _NetworkInterfaceArn = &s_NetworkInterfaceArn
-
-var _NextToken = &s_NextToken
-
-var NfsMountOptions = &sNfsMountOptions
-var NfsMountOptions_Version = &sNfsMountOptions_Version
-
-var _NfsSubdirectory = &s_NfsSubdirectory
-
-var NfsVersion = &sNfsVersion
-var NfsVersion_AUTOMATIC = &sNfsVersion_AUTOMATIC
-var NfsVersion_NFS3 = &sNfsVersion_NFS3
-var NfsVersion_NFS4_0 = &sNfsVersion_NFS4_0
-var NfsVersion_NFS4_1 = &sNfsVersion_NFS4_1
-var NfsVersion_NFS4_2 = &sNfsVersion_NFS4_2
-
-var ObjectMetadata = &sObjectMetadata
-var ObjectMetadata_PRESERVE = &sObjectMetadata_PRESERVE
-var ObjectMetadata_NONE = &sObjectMetadata_NONE
-
-var _ObjectStorageAccessKey = &s_ObjectStorageAccessKey
-
-var _ObjectStorageBucketName = &s_ObjectStorageBucketName
-
-var _ObjectStorageCertificate = &s_ObjectStorageCertificate
-
-var ObjectStorageExternalIdentityConfig = &sObjectStorageExternalIdentityConfig
-var ObjectStorageExternalIdentityConfig_GoogleOidc = &sObjectStorageExternalIdentityConfig_GoogleOidc
-
-var ObjectStorageFederatedIdentityConfig = &sObjectStorageFederatedIdentityConfig
-var ObjectStorageFederatedIdentityConfig_AwsIamRole = &sObjectStorageFederatedIdentityConfig_AwsIamRole
-var ObjectStorageFederatedIdentityConfig_ExternalIdentity = &sObjectStorageFederatedIdentityConfig_ExternalIdentity
-
-var _ObjectStorageSecretKey = &s_ObjectStorageSecretKey
-
-var _ObjectStorageServerPort = &s_ObjectStorageServerPort
-
-var ObjectStorageServerProtocol = &sObjectStorageServerProtocol
-var ObjectStorageServerProtocol_HTTPS = &sObjectStorageServerProtocol_HTTPS
-var ObjectStorageServerProtocol_HTTP = &sObjectStorageServerProtocol_HTTP
-
-var ObjectTags = &sObjectTags
-var ObjectTags_PRESERVE = &sObjectTags_PRESERVE
-var ObjectTags_NONE = &sObjectTags_NONE
-
-var ObjectVersionIds = &sObjectVersionIds
-var ObjectVersionIds_INCLUDE = &sObjectVersionIds_INCLUDE
-var ObjectVersionIds_NONE = &sObjectVersionIds_NONE
-
-var OnPremConfig = &sOnPremConfig
-var OnPremConfig_AgentArns = &sOnPremConfig_AgentArns
-
-var Operator = &sOperator
-var Operator_EQ = &sOperator_EQ
-var Operator_NE = &sOperator_NE
-var Operator_IN = &sOperator_IN
-var Operator_LE = &sOperator_LE
-var Operator_LT = &sOperator_LT
-var Operator_GE = &sOperator_GE
-var Operator_GT = &sOperator_GT
-var Operator_CONTAINS = &sOperator_CONTAINS
-var Operator_NOT_CONTAINS = &sOperator_NOT_CONTAINS
-var Operator_BEGINS_WITH = &sOperator_BEGINS_WITH
-
-var Options = &sOptions
-var Options_VerifyMode = &sOptions_VerifyMode
-var Options_OverwriteMode = &sOptions_OverwriteMode
-var Options_Atime = &sOptions_Atime
-var Options_Mtime = &sOptions_Mtime
-var Options_Uid = &sOptions_Uid
-var Options_Gid = &sOptions_Gid
-var Options_PreserveDeletedFiles = &sOptions_PreserveDeletedFiles
-var Options_PreserveDevices = &sOptions_PreserveDevices
-var Options_PosixPermissions = &sOptions_PosixPermissions
-var Options_BytesPerSecond = &sOptions_BytesPerSecond
-var Options_TaskQueueing = &sOptions_TaskQueueing
-var Options_LogLevel = &sOptions_LogLevel
-var Options_TransferMode = &sOptions_TransferMode
-var Options_SecurityDescriptorCopyFlags = &sOptions_SecurityDescriptorCopyFlags
-var Options_ObjectTags = &sOptions_ObjectTags
-var Options_ObjectMetadata = &sOptions_ObjectMetadata
-
-var _OutputTagList = &s_OutputTagList
-var _OutputTagList_member = &s_OutputTagList_member
-
-var OverwriteMode = &sOverwriteMode
-var OverwriteMode_ALWAYS = &sOverwriteMode_ALWAYS
-var OverwriteMode_NEVER = &sOverwriteMode_NEVER
-
-var PhaseStatus = &sPhaseStatus
-var PhaseStatus_PENDING = &sPhaseStatus_PENDING
-var PhaseStatus_SUCCESS = &sPhaseStatus_SUCCESS
-var PhaseStatus_ERROR = &sPhaseStatus_ERROR
-
-var Platform = &sPlatform
-var Platform_Version = &sPlatform_Version
-
-var _PLSecurityGroupArnList = &s_PLSecurityGroupArnList
-var _PLSecurityGroupArnList_member = &s_PLSecurityGroupArnList_member
-
-var _PLSubnetArnList = &s_PLSubnetArnList
-var _PLSubnetArnList_member = &s_PLSubnetArnList_member
-
-var PosixPermissions = &sPosixPermissions
-var PosixPermissions_NONE = &sPosixPermissions_NONE
-var PosixPermissions_PRESERVE = &sPosixPermissions_PRESERVE
-
-var PreserveDeletedFiles = &sPreserveDeletedFiles
-var PreserveDeletedFiles_PRESERVE = &sPreserveDeletedFiles_PRESERVE
-var PreserveDeletedFiles_REMOVE = &sPreserveDeletedFiles_REMOVE
-
-var PreserveDevices = &sPreserveDevices
-var PreserveDevices_NONE = &sPreserveDevices_NONE
-var PreserveDevices_PRESERVE = &sPreserveDevices_PRESERVE
-
-var PrivateLinkConfig = &sPrivateLinkConfig
-var PrivateLinkConfig_VpcEndpointId = &sPrivateLinkConfig_VpcEndpointId
-var PrivateLinkConfig_PrivateLinkEndpoint = &sPrivateLinkConfig_PrivateLinkEndpoint
-var PrivateLinkConfig_SubnetArns = &sPrivateLinkConfig_SubnetArns
-var PrivateLinkConfig_SecurityGroupArns = &sPrivateLinkConfig_SecurityGroupArns
-
-var _ProjectNameString = &s_ProjectNameString
-
-var _ProjectNumberString = &s_ProjectNumberString
-
-var QopConfiguration = &sQopConfiguration
-var QopConfiguration_RpcProtection = &sQopConfiguration_RpcProtection
-var QopConfiguration_DataTransferProtection = &sQopConfiguration_DataTransferProtection
-
-var ReportDestination = &sReportDestination
-var ReportDestination_S3 = &sReportDestination_S3
-
-var ReportDestinationS3 = &sReportDestinationS3
-var ReportDestinationS3_Subdirectory = &sReportDestinationS3_Subdirectory
-var ReportDestinationS3_S3BucketArn = &sReportDestinationS3_S3BucketArn
-var ReportDestinationS3_BucketAccessRoleArn = &sReportDestinationS3_BucketAccessRoleArn
-
-var ReportLevel = &sReportLevel
-var ReportLevel_ERRORS_ONLY = &sReportLevel_ERRORS_ONLY
-var ReportLevel_SUCCESSES_AND_ERRORS = &sReportLevel_SUCCESSES_AND_ERRORS
-
-var ReportOutputType = &sReportOutputType
-var ReportOutputType_SUMMARY_ONLY = &sReportOutputType_SUMMARY_ONLY
-var ReportOutputType_STANDARD = &sReportOutputType_STANDARD
-
-var ReportOverride = &sReportOverride
-var ReportOverride_ReportLevel = &sReportOverride_ReportLevel
-
-var ReportOverrides = &sReportOverrides
-var ReportOverrides_Transferred = &sReportOverrides_Transferred
-var ReportOverrides_Verified = &sReportOverrides_Verified
-var ReportOverrides_Deleted = &sReportOverrides_Deleted
-var ReportOverrides_Skipped = &sReportOverrides_Skipped
-
-var ReportResult = &sReportResult
-var ReportResult_Status = &sReportResult_Status
-var ReportResult_ErrorCode = &sReportResult_ErrorCode
-var ReportResult_ErrorDetail = &sReportResult_ErrorDetail
-
-var _S3BucketArn = &s_S3BucketArn
-
-var S3Config = &sS3Config
-var S3Config_BucketAccessRoleArn = &sS3Config_BucketAccessRoleArn
-
-var S3ManifestConfig = &sS3ManifestConfig
-var S3ManifestConfig_ManifestObjectPath = &sS3ManifestConfig_ManifestObjectPath
-var S3ManifestConfig_BucketAccessRoleArn = &sS3ManifestConfig_BucketAccessRoleArn
-var S3ManifestConfig_S3BucketArn = &sS3ManifestConfig_S3BucketArn
-var S3ManifestConfig_ManifestObjectVersionId = &sS3ManifestConfig_ManifestObjectVersionId
-
-var _S3ObjectVersionId = &s_S3ObjectVersionId
-
-var S3StorageClass = &sS3StorageClass
-var S3StorageClass_STANDARD = &sS3StorageClass_STANDARD
-var S3StorageClass_STANDARD_IA = &sS3StorageClass_STANDARD_IA
-var S3StorageClass_ONEZONE_IA = &sS3StorageClass_ONEZONE_IA
-var S3StorageClass_INTELLIGENT_TIERING = &sS3StorageClass_INTELLIGENT_TIERING
-var S3StorageClass_GLACIER = &sS3StorageClass_GLACIER
-var S3StorageClass_DEEP_ARCHIVE = &sS3StorageClass_DEEP_ARCHIVE
-var S3StorageClass_OUTPOSTS = &sS3StorageClass_OUTPOSTS
-var S3StorageClass_GLACIER_INSTANT_RETRIEVAL = &sS3StorageClass_GLACIER_INSTANT_RETRIEVAL
-
-var _S3Subdirectory = &s_S3Subdirectory
-
-var ScheduleDisabledBy = &sScheduleDisabledBy
-var ScheduleDisabledBy_USER = &sScheduleDisabledBy_USER
-var ScheduleDisabledBy_SERVICE = &sScheduleDisabledBy_SERVICE
-
-var _ScheduleDisabledReason = &s_ScheduleDisabledReason
-
-var _ScheduleExpressionCron = &s_ScheduleExpressionCron
-
-var ScheduleStatus = &sScheduleStatus
-var ScheduleStatus_ENABLED = &sScheduleStatus_ENABLED
-var ScheduleStatus_DISABLED = &sScheduleStatus_DISABLED
-
-var _SecretArn = &s_SecretArn
-
-var _ServerHostname = &s_ServerHostname
-
-var _ServerIpAddress = &s_ServerIpAddress
-
-var SmbAuthenticationType = &sSmbAuthenticationType
-var SmbAuthenticationType_NTLM = &sSmbAuthenticationType_NTLM
-var SmbAuthenticationType_KERBEROS = &sSmbAuthenticationType_KERBEROS
-
-var _SmbDomain = &s_SmbDomain
-
-var SmbMountOptions = &sSmbMountOptions
-var SmbMountOptions_Version = &sSmbMountOptions_Version
-
-var _SmbPassword = &s_SmbPassword
-
-var SmbSecurityDescriptorCopyFlags = &sSmbSecurityDescriptorCopyFlags
-var SmbSecurityDescriptorCopyFlags_NONE = &sSmbSecurityDescriptorCopyFlags_NONE
-var SmbSecurityDescriptorCopyFlags_OWNER_DACL = &sSmbSecurityDescriptorCopyFlags_OWNER_DACL
-var SmbSecurityDescriptorCopyFlags_OWNER_DACL_SACL = &sSmbSecurityDescriptorCopyFlags_OWNER_DACL_SACL
-
-var _SmbSubdirectory = &s_SmbSubdirectory
-
-var _SmbUser = &s_SmbUser
-
-var SmbVersion = &sSmbVersion
-var SmbVersion_AUTOMATIC = &sSmbVersion_AUTOMATIC
-var SmbVersion_SMB2 = &sSmbVersion_SMB2
-var SmbVersion_SMB3 = &sSmbVersion_SMB3
-var SmbVersion_SMB1 = &sSmbVersion_SMB1
-var SmbVersion_SMB2_0 = &sSmbVersion_SMB2_0
-
-var SourceManifestConfig = &sSourceManifestConfig
-var SourceManifestConfig_S3 = &sSourceManifestConfig_S3
-
-var _SourceNetworkInterfaceArns = &s_SourceNetworkInterfaceArns
-var _SourceNetworkInterfaceArns_member = &s_SourceNetworkInterfaceArns_member
-
-var _StorageVirtualMachineArn = &s_StorageVirtualMachineArn
-
-var _string = &s_string
-
-var _TaggableResourceArn = &s_TaggableResourceArn
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var TagListEntry = &sTagListEntry
-var TagListEntry_Key = &sTagListEntry_Key
-var TagListEntry_Value = &sTagListEntry_Value
-
-var _TagValue = &s_TagValue
-
-var _TaskArn = &s_TaskArn
-
-var _TaskExecutionArn = &s_TaskExecutionArn
-
-var TaskExecutionFilesFailedDetail = &sTaskExecutionFilesFailedDetail
-var TaskExecutionFilesFailedDetail_Prepare = &sTaskExecutionFilesFailedDetail_Prepare
-var TaskExecutionFilesFailedDetail_Transfer = &sTaskExecutionFilesFailedDetail_Transfer
-var TaskExecutionFilesFailedDetail_Verify = &sTaskExecutionFilesFailedDetail_Verify
-var TaskExecutionFilesFailedDetail_Delete = &sTaskExecutionFilesFailedDetail_Delete
-
-var TaskExecutionFilesListedDetail = &sTaskExecutionFilesListedDetail
-var TaskExecutionFilesListedDetail_AtSource = &sTaskExecutionFilesListedDetail_AtSource
-var TaskExecutionFilesListedDetail_AtDestinationForDelete = &sTaskExecutionFilesListedDetail_AtDestinationForDelete
-
-var TaskExecutionFoldersFailedDetail = &sTaskExecutionFoldersFailedDetail
-var TaskExecutionFoldersFailedDetail_List = &sTaskExecutionFoldersFailedDetail_List
-var TaskExecutionFoldersFailedDetail_Prepare = &sTaskExecutionFoldersFailedDetail_Prepare
-var TaskExecutionFoldersFailedDetail_Transfer = &sTaskExecutionFoldersFailedDetail_Transfer
-var TaskExecutionFoldersFailedDetail_Verify = &sTaskExecutionFoldersFailedDetail_Verify
-var TaskExecutionFoldersFailedDetail_Delete = &sTaskExecutionFoldersFailedDetail_Delete
-
-var TaskExecutionFoldersListedDetail = &sTaskExecutionFoldersListedDetail
-var TaskExecutionFoldersListedDetail_AtSource = &sTaskExecutionFoldersListedDetail_AtSource
-var TaskExecutionFoldersListedDetail_AtDestinationForDelete = &sTaskExecutionFoldersListedDetail_AtDestinationForDelete
-
-var _TaskExecutionList = &s_TaskExecutionList
-var _TaskExecutionList_member = &s_TaskExecutionList_member
-
-var TaskExecutionListEntry = &sTaskExecutionListEntry
-var TaskExecutionListEntry_TaskExecutionArn = &sTaskExecutionListEntry_TaskExecutionArn
-var TaskExecutionListEntry_Status = &sTaskExecutionListEntry_Status
-var TaskExecutionListEntry_TaskMode = &sTaskExecutionListEntry_TaskMode
-
-var TaskExecutionResultDetail = &sTaskExecutionResultDetail
-var TaskExecutionResultDetail_PrepareDuration = &sTaskExecutionResultDetail_PrepareDuration
-var TaskExecutionResultDetail_PrepareStatus = &sTaskExecutionResultDetail_PrepareStatus
-var TaskExecutionResultDetail_TotalDuration = &sTaskExecutionResultDetail_TotalDuration
-var TaskExecutionResultDetail_TransferDuration = &sTaskExecutionResultDetail_TransferDuration
-var TaskExecutionResultDetail_TransferStatus = &sTaskExecutionResultDetail_TransferStatus
-var TaskExecutionResultDetail_VerifyDuration = &sTaskExecutionResultDetail_VerifyDuration
-var TaskExecutionResultDetail_VerifyStatus = &sTaskExecutionResultDetail_VerifyStatus
-var TaskExecutionResultDetail_ErrorCode = &sTaskExecutionResultDetail_ErrorCode
-var TaskExecutionResultDetail_ErrorDetail = &sTaskExecutionResultDetail_ErrorDetail
-
-var TaskExecutionStatus = &sTaskExecutionStatus
-var TaskExecutionStatus_QUEUED = &sTaskExecutionStatus_QUEUED
-var TaskExecutionStatus_CANCELLING = &sTaskExecutionStatus_CANCELLING
-var TaskExecutionStatus_LAUNCHING = &sTaskExecutionStatus_LAUNCHING
-var TaskExecutionStatus_PREPARING = &sTaskExecutionStatus_PREPARING
-var TaskExecutionStatus_TRANSFERRING = &sTaskExecutionStatus_TRANSFERRING
-var TaskExecutionStatus_VERIFYING = &sTaskExecutionStatus_VERIFYING
-var TaskExecutionStatus_SUCCESS = &sTaskExecutionStatus_SUCCESS
-var TaskExecutionStatus_ERROR = &sTaskExecutionStatus_ERROR
-
-var TaskFilter = &sTaskFilter
-var TaskFilter_Name = &sTaskFilter_Name
-var TaskFilter_Values = &sTaskFilter_Values
-var TaskFilter_Operator = &sTaskFilter_Operator
-
-var TaskFilterName = &sTaskFilterName
-var TaskFilterName_LocationId = &sTaskFilterName_LocationId
-var TaskFilterName_CreationTime = &sTaskFilterName_CreationTime
-
-var _TaskFilters = &s_TaskFilters
-var _TaskFilters_member = &s_TaskFilters_member
-
-var _TaskList = &s_TaskList
-var _TaskList_member = &s_TaskList_member
-
-var TaskListEntry = &sTaskListEntry
-var TaskListEntry_TaskArn = &sTaskListEntry_TaskArn
-var TaskListEntry_Status = &sTaskListEntry_Status
-var TaskListEntry_Name = &sTaskListEntry_Name
-var TaskListEntry_TaskMode = &sTaskListEntry_TaskMode
-
-var TaskMode = &sTaskMode
-var TaskMode_BASIC = &sTaskMode_BASIC
-var TaskMode_ENHANCED = &sTaskMode_ENHANCED
-
-var TaskQueueing = &sTaskQueueing
-var TaskQueueing_ENABLED = &sTaskQueueing_ENABLED
-var TaskQueueing_DISABLED = &sTaskQueueing_DISABLED
-
-var TaskReportConfig = &sTaskReportConfig
-var TaskReportConfig_Destination = &sTaskReportConfig_Destination
-var TaskReportConfig_OutputType = &sTaskReportConfig_OutputType
-var TaskReportConfig_ReportLevel = &sTaskReportConfig_ReportLevel
-var TaskReportConfig_ObjectVersionIds = &sTaskReportConfig_ObjectVersionIds
-var TaskReportConfig_Overrides = &sTaskReportConfig_Overrides
-
-var TaskSchedule = &sTaskSchedule
-var TaskSchedule_ScheduleExpression = &sTaskSchedule_ScheduleExpression
-var TaskSchedule_Status = &sTaskSchedule_Status
-
-var TaskScheduleDetails = &sTaskScheduleDetails
-var TaskScheduleDetails_StatusUpdateTime = &sTaskScheduleDetails_StatusUpdateTime
-var TaskScheduleDetails_DisabledReason = &sTaskScheduleDetails_DisabledReason
-var TaskScheduleDetails_DisabledBy = &sTaskScheduleDetails_DisabledBy
-
-var TaskStatus = &sTaskStatus
-var TaskStatus_AVAILABLE = &sTaskStatus_AVAILABLE
-var TaskStatus_CREATING = &sTaskStatus_CREATING
-var TaskStatus_QUEUED = &sTaskStatus_QUEUED
-var TaskStatus_RUNNING = &sTaskStatus_RUNNING
-var TaskStatus_UNAVAILABLE = &sTaskStatus_UNAVAILABLE
-
-var _Time = &s_Time
-
-var TransferMode = &sTransferMode
-var TransferMode_CHANGED = &sTransferMode_CHANGED
-var TransferMode_ALL = &sTransferMode_ALL
-
-var Uid = &sUid
-var Uid_NONE = &sUid_NONE
-var Uid_INT_VALUE = &sUid_INT_VALUE
-var Uid_NAME = &sUid_NAME
-var Uid_BOTH = &sUid_BOTH
-
-var _UpdatedEfsAccessPointArn = &s_UpdatedEfsAccessPointArn
-
-var _UpdatedEfsIamRoleArn = &s_UpdatedEfsIamRoleArn
-
-var _UpdateSmbDomain = &s_UpdateSmbDomain
-
-var VerifyMode = &sVerifyMode
-var VerifyMode_POINT_IN_TIME_CONSISTENT = &sVerifyMode_POINT_IN_TIME_CONSISTENT
-var VerifyMode_ONLY_FILES_TRANSFERRED = &sVerifyMode_ONLY_FILES_TRANSFERRED
-var VerifyMode_NONE = &sVerifyMode_NONE
-
-var _VpcEndpointId = &s_VpcEndpointId
-
-var CancelTaskExecutionRequest = &sCancelTaskExecutionRequest
-var CancelTaskExecutionRequest_TaskExecutionArn = &sCancelTaskExecutionRequest_TaskExecutionArn
-
-var CancelTaskExecutionResponse = &sCancelTaskExecutionResponse
-
-var CreateAgentRequest = &sCreateAgentRequest
-var CreateAgentRequest_ActivationKey = &sCreateAgentRequest_ActivationKey
-var CreateAgentRequest_AgentName = &sCreateAgentRequest_AgentName
-var CreateAgentRequest_Tags = &sCreateAgentRequest_Tags
-var CreateAgentRequest_VpcEndpointId = &sCreateAgentRequest_VpcEndpointId
-var CreateAgentRequest_SubnetArns = &sCreateAgentRequest_SubnetArns
-var CreateAgentRequest_SecurityGroupArns = &sCreateAgentRequest_SecurityGroupArns
-
-var CreateAgentResponse = &sCreateAgentResponse
-var CreateAgentResponse_AgentArn = &sCreateAgentResponse_AgentArn
-
-var CreateLocationAzureBlobRequest = &sCreateLocationAzureBlobRequest
-var CreateLocationAzureBlobRequest_ContainerUrl = &sCreateLocationAzureBlobRequest_ContainerUrl
-var CreateLocationAzureBlobRequest_AuthenticationType = &sCreateLocationAzureBlobRequest_AuthenticationType
-var CreateLocationAzureBlobRequest_SasConfiguration = &sCreateLocationAzureBlobRequest_SasConfiguration
-var CreateLocationAzureBlobRequest_FederatedIdentity = &sCreateLocationAzureBlobRequest_FederatedIdentity
-var CreateLocationAzureBlobRequest_BlobType = &sCreateLocationAzureBlobRequest_BlobType
-var CreateLocationAzureBlobRequest_AccessTier = &sCreateLocationAzureBlobRequest_AccessTier
-var CreateLocationAzureBlobRequest_Subdirectory = &sCreateLocationAzureBlobRequest_Subdirectory
-var CreateLocationAzureBlobRequest_AgentArns = &sCreateLocationAzureBlobRequest_AgentArns
-var CreateLocationAzureBlobRequest_Tags = &sCreateLocationAzureBlobRequest_Tags
-var CreateLocationAzureBlobRequest_CmkSecretConfig = &sCreateLocationAzureBlobRequest_CmkSecretConfig
-var CreateLocationAzureBlobRequest_CustomSecretConfig = &sCreateLocationAzureBlobRequest_CustomSecretConfig
-
-var CreateLocationAzureBlobResponse = &sCreateLocationAzureBlobResponse
-var CreateLocationAzureBlobResponse_LocationArn = &sCreateLocationAzureBlobResponse_LocationArn
-
-var CreateLocationEfsRequest = &sCreateLocationEfsRequest
-var CreateLocationEfsRequest_Subdirectory = &sCreateLocationEfsRequest_Subdirectory
-var CreateLocationEfsRequest_EfsFilesystemArn = &sCreateLocationEfsRequest_EfsFilesystemArn
-var CreateLocationEfsRequest_Ec2Config = &sCreateLocationEfsRequest_Ec2Config
-var CreateLocationEfsRequest_Tags = &sCreateLocationEfsRequest_Tags
-var CreateLocationEfsRequest_AccessPointArn = &sCreateLocationEfsRequest_AccessPointArn
-var CreateLocationEfsRequest_FileSystemAccessRoleArn = &sCreateLocationEfsRequest_FileSystemAccessRoleArn
-var CreateLocationEfsRequest_InTransitEncryption = &sCreateLocationEfsRequest_InTransitEncryption
-
-var CreateLocationEfsResponse = &sCreateLocationEfsResponse
-var CreateLocationEfsResponse_LocationArn = &sCreateLocationEfsResponse_LocationArn
-
-var CreateLocationFsxLustreRequest = &sCreateLocationFsxLustreRequest
-var CreateLocationFsxLustreRequest_FsxFilesystemArn = &sCreateLocationFsxLustreRequest_FsxFilesystemArn
-var CreateLocationFsxLustreRequest_SecurityGroupArns = &sCreateLocationFsxLustreRequest_SecurityGroupArns
-var CreateLocationFsxLustreRequest_Subdirectory = &sCreateLocationFsxLustreRequest_Subdirectory
-var CreateLocationFsxLustreRequest_Tags = &sCreateLocationFsxLustreRequest_Tags
-
-var CreateLocationFsxLustreResponse = &sCreateLocationFsxLustreResponse
-var CreateLocationFsxLustreResponse_LocationArn = &sCreateLocationFsxLustreResponse_LocationArn
-
-var CreateLocationFsxOntapRequest = &sCreateLocationFsxOntapRequest
-var CreateLocationFsxOntapRequest_Protocol = &sCreateLocationFsxOntapRequest_Protocol
-var CreateLocationFsxOntapRequest_SecurityGroupArns = &sCreateLocationFsxOntapRequest_SecurityGroupArns
-var CreateLocationFsxOntapRequest_StorageVirtualMachineArn = &sCreateLocationFsxOntapRequest_StorageVirtualMachineArn
-var CreateLocationFsxOntapRequest_Subdirectory = &sCreateLocationFsxOntapRequest_Subdirectory
-var CreateLocationFsxOntapRequest_Tags = &sCreateLocationFsxOntapRequest_Tags
-
-var CreateLocationFsxOntapResponse = &sCreateLocationFsxOntapResponse
-var CreateLocationFsxOntapResponse_LocationArn = &sCreateLocationFsxOntapResponse_LocationArn
-
-var CreateLocationFsxOpenZfsRequest = &sCreateLocationFsxOpenZfsRequest
-var CreateLocationFsxOpenZfsRequest_FsxFilesystemArn = &sCreateLocationFsxOpenZfsRequest_FsxFilesystemArn
-var CreateLocationFsxOpenZfsRequest_Protocol = &sCreateLocationFsxOpenZfsRequest_Protocol
-var CreateLocationFsxOpenZfsRequest_SecurityGroupArns = &sCreateLocationFsxOpenZfsRequest_SecurityGroupArns
-var CreateLocationFsxOpenZfsRequest_Subdirectory = &sCreateLocationFsxOpenZfsRequest_Subdirectory
-var CreateLocationFsxOpenZfsRequest_Tags = &sCreateLocationFsxOpenZfsRequest_Tags
-
-var CreateLocationFsxOpenZfsResponse = &sCreateLocationFsxOpenZfsResponse
-var CreateLocationFsxOpenZfsResponse_LocationArn = &sCreateLocationFsxOpenZfsResponse_LocationArn
-
-var CreateLocationFsxWindowsRequest = &sCreateLocationFsxWindowsRequest
-var CreateLocationFsxWindowsRequest_Subdirectory = &sCreateLocationFsxWindowsRequest_Subdirectory
-var CreateLocationFsxWindowsRequest_FsxFilesystemArn = &sCreateLocationFsxWindowsRequest_FsxFilesystemArn
-var CreateLocationFsxWindowsRequest_SecurityGroupArns = &sCreateLocationFsxWindowsRequest_SecurityGroupArns
-var CreateLocationFsxWindowsRequest_Tags = &sCreateLocationFsxWindowsRequest_Tags
-var CreateLocationFsxWindowsRequest_User = &sCreateLocationFsxWindowsRequest_User
-var CreateLocationFsxWindowsRequest_Domain = &sCreateLocationFsxWindowsRequest_Domain
-var CreateLocationFsxWindowsRequest_Password = &sCreateLocationFsxWindowsRequest_Password
-var CreateLocationFsxWindowsRequest_CmkSecretConfig = &sCreateLocationFsxWindowsRequest_CmkSecretConfig
-var CreateLocationFsxWindowsRequest_CustomSecretConfig = &sCreateLocationFsxWindowsRequest_CustomSecretConfig
-
-var CreateLocationFsxWindowsResponse = &sCreateLocationFsxWindowsResponse
-var CreateLocationFsxWindowsResponse_LocationArn = &sCreateLocationFsxWindowsResponse_LocationArn
-
-var CreateLocationHdfsRequest = &sCreateLocationHdfsRequest
-var CreateLocationHdfsRequest_Subdirectory = &sCreateLocationHdfsRequest_Subdirectory
-var CreateLocationHdfsRequest_NameNodes = &sCreateLocationHdfsRequest_NameNodes
-var CreateLocationHdfsRequest_BlockSize = &sCreateLocationHdfsRequest_BlockSize
-var CreateLocationHdfsRequest_ReplicationFactor = &sCreateLocationHdfsRequest_ReplicationFactor
-var CreateLocationHdfsRequest_KmsKeyProviderUri = &sCreateLocationHdfsRequest_KmsKeyProviderUri
-var CreateLocationHdfsRequest_QopConfiguration = &sCreateLocationHdfsRequest_QopConfiguration
-var CreateLocationHdfsRequest_AuthenticationType = &sCreateLocationHdfsRequest_AuthenticationType
-var CreateLocationHdfsRequest_SimpleUser = &sCreateLocationHdfsRequest_SimpleUser
-var CreateLocationHdfsRequest_KerberosPrincipal = &sCreateLocationHdfsRequest_KerberosPrincipal
-var CreateLocationHdfsRequest_KerberosKeytab = &sCreateLocationHdfsRequest_KerberosKeytab
-var CreateLocationHdfsRequest_KerberosKrb5Conf = &sCreateLocationHdfsRequest_KerberosKrb5Conf
-var CreateLocationHdfsRequest_AgentArns = &sCreateLocationHdfsRequest_AgentArns
-var CreateLocationHdfsRequest_Tags = &sCreateLocationHdfsRequest_Tags
-var CreateLocationHdfsRequest_CmkSecretConfig = &sCreateLocationHdfsRequest_CmkSecretConfig
-var CreateLocationHdfsRequest_CustomSecretConfig = &sCreateLocationHdfsRequest_CustomSecretConfig
-
-var CreateLocationHdfsResponse = &sCreateLocationHdfsResponse
-var CreateLocationHdfsResponse_LocationArn = &sCreateLocationHdfsResponse_LocationArn
-
-var CreateLocationNfsRequest = &sCreateLocationNfsRequest
-var CreateLocationNfsRequest_Subdirectory = &sCreateLocationNfsRequest_Subdirectory
-var CreateLocationNfsRequest_ServerHostname = &sCreateLocationNfsRequest_ServerHostname
-var CreateLocationNfsRequest_OnPremConfig = &sCreateLocationNfsRequest_OnPremConfig
-var CreateLocationNfsRequest_MountOptions = &sCreateLocationNfsRequest_MountOptions
-var CreateLocationNfsRequest_Tags = &sCreateLocationNfsRequest_Tags
-
-var CreateLocationNfsResponse = &sCreateLocationNfsResponse
-var CreateLocationNfsResponse_LocationArn = &sCreateLocationNfsResponse_LocationArn
-
-var CreateLocationObjectStorageRequest = &sCreateLocationObjectStorageRequest
-var CreateLocationObjectStorageRequest_ServerHostname = &sCreateLocationObjectStorageRequest_ServerHostname
-var CreateLocationObjectStorageRequest_ServerPort = &sCreateLocationObjectStorageRequest_ServerPort
-var CreateLocationObjectStorageRequest_ServerProtocol = &sCreateLocationObjectStorageRequest_ServerProtocol
-var CreateLocationObjectStorageRequest_Subdirectory = &sCreateLocationObjectStorageRequest_Subdirectory
-var CreateLocationObjectStorageRequest_BucketName = &sCreateLocationObjectStorageRequest_BucketName
-var CreateLocationObjectStorageRequest_AccessKey = &sCreateLocationObjectStorageRequest_AccessKey
-var CreateLocationObjectStorageRequest_SecretKey = &sCreateLocationObjectStorageRequest_SecretKey
-var CreateLocationObjectStorageRequest_FederatedIdentity = &sCreateLocationObjectStorageRequest_FederatedIdentity
-var CreateLocationObjectStorageRequest_AgentArns = &sCreateLocationObjectStorageRequest_AgentArns
-var CreateLocationObjectStorageRequest_Tags = &sCreateLocationObjectStorageRequest_Tags
-var CreateLocationObjectStorageRequest_ServerCertificate = &sCreateLocationObjectStorageRequest_ServerCertificate
-var CreateLocationObjectStorageRequest_CmkSecretConfig = &sCreateLocationObjectStorageRequest_CmkSecretConfig
-var CreateLocationObjectStorageRequest_CustomSecretConfig = &sCreateLocationObjectStorageRequest_CustomSecretConfig
-
-var CreateLocationObjectStorageResponse = &sCreateLocationObjectStorageResponse
-var CreateLocationObjectStorageResponse_LocationArn = &sCreateLocationObjectStorageResponse_LocationArn
-
-var CreateLocationS3Request = &sCreateLocationS3Request
-var CreateLocationS3Request_Subdirectory = &sCreateLocationS3Request_Subdirectory
-var CreateLocationS3Request_S3BucketArn = &sCreateLocationS3Request_S3BucketArn
-var CreateLocationS3Request_S3StorageClass = &sCreateLocationS3Request_S3StorageClass
-var CreateLocationS3Request_S3Config = &sCreateLocationS3Request_S3Config
-var CreateLocationS3Request_AgentArns = &sCreateLocationS3Request_AgentArns
-var CreateLocationS3Request_Tags = &sCreateLocationS3Request_Tags
-
-var CreateLocationS3Response = &sCreateLocationS3Response
-var CreateLocationS3Response_LocationArn = &sCreateLocationS3Response_LocationArn
-
-var CreateLocationSmbRequest = &sCreateLocationSmbRequest
-var CreateLocationSmbRequest_Subdirectory = &sCreateLocationSmbRequest_Subdirectory
-var CreateLocationSmbRequest_ServerHostname = &sCreateLocationSmbRequest_ServerHostname
-var CreateLocationSmbRequest_User = &sCreateLocationSmbRequest_User
-var CreateLocationSmbRequest_Domain = &sCreateLocationSmbRequest_Domain
-var CreateLocationSmbRequest_Password = &sCreateLocationSmbRequest_Password
-var CreateLocationSmbRequest_CmkSecretConfig = &sCreateLocationSmbRequest_CmkSecretConfig
-var CreateLocationSmbRequest_CustomSecretConfig = &sCreateLocationSmbRequest_CustomSecretConfig
-var CreateLocationSmbRequest_AgentArns = &sCreateLocationSmbRequest_AgentArns
-var CreateLocationSmbRequest_MountOptions = &sCreateLocationSmbRequest_MountOptions
-var CreateLocationSmbRequest_Tags = &sCreateLocationSmbRequest_Tags
-var CreateLocationSmbRequest_AuthenticationType = &sCreateLocationSmbRequest_AuthenticationType
-var CreateLocationSmbRequest_DnsIpAddresses = &sCreateLocationSmbRequest_DnsIpAddresses
-var CreateLocationSmbRequest_KerberosPrincipal = &sCreateLocationSmbRequest_KerberosPrincipal
-var CreateLocationSmbRequest_KerberosKeytab = &sCreateLocationSmbRequest_KerberosKeytab
-var CreateLocationSmbRequest_KerberosKrb5Conf = &sCreateLocationSmbRequest_KerberosKrb5Conf
-
-var CreateLocationSmbResponse = &sCreateLocationSmbResponse
-var CreateLocationSmbResponse_LocationArn = &sCreateLocationSmbResponse_LocationArn
-
-var CreateTaskRequest = &sCreateTaskRequest
-var CreateTaskRequest_SourceLocationArn = &sCreateTaskRequest_SourceLocationArn
-var CreateTaskRequest_DestinationLocationArn = &sCreateTaskRequest_DestinationLocationArn
-var CreateTaskRequest_CloudWatchLogGroupArn = &sCreateTaskRequest_CloudWatchLogGroupArn
-var CreateTaskRequest_Name = &sCreateTaskRequest_Name
-var CreateTaskRequest_Options = &sCreateTaskRequest_Options
-var CreateTaskRequest_Excludes = &sCreateTaskRequest_Excludes
-var CreateTaskRequest_Schedule = &sCreateTaskRequest_Schedule
-var CreateTaskRequest_Tags = &sCreateTaskRequest_Tags
-var CreateTaskRequest_Includes = &sCreateTaskRequest_Includes
-var CreateTaskRequest_ManifestConfig = &sCreateTaskRequest_ManifestConfig
-var CreateTaskRequest_TaskReportConfig = &sCreateTaskRequest_TaskReportConfig
-var CreateTaskRequest_TaskMode = &sCreateTaskRequest_TaskMode
-
-var CreateTaskResponse = &sCreateTaskResponse
-var CreateTaskResponse_TaskArn = &sCreateTaskResponse_TaskArn
-
-var DeleteAgentRequest = &sDeleteAgentRequest
-var DeleteAgentRequest_AgentArn = &sDeleteAgentRequest_AgentArn
-
-var DeleteAgentResponse = &sDeleteAgentResponse
-
-var DeleteLocationRequest = &sDeleteLocationRequest
-var DeleteLocationRequest_LocationArn = &sDeleteLocationRequest_LocationArn
-
-var DeleteLocationResponse = &sDeleteLocationResponse
-
-var DeleteTaskRequest = &sDeleteTaskRequest
-var DeleteTaskRequest_TaskArn = &sDeleteTaskRequest_TaskArn
-
-var DeleteTaskResponse = &sDeleteTaskResponse
-
-var DescribeAgentRequest = &sDescribeAgentRequest
-var DescribeAgentRequest_AgentArn = &sDescribeAgentRequest_AgentArn
-
-var DescribeAgentResponse = &sDescribeAgentResponse
-var DescribeAgentResponse_AgentArn = &sDescribeAgentResponse_AgentArn
-var DescribeAgentResponse_Name = &sDescribeAgentResponse_Name
-var DescribeAgentResponse_Status = &sDescribeAgentResponse_Status
-var DescribeAgentResponse_LastConnectionTime = &sDescribeAgentResponse_LastConnectionTime
-var DescribeAgentResponse_CreationTime = &sDescribeAgentResponse_CreationTime
-var DescribeAgentResponse_EndpointType = &sDescribeAgentResponse_EndpointType
-var DescribeAgentResponse_PrivateLinkConfig = &sDescribeAgentResponse_PrivateLinkConfig
-var DescribeAgentResponse_Platform = &sDescribeAgentResponse_Platform
-
-var DescribeLocationAzureBlobRequest = &sDescribeLocationAzureBlobRequest
-var DescribeLocationAzureBlobRequest_LocationArn = &sDescribeLocationAzureBlobRequest_LocationArn
-
-var DescribeLocationAzureBlobResponse = &sDescribeLocationAzureBlobResponse
-var DescribeLocationAzureBlobResponse_LocationArn = &sDescribeLocationAzureBlobResponse_LocationArn
-var DescribeLocationAzureBlobResponse_LocationUri = &sDescribeLocationAzureBlobResponse_LocationUri
-var DescribeLocationAzureBlobResponse_AuthenticationType = &sDescribeLocationAzureBlobResponse_AuthenticationType
-var DescribeLocationAzureBlobResponse_FederatedIdentity = &sDescribeLocationAzureBlobResponse_FederatedIdentity
-var DescribeLocationAzureBlobResponse_BlobType = &sDescribeLocationAzureBlobResponse_BlobType
-var DescribeLocationAzureBlobResponse_AccessTier = &sDescribeLocationAzureBlobResponse_AccessTier
-var DescribeLocationAzureBlobResponse_AgentArns = &sDescribeLocationAzureBlobResponse_AgentArns
-var DescribeLocationAzureBlobResponse_CreationTime = &sDescribeLocationAzureBlobResponse_CreationTime
-var DescribeLocationAzureBlobResponse_ManagedSecretConfig = &sDescribeLocationAzureBlobResponse_ManagedSecretConfig
-var DescribeLocationAzureBlobResponse_CmkSecretConfig = &sDescribeLocationAzureBlobResponse_CmkSecretConfig
-var DescribeLocationAzureBlobResponse_CustomSecretConfig = &sDescribeLocationAzureBlobResponse_CustomSecretConfig
-
-var DescribeLocationEfsRequest = &sDescribeLocationEfsRequest
-var DescribeLocationEfsRequest_LocationArn = &sDescribeLocationEfsRequest_LocationArn
-
-var DescribeLocationEfsResponse = &sDescribeLocationEfsResponse
-var DescribeLocationEfsResponse_LocationArn = &sDescribeLocationEfsResponse_LocationArn
-var DescribeLocationEfsResponse_LocationUri = &sDescribeLocationEfsResponse_LocationUri
-var DescribeLocationEfsResponse_Ec2Config = &sDescribeLocationEfsResponse_Ec2Config
-var DescribeLocationEfsResponse_CreationTime = &sDescribeLocationEfsResponse_CreationTime
-var DescribeLocationEfsResponse_AccessPointArn = &sDescribeLocationEfsResponse_AccessPointArn
-var DescribeLocationEfsResponse_FileSystemAccessRoleArn = &sDescribeLocationEfsResponse_FileSystemAccessRoleArn
-var DescribeLocationEfsResponse_InTransitEncryption = &sDescribeLocationEfsResponse_InTransitEncryption
-
-var DescribeLocationFsxLustreRequest = &sDescribeLocationFsxLustreRequest
-var DescribeLocationFsxLustreRequest_LocationArn = &sDescribeLocationFsxLustreRequest_LocationArn
-
-var DescribeLocationFsxLustreResponse = &sDescribeLocationFsxLustreResponse
-var DescribeLocationFsxLustreResponse_LocationArn = &sDescribeLocationFsxLustreResponse_LocationArn
-var DescribeLocationFsxLustreResponse_LocationUri = &sDescribeLocationFsxLustreResponse_LocationUri
-var DescribeLocationFsxLustreResponse_SecurityGroupArns = &sDescribeLocationFsxLustreResponse_SecurityGroupArns
-var DescribeLocationFsxLustreResponse_CreationTime = &sDescribeLocationFsxLustreResponse_CreationTime
-
-var DescribeLocationFsxOntapRequest = &sDescribeLocationFsxOntapRequest
-var DescribeLocationFsxOntapRequest_LocationArn = &sDescribeLocationFsxOntapRequest_LocationArn
-
-var DescribeLocationFsxOntapResponse = &sDescribeLocationFsxOntapResponse
-var DescribeLocationFsxOntapResponse_CreationTime = &sDescribeLocationFsxOntapResponse_CreationTime
-var DescribeLocationFsxOntapResponse_LocationArn = &sDescribeLocationFsxOntapResponse_LocationArn
-var DescribeLocationFsxOntapResponse_LocationUri = &sDescribeLocationFsxOntapResponse_LocationUri
-var DescribeLocationFsxOntapResponse_Protocol = &sDescribeLocationFsxOntapResponse_Protocol
-var DescribeLocationFsxOntapResponse_SecurityGroupArns = &sDescribeLocationFsxOntapResponse_SecurityGroupArns
-var DescribeLocationFsxOntapResponse_StorageVirtualMachineArn = &sDescribeLocationFsxOntapResponse_StorageVirtualMachineArn
-var DescribeLocationFsxOntapResponse_FsxFilesystemArn = &sDescribeLocationFsxOntapResponse_FsxFilesystemArn
-
-var DescribeLocationFsxOpenZfsRequest = &sDescribeLocationFsxOpenZfsRequest
-var DescribeLocationFsxOpenZfsRequest_LocationArn = &sDescribeLocationFsxOpenZfsRequest_LocationArn
-
-var DescribeLocationFsxOpenZfsResponse = &sDescribeLocationFsxOpenZfsResponse
-var DescribeLocationFsxOpenZfsResponse_LocationArn = &sDescribeLocationFsxOpenZfsResponse_LocationArn
-var DescribeLocationFsxOpenZfsResponse_LocationUri = &sDescribeLocationFsxOpenZfsResponse_LocationUri
-var DescribeLocationFsxOpenZfsResponse_SecurityGroupArns = &sDescribeLocationFsxOpenZfsResponse_SecurityGroupArns
-var DescribeLocationFsxOpenZfsResponse_Protocol = &sDescribeLocationFsxOpenZfsResponse_Protocol
-var DescribeLocationFsxOpenZfsResponse_CreationTime = &sDescribeLocationFsxOpenZfsResponse_CreationTime
-
-var DescribeLocationFsxWindowsRequest = &sDescribeLocationFsxWindowsRequest
-var DescribeLocationFsxWindowsRequest_LocationArn = &sDescribeLocationFsxWindowsRequest_LocationArn
-
-var DescribeLocationFsxWindowsResponse = &sDescribeLocationFsxWindowsResponse
-var DescribeLocationFsxWindowsResponse_LocationArn = &sDescribeLocationFsxWindowsResponse_LocationArn
-var DescribeLocationFsxWindowsResponse_LocationUri = &sDescribeLocationFsxWindowsResponse_LocationUri
-var DescribeLocationFsxWindowsResponse_SecurityGroupArns = &sDescribeLocationFsxWindowsResponse_SecurityGroupArns
-var DescribeLocationFsxWindowsResponse_CreationTime = &sDescribeLocationFsxWindowsResponse_CreationTime
-var DescribeLocationFsxWindowsResponse_User = &sDescribeLocationFsxWindowsResponse_User
-var DescribeLocationFsxWindowsResponse_Domain = &sDescribeLocationFsxWindowsResponse_Domain
-var DescribeLocationFsxWindowsResponse_ManagedSecretConfig = &sDescribeLocationFsxWindowsResponse_ManagedSecretConfig
-var DescribeLocationFsxWindowsResponse_CmkSecretConfig = &sDescribeLocationFsxWindowsResponse_CmkSecretConfig
-var DescribeLocationFsxWindowsResponse_CustomSecretConfig = &sDescribeLocationFsxWindowsResponse_CustomSecretConfig
-
-var DescribeLocationHdfsRequest = &sDescribeLocationHdfsRequest
-var DescribeLocationHdfsRequest_LocationArn = &sDescribeLocationHdfsRequest_LocationArn
-
-var DescribeLocationHdfsResponse = &sDescribeLocationHdfsResponse
-var DescribeLocationHdfsResponse_LocationArn = &sDescribeLocationHdfsResponse_LocationArn
-var DescribeLocationHdfsResponse_LocationUri = &sDescribeLocationHdfsResponse_LocationUri
-var DescribeLocationHdfsResponse_NameNodes = &sDescribeLocationHdfsResponse_NameNodes
-var DescribeLocationHdfsResponse_BlockSize = &sDescribeLocationHdfsResponse_BlockSize
-var DescribeLocationHdfsResponse_ReplicationFactor = &sDescribeLocationHdfsResponse_ReplicationFactor
-var DescribeLocationHdfsResponse_KmsKeyProviderUri = &sDescribeLocationHdfsResponse_KmsKeyProviderUri
-var DescribeLocationHdfsResponse_QopConfiguration = &sDescribeLocationHdfsResponse_QopConfiguration
-var DescribeLocationHdfsResponse_AuthenticationType = &sDescribeLocationHdfsResponse_AuthenticationType
-var DescribeLocationHdfsResponse_SimpleUser = &sDescribeLocationHdfsResponse_SimpleUser
-var DescribeLocationHdfsResponse_KerberosPrincipal = &sDescribeLocationHdfsResponse_KerberosPrincipal
-var DescribeLocationHdfsResponse_AgentArns = &sDescribeLocationHdfsResponse_AgentArns
-var DescribeLocationHdfsResponse_CreationTime = &sDescribeLocationHdfsResponse_CreationTime
-var DescribeLocationHdfsResponse_ManagedSecretConfig = &sDescribeLocationHdfsResponse_ManagedSecretConfig
-var DescribeLocationHdfsResponse_CmkSecretConfig = &sDescribeLocationHdfsResponse_CmkSecretConfig
-var DescribeLocationHdfsResponse_CustomSecretConfig = &sDescribeLocationHdfsResponse_CustomSecretConfig
-
-var DescribeLocationNfsRequest = &sDescribeLocationNfsRequest
-var DescribeLocationNfsRequest_LocationArn = &sDescribeLocationNfsRequest_LocationArn
-
-var DescribeLocationNfsResponse = &sDescribeLocationNfsResponse
-var DescribeLocationNfsResponse_LocationArn = &sDescribeLocationNfsResponse_LocationArn
-var DescribeLocationNfsResponse_LocationUri = &sDescribeLocationNfsResponse_LocationUri
-var DescribeLocationNfsResponse_OnPremConfig = &sDescribeLocationNfsResponse_OnPremConfig
-var DescribeLocationNfsResponse_MountOptions = &sDescribeLocationNfsResponse_MountOptions
-var DescribeLocationNfsResponse_CreationTime = &sDescribeLocationNfsResponse_CreationTime
-
-var DescribeLocationObjectStorageRequest = &sDescribeLocationObjectStorageRequest
-var DescribeLocationObjectStorageRequest_LocationArn = &sDescribeLocationObjectStorageRequest_LocationArn
-
-var DescribeLocationObjectStorageResponse = &sDescribeLocationObjectStorageResponse
-var DescribeLocationObjectStorageResponse_LocationArn = &sDescribeLocationObjectStorageResponse_LocationArn
-var DescribeLocationObjectStorageResponse_LocationUri = &sDescribeLocationObjectStorageResponse_LocationUri
-var DescribeLocationObjectStorageResponse_AccessKey = &sDescribeLocationObjectStorageResponse_AccessKey
-var DescribeLocationObjectStorageResponse_FederatedIdentity = &sDescribeLocationObjectStorageResponse_FederatedIdentity
-var DescribeLocationObjectStorageResponse_ServerPort = &sDescribeLocationObjectStorageResponse_ServerPort
-var DescribeLocationObjectStorageResponse_ServerProtocol = &sDescribeLocationObjectStorageResponse_ServerProtocol
-var DescribeLocationObjectStorageResponse_AgentArns = &sDescribeLocationObjectStorageResponse_AgentArns
-var DescribeLocationObjectStorageResponse_CreationTime = &sDescribeLocationObjectStorageResponse_CreationTime
-var DescribeLocationObjectStorageResponse_ServerCertificate = &sDescribeLocationObjectStorageResponse_ServerCertificate
-var DescribeLocationObjectStorageResponse_ManagedSecretConfig = &sDescribeLocationObjectStorageResponse_ManagedSecretConfig
-var DescribeLocationObjectStorageResponse_CmkSecretConfig = &sDescribeLocationObjectStorageResponse_CmkSecretConfig
-var DescribeLocationObjectStorageResponse_CustomSecretConfig = &sDescribeLocationObjectStorageResponse_CustomSecretConfig
-
-var DescribeLocationS3Request = &sDescribeLocationS3Request
-var DescribeLocationS3Request_LocationArn = &sDescribeLocationS3Request_LocationArn
-
-var DescribeLocationS3Response = &sDescribeLocationS3Response
-var DescribeLocationS3Response_LocationArn = &sDescribeLocationS3Response_LocationArn
-var DescribeLocationS3Response_LocationUri = &sDescribeLocationS3Response_LocationUri
-var DescribeLocationS3Response_S3StorageClass = &sDescribeLocationS3Response_S3StorageClass
-var DescribeLocationS3Response_S3Config = &sDescribeLocationS3Response_S3Config
-var DescribeLocationS3Response_AgentArns = &sDescribeLocationS3Response_AgentArns
-var DescribeLocationS3Response_CreationTime = &sDescribeLocationS3Response_CreationTime
-
-var DescribeLocationSmbRequest = &sDescribeLocationSmbRequest
-var DescribeLocationSmbRequest_LocationArn = &sDescribeLocationSmbRequest_LocationArn
-
-var DescribeLocationSmbResponse = &sDescribeLocationSmbResponse
-var DescribeLocationSmbResponse_LocationArn = &sDescribeLocationSmbResponse_LocationArn
-var DescribeLocationSmbResponse_LocationUri = &sDescribeLocationSmbResponse_LocationUri
-var DescribeLocationSmbResponse_AgentArns = &sDescribeLocationSmbResponse_AgentArns
-var DescribeLocationSmbResponse_User = &sDescribeLocationSmbResponse_User
-var DescribeLocationSmbResponse_Domain = &sDescribeLocationSmbResponse_Domain
-var DescribeLocationSmbResponse_MountOptions = &sDescribeLocationSmbResponse_MountOptions
-var DescribeLocationSmbResponse_CreationTime = &sDescribeLocationSmbResponse_CreationTime
-var DescribeLocationSmbResponse_DnsIpAddresses = &sDescribeLocationSmbResponse_DnsIpAddresses
-var DescribeLocationSmbResponse_KerberosPrincipal = &sDescribeLocationSmbResponse_KerberosPrincipal
-var DescribeLocationSmbResponse_AuthenticationType = &sDescribeLocationSmbResponse_AuthenticationType
-var DescribeLocationSmbResponse_ManagedSecretConfig = &sDescribeLocationSmbResponse_ManagedSecretConfig
-var DescribeLocationSmbResponse_CmkSecretConfig = &sDescribeLocationSmbResponse_CmkSecretConfig
-var DescribeLocationSmbResponse_CustomSecretConfig = &sDescribeLocationSmbResponse_CustomSecretConfig
-
-var DescribeTaskExecutionRequest = &sDescribeTaskExecutionRequest
-var DescribeTaskExecutionRequest_TaskExecutionArn = &sDescribeTaskExecutionRequest_TaskExecutionArn
-
-var DescribeTaskExecutionResponse = &sDescribeTaskExecutionResponse
-var DescribeTaskExecutionResponse_TaskExecutionArn = &sDescribeTaskExecutionResponse_TaskExecutionArn
-var DescribeTaskExecutionResponse_Status = &sDescribeTaskExecutionResponse_Status
-var DescribeTaskExecutionResponse_Options = &sDescribeTaskExecutionResponse_Options
-var DescribeTaskExecutionResponse_Excludes = &sDescribeTaskExecutionResponse_Excludes
-var DescribeTaskExecutionResponse_Includes = &sDescribeTaskExecutionResponse_Includes
-var DescribeTaskExecutionResponse_ManifestConfig = &sDescribeTaskExecutionResponse_ManifestConfig
-var DescribeTaskExecutionResponse_StartTime = &sDescribeTaskExecutionResponse_StartTime
-var DescribeTaskExecutionResponse_EstimatedFilesToTransfer = &sDescribeTaskExecutionResponse_EstimatedFilesToTransfer
-var DescribeTaskExecutionResponse_EstimatedBytesToTransfer = &sDescribeTaskExecutionResponse_EstimatedBytesToTransfer
-var DescribeTaskExecutionResponse_FilesTransferred = &sDescribeTaskExecutionResponse_FilesTransferred
-var DescribeTaskExecutionResponse_BytesWritten = &sDescribeTaskExecutionResponse_BytesWritten
-var DescribeTaskExecutionResponse_BytesTransferred = &sDescribeTaskExecutionResponse_BytesTransferred
-var DescribeTaskExecutionResponse_BytesCompressed = &sDescribeTaskExecutionResponse_BytesCompressed
-var DescribeTaskExecutionResponse_Result = &sDescribeTaskExecutionResponse_Result
-var DescribeTaskExecutionResponse_TaskReportConfig = &sDescribeTaskExecutionResponse_TaskReportConfig
-var DescribeTaskExecutionResponse_FilesDeleted = &sDescribeTaskExecutionResponse_FilesDeleted
-var DescribeTaskExecutionResponse_FilesSkipped = &sDescribeTaskExecutionResponse_FilesSkipped
-var DescribeTaskExecutionResponse_FilesVerified = &sDescribeTaskExecutionResponse_FilesVerified
-var DescribeTaskExecutionResponse_ReportResult = &sDescribeTaskExecutionResponse_ReportResult
-var DescribeTaskExecutionResponse_EstimatedFilesToDelete = &sDescribeTaskExecutionResponse_EstimatedFilesToDelete
-var DescribeTaskExecutionResponse_TaskMode = &sDescribeTaskExecutionResponse_TaskMode
-var DescribeTaskExecutionResponse_FilesPrepared = &sDescribeTaskExecutionResponse_FilesPrepared
-var DescribeTaskExecutionResponse_FilesListed = &sDescribeTaskExecutionResponse_FilesListed
-var DescribeTaskExecutionResponse_FilesFailed = &sDescribeTaskExecutionResponse_FilesFailed
-var DescribeTaskExecutionResponse_EstimatedFoldersToDelete = &sDescribeTaskExecutionResponse_EstimatedFoldersToDelete
-var DescribeTaskExecutionResponse_EstimatedFoldersToTransfer = &sDescribeTaskExecutionResponse_EstimatedFoldersToTransfer
-var DescribeTaskExecutionResponse_FoldersSkipped = &sDescribeTaskExecutionResponse_FoldersSkipped
-var DescribeTaskExecutionResponse_FoldersPrepared = &sDescribeTaskExecutionResponse_FoldersPrepared
-var DescribeTaskExecutionResponse_FoldersTransferred = &sDescribeTaskExecutionResponse_FoldersTransferred
-var DescribeTaskExecutionResponse_FoldersVerified = &sDescribeTaskExecutionResponse_FoldersVerified
-var DescribeTaskExecutionResponse_FoldersDeleted = &sDescribeTaskExecutionResponse_FoldersDeleted
-var DescribeTaskExecutionResponse_FoldersListed = &sDescribeTaskExecutionResponse_FoldersListed
-var DescribeTaskExecutionResponse_FoldersFailed = &sDescribeTaskExecutionResponse_FoldersFailed
-var DescribeTaskExecutionResponse_LaunchTime = &sDescribeTaskExecutionResponse_LaunchTime
-var DescribeTaskExecutionResponse_EndTime = &sDescribeTaskExecutionResponse_EndTime
-
-var DescribeTaskRequest = &sDescribeTaskRequest
-var DescribeTaskRequest_TaskArn = &sDescribeTaskRequest_TaskArn
-
-var DescribeTaskResponse = &sDescribeTaskResponse
-var DescribeTaskResponse_TaskArn = &sDescribeTaskResponse_TaskArn
-var DescribeTaskResponse_Status = &sDescribeTaskResponse_Status
-var DescribeTaskResponse_Name = &sDescribeTaskResponse_Name
-var DescribeTaskResponse_CurrentTaskExecutionArn = &sDescribeTaskResponse_CurrentTaskExecutionArn
-var DescribeTaskResponse_SourceLocationArn = &sDescribeTaskResponse_SourceLocationArn
-var DescribeTaskResponse_DestinationLocationArn = &sDescribeTaskResponse_DestinationLocationArn
-var DescribeTaskResponse_CloudWatchLogGroupArn = &sDescribeTaskResponse_CloudWatchLogGroupArn
-var DescribeTaskResponse_SourceNetworkInterfaceArns = &sDescribeTaskResponse_SourceNetworkInterfaceArns
-var DescribeTaskResponse_DestinationNetworkInterfaceArns = &sDescribeTaskResponse_DestinationNetworkInterfaceArns
-var DescribeTaskResponse_Options = &sDescribeTaskResponse_Options
-var DescribeTaskResponse_Excludes = &sDescribeTaskResponse_Excludes
-var DescribeTaskResponse_Schedule = &sDescribeTaskResponse_Schedule
-var DescribeTaskResponse_ErrorCode = &sDescribeTaskResponse_ErrorCode
-var DescribeTaskResponse_ErrorDetail = &sDescribeTaskResponse_ErrorDetail
-var DescribeTaskResponse_CreationTime = &sDescribeTaskResponse_CreationTime
-var DescribeTaskResponse_Includes = &sDescribeTaskResponse_Includes
-var DescribeTaskResponse_ManifestConfig = &sDescribeTaskResponse_ManifestConfig
-var DescribeTaskResponse_TaskReportConfig = &sDescribeTaskResponse_TaskReportConfig
-var DescribeTaskResponse_ScheduleDetails = &sDescribeTaskResponse_ScheduleDetails
-var DescribeTaskResponse_TaskMode = &sDescribeTaskResponse_TaskMode
-
-var ListAgentsRequest = &sListAgentsRequest
-var ListAgentsRequest_MaxResults = &sListAgentsRequest_MaxResults
-var ListAgentsRequest_NextToken = &sListAgentsRequest_NextToken
-
-var ListAgentsResponse = &sListAgentsResponse
-var ListAgentsResponse_Agents = &sListAgentsResponse_Agents
-var ListAgentsResponse_NextToken = &sListAgentsResponse_NextToken
-
-var ListLocationsRequest = &sListLocationsRequest
-var ListLocationsRequest_MaxResults = &sListLocationsRequest_MaxResults
-var ListLocationsRequest_NextToken = &sListLocationsRequest_NextToken
-var ListLocationsRequest_Filters = &sListLocationsRequest_Filters
-
-var ListLocationsResponse = &sListLocationsResponse
-var ListLocationsResponse_Locations = &sListLocationsResponse_Locations
-var ListLocationsResponse_NextToken = &sListLocationsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-var ListTagsForResourceRequest_MaxResults = &sListTagsForResourceRequest_MaxResults
-var ListTagsForResourceRequest_NextToken = &sListTagsForResourceRequest_NextToken
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-var ListTagsForResourceResponse_NextToken = &sListTagsForResourceResponse_NextToken
-
-var ListTaskExecutionsRequest = &sListTaskExecutionsRequest
-var ListTaskExecutionsRequest_TaskArn = &sListTaskExecutionsRequest_TaskArn
-var ListTaskExecutionsRequest_MaxResults = &sListTaskExecutionsRequest_MaxResults
-var ListTaskExecutionsRequest_NextToken = &sListTaskExecutionsRequest_NextToken
-
-var ListTaskExecutionsResponse = &sListTaskExecutionsResponse
-var ListTaskExecutionsResponse_TaskExecutions = &sListTaskExecutionsResponse_TaskExecutions
-var ListTaskExecutionsResponse_NextToken = &sListTaskExecutionsResponse_NextToken
-
-var ListTasksRequest = &sListTasksRequest
-var ListTasksRequest_MaxResults = &sListTasksRequest_MaxResults
-var ListTasksRequest_NextToken = &sListTasksRequest_NextToken
-var ListTasksRequest_Filters = &sListTasksRequest_Filters
-
-var ListTasksResponse = &sListTasksResponse
-var ListTasksResponse_Tasks = &sListTasksResponse_Tasks
-var ListTasksResponse_NextToken = &sListTasksResponse_NextToken
-
-var StartTaskExecutionRequest = &sStartTaskExecutionRequest
-var StartTaskExecutionRequest_TaskArn = &sStartTaskExecutionRequest_TaskArn
-var StartTaskExecutionRequest_OverrideOptions = &sStartTaskExecutionRequest_OverrideOptions
-var StartTaskExecutionRequest_Includes = &sStartTaskExecutionRequest_Includes
-var StartTaskExecutionRequest_Excludes = &sStartTaskExecutionRequest_Excludes
-var StartTaskExecutionRequest_ManifestConfig = &sStartTaskExecutionRequest_ManifestConfig
-var StartTaskExecutionRequest_TaskReportConfig = &sStartTaskExecutionRequest_TaskReportConfig
-var StartTaskExecutionRequest_Tags = &sStartTaskExecutionRequest_Tags
-
-var StartTaskExecutionResponse = &sStartTaskExecutionResponse
-var StartTaskExecutionResponse_TaskExecutionArn = &sStartTaskExecutionResponse_TaskExecutionArn
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_Keys = &sUntagResourceRequest_Keys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateAgentRequest = &sUpdateAgentRequest
-var UpdateAgentRequest_AgentArn = &sUpdateAgentRequest_AgentArn
-var UpdateAgentRequest_Name = &sUpdateAgentRequest_Name
-
-var UpdateAgentResponse = &sUpdateAgentResponse
-
-var UpdateLocationAzureBlobRequest = &sUpdateLocationAzureBlobRequest
-var UpdateLocationAzureBlobRequest_LocationArn = &sUpdateLocationAzureBlobRequest_LocationArn
-var UpdateLocationAzureBlobRequest_Subdirectory = &sUpdateLocationAzureBlobRequest_Subdirectory
-var UpdateLocationAzureBlobRequest_AuthenticationType = &sUpdateLocationAzureBlobRequest_AuthenticationType
-var UpdateLocationAzureBlobRequest_SasConfiguration = &sUpdateLocationAzureBlobRequest_SasConfiguration
-var UpdateLocationAzureBlobRequest_FederatedIdentity = &sUpdateLocationAzureBlobRequest_FederatedIdentity
-var UpdateLocationAzureBlobRequest_BlobType = &sUpdateLocationAzureBlobRequest_BlobType
-var UpdateLocationAzureBlobRequest_AccessTier = &sUpdateLocationAzureBlobRequest_AccessTier
-var UpdateLocationAzureBlobRequest_AgentArns = &sUpdateLocationAzureBlobRequest_AgentArns
-var UpdateLocationAzureBlobRequest_CmkSecretConfig = &sUpdateLocationAzureBlobRequest_CmkSecretConfig
-var UpdateLocationAzureBlobRequest_CustomSecretConfig = &sUpdateLocationAzureBlobRequest_CustomSecretConfig
-
-var UpdateLocationAzureBlobResponse = &sUpdateLocationAzureBlobResponse
-
-var UpdateLocationEfsRequest = &sUpdateLocationEfsRequest
-var UpdateLocationEfsRequest_LocationArn = &sUpdateLocationEfsRequest_LocationArn
-var UpdateLocationEfsRequest_Subdirectory = &sUpdateLocationEfsRequest_Subdirectory
-var UpdateLocationEfsRequest_AccessPointArn = &sUpdateLocationEfsRequest_AccessPointArn
-var UpdateLocationEfsRequest_FileSystemAccessRoleArn = &sUpdateLocationEfsRequest_FileSystemAccessRoleArn
-var UpdateLocationEfsRequest_InTransitEncryption = &sUpdateLocationEfsRequest_InTransitEncryption
-
-var UpdateLocationEfsResponse = &sUpdateLocationEfsResponse
-
-var UpdateLocationFsxLustreRequest = &sUpdateLocationFsxLustreRequest
-var UpdateLocationFsxLustreRequest_LocationArn = &sUpdateLocationFsxLustreRequest_LocationArn
-var UpdateLocationFsxLustreRequest_Subdirectory = &sUpdateLocationFsxLustreRequest_Subdirectory
-
-var UpdateLocationFsxLustreResponse = &sUpdateLocationFsxLustreResponse
-
-var UpdateLocationFsxOntapRequest = &sUpdateLocationFsxOntapRequest
-var UpdateLocationFsxOntapRequest_LocationArn = &sUpdateLocationFsxOntapRequest_LocationArn
-var UpdateLocationFsxOntapRequest_Protocol = &sUpdateLocationFsxOntapRequest_Protocol
-var UpdateLocationFsxOntapRequest_Subdirectory = &sUpdateLocationFsxOntapRequest_Subdirectory
-
-var UpdateLocationFsxOntapResponse = &sUpdateLocationFsxOntapResponse
-
-var UpdateLocationFsxOpenZfsRequest = &sUpdateLocationFsxOpenZfsRequest
-var UpdateLocationFsxOpenZfsRequest_LocationArn = &sUpdateLocationFsxOpenZfsRequest_LocationArn
-var UpdateLocationFsxOpenZfsRequest_Protocol = &sUpdateLocationFsxOpenZfsRequest_Protocol
-var UpdateLocationFsxOpenZfsRequest_Subdirectory = &sUpdateLocationFsxOpenZfsRequest_Subdirectory
-
-var UpdateLocationFsxOpenZfsResponse = &sUpdateLocationFsxOpenZfsResponse
-
-var UpdateLocationFsxWindowsRequest = &sUpdateLocationFsxWindowsRequest
-var UpdateLocationFsxWindowsRequest_LocationArn = &sUpdateLocationFsxWindowsRequest_LocationArn
-var UpdateLocationFsxWindowsRequest_Subdirectory = &sUpdateLocationFsxWindowsRequest_Subdirectory
-var UpdateLocationFsxWindowsRequest_Domain = &sUpdateLocationFsxWindowsRequest_Domain
-var UpdateLocationFsxWindowsRequest_User = &sUpdateLocationFsxWindowsRequest_User
-var UpdateLocationFsxWindowsRequest_Password = &sUpdateLocationFsxWindowsRequest_Password
-var UpdateLocationFsxWindowsRequest_CmkSecretConfig = &sUpdateLocationFsxWindowsRequest_CmkSecretConfig
-var UpdateLocationFsxWindowsRequest_CustomSecretConfig = &sUpdateLocationFsxWindowsRequest_CustomSecretConfig
-
-var UpdateLocationFsxWindowsResponse = &sUpdateLocationFsxWindowsResponse
-
-var UpdateLocationHdfsRequest = &sUpdateLocationHdfsRequest
-var UpdateLocationHdfsRequest_LocationArn = &sUpdateLocationHdfsRequest_LocationArn
-var UpdateLocationHdfsRequest_Subdirectory = &sUpdateLocationHdfsRequest_Subdirectory
-var UpdateLocationHdfsRequest_NameNodes = &sUpdateLocationHdfsRequest_NameNodes
-var UpdateLocationHdfsRequest_BlockSize = &sUpdateLocationHdfsRequest_BlockSize
-var UpdateLocationHdfsRequest_ReplicationFactor = &sUpdateLocationHdfsRequest_ReplicationFactor
-var UpdateLocationHdfsRequest_KmsKeyProviderUri = &sUpdateLocationHdfsRequest_KmsKeyProviderUri
-var UpdateLocationHdfsRequest_QopConfiguration = &sUpdateLocationHdfsRequest_QopConfiguration
-var UpdateLocationHdfsRequest_AuthenticationType = &sUpdateLocationHdfsRequest_AuthenticationType
-var UpdateLocationHdfsRequest_SimpleUser = &sUpdateLocationHdfsRequest_SimpleUser
-var UpdateLocationHdfsRequest_KerberosPrincipal = &sUpdateLocationHdfsRequest_KerberosPrincipal
-var UpdateLocationHdfsRequest_KerberosKeytab = &sUpdateLocationHdfsRequest_KerberosKeytab
-var UpdateLocationHdfsRequest_KerberosKrb5Conf = &sUpdateLocationHdfsRequest_KerberosKrb5Conf
-var UpdateLocationHdfsRequest_AgentArns = &sUpdateLocationHdfsRequest_AgentArns
-var UpdateLocationHdfsRequest_CmkSecretConfig = &sUpdateLocationHdfsRequest_CmkSecretConfig
-var UpdateLocationHdfsRequest_CustomSecretConfig = &sUpdateLocationHdfsRequest_CustomSecretConfig
-
-var UpdateLocationHdfsResponse = &sUpdateLocationHdfsResponse
-
-var UpdateLocationNfsRequest = &sUpdateLocationNfsRequest
-var UpdateLocationNfsRequest_LocationArn = &sUpdateLocationNfsRequest_LocationArn
-var UpdateLocationNfsRequest_Subdirectory = &sUpdateLocationNfsRequest_Subdirectory
-var UpdateLocationNfsRequest_ServerHostname = &sUpdateLocationNfsRequest_ServerHostname
-var UpdateLocationNfsRequest_OnPremConfig = &sUpdateLocationNfsRequest_OnPremConfig
-var UpdateLocationNfsRequest_MountOptions = &sUpdateLocationNfsRequest_MountOptions
-
-var UpdateLocationNfsResponse = &sUpdateLocationNfsResponse
-
-var UpdateLocationObjectStorageRequest = &sUpdateLocationObjectStorageRequest
-var UpdateLocationObjectStorageRequest_LocationArn = &sUpdateLocationObjectStorageRequest_LocationArn
-var UpdateLocationObjectStorageRequest_ServerPort = &sUpdateLocationObjectStorageRequest_ServerPort
-var UpdateLocationObjectStorageRequest_ServerProtocol = &sUpdateLocationObjectStorageRequest_ServerProtocol
-var UpdateLocationObjectStorageRequest_Subdirectory = &sUpdateLocationObjectStorageRequest_Subdirectory
-var UpdateLocationObjectStorageRequest_ServerHostname = &sUpdateLocationObjectStorageRequest_ServerHostname
-var UpdateLocationObjectStorageRequest_AccessKey = &sUpdateLocationObjectStorageRequest_AccessKey
-var UpdateLocationObjectStorageRequest_SecretKey = &sUpdateLocationObjectStorageRequest_SecretKey
-var UpdateLocationObjectStorageRequest_FederatedIdentity = &sUpdateLocationObjectStorageRequest_FederatedIdentity
-var UpdateLocationObjectStorageRequest_AgentArns = &sUpdateLocationObjectStorageRequest_AgentArns
-var UpdateLocationObjectStorageRequest_ServerCertificate = &sUpdateLocationObjectStorageRequest_ServerCertificate
-var UpdateLocationObjectStorageRequest_CmkSecretConfig = &sUpdateLocationObjectStorageRequest_CmkSecretConfig
-var UpdateLocationObjectStorageRequest_CustomSecretConfig = &sUpdateLocationObjectStorageRequest_CustomSecretConfig
-
-var UpdateLocationObjectStorageResponse = &sUpdateLocationObjectStorageResponse
-
-var UpdateLocationS3Request = &sUpdateLocationS3Request
-var UpdateLocationS3Request_LocationArn = &sUpdateLocationS3Request_LocationArn
-var UpdateLocationS3Request_Subdirectory = &sUpdateLocationS3Request_Subdirectory
-var UpdateLocationS3Request_S3StorageClass = &sUpdateLocationS3Request_S3StorageClass
-var UpdateLocationS3Request_S3Config = &sUpdateLocationS3Request_S3Config
-
-var UpdateLocationS3Response = &sUpdateLocationS3Response
-
-var UpdateLocationSmbRequest = &sUpdateLocationSmbRequest
-var UpdateLocationSmbRequest_LocationArn = &sUpdateLocationSmbRequest_LocationArn
-var UpdateLocationSmbRequest_Subdirectory = &sUpdateLocationSmbRequest_Subdirectory
-var UpdateLocationSmbRequest_ServerHostname = &sUpdateLocationSmbRequest_ServerHostname
-var UpdateLocationSmbRequest_User = &sUpdateLocationSmbRequest_User
-var UpdateLocationSmbRequest_Domain = &sUpdateLocationSmbRequest_Domain
-var UpdateLocationSmbRequest_Password = &sUpdateLocationSmbRequest_Password
-var UpdateLocationSmbRequest_CmkSecretConfig = &sUpdateLocationSmbRequest_CmkSecretConfig
-var UpdateLocationSmbRequest_CustomSecretConfig = &sUpdateLocationSmbRequest_CustomSecretConfig
-var UpdateLocationSmbRequest_AgentArns = &sUpdateLocationSmbRequest_AgentArns
-var UpdateLocationSmbRequest_MountOptions = &sUpdateLocationSmbRequest_MountOptions
-var UpdateLocationSmbRequest_AuthenticationType = &sUpdateLocationSmbRequest_AuthenticationType
-var UpdateLocationSmbRequest_DnsIpAddresses = &sUpdateLocationSmbRequest_DnsIpAddresses
-var UpdateLocationSmbRequest_KerberosPrincipal = &sUpdateLocationSmbRequest_KerberosPrincipal
-var UpdateLocationSmbRequest_KerberosKeytab = &sUpdateLocationSmbRequest_KerberosKeytab
-var UpdateLocationSmbRequest_KerberosKrb5Conf = &sUpdateLocationSmbRequest_KerberosKrb5Conf
-
-var UpdateLocationSmbResponse = &sUpdateLocationSmbResponse
-
-var UpdateTaskExecutionRequest = &sUpdateTaskExecutionRequest
-var UpdateTaskExecutionRequest_TaskExecutionArn = &sUpdateTaskExecutionRequest_TaskExecutionArn
-var UpdateTaskExecutionRequest_Options = &sUpdateTaskExecutionRequest_Options
-
-var UpdateTaskExecutionResponse = &sUpdateTaskExecutionResponse
-
-var UpdateTaskRequest = &sUpdateTaskRequest
-var UpdateTaskRequest_TaskArn = &sUpdateTaskRequest_TaskArn
-var UpdateTaskRequest_Options = &sUpdateTaskRequest_Options
-var UpdateTaskRequest_Excludes = &sUpdateTaskRequest_Excludes
-var UpdateTaskRequest_Schedule = &sUpdateTaskRequest_Schedule
-var UpdateTaskRequest_Name = &sUpdateTaskRequest_Name
-var UpdateTaskRequest_CloudWatchLogGroupArn = &sUpdateTaskRequest_CloudWatchLogGroupArn
-var UpdateTaskRequest_Includes = &sUpdateTaskRequest_Includes
-var UpdateTaskRequest_ManifestConfig = &sUpdateTaskRequest_ManifestConfig
-var UpdateTaskRequest_TaskReportConfig = &sUpdateTaskRequest_TaskReportConfig
-
-var UpdateTaskResponse = &sUpdateTaskResponse
-
-var FmrsService = &smithy.ServiceSchema{Schema: &s_FmrsService, Version: "2018-11-09"}
+var s2AWW = s(&i2AWW, nil, nil, kO, &e2AWW)
+var s1vO8 = s(&i1vO8, nil, nil, kO, &e1vO8)
+var s7uHC = s(&i7uHC, nil, nil, kO, &e7uHC)
+var sLqdJ = s(&iLqdJ, nil, nil, kO, &eLqdJ)
+var sHh3f = s(&iHh3f, nil, nil, kO, &eHh3f)
+var saqkd = s(&iaqkd, nil, nil, kO, &eaqkd)
+var sNliK = s(&iNliK, nil, nil, kO, &eNliK)
+var sltxI = s(&iltxI, nil, nil, kO, &eltxI)
+var sehZq = s(&iehZq, nil, nil, kO, &eehZq)
+var sRNc0 = s(&iRNc0, nil, nil, kO, &eRNc0)
+var sO9Kt = s(&iO9Kt, nil, nil, kO, &eO9Kt)
+var sQkjs = s(&iQkjs, nil, nil, kO, &eQkjs)
+var sXMN9 = s(&iXMN9, nil, nil, kO, &eXMN9)
+var s7upZ = s(&i7upZ, nil, nil, kO, &e7upZ)
+var s01oW = s(&i01oW, nil, nil, kO, &e01oW)
+var sh4nV = s(&ih4nV, nil, nil, kO, &eh4nV)
+var sGO4i = s(&iGO4i, nil, nil, kO, &eGO4i)
+var scRK5 = s(&icRK5, nil, nil, kO, &ecRK5)
+var sSmbe = s(&iSmbe, nil, nil, kO, &eSmbe)
+var s8nDj = s(&i8nDj, nil, nil, kO, &e8nDj)
+var sMJnw = s(&iMJnw, nil, nil, kO, &eMJnw)
+var suL6O = s(&iuL6O, nil, nil, kO, &euL6O)
+var sfgnx = s(&ifgnx, nil, nil, kO, &efgnx)
+var sb2A3 = s(&ib2A3, nil, nil, kO, &eb2A3)
+var sgmDf = s(&igmDf, nil, nil, kO, &egmDf)
+var sm5sj = s(&im5sj, nil, nil, kO, &em5sj)
+var shPms = s(&ihPms, nil, nil, kO, &ehPms)
+var sqexA = s(&iqexA, nil, nil, kO, &eqexA)
+var swzxl = s(&iwzxl, nil, nil, kO, &ewzxl)
+var sQ0lY = s(&iQ0lY, nil, nil, kO, &eQ0lY)
+var sYigm = s(&iYigm, nil, nil, kO, &eYigm)
+var sD1ts = s(&iD1ts, nil, nil, kO, &eD1ts)
+var sHAxG = s(&iHAxG, nil, nil, kO, &eHAxG)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sD6wz = s(&iD6wz, nil, nil, kO, &eD6wz)
+var sppHE = s(&ippHE, nil, nil, kO, &eppHE)
+var sdBus = s(&idBus, nil, nil, kO, &edBus)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sD95k = s(&iD95k, nil, nil, kO, &eD95k)
+var s9Wn2 = s(&i9Wn2, nil, nil, kO, &e9Wn2)
+var sSeyz = s(&iSeyz, nil, nil, kO, &eSeyz)
+var sBB4K = s(&iBB4K, nil, nil, kO, &eBB4K)
+var sLJKl = s(&iLJKl, nil, nil, kO, &eLJKl)
+var sNKSZ = s(&iNKSZ, nil, nil, kO, &eNKSZ)
+var sEhmc = s(&iEhmc, nil, nil, kO, &eEhmc)
+var sVcQo = s(&iVcQo, nil, nil, kO, &eVcQo)
+var sYczF = s(&iYczF, nil, nil, kO, &eYczF)
+var s8Enf = s(&i8Enf, nil, nil, kO, &e8Enf)
+var sLDLj = s(&iLDLj, nil, nil, kO, &eLDLj)
+var sO6Ez = s(&iO6Ez, nil, nil, kO, &eO6Ez)
+var sdxg4 = s(&idxg4, nil, nil, kO, &edxg4)
+var sOt3E = s(&iOt3E, nil, nil, kO, &eOt3E)
+var sZvqn = s(&iZvqn, nil, nil, kV, &eZvqn)
+var sdNiZ = s(&idNiZ, nil, nil, ks, &edNiZ)
+var sNqza = s(&iNqza, nil, nil, ks, &eNqza)
+var s2tlD = s(&i2tlD, &m2tlD, nil, kL, &e2tlD)
+var swTbJ = f("member", &iNqza, nil, nil, ks, &ewTbJ)
+var s0skI = s(&i0skI, &m0skI, nil, kL, &e0skI)
+var shSV6 = f("member", &irIr4, &mrIr4, nil, kT, &ehSV6)
+var srIr4 = s(&irIr4, &mrIr4, nil, kT, &erIr4)
+var sNTsb = f("AgentArn", &iNqza, nil, nil, ks, &eNTsb)
+var sxgLb = f("Name", &iH8rv, nil, nil, ks, &exgLb)
+var sb012 = f("Status", &im12M, &mm12M, nil, ke, &eb012)
+var s7AFb = f("Platform", &iwEgH, &mwEgH, nil, kT, &e7AFb)
+var sm12M = s(&im12M, &mm12M, nil, ke, &em12M)
+var sQp7b = f("ONLINE", &pUnit, nil, nil, kT, &eQp7b)
+var s2cEQ = f("OFFLINE", &pUnit, nil, nil, kT, &e2cEQ)
+var sNugr = s(&iNugr, nil, nil, ks, &eNugr)
+var sUSU9 = s(&iUSU9, &mUSU9, nil, ke, &eUSU9)
+var sByWw = f("NONE", &pUnit, nil, nil, kT, &eByWw)
+var ss79Z = f("BEST_EFFORT", &pUnit, nil, nil, kT, &es79Z)
+var sgqEh = s(&igqEh, &mgqEh, nil, ke, &egqEh)
+var suFNR = f("HOT", &pUnit, nil, nil, kT, &euFNR)
+var szYTH = f("COOL", &pUnit, nil, nil, kT, &ezYTH)
+var sDOpx = f("ARCHIVE", &pUnit, nil, nil, kT, &eDOpx)
+var syjua = s(&iyjua, &myjua, nil, ke, &eyjua)
+var sl4GY = f("SAS", &pUnit, nil, nil, kT, &el4GY)
+var sEe9L = f("NONE", &pUnit, nil, nil, kT, &eEe9L)
+var sTFdQ = f("OIDC", &pUnit, nil, nil, kT, &eTFdQ)
+var sUKpl = s(&iUKpl, nil, nil, ks, &eUKpl)
+var sypmu = s(&iypmu, &mypmu, nil, kT, &eypmu)
+var sY217 = f("Token", &i0Atr, nil, &t1, ks, &eY217)
+var s0Atr = s(&i0Atr, nil, &t2, ks, &e0Atr)
+var slAkK = s(&ilAkK, nil, nil, ks, &elAkK)
+var sQdu8 = s(&iQdu8, &mQdu8, nil, ke, &eQdu8)
+var sTGjI = f("BLOCK", &pUnit, nil, nil, kT, &eTGjI)
+var sdrDI = s(&idrDI, &mdrDI, nil, kT, &edrDI)
+var sIYI6 = f("AwsIamRole", &iXW48, nil, nil, ks, &eIYI6)
+var suQkx = f("AzureOidc", &i6b2i, &m6b2i, nil, kT, &euQkx)
+var svZV5 = s(&ivZV5, nil, nil, ks, &evZV5)
+var s6b2i = s(&i6b2i, &m6b2i, nil, kT, &e6b2i)
+var sZTgK = f("TenantId", &ivZV5, nil, nil, ks, &eZTgK)
+var s3Adi = f("ClientId", &ivZV5, nil, nil, ks, &e3Adi)
+var sVier = s(&iVier, nil, nil, kl, &eVier)
+var s6WiQ = s(&i6WiQ, &m6WiQ, nil, kT, &e6WiQ)
+var symql = f("SecretArn", &iyanT, nil, nil, ks, &eymql)
+var sKXUN = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eKXUN)
+var sFMoi = s(&iFMoi, &mFMoi, nil, kT, &eFMoi)
+var sRGrb = f("SecretArn", &iyanT, nil, nil, ks, &eRGrb)
+var s8y76 = f("SecretAccessRoleArn", &iqssS, nil, nil, ks, &e8y76)
+var sx11v = s(&ix11v, &mx11v, nil, kL, &ex11v)
+var syjJ9 = f("member", &i8hHA, nil, nil, ks, &eyjJ9)
+var sJeE0 = s(&iJeE0, &mJeE0, nil, kL, &eJeE0)
+var sq0Pw = f("member", &i9x8r, nil, nil, ks, &eq0Pw)
+var s56P8 = s(&i56P8, nil, nil, kl, &e56P8)
+var spE0a = s(&ipE0a, &mpE0a, nil, kT, &epE0a)
+var szbqe = f("SubnetArn", &ivJ9V, nil, nil, ks, &ezbqe)
+var sLxB7 = f("SecurityGroupArns", &i4lsU, &m4lsU, nil, kL, &eLxB7)
+var sPR7t = s(&iPR7t, nil, nil, ks, &ePR7t)
+var s4lsU = s(&i4lsU, &m4lsU, nil, kL, &e4lsU)
+var sEyjm = f("member", &iPR7t, nil, nil, ks, &eEyjm)
+var svJ9V = s(&ivJ9V, nil, nil, ks, &evJ9V)
+var spUFc = s(&ipUFc, nil, nil, ks, &epUFc)
+var sppRm = s(&ippRm, nil, nil, ks, &eppRm)
+var sk4Lu = s(&ik4Lu, &mk4Lu, nil, ke, &ek4Lu)
+var sKTwT = f("NONE", &pUnit, nil, nil, kT, &eKTwT)
+var sxiwo = f("TLS1_2", &pUnit, nil, nil, kT, &exiwo)
+var sG3vu = s(&iG3vu, nil, nil, ks, &eG3vu)
+var sfruU = s(&ifruU, nil, nil, ks, &efruU)
+var sRWh6 = s(&iRWh6, &mRWh6, nil, ke, &eRWh6)
+var s6ZBJ = f("PUBLIC", &pUnit, nil, nil, kT, &e6ZBJ)
+var szDu8 = f("PRIVATE_LINK", &pUnit, nil, nil, kT, &ezDu8)
+var s0LJv = f("FIPS", &pUnit, nil, nil, kT, &e0LJv)
+var sOR67 = f("FIPS_PRIVATE_LINK", &pUnit, nil, nil, kT, &eOR67)
+var sbIOU = s(&ibIOU, nil, nil, ks, &ebIOU)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iVtHG, &mVtHG, nil, kT, &eYLE4)
+var sVtHG = s(&iVtHG, &mVtHG, nil, kT, &eVtHG)
+var sXfH1 = f("FilterType", &iZShn, &mZShn, nil, ke, &eXfH1)
+var sqPMu = f("Value", &iRotc, nil, nil, ks, &eqPMu)
+var sZShn = s(&iZShn, &mZShn, nil, ke, &eZShn)
+var sx0GH = f("SIMPLE_PATTERN", &pUnit, nil, nil, kT, &ex0GH)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &ibIOU, nil, nil, ks, &egy5m)
+var seco9 = s(&ieco9, nil, nil, ks, &eeco9)
+var sPlLj = s(&iPlLj, nil, nil, ks, &ePlLj)
+var s20NA = s(&i20NA, nil, nil, ks, &e20NA)
+var sc4Pu = s(&ic4Pu, nil, nil, ks, &ec4Pu)
+var sWqc8 = s(&iWqc8, &mWqc8, nil, kT, &eWqc8)
+var sQVZl = f("NFS", &iqbAk, &mqbAk, nil, kT, &eQVZl)
+var szsaH = f("SMB", &iwRud, &mwRud, nil, kT, &ezsaH)
+var sqbAk = s(&iqbAk, &mqbAk, nil, kT, &eqbAk)
+var shWMg = f("MountOptions", &iAf1l, &mAf1l, nil, kT, &ehWMg)
+var swRud = s(&iwRud, &mwRud, nil, kT, &ewRud)
+var sUpaN = f("Domain", &i1I59, nil, nil, ks, &eUpaN)
+var smtBv = f("MountOptions", &isOCV, &msOCV, nil, kT, &emtBv)
+var sgT4G = f("Password", &iGJ4Q, nil, &t1, ks, &egT4G)
+var sYbBx = f("User", &iYMXd, nil, nil, ks, &eYbBx)
+var suzVW = f("ManagedSecretConfig", &ijsXi, &mjsXi, nil, kT, &euzVW)
+var snRWG = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &enRWG)
+var s5Lqe = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &e5Lqe)
+var sHz2y = s(&iHz2y, &mHz2y, nil, kT, &eHz2y)
+var s5K4Y = f("NFS", &iqbAk, &mqbAk, nil, kT, &e5K4Y)
+var sgQ6I = f("SMB", &iIeQU, &mIeQU, nil, kT, &egQ6I)
+var sIeQU = s(&iIeQU, &mIeQU, nil, kT, &eIeQU)
+var sT8Nb = f("Domain", &iVjnS, nil, nil, ks, &eT8Nb)
+var skD5O = f("MountOptions", &isOCV, &msOCV, nil, kT, &ekD5O)
+var sbfhL = f("Password", &iGJ4Q, nil, &t1, ks, &ebfhL)
+var sE6ro = f("User", &iYMXd, nil, nil, ks, &eE6ro)
+var sMui5 = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &eMui5)
+var sOim9 = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &eOim9)
+var sLh3X = s(&iLh3X, nil, nil, ks, &eLh3X)
+var s4Zz9 = s(&i4Zz9, &m4Zz9, nil, ke, &e4Zz9)
+var sOHwh = f("NONE", &pUnit, nil, nil, kT, &eOHwh)
+var s3QxY = f("INT_VALUE", &pUnit, nil, nil, kT, &e3QxY)
+var siMoJ = f("NAME", &pUnit, nil, nil, kT, &eiMoJ)
+var svwqC = f("BOTH", &pUnit, nil, nil, kT, &evwqC)
+var sWPsG = s(&iWPsG, nil, nil, ks, &eWPsG)
+var shMsz = s(&ihMsz, &mhMsz, nil, kT, &ehMsz)
+var sUsf9 = f("ProjectName", &iOv8R, nil, nil, ks, &eUsf9)
+var s7IXl = f("ProjectNumber", &ibclh, nil, nil, ks, &e7IXl)
+var sozJA = f("IdentityPoolName", &iWPsG, nil, nil, ks, &eozJA)
+var sYJ6N = f("IdentityProviderName", &iWPsG, nil, nil, ks, &eYJ6N)
+var s4LQX = s(&i4LQX, &m4LQX, nil, ke, &e4LQX)
+var sPnKS = f("SIMPLE", &pUnit, nil, nil, kT, &ePnKS)
+var srY1c = f("KERBEROS", &pUnit, nil, nil, kT, &erY1c)
+var smTly = s(&imTly, nil, nil, ki, &emTly)
+var sgdXm = s(&igdXm, &mgdXm, nil, ke, &egdXm)
+var syWdb = f("DISABLED", &pUnit, nil, nil, kT, &eyWdb)
+var sWvao = f("AUTHENTICATION", &pUnit, nil, nil, kT, &eWvao)
+var s9d4E = f("INTEGRITY", &pUnit, nil, nil, kT, &e9d4E)
+var sFSMw = f("PRIVACY", &pUnit, nil, nil, kT, &eFSMw)
+var sU80h = s(&iU80h, &mU80h, nil, kT, &eU80h)
+var sPhfC = f("Hostname", &iqaUO, nil, nil, ks, &ePhfC)
+var s4nKD = f("Port", &icSYH, nil, nil, ki, &e4nKD)
+var s7hXW = s(&i7hXW, &m7hXW, nil, kL, &e7hXW)
+var sNgKn = f("member", &iU80h, &mU80h, nil, kT, &eNgKn)
+var sSKtn = s(&iSKtn, nil, nil, ki, &eSKtn)
+var sL7pV = s(&iL7pV, &mL7pV, nil, ke, &eL7pV)
+var sjvuA = f("DISABLED", &pUnit, nil, nil, kT, &ejvuA)
+var s9gxp = f("AUTHENTICATION", &pUnit, nil, nil, kT, &e9gxp)
+var s0ANN = f("INTEGRITY", &pUnit, nil, nil, kT, &e0ANN)
+var saw1v = f("PRIVACY", &pUnit, nil, nil, kT, &eaw1v)
+var sqaUO = s(&iqaUO, nil, nil, ks, &eqaUO)
+var scSYH = s(&icSYH, nil, nil, ki, &ecSYH)
+var sef8T = s(&ief8T, nil, nil, ks, &eef8T)
+var soWJG = s(&ioWJG, nil, nil, ks, &eoWJG)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sqssS = s(&iqssS, nil, nil, ks, &eqssS)
+var svkq0 = s(&ivkq0, &mvkq0, nil, kL, &evkq0)
+var sKpT2 = f("member", &i4wmT, &m4wmT, nil, kT, &eKpT2)
+var sWH49 = s(&iWH49, &mWH49, &t3, kT, &eWH49)
+var slXjA = f("message", &i3cUl, nil, nil, ks, &elXjA)
+var sEcA6 = f("errorCode", &i3cUl, nil, nil, ks, &eEcA6)
+var sZR0K = s(&iZR0K, &mZR0K, &t4, kT, &eZR0K)
+var sqwdQ = f("message", &i3cUl, nil, nil, ks, &eqwdQ)
+var sQ9xe = f("errorCode", &i3cUl, nil, nil, ks, &eQ9xe)
+var sdHiu = f("datasyncErrorCode", &i3cUl, nil, nil, ks, &edHiu)
+var s76Ft = s(&i76Ft, nil, nil, kl, &e76Ft)
+var sRSwk = s(&iRSwk, nil, nil, kb, &eRSwk)
+var s7JEk = s(&i7JEk, nil, nil, kb, &e7JEk)
+var sjsfo = s(&ijsfo, nil, nil, ks, &ejsfo)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sPM1N = s(&iPM1N, nil, nil, ks, &ePM1N)
+var swC9C = s(&iwC9C, nil, nil, ks, &ewC9C)
+var sKuVg = s(&iKuVg, &mKuVg, nil, kT, &eKuVg)
+var sAP8L = f("Name", &i5ibG, &m5ibG, nil, ke, &eAP8L)
+var sAe8g = f("Values", &iCagl, &mCagl, nil, kL, &eAe8g)
+var sWSDy = f("Operator", &iTQcV, &mTQcV, nil, ke, &eWSDy)
+var s5ibG = s(&i5ibG, &m5ibG, nil, ke, &e5ibG)
+var sWAzT = f("LocationUri", &pUnit, nil, nil, kT, &eWAzT)
+var srBQf = f("LocationType", &pUnit, nil, nil, kT, &erBQf)
+var sbGNR = f("CreationTime", &pUnit, nil, nil, kT, &ebGNR)
+var sJAgy = s(&iJAgy, &mJAgy, nil, kL, &eJAgy)
+var sDxoO = f("member", &iKuVg, &mKuVg, nil, kT, &eDxoO)
+var svnSc = s(&ivnSc, &mvnSc, nil, kL, &evnSc)
+var sOI8p = f("member", &iUKpg, &mUKpg, nil, kT, &eOI8p)
+var sUKpg = s(&iUKpg, &mUKpg, nil, kT, &eUKpg)
+var sW1DN = f("LocationArn", &iwC9C, nil, nil, ks, &eW1DN)
+var sYbrw = f("LocationUri", &ica9t, nil, nil, ks, &eYbrw)
+var sca9t = s(&ica9t, nil, nil, ks, &eca9t)
+var s99Z9 = s(&i99Z9, nil, nil, ks, &e99Z9)
+var sEq02 = s(&iEq02, &mEq02, nil, ke, &eEq02)
+var s8WSX = f("OFF", &pUnit, nil, nil, kT, &e8WSX)
+var s773M = f("BASIC", &pUnit, nil, nil, kT, &e773M)
+var szVor = f("TRANSFER", &pUnit, nil, nil, kT, &ezVor)
+var shHyw = s(&ihHyw, nil, nil, kl, &ehHyw)
+var sjsXi = s(&ijsXi, &mjsXi, nil, kT, &ejsXi)
+var sAdkP = f("SecretArn", &iyanT, nil, nil, ks, &eAdkP)
+var sGech = s(&iGech, &mGech, nil, ke, &eGech)
+var sDZ6X = f("TRANSFER", &pUnit, nil, nil, kT, &eDZ6X)
+var s1zov = s(&i1zov, &m1zov, nil, kT, &e1zov)
+var sdP8q = f("Action", &iGech, &mGech, nil, ke, &edP8q)
+var sCLLr = f("Format", &i4UY6, &m4UY6, nil, ke, &eCLLr)
+var sbAfo = f("Source", &iCQb8, &mCQb8, nil, kT, &ebAfo)
+var s4UY6 = s(&i4UY6, &m4UY6, nil, ke, &e4UY6)
+var seujD = f("CSV", &pUnit, nil, nil, kT, &eeujD)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sOMHo = s(&iOMHo, &mOMHo, nil, ke, &eOMHo)
+var savkq = f("NONE", &pUnit, nil, nil, kT, &eavkq)
+var s6O3u = f("PRESERVE", &pUnit, nil, nil, kT, &e6O3u)
+var s8hHA = s(&i8hHA, nil, nil, ks, &e8hHA)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sAf1l = s(&iAf1l, &mAf1l, nil, kT, &eAf1l)
+var sx9lj = f("Version", &iAxYf, &mAxYf, nil, ke, &ex9lj)
+var s6J4P = s(&i6J4P, nil, nil, ks, &e6J4P)
+var sAxYf = s(&iAxYf, &mAxYf, nil, ke, &eAxYf)
+var scAXA = f("AUTOMATIC", &pUnit, nil, nil, kT, &ecAXA)
+var sz2UN = f("NFS3", &pUnit, nil, nil, kT, &ez2UN)
+var sQBXF = f("NFS4_0", &pUnit, nil, nil, kT, &eQBXF)
+var sXjnR = f("NFS4_1", &pUnit, nil, nil, kT, &eXjnR)
+var sKPRK = f("NFS4_2", &pUnit, nil, nil, kT, &eKPRK)
+var spCJi = s(&ipCJi, &mpCJi, nil, ke, &epCJi)
+var sijB2 = f("PRESERVE", &pUnit, nil, nil, kT, &eijB2)
+var snmf6 = f("NONE", &pUnit, nil, nil, kT, &enmf6)
+var sWG0Z = s(&iWG0Z, nil, nil, ks, &eWG0Z)
+var sXAeK = s(&iXAeK, nil, nil, ks, &eXAeK)
+var ssGb9 = s(&isGb9, nil, nil, kb, &esGb9)
+var swPj4 = s(&iwPj4, &mwPj4, nil, kT, &ewPj4)
+var shi8X = f("GoogleOidc", &ihMsz, &mhMsz, nil, kT, &ehi8X)
+var sDhjW = s(&iDhjW, &mDhjW, nil, kT, &eDhjW)
+var spbNO = f("AwsIamRole", &iXW48, nil, nil, ks, &epbNO)
+var sR2c5 = f("ExternalIdentity", &iwPj4, &mwPj4, nil, kT, &eR2c5)
+var sq7Gq = s(&iq7Gq, nil, &t2, ks, &eq7Gq)
+var s8AAN = s(&i8AAN, nil, nil, ki, &e8AAN)
+var s81Qc = s(&i81Qc, &m81Qc, nil, ke, &e81Qc)
+var s1CgW = f("HTTPS", &pUnit, nil, nil, kT, &e1CgW)
+var sURLd = f("HTTP", &pUnit, nil, nil, kT, &eURLd)
+var s7uh1 = s(&i7uh1, &m7uh1, nil, ke, &e7uh1)
+var sgR1w = f("PRESERVE", &pUnit, nil, nil, kT, &egR1w)
+var sBfYy = f("NONE", &pUnit, nil, nil, kT, &eBfYy)
+var sBhYc = s(&iBhYc, &mBhYc, nil, ke, &eBhYc)
+var sxY5O = f("INCLUDE", &pUnit, nil, nil, kT, &exY5O)
+var s5Uyt = f("NONE", &pUnit, nil, nil, kT, &e5Uyt)
+var sEGhP = s(&iEGhP, &mEGhP, nil, kT, &eEGhP)
+var sGtXu = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &eGtXu)
+var sTQcV = s(&iTQcV, &mTQcV, nil, ke, &eTQcV)
+var sfjfR = f("EQ", &pUnit, nil, nil, kT, &efjfR)
+var snbEB = f("NE", &pUnit, nil, nil, kT, &enbEB)
+var sUS3y = f("IN", &pUnit, nil, nil, kT, &eUS3y)
+var sT7F9 = f("LE", &pUnit, nil, nil, kT, &eT7F9)
+var syiyM = f("LT", &pUnit, nil, nil, kT, &eyiyM)
+var sEOAJ = f("GE", &pUnit, nil, nil, kT, &eEOAJ)
+var sVkpl = f("GT", &pUnit, nil, nil, kT, &eVkpl)
+var siLB9 = f("CONTAINS", &pUnit, nil, nil, kT, &eiLB9)
+var s83Y2 = f("NOT_CONTAINS", &pUnit, nil, nil, kT, &e83Y2)
+var saiuA = f("BEGINS_WITH", &pUnit, nil, nil, kT, &eaiuA)
+var sV4XT = s(&iV4XT, &mV4XT, nil, kT, &eV4XT)
+var sFwiN = f("VerifyMode", &iN2cG, &mN2cG, nil, ke, &eFwiN)
+var sUSrW = f("OverwriteMode", &ioSec, &moSec, nil, ke, &eUSrW)
+var sxvUe = f("Atime", &iUSU9, &mUSU9, nil, ke, &exvUe)
+var sc4Ej = f("Mtime", &iOMHo, &mOMHo, nil, ke, &ec4Ej)
+var sgluL = f("Uid", &iBnHk, &mBnHk, nil, ke, &egluL)
+var snWRH = f("Gid", &i4Zz9, &m4Zz9, nil, ke, &enWRH)
+var smQz6 = f("PreserveDeletedFiles", &iqHwJ, &mqHwJ, nil, ke, &emQz6)
+var skCid = f("PreserveDevices", &iMIKm, &mMIKm, nil, ke, &ekCid)
+var sTupF = f("PosixPermissions", &iGzeu, &mGzeu, nil, ke, &eTupF)
+var swokB = f("BytesPerSecond", &iVier, nil, nil, kl, &ewokB)
+var scTRU = f("TaskQueueing", &iaQJm, &maQJm, nil, ke, &ecTRU)
+var sXCXx = f("LogLevel", &iEq02, &mEq02, nil, ke, &eXCXx)
+var sLVwL = f("TransferMode", &iK0vM, &mK0vM, nil, ke, &eLVwL)
+var sbpSS = f("SecurityDescriptorCopyFlags", &i5S18, &m5S18, nil, ke, &ebpSS)
+var s10Rd = f("ObjectTags", &i7uh1, &m7uh1, nil, ke, &e10Rd)
+var sSdDK = f("ObjectMetadata", &ipCJi, &mpCJi, nil, ke, &eSdDK)
+var s9jNu = s(&i9jNu, &m9jNu, nil, kL, &e9jNu)
+var sgo9t = f("member", &i4wmT, &m4wmT, nil, kT, &ego9t)
+var soSec = s(&ioSec, &moSec, nil, ke, &eoSec)
+var sMMuL = f("ALWAYS", &pUnit, nil, nil, kT, &eMMuL)
+var sZI6c = f("NEVER", &pUnit, nil, nil, kT, &eZI6c)
+var sKYsm = s(&iKYsm, &mKYsm, nil, ke, &eKYsm)
+var sfdBD = f("PENDING", &pUnit, nil, nil, kT, &efdBD)
+var syZKh = f("SUCCESS", &pUnit, nil, nil, kT, &eyZKh)
+var sg5hT = f("ERROR", &pUnit, nil, nil, kT, &eg5hT)
+var swEgH = s(&iwEgH, &mwEgH, nil, kT, &ewEgH)
+var sDgPR = f("Version", &iNugr, nil, nil, ks, &eDgPR)
+var siMPd = s(&iiMPd, &miMPd, nil, kL, &eiMPd)
+var sg5P3 = f("member", &iPR7t, nil, nil, ks, &eg5P3)
+var swYFD = s(&iwYFD, &mwYFD, nil, kL, &ewYFD)
+var s1XQx = f("member", &ivJ9V, nil, nil, ks, &e1XQx)
+var sGzeu = s(&iGzeu, &mGzeu, nil, ke, &eGzeu)
+var stWvR = f("NONE", &pUnit, nil, nil, kT, &etWvR)
+var sfCD5 = f("PRESERVE", &pUnit, nil, nil, kT, &efCD5)
+var sqHwJ = s(&iqHwJ, &mqHwJ, nil, ke, &eqHwJ)
+var s4F52 = f("PRESERVE", &pUnit, nil, nil, kT, &e4F52)
+var sPtY9 = f("REMOVE", &pUnit, nil, nil, kT, &ePtY9)
+var sMIKm = s(&iMIKm, &mMIKm, nil, ke, &eMIKm)
+var sMt6X = f("NONE", &pUnit, nil, nil, kT, &eMt6X)
+var skxPM = f("PRESERVE", &pUnit, nil, nil, kT, &ekxPM)
+var sQQv4 = s(&iQQv4, &mQQv4, nil, kT, &eQQv4)
+var scCds = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &ecCds)
+var sPBtT = f("PrivateLinkEndpoint", &ifruU, nil, nil, ks, &ePBtT)
+var sNNxe = f("SubnetArns", &iwYFD, &mwYFD, nil, kL, &eNNxe)
+var sR7j8 = f("SecurityGroupArns", &iiMPd, &miMPd, nil, kL, &eR7j8)
+var sOv8R = s(&iOv8R, nil, nil, ks, &eOv8R)
+var sbclh = s(&ibclh, nil, nil, ks, &ebclh)
+var sAbKP = s(&iAbKP, &mAbKP, nil, kT, &eAbKP)
+var sS8zG = f("RpcProtection", &iL7pV, &mL7pV, nil, ke, &eS8zG)
+var s44Aj = f("DataTransferProtection", &igdXm, &mgdXm, nil, ke, &e44Aj)
+var snLVh = s(&inLVh, &mnLVh, nil, kT, &enLVh)
+var sA0l6 = f("S3", &iEO3L, &mEO3L, nil, kT, &eA0l6)
+var sEO3L = s(&iEO3L, &mEO3L, nil, kT, &eEO3L)
+var sM4Wx = f("Subdirectory", &islwA, nil, nil, ks, &eM4Wx)
+var smh0f = f("S3BucketArn", &iNCdc, nil, nil, ks, &emh0f)
+var s79mh = f("BucketAccessRoleArn", &iXW48, nil, nil, ks, &e79mh)
+var sBSNi = s(&iBSNi, &mBSNi, nil, ke, &eBSNi)
+var s2u2k = f("ERRORS_ONLY", &pUnit, nil, nil, kT, &e2u2k)
+var sNJwX = f("SUCCESSES_AND_ERRORS", &pUnit, nil, nil, kT, &eNJwX)
+var swHjA = s(&iwHjA, &mwHjA, nil, ke, &ewHjA)
+var s9Ly9 = f("SUMMARY_ONLY", &pUnit, nil, nil, kT, &e9Ly9)
+var sGMj5 = f("STANDARD", &pUnit, nil, nil, kT, &eGMj5)
+var snwrY = s(&inwrY, &mnwrY, nil, kT, &enwrY)
+var sfFAg = f("ReportLevel", &iBSNi, &mBSNi, nil, ke, &efFAg)
+var sk0vq = s(&ik0vq, &mk0vq, nil, kT, &ek0vq)
+var s1PiP = f("Transferred", &inwrY, &mnwrY, nil, kT, &e1PiP)
+var sMzBC = f("Verified", &inwrY, &mnwrY, nil, kT, &eMzBC)
+var sNUN3 = f("Deleted", &inwrY, &mnwrY, nil, kT, &eNUN3)
+var sy5u8 = f("Skipped", &inwrY, &mnwrY, nil, kT, &ey5u8)
+var sOjtS = s(&iOjtS, &mOjtS, nil, kT, &eOjtS)
+var sJYLz = f("Status", &iKYsm, &mKYsm, nil, ke, &eJYLz)
+var s7w5H = f("ErrorCode", &i3cUl, nil, nil, ks, &e7w5H)
+var sB3bR = f("ErrorDetail", &i3cUl, nil, nil, ks, &eB3bR)
+var sNCdc = s(&iNCdc, nil, nil, ks, &eNCdc)
+var sgIOO = s(&igIOO, &mgIOO, nil, kT, &egIOO)
+var sC5br = f("BucketAccessRoleArn", &iXW48, nil, nil, ks, &eC5br)
+var s7NqS = s(&i7NqS, &m7NqS, nil, kT, &e7NqS)
+var stnU1 = f("ManifestObjectPath", &islwA, nil, nil, ks, &etnU1)
+var swn6v = f("BucketAccessRoleArn", &iXW48, nil, nil, ks, &ewn6v)
+var senec = f("S3BucketArn", &iNCdc, nil, nil, ks, &eenec)
+var s3sfl = f("ManifestObjectVersionId", &iJDbc, nil, nil, ks, &e3sfl)
+var sJDbc = s(&iJDbc, nil, nil, ks, &eJDbc)
+var sTe93 = s(&iTe93, &mTe93, nil, ke, &eTe93)
+var sqFjG = f("STANDARD", &pUnit, nil, nil, kT, &eqFjG)
+var sFvjy = f("STANDARD_IA", &pUnit, nil, nil, kT, &eFvjy)
+var sPQVI = f("ONEZONE_IA", &pUnit, nil, nil, kT, &ePQVI)
+var sqABz = f("INTELLIGENT_TIERING", &pUnit, nil, nil, kT, &eqABz)
+var sujlS = f("GLACIER", &pUnit, nil, nil, kT, &eujlS)
+var szcrH = f("DEEP_ARCHIVE", &pUnit, nil, nil, kT, &ezcrH)
+var swIZP = f("OUTPOSTS", &pUnit, nil, nil, kT, &ewIZP)
+var sguYg = f("GLACIER_INSTANT_RETRIEVAL", &pUnit, nil, nil, kT, &eguYg)
+var sslwA = s(&islwA, nil, nil, ks, &eslwA)
+var sJWuV = s(&iJWuV, &mJWuV, nil, ke, &eJWuV)
+var sfOsk = f("USER", &pUnit, nil, nil, kT, &efOsk)
+var s8VGO = f("SERVICE", &pUnit, nil, nil, kT, &e8VGO)
+var sqBSG = s(&iqBSG, nil, nil, ks, &eqBSG)
+var spMc8 = s(&ipMc8, nil, nil, ks, &epMc8)
+var sx5Rj = s(&ix5Rj, &mx5Rj, nil, ke, &ex5Rj)
+var syOBY = f("ENABLED", &pUnit, nil, nil, kT, &eyOBY)
+var sBliP = f("DISABLED", &pUnit, nil, nil, kT, &eBliP)
+var syanT = s(&iyanT, nil, nil, ks, &eyanT)
+var sWrNf = s(&iWrNf, nil, nil, ks, &eWrNf)
+var s9x8r = s(&i9x8r, nil, nil, ks, &e9x8r)
+var sIvLh = s(&iIvLh, &mIvLh, nil, ke, &eIvLh)
+var s5g7E = f("NTLM", &pUnit, nil, nil, kT, &e5g7E)
+var sF4HW = f("KERBEROS", &pUnit, nil, nil, kT, &eF4HW)
+var s1I59 = s(&i1I59, nil, nil, ks, &e1I59)
+var ssOCV = s(&isOCV, &msOCV, nil, kT, &esOCV)
+var sM9JO = f("Version", &iruLy, &mruLy, nil, ke, &eM9JO)
+var sGJ4Q = s(&iGJ4Q, nil, &t2, ks, &eGJ4Q)
+var s5S18 = s(&i5S18, &m5S18, nil, ke, &e5S18)
+var sfagp = f("NONE", &pUnit, nil, nil, kT, &efagp)
+var sy4vt = f("OWNER_DACL", &pUnit, nil, nil, kT, &ey4vt)
+var sw3kY = f("OWNER_DACL_SACL", &pUnit, nil, nil, kT, &ew3kY)
+var sqefg = s(&iqefg, nil, nil, ks, &eqefg)
+var sYMXd = s(&iYMXd, nil, nil, ks, &eYMXd)
+var sruLy = s(&iruLy, &mruLy, nil, ke, &eruLy)
+var sVKu6 = f("AUTOMATIC", &pUnit, nil, nil, kT, &eVKu6)
+var sFF8b = f("SMB2", &pUnit, nil, nil, kT, &eFF8b)
+var sArQK = f("SMB3", &pUnit, nil, nil, kT, &eArQK)
+var s4vXf = f("SMB1", &pUnit, nil, nil, kT, &e4vXf)
+var saUYa = f("SMB2_0", &pUnit, nil, nil, kT, &eaUYa)
+var sCQb8 = s(&iCQb8, &mCQb8, nil, kT, &eCQb8)
+var sFz2g = f("S3", &i7NqS, &m7NqS, nil, kT, &eFz2g)
+var slzzu = s(&ilzzu, &mlzzu, nil, kL, &elzzu)
+var szBzU = f("member", &i8hHA, nil, nil, ks, &ezBzU)
+var si7hO = s(&ii7hO, nil, nil, ks, &ei7hO)
+var s3cUl = s(&i3cUl, nil, nil, ks, &e3cUl)
+var svEEy = s(&ivEEy, nil, nil, ks, &evEEy)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s4wmT = s(&i4wmT, &m4wmT, nil, kT, &e4wmT)
+var sJQ7o = f("Key", &inU9A, nil, nil, ks, &eJQ7o)
+var sg8KA = f("Value", &iH8rv, nil, nil, ks, &eg8KA)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s6B7I = s(&i6B7I, nil, nil, ks, &e6B7I)
+var sFFB5 = s(&iFFB5, nil, nil, ks, &eFFB5)
+var sHRtZ = s(&iHRtZ, &mHRtZ, nil, kT, &eHRtZ)
+var s0AX8 = f("Prepare", &ihHyw, nil, nil, kl, &e0AX8)
+var sO6i3 = f("Transfer", &ihHyw, nil, nil, kl, &eO6i3)
+var sDVF5 = f("Verify", &ihHyw, nil, nil, kl, &eDVF5)
+var sKKrO = f("Delete", &ihHyw, nil, nil, kl, &eKKrO)
+var sIJKH = s(&iIJKH, &mIJKH, nil, kT, &eIJKH)
+var skcu2 = f("AtSource", &ihHyw, nil, nil, kl, &ekcu2)
+var shP0z = f("AtDestinationForDelete", &ihHyw, nil, nil, kl, &ehP0z)
+var sBVe4 = s(&iBVe4, &mBVe4, nil, kT, &eBVe4)
+var swvQM = f("List", &ihHyw, nil, nil, kl, &ewvQM)
+var shsV2 = f("Prepare", &ihHyw, nil, nil, kl, &ehsV2)
+var sAmYB = f("Transfer", &ihHyw, nil, nil, kl, &eAmYB)
+var s8XxJ = f("Verify", &ihHyw, nil, nil, kl, &e8XxJ)
+var sLBZf = f("Delete", &ihHyw, nil, nil, kl, &eLBZf)
+var s703g = s(&i703g, &m703g, nil, kT, &e703g)
+var sIY21 = f("AtSource", &ihHyw, nil, nil, kl, &eIY21)
+var s0ouc = f("AtDestinationForDelete", &ihHyw, nil, nil, kl, &e0ouc)
+var snrwe = s(&inrwe, &mnrwe, nil, kL, &enrwe)
+var sKzuT = f("member", &iPypS, &mPypS, nil, kT, &eKzuT)
+var sPypS = s(&iPypS, &mPypS, nil, kT, &ePypS)
+var sUVhr = f("TaskExecutionArn", &iFFB5, nil, nil, ks, &eUVhr)
+var sD2l3 = f("Status", &iBNEv, &mBNEv, nil, ke, &eD2l3)
+var spbgb = f("TaskMode", &iP0yn, &mP0yn, nil, ke, &epbgb)
+var s7BrP = s(&i7BrP, &m7BrP, nil, kT, &e7BrP)
+var s0Ai7 = f("PrepareDuration", &i56P8, nil, nil, kl, &e0Ai7)
+var sBX6G = f("PrepareStatus", &iKYsm, &mKYsm, nil, ke, &eBX6G)
+var sJwWc = f("TotalDuration", &i56P8, nil, nil, kl, &eJwWc)
+var swPd0 = f("TransferDuration", &i56P8, nil, nil, kl, &ewPd0)
+var s32eI = f("TransferStatus", &iKYsm, &mKYsm, nil, ke, &e32eI)
+var sosW5 = f("VerifyDuration", &i56P8, nil, nil, kl, &eosW5)
+var sPkgl = f("VerifyStatus", &iKYsm, &mKYsm, nil, ke, &ePkgl)
+var sojXT = f("ErrorCode", &i3cUl, nil, nil, ks, &eojXT)
+var syOTi = f("ErrorDetail", &i3cUl, nil, nil, ks, &eyOTi)
+var sBNEv = s(&iBNEv, &mBNEv, nil, ke, &eBNEv)
+var sYEr2 = f("QUEUED", &pUnit, nil, nil, kT, &eYEr2)
+var s5eiY = f("CANCELLING", &pUnit, nil, nil, kT, &e5eiY)
+var soyRP = f("LAUNCHING", &pUnit, nil, nil, kT, &eoyRP)
+var sknoc = f("PREPARING", &pUnit, nil, nil, kT, &eknoc)
+var sI2Rg = f("TRANSFERRING", &pUnit, nil, nil, kT, &eI2Rg)
+var sVOxe = f("VERIFYING", &pUnit, nil, nil, kT, &eVOxe)
+var sfp4f = f("SUCCESS", &pUnit, nil, nil, kT, &efp4f)
+var svrz5 = f("ERROR", &pUnit, nil, nil, kT, &evrz5)
+var sMDfd = s(&iMDfd, &mMDfd, nil, kT, &eMDfd)
+var sAD79 = f("Name", &iGlGk, &mGlGk, nil, ke, &eAD79)
+var stYt1 = f("Values", &iCagl, &mCagl, nil, kL, &etYt1)
+var skUhG = f("Operator", &iTQcV, &mTQcV, nil, ke, &ekUhG)
+var sGlGk = s(&iGlGk, &mGlGk, nil, ke, &eGlGk)
+var stYEi = f("LocationId", &pUnit, nil, nil, kT, &etYEi)
+var svH8z = f("CreationTime", &pUnit, nil, nil, kT, &evH8z)
+var sj4gn = s(&ij4gn, &mj4gn, nil, kL, &ej4gn)
+var sbBst = f("member", &iMDfd, &mMDfd, nil, kT, &ebBst)
+var sDpQl = s(&iDpQl, &mDpQl, nil, kL, &eDpQl)
+var sh3zl = f("member", &i4rPx, &m4rPx, nil, kT, &eh3zl)
+var s4rPx = s(&i4rPx, &m4rPx, nil, kT, &e4rPx)
+var sAnPw = f("TaskArn", &i6B7I, nil, nil, ks, &eAnPw)
+var sdPIO = f("Status", &iBzcd, &mBzcd, nil, ke, &edPIO)
+var sJChc = f("Name", &iH8rv, nil, nil, ks, &eJChc)
+var sUOSu = f("TaskMode", &iP0yn, &mP0yn, nil, ke, &eUOSu)
+var sP0yn = s(&iP0yn, &mP0yn, nil, ke, &eP0yn)
+var so5QA = f("BASIC", &pUnit, nil, nil, kT, &eo5QA)
+var sjN5I = f("ENHANCED", &pUnit, nil, nil, kT, &ejN5I)
+var saQJm = s(&iaQJm, &maQJm, nil, ke, &eaQJm)
+var sAK8E = f("ENABLED", &pUnit, nil, nil, kT, &eAK8E)
+var sJlUp = f("DISABLED", &pUnit, nil, nil, kT, &eJlUp)
+var sjscf = s(&ijscf, &mjscf, nil, kT, &ejscf)
+var sp42g = f("Destination", &inLVh, &mnLVh, nil, kT, &ep42g)
+var sOkdZ = f("OutputType", &iwHjA, &mwHjA, nil, ke, &eOkdZ)
+var sSSzT = f("ReportLevel", &iBSNi, &mBSNi, nil, ke, &eSSzT)
+var sasUH = f("ObjectVersionIds", &iBhYc, &mBhYc, nil, ke, &easUH)
+var siX3w = f("Overrides", &ik0vq, &mk0vq, nil, kT, &eiX3w)
+var sf8gk = s(&if8gk, &mf8gk, nil, kT, &ef8gk)
+var sshwM = f("ScheduleExpression", &ipMc8, nil, nil, ks, &eshwM)
+var sV7Q4 = f("Status", &ix5Rj, &mx5Rj, nil, ke, &eV7Q4)
+var sviPp = s(&iviPp, &mviPp, nil, kT, &eviPp)
+var sONKA = f("StatusUpdateTime", &ilmv1, nil, nil, kt, &eONKA)
+var sae0K = f("DisabledReason", &iqBSG, nil, nil, ks, &eae0K)
+var s73Vj = f("DisabledBy", &iJWuV, &mJWuV, nil, ke, &e73Vj)
+var sBzcd = s(&iBzcd, &mBzcd, nil, ke, &eBzcd)
+var sBDND = f("AVAILABLE", &pUnit, nil, nil, kT, &eBDND)
+var svcaL = f("CREATING", &pUnit, nil, nil, kT, &evcaL)
+var slZ3Z = f("QUEUED", &pUnit, nil, nil, kT, &elZ3Z)
+var sK0Lm = f("RUNNING", &pUnit, nil, nil, kT, &eK0Lm)
+var ssBBM = f("UNAVAILABLE", &pUnit, nil, nil, kT, &esBBM)
+var slmv1 = s(&ilmv1, nil, nil, kt, &elmv1)
+var sK0vM = s(&iK0vM, &mK0vM, nil, ke, &eK0vM)
+var sINht = f("CHANGED", &pUnit, nil, nil, kT, &eINht)
+var sYmIM = f("ALL", &pUnit, nil, nil, kT, &eYmIM)
+var sBnHk = s(&iBnHk, &mBnHk, nil, ke, &eBnHk)
+var snJbK = f("NONE", &pUnit, nil, nil, kT, &enJbK)
+var s3kgF = f("INT_VALUE", &pUnit, nil, nil, kT, &e3kgF)
+var sUFx8 = f("NAME", &pUnit, nil, nil, kT, &eUFx8)
+var sEJ1A = f("BOTH", &pUnit, nil, nil, kT, &eEJ1A)
+var sEv8m = s(&iEv8m, nil, nil, ks, &eEv8m)
+var suxsM = s(&iuxsM, nil, nil, ks, &euxsM)
+var sVjnS = s(&iVjnS, nil, nil, ks, &eVjnS)
+var sN2cG = s(&iN2cG, &mN2cG, nil, ke, &eN2cG)
+var soVg9 = f("POINT_IN_TIME_CONSISTENT", &pUnit, nil, nil, kT, &eoVg9)
+var sYjJT = f("ONLY_FILES_TRANSFERRED", &pUnit, nil, nil, kT, &eYjJT)
+var s2dRh = f("NONE", &pUnit, nil, nil, kT, &e2dRh)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var sk1lI = s(&ik1lI, &mk1lI, nil, kT, &ek1lI)
+var sZMMV = f("TaskExecutionArn", &iFFB5, nil, nil, ks, &eZMMV)
+var s983I = s(&i983I, nil, nil, kT, &e983I)
+var sCZBo = s(&iCZBo, &mCZBo, nil, kT, &eCZBo)
+var srSCt = f("ActivationKey", &idNiZ, nil, nil, ks, &erSCt)
+var se4Sk = f("AgentName", &iH8rv, nil, nil, ks, &ee4Sk)
+var sLWDx = f("Tags", &ivkq0, &mvkq0, nil, kL, &eLWDx)
+var s0S3u = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &e0S3u)
+var sbKdS = f("SubnetArns", &iwYFD, &mwYFD, nil, kL, &ebKdS)
+var s3jQQ = f("SecurityGroupArns", &iiMPd, &miMPd, nil, kL, &e3jQQ)
+var sT6nJ = s(&iT6nJ, &mT6nJ, nil, kT, &eT6nJ)
+var sFzq0 = f("AgentArn", &iNqza, nil, nil, ks, &eFzq0)
+var sClXs = s(&iClXs, &mClXs, nil, kT, &eClXs)
+var sjukq = f("ContainerUrl", &iUKpl, nil, nil, ks, &ejukq)
+var sS6gx = f("AuthenticationType", &iyjua, &myjua, nil, ke, &eS6gx)
+var s9Wdf = f("SasConfiguration", &iypmu, &mypmu, nil, kT, &e9Wdf)
+var sasp0 = f("FederatedIdentity", &idrDI, &mdrDI, nil, kT, &easp0)
+var sKh7t = f("BlobType", &iQdu8, &mQdu8, nil, ke, &eKh7t)
+var sAQFK = f("AccessTier", &igqEh, &mgqEh, nil, ke, &eAQFK)
+var szchz = f("Subdirectory", &ilAkK, nil, nil, ks, &ezchz)
+var sQnLJ = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &eQnLJ)
+var ssHV5 = f("Tags", &ivkq0, &mvkq0, nil, kL, &esHV5)
+var szzgQ = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &ezzgQ)
+var sLFBk = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &eLFBk)
+var sbPmP = s(&ibPmP, &mbPmP, nil, kT, &ebPmP)
+var sNAEy = f("LocationArn", &iwC9C, nil, nil, ks, &eNAEy)
+var sbhhO = s(&ibhhO, &mbhhO, nil, kT, &ebhhO)
+var sx78Y = f("Subdirectory", &iG3vu, nil, nil, ks, &ex78Y)
+var sgL63 = f("EfsFilesystemArn", &ippRm, nil, nil, ks, &egL63)
+var s3j5A = f("Ec2Config", &ipE0a, &mpE0a, nil, kT, &e3j5A)
+var sGWlr = f("Tags", &ivkq0, &mvkq0, nil, kL, &eGWlr)
+var stgLl = f("AccessPointArn", &ipUFc, nil, nil, ks, &etgLl)
+var sC2Fe = f("FileSystemAccessRoleArn", &iXW48, nil, nil, ks, &eC2Fe)
+var sROSA = f("InTransitEncryption", &ik4Lu, &mk4Lu, nil, ke, &eROSA)
+var swepr = s(&iwepr, &mwepr, nil, kT, &ewepr)
+var src2A = f("LocationArn", &iwC9C, nil, nil, ks, &erc2A)
+var s63KM = s(&i63KM, &m63KM, nil, kT, &e63KM)
+var scypk = f("FsxFilesystemArn", &ieco9, nil, nil, ks, &ecypk)
+var ssJ1q = f("SecurityGroupArns", &i4lsU, &m4lsU, nil, kL, &esJ1q)
+var s0Fb1 = f("Subdirectory", &iPlLj, nil, nil, ks, &e0Fb1)
+var sjGIO = f("Tags", &ivkq0, &mvkq0, nil, kL, &ejGIO)
+var swbZU = s(&iwbZU, &mwbZU, nil, kT, &ewbZU)
+var sKOZe = f("LocationArn", &iwC9C, nil, nil, ks, &eKOZe)
+var sfMFS = s(&ifMFS, &mfMFS, nil, kT, &efMFS)
+var s9I1u = f("Protocol", &iWqc8, &mWqc8, nil, kT, &e9I1u)
+var svByQ = f("SecurityGroupArns", &i4lsU, &m4lsU, nil, kL, &evByQ)
+var sit3l = f("StorageVirtualMachineArn", &ii7hO, nil, nil, ks, &eit3l)
+var setwx = f("Subdirectory", &i20NA, nil, nil, ks, &eetwx)
+var sTxYZ = f("Tags", &ivkq0, &mvkq0, nil, kL, &eTxYZ)
+var sbZci = s(&ibZci, &mbZci, nil, kT, &ebZci)
+var sYLXV = f("LocationArn", &iwC9C, nil, nil, ks, &eYLXV)
+var s5yqo = s(&i5yqo, &m5yqo, nil, kT, &e5yqo)
+var sFhDG = f("FsxFilesystemArn", &ieco9, nil, nil, ks, &eFhDG)
+var s9VNy = f("Protocol", &iWqc8, &mWqc8, nil, kT, &e9VNy)
+var sJXxF = f("SecurityGroupArns", &i4lsU, &m4lsU, nil, kL, &eJXxF)
+var sXOOP = f("Subdirectory", &ic4Pu, nil, nil, ks, &eXOOP)
+var sBJvW = f("Tags", &ivkq0, &mvkq0, nil, kL, &eBJvW)
+var sKpLz = s(&iKpLz, &mKpLz, nil, kT, &eKpLz)
+var si80S = f("LocationArn", &iwC9C, nil, nil, ks, &ei80S)
+var sl8lT = s(&il8lT, &ml8lT, nil, kT, &el8lT)
+var sqLcb = f("Subdirectory", &iLh3X, nil, nil, ks, &eqLcb)
+var sdMAc = f("FsxFilesystemArn", &ieco9, nil, nil, ks, &edMAc)
+var s2PEI = f("SecurityGroupArns", &i4lsU, &m4lsU, nil, kL, &e2PEI)
+var s2InK = f("Tags", &ivkq0, &mvkq0, nil, kL, &e2InK)
+var s7UT7 = f("User", &iYMXd, nil, nil, ks, &e7UT7)
+var sAH2b = f("Domain", &i1I59, nil, nil, ks, &eAH2b)
+var sxK94 = f("Password", &iGJ4Q, nil, &t1, ks, &exK94)
+var stToa = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &etToa)
+var sT8OP = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &eT8OP)
+var sOOxW = s(&iOOxW, &mOOxW, nil, kT, &eOOxW)
+var sBsKX = f("LocationArn", &iwC9C, nil, nil, ks, &eBsKX)
+var sb7yo = s(&ib7yo, &mb7yo, nil, kT, &eb7yo)
+var sMCjq = f("Subdirectory", &ief8T, nil, nil, ks, &eMCjq)
+var sSX02 = f("NameNodes", &i7hXW, &m7hXW, nil, kL, &eSX02)
+var smSSH = f("BlockSize", &imTly, nil, nil, ki, &emSSH)
+var suM0b = f("ReplicationFactor", &iSKtn, nil, nil, ki, &euM0b)
+var syMVD = f("KmsKeyProviderUri", &iPM1N, nil, nil, ks, &eyMVD)
+var sIidH = f("QopConfiguration", &iAbKP, &mAbKP, nil, kT, &eIidH)
+var s0zWb = f("AuthenticationType", &i4LQX, &m4LQX, nil, ke, &e0zWb)
+var s4EA4 = f("SimpleUser", &ioWJG, nil, nil, ks, &e4EA4)
+var s6Fe6 = f("KerberosPrincipal", &ijsfo, nil, nil, ks, &e6Fe6)
+var sVZb2 = f("KerberosKeytab", &iRSwk, nil, nil, kb, &eVZb2)
+var sR0Mi = f("KerberosKrb5Conf", &i7JEk, nil, nil, kb, &eR0Mi)
+var sJnLI = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &eJnLI)
+var sZuht = f("Tags", &ivkq0, &mvkq0, nil, kL, &eZuht)
+var sYbHV = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &eYbHV)
+var sKNeL = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &eKNeL)
+var s0zHF = s(&i0zHF, &m0zHF, nil, kT, &e0zHF)
+var sNsGT = f("LocationArn", &iwC9C, nil, nil, ks, &eNsGT)
+var s4xS5 = s(&i4xS5, &m4xS5, nil, kT, &e4xS5)
+var sZwy0 = f("Subdirectory", &i6J4P, nil, nil, ks, &eZwy0)
+var s8Sgu = f("ServerHostname", &iWrNf, nil, nil, ks, &e8Sgu)
+var sb9nF = f("OnPremConfig", &iEGhP, &mEGhP, nil, kT, &eb9nF)
+var sQLiP = f("MountOptions", &iAf1l, &mAf1l, nil, kT, &eQLiP)
+var sf0ws = f("Tags", &ivkq0, &mvkq0, nil, kL, &ef0ws)
+var sQYf8 = s(&iQYf8, &mQYf8, nil, kT, &eQYf8)
+var sp4Gj = f("LocationArn", &iwC9C, nil, nil, ks, &ep4Gj)
+var skbNS = s(&ikbNS, &mkbNS, nil, kT, &ekbNS)
+var slI8y = f("ServerHostname", &iWrNf, nil, nil, ks, &elI8y)
+var sfDEM = f("ServerPort", &i8AAN, nil, nil, ki, &efDEM)
+var sFWD3 = f("ServerProtocol", &i81Qc, &m81Qc, nil, ke, &eFWD3)
+var sEfvW = f("Subdirectory", &islwA, nil, nil, ks, &eEfvW)
+var saPU8 = f("BucketName", &iXAeK, nil, nil, ks, &eaPU8)
+var sUPWB = f("AccessKey", &iWG0Z, nil, nil, ks, &eUPWB)
+var s5QZe = f("SecretKey", &iq7Gq, nil, &t1, ks, &e5QZe)
+var sd5EF = f("FederatedIdentity", &iDhjW, &mDhjW, nil, kT, &ed5EF)
+var sncnk = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &encnk)
+var sgYUQ = f("Tags", &ivkq0, &mvkq0, nil, kL, &egYUQ)
+var sSyxs = f("ServerCertificate", &isGb9, nil, nil, kb, &eSyxs)
+var ss2OT = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &es2OT)
+var s793M = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &e793M)
+var sMWhx = s(&iMWhx, &mMWhx, nil, kT, &eMWhx)
+var s8J5d = f("LocationArn", &iwC9C, nil, nil, ks, &e8J5d)
+var ssrnM = s(&isrnM, &msrnM, nil, kT, &esrnM)
+var sgc93 = f("Subdirectory", &islwA, nil, nil, ks, &egc93)
+var sI06y = f("S3BucketArn", &iNCdc, nil, nil, ks, &eI06y)
+var s60sF = f("S3StorageClass", &iTe93, &mTe93, nil, ke, &e60sF)
+var sNiCB = f("S3Config", &igIOO, &mgIOO, nil, kT, &eNiCB)
+var s91ly = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &e91ly)
+var sUOJs = f("Tags", &ivkq0, &mvkq0, nil, kL, &eUOJs)
+var shFhY = s(&ihFhY, &mhFhY, nil, kT, &ehFhY)
+var swZnY = f("LocationArn", &iwC9C, nil, nil, ks, &ewZnY)
+var slpsq = s(&ilpsq, &mlpsq, nil, kT, &elpsq)
+var s4DeL = f("Subdirectory", &iqefg, nil, nil, ks, &e4DeL)
+var sfAUi = f("ServerHostname", &iWrNf, nil, nil, ks, &efAUi)
+var sWbXY = f("User", &iYMXd, nil, nil, ks, &eWbXY)
+var s6rzH = f("Domain", &i1I59, nil, nil, ks, &e6rzH)
+var sw3Gj = f("Password", &iGJ4Q, nil, &t1, ks, &ew3Gj)
+var sHH42 = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &eHH42)
+var sGId8 = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &eGId8)
+var sjDso = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &ejDso)
+var sRdlI = f("MountOptions", &isOCV, &msOCV, nil, kT, &eRdlI)
+var snFiu = f("Tags", &ivkq0, &mvkq0, nil, kL, &enFiu)
+var sGOjj = f("AuthenticationType", &iIvLh, &mIvLh, nil, ke, &eGOjj)
+var ss0Y6 = f("DnsIpAddresses", &iJeE0, &mJeE0, nil, kL, &es0Y6)
+var s8FY9 = f("KerberosPrincipal", &ijsfo, nil, nil, ks, &e8FY9)
+var sNH4O = f("KerberosKeytab", &iRSwk, nil, nil, kb, &eNH4O)
+var sS2wO = f("KerberosKrb5Conf", &i7JEk, nil, nil, kb, &eS2wO)
+var sc3qF = s(&ic3qF, &mc3qF, nil, kT, &ec3qF)
+var s4Ixb = f("LocationArn", &iwC9C, nil, nil, ks, &e4Ixb)
+var sdBMP = s(&idBMP, &mdBMP, nil, kT, &edBMP)
+var srUeQ = f("SourceLocationArn", &iwC9C, nil, nil, ks, &erUeQ)
+var sfTAR = f("DestinationLocationArn", &iwC9C, nil, nil, ks, &efTAR)
+var sOk6I = f("CloudWatchLogGroupArn", &i99Z9, nil, nil, ks, &eOk6I)
+var sZ3SA = f("Name", &iH8rv, nil, nil, ks, &eZ3SA)
+var s1q44 = f("Options", &iV4XT, &mV4XT, nil, kT, &e1q44)
+var sRhy3 = f("Excludes", &iWXeG, &mWXeG, nil, kL, &eRhy3)
+var s454V = f("Schedule", &if8gk, &mf8gk, nil, kT, &e454V)
+var s8puh = f("Tags", &ivkq0, &mvkq0, nil, kL, &e8puh)
+var sCrPi = f("Includes", &iWXeG, &mWXeG, nil, kL, &eCrPi)
+var sLjvx = f("ManifestConfig", &i1zov, &m1zov, nil, kT, &eLjvx)
+var sSw8g = f("TaskReportConfig", &ijscf, &mjscf, nil, kT, &eSw8g)
+var s23YE = f("TaskMode", &iP0yn, &mP0yn, nil, ke, &e23YE)
+var sNK5v = s(&iNK5v, &mNK5v, nil, kT, &eNK5v)
+var s2d27 = f("TaskArn", &i6B7I, nil, nil, ks, &e2d27)
+var sWVa0 = s(&iWVa0, &mWVa0, nil, kT, &eWVa0)
+var szY3D = f("AgentArn", &iNqza, nil, nil, ks, &ezY3D)
+var sEXdw = s(&iEXdw, nil, nil, kT, &eEXdw)
+var sEZSR = s(&iEZSR, &mEZSR, nil, kT, &eEZSR)
+var svXpD = f("LocationArn", &iwC9C, nil, nil, ks, &evXpD)
+var sh909 = s(&ih909, nil, nil, kT, &eh909)
+var suOIo = s(&iuOIo, &muOIo, nil, kT, &euOIo)
+var sh2n7 = f("TaskArn", &i6B7I, nil, nil, ks, &eh2n7)
+var skCg5 = s(&ikCg5, nil, nil, kT, &ekCg5)
+var sZiCw = s(&iZiCw, &mZiCw, nil, kT, &eZiCw)
+var sYmPM = f("AgentArn", &iNqza, nil, nil, ks, &eYmPM)
+var syhjj = s(&iyhjj, &myhjj, nil, kT, &eyhjj)
+var sCtv2 = f("AgentArn", &iNqza, nil, nil, ks, &eCtv2)
+var swFiJ = f("Name", &iH8rv, nil, nil, ks, &ewFiJ)
+var sbqiF = f("Status", &im12M, &mm12M, nil, ke, &ebqiF)
+var s15No = f("LastConnectionTime", &ilmv1, nil, nil, kt, &e15No)
+var sWPKo = f("CreationTime", &ilmv1, nil, nil, kt, &eWPKo)
+var sfRmc = f("EndpointType", &iRWh6, &mRWh6, nil, ke, &efRmc)
+var sht93 = f("PrivateLinkConfig", &iQQv4, &mQQv4, nil, kT, &eht93)
+var sxQTJ = f("Platform", &iwEgH, &mwEgH, nil, kT, &exQTJ)
+var s0weT = s(&i0weT, &m0weT, nil, kT, &e0weT)
+var s7tWi = f("LocationArn", &iwC9C, nil, nil, ks, &e7tWi)
+var skbSi = s(&ikbSi, &mkbSi, nil, kT, &ekbSi)
+var st9FC = f("LocationArn", &iwC9C, nil, nil, ks, &et9FC)
+var spzg7 = f("LocationUri", &ica9t, nil, nil, ks, &epzg7)
+var sDYqV = f("AuthenticationType", &iyjua, &myjua, nil, ke, &eDYqV)
+var sDqdU = f("FederatedIdentity", &idrDI, &mdrDI, nil, kT, &eDqdU)
+var soSg0 = f("BlobType", &iQdu8, &mQdu8, nil, ke, &eoSg0)
+var shJt4 = f("AccessTier", &igqEh, &mgqEh, nil, ke, &ehJt4)
+var siU0H = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &eiU0H)
+var sTFW4 = f("CreationTime", &ilmv1, nil, nil, kt, &eTFW4)
+var so8WZ = f("ManagedSecretConfig", &ijsXi, &mjsXi, nil, kT, &eo8WZ)
+var sjY0s = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &ejY0s)
+var sk57b = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &ek57b)
+var s2LuF = s(&i2LuF, &m2LuF, nil, kT, &e2LuF)
+var sa73f = f("LocationArn", &iwC9C, nil, nil, ks, &ea73f)
+var sTsER = s(&iTsER, &mTsER, nil, kT, &eTsER)
+var sRlnK = f("LocationArn", &iwC9C, nil, nil, ks, &eRlnK)
+var sPRhA = f("LocationUri", &ica9t, nil, nil, ks, &ePRhA)
+var sGUKU = f("Ec2Config", &ipE0a, &mpE0a, nil, kT, &eGUKU)
+var s3BWz = f("CreationTime", &ilmv1, nil, nil, kt, &e3BWz)
+var snQyE = f("AccessPointArn", &ipUFc, nil, nil, ks, &enQyE)
+var s6Nqf = f("FileSystemAccessRoleArn", &iXW48, nil, nil, ks, &e6Nqf)
+var sBbIt = f("InTransitEncryption", &ik4Lu, &mk4Lu, nil, ke, &eBbIt)
+var sOnaU = s(&iOnaU, &mOnaU, nil, kT, &eOnaU)
+var sdhGX = f("LocationArn", &iwC9C, nil, nil, ks, &edhGX)
+var sLYuw = s(&iLYuw, &mLYuw, nil, kT, &eLYuw)
+var sW7BE = f("LocationArn", &iwC9C, nil, nil, ks, &eW7BE)
+var sHbxP = f("LocationUri", &ica9t, nil, nil, ks, &eHbxP)
+var s00H8 = f("SecurityGroupArns", &i4lsU, &m4lsU, nil, kL, &e00H8)
+var siTqd = f("CreationTime", &ilmv1, nil, nil, kt, &eiTqd)
+var s8uEb = s(&i8uEb, &m8uEb, nil, kT, &e8uEb)
+var sqFFD = f("LocationArn", &iwC9C, nil, nil, ks, &eqFFD)
+var s7SXY = s(&i7SXY, &m7SXY, nil, kT, &e7SXY)
+var s6ql2 = f("CreationTime", &ilmv1, nil, nil, kt, &e6ql2)
+var sW7Qs = f("LocationArn", &iwC9C, nil, nil, ks, &eW7Qs)
+var sYjWr = f("LocationUri", &ica9t, nil, nil, ks, &eYjWr)
+var seF3t = f("Protocol", &iWqc8, &mWqc8, nil, kT, &eeF3t)
+var slhca = f("SecurityGroupArns", &i4lsU, &m4lsU, nil, kL, &elhca)
+var sJZih = f("StorageVirtualMachineArn", &ii7hO, nil, nil, ks, &eJZih)
+var szXCY = f("FsxFilesystemArn", &ieco9, nil, nil, ks, &ezXCY)
+var sgR7H = s(&igR7H, &mgR7H, nil, kT, &egR7H)
+var snmeM = f("LocationArn", &iwC9C, nil, nil, ks, &enmeM)
+var sjoPc = s(&ijoPc, &mjoPc, nil, kT, &ejoPc)
+var sHbmd = f("LocationArn", &iwC9C, nil, nil, ks, &eHbmd)
+var s4Mip = f("LocationUri", &ica9t, nil, nil, ks, &e4Mip)
+var sudyW = f("SecurityGroupArns", &i4lsU, &m4lsU, nil, kL, &eudyW)
+var sjtTt = f("Protocol", &iWqc8, &mWqc8, nil, kT, &ejtTt)
+var shgXv = f("CreationTime", &ilmv1, nil, nil, kt, &ehgXv)
+var sEzQi = s(&iEzQi, &mEzQi, nil, kT, &eEzQi)
+var sOpyo = f("LocationArn", &iwC9C, nil, nil, ks, &eOpyo)
+var sQnRi = s(&iQnRi, &mQnRi, nil, kT, &eQnRi)
+var sql02 = f("LocationArn", &iwC9C, nil, nil, ks, &eql02)
+var skxRV = f("LocationUri", &ica9t, nil, nil, ks, &ekxRV)
+var sTP6g = f("SecurityGroupArns", &i4lsU, &m4lsU, nil, kL, &eTP6g)
+var sdnjR = f("CreationTime", &ilmv1, nil, nil, kt, &ednjR)
+var sZSq3 = f("User", &iYMXd, nil, nil, ks, &eZSq3)
+var s9RKg = f("Domain", &i1I59, nil, nil, ks, &e9RKg)
+var smyBj = f("ManagedSecretConfig", &ijsXi, &mjsXi, nil, kT, &emyBj)
+var soQZI = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &eoQZI)
+var sSB70 = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &eSB70)
+var sih6p = s(&iih6p, &mih6p, nil, kT, &eih6p)
+var sAx29 = f("LocationArn", &iwC9C, nil, nil, ks, &eAx29)
+var sMhKb = s(&iMhKb, &mMhKb, nil, kT, &eMhKb)
+var sAlX3 = f("LocationArn", &iwC9C, nil, nil, ks, &eAlX3)
+var soFA1 = f("LocationUri", &ica9t, nil, nil, ks, &eoFA1)
+var sksni = f("NameNodes", &i7hXW, &m7hXW, nil, kL, &eksni)
+var sPkg9 = f("BlockSize", &imTly, nil, nil, ki, &ePkg9)
+var skn9u = f("ReplicationFactor", &iSKtn, nil, nil, ki, &ekn9u)
+var sUQOR = f("KmsKeyProviderUri", &iPM1N, nil, nil, ks, &eUQOR)
+var sRmCA = f("QopConfiguration", &iAbKP, &mAbKP, nil, kT, &eRmCA)
+var sj5F6 = f("AuthenticationType", &i4LQX, &m4LQX, nil, ke, &ej5F6)
+var spJzc = f("SimpleUser", &ioWJG, nil, nil, ks, &epJzc)
+var sEf9I = f("KerberosPrincipal", &ijsfo, nil, nil, ks, &eEf9I)
+var saz4d = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &eaz4d)
+var s7ZYa = f("CreationTime", &ilmv1, nil, nil, kt, &e7ZYa)
+var sa7Js = f("ManagedSecretConfig", &ijsXi, &mjsXi, nil, kT, &ea7Js)
+var stVPP = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &etVPP)
+var sUbSC = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &eUbSC)
+var s8xyu = s(&i8xyu, &m8xyu, nil, kT, &e8xyu)
+var sO9IZ = f("LocationArn", &iwC9C, nil, nil, ks, &eO9IZ)
+var sdkCp = s(&idkCp, &mdkCp, nil, kT, &edkCp)
+var sdYfe = f("LocationArn", &iwC9C, nil, nil, ks, &edYfe)
+var s7bRx = f("LocationUri", &ica9t, nil, nil, ks, &e7bRx)
+var sd8xI = f("OnPremConfig", &iEGhP, &mEGhP, nil, kT, &ed8xI)
+var s6o3Y = f("MountOptions", &iAf1l, &mAf1l, nil, kT, &e6o3Y)
+var sRQjK = f("CreationTime", &ilmv1, nil, nil, kt, &eRQjK)
+var sEL77 = s(&iEL77, &mEL77, nil, kT, &eEL77)
+var sprEh = f("LocationArn", &iwC9C, nil, nil, ks, &eprEh)
+var s0iwC = s(&i0iwC, &m0iwC, nil, kT, &e0iwC)
+var s5KEx = f("LocationArn", &iwC9C, nil, nil, ks, &e5KEx)
+var sqa8H = f("LocationUri", &ica9t, nil, nil, ks, &eqa8H)
+var sgm8w = f("AccessKey", &iWG0Z, nil, nil, ks, &egm8w)
+var sI1YD = f("FederatedIdentity", &iDhjW, &mDhjW, nil, kT, &eI1YD)
+var s0Dvu = f("ServerPort", &i8AAN, nil, nil, ki, &e0Dvu)
+var sISnx = f("ServerProtocol", &i81Qc, &m81Qc, nil, ke, &eISnx)
+var sS6ir = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &eS6ir)
+var sivMI = f("CreationTime", &ilmv1, nil, nil, kt, &eivMI)
+var slY77 = f("ServerCertificate", &isGb9, nil, nil, kb, &elY77)
+var svxZ0 = f("ManagedSecretConfig", &ijsXi, &mjsXi, nil, kT, &evxZ0)
+var sSvaD = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &eSvaD)
+var sn2nR = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &en2nR)
+var saYk7 = s(&iaYk7, &maYk7, nil, kT, &eaYk7)
+var sHow5 = f("LocationArn", &iwC9C, nil, nil, ks, &eHow5)
+var sKrzn = s(&iKrzn, &mKrzn, nil, kT, &eKrzn)
+var sIlxP = f("LocationArn", &iwC9C, nil, nil, ks, &eIlxP)
+var sO8tg = f("LocationUri", &ica9t, nil, nil, ks, &eO8tg)
+var swkHl = f("S3StorageClass", &iTe93, &mTe93, nil, ke, &ewkHl)
+var ssMMj = f("S3Config", &igIOO, &mgIOO, nil, kT, &esMMj)
+var sxDEZ = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &exDEZ)
+var shTnX = f("CreationTime", &ilmv1, nil, nil, kt, &ehTnX)
+var s3iPb = s(&i3iPb, &m3iPb, nil, kT, &e3iPb)
+var sysOG = f("LocationArn", &iwC9C, nil, nil, ks, &eysOG)
+var s6li8 = s(&i6li8, &m6li8, nil, kT, &e6li8)
+var s3igl = f("LocationArn", &iwC9C, nil, nil, ks, &e3igl)
+var s9ftD = f("LocationUri", &ica9t, nil, nil, ks, &e9ftD)
+var s9Unp = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &e9Unp)
+var sLOLu = f("User", &iYMXd, nil, nil, ks, &eLOLu)
+var s09L9 = f("Domain", &i1I59, nil, nil, ks, &e09L9)
+var sN4F5 = f("MountOptions", &isOCV, &msOCV, nil, kT, &eN4F5)
+var sxn2s = f("CreationTime", &ilmv1, nil, nil, kt, &exn2s)
+var sArwa = f("DnsIpAddresses", &iJeE0, &mJeE0, nil, kL, &eArwa)
+var sdAOR = f("KerberosPrincipal", &ijsfo, nil, nil, ks, &edAOR)
+var sy52w = f("AuthenticationType", &iIvLh, &mIvLh, nil, ke, &ey52w)
+var sjB0q = f("ManagedSecretConfig", &ijsXi, &mjsXi, nil, kT, &ejB0q)
+var sP6hs = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &eP6hs)
+var sPcij = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &ePcij)
+var sbuef = s(&ibuef, &mbuef, nil, kT, &ebuef)
+var sLsiP = f("TaskExecutionArn", &iFFB5, nil, nil, ks, &eLsiP)
+var sNHpG = s(&iNHpG, &mNHpG, nil, kT, &eNHpG)
+var sHQ6Q = f("TaskExecutionArn", &iFFB5, nil, nil, ks, &eHQ6Q)
+var s3rhb = f("Status", &iBNEv, &mBNEv, nil, ke, &e3rhb)
+var slxM0 = f("Options", &iV4XT, &mV4XT, nil, kT, &elxM0)
+var sfMxN = f("Excludes", &iWXeG, &mWXeG, nil, kL, &efMxN)
+var svFeS = f("Includes", &iWXeG, &mWXeG, nil, kL, &evFeS)
+var svtNl = f("ManifestConfig", &i1zov, &m1zov, nil, kT, &evtNl)
+var s6jDg = f("StartTime", &ilmv1, nil, nil, kt, &e6jDg)
+var sFSfV = f("EstimatedFilesToTransfer", &ihHyw, nil, nil, kl, &eFSfV)
+var sEzBZ = f("EstimatedBytesToTransfer", &ihHyw, nil, nil, kl, &eEzBZ)
+var spYew = f("FilesTransferred", &ihHyw, nil, nil, kl, &epYew)
+var sq51X = f("BytesWritten", &ihHyw, nil, nil, kl, &eq51X)
+var s2OjQ = f("BytesTransferred", &ihHyw, nil, nil, kl, &e2OjQ)
+var szocC = f("BytesCompressed", &ihHyw, nil, nil, kl, &ezocC)
+var sk0Vo = f("Result", &i7BrP, &m7BrP, nil, kT, &ek0Vo)
+var se8RB = f("TaskReportConfig", &ijscf, &mjscf, nil, kT, &ee8RB)
+var shVVP = f("FilesDeleted", &ihHyw, nil, nil, kl, &ehVVP)
+var sK8DA = f("FilesSkipped", &ihHyw, nil, nil, kl, &eK8DA)
+var spnwH = f("FilesVerified", &ihHyw, nil, nil, kl, &epnwH)
+var s11vq = f("ReportResult", &iOjtS, &mOjtS, nil, kT, &e11vq)
+var skhph = f("EstimatedFilesToDelete", &ihHyw, nil, nil, kl, &ekhph)
+var sD9mx = f("TaskMode", &iP0yn, &mP0yn, nil, ke, &eD9mx)
+var sW2hJ = f("FilesPrepared", &ihHyw, nil, nil, kl, &eW2hJ)
+var sbkWN = f("FilesListed", &iIJKH, &mIJKH, nil, kT, &ebkWN)
+var sTUGO = f("FilesFailed", &iHRtZ, &mHRtZ, nil, kT, &eTUGO)
+var sPwwQ = f("EstimatedFoldersToDelete", &i76Ft, nil, nil, kl, &ePwwQ)
+var ssk6x = f("EstimatedFoldersToTransfer", &i76Ft, nil, nil, kl, &esk6x)
+var sIOwd = f("FoldersSkipped", &i76Ft, nil, nil, kl, &eIOwd)
+var shecE = f("FoldersPrepared", &i76Ft, nil, nil, kl, &ehecE)
+var suij6 = f("FoldersTransferred", &i76Ft, nil, nil, kl, &euij6)
+var s76Rz = f("FoldersVerified", &i76Ft, nil, nil, kl, &e76Rz)
+var sTh6o = f("FoldersDeleted", &i76Ft, nil, nil, kl, &eTh6o)
+var seAqU = f("FoldersListed", &i703g, &m703g, nil, kT, &eeAqU)
+var swbrF = f("FoldersFailed", &iBVe4, &mBVe4, nil, kT, &ewbrF)
+var sxYac = f("LaunchTime", &ilmv1, nil, nil, kt, &exYac)
+var s5lWu = f("EndTime", &ilmv1, nil, nil, kt, &e5lWu)
+var sTzOm = s(&iTzOm, &mTzOm, nil, kT, &eTzOm)
+var sPeyH = f("TaskArn", &i6B7I, nil, nil, ks, &ePeyH)
+var sXPlS = s(&iXPlS, &mXPlS, nil, kT, &eXPlS)
+var sLVL8 = f("TaskArn", &i6B7I, nil, nil, ks, &eLVL8)
+var s93Gh = f("Status", &iBzcd, &mBzcd, nil, ke, &e93Gh)
+var sWvug = f("Name", &iH8rv, nil, nil, ks, &eWvug)
+var spggb = f("CurrentTaskExecutionArn", &iFFB5, nil, nil, ks, &epggb)
+var s70X1 = f("SourceLocationArn", &iwC9C, nil, nil, ks, &e70X1)
+var syboS = f("DestinationLocationArn", &iwC9C, nil, nil, ks, &eyboS)
+var sgnMl = f("CloudWatchLogGroupArn", &i99Z9, nil, nil, ks, &egnMl)
+var ssTbH = f("SourceNetworkInterfaceArns", &ilzzu, &mlzzu, nil, kL, &esTbH)
+var s6qr3 = f("DestinationNetworkInterfaceArns", &ix11v, &mx11v, nil, kL, &e6qr3)
+var snRjw = f("Options", &iV4XT, &mV4XT, nil, kT, &enRjw)
+var scPiW = f("Excludes", &iWXeG, &mWXeG, nil, kL, &ecPiW)
+var sMF74 = f("Schedule", &if8gk, &mf8gk, nil, kT, &eMF74)
+var sutUu = f("ErrorCode", &i3cUl, nil, nil, ks, &eutUu)
+var scuMj = f("ErrorDetail", &i3cUl, nil, nil, ks, &ecuMj)
+var s8KM9 = f("CreationTime", &ilmv1, nil, nil, kt, &e8KM9)
+var s3Swh = f("Includes", &iWXeG, &mWXeG, nil, kL, &e3Swh)
+var sk7NF = f("ManifestConfig", &i1zov, &m1zov, nil, kT, &ek7NF)
+var sTV7M = f("TaskReportConfig", &ijscf, &mjscf, nil, kT, &eTV7M)
+var s8VNo = f("ScheduleDetails", &iviPp, &mviPp, nil, kT, &e8VNo)
+var syVIX = f("TaskMode", &iP0yn, &mP0yn, nil, ke, &eyVIX)
+var s5jI9 = s(&i5jI9, &m5jI9, nil, kT, &e5jI9)
+var s4KTg = f("MaxResults", &iXYwW, nil, nil, ki, &e4KTg)
+var sFarF = f("NextToken", &iEW8R, nil, nil, ks, &eFarF)
+var soAFD = s(&ioAFD, &moAFD, nil, kT, &eoAFD)
+var sFKbk = f("Agents", &i0skI, &m0skI, nil, kL, &eFKbk)
+var su35z = f("NextToken", &iEW8R, nil, nil, ks, &eu35z)
+var s6r7v = s(&i6r7v, &m6r7v, nil, kT, &e6r7v)
+var sPO4Z = f("MaxResults", &iXYwW, nil, nil, ki, &ePO4Z)
+var s7xNC = f("NextToken", &iEW8R, nil, nil, ks, &e7xNC)
+var sUB6q = f("Filters", &iJAgy, &mJAgy, nil, kL, &eUB6q)
+var sd6VM = s(&id6VM, &md6VM, nil, kT, &ed6VM)
+var sMP8m = f("Locations", &ivnSc, &mvnSc, nil, kL, &eMP8m)
+var st108 = f("NextToken", &iEW8R, nil, nil, ks, &et108)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ivEEy, nil, nil, ks, &ecWhG)
+var sgT4H = f("MaxResults", &iXYwW, nil, nil, ki, &egT4H)
+var sfPPX = f("NextToken", &iEW8R, nil, nil, ks, &efPPX)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i9jNu, &m9jNu, nil, kL, &eXaSM)
+var sp5cC = f("NextToken", &iEW8R, nil, nil, ks, &ep5cC)
+var ssa9r = s(&isa9r, &msa9r, nil, kT, &esa9r)
+var sW7lT = f("TaskArn", &i6B7I, nil, nil, ks, &eW7lT)
+var sEiDi = f("MaxResults", &iXYwW, nil, nil, ki, &eEiDi)
+var sB7hO = f("NextToken", &iEW8R, nil, nil, ks, &eB7hO)
+var s1SiT = s(&i1SiT, &m1SiT, nil, kT, &e1SiT)
+var stQuE = f("TaskExecutions", &inrwe, &mnrwe, nil, kL, &etQuE)
+var stI5h = f("NextToken", &iEW8R, nil, nil, ks, &etI5h)
+var sFuLv = s(&iFuLv, &mFuLv, nil, kT, &eFuLv)
+var s4MpI = f("MaxResults", &iXYwW, nil, nil, ki, &e4MpI)
+var s88HE = f("NextToken", &iEW8R, nil, nil, ks, &e88HE)
+var sTnQm = f("Filters", &ij4gn, &mj4gn, nil, kL, &eTnQm)
+var s7vmG = s(&i7vmG, &m7vmG, nil, kT, &e7vmG)
+var srKZ9 = f("Tasks", &iDpQl, &mDpQl, nil, kL, &erKZ9)
+var s6DFp = f("NextToken", &iEW8R, nil, nil, ks, &e6DFp)
+var sCXQ7 = s(&iCXQ7, &mCXQ7, nil, kT, &eCXQ7)
+var s4uC3 = f("TaskArn", &i6B7I, nil, nil, ks, &e4uC3)
+var sFB2S = f("OverrideOptions", &iV4XT, &mV4XT, nil, kT, &eFB2S)
+var sq3TD = f("Includes", &iWXeG, &mWXeG, nil, kL, &eq3TD)
+var sUsEh = f("Excludes", &iWXeG, &mWXeG, nil, kL, &eUsEh)
+var syTdT = f("ManifestConfig", &i1zov, &m1zov, nil, kT, &eyTdT)
+var sfDF4 = f("TaskReportConfig", &ijscf, &mjscf, nil, kT, &efDF4)
+var sLctn = f("Tags", &ivkq0, &mvkq0, nil, kL, &eLctn)
+var svcA8 = s(&ivcA8, &mvcA8, nil, kT, &evcA8)
+var s0l6k = f("TaskExecutionArn", &iFFB5, nil, nil, ks, &e0l6k)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ivEEy, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivkq0, &mvkq0, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ivEEy, nil, nil, ks, &etqNI)
+var s5pys = f("Keys", &iB7IJ, &mB7IJ, nil, kL, &e5pys)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sPod2 = s(&iPod2, &mPod2, nil, kT, &ePod2)
+var ssCI8 = f("AgentArn", &iNqza, nil, nil, ks, &esCI8)
+var sgdt2 = f("Name", &iH8rv, nil, nil, ks, &egdt2)
+var smM1c = s(&imM1c, nil, nil, kT, &emM1c)
+var s7gvW = s(&i7gvW, &m7gvW, nil, kT, &e7gvW)
+var sohui = f("LocationArn", &iwC9C, nil, nil, ks, &eohui)
+var sLBhw = f("Subdirectory", &ilAkK, nil, nil, ks, &eLBhw)
+var sMSz2 = f("AuthenticationType", &iyjua, &myjua, nil, ke, &eMSz2)
+var sv7ub = f("SasConfiguration", &iypmu, &mypmu, nil, kT, &ev7ub)
+var sryJZ = f("FederatedIdentity", &idrDI, &mdrDI, nil, kT, &eryJZ)
+var seDUF = f("BlobType", &iQdu8, &mQdu8, nil, ke, &eeDUF)
+var s1KjJ = f("AccessTier", &igqEh, &mgqEh, nil, ke, &e1KjJ)
+var sxC4Q = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &exC4Q)
+var soIpS = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &eoIpS)
+var s4Xsx = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &e4Xsx)
+var sF1Qm = s(&iF1Qm, nil, nil, kT, &eF1Qm)
+var szL4f = s(&izL4f, &mzL4f, nil, kT, &ezL4f)
+var sfSOa = f("LocationArn", &iwC9C, nil, nil, ks, &efSOa)
+var suyEO = f("Subdirectory", &iG3vu, nil, nil, ks, &euyEO)
+var sjYw0 = f("AccessPointArn", &iEv8m, nil, nil, ks, &ejYw0)
+var sYTOK = f("FileSystemAccessRoleArn", &iuxsM, nil, nil, ks, &eYTOK)
+var sip3t = f("InTransitEncryption", &ik4Lu, &mk4Lu, nil, ke, &eip3t)
+var sfLae = s(&ifLae, nil, nil, kT, &efLae)
+var siCJK = s(&iiCJK, &miCJK, nil, kT, &eiCJK)
+var sGtl8 = f("LocationArn", &iwC9C, nil, nil, ks, &eGtl8)
+var sO5EE = f("Subdirectory", &iqefg, nil, nil, ks, &eO5EE)
+var sN5bX = s(&iN5bX, nil, nil, kT, &eN5bX)
+var s5bx8 = s(&i5bx8, &m5bx8, nil, kT, &e5bx8)
+var sl8d0 = f("LocationArn", &iwC9C, nil, nil, ks, &el8d0)
+var s2n2X = f("Protocol", &iHz2y, &mHz2y, nil, kT, &e2n2X)
+var sBAr8 = f("Subdirectory", &i20NA, nil, nil, ks, &eBAr8)
+var sCHKE = s(&iCHKE, nil, nil, kT, &eCHKE)
+var sD0iU = s(&iD0iU, &mD0iU, nil, kT, &eD0iU)
+var sht3i = f("LocationArn", &iwC9C, nil, nil, ks, &eht3i)
+var sVDqH = f("Protocol", &iWqc8, &mWqc8, nil, kT, &eVDqH)
+var sh5af = f("Subdirectory", &iqefg, nil, nil, ks, &eh5af)
+var snsCp = s(&insCp, nil, nil, kT, &ensCp)
+var sm7pv = s(&im7pv, &mm7pv, nil, kT, &em7pv)
+var ssj4R = f("LocationArn", &iwC9C, nil, nil, ks, &esj4R)
+var sKvGA = f("Subdirectory", &iLh3X, nil, nil, ks, &eKvGA)
+var s4oO2 = f("Domain", &iVjnS, nil, nil, ks, &e4oO2)
+var sjjiB = f("User", &iYMXd, nil, nil, ks, &ejjiB)
+var sMPo6 = f("Password", &iGJ4Q, nil, &t1, ks, &eMPo6)
+var sNJmT = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &eNJmT)
+var scvIH = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &ecvIH)
+var setp8 = s(&ietp8, nil, nil, kT, &eetp8)
+var sO12Q = s(&iO12Q, &mO12Q, nil, kT, &eO12Q)
+var s8cQV = f("LocationArn", &iwC9C, nil, nil, ks, &e8cQV)
+var sBfxq = f("Subdirectory", &ief8T, nil, nil, ks, &eBfxq)
+var s055S = f("NameNodes", &i7hXW, &m7hXW, nil, kL, &e055S)
+var srrqw = f("BlockSize", &imTly, nil, nil, ki, &errqw)
+var sNimf = f("ReplicationFactor", &iSKtn, nil, nil, ki, &eNimf)
+var s28of = f("KmsKeyProviderUri", &iPM1N, nil, nil, ks, &e28of)
+var s5zFO = f("QopConfiguration", &iAbKP, &mAbKP, nil, kT, &e5zFO)
+var s023W = f("AuthenticationType", &i4LQX, &m4LQX, nil, ke, &e023W)
+var sDc55 = f("SimpleUser", &ioWJG, nil, nil, ks, &eDc55)
+var sADSI = f("KerberosPrincipal", &ijsfo, nil, nil, ks, &eADSI)
+var slTZk = f("KerberosKeytab", &iRSwk, nil, nil, kb, &elTZk)
+var snGDc = f("KerberosKrb5Conf", &i7JEk, nil, nil, kb, &enGDc)
+var sMEmu = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &eMEmu)
+var s4wa3 = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &e4wa3)
+var sw7Ar = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &ew7Ar)
+var sUaTY = s(&iUaTY, nil, nil, kT, &eUaTY)
+var sCChL = s(&iCChL, &mCChL, nil, kT, &eCChL)
+var sehP1 = f("LocationArn", &iwC9C, nil, nil, ks, &eehP1)
+var sacuV = f("Subdirectory", &i6J4P, nil, nil, ks, &eacuV)
+var sQ4jL = f("ServerHostname", &iWrNf, nil, nil, ks, &eQ4jL)
+var swTOe = f("OnPremConfig", &iEGhP, &mEGhP, nil, kT, &ewTOe)
+var soam3 = f("MountOptions", &iAf1l, &mAf1l, nil, kT, &eoam3)
+var sJIAa = s(&iJIAa, nil, nil, kT, &eJIAa)
+var s3lk4 = s(&i3lk4, &m3lk4, nil, kT, &e3lk4)
+var sQaHL = f("LocationArn", &iwC9C, nil, nil, ks, &eQaHL)
+var sna7D = f("ServerPort", &i8AAN, nil, nil, ki, &ena7D)
+var sx1iM = f("ServerProtocol", &i81Qc, &m81Qc, nil, ke, &ex1iM)
+var sBQr3 = f("Subdirectory", &islwA, nil, nil, ks, &eBQr3)
+var swCFr = f("ServerHostname", &iWrNf, nil, nil, ks, &ewCFr)
+var smNHp = f("AccessKey", &iWG0Z, nil, nil, ks, &emNHp)
+var sJTsP = f("SecretKey", &iq7Gq, nil, &t1, ks, &eJTsP)
+var swJtd = f("FederatedIdentity", &iDhjW, &mDhjW, nil, kT, &ewJtd)
+var sWmiA = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &eWmiA)
+var scGfd = f("ServerCertificate", &isGb9, nil, nil, kb, &ecGfd)
+var saCwd = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &eaCwd)
+var s058H = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &e058H)
+var soeLF = s(&ioeLF, nil, nil, kT, &eoeLF)
+var s2SnN = s(&i2SnN, &m2SnN, nil, kT, &e2SnN)
+var skThD = f("LocationArn", &iwC9C, nil, nil, ks, &ekThD)
+var soTY8 = f("Subdirectory", &islwA, nil, nil, ks, &eoTY8)
+var sMU5Q = f("S3StorageClass", &iTe93, &mTe93, nil, ke, &eMU5Q)
+var s9LC6 = f("S3Config", &igIOO, &mgIOO, nil, kT, &e9LC6)
+var s8rWS = s(&i8rWS, nil, nil, kT, &e8rWS)
+var sJIxX = s(&iJIxX, &mJIxX, nil, kT, &eJIxX)
+var sLi0q = f("LocationArn", &iwC9C, nil, nil, ks, &eLi0q)
+var sagup = f("Subdirectory", &iqefg, nil, nil, ks, &eagup)
+var smFmf = f("ServerHostname", &iWrNf, nil, nil, ks, &emFmf)
+var sBJPM = f("User", &iYMXd, nil, nil, ks, &eBJPM)
+var sngEa = f("Domain", &i1I59, nil, nil, ks, &engEa)
+var sTmKV = f("Password", &iGJ4Q, nil, &t1, ks, &eTmKV)
+var sKOaE = f("CmkSecretConfig", &i6WiQ, &m6WiQ, nil, kT, &eKOaE)
+var sulxQ = f("CustomSecretConfig", &iFMoi, &mFMoi, nil, kT, &eulxQ)
+var sPioC = f("AgentArns", &i2tlD, &m2tlD, nil, kL, &ePioC)
+var sCgYt = f("MountOptions", &isOCV, &msOCV, nil, kT, &eCgYt)
+var sUfuS = f("AuthenticationType", &iIvLh, &mIvLh, nil, ke, &eUfuS)
+var sbG8k = f("DnsIpAddresses", &iJeE0, &mJeE0, nil, kL, &ebG8k)
+var s4Siq = f("KerberosPrincipal", &ijsfo, nil, nil, ks, &e4Siq)
+var sA7lv = f("KerberosKeytab", &iRSwk, nil, nil, kb, &eA7lv)
+var srNDm = f("KerberosKrb5Conf", &i7JEk, nil, nil, kb, &erNDm)
+var sYg2I = s(&iYg2I, nil, nil, kT, &eYg2I)
+var skfOi = s(&ikfOi, &mkfOi, nil, kT, &ekfOi)
+var slioF = f("TaskExecutionArn", &iFFB5, nil, nil, ks, &elioF)
+var sgYnc = f("Options", &iV4XT, &mV4XT, nil, kT, &egYnc)
+var s8oDC = s(&i8oDC, nil, nil, kT, &e8oDC)
+var sEntW = s(&iEntW, &mEntW, nil, kT, &eEntW)
+var s2MTj = f("TaskArn", &i6B7I, nil, nil, ks, &e2MTj)
+var s7UK1 = f("Options", &iV4XT, &mV4XT, nil, kT, &e7UK1)
+var stV74 = f("Excludes", &iWXeG, &mWXeG, nil, kL, &etV74)
+var sNntd = f("Schedule", &if8gk, &mf8gk, nil, kT, &eNntd)
+var s44S1 = f("Name", &iH8rv, nil, nil, ks, &e44S1)
+var saLKV = f("CloudWatchLogGroupArn", &i99Z9, nil, nil, ks, &eaLKV)
+var s5OmD = f("Includes", &iWXeG, &mWXeG, nil, kL, &e5OmD)
+var s7tcz = f("ManifestConfig", &i1zov, &m1zov, nil, kT, &e7tcz)
+var szk6B = f("TaskReportConfig", &ijscf, &mjscf, nil, kT, &ezk6B)
+var szNmF = s(&izNmF, nil, nil, kT, &ezNmF)
+
+var CancelTaskExecution = &s2AWW
+
+var CreateAgent = &s1vO8
+
+var CreateLocationAzureBlob = &s7uHC
+
+var CreateLocationEfs = &sLqdJ
+
+var CreateLocationFsxLustre = &sHh3f
+
+var CreateLocationFsxOntap = &saqkd
+
+var CreateLocationFsxOpenZfs = &sNliK
+
+var CreateLocationFsxWindows = &sltxI
+
+var CreateLocationHdfs = &sehZq
+
+var CreateLocationNfs = &sRNc0
+
+var CreateLocationObjectStorage = &sO9Kt
+
+var CreateLocationS3 = &sQkjs
+
+var CreateLocationSmb = &sXMN9
+
+var CreateTask = &s7upZ
+
+var DeleteAgent = &s01oW
+
+var DeleteLocation = &sh4nV
+
+var DeleteTask = &sGO4i
+
+var DescribeAgent = &scRK5
+
+var DescribeLocationAzureBlob = &sSmbe
+
+var DescribeLocationEfs = &s8nDj
+
+var DescribeLocationFsxLustre = &sMJnw
+
+var DescribeLocationFsxOntap = &suL6O
+
+var DescribeLocationFsxOpenZfs = &sfgnx
+
+var DescribeLocationFsxWindows = &sb2A3
+
+var DescribeLocationHdfs = &sgmDf
+
+var DescribeLocationNfs = &sm5sj
+
+var DescribeLocationObjectStorage = &shPms
+
+var DescribeLocationS3 = &sqexA
+
+var DescribeLocationSmb = &swzxl
+
+var DescribeTask = &sQ0lY
+
+var DescribeTaskExecution = &sYigm
+
+var ListAgents = &sD1ts
+
+var ListLocations = &sHAxG
+
+var ListTagsForResource = &sM9Sf
+
+var ListTaskExecutions = &sD6wz
+
+var ListTasks = &sppHE
+
+var StartTaskExecution = &sdBus
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAgent = &sD95k
+
+var UpdateLocationAzureBlob = &s9Wn2
+
+var UpdateLocationEfs = &sSeyz
+
+var UpdateLocationFsxLustre = &sBB4K
+
+var UpdateLocationFsxOntap = &sLJKl
+
+var UpdateLocationFsxOpenZfs = &sNKSZ
+
+var UpdateLocationFsxWindows = &sEhmc
+
+var UpdateLocationHdfs = &sVcQo
+
+var UpdateLocationNfs = &sYczF
+
+var UpdateLocationObjectStorage = &s8Enf
+
+var UpdateLocationS3 = &sLDLj
+
+var UpdateLocationSmb = &sO6Ez
+
+var UpdateTask = &sdxg4
+
+var UpdateTaskExecution = &sOt3E
+
+var _FmrsService = &sZvqn
+
+var _ActivationKey = &sdNiZ
+
+var _AgentArn = &sNqza
+
+var _AgentArnList = &s2tlD
+var _AgentArnList_member = &swTbJ
+
+var _AgentList = &s0skI
+var _AgentList_member = &shSV6
+
+var AgentListEntry = &srIr4
+var AgentListEntry_AgentArn = &sNTsb
+var AgentListEntry_Name = &sxgLb
+var AgentListEntry_Status = &sb012
+var AgentListEntry_Platform = &s7AFb
+
+var AgentStatus = &sm12M
+var AgentStatus_ONLINE = &sQp7b
+var AgentStatus_OFFLINE = &s2cEQ
+
+var _AgentVersion = &sNugr
+
+var Atime = &sUSU9
+var Atime_NONE = &sByWw
+var Atime_BEST_EFFORT = &ss79Z
+
+var AzureAccessTier = &sgqEh
+var AzureAccessTier_HOT = &suFNR
+var AzureAccessTier_COOL = &szYTH
+var AzureAccessTier_ARCHIVE = &sDOpx
+
+var AzureBlobAuthenticationType = &syjua
+var AzureBlobAuthenticationType_SAS = &sl4GY
+var AzureBlobAuthenticationType_NONE = &sEe9L
+var AzureBlobAuthenticationType_OIDC = &sTFdQ
+
+var _AzureBlobContainerUrl = &sUKpl
+
+var AzureBlobSasConfiguration = &sypmu
+var AzureBlobSasConfiguration_Token = &sY217
+
+var _AzureBlobSasToken = &s0Atr
+
+var _AzureBlobSubdirectory = &slAkK
+
+var AzureBlobType = &sQdu8
+var AzureBlobType_BLOCK = &sTGjI
+
+var AzureFederatedIdentityConfig = &sdrDI
+var AzureFederatedIdentityConfig_AwsIamRole = &sIYI6
+var AzureFederatedIdentityConfig_AzureOidc = &suQkx
+
+var _AzureGuidString = &svZV5
+
+var AzureOidcConfig = &s6b2i
+var AzureOidcConfig_TenantId = &sZTgK
+var AzureOidcConfig_ClientId = &s3Adi
+
+var _BytesPerSecond = &sVier
+
+var CmkSecretConfig = &s6WiQ
+var CmkSecretConfig_SecretArn = &symql
+var CmkSecretConfig_KmsKeyArn = &sKXUN
+
+var CustomSecretConfig = &sFMoi
+var CustomSecretConfig_SecretArn = &sRGrb
+var CustomSecretConfig_SecretAccessRoleArn = &s8y76
+
+var _DestinationNetworkInterfaceArns = &sx11v
+var _DestinationNetworkInterfaceArns_member = &syjJ9
+
+var _DnsIpList = &sJeE0
+var _DnsIpList_member = &sq0Pw
+
+var _Duration = &s56P8
+
+var Ec2Config = &spE0a
+var Ec2Config_SubnetArn = &szbqe
+var Ec2Config_SecurityGroupArns = &sLxB7
+
+var _Ec2SecurityGroupArn = &sPR7t
+
+var _Ec2SecurityGroupArnList = &s4lsU
+var _Ec2SecurityGroupArnList_member = &sEyjm
+
+var _Ec2SubnetArn = &svJ9V
+
+var _EfsAccessPointArn = &spUFc
+
+var _EfsFilesystemArn = &sppRm
+
+var EfsInTransitEncryption = &sk4Lu
+var EfsInTransitEncryption_NONE = &sKTwT
+var EfsInTransitEncryption_TLS1_2 = &sxiwo
+
+var _EfsSubdirectory = &sG3vu
+
+var _Endpoint = &sfruU
+
+var EndpointType = &sRWh6
+var EndpointType_PUBLIC = &s6ZBJ
+var EndpointType_PRIVATE_LINK = &szDu8
+var EndpointType_FIPS = &s0LJv
+var EndpointType_FIPS_PRIVATE_LINK = &sOR67
+
+var _FilterAttributeValue = &sbIOU
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var FilterRule = &sVtHG
+var FilterRule_FilterType = &sXfH1
+var FilterRule_Value = &sqPMu
+
+var FilterType = &sZShn
+var FilterType_SIMPLE_PATTERN = &sx0GH
+
+var _FilterValue = &sRotc
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var _FsxFilesystemArn = &seco9
+
+var _FsxLustreSubdirectory = &sPlLj
+
+var _FsxOntapSubdirectory = &s20NA
+
+var _FsxOpenZfsSubdirectory = &sc4Pu
+
+var FsxProtocol = &sWqc8
+var FsxProtocol_NFS = &sQVZl
+var FsxProtocol_SMB = &szsaH
+
+var FsxProtocolNfs = &sqbAk
+var FsxProtocolNfs_MountOptions = &shWMg
+
+var FsxProtocolSmb = &swRud
+var FsxProtocolSmb_Domain = &sUpaN
+var FsxProtocolSmb_MountOptions = &smtBv
+var FsxProtocolSmb_Password = &sgT4G
+var FsxProtocolSmb_User = &sYbBx
+var FsxProtocolSmb_ManagedSecretConfig = &suzVW
+var FsxProtocolSmb_CmkSecretConfig = &snRWG
+var FsxProtocolSmb_CustomSecretConfig = &s5Lqe
+
+var FsxUpdateProtocol = &sHz2y
+var FsxUpdateProtocol_NFS = &s5K4Y
+var FsxUpdateProtocol_SMB = &sgQ6I
+
+var FsxUpdateProtocolSmb = &sIeQU
+var FsxUpdateProtocolSmb_Domain = &sT8Nb
+var FsxUpdateProtocolSmb_MountOptions = &skD5O
+var FsxUpdateProtocolSmb_Password = &sbfhL
+var FsxUpdateProtocolSmb_User = &sE6ro
+var FsxUpdateProtocolSmb_CmkSecretConfig = &sMui5
+var FsxUpdateProtocolSmb_CustomSecretConfig = &sOim9
+
+var _FsxWindowsSubdirectory = &sLh3X
+
+var Gid = &s4Zz9
+var Gid_NONE = &sOHwh
+var Gid_INT_VALUE = &s3QxY
+var Gid_NAME = &siMoJ
+var Gid_BOTH = &svwqC
+
+var _GoogleIdentityFederationResourceString = &sWPsG
+
+var GoogleOidcConfig = &shMsz
+var GoogleOidcConfig_ProjectName = &sUsf9
+var GoogleOidcConfig_ProjectNumber = &s7IXl
+var GoogleOidcConfig_IdentityPoolName = &sozJA
+var GoogleOidcConfig_IdentityProviderName = &sYJ6N
+
+var HdfsAuthenticationType = &s4LQX
+var HdfsAuthenticationType_SIMPLE = &sPnKS
+var HdfsAuthenticationType_KERBEROS = &srY1c
+
+var _HdfsBlockSize = &smTly
+
+var HdfsDataTransferProtection = &sgdXm
+var HdfsDataTransferProtection_DISABLED = &syWdb
+var HdfsDataTransferProtection_AUTHENTICATION = &sWvao
+var HdfsDataTransferProtection_INTEGRITY = &s9d4E
+var HdfsDataTransferProtection_PRIVACY = &sFSMw
+
+var HdfsNameNode = &sU80h
+var HdfsNameNode_Hostname = &sPhfC
+var HdfsNameNode_Port = &s4nKD
+
+var _HdfsNameNodeList = &s7hXW
+var _HdfsNameNodeList_member = &sNgKn
+
+var _HdfsReplicationFactor = &sSKtn
+
+var HdfsRpcProtection = &sL7pV
+var HdfsRpcProtection_DISABLED = &sjvuA
+var HdfsRpcProtection_AUTHENTICATION = &s9gxp
+var HdfsRpcProtection_INTEGRITY = &s0ANN
+var HdfsRpcProtection_PRIVACY = &saw1v
+
+var _HdfsServerHostname = &sqaUO
+
+var _HdfsServerPort = &scSYH
+
+var _HdfsSubdirectory = &sef8T
+
+var _HdfsUser = &soWJG
+
+var _IamRoleArn = &sXW48
+
+var _IamRoleArnOrEmptyString = &sqssS
+
+var _InputTagList = &svkq0
+var _InputTagList_member = &sKpT2
+
+var InternalException = &sWH49
+var InternalException_message = &slXjA
+var InternalException_errorCode = &sEcA6
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_message = &sqwdQ
+var InvalidRequestException_errorCode = &sQ9xe
+var InvalidRequestException_datasyncErrorCode = &sdHiu
+
+var _ItemCount = &s76Ft
+
+var _KerberosKeytabFile = &sRSwk
+
+var _KerberosKrb5ConfFile = &s7JEk
+
+var _KerberosPrincipal = &sjsfo
+
+var _KmsKeyArn = &sNyb9
+
+var _KmsKeyProviderUri = &sPM1N
+
+var _LocationArn = &swC9C
+
+var LocationFilter = &sKuVg
+var LocationFilter_Name = &sAP8L
+var LocationFilter_Values = &sAe8g
+var LocationFilter_Operator = &sWSDy
+
+var LocationFilterName = &s5ibG
+var LocationFilterName_LocationUri = &sWAzT
+var LocationFilterName_LocationType = &srBQf
+var LocationFilterName_CreationTime = &sbGNR
+
+var _LocationFilters = &sJAgy
+var _LocationFilters_member = &sDxoO
+
+var _LocationList = &svnSc
+var _LocationList_member = &sOI8p
+
+var LocationListEntry = &sUKpg
+var LocationListEntry_LocationArn = &sW1DN
+var LocationListEntry_LocationUri = &sYbrw
+
+var _LocationUri = &sca9t
+
+var _LogGroupArn = &s99Z9
+
+var LogLevel = &sEq02
+var LogLevel_OFF = &s8WSX
+var LogLevel_BASIC = &s773M
+var LogLevel_TRANSFER = &szVor
+
+var _long = &shHyw
+
+var ManagedSecretConfig = &sjsXi
+var ManagedSecretConfig_SecretArn = &sAdkP
+
+var ManifestAction = &sGech
+var ManifestAction_TRANSFER = &sDZ6X
+
+var ManifestConfig = &s1zov
+var ManifestConfig_Action = &sdP8q
+var ManifestConfig_Format = &sCLLr
+var ManifestConfig_Source = &sbAfo
+
+var ManifestFormat = &s4UY6
+var ManifestFormat_CSV = &seujD
+
+var _MaxResults = &sXYwW
+
+var Mtime = &sOMHo
+var Mtime_NONE = &savkq
+var Mtime_PRESERVE = &s6O3u
+
+var _NetworkInterfaceArn = &s8hHA
+
+var _NextToken = &sEW8R
+
+var NfsMountOptions = &sAf1l
+var NfsMountOptions_Version = &sx9lj
+
+var _NfsSubdirectory = &s6J4P
+
+var NfsVersion = &sAxYf
+var NfsVersion_AUTOMATIC = &scAXA
+var NfsVersion_NFS3 = &sz2UN
+var NfsVersion_NFS4_0 = &sQBXF
+var NfsVersion_NFS4_1 = &sXjnR
+var NfsVersion_NFS4_2 = &sKPRK
+
+var ObjectMetadata = &spCJi
+var ObjectMetadata_PRESERVE = &sijB2
+var ObjectMetadata_NONE = &snmf6
+
+var _ObjectStorageAccessKey = &sWG0Z
+
+var _ObjectStorageBucketName = &sXAeK
+
+var _ObjectStorageCertificate = &ssGb9
+
+var ObjectStorageExternalIdentityConfig = &swPj4
+var ObjectStorageExternalIdentityConfig_GoogleOidc = &shi8X
+
+var ObjectStorageFederatedIdentityConfig = &sDhjW
+var ObjectStorageFederatedIdentityConfig_AwsIamRole = &spbNO
+var ObjectStorageFederatedIdentityConfig_ExternalIdentity = &sR2c5
+
+var _ObjectStorageSecretKey = &sq7Gq
+
+var _ObjectStorageServerPort = &s8AAN
+
+var ObjectStorageServerProtocol = &s81Qc
+var ObjectStorageServerProtocol_HTTPS = &s1CgW
+var ObjectStorageServerProtocol_HTTP = &sURLd
+
+var ObjectTags = &s7uh1
+var ObjectTags_PRESERVE = &sgR1w
+var ObjectTags_NONE = &sBfYy
+
+var ObjectVersionIds = &sBhYc
+var ObjectVersionIds_INCLUDE = &sxY5O
+var ObjectVersionIds_NONE = &s5Uyt
+
+var OnPremConfig = &sEGhP
+var OnPremConfig_AgentArns = &sGtXu
+
+var Operator = &sTQcV
+var Operator_EQ = &sfjfR
+var Operator_NE = &snbEB
+var Operator_IN = &sUS3y
+var Operator_LE = &sT7F9
+var Operator_LT = &syiyM
+var Operator_GE = &sEOAJ
+var Operator_GT = &sVkpl
+var Operator_CONTAINS = &siLB9
+var Operator_NOT_CONTAINS = &s83Y2
+var Operator_BEGINS_WITH = &saiuA
+
+var Options = &sV4XT
+var Options_VerifyMode = &sFwiN
+var Options_OverwriteMode = &sUSrW
+var Options_Atime = &sxvUe
+var Options_Mtime = &sc4Ej
+var Options_Uid = &sgluL
+var Options_Gid = &snWRH
+var Options_PreserveDeletedFiles = &smQz6
+var Options_PreserveDevices = &skCid
+var Options_PosixPermissions = &sTupF
+var Options_BytesPerSecond = &swokB
+var Options_TaskQueueing = &scTRU
+var Options_LogLevel = &sXCXx
+var Options_TransferMode = &sLVwL
+var Options_SecurityDescriptorCopyFlags = &sbpSS
+var Options_ObjectTags = &s10Rd
+var Options_ObjectMetadata = &sSdDK
+
+var _OutputTagList = &s9jNu
+var _OutputTagList_member = &sgo9t
+
+var OverwriteMode = &soSec
+var OverwriteMode_ALWAYS = &sMMuL
+var OverwriteMode_NEVER = &sZI6c
+
+var PhaseStatus = &sKYsm
+var PhaseStatus_PENDING = &sfdBD
+var PhaseStatus_SUCCESS = &syZKh
+var PhaseStatus_ERROR = &sg5hT
+
+var Platform = &swEgH
+var Platform_Version = &sDgPR
+
+var _PLSecurityGroupArnList = &siMPd
+var _PLSecurityGroupArnList_member = &sg5P3
+
+var _PLSubnetArnList = &swYFD
+var _PLSubnetArnList_member = &s1XQx
+
+var PosixPermissions = &sGzeu
+var PosixPermissions_NONE = &stWvR
+var PosixPermissions_PRESERVE = &sfCD5
+
+var PreserveDeletedFiles = &sqHwJ
+var PreserveDeletedFiles_PRESERVE = &s4F52
+var PreserveDeletedFiles_REMOVE = &sPtY9
+
+var PreserveDevices = &sMIKm
+var PreserveDevices_NONE = &sMt6X
+var PreserveDevices_PRESERVE = &skxPM
+
+var PrivateLinkConfig = &sQQv4
+var PrivateLinkConfig_VpcEndpointId = &scCds
+var PrivateLinkConfig_PrivateLinkEndpoint = &sPBtT
+var PrivateLinkConfig_SubnetArns = &sNNxe
+var PrivateLinkConfig_SecurityGroupArns = &sR7j8
+
+var _ProjectNameString = &sOv8R
+
+var _ProjectNumberString = &sbclh
+
+var QopConfiguration = &sAbKP
+var QopConfiguration_RpcProtection = &sS8zG
+var QopConfiguration_DataTransferProtection = &s44Aj
+
+var ReportDestination = &snLVh
+var ReportDestination_S3 = &sA0l6
+
+var ReportDestinationS3 = &sEO3L
+var ReportDestinationS3_Subdirectory = &sM4Wx
+var ReportDestinationS3_S3BucketArn = &smh0f
+var ReportDestinationS3_BucketAccessRoleArn = &s79mh
+
+var ReportLevel = &sBSNi
+var ReportLevel_ERRORS_ONLY = &s2u2k
+var ReportLevel_SUCCESSES_AND_ERRORS = &sNJwX
+
+var ReportOutputType = &swHjA
+var ReportOutputType_SUMMARY_ONLY = &s9Ly9
+var ReportOutputType_STANDARD = &sGMj5
+
+var ReportOverride = &snwrY
+var ReportOverride_ReportLevel = &sfFAg
+
+var ReportOverrides = &sk0vq
+var ReportOverrides_Transferred = &s1PiP
+var ReportOverrides_Verified = &sMzBC
+var ReportOverrides_Deleted = &sNUN3
+var ReportOverrides_Skipped = &sy5u8
+
+var ReportResult = &sOjtS
+var ReportResult_Status = &sJYLz
+var ReportResult_ErrorCode = &s7w5H
+var ReportResult_ErrorDetail = &sB3bR
+
+var _S3BucketArn = &sNCdc
+
+var S3Config = &sgIOO
+var S3Config_BucketAccessRoleArn = &sC5br
+
+var S3ManifestConfig = &s7NqS
+var S3ManifestConfig_ManifestObjectPath = &stnU1
+var S3ManifestConfig_BucketAccessRoleArn = &swn6v
+var S3ManifestConfig_S3BucketArn = &senec
+var S3ManifestConfig_ManifestObjectVersionId = &s3sfl
+
+var _S3ObjectVersionId = &sJDbc
+
+var S3StorageClass = &sTe93
+var S3StorageClass_STANDARD = &sqFjG
+var S3StorageClass_STANDARD_IA = &sFvjy
+var S3StorageClass_ONEZONE_IA = &sPQVI
+var S3StorageClass_INTELLIGENT_TIERING = &sqABz
+var S3StorageClass_GLACIER = &sujlS
+var S3StorageClass_DEEP_ARCHIVE = &szcrH
+var S3StorageClass_OUTPOSTS = &swIZP
+var S3StorageClass_GLACIER_INSTANT_RETRIEVAL = &sguYg
+
+var _S3Subdirectory = &sslwA
+
+var ScheduleDisabledBy = &sJWuV
+var ScheduleDisabledBy_USER = &sfOsk
+var ScheduleDisabledBy_SERVICE = &s8VGO
+
+var _ScheduleDisabledReason = &sqBSG
+
+var _ScheduleExpressionCron = &spMc8
+
+var ScheduleStatus = &sx5Rj
+var ScheduleStatus_ENABLED = &syOBY
+var ScheduleStatus_DISABLED = &sBliP
+
+var _SecretArn = &syanT
+
+var _ServerHostname = &sWrNf
+
+var _ServerIpAddress = &s9x8r
+
+var SmbAuthenticationType = &sIvLh
+var SmbAuthenticationType_NTLM = &s5g7E
+var SmbAuthenticationType_KERBEROS = &sF4HW
+
+var _SmbDomain = &s1I59
+
+var SmbMountOptions = &ssOCV
+var SmbMountOptions_Version = &sM9JO
+
+var _SmbPassword = &sGJ4Q
+
+var SmbSecurityDescriptorCopyFlags = &s5S18
+var SmbSecurityDescriptorCopyFlags_NONE = &sfagp
+var SmbSecurityDescriptorCopyFlags_OWNER_DACL = &sy4vt
+var SmbSecurityDescriptorCopyFlags_OWNER_DACL_SACL = &sw3kY
+
+var _SmbSubdirectory = &sqefg
+
+var _SmbUser = &sYMXd
+
+var SmbVersion = &sruLy
+var SmbVersion_AUTOMATIC = &sVKu6
+var SmbVersion_SMB2 = &sFF8b
+var SmbVersion_SMB3 = &sArQK
+var SmbVersion_SMB1 = &s4vXf
+var SmbVersion_SMB2_0 = &saUYa
+
+var SourceManifestConfig = &sCQb8
+var SourceManifestConfig_S3 = &sFz2g
+
+var _SourceNetworkInterfaceArns = &slzzu
+var _SourceNetworkInterfaceArns_member = &szBzU
+
+var _StorageVirtualMachineArn = &si7hO
+
+var _string = &s3cUl
+
+var _TaggableResourceArn = &svEEy
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var TagListEntry = &s4wmT
+var TagListEntry_Key = &sJQ7o
+var TagListEntry_Value = &sg8KA
+
+var _TagValue = &sH8rv
+
+var _TaskArn = &s6B7I
+
+var _TaskExecutionArn = &sFFB5
+
+var TaskExecutionFilesFailedDetail = &sHRtZ
+var TaskExecutionFilesFailedDetail_Prepare = &s0AX8
+var TaskExecutionFilesFailedDetail_Transfer = &sO6i3
+var TaskExecutionFilesFailedDetail_Verify = &sDVF5
+var TaskExecutionFilesFailedDetail_Delete = &sKKrO
+
+var TaskExecutionFilesListedDetail = &sIJKH
+var TaskExecutionFilesListedDetail_AtSource = &skcu2
+var TaskExecutionFilesListedDetail_AtDestinationForDelete = &shP0z
+
+var TaskExecutionFoldersFailedDetail = &sBVe4
+var TaskExecutionFoldersFailedDetail_List = &swvQM
+var TaskExecutionFoldersFailedDetail_Prepare = &shsV2
+var TaskExecutionFoldersFailedDetail_Transfer = &sAmYB
+var TaskExecutionFoldersFailedDetail_Verify = &s8XxJ
+var TaskExecutionFoldersFailedDetail_Delete = &sLBZf
+
+var TaskExecutionFoldersListedDetail = &s703g
+var TaskExecutionFoldersListedDetail_AtSource = &sIY21
+var TaskExecutionFoldersListedDetail_AtDestinationForDelete = &s0ouc
+
+var _TaskExecutionList = &snrwe
+var _TaskExecutionList_member = &sKzuT
+
+var TaskExecutionListEntry = &sPypS
+var TaskExecutionListEntry_TaskExecutionArn = &sUVhr
+var TaskExecutionListEntry_Status = &sD2l3
+var TaskExecutionListEntry_TaskMode = &spbgb
+
+var TaskExecutionResultDetail = &s7BrP
+var TaskExecutionResultDetail_PrepareDuration = &s0Ai7
+var TaskExecutionResultDetail_PrepareStatus = &sBX6G
+var TaskExecutionResultDetail_TotalDuration = &sJwWc
+var TaskExecutionResultDetail_TransferDuration = &swPd0
+var TaskExecutionResultDetail_TransferStatus = &s32eI
+var TaskExecutionResultDetail_VerifyDuration = &sosW5
+var TaskExecutionResultDetail_VerifyStatus = &sPkgl
+var TaskExecutionResultDetail_ErrorCode = &sojXT
+var TaskExecutionResultDetail_ErrorDetail = &syOTi
+
+var TaskExecutionStatus = &sBNEv
+var TaskExecutionStatus_QUEUED = &sYEr2
+var TaskExecutionStatus_CANCELLING = &s5eiY
+var TaskExecutionStatus_LAUNCHING = &soyRP
+var TaskExecutionStatus_PREPARING = &sknoc
+var TaskExecutionStatus_TRANSFERRING = &sI2Rg
+var TaskExecutionStatus_VERIFYING = &sVOxe
+var TaskExecutionStatus_SUCCESS = &sfp4f
+var TaskExecutionStatus_ERROR = &svrz5
+
+var TaskFilter = &sMDfd
+var TaskFilter_Name = &sAD79
+var TaskFilter_Values = &stYt1
+var TaskFilter_Operator = &skUhG
+
+var TaskFilterName = &sGlGk
+var TaskFilterName_LocationId = &stYEi
+var TaskFilterName_CreationTime = &svH8z
+
+var _TaskFilters = &sj4gn
+var _TaskFilters_member = &sbBst
+
+var _TaskList = &sDpQl
+var _TaskList_member = &sh3zl
+
+var TaskListEntry = &s4rPx
+var TaskListEntry_TaskArn = &sAnPw
+var TaskListEntry_Status = &sdPIO
+var TaskListEntry_Name = &sJChc
+var TaskListEntry_TaskMode = &sUOSu
+
+var TaskMode = &sP0yn
+var TaskMode_BASIC = &so5QA
+var TaskMode_ENHANCED = &sjN5I
+
+var TaskQueueing = &saQJm
+var TaskQueueing_ENABLED = &sAK8E
+var TaskQueueing_DISABLED = &sJlUp
+
+var TaskReportConfig = &sjscf
+var TaskReportConfig_Destination = &sp42g
+var TaskReportConfig_OutputType = &sOkdZ
+var TaskReportConfig_ReportLevel = &sSSzT
+var TaskReportConfig_ObjectVersionIds = &sasUH
+var TaskReportConfig_Overrides = &siX3w
+
+var TaskSchedule = &sf8gk
+var TaskSchedule_ScheduleExpression = &sshwM
+var TaskSchedule_Status = &sV7Q4
+
+var TaskScheduleDetails = &sviPp
+var TaskScheduleDetails_StatusUpdateTime = &sONKA
+var TaskScheduleDetails_DisabledReason = &sae0K
+var TaskScheduleDetails_DisabledBy = &s73Vj
+
+var TaskStatus = &sBzcd
+var TaskStatus_AVAILABLE = &sBDND
+var TaskStatus_CREATING = &svcaL
+var TaskStatus_QUEUED = &slZ3Z
+var TaskStatus_RUNNING = &sK0Lm
+var TaskStatus_UNAVAILABLE = &ssBBM
+
+var _Time = &slmv1
+
+var TransferMode = &sK0vM
+var TransferMode_CHANGED = &sINht
+var TransferMode_ALL = &sYmIM
+
+var Uid = &sBnHk
+var Uid_NONE = &snJbK
+var Uid_INT_VALUE = &s3kgF
+var Uid_NAME = &sUFx8
+var Uid_BOTH = &sEJ1A
+
+var _UpdatedEfsAccessPointArn = &sEv8m
+
+var _UpdatedEfsIamRoleArn = &suxsM
+
+var _UpdateSmbDomain = &sVjnS
+
+var VerifyMode = &sN2cG
+var VerifyMode_POINT_IN_TIME_CONSISTENT = &soVg9
+var VerifyMode_ONLY_FILES_TRANSFERRED = &sYjJT
+var VerifyMode_NONE = &s2dRh
+
+var _VpcEndpointId = &sFV0Q
+
+var CancelTaskExecutionRequest = &sk1lI
+var CancelTaskExecutionRequest_TaskExecutionArn = &sZMMV
+
+var CancelTaskExecutionResponse = &s983I
+
+var CreateAgentRequest = &sCZBo
+var CreateAgentRequest_ActivationKey = &srSCt
+var CreateAgentRequest_AgentName = &se4Sk
+var CreateAgentRequest_Tags = &sLWDx
+var CreateAgentRequest_VpcEndpointId = &s0S3u
+var CreateAgentRequest_SubnetArns = &sbKdS
+var CreateAgentRequest_SecurityGroupArns = &s3jQQ
+
+var CreateAgentResponse = &sT6nJ
+var CreateAgentResponse_AgentArn = &sFzq0
+
+var CreateLocationAzureBlobRequest = &sClXs
+var CreateLocationAzureBlobRequest_ContainerUrl = &sjukq
+var CreateLocationAzureBlobRequest_AuthenticationType = &sS6gx
+var CreateLocationAzureBlobRequest_SasConfiguration = &s9Wdf
+var CreateLocationAzureBlobRequest_FederatedIdentity = &sasp0
+var CreateLocationAzureBlobRequest_BlobType = &sKh7t
+var CreateLocationAzureBlobRequest_AccessTier = &sAQFK
+var CreateLocationAzureBlobRequest_Subdirectory = &szchz
+var CreateLocationAzureBlobRequest_AgentArns = &sQnLJ
+var CreateLocationAzureBlobRequest_Tags = &ssHV5
+var CreateLocationAzureBlobRequest_CmkSecretConfig = &szzgQ
+var CreateLocationAzureBlobRequest_CustomSecretConfig = &sLFBk
+
+var CreateLocationAzureBlobResponse = &sbPmP
+var CreateLocationAzureBlobResponse_LocationArn = &sNAEy
+
+var CreateLocationEfsRequest = &sbhhO
+var CreateLocationEfsRequest_Subdirectory = &sx78Y
+var CreateLocationEfsRequest_EfsFilesystemArn = &sgL63
+var CreateLocationEfsRequest_Ec2Config = &s3j5A
+var CreateLocationEfsRequest_Tags = &sGWlr
+var CreateLocationEfsRequest_AccessPointArn = &stgLl
+var CreateLocationEfsRequest_FileSystemAccessRoleArn = &sC2Fe
+var CreateLocationEfsRequest_InTransitEncryption = &sROSA
+
+var CreateLocationEfsResponse = &swepr
+var CreateLocationEfsResponse_LocationArn = &src2A
+
+var CreateLocationFsxLustreRequest = &s63KM
+var CreateLocationFsxLustreRequest_FsxFilesystemArn = &scypk
+var CreateLocationFsxLustreRequest_SecurityGroupArns = &ssJ1q
+var CreateLocationFsxLustreRequest_Subdirectory = &s0Fb1
+var CreateLocationFsxLustreRequest_Tags = &sjGIO
+
+var CreateLocationFsxLustreResponse = &swbZU
+var CreateLocationFsxLustreResponse_LocationArn = &sKOZe
+
+var CreateLocationFsxOntapRequest = &sfMFS
+var CreateLocationFsxOntapRequest_Protocol = &s9I1u
+var CreateLocationFsxOntapRequest_SecurityGroupArns = &svByQ
+var CreateLocationFsxOntapRequest_StorageVirtualMachineArn = &sit3l
+var CreateLocationFsxOntapRequest_Subdirectory = &setwx
+var CreateLocationFsxOntapRequest_Tags = &sTxYZ
+
+var CreateLocationFsxOntapResponse = &sbZci
+var CreateLocationFsxOntapResponse_LocationArn = &sYLXV
+
+var CreateLocationFsxOpenZfsRequest = &s5yqo
+var CreateLocationFsxOpenZfsRequest_FsxFilesystemArn = &sFhDG
+var CreateLocationFsxOpenZfsRequest_Protocol = &s9VNy
+var CreateLocationFsxOpenZfsRequest_SecurityGroupArns = &sJXxF
+var CreateLocationFsxOpenZfsRequest_Subdirectory = &sXOOP
+var CreateLocationFsxOpenZfsRequest_Tags = &sBJvW
+
+var CreateLocationFsxOpenZfsResponse = &sKpLz
+var CreateLocationFsxOpenZfsResponse_LocationArn = &si80S
+
+var CreateLocationFsxWindowsRequest = &sl8lT
+var CreateLocationFsxWindowsRequest_Subdirectory = &sqLcb
+var CreateLocationFsxWindowsRequest_FsxFilesystemArn = &sdMAc
+var CreateLocationFsxWindowsRequest_SecurityGroupArns = &s2PEI
+var CreateLocationFsxWindowsRequest_Tags = &s2InK
+var CreateLocationFsxWindowsRequest_User = &s7UT7
+var CreateLocationFsxWindowsRequest_Domain = &sAH2b
+var CreateLocationFsxWindowsRequest_Password = &sxK94
+var CreateLocationFsxWindowsRequest_CmkSecretConfig = &stToa
+var CreateLocationFsxWindowsRequest_CustomSecretConfig = &sT8OP
+
+var CreateLocationFsxWindowsResponse = &sOOxW
+var CreateLocationFsxWindowsResponse_LocationArn = &sBsKX
+
+var CreateLocationHdfsRequest = &sb7yo
+var CreateLocationHdfsRequest_Subdirectory = &sMCjq
+var CreateLocationHdfsRequest_NameNodes = &sSX02
+var CreateLocationHdfsRequest_BlockSize = &smSSH
+var CreateLocationHdfsRequest_ReplicationFactor = &suM0b
+var CreateLocationHdfsRequest_KmsKeyProviderUri = &syMVD
+var CreateLocationHdfsRequest_QopConfiguration = &sIidH
+var CreateLocationHdfsRequest_AuthenticationType = &s0zWb
+var CreateLocationHdfsRequest_SimpleUser = &s4EA4
+var CreateLocationHdfsRequest_KerberosPrincipal = &s6Fe6
+var CreateLocationHdfsRequest_KerberosKeytab = &sVZb2
+var CreateLocationHdfsRequest_KerberosKrb5Conf = &sR0Mi
+var CreateLocationHdfsRequest_AgentArns = &sJnLI
+var CreateLocationHdfsRequest_Tags = &sZuht
+var CreateLocationHdfsRequest_CmkSecretConfig = &sYbHV
+var CreateLocationHdfsRequest_CustomSecretConfig = &sKNeL
+
+var CreateLocationHdfsResponse = &s0zHF
+var CreateLocationHdfsResponse_LocationArn = &sNsGT
+
+var CreateLocationNfsRequest = &s4xS5
+var CreateLocationNfsRequest_Subdirectory = &sZwy0
+var CreateLocationNfsRequest_ServerHostname = &s8Sgu
+var CreateLocationNfsRequest_OnPremConfig = &sb9nF
+var CreateLocationNfsRequest_MountOptions = &sQLiP
+var CreateLocationNfsRequest_Tags = &sf0ws
+
+var CreateLocationNfsResponse = &sQYf8
+var CreateLocationNfsResponse_LocationArn = &sp4Gj
+
+var CreateLocationObjectStorageRequest = &skbNS
+var CreateLocationObjectStorageRequest_ServerHostname = &slI8y
+var CreateLocationObjectStorageRequest_ServerPort = &sfDEM
+var CreateLocationObjectStorageRequest_ServerProtocol = &sFWD3
+var CreateLocationObjectStorageRequest_Subdirectory = &sEfvW
+var CreateLocationObjectStorageRequest_BucketName = &saPU8
+var CreateLocationObjectStorageRequest_AccessKey = &sUPWB
+var CreateLocationObjectStorageRequest_SecretKey = &s5QZe
+var CreateLocationObjectStorageRequest_FederatedIdentity = &sd5EF
+var CreateLocationObjectStorageRequest_AgentArns = &sncnk
+var CreateLocationObjectStorageRequest_Tags = &sgYUQ
+var CreateLocationObjectStorageRequest_ServerCertificate = &sSyxs
+var CreateLocationObjectStorageRequest_CmkSecretConfig = &ss2OT
+var CreateLocationObjectStorageRequest_CustomSecretConfig = &s793M
+
+var CreateLocationObjectStorageResponse = &sMWhx
+var CreateLocationObjectStorageResponse_LocationArn = &s8J5d
+
+var CreateLocationS3Request = &ssrnM
+var CreateLocationS3Request_Subdirectory = &sgc93
+var CreateLocationS3Request_S3BucketArn = &sI06y
+var CreateLocationS3Request_S3StorageClass = &s60sF
+var CreateLocationS3Request_S3Config = &sNiCB
+var CreateLocationS3Request_AgentArns = &s91ly
+var CreateLocationS3Request_Tags = &sUOJs
+
+var CreateLocationS3Response = &shFhY
+var CreateLocationS3Response_LocationArn = &swZnY
+
+var CreateLocationSmbRequest = &slpsq
+var CreateLocationSmbRequest_Subdirectory = &s4DeL
+var CreateLocationSmbRequest_ServerHostname = &sfAUi
+var CreateLocationSmbRequest_User = &sWbXY
+var CreateLocationSmbRequest_Domain = &s6rzH
+var CreateLocationSmbRequest_Password = &sw3Gj
+var CreateLocationSmbRequest_CmkSecretConfig = &sHH42
+var CreateLocationSmbRequest_CustomSecretConfig = &sGId8
+var CreateLocationSmbRequest_AgentArns = &sjDso
+var CreateLocationSmbRequest_MountOptions = &sRdlI
+var CreateLocationSmbRequest_Tags = &snFiu
+var CreateLocationSmbRequest_AuthenticationType = &sGOjj
+var CreateLocationSmbRequest_DnsIpAddresses = &ss0Y6
+var CreateLocationSmbRequest_KerberosPrincipal = &s8FY9
+var CreateLocationSmbRequest_KerberosKeytab = &sNH4O
+var CreateLocationSmbRequest_KerberosKrb5Conf = &sS2wO
+
+var CreateLocationSmbResponse = &sc3qF
+var CreateLocationSmbResponse_LocationArn = &s4Ixb
+
+var CreateTaskRequest = &sdBMP
+var CreateTaskRequest_SourceLocationArn = &srUeQ
+var CreateTaskRequest_DestinationLocationArn = &sfTAR
+var CreateTaskRequest_CloudWatchLogGroupArn = &sOk6I
+var CreateTaskRequest_Name = &sZ3SA
+var CreateTaskRequest_Options = &s1q44
+var CreateTaskRequest_Excludes = &sRhy3
+var CreateTaskRequest_Schedule = &s454V
+var CreateTaskRequest_Tags = &s8puh
+var CreateTaskRequest_Includes = &sCrPi
+var CreateTaskRequest_ManifestConfig = &sLjvx
+var CreateTaskRequest_TaskReportConfig = &sSw8g
+var CreateTaskRequest_TaskMode = &s23YE
+
+var CreateTaskResponse = &sNK5v
+var CreateTaskResponse_TaskArn = &s2d27
+
+var DeleteAgentRequest = &sWVa0
+var DeleteAgentRequest_AgentArn = &szY3D
+
+var DeleteAgentResponse = &sEXdw
+
+var DeleteLocationRequest = &sEZSR
+var DeleteLocationRequest_LocationArn = &svXpD
+
+var DeleteLocationResponse = &sh909
+
+var DeleteTaskRequest = &suOIo
+var DeleteTaskRequest_TaskArn = &sh2n7
+
+var DeleteTaskResponse = &skCg5
+
+var DescribeAgentRequest = &sZiCw
+var DescribeAgentRequest_AgentArn = &sYmPM
+
+var DescribeAgentResponse = &syhjj
+var DescribeAgentResponse_AgentArn = &sCtv2
+var DescribeAgentResponse_Name = &swFiJ
+var DescribeAgentResponse_Status = &sbqiF
+var DescribeAgentResponse_LastConnectionTime = &s15No
+var DescribeAgentResponse_CreationTime = &sWPKo
+var DescribeAgentResponse_EndpointType = &sfRmc
+var DescribeAgentResponse_PrivateLinkConfig = &sht93
+var DescribeAgentResponse_Platform = &sxQTJ
+
+var DescribeLocationAzureBlobRequest = &s0weT
+var DescribeLocationAzureBlobRequest_LocationArn = &s7tWi
+
+var DescribeLocationAzureBlobResponse = &skbSi
+var DescribeLocationAzureBlobResponse_LocationArn = &st9FC
+var DescribeLocationAzureBlobResponse_LocationUri = &spzg7
+var DescribeLocationAzureBlobResponse_AuthenticationType = &sDYqV
+var DescribeLocationAzureBlobResponse_FederatedIdentity = &sDqdU
+var DescribeLocationAzureBlobResponse_BlobType = &soSg0
+var DescribeLocationAzureBlobResponse_AccessTier = &shJt4
+var DescribeLocationAzureBlobResponse_AgentArns = &siU0H
+var DescribeLocationAzureBlobResponse_CreationTime = &sTFW4
+var DescribeLocationAzureBlobResponse_ManagedSecretConfig = &so8WZ
+var DescribeLocationAzureBlobResponse_CmkSecretConfig = &sjY0s
+var DescribeLocationAzureBlobResponse_CustomSecretConfig = &sk57b
+
+var DescribeLocationEfsRequest = &s2LuF
+var DescribeLocationEfsRequest_LocationArn = &sa73f
+
+var DescribeLocationEfsResponse = &sTsER
+var DescribeLocationEfsResponse_LocationArn = &sRlnK
+var DescribeLocationEfsResponse_LocationUri = &sPRhA
+var DescribeLocationEfsResponse_Ec2Config = &sGUKU
+var DescribeLocationEfsResponse_CreationTime = &s3BWz
+var DescribeLocationEfsResponse_AccessPointArn = &snQyE
+var DescribeLocationEfsResponse_FileSystemAccessRoleArn = &s6Nqf
+var DescribeLocationEfsResponse_InTransitEncryption = &sBbIt
+
+var DescribeLocationFsxLustreRequest = &sOnaU
+var DescribeLocationFsxLustreRequest_LocationArn = &sdhGX
+
+var DescribeLocationFsxLustreResponse = &sLYuw
+var DescribeLocationFsxLustreResponse_LocationArn = &sW7BE
+var DescribeLocationFsxLustreResponse_LocationUri = &sHbxP
+var DescribeLocationFsxLustreResponse_SecurityGroupArns = &s00H8
+var DescribeLocationFsxLustreResponse_CreationTime = &siTqd
+
+var DescribeLocationFsxOntapRequest = &s8uEb
+var DescribeLocationFsxOntapRequest_LocationArn = &sqFFD
+
+var DescribeLocationFsxOntapResponse = &s7SXY
+var DescribeLocationFsxOntapResponse_CreationTime = &s6ql2
+var DescribeLocationFsxOntapResponse_LocationArn = &sW7Qs
+var DescribeLocationFsxOntapResponse_LocationUri = &sYjWr
+var DescribeLocationFsxOntapResponse_Protocol = &seF3t
+var DescribeLocationFsxOntapResponse_SecurityGroupArns = &slhca
+var DescribeLocationFsxOntapResponse_StorageVirtualMachineArn = &sJZih
+var DescribeLocationFsxOntapResponse_FsxFilesystemArn = &szXCY
+
+var DescribeLocationFsxOpenZfsRequest = &sgR7H
+var DescribeLocationFsxOpenZfsRequest_LocationArn = &snmeM
+
+var DescribeLocationFsxOpenZfsResponse = &sjoPc
+var DescribeLocationFsxOpenZfsResponse_LocationArn = &sHbmd
+var DescribeLocationFsxOpenZfsResponse_LocationUri = &s4Mip
+var DescribeLocationFsxOpenZfsResponse_SecurityGroupArns = &sudyW
+var DescribeLocationFsxOpenZfsResponse_Protocol = &sjtTt
+var DescribeLocationFsxOpenZfsResponse_CreationTime = &shgXv
+
+var DescribeLocationFsxWindowsRequest = &sEzQi
+var DescribeLocationFsxWindowsRequest_LocationArn = &sOpyo
+
+var DescribeLocationFsxWindowsResponse = &sQnRi
+var DescribeLocationFsxWindowsResponse_LocationArn = &sql02
+var DescribeLocationFsxWindowsResponse_LocationUri = &skxRV
+var DescribeLocationFsxWindowsResponse_SecurityGroupArns = &sTP6g
+var DescribeLocationFsxWindowsResponse_CreationTime = &sdnjR
+var DescribeLocationFsxWindowsResponse_User = &sZSq3
+var DescribeLocationFsxWindowsResponse_Domain = &s9RKg
+var DescribeLocationFsxWindowsResponse_ManagedSecretConfig = &smyBj
+var DescribeLocationFsxWindowsResponse_CmkSecretConfig = &soQZI
+var DescribeLocationFsxWindowsResponse_CustomSecretConfig = &sSB70
+
+var DescribeLocationHdfsRequest = &sih6p
+var DescribeLocationHdfsRequest_LocationArn = &sAx29
+
+var DescribeLocationHdfsResponse = &sMhKb
+var DescribeLocationHdfsResponse_LocationArn = &sAlX3
+var DescribeLocationHdfsResponse_LocationUri = &soFA1
+var DescribeLocationHdfsResponse_NameNodes = &sksni
+var DescribeLocationHdfsResponse_BlockSize = &sPkg9
+var DescribeLocationHdfsResponse_ReplicationFactor = &skn9u
+var DescribeLocationHdfsResponse_KmsKeyProviderUri = &sUQOR
+var DescribeLocationHdfsResponse_QopConfiguration = &sRmCA
+var DescribeLocationHdfsResponse_AuthenticationType = &sj5F6
+var DescribeLocationHdfsResponse_SimpleUser = &spJzc
+var DescribeLocationHdfsResponse_KerberosPrincipal = &sEf9I
+var DescribeLocationHdfsResponse_AgentArns = &saz4d
+var DescribeLocationHdfsResponse_CreationTime = &s7ZYa
+var DescribeLocationHdfsResponse_ManagedSecretConfig = &sa7Js
+var DescribeLocationHdfsResponse_CmkSecretConfig = &stVPP
+var DescribeLocationHdfsResponse_CustomSecretConfig = &sUbSC
+
+var DescribeLocationNfsRequest = &s8xyu
+var DescribeLocationNfsRequest_LocationArn = &sO9IZ
+
+var DescribeLocationNfsResponse = &sdkCp
+var DescribeLocationNfsResponse_LocationArn = &sdYfe
+var DescribeLocationNfsResponse_LocationUri = &s7bRx
+var DescribeLocationNfsResponse_OnPremConfig = &sd8xI
+var DescribeLocationNfsResponse_MountOptions = &s6o3Y
+var DescribeLocationNfsResponse_CreationTime = &sRQjK
+
+var DescribeLocationObjectStorageRequest = &sEL77
+var DescribeLocationObjectStorageRequest_LocationArn = &sprEh
+
+var DescribeLocationObjectStorageResponse = &s0iwC
+var DescribeLocationObjectStorageResponse_LocationArn = &s5KEx
+var DescribeLocationObjectStorageResponse_LocationUri = &sqa8H
+var DescribeLocationObjectStorageResponse_AccessKey = &sgm8w
+var DescribeLocationObjectStorageResponse_FederatedIdentity = &sI1YD
+var DescribeLocationObjectStorageResponse_ServerPort = &s0Dvu
+var DescribeLocationObjectStorageResponse_ServerProtocol = &sISnx
+var DescribeLocationObjectStorageResponse_AgentArns = &sS6ir
+var DescribeLocationObjectStorageResponse_CreationTime = &sivMI
+var DescribeLocationObjectStorageResponse_ServerCertificate = &slY77
+var DescribeLocationObjectStorageResponse_ManagedSecretConfig = &svxZ0
+var DescribeLocationObjectStorageResponse_CmkSecretConfig = &sSvaD
+var DescribeLocationObjectStorageResponse_CustomSecretConfig = &sn2nR
+
+var DescribeLocationS3Request = &saYk7
+var DescribeLocationS3Request_LocationArn = &sHow5
+
+var DescribeLocationS3Response = &sKrzn
+var DescribeLocationS3Response_LocationArn = &sIlxP
+var DescribeLocationS3Response_LocationUri = &sO8tg
+var DescribeLocationS3Response_S3StorageClass = &swkHl
+var DescribeLocationS3Response_S3Config = &ssMMj
+var DescribeLocationS3Response_AgentArns = &sxDEZ
+var DescribeLocationS3Response_CreationTime = &shTnX
+
+var DescribeLocationSmbRequest = &s3iPb
+var DescribeLocationSmbRequest_LocationArn = &sysOG
+
+var DescribeLocationSmbResponse = &s6li8
+var DescribeLocationSmbResponse_LocationArn = &s3igl
+var DescribeLocationSmbResponse_LocationUri = &s9ftD
+var DescribeLocationSmbResponse_AgentArns = &s9Unp
+var DescribeLocationSmbResponse_User = &sLOLu
+var DescribeLocationSmbResponse_Domain = &s09L9
+var DescribeLocationSmbResponse_MountOptions = &sN4F5
+var DescribeLocationSmbResponse_CreationTime = &sxn2s
+var DescribeLocationSmbResponse_DnsIpAddresses = &sArwa
+var DescribeLocationSmbResponse_KerberosPrincipal = &sdAOR
+var DescribeLocationSmbResponse_AuthenticationType = &sy52w
+var DescribeLocationSmbResponse_ManagedSecretConfig = &sjB0q
+var DescribeLocationSmbResponse_CmkSecretConfig = &sP6hs
+var DescribeLocationSmbResponse_CustomSecretConfig = &sPcij
+
+var DescribeTaskExecutionRequest = &sbuef
+var DescribeTaskExecutionRequest_TaskExecutionArn = &sLsiP
+
+var DescribeTaskExecutionResponse = &sNHpG
+var DescribeTaskExecutionResponse_TaskExecutionArn = &sHQ6Q
+var DescribeTaskExecutionResponse_Status = &s3rhb
+var DescribeTaskExecutionResponse_Options = &slxM0
+var DescribeTaskExecutionResponse_Excludes = &sfMxN
+var DescribeTaskExecutionResponse_Includes = &svFeS
+var DescribeTaskExecutionResponse_ManifestConfig = &svtNl
+var DescribeTaskExecutionResponse_StartTime = &s6jDg
+var DescribeTaskExecutionResponse_EstimatedFilesToTransfer = &sFSfV
+var DescribeTaskExecutionResponse_EstimatedBytesToTransfer = &sEzBZ
+var DescribeTaskExecutionResponse_FilesTransferred = &spYew
+var DescribeTaskExecutionResponse_BytesWritten = &sq51X
+var DescribeTaskExecutionResponse_BytesTransferred = &s2OjQ
+var DescribeTaskExecutionResponse_BytesCompressed = &szocC
+var DescribeTaskExecutionResponse_Result = &sk0Vo
+var DescribeTaskExecutionResponse_TaskReportConfig = &se8RB
+var DescribeTaskExecutionResponse_FilesDeleted = &shVVP
+var DescribeTaskExecutionResponse_FilesSkipped = &sK8DA
+var DescribeTaskExecutionResponse_FilesVerified = &spnwH
+var DescribeTaskExecutionResponse_ReportResult = &s11vq
+var DescribeTaskExecutionResponse_EstimatedFilesToDelete = &skhph
+var DescribeTaskExecutionResponse_TaskMode = &sD9mx
+var DescribeTaskExecutionResponse_FilesPrepared = &sW2hJ
+var DescribeTaskExecutionResponse_FilesListed = &sbkWN
+var DescribeTaskExecutionResponse_FilesFailed = &sTUGO
+var DescribeTaskExecutionResponse_EstimatedFoldersToDelete = &sPwwQ
+var DescribeTaskExecutionResponse_EstimatedFoldersToTransfer = &ssk6x
+var DescribeTaskExecutionResponse_FoldersSkipped = &sIOwd
+var DescribeTaskExecutionResponse_FoldersPrepared = &shecE
+var DescribeTaskExecutionResponse_FoldersTransferred = &suij6
+var DescribeTaskExecutionResponse_FoldersVerified = &s76Rz
+var DescribeTaskExecutionResponse_FoldersDeleted = &sTh6o
+var DescribeTaskExecutionResponse_FoldersListed = &seAqU
+var DescribeTaskExecutionResponse_FoldersFailed = &swbrF
+var DescribeTaskExecutionResponse_LaunchTime = &sxYac
+var DescribeTaskExecutionResponse_EndTime = &s5lWu
+
+var DescribeTaskRequest = &sTzOm
+var DescribeTaskRequest_TaskArn = &sPeyH
+
+var DescribeTaskResponse = &sXPlS
+var DescribeTaskResponse_TaskArn = &sLVL8
+var DescribeTaskResponse_Status = &s93Gh
+var DescribeTaskResponse_Name = &sWvug
+var DescribeTaskResponse_CurrentTaskExecutionArn = &spggb
+var DescribeTaskResponse_SourceLocationArn = &s70X1
+var DescribeTaskResponse_DestinationLocationArn = &syboS
+var DescribeTaskResponse_CloudWatchLogGroupArn = &sgnMl
+var DescribeTaskResponse_SourceNetworkInterfaceArns = &ssTbH
+var DescribeTaskResponse_DestinationNetworkInterfaceArns = &s6qr3
+var DescribeTaskResponse_Options = &snRjw
+var DescribeTaskResponse_Excludes = &scPiW
+var DescribeTaskResponse_Schedule = &sMF74
+var DescribeTaskResponse_ErrorCode = &sutUu
+var DescribeTaskResponse_ErrorDetail = &scuMj
+var DescribeTaskResponse_CreationTime = &s8KM9
+var DescribeTaskResponse_Includes = &s3Swh
+var DescribeTaskResponse_ManifestConfig = &sk7NF
+var DescribeTaskResponse_TaskReportConfig = &sTV7M
+var DescribeTaskResponse_ScheduleDetails = &s8VNo
+var DescribeTaskResponse_TaskMode = &syVIX
+
+var ListAgentsRequest = &s5jI9
+var ListAgentsRequest_MaxResults = &s4KTg
+var ListAgentsRequest_NextToken = &sFarF
+
+var ListAgentsResponse = &soAFD
+var ListAgentsResponse_Agents = &sFKbk
+var ListAgentsResponse_NextToken = &su35z
+
+var ListLocationsRequest = &s6r7v
+var ListLocationsRequest_MaxResults = &sPO4Z
+var ListLocationsRequest_NextToken = &s7xNC
+var ListLocationsRequest_Filters = &sUB6q
+
+var ListLocationsResponse = &sd6VM
+var ListLocationsResponse_Locations = &sMP8m
+var ListLocationsResponse_NextToken = &st108
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+var ListTagsForResourceRequest_MaxResults = &sgT4H
+var ListTagsForResourceRequest_NextToken = &sfPPX
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+var ListTagsForResourceResponse_NextToken = &sp5cC
+
+var ListTaskExecutionsRequest = &ssa9r
+var ListTaskExecutionsRequest_TaskArn = &sW7lT
+var ListTaskExecutionsRequest_MaxResults = &sEiDi
+var ListTaskExecutionsRequest_NextToken = &sB7hO
+
+var ListTaskExecutionsResponse = &s1SiT
+var ListTaskExecutionsResponse_TaskExecutions = &stQuE
+var ListTaskExecutionsResponse_NextToken = &stI5h
+
+var ListTasksRequest = &sFuLv
+var ListTasksRequest_MaxResults = &s4MpI
+var ListTasksRequest_NextToken = &s88HE
+var ListTasksRequest_Filters = &sTnQm
+
+var ListTasksResponse = &s7vmG
+var ListTasksResponse_Tasks = &srKZ9
+var ListTasksResponse_NextToken = &s6DFp
+
+var StartTaskExecutionRequest = &sCXQ7
+var StartTaskExecutionRequest_TaskArn = &s4uC3
+var StartTaskExecutionRequest_OverrideOptions = &sFB2S
+var StartTaskExecutionRequest_Includes = &sq3TD
+var StartTaskExecutionRequest_Excludes = &sUsEh
+var StartTaskExecutionRequest_ManifestConfig = &syTdT
+var StartTaskExecutionRequest_TaskReportConfig = &sfDF4
+var StartTaskExecutionRequest_Tags = &sLctn
+
+var StartTaskExecutionResponse = &svcA8
+var StartTaskExecutionResponse_TaskExecutionArn = &s0l6k
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_Keys = &s5pys
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAgentRequest = &sPod2
+var UpdateAgentRequest_AgentArn = &ssCI8
+var UpdateAgentRequest_Name = &sgdt2
+
+var UpdateAgentResponse = &smM1c
+
+var UpdateLocationAzureBlobRequest = &s7gvW
+var UpdateLocationAzureBlobRequest_LocationArn = &sohui
+var UpdateLocationAzureBlobRequest_Subdirectory = &sLBhw
+var UpdateLocationAzureBlobRequest_AuthenticationType = &sMSz2
+var UpdateLocationAzureBlobRequest_SasConfiguration = &sv7ub
+var UpdateLocationAzureBlobRequest_FederatedIdentity = &sryJZ
+var UpdateLocationAzureBlobRequest_BlobType = &seDUF
+var UpdateLocationAzureBlobRequest_AccessTier = &s1KjJ
+var UpdateLocationAzureBlobRequest_AgentArns = &sxC4Q
+var UpdateLocationAzureBlobRequest_CmkSecretConfig = &soIpS
+var UpdateLocationAzureBlobRequest_CustomSecretConfig = &s4Xsx
+
+var UpdateLocationAzureBlobResponse = &sF1Qm
+
+var UpdateLocationEfsRequest = &szL4f
+var UpdateLocationEfsRequest_LocationArn = &sfSOa
+var UpdateLocationEfsRequest_Subdirectory = &suyEO
+var UpdateLocationEfsRequest_AccessPointArn = &sjYw0
+var UpdateLocationEfsRequest_FileSystemAccessRoleArn = &sYTOK
+var UpdateLocationEfsRequest_InTransitEncryption = &sip3t
+
+var UpdateLocationEfsResponse = &sfLae
+
+var UpdateLocationFsxLustreRequest = &siCJK
+var UpdateLocationFsxLustreRequest_LocationArn = &sGtl8
+var UpdateLocationFsxLustreRequest_Subdirectory = &sO5EE
+
+var UpdateLocationFsxLustreResponse = &sN5bX
+
+var UpdateLocationFsxOntapRequest = &s5bx8
+var UpdateLocationFsxOntapRequest_LocationArn = &sl8d0
+var UpdateLocationFsxOntapRequest_Protocol = &s2n2X
+var UpdateLocationFsxOntapRequest_Subdirectory = &sBAr8
+
+var UpdateLocationFsxOntapResponse = &sCHKE
+
+var UpdateLocationFsxOpenZfsRequest = &sD0iU
+var UpdateLocationFsxOpenZfsRequest_LocationArn = &sht3i
+var UpdateLocationFsxOpenZfsRequest_Protocol = &sVDqH
+var UpdateLocationFsxOpenZfsRequest_Subdirectory = &sh5af
+
+var UpdateLocationFsxOpenZfsResponse = &snsCp
+
+var UpdateLocationFsxWindowsRequest = &sm7pv
+var UpdateLocationFsxWindowsRequest_LocationArn = &ssj4R
+var UpdateLocationFsxWindowsRequest_Subdirectory = &sKvGA
+var UpdateLocationFsxWindowsRequest_Domain = &s4oO2
+var UpdateLocationFsxWindowsRequest_User = &sjjiB
+var UpdateLocationFsxWindowsRequest_Password = &sMPo6
+var UpdateLocationFsxWindowsRequest_CmkSecretConfig = &sNJmT
+var UpdateLocationFsxWindowsRequest_CustomSecretConfig = &scvIH
+
+var UpdateLocationFsxWindowsResponse = &setp8
+
+var UpdateLocationHdfsRequest = &sO12Q
+var UpdateLocationHdfsRequest_LocationArn = &s8cQV
+var UpdateLocationHdfsRequest_Subdirectory = &sBfxq
+var UpdateLocationHdfsRequest_NameNodes = &s055S
+var UpdateLocationHdfsRequest_BlockSize = &srrqw
+var UpdateLocationHdfsRequest_ReplicationFactor = &sNimf
+var UpdateLocationHdfsRequest_KmsKeyProviderUri = &s28of
+var UpdateLocationHdfsRequest_QopConfiguration = &s5zFO
+var UpdateLocationHdfsRequest_AuthenticationType = &s023W
+var UpdateLocationHdfsRequest_SimpleUser = &sDc55
+var UpdateLocationHdfsRequest_KerberosPrincipal = &sADSI
+var UpdateLocationHdfsRequest_KerberosKeytab = &slTZk
+var UpdateLocationHdfsRequest_KerberosKrb5Conf = &snGDc
+var UpdateLocationHdfsRequest_AgentArns = &sMEmu
+var UpdateLocationHdfsRequest_CmkSecretConfig = &s4wa3
+var UpdateLocationHdfsRequest_CustomSecretConfig = &sw7Ar
+
+var UpdateLocationHdfsResponse = &sUaTY
+
+var UpdateLocationNfsRequest = &sCChL
+var UpdateLocationNfsRequest_LocationArn = &sehP1
+var UpdateLocationNfsRequest_Subdirectory = &sacuV
+var UpdateLocationNfsRequest_ServerHostname = &sQ4jL
+var UpdateLocationNfsRequest_OnPremConfig = &swTOe
+var UpdateLocationNfsRequest_MountOptions = &soam3
+
+var UpdateLocationNfsResponse = &sJIAa
+
+var UpdateLocationObjectStorageRequest = &s3lk4
+var UpdateLocationObjectStorageRequest_LocationArn = &sQaHL
+var UpdateLocationObjectStorageRequest_ServerPort = &sna7D
+var UpdateLocationObjectStorageRequest_ServerProtocol = &sx1iM
+var UpdateLocationObjectStorageRequest_Subdirectory = &sBQr3
+var UpdateLocationObjectStorageRequest_ServerHostname = &swCFr
+var UpdateLocationObjectStorageRequest_AccessKey = &smNHp
+var UpdateLocationObjectStorageRequest_SecretKey = &sJTsP
+var UpdateLocationObjectStorageRequest_FederatedIdentity = &swJtd
+var UpdateLocationObjectStorageRequest_AgentArns = &sWmiA
+var UpdateLocationObjectStorageRequest_ServerCertificate = &scGfd
+var UpdateLocationObjectStorageRequest_CmkSecretConfig = &saCwd
+var UpdateLocationObjectStorageRequest_CustomSecretConfig = &s058H
+
+var UpdateLocationObjectStorageResponse = &soeLF
+
+var UpdateLocationS3Request = &s2SnN
+var UpdateLocationS3Request_LocationArn = &skThD
+var UpdateLocationS3Request_Subdirectory = &soTY8
+var UpdateLocationS3Request_S3StorageClass = &sMU5Q
+var UpdateLocationS3Request_S3Config = &s9LC6
+
+var UpdateLocationS3Response = &s8rWS
+
+var UpdateLocationSmbRequest = &sJIxX
+var UpdateLocationSmbRequest_LocationArn = &sLi0q
+var UpdateLocationSmbRequest_Subdirectory = &sagup
+var UpdateLocationSmbRequest_ServerHostname = &smFmf
+var UpdateLocationSmbRequest_User = &sBJPM
+var UpdateLocationSmbRequest_Domain = &sngEa
+var UpdateLocationSmbRequest_Password = &sTmKV
+var UpdateLocationSmbRequest_CmkSecretConfig = &sKOaE
+var UpdateLocationSmbRequest_CustomSecretConfig = &sulxQ
+var UpdateLocationSmbRequest_AgentArns = &sPioC
+var UpdateLocationSmbRequest_MountOptions = &sCgYt
+var UpdateLocationSmbRequest_AuthenticationType = &sUfuS
+var UpdateLocationSmbRequest_DnsIpAddresses = &sbG8k
+var UpdateLocationSmbRequest_KerberosPrincipal = &s4Siq
+var UpdateLocationSmbRequest_KerberosKeytab = &sA7lv
+var UpdateLocationSmbRequest_KerberosKrb5Conf = &srNDm
+
+var UpdateLocationSmbResponse = &sYg2I
+
+var UpdateTaskExecutionRequest = &skfOi
+var UpdateTaskExecutionRequest_TaskExecutionArn = &slioF
+var UpdateTaskExecutionRequest_Options = &sgYnc
+
+var UpdateTaskExecutionResponse = &s8oDC
+
+var UpdateTaskRequest = &sEntW
+var UpdateTaskRequest_TaskArn = &s2MTj
+var UpdateTaskRequest_Options = &s7UK1
+var UpdateTaskRequest_Excludes = &stV74
+var UpdateTaskRequest_Schedule = &sNntd
+var UpdateTaskRequest_Name = &s44S1
+var UpdateTaskRequest_CloudWatchLogGroupArn = &saLKV
+var UpdateTaskRequest_Includes = &s5OmD
+var UpdateTaskRequest_ManifestConfig = &s7tcz
+var UpdateTaskRequest_TaskReportConfig = &szk6B
+
+var UpdateTaskResponse = &szNmF
+
+var FmrsService = &smithy.ServiceSchema{Schema: &sZvqn, Version: "2018-11-09"}

@@ -7,1751 +7,1467 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateWebFunction                                    smithy.SchemaExtensions
-	eCreateWebFunctionEndpoint                            smithy.SchemaExtensions
-	eCreateWebFunctionRevision                            smithy.SchemaExtensions
-	eDeleteResourcePolicy                                 smithy.SchemaExtensions
-	eDeleteWebFunction                                    smithy.SchemaExtensions
-	eDeleteWebFunctionEndpoint                            smithy.SchemaExtensions
-	eDeleteWebFunctionRevision                            smithy.SchemaExtensions
-	eGetResourcePolicy                                    smithy.SchemaExtensions
-	eGetWebAccountSettings                                smithy.SchemaExtensions
-	eGetWebFunction                                       smithy.SchemaExtensions
-	eGetWebFunctionEndpoint                               smithy.SchemaExtensions
-	eGetWebFunctionRevision                               smithy.SchemaExtensions
-	eListTags                                             smithy.SchemaExtensions
-	eListWebFunctionEndpoints                             smithy.SchemaExtensions
-	eListWebFunctionRevisions                             smithy.SchemaExtensions
-	eListWebFunctions                                     smithy.SchemaExtensions
-	ePutResourcePolicy                                    smithy.SchemaExtensions
-	eTagResource                                          smithy.SchemaExtensions
-	eUntagResource                                        smithy.SchemaExtensions
-	eUpdateWebFunctionEndpoint                            smithy.SchemaExtensions
-	e_LambdaWeb                                           smithy.SchemaExtensions
-	eAccessDeniedException                                smithy.SchemaExtensions
-	eAccessDeniedException_message                        smithy.SchemaExtensions
-	eAccountQuotas                                        smithy.SchemaExtensions
-	eAccountQuotas_maxTotalArmVCpus                       smithy.SchemaExtensions
-	eAccountQuotas_maxTotalRateLimit                      smithy.SchemaExtensions
-	eAccountQuotas_maxRevisionsPerFunction                smithy.SchemaExtensions
-	eAccountQuotas_maxEndpointsPerFunction                smithy.SchemaExtensions
-	eAccountUsage                                         smithy.SchemaExtensions
-	eAccountUsage_functionCount                           smithy.SchemaExtensions
-	eApplicationLogLevel                                  smithy.SchemaExtensions
-	eApplicationLogLevel_TRACE                            smithy.SchemaExtensions
-	eApplicationLogLevel_DEBUG                            smithy.SchemaExtensions
-	eApplicationLogLevel_INFO                             smithy.SchemaExtensions
-	eApplicationLogLevel_WARN                             smithy.SchemaExtensions
-	eApplicationLogLevel_ERROR                            smithy.SchemaExtensions
-	eApplicationLogLevel_FATAL                            smithy.SchemaExtensions
-	eAuthType                                             smithy.SchemaExtensions
-	eAuthType_APPLICATION_MANAGED                         smithy.SchemaExtensions
-	eAuthType_IAM_AUTH                                    smithy.SchemaExtensions
-	eAutoDeploymentMode                                   smithy.SchemaExtensions
-	eAutoDeploymentMode_LATEST_REVISION                   smithy.SchemaExtensions
-	eAutoDeploymentMode_DISABLED                          smithy.SchemaExtensions
-	eBuildConfig                                          smithy.SchemaExtensions
-	eBuildConfig_codeConfig                               smithy.SchemaExtensions
-	eBuildConfig_runtimeConfig                            smithy.SchemaExtensions
-	eCodeConfig                                           smithy.SchemaExtensions
-	eCodeConfig_s3Object                                  smithy.SchemaExtensions
-	eConflictException                                    smithy.SchemaExtensions
-	eConflictException_message                            smithy.SchemaExtensions
-	eConflictException_resourceId                         smithy.SchemaExtensions
-	eConflictException_resourceType                       smithy.SchemaExtensions
-	e_DateTime                                            smithy.SchemaExtensions
-	e_Description                                         smithy.SchemaExtensions
-	e_DomainName                                          smithy.SchemaExtensions
-	e_EndpointArn                                         smithy.SchemaExtensions
-	eEndpointConfig                                       smithy.SchemaExtensions
-	eEndpointConfig_endpointName                          smithy.SchemaExtensions
-	eEndpointConfig_description                           smithy.SchemaExtensions
-	eEndpointConfig_endpointType                          smithy.SchemaExtensions
-	eEndpointConfig_authType                              smithy.SchemaExtensions
-	eEndpointConfig_autoDeploymentMode                    smithy.SchemaExtensions
-	eEndpointConfig_regions                               smithy.SchemaExtensions
-	eEndpointConfig_scalingConfig                         smithy.SchemaExtensions
-	eEndpointConfig_throttleConfig                        smithy.SchemaExtensions
-	e_EndpointName                                        smithy.SchemaExtensions
-	eEndpointState                                        smithy.SchemaExtensions
-	eEndpointState_PENDING                                smithy.SchemaExtensions
-	eEndpointState_ACTIVE                                 smithy.SchemaExtensions
-	eEndpointState_FAILED                                 smithy.SchemaExtensions
-	eEndpointState_DELETING                               smithy.SchemaExtensions
-	eEndpointType                                         smithy.SchemaExtensions
-	eEndpointType_HOME_REGION                             smithy.SchemaExtensions
-	eEndpointType_MULTI_REGION                            smithy.SchemaExtensions
-	eEndpointType_PER_REGION                              smithy.SchemaExtensions
-	eEndpointUpdateStatus                                 smithy.SchemaExtensions
-	eEndpointUpdateStatus_IN_PROGRESS                     smithy.SchemaExtensions
-	eEndpointUpdateStatus_SUCCESSFUL                      smithy.SchemaExtensions
-	eEndpointUpdateStatus_FAILED                          smithy.SchemaExtensions
-	e_EnvironmentVariables                                smithy.SchemaExtensions
-	e_EnvironmentVariables_key                            smithy.SchemaExtensions
-	e_EnvironmentVariables_value                          smithy.SchemaExtensions
-	eFilter                                               smithy.SchemaExtensions
-	eFilter_name                                          smithy.SchemaExtensions
-	eFilter_values                                        smithy.SchemaExtensions
-	e_FilterList                                          smithy.SchemaExtensions
-	e_FilterList_member                                   smithy.SchemaExtensions
-	e_FilterValueList                                     smithy.SchemaExtensions
-	e_FilterValueList_member                              smithy.SchemaExtensions
-	e_FunctionArn                                         smithy.SchemaExtensions
-	eFunctionEndpointSummary                              smithy.SchemaExtensions
-	eFunctionEndpointSummary_endpointArn                  smithy.SchemaExtensions
-	eFunctionEndpointSummary_endpointName                 smithy.SchemaExtensions
-	eFunctionEndpointSummary_description                  smithy.SchemaExtensions
-	eFunctionEndpointSummary_endpointType                 smithy.SchemaExtensions
-	eFunctionEndpointSummary_domainName                   smithy.SchemaExtensions
-	eFunctionEndpointSummary_authType                     smithy.SchemaExtensions
-	eFunctionEndpointSummary_autoDeploymentMode           smithy.SchemaExtensions
-	eFunctionEndpointSummary_revisionWeights              smithy.SchemaExtensions
-	eFunctionEndpointSummary_regions                      smithy.SchemaExtensions
-	eFunctionEndpointSummary_scalingConfig                smithy.SchemaExtensions
-	eFunctionEndpointSummary_throttleConfig               smithy.SchemaExtensions
-	eFunctionEndpointSummary_state                        smithy.SchemaExtensions
-	eFunctionEndpointSummary_stateReason                  smithy.SchemaExtensions
-	eFunctionEndpointSummary_updateStatus                 smithy.SchemaExtensions
-	eFunctionEndpointSummary_updateStatusReason           smithy.SchemaExtensions
-	eFunctionEndpointSummary_createdAt                    smithy.SchemaExtensions
-	eFunctionEndpointSummary_updatedAt                    smithy.SchemaExtensions
-	e_FunctionEndpointSummaryList                         smithy.SchemaExtensions
-	e_FunctionEndpointSummaryList_member                  smithy.SchemaExtensions
-	e_FunctionName                                        smithy.SchemaExtensions
-	eFunctionRevisionSummary                              smithy.SchemaExtensions
-	eFunctionRevisionSummary_revisionArn                  smithy.SchemaExtensions
-	eFunctionRevisionSummary_revisionId                   smithy.SchemaExtensions
-	eFunctionRevisionSummary_description                  smithy.SchemaExtensions
-	eFunctionRevisionSummary_state                        smithy.SchemaExtensions
-	eFunctionRevisionSummary_stateReason                  smithy.SchemaExtensions
-	eFunctionRevisionSummary_createdAt                    smithy.SchemaExtensions
-	e_FunctionRevisionSummaryList                         smithy.SchemaExtensions
-	e_FunctionRevisionSummaryList_member                  smithy.SchemaExtensions
-	eFunctionState                                        smithy.SchemaExtensions
-	eFunctionState_PENDING                                smithy.SchemaExtensions
-	eFunctionState_ACTIVE                                 smithy.SchemaExtensions
-	eFunctionState_FAILED                                 smithy.SchemaExtensions
-	eFunctionState_DELETING                               smithy.SchemaExtensions
-	eFunctionSummary                                      smithy.SchemaExtensions
-	eFunctionSummary_functionName                         smithy.SchemaExtensions
-	eFunctionSummary_functionArn                          smithy.SchemaExtensions
-	eFunctionSummary_state                                smithy.SchemaExtensions
-	eFunctionSummary_stateReason                          smithy.SchemaExtensions
-	eFunctionSummary_createdAt                            smithy.SchemaExtensions
-	eFunctionSummary_updatedAt                            smithy.SchemaExtensions
-	e_FunctionSummaryList                                 smithy.SchemaExtensions
-	e_FunctionSummaryList_member                          smithy.SchemaExtensions
-	eInternalServerException                              smithy.SchemaExtensions
-	eInternalServerException_message                      smithy.SchemaExtensions
-	e_KmsKeyArn                                           smithy.SchemaExtensions
-	eLoggingConfig                                        smithy.SchemaExtensions
-	eLoggingConfig_logGroup                               smithy.SchemaExtensions
-	eLoggingConfig_applicationLogLevel                    smithy.SchemaExtensions
-	eLoggingConfig_systemLogLevel                         smithy.SchemaExtensions
-	e_MaxResults                                          smithy.SchemaExtensions
-	e_NextToken                                           smithy.SchemaExtensions
-	e_PolicyRevisionId                                    smithy.SchemaExtensions
-	e_Region                                              smithy.SchemaExtensions
-	eRegionalEndpoint                                     smithy.SchemaExtensions
-	eRegionalEndpoint_domainName                          smithy.SchemaExtensions
-	eRegionalEndpoint_authType                            smithy.SchemaExtensions
-	eRegionalEndpoint_revisionWeights                     smithy.SchemaExtensions
-	eRegionalEndpoint_scalingConfig                       smithy.SchemaExtensions
-	eRegionalEndpoint_throttleConfig                      smithy.SchemaExtensions
-	eRegionalEndpoint_state                               smithy.SchemaExtensions
-	eRegionalEndpoint_stateReason                         smithy.SchemaExtensions
-	eRegionalEndpoint_updateStatus                        smithy.SchemaExtensions
-	eRegionalEndpoint_updateStatusReason                  smithy.SchemaExtensions
-	e_RegionalEndpoints                                   smithy.SchemaExtensions
-	e_RegionalEndpoints_key                               smithy.SchemaExtensions
-	e_RegionalEndpoints_value                             smithy.SchemaExtensions
-	e_RegionList                                          smithy.SchemaExtensions
-	e_RegionList_member                                   smithy.SchemaExtensions
-	e_ResourceArn                                         smithy.SchemaExtensions
-	eResourceNotFoundException                            smithy.SchemaExtensions
-	eResourceNotFoundException_message                    smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                 smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType               smithy.SchemaExtensions
-	e_ResourcePolicy                                      smithy.SchemaExtensions
-	e_RevisionArn                                         smithy.SchemaExtensions
-	eRevisionConfig                                       smithy.SchemaExtensions
-	eRevisionConfig_description                           smithy.SchemaExtensions
-	eRevisionConfig_kmsKeyArn                             smithy.SchemaExtensions
-	eRevisionConfig_buildConfig                           smithy.SchemaExtensions
-	eRevisionConfig_serviceConfig                         smithy.SchemaExtensions
-	eRevisionError                                        smithy.SchemaExtensions
-	eRevisionError_attribute                              smithy.SchemaExtensions
-	eRevisionError_errorCode                              smithy.SchemaExtensions
-	eRevisionError_errorMessage                           smithy.SchemaExtensions
-	e_RevisionErrors                                      smithy.SchemaExtensions
-	e_RevisionErrors_member                               smithy.SchemaExtensions
-	e_RevisionId                                          smithy.SchemaExtensions
-	eRevisionState                                        smithy.SchemaExtensions
-	eRevisionState_PENDING                                smithy.SchemaExtensions
-	eRevisionState_ACTIVE                                 smithy.SchemaExtensions
-	eRevisionState_FAILED                                 smithy.SchemaExtensions
-	eRevisionWeight                                       smithy.SchemaExtensions
-	eRevisionWeight_revisionId                            smithy.SchemaExtensions
-	eRevisionWeight_weight                                smithy.SchemaExtensions
-	e_RevisionWeightList                                  smithy.SchemaExtensions
-	e_RevisionWeightList_member                           smithy.SchemaExtensions
-	e_RoleArn                                             smithy.SchemaExtensions
-	eRuntimeConfig                                        smithy.SchemaExtensions
-	eRuntimeConfig_runtime                                smithy.SchemaExtensions
-	eS3Object                                             smithy.SchemaExtensions
-	eS3Object_bucket                                      smithy.SchemaExtensions
-	eS3Object_key                                         smithy.SchemaExtensions
-	eS3Object_versionId                                   smithy.SchemaExtensions
-	eScalingConfig                                        smithy.SchemaExtensions
-	eScalingConfig_maxEnvironments                        smithy.SchemaExtensions
-	eServiceConfig                                        smithy.SchemaExtensions
-	eServiceConfig_executionRoleArn                       smithy.SchemaExtensions
-	eServiceConfig_timeoutSeconds                         smithy.SchemaExtensions
-	eServiceConfig_egressNetworkConnectorArn              smithy.SchemaExtensions
-	eServiceConfig_maxConcurrencyPerEnvironment           smithy.SchemaExtensions
-	eServiceConfig_environmentVariables                   smithy.SchemaExtensions
-	eServiceConfig_telemetryConfig                        smithy.SchemaExtensions
-	eServiceQuotaExceededException                        smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId             smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType           smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode            smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode              smithy.SchemaExtensions
-	eSystemLogLevel                                       smithy.SchemaExtensions
-	eSystemLogLevel_DEBUG                                 smithy.SchemaExtensions
-	eSystemLogLevel_INFO                                  smithy.SchemaExtensions
-	eSystemLogLevel_WARN                                  smithy.SchemaExtensions
-	e_TagKey                                              smithy.SchemaExtensions
-	e_TagKeyList                                          smithy.SchemaExtensions
-	e_TagKeyList_member                                   smithy.SchemaExtensions
-	e_Tags                                                smithy.SchemaExtensions
-	e_Tags_key                                            smithy.SchemaExtensions
-	e_Tags_value                                          smithy.SchemaExtensions
-	eTelemetryConfig                                      smithy.SchemaExtensions
-	eTelemetryConfig_loggingConfig                        smithy.SchemaExtensions
-	eThrottleConfig                                       smithy.SchemaExtensions
-	eThrottleConfig_rateLimit                             smithy.SchemaExtensions
-	eThrottlingException                                  smithy.SchemaExtensions
-	eThrottlingException_message                          smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                smithy.SchemaExtensions
-	eThrottlingException_serviceCode                      smithy.SchemaExtensions
-	eThrottlingException_quotaCode                        smithy.SchemaExtensions
-	eValidationException                                  smithy.SchemaExtensions
-	eValidationException_message                          smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest                     smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest_functionName        smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest_endpointName        smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest_description         smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest_endpointType        smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest_authType            smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest_autoDeploymentMode  smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest_revisionWeights     smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest_regions             smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest_scalingConfig       smithy.SchemaExtensions
-	eCreateWebFunctionEndpointRequest_throttleConfig      smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse                    smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_functionArn        smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_endpointArn        smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_endpointName       smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_description        smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_endpointType       smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_domainName         smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_authType           smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_autoDeploymentMode smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_revisionWeights    smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_regions            smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_scalingConfig      smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_throttleConfig     smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_state              smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_stateReason        smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_updateStatus       smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_updateStatusReason smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_regionalEndpoints  smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_createdAt          smithy.SchemaExtensions
-	eCreateWebFunctionEndpointResponse_updatedAt          smithy.SchemaExtensions
-	eCreateWebFunctionRequest                             smithy.SchemaExtensions
-	eCreateWebFunctionRequest_functionName                smithy.SchemaExtensions
-	eCreateWebFunctionRequest_revisionConfig              smithy.SchemaExtensions
-	eCreateWebFunctionRequest_endpointConfig              smithy.SchemaExtensions
-	eCreateWebFunctionRequest_tags                        smithy.SchemaExtensions
-	eCreateWebFunctionResponse                            smithy.SchemaExtensions
-	eCreateWebFunctionResponse_functionName               smithy.SchemaExtensions
-	eCreateWebFunctionResponse_functionArn                smithy.SchemaExtensions
-	eCreateWebFunctionResponse_state                      smithy.SchemaExtensions
-	eCreateWebFunctionResponse_stateReason                smithy.SchemaExtensions
-	eCreateWebFunctionResponse_createdAt                  smithy.SchemaExtensions
-	eCreateWebFunctionResponse_updatedAt                  smithy.SchemaExtensions
-	eCreateWebFunctionResponse_revision                   smithy.SchemaExtensions
-	eCreateWebFunctionResponse_endpoint                   smithy.SchemaExtensions
-	eCreateWebFunctionResponse_tags                       smithy.SchemaExtensions
-	eCreateWebFunctionRevisionRequest                     smithy.SchemaExtensions
-	eCreateWebFunctionRevisionRequest_functionName        smithy.SchemaExtensions
-	eCreateWebFunctionRevisionRequest_description         smithy.SchemaExtensions
-	eCreateWebFunctionRevisionRequest_kmsKeyArn           smithy.SchemaExtensions
-	eCreateWebFunctionRevisionRequest_buildConfig         smithy.SchemaExtensions
-	eCreateWebFunctionRevisionRequest_serviceConfig       smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse                    smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_functionArn        smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_revisionArn        smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_revisionId         smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_description        smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_kmsKeyArn          smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_buildConfig        smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_serviceConfig      smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_state              smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_stateReason        smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_errors             smithy.SchemaExtensions
-	eCreateWebFunctionRevisionResponse_createdAt          smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest                          smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_resourceArn              smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_revisionId               smithy.SchemaExtensions
-	eDeleteWebFunctionEndpointRequest                     smithy.SchemaExtensions
-	eDeleteWebFunctionEndpointRequest_functionName        smithy.SchemaExtensions
-	eDeleteWebFunctionEndpointRequest_endpointName        smithy.SchemaExtensions
-	eDeleteWebFunctionRequest                             smithy.SchemaExtensions
-	eDeleteWebFunctionRequest_functionName                smithy.SchemaExtensions
-	eDeleteWebFunctionRevisionRequest                     smithy.SchemaExtensions
-	eDeleteWebFunctionRevisionRequest_functionName        smithy.SchemaExtensions
-	eDeleteWebFunctionRevisionRequest_revisionId          smithy.SchemaExtensions
-	eGetResourcePolicyRequest                             smithy.SchemaExtensions
-	eGetResourcePolicyRequest_resourceArn                 smithy.SchemaExtensions
-	eGetResourcePolicyResponse                            smithy.SchemaExtensions
-	eGetResourcePolicyResponse_policy                     smithy.SchemaExtensions
-	eGetResourcePolicyResponse_revisionId                 smithy.SchemaExtensions
-	eGetWebAccountSettingsRequest                         smithy.SchemaExtensions
-	eGetWebAccountSettingsResponse                        smithy.SchemaExtensions
-	eGetWebAccountSettingsResponse_accountQuotas          smithy.SchemaExtensions
-	eGetWebAccountSettingsResponse_accountUsage           smithy.SchemaExtensions
-	eGetWebFunctionEndpointRequest                        smithy.SchemaExtensions
-	eGetWebFunctionEndpointRequest_functionName           smithy.SchemaExtensions
-	eGetWebFunctionEndpointRequest_endpointName           smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse                       smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_functionArn           smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_endpointArn           smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_endpointName          smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_description           smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_endpointType          smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_domainName            smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_authType              smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_autoDeploymentMode    smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_revisionWeights       smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_regions               smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_scalingConfig         smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_throttleConfig        smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_state                 smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_stateReason           smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_updateStatus          smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_updateStatusReason    smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_regionalEndpoints     smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_createdAt             smithy.SchemaExtensions
-	eGetWebFunctionEndpointResponse_updatedAt             smithy.SchemaExtensions
-	eGetWebFunctionRequest                                smithy.SchemaExtensions
-	eGetWebFunctionRequest_functionName                   smithy.SchemaExtensions
-	eGetWebFunctionResponse                               smithy.SchemaExtensions
-	eGetWebFunctionResponse_functionName                  smithy.SchemaExtensions
-	eGetWebFunctionResponse_functionArn                   smithy.SchemaExtensions
-	eGetWebFunctionResponse_state                         smithy.SchemaExtensions
-	eGetWebFunctionResponse_stateReason                   smithy.SchemaExtensions
-	eGetWebFunctionResponse_createdAt                     smithy.SchemaExtensions
-	eGetWebFunctionResponse_updatedAt                     smithy.SchemaExtensions
-	eGetWebFunctionRevisionRequest                        smithy.SchemaExtensions
-	eGetWebFunctionRevisionRequest_functionName           smithy.SchemaExtensions
-	eGetWebFunctionRevisionRequest_revisionId             smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse                       smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_functionArn           smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_revisionArn           smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_revisionId            smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_description           smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_kmsKeyArn             smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_buildConfig           smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_serviceConfig         smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_state                 smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_stateReason           smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_errors                smithy.SchemaExtensions
-	eGetWebFunctionRevisionResponse_createdAt             smithy.SchemaExtensions
-	eListTagsRequest                                      smithy.SchemaExtensions
-	eListTagsRequest_resource                             smithy.SchemaExtensions
-	eListTagsResponse                                     smithy.SchemaExtensions
-	eListTagsResponse_tags                                smithy.SchemaExtensions
-	eListWebFunctionEndpointsRequest                      smithy.SchemaExtensions
-	eListWebFunctionEndpointsRequest_functionName         smithy.SchemaExtensions
-	eListWebFunctionEndpointsRequest_filters              smithy.SchemaExtensions
-	eListWebFunctionEndpointsRequest_maxResults           smithy.SchemaExtensions
-	eListWebFunctionEndpointsRequest_nextToken            smithy.SchemaExtensions
-	eListWebFunctionEndpointsResponse                     smithy.SchemaExtensions
-	eListWebFunctionEndpointsResponse_endpoints           smithy.SchemaExtensions
-	eListWebFunctionEndpointsResponse_nextToken           smithy.SchemaExtensions
-	eListWebFunctionRevisionsRequest                      smithy.SchemaExtensions
-	eListWebFunctionRevisionsRequest_functionName         smithy.SchemaExtensions
-	eListWebFunctionRevisionsRequest_filters              smithy.SchemaExtensions
-	eListWebFunctionRevisionsRequest_maxResults           smithy.SchemaExtensions
-	eListWebFunctionRevisionsRequest_nextToken            smithy.SchemaExtensions
-	eListWebFunctionRevisionsResponse                     smithy.SchemaExtensions
-	eListWebFunctionRevisionsResponse_revisions           smithy.SchemaExtensions
-	eListWebFunctionRevisionsResponse_nextToken           smithy.SchemaExtensions
-	eListWebFunctionsRequest                              smithy.SchemaExtensions
-	eListWebFunctionsRequest_filters                      smithy.SchemaExtensions
-	eListWebFunctionsRequest_maxResults                   smithy.SchemaExtensions
-	eListWebFunctionsRequest_nextToken                    smithy.SchemaExtensions
-	eListWebFunctionsResponse                             smithy.SchemaExtensions
-	eListWebFunctionsResponse_functions                   smithy.SchemaExtensions
-	eListWebFunctionsResponse_nextToken                   smithy.SchemaExtensions
-	ePutResourcePolicyRequest                             smithy.SchemaExtensions
-	ePutResourcePolicyRequest_resourceArn                 smithy.SchemaExtensions
-	ePutResourcePolicyRequest_policy                      smithy.SchemaExtensions
-	ePutResourcePolicyRequest_revisionId                  smithy.SchemaExtensions
-	ePutResourcePolicyResponse                            smithy.SchemaExtensions
-	ePutResourcePolicyResponse_policy                     smithy.SchemaExtensions
-	ePutResourcePolicyResponse_revisionId                 smithy.SchemaExtensions
-	eTagResourceRequest                                   smithy.SchemaExtensions
-	eTagResourceRequest_resource                          smithy.SchemaExtensions
-	eTagResourceRequest_tags                              smithy.SchemaExtensions
-	eUntagResourceRequest                                 smithy.SchemaExtensions
-	eUntagResourceRequest_resource                        smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                         smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointRequest                     smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointRequest_functionName        smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointRequest_endpointName        smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointRequest_description         smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointRequest_authType            smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointRequest_autoDeploymentMode  smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointRequest_revisionWeights     smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointRequest_scalingConfig       smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointRequest_throttleConfig      smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse                    smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_functionArn        smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_endpointArn        smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_endpointName       smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_description        smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_endpointType       smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_domainName         smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_authType           smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_autoDeploymentMode smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_revisionWeights    smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_regions            smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_scalingConfig      smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_throttleConfig     smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_state              smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_stateReason        smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_updateStatus       smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_updateStatusReason smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_regionalEndpoints  smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_createdAt          smithy.SchemaExtensions
-	eUpdateWebFunctionEndpointResponse_updatedAt          smithy.SchemaExtensions
+const ns = "com.amazonaws.lambdaweb"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateWebFunction                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "CreateWebFunction"}
-	iCreateWebFunctionEndpoint         = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "CreateWebFunctionEndpoint"}
-	iCreateWebFunctionRevision         = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "CreateWebFunctionRevision"}
-	iDeleteResourcePolicy              = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "DeleteResourcePolicy"}
-	iDeleteWebFunction                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "DeleteWebFunction"}
-	iDeleteWebFunctionEndpoint         = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "DeleteWebFunctionEndpoint"}
-	iDeleteWebFunctionRevision         = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "DeleteWebFunctionRevision"}
-	iGetResourcePolicy                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetResourcePolicy"}
-	iGetWebAccountSettings             = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebAccountSettings"}
-	iGetWebFunction                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebFunction"}
-	iGetWebFunctionEndpoint            = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebFunctionEndpoint"}
-	iGetWebFunctionRevision            = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebFunctionRevision"}
-	iListTags                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListTags"}
-	iListWebFunctionEndpoints          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListWebFunctionEndpoints"}
-	iListWebFunctionRevisions          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListWebFunctionRevisions"}
-	iListWebFunctions                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListWebFunctions"}
-	iPutResourcePolicy                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "PutResourcePolicy"}
-	iTagResource                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "TagResource"}
-	iUntagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "UntagResource"}
-	iUpdateWebFunctionEndpoint         = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "UpdateWebFunctionEndpoint"}
-	i_LambdaWeb                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "LambdaWeb"}
-	iAccessDeniedException             = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "AccessDeniedException"}
-	iAccountQuotas                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "AccountQuotas"}
-	iAccountUsage                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "AccountUsage"}
-	iApplicationLogLevel               = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ApplicationLogLevel"}
-	iAuthType                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "AuthType"}
-	iAutoDeploymentMode                = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "AutoDeploymentMode"}
-	iBuildConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "BuildConfig"}
-	iCodeConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "CodeConfig"}
-	iConflictException                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ConflictException"}
-	i_DateTime                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "DateTime"}
-	i_Description                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "Description"}
-	i_DomainName                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "DomainName"}
-	i_EndpointArn                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "EndpointArn"}
-	iEndpointConfig                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "EndpointConfig"}
-	i_EndpointName                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "EndpointName"}
-	iEndpointState                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "EndpointState"}
-	iEndpointType                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "EndpointType"}
-	iEndpointUpdateStatus              = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "EndpointUpdateStatus"}
-	i_EnvironmentVariables             = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "EnvironmentVariables"}
-	iFilter                            = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "Filter"}
-	i_FilterList                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FilterList"}
-	i_FilterValueList                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FilterValueList"}
-	i_FunctionArn                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FunctionArn"}
-	iFunctionEndpointSummary           = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FunctionEndpointSummary"}
-	i_FunctionEndpointSummaryList      = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FunctionEndpointSummaryList"}
-	i_FunctionName                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FunctionName"}
-	iFunctionRevisionSummary           = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FunctionRevisionSummary"}
-	i_FunctionRevisionSummaryList      = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FunctionRevisionSummaryList"}
-	iFunctionState                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FunctionState"}
-	iFunctionSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FunctionSummary"}
-	i_FunctionSummaryList              = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "FunctionSummaryList"}
-	iInternalServerException           = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "InternalServerException"}
-	i_KmsKeyArn                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "KmsKeyArn"}
-	iLoggingConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "LoggingConfig"}
-	i_MaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "MaxResults"}
-	i_NextToken                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "NextToken"}
-	i_PolicyRevisionId                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "PolicyRevisionId"}
-	i_Region                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "Region"}
-	iRegionalEndpoint                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RegionalEndpoint"}
-	i_RegionalEndpoints                = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RegionalEndpoints"}
-	i_RegionList                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RegionList"}
-	i_ResourceArn                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ResourceArn"}
-	iResourceNotFoundException         = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ResourceNotFoundException"}
-	i_ResourcePolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ResourcePolicy"}
-	i_RevisionArn                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RevisionArn"}
-	iRevisionConfig                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RevisionConfig"}
-	iRevisionError                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RevisionError"}
-	i_RevisionErrors                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RevisionErrors"}
-	i_RevisionId                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RevisionId"}
-	iRevisionState                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RevisionState"}
-	iRevisionWeight                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RevisionWeight"}
-	i_RevisionWeightList               = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RevisionWeightList"}
-	i_RoleArn                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RoleArn"}
-	iRuntimeConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "RuntimeConfig"}
-	iS3Object                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "S3Object"}
-	iScalingConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ScalingConfig"}
-	iServiceConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ServiceConfig"}
-	iServiceQuotaExceededException     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ServiceQuotaExceededException"}
-	iSystemLogLevel                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "SystemLogLevel"}
-	i_TagKey                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "TagKey"}
-	i_TagKeyList                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "TagKeyList"}
-	i_Tags                             = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "Tags"}
-	iTelemetryConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "TelemetryConfig"}
-	iThrottleConfig                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ThrottleConfig"}
-	iThrottlingException               = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ThrottlingException"}
-	iValidationException               = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ValidationException"}
-	iCreateWebFunctionEndpointRequest  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "CreateWebFunctionEndpointRequest"}
-	iCreateWebFunctionEndpointResponse = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "CreateWebFunctionEndpointResponse"}
-	iCreateWebFunctionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "CreateWebFunctionRequest"}
-	iCreateWebFunctionResponse         = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "CreateWebFunctionResponse"}
-	iCreateWebFunctionRevisionRequest  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "CreateWebFunctionRevisionRequest"}
-	iCreateWebFunctionRevisionResponse = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "CreateWebFunctionRevisionResponse"}
-	iDeleteResourcePolicyRequest       = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "DeleteResourcePolicyRequest"}
-	iDeleteWebFunctionEndpointRequest  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "DeleteWebFunctionEndpointRequest"}
-	iDeleteWebFunctionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "DeleteWebFunctionRequest"}
-	iDeleteWebFunctionRevisionRequest  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "DeleteWebFunctionRevisionRequest"}
-	iGetResourcePolicyRequest          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetResourcePolicyRequest"}
-	iGetResourcePolicyResponse         = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetResourcePolicyResponse"}
-	iGetWebAccountSettingsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebAccountSettingsRequest"}
-	iGetWebAccountSettingsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebAccountSettingsResponse"}
-	iGetWebFunctionEndpointRequest     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebFunctionEndpointRequest"}
-	iGetWebFunctionEndpointResponse    = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebFunctionEndpointResponse"}
-	iGetWebFunctionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebFunctionRequest"}
-	iGetWebFunctionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebFunctionResponse"}
-	iGetWebFunctionRevisionRequest     = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebFunctionRevisionRequest"}
-	iGetWebFunctionRevisionResponse    = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "GetWebFunctionRevisionResponse"}
-	iListTagsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListTagsRequest"}
-	iListTagsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListTagsResponse"}
-	iListWebFunctionEndpointsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListWebFunctionEndpointsRequest"}
-	iListWebFunctionEndpointsResponse  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListWebFunctionEndpointsResponse"}
-	iListWebFunctionRevisionsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListWebFunctionRevisionsRequest"}
-	iListWebFunctionRevisionsResponse  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListWebFunctionRevisionsResponse"}
-	iListWebFunctionsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListWebFunctionsRequest"}
-	iListWebFunctionsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "ListWebFunctionsResponse"}
-	iPutResourcePolicyRequest          = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "PutResourcePolicyRequest"}
-	iPutResourcePolicyResponse         = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "PutResourcePolicyResponse"}
-	iTagResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "TagResourceRequest"}
-	iUntagResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "UntagResourceRequest"}
-	iUpdateWebFunctionEndpointRequest  = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "UpdateWebFunctionEndpointRequest"}
-	iUpdateWebFunctionEndpointResponse = smithy.ShapeName{Namespace: "com.amazonaws.lambdaweb", Name: "UpdateWebFunctionEndpointResponse"}
-	pString                            = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pUnit                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eQl7n,
+	eysHC,
+	ejR40,
+	e3kzo,
+	ewO3v,
+	e14Fg,
+	eTuG9,
+	ebnaL,
+	eskji,
+	eclF0,
+	ewA3F,
+	e2GAz,
+	eBNHD,
+	eZnRO,
+	edspT,
+	ePoMY,
+	eoTjO,
+	eTF9d,
+	edZFM,
+	erbi9,
+	eXaVM,
+	erhKV, eeVOu,
+	ewrFZ, eCca5, eW7gW, eU5X6, ennMm,
+	e9kBX, eHl4K,
+	euaYF, e2BUW, e7H5l, ekTGd, eg4wV, ee3xZ, eExlx,
+	eoJTG, emuNY, enVEz,
+	edA5V, ep1Y2, evRxH,
+	eFiMK, eLMao, eTmH1,
+	ej5Uh, e9HnZ,
+	erXRE, eXdI4, euFRI, erLQn,
+	eQBxG,
+	eaKgY,
+	evlIr,
+	ezeE9,
+	eD4Je, eS5kI, eQKwi, eznWM, eiv6P, eArIR, eWStp, e3cuP, eoHjz,
+	e4cgJ,
+	e8Khp, eOLFk, eulNc, eJiIo, ezI0L,
+	eRWh6, eQr1i, emzIw, eZ5ta,
+	ekC9f, eRRwK, eVKmq, eAMv0,
+	efwZK, elIut, eXpMg,
+	eq2Rq, e8uYa, eZYjm,
+	eWXeG, eYLE4,
+	ePBpc, e4atd,
+	eU4ni,
+	eTp7J, e3Z6U, eFPKk, eO9DN, e8BcV, emKxA, ea5F2, eNiey, eSRL3, e9u3n, eLf7j, eQ25N, eGs8y, evYAE, eZExC, eQpyi, eiizP, ehSGc,
+	elSBC, eyrVT,
+	emp1b,
+	e6M8h, ezgWE, eQB68, extBR, eyS3L, eEC1E, ef9IR,
+	eKOCo, er54p,
+	eMZT4, ebxTs, e851y, e28zm, ebf7x,
+	eKQ4S, eW6i8, eOj1h, eHlf7, ezXFf, ep3Qa, eMBdl,
+	eAGnj, ewiCo,
+	ew1MU, eFXmQ,
+	eNyb9,
+	eghOS, eDE2n, eQO8s, e1E7H,
+	eXYwW,
+	eEW8R,
+	evNMf,
+	esvEb,
+	evqGf, eYAgD, e6VFd, eX9Kj, e9XqF, ezqcH, eJlx2, ew5dv, eZAt1, eXbSA,
+	ezZBU, e2Asu, evMaz,
+	esdQy, eUvp0,
+	eL3Ec,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eWtiW,
+	eh3IX,
+	e2gpm, eoQZf, edXiH, ea6wz, enJbL,
+	eGmkz, e4Gxp, ePkrd, eFxnf,
+	eFTnF, edxdi,
+	ea6l8,
+	eA311, eBs6M, e62Wt, eNaAK,
+	eCGQz, eHjGJ, eEvII,
+	e9P9l, elbKa,
+	eRsV6,
+	e8FF1, e1ikq,
+	e7fW7, exeV0, eo953, eRlpo,
+	etXfi, eysUL,
+	egLy3, evoLU, ecZew, esYbt, efQtm, eSa8U, eJdiv,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eDsGj, enKUP, eOSrm, eaFYL,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eQ1EB, e6sDi,
+	earfY, e4zXH,
+	eOkKV, eJb8b, ezMF9, e5seQ, egRGk,
+	eOfYK, eCVAt,
+	ey4CB, eMjuY, ek4ct, eKnRA, eEiX3, eyfFP, eS8dL, edTFA, eYIcN, ezjOm, evVnh,
+	eW3EM, eWZTJ, e2WRy, ekNMm, eqwfA, eERXc, ektkh, e0Ps1, emQw2, eqrYC, etQOz, ehZcF, ePDlL, erujG, eT72D, elOtt, e2CF2, eH3by, e4EIt, eqQGD,
+	eF7EK, e3lL2, eACEP, eI22d, eCmbs,
+	e2sII, eSKiS, exrG9, erVi8, edBgG, enWb4, eEuFr, eL8YT, eltAq, e4Ery,
+	eoG2s, eAXT9, epozf, et5k6, e6Q2u, ePm9U,
+	eCell, e6G8b, eXMm5, edBBc, ewp9G, eltn4, ebFXh, esBzF, evLVI, eg1QB, edqmE, eivXq,
+	egsIJ, ep5ii, eOG1C,
+	eDd6j, e7ACP, espe0,
+	ez9Ah, eHlgS,
+	eKTFB, euKMS, epgZ0,
+	eibBv, eIDZi,
+	ePhhM, etU0A, eiCkw,
+	eOXpu,
+	eRGi4, ep1fx, esj82,
+	e9t2t, eRHft, e6q74,
+	e80RB, eWzXb, eYPTG, eh7PK, eGSjA, ejXEw, eh3uC, ep360, emwtG, eQUBQ, e3GCJ, edcj1, ewpuG, eQcaI, eUz4S, euIzU, eSwiw, eBWBi, e3vtR, eaXHe,
+	ea4M3, eg99Y,
+	e19He, eu7gz, etaBR, en8OL, eQSk9, eijkN, exHxV,
+	ePRMw, eMF2e, ek8v5,
+	ePSDe, ezi1B, eWbCd, eG9U2, e0aIt, eUOtH, e6VvM, eatBu, eVYN2, e1nzm, ebLUk, ezH0d,
+	epODk, ecFfJ,
+	exbUj, eUBBq,
+	eyV3Z, epNnC, e1aNw, epCFz, eMezU,
+	ePz7Y, eLHyk, ebZzb,
+	e75i5, eY1da, eog53, eflxc, eeLNk,
+	exPPn, ei0ox, eOCBh,
+	eGmtR, e9lt9, e6fZN, e55Dp,
+	eH9u0, eSw8x, eaYPg,
+	ehSGw, eBh2c, eVtAo, ew0JH,
+	eV188, eUf1w, edJRG,
+	eHpCO, eWsds, eTwZT,
+	eHL0K, egBAf, e38Ee,
+	e7tfR, eE0Wv, eIfzU, efydQ, eBwhb, e34Dg, e2FXL, e4iXS, eA7LM,
+	e5wCR, eMxjI, eAFLM, eq7U7, eOMXM, eC1oU, efebK, erNex, et2m7, eMqyP, e0E1U, eCfzA, e1jky, eGItG, ekh0p, eDSVy, esPlj, eD4q6, eSRiY, ej0Xn smithy.SchemaExtensions
+
+var iQl7n = n("CreateWebFunction")
+var iysHC = n("CreateWebFunctionEndpoint")
+var ijR40 = n("CreateWebFunctionRevision")
+var i3kzo = n("DeleteResourcePolicy")
+var iwO3v = n("DeleteWebFunction")
+var i14Fg = n("DeleteWebFunctionEndpoint")
+var iTuG9 = n("DeleteWebFunctionRevision")
+var ibnaL = n("GetResourcePolicy")
+var iskji = n("GetWebAccountSettings")
+var iclF0 = n("GetWebFunction")
+var iwA3F = n("GetWebFunctionEndpoint")
+var i2GAz = n("GetWebFunctionRevision")
+var iBNHD = n("ListTags")
+var iZnRO = n("ListWebFunctionEndpoints")
+var idspT = n("ListWebFunctionRevisions")
+var iPoMY = n("ListWebFunctions")
+var ioTjO = n("PutResourcePolicy")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var irbi9 = n("UpdateWebFunctionEndpoint")
+var iXaVM = n("LambdaWeb")
+var irhKV = n("AccessDeniedException")
+var iwrFZ = n("AccountQuotas")
+var i9kBX = n("AccountUsage")
+var iuaYF = n("ApplicationLogLevel")
+var ioJTG = n("AuthType")
+var idA5V = n("AutoDeploymentMode")
+var iFiMK = n("BuildConfig")
+var ij5Uh = n("CodeConfig")
+var irXRE = n("ConflictException")
+var iQBxG = n("DateTime")
+var iaKgY = n("Description")
+var ivlIr = n("DomainName")
+var izeE9 = n("EndpointArn")
+var iD4Je = n("EndpointConfig")
+var i4cgJ = n("EndpointName")
+var i8Khp = n("EndpointState")
+var iRWh6 = n("EndpointType")
+var ikC9f = n("EndpointUpdateStatus")
+var ifwZK = n("EnvironmentVariables")
+var iq2Rq = n("Filter")
+var iWXeG = n("FilterList")
+var iPBpc = n("FilterValueList")
+var iU4ni = n("FunctionArn")
+var iTp7J = n("FunctionEndpointSummary")
+var ilSBC = n("FunctionEndpointSummaryList")
+var imp1b = n("FunctionName")
+var i6M8h = n("FunctionRevisionSummary")
+var iKOCo = n("FunctionRevisionSummaryList")
+var iMZT4 = n("FunctionState")
+var iKQ4S = n("FunctionSummary")
+var iAGnj = n("FunctionSummaryList")
+var iw1MU = n("InternalServerException")
+var iNyb9 = n("KmsKeyArn")
+var ighOS = n("LoggingConfig")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var ivNMf = n("PolicyRevisionId")
+var isvEb = n("Region")
+var ivqGf = n("RegionalEndpoint")
+var izZBU = n("RegionalEndpoints")
+var isdQy = n("RegionList")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var iWtiW = n("ResourcePolicy")
+var ih3IX = n("RevisionArn")
+var i2gpm = n("RevisionConfig")
+var iGmkz = n("RevisionError")
+var iFTnF = n("RevisionErrors")
+var ia6l8 = n("RevisionId")
+var iA311 = n("RevisionState")
+var iCGQz = n("RevisionWeight")
+var i9P9l = n("RevisionWeightList")
+var iRsV6 = n("RoleArn")
+var i8FF1 = n("RuntimeConfig")
+var i7fW7 = n("S3Object")
+var itXfi = n("ScalingConfig")
+var igLy3 = n("ServiceConfig")
+var i0a0b = n("ServiceQuotaExceededException")
+var iDsGj = n("SystemLogLevel")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iQ1EB = n("TelemetryConfig")
+var iarfY = n("ThrottleConfig")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iy4CB = n("CreateWebFunctionEndpointRequest")
+var iW3EM = n("CreateWebFunctionEndpointResponse")
+var iF7EK = n("CreateWebFunctionRequest")
+var i2sII = n("CreateWebFunctionResponse")
+var ioG2s = n("CreateWebFunctionRevisionRequest")
+var iCell = n("CreateWebFunctionRevisionResponse")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var iDd6j = n("DeleteWebFunctionEndpointRequest")
+var iz9Ah = n("DeleteWebFunctionRequest")
+var iKTFB = n("DeleteWebFunctionRevisionRequest")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var iOXpu = n("GetWebAccountSettingsRequest")
+var iRGi4 = n("GetWebAccountSettingsResponse")
+var i9t2t = n("GetWebFunctionEndpointRequest")
+var i80RB = n("GetWebFunctionEndpointResponse")
+var ia4M3 = n("GetWebFunctionRequest")
+var i19He = n("GetWebFunctionResponse")
+var iPRMw = n("GetWebFunctionRevisionRequest")
+var iPSDe = n("GetWebFunctionRevisionResponse")
+var ipODk = n("ListTagsRequest")
+var ixbUj = n("ListTagsResponse")
+var iyV3Z = n("ListWebFunctionEndpointsRequest")
+var iPz7Y = n("ListWebFunctionEndpointsResponse")
+var i75i5 = n("ListWebFunctionRevisionsRequest")
+var ixPPn = n("ListWebFunctionRevisionsResponse")
+var iGmtR = n("ListWebFunctionsRequest")
+var iH9u0 = n("ListWebFunctionsResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var i7tfR = n("UpdateWebFunctionEndpointRequest")
+var i5wCR = n("UpdateWebFunctionEndpointResponse")
+var pString = p("String")
+var pInteger = p("Integer")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/2025-03-07/web-functions",
 	Code: 202}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/2025-03-07/web-functions/{functionName}/endpoints",
 	Code: 202}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2025-03-07/web-functions/{functionName}/revisions",
 	Code: 202}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2025-03-07/resource-policy/{resourceArn}",
-	Code: 204}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2025-03-07/web-functions/{functionName}",
+	URI:  "/2025-03-07/resource-policy/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2025-03-07/web-functions/{functionName}/endpoints/{endpointName}",
+	URI:  "/2025-03-07/web-functions/{functionName}",
 	Code: 204}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2025-03-07/web-functions/{functionName}/endpoints/{endpointName}",
+	Code: 204}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2025-03-07/web-functions/{functionName}/revisions/{revisionId}",
 	Code: 204}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-03-07/resource-policy/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-03-07/web-account-settings",
+	URI:  "/2025-03-07/resource-policy/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-03-07/web-functions/{functionName}",
+	URI:  "/2025-03-07/web-account-settings",
 	Code: 200}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-03-07/web-functions/{functionName}/endpoints/{endpointName}",
+	URI:  "/2025-03-07/web-functions/{functionName}",
 	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-03-07/web-functions/{functionName}/revisions/{revisionId}",
+	URI:  "/2025-03-07/web-functions/{functionName}/endpoints/{endpointName}",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-03-07/tags/{resource}",
+	URI:  "/2025-03-07/web-functions/{functionName}/revisions/{revisionId}",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-03-07/web-functions/{functionName}/list-endpoints",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-03-07/tags/{resource}",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-03-07/web-functions/{functionName}/list-revisions",
+	URI:  "/2025-03-07/web-functions/{functionName}/list-endpoints",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-03-07/web-functions/{functionName}/list-revisions",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2025-03-07/web-functions",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/2025-03-07/resource-policy/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2025-03-07/tags/{resource}",
 	Code: 204}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2025-03-07/tags/{resource}",
 	Code: 204}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/2025-03-07/web-functions/{functionName}/endpoints/{endpointName}",
 	Code: 202}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RevisionId"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "Policy"}}, DirectMask: 0x1}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "RevisionId"}}, DirectMask: 0x1}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "Tags"}}, DirectMask: 0x1}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RevisionId"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "Policy"}}, DirectMask: 0x1}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "RevisionId"}}, DirectMask: 0x1}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "Tags"}}, DirectMask: 0x1}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccountQuotas = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountQuotas_maxTotalArmVCpus, &sAccountQuotas_maxTotalRateLimit, &sAccountQuotas_maxRevisionsPerFunction, &sAccountQuotas_maxEndpointsPerFunction}}
-var mAccountUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountUsage_functionCount}}
-var mApplicationLogLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationLogLevel_TRACE, &sApplicationLogLevel_DEBUG, &sApplicationLogLevel_INFO, &sApplicationLogLevel_WARN, &sApplicationLogLevel_ERROR, &sApplicationLogLevel_FATAL}}
-var mAuthType = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthType_APPLICATION_MANAGED, &sAuthType_IAM_AUTH}}
-var mAutoDeploymentMode = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoDeploymentMode_LATEST_REVISION, &sAutoDeploymentMode_DISABLED}}
-var mBuildConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildConfig_codeConfig, &sBuildConfig_runtimeConfig}}
-var mCodeConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeConfig_s3Object}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mEndpointConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointConfig_endpointName, &sEndpointConfig_description, &sEndpointConfig_endpointType, &sEndpointConfig_authType, &sEndpointConfig_autoDeploymentMode, &sEndpointConfig_regions, &sEndpointConfig_scalingConfig, &sEndpointConfig_throttleConfig}}
-var mEndpointState = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointState_PENDING, &sEndpointState_ACTIVE, &sEndpointState_FAILED, &sEndpointState_DELETING}}
-var mEndpointType = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointType_HOME_REGION, &sEndpointType_MULTI_REGION, &sEndpointType_PER_REGION}}
-var mEndpointUpdateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointUpdateStatus_IN_PROGRESS, &sEndpointUpdateStatus_SUCCESSFUL, &sEndpointUpdateStatus_FAILED}}
-var m_EnvironmentVariables = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentVariables_key, &s_EnvironmentVariables_value}}
-var mFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilter_name, &sFilter_values}}
-var m_FilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterList_member}}
-var m_FilterValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterValueList_member}}
-var mFunctionEndpointSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFunctionEndpointSummary_endpointArn, &sFunctionEndpointSummary_endpointName, &sFunctionEndpointSummary_description, &sFunctionEndpointSummary_endpointType, &sFunctionEndpointSummary_domainName, &sFunctionEndpointSummary_authType, &sFunctionEndpointSummary_autoDeploymentMode, &sFunctionEndpointSummary_revisionWeights, &sFunctionEndpointSummary_regions, &sFunctionEndpointSummary_scalingConfig, &sFunctionEndpointSummary_throttleConfig, &sFunctionEndpointSummary_state, &sFunctionEndpointSummary_stateReason, &sFunctionEndpointSummary_updateStatus, &sFunctionEndpointSummary_updateStatusReason, &sFunctionEndpointSummary_createdAt, &sFunctionEndpointSummary_updatedAt}, Hash: &hFunctionEndpointSummary}
-var m_FunctionEndpointSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FunctionEndpointSummaryList_member}}
-var mFunctionRevisionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFunctionRevisionSummary_revisionArn, &sFunctionRevisionSummary_revisionId, &sFunctionRevisionSummary_description, &sFunctionRevisionSummary_state, &sFunctionRevisionSummary_stateReason, &sFunctionRevisionSummary_createdAt}}
-var m_FunctionRevisionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FunctionRevisionSummaryList_member}}
-var mFunctionState = smithy.SchemaMembers{List: []*smithy.Schema{&sFunctionState_PENDING, &sFunctionState_ACTIVE, &sFunctionState_FAILED, &sFunctionState_DELETING}}
-var mFunctionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFunctionSummary_functionName, &sFunctionSummary_functionArn, &sFunctionSummary_state, &sFunctionSummary_stateReason, &sFunctionSummary_createdAt, &sFunctionSummary_updatedAt}}
-var m_FunctionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FunctionSummaryList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLoggingConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sLoggingConfig_logGroup, &sLoggingConfig_applicationLogLevel, &sLoggingConfig_systemLogLevel}}
-var mRegionalEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionalEndpoint_domainName, &sRegionalEndpoint_authType, &sRegionalEndpoint_revisionWeights, &sRegionalEndpoint_scalingConfig, &sRegionalEndpoint_throttleConfig, &sRegionalEndpoint_state, &sRegionalEndpoint_stateReason, &sRegionalEndpoint_updateStatus, &sRegionalEndpoint_updateStatusReason}, Hash: &hRegionalEndpoint}
-var m_RegionalEndpoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionalEndpoints_key, &s_RegionalEndpoints_value}}
-var m_RegionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mRevisionConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sRevisionConfig_description, &sRevisionConfig_kmsKeyArn, &sRevisionConfig_buildConfig, &sRevisionConfig_serviceConfig}}
-var mRevisionError = smithy.SchemaMembers{List: []*smithy.Schema{&sRevisionError_attribute, &sRevisionError_errorCode, &sRevisionError_errorMessage}}
-var m_RevisionErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevisionErrors_member}}
-var mRevisionState = smithy.SchemaMembers{List: []*smithy.Schema{&sRevisionState_PENDING, &sRevisionState_ACTIVE, &sRevisionState_FAILED}}
-var mRevisionWeight = smithy.SchemaMembers{List: []*smithy.Schema{&sRevisionWeight_revisionId, &sRevisionWeight_weight}}
-var m_RevisionWeightList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevisionWeightList_member}}
-var mRuntimeConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeConfig_runtime}}
-var mS3Object = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Object_bucket, &sS3Object_key, &sS3Object_versionId}}
-var mScalingConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingConfig_maxEnvironments}}
-var mServiceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceConfig_executionRoleArn, &sServiceConfig_timeoutSeconds, &sServiceConfig_egressNetworkConnectorArn, &sServiceConfig_maxConcurrencyPerEnvironment, &sServiceConfig_environmentVariables, &sServiceConfig_telemetryConfig}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mSystemLogLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemLogLevel_DEBUG, &sSystemLogLevel_INFO, &sSystemLogLevel_WARN}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mTelemetryConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sTelemetryConfig_loggingConfig}}
-var mThrottleConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottleConfig_rateLimit}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateWebFunctionEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebFunctionEndpointRequest_functionName, &sCreateWebFunctionEndpointRequest_endpointName, &sCreateWebFunctionEndpointRequest_description, &sCreateWebFunctionEndpointRequest_endpointType, &sCreateWebFunctionEndpointRequest_authType, &sCreateWebFunctionEndpointRequest_autoDeploymentMode, &sCreateWebFunctionEndpointRequest_revisionWeights, &sCreateWebFunctionEndpointRequest_regions, &sCreateWebFunctionEndpointRequest_scalingConfig, &sCreateWebFunctionEndpointRequest_throttleConfig}, Hash: &hCreateWebFunctionEndpointRequest}
-var mCreateWebFunctionEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebFunctionEndpointResponse_functionArn, &sCreateWebFunctionEndpointResponse_endpointArn, &sCreateWebFunctionEndpointResponse_endpointName, &sCreateWebFunctionEndpointResponse_description, &sCreateWebFunctionEndpointResponse_endpointType, &sCreateWebFunctionEndpointResponse_domainName, &sCreateWebFunctionEndpointResponse_authType, &sCreateWebFunctionEndpointResponse_autoDeploymentMode, &sCreateWebFunctionEndpointResponse_revisionWeights, &sCreateWebFunctionEndpointResponse_regions, &sCreateWebFunctionEndpointResponse_scalingConfig, &sCreateWebFunctionEndpointResponse_throttleConfig, &sCreateWebFunctionEndpointResponse_state, &sCreateWebFunctionEndpointResponse_stateReason, &sCreateWebFunctionEndpointResponse_updateStatus, &sCreateWebFunctionEndpointResponse_updateStatusReason, &sCreateWebFunctionEndpointResponse_regionalEndpoints, &sCreateWebFunctionEndpointResponse_createdAt, &sCreateWebFunctionEndpointResponse_updatedAt}, Hash: &hCreateWebFunctionEndpointResponse}
-var mCreateWebFunctionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebFunctionRequest_functionName, &sCreateWebFunctionRequest_revisionConfig, &sCreateWebFunctionRequest_endpointConfig, &sCreateWebFunctionRequest_tags}}
-var mCreateWebFunctionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebFunctionResponse_functionName, &sCreateWebFunctionResponse_functionArn, &sCreateWebFunctionResponse_state, &sCreateWebFunctionResponse_stateReason, &sCreateWebFunctionResponse_createdAt, &sCreateWebFunctionResponse_updatedAt, &sCreateWebFunctionResponse_revision, &sCreateWebFunctionResponse_endpoint, &sCreateWebFunctionResponse_tags}, Hash: &hCreateWebFunctionResponse}
-var mCreateWebFunctionRevisionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebFunctionRevisionRequest_functionName, &sCreateWebFunctionRevisionRequest_description, &sCreateWebFunctionRevisionRequest_kmsKeyArn, &sCreateWebFunctionRevisionRequest_buildConfig, &sCreateWebFunctionRevisionRequest_serviceConfig}}
-var mCreateWebFunctionRevisionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebFunctionRevisionResponse_functionArn, &sCreateWebFunctionRevisionResponse_revisionArn, &sCreateWebFunctionRevisionResponse_revisionId, &sCreateWebFunctionRevisionResponse_description, &sCreateWebFunctionRevisionResponse_kmsKeyArn, &sCreateWebFunctionRevisionResponse_buildConfig, &sCreateWebFunctionRevisionResponse_serviceConfig, &sCreateWebFunctionRevisionResponse_state, &sCreateWebFunctionRevisionResponse_stateReason, &sCreateWebFunctionRevisionResponse_errors, &sCreateWebFunctionRevisionResponse_createdAt}, Hash: &hCreateWebFunctionRevisionResponse}
-var mDeleteResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyRequest_resourceArn, &sDeleteResourcePolicyRequest_revisionId}}
-var mDeleteWebFunctionEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWebFunctionEndpointRequest_functionName, &sDeleteWebFunctionEndpointRequest_endpointName}}
-var mDeleteWebFunctionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWebFunctionRequest_functionName}}
-var mDeleteWebFunctionRevisionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWebFunctionRevisionRequest_functionName, &sDeleteWebFunctionRevisionRequest_revisionId}}
-var mGetResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyRequest_resourceArn}}
-var mGetResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyResponse_policy, &sGetResourcePolicyResponse_revisionId}}
-var mGetWebAccountSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebAccountSettingsResponse_accountQuotas, &sGetWebAccountSettingsResponse_accountUsage}}
-var mGetWebFunctionEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebFunctionEndpointRequest_functionName, &sGetWebFunctionEndpointRequest_endpointName}}
-var mGetWebFunctionEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebFunctionEndpointResponse_functionArn, &sGetWebFunctionEndpointResponse_endpointArn, &sGetWebFunctionEndpointResponse_endpointName, &sGetWebFunctionEndpointResponse_description, &sGetWebFunctionEndpointResponse_endpointType, &sGetWebFunctionEndpointResponse_domainName, &sGetWebFunctionEndpointResponse_authType, &sGetWebFunctionEndpointResponse_autoDeploymentMode, &sGetWebFunctionEndpointResponse_revisionWeights, &sGetWebFunctionEndpointResponse_regions, &sGetWebFunctionEndpointResponse_scalingConfig, &sGetWebFunctionEndpointResponse_throttleConfig, &sGetWebFunctionEndpointResponse_state, &sGetWebFunctionEndpointResponse_stateReason, &sGetWebFunctionEndpointResponse_updateStatus, &sGetWebFunctionEndpointResponse_updateStatusReason, &sGetWebFunctionEndpointResponse_regionalEndpoints, &sGetWebFunctionEndpointResponse_createdAt, &sGetWebFunctionEndpointResponse_updatedAt}, Hash: &hGetWebFunctionEndpointResponse}
-var mGetWebFunctionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebFunctionRequest_functionName}}
-var mGetWebFunctionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebFunctionResponse_functionName, &sGetWebFunctionResponse_functionArn, &sGetWebFunctionResponse_state, &sGetWebFunctionResponse_stateReason, &sGetWebFunctionResponse_createdAt, &sGetWebFunctionResponse_updatedAt}}
-var mGetWebFunctionRevisionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebFunctionRevisionRequest_functionName, &sGetWebFunctionRevisionRequest_revisionId}}
-var mGetWebFunctionRevisionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebFunctionRevisionResponse_functionArn, &sGetWebFunctionRevisionResponse_revisionArn, &sGetWebFunctionRevisionResponse_revisionId, &sGetWebFunctionRevisionResponse_description, &sGetWebFunctionRevisionResponse_kmsKeyArn, &sGetWebFunctionRevisionResponse_buildConfig, &sGetWebFunctionRevisionResponse_serviceConfig, &sGetWebFunctionRevisionResponse_state, &sGetWebFunctionRevisionResponse_stateReason, &sGetWebFunctionRevisionResponse_errors, &sGetWebFunctionRevisionResponse_createdAt}, Hash: &hGetWebFunctionRevisionResponse}
-var mListTagsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsRequest_resource}}
-var mListTagsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsResponse_tags}}
-var mListWebFunctionEndpointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWebFunctionEndpointsRequest_functionName, &sListWebFunctionEndpointsRequest_filters, &sListWebFunctionEndpointsRequest_maxResults, &sListWebFunctionEndpointsRequest_nextToken}}
-var mListWebFunctionEndpointsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWebFunctionEndpointsResponse_endpoints, &sListWebFunctionEndpointsResponse_nextToken}}
-var mListWebFunctionRevisionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWebFunctionRevisionsRequest_functionName, &sListWebFunctionRevisionsRequest_filters, &sListWebFunctionRevisionsRequest_maxResults, &sListWebFunctionRevisionsRequest_nextToken}}
-var mListWebFunctionRevisionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWebFunctionRevisionsResponse_revisions, &sListWebFunctionRevisionsResponse_nextToken}}
-var mListWebFunctionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWebFunctionsRequest_filters, &sListWebFunctionsRequest_maxResults, &sListWebFunctionsRequest_nextToken}}
-var mListWebFunctionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWebFunctionsResponse_functions, &sListWebFunctionsResponse_nextToken}}
-var mPutResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyRequest_resourceArn, &sPutResourcePolicyRequest_policy, &sPutResourcePolicyRequest_revisionId}}
-var mPutResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyResponse_policy, &sPutResourcePolicyResponse_revisionId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resource, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resource, &sUntagResourceRequest_tagKeys}}
-var mUpdateWebFunctionEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWebFunctionEndpointRequest_functionName, &sUpdateWebFunctionEndpointRequest_endpointName, &sUpdateWebFunctionEndpointRequest_description, &sUpdateWebFunctionEndpointRequest_authType, &sUpdateWebFunctionEndpointRequest_autoDeploymentMode, &sUpdateWebFunctionEndpointRequest_revisionWeights, &sUpdateWebFunctionEndpointRequest_scalingConfig, &sUpdateWebFunctionEndpointRequest_throttleConfig}}
-var mUpdateWebFunctionEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWebFunctionEndpointResponse_functionArn, &sUpdateWebFunctionEndpointResponse_endpointArn, &sUpdateWebFunctionEndpointResponse_endpointName, &sUpdateWebFunctionEndpointResponse_description, &sUpdateWebFunctionEndpointResponse_endpointType, &sUpdateWebFunctionEndpointResponse_domainName, &sUpdateWebFunctionEndpointResponse_authType, &sUpdateWebFunctionEndpointResponse_autoDeploymentMode, &sUpdateWebFunctionEndpointResponse_revisionWeights, &sUpdateWebFunctionEndpointResponse_regions, &sUpdateWebFunctionEndpointResponse_scalingConfig, &sUpdateWebFunctionEndpointResponse_throttleConfig, &sUpdateWebFunctionEndpointResponse_state, &sUpdateWebFunctionEndpointResponse_stateReason, &sUpdateWebFunctionEndpointResponse_updateStatus, &sUpdateWebFunctionEndpointResponse_updateStatusReason, &sUpdateWebFunctionEndpointResponse_regionalEndpoints, &sUpdateWebFunctionEndpointResponse_createdAt, &sUpdateWebFunctionEndpointResponse_updatedAt}, Hash: &hUpdateWebFunctionEndpointResponse}
+var mrhKV = l(&seVOu)
+var mwrFZ = l(&sCca5, &sW7gW, &sU5X6, &snnMm)
+var m9kBX = l(&sHl4K)
+var muaYF = l(&s2BUW, &s7H5l, &skTGd, &sg4wV, &se3xZ, &sExlx)
+var moJTG = l(&smuNY, &snVEz)
+var mdA5V = l(&sp1Y2, &svRxH)
+var mFiMK = l(&sLMao, &sTmH1)
+var mj5Uh = l(&s9HnZ)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mD4Je = l(&sS5kI, &sQKwi, &sznWM, &siv6P, &sArIR, &sWStp, &s3cuP, &soHjz)
+var m8Khp = l(&sOLFk, &sulNc, &sJiIo, &szI0L)
+var mRWh6 = l(&sQr1i, &smzIw, &sZ5ta)
+var mkC9f = l(&sRRwK, &sVKmq, &sAMv0)
+var mfwZK = l(&slIut, &sXpMg)
+var mq2Rq = l(&s8uYa, &sZYjm)
+var mWXeG = l(&sYLE4)
+var mPBpc = l(&s4atd)
+var mTp7J = lh(&hTp7J, &s3Z6U, &sFPKk, &sO9DN, &s8BcV, &smKxA, &sa5F2, &sNiey, &sSRL3, &s9u3n, &sLf7j, &sQ25N, &sGs8y, &svYAE, &sZExC, &sQpyi, &siizP, &shSGc)
+var mlSBC = l(&syrVT)
+var m6M8h = l(&szgWE, &sQB68, &sxtBR, &syS3L, &sEC1E, &sf9IR)
+var mKOCo = l(&sr54p)
+var mMZT4 = l(&sbxTs, &s851y, &s28zm, &sbf7x)
+var mKQ4S = l(&sW6i8, &sOj1h, &sHlf7, &szXFf, &sp3Qa, &sMBdl)
+var mAGnj = l(&swiCo)
+var mw1MU = l(&sFXmQ)
+var mghOS = l(&sDE2n, &sQO8s, &s1E7H)
+var mvqGf = lh(&hvqGf, &sYAgD, &s6VFd, &sX9Kj, &s9XqF, &szqcH, &sJlx2, &sw5dv, &sZAt1, &sXbSA)
+var mzZBU = l(&s2Asu, &svMaz)
+var msdQy = l(&sUvp0)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m2gpm = l(&soQZf, &sdXiH, &sa6wz, &snJbL)
+var mGmkz = l(&s4Gxp, &sPkrd, &sFxnf)
+var mFTnF = l(&sdxdi)
+var mA311 = l(&sBs6M, &s62Wt, &sNaAK)
+var mCGQz = l(&sHjGJ, &sEvII)
+var m9P9l = l(&slbKa)
+var m8FF1 = l(&s1ikq)
+var m7fW7 = l(&sxeV0, &so953, &sRlpo)
+var mtXfi = l(&sysUL)
+var mgLy3 = l(&svoLU, &scZew, &ssYbt, &sfQtm, &sSa8U, &sJdiv)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mDsGj = l(&snKUP, &sOSrm, &saFYL)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mQ1EB = l(&s6sDi)
+var marfY = l(&s4zXH)
+var mOkKV = l(&sJb8b, &szMF9, &s5seQ, &sgRGk)
+var mOfYK = l(&sCVAt)
+var my4CB = lh(&hy4CB, &sMjuY, &sk4ct, &sKnRA, &sEiX3, &syfFP, &sS8dL, &sdTFA, &sYIcN, &szjOm, &svVnh)
+var mW3EM = lh(&hW3EM, &sWZTJ, &s2WRy, &skNMm, &sqwfA, &sERXc, &sktkh, &s0Ps1, &smQw2, &sqrYC, &stQOz, &shZcF, &sPDlL, &srujG, &sT72D, &slOtt, &s2CF2, &sH3by, &s4EIt, &sqQGD)
+var mF7EK = l(&s3lL2, &sACEP, &sI22d, &sCmbs)
+var m2sII = lh(&h2sII, &sSKiS, &sxrG9, &srVi8, &sdBgG, &snWb4, &sEuFr, &sL8YT, &sltAq, &s4Ery)
+var moG2s = l(&sAXT9, &spozf, &st5k6, &s6Q2u, &sPm9U)
+var mCell = lh(&hCell, &s6G8b, &sXMm5, &sdBBc, &swp9G, &sltn4, &sbFXh, &ssBzF, &svLVI, &sg1QB, &sdqmE, &sivXq)
+var mgsIJ = l(&sp5ii, &sOG1C)
+var mDd6j = l(&s7ACP, &sspe0)
+var mz9Ah = l(&sHlgS)
+var mKTFB = l(&suKMS, &spgZ0)
+var mibBv = l(&sIDZi)
+var mPhhM = l(&stU0A, &siCkw)
+var mRGi4 = l(&sp1fx, &ssj82)
+var m9t2t = l(&sRHft, &s6q74)
+var m80RB = lh(&h80RB, &sWzXb, &sYPTG, &sh7PK, &sGSjA, &sjXEw, &sh3uC, &sp360, &smwtG, &sQUBQ, &s3GCJ, &sdcj1, &swpuG, &sQcaI, &sUz4S, &suIzU, &sSwiw, &sBWBi, &s3vtR, &saXHe)
+var ma4M3 = l(&sg99Y)
+var m19He = l(&su7gz, &staBR, &sn8OL, &sQSk9, &sijkN, &sxHxV)
+var mPRMw = l(&sMF2e, &sk8v5)
+var mPSDe = lh(&hPSDe, &szi1B, &sWbCd, &sG9U2, &s0aIt, &sUOtH, &s6VvM, &satBu, &sVYN2, &s1nzm, &sbLUk, &szH0d)
+var mpODk = l(&scFfJ)
+var mxbUj = l(&sUBBq)
+var myV3Z = l(&spNnC, &s1aNw, &spCFz, &sMezU)
+var mPz7Y = l(&sLHyk, &sbZzb)
+var m75i5 = l(&sY1da, &sog53, &sflxc, &seLNk)
+var mxPPn = l(&si0ox, &sOCBh)
+var mGmtR = l(&s9lt9, &s6fZN, &s55Dp)
+var mH9u0 = l(&sSw8x, &saYPg)
+var mhSGw = l(&sBh2c, &sVtAo, &sw0JH)
+var mV188 = l(&sUf1w, &sdJRG)
+var mHpCO = l(&sWsds, &sTwZT)
+var mHL0K = l(&sgBAf, &s38Ee)
+var m7tfR = l(&sE0Wv, &sIfzU, &sfydQ, &sBwhb, &s34Dg, &s2FXL, &s4iXS, &sA7LM)
+var m5wCR = lh(&h5wCR, &sMxjI, &sAFLM, &sq7U7, &sOMXM, &sC1oU, &sfebK, &srNex, &st2m7, &sMqyP, &s0E1U, &sCfzA, &s1jky, &sGItG, &skh0p, &sDSVy, &ssPlj, &sD4q6, &sSRiY, &sj0Xn)
 
-var hFunctionEndpointSummary = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hTp7J = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 1, 0, 0, 9, 7, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 16, 12, 0, 0, 0, 17, 11, 2, 0, 0, 0, 0, 0, 0, 4, 15, 0, 0, 0, 0, 14, 0,
 	0, 0, 6, 0, 0, 8, 0, 13, 0, 0, 0, 0, 0, 3, 5, 0,
 }}
-var hRegionalEndpoint = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hvqGf = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	5, 0, 0, 0, 0, 0, 0, 0, 0, 9, 4, 0, 0, 0, 8, 0, 0, 0, 2, 0, 0, 3, 0, 7,
 	0, 0, 0, 6, 0, 0, 1, 0,
 }}
-var hCreateWebFunctionEndpointRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hy4CB = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	10, 2, 0, 0, 0, 8, 6, 0, 4, 1, 9, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 7, 0, 0,
 	0, 0, 0, 0, 0, 3, 0, 0,
 }}
-var hCreateWebFunctionEndpointResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hW3EM = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 2, 0, 0, 10, 8, 0, 0, 17, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 18, 13, 0, 0, 0, 19, 12, 3, 0, 0, 0, 0, 0, 0, 5, 16, 0, 0, 0, 0, 15, 0,
 	0, 0, 7, 0, 0, 9, 0, 14, 0, 0, 0, 0, 0, 4, 6, 1,
 }}
-var hCreateWebFunctionResponse = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h2sII = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 1, 3, 0, 0, 0, 0, 0, 2, 6, 0, 0, 0, 0, 7, 0, 8, 5, 0, 0, 4, 0, 0, 0,
 	0, 0, 0, 0, 9, 0, 0, 0,
 }}
-var hCreateWebFunctionRevisionResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hCell = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 7, 0, 0, 0, 9,
 	6, 10, 11, 8, 0, 4, 0, 1,
 }}
-var hGetWebFunctionEndpointResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h80RB = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 2, 0, 0, 10, 8, 0, 0, 17, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 18, 13, 0, 0, 0, 19, 12, 3, 0, 0, 0, 0, 0, 0, 5, 16, 0, 0, 0, 0, 15, 0,
 	0, 0, 7, 0, 0, 9, 0, 14, 0, 0, 0, 0, 0, 4, 6, 1,
 }}
-var hGetWebFunctionRevisionResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hPSDe = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 7, 0, 0, 0, 9,
 	6, 10, 11, 8, 0, 4, 0, 1,
 }}
-var hUpdateWebFunctionEndpointResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h5wCR = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 2, 0, 0, 10, 8, 0, 0, 17, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 18, 13, 0, 0, 0, 19, 12, 3, 0, 0, 0, 0, 0, 0, 5, 16, 0, 0, 0, 0, 15, 0,
 	0, 0, 7, 0, 0, 9, 0, 14, 0, 0, 0, 0, 0, 4, 6, 1,
 }}
 
-var sCreateWebFunction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebFunction, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateWebFunction})
-var sCreateWebFunctionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebFunctionEndpoint, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateWebFunctionEndpoint})
-var sCreateWebFunctionRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebFunctionRevision, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateWebFunctionRevision})
-var sDeleteResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicy, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourcePolicy})
-var sDeleteWebFunction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebFunction, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWebFunction})
-var sDeleteWebFunctionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebFunctionEndpoint, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWebFunctionEndpoint})
-var sDeleteWebFunctionRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebFunctionRevision, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWebFunctionRevision})
-var sGetResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicy, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetResourcePolicy})
-var sGetWebAccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebAccountSettings, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetWebAccountSettings})
-var sGetWebFunction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebFunction, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetWebFunction})
-var sGetWebFunctionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebFunctionEndpoint, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetWebFunctionEndpoint})
-var sGetWebFunctionRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebFunctionRevision, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetWebFunctionRevision})
-var sListTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTags, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListTags})
-var sListWebFunctionEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebFunctionEndpoints, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListWebFunctionEndpoints})
-var sListWebFunctionRevisions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebFunctionRevisions, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListWebFunctionRevisions})
-var sListWebFunctions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebFunctions, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListWebFunctions})
-var sPutResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicy, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &ePutResourcePolicy})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateWebFunctionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebFunctionEndpoint, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWebFunctionEndpoint})
-var s_LambdaWeb = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaWeb, Type: smithy.ShapeTypeService, Ext: &e_LambdaWeb})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccountQuotas = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountQuotas, Members: &mAccountQuotas, Type: smithy.ShapeTypeStructure, Ext: &eAccountQuotas})
-var sAccountQuotas_maxTotalArmVCpus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxTotalArmVCpus", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAccountQuotas_maxTotalArmVCpus})
-var sAccountQuotas_maxTotalRateLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxTotalRateLimit", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAccountQuotas_maxTotalRateLimit})
-var sAccountQuotas_maxRevisionsPerFunction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxRevisionsPerFunction", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAccountQuotas_maxRevisionsPerFunction})
-var sAccountQuotas_maxEndpointsPerFunction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxEndpointsPerFunction", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAccountQuotas_maxEndpointsPerFunction})
-var sAccountUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountUsage, Members: &mAccountUsage, Type: smithy.ShapeTypeStructure, Ext: &eAccountUsage})
-var sAccountUsage_functionCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAccountUsage_functionCount})
-var sApplicationLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationLogLevel, Members: &mApplicationLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eApplicationLogLevel})
-var sApplicationLogLevel_TRACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationLogLevel_TRACE})
-var sApplicationLogLevel_DEBUG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEBUG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationLogLevel_DEBUG})
-var sApplicationLogLevel_INFO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationLogLevel_INFO})
-var sApplicationLogLevel_WARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationLogLevel_WARN})
-var sApplicationLogLevel_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationLogLevel_ERROR})
-var sApplicationLogLevel_FATAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FATAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationLogLevel_FATAL})
-var sAuthType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eAuthType})
-var sAuthType_APPLICATION_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLICATION_MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthType_APPLICATION_MANAGED})
-var sAuthType_IAM_AUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM_AUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthType_IAM_AUTH})
-var sAutoDeploymentMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoDeploymentMode, Members: &mAutoDeploymentMode, Type: smithy.ShapeTypeEnum, Ext: &eAutoDeploymentMode})
-var sAutoDeploymentMode_LATEST_REVISION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LATEST_REVISION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoDeploymentMode_LATEST_REVISION})
-var sAutoDeploymentMode_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoDeploymentMode_DISABLED})
-var sBuildConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildConfig, Members: &mBuildConfig, Type: smithy.ShapeTypeStructure, Ext: &eBuildConfig})
-var sBuildConfig_codeConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeConfig", ID: &iCodeConfig, Members: &mCodeConfig, Type: smithy.ShapeTypeStructure, Ext: &eBuildConfig_codeConfig})
-var sBuildConfig_runtimeConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runtimeConfig", ID: &iRuntimeConfig, Members: &mRuntimeConfig, Type: smithy.ShapeTypeStructure, Ext: &eBuildConfig_runtimeConfig})
-var sCodeConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeConfig, Members: &mCodeConfig, Type: smithy.ShapeTypeStructure, Ext: &eCodeConfig})
-var sCodeConfig_s3Object = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Object", ID: &iS3Object, Members: &mS3Object, Type: smithy.ShapeTypeStructure, Ext: &eCodeConfig_s3Object})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Traits: &t22, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTime})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var s_EndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointArn, Type: smithy.ShapeTypeString, Ext: &e_EndpointArn})
-var sEndpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointConfig, Members: &mEndpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eEndpointConfig})
-var sEndpointConfig_endpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointName", ID: &i_EndpointName, Type: smithy.ShapeTypeString, Ext: &eEndpointConfig_endpointName})
-var sEndpointConfig_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eEndpointConfig_description})
-var sEndpointConfig_endpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointType", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eEndpointConfig_endpointType})
-var sEndpointConfig_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eEndpointConfig_authType})
-var sEndpointConfig_autoDeploymentMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoDeploymentMode", ID: &iAutoDeploymentMode, Members: &mAutoDeploymentMode, Type: smithy.ShapeTypeEnum, Ext: &eEndpointConfig_autoDeploymentMode})
-var sEndpointConfig_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eEndpointConfig_regions})
-var sEndpointConfig_scalingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfig", ID: &iScalingConfig, Members: &mScalingConfig, Type: smithy.ShapeTypeStructure, Ext: &eEndpointConfig_scalingConfig})
-var sEndpointConfig_throttleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttleConfig", ID: &iThrottleConfig, Members: &mThrottleConfig, Type: smithy.ShapeTypeStructure, Ext: &eEndpointConfig_throttleConfig})
-var s_EndpointName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointName, Type: smithy.ShapeTypeString, Ext: &e_EndpointName})
-var sEndpointState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointState, Members: &mEndpointState, Type: smithy.ShapeTypeEnum, Ext: &eEndpointState})
-var sEndpointState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointState_PENDING})
-var sEndpointState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointState_ACTIVE})
-var sEndpointState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointState_FAILED})
-var sEndpointState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointState_DELETING})
-var sEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eEndpointType})
-var sEndpointType_HOME_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOME_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_HOME_REGION})
-var sEndpointType_MULTI_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTI_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_MULTI_REGION})
-var sEndpointType_PER_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PER_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_PER_REGION})
-var sEndpointUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointUpdateStatus, Members: &mEndpointUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eEndpointUpdateStatus})
-var sEndpointUpdateStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointUpdateStatus_IN_PROGRESS})
-var sEndpointUpdateStatus_SUCCESSFUL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESSFUL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointUpdateStatus_SUCCESSFUL})
-var sEndpointUpdateStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointUpdateStatus_FAILED})
-var s_EnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Traits: &t23, Type: smithy.ShapeTypeMap, Ext: &e_EnvironmentVariables})
-var s_EnvironmentVariables_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentVariables_key})
-var s_EnvironmentVariables_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentVariables_value})
-var sFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eFilter})
-var sFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilter_name})
-var sFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_FilterValueList, Members: &m_FilterValueList, Type: smithy.ShapeTypeList, Ext: &eFilter_values})
-var s_FilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &e_FilterList})
-var s_FilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &e_FilterList_member})
-var s_FilterValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValueList, Members: &m_FilterValueList, Type: smithy.ShapeTypeList, Ext: &e_FilterValueList})
-var s_FilterValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FilterValueList_member})
-var s_FunctionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FunctionArn, Type: smithy.ShapeTypeString, Ext: &e_FunctionArn})
-var sFunctionEndpointSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFunctionEndpointSummary, Members: &mFunctionEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &eFunctionEndpointSummary})
-var sFunctionEndpointSummary_endpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointArn", ID: &i_EndpointArn, Type: smithy.ShapeTypeString, Ext: &eFunctionEndpointSummary_endpointArn})
-var sFunctionEndpointSummary_endpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointName", ID: &i_EndpointName, Type: smithy.ShapeTypeString, Ext: &eFunctionEndpointSummary_endpointName})
-var sFunctionEndpointSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eFunctionEndpointSummary_description})
-var sFunctionEndpointSummary_endpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointType", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eFunctionEndpointSummary_endpointType})
-var sFunctionEndpointSummary_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eFunctionEndpointSummary_domainName})
-var sFunctionEndpointSummary_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eFunctionEndpointSummary_authType})
-var sFunctionEndpointSummary_autoDeploymentMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoDeploymentMode", ID: &iAutoDeploymentMode, Members: &mAutoDeploymentMode, Type: smithy.ShapeTypeEnum, Ext: &eFunctionEndpointSummary_autoDeploymentMode})
-var sFunctionEndpointSummary_revisionWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionWeights", ID: &i_RevisionWeightList, Members: &m_RevisionWeightList, Type: smithy.ShapeTypeList, Ext: &eFunctionEndpointSummary_revisionWeights})
-var sFunctionEndpointSummary_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eFunctionEndpointSummary_regions})
-var sFunctionEndpointSummary_scalingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfig", ID: &iScalingConfig, Members: &mScalingConfig, Type: smithy.ShapeTypeStructure, Ext: &eFunctionEndpointSummary_scalingConfig})
-var sFunctionEndpointSummary_throttleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttleConfig", ID: &iThrottleConfig, Members: &mThrottleConfig, Type: smithy.ShapeTypeStructure, Ext: &eFunctionEndpointSummary_throttleConfig})
-var sFunctionEndpointSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iEndpointState, Members: &mEndpointState, Type: smithy.ShapeTypeEnum, Ext: &eFunctionEndpointSummary_state})
-var sFunctionEndpointSummary_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFunctionEndpointSummary_stateReason})
-var sFunctionEndpointSummary_updateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatus", ID: &iEndpointUpdateStatus, Members: &mEndpointUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eFunctionEndpointSummary_updateStatus})
-var sFunctionEndpointSummary_updateStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFunctionEndpointSummary_updateStatusReason})
-var sFunctionEndpointSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eFunctionEndpointSummary_createdAt})
-var sFunctionEndpointSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eFunctionEndpointSummary_updatedAt})
-var s_FunctionEndpointSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FunctionEndpointSummaryList, Members: &m_FunctionEndpointSummaryList, Type: smithy.ShapeTypeList, Ext: &e_FunctionEndpointSummaryList})
-var s_FunctionEndpointSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFunctionEndpointSummary, Members: &mFunctionEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FunctionEndpointSummaryList_member})
-var s_FunctionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FunctionName, Type: smithy.ShapeTypeString, Ext: &e_FunctionName})
-var sFunctionRevisionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFunctionRevisionSummary, Members: &mFunctionRevisionSummary, Type: smithy.ShapeTypeStructure, Ext: &eFunctionRevisionSummary})
-var sFunctionRevisionSummary_revisionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionArn", ID: &i_RevisionArn, Type: smithy.ShapeTypeString, Ext: &eFunctionRevisionSummary_revisionArn})
-var sFunctionRevisionSummary_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_RevisionId, Type: smithy.ShapeTypeString, Ext: &eFunctionRevisionSummary_revisionId})
-var sFunctionRevisionSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eFunctionRevisionSummary_description})
-var sFunctionRevisionSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iRevisionState, Members: &mRevisionState, Type: smithy.ShapeTypeEnum, Ext: &eFunctionRevisionSummary_state})
-var sFunctionRevisionSummary_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFunctionRevisionSummary_stateReason})
-var sFunctionRevisionSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eFunctionRevisionSummary_createdAt})
-var s_FunctionRevisionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FunctionRevisionSummaryList, Members: &m_FunctionRevisionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_FunctionRevisionSummaryList})
-var s_FunctionRevisionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFunctionRevisionSummary, Members: &mFunctionRevisionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FunctionRevisionSummaryList_member})
-var sFunctionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFunctionState, Members: &mFunctionState, Type: smithy.ShapeTypeEnum, Ext: &eFunctionState})
-var sFunctionState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFunctionState_PENDING})
-var sFunctionState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFunctionState_ACTIVE})
-var sFunctionState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFunctionState_FAILED})
-var sFunctionState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFunctionState_DELETING})
-var sFunctionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFunctionSummary, Members: &mFunctionSummary, Type: smithy.ShapeTypeStructure, Ext: &eFunctionSummary})
-var sFunctionSummary_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Type: smithy.ShapeTypeString, Ext: &eFunctionSummary_functionName})
-var sFunctionSummary_functionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionArn", ID: &i_FunctionArn, Type: smithy.ShapeTypeString, Ext: &eFunctionSummary_functionArn})
-var sFunctionSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iFunctionState, Members: &mFunctionState, Type: smithy.ShapeTypeEnum, Ext: &eFunctionSummary_state})
-var sFunctionSummary_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFunctionSummary_stateReason})
-var sFunctionSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eFunctionSummary_createdAt})
-var sFunctionSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eFunctionSummary_updatedAt})
-var s_FunctionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FunctionSummaryList, Members: &m_FunctionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_FunctionSummaryList})
-var s_FunctionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFunctionSummary, Members: &mFunctionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FunctionSummaryList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var sLoggingConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingConfig, Members: &mLoggingConfig, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfig})
-var sLoggingConfig_logGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroup", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLoggingConfig_logGroup})
-var sLoggingConfig_applicationLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationLogLevel", ID: &iApplicationLogLevel, Members: &mApplicationLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eLoggingConfig_applicationLogLevel})
-var sLoggingConfig_systemLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemLogLevel", ID: &iSystemLogLevel, Members: &mSystemLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eLoggingConfig_systemLogLevel})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyRevisionId, Type: smithy.ShapeTypeString, Ext: &e_PolicyRevisionId})
-var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
-var sRegionalEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionalEndpoint, Members: &mRegionalEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eRegionalEndpoint})
-var sRegionalEndpoint_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRegionalEndpoint_domainName})
-var sRegionalEndpoint_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eRegionalEndpoint_authType})
-var sRegionalEndpoint_revisionWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionWeights", ID: &i_RevisionWeightList, Members: &m_RevisionWeightList, Type: smithy.ShapeTypeList, Ext: &eRegionalEndpoint_revisionWeights})
-var sRegionalEndpoint_scalingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfig", ID: &iScalingConfig, Members: &mScalingConfig, Type: smithy.ShapeTypeStructure, Ext: &eRegionalEndpoint_scalingConfig})
-var sRegionalEndpoint_throttleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttleConfig", ID: &iThrottleConfig, Members: &mThrottleConfig, Type: smithy.ShapeTypeStructure, Ext: &eRegionalEndpoint_throttleConfig})
-var sRegionalEndpoint_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iEndpointState, Members: &mEndpointState, Type: smithy.ShapeTypeEnum, Ext: &eRegionalEndpoint_state})
-var sRegionalEndpoint_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegionalEndpoint_stateReason})
-var sRegionalEndpoint_updateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatus", ID: &iEndpointUpdateStatus, Members: &mEndpointUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eRegionalEndpoint_updateStatus})
-var sRegionalEndpoint_updateStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegionalEndpoint_updateStatusReason})
-var s_RegionalEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionalEndpoints, Members: &m_RegionalEndpoints, Type: smithy.ShapeTypeMap, Ext: &e_RegionalEndpoints})
-var s_RegionalEndpoints_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_RegionalEndpoints_key})
-var s_RegionalEndpoints_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iRegionalEndpoint, Members: &mRegionalEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_RegionalEndpoints_value})
-var s_RegionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &e_RegionList})
-var s_RegionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_RegionList_member})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_ResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &e_ResourcePolicy})
-var s_RevisionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevisionArn, Type: smithy.ShapeTypeString, Ext: &e_RevisionArn})
-var sRevisionConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevisionConfig, Members: &mRevisionConfig, Type: smithy.ShapeTypeStructure, Ext: &eRevisionConfig})
-var sRevisionConfig_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eRevisionConfig_description})
-var sRevisionConfig_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eRevisionConfig_kmsKeyArn})
-var sRevisionConfig_buildConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildConfig", ID: &iBuildConfig, Members: &mBuildConfig, Type: smithy.ShapeTypeStructure, Ext: &eRevisionConfig_buildConfig})
-var sRevisionConfig_serviceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceConfig", ID: &iServiceConfig, Members: &mServiceConfig, Type: smithy.ShapeTypeStructure, Ext: &eRevisionConfig_serviceConfig})
-var sRevisionError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevisionError, Members: &mRevisionError, Type: smithy.ShapeTypeStructure, Ext: &eRevisionError})
-var sRevisionError_attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attribute", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRevisionError_attribute})
-var sRevisionError_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRevisionError_errorCode})
-var sRevisionError_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRevisionError_errorMessage})
-var s_RevisionErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevisionErrors, Members: &m_RevisionErrors, Type: smithy.ShapeTypeList, Ext: &e_RevisionErrors})
-var s_RevisionErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevisionError, Members: &mRevisionError, Type: smithy.ShapeTypeStructure, Ext: &e_RevisionErrors_member})
-var s_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevisionId, Type: smithy.ShapeTypeString, Ext: &e_RevisionId})
-var sRevisionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevisionState, Members: &mRevisionState, Type: smithy.ShapeTypeEnum, Ext: &eRevisionState})
-var sRevisionState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevisionState_PENDING})
-var sRevisionState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevisionState_ACTIVE})
-var sRevisionState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevisionState_FAILED})
-var sRevisionWeight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevisionWeight, Members: &mRevisionWeight, Type: smithy.ShapeTypeStructure, Ext: &eRevisionWeight})
-var sRevisionWeight_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_RevisionId, Type: smithy.ShapeTypeString, Ext: &eRevisionWeight_revisionId})
-var sRevisionWeight_weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weight", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRevisionWeight_weight})
-var s_RevisionWeightList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevisionWeightList, Members: &m_RevisionWeightList, Type: smithy.ShapeTypeList, Ext: &e_RevisionWeightList})
-var s_RevisionWeightList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevisionWeight, Members: &mRevisionWeight, Type: smithy.ShapeTypeStructure, Ext: &e_RevisionWeightList_member})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sRuntimeConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeConfig, Members: &mRuntimeConfig, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeConfig})
-var sRuntimeConfig_runtime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runtime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuntimeConfig_runtime})
-var sS3Object = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Object, Members: &mS3Object, Type: smithy.ShapeTypeStructure, Ext: &eS3Object})
-var sS3Object_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3Object_bucket})
-var sS3Object_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3Object_key})
-var sS3Object_versionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3Object_versionId})
-var sScalingConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingConfig, Members: &mScalingConfig, Type: smithy.ShapeTypeStructure, Ext: &eScalingConfig})
-var sScalingConfig_maxEnvironments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxEnvironments", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eScalingConfig_maxEnvironments})
-var sServiceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceConfig, Members: &mServiceConfig, Type: smithy.ShapeTypeStructure, Ext: &eServiceConfig})
-var sServiceConfig_executionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eServiceConfig_executionRoleArn})
-var sServiceConfig_timeoutSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eServiceConfig_timeoutSeconds})
-var sServiceConfig_egressNetworkConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectorArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceConfig_egressNetworkConnectorArn})
-var sServiceConfig_maxConcurrencyPerEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxConcurrencyPerEnvironment", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eServiceConfig_maxConcurrencyPerEnvironment})
-var sServiceConfig_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Traits: &t27, Type: smithy.ShapeTypeMap, Ext: &eServiceConfig_environmentVariables})
-var sServiceConfig_telemetryConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "telemetryConfig", ID: &iTelemetryConfig, Members: &mTelemetryConfig, Type: smithy.ShapeTypeStructure, Ext: &eServiceConfig_telemetryConfig})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sSystemLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemLogLevel, Members: &mSystemLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eSystemLogLevel})
-var sSystemLogLevel_DEBUG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEBUG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemLogLevel_DEBUG})
-var sSystemLogLevel_INFO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemLogLevel_INFO})
-var sSystemLogLevel_WARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemLogLevel_WARN})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var sTelemetryConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTelemetryConfig, Members: &mTelemetryConfig, Type: smithy.ShapeTypeStructure, Ext: &eTelemetryConfig})
-var sTelemetryConfig_loggingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfig", ID: &iLoggingConfig, Members: &mLoggingConfig, Type: smithy.ShapeTypeStructure, Ext: &eTelemetryConfig_loggingConfig})
-var sThrottleConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottleConfig, Members: &mThrottleConfig, Type: smithy.ShapeTypeStructure, Ext: &eThrottleConfig})
-var sThrottleConfig_rateLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rateLimit", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eThrottleConfig_rateLimit})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t30, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sCreateWebFunctionEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebFunctionEndpointRequest, Members: &mCreateWebFunctionEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionEndpointRequest})
-var sCreateWebFunctionEndpointRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionEndpointRequest_functionName})
-var sCreateWebFunctionEndpointRequest_endpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointName", ID: &i_EndpointName, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionEndpointRequest_endpointName})
-var sCreateWebFunctionEndpointRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionEndpointRequest_description})
-var sCreateWebFunctionEndpointRequest_endpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointType", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebFunctionEndpointRequest_endpointType})
-var sCreateWebFunctionEndpointRequest_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebFunctionEndpointRequest_authType})
-var sCreateWebFunctionEndpointRequest_autoDeploymentMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoDeploymentMode", ID: &iAutoDeploymentMode, Members: &mAutoDeploymentMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebFunctionEndpointRequest_autoDeploymentMode})
-var sCreateWebFunctionEndpointRequest_revisionWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionWeights", ID: &i_RevisionWeightList, Members: &m_RevisionWeightList, Type: smithy.ShapeTypeList, Ext: &eCreateWebFunctionEndpointRequest_revisionWeights})
-var sCreateWebFunctionEndpointRequest_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eCreateWebFunctionEndpointRequest_regions})
-var sCreateWebFunctionEndpointRequest_scalingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfig", ID: &iScalingConfig, Members: &mScalingConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionEndpointRequest_scalingConfig})
-var sCreateWebFunctionEndpointRequest_throttleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttleConfig", ID: &iThrottleConfig, Members: &mThrottleConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionEndpointRequest_throttleConfig})
-var sCreateWebFunctionEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebFunctionEndpointResponse, Members: &mCreateWebFunctionEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionEndpointResponse})
-var sCreateWebFunctionEndpointResponse_functionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionArn", ID: &i_FunctionArn, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionEndpointResponse_functionArn})
-var sCreateWebFunctionEndpointResponse_endpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointArn", ID: &i_EndpointArn, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionEndpointResponse_endpointArn})
-var sCreateWebFunctionEndpointResponse_endpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointName", ID: &i_EndpointName, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionEndpointResponse_endpointName})
-var sCreateWebFunctionEndpointResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionEndpointResponse_description})
-var sCreateWebFunctionEndpointResponse_endpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointType", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebFunctionEndpointResponse_endpointType})
-var sCreateWebFunctionEndpointResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionEndpointResponse_domainName})
-var sCreateWebFunctionEndpointResponse_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebFunctionEndpointResponse_authType})
-var sCreateWebFunctionEndpointResponse_autoDeploymentMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoDeploymentMode", ID: &iAutoDeploymentMode, Members: &mAutoDeploymentMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebFunctionEndpointResponse_autoDeploymentMode})
-var sCreateWebFunctionEndpointResponse_revisionWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionWeights", ID: &i_RevisionWeightList, Members: &m_RevisionWeightList, Type: smithy.ShapeTypeList, Ext: &eCreateWebFunctionEndpointResponse_revisionWeights})
-var sCreateWebFunctionEndpointResponse_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eCreateWebFunctionEndpointResponse_regions})
-var sCreateWebFunctionEndpointResponse_scalingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfig", ID: &iScalingConfig, Members: &mScalingConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionEndpointResponse_scalingConfig})
-var sCreateWebFunctionEndpointResponse_throttleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttleConfig", ID: &iThrottleConfig, Members: &mThrottleConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionEndpointResponse_throttleConfig})
-var sCreateWebFunctionEndpointResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iEndpointState, Members: &mEndpointState, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebFunctionEndpointResponse_state})
-var sCreateWebFunctionEndpointResponse_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionEndpointResponse_stateReason})
-var sCreateWebFunctionEndpointResponse_updateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatus", ID: &iEndpointUpdateStatus, Members: &mEndpointUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebFunctionEndpointResponse_updateStatus})
-var sCreateWebFunctionEndpointResponse_updateStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionEndpointResponse_updateStatusReason})
-var sCreateWebFunctionEndpointResponse_regionalEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionalEndpoints", ID: &i_RegionalEndpoints, Members: &m_RegionalEndpoints, Type: smithy.ShapeTypeMap, Ext: &eCreateWebFunctionEndpointResponse_regionalEndpoints})
-var sCreateWebFunctionEndpointResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateWebFunctionEndpointResponse_createdAt})
-var sCreateWebFunctionEndpointResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateWebFunctionEndpointResponse_updatedAt})
-var sCreateWebFunctionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebFunctionRequest, Members: &mCreateWebFunctionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionRequest})
-var sCreateWebFunctionRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionRequest_functionName})
-var sCreateWebFunctionRequest_revisionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionConfig", ID: &iRevisionConfig, Members: &mRevisionConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionRequest_revisionConfig})
-var sCreateWebFunctionRequest_endpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointConfig", ID: &iEndpointConfig, Members: &mEndpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionRequest_endpointConfig})
-var sCreateWebFunctionRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateWebFunctionRequest_tags})
-var sCreateWebFunctionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebFunctionResponse, Members: &mCreateWebFunctionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionResponse})
-var sCreateWebFunctionResponse_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionResponse_functionName})
-var sCreateWebFunctionResponse_functionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionArn", ID: &i_FunctionArn, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionResponse_functionArn})
-var sCreateWebFunctionResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iFunctionState, Members: &mFunctionState, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebFunctionResponse_state})
-var sCreateWebFunctionResponse_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionResponse_stateReason})
-var sCreateWebFunctionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateWebFunctionResponse_createdAt})
-var sCreateWebFunctionResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateWebFunctionResponse_updatedAt})
-var sCreateWebFunctionResponse_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &iFunctionRevisionSummary, Members: &mFunctionRevisionSummary, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionResponse_revision})
-var sCreateWebFunctionResponse_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &iFunctionEndpointSummary, Members: &mFunctionEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionResponse_endpoint})
-var sCreateWebFunctionResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateWebFunctionResponse_tags})
-var sCreateWebFunctionRevisionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebFunctionRevisionRequest, Members: &mCreateWebFunctionRevisionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionRevisionRequest})
-var sCreateWebFunctionRevisionRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionRevisionRequest_functionName})
-var sCreateWebFunctionRevisionRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionRevisionRequest_description})
-var sCreateWebFunctionRevisionRequest_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionRevisionRequest_kmsKeyArn})
-var sCreateWebFunctionRevisionRequest_buildConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildConfig", ID: &iBuildConfig, Members: &mBuildConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionRevisionRequest_buildConfig})
-var sCreateWebFunctionRevisionRequest_serviceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceConfig", ID: &iServiceConfig, Members: &mServiceConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionRevisionRequest_serviceConfig})
-var sCreateWebFunctionRevisionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebFunctionRevisionResponse, Members: &mCreateWebFunctionRevisionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionRevisionResponse})
-var sCreateWebFunctionRevisionResponse_functionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionArn", ID: &i_FunctionArn, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionRevisionResponse_functionArn})
-var sCreateWebFunctionRevisionResponse_revisionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionArn", ID: &i_RevisionArn, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionRevisionResponse_revisionArn})
-var sCreateWebFunctionRevisionResponse_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_RevisionId, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionRevisionResponse_revisionId})
-var sCreateWebFunctionRevisionResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionRevisionResponse_description})
-var sCreateWebFunctionRevisionResponse_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionRevisionResponse_kmsKeyArn})
-var sCreateWebFunctionRevisionResponse_buildConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildConfig", ID: &iBuildConfig, Members: &mBuildConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionRevisionResponse_buildConfig})
-var sCreateWebFunctionRevisionResponse_serviceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceConfig", ID: &iServiceConfig, Members: &mServiceConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebFunctionRevisionResponse_serviceConfig})
-var sCreateWebFunctionRevisionResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iRevisionState, Members: &mRevisionState, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebFunctionRevisionResponse_state})
-var sCreateWebFunctionRevisionResponse_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWebFunctionRevisionResponse_stateReason})
-var sCreateWebFunctionRevisionResponse_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_RevisionErrors, Members: &m_RevisionErrors, Type: smithy.ShapeTypeList, Ext: &eCreateWebFunctionRevisionResponse_errors})
-var sCreateWebFunctionRevisionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateWebFunctionRevisionResponse_createdAt})
-var sDeleteResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyRequest, Members: &mDeleteResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyRequest})
-var sDeleteResourcePolicyRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_resourceArn})
-var sDeleteResourcePolicyRequest_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_PolicyRevisionId, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_revisionId})
-var sDeleteWebFunctionEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebFunctionEndpointRequest, Members: &mDeleteWebFunctionEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWebFunctionEndpointRequest})
-var sDeleteWebFunctionEndpointRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eDeleteWebFunctionEndpointRequest_functionName})
-var sDeleteWebFunctionEndpointRequest_endpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointName", ID: &i_EndpointName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eDeleteWebFunctionEndpointRequest_endpointName})
-var sDeleteWebFunctionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebFunctionRequest, Members: &mDeleteWebFunctionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWebFunctionRequest})
-var sDeleteWebFunctionRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eDeleteWebFunctionRequest_functionName})
-var sDeleteWebFunctionRevisionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebFunctionRevisionRequest, Members: &mDeleteWebFunctionRevisionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWebFunctionRevisionRequest})
-var sDeleteWebFunctionRevisionRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eDeleteWebFunctionRevisionRequest_functionName})
-var sDeleteWebFunctionRevisionRequest_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_RevisionId, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eDeleteWebFunctionRevisionRequest_revisionId})
-var sGetResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyRequest, Members: &mGetResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyRequest})
-var sGetResourcePolicyRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyRequest_resourceArn})
-var sGetResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyResponse, Members: &mGetResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyResponse})
-var sGetResourcePolicyResponse_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_ResourcePolicy, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_policy})
-var sGetResourcePolicyResponse_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_PolicyRevisionId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_revisionId})
-var sGetWebAccountSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebAccountSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetWebAccountSettingsRequest})
-var sGetWebAccountSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebAccountSettingsResponse, Members: &mGetWebAccountSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetWebAccountSettingsResponse})
-var sGetWebAccountSettingsResponse_accountQuotas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountQuotas", ID: &iAccountQuotas, Members: &mAccountQuotas, Type: smithy.ShapeTypeStructure, Ext: &eGetWebAccountSettingsResponse_accountQuotas})
-var sGetWebAccountSettingsResponse_accountUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountUsage", ID: &iAccountUsage, Members: &mAccountUsage, Type: smithy.ShapeTypeStructure, Ext: &eGetWebAccountSettingsResponse_accountUsage})
-var sGetWebFunctionEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebFunctionEndpointRequest, Members: &mGetWebFunctionEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetWebFunctionEndpointRequest})
-var sGetWebFunctionEndpointRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionEndpointRequest_functionName})
-var sGetWebFunctionEndpointRequest_endpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointName", ID: &i_EndpointName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionEndpointRequest_endpointName})
-var sGetWebFunctionEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebFunctionEndpointResponse, Members: &mGetWebFunctionEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetWebFunctionEndpointResponse})
-var sGetWebFunctionEndpointResponse_functionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionArn", ID: &i_FunctionArn, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionEndpointResponse_functionArn})
-var sGetWebFunctionEndpointResponse_endpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointArn", ID: &i_EndpointArn, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionEndpointResponse_endpointArn})
-var sGetWebFunctionEndpointResponse_endpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointName", ID: &i_EndpointName, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionEndpointResponse_endpointName})
-var sGetWebFunctionEndpointResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionEndpointResponse_description})
-var sGetWebFunctionEndpointResponse_endpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointType", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eGetWebFunctionEndpointResponse_endpointType})
-var sGetWebFunctionEndpointResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionEndpointResponse_domainName})
-var sGetWebFunctionEndpointResponse_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eGetWebFunctionEndpointResponse_authType})
-var sGetWebFunctionEndpointResponse_autoDeploymentMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoDeploymentMode", ID: &iAutoDeploymentMode, Members: &mAutoDeploymentMode, Type: smithy.ShapeTypeEnum, Ext: &eGetWebFunctionEndpointResponse_autoDeploymentMode})
-var sGetWebFunctionEndpointResponse_revisionWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionWeights", ID: &i_RevisionWeightList, Members: &m_RevisionWeightList, Type: smithy.ShapeTypeList, Ext: &eGetWebFunctionEndpointResponse_revisionWeights})
-var sGetWebFunctionEndpointResponse_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eGetWebFunctionEndpointResponse_regions})
-var sGetWebFunctionEndpointResponse_scalingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfig", ID: &iScalingConfig, Members: &mScalingConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetWebFunctionEndpointResponse_scalingConfig})
-var sGetWebFunctionEndpointResponse_throttleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttleConfig", ID: &iThrottleConfig, Members: &mThrottleConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetWebFunctionEndpointResponse_throttleConfig})
-var sGetWebFunctionEndpointResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iEndpointState, Members: &mEndpointState, Type: smithy.ShapeTypeEnum, Ext: &eGetWebFunctionEndpointResponse_state})
-var sGetWebFunctionEndpointResponse_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionEndpointResponse_stateReason})
-var sGetWebFunctionEndpointResponse_updateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatus", ID: &iEndpointUpdateStatus, Members: &mEndpointUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetWebFunctionEndpointResponse_updateStatus})
-var sGetWebFunctionEndpointResponse_updateStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionEndpointResponse_updateStatusReason})
-var sGetWebFunctionEndpointResponse_regionalEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionalEndpoints", ID: &i_RegionalEndpoints, Members: &m_RegionalEndpoints, Type: smithy.ShapeTypeMap, Ext: &eGetWebFunctionEndpointResponse_regionalEndpoints})
-var sGetWebFunctionEndpointResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eGetWebFunctionEndpointResponse_createdAt})
-var sGetWebFunctionEndpointResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eGetWebFunctionEndpointResponse_updatedAt})
-var sGetWebFunctionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebFunctionRequest, Members: &mGetWebFunctionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetWebFunctionRequest})
-var sGetWebFunctionRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionRequest_functionName})
-var sGetWebFunctionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebFunctionResponse, Members: &mGetWebFunctionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetWebFunctionResponse})
-var sGetWebFunctionResponse_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionResponse_functionName})
-var sGetWebFunctionResponse_functionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionArn", ID: &i_FunctionArn, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionResponse_functionArn})
-var sGetWebFunctionResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iFunctionState, Members: &mFunctionState, Type: smithy.ShapeTypeEnum, Ext: &eGetWebFunctionResponse_state})
-var sGetWebFunctionResponse_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionResponse_stateReason})
-var sGetWebFunctionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eGetWebFunctionResponse_createdAt})
-var sGetWebFunctionResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eGetWebFunctionResponse_updatedAt})
-var sGetWebFunctionRevisionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebFunctionRevisionRequest, Members: &mGetWebFunctionRevisionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetWebFunctionRevisionRequest})
-var sGetWebFunctionRevisionRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionRevisionRequest_functionName})
-var sGetWebFunctionRevisionRequest_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_RevisionId, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionRevisionRequest_revisionId})
-var sGetWebFunctionRevisionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebFunctionRevisionResponse, Members: &mGetWebFunctionRevisionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetWebFunctionRevisionResponse})
-var sGetWebFunctionRevisionResponse_functionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionArn", ID: &i_FunctionArn, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionRevisionResponse_functionArn})
-var sGetWebFunctionRevisionResponse_revisionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionArn", ID: &i_RevisionArn, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionRevisionResponse_revisionArn})
-var sGetWebFunctionRevisionResponse_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_RevisionId, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionRevisionResponse_revisionId})
-var sGetWebFunctionRevisionResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionRevisionResponse_description})
-var sGetWebFunctionRevisionResponse_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionRevisionResponse_kmsKeyArn})
-var sGetWebFunctionRevisionResponse_buildConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildConfig", ID: &iBuildConfig, Members: &mBuildConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetWebFunctionRevisionResponse_buildConfig})
-var sGetWebFunctionRevisionResponse_serviceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceConfig", ID: &iServiceConfig, Members: &mServiceConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetWebFunctionRevisionResponse_serviceConfig})
-var sGetWebFunctionRevisionResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iRevisionState, Members: &mRevisionState, Type: smithy.ShapeTypeEnum, Ext: &eGetWebFunctionRevisionResponse_state})
-var sGetWebFunctionRevisionResponse_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetWebFunctionRevisionResponse_stateReason})
-var sGetWebFunctionRevisionResponse_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_RevisionErrors, Members: &m_RevisionErrors, Type: smithy.ShapeTypeList, Ext: &eGetWebFunctionRevisionResponse_errors})
-var sGetWebFunctionRevisionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eGetWebFunctionRevisionResponse_createdAt})
-var sListTagsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsRequest, Members: &mListTagsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsRequest})
-var sListTagsRequest_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_ResourceArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListTagsRequest_resource})
-var sListTagsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsResponse, Members: &mListTagsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsResponse})
-var sListTagsResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Traits: &t36, Type: smithy.ShapeTypeMap, Ext: &eListTagsResponse_tags})
-var sListWebFunctionEndpointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebFunctionEndpointsRequest, Members: &mListWebFunctionEndpointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWebFunctionEndpointsRequest})
-var sListWebFunctionEndpointsRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListWebFunctionEndpointsRequest_functionName})
-var sListWebFunctionEndpointsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListWebFunctionEndpointsRequest_filters})
-var sListWebFunctionEndpointsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListWebFunctionEndpointsRequest_maxResults})
-var sListWebFunctionEndpointsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWebFunctionEndpointsRequest_nextToken})
-var sListWebFunctionEndpointsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebFunctionEndpointsResponse, Members: &mListWebFunctionEndpointsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWebFunctionEndpointsResponse})
-var sListWebFunctionEndpointsResponse_endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoints", ID: &i_FunctionEndpointSummaryList, Members: &m_FunctionEndpointSummaryList, Type: smithy.ShapeTypeList, Ext: &eListWebFunctionEndpointsResponse_endpoints})
-var sListWebFunctionEndpointsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWebFunctionEndpointsResponse_nextToken})
-var sListWebFunctionRevisionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebFunctionRevisionsRequest, Members: &mListWebFunctionRevisionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWebFunctionRevisionsRequest})
-var sListWebFunctionRevisionsRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListWebFunctionRevisionsRequest_functionName})
-var sListWebFunctionRevisionsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListWebFunctionRevisionsRequest_filters})
-var sListWebFunctionRevisionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListWebFunctionRevisionsRequest_maxResults})
-var sListWebFunctionRevisionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWebFunctionRevisionsRequest_nextToken})
-var sListWebFunctionRevisionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebFunctionRevisionsResponse, Members: &mListWebFunctionRevisionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWebFunctionRevisionsResponse})
-var sListWebFunctionRevisionsResponse_revisions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisions", ID: &i_FunctionRevisionSummaryList, Members: &m_FunctionRevisionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListWebFunctionRevisionsResponse_revisions})
-var sListWebFunctionRevisionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWebFunctionRevisionsResponse_nextToken})
-var sListWebFunctionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebFunctionsRequest, Members: &mListWebFunctionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWebFunctionsRequest})
-var sListWebFunctionsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListWebFunctionsRequest_filters})
-var sListWebFunctionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListWebFunctionsRequest_maxResults})
-var sListWebFunctionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWebFunctionsRequest_nextToken})
-var sListWebFunctionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebFunctionsResponse, Members: &mListWebFunctionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWebFunctionsResponse})
-var sListWebFunctionsResponse_functions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functions", ID: &i_FunctionSummaryList, Members: &m_FunctionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListWebFunctionsResponse_functions})
-var sListWebFunctionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWebFunctionsResponse_nextToken})
-var sPutResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyRequest, Members: &mPutResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyRequest})
-var sPutResourcePolicyRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_resourceArn})
-var sPutResourcePolicyRequest_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_ResourcePolicy, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_policy})
-var sPutResourcePolicyRequest_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_PolicyRevisionId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_revisionId})
-var sPutResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyResponse, Members: &mPutResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyResponse})
-var sPutResourcePolicyResponse_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_ResourcePolicy, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_policy})
-var sPutResourcePolicyResponse_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_PolicyRevisionId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_revisionId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_ResourceArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resource})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Traits: &t36, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_ResourceArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resource})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUpdateWebFunctionEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebFunctionEndpointRequest, Members: &mUpdateWebFunctionEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebFunctionEndpointRequest})
-var sUpdateWebFunctionEndpointRequest_functionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionName", ID: &i_FunctionName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eUpdateWebFunctionEndpointRequest_functionName})
-var sUpdateWebFunctionEndpointRequest_endpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointName", ID: &i_EndpointName, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eUpdateWebFunctionEndpointRequest_endpointName})
-var sUpdateWebFunctionEndpointRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateWebFunctionEndpointRequest_description})
-var sUpdateWebFunctionEndpointRequest_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateWebFunctionEndpointRequest_authType})
-var sUpdateWebFunctionEndpointRequest_autoDeploymentMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoDeploymentMode", ID: &iAutoDeploymentMode, Members: &mAutoDeploymentMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateWebFunctionEndpointRequest_autoDeploymentMode})
-var sUpdateWebFunctionEndpointRequest_revisionWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionWeights", ID: &i_RevisionWeightList, Members: &m_RevisionWeightList, Type: smithy.ShapeTypeList, Ext: &eUpdateWebFunctionEndpointRequest_revisionWeights})
-var sUpdateWebFunctionEndpointRequest_scalingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfig", ID: &iScalingConfig, Members: &mScalingConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebFunctionEndpointRequest_scalingConfig})
-var sUpdateWebFunctionEndpointRequest_throttleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttleConfig", ID: &iThrottleConfig, Members: &mThrottleConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebFunctionEndpointRequest_throttleConfig})
-var sUpdateWebFunctionEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebFunctionEndpointResponse, Members: &mUpdateWebFunctionEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebFunctionEndpointResponse})
-var sUpdateWebFunctionEndpointResponse_functionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionArn", ID: &i_FunctionArn, Type: smithy.ShapeTypeString, Ext: &eUpdateWebFunctionEndpointResponse_functionArn})
-var sUpdateWebFunctionEndpointResponse_endpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointArn", ID: &i_EndpointArn, Type: smithy.ShapeTypeString, Ext: &eUpdateWebFunctionEndpointResponse_endpointArn})
-var sUpdateWebFunctionEndpointResponse_endpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointName", ID: &i_EndpointName, Type: smithy.ShapeTypeString, Ext: &eUpdateWebFunctionEndpointResponse_endpointName})
-var sUpdateWebFunctionEndpointResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateWebFunctionEndpointResponse_description})
-var sUpdateWebFunctionEndpointResponse_endpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointType", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateWebFunctionEndpointResponse_endpointType})
-var sUpdateWebFunctionEndpointResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateWebFunctionEndpointResponse_domainName})
-var sUpdateWebFunctionEndpointResponse_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateWebFunctionEndpointResponse_authType})
-var sUpdateWebFunctionEndpointResponse_autoDeploymentMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoDeploymentMode", ID: &iAutoDeploymentMode, Members: &mAutoDeploymentMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateWebFunctionEndpointResponse_autoDeploymentMode})
-var sUpdateWebFunctionEndpointResponse_revisionWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionWeights", ID: &i_RevisionWeightList, Members: &m_RevisionWeightList, Type: smithy.ShapeTypeList, Ext: &eUpdateWebFunctionEndpointResponse_revisionWeights})
-var sUpdateWebFunctionEndpointResponse_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eUpdateWebFunctionEndpointResponse_regions})
-var sUpdateWebFunctionEndpointResponse_scalingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfig", ID: &iScalingConfig, Members: &mScalingConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebFunctionEndpointResponse_scalingConfig})
-var sUpdateWebFunctionEndpointResponse_throttleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttleConfig", ID: &iThrottleConfig, Members: &mThrottleConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebFunctionEndpointResponse_throttleConfig})
-var sUpdateWebFunctionEndpointResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iEndpointState, Members: &mEndpointState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateWebFunctionEndpointResponse_state})
-var sUpdateWebFunctionEndpointResponse_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateWebFunctionEndpointResponse_stateReason})
-var sUpdateWebFunctionEndpointResponse_updateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatus", ID: &iEndpointUpdateStatus, Members: &mEndpointUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateWebFunctionEndpointResponse_updateStatus})
-var sUpdateWebFunctionEndpointResponse_updateStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateWebFunctionEndpointResponse_updateStatusReason})
-var sUpdateWebFunctionEndpointResponse_regionalEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionalEndpoints", ID: &i_RegionalEndpoints, Members: &m_RegionalEndpoints, Type: smithy.ShapeTypeMap, Ext: &eUpdateWebFunctionEndpointResponse_regionalEndpoints})
-var sUpdateWebFunctionEndpointResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateWebFunctionEndpointResponse_createdAt})
-var sUpdateWebFunctionEndpointResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateWebFunctionEndpointResponse_updatedAt})
-
-var CreateWebFunction = &sCreateWebFunction
-
-var CreateWebFunctionEndpoint = &sCreateWebFunctionEndpoint
-
-var CreateWebFunctionRevision = &sCreateWebFunctionRevision
-
-var DeleteResourcePolicy = &sDeleteResourcePolicy
-
-var DeleteWebFunction = &sDeleteWebFunction
-
-var DeleteWebFunctionEndpoint = &sDeleteWebFunctionEndpoint
-
-var DeleteWebFunctionRevision = &sDeleteWebFunctionRevision
-
-var GetResourcePolicy = &sGetResourcePolicy
-
-var GetWebAccountSettings = &sGetWebAccountSettings
-
-var GetWebFunction = &sGetWebFunction
-
-var GetWebFunctionEndpoint = &sGetWebFunctionEndpoint
-
-var GetWebFunctionRevision = &sGetWebFunctionRevision
-
-var ListTags = &sListTags
-
-var ListWebFunctionEndpoints = &sListWebFunctionEndpoints
-
-var ListWebFunctionRevisions = &sListWebFunctionRevisions
-
-var ListWebFunctions = &sListWebFunctions
-
-var PutResourcePolicy = &sPutResourcePolicy
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateWebFunctionEndpoint = &sUpdateWebFunctionEndpoint
-
-var _LambdaWeb = &s_LambdaWeb
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AccountQuotas = &sAccountQuotas
-var AccountQuotas_maxTotalArmVCpus = &sAccountQuotas_maxTotalArmVCpus
-var AccountQuotas_maxTotalRateLimit = &sAccountQuotas_maxTotalRateLimit
-var AccountQuotas_maxRevisionsPerFunction = &sAccountQuotas_maxRevisionsPerFunction
-var AccountQuotas_maxEndpointsPerFunction = &sAccountQuotas_maxEndpointsPerFunction
-
-var AccountUsage = &sAccountUsage
-var AccountUsage_functionCount = &sAccountUsage_functionCount
-
-var ApplicationLogLevel = &sApplicationLogLevel
-var ApplicationLogLevel_TRACE = &sApplicationLogLevel_TRACE
-var ApplicationLogLevel_DEBUG = &sApplicationLogLevel_DEBUG
-var ApplicationLogLevel_INFO = &sApplicationLogLevel_INFO
-var ApplicationLogLevel_WARN = &sApplicationLogLevel_WARN
-var ApplicationLogLevel_ERROR = &sApplicationLogLevel_ERROR
-var ApplicationLogLevel_FATAL = &sApplicationLogLevel_FATAL
-
-var AuthType = &sAuthType
-var AuthType_APPLICATION_MANAGED = &sAuthType_APPLICATION_MANAGED
-var AuthType_IAM_AUTH = &sAuthType_IAM_AUTH
-
-var AutoDeploymentMode = &sAutoDeploymentMode
-var AutoDeploymentMode_LATEST_REVISION = &sAutoDeploymentMode_LATEST_REVISION
-var AutoDeploymentMode_DISABLED = &sAutoDeploymentMode_DISABLED
-
-var BuildConfig = &sBuildConfig
-var BuildConfig_codeConfig = &sBuildConfig_codeConfig
-var BuildConfig_runtimeConfig = &sBuildConfig_runtimeConfig
-
-var CodeConfig = &sCodeConfig
-var CodeConfig_s3Object = &sCodeConfig_s3Object
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _DateTime = &s_DateTime
-
-var _Description = &s_Description
-
-var _DomainName = &s_DomainName
-
-var _EndpointArn = &s_EndpointArn
-
-var EndpointConfig = &sEndpointConfig
-var EndpointConfig_endpointName = &sEndpointConfig_endpointName
-var EndpointConfig_description = &sEndpointConfig_description
-var EndpointConfig_endpointType = &sEndpointConfig_endpointType
-var EndpointConfig_authType = &sEndpointConfig_authType
-var EndpointConfig_autoDeploymentMode = &sEndpointConfig_autoDeploymentMode
-var EndpointConfig_regions = &sEndpointConfig_regions
-var EndpointConfig_scalingConfig = &sEndpointConfig_scalingConfig
-var EndpointConfig_throttleConfig = &sEndpointConfig_throttleConfig
-
-var _EndpointName = &s_EndpointName
-
-var EndpointState = &sEndpointState
-var EndpointState_PENDING = &sEndpointState_PENDING
-var EndpointState_ACTIVE = &sEndpointState_ACTIVE
-var EndpointState_FAILED = &sEndpointState_FAILED
-var EndpointState_DELETING = &sEndpointState_DELETING
-
-var EndpointType = &sEndpointType
-var EndpointType_HOME_REGION = &sEndpointType_HOME_REGION
-var EndpointType_MULTI_REGION = &sEndpointType_MULTI_REGION
-var EndpointType_PER_REGION = &sEndpointType_PER_REGION
-
-var EndpointUpdateStatus = &sEndpointUpdateStatus
-var EndpointUpdateStatus_IN_PROGRESS = &sEndpointUpdateStatus_IN_PROGRESS
-var EndpointUpdateStatus_SUCCESSFUL = &sEndpointUpdateStatus_SUCCESSFUL
-var EndpointUpdateStatus_FAILED = &sEndpointUpdateStatus_FAILED
-
-var _EnvironmentVariables = &s_EnvironmentVariables
-var _EnvironmentVariables_key = &s_EnvironmentVariables_key
-var _EnvironmentVariables_value = &s_EnvironmentVariables_value
-
-var Filter = &sFilter
-var Filter_name = &sFilter_name
-var Filter_values = &sFilter_values
-
-var _FilterList = &s_FilterList
-var _FilterList_member = &s_FilterList_member
-
-var _FilterValueList = &s_FilterValueList
-var _FilterValueList_member = &s_FilterValueList_member
-
-var _FunctionArn = &s_FunctionArn
-
-var FunctionEndpointSummary = &sFunctionEndpointSummary
-var FunctionEndpointSummary_endpointArn = &sFunctionEndpointSummary_endpointArn
-var FunctionEndpointSummary_endpointName = &sFunctionEndpointSummary_endpointName
-var FunctionEndpointSummary_description = &sFunctionEndpointSummary_description
-var FunctionEndpointSummary_endpointType = &sFunctionEndpointSummary_endpointType
-var FunctionEndpointSummary_domainName = &sFunctionEndpointSummary_domainName
-var FunctionEndpointSummary_authType = &sFunctionEndpointSummary_authType
-var FunctionEndpointSummary_autoDeploymentMode = &sFunctionEndpointSummary_autoDeploymentMode
-var FunctionEndpointSummary_revisionWeights = &sFunctionEndpointSummary_revisionWeights
-var FunctionEndpointSummary_regions = &sFunctionEndpointSummary_regions
-var FunctionEndpointSummary_scalingConfig = &sFunctionEndpointSummary_scalingConfig
-var FunctionEndpointSummary_throttleConfig = &sFunctionEndpointSummary_throttleConfig
-var FunctionEndpointSummary_state = &sFunctionEndpointSummary_state
-var FunctionEndpointSummary_stateReason = &sFunctionEndpointSummary_stateReason
-var FunctionEndpointSummary_updateStatus = &sFunctionEndpointSummary_updateStatus
-var FunctionEndpointSummary_updateStatusReason = &sFunctionEndpointSummary_updateStatusReason
-var FunctionEndpointSummary_createdAt = &sFunctionEndpointSummary_createdAt
-var FunctionEndpointSummary_updatedAt = &sFunctionEndpointSummary_updatedAt
-
-var _FunctionEndpointSummaryList = &s_FunctionEndpointSummaryList
-var _FunctionEndpointSummaryList_member = &s_FunctionEndpointSummaryList_member
-
-var _FunctionName = &s_FunctionName
-
-var FunctionRevisionSummary = &sFunctionRevisionSummary
-var FunctionRevisionSummary_revisionArn = &sFunctionRevisionSummary_revisionArn
-var FunctionRevisionSummary_revisionId = &sFunctionRevisionSummary_revisionId
-var FunctionRevisionSummary_description = &sFunctionRevisionSummary_description
-var FunctionRevisionSummary_state = &sFunctionRevisionSummary_state
-var FunctionRevisionSummary_stateReason = &sFunctionRevisionSummary_stateReason
-var FunctionRevisionSummary_createdAt = &sFunctionRevisionSummary_createdAt
-
-var _FunctionRevisionSummaryList = &s_FunctionRevisionSummaryList
-var _FunctionRevisionSummaryList_member = &s_FunctionRevisionSummaryList_member
-
-var FunctionState = &sFunctionState
-var FunctionState_PENDING = &sFunctionState_PENDING
-var FunctionState_ACTIVE = &sFunctionState_ACTIVE
-var FunctionState_FAILED = &sFunctionState_FAILED
-var FunctionState_DELETING = &sFunctionState_DELETING
-
-var FunctionSummary = &sFunctionSummary
-var FunctionSummary_functionName = &sFunctionSummary_functionName
-var FunctionSummary_functionArn = &sFunctionSummary_functionArn
-var FunctionSummary_state = &sFunctionSummary_state
-var FunctionSummary_stateReason = &sFunctionSummary_stateReason
-var FunctionSummary_createdAt = &sFunctionSummary_createdAt
-var FunctionSummary_updatedAt = &sFunctionSummary_updatedAt
-
-var _FunctionSummaryList = &s_FunctionSummaryList
-var _FunctionSummaryList_member = &s_FunctionSummaryList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var LoggingConfig = &sLoggingConfig
-var LoggingConfig_logGroup = &sLoggingConfig_logGroup
-var LoggingConfig_applicationLogLevel = &sLoggingConfig_applicationLogLevel
-var LoggingConfig_systemLogLevel = &sLoggingConfig_systemLogLevel
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var _PolicyRevisionId = &s_PolicyRevisionId
-
-var _Region = &s_Region
-
-var RegionalEndpoint = &sRegionalEndpoint
-var RegionalEndpoint_domainName = &sRegionalEndpoint_domainName
-var RegionalEndpoint_authType = &sRegionalEndpoint_authType
-var RegionalEndpoint_revisionWeights = &sRegionalEndpoint_revisionWeights
-var RegionalEndpoint_scalingConfig = &sRegionalEndpoint_scalingConfig
-var RegionalEndpoint_throttleConfig = &sRegionalEndpoint_throttleConfig
-var RegionalEndpoint_state = &sRegionalEndpoint_state
-var RegionalEndpoint_stateReason = &sRegionalEndpoint_stateReason
-var RegionalEndpoint_updateStatus = &sRegionalEndpoint_updateStatus
-var RegionalEndpoint_updateStatusReason = &sRegionalEndpoint_updateStatusReason
-
-var _RegionalEndpoints = &s_RegionalEndpoints
-var _RegionalEndpoints_key = &s_RegionalEndpoints_key
-var _RegionalEndpoints_value = &s_RegionalEndpoints_value
-
-var _RegionList = &s_RegionList
-var _RegionList_member = &s_RegionList_member
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var _ResourcePolicy = &s_ResourcePolicy
-
-var _RevisionArn = &s_RevisionArn
-
-var RevisionConfig = &sRevisionConfig
-var RevisionConfig_description = &sRevisionConfig_description
-var RevisionConfig_kmsKeyArn = &sRevisionConfig_kmsKeyArn
-var RevisionConfig_buildConfig = &sRevisionConfig_buildConfig
-var RevisionConfig_serviceConfig = &sRevisionConfig_serviceConfig
-
-var RevisionError = &sRevisionError
-var RevisionError_attribute = &sRevisionError_attribute
-var RevisionError_errorCode = &sRevisionError_errorCode
-var RevisionError_errorMessage = &sRevisionError_errorMessage
-
-var _RevisionErrors = &s_RevisionErrors
-var _RevisionErrors_member = &s_RevisionErrors_member
-
-var _RevisionId = &s_RevisionId
-
-var RevisionState = &sRevisionState
-var RevisionState_PENDING = &sRevisionState_PENDING
-var RevisionState_ACTIVE = &sRevisionState_ACTIVE
-var RevisionState_FAILED = &sRevisionState_FAILED
-
-var RevisionWeight = &sRevisionWeight
-var RevisionWeight_revisionId = &sRevisionWeight_revisionId
-var RevisionWeight_weight = &sRevisionWeight_weight
-
-var _RevisionWeightList = &s_RevisionWeightList
-var _RevisionWeightList_member = &s_RevisionWeightList_member
-
-var _RoleArn = &s_RoleArn
-
-var RuntimeConfig = &sRuntimeConfig
-var RuntimeConfig_runtime = &sRuntimeConfig_runtime
-
-var S3Object = &sS3Object
-var S3Object_bucket = &sS3Object_bucket
-var S3Object_key = &sS3Object_key
-var S3Object_versionId = &sS3Object_versionId
-
-var ScalingConfig = &sScalingConfig
-var ScalingConfig_maxEnvironments = &sScalingConfig_maxEnvironments
-
-var ServiceConfig = &sServiceConfig
-var ServiceConfig_executionRoleArn = &sServiceConfig_executionRoleArn
-var ServiceConfig_timeoutSeconds = &sServiceConfig_timeoutSeconds
-var ServiceConfig_egressNetworkConnectorArn = &sServiceConfig_egressNetworkConnectorArn
-var ServiceConfig_maxConcurrencyPerEnvironment = &sServiceConfig_maxConcurrencyPerEnvironment
-var ServiceConfig_environmentVariables = &sServiceConfig_environmentVariables
-var ServiceConfig_telemetryConfig = &sServiceConfig_telemetryConfig
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var SystemLogLevel = &sSystemLogLevel
-var SystemLogLevel_DEBUG = &sSystemLogLevel_DEBUG
-var SystemLogLevel_INFO = &sSystemLogLevel_INFO
-var SystemLogLevel_WARN = &sSystemLogLevel_WARN
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var TelemetryConfig = &sTelemetryConfig
-var TelemetryConfig_loggingConfig = &sTelemetryConfig_loggingConfig
-
-var ThrottleConfig = &sThrottleConfig
-var ThrottleConfig_rateLimit = &sThrottleConfig_rateLimit
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var CreateWebFunctionEndpointRequest = &sCreateWebFunctionEndpointRequest
-var CreateWebFunctionEndpointRequest_functionName = &sCreateWebFunctionEndpointRequest_functionName
-var CreateWebFunctionEndpointRequest_endpointName = &sCreateWebFunctionEndpointRequest_endpointName
-var CreateWebFunctionEndpointRequest_description = &sCreateWebFunctionEndpointRequest_description
-var CreateWebFunctionEndpointRequest_endpointType = &sCreateWebFunctionEndpointRequest_endpointType
-var CreateWebFunctionEndpointRequest_authType = &sCreateWebFunctionEndpointRequest_authType
-var CreateWebFunctionEndpointRequest_autoDeploymentMode = &sCreateWebFunctionEndpointRequest_autoDeploymentMode
-var CreateWebFunctionEndpointRequest_revisionWeights = &sCreateWebFunctionEndpointRequest_revisionWeights
-var CreateWebFunctionEndpointRequest_regions = &sCreateWebFunctionEndpointRequest_regions
-var CreateWebFunctionEndpointRequest_scalingConfig = &sCreateWebFunctionEndpointRequest_scalingConfig
-var CreateWebFunctionEndpointRequest_throttleConfig = &sCreateWebFunctionEndpointRequest_throttleConfig
-
-var CreateWebFunctionEndpointResponse = &sCreateWebFunctionEndpointResponse
-var CreateWebFunctionEndpointResponse_functionArn = &sCreateWebFunctionEndpointResponse_functionArn
-var CreateWebFunctionEndpointResponse_endpointArn = &sCreateWebFunctionEndpointResponse_endpointArn
-var CreateWebFunctionEndpointResponse_endpointName = &sCreateWebFunctionEndpointResponse_endpointName
-var CreateWebFunctionEndpointResponse_description = &sCreateWebFunctionEndpointResponse_description
-var CreateWebFunctionEndpointResponse_endpointType = &sCreateWebFunctionEndpointResponse_endpointType
-var CreateWebFunctionEndpointResponse_domainName = &sCreateWebFunctionEndpointResponse_domainName
-var CreateWebFunctionEndpointResponse_authType = &sCreateWebFunctionEndpointResponse_authType
-var CreateWebFunctionEndpointResponse_autoDeploymentMode = &sCreateWebFunctionEndpointResponse_autoDeploymentMode
-var CreateWebFunctionEndpointResponse_revisionWeights = &sCreateWebFunctionEndpointResponse_revisionWeights
-var CreateWebFunctionEndpointResponse_regions = &sCreateWebFunctionEndpointResponse_regions
-var CreateWebFunctionEndpointResponse_scalingConfig = &sCreateWebFunctionEndpointResponse_scalingConfig
-var CreateWebFunctionEndpointResponse_throttleConfig = &sCreateWebFunctionEndpointResponse_throttleConfig
-var CreateWebFunctionEndpointResponse_state = &sCreateWebFunctionEndpointResponse_state
-var CreateWebFunctionEndpointResponse_stateReason = &sCreateWebFunctionEndpointResponse_stateReason
-var CreateWebFunctionEndpointResponse_updateStatus = &sCreateWebFunctionEndpointResponse_updateStatus
-var CreateWebFunctionEndpointResponse_updateStatusReason = &sCreateWebFunctionEndpointResponse_updateStatusReason
-var CreateWebFunctionEndpointResponse_regionalEndpoints = &sCreateWebFunctionEndpointResponse_regionalEndpoints
-var CreateWebFunctionEndpointResponse_createdAt = &sCreateWebFunctionEndpointResponse_createdAt
-var CreateWebFunctionEndpointResponse_updatedAt = &sCreateWebFunctionEndpointResponse_updatedAt
-
-var CreateWebFunctionRequest = &sCreateWebFunctionRequest
-var CreateWebFunctionRequest_functionName = &sCreateWebFunctionRequest_functionName
-var CreateWebFunctionRequest_revisionConfig = &sCreateWebFunctionRequest_revisionConfig
-var CreateWebFunctionRequest_endpointConfig = &sCreateWebFunctionRequest_endpointConfig
-var CreateWebFunctionRequest_tags = &sCreateWebFunctionRequest_tags
-
-var CreateWebFunctionResponse = &sCreateWebFunctionResponse
-var CreateWebFunctionResponse_functionName = &sCreateWebFunctionResponse_functionName
-var CreateWebFunctionResponse_functionArn = &sCreateWebFunctionResponse_functionArn
-var CreateWebFunctionResponse_state = &sCreateWebFunctionResponse_state
-var CreateWebFunctionResponse_stateReason = &sCreateWebFunctionResponse_stateReason
-var CreateWebFunctionResponse_createdAt = &sCreateWebFunctionResponse_createdAt
-var CreateWebFunctionResponse_updatedAt = &sCreateWebFunctionResponse_updatedAt
-var CreateWebFunctionResponse_revision = &sCreateWebFunctionResponse_revision
-var CreateWebFunctionResponse_endpoint = &sCreateWebFunctionResponse_endpoint
-var CreateWebFunctionResponse_tags = &sCreateWebFunctionResponse_tags
-
-var CreateWebFunctionRevisionRequest = &sCreateWebFunctionRevisionRequest
-var CreateWebFunctionRevisionRequest_functionName = &sCreateWebFunctionRevisionRequest_functionName
-var CreateWebFunctionRevisionRequest_description = &sCreateWebFunctionRevisionRequest_description
-var CreateWebFunctionRevisionRequest_kmsKeyArn = &sCreateWebFunctionRevisionRequest_kmsKeyArn
-var CreateWebFunctionRevisionRequest_buildConfig = &sCreateWebFunctionRevisionRequest_buildConfig
-var CreateWebFunctionRevisionRequest_serviceConfig = &sCreateWebFunctionRevisionRequest_serviceConfig
-
-var CreateWebFunctionRevisionResponse = &sCreateWebFunctionRevisionResponse
-var CreateWebFunctionRevisionResponse_functionArn = &sCreateWebFunctionRevisionResponse_functionArn
-var CreateWebFunctionRevisionResponse_revisionArn = &sCreateWebFunctionRevisionResponse_revisionArn
-var CreateWebFunctionRevisionResponse_revisionId = &sCreateWebFunctionRevisionResponse_revisionId
-var CreateWebFunctionRevisionResponse_description = &sCreateWebFunctionRevisionResponse_description
-var CreateWebFunctionRevisionResponse_kmsKeyArn = &sCreateWebFunctionRevisionResponse_kmsKeyArn
-var CreateWebFunctionRevisionResponse_buildConfig = &sCreateWebFunctionRevisionResponse_buildConfig
-var CreateWebFunctionRevisionResponse_serviceConfig = &sCreateWebFunctionRevisionResponse_serviceConfig
-var CreateWebFunctionRevisionResponse_state = &sCreateWebFunctionRevisionResponse_state
-var CreateWebFunctionRevisionResponse_stateReason = &sCreateWebFunctionRevisionResponse_stateReason
-var CreateWebFunctionRevisionResponse_errors = &sCreateWebFunctionRevisionResponse_errors
-var CreateWebFunctionRevisionResponse_createdAt = &sCreateWebFunctionRevisionResponse_createdAt
-
-var DeleteResourcePolicyRequest = &sDeleteResourcePolicyRequest
-var DeleteResourcePolicyRequest_resourceArn = &sDeleteResourcePolicyRequest_resourceArn
-var DeleteResourcePolicyRequest_revisionId = &sDeleteResourcePolicyRequest_revisionId
-
-var DeleteWebFunctionEndpointRequest = &sDeleteWebFunctionEndpointRequest
-var DeleteWebFunctionEndpointRequest_functionName = &sDeleteWebFunctionEndpointRequest_functionName
-var DeleteWebFunctionEndpointRequest_endpointName = &sDeleteWebFunctionEndpointRequest_endpointName
-
-var DeleteWebFunctionRequest = &sDeleteWebFunctionRequest
-var DeleteWebFunctionRequest_functionName = &sDeleteWebFunctionRequest_functionName
-
-var DeleteWebFunctionRevisionRequest = &sDeleteWebFunctionRevisionRequest
-var DeleteWebFunctionRevisionRequest_functionName = &sDeleteWebFunctionRevisionRequest_functionName
-var DeleteWebFunctionRevisionRequest_revisionId = &sDeleteWebFunctionRevisionRequest_revisionId
-
-var GetResourcePolicyRequest = &sGetResourcePolicyRequest
-var GetResourcePolicyRequest_resourceArn = &sGetResourcePolicyRequest_resourceArn
-
-var GetResourcePolicyResponse = &sGetResourcePolicyResponse
-var GetResourcePolicyResponse_policy = &sGetResourcePolicyResponse_policy
-var GetResourcePolicyResponse_revisionId = &sGetResourcePolicyResponse_revisionId
-
-var GetWebAccountSettingsRequest = &sGetWebAccountSettingsRequest
-
-var GetWebAccountSettingsResponse = &sGetWebAccountSettingsResponse
-var GetWebAccountSettingsResponse_accountQuotas = &sGetWebAccountSettingsResponse_accountQuotas
-var GetWebAccountSettingsResponse_accountUsage = &sGetWebAccountSettingsResponse_accountUsage
-
-var GetWebFunctionEndpointRequest = &sGetWebFunctionEndpointRequest
-var GetWebFunctionEndpointRequest_functionName = &sGetWebFunctionEndpointRequest_functionName
-var GetWebFunctionEndpointRequest_endpointName = &sGetWebFunctionEndpointRequest_endpointName
-
-var GetWebFunctionEndpointResponse = &sGetWebFunctionEndpointResponse
-var GetWebFunctionEndpointResponse_functionArn = &sGetWebFunctionEndpointResponse_functionArn
-var GetWebFunctionEndpointResponse_endpointArn = &sGetWebFunctionEndpointResponse_endpointArn
-var GetWebFunctionEndpointResponse_endpointName = &sGetWebFunctionEndpointResponse_endpointName
-var GetWebFunctionEndpointResponse_description = &sGetWebFunctionEndpointResponse_description
-var GetWebFunctionEndpointResponse_endpointType = &sGetWebFunctionEndpointResponse_endpointType
-var GetWebFunctionEndpointResponse_domainName = &sGetWebFunctionEndpointResponse_domainName
-var GetWebFunctionEndpointResponse_authType = &sGetWebFunctionEndpointResponse_authType
-var GetWebFunctionEndpointResponse_autoDeploymentMode = &sGetWebFunctionEndpointResponse_autoDeploymentMode
-var GetWebFunctionEndpointResponse_revisionWeights = &sGetWebFunctionEndpointResponse_revisionWeights
-var GetWebFunctionEndpointResponse_regions = &sGetWebFunctionEndpointResponse_regions
-var GetWebFunctionEndpointResponse_scalingConfig = &sGetWebFunctionEndpointResponse_scalingConfig
-var GetWebFunctionEndpointResponse_throttleConfig = &sGetWebFunctionEndpointResponse_throttleConfig
-var GetWebFunctionEndpointResponse_state = &sGetWebFunctionEndpointResponse_state
-var GetWebFunctionEndpointResponse_stateReason = &sGetWebFunctionEndpointResponse_stateReason
-var GetWebFunctionEndpointResponse_updateStatus = &sGetWebFunctionEndpointResponse_updateStatus
-var GetWebFunctionEndpointResponse_updateStatusReason = &sGetWebFunctionEndpointResponse_updateStatusReason
-var GetWebFunctionEndpointResponse_regionalEndpoints = &sGetWebFunctionEndpointResponse_regionalEndpoints
-var GetWebFunctionEndpointResponse_createdAt = &sGetWebFunctionEndpointResponse_createdAt
-var GetWebFunctionEndpointResponse_updatedAt = &sGetWebFunctionEndpointResponse_updatedAt
-
-var GetWebFunctionRequest = &sGetWebFunctionRequest
-var GetWebFunctionRequest_functionName = &sGetWebFunctionRequest_functionName
-
-var GetWebFunctionResponse = &sGetWebFunctionResponse
-var GetWebFunctionResponse_functionName = &sGetWebFunctionResponse_functionName
-var GetWebFunctionResponse_functionArn = &sGetWebFunctionResponse_functionArn
-var GetWebFunctionResponse_state = &sGetWebFunctionResponse_state
-var GetWebFunctionResponse_stateReason = &sGetWebFunctionResponse_stateReason
-var GetWebFunctionResponse_createdAt = &sGetWebFunctionResponse_createdAt
-var GetWebFunctionResponse_updatedAt = &sGetWebFunctionResponse_updatedAt
-
-var GetWebFunctionRevisionRequest = &sGetWebFunctionRevisionRequest
-var GetWebFunctionRevisionRequest_functionName = &sGetWebFunctionRevisionRequest_functionName
-var GetWebFunctionRevisionRequest_revisionId = &sGetWebFunctionRevisionRequest_revisionId
-
-var GetWebFunctionRevisionResponse = &sGetWebFunctionRevisionResponse
-var GetWebFunctionRevisionResponse_functionArn = &sGetWebFunctionRevisionResponse_functionArn
-var GetWebFunctionRevisionResponse_revisionArn = &sGetWebFunctionRevisionResponse_revisionArn
-var GetWebFunctionRevisionResponse_revisionId = &sGetWebFunctionRevisionResponse_revisionId
-var GetWebFunctionRevisionResponse_description = &sGetWebFunctionRevisionResponse_description
-var GetWebFunctionRevisionResponse_kmsKeyArn = &sGetWebFunctionRevisionResponse_kmsKeyArn
-var GetWebFunctionRevisionResponse_buildConfig = &sGetWebFunctionRevisionResponse_buildConfig
-var GetWebFunctionRevisionResponse_serviceConfig = &sGetWebFunctionRevisionResponse_serviceConfig
-var GetWebFunctionRevisionResponse_state = &sGetWebFunctionRevisionResponse_state
-var GetWebFunctionRevisionResponse_stateReason = &sGetWebFunctionRevisionResponse_stateReason
-var GetWebFunctionRevisionResponse_errors = &sGetWebFunctionRevisionResponse_errors
-var GetWebFunctionRevisionResponse_createdAt = &sGetWebFunctionRevisionResponse_createdAt
-
-var ListTagsRequest = &sListTagsRequest
-var ListTagsRequest_resource = &sListTagsRequest_resource
-
-var ListTagsResponse = &sListTagsResponse
-var ListTagsResponse_tags = &sListTagsResponse_tags
-
-var ListWebFunctionEndpointsRequest = &sListWebFunctionEndpointsRequest
-var ListWebFunctionEndpointsRequest_functionName = &sListWebFunctionEndpointsRequest_functionName
-var ListWebFunctionEndpointsRequest_filters = &sListWebFunctionEndpointsRequest_filters
-var ListWebFunctionEndpointsRequest_maxResults = &sListWebFunctionEndpointsRequest_maxResults
-var ListWebFunctionEndpointsRequest_nextToken = &sListWebFunctionEndpointsRequest_nextToken
-
-var ListWebFunctionEndpointsResponse = &sListWebFunctionEndpointsResponse
-var ListWebFunctionEndpointsResponse_endpoints = &sListWebFunctionEndpointsResponse_endpoints
-var ListWebFunctionEndpointsResponse_nextToken = &sListWebFunctionEndpointsResponse_nextToken
-
-var ListWebFunctionRevisionsRequest = &sListWebFunctionRevisionsRequest
-var ListWebFunctionRevisionsRequest_functionName = &sListWebFunctionRevisionsRequest_functionName
-var ListWebFunctionRevisionsRequest_filters = &sListWebFunctionRevisionsRequest_filters
-var ListWebFunctionRevisionsRequest_maxResults = &sListWebFunctionRevisionsRequest_maxResults
-var ListWebFunctionRevisionsRequest_nextToken = &sListWebFunctionRevisionsRequest_nextToken
-
-var ListWebFunctionRevisionsResponse = &sListWebFunctionRevisionsResponse
-var ListWebFunctionRevisionsResponse_revisions = &sListWebFunctionRevisionsResponse_revisions
-var ListWebFunctionRevisionsResponse_nextToken = &sListWebFunctionRevisionsResponse_nextToken
-
-var ListWebFunctionsRequest = &sListWebFunctionsRequest
-var ListWebFunctionsRequest_filters = &sListWebFunctionsRequest_filters
-var ListWebFunctionsRequest_maxResults = &sListWebFunctionsRequest_maxResults
-var ListWebFunctionsRequest_nextToken = &sListWebFunctionsRequest_nextToken
-
-var ListWebFunctionsResponse = &sListWebFunctionsResponse
-var ListWebFunctionsResponse_functions = &sListWebFunctionsResponse_functions
-var ListWebFunctionsResponse_nextToken = &sListWebFunctionsResponse_nextToken
-
-var PutResourcePolicyRequest = &sPutResourcePolicyRequest
-var PutResourcePolicyRequest_resourceArn = &sPutResourcePolicyRequest_resourceArn
-var PutResourcePolicyRequest_policy = &sPutResourcePolicyRequest_policy
-var PutResourcePolicyRequest_revisionId = &sPutResourcePolicyRequest_revisionId
-
-var PutResourcePolicyResponse = &sPutResourcePolicyResponse
-var PutResourcePolicyResponse_policy = &sPutResourcePolicyResponse_policy
-var PutResourcePolicyResponse_revisionId = &sPutResourcePolicyResponse_revisionId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resource = &sTagResourceRequest_resource
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resource = &sUntagResourceRequest_resource
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UpdateWebFunctionEndpointRequest = &sUpdateWebFunctionEndpointRequest
-var UpdateWebFunctionEndpointRequest_functionName = &sUpdateWebFunctionEndpointRequest_functionName
-var UpdateWebFunctionEndpointRequest_endpointName = &sUpdateWebFunctionEndpointRequest_endpointName
-var UpdateWebFunctionEndpointRequest_description = &sUpdateWebFunctionEndpointRequest_description
-var UpdateWebFunctionEndpointRequest_authType = &sUpdateWebFunctionEndpointRequest_authType
-var UpdateWebFunctionEndpointRequest_autoDeploymentMode = &sUpdateWebFunctionEndpointRequest_autoDeploymentMode
-var UpdateWebFunctionEndpointRequest_revisionWeights = &sUpdateWebFunctionEndpointRequest_revisionWeights
-var UpdateWebFunctionEndpointRequest_scalingConfig = &sUpdateWebFunctionEndpointRequest_scalingConfig
-var UpdateWebFunctionEndpointRequest_throttleConfig = &sUpdateWebFunctionEndpointRequest_throttleConfig
-
-var UpdateWebFunctionEndpointResponse = &sUpdateWebFunctionEndpointResponse
-var UpdateWebFunctionEndpointResponse_functionArn = &sUpdateWebFunctionEndpointResponse_functionArn
-var UpdateWebFunctionEndpointResponse_endpointArn = &sUpdateWebFunctionEndpointResponse_endpointArn
-var UpdateWebFunctionEndpointResponse_endpointName = &sUpdateWebFunctionEndpointResponse_endpointName
-var UpdateWebFunctionEndpointResponse_description = &sUpdateWebFunctionEndpointResponse_description
-var UpdateWebFunctionEndpointResponse_endpointType = &sUpdateWebFunctionEndpointResponse_endpointType
-var UpdateWebFunctionEndpointResponse_domainName = &sUpdateWebFunctionEndpointResponse_domainName
-var UpdateWebFunctionEndpointResponse_authType = &sUpdateWebFunctionEndpointResponse_authType
-var UpdateWebFunctionEndpointResponse_autoDeploymentMode = &sUpdateWebFunctionEndpointResponse_autoDeploymentMode
-var UpdateWebFunctionEndpointResponse_revisionWeights = &sUpdateWebFunctionEndpointResponse_revisionWeights
-var UpdateWebFunctionEndpointResponse_regions = &sUpdateWebFunctionEndpointResponse_regions
-var UpdateWebFunctionEndpointResponse_scalingConfig = &sUpdateWebFunctionEndpointResponse_scalingConfig
-var UpdateWebFunctionEndpointResponse_throttleConfig = &sUpdateWebFunctionEndpointResponse_throttleConfig
-var UpdateWebFunctionEndpointResponse_state = &sUpdateWebFunctionEndpointResponse_state
-var UpdateWebFunctionEndpointResponse_stateReason = &sUpdateWebFunctionEndpointResponse_stateReason
-var UpdateWebFunctionEndpointResponse_updateStatus = &sUpdateWebFunctionEndpointResponse_updateStatus
-var UpdateWebFunctionEndpointResponse_updateStatusReason = &sUpdateWebFunctionEndpointResponse_updateStatusReason
-var UpdateWebFunctionEndpointResponse_regionalEndpoints = &sUpdateWebFunctionEndpointResponse_regionalEndpoints
-var UpdateWebFunctionEndpointResponse_createdAt = &sUpdateWebFunctionEndpointResponse_createdAt
-var UpdateWebFunctionEndpointResponse_updatedAt = &sUpdateWebFunctionEndpointResponse_updatedAt
-
-var LambdaWeb = &smithy.ServiceSchema{Schema: &s_LambdaWeb, Version: "2025-03-07"}
+var sQl7n = s(&iQl7n, nil, &t1, kO, &eQl7n)
+var sysHC = s(&iysHC, nil, &t2, kO, &eysHC)
+var sjR40 = s(&ijR40, nil, &t3, kO, &ejR40)
+var s3kzo = s(&i3kzo, nil, &t4, kO, &e3kzo)
+var swO3v = s(&iwO3v, nil, &t5, kO, &ewO3v)
+var s14Fg = s(&i14Fg, nil, &t6, kO, &e14Fg)
+var sTuG9 = s(&iTuG9, nil, &t7, kO, &eTuG9)
+var sbnaL = s(&ibnaL, nil, &t8, kO, &ebnaL)
+var sskji = s(&iskji, nil, &t9, kO, &eskji)
+var sclF0 = s(&iclF0, nil, &t10, kO, &eclF0)
+var swA3F = s(&iwA3F, nil, &t11, kO, &ewA3F)
+var s2GAz = s(&i2GAz, nil, &t12, kO, &e2GAz)
+var sBNHD = s(&iBNHD, nil, &t13, kO, &eBNHD)
+var sZnRO = s(&iZnRO, nil, &t14, kO, &eZnRO)
+var sdspT = s(&idspT, nil, &t15, kO, &edspT)
+var sPoMY = s(&iPoMY, nil, &t16, kO, &ePoMY)
+var soTjO = s(&ioTjO, nil, &t17, kO, &eoTjO)
+var sTF9d = s(&iTF9d, nil, &t18, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t19, kO, &edZFM)
+var srbi9 = s(&irbi9, nil, &t20, kO, &erbi9)
+var sXaVM = s(&iXaVM, nil, nil, kV, &eXaVM)
+var srhKV = s(&irhKV, &mrhKV, &t21, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var swrFZ = s(&iwrFZ, &mwrFZ, nil, kT, &ewrFZ)
+var sCca5 = f("maxTotalArmVCpus", &pInteger, nil, nil, ki, &eCca5)
+var sW7gW = f("maxTotalRateLimit", &pInteger, nil, nil, ki, &eW7gW)
+var sU5X6 = f("maxRevisionsPerFunction", &pInteger, nil, nil, ki, &eU5X6)
+var snnMm = f("maxEndpointsPerFunction", &pInteger, nil, nil, ki, &ennMm)
+var s9kBX = s(&i9kBX, &m9kBX, nil, kT, &e9kBX)
+var sHl4K = f("functionCount", &pInteger, nil, nil, ki, &eHl4K)
+var suaYF = s(&iuaYF, &muaYF, nil, ke, &euaYF)
+var s2BUW = f("TRACE", &pUnit, nil, nil, kT, &e2BUW)
+var s7H5l = f("DEBUG", &pUnit, nil, nil, kT, &e7H5l)
+var skTGd = f("INFO", &pUnit, nil, nil, kT, &ekTGd)
+var sg4wV = f("WARN", &pUnit, nil, nil, kT, &eg4wV)
+var se3xZ = f("ERROR", &pUnit, nil, nil, kT, &ee3xZ)
+var sExlx = f("FATAL", &pUnit, nil, nil, kT, &eExlx)
+var soJTG = s(&ioJTG, &moJTG, nil, ke, &eoJTG)
+var smuNY = f("APPLICATION_MANAGED", &pUnit, nil, nil, kT, &emuNY)
+var snVEz = f("IAM_AUTH", &pUnit, nil, nil, kT, &enVEz)
+var sdA5V = s(&idA5V, &mdA5V, nil, ke, &edA5V)
+var sp1Y2 = f("LATEST_REVISION", &pUnit, nil, nil, kT, &ep1Y2)
+var svRxH = f("DISABLED", &pUnit, nil, nil, kT, &evRxH)
+var sFiMK = s(&iFiMK, &mFiMK, nil, kT, &eFiMK)
+var sLMao = f("codeConfig", &ij5Uh, &mj5Uh, nil, kT, &eLMao)
+var sTmH1 = f("runtimeConfig", &i8FF1, &m8FF1, nil, kT, &eTmH1)
+var sj5Uh = s(&ij5Uh, &mj5Uh, nil, kT, &ej5Uh)
+var s9HnZ = f("s3Object", &i7fW7, &m7fW7, nil, kT, &e9HnZ)
+var srXRE = s(&irXRE, &mrXRE, &t22, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sQBxG = s(&iQBxG, nil, &t23, kt, &eQBxG)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var szeE9 = s(&izeE9, nil, nil, ks, &ezeE9)
+var sD4Je = s(&iD4Je, &mD4Je, nil, kT, &eD4Je)
+var sS5kI = f("endpointName", &i4cgJ, nil, nil, ks, &eS5kI)
+var sQKwi = f("description", &iaKgY, nil, nil, ks, &eQKwi)
+var sznWM = f("endpointType", &iRWh6, &mRWh6, nil, ke, &eznWM)
+var siv6P = f("authType", &ioJTG, &moJTG, nil, ke, &eiv6P)
+var sArIR = f("autoDeploymentMode", &idA5V, &mdA5V, nil, ke, &eArIR)
+var sWStp = f("regions", &isdQy, &msdQy, nil, kL, &eWStp)
+var s3cuP = f("scalingConfig", &itXfi, &mtXfi, nil, kT, &e3cuP)
+var soHjz = f("throttleConfig", &iarfY, &marfY, nil, kT, &eoHjz)
+var s4cgJ = s(&i4cgJ, nil, nil, ks, &e4cgJ)
+var s8Khp = s(&i8Khp, &m8Khp, nil, ke, &e8Khp)
+var sOLFk = f("PENDING", &pUnit, nil, nil, kT, &eOLFk)
+var sulNc = f("ACTIVE", &pUnit, nil, nil, kT, &eulNc)
+var sJiIo = f("FAILED", &pUnit, nil, nil, kT, &eJiIo)
+var szI0L = f("DELETING", &pUnit, nil, nil, kT, &ezI0L)
+var sRWh6 = s(&iRWh6, &mRWh6, nil, ke, &eRWh6)
+var sQr1i = f("HOME_REGION", &pUnit, nil, nil, kT, &eQr1i)
+var smzIw = f("MULTI_REGION", &pUnit, nil, nil, kT, &emzIw)
+var sZ5ta = f("PER_REGION", &pUnit, nil, nil, kT, &eZ5ta)
+var skC9f = s(&ikC9f, &mkC9f, nil, ke, &ekC9f)
+var sRRwK = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eRRwK)
+var sVKmq = f("SUCCESSFUL", &pUnit, nil, nil, kT, &eVKmq)
+var sAMv0 = f("FAILED", &pUnit, nil, nil, kT, &eAMv0)
+var sfwZK = s(&ifwZK, &mfwZK, &t24, kM, &efwZK)
+var slIut = f("key", &pString, nil, nil, ks, &elIut)
+var sXpMg = f("value", &pString, nil, nil, ks, &eXpMg)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var s8uYa = f("name", &pString, nil, nil, ks, &e8uYa)
+var sZYjm = f("values", &iPBpc, &mPBpc, nil, kL, &eZYjm)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var sPBpc = s(&iPBpc, &mPBpc, nil, kL, &ePBpc)
+var s4atd = f("member", &pString, nil, nil, ks, &e4atd)
+var sU4ni = s(&iU4ni, nil, nil, ks, &eU4ni)
+var sTp7J = s(&iTp7J, &mTp7J, nil, kT, &eTp7J)
+var s3Z6U = f("endpointArn", &izeE9, nil, nil, ks, &e3Z6U)
+var sFPKk = f("endpointName", &i4cgJ, nil, nil, ks, &eFPKk)
+var sO9DN = f("description", &iaKgY, nil, nil, ks, &eO9DN)
+var s8BcV = f("endpointType", &iRWh6, &mRWh6, nil, ke, &e8BcV)
+var smKxA = f("domainName", &ivlIr, nil, nil, ks, &emKxA)
+var sa5F2 = f("authType", &ioJTG, &moJTG, nil, ke, &ea5F2)
+var sNiey = f("autoDeploymentMode", &idA5V, &mdA5V, nil, ke, &eNiey)
+var sSRL3 = f("revisionWeights", &i9P9l, &m9P9l, nil, kL, &eSRL3)
+var s9u3n = f("regions", &isdQy, &msdQy, nil, kL, &e9u3n)
+var sLf7j = f("scalingConfig", &itXfi, &mtXfi, nil, kT, &eLf7j)
+var sQ25N = f("throttleConfig", &iarfY, &marfY, nil, kT, &eQ25N)
+var sGs8y = f("state", &i8Khp, &m8Khp, nil, ke, &eGs8y)
+var svYAE = f("stateReason", &pString, nil, nil, ks, &evYAE)
+var sZExC = f("updateStatus", &ikC9f, &mkC9f, nil, ke, &eZExC)
+var sQpyi = f("updateStatusReason", &pString, nil, nil, ks, &eQpyi)
+var siizP = f("createdAt", &iQBxG, nil, &t25, kt, &eiizP)
+var shSGc = f("updatedAt", &iQBxG, nil, &t25, kt, &ehSGc)
+var slSBC = s(&ilSBC, &mlSBC, nil, kL, &elSBC)
+var syrVT = f("member", &iTp7J, &mTp7J, nil, kT, &eyrVT)
+var smp1b = s(&imp1b, nil, nil, ks, &emp1b)
+var s6M8h = s(&i6M8h, &m6M8h, nil, kT, &e6M8h)
+var szgWE = f("revisionArn", &ih3IX, nil, nil, ks, &ezgWE)
+var sQB68 = f("revisionId", &ia6l8, nil, nil, ks, &eQB68)
+var sxtBR = f("description", &iaKgY, nil, nil, ks, &extBR)
+var syS3L = f("state", &iA311, &mA311, nil, ke, &eyS3L)
+var sEC1E = f("stateReason", &pString, nil, nil, ks, &eEC1E)
+var sf9IR = f("createdAt", &iQBxG, nil, &t25, kt, &ef9IR)
+var sKOCo = s(&iKOCo, &mKOCo, nil, kL, &eKOCo)
+var sr54p = f("member", &i6M8h, &m6M8h, nil, kT, &er54p)
+var sMZT4 = s(&iMZT4, &mMZT4, nil, ke, &eMZT4)
+var sbxTs = f("PENDING", &pUnit, nil, nil, kT, &ebxTs)
+var s851y = f("ACTIVE", &pUnit, nil, nil, kT, &e851y)
+var s28zm = f("FAILED", &pUnit, nil, nil, kT, &e28zm)
+var sbf7x = f("DELETING", &pUnit, nil, nil, kT, &ebf7x)
+var sKQ4S = s(&iKQ4S, &mKQ4S, nil, kT, &eKQ4S)
+var sW6i8 = f("functionName", &imp1b, nil, nil, ks, &eW6i8)
+var sOj1h = f("functionArn", &iU4ni, nil, nil, ks, &eOj1h)
+var sHlf7 = f("state", &iMZT4, &mMZT4, nil, ke, &eHlf7)
+var szXFf = f("stateReason", &pString, nil, nil, ks, &ezXFf)
+var sp3Qa = f("createdAt", &iQBxG, nil, &t25, kt, &ep3Qa)
+var sMBdl = f("updatedAt", &iQBxG, nil, &t25, kt, &eMBdl)
+var sAGnj = s(&iAGnj, &mAGnj, nil, kL, &eAGnj)
+var swiCo = f("member", &iKQ4S, &mKQ4S, nil, kT, &ewiCo)
+var sw1MU = s(&iw1MU, &mw1MU, &t26, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sghOS = s(&ighOS, &mghOS, nil, kT, &eghOS)
+var sDE2n = f("logGroup", &pString, nil, nil, ks, &eDE2n)
+var sQO8s = f("applicationLogLevel", &iuaYF, &muaYF, nil, ke, &eQO8s)
+var s1E7H = f("systemLogLevel", &iDsGj, &mDsGj, nil, ke, &e1E7H)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var svNMf = s(&ivNMf, nil, nil, ks, &evNMf)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var svqGf = s(&ivqGf, &mvqGf, nil, kT, &evqGf)
+var sYAgD = f("domainName", &ivlIr, nil, nil, ks, &eYAgD)
+var s6VFd = f("authType", &ioJTG, &moJTG, nil, ke, &e6VFd)
+var sX9Kj = f("revisionWeights", &i9P9l, &m9P9l, nil, kL, &eX9Kj)
+var s9XqF = f("scalingConfig", &itXfi, &mtXfi, nil, kT, &e9XqF)
+var szqcH = f("throttleConfig", &iarfY, &marfY, nil, kT, &ezqcH)
+var sJlx2 = f("state", &i8Khp, &m8Khp, nil, ke, &eJlx2)
+var sw5dv = f("stateReason", &pString, nil, nil, ks, &ew5dv)
+var sZAt1 = f("updateStatus", &ikC9f, &mkC9f, nil, ke, &eZAt1)
+var sXbSA = f("updateStatusReason", &pString, nil, nil, ks, &eXbSA)
+var szZBU = s(&izZBU, &mzZBU, nil, kM, &ezZBU)
+var s2Asu = f("key", &isvEb, nil, nil, ks, &e2Asu)
+var svMaz = f("value", &ivqGf, &mvqGf, nil, kT, &evMaz)
+var ssdQy = s(&isdQy, &msdQy, nil, kL, &esdQy)
+var sUvp0 = f("member", &isvEb, nil, nil, ks, &eUvp0)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t27, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var sWtiW = s(&iWtiW, nil, nil, ks, &eWtiW)
+var sh3IX = s(&ih3IX, nil, nil, ks, &eh3IX)
+var s2gpm = s(&i2gpm, &m2gpm, nil, kT, &e2gpm)
+var soQZf = f("description", &iaKgY, nil, nil, ks, &eoQZf)
+var sdXiH = f("kmsKeyArn", &iNyb9, nil, nil, ks, &edXiH)
+var sa6wz = f("buildConfig", &iFiMK, &mFiMK, nil, kT, &ea6wz)
+var snJbL = f("serviceConfig", &igLy3, &mgLy3, nil, kT, &enJbL)
+var sGmkz = s(&iGmkz, &mGmkz, nil, kT, &eGmkz)
+var s4Gxp = f("attribute", &pString, nil, nil, ks, &e4Gxp)
+var sPkrd = f("errorCode", &pString, nil, nil, ks, &ePkrd)
+var sFxnf = f("errorMessage", &pString, nil, nil, ks, &eFxnf)
+var sFTnF = s(&iFTnF, &mFTnF, nil, kL, &eFTnF)
+var sdxdi = f("member", &iGmkz, &mGmkz, nil, kT, &edxdi)
+var sa6l8 = s(&ia6l8, nil, nil, ks, &ea6l8)
+var sA311 = s(&iA311, &mA311, nil, ke, &eA311)
+var sBs6M = f("PENDING", &pUnit, nil, nil, kT, &eBs6M)
+var s62Wt = f("ACTIVE", &pUnit, nil, nil, kT, &e62Wt)
+var sNaAK = f("FAILED", &pUnit, nil, nil, kT, &eNaAK)
+var sCGQz = s(&iCGQz, &mCGQz, nil, kT, &eCGQz)
+var sHjGJ = f("revisionId", &ia6l8, nil, nil, ks, &eHjGJ)
+var sEvII = f("weight", &pInteger, nil, nil, ki, &eEvII)
+var s9P9l = s(&i9P9l, &m9P9l, nil, kL, &e9P9l)
+var slbKa = f("member", &iCGQz, &mCGQz, nil, kT, &elbKa)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var s8FF1 = s(&i8FF1, &m8FF1, nil, kT, &e8FF1)
+var s1ikq = f("runtime", &pString, nil, nil, ks, &e1ikq)
+var s7fW7 = s(&i7fW7, &m7fW7, nil, kT, &e7fW7)
+var sxeV0 = f("bucket", &pString, nil, nil, ks, &exeV0)
+var so953 = f("key", &pString, nil, nil, ks, &eo953)
+var sRlpo = f("versionId", &pString, nil, nil, ks, &eRlpo)
+var stXfi = s(&itXfi, &mtXfi, nil, kT, &etXfi)
+var sysUL = f("maxEnvironments", &pInteger, nil, nil, ki, &eysUL)
+var sgLy3 = s(&igLy3, &mgLy3, nil, kT, &egLy3)
+var svoLU = f("executionRoleArn", &iRsV6, nil, nil, ks, &evoLU)
+var scZew = f("timeoutSeconds", &pInteger, nil, nil, ki, &ecZew)
+var ssYbt = f("egressNetworkConnectorArn", &pString, nil, nil, ks, &esYbt)
+var sfQtm = f("maxConcurrencyPerEnvironment", &pInteger, nil, nil, ki, &efQtm)
+var sSa8U = f("environmentVariables", &ifwZK, &mfwZK, &t28, kM, &eSa8U)
+var sJdiv = f("telemetryConfig", &iQ1EB, &mQ1EB, nil, kT, &eJdiv)
+var s0a0b = s(&i0a0b, &m0a0b, &t29, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sDsGj = s(&iDsGj, &mDsGj, nil, ke, &eDsGj)
+var snKUP = f("DEBUG", &pUnit, nil, nil, kT, &enKUP)
+var sOSrm = f("INFO", &pUnit, nil, nil, kT, &eOSrm)
+var saFYL = f("WARN", &pUnit, nil, nil, kT, &eaFYL)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &pString, nil, nil, ks, &edVqP)
+var sQ1EB = s(&iQ1EB, &mQ1EB, nil, kT, &eQ1EB)
+var s6sDi = f("loggingConfig", &ighOS, &mghOS, nil, kT, &e6sDi)
+var sarfY = s(&iarfY, &marfY, nil, kT, &earfY)
+var s4zXH = f("rateLimit", &pInteger, nil, nil, ki, &e4zXH)
+var sOkKV = s(&iOkKV, &mOkKV, &t30, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t31, ki, &ezMF9)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var sOfYK = s(&iOfYK, &mOfYK, &t32, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sy4CB = s(&iy4CB, &my4CB, nil, kT, &ey4CB)
+var sMjuY = f("functionName", &imp1b, nil, &t33, ks, &eMjuY)
+var sk4ct = f("endpointName", &i4cgJ, nil, nil, ks, &ek4ct)
+var sKnRA = f("description", &iaKgY, nil, nil, ks, &eKnRA)
+var sEiX3 = f("endpointType", &iRWh6, &mRWh6, nil, ke, &eEiX3)
+var syfFP = f("authType", &ioJTG, &moJTG, nil, ke, &eyfFP)
+var sS8dL = f("autoDeploymentMode", &idA5V, &mdA5V, nil, ke, &eS8dL)
+var sdTFA = f("revisionWeights", &i9P9l, &m9P9l, nil, kL, &edTFA)
+var sYIcN = f("regions", &isdQy, &msdQy, nil, kL, &eYIcN)
+var szjOm = f("scalingConfig", &itXfi, &mtXfi, nil, kT, &ezjOm)
+var svVnh = f("throttleConfig", &iarfY, &marfY, nil, kT, &evVnh)
+var sW3EM = s(&iW3EM, &mW3EM, nil, kT, &eW3EM)
+var sWZTJ = f("functionArn", &iU4ni, nil, nil, ks, &eWZTJ)
+var s2WRy = f("endpointArn", &izeE9, nil, nil, ks, &e2WRy)
+var skNMm = f("endpointName", &i4cgJ, nil, nil, ks, &ekNMm)
+var sqwfA = f("description", &iaKgY, nil, nil, ks, &eqwfA)
+var sERXc = f("endpointType", &iRWh6, &mRWh6, nil, ke, &eERXc)
+var sktkh = f("domainName", &ivlIr, nil, nil, ks, &ektkh)
+var s0Ps1 = f("authType", &ioJTG, &moJTG, nil, ke, &e0Ps1)
+var smQw2 = f("autoDeploymentMode", &idA5V, &mdA5V, nil, ke, &emQw2)
+var sqrYC = f("revisionWeights", &i9P9l, &m9P9l, nil, kL, &eqrYC)
+var stQOz = f("regions", &isdQy, &msdQy, nil, kL, &etQOz)
+var shZcF = f("scalingConfig", &itXfi, &mtXfi, nil, kT, &ehZcF)
+var sPDlL = f("throttleConfig", &iarfY, &marfY, nil, kT, &ePDlL)
+var srujG = f("state", &i8Khp, &m8Khp, nil, ke, &erujG)
+var sT72D = f("stateReason", &pString, nil, nil, ks, &eT72D)
+var slOtt = f("updateStatus", &ikC9f, &mkC9f, nil, ke, &elOtt)
+var s2CF2 = f("updateStatusReason", &pString, nil, nil, ks, &e2CF2)
+var sH3by = f("regionalEndpoints", &izZBU, &mzZBU, nil, kM, &eH3by)
+var s4EIt = f("createdAt", &iQBxG, nil, &t25, kt, &e4EIt)
+var sqQGD = f("updatedAt", &iQBxG, nil, &t25, kt, &eqQGD)
+var sF7EK = s(&iF7EK, &mF7EK, nil, kT, &eF7EK)
+var s3lL2 = f("functionName", &imp1b, nil, nil, ks, &e3lL2)
+var sACEP = f("revisionConfig", &i2gpm, &m2gpm, nil, kT, &eACEP)
+var sI22d = f("endpointConfig", &iD4Je, &mD4Je, nil, kT, &eI22d)
+var sCmbs = f("tags", &ioKcR, &moKcR, nil, kM, &eCmbs)
+var s2sII = s(&i2sII, &m2sII, nil, kT, &e2sII)
+var sSKiS = f("functionName", &imp1b, nil, nil, ks, &eSKiS)
+var sxrG9 = f("functionArn", &iU4ni, nil, nil, ks, &exrG9)
+var srVi8 = f("state", &iMZT4, &mMZT4, nil, ke, &erVi8)
+var sdBgG = f("stateReason", &pString, nil, nil, ks, &edBgG)
+var snWb4 = f("createdAt", &iQBxG, nil, &t25, kt, &enWb4)
+var sEuFr = f("updatedAt", &iQBxG, nil, &t25, kt, &eEuFr)
+var sL8YT = f("revision", &i6M8h, &m6M8h, nil, kT, &eL8YT)
+var sltAq = f("endpoint", &iTp7J, &mTp7J, nil, kT, &eltAq)
+var s4Ery = f("tags", &ioKcR, &moKcR, nil, kM, &e4Ery)
+var soG2s = s(&ioG2s, &moG2s, nil, kT, &eoG2s)
+var sAXT9 = f("functionName", &imp1b, nil, &t33, ks, &eAXT9)
+var spozf = f("description", &iaKgY, nil, nil, ks, &epozf)
+var st5k6 = f("kmsKeyArn", &iNyb9, nil, nil, ks, &et5k6)
+var s6Q2u = f("buildConfig", &iFiMK, &mFiMK, nil, kT, &e6Q2u)
+var sPm9U = f("serviceConfig", &igLy3, &mgLy3, nil, kT, &ePm9U)
+var sCell = s(&iCell, &mCell, nil, kT, &eCell)
+var s6G8b = f("functionArn", &iU4ni, nil, nil, ks, &e6G8b)
+var sXMm5 = f("revisionArn", &ih3IX, nil, nil, ks, &eXMm5)
+var sdBBc = f("revisionId", &ia6l8, nil, nil, ks, &edBBc)
+var swp9G = f("description", &iaKgY, nil, nil, ks, &ewp9G)
+var sltn4 = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eltn4)
+var sbFXh = f("buildConfig", &iFiMK, &mFiMK, nil, kT, &ebFXh)
+var ssBzF = f("serviceConfig", &igLy3, &mgLy3, nil, kT, &esBzF)
+var svLVI = f("state", &iA311, &mA311, nil, ke, &evLVI)
+var sg1QB = f("stateReason", &pString, nil, nil, ks, &eg1QB)
+var sdqmE = f("errors", &iFTnF, &mFTnF, nil, kL, &edqmE)
+var sivXq = f("createdAt", &iQBxG, nil, &t25, kt, &eivXq)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var sp5ii = f("resourceArn", &iL3Ec, nil, &t33, ks, &ep5ii)
+var sOG1C = f("revisionId", &ivNMf, nil, &t34, ks, &eOG1C)
+var sDd6j = s(&iDd6j, &mDd6j, nil, kT, &eDd6j)
+var s7ACP = f("functionName", &imp1b, nil, &t33, ks, &e7ACP)
+var sspe0 = f("endpointName", &i4cgJ, nil, &t33, ks, &espe0)
+var sz9Ah = s(&iz9Ah, &mz9Ah, nil, kT, &ez9Ah)
+var sHlgS = f("functionName", &imp1b, nil, &t33, ks, &eHlgS)
+var sKTFB = s(&iKTFB, &mKTFB, nil, kT, &eKTFB)
+var suKMS = f("functionName", &imp1b, nil, &t33, ks, &euKMS)
+var spgZ0 = f("revisionId", &ia6l8, nil, &t33, ks, &epgZ0)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sIDZi = f("resourceArn", &iL3Ec, nil, &t33, ks, &eIDZi)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var stU0A = f("policy", &iWtiW, nil, &t35, ks, &etU0A)
+var siCkw = f("revisionId", &ivNMf, nil, &t36, ks, &eiCkw)
+var sOXpu = s(&iOXpu, nil, nil, kT, &eOXpu)
+var sRGi4 = s(&iRGi4, &mRGi4, nil, kT, &eRGi4)
+var sp1fx = f("accountQuotas", &iwrFZ, &mwrFZ, nil, kT, &ep1fx)
+var ssj82 = f("accountUsage", &i9kBX, &m9kBX, nil, kT, &esj82)
+var s9t2t = s(&i9t2t, &m9t2t, nil, kT, &e9t2t)
+var sRHft = f("functionName", &imp1b, nil, &t33, ks, &eRHft)
+var s6q74 = f("endpointName", &i4cgJ, nil, &t33, ks, &e6q74)
+var s80RB = s(&i80RB, &m80RB, nil, kT, &e80RB)
+var sWzXb = f("functionArn", &iU4ni, nil, nil, ks, &eWzXb)
+var sYPTG = f("endpointArn", &izeE9, nil, nil, ks, &eYPTG)
+var sh7PK = f("endpointName", &i4cgJ, nil, nil, ks, &eh7PK)
+var sGSjA = f("description", &iaKgY, nil, nil, ks, &eGSjA)
+var sjXEw = f("endpointType", &iRWh6, &mRWh6, nil, ke, &ejXEw)
+var sh3uC = f("domainName", &ivlIr, nil, nil, ks, &eh3uC)
+var sp360 = f("authType", &ioJTG, &moJTG, nil, ke, &ep360)
+var smwtG = f("autoDeploymentMode", &idA5V, &mdA5V, nil, ke, &emwtG)
+var sQUBQ = f("revisionWeights", &i9P9l, &m9P9l, nil, kL, &eQUBQ)
+var s3GCJ = f("regions", &isdQy, &msdQy, nil, kL, &e3GCJ)
+var sdcj1 = f("scalingConfig", &itXfi, &mtXfi, nil, kT, &edcj1)
+var swpuG = f("throttleConfig", &iarfY, &marfY, nil, kT, &ewpuG)
+var sQcaI = f("state", &i8Khp, &m8Khp, nil, ke, &eQcaI)
+var sUz4S = f("stateReason", &pString, nil, nil, ks, &eUz4S)
+var suIzU = f("updateStatus", &ikC9f, &mkC9f, nil, ke, &euIzU)
+var sSwiw = f("updateStatusReason", &pString, nil, nil, ks, &eSwiw)
+var sBWBi = f("regionalEndpoints", &izZBU, &mzZBU, nil, kM, &eBWBi)
+var s3vtR = f("createdAt", &iQBxG, nil, &t25, kt, &e3vtR)
+var saXHe = f("updatedAt", &iQBxG, nil, &t25, kt, &eaXHe)
+var sa4M3 = s(&ia4M3, &ma4M3, nil, kT, &ea4M3)
+var sg99Y = f("functionName", &imp1b, nil, &t33, ks, &eg99Y)
+var s19He = s(&i19He, &m19He, nil, kT, &e19He)
+var su7gz = f("functionName", &imp1b, nil, nil, ks, &eu7gz)
+var staBR = f("functionArn", &iU4ni, nil, nil, ks, &etaBR)
+var sn8OL = f("state", &iMZT4, &mMZT4, nil, ke, &en8OL)
+var sQSk9 = f("stateReason", &pString, nil, nil, ks, &eQSk9)
+var sijkN = f("createdAt", &iQBxG, nil, &t25, kt, &eijkN)
+var sxHxV = f("updatedAt", &iQBxG, nil, &t25, kt, &exHxV)
+var sPRMw = s(&iPRMw, &mPRMw, nil, kT, &ePRMw)
+var sMF2e = f("functionName", &imp1b, nil, &t33, ks, &eMF2e)
+var sk8v5 = f("revisionId", &ia6l8, nil, &t33, ks, &ek8v5)
+var sPSDe = s(&iPSDe, &mPSDe, nil, kT, &ePSDe)
+var szi1B = f("functionArn", &iU4ni, nil, nil, ks, &ezi1B)
+var sWbCd = f("revisionArn", &ih3IX, nil, nil, ks, &eWbCd)
+var sG9U2 = f("revisionId", &ia6l8, nil, nil, ks, &eG9U2)
+var s0aIt = f("description", &iaKgY, nil, nil, ks, &e0aIt)
+var sUOtH = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eUOtH)
+var s6VvM = f("buildConfig", &iFiMK, &mFiMK, nil, kT, &e6VvM)
+var satBu = f("serviceConfig", &igLy3, &mgLy3, nil, kT, &eatBu)
+var sVYN2 = f("state", &iA311, &mA311, nil, ke, &eVYN2)
+var s1nzm = f("stateReason", &pString, nil, nil, ks, &e1nzm)
+var sbLUk = f("errors", &iFTnF, &mFTnF, nil, kL, &ebLUk)
+var szH0d = f("createdAt", &iQBxG, nil, &t25, kt, &ezH0d)
+var spODk = s(&ipODk, &mpODk, nil, kT, &epODk)
+var scFfJ = f("resource", &iL3Ec, nil, &t33, ks, &ecFfJ)
+var sxbUj = s(&ixbUj, &mxbUj, nil, kT, &exbUj)
+var sUBBq = f("tags", &ioKcR, &moKcR, &t37, kM, &eUBBq)
+var syV3Z = s(&iyV3Z, &myV3Z, nil, kT, &eyV3Z)
+var spNnC = f("functionName", &imp1b, nil, &t33, ks, &epNnC)
+var s1aNw = f("filters", &iWXeG, &mWXeG, nil, kL, &e1aNw)
+var spCFz = f("maxResults", &iXYwW, nil, nil, ki, &epCFz)
+var sMezU = f("nextToken", &iEW8R, nil, nil, ks, &eMezU)
+var sPz7Y = s(&iPz7Y, &mPz7Y, nil, kT, &ePz7Y)
+var sLHyk = f("endpoints", &ilSBC, &mlSBC, nil, kL, &eLHyk)
+var sbZzb = f("nextToken", &iEW8R, nil, nil, ks, &ebZzb)
+var s75i5 = s(&i75i5, &m75i5, nil, kT, &e75i5)
+var sY1da = f("functionName", &imp1b, nil, &t33, ks, &eY1da)
+var sog53 = f("filters", &iWXeG, &mWXeG, nil, kL, &eog53)
+var sflxc = f("maxResults", &iXYwW, nil, nil, ki, &eflxc)
+var seLNk = f("nextToken", &iEW8R, nil, nil, ks, &eeLNk)
+var sxPPn = s(&ixPPn, &mxPPn, nil, kT, &exPPn)
+var si0ox = f("revisions", &iKOCo, &mKOCo, nil, kL, &ei0ox)
+var sOCBh = f("nextToken", &iEW8R, nil, nil, ks, &eOCBh)
+var sGmtR = s(&iGmtR, &mGmtR, nil, kT, &eGmtR)
+var s9lt9 = f("filters", &iWXeG, &mWXeG, nil, kL, &e9lt9)
+var s6fZN = f("maxResults", &iXYwW, nil, nil, ki, &e6fZN)
+var s55Dp = f("nextToken", &iEW8R, nil, nil, ks, &e55Dp)
+var sH9u0 = s(&iH9u0, &mH9u0, nil, kT, &eH9u0)
+var sSw8x = f("functions", &iAGnj, &mAGnj, nil, kL, &eSw8x)
+var saYPg = f("nextToken", &iEW8R, nil, nil, ks, &eaYPg)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sBh2c = f("resourceArn", &iL3Ec, nil, &t33, ks, &eBh2c)
+var sVtAo = f("policy", &iWtiW, nil, &t35, ks, &eVtAo)
+var sw0JH = f("revisionId", &ivNMf, nil, &t36, ks, &ew0JH)
+var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
+var sUf1w = f("policy", &iWtiW, nil, &t35, ks, &eUf1w)
+var sdJRG = f("revisionId", &ivNMf, nil, &t36, ks, &edJRG)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sWsds = f("resource", &iL3Ec, nil, &t33, ks, &eWsds)
+var sTwZT = f("tags", &ioKcR, &moKcR, &t37, kM, &eTwZT)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sgBAf = f("resource", &iL3Ec, nil, &t33, ks, &egBAf)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t38, kL, &e38Ee)
+var s7tfR = s(&i7tfR, &m7tfR, nil, kT, &e7tfR)
+var sE0Wv = f("functionName", &imp1b, nil, &t33, ks, &eE0Wv)
+var sIfzU = f("endpointName", &i4cgJ, nil, &t33, ks, &eIfzU)
+var sfydQ = f("description", &iaKgY, nil, nil, ks, &efydQ)
+var sBwhb = f("authType", &ioJTG, &moJTG, nil, ke, &eBwhb)
+var s34Dg = f("autoDeploymentMode", &idA5V, &mdA5V, nil, ke, &e34Dg)
+var s2FXL = f("revisionWeights", &i9P9l, &m9P9l, nil, kL, &e2FXL)
+var s4iXS = f("scalingConfig", &itXfi, &mtXfi, nil, kT, &e4iXS)
+var sA7LM = f("throttleConfig", &iarfY, &marfY, nil, kT, &eA7LM)
+var s5wCR = s(&i5wCR, &m5wCR, nil, kT, &e5wCR)
+var sMxjI = f("functionArn", &iU4ni, nil, nil, ks, &eMxjI)
+var sAFLM = f("endpointArn", &izeE9, nil, nil, ks, &eAFLM)
+var sq7U7 = f("endpointName", &i4cgJ, nil, nil, ks, &eq7U7)
+var sOMXM = f("description", &iaKgY, nil, nil, ks, &eOMXM)
+var sC1oU = f("endpointType", &iRWh6, &mRWh6, nil, ke, &eC1oU)
+var sfebK = f("domainName", &ivlIr, nil, nil, ks, &efebK)
+var srNex = f("authType", &ioJTG, &moJTG, nil, ke, &erNex)
+var st2m7 = f("autoDeploymentMode", &idA5V, &mdA5V, nil, ke, &et2m7)
+var sMqyP = f("revisionWeights", &i9P9l, &m9P9l, nil, kL, &eMqyP)
+var s0E1U = f("regions", &isdQy, &msdQy, nil, kL, &e0E1U)
+var sCfzA = f("scalingConfig", &itXfi, &mtXfi, nil, kT, &eCfzA)
+var s1jky = f("throttleConfig", &iarfY, &marfY, nil, kT, &e1jky)
+var sGItG = f("state", &i8Khp, &m8Khp, nil, ke, &eGItG)
+var skh0p = f("stateReason", &pString, nil, nil, ks, &ekh0p)
+var sDSVy = f("updateStatus", &ikC9f, &mkC9f, nil, ke, &eDSVy)
+var ssPlj = f("updateStatusReason", &pString, nil, nil, ks, &esPlj)
+var sD4q6 = f("regionalEndpoints", &izZBU, &mzZBU, nil, kM, &eD4q6)
+var sSRiY = f("createdAt", &iQBxG, nil, &t25, kt, &eSRiY)
+var sj0Xn = f("updatedAt", &iQBxG, nil, &t25, kt, &ej0Xn)
+
+var CreateWebFunction = &sQl7n
+
+var CreateWebFunctionEndpoint = &sysHC
+
+var CreateWebFunctionRevision = &sjR40
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteWebFunction = &swO3v
+
+var DeleteWebFunctionEndpoint = &s14Fg
+
+var DeleteWebFunctionRevision = &sTuG9
+
+var GetResourcePolicy = &sbnaL
+
+var GetWebAccountSettings = &sskji
+
+var GetWebFunction = &sclF0
+
+var GetWebFunctionEndpoint = &swA3F
+
+var GetWebFunctionRevision = &s2GAz
+
+var ListTags = &sBNHD
+
+var ListWebFunctionEndpoints = &sZnRO
+
+var ListWebFunctionRevisions = &sdspT
+
+var ListWebFunctions = &sPoMY
+
+var PutResourcePolicy = &soTjO
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateWebFunctionEndpoint = &srbi9
+
+var _LambdaWeb = &sXaVM
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AccountQuotas = &swrFZ
+var AccountQuotas_maxTotalArmVCpus = &sCca5
+var AccountQuotas_maxTotalRateLimit = &sW7gW
+var AccountQuotas_maxRevisionsPerFunction = &sU5X6
+var AccountQuotas_maxEndpointsPerFunction = &snnMm
+
+var AccountUsage = &s9kBX
+var AccountUsage_functionCount = &sHl4K
+
+var ApplicationLogLevel = &suaYF
+var ApplicationLogLevel_TRACE = &s2BUW
+var ApplicationLogLevel_DEBUG = &s7H5l
+var ApplicationLogLevel_INFO = &skTGd
+var ApplicationLogLevel_WARN = &sg4wV
+var ApplicationLogLevel_ERROR = &se3xZ
+var ApplicationLogLevel_FATAL = &sExlx
+
+var AuthType = &soJTG
+var AuthType_APPLICATION_MANAGED = &smuNY
+var AuthType_IAM_AUTH = &snVEz
+
+var AutoDeploymentMode = &sdA5V
+var AutoDeploymentMode_LATEST_REVISION = &sp1Y2
+var AutoDeploymentMode_DISABLED = &svRxH
+
+var BuildConfig = &sFiMK
+var BuildConfig_codeConfig = &sLMao
+var BuildConfig_runtimeConfig = &sTmH1
+
+var CodeConfig = &sj5Uh
+var CodeConfig_s3Object = &s9HnZ
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _DateTime = &sQBxG
+
+var _Description = &saKgY
+
+var _DomainName = &svlIr
+
+var _EndpointArn = &szeE9
+
+var EndpointConfig = &sD4Je
+var EndpointConfig_endpointName = &sS5kI
+var EndpointConfig_description = &sQKwi
+var EndpointConfig_endpointType = &sznWM
+var EndpointConfig_authType = &siv6P
+var EndpointConfig_autoDeploymentMode = &sArIR
+var EndpointConfig_regions = &sWStp
+var EndpointConfig_scalingConfig = &s3cuP
+var EndpointConfig_throttleConfig = &soHjz
+
+var _EndpointName = &s4cgJ
+
+var EndpointState = &s8Khp
+var EndpointState_PENDING = &sOLFk
+var EndpointState_ACTIVE = &sulNc
+var EndpointState_FAILED = &sJiIo
+var EndpointState_DELETING = &szI0L
+
+var EndpointType = &sRWh6
+var EndpointType_HOME_REGION = &sQr1i
+var EndpointType_MULTI_REGION = &smzIw
+var EndpointType_PER_REGION = &sZ5ta
+
+var EndpointUpdateStatus = &skC9f
+var EndpointUpdateStatus_IN_PROGRESS = &sRRwK
+var EndpointUpdateStatus_SUCCESSFUL = &sVKmq
+var EndpointUpdateStatus_FAILED = &sAMv0
+
+var _EnvironmentVariables = &sfwZK
+var _EnvironmentVariables_key = &slIut
+var _EnvironmentVariables_value = &sXpMg
+
+var Filter = &sq2Rq
+var Filter_name = &s8uYa
+var Filter_values = &sZYjm
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var _FilterValueList = &sPBpc
+var _FilterValueList_member = &s4atd
+
+var _FunctionArn = &sU4ni
+
+var FunctionEndpointSummary = &sTp7J
+var FunctionEndpointSummary_endpointArn = &s3Z6U
+var FunctionEndpointSummary_endpointName = &sFPKk
+var FunctionEndpointSummary_description = &sO9DN
+var FunctionEndpointSummary_endpointType = &s8BcV
+var FunctionEndpointSummary_domainName = &smKxA
+var FunctionEndpointSummary_authType = &sa5F2
+var FunctionEndpointSummary_autoDeploymentMode = &sNiey
+var FunctionEndpointSummary_revisionWeights = &sSRL3
+var FunctionEndpointSummary_regions = &s9u3n
+var FunctionEndpointSummary_scalingConfig = &sLf7j
+var FunctionEndpointSummary_throttleConfig = &sQ25N
+var FunctionEndpointSummary_state = &sGs8y
+var FunctionEndpointSummary_stateReason = &svYAE
+var FunctionEndpointSummary_updateStatus = &sZExC
+var FunctionEndpointSummary_updateStatusReason = &sQpyi
+var FunctionEndpointSummary_createdAt = &siizP
+var FunctionEndpointSummary_updatedAt = &shSGc
+
+var _FunctionEndpointSummaryList = &slSBC
+var _FunctionEndpointSummaryList_member = &syrVT
+
+var _FunctionName = &smp1b
+
+var FunctionRevisionSummary = &s6M8h
+var FunctionRevisionSummary_revisionArn = &szgWE
+var FunctionRevisionSummary_revisionId = &sQB68
+var FunctionRevisionSummary_description = &sxtBR
+var FunctionRevisionSummary_state = &syS3L
+var FunctionRevisionSummary_stateReason = &sEC1E
+var FunctionRevisionSummary_createdAt = &sf9IR
+
+var _FunctionRevisionSummaryList = &sKOCo
+var _FunctionRevisionSummaryList_member = &sr54p
+
+var FunctionState = &sMZT4
+var FunctionState_PENDING = &sbxTs
+var FunctionState_ACTIVE = &s851y
+var FunctionState_FAILED = &s28zm
+var FunctionState_DELETING = &sbf7x
+
+var FunctionSummary = &sKQ4S
+var FunctionSummary_functionName = &sW6i8
+var FunctionSummary_functionArn = &sOj1h
+var FunctionSummary_state = &sHlf7
+var FunctionSummary_stateReason = &szXFf
+var FunctionSummary_createdAt = &sp3Qa
+var FunctionSummary_updatedAt = &sMBdl
+
+var _FunctionSummaryList = &sAGnj
+var _FunctionSummaryList_member = &swiCo
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _KmsKeyArn = &sNyb9
+
+var LoggingConfig = &sghOS
+var LoggingConfig_logGroup = &sDE2n
+var LoggingConfig_applicationLogLevel = &sQO8s
+var LoggingConfig_systemLogLevel = &s1E7H
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var _PolicyRevisionId = &svNMf
+
+var _Region = &ssvEb
+
+var RegionalEndpoint = &svqGf
+var RegionalEndpoint_domainName = &sYAgD
+var RegionalEndpoint_authType = &s6VFd
+var RegionalEndpoint_revisionWeights = &sX9Kj
+var RegionalEndpoint_scalingConfig = &s9XqF
+var RegionalEndpoint_throttleConfig = &szqcH
+var RegionalEndpoint_state = &sJlx2
+var RegionalEndpoint_stateReason = &sw5dv
+var RegionalEndpoint_updateStatus = &sZAt1
+var RegionalEndpoint_updateStatusReason = &sXbSA
+
+var _RegionalEndpoints = &szZBU
+var _RegionalEndpoints_key = &s2Asu
+var _RegionalEndpoints_value = &svMaz
+
+var _RegionList = &ssdQy
+var _RegionList_member = &sUvp0
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _ResourcePolicy = &sWtiW
+
+var _RevisionArn = &sh3IX
+
+var RevisionConfig = &s2gpm
+var RevisionConfig_description = &soQZf
+var RevisionConfig_kmsKeyArn = &sdXiH
+var RevisionConfig_buildConfig = &sa6wz
+var RevisionConfig_serviceConfig = &snJbL
+
+var RevisionError = &sGmkz
+var RevisionError_attribute = &s4Gxp
+var RevisionError_errorCode = &sPkrd
+var RevisionError_errorMessage = &sFxnf
+
+var _RevisionErrors = &sFTnF
+var _RevisionErrors_member = &sdxdi
+
+var _RevisionId = &sa6l8
+
+var RevisionState = &sA311
+var RevisionState_PENDING = &sBs6M
+var RevisionState_ACTIVE = &s62Wt
+var RevisionState_FAILED = &sNaAK
+
+var RevisionWeight = &sCGQz
+var RevisionWeight_revisionId = &sHjGJ
+var RevisionWeight_weight = &sEvII
+
+var _RevisionWeightList = &s9P9l
+var _RevisionWeightList_member = &slbKa
+
+var _RoleArn = &sRsV6
+
+var RuntimeConfig = &s8FF1
+var RuntimeConfig_runtime = &s1ikq
+
+var S3Object = &s7fW7
+var S3Object_bucket = &sxeV0
+var S3Object_key = &so953
+var S3Object_versionId = &sRlpo
+
+var ScalingConfig = &stXfi
+var ScalingConfig_maxEnvironments = &sysUL
+
+var ServiceConfig = &sgLy3
+var ServiceConfig_executionRoleArn = &svoLU
+var ServiceConfig_timeoutSeconds = &scZew
+var ServiceConfig_egressNetworkConnectorArn = &ssYbt
+var ServiceConfig_maxConcurrencyPerEnvironment = &sfQtm
+var ServiceConfig_environmentVariables = &sSa8U
+var ServiceConfig_telemetryConfig = &sJdiv
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var SystemLogLevel = &sDsGj
+var SystemLogLevel_DEBUG = &snKUP
+var SystemLogLevel_INFO = &sOSrm
+var SystemLogLevel_WARN = &saFYL
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var TelemetryConfig = &sQ1EB
+var TelemetryConfig_loggingConfig = &s6sDi
+
+var ThrottleConfig = &sarfY
+var ThrottleConfig_rateLimit = &s4zXH
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var CreateWebFunctionEndpointRequest = &sy4CB
+var CreateWebFunctionEndpointRequest_functionName = &sMjuY
+var CreateWebFunctionEndpointRequest_endpointName = &sk4ct
+var CreateWebFunctionEndpointRequest_description = &sKnRA
+var CreateWebFunctionEndpointRequest_endpointType = &sEiX3
+var CreateWebFunctionEndpointRequest_authType = &syfFP
+var CreateWebFunctionEndpointRequest_autoDeploymentMode = &sS8dL
+var CreateWebFunctionEndpointRequest_revisionWeights = &sdTFA
+var CreateWebFunctionEndpointRequest_regions = &sYIcN
+var CreateWebFunctionEndpointRequest_scalingConfig = &szjOm
+var CreateWebFunctionEndpointRequest_throttleConfig = &svVnh
+
+var CreateWebFunctionEndpointResponse = &sW3EM
+var CreateWebFunctionEndpointResponse_functionArn = &sWZTJ
+var CreateWebFunctionEndpointResponse_endpointArn = &s2WRy
+var CreateWebFunctionEndpointResponse_endpointName = &skNMm
+var CreateWebFunctionEndpointResponse_description = &sqwfA
+var CreateWebFunctionEndpointResponse_endpointType = &sERXc
+var CreateWebFunctionEndpointResponse_domainName = &sktkh
+var CreateWebFunctionEndpointResponse_authType = &s0Ps1
+var CreateWebFunctionEndpointResponse_autoDeploymentMode = &smQw2
+var CreateWebFunctionEndpointResponse_revisionWeights = &sqrYC
+var CreateWebFunctionEndpointResponse_regions = &stQOz
+var CreateWebFunctionEndpointResponse_scalingConfig = &shZcF
+var CreateWebFunctionEndpointResponse_throttleConfig = &sPDlL
+var CreateWebFunctionEndpointResponse_state = &srujG
+var CreateWebFunctionEndpointResponse_stateReason = &sT72D
+var CreateWebFunctionEndpointResponse_updateStatus = &slOtt
+var CreateWebFunctionEndpointResponse_updateStatusReason = &s2CF2
+var CreateWebFunctionEndpointResponse_regionalEndpoints = &sH3by
+var CreateWebFunctionEndpointResponse_createdAt = &s4EIt
+var CreateWebFunctionEndpointResponse_updatedAt = &sqQGD
+
+var CreateWebFunctionRequest = &sF7EK
+var CreateWebFunctionRequest_functionName = &s3lL2
+var CreateWebFunctionRequest_revisionConfig = &sACEP
+var CreateWebFunctionRequest_endpointConfig = &sI22d
+var CreateWebFunctionRequest_tags = &sCmbs
+
+var CreateWebFunctionResponse = &s2sII
+var CreateWebFunctionResponse_functionName = &sSKiS
+var CreateWebFunctionResponse_functionArn = &sxrG9
+var CreateWebFunctionResponse_state = &srVi8
+var CreateWebFunctionResponse_stateReason = &sdBgG
+var CreateWebFunctionResponse_createdAt = &snWb4
+var CreateWebFunctionResponse_updatedAt = &sEuFr
+var CreateWebFunctionResponse_revision = &sL8YT
+var CreateWebFunctionResponse_endpoint = &sltAq
+var CreateWebFunctionResponse_tags = &s4Ery
+
+var CreateWebFunctionRevisionRequest = &soG2s
+var CreateWebFunctionRevisionRequest_functionName = &sAXT9
+var CreateWebFunctionRevisionRequest_description = &spozf
+var CreateWebFunctionRevisionRequest_kmsKeyArn = &st5k6
+var CreateWebFunctionRevisionRequest_buildConfig = &s6Q2u
+var CreateWebFunctionRevisionRequest_serviceConfig = &sPm9U
+
+var CreateWebFunctionRevisionResponse = &sCell
+var CreateWebFunctionRevisionResponse_functionArn = &s6G8b
+var CreateWebFunctionRevisionResponse_revisionArn = &sXMm5
+var CreateWebFunctionRevisionResponse_revisionId = &sdBBc
+var CreateWebFunctionRevisionResponse_description = &swp9G
+var CreateWebFunctionRevisionResponse_kmsKeyArn = &sltn4
+var CreateWebFunctionRevisionResponse_buildConfig = &sbFXh
+var CreateWebFunctionRevisionResponse_serviceConfig = &ssBzF
+var CreateWebFunctionRevisionResponse_state = &svLVI
+var CreateWebFunctionRevisionResponse_stateReason = &sg1QB
+var CreateWebFunctionRevisionResponse_errors = &sdqmE
+var CreateWebFunctionRevisionResponse_createdAt = &sivXq
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_resourceArn = &sp5ii
+var DeleteResourcePolicyRequest_revisionId = &sOG1C
+
+var DeleteWebFunctionEndpointRequest = &sDd6j
+var DeleteWebFunctionEndpointRequest_functionName = &s7ACP
+var DeleteWebFunctionEndpointRequest_endpointName = &sspe0
+
+var DeleteWebFunctionRequest = &sz9Ah
+var DeleteWebFunctionRequest_functionName = &sHlgS
+
+var DeleteWebFunctionRevisionRequest = &sKTFB
+var DeleteWebFunctionRevisionRequest_functionName = &suKMS
+var DeleteWebFunctionRevisionRequest_revisionId = &spgZ0
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_resourceArn = &sIDZi
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_policy = &stU0A
+var GetResourcePolicyResponse_revisionId = &siCkw
+
+var GetWebAccountSettingsRequest = &sOXpu
+
+var GetWebAccountSettingsResponse = &sRGi4
+var GetWebAccountSettingsResponse_accountQuotas = &sp1fx
+var GetWebAccountSettingsResponse_accountUsage = &ssj82
+
+var GetWebFunctionEndpointRequest = &s9t2t
+var GetWebFunctionEndpointRequest_functionName = &sRHft
+var GetWebFunctionEndpointRequest_endpointName = &s6q74
+
+var GetWebFunctionEndpointResponse = &s80RB
+var GetWebFunctionEndpointResponse_functionArn = &sWzXb
+var GetWebFunctionEndpointResponse_endpointArn = &sYPTG
+var GetWebFunctionEndpointResponse_endpointName = &sh7PK
+var GetWebFunctionEndpointResponse_description = &sGSjA
+var GetWebFunctionEndpointResponse_endpointType = &sjXEw
+var GetWebFunctionEndpointResponse_domainName = &sh3uC
+var GetWebFunctionEndpointResponse_authType = &sp360
+var GetWebFunctionEndpointResponse_autoDeploymentMode = &smwtG
+var GetWebFunctionEndpointResponse_revisionWeights = &sQUBQ
+var GetWebFunctionEndpointResponse_regions = &s3GCJ
+var GetWebFunctionEndpointResponse_scalingConfig = &sdcj1
+var GetWebFunctionEndpointResponse_throttleConfig = &swpuG
+var GetWebFunctionEndpointResponse_state = &sQcaI
+var GetWebFunctionEndpointResponse_stateReason = &sUz4S
+var GetWebFunctionEndpointResponse_updateStatus = &suIzU
+var GetWebFunctionEndpointResponse_updateStatusReason = &sSwiw
+var GetWebFunctionEndpointResponse_regionalEndpoints = &sBWBi
+var GetWebFunctionEndpointResponse_createdAt = &s3vtR
+var GetWebFunctionEndpointResponse_updatedAt = &saXHe
+
+var GetWebFunctionRequest = &sa4M3
+var GetWebFunctionRequest_functionName = &sg99Y
+
+var GetWebFunctionResponse = &s19He
+var GetWebFunctionResponse_functionName = &su7gz
+var GetWebFunctionResponse_functionArn = &staBR
+var GetWebFunctionResponse_state = &sn8OL
+var GetWebFunctionResponse_stateReason = &sQSk9
+var GetWebFunctionResponse_createdAt = &sijkN
+var GetWebFunctionResponse_updatedAt = &sxHxV
+
+var GetWebFunctionRevisionRequest = &sPRMw
+var GetWebFunctionRevisionRequest_functionName = &sMF2e
+var GetWebFunctionRevisionRequest_revisionId = &sk8v5
+
+var GetWebFunctionRevisionResponse = &sPSDe
+var GetWebFunctionRevisionResponse_functionArn = &szi1B
+var GetWebFunctionRevisionResponse_revisionArn = &sWbCd
+var GetWebFunctionRevisionResponse_revisionId = &sG9U2
+var GetWebFunctionRevisionResponse_description = &s0aIt
+var GetWebFunctionRevisionResponse_kmsKeyArn = &sUOtH
+var GetWebFunctionRevisionResponse_buildConfig = &s6VvM
+var GetWebFunctionRevisionResponse_serviceConfig = &satBu
+var GetWebFunctionRevisionResponse_state = &sVYN2
+var GetWebFunctionRevisionResponse_stateReason = &s1nzm
+var GetWebFunctionRevisionResponse_errors = &sbLUk
+var GetWebFunctionRevisionResponse_createdAt = &szH0d
+
+var ListTagsRequest = &spODk
+var ListTagsRequest_resource = &scFfJ
+
+var ListTagsResponse = &sxbUj
+var ListTagsResponse_tags = &sUBBq
+
+var ListWebFunctionEndpointsRequest = &syV3Z
+var ListWebFunctionEndpointsRequest_functionName = &spNnC
+var ListWebFunctionEndpointsRequest_filters = &s1aNw
+var ListWebFunctionEndpointsRequest_maxResults = &spCFz
+var ListWebFunctionEndpointsRequest_nextToken = &sMezU
+
+var ListWebFunctionEndpointsResponse = &sPz7Y
+var ListWebFunctionEndpointsResponse_endpoints = &sLHyk
+var ListWebFunctionEndpointsResponse_nextToken = &sbZzb
+
+var ListWebFunctionRevisionsRequest = &s75i5
+var ListWebFunctionRevisionsRequest_functionName = &sY1da
+var ListWebFunctionRevisionsRequest_filters = &sog53
+var ListWebFunctionRevisionsRequest_maxResults = &sflxc
+var ListWebFunctionRevisionsRequest_nextToken = &seLNk
+
+var ListWebFunctionRevisionsResponse = &sxPPn
+var ListWebFunctionRevisionsResponse_revisions = &si0ox
+var ListWebFunctionRevisionsResponse_nextToken = &sOCBh
+
+var ListWebFunctionsRequest = &sGmtR
+var ListWebFunctionsRequest_filters = &s9lt9
+var ListWebFunctionsRequest_maxResults = &s6fZN
+var ListWebFunctionsRequest_nextToken = &s55Dp
+
+var ListWebFunctionsResponse = &sH9u0
+var ListWebFunctionsResponse_functions = &sSw8x
+var ListWebFunctionsResponse_nextToken = &saYPg
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_resourceArn = &sBh2c
+var PutResourcePolicyRequest_policy = &sVtAo
+var PutResourcePolicyRequest_revisionId = &sw0JH
+
+var PutResourcePolicyResponse = &sV188
+var PutResourcePolicyResponse_policy = &sUf1w
+var PutResourcePolicyResponse_revisionId = &sdJRG
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resource = &sWsds
+var TagResourceRequest_tags = &sTwZT
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resource = &sgBAf
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UpdateWebFunctionEndpointRequest = &s7tfR
+var UpdateWebFunctionEndpointRequest_functionName = &sE0Wv
+var UpdateWebFunctionEndpointRequest_endpointName = &sIfzU
+var UpdateWebFunctionEndpointRequest_description = &sfydQ
+var UpdateWebFunctionEndpointRequest_authType = &sBwhb
+var UpdateWebFunctionEndpointRequest_autoDeploymentMode = &s34Dg
+var UpdateWebFunctionEndpointRequest_revisionWeights = &s2FXL
+var UpdateWebFunctionEndpointRequest_scalingConfig = &s4iXS
+var UpdateWebFunctionEndpointRequest_throttleConfig = &sA7LM
+
+var UpdateWebFunctionEndpointResponse = &s5wCR
+var UpdateWebFunctionEndpointResponse_functionArn = &sMxjI
+var UpdateWebFunctionEndpointResponse_endpointArn = &sAFLM
+var UpdateWebFunctionEndpointResponse_endpointName = &sq7U7
+var UpdateWebFunctionEndpointResponse_description = &sOMXM
+var UpdateWebFunctionEndpointResponse_endpointType = &sC1oU
+var UpdateWebFunctionEndpointResponse_domainName = &sfebK
+var UpdateWebFunctionEndpointResponse_authType = &srNex
+var UpdateWebFunctionEndpointResponse_autoDeploymentMode = &st2m7
+var UpdateWebFunctionEndpointResponse_revisionWeights = &sMqyP
+var UpdateWebFunctionEndpointResponse_regions = &s0E1U
+var UpdateWebFunctionEndpointResponse_scalingConfig = &sCfzA
+var UpdateWebFunctionEndpointResponse_throttleConfig = &s1jky
+var UpdateWebFunctionEndpointResponse_state = &sGItG
+var UpdateWebFunctionEndpointResponse_stateReason = &skh0p
+var UpdateWebFunctionEndpointResponse_updateStatus = &sDSVy
+var UpdateWebFunctionEndpointResponse_updateStatusReason = &ssPlj
+var UpdateWebFunctionEndpointResponse_regionalEndpoints = &sD4q6
+var UpdateWebFunctionEndpointResponse_createdAt = &sSRiY
+var UpdateWebFunctionEndpointResponse_updatedAt = &sj0Xn
+
+var LambdaWeb = &smithy.ServiceSchema{Schema: &sXaVM, Version: "2025-03-07"}

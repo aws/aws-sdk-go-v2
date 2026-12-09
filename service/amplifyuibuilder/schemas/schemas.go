@@ -7,3169 +7,2638 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateComponent                                                 smithy.SchemaExtensions
-	eCreateForm                                                      smithy.SchemaExtensions
-	eCreateTheme                                                     smithy.SchemaExtensions
-	eDeleteComponent                                                 smithy.SchemaExtensions
-	eDeleteForm                                                      smithy.SchemaExtensions
-	eDeleteTheme                                                     smithy.SchemaExtensions
-	eExchangeCodeForToken                                            smithy.SchemaExtensions
-	eExportComponents                                                smithy.SchemaExtensions
-	eExportForms                                                     smithy.SchemaExtensions
-	eExportThemes                                                    smithy.SchemaExtensions
-	eGetCodegenJob                                                   smithy.SchemaExtensions
-	eGetComponent                                                    smithy.SchemaExtensions
-	eGetForm                                                         smithy.SchemaExtensions
-	eGetMetadata                                                     smithy.SchemaExtensions
-	eGetTheme                                                        smithy.SchemaExtensions
-	eListCodegenJobs                                                 smithy.SchemaExtensions
-	eListComponents                                                  smithy.SchemaExtensions
-	eListForms                                                       smithy.SchemaExtensions
-	eListTagsForResource                                             smithy.SchemaExtensions
-	eListThemes                                                      smithy.SchemaExtensions
-	ePutMetadataFlag                                                 smithy.SchemaExtensions
-	eRefreshToken                                                    smithy.SchemaExtensions
-	eStartCodegenJob                                                 smithy.SchemaExtensions
-	eTagResource                                                     smithy.SchemaExtensions
-	eUntagResource                                                   smithy.SchemaExtensions
-	eUpdateComponent                                                 smithy.SchemaExtensions
-	eUpdateForm                                                      smithy.SchemaExtensions
-	eUpdateTheme                                                     smithy.SchemaExtensions
-	e_AmplifyUIBuilder                                               smithy.SchemaExtensions
-	eActionParameters                                                smithy.SchemaExtensions
-	eActionParameters_type                                           smithy.SchemaExtensions
-	eActionParameters_url                                            smithy.SchemaExtensions
-	eActionParameters_anchor                                         smithy.SchemaExtensions
-	eActionParameters_target                                         smithy.SchemaExtensions
-	eActionParameters_global                                         smithy.SchemaExtensions
-	eActionParameters_model                                          smithy.SchemaExtensions
-	eActionParameters_id                                             smithy.SchemaExtensions
-	eActionParameters_fields                                         smithy.SchemaExtensions
-	eActionParameters_state                                          smithy.SchemaExtensions
-	eApiConfiguration                                                smithy.SchemaExtensions
-	eApiConfiguration_graphQLConfig                                  smithy.SchemaExtensions
-	eApiConfiguration_dataStoreConfig                                smithy.SchemaExtensions
-	eApiConfiguration_noApiConfig                                    smithy.SchemaExtensions
-	e_AppId                                                          smithy.SchemaExtensions
-	e_AssociatedFieldsList                                           smithy.SchemaExtensions
-	e_AssociatedFieldsList_member                                    smithy.SchemaExtensions
-	e_CodegenDependencies                                            smithy.SchemaExtensions
-	e_CodegenDependencies_member                                     smithy.SchemaExtensions
-	eCodegenDependency                                               smithy.SchemaExtensions
-	eCodegenDependency_name                                          smithy.SchemaExtensions
-	eCodegenDependency_supportedVersion                              smithy.SchemaExtensions
-	eCodegenDependency_isSemVer                                      smithy.SchemaExtensions
-	eCodegenDependency_reason                                        smithy.SchemaExtensions
-	eCodegenFeatureFlags                                             smithy.SchemaExtensions
-	eCodegenFeatureFlags_isRelationshipSupported                     smithy.SchemaExtensions
-	eCodegenFeatureFlags_isNonModelSupported                         smithy.SchemaExtensions
-	eCodegenGenericDataEnum                                          smithy.SchemaExtensions
-	eCodegenGenericDataEnum_values                                   smithy.SchemaExtensions
-	e_CodegenGenericDataEnums                                        smithy.SchemaExtensions
-	e_CodegenGenericDataEnums_key                                    smithy.SchemaExtensions
-	e_CodegenGenericDataEnums_value                                  smithy.SchemaExtensions
-	e_CodegenGenericDataEnumValuesList                               smithy.SchemaExtensions
-	e_CodegenGenericDataEnumValuesList_member                        smithy.SchemaExtensions
-	eCodegenGenericDataField                                         smithy.SchemaExtensions
-	eCodegenGenericDataField_dataType                                smithy.SchemaExtensions
-	eCodegenGenericDataField_dataTypeValue                           smithy.SchemaExtensions
-	eCodegenGenericDataField_required                                smithy.SchemaExtensions
-	eCodegenGenericDataField_readOnly                                smithy.SchemaExtensions
-	eCodegenGenericDataField_isArray                                 smithy.SchemaExtensions
-	eCodegenGenericDataField_relationship                            smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType                                 smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_ID                              smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_STRING                          smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_INT                             smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_FLOAT                           smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_AWS_DATE                        smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_AWS_TIME                        smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_AWS_DATE_TIME                   smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_AWS_TIMESTAMP                   smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_AWS_EMAIL                       smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_AWS_URL                         smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_AWS_IP_ADDRESS                  smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_BOOLEAN                         smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_AWS_JSON                        smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_AWS_PHONE                       smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_ENUM                            smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_MODEL                           smithy.SchemaExtensions
-	eCodegenGenericDataFieldDataType_NON_MODEL                       smithy.SchemaExtensions
-	e_CodegenGenericDataFields                                       smithy.SchemaExtensions
-	e_CodegenGenericDataFields_key                                   smithy.SchemaExtensions
-	e_CodegenGenericDataFields_value                                 smithy.SchemaExtensions
-	eCodegenGenericDataModel                                         smithy.SchemaExtensions
-	eCodegenGenericDataModel_fields                                  smithy.SchemaExtensions
-	eCodegenGenericDataModel_isJoinTable                             smithy.SchemaExtensions
-	eCodegenGenericDataModel_primaryKeys                             smithy.SchemaExtensions
-	e_CodegenGenericDataModels                                       smithy.SchemaExtensions
-	e_CodegenGenericDataModels_key                                   smithy.SchemaExtensions
-	e_CodegenGenericDataModels_value                                 smithy.SchemaExtensions
-	eCodegenGenericDataNonModel                                      smithy.SchemaExtensions
-	eCodegenGenericDataNonModel_fields                               smithy.SchemaExtensions
-	e_CodegenGenericDataNonModelFields                               smithy.SchemaExtensions
-	e_CodegenGenericDataNonModelFields_key                           smithy.SchemaExtensions
-	e_CodegenGenericDataNonModelFields_value                         smithy.SchemaExtensions
-	e_CodegenGenericDataNonModels                                    smithy.SchemaExtensions
-	e_CodegenGenericDataNonModels_key                                smithy.SchemaExtensions
-	e_CodegenGenericDataNonModels_value                              smithy.SchemaExtensions
-	eCodegenGenericDataRelationshipType                              smithy.SchemaExtensions
-	eCodegenGenericDataRelationshipType_type                         smithy.SchemaExtensions
-	eCodegenGenericDataRelationshipType_relatedModelName             smithy.SchemaExtensions
-	eCodegenGenericDataRelationshipType_relatedModelFields           smithy.SchemaExtensions
-	eCodegenGenericDataRelationshipType_canUnlinkAssociatedModel     smithy.SchemaExtensions
-	eCodegenGenericDataRelationshipType_relatedJoinFieldName         smithy.SchemaExtensions
-	eCodegenGenericDataRelationshipType_relatedJoinTableName         smithy.SchemaExtensions
-	eCodegenGenericDataRelationshipType_belongsToFieldOnRelatedModel smithy.SchemaExtensions
-	eCodegenGenericDataRelationshipType_associatedFields             smithy.SchemaExtensions
-	eCodegenGenericDataRelationshipType_isHasManyIndex               smithy.SchemaExtensions
-	eCodegenJob                                                      smithy.SchemaExtensions
-	eCodegenJob_id                                                   smithy.SchemaExtensions
-	eCodegenJob_appId                                                smithy.SchemaExtensions
-	eCodegenJob_environmentName                                      smithy.SchemaExtensions
-	eCodegenJob_renderConfig                                         smithy.SchemaExtensions
-	eCodegenJob_genericDataSchema                                    smithy.SchemaExtensions
-	eCodegenJob_autoGenerateForms                                    smithy.SchemaExtensions
-	eCodegenJob_features                                             smithy.SchemaExtensions
-	eCodegenJob_status                                               smithy.SchemaExtensions
-	eCodegenJob_statusMessage                                        smithy.SchemaExtensions
-	eCodegenJob_asset                                                smithy.SchemaExtensions
-	eCodegenJob_tags                                                 smithy.SchemaExtensions
-	eCodegenJob_createdAt                                            smithy.SchemaExtensions
-	eCodegenJob_modifiedAt                                           smithy.SchemaExtensions
-	eCodegenJob_dependencies                                         smithy.SchemaExtensions
-	eCodegenJobAsset                                                 smithy.SchemaExtensions
-	eCodegenJobAsset_downloadUrl                                     smithy.SchemaExtensions
-	eCodegenJobGenericDataSchema                                     smithy.SchemaExtensions
-	eCodegenJobGenericDataSchema_dataSourceType                      smithy.SchemaExtensions
-	eCodegenJobGenericDataSchema_models                              smithy.SchemaExtensions
-	eCodegenJobGenericDataSchema_enums                               smithy.SchemaExtensions
-	eCodegenJobGenericDataSchema_nonModels                           smithy.SchemaExtensions
-	eCodegenJobGenericDataSourceType                                 smithy.SchemaExtensions
-	eCodegenJobGenericDataSourceType_DATA_STORE                      smithy.SchemaExtensions
-	eCodegenJobRenderConfig                                          smithy.SchemaExtensions
-	eCodegenJobRenderConfig_react                                    smithy.SchemaExtensions
-	eCodegenJobStatus                                                smithy.SchemaExtensions
-	eCodegenJobStatus_IN_PROGRESS                                    smithy.SchemaExtensions
-	eCodegenJobStatus_FAILED                                         smithy.SchemaExtensions
-	eCodegenJobStatus_SUCCEEDED                                      smithy.SchemaExtensions
-	eCodegenJobSummary                                               smithy.SchemaExtensions
-	eCodegenJobSummary_appId                                         smithy.SchemaExtensions
-	eCodegenJobSummary_environmentName                               smithy.SchemaExtensions
-	eCodegenJobSummary_id                                            smithy.SchemaExtensions
-	eCodegenJobSummary_createdAt                                     smithy.SchemaExtensions
-	eCodegenJobSummary_modifiedAt                                    smithy.SchemaExtensions
-	e_CodegenJobSummaryList                                          smithy.SchemaExtensions
-	e_CodegenJobSummaryList_member                                   smithy.SchemaExtensions
-	e_CodegenPrimaryKeysList                                         smithy.SchemaExtensions
-	e_CodegenPrimaryKeysList_member                                  smithy.SchemaExtensions
-	eComponent                                                       smithy.SchemaExtensions
-	eComponent_appId                                                 smithy.SchemaExtensions
-	eComponent_environmentName                                       smithy.SchemaExtensions
-	eComponent_sourceId                                              smithy.SchemaExtensions
-	eComponent_id                                                    smithy.SchemaExtensions
-	eComponent_name                                                  smithy.SchemaExtensions
-	eComponent_componentType                                         smithy.SchemaExtensions
-	eComponent_properties                                            smithy.SchemaExtensions
-	eComponent_children                                              smithy.SchemaExtensions
-	eComponent_variants                                              smithy.SchemaExtensions
-	eComponent_overrides                                             smithy.SchemaExtensions
-	eComponent_bindingProperties                                     smithy.SchemaExtensions
-	eComponent_collectionProperties                                  smithy.SchemaExtensions
-	eComponent_createdAt                                             smithy.SchemaExtensions
-	eComponent_modifiedAt                                            smithy.SchemaExtensions
-	eComponent_tags                                                  smithy.SchemaExtensions
-	eComponent_events                                                smithy.SchemaExtensions
-	eComponent_schemaVersion                                         smithy.SchemaExtensions
-	e_ComponentBindingProperties                                     smithy.SchemaExtensions
-	e_ComponentBindingProperties_key                                 smithy.SchemaExtensions
-	e_ComponentBindingProperties_value                               smithy.SchemaExtensions
-	eComponentBindingPropertiesValue                                 smithy.SchemaExtensions
-	eComponentBindingPropertiesValue_type                            smithy.SchemaExtensions
-	eComponentBindingPropertiesValue_bindingProperties               smithy.SchemaExtensions
-	eComponentBindingPropertiesValue_defaultValue                    smithy.SchemaExtensions
-	eComponentBindingPropertiesValueProperties                       smithy.SchemaExtensions
-	eComponentBindingPropertiesValueProperties_model                 smithy.SchemaExtensions
-	eComponentBindingPropertiesValueProperties_field                 smithy.SchemaExtensions
-	eComponentBindingPropertiesValueProperties_predicates            smithy.SchemaExtensions
-	eComponentBindingPropertiesValueProperties_userAttribute         smithy.SchemaExtensions
-	eComponentBindingPropertiesValueProperties_bucket                smithy.SchemaExtensions
-	eComponentBindingPropertiesValueProperties_key                   smithy.SchemaExtensions
-	eComponentBindingPropertiesValueProperties_defaultValue          smithy.SchemaExtensions
-	eComponentBindingPropertiesValueProperties_slotName              smithy.SchemaExtensions
-	eComponentChild                                                  smithy.SchemaExtensions
-	eComponentChild_componentType                                    smithy.SchemaExtensions
-	eComponentChild_name                                             smithy.SchemaExtensions
-	eComponentChild_properties                                       smithy.SchemaExtensions
-	eComponentChild_children                                         smithy.SchemaExtensions
-	eComponentChild_events                                           smithy.SchemaExtensions
-	eComponentChild_sourceId                                         smithy.SchemaExtensions
-	e_ComponentChildList                                             smithy.SchemaExtensions
-	e_ComponentChildList_member                                      smithy.SchemaExtensions
-	e_ComponentCollectionProperties                                  smithy.SchemaExtensions
-	e_ComponentCollectionProperties_key                              smithy.SchemaExtensions
-	e_ComponentCollectionProperties_value                            smithy.SchemaExtensions
-	eComponentConditionProperty                                      smithy.SchemaExtensions
-	eComponentConditionProperty_property                             smithy.SchemaExtensions
-	eComponentConditionProperty_field                                smithy.SchemaExtensions
-	eComponentConditionProperty_operator                             smithy.SchemaExtensions
-	eComponentConditionProperty_operand                              smithy.SchemaExtensions
-	eComponentConditionProperty_then                                 smithy.SchemaExtensions
-	eComponentConditionProperty_else                                 smithy.SchemaExtensions
-	eComponentConditionProperty_operandType                          smithy.SchemaExtensions
-	eComponentDataConfiguration                                      smithy.SchemaExtensions
-	eComponentDataConfiguration_model                                smithy.SchemaExtensions
-	eComponentDataConfiguration_sort                                 smithy.SchemaExtensions
-	eComponentDataConfiguration_predicate                            smithy.SchemaExtensions
-	eComponentDataConfiguration_identifiers                          smithy.SchemaExtensions
-	eComponentEvent                                                  smithy.SchemaExtensions
-	eComponentEvent_action                                           smithy.SchemaExtensions
-	eComponentEvent_parameters                                       smithy.SchemaExtensions
-	eComponentEvent_bindingEvent                                     smithy.SchemaExtensions
-	e_ComponentEvents                                                smithy.SchemaExtensions
-	e_ComponentEvents_key                                            smithy.SchemaExtensions
-	e_ComponentEvents_value                                          smithy.SchemaExtensions
-	e_ComponentList                                                  smithy.SchemaExtensions
-	e_ComponentList_member                                           smithy.SchemaExtensions
-	e_ComponentName                                                  smithy.SchemaExtensions
-	e_ComponentOverrides                                             smithy.SchemaExtensions
-	e_ComponentOverrides_key                                         smithy.SchemaExtensions
-	e_ComponentOverrides_value                                       smithy.SchemaExtensions
-	e_ComponentOverridesValue                                        smithy.SchemaExtensions
-	e_ComponentOverridesValue_key                                    smithy.SchemaExtensions
-	e_ComponentOverridesValue_value                                  smithy.SchemaExtensions
-	e_ComponentProperties                                            smithy.SchemaExtensions
-	e_ComponentProperties_key                                        smithy.SchemaExtensions
-	e_ComponentProperties_value                                      smithy.SchemaExtensions
-	eComponentProperty                                               smithy.SchemaExtensions
-	eComponentProperty_value                                         smithy.SchemaExtensions
-	eComponentProperty_bindingProperties                             smithy.SchemaExtensions
-	eComponentProperty_collectionBindingProperties                   smithy.SchemaExtensions
-	eComponentProperty_defaultValue                                  smithy.SchemaExtensions
-	eComponentProperty_model                                         smithy.SchemaExtensions
-	eComponentProperty_bindings                                      smithy.SchemaExtensions
-	eComponentProperty_event                                         smithy.SchemaExtensions
-	eComponentProperty_userAttribute                                 smithy.SchemaExtensions
-	eComponentProperty_concat                                        smithy.SchemaExtensions
-	eComponentProperty_condition                                     smithy.SchemaExtensions
-	eComponentProperty_configured                                    smithy.SchemaExtensions
-	eComponentProperty_type                                          smithy.SchemaExtensions
-	eComponentProperty_importedValue                                 smithy.SchemaExtensions
-	eComponentProperty_componentName                                 smithy.SchemaExtensions
-	eComponentProperty_property                                      smithy.SchemaExtensions
-	eComponentPropertyBindingProperties                              smithy.SchemaExtensions
-	eComponentPropertyBindingProperties_property                     smithy.SchemaExtensions
-	eComponentPropertyBindingProperties_field                        smithy.SchemaExtensions
-	e_ComponentPropertyList                                          smithy.SchemaExtensions
-	e_ComponentPropertyList_member                                   smithy.SchemaExtensions
-	eComponentSummary                                                smithy.SchemaExtensions
-	eComponentSummary_appId                                          smithy.SchemaExtensions
-	eComponentSummary_environmentName                                smithy.SchemaExtensions
-	eComponentSummary_id                                             smithy.SchemaExtensions
-	eComponentSummary_name                                           smithy.SchemaExtensions
-	eComponentSummary_componentType                                  smithy.SchemaExtensions
-	e_ComponentSummaryList                                           smithy.SchemaExtensions
-	e_ComponentSummaryList_member                                    smithy.SchemaExtensions
-	e_ComponentType                                                  smithy.SchemaExtensions
-	eComponentVariant                                                smithy.SchemaExtensions
-	eComponentVariant_variantValues                                  smithy.SchemaExtensions
-	eComponentVariant_overrides                                      smithy.SchemaExtensions
-	e_ComponentVariants                                              smithy.SchemaExtensions
-	e_ComponentVariants_member                                       smithy.SchemaExtensions
-	e_ComponentVariantValues                                         smithy.SchemaExtensions
-	e_ComponentVariantValues_key                                     smithy.SchemaExtensions
-	e_ComponentVariantValues_value                                   smithy.SchemaExtensions
-	eCreateComponentData                                             smithy.SchemaExtensions
-	eCreateComponentData_name                                        smithy.SchemaExtensions
-	eCreateComponentData_sourceId                                    smithy.SchemaExtensions
-	eCreateComponentData_componentType                               smithy.SchemaExtensions
-	eCreateComponentData_properties                                  smithy.SchemaExtensions
-	eCreateComponentData_children                                    smithy.SchemaExtensions
-	eCreateComponentData_variants                                    smithy.SchemaExtensions
-	eCreateComponentData_overrides                                   smithy.SchemaExtensions
-	eCreateComponentData_bindingProperties                           smithy.SchemaExtensions
-	eCreateComponentData_collectionProperties                        smithy.SchemaExtensions
-	eCreateComponentData_tags                                        smithy.SchemaExtensions
-	eCreateComponentData_events                                      smithy.SchemaExtensions
-	eCreateComponentData_schemaVersion                               smithy.SchemaExtensions
-	eCreateFormData                                                  smithy.SchemaExtensions
-	eCreateFormData_name                                             smithy.SchemaExtensions
-	eCreateFormData_dataType                                         smithy.SchemaExtensions
-	eCreateFormData_formActionType                                   smithy.SchemaExtensions
-	eCreateFormData_fields                                           smithy.SchemaExtensions
-	eCreateFormData_style                                            smithy.SchemaExtensions
-	eCreateFormData_sectionalElements                                smithy.SchemaExtensions
-	eCreateFormData_schemaVersion                                    smithy.SchemaExtensions
-	eCreateFormData_cta                                              smithy.SchemaExtensions
-	eCreateFormData_tags                                             smithy.SchemaExtensions
-	eCreateFormData_labelDecorator                                   smithy.SchemaExtensions
-	eCreateThemeData                                                 smithy.SchemaExtensions
-	eCreateThemeData_name                                            smithy.SchemaExtensions
-	eCreateThemeData_values                                          smithy.SchemaExtensions
-	eCreateThemeData_overrides                                       smithy.SchemaExtensions
-	eCreateThemeData_tags                                            smithy.SchemaExtensions
-	eDataStoreRenderConfig                                           smithy.SchemaExtensions
-	eExchangeCodeForTokenRequestBody                                 smithy.SchemaExtensions
-	eExchangeCodeForTokenRequestBody_code                            smithy.SchemaExtensions
-	eExchangeCodeForTokenRequestBody_redirectUri                     smithy.SchemaExtensions
-	eExchangeCodeForTokenRequestBody_clientId                        smithy.SchemaExtensions
-	e_FeaturesMap                                                    smithy.SchemaExtensions
-	e_FeaturesMap_key                                                smithy.SchemaExtensions
-	e_FeaturesMap_value                                              smithy.SchemaExtensions
-	eFieldConfig                                                     smithy.SchemaExtensions
-	eFieldConfig_label                                               smithy.SchemaExtensions
-	eFieldConfig_position                                            smithy.SchemaExtensions
-	eFieldConfig_excluded                                            smithy.SchemaExtensions
-	eFieldConfig_inputType                                           smithy.SchemaExtensions
-	eFieldConfig_validations                                         smithy.SchemaExtensions
-	eFieldInputConfig                                                smithy.SchemaExtensions
-	eFieldInputConfig_type                                           smithy.SchemaExtensions
-	eFieldInputConfig_required                                       smithy.SchemaExtensions
-	eFieldInputConfig_readOnly                                       smithy.SchemaExtensions
-	eFieldInputConfig_placeholder                                    smithy.SchemaExtensions
-	eFieldInputConfig_defaultValue                                   smithy.SchemaExtensions
-	eFieldInputConfig_descriptiveText                                smithy.SchemaExtensions
-	eFieldInputConfig_defaultChecked                                 smithy.SchemaExtensions
-	eFieldInputConfig_defaultCountryCode                             smithy.SchemaExtensions
-	eFieldInputConfig_valueMappings                                  smithy.SchemaExtensions
-	eFieldInputConfig_name                                           smithy.SchemaExtensions
-	eFieldInputConfig_minValue                                       smithy.SchemaExtensions
-	eFieldInputConfig_maxValue                                       smithy.SchemaExtensions
-	eFieldInputConfig_step                                           smithy.SchemaExtensions
-	eFieldInputConfig_value                                          smithy.SchemaExtensions
-	eFieldInputConfig_isArray                                        smithy.SchemaExtensions
-	eFieldInputConfig_fileUploaderConfig                             smithy.SchemaExtensions
-	eFieldPosition                                                   smithy.SchemaExtensions
-	eFieldPosition_fixed                                             smithy.SchemaExtensions
-	eFieldPosition_rightOf                                           smithy.SchemaExtensions
-	eFieldPosition_below                                             smithy.SchemaExtensions
-	e_FieldsMap                                                      smithy.SchemaExtensions
-	e_FieldsMap_key                                                  smithy.SchemaExtensions
-	e_FieldsMap_value                                                smithy.SchemaExtensions
-	eFieldValidationConfiguration                                    smithy.SchemaExtensions
-	eFieldValidationConfiguration_type                               smithy.SchemaExtensions
-	eFieldValidationConfiguration_strValues                          smithy.SchemaExtensions
-	eFieldValidationConfiguration_numValues                          smithy.SchemaExtensions
-	eFieldValidationConfiguration_validationMessage                  smithy.SchemaExtensions
-	eFileUploaderFieldConfig                                         smithy.SchemaExtensions
-	eFileUploaderFieldConfig_accessLevel                             smithy.SchemaExtensions
-	eFileUploaderFieldConfig_acceptedFileTypes                       smithy.SchemaExtensions
-	eFileUploaderFieldConfig_showThumbnails                          smithy.SchemaExtensions
-	eFileUploaderFieldConfig_isResumable                             smithy.SchemaExtensions
-	eFileUploaderFieldConfig_maxFileCount                            smithy.SchemaExtensions
-	eFileUploaderFieldConfig_maxSize                                 smithy.SchemaExtensions
-	eFixedPosition                                                   smithy.SchemaExtensions
-	eFixedPosition_FIRST                                             smithy.SchemaExtensions
-	eForm                                                            smithy.SchemaExtensions
-	eForm_appId                                                      smithy.SchemaExtensions
-	eForm_environmentName                                            smithy.SchemaExtensions
-	eForm_id                                                         smithy.SchemaExtensions
-	eForm_name                                                       smithy.SchemaExtensions
-	eForm_formActionType                                             smithy.SchemaExtensions
-	eForm_style                                                      smithy.SchemaExtensions
-	eForm_dataType                                                   smithy.SchemaExtensions
-	eForm_fields                                                     smithy.SchemaExtensions
-	eForm_sectionalElements                                          smithy.SchemaExtensions
-	eForm_schemaVersion                                              smithy.SchemaExtensions
-	eForm_tags                                                       smithy.SchemaExtensions
-	eForm_cta                                                        smithy.SchemaExtensions
-	eForm_labelDecorator                                             smithy.SchemaExtensions
-	eFormActionType                                                  smithy.SchemaExtensions
-	eFormActionType_CREATE                                           smithy.SchemaExtensions
-	eFormActionType_UPDATE                                           smithy.SchemaExtensions
-	eFormBindingElement                                              smithy.SchemaExtensions
-	eFormBindingElement_element                                      smithy.SchemaExtensions
-	eFormBindingElement_property                                     smithy.SchemaExtensions
-	e_FormBindings                                                   smithy.SchemaExtensions
-	e_FormBindings_key                                               smithy.SchemaExtensions
-	e_FormBindings_value                                             smithy.SchemaExtensions
-	eFormButton                                                      smithy.SchemaExtensions
-	eFormButton_excluded                                             smithy.SchemaExtensions
-	eFormButton_children                                             smithy.SchemaExtensions
-	eFormButton_position                                             smithy.SchemaExtensions
-	eFormButtonsPosition                                             smithy.SchemaExtensions
-	eFormButtonsPosition_TOP                                         smithy.SchemaExtensions
-	eFormButtonsPosition_BOTTOM                                      smithy.SchemaExtensions
-	eFormButtonsPosition_TOP_AND_BOTTOM                              smithy.SchemaExtensions
-	eFormCTA                                                         smithy.SchemaExtensions
-	eFormCTA_position                                                smithy.SchemaExtensions
-	eFormCTA_clear                                                   smithy.SchemaExtensions
-	eFormCTA_cancel                                                  smithy.SchemaExtensions
-	eFormCTA_submit                                                  smithy.SchemaExtensions
-	e_FormDataSourceType                                             smithy.SchemaExtensions
-	eFormDataTypeConfig                                              smithy.SchemaExtensions
-	eFormDataTypeConfig_dataSourceType                               smithy.SchemaExtensions
-	eFormDataTypeConfig_dataTypeName                                 smithy.SchemaExtensions
-	e_FormInputBindingProperties                                     smithy.SchemaExtensions
-	e_FormInputBindingProperties_key                                 smithy.SchemaExtensions
-	e_FormInputBindingProperties_value                               smithy.SchemaExtensions
-	eFormInputBindingPropertiesValue                                 smithy.SchemaExtensions
-	eFormInputBindingPropertiesValue_type                            smithy.SchemaExtensions
-	eFormInputBindingPropertiesValue_bindingProperties               smithy.SchemaExtensions
-	eFormInputBindingPropertiesValueProperties                       smithy.SchemaExtensions
-	eFormInputBindingPropertiesValueProperties_model                 smithy.SchemaExtensions
-	eFormInputValueProperty                                          smithy.SchemaExtensions
-	eFormInputValueProperty_value                                    smithy.SchemaExtensions
-	eFormInputValueProperty_bindingProperties                        smithy.SchemaExtensions
-	eFormInputValueProperty_concat                                   smithy.SchemaExtensions
-	eFormInputValuePropertyBindingProperties                         smithy.SchemaExtensions
-	eFormInputValuePropertyBindingProperties_property                smithy.SchemaExtensions
-	eFormInputValuePropertyBindingProperties_field                   smithy.SchemaExtensions
-	e_FormInputValuePropertyList                                     smithy.SchemaExtensions
-	e_FormInputValuePropertyList_member                              smithy.SchemaExtensions
-	e_FormList                                                       smithy.SchemaExtensions
-	e_FormList_member                                                smithy.SchemaExtensions
-	e_FormName                                                       smithy.SchemaExtensions
-	eFormStyle                                                       smithy.SchemaExtensions
-	eFormStyle_horizontalGap                                         smithy.SchemaExtensions
-	eFormStyle_verticalGap                                           smithy.SchemaExtensions
-	eFormStyle_outerPadding                                          smithy.SchemaExtensions
-	eFormStyleConfig                                                 smithy.SchemaExtensions
-	eFormStyleConfig_tokenReference                                  smithy.SchemaExtensions
-	eFormStyleConfig_value                                           smithy.SchemaExtensions
-	eFormSummary                                                     smithy.SchemaExtensions
-	eFormSummary_appId                                               smithy.SchemaExtensions
-	eFormSummary_dataType                                            smithy.SchemaExtensions
-	eFormSummary_environmentName                                     smithy.SchemaExtensions
-	eFormSummary_formActionType                                      smithy.SchemaExtensions
-	eFormSummary_id                                                  smithy.SchemaExtensions
-	eFormSummary_name                                                smithy.SchemaExtensions
-	e_FormSummaryList                                                smithy.SchemaExtensions
-	e_FormSummaryList_member                                         smithy.SchemaExtensions
-	eGenericDataRelationshipType                                     smithy.SchemaExtensions
-	eGenericDataRelationshipType_HAS_MANY                            smithy.SchemaExtensions
-	eGenericDataRelationshipType_HAS_ONE                             smithy.SchemaExtensions
-	eGenericDataRelationshipType_BELONGS_TO                          smithy.SchemaExtensions
-	eGraphQLRenderConfig                                             smithy.SchemaExtensions
-	eGraphQLRenderConfig_typesFilePath                               smithy.SchemaExtensions
-	eGraphQLRenderConfig_queriesFilePath                             smithy.SchemaExtensions
-	eGraphQLRenderConfig_mutationsFilePath                           smithy.SchemaExtensions
-	eGraphQLRenderConfig_subscriptionsFilePath                       smithy.SchemaExtensions
-	eGraphQLRenderConfig_fragmentsFilePath                           smithy.SchemaExtensions
-	e_IdentifierList                                                 smithy.SchemaExtensions
-	e_IdentifierList_member                                          smithy.SchemaExtensions
-	eInternalServerException                                         smithy.SchemaExtensions
-	eInternalServerException_message                                 smithy.SchemaExtensions
-	eInvalidParameterException                                       smithy.SchemaExtensions
-	eInvalidParameterException_message                               smithy.SchemaExtensions
-	eJSModule                                                        smithy.SchemaExtensions
-	eJSModule_ES2020                                                 smithy.SchemaExtensions
-	eJSModule_ESNEXT                                                 smithy.SchemaExtensions
-	eJSScript                                                        smithy.SchemaExtensions
-	eJSScript_JSX                                                    smithy.SchemaExtensions
-	eJSScript_TSX                                                    smithy.SchemaExtensions
-	eJSScript_JS                                                     smithy.SchemaExtensions
-	eJSTarget                                                        smithy.SchemaExtensions
-	eJSTarget_ES2015                                                 smithy.SchemaExtensions
-	eJSTarget_ES2020                                                 smithy.SchemaExtensions
-	e_LabelDecorator                                                 smithy.SchemaExtensions
-	e_ListCodegenJobsLimit                                           smithy.SchemaExtensions
-	e_ListEntityLimit                                                smithy.SchemaExtensions
-	eMutationActionSetStateParameter                                 smithy.SchemaExtensions
-	eMutationActionSetStateParameter_componentName                   smithy.SchemaExtensions
-	eMutationActionSetStateParameter_property                        smithy.SchemaExtensions
-	eMutationActionSetStateParameter_set                             smithy.SchemaExtensions
-	eNoApiRenderConfig                                               smithy.SchemaExtensions
-	e_NumValues                                                      smithy.SchemaExtensions
-	e_NumValues_member                                               smithy.SchemaExtensions
-	e_OperandType                                                    smithy.SchemaExtensions
-	ePredicate                                                       smithy.SchemaExtensions
-	ePredicate_or                                                    smithy.SchemaExtensions
-	ePredicate_and                                                   smithy.SchemaExtensions
-	ePredicate_field                                                 smithy.SchemaExtensions
-	ePredicate_operator                                              smithy.SchemaExtensions
-	ePredicate_operand                                               smithy.SchemaExtensions
-	ePredicate_operandType                                           smithy.SchemaExtensions
-	e_PredicateList                                                  smithy.SchemaExtensions
-	e_PredicateList_member                                           smithy.SchemaExtensions
-	ePutMetadataFlagBody                                             smithy.SchemaExtensions
-	ePutMetadataFlagBody_newValue                                    smithy.SchemaExtensions
-	e_ReactCodegenDependencies                                       smithy.SchemaExtensions
-	e_ReactCodegenDependencies_key                                   smithy.SchemaExtensions
-	e_ReactCodegenDependencies_value                                 smithy.SchemaExtensions
-	eReactStartCodegenJobData                                        smithy.SchemaExtensions
-	eReactStartCodegenJobData_module                                 smithy.SchemaExtensions
-	eReactStartCodegenJobData_target                                 smithy.SchemaExtensions
-	eReactStartCodegenJobData_script                                 smithy.SchemaExtensions
-	eReactStartCodegenJobData_renderTypeDeclarations                 smithy.SchemaExtensions
-	eReactStartCodegenJobData_inlineSourceMap                        smithy.SchemaExtensions
-	eReactStartCodegenJobData_apiConfiguration                       smithy.SchemaExtensions
-	eReactStartCodegenJobData_dependencies                           smithy.SchemaExtensions
-	eRefreshTokenRequestBody                                         smithy.SchemaExtensions
-	eRefreshTokenRequestBody_token                                   smithy.SchemaExtensions
-	eRefreshTokenRequestBody_clientId                                smithy.SchemaExtensions
-	e_RelatedModelFieldsList                                         smithy.SchemaExtensions
-	e_RelatedModelFieldsList_member                                  smithy.SchemaExtensions
-	eResourceConflictException                                       smithy.SchemaExtensions
-	eResourceConflictException_message                               smithy.SchemaExtensions
-	eResourceNotFoundException                                       smithy.SchemaExtensions
-	eResourceNotFoundException_message                               smithy.SchemaExtensions
-	eSectionalElement                                                smithy.SchemaExtensions
-	eSectionalElement_type                                           smithy.SchemaExtensions
-	eSectionalElement_position                                       smithy.SchemaExtensions
-	eSectionalElement_text                                           smithy.SchemaExtensions
-	eSectionalElement_level                                          smithy.SchemaExtensions
-	eSectionalElement_orientation                                    smithy.SchemaExtensions
-	eSectionalElement_excluded                                       smithy.SchemaExtensions
-	e_SectionalElementMap                                            smithy.SchemaExtensions
-	e_SectionalElementMap_key                                        smithy.SchemaExtensions
-	e_SectionalElementMap_value                                      smithy.SchemaExtensions
-	e_SensitiveString                                                smithy.SchemaExtensions
-	eServiceQuotaExceededException                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                           smithy.SchemaExtensions
-	eSortDirection                                                   smithy.SchemaExtensions
-	eSortDirection_ASC                                               smithy.SchemaExtensions
-	eSortDirection_DESC                                              smithy.SchemaExtensions
-	eSortProperty                                                    smithy.SchemaExtensions
-	eSortProperty_field                                              smithy.SchemaExtensions
-	eSortProperty_direction                                          smithy.SchemaExtensions
-	e_SortPropertyList                                               smithy.SchemaExtensions
-	e_SortPropertyList_member                                        smithy.SchemaExtensions
-	eStartCodegenJobData                                             smithy.SchemaExtensions
-	eStartCodegenJobData_renderConfig                                smithy.SchemaExtensions
-	eStartCodegenJobData_genericDataSchema                           smithy.SchemaExtensions
-	eStartCodegenJobData_autoGenerateForms                           smithy.SchemaExtensions
-	eStartCodegenJobData_features                                    smithy.SchemaExtensions
-	eStartCodegenJobData_tags                                        smithy.SchemaExtensions
-	eStorageAccessLevel                                              smithy.SchemaExtensions
-	eStorageAccessLevel_PUBLIC                                       smithy.SchemaExtensions
-	eStorageAccessLevel_PROTECTED                                    smithy.SchemaExtensions
-	eStorageAccessLevel_PRIVATE                                      smithy.SchemaExtensions
-	e_StrValues                                                      smithy.SchemaExtensions
-	e_StrValues_member                                               smithy.SchemaExtensions
-	e_TagKey                                                         smithy.SchemaExtensions
-	e_TagKeyList                                                     smithy.SchemaExtensions
-	e_TagKeyList_member                                              smithy.SchemaExtensions
-	e_Tags                                                           smithy.SchemaExtensions
-	e_Tags_key                                                       smithy.SchemaExtensions
-	e_Tags_value                                                     smithy.SchemaExtensions
-	e_TagValue                                                       smithy.SchemaExtensions
-	eTheme                                                           smithy.SchemaExtensions
-	eTheme_appId                                                     smithy.SchemaExtensions
-	eTheme_environmentName                                           smithy.SchemaExtensions
-	eTheme_id                                                        smithy.SchemaExtensions
-	eTheme_name                                                      smithy.SchemaExtensions
-	eTheme_createdAt                                                 smithy.SchemaExtensions
-	eTheme_modifiedAt                                                smithy.SchemaExtensions
-	eTheme_values                                                    smithy.SchemaExtensions
-	eTheme_overrides                                                 smithy.SchemaExtensions
-	eTheme_tags                                                      smithy.SchemaExtensions
-	e_ThemeList                                                      smithy.SchemaExtensions
-	e_ThemeList_member                                               smithy.SchemaExtensions
-	e_ThemeName                                                      smithy.SchemaExtensions
-	eThemeSummary                                                    smithy.SchemaExtensions
-	eThemeSummary_appId                                              smithy.SchemaExtensions
-	eThemeSummary_environmentName                                    smithy.SchemaExtensions
-	eThemeSummary_id                                                 smithy.SchemaExtensions
-	eThemeSummary_name                                               smithy.SchemaExtensions
-	e_ThemeSummaryList                                               smithy.SchemaExtensions
-	e_ThemeSummaryList_member                                        smithy.SchemaExtensions
-	eThemeValue                                                      smithy.SchemaExtensions
-	eThemeValue_value                                                smithy.SchemaExtensions
-	eThemeValue_children                                             smithy.SchemaExtensions
-	eThemeValues                                                     smithy.SchemaExtensions
-	eThemeValues_key                                                 smithy.SchemaExtensions
-	eThemeValues_value                                               smithy.SchemaExtensions
-	e_ThemeValuesList                                                smithy.SchemaExtensions
-	e_ThemeValuesList_member                                         smithy.SchemaExtensions
-	eThrottlingException                                             smithy.SchemaExtensions
-	eThrottlingException_message                                     smithy.SchemaExtensions
-	e_TokenProviders                                                 smithy.SchemaExtensions
-	eUnauthorizedException                                           smithy.SchemaExtensions
-	eUnauthorizedException_message                                   smithy.SchemaExtensions
-	eUpdateComponentData                                             smithy.SchemaExtensions
-	eUpdateComponentData_id                                          smithy.SchemaExtensions
-	eUpdateComponentData_name                                        smithy.SchemaExtensions
-	eUpdateComponentData_sourceId                                    smithy.SchemaExtensions
-	eUpdateComponentData_componentType                               smithy.SchemaExtensions
-	eUpdateComponentData_properties                                  smithy.SchemaExtensions
-	eUpdateComponentData_children                                    smithy.SchemaExtensions
-	eUpdateComponentData_variants                                    smithy.SchemaExtensions
-	eUpdateComponentData_overrides                                   smithy.SchemaExtensions
-	eUpdateComponentData_bindingProperties                           smithy.SchemaExtensions
-	eUpdateComponentData_collectionProperties                        smithy.SchemaExtensions
-	eUpdateComponentData_events                                      smithy.SchemaExtensions
-	eUpdateComponentData_schemaVersion                               smithy.SchemaExtensions
-	eUpdateFormData                                                  smithy.SchemaExtensions
-	eUpdateFormData_name                                             smithy.SchemaExtensions
-	eUpdateFormData_dataType                                         smithy.SchemaExtensions
-	eUpdateFormData_formActionType                                   smithy.SchemaExtensions
-	eUpdateFormData_fields                                           smithy.SchemaExtensions
-	eUpdateFormData_style                                            smithy.SchemaExtensions
-	eUpdateFormData_sectionalElements                                smithy.SchemaExtensions
-	eUpdateFormData_schemaVersion                                    smithy.SchemaExtensions
-	eUpdateFormData_cta                                              smithy.SchemaExtensions
-	eUpdateFormData_labelDecorator                                   smithy.SchemaExtensions
-	eUpdateThemeData                                                 smithy.SchemaExtensions
-	eUpdateThemeData_id                                              smithy.SchemaExtensions
-	eUpdateThemeData_name                                            smithy.SchemaExtensions
-	eUpdateThemeData_values                                          smithy.SchemaExtensions
-	eUpdateThemeData_overrides                                       smithy.SchemaExtensions
-	e_Uuid                                                           smithy.SchemaExtensions
-	e_ValidationsList                                                smithy.SchemaExtensions
-	e_ValidationsList_member                                         smithy.SchemaExtensions
-	eValueMapping                                                    smithy.SchemaExtensions
-	eValueMapping_displayValue                                       smithy.SchemaExtensions
-	eValueMapping_value                                              smithy.SchemaExtensions
-	e_ValueMappingList                                               smithy.SchemaExtensions
-	e_ValueMappingList_member                                        smithy.SchemaExtensions
-	eValueMappings                                                   smithy.SchemaExtensions
-	eValueMappings_values                                            smithy.SchemaExtensions
-	eValueMappings_bindingProperties                                 smithy.SchemaExtensions
-	eCreateComponentRequest                                          smithy.SchemaExtensions
-	eCreateComponentRequest_appId                                    smithy.SchemaExtensions
-	eCreateComponentRequest_environmentName                          smithy.SchemaExtensions
-	eCreateComponentRequest_clientToken                              smithy.SchemaExtensions
-	eCreateComponentRequest_componentToCreate                        smithy.SchemaExtensions
-	eCreateComponentResponse                                         smithy.SchemaExtensions
-	eCreateComponentResponse_entity                                  smithy.SchemaExtensions
-	eCreateFormRequest                                               smithy.SchemaExtensions
-	eCreateFormRequest_appId                                         smithy.SchemaExtensions
-	eCreateFormRequest_environmentName                               smithy.SchemaExtensions
-	eCreateFormRequest_clientToken                                   smithy.SchemaExtensions
-	eCreateFormRequest_formToCreate                                  smithy.SchemaExtensions
-	eCreateFormResponse                                              smithy.SchemaExtensions
-	eCreateFormResponse_entity                                       smithy.SchemaExtensions
-	eCreateThemeRequest                                              smithy.SchemaExtensions
-	eCreateThemeRequest_appId                                        smithy.SchemaExtensions
-	eCreateThemeRequest_environmentName                              smithy.SchemaExtensions
-	eCreateThemeRequest_clientToken                                  smithy.SchemaExtensions
-	eCreateThemeRequest_themeToCreate                                smithy.SchemaExtensions
-	eCreateThemeResponse                                             smithy.SchemaExtensions
-	eCreateThemeResponse_entity                                      smithy.SchemaExtensions
-	eDeleteComponentRequest                                          smithy.SchemaExtensions
-	eDeleteComponentRequest_appId                                    smithy.SchemaExtensions
-	eDeleteComponentRequest_environmentName                          smithy.SchemaExtensions
-	eDeleteComponentRequest_id                                       smithy.SchemaExtensions
-	eDeleteFormRequest                                               smithy.SchemaExtensions
-	eDeleteFormRequest_appId                                         smithy.SchemaExtensions
-	eDeleteFormRequest_environmentName                               smithy.SchemaExtensions
-	eDeleteFormRequest_id                                            smithy.SchemaExtensions
-	eDeleteThemeRequest                                              smithy.SchemaExtensions
-	eDeleteThemeRequest_appId                                        smithy.SchemaExtensions
-	eDeleteThemeRequest_environmentName                              smithy.SchemaExtensions
-	eDeleteThemeRequest_id                                           smithy.SchemaExtensions
-	eExchangeCodeForTokenRequest                                     smithy.SchemaExtensions
-	eExchangeCodeForTokenRequest_provider                            smithy.SchemaExtensions
-	eExchangeCodeForTokenRequest_request                             smithy.SchemaExtensions
-	eExchangeCodeForTokenResponse                                    smithy.SchemaExtensions
-	eExchangeCodeForTokenResponse_accessToken                        smithy.SchemaExtensions
-	eExchangeCodeForTokenResponse_expiresIn                          smithy.SchemaExtensions
-	eExchangeCodeForTokenResponse_refreshToken                       smithy.SchemaExtensions
-	eExportComponentsRequest                                         smithy.SchemaExtensions
-	eExportComponentsRequest_appId                                   smithy.SchemaExtensions
-	eExportComponentsRequest_environmentName                         smithy.SchemaExtensions
-	eExportComponentsRequest_nextToken                               smithy.SchemaExtensions
-	eExportComponentsResponse                                        smithy.SchemaExtensions
-	eExportComponentsResponse_entities                               smithy.SchemaExtensions
-	eExportComponentsResponse_nextToken                              smithy.SchemaExtensions
-	eExportFormsRequest                                              smithy.SchemaExtensions
-	eExportFormsRequest_appId                                        smithy.SchemaExtensions
-	eExportFormsRequest_environmentName                              smithy.SchemaExtensions
-	eExportFormsRequest_nextToken                                    smithy.SchemaExtensions
-	eExportFormsResponse                                             smithy.SchemaExtensions
-	eExportFormsResponse_entities                                    smithy.SchemaExtensions
-	eExportFormsResponse_nextToken                                   smithy.SchemaExtensions
-	eExportThemesRequest                                             smithy.SchemaExtensions
-	eExportThemesRequest_appId                                       smithy.SchemaExtensions
-	eExportThemesRequest_environmentName                             smithy.SchemaExtensions
-	eExportThemesRequest_nextToken                                   smithy.SchemaExtensions
-	eExportThemesResponse                                            smithy.SchemaExtensions
-	eExportThemesResponse_entities                                   smithy.SchemaExtensions
-	eExportThemesResponse_nextToken                                  smithy.SchemaExtensions
-	eGetCodegenJobRequest                                            smithy.SchemaExtensions
-	eGetCodegenJobRequest_appId                                      smithy.SchemaExtensions
-	eGetCodegenJobRequest_environmentName                            smithy.SchemaExtensions
-	eGetCodegenJobRequest_id                                         smithy.SchemaExtensions
-	eGetCodegenJobResponse                                           smithy.SchemaExtensions
-	eGetCodegenJobResponse_job                                       smithy.SchemaExtensions
-	eGetComponentRequest                                             smithy.SchemaExtensions
-	eGetComponentRequest_appId                                       smithy.SchemaExtensions
-	eGetComponentRequest_environmentName                             smithy.SchemaExtensions
-	eGetComponentRequest_id                                          smithy.SchemaExtensions
-	eGetComponentResponse                                            smithy.SchemaExtensions
-	eGetComponentResponse_component                                  smithy.SchemaExtensions
-	eGetFormRequest                                                  smithy.SchemaExtensions
-	eGetFormRequest_appId                                            smithy.SchemaExtensions
-	eGetFormRequest_environmentName                                  smithy.SchemaExtensions
-	eGetFormRequest_id                                               smithy.SchemaExtensions
-	eGetFormResponse                                                 smithy.SchemaExtensions
-	eGetFormResponse_form                                            smithy.SchemaExtensions
-	eGetMetadataRequest                                              smithy.SchemaExtensions
-	eGetMetadataRequest_appId                                        smithy.SchemaExtensions
-	eGetMetadataRequest_environmentName                              smithy.SchemaExtensions
-	eGetMetadataResponse                                             smithy.SchemaExtensions
-	eGetMetadataResponse_features                                    smithy.SchemaExtensions
-	eGetThemeRequest                                                 smithy.SchemaExtensions
-	eGetThemeRequest_appId                                           smithy.SchemaExtensions
-	eGetThemeRequest_environmentName                                 smithy.SchemaExtensions
-	eGetThemeRequest_id                                              smithy.SchemaExtensions
-	eGetThemeResponse                                                smithy.SchemaExtensions
-	eGetThemeResponse_theme                                          smithy.SchemaExtensions
-	eListCodegenJobsRequest                                          smithy.SchemaExtensions
-	eListCodegenJobsRequest_appId                                    smithy.SchemaExtensions
-	eListCodegenJobsRequest_environmentName                          smithy.SchemaExtensions
-	eListCodegenJobsRequest_nextToken                                smithy.SchemaExtensions
-	eListCodegenJobsRequest_maxResults                               smithy.SchemaExtensions
-	eListCodegenJobsResponse                                         smithy.SchemaExtensions
-	eListCodegenJobsResponse_entities                                smithy.SchemaExtensions
-	eListCodegenJobsResponse_nextToken                               smithy.SchemaExtensions
-	eListComponentsRequest                                           smithy.SchemaExtensions
-	eListComponentsRequest_appId                                     smithy.SchemaExtensions
-	eListComponentsRequest_environmentName                           smithy.SchemaExtensions
-	eListComponentsRequest_nextToken                                 smithy.SchemaExtensions
-	eListComponentsRequest_maxResults                                smithy.SchemaExtensions
-	eListComponentsResponse                                          smithy.SchemaExtensions
-	eListComponentsResponse_entities                                 smithy.SchemaExtensions
-	eListComponentsResponse_nextToken                                smithy.SchemaExtensions
-	eListFormsRequest                                                smithy.SchemaExtensions
-	eListFormsRequest_appId                                          smithy.SchemaExtensions
-	eListFormsRequest_environmentName                                smithy.SchemaExtensions
-	eListFormsRequest_nextToken                                      smithy.SchemaExtensions
-	eListFormsRequest_maxResults                                     smithy.SchemaExtensions
-	eListFormsResponse                                               smithy.SchemaExtensions
-	eListFormsResponse_entities                                      smithy.SchemaExtensions
-	eListFormsResponse_nextToken                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest                                      smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                          smithy.SchemaExtensions
-	eListTagsForResourceResponse                                     smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                smithy.SchemaExtensions
-	eListThemesRequest                                               smithy.SchemaExtensions
-	eListThemesRequest_appId                                         smithy.SchemaExtensions
-	eListThemesRequest_environmentName                               smithy.SchemaExtensions
-	eListThemesRequest_nextToken                                     smithy.SchemaExtensions
-	eListThemesRequest_maxResults                                    smithy.SchemaExtensions
-	eListThemesResponse                                              smithy.SchemaExtensions
-	eListThemesResponse_entities                                     smithy.SchemaExtensions
-	eListThemesResponse_nextToken                                    smithy.SchemaExtensions
-	ePutMetadataFlagRequest                                          smithy.SchemaExtensions
-	ePutMetadataFlagRequest_appId                                    smithy.SchemaExtensions
-	ePutMetadataFlagRequest_environmentName                          smithy.SchemaExtensions
-	ePutMetadataFlagRequest_featureName                              smithy.SchemaExtensions
-	ePutMetadataFlagRequest_body                                     smithy.SchemaExtensions
-	eRefreshTokenRequest                                             smithy.SchemaExtensions
-	eRefreshTokenRequest_provider                                    smithy.SchemaExtensions
-	eRefreshTokenRequest_refreshTokenBody                            smithy.SchemaExtensions
-	eRefreshTokenResponse                                            smithy.SchemaExtensions
-	eRefreshTokenResponse_accessToken                                smithy.SchemaExtensions
-	eRefreshTokenResponse_expiresIn                                  smithy.SchemaExtensions
-	eStartCodegenJobRequest                                          smithy.SchemaExtensions
-	eStartCodegenJobRequest_appId                                    smithy.SchemaExtensions
-	eStartCodegenJobRequest_environmentName                          smithy.SchemaExtensions
-	eStartCodegenJobRequest_clientToken                              smithy.SchemaExtensions
-	eStartCodegenJobRequest_codegenJobToCreate                       smithy.SchemaExtensions
-	eStartCodegenJobResponse                                         smithy.SchemaExtensions
-	eStartCodegenJobResponse_entity                                  smithy.SchemaExtensions
-	eTagResourceRequest                                              smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                  smithy.SchemaExtensions
-	eTagResourceRequest_tags                                         smithy.SchemaExtensions
-	eTagResourceResponse                                             smithy.SchemaExtensions
-	eUntagResourceRequest                                            smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                    smithy.SchemaExtensions
-	eUntagResourceResponse                                           smithy.SchemaExtensions
-	eUpdateComponentRequest                                          smithy.SchemaExtensions
-	eUpdateComponentRequest_appId                                    smithy.SchemaExtensions
-	eUpdateComponentRequest_environmentName                          smithy.SchemaExtensions
-	eUpdateComponentRequest_id                                       smithy.SchemaExtensions
-	eUpdateComponentRequest_clientToken                              smithy.SchemaExtensions
-	eUpdateComponentRequest_updatedComponent                         smithy.SchemaExtensions
-	eUpdateComponentResponse                                         smithy.SchemaExtensions
-	eUpdateComponentResponse_entity                                  smithy.SchemaExtensions
-	eUpdateFormRequest                                               smithy.SchemaExtensions
-	eUpdateFormRequest_appId                                         smithy.SchemaExtensions
-	eUpdateFormRequest_environmentName                               smithy.SchemaExtensions
-	eUpdateFormRequest_id                                            smithy.SchemaExtensions
-	eUpdateFormRequest_clientToken                                   smithy.SchemaExtensions
-	eUpdateFormRequest_updatedForm                                   smithy.SchemaExtensions
-	eUpdateFormResponse                                              smithy.SchemaExtensions
-	eUpdateFormResponse_entity                                       smithy.SchemaExtensions
-	eUpdateThemeRequest                                              smithy.SchemaExtensions
-	eUpdateThemeRequest_appId                                        smithy.SchemaExtensions
-	eUpdateThemeRequest_environmentName                              smithy.SchemaExtensions
-	eUpdateThemeRequest_id                                           smithy.SchemaExtensions
-	eUpdateThemeRequest_clientToken                                  smithy.SchemaExtensions
-	eUpdateThemeRequest_updatedTheme                                 smithy.SchemaExtensions
-	eUpdateThemeResponse                                             smithy.SchemaExtensions
-	eUpdateThemeResponse_entity                                      smithy.SchemaExtensions
+const ns = "com.amazonaws.amplifyuibuilder"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateComponent                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateComponent"}
-	iCreateForm                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateForm"}
-	iCreateTheme                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateTheme"}
-	iDeleteComponent                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "DeleteComponent"}
-	iDeleteForm                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "DeleteForm"}
-	iDeleteTheme                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "DeleteTheme"}
-	iExchangeCodeForToken                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExchangeCodeForToken"}
-	iExportComponents                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExportComponents"}
-	iExportForms                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExportForms"}
-	iExportThemes                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExportThemes"}
-	iGetCodegenJob                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetCodegenJob"}
-	iGetComponent                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetComponent"}
-	iGetForm                                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetForm"}
-	iGetMetadata                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetMetadata"}
-	iGetTheme                                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetTheme"}
-	iListCodegenJobs                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListCodegenJobs"}
-	iListComponents                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListComponents"}
-	iListForms                                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListForms"}
-	iListTagsForResource                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListTagsForResource"}
-	iListThemes                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListThemes"}
-	iPutMetadataFlag                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "PutMetadataFlag"}
-	iRefreshToken                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "RefreshToken"}
-	iStartCodegenJob                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "StartCodegenJob"}
-	iTagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "TagResource"}
-	iUntagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UntagResource"}
-	iUpdateComponent                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateComponent"}
-	iUpdateForm                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateForm"}
-	iUpdateTheme                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateTheme"}
-	i_AmplifyUIBuilder                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "AmplifyUIBuilder"}
-	iActionParameters                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ActionParameters"}
-	iApiConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ApiConfiguration"}
-	i_AppId                                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "AppId"}
-	i_AssociatedFieldsList                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "AssociatedFieldsList"}
-	i_CodegenDependencies                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenDependencies"}
-	iCodegenDependency                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenDependency"}
-	iCodegenFeatureFlags                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenFeatureFlags"}
-	iCodegenGenericDataEnum                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataEnum"}
-	i_CodegenGenericDataEnums                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataEnums"}
-	i_CodegenGenericDataEnumValuesList         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataEnumValuesList"}
-	iCodegenGenericDataField                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataField"}
-	iCodegenGenericDataFieldDataType           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataFieldDataType"}
-	i_CodegenGenericDataFields                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataFields"}
-	iCodegenGenericDataModel                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataModel"}
-	i_CodegenGenericDataModels                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataModels"}
-	iCodegenGenericDataNonModel                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataNonModel"}
-	i_CodegenGenericDataNonModelFields         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataNonModelFields"}
-	i_CodegenGenericDataNonModels              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataNonModels"}
-	iCodegenGenericDataRelationshipType        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenGenericDataRelationshipType"}
-	iCodegenJob                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenJob"}
-	iCodegenJobAsset                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenJobAsset"}
-	iCodegenJobGenericDataSchema               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenJobGenericDataSchema"}
-	iCodegenJobGenericDataSourceType           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenJobGenericDataSourceType"}
-	iCodegenJobRenderConfig                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenJobRenderConfig"}
-	iCodegenJobStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenJobStatus"}
-	iCodegenJobSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenJobSummary"}
-	i_CodegenJobSummaryList                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenJobSummaryList"}
-	i_CodegenPrimaryKeysList                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CodegenPrimaryKeysList"}
-	iComponent                                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "Component"}
-	i_ComponentBindingProperties               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentBindingProperties"}
-	iComponentBindingPropertiesValue           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentBindingPropertiesValue"}
-	iComponentBindingPropertiesValueProperties = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentBindingPropertiesValueProperties"}
-	iComponentChild                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentChild"}
-	i_ComponentChildList                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentChildList"}
-	i_ComponentCollectionProperties            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentCollectionProperties"}
-	iComponentConditionProperty                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentConditionProperty"}
-	iComponentDataConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentDataConfiguration"}
-	iComponentEvent                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentEvent"}
-	i_ComponentEvents                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentEvents"}
-	i_ComponentList                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentList"}
-	i_ComponentName                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentName"}
-	i_ComponentOverrides                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentOverrides"}
-	i_ComponentOverridesValue                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentOverridesValue"}
-	i_ComponentProperties                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentProperties"}
-	iComponentProperty                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentProperty"}
-	iComponentPropertyBindingProperties        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentPropertyBindingProperties"}
-	i_ComponentPropertyList                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentPropertyList"}
-	iComponentSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentSummary"}
-	i_ComponentSummaryList                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentSummaryList"}
-	i_ComponentType                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentType"}
-	iComponentVariant                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentVariant"}
-	i_ComponentVariants                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentVariants"}
-	i_ComponentVariantValues                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ComponentVariantValues"}
-	iCreateComponentData                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateComponentData"}
-	iCreateFormData                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateFormData"}
-	iCreateThemeData                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateThemeData"}
-	iDataStoreRenderConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "DataStoreRenderConfig"}
-	iExchangeCodeForTokenRequestBody           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExchangeCodeForTokenRequestBody"}
-	i_FeaturesMap                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FeaturesMap"}
-	iFieldConfig                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FieldConfig"}
-	iFieldInputConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FieldInputConfig"}
-	iFieldPosition                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FieldPosition"}
-	i_FieldsMap                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FieldsMap"}
-	iFieldValidationConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FieldValidationConfiguration"}
-	iFileUploaderFieldConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FileUploaderFieldConfig"}
-	iFixedPosition                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FixedPosition"}
-	iForm                                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "Form"}
-	iFormActionType                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormActionType"}
-	iFormBindingElement                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormBindingElement"}
-	i_FormBindings                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormBindings"}
-	iFormButton                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormButton"}
-	iFormButtonsPosition                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormButtonsPosition"}
-	iFormCTA                                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormCTA"}
-	i_FormDataSourceType                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormDataSourceType"}
-	iFormDataTypeConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormDataTypeConfig"}
-	i_FormInputBindingProperties               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormInputBindingProperties"}
-	iFormInputBindingPropertiesValue           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormInputBindingPropertiesValue"}
-	iFormInputBindingPropertiesValueProperties = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormInputBindingPropertiesValueProperties"}
-	iFormInputValueProperty                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormInputValueProperty"}
-	iFormInputValuePropertyBindingProperties   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormInputValuePropertyBindingProperties"}
-	i_FormInputValuePropertyList               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormInputValuePropertyList"}
-	i_FormList                                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormList"}
-	i_FormName                                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormName"}
-	iFormStyle                                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormStyle"}
-	iFormStyleConfig                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormStyleConfig"}
-	iFormSummary                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormSummary"}
-	i_FormSummaryList                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "FormSummaryList"}
-	iGenericDataRelationshipType               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GenericDataRelationshipType"}
-	iGraphQLRenderConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GraphQLRenderConfig"}
-	i_IdentifierList                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "IdentifierList"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "InternalServerException"}
-	iInvalidParameterException                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "InvalidParameterException"}
-	iJSModule                                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "JSModule"}
-	iJSScript                                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "JSScript"}
-	iJSTarget                                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "JSTarget"}
-	i_LabelDecorator                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "LabelDecorator"}
-	i_ListCodegenJobsLimit                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListCodegenJobsLimit"}
-	i_ListEntityLimit                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListEntityLimit"}
-	iMutationActionSetStateParameter           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "MutationActionSetStateParameter"}
-	iNoApiRenderConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "NoApiRenderConfig"}
-	i_NumValues                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "NumValues"}
-	i_OperandType                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "OperandType"}
-	iPredicate                                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "Predicate"}
-	i_PredicateList                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "PredicateList"}
-	iPutMetadataFlagBody                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "PutMetadataFlagBody"}
-	i_ReactCodegenDependencies                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ReactCodegenDependencies"}
-	iReactStartCodegenJobData                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ReactStartCodegenJobData"}
-	iRefreshTokenRequestBody                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "RefreshTokenRequestBody"}
-	i_RelatedModelFieldsList                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "RelatedModelFieldsList"}
-	iResourceConflictException                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ResourceConflictException"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ResourceNotFoundException"}
-	iSectionalElement                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "SectionalElement"}
-	i_SectionalElementMap                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "SectionalElementMap"}
-	i_SensitiveString                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "SensitiveString"}
-	iServiceQuotaExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ServiceQuotaExceededException"}
-	iSortDirection                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "SortDirection"}
-	iSortProperty                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "SortProperty"}
-	i_SortPropertyList                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "SortPropertyList"}
-	iStartCodegenJobData                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "StartCodegenJobData"}
-	iStorageAccessLevel                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "StorageAccessLevel"}
-	i_StrValues                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "StrValues"}
-	i_TagKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "TagKey"}
-	i_TagKeyList                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "TagKeyList"}
-	i_Tags                                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "Tags"}
-	i_TagValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "TagValue"}
-	iTheme                                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "Theme"}
-	i_ThemeList                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ThemeList"}
-	i_ThemeName                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ThemeName"}
-	iThemeSummary                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ThemeSummary"}
-	i_ThemeSummaryList                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ThemeSummaryList"}
-	iThemeValue                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ThemeValue"}
-	iThemeValues                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ThemeValues"}
-	i_ThemeValuesList                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ThemeValuesList"}
-	iThrottlingException                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ThrottlingException"}
-	i_TokenProviders                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "TokenProviders"}
-	iUnauthorizedException                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UnauthorizedException"}
-	iUpdateComponentData                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateComponentData"}
-	iUpdateFormData                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateFormData"}
-	iUpdateThemeData                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateThemeData"}
-	i_Uuid                                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "Uuid"}
-	i_ValidationsList                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ValidationsList"}
-	iValueMapping                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ValueMapping"}
-	i_ValueMappingList                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ValueMappingList"}
-	iValueMappings                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ValueMappings"}
-	iCreateComponentRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateComponentRequest"}
-	iCreateComponentResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateComponentResponse"}
-	iCreateFormRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateFormRequest"}
-	iCreateFormResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateFormResponse"}
-	iCreateThemeRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateThemeRequest"}
-	iCreateThemeResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "CreateThemeResponse"}
-	iDeleteComponentRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "DeleteComponentRequest"}
-	iDeleteFormRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "DeleteFormRequest"}
-	iDeleteThemeRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "DeleteThemeRequest"}
-	iExchangeCodeForTokenRequest               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExchangeCodeForTokenRequest"}
-	iExchangeCodeForTokenResponse              = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExchangeCodeForTokenResponse"}
-	iExportComponentsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExportComponentsRequest"}
-	iExportComponentsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExportComponentsResponse"}
-	iExportFormsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExportFormsRequest"}
-	iExportFormsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExportFormsResponse"}
-	iExportThemesRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExportThemesRequest"}
-	iExportThemesResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ExportThemesResponse"}
-	iGetCodegenJobRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetCodegenJobRequest"}
-	iGetCodegenJobResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetCodegenJobResponse"}
-	iGetComponentRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetComponentRequest"}
-	iGetComponentResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetComponentResponse"}
-	iGetFormRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetFormRequest"}
-	iGetFormResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetFormResponse"}
-	iGetMetadataRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetMetadataRequest"}
-	iGetMetadataResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetMetadataResponse"}
-	iGetThemeRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetThemeRequest"}
-	iGetThemeResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "GetThemeResponse"}
-	iListCodegenJobsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListCodegenJobsRequest"}
-	iListCodegenJobsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListCodegenJobsResponse"}
-	iListComponentsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListComponentsRequest"}
-	iListComponentsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListComponentsResponse"}
-	iListFormsRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListFormsRequest"}
-	iListFormsResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListFormsResponse"}
-	iListTagsForResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListTagsForResourceResponse"}
-	iListThemesRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListThemesRequest"}
-	iListThemesResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "ListThemesResponse"}
-	iPutMetadataFlagRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "PutMetadataFlagRequest"}
-	iRefreshTokenRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "RefreshTokenRequest"}
-	iRefreshTokenResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "RefreshTokenResponse"}
-	iStartCodegenJobRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "StartCodegenJobRequest"}
-	iStartCodegenJobResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "StartCodegenJobResponse"}
-	iTagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "TagResourceRequest"}
-	iTagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "TagResourceResponse"}
-	iUntagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UntagResourceResponse"}
-	iUpdateComponentRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateComponentRequest"}
-	iUpdateComponentResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateComponentResponse"}
-	iUpdateFormRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateFormRequest"}
-	iUpdateFormResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateFormResponse"}
-	iUpdateThemeRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateThemeRequest"}
-	iUpdateThemeResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifyuibuilder", Name: "UpdateThemeResponse"}
-	pString                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pFloat                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Float"}
-	pInteger                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/app/{appId}/environment/{environmentName}/components",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e8j8c,
+	ec1C2,
+	eeCHP,
+	epuLL,
+	eizan,
+	eN02m,
+	exa2t,
+	e80CA,
+	eTqDC,
+	eFpFQ,
+	eG0WQ,
+	eS9hc,
+	ehSoa,
+	eyhNy,
+	eN84K,
+	eTwYW,
+	evXi3,
+	eTK6q,
+	eM9Sf,
+	ekmeU,
+	eOXxX,
+	eQzDv,
+	e7BVc,
+	eTF9d,
+	edZFM,
+	eOjdS,
+	erV62,
+	e5Ft5,
+	eWRKK,
+	e1D09, e0eoi, ejiuu, eIEaX, eVm5M, eO3UO, ekACR, etZ60, e2jxS, ePJSX,
+	epY5r, eAPt3, eyoH2, eJXu0,
+	eXcEn,
+	eXdZ2, euqKD,
+	e3QBZ, eULIM,
+	eV2xV, e3unw, e1uUt, epv75, ealNs,
+	etxHa, e555B, eVII4,
+	eCNsm, ehv8k,
+	eoaSy, e2w1Z, e6lIa,
+	eCjeM, eV8C0,
+	erU4g, eBdAI, erJJ5, eD7jH, e2keF, eQMV2, ehA8Y,
+	euc5C, e6bT7, eKbSP, esS8v, eHQcH, erDM7, eHSwv, eUfwL, evoJQ, ejVPQ, e2HDF, e9dyJ, er7xr, eXLX3, e8JgR, en9Ng, elZHw, eO98I,
+	ew1Z5, e4muR, eLo93,
+	eggc8, e5Hw4, e4CRx, e38eV,
+	e5PkH, eyQ0c, etQHH,
+	eWIIx, eZFSC,
+	ehlyC, e8AQ0, eLNW5,
+	ebmXu, eZgL0, ea2Ob,
+	eQev7, eEztI, euw5H, e9lg5, eBTWC, e6ODY, eH3jr, ehw6a, eOOkX, e4Mb2,
+	e9clq, evVBR, e4L16, ebW38, eWaoG, elD0W, eqilZ, ewd0m, eG38I, e7Wyc, ev941, ehHEI, eTVvr, eUIzI, eFcOG,
+	eVBkj, eMo4W,
+	eEvsO, efVBX, e6R4o, e5KCI, euCVp,
+	ekwC4, ePC2N,
+	eysiQ, eLLHb,
+	e2PAa, eowPd, eVWuN, e9j23,
+	embJf, eiwpD, evEcm, eizP1, e8sYu, eyGth,
+	eCTzq, eBtwa,
+	exYFH, eVp6d,
+	eJOxw, eaphR, eAPny, elSEw, eb8sx, exrRa, eUfya, eLDOt, ewM6A, eDE2s, eUhcG, eGCyP, eGvvK, ekgjR, eGfbH, eFvua, eWr7D, e8hLg,
+	epuqd, euzfq, ebhPT,
+	eA761, efoRk, eLeS2, ekvjM,
+	eGT8Z, ekQTA, eFJjJ, e7BHD, eDZny, eYldE, eEeep, e6plc, e5nop,
+	et7SC, eNcKa, eBHSW, eQj73, eOGnd, e2eye, eifxy,
+	e065V, eioOX,
+	eFR7o, e9C52, eZj7d,
+	euxYI, eq2Dv, e4CH6, elOcN, enceC, e39Rf, eLA3m, e2PMU,
+	e3Uzx, eNDJu, eyOMS, evQtj, eHiy9,
+	eVAWJ, eVYAk, eMVV4, eOC1l,
+	etQwt, ek0gU, e1ldw,
+	ey5hq, eDrl1,
+	ehWiB,
+	exQ4I, eeLa0, eGmKY,
+	e1u4m, eqndn, eEopx,
+	e9rES, eAk3L, eTYqg,
+	ee3az, eIIVu, eorRZ, eDiSQ, eUDi0, eusmw, eO9BE, edjFT, eIxCL, eYean, eMlFH, eEtRn, edaLN, eQfNf, eY126, eJtGL,
+	eFNRH, ehboE, e5rXc,
+	er2G9, eI2o8,
+	eWiwB, emL1l, eVafD, eVZ3L, eNhJB, eloWR,
+	eYtmI, eTit2,
+	ek1nb,
+	en0Wq, eopBS, e7qZb,
+	esjeS, e5RgY,
+	egoBw, eYB5P, eQper,
+	e6skr, ek5pW, ewfj7, ekMXC, e8NEv, eWohu, ewNFI, etvY3, etDGA, epiiC, eymdd, e6v3s, esMxU,
+	efJF4, eYzY9, eeeH3, eaSQz, ePg72, eG6FZ, eYLKW, e0nch, eUonv, eq7mu, euiyG,
+	ehFCb, eVYjN, e54HT, e1CdW, ex641,
+	esonX,
+	eQFQ4, eUzRf, eBbgO, eqQXr,
+	eQNfj, ez7X8, e4cgF,
+	eojEn, eN4lr, eAe6Q, ecyEI, e2k73, eECTO,
+	eoseU, eYBjP, eXvxz, eHjBj, eleF0, ezRk0, eQcQS, ekKK8, eUCZf, e39Xm, elzws, efhke, eObz7, eVLl8, eTQ2z, ecP3w, emDh2,
+	eeZYV, e7ABU, eYajW, eoAc3,
+	eCTGq, eLfS5, eT2fK,
+	eLloA, eFb6n, eoOvu, eNvwn, ei8f2,
+	emjw8, evRVh, eg1Dn, e8y6k, eBbTX, eDaba, e9aAz,
+	ed4fL, eXdUi,
+	exnxB, e7jZg, eRNov, e8PPk, era0W, eer08, en1zG, eGizi, eFSr5, ebDcA, ePsJ6, eJaNa, ee6Cr, euBnT,
+	eHlZQ, erDup, eB6on,
+	ehIi9, eZmXz, eSkLi,
+	eAOYF, ebOtB, eAZpx,
+	eWf4Z, eOmNg, eIJGm, erDEk,
+	eZMBr, eruDd, e6LiD, eXTmS,
+	egHSa, elIMb, eDIVe, eMpiI, enNJz,
+	ecl1Z,
+	erlbJ, eRmLb, ecvUH,
+	ets0k, e4sqV, eMJ0n,
+	eZNRA, ef54O, e4kIk,
+	e67BM, e5srC,
+	erFJU, ebHBX, eFrJs, e8AzR,
+	eRfwC, eClC6, ej2nl,
+	eHqfx, e5qx7,
+	e36zg, ejizx,
+	eLbbR,
+	ehTID, etuFJ, eadIW, eqjyB,
+	eB7d2, eect4, ep5Zp,
+	e2lwO, eTb9P, ektHQ, eCDrO, eWUeT, e45Vw, ed1jp,
+	ejWWH, eGnKF,
+	eX8VQ, eeBjy, euiH1, esKVC,
+	eLNV1, expVb, eN8b5, ef9LZ, eycgg, eHN2h,
+	eRMFK, ehMiz,
+	ew1MU, eFXmQ,
+	eYGNY, e0pch,
+	eoec3, eIkNo, ePSqL,
+	eDo9m, eQq9E, el4Po, eN6Lx,
+	eXBiy, eMG0D, es1NE,
+	eb1cG,
+	edB13,
+	ew9WO,
+	eSKpq, ecuwH, e5lXa, eUuiR,
+	ee4iu,
+	e7Di3, erOTi,
+	ekzxf,
+	eRAMw, eaZ2S, eeVRm, egWhO, e8oVA, eIl47, eazIN,
+	ejGnn, emBKU,
+	eaDMq, el6bZ,
+	eeys3, elsL1, e8GKs,
+	e814T, edDuL, e3yZx, eNmHd, eQFkQ, eilue, eKklm, ePbzo,
+	e8smZ, e8BDJ, eiHY3,
+	eBlNj, emXsI,
+	eaY7k, eFElH,
+	evunP, ezfzD,
+	e2TIk, eDkkj, eu3LN, eq82a, eDDA0, e4vtQ, eOeqM,
+	eaEGl, ekF11, ev9GU,
+	eoSOf,
+	e0a0b, eqpX5,
+	eSTms, estMd, eWJlx,
+	eYoG3, eLnbh, eLyVC,
+	exaqA, eezp4,
+	eGlz0, esRlK, e7x5T, ezXwP, ewEkp, eeVN2,
+	el0M1, eCMx7, esdaO, emA1d,
+	ewu0a, exGkK,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eHyFz, ei1kM, e1S3y, erlOK, eohDz, eb50H, eNI1f, esm4n, eOSMz, e2jNv,
+	ei0Wb, e4skM,
+	enSCa,
+	eUPne, ea2VQ, evVWm, e5G0q, eWyAb,
+	eikR1, eibAR,
+	emJwR, e7Poq, eSVlH,
+	eObM2, evram, etvIT,
+	eXXdt, eXaMX,
+	eOkKV, eJb8b,
+	eGOLV,
+	eZNCy, e0Bcp,
+	e3MxL, eQ59x, ej9Xw, etkAk, eGy9r, e1Ml2, eR8Ev, eWA8j, eA810, eccMK, eOQIj, eH83S, eLGoI,
+	eCoLB, eJvwW, eK9i4, ebvtK, eu6Fj, eftuI, elWPl, e24EI, edZeE, erBfA,
+	epYk0, eQsxv, eboHJ, eYEcm, ewIxQ,
+	eSyfD,
+	ee8dn, ewprq,
+	e8JIn, eh41T, e7nfO,
+	eG1Yd, eHiUV,
+	eJfdX, eOFJw, eu5se,
+	eGWRH, eUSxi, eZmt9, e3Wrj, e3x2w,
+	e7wYl, evvaa,
+	eoSIk, eg0v1, eIWU5, ekoO7, eRJ9J,
+	eTEMJ, esExE,
+	euUnp, eWVdN, e4tjK, e0vyb, eTpTm,
+	eymyE, eS924,
+	eXHB4, eOtf4, eR4bw, eBWLk,
+	eWCGm, eIOkG, eIvVr, edG1V,
+	e36Mc, eZpKb, eP9pA, euSzB,
+	eZz0I, eouL7, eS3YD,
+	e6au1, ehd63, eLNUs, eJvbi,
+	eZ99B, eIBRd, eNiAy, elbmQ,
+	e7uxP, e9YIf, eMtsf,
+	eK8yR, elyUO, e4VsW, e05Oq,
+	eGWXw, eYSyR, ehrPE,
+	efiSE, e6mXn, eRPbK, eQpn5,
+	eZ829, eNwua, e46dl,
+	e4rqr, e4bjh, emnmN, ebzyr,
+	ebBFm, e1ZiX,
+	eBfEu, e9ICn, e3Y44, eiorj,
+	e1Las, eviZw,
+	eLZEk, eOfuq, eIvV3, edR4d,
+	e2Z9c, eM8SY,
+	ePR13, eZ5ic, e0qDb,
+	ecKO9, e40Ou,
+	eAd4R, elfD7, egVrr, eRHH5,
+	ezRzB, eqHwV,
+	eWZaI, eAxvi, eKcJC, etu9m, eMPBN,
+	epbLj, e4DS4, ezip8,
+	eG2yd, eWeER, eT8fJ, e6dnY, eAxon,
+	eBY3w, e19Mw, e4Q7Y,
+	e1UIw, eyIQm, ekM0P, eU5ji, erKSZ,
+	eN9Hy, eDOvT, eoYRq,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	et67K, eCZQQ, eRiNv, eV7cu, ek8jM,
+	eocxh, eeKns, eUgJf,
+	eIl2O, ebNg5, etf0L, emyUy, eJQj6,
+	eogQi, eTNvw, e8JiX,
+	eydjr, ewJtS, ejLmq,
+	e0LcH, eT1Cx, e4oxN, efPF6, eK9UO,
+	erU8v, e7QSL,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eVoFA, eyhDf, etw6y, ec05F, eUkFr, edMZY,
+	evuWT, eoHBh,
+	e5RDX, eFzI5, eoiQd, eUBNP, eUKpB, eS8Iu,
+	eADnb, eTmuv,
+	eMYHe, eRGRp, e8oeD, ezLeP, eLHjy, ebKtX,
+	eyKsq, eEi8M smithy.SchemaExtensions
+
+var i8j8c = n("CreateComponent")
+var ic1C2 = n("CreateForm")
+var ieCHP = n("CreateTheme")
+var ipuLL = n("DeleteComponent")
+var iizan = n("DeleteForm")
+var iN02m = n("DeleteTheme")
+var ixa2t = n("ExchangeCodeForToken")
+var i80CA = n("ExportComponents")
+var iTqDC = n("ExportForms")
+var iFpFQ = n("ExportThemes")
+var iG0WQ = n("GetCodegenJob")
+var iS9hc = n("GetComponent")
+var ihSoa = n("GetForm")
+var iyhNy = n("GetMetadata")
+var iN84K = n("GetTheme")
+var iTwYW = n("ListCodegenJobs")
+var ivXi3 = n("ListComponents")
+var iTK6q = n("ListForms")
+var iM9Sf = n("ListTagsForResource")
+var ikmeU = n("ListThemes")
+var iOXxX = n("PutMetadataFlag")
+var iQzDv = n("RefreshToken")
+var i7BVc = n("StartCodegenJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iOjdS = n("UpdateComponent")
+var irV62 = n("UpdateForm")
+var i5Ft5 = n("UpdateTheme")
+var iWRKK = n("AmplifyUIBuilder")
+var i1D09 = n("ActionParameters")
+var ipY5r = n("ApiConfiguration")
+var iXcEn = n("AppId")
+var iXdZ2 = n("AssociatedFieldsList")
+var i3QBZ = n("CodegenDependencies")
+var iV2xV = n("CodegenDependency")
+var itxHa = n("CodegenFeatureFlags")
+var iCNsm = n("CodegenGenericDataEnum")
+var ioaSy = n("CodegenGenericDataEnums")
+var iCjeM = n("CodegenGenericDataEnumValuesList")
+var irU4g = n("CodegenGenericDataField")
+var iuc5C = n("CodegenGenericDataFieldDataType")
+var iw1Z5 = n("CodegenGenericDataFields")
+var iggc8 = n("CodegenGenericDataModel")
+var i5PkH = n("CodegenGenericDataModels")
+var iWIIx = n("CodegenGenericDataNonModel")
+var ihlyC = n("CodegenGenericDataNonModelFields")
+var ibmXu = n("CodegenGenericDataNonModels")
+var iQev7 = n("CodegenGenericDataRelationshipType")
+var i9clq = n("CodegenJob")
+var iVBkj = n("CodegenJobAsset")
+var iEvsO = n("CodegenJobGenericDataSchema")
+var ikwC4 = n("CodegenJobGenericDataSourceType")
+var iysiQ = n("CodegenJobRenderConfig")
+var i2PAa = n("CodegenJobStatus")
+var imbJf = n("CodegenJobSummary")
+var iCTzq = n("CodegenJobSummaryList")
+var ixYFH = n("CodegenPrimaryKeysList")
+var iJOxw = n("Component")
+var ipuqd = n("ComponentBindingProperties")
+var iA761 = n("ComponentBindingPropertiesValue")
+var iGT8Z = n("ComponentBindingPropertiesValueProperties")
+var it7SC = n("ComponentChild")
+var i065V = n("ComponentChildList")
+var iFR7o = n("ComponentCollectionProperties")
+var iuxYI = n("ComponentConditionProperty")
+var i3Uzx = n("ComponentDataConfiguration")
+var iVAWJ = n("ComponentEvent")
+var itQwt = n("ComponentEvents")
+var iy5hq = n("ComponentList")
+var ihWiB = n("ComponentName")
+var ixQ4I = n("ComponentOverrides")
+var i1u4m = n("ComponentOverridesValue")
+var i9rES = n("ComponentProperties")
+var ie3az = n("ComponentProperty")
+var iFNRH = n("ComponentPropertyBindingProperties")
+var ir2G9 = n("ComponentPropertyList")
+var iWiwB = n("ComponentSummary")
+var iYtmI = n("ComponentSummaryList")
+var ik1nb = n("ComponentType")
+var in0Wq = n("ComponentVariant")
+var isjeS = n("ComponentVariants")
+var igoBw = n("ComponentVariantValues")
+var i6skr = n("CreateComponentData")
+var ifJF4 = n("CreateFormData")
+var ihFCb = n("CreateThemeData")
+var isonX = n("DataStoreRenderConfig")
+var iQFQ4 = n("ExchangeCodeForTokenRequestBody")
+var iQNfj = n("FeaturesMap")
+var iojEn = n("FieldConfig")
+var ioseU = n("FieldInputConfig")
+var ieZYV = n("FieldPosition")
+var iCTGq = n("FieldsMap")
+var iLloA = n("FieldValidationConfiguration")
+var imjw8 = n("FileUploaderFieldConfig")
+var id4fL = n("FixedPosition")
+var ixnxB = n("Form")
+var iHlZQ = n("FormActionType")
+var ihIi9 = n("FormBindingElement")
+var iAOYF = n("FormBindings")
+var iWf4Z = n("FormButton")
+var iZMBr = n("FormButtonsPosition")
+var igHSa = n("FormCTA")
+var icl1Z = n("FormDataSourceType")
+var irlbJ = n("FormDataTypeConfig")
+var its0k = n("FormInputBindingProperties")
+var iZNRA = n("FormInputBindingPropertiesValue")
+var i67BM = n("FormInputBindingPropertiesValueProperties")
+var irFJU = n("FormInputValueProperty")
+var iRfwC = n("FormInputValuePropertyBindingProperties")
+var iHqfx = n("FormInputValuePropertyList")
+var i36zg = n("FormList")
+var iLbbR = n("FormName")
+var ihTID = n("FormStyle")
+var iB7d2 = n("FormStyleConfig")
+var i2lwO = n("FormSummary")
+var ijWWH = n("FormSummaryList")
+var iX8VQ = n("GenericDataRelationshipType")
+var iLNV1 = n("GraphQLRenderConfig")
+var iRMFK = n("IdentifierList")
+var iw1MU = n("InternalServerException")
+var iYGNY = n("InvalidParameterException")
+var ioec3 = n("JSModule")
+var iDo9m = n("JSScript")
+var iXBiy = n("JSTarget")
+var ib1cG = n("LabelDecorator")
+var idB13 = n("ListCodegenJobsLimit")
+var iw9WO = n("ListEntityLimit")
+var iSKpq = n("MutationActionSetStateParameter")
+var ie4iu = n("NoApiRenderConfig")
+var i7Di3 = n("NumValues")
+var ikzxf = n("OperandType")
+var iRAMw = n("Predicate")
+var ijGnn = n("PredicateList")
+var iaDMq = n("PutMetadataFlagBody")
+var ieys3 = n("ReactCodegenDependencies")
+var i814T = n("ReactStartCodegenJobData")
+var i8smZ = n("RefreshTokenRequestBody")
+var iBlNj = n("RelatedModelFieldsList")
+var iaY7k = n("ResourceConflictException")
+var ivunP = n("ResourceNotFoundException")
+var i2TIk = n("SectionalElement")
+var iaEGl = n("SectionalElementMap")
+var ioSOf = n("SensitiveString")
+var i0a0b = n("ServiceQuotaExceededException")
+var iSTms = n("SortDirection")
+var iYoG3 = n("SortProperty")
+var ixaqA = n("SortPropertyList")
+var iGlz0 = n("StartCodegenJobData")
+var il0M1 = n("StorageAccessLevel")
+var iwu0a = n("StrValues")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iHyFz = n("Theme")
+var ii0Wb = n("ThemeList")
+var inSCa = n("ThemeName")
+var iUPne = n("ThemeSummary")
+var iikR1 = n("ThemeSummaryList")
+var imJwR = n("ThemeValue")
+var iObM2 = n("ThemeValues")
+var iXXdt = n("ThemeValuesList")
+var iOkKV = n("ThrottlingException")
+var iGOLV = n("TokenProviders")
+var iZNCy = n("UnauthorizedException")
+var i3MxL = n("UpdateComponentData")
+var iCoLB = n("UpdateFormData")
+var ipYk0 = n("UpdateThemeData")
+var iSyfD = n("Uuid")
+var ie8dn = n("ValidationsList")
+var i8JIn = n("ValueMapping")
+var iG1Yd = n("ValueMappingList")
+var iJfdX = n("ValueMappings")
+var iGWRH = n("CreateComponentRequest")
+var i7wYl = n("CreateComponentResponse")
+var ioSIk = n("CreateFormRequest")
+var iTEMJ = n("CreateFormResponse")
+var iuUnp = n("CreateThemeRequest")
+var iymyE = n("CreateThemeResponse")
+var iXHB4 = n("DeleteComponentRequest")
+var iWCGm = n("DeleteFormRequest")
+var i36Mc = n("DeleteThemeRequest")
+var iZz0I = n("ExchangeCodeForTokenRequest")
+var i6au1 = n("ExchangeCodeForTokenResponse")
+var iZ99B = n("ExportComponentsRequest")
+var i7uxP = n("ExportComponentsResponse")
+var iK8yR = n("ExportFormsRequest")
+var iGWXw = n("ExportFormsResponse")
+var ifiSE = n("ExportThemesRequest")
+var iZ829 = n("ExportThemesResponse")
+var i4rqr = n("GetCodegenJobRequest")
+var ibBFm = n("GetCodegenJobResponse")
+var iBfEu = n("GetComponentRequest")
+var i1Las = n("GetComponentResponse")
+var iLZEk = n("GetFormRequest")
+var i2Z9c = n("GetFormResponse")
+var iPR13 = n("GetMetadataRequest")
+var icKO9 = n("GetMetadataResponse")
+var iAd4R = n("GetThemeRequest")
+var izRzB = n("GetThemeResponse")
+var iWZaI = n("ListCodegenJobsRequest")
+var ipbLj = n("ListCodegenJobsResponse")
+var iG2yd = n("ListComponentsRequest")
+var iBY3w = n("ListComponentsResponse")
+var i1UIw = n("ListFormsRequest")
+var iN9Hy = n("ListFormsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var it67K = n("ListThemesRequest")
+var iocxh = n("ListThemesResponse")
+var iIl2O = n("PutMetadataFlagRequest")
+var iogQi = n("RefreshTokenRequest")
+var iydjr = n("RefreshTokenResponse")
+var i0LcH = n("StartCodegenJobRequest")
+var irU8v = n("StartCodegenJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iVoFA = n("UpdateComponentRequest")
+var ivuWT = n("UpdateComponentResponse")
+var i5RDX = n("UpdateFormRequest")
+var iADnb = n("UpdateFormResponse")
+var iMYHe = n("UpdateThemeRequest")
+var iyKsq = n("UpdateThemeResponse")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pFloat = p("Float")
+var pInteger = p("Integer")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/app/{appId}/environment/{environmentName}/forms",
+	URI:  "/app/{appId}/environment/{environmentName}/components",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/app/{appId}/environment/{environmentName}/themes",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/app/{appId}/environment/{environmentName}/components/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/app/{appId}/environment/{environmentName}/forms/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/app/{appId}/environment/{environmentName}/themes/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tokens/{provider}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/export/app/{appId}/environment/{environmentName}/components",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/export/app/{appId}/environment/{environmentName}/forms",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/export/app/{appId}/environment/{environmentName}/themes",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app/{appId}/environment/{environmentName}/codegen-jobs/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app/{appId}/environment/{environmentName}/components/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app/{appId}/environment/{environmentName}/forms/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app/{appId}/environment/{environmentName}/metadata",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app/{appId}/environment/{environmentName}/themes/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app/{appId}/environment/{environmentName}/codegen-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app/{appId}/environment/{environmentName}/components",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/app/{appId}/environment/{environmentName}/forms",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/app/{appId}/environment/{environmentName}/themes",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/app/{appId}/environment/{environmentName}/metadata/features/{featureName}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tokens/{provider}/refresh",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/app/{appId}/environment/{environmentName}/codegen-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/app/{appId}/environment/{environmentName}/components/{id}",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/app/{appId}/environment/{environmentName}/forms/{id}",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/app/{appId}/environment/{environmentName}/themes/{id}",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tokens/{provider}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/export/app/{appId}/environment/{environmentName}/components",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/export/app/{appId}/environment/{environmentName}/forms",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/export/app/{appId}/environment/{environmentName}/themes",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app/{appId}/environment/{environmentName}/codegen-jobs/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app/{appId}/environment/{environmentName}/components/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app/{appId}/environment/{environmentName}/forms/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app/{appId}/environment/{environmentName}/metadata",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app/{appId}/environment/{environmentName}/themes/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app/{appId}/environment/{environmentName}/codegen-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app/{appId}/environment/{environmentName}/components",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app/{appId}/environment/{environmentName}/forms",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app/{appId}/environment/{environmentName}/themes",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/app/{appId}/environment/{environmentName}/metadata/features/{featureName}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tokens/{provider}/refresh",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/app/{appId}/environment/{environmentName}/codegen-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/app/{appId}/environment/{environmentName}/components/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/app/{appId}/environment/{environmentName}/forms/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/app/{appId}/environment/{environmentName}/themes/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mActionParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sActionParameters_type, &sActionParameters_url, &sActionParameters_anchor, &sActionParameters_target, &sActionParameters_global, &sActionParameters_model, &sActionParameters_id, &sActionParameters_fields, &sActionParameters_state}, Hash: &hActionParameters}
-var mApiConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sApiConfiguration_graphQLConfig, &sApiConfiguration_dataStoreConfig, &sApiConfiguration_noApiConfig}}
-var m_AssociatedFieldsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedFieldsList_member}}
-var m_CodegenDependencies = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodegenDependencies_member}}
-var mCodegenDependency = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenDependency_name, &sCodegenDependency_supportedVersion, &sCodegenDependency_isSemVer, &sCodegenDependency_reason}}
-var mCodegenFeatureFlags = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenFeatureFlags_isRelationshipSupported, &sCodegenFeatureFlags_isNonModelSupported}}
-var mCodegenGenericDataEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenGenericDataEnum_values}}
-var m_CodegenGenericDataEnums = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodegenGenericDataEnums_key, &s_CodegenGenericDataEnums_value}}
-var m_CodegenGenericDataEnumValuesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodegenGenericDataEnumValuesList_member}}
-var mCodegenGenericDataField = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenGenericDataField_dataType, &sCodegenGenericDataField_dataTypeValue, &sCodegenGenericDataField_required, &sCodegenGenericDataField_readOnly, &sCodegenGenericDataField_isArray, &sCodegenGenericDataField_relationship}}
-var mCodegenGenericDataFieldDataType = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenGenericDataFieldDataType_ID, &sCodegenGenericDataFieldDataType_STRING, &sCodegenGenericDataFieldDataType_INT, &sCodegenGenericDataFieldDataType_FLOAT, &sCodegenGenericDataFieldDataType_AWS_DATE, &sCodegenGenericDataFieldDataType_AWS_TIME, &sCodegenGenericDataFieldDataType_AWS_DATE_TIME, &sCodegenGenericDataFieldDataType_AWS_TIMESTAMP, &sCodegenGenericDataFieldDataType_AWS_EMAIL, &sCodegenGenericDataFieldDataType_AWS_URL, &sCodegenGenericDataFieldDataType_AWS_IP_ADDRESS, &sCodegenGenericDataFieldDataType_BOOLEAN, &sCodegenGenericDataFieldDataType_AWS_JSON, &sCodegenGenericDataFieldDataType_AWS_PHONE, &sCodegenGenericDataFieldDataType_ENUM, &sCodegenGenericDataFieldDataType_MODEL, &sCodegenGenericDataFieldDataType_NON_MODEL}, Hash: &hCodegenGenericDataFieldDataType}
-var m_CodegenGenericDataFields = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodegenGenericDataFields_key, &s_CodegenGenericDataFields_value}}
-var mCodegenGenericDataModel = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenGenericDataModel_fields, &sCodegenGenericDataModel_isJoinTable, &sCodegenGenericDataModel_primaryKeys}}
-var m_CodegenGenericDataModels = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodegenGenericDataModels_key, &s_CodegenGenericDataModels_value}}
-var mCodegenGenericDataNonModel = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenGenericDataNonModel_fields}}
-var m_CodegenGenericDataNonModelFields = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodegenGenericDataNonModelFields_key, &s_CodegenGenericDataNonModelFields_value}}
-var m_CodegenGenericDataNonModels = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodegenGenericDataNonModels_key, &s_CodegenGenericDataNonModels_value}}
-var mCodegenGenericDataRelationshipType = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenGenericDataRelationshipType_type, &sCodegenGenericDataRelationshipType_relatedModelName, &sCodegenGenericDataRelationshipType_relatedModelFields, &sCodegenGenericDataRelationshipType_canUnlinkAssociatedModel, &sCodegenGenericDataRelationshipType_relatedJoinFieldName, &sCodegenGenericDataRelationshipType_relatedJoinTableName, &sCodegenGenericDataRelationshipType_belongsToFieldOnRelatedModel, &sCodegenGenericDataRelationshipType_associatedFields, &sCodegenGenericDataRelationshipType_isHasManyIndex}, Hash: &hCodegenGenericDataRelationshipType}
-var mCodegenJob = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenJob_id, &sCodegenJob_appId, &sCodegenJob_environmentName, &sCodegenJob_renderConfig, &sCodegenJob_genericDataSchema, &sCodegenJob_autoGenerateForms, &sCodegenJob_features, &sCodegenJob_status, &sCodegenJob_statusMessage, &sCodegenJob_asset, &sCodegenJob_tags, &sCodegenJob_createdAt, &sCodegenJob_modifiedAt, &sCodegenJob_dependencies}, Hash: &hCodegenJob}
-var mCodegenJobAsset = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenJobAsset_downloadUrl}}
-var mCodegenJobGenericDataSchema = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenJobGenericDataSchema_dataSourceType, &sCodegenJobGenericDataSchema_models, &sCodegenJobGenericDataSchema_enums, &sCodegenJobGenericDataSchema_nonModels}}
-var mCodegenJobGenericDataSourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenJobGenericDataSourceType_DATA_STORE}}
-var mCodegenJobRenderConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenJobRenderConfig_react}}
-var mCodegenJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenJobStatus_IN_PROGRESS, &sCodegenJobStatus_FAILED, &sCodegenJobStatus_SUCCEEDED}}
-var mCodegenJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCodegenJobSummary_appId, &sCodegenJobSummary_environmentName, &sCodegenJobSummary_id, &sCodegenJobSummary_createdAt, &sCodegenJobSummary_modifiedAt}}
-var m_CodegenJobSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodegenJobSummaryList_member}}
-var m_CodegenPrimaryKeysList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodegenPrimaryKeysList_member}}
-var mComponent = smithy.SchemaMembers{List: []*smithy.Schema{&sComponent_appId, &sComponent_environmentName, &sComponent_sourceId, &sComponent_id, &sComponent_name, &sComponent_componentType, &sComponent_properties, &sComponent_children, &sComponent_variants, &sComponent_overrides, &sComponent_bindingProperties, &sComponent_collectionProperties, &sComponent_createdAt, &sComponent_modifiedAt, &sComponent_tags, &sComponent_events, &sComponent_schemaVersion}, Hash: &hComponent}
-var m_ComponentBindingProperties = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentBindingProperties_key, &s_ComponentBindingProperties_value}}
-var mComponentBindingPropertiesValue = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentBindingPropertiesValue_type, &sComponentBindingPropertiesValue_bindingProperties, &sComponentBindingPropertiesValue_defaultValue}}
-var mComponentBindingPropertiesValueProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentBindingPropertiesValueProperties_model, &sComponentBindingPropertiesValueProperties_field, &sComponentBindingPropertiesValueProperties_predicates, &sComponentBindingPropertiesValueProperties_userAttribute, &sComponentBindingPropertiesValueProperties_bucket, &sComponentBindingPropertiesValueProperties_key, &sComponentBindingPropertiesValueProperties_defaultValue, &sComponentBindingPropertiesValueProperties_slotName}}
-var mComponentChild = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentChild_componentType, &sComponentChild_name, &sComponentChild_properties, &sComponentChild_children, &sComponentChild_events, &sComponentChild_sourceId}}
-var m_ComponentChildList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentChildList_member}}
-var m_ComponentCollectionProperties = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentCollectionProperties_key, &s_ComponentCollectionProperties_value}}
-var mComponentConditionProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentConditionProperty_property, &sComponentConditionProperty_field, &sComponentConditionProperty_operator, &sComponentConditionProperty_operand, &sComponentConditionProperty_then, &sComponentConditionProperty_else, &sComponentConditionProperty_operandType}}
-var mComponentDataConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentDataConfiguration_model, &sComponentDataConfiguration_sort, &sComponentDataConfiguration_predicate, &sComponentDataConfiguration_identifiers}}
-var mComponentEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentEvent_action, &sComponentEvent_parameters, &sComponentEvent_bindingEvent}}
-var m_ComponentEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentEvents_key, &s_ComponentEvents_value}}
-var m_ComponentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentList_member}}
-var m_ComponentOverrides = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentOverrides_key, &s_ComponentOverrides_value}}
-var m_ComponentOverridesValue = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentOverridesValue_key, &s_ComponentOverridesValue_value}}
-var m_ComponentProperties = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentProperties_key, &s_ComponentProperties_value}}
-var mComponentProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentProperty_value, &sComponentProperty_bindingProperties, &sComponentProperty_collectionBindingProperties, &sComponentProperty_defaultValue, &sComponentProperty_model, &sComponentProperty_bindings, &sComponentProperty_event, &sComponentProperty_userAttribute, &sComponentProperty_concat, &sComponentProperty_condition, &sComponentProperty_configured, &sComponentProperty_type, &sComponentProperty_importedValue, &sComponentProperty_componentName, &sComponentProperty_property}, Hash: &hComponentProperty}
-var mComponentPropertyBindingProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentPropertyBindingProperties_property, &sComponentPropertyBindingProperties_field}}
-var m_ComponentPropertyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentPropertyList_member}}
-var mComponentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentSummary_appId, &sComponentSummary_environmentName, &sComponentSummary_id, &sComponentSummary_name, &sComponentSummary_componentType}}
-var m_ComponentSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentSummaryList_member}}
-var mComponentVariant = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentVariant_variantValues, &sComponentVariant_overrides}}
-var m_ComponentVariants = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentVariants_member}}
-var m_ComponentVariantValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentVariantValues_key, &s_ComponentVariantValues_value}}
-var mCreateComponentData = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateComponentData_name, &sCreateComponentData_sourceId, &sCreateComponentData_componentType, &sCreateComponentData_properties, &sCreateComponentData_children, &sCreateComponentData_variants, &sCreateComponentData_overrides, &sCreateComponentData_bindingProperties, &sCreateComponentData_collectionProperties, &sCreateComponentData_tags, &sCreateComponentData_events, &sCreateComponentData_schemaVersion}, Hash: &hCreateComponentData}
-var mCreateFormData = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFormData_name, &sCreateFormData_dataType, &sCreateFormData_formActionType, &sCreateFormData_fields, &sCreateFormData_style, &sCreateFormData_sectionalElements, &sCreateFormData_schemaVersion, &sCreateFormData_cta, &sCreateFormData_tags, &sCreateFormData_labelDecorator}, Hash: &hCreateFormData}
-var mCreateThemeData = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateThemeData_name, &sCreateThemeData_values, &sCreateThemeData_overrides, &sCreateThemeData_tags}}
-var mExchangeCodeForTokenRequestBody = smithy.SchemaMembers{List: []*smithy.Schema{&sExchangeCodeForTokenRequestBody_code, &sExchangeCodeForTokenRequestBody_redirectUri, &sExchangeCodeForTokenRequestBody_clientId}}
-var m_FeaturesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_FeaturesMap_key, &s_FeaturesMap_value}}
-var mFieldConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldConfig_label, &sFieldConfig_position, &sFieldConfig_excluded, &sFieldConfig_inputType, &sFieldConfig_validations}}
-var mFieldInputConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldInputConfig_type, &sFieldInputConfig_required, &sFieldInputConfig_readOnly, &sFieldInputConfig_placeholder, &sFieldInputConfig_defaultValue, &sFieldInputConfig_descriptiveText, &sFieldInputConfig_defaultChecked, &sFieldInputConfig_defaultCountryCode, &sFieldInputConfig_valueMappings, &sFieldInputConfig_name, &sFieldInputConfig_minValue, &sFieldInputConfig_maxValue, &sFieldInputConfig_step, &sFieldInputConfig_value, &sFieldInputConfig_isArray, &sFieldInputConfig_fileUploaderConfig}, Hash: &hFieldInputConfig}
-var mFieldPosition = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldPosition_fixed, &sFieldPosition_rightOf, &sFieldPosition_below}}
-var m_FieldsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_FieldsMap_key, &s_FieldsMap_value}}
-var mFieldValidationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldValidationConfiguration_type, &sFieldValidationConfiguration_strValues, &sFieldValidationConfiguration_numValues, &sFieldValidationConfiguration_validationMessage}}
-var mFileUploaderFieldConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sFileUploaderFieldConfig_accessLevel, &sFileUploaderFieldConfig_acceptedFileTypes, &sFileUploaderFieldConfig_showThumbnails, &sFileUploaderFieldConfig_isResumable, &sFileUploaderFieldConfig_maxFileCount, &sFileUploaderFieldConfig_maxSize}}
-var mFixedPosition = smithy.SchemaMembers{List: []*smithy.Schema{&sFixedPosition_FIRST}}
-var mForm = smithy.SchemaMembers{List: []*smithy.Schema{&sForm_appId, &sForm_environmentName, &sForm_id, &sForm_name, &sForm_formActionType, &sForm_style, &sForm_dataType, &sForm_fields, &sForm_sectionalElements, &sForm_schemaVersion, &sForm_tags, &sForm_cta, &sForm_labelDecorator}, Hash: &hForm}
-var mFormActionType = smithy.SchemaMembers{List: []*smithy.Schema{&sFormActionType_CREATE, &sFormActionType_UPDATE}}
-var mFormBindingElement = smithy.SchemaMembers{List: []*smithy.Schema{&sFormBindingElement_element, &sFormBindingElement_property}}
-var m_FormBindings = smithy.SchemaMembers{List: []*smithy.Schema{&s_FormBindings_key, &s_FormBindings_value}}
-var mFormButton = smithy.SchemaMembers{List: []*smithy.Schema{&sFormButton_excluded, &sFormButton_children, &sFormButton_position}}
-var mFormButtonsPosition = smithy.SchemaMembers{List: []*smithy.Schema{&sFormButtonsPosition_TOP, &sFormButtonsPosition_BOTTOM, &sFormButtonsPosition_TOP_AND_BOTTOM}}
-var mFormCTA = smithy.SchemaMembers{List: []*smithy.Schema{&sFormCTA_position, &sFormCTA_clear, &sFormCTA_cancel, &sFormCTA_submit}}
-var mFormDataTypeConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sFormDataTypeConfig_dataSourceType, &sFormDataTypeConfig_dataTypeName}}
-var m_FormInputBindingProperties = smithy.SchemaMembers{List: []*smithy.Schema{&s_FormInputBindingProperties_key, &s_FormInputBindingProperties_value}}
-var mFormInputBindingPropertiesValue = smithy.SchemaMembers{List: []*smithy.Schema{&sFormInputBindingPropertiesValue_type, &sFormInputBindingPropertiesValue_bindingProperties}}
-var mFormInputBindingPropertiesValueProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sFormInputBindingPropertiesValueProperties_model}}
-var mFormInputValueProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sFormInputValueProperty_value, &sFormInputValueProperty_bindingProperties, &sFormInputValueProperty_concat}}
-var mFormInputValuePropertyBindingProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sFormInputValuePropertyBindingProperties_property, &sFormInputValuePropertyBindingProperties_field}}
-var m_FormInputValuePropertyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FormInputValuePropertyList_member}}
-var m_FormList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FormList_member}}
-var mFormStyle = smithy.SchemaMembers{List: []*smithy.Schema{&sFormStyle_horizontalGap, &sFormStyle_verticalGap, &sFormStyle_outerPadding}}
-var mFormStyleConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sFormStyleConfig_tokenReference, &sFormStyleConfig_value}}
-var mFormSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFormSummary_appId, &sFormSummary_dataType, &sFormSummary_environmentName, &sFormSummary_formActionType, &sFormSummary_id, &sFormSummary_name}}
-var m_FormSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FormSummaryList_member}}
-var mGenericDataRelationshipType = smithy.SchemaMembers{List: []*smithy.Schema{&sGenericDataRelationshipType_HAS_MANY, &sGenericDataRelationshipType_HAS_ONE, &sGenericDataRelationshipType_BELONGS_TO}}
-var mGraphQLRenderConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGraphQLRenderConfig_typesFilePath, &sGraphQLRenderConfig_queriesFilePath, &sGraphQLRenderConfig_mutationsFilePath, &sGraphQLRenderConfig_subscriptionsFilePath, &sGraphQLRenderConfig_fragmentsFilePath}}
-var m_IdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdentifierList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message}}
-var mJSModule = smithy.SchemaMembers{List: []*smithy.Schema{&sJSModule_ES2020, &sJSModule_ESNEXT}}
-var mJSScript = smithy.SchemaMembers{List: []*smithy.Schema{&sJSScript_JSX, &sJSScript_TSX, &sJSScript_JS}}
-var mJSTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sJSTarget_ES2015, &sJSTarget_ES2020}}
-var mMutationActionSetStateParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sMutationActionSetStateParameter_componentName, &sMutationActionSetStateParameter_property, &sMutationActionSetStateParameter_set}}
-var m_NumValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_NumValues_member}}
-var mPredicate = smithy.SchemaMembers{List: []*smithy.Schema{&sPredicate_or, &sPredicate_and, &sPredicate_field, &sPredicate_operator, &sPredicate_operand, &sPredicate_operandType}}
-var m_PredicateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PredicateList_member}}
-var mPutMetadataFlagBody = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetadataFlagBody_newValue}}
-var m_ReactCodegenDependencies = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReactCodegenDependencies_key, &s_ReactCodegenDependencies_value}}
-var mReactStartCodegenJobData = smithy.SchemaMembers{List: []*smithy.Schema{&sReactStartCodegenJobData_module, &sReactStartCodegenJobData_target, &sReactStartCodegenJobData_script, &sReactStartCodegenJobData_renderTypeDeclarations, &sReactStartCodegenJobData_inlineSourceMap, &sReactStartCodegenJobData_apiConfiguration, &sReactStartCodegenJobData_dependencies}}
-var mRefreshTokenRequestBody = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshTokenRequestBody_token, &sRefreshTokenRequestBody_clientId}}
-var m_RelatedModelFieldsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RelatedModelFieldsList_member}}
-var mResourceConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceConflictException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mSectionalElement = smithy.SchemaMembers{List: []*smithy.Schema{&sSectionalElement_type, &sSectionalElement_position, &sSectionalElement_text, &sSectionalElement_level, &sSectionalElement_orientation, &sSectionalElement_excluded}}
-var m_SectionalElementMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_SectionalElementMap_key, &s_SectionalElementMap_value}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mSortDirection = smithy.SchemaMembers{List: []*smithy.Schema{&sSortDirection_ASC, &sSortDirection_DESC}}
-var mSortProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sSortProperty_field, &sSortProperty_direction}}
-var m_SortPropertyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SortPropertyList_member}}
-var mStartCodegenJobData = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCodegenJobData_renderConfig, &sStartCodegenJobData_genericDataSchema, &sStartCodegenJobData_autoGenerateForms, &sStartCodegenJobData_features, &sStartCodegenJobData_tags}}
-var mStorageAccessLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sStorageAccessLevel_PUBLIC, &sStorageAccessLevel_PROTECTED, &sStorageAccessLevel_PRIVATE}}
-var m_StrValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_StrValues_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mTheme = smithy.SchemaMembers{List: []*smithy.Schema{&sTheme_appId, &sTheme_environmentName, &sTheme_id, &sTheme_name, &sTheme_createdAt, &sTheme_modifiedAt, &sTheme_values, &sTheme_overrides, &sTheme_tags}, Hash: &hTheme}
-var m_ThemeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ThemeList_member}}
-var mThemeSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sThemeSummary_appId, &sThemeSummary_environmentName, &sThemeSummary_id, &sThemeSummary_name}}
-var m_ThemeSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ThemeSummaryList_member}}
-var mThemeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sThemeValue_value, &sThemeValue_children}}
-var mThemeValues = smithy.SchemaMembers{List: []*smithy.Schema{&sThemeValues_key, &sThemeValues_value}}
-var m_ThemeValuesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ThemeValuesList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUnauthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedException_message}}
-var mUpdateComponentData = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateComponentData_id, &sUpdateComponentData_name, &sUpdateComponentData_sourceId, &sUpdateComponentData_componentType, &sUpdateComponentData_properties, &sUpdateComponentData_children, &sUpdateComponentData_variants, &sUpdateComponentData_overrides, &sUpdateComponentData_bindingProperties, &sUpdateComponentData_collectionProperties, &sUpdateComponentData_events, &sUpdateComponentData_schemaVersion}, Hash: &hUpdateComponentData}
-var mUpdateFormData = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFormData_name, &sUpdateFormData_dataType, &sUpdateFormData_formActionType, &sUpdateFormData_fields, &sUpdateFormData_style, &sUpdateFormData_sectionalElements, &sUpdateFormData_schemaVersion, &sUpdateFormData_cta, &sUpdateFormData_labelDecorator}, Hash: &hUpdateFormData}
-var mUpdateThemeData = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateThemeData_id, &sUpdateThemeData_name, &sUpdateThemeData_values, &sUpdateThemeData_overrides}}
-var m_ValidationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationsList_member}}
-var mValueMapping = smithy.SchemaMembers{List: []*smithy.Schema{&sValueMapping_displayValue, &sValueMapping_value}}
-var m_ValueMappingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValueMappingList_member}}
-var mValueMappings = smithy.SchemaMembers{List: []*smithy.Schema{&sValueMappings_values, &sValueMappings_bindingProperties}}
-var mCreateComponentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateComponentRequest_appId, &sCreateComponentRequest_environmentName, &sCreateComponentRequest_clientToken, &sCreateComponentRequest_componentToCreate}}
-var mCreateComponentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateComponentResponse_entity}}
-var mCreateFormRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFormRequest_appId, &sCreateFormRequest_environmentName, &sCreateFormRequest_clientToken, &sCreateFormRequest_formToCreate}}
-var mCreateFormResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFormResponse_entity}}
-var mCreateThemeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateThemeRequest_appId, &sCreateThemeRequest_environmentName, &sCreateThemeRequest_clientToken, &sCreateThemeRequest_themeToCreate}}
-var mCreateThemeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateThemeResponse_entity}}
-var mDeleteComponentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteComponentRequest_appId, &sDeleteComponentRequest_environmentName, &sDeleteComponentRequest_id}}
-var mDeleteFormRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFormRequest_appId, &sDeleteFormRequest_environmentName, &sDeleteFormRequest_id}}
-var mDeleteThemeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteThemeRequest_appId, &sDeleteThemeRequest_environmentName, &sDeleteThemeRequest_id}}
-var mExchangeCodeForTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sExchangeCodeForTokenRequest_provider, &sExchangeCodeForTokenRequest_request}}
-var mExchangeCodeForTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sExchangeCodeForTokenResponse_accessToken, &sExchangeCodeForTokenResponse_expiresIn, &sExchangeCodeForTokenResponse_refreshToken}}
-var mExportComponentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sExportComponentsRequest_appId, &sExportComponentsRequest_environmentName, &sExportComponentsRequest_nextToken}}
-var mExportComponentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sExportComponentsResponse_entities, &sExportComponentsResponse_nextToken}}
-var mExportFormsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sExportFormsRequest_appId, &sExportFormsRequest_environmentName, &sExportFormsRequest_nextToken}}
-var mExportFormsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sExportFormsResponse_entities, &sExportFormsResponse_nextToken}}
-var mExportThemesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sExportThemesRequest_appId, &sExportThemesRequest_environmentName, &sExportThemesRequest_nextToken}}
-var mExportThemesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sExportThemesResponse_entities, &sExportThemesResponse_nextToken}}
-var mGetCodegenJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCodegenJobRequest_appId, &sGetCodegenJobRequest_environmentName, &sGetCodegenJobRequest_id}}
-var mGetCodegenJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCodegenJobResponse_job}}
-var mGetComponentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetComponentRequest_appId, &sGetComponentRequest_environmentName, &sGetComponentRequest_id}}
-var mGetComponentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetComponentResponse_component}}
-var mGetFormRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFormRequest_appId, &sGetFormRequest_environmentName, &sGetFormRequest_id}}
-var mGetFormResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFormResponse_form}}
-var mGetMetadataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetadataRequest_appId, &sGetMetadataRequest_environmentName}}
-var mGetMetadataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetadataResponse_features}}
-var mGetThemeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetThemeRequest_appId, &sGetThemeRequest_environmentName, &sGetThemeRequest_id}}
-var mGetThemeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetThemeResponse_theme}}
-var mListCodegenJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCodegenJobsRequest_appId, &sListCodegenJobsRequest_environmentName, &sListCodegenJobsRequest_nextToken, &sListCodegenJobsRequest_maxResults}}
-var mListCodegenJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCodegenJobsResponse_entities, &sListCodegenJobsResponse_nextToken}}
-var mListComponentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListComponentsRequest_appId, &sListComponentsRequest_environmentName, &sListComponentsRequest_nextToken, &sListComponentsRequest_maxResults}}
-var mListComponentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListComponentsResponse_entities, &sListComponentsResponse_nextToken}}
-var mListFormsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFormsRequest_appId, &sListFormsRequest_environmentName, &sListFormsRequest_nextToken, &sListFormsRequest_maxResults}}
-var mListFormsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFormsResponse_entities, &sListFormsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mListThemesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListThemesRequest_appId, &sListThemesRequest_environmentName, &sListThemesRequest_nextToken, &sListThemesRequest_maxResults}}
-var mListThemesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListThemesResponse_entities, &sListThemesResponse_nextToken}}
-var mPutMetadataFlagRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetadataFlagRequest_appId, &sPutMetadataFlagRequest_environmentName, &sPutMetadataFlagRequest_featureName, &sPutMetadataFlagRequest_body}}
-var mRefreshTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshTokenRequest_provider, &sRefreshTokenRequest_refreshTokenBody}}
-var mRefreshTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshTokenResponse_accessToken, &sRefreshTokenResponse_expiresIn}}
-var mStartCodegenJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCodegenJobRequest_appId, &sStartCodegenJobRequest_environmentName, &sStartCodegenJobRequest_clientToken, &sStartCodegenJobRequest_codegenJobToCreate}}
-var mStartCodegenJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCodegenJobResponse_entity}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateComponentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateComponentRequest_appId, &sUpdateComponentRequest_environmentName, &sUpdateComponentRequest_id, &sUpdateComponentRequest_clientToken, &sUpdateComponentRequest_updatedComponent}}
-var mUpdateComponentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateComponentResponse_entity}}
-var mUpdateFormRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFormRequest_appId, &sUpdateFormRequest_environmentName, &sUpdateFormRequest_id, &sUpdateFormRequest_clientToken, &sUpdateFormRequest_updatedForm}}
-var mUpdateFormResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFormResponse_entity}}
-var mUpdateThemeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateThemeRequest_appId, &sUpdateThemeRequest_environmentName, &sUpdateThemeRequest_id, &sUpdateThemeRequest_clientToken, &sUpdateThemeRequest_updatedTheme}}
-var mUpdateThemeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateThemeResponse_entity}}
+var m1D09 = lh(&h1D09, &s0eoi, &sjiuu, &sIEaX, &sVm5M, &sO3UO, &skACR, &stZ60, &s2jxS, &sPJSX)
+var mpY5r = l(&sAPt3, &syoH2, &sJXu0)
+var mXdZ2 = l(&suqKD)
+var m3QBZ = l(&sULIM)
+var mV2xV = l(&s3unw, &s1uUt, &spv75, &salNs)
+var mtxHa = l(&s555B, &sVII4)
+var mCNsm = l(&shv8k)
+var moaSy = l(&s2w1Z, &s6lIa)
+var mCjeM = l(&sV8C0)
+var mrU4g = l(&sBdAI, &srJJ5, &sD7jH, &s2keF, &sQMV2, &shA8Y)
+var muc5C = lh(&huc5C, &s6bT7, &sKbSP, &ssS8v, &sHQcH, &srDM7, &sHSwv, &sUfwL, &svoJQ, &sjVPQ, &s2HDF, &s9dyJ, &sr7xr, &sXLX3, &s8JgR, &sn9Ng, &slZHw, &sO98I)
+var mw1Z5 = l(&s4muR, &sLo93)
+var mggc8 = l(&s5Hw4, &s4CRx, &s38eV)
+var m5PkH = l(&syQ0c, &stQHH)
+var mWIIx = l(&sZFSC)
+var mhlyC = l(&s8AQ0, &sLNW5)
+var mbmXu = l(&sZgL0, &sa2Ob)
+var mQev7 = lh(&hQev7, &sEztI, &suw5H, &s9lg5, &sBTWC, &s6ODY, &sH3jr, &shw6a, &sOOkX, &s4Mb2)
+var m9clq = lh(&h9clq, &svVBR, &s4L16, &sbW38, &sWaoG, &slD0W, &sqilZ, &swd0m, &sG38I, &s7Wyc, &sv941, &shHEI, &sTVvr, &sUIzI, &sFcOG)
+var mVBkj = l(&sMo4W)
+var mEvsO = l(&sfVBX, &s6R4o, &s5KCI, &suCVp)
+var mkwC4 = l(&sPC2N)
+var mysiQ = l(&sLLHb)
+var m2PAa = l(&sowPd, &sVWuN, &s9j23)
+var mmbJf = l(&siwpD, &svEcm, &sizP1, &s8sYu, &syGth)
+var mCTzq = l(&sBtwa)
+var mxYFH = l(&sVp6d)
+var mJOxw = lh(&hJOxw, &saphR, &sAPny, &slSEw, &sb8sx, &sxrRa, &sUfya, &sLDOt, &swM6A, &sDE2s, &sUhcG, &sGCyP, &sGvvK, &skgjR, &sGfbH, &sFvua, &sWr7D, &s8hLg)
+var mpuqd = l(&suzfq, &sbhPT)
+var mA761 = l(&sfoRk, &sLeS2, &skvjM)
+var mGT8Z = l(&skQTA, &sFJjJ, &s7BHD, &sDZny, &sYldE, &sEeep, &s6plc, &s5nop)
+var mt7SC = l(&sNcKa, &sBHSW, &sQj73, &sOGnd, &s2eye, &sifxy)
+var m065V = l(&sioOX)
+var mFR7o = l(&s9C52, &sZj7d)
+var muxYI = l(&sq2Dv, &s4CH6, &slOcN, &snceC, &s39Rf, &sLA3m, &s2PMU)
+var m3Uzx = l(&sNDJu, &syOMS, &svQtj, &sHiy9)
+var mVAWJ = l(&sVYAk, &sMVV4, &sOC1l)
+var mtQwt = l(&sk0gU, &s1ldw)
+var my5hq = l(&sDrl1)
+var mxQ4I = l(&seLa0, &sGmKY)
+var m1u4m = l(&sqndn, &sEopx)
+var m9rES = l(&sAk3L, &sTYqg)
+var me3az = lh(&he3az, &sIIVu, &sorRZ, &sDiSQ, &sUDi0, &susmw, &sO9BE, &sdjFT, &sIxCL, &sYean, &sMlFH, &sEtRn, &sdaLN, &sQfNf, &sY126, &sJtGL)
+var mFNRH = l(&shboE, &s5rXc)
+var mr2G9 = l(&sI2o8)
+var mWiwB = l(&smL1l, &sVafD, &sVZ3L, &sNhJB, &sloWR)
+var mYtmI = l(&sTit2)
+var mn0Wq = l(&sopBS, &s7qZb)
+var msjeS = l(&s5RgY)
+var mgoBw = l(&sYB5P, &sQper)
+var m6skr = lh(&h6skr, &sk5pW, &swfj7, &skMXC, &s8NEv, &sWohu, &swNFI, &stvY3, &stDGA, &spiiC, &symdd, &s6v3s, &ssMxU)
+var mfJF4 = lh(&hfJF4, &sYzY9, &seeH3, &saSQz, &sPg72, &sG6FZ, &sYLKW, &s0nch, &sUonv, &sq7mu, &suiyG)
+var mhFCb = l(&sVYjN, &s54HT, &s1CdW, &sx641)
+var mQFQ4 = l(&sUzRf, &sBbgO, &sqQXr)
+var mQNfj = l(&sz7X8, &s4cgF)
+var mojEn = l(&sN4lr, &sAe6Q, &scyEI, &s2k73, &sECTO)
+var moseU = lh(&hoseU, &sYBjP, &sXvxz, &sHjBj, &sleF0, &szRk0, &sQcQS, &skKK8, &sUCZf, &s39Xm, &slzws, &sfhke, &sObz7, &sVLl8, &sTQ2z, &scP3w, &smDh2)
+var meZYV = l(&s7ABU, &sYajW, &soAc3)
+var mCTGq = l(&sLfS5, &sT2fK)
+var mLloA = l(&sFb6n, &soOvu, &sNvwn, &si8f2)
+var mmjw8 = l(&svRVh, &sg1Dn, &s8y6k, &sBbTX, &sDaba, &s9aAz)
+var md4fL = l(&sXdUi)
+var mxnxB = lh(&hxnxB, &s7jZg, &sRNov, &s8PPk, &sra0W, &ser08, &sn1zG, &sGizi, &sFSr5, &sbDcA, &sPsJ6, &sJaNa, &se6Cr, &suBnT)
+var mHlZQ = l(&srDup, &sB6on)
+var mhIi9 = l(&sZmXz, &sSkLi)
+var mAOYF = l(&sbOtB, &sAZpx)
+var mWf4Z = l(&sOmNg, &sIJGm, &srDEk)
+var mZMBr = l(&sruDd, &s6LiD, &sXTmS)
+var mgHSa = l(&slIMb, &sDIVe, &sMpiI, &snNJz)
+var mrlbJ = l(&sRmLb, &scvUH)
+var mts0k = l(&s4sqV, &sMJ0n)
+var mZNRA = l(&sf54O, &s4kIk)
+var m67BM = l(&s5srC)
+var mrFJU = l(&sbHBX, &sFrJs, &s8AzR)
+var mRfwC = l(&sClC6, &sj2nl)
+var mHqfx = l(&s5qx7)
+var m36zg = l(&sjizx)
+var mhTID = l(&stuFJ, &sadIW, &sqjyB)
+var mB7d2 = l(&sect4, &sp5Zp)
+var m2lwO = l(&sTb9P, &sktHQ, &sCDrO, &sWUeT, &s45Vw, &sd1jp)
+var mjWWH = l(&sGnKF)
+var mX8VQ = l(&seBjy, &suiH1, &ssKVC)
+var mLNV1 = l(&sxpVb, &sN8b5, &sf9LZ, &sycgg, &sHN2h)
+var mRMFK = l(&shMiz)
+var mw1MU = l(&sFXmQ)
+var mYGNY = l(&s0pch)
+var moec3 = l(&sIkNo, &sPSqL)
+var mDo9m = l(&sQq9E, &sl4Po, &sN6Lx)
+var mXBiy = l(&sMG0D, &ss1NE)
+var mSKpq = l(&scuwH, &s5lXa, &sUuiR)
+var m7Di3 = l(&srOTi)
+var mRAMw = l(&saZ2S, &seVRm, &sgWhO, &s8oVA, &sIl47, &sazIN)
+var mjGnn = l(&smBKU)
+var maDMq = l(&sl6bZ)
+var meys3 = l(&slsL1, &s8GKs)
+var m814T = l(&sdDuL, &s3yZx, &sNmHd, &sQFkQ, &silue, &sKklm, &sPbzo)
+var m8smZ = l(&s8BDJ, &siHY3)
+var mBlNj = l(&smXsI)
+var maY7k = l(&sFElH)
+var mvunP = l(&szfzD)
+var m2TIk = l(&sDkkj, &su3LN, &sq82a, &sDDA0, &s4vtQ, &sOeqM)
+var maEGl = l(&skF11, &sv9GU)
+var m0a0b = l(&sqpX5)
+var mSTms = l(&sstMd, &sWJlx)
+var mYoG3 = l(&sLnbh, &sLyVC)
+var mxaqA = l(&sezp4)
+var mGlz0 = l(&ssRlK, &s7x5T, &szXwP, &swEkp, &seVN2)
+var ml0M1 = l(&sCMx7, &ssdaO, &smA1d)
+var mwu0a = l(&sxGkK)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mHyFz = lh(&hHyFz, &si1kM, &s1S3y, &srlOK, &sohDz, &sb50H, &sNI1f, &ssm4n, &sOSMz, &s2jNv)
+var mi0Wb = l(&s4skM)
+var mUPne = l(&sa2VQ, &svVWm, &s5G0q, &sWyAb)
+var mikR1 = l(&sibAR)
+var mmJwR = l(&s7Poq, &sSVlH)
+var mObM2 = l(&svram, &stvIT)
+var mXXdt = l(&sXaMX)
+var mOkKV = l(&sJb8b)
+var mZNCy = l(&s0Bcp)
+var m3MxL = lh(&h3MxL, &sQ59x, &sj9Xw, &stkAk, &sGy9r, &s1Ml2, &sR8Ev, &sWA8j, &sA810, &sccMK, &sOQIj, &sH83S, &sLGoI)
+var mCoLB = lh(&hCoLB, &sJvwW, &sK9i4, &sbvtK, &su6Fj, &sftuI, &slWPl, &s24EI, &sdZeE, &srBfA)
+var mpYk0 = l(&sQsxv, &sboHJ, &sYEcm, &swIxQ)
+var me8dn = l(&swprq)
+var m8JIn = l(&sh41T, &s7nfO)
+var mG1Yd = l(&sHiUV)
+var mJfdX = l(&sOFJw, &su5se)
+var mGWRH = l(&sUSxi, &sZmt9, &s3Wrj, &s3x2w)
+var m7wYl = l(&svvaa)
+var moSIk = l(&sg0v1, &sIWU5, &skoO7, &sRJ9J)
+var mTEMJ = l(&ssExE)
+var muUnp = l(&sWVdN, &s4tjK, &s0vyb, &sTpTm)
+var mymyE = l(&sS924)
+var mXHB4 = l(&sOtf4, &sR4bw, &sBWLk)
+var mWCGm = l(&sIOkG, &sIvVr, &sdG1V)
+var m36Mc = l(&sZpKb, &sP9pA, &suSzB)
+var mZz0I = l(&souL7, &sS3YD)
+var m6au1 = l(&shd63, &sLNUs, &sJvbi)
+var mZ99B = l(&sIBRd, &sNiAy, &slbmQ)
+var m7uxP = l(&s9YIf, &sMtsf)
+var mK8yR = l(&slyUO, &s4VsW, &s05Oq)
+var mGWXw = l(&sYSyR, &shrPE)
+var mfiSE = l(&s6mXn, &sRPbK, &sQpn5)
+var mZ829 = l(&sNwua, &s46dl)
+var m4rqr = l(&s4bjh, &smnmN, &sbzyr)
+var mbBFm = l(&s1ZiX)
+var mBfEu = l(&s9ICn, &s3Y44, &siorj)
+var m1Las = l(&sviZw)
+var mLZEk = l(&sOfuq, &sIvV3, &sdR4d)
+var m2Z9c = l(&sM8SY)
+var mPR13 = l(&sZ5ic, &s0qDb)
+var mcKO9 = l(&s40Ou)
+var mAd4R = l(&slfD7, &sgVrr, &sRHH5)
+var mzRzB = l(&sqHwV)
+var mWZaI = l(&sAxvi, &sKcJC, &stu9m, &sMPBN)
+var mpbLj = l(&s4DS4, &szip8)
+var mG2yd = l(&sWeER, &sT8fJ, &s6dnY, &sAxon)
+var mBY3w = l(&s19Mw, &s4Q7Y)
+var m1UIw = l(&syIQm, &skM0P, &sU5ji, &srKSZ)
+var mN9Hy = l(&sDOvT, &soYRq)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mt67K = l(&sCZQQ, &sRiNv, &sV7cu, &sk8jM)
+var mocxh = l(&seKns, &sUgJf)
+var mIl2O = l(&sbNg5, &stf0L, &smyUy, &sJQj6)
+var mogQi = l(&sTNvw, &s8JiX)
+var mydjr = l(&swJtS, &sjLmq)
+var m0LcH = l(&sT1Cx, &s4oxN, &sfPF6, &sK9UO)
+var mrU8v = l(&s7QSL)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mVoFA = l(&syhDf, &stw6y, &sc05F, &sUkFr, &sdMZY)
+var mvuWT = l(&soHBh)
+var m5RDX = l(&sFzI5, &soiQd, &sUBNP, &sUKpB, &sS8Iu)
+var mADnb = l(&sTmuv)
+var mMYHe = l(&sRGRp, &s8oeD, &szLeP, &sLHjy, &sbKtX)
+var myKsq = l(&sEi8M)
 
-var hActionParameters = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h1D09 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 5, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 6, 7, 8, 9, 0, 0, 0, 1, 0, 0, 0,
 	0, 0, 4, 0, 3, 0, 0, 0,
 }}
-var hCodegenGenericDataFieldDataType = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var huc5C = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 1, 2, 9, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0,
 	0, 0, 12, 0, 10, 5, 0, 13, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 11, 0, 15, 0, 0,
 	0, 0, 14, 3, 0, 0, 0, 0, 4, 16, 0, 0, 0, 0, 8, 0,
 }}
-var hCodegenGenericDataRelationshipType = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hQev7 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 9, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 8, 6, 0, 0, 5, 0, 0, 4, 0,
 	0, 3, 1, 0, 0, 2, 0, 0,
 }}
-var hCodegenJob = smithy.MemberHash{Seed: 31, Slots: []uint16{
+var h9clq = smithy.MemberHash{Seed: 31, Slots: []uint16{
 	0, 0, 5, 0, 0, 0, 0, 9, 4, 0, 0, 0, 8, 12, 13, 0, 2, 0, 0, 0, 6, 7, 10, 11,
 	1, 0, 14, 0, 0, 0, 0, 3,
 }}
-var hComponent = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hJOxw = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 5, 0, 2, 0, 8, 0, 17, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0,
 	7, 0, 0, 10, 0, 0, 11, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 6, 1, 14, 0, 4, 0,
 	0, 0, 0, 0, 0, 0, 15, 16, 0, 12, 0, 0, 0, 0, 0, 0,
 }}
-var hComponentProperty = smithy.MemberHash{Seed: 66, Slots: []uint16{
+var he3az = smithy.MemberHash{Seed: 66, Slots: []uint16{
 	0, 0, 0, 7, 0, 5, 0, 0, 8, 3, 0, 0, 1, 0, 0, 11, 13, 0, 14, 0, 10, 4, 0, 0,
 	2, 9, 0, 0, 12, 0, 6, 15,
 }}
-var hCreateComponentData = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var h6skr = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	6, 0, 0, 2, 7, 0, 12, 0, 9, 5, 8, 1, 3, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0,
 	0, 0, 0, 10, 0, 0, 4, 0,
 }}
-var hCreateFormData = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hfJF4 = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	8, 2, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 10, 0, 7, 5, 0, 3, 4, 0,
 	0, 0, 0, 0, 0, 9, 0, 0,
 }}
-var hFieldInputConfig = smithy.MemberHash{Seed: 17, Slots: []uint16{
+var hoseU = smithy.MemberHash{Seed: 17, Slots: []uint16{
 	1, 0, 15, 9, 0, 0, 14, 2, 0, 0, 0, 0, 0, 0, 0, 16, 3, 0, 0, 5, 12, 0, 13, 0,
 	10, 6, 8, 4, 7, 0, 11, 0,
 }}
-var hForm = smithy.MemberHash{Seed: 84, Slots: []uint16{
+var hxnxB = smithy.MemberHash{Seed: 84, Slots: []uint16{
 	0, 0, 0, 0, 0, 10, 3, 1, 12, 0, 0, 13, 0, 0, 0, 11, 5, 0, 0, 4, 0, 6, 0, 8,
 	2, 0, 0, 0, 0, 9, 0, 7,
 }}
-var hTheme = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hHyFz = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	9, 6, 4, 0, 0, 0, 1, 0, 0, 0, 2, 5, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 3, 8, 0,
 }}
-var hUpdateComponentData = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var h3MxL = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	10, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 8, 4, 0, 1, 0, 5, 11, 7, 3, 0, 0, 12, 9,
 	0, 0, 0, 2, 0, 0, 0, 0,
 }}
-var hUpdateFormData = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hCoLB = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	8, 2, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 9, 0, 7, 5, 0, 3, 4, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
 
-var sCreateComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComponent, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateComponent})
-var sCreateForm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateForm, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateForm})
-var sCreateTheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTheme, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateTheme})
-var sDeleteComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteComponent, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteComponent})
-var sDeleteForm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteForm, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteForm})
-var sDeleteTheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTheme, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTheme})
-var sExchangeCodeForToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExchangeCodeForToken, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eExchangeCodeForToken})
-var sExportComponents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportComponents, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eExportComponents})
-var sExportForms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportForms, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eExportForms})
-var sExportThemes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportThemes, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eExportThemes})
-var sGetCodegenJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCodegenJob, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetCodegenJob})
-var sGetComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComponent, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetComponent})
-var sGetForm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetForm, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetForm})
-var sGetMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetadata, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetMetadata})
-var sGetTheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTheme, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetTheme})
-var sListCodegenJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCodegenJobs, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListCodegenJobs})
-var sListComponents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponents, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListComponents})
-var sListForms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListForms, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListForms})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListThemes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListThemes, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListThemes})
-var sPutMetadataFlag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetadataFlag, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &ePutMetadataFlag})
-var sRefreshToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshToken, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eRefreshToken})
-var sStartCodegenJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCodegenJob, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eStartCodegenJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComponent, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eUpdateComponent})
-var sUpdateForm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateForm, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUpdateForm})
-var sUpdateTheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTheme, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTheme})
-var s_AmplifyUIBuilder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmplifyUIBuilder, Type: smithy.ShapeTypeService, Ext: &e_AmplifyUIBuilder})
-var sActionParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionParameters, Members: &mActionParameters, Type: smithy.ShapeTypeStructure, Ext: &eActionParameters})
-var sActionParameters_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eActionParameters_type})
-var sActionParameters_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eActionParameters_url})
-var sActionParameters_anchor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anchor", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eActionParameters_anchor})
-var sActionParameters_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eActionParameters_target})
-var sActionParameters_global = smithy.NewStaticSchema(smithy.StaticSchema{Member: "global", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eActionParameters_global})
-var sActionParameters_model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "model", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eActionParameters_model})
-var sActionParameters_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eActionParameters_id})
-var sActionParameters_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_ComponentProperties, Members: &m_ComponentProperties, Type: smithy.ShapeTypeMap, Ext: &eActionParameters_fields})
-var sActionParameters_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMutationActionSetStateParameter, Members: &mMutationActionSetStateParameter, Type: smithy.ShapeTypeStructure, Ext: &eActionParameters_state})
-var sApiConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiConfiguration, Members: &mApiConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eApiConfiguration})
-var sApiConfiguration_graphQLConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "graphQLConfig", ID: &iGraphQLRenderConfig, Members: &mGraphQLRenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eApiConfiguration_graphQLConfig})
-var sApiConfiguration_dataStoreConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataStoreConfig", ID: &iDataStoreRenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eApiConfiguration_dataStoreConfig})
-var sApiConfiguration_noApiConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noApiConfig", ID: &iNoApiRenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eApiConfiguration_noApiConfig})
-var s_AppId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &e_AppId})
-var s_AssociatedFieldsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedFieldsList, Members: &m_AssociatedFieldsList, Type: smithy.ShapeTypeList, Ext: &e_AssociatedFieldsList})
-var s_AssociatedFieldsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_AssociatedFieldsList_member})
-var s_CodegenDependencies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodegenDependencies, Members: &m_CodegenDependencies, Type: smithy.ShapeTypeList, Ext: &e_CodegenDependencies})
-var s_CodegenDependencies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCodegenDependency, Members: &mCodegenDependency, Type: smithy.ShapeTypeStructure, Ext: &e_CodegenDependencies_member})
-var sCodegenDependency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenDependency, Members: &mCodegenDependency, Type: smithy.ShapeTypeStructure, Ext: &eCodegenDependency})
-var sCodegenDependency_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenDependency_name})
-var sCodegenDependency_supportedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenDependency_supportedVersion})
-var sCodegenDependency_isSemVer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSemVer", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCodegenDependency_isSemVer})
-var sCodegenDependency_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenDependency_reason})
-var sCodegenFeatureFlags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenFeatureFlags, Members: &mCodegenFeatureFlags, Type: smithy.ShapeTypeStructure, Ext: &eCodegenFeatureFlags})
-var sCodegenFeatureFlags_isRelationshipSupported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isRelationshipSupported", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCodegenFeatureFlags_isRelationshipSupported})
-var sCodegenFeatureFlags_isNonModelSupported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isNonModelSupported", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCodegenFeatureFlags_isNonModelSupported})
-var sCodegenGenericDataEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenGenericDataEnum, Members: &mCodegenGenericDataEnum, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataEnum})
-var sCodegenGenericDataEnum_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_CodegenGenericDataEnumValuesList, Members: &m_CodegenGenericDataEnumValuesList, Type: smithy.ShapeTypeList, Ext: &eCodegenGenericDataEnum_values})
-var s_CodegenGenericDataEnums = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodegenGenericDataEnums, Members: &m_CodegenGenericDataEnums, Type: smithy.ShapeTypeMap, Ext: &e_CodegenGenericDataEnums})
-var s_CodegenGenericDataEnums_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_CodegenGenericDataEnums_key})
-var s_CodegenGenericDataEnums_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iCodegenGenericDataEnum, Members: &mCodegenGenericDataEnum, Type: smithy.ShapeTypeStructure, Ext: &e_CodegenGenericDataEnums_value})
-var s_CodegenGenericDataEnumValuesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodegenGenericDataEnumValuesList, Members: &m_CodegenGenericDataEnumValuesList, Type: smithy.ShapeTypeList, Ext: &e_CodegenGenericDataEnumValuesList})
-var s_CodegenGenericDataEnumValuesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_CodegenGenericDataEnumValuesList_member})
-var sCodegenGenericDataField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenGenericDataField, Members: &mCodegenGenericDataField, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataField})
-var sCodegenGenericDataField_dataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataType", ID: &iCodegenGenericDataFieldDataType, Members: &mCodegenGenericDataFieldDataType, Type: smithy.ShapeTypeEnum, Ext: &eCodegenGenericDataField_dataType})
-var sCodegenGenericDataField_dataTypeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataTypeValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenGenericDataField_dataTypeValue})
-var sCodegenGenericDataField_required = smithy.NewStaticSchema(smithy.StaticSchema{Member: "required", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCodegenGenericDataField_required})
-var sCodegenGenericDataField_readOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readOnly", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCodegenGenericDataField_readOnly})
-var sCodegenGenericDataField_isArray = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isArray", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCodegenGenericDataField_isArray})
-var sCodegenGenericDataField_relationship = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relationship", ID: &iCodegenGenericDataRelationshipType, Members: &mCodegenGenericDataRelationshipType, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataField_relationship})
-var sCodegenGenericDataFieldDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenGenericDataFieldDataType, Members: &mCodegenGenericDataFieldDataType, Type: smithy.ShapeTypeEnum, Ext: &eCodegenGenericDataFieldDataType})
-var sCodegenGenericDataFieldDataType_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_ID})
-var sCodegenGenericDataFieldDataType_STRING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_STRING})
-var sCodegenGenericDataFieldDataType_INT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_INT})
-var sCodegenGenericDataFieldDataType_FLOAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLOAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_FLOAT})
-var sCodegenGenericDataFieldDataType_AWS_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_AWS_DATE})
-var sCodegenGenericDataFieldDataType_AWS_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_AWS_TIME})
-var sCodegenGenericDataFieldDataType_AWS_DATE_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_DATE_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_AWS_DATE_TIME})
-var sCodegenGenericDataFieldDataType_AWS_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_AWS_TIMESTAMP})
-var sCodegenGenericDataFieldDataType_AWS_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_AWS_EMAIL})
-var sCodegenGenericDataFieldDataType_AWS_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_AWS_URL})
-var sCodegenGenericDataFieldDataType_AWS_IP_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_IP_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_AWS_IP_ADDRESS})
-var sCodegenGenericDataFieldDataType_BOOLEAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOOLEAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_BOOLEAN})
-var sCodegenGenericDataFieldDataType_AWS_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_AWS_JSON})
-var sCodegenGenericDataFieldDataType_AWS_PHONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_PHONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_AWS_PHONE})
-var sCodegenGenericDataFieldDataType_ENUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_ENUM})
-var sCodegenGenericDataFieldDataType_MODEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_MODEL})
-var sCodegenGenericDataFieldDataType_NON_MODEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_MODEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataFieldDataType_NON_MODEL})
-var s_CodegenGenericDataFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodegenGenericDataFields, Members: &m_CodegenGenericDataFields, Type: smithy.ShapeTypeMap, Ext: &e_CodegenGenericDataFields})
-var s_CodegenGenericDataFields_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_CodegenGenericDataFields_key})
-var s_CodegenGenericDataFields_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iCodegenGenericDataField, Members: &mCodegenGenericDataField, Type: smithy.ShapeTypeStructure, Ext: &e_CodegenGenericDataFields_value})
-var sCodegenGenericDataModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenGenericDataModel, Members: &mCodegenGenericDataModel, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataModel})
-var sCodegenGenericDataModel_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_CodegenGenericDataFields, Members: &m_CodegenGenericDataFields, Type: smithy.ShapeTypeMap, Ext: &eCodegenGenericDataModel_fields})
-var sCodegenGenericDataModel_isJoinTable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isJoinTable", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCodegenGenericDataModel_isJoinTable})
-var sCodegenGenericDataModel_primaryKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "primaryKeys", ID: &i_CodegenPrimaryKeysList, Members: &m_CodegenPrimaryKeysList, Type: smithy.ShapeTypeList, Ext: &eCodegenGenericDataModel_primaryKeys})
-var s_CodegenGenericDataModels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodegenGenericDataModels, Members: &m_CodegenGenericDataModels, Type: smithy.ShapeTypeMap, Ext: &e_CodegenGenericDataModels})
-var s_CodegenGenericDataModels_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_CodegenGenericDataModels_key})
-var s_CodegenGenericDataModels_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iCodegenGenericDataModel, Members: &mCodegenGenericDataModel, Type: smithy.ShapeTypeStructure, Ext: &e_CodegenGenericDataModels_value})
-var sCodegenGenericDataNonModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenGenericDataNonModel, Members: &mCodegenGenericDataNonModel, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataNonModel})
-var sCodegenGenericDataNonModel_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_CodegenGenericDataNonModelFields, Members: &m_CodegenGenericDataNonModelFields, Type: smithy.ShapeTypeMap, Ext: &eCodegenGenericDataNonModel_fields})
-var s_CodegenGenericDataNonModelFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodegenGenericDataNonModelFields, Members: &m_CodegenGenericDataNonModelFields, Type: smithy.ShapeTypeMap, Ext: &e_CodegenGenericDataNonModelFields})
-var s_CodegenGenericDataNonModelFields_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_CodegenGenericDataNonModelFields_key})
-var s_CodegenGenericDataNonModelFields_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iCodegenGenericDataField, Members: &mCodegenGenericDataField, Type: smithy.ShapeTypeStructure, Ext: &e_CodegenGenericDataNonModelFields_value})
-var s_CodegenGenericDataNonModels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodegenGenericDataNonModels, Members: &m_CodegenGenericDataNonModels, Type: smithy.ShapeTypeMap, Ext: &e_CodegenGenericDataNonModels})
-var s_CodegenGenericDataNonModels_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_CodegenGenericDataNonModels_key})
-var s_CodegenGenericDataNonModels_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iCodegenGenericDataNonModel, Members: &mCodegenGenericDataNonModel, Type: smithy.ShapeTypeStructure, Ext: &e_CodegenGenericDataNonModels_value})
-var sCodegenGenericDataRelationshipType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenGenericDataRelationshipType, Members: &mCodegenGenericDataRelationshipType, Type: smithy.ShapeTypeStructure, Ext: &eCodegenGenericDataRelationshipType})
-var sCodegenGenericDataRelationshipType_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iGenericDataRelationshipType, Members: &mGenericDataRelationshipType, Type: smithy.ShapeTypeEnum, Ext: &eCodegenGenericDataRelationshipType_type})
-var sCodegenGenericDataRelationshipType_relatedModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedModelName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenGenericDataRelationshipType_relatedModelName})
-var sCodegenGenericDataRelationshipType_relatedModelFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedModelFields", ID: &i_RelatedModelFieldsList, Members: &m_RelatedModelFieldsList, Type: smithy.ShapeTypeList, Ext: &eCodegenGenericDataRelationshipType_relatedModelFields})
-var sCodegenGenericDataRelationshipType_canUnlinkAssociatedModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canUnlinkAssociatedModel", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCodegenGenericDataRelationshipType_canUnlinkAssociatedModel})
-var sCodegenGenericDataRelationshipType_relatedJoinFieldName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedJoinFieldName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenGenericDataRelationshipType_relatedJoinFieldName})
-var sCodegenGenericDataRelationshipType_relatedJoinTableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedJoinTableName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenGenericDataRelationshipType_relatedJoinTableName})
-var sCodegenGenericDataRelationshipType_belongsToFieldOnRelatedModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "belongsToFieldOnRelatedModel", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenGenericDataRelationshipType_belongsToFieldOnRelatedModel})
-var sCodegenGenericDataRelationshipType_associatedFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedFields", ID: &i_AssociatedFieldsList, Members: &m_AssociatedFieldsList, Type: smithy.ShapeTypeList, Ext: &eCodegenGenericDataRelationshipType_associatedFields})
-var sCodegenGenericDataRelationshipType_isHasManyIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isHasManyIndex", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCodegenGenericDataRelationshipType_isHasManyIndex})
-var sCodegenJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenJob, Members: &mCodegenJob, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJob})
-var sCodegenJob_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eCodegenJob_id})
-var sCodegenJob_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eCodegenJob_appId})
-var sCodegenJob_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenJob_environmentName})
-var sCodegenJob_renderConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "renderConfig", ID: &iCodegenJobRenderConfig, Members: &mCodegenJobRenderConfig, Type: smithy.ShapeTypeUnion, Ext: &eCodegenJob_renderConfig})
-var sCodegenJob_genericDataSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "genericDataSchema", ID: &iCodegenJobGenericDataSchema, Members: &mCodegenJobGenericDataSchema, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJob_genericDataSchema})
-var sCodegenJob_autoGenerateForms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoGenerateForms", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCodegenJob_autoGenerateForms})
-var sCodegenJob_features = smithy.NewStaticSchema(smithy.StaticSchema{Member: "features", ID: &iCodegenFeatureFlags, Members: &mCodegenFeatureFlags, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJob_features})
-var sCodegenJob_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iCodegenJobStatus, Members: &mCodegenJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eCodegenJob_status})
-var sCodegenJob_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenJob_statusMessage})
-var sCodegenJob_asset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "asset", ID: &iCodegenJobAsset, Members: &mCodegenJobAsset, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJob_asset})
-var sCodegenJob_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCodegenJob_tags})
-var sCodegenJob_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eCodegenJob_createdAt})
-var sCodegenJob_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eCodegenJob_modifiedAt})
-var sCodegenJob_dependencies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencies", ID: &i_CodegenDependencies, Members: &m_CodegenDependencies, Type: smithy.ShapeTypeList, Ext: &eCodegenJob_dependencies})
-var sCodegenJobAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenJobAsset, Members: &mCodegenJobAsset, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJobAsset})
-var sCodegenJobAsset_downloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "downloadUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenJobAsset_downloadUrl})
-var sCodegenJobGenericDataSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenJobGenericDataSchema, Members: &mCodegenJobGenericDataSchema, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJobGenericDataSchema})
-var sCodegenJobGenericDataSchema_dataSourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSourceType", ID: &iCodegenJobGenericDataSourceType, Members: &mCodegenJobGenericDataSourceType, Type: smithy.ShapeTypeEnum, Ext: &eCodegenJobGenericDataSchema_dataSourceType})
-var sCodegenJobGenericDataSchema_models = smithy.NewStaticSchema(smithy.StaticSchema{Member: "models", ID: &i_CodegenGenericDataModels, Members: &m_CodegenGenericDataModels, Type: smithy.ShapeTypeMap, Ext: &eCodegenJobGenericDataSchema_models})
-var sCodegenJobGenericDataSchema_enums = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enums", ID: &i_CodegenGenericDataEnums, Members: &m_CodegenGenericDataEnums, Type: smithy.ShapeTypeMap, Ext: &eCodegenJobGenericDataSchema_enums})
-var sCodegenJobGenericDataSchema_nonModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nonModels", ID: &i_CodegenGenericDataNonModels, Members: &m_CodegenGenericDataNonModels, Type: smithy.ShapeTypeMap, Ext: &eCodegenJobGenericDataSchema_nonModels})
-var sCodegenJobGenericDataSourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenJobGenericDataSourceType, Members: &mCodegenJobGenericDataSourceType, Type: smithy.ShapeTypeEnum, Ext: &eCodegenJobGenericDataSourceType})
-var sCodegenJobGenericDataSourceType_DATA_STORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_STORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJobGenericDataSourceType_DATA_STORE})
-var sCodegenJobRenderConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenJobRenderConfig, Members: &mCodegenJobRenderConfig, Type: smithy.ShapeTypeUnion, Ext: &eCodegenJobRenderConfig})
-var sCodegenJobRenderConfig_react = smithy.NewStaticSchema(smithy.StaticSchema{Member: "react", ID: &iReactStartCodegenJobData, Members: &mReactStartCodegenJobData, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJobRenderConfig_react})
-var sCodegenJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenJobStatus, Members: &mCodegenJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eCodegenJobStatus})
-var sCodegenJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJobStatus_IN_PROGRESS})
-var sCodegenJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJobStatus_FAILED})
-var sCodegenJobStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJobStatus_SUCCEEDED})
-var sCodegenJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodegenJobSummary, Members: &mCodegenJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eCodegenJobSummary})
-var sCodegenJobSummary_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eCodegenJobSummary_appId})
-var sCodegenJobSummary_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodegenJobSummary_environmentName})
-var sCodegenJobSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eCodegenJobSummary_id})
-var sCodegenJobSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eCodegenJobSummary_createdAt})
-var sCodegenJobSummary_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eCodegenJobSummary_modifiedAt})
-var s_CodegenJobSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodegenJobSummaryList, Members: &m_CodegenJobSummaryList, Type: smithy.ShapeTypeList, Ext: &e_CodegenJobSummaryList})
-var s_CodegenJobSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCodegenJobSummary, Members: &mCodegenJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CodegenJobSummaryList_member})
-var s_CodegenPrimaryKeysList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodegenPrimaryKeysList, Members: &m_CodegenPrimaryKeysList, Type: smithy.ShapeTypeList, Ext: &e_CodegenPrimaryKeysList})
-var s_CodegenPrimaryKeysList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_CodegenPrimaryKeysList_member})
-var sComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponent, Members: &mComponent, Type: smithy.ShapeTypeStructure, Ext: &eComponent})
-var sComponent_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponent_appId})
-var sComponent_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponent_environmentName})
-var sComponent_sourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponent_sourceId})
-var sComponent_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eComponent_id})
-var sComponent_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ComponentName, Type: smithy.ShapeTypeString, Ext: &eComponent_name})
-var sComponent_componentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentType", ID: &i_ComponentType, Type: smithy.ShapeTypeString, Ext: &eComponent_componentType})
-var sComponent_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_ComponentProperties, Members: &m_ComponentProperties, Type: smithy.ShapeTypeMap, Ext: &eComponent_properties})
-var sComponent_children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "children", ID: &i_ComponentChildList, Members: &m_ComponentChildList, Type: smithy.ShapeTypeList, Ext: &eComponent_children})
-var sComponent_variants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "variants", ID: &i_ComponentVariants, Members: &m_ComponentVariants, Type: smithy.ShapeTypeList, Ext: &eComponent_variants})
-var sComponent_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &i_ComponentOverrides, Members: &m_ComponentOverrides, Type: smithy.ShapeTypeMap, Ext: &eComponent_overrides})
-var sComponent_bindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bindingProperties", ID: &i_ComponentBindingProperties, Members: &m_ComponentBindingProperties, Type: smithy.ShapeTypeMap, Ext: &eComponent_bindingProperties})
-var sComponent_collectionProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionProperties", ID: &i_ComponentCollectionProperties, Members: &m_ComponentCollectionProperties, Type: smithy.ShapeTypeMap, Ext: &eComponent_collectionProperties})
-var sComponent_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eComponent_createdAt})
-var sComponent_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eComponent_modifiedAt})
-var sComponent_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eComponent_tags})
-var sComponent_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_ComponentEvents, Members: &m_ComponentEvents, Type: smithy.ShapeTypeMap, Ext: &eComponent_events})
-var sComponent_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponent_schemaVersion})
-var s_ComponentBindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentBindingProperties, Members: &m_ComponentBindingProperties, Type: smithy.ShapeTypeMap, Ext: &e_ComponentBindingProperties})
-var s_ComponentBindingProperties_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ComponentBindingProperties_key})
-var s_ComponentBindingProperties_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iComponentBindingPropertiesValue, Members: &mComponentBindingPropertiesValue, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentBindingProperties_value})
-var sComponentBindingPropertiesValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentBindingPropertiesValue, Members: &mComponentBindingPropertiesValue, Type: smithy.ShapeTypeStructure, Ext: &eComponentBindingPropertiesValue})
-var sComponentBindingPropertiesValue_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentBindingPropertiesValue_type})
-var sComponentBindingPropertiesValue_bindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bindingProperties", ID: &iComponentBindingPropertiesValueProperties, Members: &mComponentBindingPropertiesValueProperties, Type: smithy.ShapeTypeStructure, Ext: &eComponentBindingPropertiesValue_bindingProperties})
-var sComponentBindingPropertiesValue_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentBindingPropertiesValue_defaultValue})
-var sComponentBindingPropertiesValueProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentBindingPropertiesValueProperties, Members: &mComponentBindingPropertiesValueProperties, Type: smithy.ShapeTypeStructure, Ext: &eComponentBindingPropertiesValueProperties})
-var sComponentBindingPropertiesValueProperties_model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "model", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentBindingPropertiesValueProperties_model})
-var sComponentBindingPropertiesValueProperties_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentBindingPropertiesValueProperties_field})
-var sComponentBindingPropertiesValueProperties_predicates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "predicates", ID: &i_PredicateList, Members: &m_PredicateList, Type: smithy.ShapeTypeList, Ext: &eComponentBindingPropertiesValueProperties_predicates})
-var sComponentBindingPropertiesValueProperties_userAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userAttribute", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentBindingPropertiesValueProperties_userAttribute})
-var sComponentBindingPropertiesValueProperties_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentBindingPropertiesValueProperties_bucket})
-var sComponentBindingPropertiesValueProperties_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentBindingPropertiesValueProperties_key})
-var sComponentBindingPropertiesValueProperties_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentBindingPropertiesValueProperties_defaultValue})
-var sComponentBindingPropertiesValueProperties_slotName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentBindingPropertiesValueProperties_slotName})
-var sComponentChild = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentChild, Members: &mComponentChild, Type: smithy.ShapeTypeStructure, Ext: &eComponentChild})
-var sComponentChild_componentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentChild_componentType})
-var sComponentChild_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentChild_name})
-var sComponentChild_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_ComponentProperties, Members: &m_ComponentProperties, Type: smithy.ShapeTypeMap, Ext: &eComponentChild_properties})
-var sComponentChild_children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "children", ID: &i_ComponentChildList, Type: smithy.ShapeTypeList, Ext: &eComponentChild_children})
-var sComponentChild_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_ComponentEvents, Members: &m_ComponentEvents, Type: smithy.ShapeTypeMap, Ext: &eComponentChild_events})
-var sComponentChild_sourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentChild_sourceId})
-var s_ComponentChildList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentChildList, Members: &m_ComponentChildList, Type: smithy.ShapeTypeList, Ext: &e_ComponentChildList})
-var s_ComponentChildList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComponentChild, Members: &mComponentChild, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentChildList_member})
-var s_ComponentCollectionProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentCollectionProperties, Members: &m_ComponentCollectionProperties, Type: smithy.ShapeTypeMap, Ext: &e_ComponentCollectionProperties})
-var s_ComponentCollectionProperties_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ComponentCollectionProperties_key})
-var s_ComponentCollectionProperties_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iComponentDataConfiguration, Members: &mComponentDataConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentCollectionProperties_value})
-var sComponentConditionProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentConditionProperty, Members: &mComponentConditionProperty, Type: smithy.ShapeTypeStructure, Ext: &eComponentConditionProperty})
-var sComponentConditionProperty_property = smithy.NewStaticSchema(smithy.StaticSchema{Member: "property", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentConditionProperty_property})
-var sComponentConditionProperty_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentConditionProperty_field})
-var sComponentConditionProperty_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentConditionProperty_operator})
-var sComponentConditionProperty_operand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operand", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentConditionProperty_operand})
-var sComponentConditionProperty_then = smithy.NewStaticSchema(smithy.StaticSchema{Member: "then", ID: &iComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eComponentConditionProperty_then})
-var sComponentConditionProperty_else = smithy.NewStaticSchema(smithy.StaticSchema{Member: "else", ID: &iComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eComponentConditionProperty_else})
-var sComponentConditionProperty_operandType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operandType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentConditionProperty_operandType})
-var sComponentDataConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentDataConfiguration, Members: &mComponentDataConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eComponentDataConfiguration})
-var sComponentDataConfiguration_model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "model", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentDataConfiguration_model})
-var sComponentDataConfiguration_sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sort", ID: &i_SortPropertyList, Members: &m_SortPropertyList, Type: smithy.ShapeTypeList, Ext: &eComponentDataConfiguration_sort})
-var sComponentDataConfiguration_predicate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "predicate", ID: &iPredicate, Members: &mPredicate, Type: smithy.ShapeTypeStructure, Ext: &eComponentDataConfiguration_predicate})
-var sComponentDataConfiguration_identifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifiers", ID: &i_IdentifierList, Members: &m_IdentifierList, Type: smithy.ShapeTypeList, Ext: &eComponentDataConfiguration_identifiers})
-var sComponentEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentEvent, Members: &mComponentEvent, Type: smithy.ShapeTypeStructure, Ext: &eComponentEvent})
-var sComponentEvent_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentEvent_action})
-var sComponentEvent_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &iActionParameters, Members: &mActionParameters, Type: smithy.ShapeTypeStructure, Ext: &eComponentEvent_parameters})
-var sComponentEvent_bindingEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bindingEvent", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentEvent_bindingEvent})
-var s_ComponentEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentEvents, Members: &m_ComponentEvents, Type: smithy.ShapeTypeMap, Ext: &e_ComponentEvents})
-var s_ComponentEvents_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ComponentEvents_key})
-var s_ComponentEvents_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iComponentEvent, Members: &mComponentEvent, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentEvents_value})
-var s_ComponentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentList, Members: &m_ComponentList, Type: smithy.ShapeTypeList, Ext: &e_ComponentList})
-var s_ComponentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComponent, Members: &mComponent, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentList_member})
-var s_ComponentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentName, Type: smithy.ShapeTypeString, Ext: &e_ComponentName})
-var s_ComponentOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentOverrides, Members: &m_ComponentOverrides, Type: smithy.ShapeTypeMap, Ext: &e_ComponentOverrides})
-var s_ComponentOverrides_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ComponentOverrides_key})
-var s_ComponentOverrides_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ComponentOverridesValue, Members: &m_ComponentOverridesValue, Type: smithy.ShapeTypeMap, Ext: &e_ComponentOverrides_value})
-var s_ComponentOverridesValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentOverridesValue, Members: &m_ComponentOverridesValue, Type: smithy.ShapeTypeMap, Ext: &e_ComponentOverridesValue})
-var s_ComponentOverridesValue_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ComponentOverridesValue_key})
-var s_ComponentOverridesValue_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ComponentOverridesValue_value})
-var s_ComponentProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentProperties, Members: &m_ComponentProperties, Type: smithy.ShapeTypeMap, Ext: &e_ComponentProperties})
-var s_ComponentProperties_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ComponentProperties_key})
-var s_ComponentProperties_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentProperties_value})
-var sComponentProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eComponentProperty})
-var sComponentProperty_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentProperty_value})
-var sComponentProperty_bindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bindingProperties", ID: &iComponentPropertyBindingProperties, Members: &mComponentPropertyBindingProperties, Type: smithy.ShapeTypeStructure, Ext: &eComponentProperty_bindingProperties})
-var sComponentProperty_collectionBindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionBindingProperties", ID: &iComponentPropertyBindingProperties, Members: &mComponentPropertyBindingProperties, Type: smithy.ShapeTypeStructure, Ext: &eComponentProperty_collectionBindingProperties})
-var sComponentProperty_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentProperty_defaultValue})
-var sComponentProperty_model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "model", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentProperty_model})
-var sComponentProperty_bindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bindings", ID: &i_FormBindings, Members: &m_FormBindings, Type: smithy.ShapeTypeMap, Ext: &eComponentProperty_bindings})
-var sComponentProperty_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentProperty_event})
-var sComponentProperty_userAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userAttribute", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentProperty_userAttribute})
-var sComponentProperty_concat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "concat", ID: &i_ComponentPropertyList, Members: &m_ComponentPropertyList, Type: smithy.ShapeTypeList, Ext: &eComponentProperty_concat})
-var sComponentProperty_condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "condition", ID: &iComponentConditionProperty, Members: &mComponentConditionProperty, Type: smithy.ShapeTypeStructure, Ext: &eComponentProperty_condition})
-var sComponentProperty_configured = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configured", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eComponentProperty_configured})
-var sComponentProperty_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentProperty_type})
-var sComponentProperty_importedValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importedValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentProperty_importedValue})
-var sComponentProperty_componentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentProperty_componentName})
-var sComponentProperty_property = smithy.NewStaticSchema(smithy.StaticSchema{Member: "property", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentProperty_property})
-var sComponentPropertyBindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentPropertyBindingProperties, Members: &mComponentPropertyBindingProperties, Type: smithy.ShapeTypeStructure, Ext: &eComponentPropertyBindingProperties})
-var sComponentPropertyBindingProperties_property = smithy.NewStaticSchema(smithy.StaticSchema{Member: "property", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentPropertyBindingProperties_property})
-var sComponentPropertyBindingProperties_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentPropertyBindingProperties_field})
-var s_ComponentPropertyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentPropertyList, Members: &m_ComponentPropertyList, Type: smithy.ShapeTypeList, Ext: &e_ComponentPropertyList})
-var s_ComponentPropertyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentPropertyList_member})
-var sComponentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentSummary, Members: &mComponentSummary, Type: smithy.ShapeTypeStructure, Ext: &eComponentSummary})
-var sComponentSummary_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_appId})
-var sComponentSummary_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_environmentName})
-var sComponentSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_id})
-var sComponentSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ComponentName, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_name})
-var sComponentSummary_componentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentType", ID: &i_ComponentType, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_componentType})
-var s_ComponentSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentSummaryList, Members: &m_ComponentSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ComponentSummaryList})
-var s_ComponentSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComponentSummary, Members: &mComponentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentSummaryList_member})
-var s_ComponentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentType, Type: smithy.ShapeTypeString, Ext: &e_ComponentType})
-var sComponentVariant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentVariant, Members: &mComponentVariant, Type: smithy.ShapeTypeStructure, Ext: &eComponentVariant})
-var sComponentVariant_variantValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "variantValues", ID: &i_ComponentVariantValues, Members: &m_ComponentVariantValues, Type: smithy.ShapeTypeMap, Ext: &eComponentVariant_variantValues})
-var sComponentVariant_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &i_ComponentOverrides, Members: &m_ComponentOverrides, Type: smithy.ShapeTypeMap, Ext: &eComponentVariant_overrides})
-var s_ComponentVariants = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentVariants, Members: &m_ComponentVariants, Type: smithy.ShapeTypeList, Ext: &e_ComponentVariants})
-var s_ComponentVariants_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComponentVariant, Members: &mComponentVariant, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentVariants_member})
-var s_ComponentVariantValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentVariantValues, Members: &m_ComponentVariantValues, Type: smithy.ShapeTypeMap, Ext: &e_ComponentVariantValues})
-var s_ComponentVariantValues_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ComponentVariantValues_key})
-var s_ComponentVariantValues_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ComponentVariantValues_value})
-var sCreateComponentData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComponentData, Members: &mCreateComponentData, Type: smithy.ShapeTypeStructure, Ext: &eCreateComponentData})
-var sCreateComponentData_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ComponentName, Type: smithy.ShapeTypeString, Ext: &eCreateComponentData_name})
-var sCreateComponentData_sourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateComponentData_sourceId})
-var sCreateComponentData_componentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentType", ID: &i_ComponentType, Type: smithy.ShapeTypeString, Ext: &eCreateComponentData_componentType})
-var sCreateComponentData_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_ComponentProperties, Members: &m_ComponentProperties, Type: smithy.ShapeTypeMap, Ext: &eCreateComponentData_properties})
-var sCreateComponentData_children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "children", ID: &i_ComponentChildList, Members: &m_ComponentChildList, Type: smithy.ShapeTypeList, Ext: &eCreateComponentData_children})
-var sCreateComponentData_variants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "variants", ID: &i_ComponentVariants, Members: &m_ComponentVariants, Type: smithy.ShapeTypeList, Ext: &eCreateComponentData_variants})
-var sCreateComponentData_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &i_ComponentOverrides, Members: &m_ComponentOverrides, Type: smithy.ShapeTypeMap, Ext: &eCreateComponentData_overrides})
-var sCreateComponentData_bindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bindingProperties", ID: &i_ComponentBindingProperties, Members: &m_ComponentBindingProperties, Type: smithy.ShapeTypeMap, Ext: &eCreateComponentData_bindingProperties})
-var sCreateComponentData_collectionProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionProperties", ID: &i_ComponentCollectionProperties, Members: &m_ComponentCollectionProperties, Type: smithy.ShapeTypeMap, Ext: &eCreateComponentData_collectionProperties})
-var sCreateComponentData_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateComponentData_tags})
-var sCreateComponentData_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_ComponentEvents, Members: &m_ComponentEvents, Type: smithy.ShapeTypeMap, Ext: &eCreateComponentData_events})
-var sCreateComponentData_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateComponentData_schemaVersion})
-var sCreateFormData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFormData, Members: &mCreateFormData, Type: smithy.ShapeTypeStructure, Ext: &eCreateFormData})
-var sCreateFormData_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FormName, Type: smithy.ShapeTypeString, Ext: &eCreateFormData_name})
-var sCreateFormData_dataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataType", ID: &iFormDataTypeConfig, Members: &mFormDataTypeConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateFormData_dataType})
-var sCreateFormData_formActionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formActionType", ID: &iFormActionType, Members: &mFormActionType, Type: smithy.ShapeTypeEnum, Ext: &eCreateFormData_formActionType})
-var sCreateFormData_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_FieldsMap, Members: &m_FieldsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateFormData_fields})
-var sCreateFormData_style = smithy.NewStaticSchema(smithy.StaticSchema{Member: "style", ID: &iFormStyle, Members: &mFormStyle, Type: smithy.ShapeTypeStructure, Ext: &eCreateFormData_style})
-var sCreateFormData_sectionalElements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sectionalElements", ID: &i_SectionalElementMap, Members: &m_SectionalElementMap, Type: smithy.ShapeTypeMap, Ext: &eCreateFormData_sectionalElements})
-var sCreateFormData_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateFormData_schemaVersion})
-var sCreateFormData_cta = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cta", ID: &iFormCTA, Members: &mFormCTA, Type: smithy.ShapeTypeStructure, Ext: &eCreateFormData_cta})
-var sCreateFormData_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateFormData_tags})
-var sCreateFormData_labelDecorator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "labelDecorator", ID: &i_LabelDecorator, Type: smithy.ShapeTypeString, Ext: &eCreateFormData_labelDecorator})
-var sCreateThemeData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateThemeData, Members: &mCreateThemeData, Type: smithy.ShapeTypeStructure, Ext: &eCreateThemeData})
-var sCreateThemeData_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ThemeName, Type: smithy.ShapeTypeString, Ext: &eCreateThemeData_name})
-var sCreateThemeData_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_ThemeValuesList, Members: &m_ThemeValuesList, Type: smithy.ShapeTypeList, Ext: &eCreateThemeData_values})
-var sCreateThemeData_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &i_ThemeValuesList, Members: &m_ThemeValuesList, Type: smithy.ShapeTypeList, Ext: &eCreateThemeData_overrides})
-var sCreateThemeData_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateThemeData_tags})
-var sDataStoreRenderConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataStoreRenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eDataStoreRenderConfig})
-var sExchangeCodeForTokenRequestBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExchangeCodeForTokenRequestBody, Members: &mExchangeCodeForTokenRequestBody, Type: smithy.ShapeTypeStructure, Ext: &eExchangeCodeForTokenRequestBody})
-var sExchangeCodeForTokenRequestBody_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_SensitiveString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eExchangeCodeForTokenRequestBody_code})
-var sExchangeCodeForTokenRequestBody_redirectUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "redirectUri", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExchangeCodeForTokenRequestBody_redirectUri})
-var sExchangeCodeForTokenRequestBody_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_SensitiveString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eExchangeCodeForTokenRequestBody_clientId})
-var s_FeaturesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FeaturesMap, Members: &m_FeaturesMap, Type: smithy.ShapeTypeMap, Ext: &e_FeaturesMap})
-var s_FeaturesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FeaturesMap_key})
-var s_FeaturesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FeaturesMap_value})
-var sFieldConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldConfig, Members: &mFieldConfig, Type: smithy.ShapeTypeStructure, Ext: &eFieldConfig})
-var sFieldConfig_label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "label", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldConfig_label})
-var sFieldConfig_position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "position", ID: &iFieldPosition, Members: &mFieldPosition, Type: smithy.ShapeTypeUnion, Ext: &eFieldConfig_position})
-var sFieldConfig_excluded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "excluded", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFieldConfig_excluded})
-var sFieldConfig_inputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputType", ID: &iFieldInputConfig, Members: &mFieldInputConfig, Type: smithy.ShapeTypeStructure, Ext: &eFieldConfig_inputType})
-var sFieldConfig_validations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validations", ID: &i_ValidationsList, Members: &m_ValidationsList, Type: smithy.ShapeTypeList, Ext: &eFieldConfig_validations})
-var sFieldInputConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldInputConfig, Members: &mFieldInputConfig, Type: smithy.ShapeTypeStructure, Ext: &eFieldInputConfig})
-var sFieldInputConfig_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldInputConfig_type})
-var sFieldInputConfig_required = smithy.NewStaticSchema(smithy.StaticSchema{Member: "required", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFieldInputConfig_required})
-var sFieldInputConfig_readOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readOnly", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFieldInputConfig_readOnly})
-var sFieldInputConfig_placeholder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "placeholder", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldInputConfig_placeholder})
-var sFieldInputConfig_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldInputConfig_defaultValue})
-var sFieldInputConfig_descriptiveText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "descriptiveText", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldInputConfig_descriptiveText})
-var sFieldInputConfig_defaultChecked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultChecked", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFieldInputConfig_defaultChecked})
-var sFieldInputConfig_defaultCountryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultCountryCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldInputConfig_defaultCountryCode})
-var sFieldInputConfig_valueMappings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valueMappings", ID: &iValueMappings, Members: &mValueMappings, Type: smithy.ShapeTypeStructure, Ext: &eFieldInputConfig_valueMappings})
-var sFieldInputConfig_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldInputConfig_name})
-var sFieldInputConfig_minValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minValue", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eFieldInputConfig_minValue})
-var sFieldInputConfig_maxValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxValue", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eFieldInputConfig_maxValue})
-var sFieldInputConfig_step = smithy.NewStaticSchema(smithy.StaticSchema{Member: "step", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eFieldInputConfig_step})
-var sFieldInputConfig_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldInputConfig_value})
-var sFieldInputConfig_isArray = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isArray", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFieldInputConfig_isArray})
-var sFieldInputConfig_fileUploaderConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileUploaderConfig", ID: &iFileUploaderFieldConfig, Members: &mFileUploaderFieldConfig, Type: smithy.ShapeTypeStructure, Ext: &eFieldInputConfig_fileUploaderConfig})
-var sFieldPosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldPosition, Members: &mFieldPosition, Type: smithy.ShapeTypeUnion, Ext: &eFieldPosition})
-var sFieldPosition_fixed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fixed", ID: &iFixedPosition, Members: &mFixedPosition, Type: smithy.ShapeTypeEnum, Ext: &eFieldPosition_fixed})
-var sFieldPosition_rightOf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rightOf", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldPosition_rightOf})
-var sFieldPosition_below = smithy.NewStaticSchema(smithy.StaticSchema{Member: "below", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldPosition_below})
-var s_FieldsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldsMap, Members: &m_FieldsMap, Type: smithy.ShapeTypeMap, Ext: &e_FieldsMap})
-var s_FieldsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FieldsMap_key})
-var s_FieldsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iFieldConfig, Members: &mFieldConfig, Type: smithy.ShapeTypeStructure, Ext: &e_FieldsMap_value})
-var sFieldValidationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldValidationConfiguration, Members: &mFieldValidationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFieldValidationConfiguration})
-var sFieldValidationConfiguration_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldValidationConfiguration_type})
-var sFieldValidationConfiguration_strValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strValues", ID: &i_StrValues, Members: &m_StrValues, Type: smithy.ShapeTypeList, Ext: &eFieldValidationConfiguration_strValues})
-var sFieldValidationConfiguration_numValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numValues", ID: &i_NumValues, Members: &m_NumValues, Type: smithy.ShapeTypeList, Ext: &eFieldValidationConfiguration_numValues})
-var sFieldValidationConfiguration_validationMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldValidationConfiguration_validationMessage})
-var sFileUploaderFieldConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileUploaderFieldConfig, Members: &mFileUploaderFieldConfig, Type: smithy.ShapeTypeStructure, Ext: &eFileUploaderFieldConfig})
-var sFileUploaderFieldConfig_accessLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessLevel", ID: &iStorageAccessLevel, Members: &mStorageAccessLevel, Type: smithy.ShapeTypeEnum, Ext: &eFileUploaderFieldConfig_accessLevel})
-var sFileUploaderFieldConfig_acceptedFileTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acceptedFileTypes", ID: &i_StrValues, Members: &m_StrValues, Type: smithy.ShapeTypeList, Ext: &eFileUploaderFieldConfig_acceptedFileTypes})
-var sFileUploaderFieldConfig_showThumbnails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "showThumbnails", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFileUploaderFieldConfig_showThumbnails})
-var sFileUploaderFieldConfig_isResumable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isResumable", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFileUploaderFieldConfig_isResumable})
-var sFileUploaderFieldConfig_maxFileCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxFileCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFileUploaderFieldConfig_maxFileCount})
-var sFileUploaderFieldConfig_maxSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFileUploaderFieldConfig_maxSize})
-var sFixedPosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFixedPosition, Members: &mFixedPosition, Type: smithy.ShapeTypeEnum, Ext: &eFixedPosition})
-var sFixedPosition_FIRST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIRST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFixedPosition_FIRST})
-var sForm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForm, Members: &mForm, Type: smithy.ShapeTypeStructure, Ext: &eForm})
-var sForm_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eForm_appId})
-var sForm_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eForm_environmentName})
-var sForm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eForm_id})
-var sForm_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FormName, Type: smithy.ShapeTypeString, Ext: &eForm_name})
-var sForm_formActionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formActionType", ID: &iFormActionType, Members: &mFormActionType, Type: smithy.ShapeTypeEnum, Ext: &eForm_formActionType})
-var sForm_style = smithy.NewStaticSchema(smithy.StaticSchema{Member: "style", ID: &iFormStyle, Members: &mFormStyle, Type: smithy.ShapeTypeStructure, Ext: &eForm_style})
-var sForm_dataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataType", ID: &iFormDataTypeConfig, Members: &mFormDataTypeConfig, Type: smithy.ShapeTypeStructure, Ext: &eForm_dataType})
-var sForm_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_FieldsMap, Members: &m_FieldsMap, Type: smithy.ShapeTypeMap, Ext: &eForm_fields})
-var sForm_sectionalElements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sectionalElements", ID: &i_SectionalElementMap, Members: &m_SectionalElementMap, Type: smithy.ShapeTypeMap, Ext: &eForm_sectionalElements})
-var sForm_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eForm_schemaVersion})
-var sForm_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eForm_tags})
-var sForm_cta = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cta", ID: &iFormCTA, Members: &mFormCTA, Type: smithy.ShapeTypeStructure, Ext: &eForm_cta})
-var sForm_labelDecorator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "labelDecorator", ID: &i_LabelDecorator, Type: smithy.ShapeTypeString, Ext: &eForm_labelDecorator})
-var sFormActionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormActionType, Members: &mFormActionType, Type: smithy.ShapeTypeEnum, Ext: &eFormActionType})
-var sFormActionType_CREATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormActionType_CREATE})
-var sFormActionType_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormActionType_UPDATE})
-var sFormBindingElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormBindingElement, Members: &mFormBindingElement, Type: smithy.ShapeTypeStructure, Ext: &eFormBindingElement})
-var sFormBindingElement_element = smithy.NewStaticSchema(smithy.StaticSchema{Member: "element", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormBindingElement_element})
-var sFormBindingElement_property = smithy.NewStaticSchema(smithy.StaticSchema{Member: "property", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormBindingElement_property})
-var s_FormBindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormBindings, Members: &m_FormBindings, Type: smithy.ShapeTypeMap, Ext: &e_FormBindings})
-var s_FormBindings_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FormBindings_key})
-var s_FormBindings_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iFormBindingElement, Members: &mFormBindingElement, Type: smithy.ShapeTypeStructure, Ext: &e_FormBindings_value})
-var sFormButton = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormButton, Members: &mFormButton, Type: smithy.ShapeTypeStructure, Ext: &eFormButton})
-var sFormButton_excluded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "excluded", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFormButton_excluded})
-var sFormButton_children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "children", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormButton_children})
-var sFormButton_position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "position", ID: &iFieldPosition, Members: &mFieldPosition, Type: smithy.ShapeTypeUnion, Ext: &eFormButton_position})
-var sFormButtonsPosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormButtonsPosition, Members: &mFormButtonsPosition, Type: smithy.ShapeTypeEnum, Ext: &eFormButtonsPosition})
-var sFormButtonsPosition_TOP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormButtonsPosition_TOP})
-var sFormButtonsPosition_BOTTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOTTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormButtonsPosition_BOTTOM})
-var sFormButtonsPosition_TOP_AND_BOTTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOP_AND_BOTTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormButtonsPosition_TOP_AND_BOTTOM})
-var sFormCTA = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormCTA, Members: &mFormCTA, Type: smithy.ShapeTypeStructure, Ext: &eFormCTA})
-var sFormCTA_position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "position", ID: &iFormButtonsPosition, Members: &mFormButtonsPosition, Type: smithy.ShapeTypeEnum, Ext: &eFormCTA_position})
-var sFormCTA_clear = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clear", ID: &iFormButton, Members: &mFormButton, Type: smithy.ShapeTypeStructure, Ext: &eFormCTA_clear})
-var sFormCTA_cancel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancel", ID: &iFormButton, Members: &mFormButton, Type: smithy.ShapeTypeStructure, Ext: &eFormCTA_cancel})
-var sFormCTA_submit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submit", ID: &iFormButton, Members: &mFormButton, Type: smithy.ShapeTypeStructure, Ext: &eFormCTA_submit})
-var s_FormDataSourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormDataSourceType, Type: smithy.ShapeTypeString, Ext: &e_FormDataSourceType})
-var sFormDataTypeConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormDataTypeConfig, Members: &mFormDataTypeConfig, Type: smithy.ShapeTypeStructure, Ext: &eFormDataTypeConfig})
-var sFormDataTypeConfig_dataSourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSourceType", ID: &i_FormDataSourceType, Type: smithy.ShapeTypeString, Ext: &eFormDataTypeConfig_dataSourceType})
-var sFormDataTypeConfig_dataTypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataTypeName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormDataTypeConfig_dataTypeName})
-var s_FormInputBindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormInputBindingProperties, Members: &m_FormInputBindingProperties, Type: smithy.ShapeTypeMap, Ext: &e_FormInputBindingProperties})
-var s_FormInputBindingProperties_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FormInputBindingProperties_key})
-var s_FormInputBindingProperties_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iFormInputBindingPropertiesValue, Members: &mFormInputBindingPropertiesValue, Type: smithy.ShapeTypeStructure, Ext: &e_FormInputBindingProperties_value})
-var sFormInputBindingPropertiesValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormInputBindingPropertiesValue, Members: &mFormInputBindingPropertiesValue, Type: smithy.ShapeTypeStructure, Ext: &eFormInputBindingPropertiesValue})
-var sFormInputBindingPropertiesValue_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormInputBindingPropertiesValue_type})
-var sFormInputBindingPropertiesValue_bindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bindingProperties", ID: &iFormInputBindingPropertiesValueProperties, Members: &mFormInputBindingPropertiesValueProperties, Type: smithy.ShapeTypeStructure, Ext: &eFormInputBindingPropertiesValue_bindingProperties})
-var sFormInputBindingPropertiesValueProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormInputBindingPropertiesValueProperties, Members: &mFormInputBindingPropertiesValueProperties, Type: smithy.ShapeTypeStructure, Ext: &eFormInputBindingPropertiesValueProperties})
-var sFormInputBindingPropertiesValueProperties_model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "model", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormInputBindingPropertiesValueProperties_model})
-var sFormInputValueProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormInputValueProperty, Members: &mFormInputValueProperty, Type: smithy.ShapeTypeStructure, Ext: &eFormInputValueProperty})
-var sFormInputValueProperty_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormInputValueProperty_value})
-var sFormInputValueProperty_bindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bindingProperties", ID: &iFormInputValuePropertyBindingProperties, Members: &mFormInputValuePropertyBindingProperties, Type: smithy.ShapeTypeStructure, Ext: &eFormInputValueProperty_bindingProperties})
-var sFormInputValueProperty_concat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "concat", ID: &i_FormInputValuePropertyList, Members: &m_FormInputValuePropertyList, Type: smithy.ShapeTypeList, Ext: &eFormInputValueProperty_concat})
-var sFormInputValuePropertyBindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormInputValuePropertyBindingProperties, Members: &mFormInputValuePropertyBindingProperties, Type: smithy.ShapeTypeStructure, Ext: &eFormInputValuePropertyBindingProperties})
-var sFormInputValuePropertyBindingProperties_property = smithy.NewStaticSchema(smithy.StaticSchema{Member: "property", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormInputValuePropertyBindingProperties_property})
-var sFormInputValuePropertyBindingProperties_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormInputValuePropertyBindingProperties_field})
-var s_FormInputValuePropertyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormInputValuePropertyList, Members: &m_FormInputValuePropertyList, Type: smithy.ShapeTypeList, Ext: &e_FormInputValuePropertyList})
-var s_FormInputValuePropertyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFormInputValueProperty, Type: smithy.ShapeTypeStructure, Ext: &e_FormInputValuePropertyList_member})
-var s_FormList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormList, Members: &m_FormList, Type: smithy.ShapeTypeList, Ext: &e_FormList})
-var s_FormList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iForm, Members: &mForm, Type: smithy.ShapeTypeStructure, Ext: &e_FormList_member})
-var s_FormName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormName, Type: smithy.ShapeTypeString, Ext: &e_FormName})
-var sFormStyle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormStyle, Members: &mFormStyle, Type: smithy.ShapeTypeStructure, Ext: &eFormStyle})
-var sFormStyle_horizontalGap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "horizontalGap", ID: &iFormStyleConfig, Members: &mFormStyleConfig, Type: smithy.ShapeTypeUnion, Ext: &eFormStyle_horizontalGap})
-var sFormStyle_verticalGap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "verticalGap", ID: &iFormStyleConfig, Members: &mFormStyleConfig, Type: smithy.ShapeTypeUnion, Ext: &eFormStyle_verticalGap})
-var sFormStyle_outerPadding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outerPadding", ID: &iFormStyleConfig, Members: &mFormStyleConfig, Type: smithy.ShapeTypeUnion, Ext: &eFormStyle_outerPadding})
-var sFormStyleConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormStyleConfig, Members: &mFormStyleConfig, Type: smithy.ShapeTypeUnion, Ext: &eFormStyleConfig})
-var sFormStyleConfig_tokenReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenReference", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormStyleConfig_tokenReference})
-var sFormStyleConfig_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormStyleConfig_value})
-var sFormSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormSummary, Members: &mFormSummary, Type: smithy.ShapeTypeStructure, Ext: &eFormSummary})
-var sFormSummary_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormSummary_appId})
-var sFormSummary_dataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataType", ID: &iFormDataTypeConfig, Members: &mFormDataTypeConfig, Type: smithy.ShapeTypeStructure, Ext: &eFormSummary_dataType})
-var sFormSummary_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFormSummary_environmentName})
-var sFormSummary_formActionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formActionType", ID: &iFormActionType, Members: &mFormActionType, Type: smithy.ShapeTypeEnum, Ext: &eFormSummary_formActionType})
-var sFormSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eFormSummary_id})
-var sFormSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FormName, Type: smithy.ShapeTypeString, Ext: &eFormSummary_name})
-var s_FormSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormSummaryList, Members: &m_FormSummaryList, Type: smithy.ShapeTypeList, Ext: &e_FormSummaryList})
-var s_FormSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFormSummary, Members: &mFormSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FormSummaryList_member})
-var sGenericDataRelationshipType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenericDataRelationshipType, Members: &mGenericDataRelationshipType, Type: smithy.ShapeTypeEnum, Ext: &eGenericDataRelationshipType})
-var sGenericDataRelationshipType_HAS_MANY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HAS_MANY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGenericDataRelationshipType_HAS_MANY})
-var sGenericDataRelationshipType_HAS_ONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HAS_ONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGenericDataRelationshipType_HAS_ONE})
-var sGenericDataRelationshipType_BELONGS_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BELONGS_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGenericDataRelationshipType_BELONGS_TO})
-var sGraphQLRenderConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGraphQLRenderConfig, Members: &mGraphQLRenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eGraphQLRenderConfig})
-var sGraphQLRenderConfig_typesFilePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typesFilePath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGraphQLRenderConfig_typesFilePath})
-var sGraphQLRenderConfig_queriesFilePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queriesFilePath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGraphQLRenderConfig_queriesFilePath})
-var sGraphQLRenderConfig_mutationsFilePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mutationsFilePath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGraphQLRenderConfig_mutationsFilePath})
-var sGraphQLRenderConfig_subscriptionsFilePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionsFilePath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGraphQLRenderConfig_subscriptionsFilePath})
-var sGraphQLRenderConfig_fragmentsFilePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fragmentsFilePath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGraphQLRenderConfig_fragmentsFilePath})
-var s_IdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentifierList, Members: &m_IdentifierList, Type: smithy.ShapeTypeList, Ext: &e_IdentifierList})
-var s_IdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_IdentifierList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var sJSModule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJSModule, Members: &mJSModule, Type: smithy.ShapeTypeEnum, Ext: &eJSModule})
-var sJSModule_ES2020 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES2020", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJSModule_ES2020})
-var sJSModule_ESNEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ESNEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJSModule_ESNEXT})
-var sJSScript = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJSScript, Members: &mJSScript, Type: smithy.ShapeTypeEnum, Ext: &eJSScript})
-var sJSScript_JSX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJSScript_JSX})
-var sJSScript_TSX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TSX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJSScript_TSX})
-var sJSScript_JS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJSScript_JS})
-var sJSTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJSTarget, Members: &mJSTarget, Type: smithy.ShapeTypeEnum, Ext: &eJSTarget})
-var sJSTarget_ES2015 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES2015", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJSTarget_ES2015})
-var sJSTarget_ES2020 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES2020", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJSTarget_ES2020})
-var s_LabelDecorator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LabelDecorator, Type: smithy.ShapeTypeString, Ext: &e_LabelDecorator})
-var s_ListCodegenJobsLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListCodegenJobsLimit, Type: smithy.ShapeTypeInteger, Ext: &e_ListCodegenJobsLimit})
-var s_ListEntityLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListEntityLimit, Type: smithy.ShapeTypeInteger, Ext: &e_ListEntityLimit})
-var sMutationActionSetStateParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMutationActionSetStateParameter, Members: &mMutationActionSetStateParameter, Type: smithy.ShapeTypeStructure, Ext: &eMutationActionSetStateParameter})
-var sMutationActionSetStateParameter_componentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMutationActionSetStateParameter_componentName})
-var sMutationActionSetStateParameter_property = smithy.NewStaticSchema(smithy.StaticSchema{Member: "property", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMutationActionSetStateParameter_property})
-var sMutationActionSetStateParameter_set = smithy.NewStaticSchema(smithy.StaticSchema{Member: "set", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eMutationActionSetStateParameter_set})
-var sNoApiRenderConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoApiRenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eNoApiRenderConfig})
-var s_NumValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumValues, Members: &m_NumValues, Type: smithy.ShapeTypeList, Ext: &e_NumValues})
-var s_NumValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &e_NumValues_member})
-var s_OperandType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperandType, Type: smithy.ShapeTypeString, Ext: &e_OperandType})
-var sPredicate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredicate, Members: &mPredicate, Type: smithy.ShapeTypeStructure, Ext: &ePredicate})
-var sPredicate_or = smithy.NewStaticSchema(smithy.StaticSchema{Member: "or", ID: &i_PredicateList, Type: smithy.ShapeTypeList, Ext: &ePredicate_or})
-var sPredicate_and = smithy.NewStaticSchema(smithy.StaticSchema{Member: "and", ID: &i_PredicateList, Type: smithy.ShapeTypeList, Ext: &ePredicate_and})
-var sPredicate_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePredicate_field})
-var sPredicate_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePredicate_operator})
-var sPredicate_operand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operand", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePredicate_operand})
-var sPredicate_operandType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operandType", ID: &i_OperandType, Type: smithy.ShapeTypeString, Ext: &ePredicate_operandType})
-var s_PredicateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PredicateList, Members: &m_PredicateList, Type: smithy.ShapeTypeList, Ext: &e_PredicateList})
-var s_PredicateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPredicate, Members: &mPredicate, Type: smithy.ShapeTypeStructure, Ext: &e_PredicateList_member})
-var sPutMetadataFlagBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetadataFlagBody, Members: &mPutMetadataFlagBody, Type: smithy.ShapeTypeStructure, Ext: &ePutMetadataFlagBody})
-var sPutMetadataFlagBody_newValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutMetadataFlagBody_newValue})
-var s_ReactCodegenDependencies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReactCodegenDependencies, Members: &m_ReactCodegenDependencies, Type: smithy.ShapeTypeMap, Ext: &e_ReactCodegenDependencies})
-var s_ReactCodegenDependencies_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ReactCodegenDependencies_key})
-var s_ReactCodegenDependencies_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ReactCodegenDependencies_value})
-var sReactStartCodegenJobData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReactStartCodegenJobData, Members: &mReactStartCodegenJobData, Type: smithy.ShapeTypeStructure, Ext: &eReactStartCodegenJobData})
-var sReactStartCodegenJobData_module = smithy.NewStaticSchema(smithy.StaticSchema{Member: "module", ID: &iJSModule, Members: &mJSModule, Type: smithy.ShapeTypeEnum, Ext: &eReactStartCodegenJobData_module})
-var sReactStartCodegenJobData_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &iJSTarget, Members: &mJSTarget, Type: smithy.ShapeTypeEnum, Ext: &eReactStartCodegenJobData_target})
-var sReactStartCodegenJobData_script = smithy.NewStaticSchema(smithy.StaticSchema{Member: "script", ID: &iJSScript, Members: &mJSScript, Type: smithy.ShapeTypeEnum, Ext: &eReactStartCodegenJobData_script})
-var sReactStartCodegenJobData_renderTypeDeclarations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "renderTypeDeclarations", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReactStartCodegenJobData_renderTypeDeclarations})
-var sReactStartCodegenJobData_inlineSourceMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inlineSourceMap", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReactStartCodegenJobData_inlineSourceMap})
-var sReactStartCodegenJobData_apiConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiConfiguration", ID: &iApiConfiguration, Members: &mApiConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eReactStartCodegenJobData_apiConfiguration})
-var sReactStartCodegenJobData_dependencies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencies", ID: &i_ReactCodegenDependencies, Members: &m_ReactCodegenDependencies, Type: smithy.ShapeTypeMap, Ext: &eReactStartCodegenJobData_dependencies})
-var sRefreshTokenRequestBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshTokenRequestBody, Members: &mRefreshTokenRequestBody, Type: smithy.ShapeTypeStructure, Ext: &eRefreshTokenRequestBody})
-var sRefreshTokenRequestBody_token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "token", ID: &i_SensitiveString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eRefreshTokenRequestBody_token})
-var sRefreshTokenRequestBody_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_SensitiveString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eRefreshTokenRequestBody_clientId})
-var s_RelatedModelFieldsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelatedModelFieldsList, Members: &m_RelatedModelFieldsList, Type: smithy.ShapeTypeList, Ext: &e_RelatedModelFieldsList})
-var s_RelatedModelFieldsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RelatedModelFieldsList_member})
-var sResourceConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceConflictException, Members: &mResourceConflictException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eResourceConflictException})
-var sResourceConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceConflictException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sSectionalElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSectionalElement, Members: &mSectionalElement, Type: smithy.ShapeTypeStructure, Ext: &eSectionalElement})
-var sSectionalElement_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSectionalElement_type})
-var sSectionalElement_position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "position", ID: &iFieldPosition, Members: &mFieldPosition, Type: smithy.ShapeTypeUnion, Ext: &eSectionalElement_position})
-var sSectionalElement_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSectionalElement_text})
-var sSectionalElement_level = smithy.NewStaticSchema(smithy.StaticSchema{Member: "level", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSectionalElement_level})
-var sSectionalElement_orientation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "orientation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSectionalElement_orientation})
-var sSectionalElement_excluded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "excluded", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSectionalElement_excluded})
-var s_SectionalElementMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SectionalElementMap, Members: &m_SectionalElementMap, Type: smithy.ShapeTypeMap, Ext: &e_SectionalElementMap})
-var s_SectionalElementMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SectionalElementMap_key})
-var s_SectionalElementMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iSectionalElement, Members: &mSectionalElement, Type: smithy.ShapeTypeStructure, Ext: &e_SectionalElementMap_value})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sSortDirection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortDirection, Members: &mSortDirection, Type: smithy.ShapeTypeEnum, Ext: &eSortDirection})
-var sSortDirection_ASC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortDirection_ASC})
-var sSortDirection_DESC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortDirection_DESC})
-var sSortProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortProperty, Members: &mSortProperty, Type: smithy.ShapeTypeStructure, Ext: &eSortProperty})
-var sSortProperty_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSortProperty_field})
-var sSortProperty_direction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "direction", ID: &iSortDirection, Members: &mSortDirection, Type: smithy.ShapeTypeEnum, Ext: &eSortProperty_direction})
-var s_SortPropertyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SortPropertyList, Members: &m_SortPropertyList, Type: smithy.ShapeTypeList, Ext: &e_SortPropertyList})
-var s_SortPropertyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSortProperty, Members: &mSortProperty, Type: smithy.ShapeTypeStructure, Ext: &e_SortPropertyList_member})
-var sStartCodegenJobData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCodegenJobData, Members: &mStartCodegenJobData, Type: smithy.ShapeTypeStructure, Ext: &eStartCodegenJobData})
-var sStartCodegenJobData_renderConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "renderConfig", ID: &iCodegenJobRenderConfig, Members: &mCodegenJobRenderConfig, Type: smithy.ShapeTypeUnion, Ext: &eStartCodegenJobData_renderConfig})
-var sStartCodegenJobData_genericDataSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "genericDataSchema", ID: &iCodegenJobGenericDataSchema, Members: &mCodegenJobGenericDataSchema, Type: smithy.ShapeTypeStructure, Ext: &eStartCodegenJobData_genericDataSchema})
-var sStartCodegenJobData_autoGenerateForms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoGenerateForms", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartCodegenJobData_autoGenerateForms})
-var sStartCodegenJobData_features = smithy.NewStaticSchema(smithy.StaticSchema{Member: "features", ID: &iCodegenFeatureFlags, Members: &mCodegenFeatureFlags, Type: smithy.ShapeTypeStructure, Ext: &eStartCodegenJobData_features})
-var sStartCodegenJobData_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eStartCodegenJobData_tags})
-var sStorageAccessLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorageAccessLevel, Members: &mStorageAccessLevel, Type: smithy.ShapeTypeEnum, Ext: &eStorageAccessLevel})
-var sStorageAccessLevel_PUBLIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStorageAccessLevel_PUBLIC})
-var sStorageAccessLevel_PROTECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROTECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStorageAccessLevel_PROTECTED})
-var sStorageAccessLevel_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStorageAccessLevel_PRIVATE})
-var s_StrValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StrValues, Members: &m_StrValues, Type: smithy.ShapeTypeList, Ext: &e_StrValues})
-var s_StrValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StrValues_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTheme, Members: &mTheme, Type: smithy.ShapeTypeStructure, Ext: &eTheme})
-var sTheme_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTheme_appId})
-var sTheme_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTheme_environmentName})
-var sTheme_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eTheme_id})
-var sTheme_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ThemeName, Type: smithy.ShapeTypeString, Ext: &eTheme_name})
-var sTheme_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eTheme_createdAt})
-var sTheme_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eTheme_modifiedAt})
-var sTheme_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_ThemeValuesList, Members: &m_ThemeValuesList, Type: smithy.ShapeTypeList, Ext: &eTheme_values})
-var sTheme_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &i_ThemeValuesList, Members: &m_ThemeValuesList, Type: smithy.ShapeTypeList, Ext: &eTheme_overrides})
-var sTheme_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTheme_tags})
-var s_ThemeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThemeList, Members: &m_ThemeList, Type: smithy.ShapeTypeList, Ext: &e_ThemeList})
-var s_ThemeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTheme, Members: &mTheme, Type: smithy.ShapeTypeStructure, Ext: &e_ThemeList_member})
-var s_ThemeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThemeName, Type: smithy.ShapeTypeString, Ext: &e_ThemeName})
-var sThemeSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThemeSummary, Members: &mThemeSummary, Type: smithy.ShapeTypeStructure, Ext: &eThemeSummary})
-var sThemeSummary_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThemeSummary_appId})
-var sThemeSummary_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThemeSummary_environmentName})
-var sThemeSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eThemeSummary_id})
-var sThemeSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ThemeName, Type: smithy.ShapeTypeString, Ext: &eThemeSummary_name})
-var s_ThemeSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThemeSummaryList, Members: &m_ThemeSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ThemeSummaryList})
-var s_ThemeSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iThemeSummary, Members: &mThemeSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ThemeSummaryList_member})
-var sThemeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThemeValue, Members: &mThemeValue, Type: smithy.ShapeTypeStructure, Ext: &eThemeValue})
-var sThemeValue_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThemeValue_value})
-var sThemeValue_children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "children", ID: &i_ThemeValuesList, Type: smithy.ShapeTypeList, Ext: &eThemeValue_children})
-var sThemeValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThemeValues, Members: &mThemeValues, Type: smithy.ShapeTypeStructure, Ext: &eThemeValues})
-var sThemeValues_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThemeValues_key})
-var sThemeValues_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iThemeValue, Members: &mThemeValue, Type: smithy.ShapeTypeStructure, Ext: &eThemeValues_value})
-var s_ThemeValuesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThemeValuesList, Members: &m_ThemeValuesList, Type: smithy.ShapeTypeList, Ext: &e_ThemeValuesList})
-var s_ThemeValuesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iThemeValues, Members: &mThemeValues, Type: smithy.ShapeTypeStructure, Ext: &e_ThemeValuesList_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_TokenProviders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TokenProviders, Type: smithy.ShapeTypeString, Ext: &e_TokenProviders})
-var sUnauthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedException, Members: &mUnauthorizedException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedException})
-var sUnauthorizedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedException_message})
-var sUpdateComponentData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComponentData, Members: &mUpdateComponentData, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComponentData})
-var sUpdateComponentData_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentData_id})
-var sUpdateComponentData_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ComponentName, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentData_name})
-var sUpdateComponentData_sourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentData_sourceId})
-var sUpdateComponentData_componentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentType", ID: &i_ComponentType, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentData_componentType})
-var sUpdateComponentData_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_ComponentProperties, Members: &m_ComponentProperties, Type: smithy.ShapeTypeMap, Ext: &eUpdateComponentData_properties})
-var sUpdateComponentData_children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "children", ID: &i_ComponentChildList, Members: &m_ComponentChildList, Type: smithy.ShapeTypeList, Ext: &eUpdateComponentData_children})
-var sUpdateComponentData_variants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "variants", ID: &i_ComponentVariants, Members: &m_ComponentVariants, Type: smithy.ShapeTypeList, Ext: &eUpdateComponentData_variants})
-var sUpdateComponentData_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &i_ComponentOverrides, Members: &m_ComponentOverrides, Type: smithy.ShapeTypeMap, Ext: &eUpdateComponentData_overrides})
-var sUpdateComponentData_bindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bindingProperties", ID: &i_ComponentBindingProperties, Members: &m_ComponentBindingProperties, Type: smithy.ShapeTypeMap, Ext: &eUpdateComponentData_bindingProperties})
-var sUpdateComponentData_collectionProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionProperties", ID: &i_ComponentCollectionProperties, Members: &m_ComponentCollectionProperties, Type: smithy.ShapeTypeMap, Ext: &eUpdateComponentData_collectionProperties})
-var sUpdateComponentData_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_ComponentEvents, Members: &m_ComponentEvents, Type: smithy.ShapeTypeMap, Ext: &eUpdateComponentData_events})
-var sUpdateComponentData_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentData_schemaVersion})
-var sUpdateFormData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFormData, Members: &mUpdateFormData, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFormData})
-var sUpdateFormData_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FormName, Type: smithy.ShapeTypeString, Ext: &eUpdateFormData_name})
-var sUpdateFormData_dataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataType", ID: &iFormDataTypeConfig, Members: &mFormDataTypeConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFormData_dataType})
-var sUpdateFormData_formActionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formActionType", ID: &iFormActionType, Members: &mFormActionType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateFormData_formActionType})
-var sUpdateFormData_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_FieldsMap, Members: &m_FieldsMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateFormData_fields})
-var sUpdateFormData_style = smithy.NewStaticSchema(smithy.StaticSchema{Member: "style", ID: &iFormStyle, Members: &mFormStyle, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFormData_style})
-var sUpdateFormData_sectionalElements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sectionalElements", ID: &i_SectionalElementMap, Members: &m_SectionalElementMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateFormData_sectionalElements})
-var sUpdateFormData_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateFormData_schemaVersion})
-var sUpdateFormData_cta = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cta", ID: &iFormCTA, Members: &mFormCTA, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFormData_cta})
-var sUpdateFormData_labelDecorator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "labelDecorator", ID: &i_LabelDecorator, Type: smithy.ShapeTypeString, Ext: &eUpdateFormData_labelDecorator})
-var sUpdateThemeData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateThemeData, Members: &mUpdateThemeData, Type: smithy.ShapeTypeStructure, Ext: &eUpdateThemeData})
-var sUpdateThemeData_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eUpdateThemeData_id})
-var sUpdateThemeData_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ThemeName, Type: smithy.ShapeTypeString, Ext: &eUpdateThemeData_name})
-var sUpdateThemeData_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_ThemeValuesList, Members: &m_ThemeValuesList, Type: smithy.ShapeTypeList, Ext: &eUpdateThemeData_values})
-var sUpdateThemeData_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &i_ThemeValuesList, Members: &m_ThemeValuesList, Type: smithy.ShapeTypeList, Ext: &eUpdateThemeData_overrides})
-var s_Uuid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &e_Uuid})
-var s_ValidationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationsList, Members: &m_ValidationsList, Type: smithy.ShapeTypeList, Ext: &e_ValidationsList})
-var s_ValidationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFieldValidationConfiguration, Members: &mFieldValidationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationsList_member})
-var sValueMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValueMapping, Members: &mValueMapping, Type: smithy.ShapeTypeStructure, Ext: &eValueMapping})
-var sValueMapping_displayValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayValue", ID: &iFormInputValueProperty, Members: &mFormInputValueProperty, Type: smithy.ShapeTypeStructure, Ext: &eValueMapping_displayValue})
-var sValueMapping_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iFormInputValueProperty, Members: &mFormInputValueProperty, Type: smithy.ShapeTypeStructure, Ext: &eValueMapping_value})
-var s_ValueMappingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValueMappingList, Members: &m_ValueMappingList, Type: smithy.ShapeTypeList, Ext: &e_ValueMappingList})
-var s_ValueMappingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValueMapping, Members: &mValueMapping, Type: smithy.ShapeTypeStructure, Ext: &e_ValueMappingList_member})
-var sValueMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValueMappings, Members: &mValueMappings, Type: smithy.ShapeTypeStructure, Ext: &eValueMappings})
-var sValueMappings_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_ValueMappingList, Members: &m_ValueMappingList, Type: smithy.ShapeTypeList, Ext: &eValueMappings_values})
-var sValueMappings_bindingProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bindingProperties", ID: &i_FormInputBindingProperties, Members: &m_FormInputBindingProperties, Type: smithy.ShapeTypeMap, Ext: &eValueMappings_bindingProperties})
-var sCreateComponentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComponentRequest, Members: &mCreateComponentRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateComponentRequest})
-var sCreateComponentRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateComponentRequest_appId})
-var sCreateComponentRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateComponentRequest_environmentName})
-var sCreateComponentRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateComponentRequest_clientToken})
-var sCreateComponentRequest_componentToCreate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentToCreate", ID: &iCreateComponentData, Members: &mCreateComponentData, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eCreateComponentRequest_componentToCreate})
-var sCreateComponentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComponentResponse, Members: &mCreateComponentResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateComponentResponse})
-var sCreateComponentResponse_entity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entity", ID: &iComponent, Members: &mComponent, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eCreateComponentResponse_entity})
-var sCreateFormRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFormRequest, Members: &mCreateFormRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateFormRequest})
-var sCreateFormRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateFormRequest_appId})
-var sCreateFormRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateFormRequest_environmentName})
-var sCreateFormRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateFormRequest_clientToken})
-var sCreateFormRequest_formToCreate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formToCreate", ID: &iCreateFormData, Members: &mCreateFormData, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eCreateFormRequest_formToCreate})
-var sCreateFormResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFormResponse, Members: &mCreateFormResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateFormResponse})
-var sCreateFormResponse_entity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entity", ID: &iForm, Members: &mForm, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eCreateFormResponse_entity})
-var sCreateThemeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateThemeRequest, Members: &mCreateThemeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateThemeRequest})
-var sCreateThemeRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateThemeRequest_appId})
-var sCreateThemeRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateThemeRequest_environmentName})
-var sCreateThemeRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateThemeRequest_clientToken})
-var sCreateThemeRequest_themeToCreate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "themeToCreate", ID: &iCreateThemeData, Members: &mCreateThemeData, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eCreateThemeRequest_themeToCreate})
-var sCreateThemeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateThemeResponse, Members: &mCreateThemeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateThemeResponse})
-var sCreateThemeResponse_entity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entity", ID: &iTheme, Members: &mTheme, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eCreateThemeResponse_entity})
-var sDeleteComponentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteComponentRequest, Members: &mDeleteComponentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteComponentRequest})
-var sDeleteComponentRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteComponentRequest_appId})
-var sDeleteComponentRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteComponentRequest_environmentName})
-var sDeleteComponentRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteComponentRequest_id})
-var sDeleteFormRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFormRequest, Members: &mDeleteFormRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFormRequest})
-var sDeleteFormRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteFormRequest_appId})
-var sDeleteFormRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteFormRequest_environmentName})
-var sDeleteFormRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteFormRequest_id})
-var sDeleteThemeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteThemeRequest, Members: &mDeleteThemeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteThemeRequest})
-var sDeleteThemeRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteThemeRequest_appId})
-var sDeleteThemeRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteThemeRequest_environmentName})
-var sDeleteThemeRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteThemeRequest_id})
-var sExchangeCodeForTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExchangeCodeForTokenRequest, Members: &mExchangeCodeForTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eExchangeCodeForTokenRequest})
-var sExchangeCodeForTokenRequest_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &i_TokenProviders, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eExchangeCodeForTokenRequest_provider})
-var sExchangeCodeForTokenRequest_request = smithy.NewStaticSchema(smithy.StaticSchema{Member: "request", ID: &iExchangeCodeForTokenRequestBody, Members: &mExchangeCodeForTokenRequestBody, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eExchangeCodeForTokenRequest_request})
-var sExchangeCodeForTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExchangeCodeForTokenResponse, Members: &mExchangeCodeForTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eExchangeCodeForTokenResponse})
-var sExchangeCodeForTokenResponse_accessToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessToken", ID: &i_SensitiveString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eExchangeCodeForTokenResponse_accessToken})
-var sExchangeCodeForTokenResponse_expiresIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresIn", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eExchangeCodeForTokenResponse_expiresIn})
-var sExchangeCodeForTokenResponse_refreshToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "refreshToken", ID: &i_SensitiveString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eExchangeCodeForTokenResponse_refreshToken})
-var sExportComponentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportComponentsRequest, Members: &mExportComponentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eExportComponentsRequest})
-var sExportComponentsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eExportComponentsRequest_appId})
-var sExportComponentsRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eExportComponentsRequest_environmentName})
-var sExportComponentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eExportComponentsRequest_nextToken})
-var sExportComponentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportComponentsResponse, Members: &mExportComponentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eExportComponentsResponse})
-var sExportComponentsResponse_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_ComponentList, Members: &m_ComponentList, Type: smithy.ShapeTypeList, Ext: &eExportComponentsResponse_entities})
-var sExportComponentsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExportComponentsResponse_nextToken})
-var sExportFormsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportFormsRequest, Members: &mExportFormsRequest, Type: smithy.ShapeTypeStructure, Ext: &eExportFormsRequest})
-var sExportFormsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eExportFormsRequest_appId})
-var sExportFormsRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eExportFormsRequest_environmentName})
-var sExportFormsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eExportFormsRequest_nextToken})
-var sExportFormsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportFormsResponse, Members: &mExportFormsResponse, Type: smithy.ShapeTypeStructure, Ext: &eExportFormsResponse})
-var sExportFormsResponse_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_FormList, Members: &m_FormList, Type: smithy.ShapeTypeList, Ext: &eExportFormsResponse_entities})
-var sExportFormsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExportFormsResponse_nextToken})
-var sExportThemesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportThemesRequest, Members: &mExportThemesRequest, Type: smithy.ShapeTypeStructure, Ext: &eExportThemesRequest})
-var sExportThemesRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eExportThemesRequest_appId})
-var sExportThemesRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eExportThemesRequest_environmentName})
-var sExportThemesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eExportThemesRequest_nextToken})
-var sExportThemesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportThemesResponse, Members: &mExportThemesResponse, Type: smithy.ShapeTypeStructure, Ext: &eExportThemesResponse})
-var sExportThemesResponse_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_ThemeList, Members: &m_ThemeList, Type: smithy.ShapeTypeList, Ext: &eExportThemesResponse_entities})
-var sExportThemesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExportThemesResponse_nextToken})
-var sGetCodegenJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCodegenJobRequest, Members: &mGetCodegenJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCodegenJobRequest})
-var sGetCodegenJobRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetCodegenJobRequest_appId})
-var sGetCodegenJobRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetCodegenJobRequest_environmentName})
-var sGetCodegenJobRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetCodegenJobRequest_id})
-var sGetCodegenJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCodegenJobResponse, Members: &mGetCodegenJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCodegenJobResponse})
-var sGetCodegenJobResponse_job = smithy.NewStaticSchema(smithy.StaticSchema{Member: "job", ID: &iCodegenJob, Members: &mCodegenJob, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eGetCodegenJobResponse_job})
-var sGetComponentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComponentRequest, Members: &mGetComponentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetComponentRequest})
-var sGetComponentRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetComponentRequest_appId})
-var sGetComponentRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetComponentRequest_environmentName})
-var sGetComponentRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetComponentRequest_id})
-var sGetComponentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComponentResponse, Members: &mGetComponentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetComponentResponse})
-var sGetComponentResponse_component = smithy.NewStaticSchema(smithy.StaticSchema{Member: "component", ID: &iComponent, Members: &mComponent, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eGetComponentResponse_component})
-var sGetFormRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFormRequest, Members: &mGetFormRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFormRequest})
-var sGetFormRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetFormRequest_appId})
-var sGetFormRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetFormRequest_environmentName})
-var sGetFormRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetFormRequest_id})
-var sGetFormResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFormResponse, Members: &mGetFormResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFormResponse})
-var sGetFormResponse_form = smithy.NewStaticSchema(smithy.StaticSchema{Member: "form", ID: &iForm, Members: &mForm, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eGetFormResponse_form})
-var sGetMetadataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetadataRequest, Members: &mGetMetadataRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMetadataRequest})
-var sGetMetadataRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetMetadataRequest_appId})
-var sGetMetadataRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetMetadataRequest_environmentName})
-var sGetMetadataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetadataResponse, Members: &mGetMetadataResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMetadataResponse})
-var sGetMetadataResponse_features = smithy.NewStaticSchema(smithy.StaticSchema{Member: "features", ID: &i_FeaturesMap, Members: &m_FeaturesMap, Type: smithy.ShapeTypeMap, Ext: &eGetMetadataResponse_features})
-var sGetThemeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetThemeRequest, Members: &mGetThemeRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetThemeRequest})
-var sGetThemeRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetThemeRequest_appId})
-var sGetThemeRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetThemeRequest_environmentName})
-var sGetThemeRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetThemeRequest_id})
-var sGetThemeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetThemeResponse, Members: &mGetThemeResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetThemeResponse})
-var sGetThemeResponse_theme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "theme", ID: &iTheme, Members: &mTheme, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eGetThemeResponse_theme})
-var sListCodegenJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCodegenJobsRequest, Members: &mListCodegenJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCodegenJobsRequest})
-var sListCodegenJobsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListCodegenJobsRequest_appId})
-var sListCodegenJobsRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListCodegenJobsRequest_environmentName})
-var sListCodegenJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListCodegenJobsRequest_nextToken})
-var sListCodegenJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListCodegenJobsLimit, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListCodegenJobsRequest_maxResults})
-var sListCodegenJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCodegenJobsResponse, Members: &mListCodegenJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCodegenJobsResponse})
-var sListCodegenJobsResponse_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_CodegenJobSummaryList, Members: &m_CodegenJobSummaryList, Type: smithy.ShapeTypeList, Ext: &eListCodegenJobsResponse_entities})
-var sListCodegenJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListCodegenJobsResponse_nextToken})
-var sListComponentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponentsRequest, Members: &mListComponentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListComponentsRequest})
-var sListComponentsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListComponentsRequest_appId})
-var sListComponentsRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListComponentsRequest_environmentName})
-var sListComponentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListComponentsRequest_nextToken})
-var sListComponentsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListEntityLimit, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListComponentsRequest_maxResults})
-var sListComponentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponentsResponse, Members: &mListComponentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListComponentsResponse})
-var sListComponentsResponse_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_ComponentSummaryList, Members: &m_ComponentSummaryList, Type: smithy.ShapeTypeList, Ext: &eListComponentsResponse_entities})
-var sListComponentsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListComponentsResponse_nextToken})
-var sListFormsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFormsRequest, Members: &mListFormsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFormsRequest})
-var sListFormsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListFormsRequest_appId})
-var sListFormsRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListFormsRequest_environmentName})
-var sListFormsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListFormsRequest_nextToken})
-var sListFormsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListEntityLimit, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListFormsRequest_maxResults})
-var sListFormsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFormsResponse, Members: &mListFormsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFormsResponse})
-var sListFormsResponse_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_FormSummaryList, Members: &m_FormSummaryList, Type: smithy.ShapeTypeList, Ext: &eListFormsResponse_entities})
-var sListFormsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListFormsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sListThemesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListThemesRequest, Members: &mListThemesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListThemesRequest})
-var sListThemesRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListThemesRequest_appId})
-var sListThemesRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListThemesRequest_environmentName})
-var sListThemesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListThemesRequest_nextToken})
-var sListThemesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListEntityLimit, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListThemesRequest_maxResults})
-var sListThemesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListThemesResponse, Members: &mListThemesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListThemesResponse})
-var sListThemesResponse_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_ThemeSummaryList, Members: &m_ThemeSummaryList, Type: smithy.ShapeTypeList, Ext: &eListThemesResponse_entities})
-var sListThemesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListThemesResponse_nextToken})
-var sPutMetadataFlagRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetadataFlagRequest, Members: &mPutMetadataFlagRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutMetadataFlagRequest})
-var sPutMetadataFlagRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &ePutMetadataFlagRequest_appId})
-var sPutMetadataFlagRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &ePutMetadataFlagRequest_environmentName})
-var sPutMetadataFlagRequest_featureName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "featureName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &ePutMetadataFlagRequest_featureName})
-var sPutMetadataFlagRequest_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &iPutMetadataFlagBody, Members: &mPutMetadataFlagBody, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &ePutMetadataFlagRequest_body})
-var sRefreshTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshTokenRequest, Members: &mRefreshTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eRefreshTokenRequest})
-var sRefreshTokenRequest_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &i_TokenProviders, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eRefreshTokenRequest_provider})
-var sRefreshTokenRequest_refreshTokenBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "refreshTokenBody", ID: &iRefreshTokenRequestBody, Members: &mRefreshTokenRequestBody, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eRefreshTokenRequest_refreshTokenBody})
-var sRefreshTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshTokenResponse, Members: &mRefreshTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eRefreshTokenResponse})
-var sRefreshTokenResponse_accessToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessToken", ID: &i_SensitiveString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eRefreshTokenResponse_accessToken})
-var sRefreshTokenResponse_expiresIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresIn", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRefreshTokenResponse_expiresIn})
-var sStartCodegenJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCodegenJobRequest, Members: &mStartCodegenJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartCodegenJobRequest})
-var sStartCodegenJobRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eStartCodegenJobRequest_appId})
-var sStartCodegenJobRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eStartCodegenJobRequest_environmentName})
-var sStartCodegenJobRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eStartCodegenJobRequest_clientToken})
-var sStartCodegenJobRequest_codegenJobToCreate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codegenJobToCreate", ID: &iStartCodegenJobData, Members: &mStartCodegenJobData, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eStartCodegenJobRequest_codegenJobToCreate})
-var sStartCodegenJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCodegenJobResponse, Members: &mStartCodegenJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartCodegenJobResponse})
-var sStartCodegenJobResponse_entity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entity", ID: &iCodegenJob, Members: &mCodegenJob, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eStartCodegenJobResponse_entity})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t43, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateComponentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComponentRequest, Members: &mUpdateComponentRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComponentRequest})
-var sUpdateComponentRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentRequest_appId})
-var sUpdateComponentRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentRequest_environmentName})
-var sUpdateComponentRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentRequest_id})
-var sUpdateComponentRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentRequest_clientToken})
-var sUpdateComponentRequest_updatedComponent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedComponent", ID: &iUpdateComponentData, Members: &mUpdateComponentData, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComponentRequest_updatedComponent})
-var sUpdateComponentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComponentResponse, Members: &mUpdateComponentResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComponentResponse})
-var sUpdateComponentResponse_entity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entity", ID: &iComponent, Members: &mComponent, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComponentResponse_entity})
-var sUpdateFormRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFormRequest, Members: &mUpdateFormRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFormRequest})
-var sUpdateFormRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateFormRequest_appId})
-var sUpdateFormRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateFormRequest_environmentName})
-var sUpdateFormRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateFormRequest_id})
-var sUpdateFormRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateFormRequest_clientToken})
-var sUpdateFormRequest_updatedForm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedForm", ID: &iUpdateFormData, Members: &mUpdateFormData, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFormRequest_updatedForm})
-var sUpdateFormResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFormResponse, Members: &mUpdateFormResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFormResponse})
-var sUpdateFormResponse_entity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entity", ID: &iForm, Members: &mForm, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFormResponse_entity})
-var sUpdateThemeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateThemeRequest, Members: &mUpdateThemeRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateThemeRequest})
-var sUpdateThemeRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateThemeRequest_appId})
-var sUpdateThemeRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &pString, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateThemeRequest_environmentName})
-var sUpdateThemeRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Uuid, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateThemeRequest_id})
-var sUpdateThemeRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateThemeRequest_clientToken})
-var sUpdateThemeRequest_updatedTheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedTheme", ID: &iUpdateThemeData, Members: &mUpdateThemeData, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eUpdateThemeRequest_updatedTheme})
-var sUpdateThemeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateThemeResponse, Members: &mUpdateThemeResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateThemeResponse})
-var sUpdateThemeResponse_entity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entity", ID: &iTheme, Members: &mTheme, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eUpdateThemeResponse_entity})
+var s8j8c = s(&i8j8c, nil, &t1, kO, &e8j8c)
+var sc1C2 = s(&ic1C2, nil, &t2, kO, &ec1C2)
+var seCHP = s(&ieCHP, nil, &t3, kO, &eeCHP)
+var spuLL = s(&ipuLL, nil, &t4, kO, &epuLL)
+var sizan = s(&iizan, nil, &t5, kO, &eizan)
+var sN02m = s(&iN02m, nil, &t6, kO, &eN02m)
+var sxa2t = s(&ixa2t, nil, &t7, kO, &exa2t)
+var s80CA = s(&i80CA, nil, &t8, kO, &e80CA)
+var sTqDC = s(&iTqDC, nil, &t9, kO, &eTqDC)
+var sFpFQ = s(&iFpFQ, nil, &t10, kO, &eFpFQ)
+var sG0WQ = s(&iG0WQ, nil, &t11, kO, &eG0WQ)
+var sS9hc = s(&iS9hc, nil, &t12, kO, &eS9hc)
+var shSoa = s(&ihSoa, nil, &t13, kO, &ehSoa)
+var syhNy = s(&iyhNy, nil, &t14, kO, &eyhNy)
+var sN84K = s(&iN84K, nil, &t15, kO, &eN84K)
+var sTwYW = s(&iTwYW, nil, &t16, kO, &eTwYW)
+var svXi3 = s(&ivXi3, nil, &t17, kO, &evXi3)
+var sTK6q = s(&iTK6q, nil, &t18, kO, &eTK6q)
+var sM9Sf = s(&iM9Sf, nil, &t19, kO, &eM9Sf)
+var skmeU = s(&ikmeU, nil, &t20, kO, &ekmeU)
+var sOXxX = s(&iOXxX, nil, &t21, kO, &eOXxX)
+var sQzDv = s(&iQzDv, nil, &t22, kO, &eQzDv)
+var s7BVc = s(&i7BVc, nil, &t23, kO, &e7BVc)
+var sTF9d = s(&iTF9d, nil, &t24, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t25, kO, &edZFM)
+var sOjdS = s(&iOjdS, nil, &t26, kO, &eOjdS)
+var srV62 = s(&irV62, nil, &t27, kO, &erV62)
+var s5Ft5 = s(&i5Ft5, nil, &t28, kO, &e5Ft5)
+var sWRKK = s(&iWRKK, nil, nil, kV, &eWRKK)
+var s1D09 = s(&i1D09, &m1D09, nil, kT, &e1D09)
+var s0eoi = f("type", &ie3az, &me3az, nil, kT, &e0eoi)
+var sjiuu = f("url", &ie3az, &me3az, nil, kT, &ejiuu)
+var sIEaX = f("anchor", &ie3az, &me3az, nil, kT, &eIEaX)
+var sVm5M = f("target", &ie3az, &me3az, nil, kT, &eVm5M)
+var sO3UO = f("global", &ie3az, &me3az, nil, kT, &eO3UO)
+var skACR = f("model", &pString, nil, nil, ks, &ekACR)
+var stZ60 = f("id", &ie3az, &me3az, nil, kT, &etZ60)
+var s2jxS = f("fields", &i9rES, &m9rES, nil, kM, &e2jxS)
+var sPJSX = f("state", &iSKpq, &mSKpq, nil, kT, &ePJSX)
+var spY5r = s(&ipY5r, &mpY5r, nil, kU, &epY5r)
+var sAPt3 = f("graphQLConfig", &iLNV1, &mLNV1, nil, kT, &eAPt3)
+var syoH2 = f("dataStoreConfig", &isonX, nil, nil, kT, &eyoH2)
+var sJXu0 = f("noApiConfig", &ie4iu, nil, nil, kT, &eJXu0)
+var sXcEn = s(&iXcEn, nil, nil, ks, &eXcEn)
+var sXdZ2 = s(&iXdZ2, &mXdZ2, nil, kL, &eXdZ2)
+var suqKD = f("member", &pString, nil, nil, ks, &euqKD)
+var s3QBZ = s(&i3QBZ, &m3QBZ, nil, kL, &e3QBZ)
+var sULIM = f("member", &iV2xV, &mV2xV, nil, kT, &eULIM)
+var sV2xV = s(&iV2xV, &mV2xV, nil, kT, &eV2xV)
+var s3unw = f("name", &pString, nil, nil, ks, &e3unw)
+var s1uUt = f("supportedVersion", &pString, nil, nil, ks, &e1uUt)
+var spv75 = f("isSemVer", &pBoolean, nil, nil, kz, &epv75)
+var salNs = f("reason", &pString, nil, nil, ks, &ealNs)
+var stxHa = s(&itxHa, &mtxHa, nil, kT, &etxHa)
+var s555B = f("isRelationshipSupported", &pBoolean, nil, nil, kz, &e555B)
+var sVII4 = f("isNonModelSupported", &pBoolean, nil, nil, kz, &eVII4)
+var sCNsm = s(&iCNsm, &mCNsm, nil, kT, &eCNsm)
+var shv8k = f("values", &iCjeM, &mCjeM, nil, kL, &ehv8k)
+var soaSy = s(&ioaSy, &moaSy, nil, kM, &eoaSy)
+var s2w1Z = f("key", &pString, nil, nil, ks, &e2w1Z)
+var s6lIa = f("value", &iCNsm, &mCNsm, nil, kT, &e6lIa)
+var sCjeM = s(&iCjeM, &mCjeM, nil, kL, &eCjeM)
+var sV8C0 = f("member", &pString, nil, nil, ks, &eV8C0)
+var srU4g = s(&irU4g, &mrU4g, nil, kT, &erU4g)
+var sBdAI = f("dataType", &iuc5C, &muc5C, nil, ke, &eBdAI)
+var srJJ5 = f("dataTypeValue", &pString, nil, nil, ks, &erJJ5)
+var sD7jH = f("required", &pBoolean, nil, nil, kz, &eD7jH)
+var s2keF = f("readOnly", &pBoolean, nil, nil, kz, &e2keF)
+var sQMV2 = f("isArray", &pBoolean, nil, nil, kz, &eQMV2)
+var shA8Y = f("relationship", &iQev7, &mQev7, nil, kT, &ehA8Y)
+var suc5C = s(&iuc5C, &muc5C, nil, ke, &euc5C)
+var s6bT7 = f("ID", &pUnit, nil, nil, kT, &e6bT7)
+var sKbSP = f("STRING", &pUnit, nil, nil, kT, &eKbSP)
+var ssS8v = f("INT", &pUnit, nil, nil, kT, &esS8v)
+var sHQcH = f("FLOAT", &pUnit, nil, nil, kT, &eHQcH)
+var srDM7 = f("AWS_DATE", &pUnit, nil, nil, kT, &erDM7)
+var sHSwv = f("AWS_TIME", &pUnit, nil, nil, kT, &eHSwv)
+var sUfwL = f("AWS_DATE_TIME", &pUnit, nil, nil, kT, &eUfwL)
+var svoJQ = f("AWS_TIMESTAMP", &pUnit, nil, nil, kT, &evoJQ)
+var sjVPQ = f("AWS_EMAIL", &pUnit, nil, nil, kT, &ejVPQ)
+var s2HDF = f("AWS_URL", &pUnit, nil, nil, kT, &e2HDF)
+var s9dyJ = f("AWS_IP_ADDRESS", &pUnit, nil, nil, kT, &e9dyJ)
+var sr7xr = f("BOOLEAN", &pUnit, nil, nil, kT, &er7xr)
+var sXLX3 = f("AWS_JSON", &pUnit, nil, nil, kT, &eXLX3)
+var s8JgR = f("AWS_PHONE", &pUnit, nil, nil, kT, &e8JgR)
+var sn9Ng = f("ENUM", &pUnit, nil, nil, kT, &en9Ng)
+var slZHw = f("MODEL", &pUnit, nil, nil, kT, &elZHw)
+var sO98I = f("NON_MODEL", &pUnit, nil, nil, kT, &eO98I)
+var sw1Z5 = s(&iw1Z5, &mw1Z5, nil, kM, &ew1Z5)
+var s4muR = f("key", &pString, nil, nil, ks, &e4muR)
+var sLo93 = f("value", &irU4g, &mrU4g, nil, kT, &eLo93)
+var sggc8 = s(&iggc8, &mggc8, nil, kT, &eggc8)
+var s5Hw4 = f("fields", &iw1Z5, &mw1Z5, nil, kM, &e5Hw4)
+var s4CRx = f("isJoinTable", &pBoolean, nil, nil, kz, &e4CRx)
+var s38eV = f("primaryKeys", &ixYFH, &mxYFH, nil, kL, &e38eV)
+var s5PkH = s(&i5PkH, &m5PkH, nil, kM, &e5PkH)
+var syQ0c = f("key", &pString, nil, nil, ks, &eyQ0c)
+var stQHH = f("value", &iggc8, &mggc8, nil, kT, &etQHH)
+var sWIIx = s(&iWIIx, &mWIIx, nil, kT, &eWIIx)
+var sZFSC = f("fields", &ihlyC, &mhlyC, nil, kM, &eZFSC)
+var shlyC = s(&ihlyC, &mhlyC, nil, kM, &ehlyC)
+var s8AQ0 = f("key", &pString, nil, nil, ks, &e8AQ0)
+var sLNW5 = f("value", &irU4g, &mrU4g, nil, kT, &eLNW5)
+var sbmXu = s(&ibmXu, &mbmXu, nil, kM, &ebmXu)
+var sZgL0 = f("key", &pString, nil, nil, ks, &eZgL0)
+var sa2Ob = f("value", &iWIIx, &mWIIx, nil, kT, &ea2Ob)
+var sQev7 = s(&iQev7, &mQev7, nil, kT, &eQev7)
+var sEztI = f("type", &iX8VQ, &mX8VQ, nil, ke, &eEztI)
+var suw5H = f("relatedModelName", &pString, nil, nil, ks, &euw5H)
+var s9lg5 = f("relatedModelFields", &iBlNj, &mBlNj, nil, kL, &e9lg5)
+var sBTWC = f("canUnlinkAssociatedModel", &pBoolean, nil, nil, kz, &eBTWC)
+var s6ODY = f("relatedJoinFieldName", &pString, nil, nil, ks, &e6ODY)
+var sH3jr = f("relatedJoinTableName", &pString, nil, nil, ks, &eH3jr)
+var shw6a = f("belongsToFieldOnRelatedModel", &pString, nil, nil, ks, &ehw6a)
+var sOOkX = f("associatedFields", &iXdZ2, &mXdZ2, nil, kL, &eOOkX)
+var s4Mb2 = f("isHasManyIndex", &pBoolean, nil, nil, kz, &e4Mb2)
+var s9clq = s(&i9clq, &m9clq, nil, kT, &e9clq)
+var svVBR = f("id", &iSyfD, nil, nil, ks, &evVBR)
+var s4L16 = f("appId", &iXcEn, nil, nil, ks, &e4L16)
+var sbW38 = f("environmentName", &pString, nil, nil, ks, &ebW38)
+var sWaoG = f("renderConfig", &iysiQ, &mysiQ, nil, kU, &eWaoG)
+var slD0W = f("genericDataSchema", &iEvsO, &mEvsO, nil, kT, &elD0W)
+var sqilZ = f("autoGenerateForms", &pBoolean, nil, nil, kz, &eqilZ)
+var swd0m = f("features", &itxHa, &mtxHa, nil, kT, &ewd0m)
+var sG38I = f("status", &i2PAa, &m2PAa, nil, ke, &eG38I)
+var s7Wyc = f("statusMessage", &pString, nil, nil, ks, &e7Wyc)
+var sv941 = f("asset", &iVBkj, &mVBkj, nil, kT, &ev941)
+var shHEI = f("tags", &ioKcR, &moKcR, nil, kM, &ehHEI)
+var sTVvr = f("createdAt", &pTimestamp, nil, &t29, kt, &eTVvr)
+var sUIzI = f("modifiedAt", &pTimestamp, nil, &t29, kt, &eUIzI)
+var sFcOG = f("dependencies", &i3QBZ, &m3QBZ, nil, kL, &eFcOG)
+var sVBkj = s(&iVBkj, &mVBkj, nil, kT, &eVBkj)
+var sMo4W = f("downloadUrl", &pString, nil, nil, ks, &eMo4W)
+var sEvsO = s(&iEvsO, &mEvsO, nil, kT, &eEvsO)
+var sfVBX = f("dataSourceType", &ikwC4, &mkwC4, nil, ke, &efVBX)
+var s6R4o = f("models", &i5PkH, &m5PkH, nil, kM, &e6R4o)
+var s5KCI = f("enums", &ioaSy, &moaSy, nil, kM, &e5KCI)
+var suCVp = f("nonModels", &ibmXu, &mbmXu, nil, kM, &euCVp)
+var skwC4 = s(&ikwC4, &mkwC4, nil, ke, &ekwC4)
+var sPC2N = f("DATA_STORE", &pUnit, nil, nil, kT, &ePC2N)
+var sysiQ = s(&iysiQ, &mysiQ, nil, kU, &eysiQ)
+var sLLHb = f("react", &i814T, &m814T, nil, kT, &eLLHb)
+var s2PAa = s(&i2PAa, &m2PAa, nil, ke, &e2PAa)
+var sowPd = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eowPd)
+var sVWuN = f("FAILED", &pUnit, nil, nil, kT, &eVWuN)
+var s9j23 = f("SUCCEEDED", &pUnit, nil, nil, kT, &e9j23)
+var smbJf = s(&imbJf, &mmbJf, nil, kT, &embJf)
+var siwpD = f("appId", &iXcEn, nil, nil, ks, &eiwpD)
+var svEcm = f("environmentName", &pString, nil, nil, ks, &evEcm)
+var sizP1 = f("id", &iSyfD, nil, nil, ks, &eizP1)
+var s8sYu = f("createdAt", &pTimestamp, nil, &t29, kt, &e8sYu)
+var syGth = f("modifiedAt", &pTimestamp, nil, &t29, kt, &eyGth)
+var sCTzq = s(&iCTzq, &mCTzq, nil, kL, &eCTzq)
+var sBtwa = f("member", &imbJf, &mmbJf, nil, kT, &eBtwa)
+var sxYFH = s(&ixYFH, &mxYFH, nil, kL, &exYFH)
+var sVp6d = f("member", &pString, nil, nil, ks, &eVp6d)
+var sJOxw = s(&iJOxw, &mJOxw, nil, kT, &eJOxw)
+var saphR = f("appId", &pString, nil, nil, ks, &eaphR)
+var sAPny = f("environmentName", &pString, nil, nil, ks, &eAPny)
+var slSEw = f("sourceId", &pString, nil, nil, ks, &elSEw)
+var sb8sx = f("id", &iSyfD, nil, nil, ks, &eb8sx)
+var sxrRa = f("name", &ihWiB, nil, nil, ks, &exrRa)
+var sUfya = f("componentType", &ik1nb, nil, nil, ks, &eUfya)
+var sLDOt = f("properties", &i9rES, &m9rES, nil, kM, &eLDOt)
+var swM6A = f("children", &i065V, &m065V, nil, kL, &ewM6A)
+var sDE2s = f("variants", &isjeS, &msjeS, nil, kL, &eDE2s)
+var sUhcG = f("overrides", &ixQ4I, &mxQ4I, nil, kM, &eUhcG)
+var sGCyP = f("bindingProperties", &ipuqd, &mpuqd, nil, kM, &eGCyP)
+var sGvvK = f("collectionProperties", &iFR7o, &mFR7o, nil, kM, &eGvvK)
+var skgjR = f("createdAt", &pTimestamp, nil, &t29, kt, &ekgjR)
+var sGfbH = f("modifiedAt", &pTimestamp, nil, &t29, kt, &eGfbH)
+var sFvua = f("tags", &ioKcR, &moKcR, nil, kM, &eFvua)
+var sWr7D = f("events", &itQwt, &mtQwt, nil, kM, &eWr7D)
+var s8hLg = f("schemaVersion", &pString, nil, nil, ks, &e8hLg)
+var spuqd = s(&ipuqd, &mpuqd, nil, kM, &epuqd)
+var suzfq = f("key", &pString, nil, nil, ks, &euzfq)
+var sbhPT = f("value", &iA761, &mA761, nil, kT, &ebhPT)
+var sA761 = s(&iA761, &mA761, nil, kT, &eA761)
+var sfoRk = f("type", &pString, nil, nil, ks, &efoRk)
+var sLeS2 = f("bindingProperties", &iGT8Z, &mGT8Z, nil, kT, &eLeS2)
+var skvjM = f("defaultValue", &pString, nil, nil, ks, &ekvjM)
+var sGT8Z = s(&iGT8Z, &mGT8Z, nil, kT, &eGT8Z)
+var skQTA = f("model", &pString, nil, nil, ks, &ekQTA)
+var sFJjJ = f("field", &pString, nil, nil, ks, &eFJjJ)
+var s7BHD = f("predicates", &ijGnn, &mjGnn, nil, kL, &e7BHD)
+var sDZny = f("userAttribute", &pString, nil, nil, ks, &eDZny)
+var sYldE = f("bucket", &pString, nil, nil, ks, &eYldE)
+var sEeep = f("key", &pString, nil, nil, ks, &eEeep)
+var s6plc = f("defaultValue", &pString, nil, nil, ks, &e6plc)
+var s5nop = f("slotName", &pString, nil, nil, ks, &e5nop)
+var st7SC = s(&it7SC, &mt7SC, nil, kT, &et7SC)
+var sNcKa = f("componentType", &pString, nil, nil, ks, &eNcKa)
+var sBHSW = f("name", &pString, nil, nil, ks, &eBHSW)
+var sQj73 = f("properties", &i9rES, &m9rES, nil, kM, &eQj73)
+var sOGnd = f("children", &i065V, nil, nil, kL, &eOGnd)
+var s2eye = f("events", &itQwt, &mtQwt, nil, kM, &e2eye)
+var sifxy = f("sourceId", &pString, nil, nil, ks, &eifxy)
+var s065V = s(&i065V, &m065V, nil, kL, &e065V)
+var sioOX = f("member", &it7SC, &mt7SC, nil, kT, &eioOX)
+var sFR7o = s(&iFR7o, &mFR7o, nil, kM, &eFR7o)
+var s9C52 = f("key", &pString, nil, nil, ks, &e9C52)
+var sZj7d = f("value", &i3Uzx, &m3Uzx, nil, kT, &eZj7d)
+var suxYI = s(&iuxYI, &muxYI, nil, kT, &euxYI)
+var sq2Dv = f("property", &pString, nil, nil, ks, &eq2Dv)
+var s4CH6 = f("field", &pString, nil, nil, ks, &e4CH6)
+var slOcN = f("operator", &pString, nil, nil, ks, &elOcN)
+var snceC = f("operand", &pString, nil, nil, ks, &enceC)
+var s39Rf = f("then", &ie3az, nil, nil, kT, &e39Rf)
+var sLA3m = f("else", &ie3az, nil, nil, kT, &eLA3m)
+var s2PMU = f("operandType", &pString, nil, nil, ks, &e2PMU)
+var s3Uzx = s(&i3Uzx, &m3Uzx, nil, kT, &e3Uzx)
+var sNDJu = f("model", &pString, nil, nil, ks, &eNDJu)
+var syOMS = f("sort", &ixaqA, &mxaqA, nil, kL, &eyOMS)
+var svQtj = f("predicate", &iRAMw, &mRAMw, nil, kT, &evQtj)
+var sHiy9 = f("identifiers", &iRMFK, &mRMFK, nil, kL, &eHiy9)
+var sVAWJ = s(&iVAWJ, &mVAWJ, nil, kT, &eVAWJ)
+var sVYAk = f("action", &pString, nil, nil, ks, &eVYAk)
+var sMVV4 = f("parameters", &i1D09, &m1D09, nil, kT, &eMVV4)
+var sOC1l = f("bindingEvent", &pString, nil, nil, ks, &eOC1l)
+var stQwt = s(&itQwt, &mtQwt, nil, kM, &etQwt)
+var sk0gU = f("key", &pString, nil, nil, ks, &ek0gU)
+var s1ldw = f("value", &iVAWJ, &mVAWJ, nil, kT, &e1ldw)
+var sy5hq = s(&iy5hq, &my5hq, nil, kL, &ey5hq)
+var sDrl1 = f("member", &iJOxw, &mJOxw, nil, kT, &eDrl1)
+var shWiB = s(&ihWiB, nil, nil, ks, &ehWiB)
+var sxQ4I = s(&ixQ4I, &mxQ4I, nil, kM, &exQ4I)
+var seLa0 = f("key", &pString, nil, nil, ks, &eeLa0)
+var sGmKY = f("value", &i1u4m, &m1u4m, nil, kM, &eGmKY)
+var s1u4m = s(&i1u4m, &m1u4m, nil, kM, &e1u4m)
+var sqndn = f("key", &pString, nil, nil, ks, &eqndn)
+var sEopx = f("value", &pString, nil, nil, ks, &eEopx)
+var s9rES = s(&i9rES, &m9rES, nil, kM, &e9rES)
+var sAk3L = f("key", &pString, nil, nil, ks, &eAk3L)
+var sTYqg = f("value", &ie3az, &me3az, nil, kT, &eTYqg)
+var se3az = s(&ie3az, &me3az, nil, kT, &ee3az)
+var sIIVu = f("value", &pString, nil, nil, ks, &eIIVu)
+var sorRZ = f("bindingProperties", &iFNRH, &mFNRH, nil, kT, &eorRZ)
+var sDiSQ = f("collectionBindingProperties", &iFNRH, &mFNRH, nil, kT, &eDiSQ)
+var sUDi0 = f("defaultValue", &pString, nil, nil, ks, &eUDi0)
+var susmw = f("model", &pString, nil, nil, ks, &eusmw)
+var sO9BE = f("bindings", &iAOYF, &mAOYF, nil, kM, &eO9BE)
+var sdjFT = f("event", &pString, nil, nil, ks, &edjFT)
+var sIxCL = f("userAttribute", &pString, nil, nil, ks, &eIxCL)
+var sYean = f("concat", &ir2G9, &mr2G9, nil, kL, &eYean)
+var sMlFH = f("condition", &iuxYI, &muxYI, nil, kT, &eMlFH)
+var sEtRn = f("configured", &pBoolean, nil, nil, kz, &eEtRn)
+var sdaLN = f("type", &pString, nil, nil, ks, &edaLN)
+var sQfNf = f("importedValue", &pString, nil, nil, ks, &eQfNf)
+var sY126 = f("componentName", &pString, nil, nil, ks, &eY126)
+var sJtGL = f("property", &pString, nil, nil, ks, &eJtGL)
+var sFNRH = s(&iFNRH, &mFNRH, nil, kT, &eFNRH)
+var shboE = f("property", &pString, nil, nil, ks, &ehboE)
+var s5rXc = f("field", &pString, nil, nil, ks, &e5rXc)
+var sr2G9 = s(&ir2G9, &mr2G9, nil, kL, &er2G9)
+var sI2o8 = f("member", &ie3az, nil, nil, kT, &eI2o8)
+var sWiwB = s(&iWiwB, &mWiwB, nil, kT, &eWiwB)
+var smL1l = f("appId", &pString, nil, nil, ks, &emL1l)
+var sVafD = f("environmentName", &pString, nil, nil, ks, &eVafD)
+var sVZ3L = f("id", &iSyfD, nil, nil, ks, &eVZ3L)
+var sNhJB = f("name", &ihWiB, nil, nil, ks, &eNhJB)
+var sloWR = f("componentType", &ik1nb, nil, nil, ks, &eloWR)
+var sYtmI = s(&iYtmI, &mYtmI, nil, kL, &eYtmI)
+var sTit2 = f("member", &iWiwB, &mWiwB, nil, kT, &eTit2)
+var sk1nb = s(&ik1nb, nil, nil, ks, &ek1nb)
+var sn0Wq = s(&in0Wq, &mn0Wq, nil, kT, &en0Wq)
+var sopBS = f("variantValues", &igoBw, &mgoBw, nil, kM, &eopBS)
+var s7qZb = f("overrides", &ixQ4I, &mxQ4I, nil, kM, &e7qZb)
+var ssjeS = s(&isjeS, &msjeS, nil, kL, &esjeS)
+var s5RgY = f("member", &in0Wq, &mn0Wq, nil, kT, &e5RgY)
+var sgoBw = s(&igoBw, &mgoBw, nil, kM, &egoBw)
+var sYB5P = f("key", &pString, nil, nil, ks, &eYB5P)
+var sQper = f("value", &pString, nil, nil, ks, &eQper)
+var s6skr = s(&i6skr, &m6skr, nil, kT, &e6skr)
+var sk5pW = f("name", &ihWiB, nil, nil, ks, &ek5pW)
+var swfj7 = f("sourceId", &pString, nil, nil, ks, &ewfj7)
+var skMXC = f("componentType", &ik1nb, nil, nil, ks, &ekMXC)
+var s8NEv = f("properties", &i9rES, &m9rES, nil, kM, &e8NEv)
+var sWohu = f("children", &i065V, &m065V, nil, kL, &eWohu)
+var swNFI = f("variants", &isjeS, &msjeS, nil, kL, &ewNFI)
+var stvY3 = f("overrides", &ixQ4I, &mxQ4I, nil, kM, &etvY3)
+var stDGA = f("bindingProperties", &ipuqd, &mpuqd, nil, kM, &etDGA)
+var spiiC = f("collectionProperties", &iFR7o, &mFR7o, nil, kM, &epiiC)
+var symdd = f("tags", &ioKcR, &moKcR, nil, kM, &eymdd)
+var s6v3s = f("events", &itQwt, &mtQwt, nil, kM, &e6v3s)
+var ssMxU = f("schemaVersion", &pString, nil, nil, ks, &esMxU)
+var sfJF4 = s(&ifJF4, &mfJF4, nil, kT, &efJF4)
+var sYzY9 = f("name", &iLbbR, nil, nil, ks, &eYzY9)
+var seeH3 = f("dataType", &irlbJ, &mrlbJ, nil, kT, &eeeH3)
+var saSQz = f("formActionType", &iHlZQ, &mHlZQ, nil, ke, &eaSQz)
+var sPg72 = f("fields", &iCTGq, &mCTGq, nil, kM, &ePg72)
+var sG6FZ = f("style", &ihTID, &mhTID, nil, kT, &eG6FZ)
+var sYLKW = f("sectionalElements", &iaEGl, &maEGl, nil, kM, &eYLKW)
+var s0nch = f("schemaVersion", &pString, nil, nil, ks, &e0nch)
+var sUonv = f("cta", &igHSa, &mgHSa, nil, kT, &eUonv)
+var sq7mu = f("tags", &ioKcR, &moKcR, nil, kM, &eq7mu)
+var suiyG = f("labelDecorator", &ib1cG, nil, nil, ks, &euiyG)
+var shFCb = s(&ihFCb, &mhFCb, nil, kT, &ehFCb)
+var sVYjN = f("name", &inSCa, nil, nil, ks, &eVYjN)
+var s54HT = f("values", &iXXdt, &mXXdt, nil, kL, &e54HT)
+var s1CdW = f("overrides", &iXXdt, &mXXdt, nil, kL, &e1CdW)
+var sx641 = f("tags", &ioKcR, &moKcR, nil, kM, &ex641)
+var ssonX = s(&isonX, nil, nil, kT, &esonX)
+var sQFQ4 = s(&iQFQ4, &mQFQ4, nil, kT, &eQFQ4)
+var sUzRf = f("code", &ioSOf, nil, &t30, ks, &eUzRf)
+var sBbgO = f("redirectUri", &pString, nil, nil, ks, &eBbgO)
+var sqQXr = f("clientId", &ioSOf, nil, &t30, ks, &eqQXr)
+var sQNfj = s(&iQNfj, &mQNfj, nil, kM, &eQNfj)
+var sz7X8 = f("key", &pString, nil, nil, ks, &ez7X8)
+var s4cgF = f("value", &pString, nil, nil, ks, &e4cgF)
+var sojEn = s(&iojEn, &mojEn, nil, kT, &eojEn)
+var sN4lr = f("label", &pString, nil, nil, ks, &eN4lr)
+var sAe6Q = f("position", &ieZYV, &meZYV, nil, kU, &eAe6Q)
+var scyEI = f("excluded", &pBoolean, nil, nil, kz, &ecyEI)
+var s2k73 = f("inputType", &ioseU, &moseU, nil, kT, &e2k73)
+var sECTO = f("validations", &ie8dn, &me8dn, nil, kL, &eECTO)
+var soseU = s(&ioseU, &moseU, nil, kT, &eoseU)
+var sYBjP = f("type", &pString, nil, nil, ks, &eYBjP)
+var sXvxz = f("required", &pBoolean, nil, nil, kz, &eXvxz)
+var sHjBj = f("readOnly", &pBoolean, nil, nil, kz, &eHjBj)
+var sleF0 = f("placeholder", &pString, nil, nil, ks, &eleF0)
+var szRk0 = f("defaultValue", &pString, nil, nil, ks, &ezRk0)
+var sQcQS = f("descriptiveText", &pString, nil, nil, ks, &eQcQS)
+var skKK8 = f("defaultChecked", &pBoolean, nil, nil, kz, &ekKK8)
+var sUCZf = f("defaultCountryCode", &pString, nil, nil, ks, &eUCZf)
+var s39Xm = f("valueMappings", &iJfdX, &mJfdX, nil, kT, &e39Xm)
+var slzws = f("name", &pString, nil, nil, ks, &elzws)
+var sfhke = f("minValue", &pFloat, nil, nil, kf, &efhke)
+var sObz7 = f("maxValue", &pFloat, nil, nil, kf, &eObz7)
+var sVLl8 = f("step", &pFloat, nil, nil, kf, &eVLl8)
+var sTQ2z = f("value", &pString, nil, nil, ks, &eTQ2z)
+var scP3w = f("isArray", &pBoolean, nil, nil, kz, &ecP3w)
+var smDh2 = f("fileUploaderConfig", &imjw8, &mmjw8, nil, kT, &emDh2)
+var seZYV = s(&ieZYV, &meZYV, nil, kU, &eeZYV)
+var s7ABU = f("fixed", &id4fL, &md4fL, nil, ke, &e7ABU)
+var sYajW = f("rightOf", &pString, nil, nil, ks, &eYajW)
+var soAc3 = f("below", &pString, nil, nil, ks, &eoAc3)
+var sCTGq = s(&iCTGq, &mCTGq, nil, kM, &eCTGq)
+var sLfS5 = f("key", &pString, nil, nil, ks, &eLfS5)
+var sT2fK = f("value", &iojEn, &mojEn, nil, kT, &eT2fK)
+var sLloA = s(&iLloA, &mLloA, nil, kT, &eLloA)
+var sFb6n = f("type", &pString, nil, nil, ks, &eFb6n)
+var soOvu = f("strValues", &iwu0a, &mwu0a, nil, kL, &eoOvu)
+var sNvwn = f("numValues", &i7Di3, &m7Di3, nil, kL, &eNvwn)
+var si8f2 = f("validationMessage", &pString, nil, nil, ks, &ei8f2)
+var smjw8 = s(&imjw8, &mmjw8, nil, kT, &emjw8)
+var svRVh = f("accessLevel", &il0M1, &ml0M1, nil, ke, &evRVh)
+var sg1Dn = f("acceptedFileTypes", &iwu0a, &mwu0a, nil, kL, &eg1Dn)
+var s8y6k = f("showThumbnails", &pBoolean, nil, nil, kz, &e8y6k)
+var sBbTX = f("isResumable", &pBoolean, nil, nil, kz, &eBbTX)
+var sDaba = f("maxFileCount", &pInteger, nil, nil, ki, &eDaba)
+var s9aAz = f("maxSize", &pInteger, nil, nil, ki, &e9aAz)
+var sd4fL = s(&id4fL, &md4fL, nil, ke, &ed4fL)
+var sXdUi = f("FIRST", &pUnit, nil, nil, kT, &eXdUi)
+var sxnxB = s(&ixnxB, &mxnxB, nil, kT, &exnxB)
+var s7jZg = f("appId", &pString, nil, nil, ks, &e7jZg)
+var sRNov = f("environmentName", &pString, nil, nil, ks, &eRNov)
+var s8PPk = f("id", &iSyfD, nil, nil, ks, &e8PPk)
+var sra0W = f("name", &iLbbR, nil, nil, ks, &era0W)
+var ser08 = f("formActionType", &iHlZQ, &mHlZQ, nil, ke, &eer08)
+var sn1zG = f("style", &ihTID, &mhTID, nil, kT, &en1zG)
+var sGizi = f("dataType", &irlbJ, &mrlbJ, nil, kT, &eGizi)
+var sFSr5 = f("fields", &iCTGq, &mCTGq, nil, kM, &eFSr5)
+var sbDcA = f("sectionalElements", &iaEGl, &maEGl, nil, kM, &ebDcA)
+var sPsJ6 = f("schemaVersion", &pString, nil, nil, ks, &ePsJ6)
+var sJaNa = f("tags", &ioKcR, &moKcR, nil, kM, &eJaNa)
+var se6Cr = f("cta", &igHSa, &mgHSa, nil, kT, &ee6Cr)
+var suBnT = f("labelDecorator", &ib1cG, nil, nil, ks, &euBnT)
+var sHlZQ = s(&iHlZQ, &mHlZQ, nil, ke, &eHlZQ)
+var srDup = f("CREATE", &pUnit, nil, nil, kT, &erDup)
+var sB6on = f("UPDATE", &pUnit, nil, nil, kT, &eB6on)
+var shIi9 = s(&ihIi9, &mhIi9, nil, kT, &ehIi9)
+var sZmXz = f("element", &pString, nil, nil, ks, &eZmXz)
+var sSkLi = f("property", &pString, nil, nil, ks, &eSkLi)
+var sAOYF = s(&iAOYF, &mAOYF, nil, kM, &eAOYF)
+var sbOtB = f("key", &pString, nil, nil, ks, &ebOtB)
+var sAZpx = f("value", &ihIi9, &mhIi9, nil, kT, &eAZpx)
+var sWf4Z = s(&iWf4Z, &mWf4Z, nil, kT, &eWf4Z)
+var sOmNg = f("excluded", &pBoolean, nil, nil, kz, &eOmNg)
+var sIJGm = f("children", &pString, nil, nil, ks, &eIJGm)
+var srDEk = f("position", &ieZYV, &meZYV, nil, kU, &erDEk)
+var sZMBr = s(&iZMBr, &mZMBr, nil, ke, &eZMBr)
+var sruDd = f("TOP", &pUnit, nil, nil, kT, &eruDd)
+var s6LiD = f("BOTTOM", &pUnit, nil, nil, kT, &e6LiD)
+var sXTmS = f("TOP_AND_BOTTOM", &pUnit, nil, nil, kT, &eXTmS)
+var sgHSa = s(&igHSa, &mgHSa, nil, kT, &egHSa)
+var slIMb = f("position", &iZMBr, &mZMBr, nil, ke, &elIMb)
+var sDIVe = f("clear", &iWf4Z, &mWf4Z, nil, kT, &eDIVe)
+var sMpiI = f("cancel", &iWf4Z, &mWf4Z, nil, kT, &eMpiI)
+var snNJz = f("submit", &iWf4Z, &mWf4Z, nil, kT, &enNJz)
+var scl1Z = s(&icl1Z, nil, nil, ks, &ecl1Z)
+var srlbJ = s(&irlbJ, &mrlbJ, nil, kT, &erlbJ)
+var sRmLb = f("dataSourceType", &icl1Z, nil, nil, ks, &eRmLb)
+var scvUH = f("dataTypeName", &pString, nil, nil, ks, &ecvUH)
+var sts0k = s(&its0k, &mts0k, nil, kM, &ets0k)
+var s4sqV = f("key", &pString, nil, nil, ks, &e4sqV)
+var sMJ0n = f("value", &iZNRA, &mZNRA, nil, kT, &eMJ0n)
+var sZNRA = s(&iZNRA, &mZNRA, nil, kT, &eZNRA)
+var sf54O = f("type", &pString, nil, nil, ks, &ef54O)
+var s4kIk = f("bindingProperties", &i67BM, &m67BM, nil, kT, &e4kIk)
+var s67BM = s(&i67BM, &m67BM, nil, kT, &e67BM)
+var s5srC = f("model", &pString, nil, nil, ks, &e5srC)
+var srFJU = s(&irFJU, &mrFJU, nil, kT, &erFJU)
+var sbHBX = f("value", &pString, nil, nil, ks, &ebHBX)
+var sFrJs = f("bindingProperties", &iRfwC, &mRfwC, nil, kT, &eFrJs)
+var s8AzR = f("concat", &iHqfx, &mHqfx, nil, kL, &e8AzR)
+var sRfwC = s(&iRfwC, &mRfwC, nil, kT, &eRfwC)
+var sClC6 = f("property", &pString, nil, nil, ks, &eClC6)
+var sj2nl = f("field", &pString, nil, nil, ks, &ej2nl)
+var sHqfx = s(&iHqfx, &mHqfx, nil, kL, &eHqfx)
+var s5qx7 = f("member", &irFJU, nil, nil, kT, &e5qx7)
+var s36zg = s(&i36zg, &m36zg, nil, kL, &e36zg)
+var sjizx = f("member", &ixnxB, &mxnxB, nil, kT, &ejizx)
+var sLbbR = s(&iLbbR, nil, nil, ks, &eLbbR)
+var shTID = s(&ihTID, &mhTID, nil, kT, &ehTID)
+var stuFJ = f("horizontalGap", &iB7d2, &mB7d2, nil, kU, &etuFJ)
+var sadIW = f("verticalGap", &iB7d2, &mB7d2, nil, kU, &eadIW)
+var sqjyB = f("outerPadding", &iB7d2, &mB7d2, nil, kU, &eqjyB)
+var sB7d2 = s(&iB7d2, &mB7d2, nil, kU, &eB7d2)
+var sect4 = f("tokenReference", &pString, nil, nil, ks, &eect4)
+var sp5Zp = f("value", &pString, nil, nil, ks, &ep5Zp)
+var s2lwO = s(&i2lwO, &m2lwO, nil, kT, &e2lwO)
+var sTb9P = f("appId", &pString, nil, nil, ks, &eTb9P)
+var sktHQ = f("dataType", &irlbJ, &mrlbJ, nil, kT, &ektHQ)
+var sCDrO = f("environmentName", &pString, nil, nil, ks, &eCDrO)
+var sWUeT = f("formActionType", &iHlZQ, &mHlZQ, nil, ke, &eWUeT)
+var s45Vw = f("id", &iSyfD, nil, nil, ks, &e45Vw)
+var sd1jp = f("name", &iLbbR, nil, nil, ks, &ed1jp)
+var sjWWH = s(&ijWWH, &mjWWH, nil, kL, &ejWWH)
+var sGnKF = f("member", &i2lwO, &m2lwO, nil, kT, &eGnKF)
+var sX8VQ = s(&iX8VQ, &mX8VQ, nil, ke, &eX8VQ)
+var seBjy = f("HAS_MANY", &pUnit, nil, nil, kT, &eeBjy)
+var suiH1 = f("HAS_ONE", &pUnit, nil, nil, kT, &euiH1)
+var ssKVC = f("BELONGS_TO", &pUnit, nil, nil, kT, &esKVC)
+var sLNV1 = s(&iLNV1, &mLNV1, nil, kT, &eLNV1)
+var sxpVb = f("typesFilePath", &pString, nil, nil, ks, &expVb)
+var sN8b5 = f("queriesFilePath", &pString, nil, nil, ks, &eN8b5)
+var sf9LZ = f("mutationsFilePath", &pString, nil, nil, ks, &ef9LZ)
+var sycgg = f("subscriptionsFilePath", &pString, nil, nil, ks, &eycgg)
+var sHN2h = f("fragmentsFilePath", &pString, nil, nil, ks, &eHN2h)
+var sRMFK = s(&iRMFK, &mRMFK, nil, kL, &eRMFK)
+var shMiz = f("member", &pString, nil, nil, ks, &ehMiz)
+var sw1MU = s(&iw1MU, &mw1MU, &t31, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYGNY = s(&iYGNY, &mYGNY, &t32, kT, &eYGNY)
+var s0pch = f("message", &pString, nil, nil, ks, &e0pch)
+var soec3 = s(&ioec3, &moec3, nil, ke, &eoec3)
+var sIkNo = f("ES2020", &pUnit, nil, nil, kT, &eIkNo)
+var sPSqL = f("ESNEXT", &pUnit, nil, nil, kT, &ePSqL)
+var sDo9m = s(&iDo9m, &mDo9m, nil, ke, &eDo9m)
+var sQq9E = f("JSX", &pUnit, nil, nil, kT, &eQq9E)
+var sl4Po = f("TSX", &pUnit, nil, nil, kT, &el4Po)
+var sN6Lx = f("JS", &pUnit, nil, nil, kT, &eN6Lx)
+var sXBiy = s(&iXBiy, &mXBiy, nil, ke, &eXBiy)
+var sMG0D = f("ES2015", &pUnit, nil, nil, kT, &eMG0D)
+var ss1NE = f("ES2020", &pUnit, nil, nil, kT, &es1NE)
+var sb1cG = s(&ib1cG, nil, nil, ks, &eb1cG)
+var sdB13 = s(&idB13, nil, nil, ki, &edB13)
+var sw9WO = s(&iw9WO, nil, nil, ki, &ew9WO)
+var sSKpq = s(&iSKpq, &mSKpq, nil, kT, &eSKpq)
+var scuwH = f("componentName", &pString, nil, nil, ks, &ecuwH)
+var s5lXa = f("property", &pString, nil, nil, ks, &e5lXa)
+var sUuiR = f("set", &ie3az, &me3az, nil, kT, &eUuiR)
+var se4iu = s(&ie4iu, nil, nil, kT, &ee4iu)
+var s7Di3 = s(&i7Di3, &m7Di3, nil, kL, &e7Di3)
+var srOTi = f("member", &pInteger, nil, nil, ki, &erOTi)
+var skzxf = s(&ikzxf, nil, nil, ks, &ekzxf)
+var sRAMw = s(&iRAMw, &mRAMw, nil, kT, &eRAMw)
+var saZ2S = f("or", &ijGnn, nil, nil, kL, &eaZ2S)
+var seVRm = f("and", &ijGnn, nil, nil, kL, &eeVRm)
+var sgWhO = f("field", &pString, nil, nil, ks, &egWhO)
+var s8oVA = f("operator", &pString, nil, nil, ks, &e8oVA)
+var sIl47 = f("operand", &pString, nil, nil, ks, &eIl47)
+var sazIN = f("operandType", &ikzxf, nil, nil, ks, &eazIN)
+var sjGnn = s(&ijGnn, &mjGnn, nil, kL, &ejGnn)
+var smBKU = f("member", &iRAMw, &mRAMw, nil, kT, &emBKU)
+var saDMq = s(&iaDMq, &maDMq, nil, kT, &eaDMq)
+var sl6bZ = f("newValue", &pString, nil, nil, ks, &el6bZ)
+var seys3 = s(&ieys3, &meys3, nil, kM, &eeys3)
+var slsL1 = f("key", &pString, nil, nil, ks, &elsL1)
+var s8GKs = f("value", &pString, nil, nil, ks, &e8GKs)
+var s814T = s(&i814T, &m814T, nil, kT, &e814T)
+var sdDuL = f("module", &ioec3, &moec3, nil, ke, &edDuL)
+var s3yZx = f("target", &iXBiy, &mXBiy, nil, ke, &e3yZx)
+var sNmHd = f("script", &iDo9m, &mDo9m, nil, ke, &eNmHd)
+var sQFkQ = f("renderTypeDeclarations", &pBoolean, nil, nil, kz, &eQFkQ)
+var silue = f("inlineSourceMap", &pBoolean, nil, nil, kz, &eilue)
+var sKklm = f("apiConfiguration", &ipY5r, &mpY5r, nil, kU, &eKklm)
+var sPbzo = f("dependencies", &ieys3, &meys3, nil, kM, &ePbzo)
+var s8smZ = s(&i8smZ, &m8smZ, nil, kT, &e8smZ)
+var s8BDJ = f("token", &ioSOf, nil, &t30, ks, &e8BDJ)
+var siHY3 = f("clientId", &ioSOf, nil, &t30, ks, &eiHY3)
+var sBlNj = s(&iBlNj, &mBlNj, nil, kL, &eBlNj)
+var smXsI = f("member", &pString, nil, nil, ks, &emXsI)
+var saY7k = s(&iaY7k, &maY7k, &t33, kT, &eaY7k)
+var sFElH = f("message", &pString, nil, nil, ks, &eFElH)
+var svunP = s(&ivunP, &mvunP, &t34, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var s2TIk = s(&i2TIk, &m2TIk, nil, kT, &e2TIk)
+var sDkkj = f("type", &pString, nil, nil, ks, &eDkkj)
+var su3LN = f("position", &ieZYV, &meZYV, nil, kU, &eu3LN)
+var sq82a = f("text", &pString, nil, nil, ks, &eq82a)
+var sDDA0 = f("level", &pInteger, nil, nil, ki, &eDDA0)
+var s4vtQ = f("orientation", &pString, nil, nil, ks, &e4vtQ)
+var sOeqM = f("excluded", &pBoolean, nil, nil, kz, &eOeqM)
+var saEGl = s(&iaEGl, &maEGl, nil, kM, &eaEGl)
+var skF11 = f("key", &pString, nil, nil, ks, &ekF11)
+var sv9GU = f("value", &i2TIk, &m2TIk, nil, kT, &ev9GU)
+var soSOf = s(&ioSOf, nil, &t35, ks, &eoSOf)
+var s0a0b = s(&i0a0b, &m0a0b, &t36, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sSTms = s(&iSTms, &mSTms, nil, ke, &eSTms)
+var sstMd = f("ASC", &pUnit, nil, nil, kT, &estMd)
+var sWJlx = f("DESC", &pUnit, nil, nil, kT, &eWJlx)
+var sYoG3 = s(&iYoG3, &mYoG3, nil, kT, &eYoG3)
+var sLnbh = f("field", &pString, nil, nil, ks, &eLnbh)
+var sLyVC = f("direction", &iSTms, &mSTms, nil, ke, &eLyVC)
+var sxaqA = s(&ixaqA, &mxaqA, nil, kL, &exaqA)
+var sezp4 = f("member", &iYoG3, &mYoG3, nil, kT, &eezp4)
+var sGlz0 = s(&iGlz0, &mGlz0, nil, kT, &eGlz0)
+var ssRlK = f("renderConfig", &iysiQ, &mysiQ, nil, kU, &esRlK)
+var s7x5T = f("genericDataSchema", &iEvsO, &mEvsO, nil, kT, &e7x5T)
+var szXwP = f("autoGenerateForms", &pBoolean, nil, nil, kz, &ezXwP)
+var swEkp = f("features", &itxHa, &mtxHa, nil, kT, &ewEkp)
+var seVN2 = f("tags", &ioKcR, &moKcR, nil, kM, &eeVN2)
+var sl0M1 = s(&il0M1, &ml0M1, nil, ke, &el0M1)
+var sCMx7 = f("PUBLIC", &pUnit, nil, nil, kT, &eCMx7)
+var ssdaO = f("PROTECTED", &pUnit, nil, nil, kT, &esdaO)
+var smA1d = f("PRIVATE", &pUnit, nil, nil, kT, &emA1d)
+var swu0a = s(&iwu0a, &mwu0a, nil, kL, &ewu0a)
+var sxGkK = f("member", &pString, nil, nil, ks, &exGkK)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sHyFz = s(&iHyFz, &mHyFz, nil, kT, &eHyFz)
+var si1kM = f("appId", &pString, nil, nil, ks, &ei1kM)
+var s1S3y = f("environmentName", &pString, nil, nil, ks, &e1S3y)
+var srlOK = f("id", &iSyfD, nil, nil, ks, &erlOK)
+var sohDz = f("name", &inSCa, nil, nil, ks, &eohDz)
+var sb50H = f("createdAt", &pTimestamp, nil, &t29, kt, &eb50H)
+var sNI1f = f("modifiedAt", &pTimestamp, nil, &t29, kt, &eNI1f)
+var ssm4n = f("values", &iXXdt, &mXXdt, nil, kL, &esm4n)
+var sOSMz = f("overrides", &iXXdt, &mXXdt, nil, kL, &eOSMz)
+var s2jNv = f("tags", &ioKcR, &moKcR, nil, kM, &e2jNv)
+var si0Wb = s(&ii0Wb, &mi0Wb, nil, kL, &ei0Wb)
+var s4skM = f("member", &iHyFz, &mHyFz, nil, kT, &e4skM)
+var snSCa = s(&inSCa, nil, nil, ks, &enSCa)
+var sUPne = s(&iUPne, &mUPne, nil, kT, &eUPne)
+var sa2VQ = f("appId", &pString, nil, nil, ks, &ea2VQ)
+var svVWm = f("environmentName", &pString, nil, nil, ks, &evVWm)
+var s5G0q = f("id", &iSyfD, nil, nil, ks, &e5G0q)
+var sWyAb = f("name", &inSCa, nil, nil, ks, &eWyAb)
+var sikR1 = s(&iikR1, &mikR1, nil, kL, &eikR1)
+var sibAR = f("member", &iUPne, &mUPne, nil, kT, &eibAR)
+var smJwR = s(&imJwR, &mmJwR, nil, kT, &emJwR)
+var s7Poq = f("value", &pString, nil, nil, ks, &e7Poq)
+var sSVlH = f("children", &iXXdt, nil, nil, kL, &eSVlH)
+var sObM2 = s(&iObM2, &mObM2, nil, kT, &eObM2)
+var svram = f("key", &pString, nil, nil, ks, &evram)
+var stvIT = f("value", &imJwR, &mmJwR, nil, kT, &etvIT)
+var sXXdt = s(&iXXdt, &mXXdt, nil, kL, &eXXdt)
+var sXaMX = f("member", &iObM2, &mObM2, nil, kT, &eXaMX)
+var sOkKV = s(&iOkKV, &mOkKV, &t37, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sGOLV = s(&iGOLV, nil, nil, ks, &eGOLV)
+var sZNCy = s(&iZNCy, &mZNCy, &t38, kT, &eZNCy)
+var s0Bcp = f("message", &pString, nil, nil, ks, &e0Bcp)
+var s3MxL = s(&i3MxL, &m3MxL, nil, kT, &e3MxL)
+var sQ59x = f("id", &iSyfD, nil, nil, ks, &eQ59x)
+var sj9Xw = f("name", &ihWiB, nil, nil, ks, &ej9Xw)
+var stkAk = f("sourceId", &pString, nil, nil, ks, &etkAk)
+var sGy9r = f("componentType", &ik1nb, nil, nil, ks, &eGy9r)
+var s1Ml2 = f("properties", &i9rES, &m9rES, nil, kM, &e1Ml2)
+var sR8Ev = f("children", &i065V, &m065V, nil, kL, &eR8Ev)
+var sWA8j = f("variants", &isjeS, &msjeS, nil, kL, &eWA8j)
+var sA810 = f("overrides", &ixQ4I, &mxQ4I, nil, kM, &eA810)
+var sccMK = f("bindingProperties", &ipuqd, &mpuqd, nil, kM, &eccMK)
+var sOQIj = f("collectionProperties", &iFR7o, &mFR7o, nil, kM, &eOQIj)
+var sH83S = f("events", &itQwt, &mtQwt, nil, kM, &eH83S)
+var sLGoI = f("schemaVersion", &pString, nil, nil, ks, &eLGoI)
+var sCoLB = s(&iCoLB, &mCoLB, nil, kT, &eCoLB)
+var sJvwW = f("name", &iLbbR, nil, nil, ks, &eJvwW)
+var sK9i4 = f("dataType", &irlbJ, &mrlbJ, nil, kT, &eK9i4)
+var sbvtK = f("formActionType", &iHlZQ, &mHlZQ, nil, ke, &ebvtK)
+var su6Fj = f("fields", &iCTGq, &mCTGq, nil, kM, &eu6Fj)
+var sftuI = f("style", &ihTID, &mhTID, nil, kT, &eftuI)
+var slWPl = f("sectionalElements", &iaEGl, &maEGl, nil, kM, &elWPl)
+var s24EI = f("schemaVersion", &pString, nil, nil, ks, &e24EI)
+var sdZeE = f("cta", &igHSa, &mgHSa, nil, kT, &edZeE)
+var srBfA = f("labelDecorator", &ib1cG, nil, nil, ks, &erBfA)
+var spYk0 = s(&ipYk0, &mpYk0, nil, kT, &epYk0)
+var sQsxv = f("id", &iSyfD, nil, nil, ks, &eQsxv)
+var sboHJ = f("name", &inSCa, nil, nil, ks, &eboHJ)
+var sYEcm = f("values", &iXXdt, &mXXdt, nil, kL, &eYEcm)
+var swIxQ = f("overrides", &iXXdt, &mXXdt, nil, kL, &ewIxQ)
+var sSyfD = s(&iSyfD, nil, nil, ks, &eSyfD)
+var se8dn = s(&ie8dn, &me8dn, nil, kL, &ee8dn)
+var swprq = f("member", &iLloA, &mLloA, nil, kT, &ewprq)
+var s8JIn = s(&i8JIn, &m8JIn, nil, kT, &e8JIn)
+var sh41T = f("displayValue", &irFJU, &mrFJU, nil, kT, &eh41T)
+var s7nfO = f("value", &irFJU, &mrFJU, nil, kT, &e7nfO)
+var sG1Yd = s(&iG1Yd, &mG1Yd, nil, kL, &eG1Yd)
+var sHiUV = f("member", &i8JIn, &m8JIn, nil, kT, &eHiUV)
+var sJfdX = s(&iJfdX, &mJfdX, nil, kT, &eJfdX)
+var sOFJw = f("values", &iG1Yd, &mG1Yd, nil, kL, &eOFJw)
+var su5se = f("bindingProperties", &its0k, &mts0k, nil, kM, &eu5se)
+var sGWRH = s(&iGWRH, &mGWRH, nil, kT, &eGWRH)
+var sUSxi = f("appId", &pString, nil, &t39, ks, &eUSxi)
+var sZmt9 = f("environmentName", &pString, nil, &t39, ks, &eZmt9)
+var s3Wrj = f("clientToken", &pString, nil, &t40, ks, &e3Wrj)
+var s3x2w = f("componentToCreate", &i6skr, &m6skr, &t41, kT, &e3x2w)
+var s7wYl = s(&i7wYl, &m7wYl, nil, kT, &e7wYl)
+var svvaa = f("entity", &iJOxw, &mJOxw, &t41, kT, &evvaa)
+var soSIk = s(&ioSIk, &moSIk, nil, kT, &eoSIk)
+var sg0v1 = f("appId", &pString, nil, &t39, ks, &eg0v1)
+var sIWU5 = f("environmentName", &pString, nil, &t39, ks, &eIWU5)
+var skoO7 = f("clientToken", &pString, nil, &t40, ks, &ekoO7)
+var sRJ9J = f("formToCreate", &ifJF4, &mfJF4, &t41, kT, &eRJ9J)
+var sTEMJ = s(&iTEMJ, &mTEMJ, nil, kT, &eTEMJ)
+var ssExE = f("entity", &ixnxB, &mxnxB, &t41, kT, &esExE)
+var suUnp = s(&iuUnp, &muUnp, nil, kT, &euUnp)
+var sWVdN = f("appId", &pString, nil, &t39, ks, &eWVdN)
+var s4tjK = f("environmentName", &pString, nil, &t39, ks, &e4tjK)
+var s0vyb = f("clientToken", &pString, nil, &t40, ks, &e0vyb)
+var sTpTm = f("themeToCreate", &ihFCb, &mhFCb, &t41, kT, &eTpTm)
+var symyE = s(&iymyE, &mymyE, nil, kT, &eymyE)
+var sS924 = f("entity", &iHyFz, &mHyFz, &t41, kT, &eS924)
+var sXHB4 = s(&iXHB4, &mXHB4, nil, kT, &eXHB4)
+var sOtf4 = f("appId", &pString, nil, &t39, ks, &eOtf4)
+var sR4bw = f("environmentName", &pString, nil, &t39, ks, &eR4bw)
+var sBWLk = f("id", &iSyfD, nil, &t39, ks, &eBWLk)
+var sWCGm = s(&iWCGm, &mWCGm, nil, kT, &eWCGm)
+var sIOkG = f("appId", &pString, nil, &t39, ks, &eIOkG)
+var sIvVr = f("environmentName", &pString, nil, &t39, ks, &eIvVr)
+var sdG1V = f("id", &iSyfD, nil, &t39, ks, &edG1V)
+var s36Mc = s(&i36Mc, &m36Mc, nil, kT, &e36Mc)
+var sZpKb = f("appId", &pString, nil, &t39, ks, &eZpKb)
+var sP9pA = f("environmentName", &pString, nil, &t39, ks, &eP9pA)
+var suSzB = f("id", &iSyfD, nil, &t39, ks, &euSzB)
+var sZz0I = s(&iZz0I, &mZz0I, nil, kT, &eZz0I)
+var souL7 = f("provider", &iGOLV, nil, &t39, ks, &eouL7)
+var sS3YD = f("request", &iQFQ4, &mQFQ4, &t41, kT, &eS3YD)
+var s6au1 = s(&i6au1, &m6au1, nil, kT, &e6au1)
+var shd63 = f("accessToken", &ioSOf, nil, &t30, ks, &ehd63)
+var sLNUs = f("expiresIn", &pInteger, nil, nil, ki, &eLNUs)
+var sJvbi = f("refreshToken", &ioSOf, nil, &t30, ks, &eJvbi)
+var sZ99B = s(&iZ99B, &mZ99B, nil, kT, &eZ99B)
+var sIBRd = f("appId", &pString, nil, &t39, ks, &eIBRd)
+var sNiAy = f("environmentName", &pString, nil, &t39, ks, &eNiAy)
+var slbmQ = f("nextToken", &pString, nil, &t42, ks, &elbmQ)
+var s7uxP = s(&i7uxP, &m7uxP, nil, kT, &e7uxP)
+var s9YIf = f("entities", &iy5hq, &my5hq, nil, kL, &e9YIf)
+var sMtsf = f("nextToken", &pString, nil, nil, ks, &eMtsf)
+var sK8yR = s(&iK8yR, &mK8yR, nil, kT, &eK8yR)
+var slyUO = f("appId", &pString, nil, &t39, ks, &elyUO)
+var s4VsW = f("environmentName", &pString, nil, &t39, ks, &e4VsW)
+var s05Oq = f("nextToken", &pString, nil, &t42, ks, &e05Oq)
+var sGWXw = s(&iGWXw, &mGWXw, nil, kT, &eGWXw)
+var sYSyR = f("entities", &i36zg, &m36zg, nil, kL, &eYSyR)
+var shrPE = f("nextToken", &pString, nil, nil, ks, &ehrPE)
+var sfiSE = s(&ifiSE, &mfiSE, nil, kT, &efiSE)
+var s6mXn = f("appId", &pString, nil, &t39, ks, &e6mXn)
+var sRPbK = f("environmentName", &pString, nil, &t39, ks, &eRPbK)
+var sQpn5 = f("nextToken", &pString, nil, &t42, ks, &eQpn5)
+var sZ829 = s(&iZ829, &mZ829, nil, kT, &eZ829)
+var sNwua = f("entities", &ii0Wb, &mi0Wb, nil, kL, &eNwua)
+var s46dl = f("nextToken", &pString, nil, nil, ks, &e46dl)
+var s4rqr = s(&i4rqr, &m4rqr, nil, kT, &e4rqr)
+var s4bjh = f("appId", &iXcEn, nil, &t39, ks, &e4bjh)
+var smnmN = f("environmentName", &pString, nil, &t39, ks, &emnmN)
+var sbzyr = f("id", &iSyfD, nil, &t39, ks, &ebzyr)
+var sbBFm = s(&ibBFm, &mbBFm, nil, kT, &ebBFm)
+var s1ZiX = f("job", &i9clq, &m9clq, &t41, kT, &e1ZiX)
+var sBfEu = s(&iBfEu, &mBfEu, nil, kT, &eBfEu)
+var s9ICn = f("appId", &pString, nil, &t39, ks, &e9ICn)
+var s3Y44 = f("environmentName", &pString, nil, &t39, ks, &e3Y44)
+var siorj = f("id", &iSyfD, nil, &t39, ks, &eiorj)
+var s1Las = s(&i1Las, &m1Las, nil, kT, &e1Las)
+var sviZw = f("component", &iJOxw, &mJOxw, &t41, kT, &eviZw)
+var sLZEk = s(&iLZEk, &mLZEk, nil, kT, &eLZEk)
+var sOfuq = f("appId", &pString, nil, &t39, ks, &eOfuq)
+var sIvV3 = f("environmentName", &pString, nil, &t39, ks, &eIvV3)
+var sdR4d = f("id", &iSyfD, nil, &t39, ks, &edR4d)
+var s2Z9c = s(&i2Z9c, &m2Z9c, nil, kT, &e2Z9c)
+var sM8SY = f("form", &ixnxB, &mxnxB, &t41, kT, &eM8SY)
+var sPR13 = s(&iPR13, &mPR13, nil, kT, &ePR13)
+var sZ5ic = f("appId", &pString, nil, &t39, ks, &eZ5ic)
+var s0qDb = f("environmentName", &pString, nil, &t39, ks, &e0qDb)
+var scKO9 = s(&icKO9, &mcKO9, nil, kT, &ecKO9)
+var s40Ou = f("features", &iQNfj, &mQNfj, nil, kM, &e40Ou)
+var sAd4R = s(&iAd4R, &mAd4R, nil, kT, &eAd4R)
+var slfD7 = f("appId", &pString, nil, &t39, ks, &elfD7)
+var sgVrr = f("environmentName", &pString, nil, &t39, ks, &egVrr)
+var sRHH5 = f("id", &iSyfD, nil, &t39, ks, &eRHH5)
+var szRzB = s(&izRzB, &mzRzB, nil, kT, &ezRzB)
+var sqHwV = f("theme", &iHyFz, &mHyFz, &t41, kT, &eqHwV)
+var sWZaI = s(&iWZaI, &mWZaI, nil, kT, &eWZaI)
+var sAxvi = f("appId", &iXcEn, nil, &t39, ks, &eAxvi)
+var sKcJC = f("environmentName", &pString, nil, &t39, ks, &eKcJC)
+var stu9m = f("nextToken", &pString, nil, &t42, ks, &etu9m)
+var sMPBN = f("maxResults", &idB13, nil, &t43, ki, &eMPBN)
+var spbLj = s(&ipbLj, &mpbLj, nil, kT, &epbLj)
+var s4DS4 = f("entities", &iCTzq, &mCTzq, nil, kL, &e4DS4)
+var szip8 = f("nextToken", &pString, nil, nil, ks, &ezip8)
+var sG2yd = s(&iG2yd, &mG2yd, nil, kT, &eG2yd)
+var sWeER = f("appId", &pString, nil, &t39, ks, &eWeER)
+var sT8fJ = f("environmentName", &pString, nil, &t39, ks, &eT8fJ)
+var s6dnY = f("nextToken", &pString, nil, &t42, ks, &e6dnY)
+var sAxon = f("maxResults", &iw9WO, nil, &t43, ki, &eAxon)
+var sBY3w = s(&iBY3w, &mBY3w, nil, kT, &eBY3w)
+var s19Mw = f("entities", &iYtmI, &mYtmI, nil, kL, &e19Mw)
+var s4Q7Y = f("nextToken", &pString, nil, nil, ks, &e4Q7Y)
+var s1UIw = s(&i1UIw, &m1UIw, nil, kT, &e1UIw)
+var syIQm = f("appId", &pString, nil, &t39, ks, &eyIQm)
+var skM0P = f("environmentName", &pString, nil, &t39, ks, &ekM0P)
+var sU5ji = f("nextToken", &pString, nil, &t42, ks, &eU5ji)
+var srKSZ = f("maxResults", &iw9WO, nil, &t43, ki, &erKSZ)
+var sN9Hy = s(&iN9Hy, &mN9Hy, nil, kT, &eN9Hy)
+var sDOvT = f("entities", &ijWWH, &mjWWH, nil, kL, &eDOvT)
+var soYRq = f("nextToken", &pString, nil, nil, ks, &eoYRq)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &pString, nil, &t39, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
+var st67K = s(&it67K, &mt67K, nil, kT, &et67K)
+var sCZQQ = f("appId", &pString, nil, &t39, ks, &eCZQQ)
+var sRiNv = f("environmentName", &pString, nil, &t39, ks, &eRiNv)
+var sV7cu = f("nextToken", &pString, nil, &t42, ks, &eV7cu)
+var sk8jM = f("maxResults", &iw9WO, nil, &t43, ki, &ek8jM)
+var socxh = s(&iocxh, &mocxh, nil, kT, &eocxh)
+var seKns = f("entities", &iikR1, &mikR1, nil, kL, &eeKns)
+var sUgJf = f("nextToken", &pString, nil, nil, ks, &eUgJf)
+var sIl2O = s(&iIl2O, &mIl2O, nil, kT, &eIl2O)
+var sbNg5 = f("appId", &pString, nil, &t39, ks, &ebNg5)
+var stf0L = f("environmentName", &pString, nil, &t39, ks, &etf0L)
+var smyUy = f("featureName", &pString, nil, &t39, ks, &emyUy)
+var sJQj6 = f("body", &iaDMq, &maDMq, &t41, kT, &eJQj6)
+var sogQi = s(&iogQi, &mogQi, nil, kT, &eogQi)
+var sTNvw = f("provider", &iGOLV, nil, &t39, ks, &eTNvw)
+var s8JiX = f("refreshTokenBody", &i8smZ, &m8smZ, &t41, kT, &e8JiX)
+var sydjr = s(&iydjr, &mydjr, nil, kT, &eydjr)
+var swJtS = f("accessToken", &ioSOf, nil, &t30, ks, &ewJtS)
+var sjLmq = f("expiresIn", &pInteger, nil, nil, ki, &ejLmq)
+var s0LcH = s(&i0LcH, &m0LcH, nil, kT, &e0LcH)
+var sT1Cx = f("appId", &iXcEn, nil, &t39, ks, &eT1Cx)
+var s4oxN = f("environmentName", &pString, nil, &t39, ks, &e4oxN)
+var sfPF6 = f("clientToken", &pString, nil, &t40, ks, &efPF6)
+var sK9UO = f("codegenJobToCreate", &iGlz0, &mGlz0, &t41, kT, &eK9UO)
+var srU8v = s(&irU8v, &mrU8v, nil, kT, &erU8v)
+var s7QSL = f("entity", &i9clq, &m9clq, &t41, kT, &e7QSL)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &pString, nil, &t39, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &pString, nil, &t39, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t44, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sVoFA = s(&iVoFA, &mVoFA, nil, kT, &eVoFA)
+var syhDf = f("appId", &pString, nil, &t39, ks, &eyhDf)
+var stw6y = f("environmentName", &pString, nil, &t39, ks, &etw6y)
+var sc05F = f("id", &iSyfD, nil, &t39, ks, &ec05F)
+var sUkFr = f("clientToken", &pString, nil, &t40, ks, &eUkFr)
+var sdMZY = f("updatedComponent", &i3MxL, &m3MxL, &t41, kT, &edMZY)
+var svuWT = s(&ivuWT, &mvuWT, nil, kT, &evuWT)
+var soHBh = f("entity", &iJOxw, &mJOxw, &t41, kT, &eoHBh)
+var s5RDX = s(&i5RDX, &m5RDX, nil, kT, &e5RDX)
+var sFzI5 = f("appId", &pString, nil, &t39, ks, &eFzI5)
+var soiQd = f("environmentName", &pString, nil, &t39, ks, &eoiQd)
+var sUBNP = f("id", &iSyfD, nil, &t39, ks, &eUBNP)
+var sUKpB = f("clientToken", &pString, nil, &t40, ks, &eUKpB)
+var sS8Iu = f("updatedForm", &iCoLB, &mCoLB, &t41, kT, &eS8Iu)
+var sADnb = s(&iADnb, &mADnb, nil, kT, &eADnb)
+var sTmuv = f("entity", &ixnxB, &mxnxB, &t41, kT, &eTmuv)
+var sMYHe = s(&iMYHe, &mMYHe, nil, kT, &eMYHe)
+var sRGRp = f("appId", &pString, nil, &t39, ks, &eRGRp)
+var s8oeD = f("environmentName", &pString, nil, &t39, ks, &e8oeD)
+var szLeP = f("id", &iSyfD, nil, &t39, ks, &ezLeP)
+var sLHjy = f("clientToken", &pString, nil, &t40, ks, &eLHjy)
+var sbKtX = f("updatedTheme", &ipYk0, &mpYk0, &t41, kT, &ebKtX)
+var syKsq = s(&iyKsq, &myKsq, nil, kT, &eyKsq)
+var sEi8M = f("entity", &iHyFz, &mHyFz, &t41, kT, &eEi8M)
 
 // Members of recursive shapes would make the variables' initializers refer to
 // each other in a cycle, which Go rejects, so they are completed here.
 func init() {
-	sComponentChild_children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "children", ID: &i_ComponentChildList, Members: &m_ComponentChildList, Type: smithy.ShapeTypeList, Ext: &eComponentChild_children})
-	sComponentConditionProperty_then = smithy.NewStaticSchema(smithy.StaticSchema{Member: "then", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eComponentConditionProperty_then})
-	sComponentConditionProperty_else = smithy.NewStaticSchema(smithy.StaticSchema{Member: "else", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &eComponentConditionProperty_else})
-	s_ComponentPropertyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComponentProperty, Members: &mComponentProperty, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentPropertyList_member})
-	s_FormInputValuePropertyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFormInputValueProperty, Members: &mFormInputValueProperty, Type: smithy.ShapeTypeStructure, Ext: &e_FormInputValuePropertyList_member})
-	sPredicate_or = smithy.NewStaticSchema(smithy.StaticSchema{Member: "or", ID: &i_PredicateList, Members: &m_PredicateList, Type: smithy.ShapeTypeList, Ext: &ePredicate_or})
-	sPredicate_and = smithy.NewStaticSchema(smithy.StaticSchema{Member: "and", ID: &i_PredicateList, Members: &m_PredicateList, Type: smithy.ShapeTypeList, Ext: &ePredicate_and})
-	sThemeValue_children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "children", ID: &i_ThemeValuesList, Members: &m_ThemeValuesList, Type: smithy.ShapeTypeList, Ext: &eThemeValue_children})
+	sOGnd = f("children", &i065V, &m065V, nil, kL, &eOGnd)
+	s39Rf = f("then", &ie3az, &me3az, nil, kT, &e39Rf)
+	sLA3m = f("else", &ie3az, &me3az, nil, kT, &eLA3m)
+	sI2o8 = f("member", &ie3az, &me3az, nil, kT, &eI2o8)
+	s5qx7 = f("member", &irFJU, &mrFJU, nil, kT, &e5qx7)
+	saZ2S = f("or", &ijGnn, &mjGnn, nil, kL, &eaZ2S)
+	seVRm = f("and", &ijGnn, &mjGnn, nil, kL, &eeVRm)
+	sSVlH = f("children", &iXXdt, &mXXdt, nil, kL, &eSVlH)
 }
 
-var CreateComponent = &sCreateComponent
+var CreateComponent = &s8j8c
 
-var CreateForm = &sCreateForm
+var CreateForm = &sc1C2
 
-var CreateTheme = &sCreateTheme
+var CreateTheme = &seCHP
 
-var DeleteComponent = &sDeleteComponent
+var DeleteComponent = &spuLL
 
-var DeleteForm = &sDeleteForm
+var DeleteForm = &sizan
 
-var DeleteTheme = &sDeleteTheme
+var DeleteTheme = &sN02m
 
-var ExchangeCodeForToken = &sExchangeCodeForToken
+var ExchangeCodeForToken = &sxa2t
 
-var ExportComponents = &sExportComponents
+var ExportComponents = &s80CA
 
-var ExportForms = &sExportForms
+var ExportForms = &sTqDC
 
-var ExportThemes = &sExportThemes
+var ExportThemes = &sFpFQ
 
-var GetCodegenJob = &sGetCodegenJob
+var GetCodegenJob = &sG0WQ
 
-var GetComponent = &sGetComponent
+var GetComponent = &sS9hc
 
-var GetForm = &sGetForm
+var GetForm = &shSoa
 
-var GetMetadata = &sGetMetadata
+var GetMetadata = &syhNy
 
-var GetTheme = &sGetTheme
+var GetTheme = &sN84K
 
-var ListCodegenJobs = &sListCodegenJobs
+var ListCodegenJobs = &sTwYW
 
-var ListComponents = &sListComponents
+var ListComponents = &svXi3
 
-var ListForms = &sListForms
+var ListForms = &sTK6q
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var ListThemes = &sListThemes
+var ListThemes = &skmeU
 
-var PutMetadataFlag = &sPutMetadataFlag
+var PutMetadataFlag = &sOXxX
 
-var RefreshToken = &sRefreshToken
+var RefreshToken = &sQzDv
 
-var StartCodegenJob = &sStartCodegenJob
+var StartCodegenJob = &s7BVc
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var UpdateComponent = &sUpdateComponent
+var UpdateComponent = &sOjdS
 
-var UpdateForm = &sUpdateForm
+var UpdateForm = &srV62
 
-var UpdateTheme = &sUpdateTheme
+var UpdateTheme = &s5Ft5
 
-var _AmplifyUIBuilder = &s_AmplifyUIBuilder
+var _AmplifyUIBuilder = &sWRKK
 
-var ActionParameters = &sActionParameters
-var ActionParameters_type = &sActionParameters_type
-var ActionParameters_url = &sActionParameters_url
-var ActionParameters_anchor = &sActionParameters_anchor
-var ActionParameters_target = &sActionParameters_target
-var ActionParameters_global = &sActionParameters_global
-var ActionParameters_model = &sActionParameters_model
-var ActionParameters_id = &sActionParameters_id
-var ActionParameters_fields = &sActionParameters_fields
-var ActionParameters_state = &sActionParameters_state
+var ActionParameters = &s1D09
+var ActionParameters_type = &s0eoi
+var ActionParameters_url = &sjiuu
+var ActionParameters_anchor = &sIEaX
+var ActionParameters_target = &sVm5M
+var ActionParameters_global = &sO3UO
+var ActionParameters_model = &skACR
+var ActionParameters_id = &stZ60
+var ActionParameters_fields = &s2jxS
+var ActionParameters_state = &sPJSX
 
-var ApiConfiguration = &sApiConfiguration
-var ApiConfiguration_graphQLConfig = &sApiConfiguration_graphQLConfig
-var ApiConfiguration_dataStoreConfig = &sApiConfiguration_dataStoreConfig
-var ApiConfiguration_noApiConfig = &sApiConfiguration_noApiConfig
+var ApiConfiguration = &spY5r
+var ApiConfiguration_graphQLConfig = &sAPt3
+var ApiConfiguration_dataStoreConfig = &syoH2
+var ApiConfiguration_noApiConfig = &sJXu0
 
-var _AppId = &s_AppId
+var _AppId = &sXcEn
 
-var _AssociatedFieldsList = &s_AssociatedFieldsList
-var _AssociatedFieldsList_member = &s_AssociatedFieldsList_member
+var _AssociatedFieldsList = &sXdZ2
+var _AssociatedFieldsList_member = &suqKD
 
-var _CodegenDependencies = &s_CodegenDependencies
-var _CodegenDependencies_member = &s_CodegenDependencies_member
+var _CodegenDependencies = &s3QBZ
+var _CodegenDependencies_member = &sULIM
 
-var CodegenDependency = &sCodegenDependency
-var CodegenDependency_name = &sCodegenDependency_name
-var CodegenDependency_supportedVersion = &sCodegenDependency_supportedVersion
-var CodegenDependency_isSemVer = &sCodegenDependency_isSemVer
-var CodegenDependency_reason = &sCodegenDependency_reason
+var CodegenDependency = &sV2xV
+var CodegenDependency_name = &s3unw
+var CodegenDependency_supportedVersion = &s1uUt
+var CodegenDependency_isSemVer = &spv75
+var CodegenDependency_reason = &salNs
 
-var CodegenFeatureFlags = &sCodegenFeatureFlags
-var CodegenFeatureFlags_isRelationshipSupported = &sCodegenFeatureFlags_isRelationshipSupported
-var CodegenFeatureFlags_isNonModelSupported = &sCodegenFeatureFlags_isNonModelSupported
+var CodegenFeatureFlags = &stxHa
+var CodegenFeatureFlags_isRelationshipSupported = &s555B
+var CodegenFeatureFlags_isNonModelSupported = &sVII4
 
-var CodegenGenericDataEnum = &sCodegenGenericDataEnum
-var CodegenGenericDataEnum_values = &sCodegenGenericDataEnum_values
+var CodegenGenericDataEnum = &sCNsm
+var CodegenGenericDataEnum_values = &shv8k
 
-var _CodegenGenericDataEnums = &s_CodegenGenericDataEnums
-var _CodegenGenericDataEnums_key = &s_CodegenGenericDataEnums_key
-var _CodegenGenericDataEnums_value = &s_CodegenGenericDataEnums_value
+var _CodegenGenericDataEnums = &soaSy
+var _CodegenGenericDataEnums_key = &s2w1Z
+var _CodegenGenericDataEnums_value = &s6lIa
 
-var _CodegenGenericDataEnumValuesList = &s_CodegenGenericDataEnumValuesList
-var _CodegenGenericDataEnumValuesList_member = &s_CodegenGenericDataEnumValuesList_member
-
-var CodegenGenericDataField = &sCodegenGenericDataField
-var CodegenGenericDataField_dataType = &sCodegenGenericDataField_dataType
-var CodegenGenericDataField_dataTypeValue = &sCodegenGenericDataField_dataTypeValue
-var CodegenGenericDataField_required = &sCodegenGenericDataField_required
-var CodegenGenericDataField_readOnly = &sCodegenGenericDataField_readOnly
-var CodegenGenericDataField_isArray = &sCodegenGenericDataField_isArray
-var CodegenGenericDataField_relationship = &sCodegenGenericDataField_relationship
-
-var CodegenGenericDataFieldDataType = &sCodegenGenericDataFieldDataType
-var CodegenGenericDataFieldDataType_ID = &sCodegenGenericDataFieldDataType_ID
-var CodegenGenericDataFieldDataType_STRING = &sCodegenGenericDataFieldDataType_STRING
-var CodegenGenericDataFieldDataType_INT = &sCodegenGenericDataFieldDataType_INT
-var CodegenGenericDataFieldDataType_FLOAT = &sCodegenGenericDataFieldDataType_FLOAT
-var CodegenGenericDataFieldDataType_AWS_DATE = &sCodegenGenericDataFieldDataType_AWS_DATE
-var CodegenGenericDataFieldDataType_AWS_TIME = &sCodegenGenericDataFieldDataType_AWS_TIME
-var CodegenGenericDataFieldDataType_AWS_DATE_TIME = &sCodegenGenericDataFieldDataType_AWS_DATE_TIME
-var CodegenGenericDataFieldDataType_AWS_TIMESTAMP = &sCodegenGenericDataFieldDataType_AWS_TIMESTAMP
-var CodegenGenericDataFieldDataType_AWS_EMAIL = &sCodegenGenericDataFieldDataType_AWS_EMAIL
-var CodegenGenericDataFieldDataType_AWS_URL = &sCodegenGenericDataFieldDataType_AWS_URL
-var CodegenGenericDataFieldDataType_AWS_IP_ADDRESS = &sCodegenGenericDataFieldDataType_AWS_IP_ADDRESS
-var CodegenGenericDataFieldDataType_BOOLEAN = &sCodegenGenericDataFieldDataType_BOOLEAN
-var CodegenGenericDataFieldDataType_AWS_JSON = &sCodegenGenericDataFieldDataType_AWS_JSON
-var CodegenGenericDataFieldDataType_AWS_PHONE = &sCodegenGenericDataFieldDataType_AWS_PHONE
-var CodegenGenericDataFieldDataType_ENUM = &sCodegenGenericDataFieldDataType_ENUM
-var CodegenGenericDataFieldDataType_MODEL = &sCodegenGenericDataFieldDataType_MODEL
-var CodegenGenericDataFieldDataType_NON_MODEL = &sCodegenGenericDataFieldDataType_NON_MODEL
-
-var _CodegenGenericDataFields = &s_CodegenGenericDataFields
-var _CodegenGenericDataFields_key = &s_CodegenGenericDataFields_key
-var _CodegenGenericDataFields_value = &s_CodegenGenericDataFields_value
-
-var CodegenGenericDataModel = &sCodegenGenericDataModel
-var CodegenGenericDataModel_fields = &sCodegenGenericDataModel_fields
-var CodegenGenericDataModel_isJoinTable = &sCodegenGenericDataModel_isJoinTable
-var CodegenGenericDataModel_primaryKeys = &sCodegenGenericDataModel_primaryKeys
-
-var _CodegenGenericDataModels = &s_CodegenGenericDataModels
-var _CodegenGenericDataModels_key = &s_CodegenGenericDataModels_key
-var _CodegenGenericDataModels_value = &s_CodegenGenericDataModels_value
-
-var CodegenGenericDataNonModel = &sCodegenGenericDataNonModel
-var CodegenGenericDataNonModel_fields = &sCodegenGenericDataNonModel_fields
-
-var _CodegenGenericDataNonModelFields = &s_CodegenGenericDataNonModelFields
-var _CodegenGenericDataNonModelFields_key = &s_CodegenGenericDataNonModelFields_key
-var _CodegenGenericDataNonModelFields_value = &s_CodegenGenericDataNonModelFields_value
-
-var _CodegenGenericDataNonModels = &s_CodegenGenericDataNonModels
-var _CodegenGenericDataNonModels_key = &s_CodegenGenericDataNonModels_key
-var _CodegenGenericDataNonModels_value = &s_CodegenGenericDataNonModels_value
-
-var CodegenGenericDataRelationshipType = &sCodegenGenericDataRelationshipType
-var CodegenGenericDataRelationshipType_type = &sCodegenGenericDataRelationshipType_type
-var CodegenGenericDataRelationshipType_relatedModelName = &sCodegenGenericDataRelationshipType_relatedModelName
-var CodegenGenericDataRelationshipType_relatedModelFields = &sCodegenGenericDataRelationshipType_relatedModelFields
-var CodegenGenericDataRelationshipType_canUnlinkAssociatedModel = &sCodegenGenericDataRelationshipType_canUnlinkAssociatedModel
-var CodegenGenericDataRelationshipType_relatedJoinFieldName = &sCodegenGenericDataRelationshipType_relatedJoinFieldName
-var CodegenGenericDataRelationshipType_relatedJoinTableName = &sCodegenGenericDataRelationshipType_relatedJoinTableName
-var CodegenGenericDataRelationshipType_belongsToFieldOnRelatedModel = &sCodegenGenericDataRelationshipType_belongsToFieldOnRelatedModel
-var CodegenGenericDataRelationshipType_associatedFields = &sCodegenGenericDataRelationshipType_associatedFields
-var CodegenGenericDataRelationshipType_isHasManyIndex = &sCodegenGenericDataRelationshipType_isHasManyIndex
-
-var CodegenJob = &sCodegenJob
-var CodegenJob_id = &sCodegenJob_id
-var CodegenJob_appId = &sCodegenJob_appId
-var CodegenJob_environmentName = &sCodegenJob_environmentName
-var CodegenJob_renderConfig = &sCodegenJob_renderConfig
-var CodegenJob_genericDataSchema = &sCodegenJob_genericDataSchema
-var CodegenJob_autoGenerateForms = &sCodegenJob_autoGenerateForms
-var CodegenJob_features = &sCodegenJob_features
-var CodegenJob_status = &sCodegenJob_status
-var CodegenJob_statusMessage = &sCodegenJob_statusMessage
-var CodegenJob_asset = &sCodegenJob_asset
-var CodegenJob_tags = &sCodegenJob_tags
-var CodegenJob_createdAt = &sCodegenJob_createdAt
-var CodegenJob_modifiedAt = &sCodegenJob_modifiedAt
-var CodegenJob_dependencies = &sCodegenJob_dependencies
-
-var CodegenJobAsset = &sCodegenJobAsset
-var CodegenJobAsset_downloadUrl = &sCodegenJobAsset_downloadUrl
-
-var CodegenJobGenericDataSchema = &sCodegenJobGenericDataSchema
-var CodegenJobGenericDataSchema_dataSourceType = &sCodegenJobGenericDataSchema_dataSourceType
-var CodegenJobGenericDataSchema_models = &sCodegenJobGenericDataSchema_models
-var CodegenJobGenericDataSchema_enums = &sCodegenJobGenericDataSchema_enums
-var CodegenJobGenericDataSchema_nonModels = &sCodegenJobGenericDataSchema_nonModels
-
-var CodegenJobGenericDataSourceType = &sCodegenJobGenericDataSourceType
-var CodegenJobGenericDataSourceType_DATA_STORE = &sCodegenJobGenericDataSourceType_DATA_STORE
-
-var CodegenJobRenderConfig = &sCodegenJobRenderConfig
-var CodegenJobRenderConfig_react = &sCodegenJobRenderConfig_react
-
-var CodegenJobStatus = &sCodegenJobStatus
-var CodegenJobStatus_IN_PROGRESS = &sCodegenJobStatus_IN_PROGRESS
-var CodegenJobStatus_FAILED = &sCodegenJobStatus_FAILED
-var CodegenJobStatus_SUCCEEDED = &sCodegenJobStatus_SUCCEEDED
-
-var CodegenJobSummary = &sCodegenJobSummary
-var CodegenJobSummary_appId = &sCodegenJobSummary_appId
-var CodegenJobSummary_environmentName = &sCodegenJobSummary_environmentName
-var CodegenJobSummary_id = &sCodegenJobSummary_id
-var CodegenJobSummary_createdAt = &sCodegenJobSummary_createdAt
-var CodegenJobSummary_modifiedAt = &sCodegenJobSummary_modifiedAt
-
-var _CodegenJobSummaryList = &s_CodegenJobSummaryList
-var _CodegenJobSummaryList_member = &s_CodegenJobSummaryList_member
-
-var _CodegenPrimaryKeysList = &s_CodegenPrimaryKeysList
-var _CodegenPrimaryKeysList_member = &s_CodegenPrimaryKeysList_member
-
-var Component = &sComponent
-var Component_appId = &sComponent_appId
-var Component_environmentName = &sComponent_environmentName
-var Component_sourceId = &sComponent_sourceId
-var Component_id = &sComponent_id
-var Component_name = &sComponent_name
-var Component_componentType = &sComponent_componentType
-var Component_properties = &sComponent_properties
-var Component_children = &sComponent_children
-var Component_variants = &sComponent_variants
-var Component_overrides = &sComponent_overrides
-var Component_bindingProperties = &sComponent_bindingProperties
-var Component_collectionProperties = &sComponent_collectionProperties
-var Component_createdAt = &sComponent_createdAt
-var Component_modifiedAt = &sComponent_modifiedAt
-var Component_tags = &sComponent_tags
-var Component_events = &sComponent_events
-var Component_schemaVersion = &sComponent_schemaVersion
-
-var _ComponentBindingProperties = &s_ComponentBindingProperties
-var _ComponentBindingProperties_key = &s_ComponentBindingProperties_key
-var _ComponentBindingProperties_value = &s_ComponentBindingProperties_value
-
-var ComponentBindingPropertiesValue = &sComponentBindingPropertiesValue
-var ComponentBindingPropertiesValue_type = &sComponentBindingPropertiesValue_type
-var ComponentBindingPropertiesValue_bindingProperties = &sComponentBindingPropertiesValue_bindingProperties
-var ComponentBindingPropertiesValue_defaultValue = &sComponentBindingPropertiesValue_defaultValue
-
-var ComponentBindingPropertiesValueProperties = &sComponentBindingPropertiesValueProperties
-var ComponentBindingPropertiesValueProperties_model = &sComponentBindingPropertiesValueProperties_model
-var ComponentBindingPropertiesValueProperties_field = &sComponentBindingPropertiesValueProperties_field
-var ComponentBindingPropertiesValueProperties_predicates = &sComponentBindingPropertiesValueProperties_predicates
-var ComponentBindingPropertiesValueProperties_userAttribute = &sComponentBindingPropertiesValueProperties_userAttribute
-var ComponentBindingPropertiesValueProperties_bucket = &sComponentBindingPropertiesValueProperties_bucket
-var ComponentBindingPropertiesValueProperties_key = &sComponentBindingPropertiesValueProperties_key
-var ComponentBindingPropertiesValueProperties_defaultValue = &sComponentBindingPropertiesValueProperties_defaultValue
-var ComponentBindingPropertiesValueProperties_slotName = &sComponentBindingPropertiesValueProperties_slotName
-
-var ComponentChild = &sComponentChild
-var ComponentChild_componentType = &sComponentChild_componentType
-var ComponentChild_name = &sComponentChild_name
-var ComponentChild_properties = &sComponentChild_properties
-var ComponentChild_children = &sComponentChild_children
-var ComponentChild_events = &sComponentChild_events
-var ComponentChild_sourceId = &sComponentChild_sourceId
-
-var _ComponentChildList = &s_ComponentChildList
-var _ComponentChildList_member = &s_ComponentChildList_member
-
-var _ComponentCollectionProperties = &s_ComponentCollectionProperties
-var _ComponentCollectionProperties_key = &s_ComponentCollectionProperties_key
-var _ComponentCollectionProperties_value = &s_ComponentCollectionProperties_value
-
-var ComponentConditionProperty = &sComponentConditionProperty
-var ComponentConditionProperty_property = &sComponentConditionProperty_property
-var ComponentConditionProperty_field = &sComponentConditionProperty_field
-var ComponentConditionProperty_operator = &sComponentConditionProperty_operator
-var ComponentConditionProperty_operand = &sComponentConditionProperty_operand
-var ComponentConditionProperty_then = &sComponentConditionProperty_then
-var ComponentConditionProperty_else = &sComponentConditionProperty_else
-var ComponentConditionProperty_operandType = &sComponentConditionProperty_operandType
-
-var ComponentDataConfiguration = &sComponentDataConfiguration
-var ComponentDataConfiguration_model = &sComponentDataConfiguration_model
-var ComponentDataConfiguration_sort = &sComponentDataConfiguration_sort
-var ComponentDataConfiguration_predicate = &sComponentDataConfiguration_predicate
-var ComponentDataConfiguration_identifiers = &sComponentDataConfiguration_identifiers
-
-var ComponentEvent = &sComponentEvent
-var ComponentEvent_action = &sComponentEvent_action
-var ComponentEvent_parameters = &sComponentEvent_parameters
-var ComponentEvent_bindingEvent = &sComponentEvent_bindingEvent
-
-var _ComponentEvents = &s_ComponentEvents
-var _ComponentEvents_key = &s_ComponentEvents_key
-var _ComponentEvents_value = &s_ComponentEvents_value
-
-var _ComponentList = &s_ComponentList
-var _ComponentList_member = &s_ComponentList_member
-
-var _ComponentName = &s_ComponentName
-
-var _ComponentOverrides = &s_ComponentOverrides
-var _ComponentOverrides_key = &s_ComponentOverrides_key
-var _ComponentOverrides_value = &s_ComponentOverrides_value
-
-var _ComponentOverridesValue = &s_ComponentOverridesValue
-var _ComponentOverridesValue_key = &s_ComponentOverridesValue_key
-var _ComponentOverridesValue_value = &s_ComponentOverridesValue_value
-
-var _ComponentProperties = &s_ComponentProperties
-var _ComponentProperties_key = &s_ComponentProperties_key
-var _ComponentProperties_value = &s_ComponentProperties_value
-
-var ComponentProperty = &sComponentProperty
-var ComponentProperty_value = &sComponentProperty_value
-var ComponentProperty_bindingProperties = &sComponentProperty_bindingProperties
-var ComponentProperty_collectionBindingProperties = &sComponentProperty_collectionBindingProperties
-var ComponentProperty_defaultValue = &sComponentProperty_defaultValue
-var ComponentProperty_model = &sComponentProperty_model
-var ComponentProperty_bindings = &sComponentProperty_bindings
-var ComponentProperty_event = &sComponentProperty_event
-var ComponentProperty_userAttribute = &sComponentProperty_userAttribute
-var ComponentProperty_concat = &sComponentProperty_concat
-var ComponentProperty_condition = &sComponentProperty_condition
-var ComponentProperty_configured = &sComponentProperty_configured
-var ComponentProperty_type = &sComponentProperty_type
-var ComponentProperty_importedValue = &sComponentProperty_importedValue
-var ComponentProperty_componentName = &sComponentProperty_componentName
-var ComponentProperty_property = &sComponentProperty_property
-
-var ComponentPropertyBindingProperties = &sComponentPropertyBindingProperties
-var ComponentPropertyBindingProperties_property = &sComponentPropertyBindingProperties_property
-var ComponentPropertyBindingProperties_field = &sComponentPropertyBindingProperties_field
-
-var _ComponentPropertyList = &s_ComponentPropertyList
-var _ComponentPropertyList_member = &s_ComponentPropertyList_member
-
-var ComponentSummary = &sComponentSummary
-var ComponentSummary_appId = &sComponentSummary_appId
-var ComponentSummary_environmentName = &sComponentSummary_environmentName
-var ComponentSummary_id = &sComponentSummary_id
-var ComponentSummary_name = &sComponentSummary_name
-var ComponentSummary_componentType = &sComponentSummary_componentType
-
-var _ComponentSummaryList = &s_ComponentSummaryList
-var _ComponentSummaryList_member = &s_ComponentSummaryList_member
-
-var _ComponentType = &s_ComponentType
-
-var ComponentVariant = &sComponentVariant
-var ComponentVariant_variantValues = &sComponentVariant_variantValues
-var ComponentVariant_overrides = &sComponentVariant_overrides
-
-var _ComponentVariants = &s_ComponentVariants
-var _ComponentVariants_member = &s_ComponentVariants_member
-
-var _ComponentVariantValues = &s_ComponentVariantValues
-var _ComponentVariantValues_key = &s_ComponentVariantValues_key
-var _ComponentVariantValues_value = &s_ComponentVariantValues_value
-
-var CreateComponentData = &sCreateComponentData
-var CreateComponentData_name = &sCreateComponentData_name
-var CreateComponentData_sourceId = &sCreateComponentData_sourceId
-var CreateComponentData_componentType = &sCreateComponentData_componentType
-var CreateComponentData_properties = &sCreateComponentData_properties
-var CreateComponentData_children = &sCreateComponentData_children
-var CreateComponentData_variants = &sCreateComponentData_variants
-var CreateComponentData_overrides = &sCreateComponentData_overrides
-var CreateComponentData_bindingProperties = &sCreateComponentData_bindingProperties
-var CreateComponentData_collectionProperties = &sCreateComponentData_collectionProperties
-var CreateComponentData_tags = &sCreateComponentData_tags
-var CreateComponentData_events = &sCreateComponentData_events
-var CreateComponentData_schemaVersion = &sCreateComponentData_schemaVersion
-
-var CreateFormData = &sCreateFormData
-var CreateFormData_name = &sCreateFormData_name
-var CreateFormData_dataType = &sCreateFormData_dataType
-var CreateFormData_formActionType = &sCreateFormData_formActionType
-var CreateFormData_fields = &sCreateFormData_fields
-var CreateFormData_style = &sCreateFormData_style
-var CreateFormData_sectionalElements = &sCreateFormData_sectionalElements
-var CreateFormData_schemaVersion = &sCreateFormData_schemaVersion
-var CreateFormData_cta = &sCreateFormData_cta
-var CreateFormData_tags = &sCreateFormData_tags
-var CreateFormData_labelDecorator = &sCreateFormData_labelDecorator
-
-var CreateThemeData = &sCreateThemeData
-var CreateThemeData_name = &sCreateThemeData_name
-var CreateThemeData_values = &sCreateThemeData_values
-var CreateThemeData_overrides = &sCreateThemeData_overrides
-var CreateThemeData_tags = &sCreateThemeData_tags
-
-var DataStoreRenderConfig = &sDataStoreRenderConfig
-
-var ExchangeCodeForTokenRequestBody = &sExchangeCodeForTokenRequestBody
-var ExchangeCodeForTokenRequestBody_code = &sExchangeCodeForTokenRequestBody_code
-var ExchangeCodeForTokenRequestBody_redirectUri = &sExchangeCodeForTokenRequestBody_redirectUri
-var ExchangeCodeForTokenRequestBody_clientId = &sExchangeCodeForTokenRequestBody_clientId
-
-var _FeaturesMap = &s_FeaturesMap
-var _FeaturesMap_key = &s_FeaturesMap_key
-var _FeaturesMap_value = &s_FeaturesMap_value
-
-var FieldConfig = &sFieldConfig
-var FieldConfig_label = &sFieldConfig_label
-var FieldConfig_position = &sFieldConfig_position
-var FieldConfig_excluded = &sFieldConfig_excluded
-var FieldConfig_inputType = &sFieldConfig_inputType
-var FieldConfig_validations = &sFieldConfig_validations
-
-var FieldInputConfig = &sFieldInputConfig
-var FieldInputConfig_type = &sFieldInputConfig_type
-var FieldInputConfig_required = &sFieldInputConfig_required
-var FieldInputConfig_readOnly = &sFieldInputConfig_readOnly
-var FieldInputConfig_placeholder = &sFieldInputConfig_placeholder
-var FieldInputConfig_defaultValue = &sFieldInputConfig_defaultValue
-var FieldInputConfig_descriptiveText = &sFieldInputConfig_descriptiveText
-var FieldInputConfig_defaultChecked = &sFieldInputConfig_defaultChecked
-var FieldInputConfig_defaultCountryCode = &sFieldInputConfig_defaultCountryCode
-var FieldInputConfig_valueMappings = &sFieldInputConfig_valueMappings
-var FieldInputConfig_name = &sFieldInputConfig_name
-var FieldInputConfig_minValue = &sFieldInputConfig_minValue
-var FieldInputConfig_maxValue = &sFieldInputConfig_maxValue
-var FieldInputConfig_step = &sFieldInputConfig_step
-var FieldInputConfig_value = &sFieldInputConfig_value
-var FieldInputConfig_isArray = &sFieldInputConfig_isArray
-var FieldInputConfig_fileUploaderConfig = &sFieldInputConfig_fileUploaderConfig
-
-var FieldPosition = &sFieldPosition
-var FieldPosition_fixed = &sFieldPosition_fixed
-var FieldPosition_rightOf = &sFieldPosition_rightOf
-var FieldPosition_below = &sFieldPosition_below
-
-var _FieldsMap = &s_FieldsMap
-var _FieldsMap_key = &s_FieldsMap_key
-var _FieldsMap_value = &s_FieldsMap_value
-
-var FieldValidationConfiguration = &sFieldValidationConfiguration
-var FieldValidationConfiguration_type = &sFieldValidationConfiguration_type
-var FieldValidationConfiguration_strValues = &sFieldValidationConfiguration_strValues
-var FieldValidationConfiguration_numValues = &sFieldValidationConfiguration_numValues
-var FieldValidationConfiguration_validationMessage = &sFieldValidationConfiguration_validationMessage
-
-var FileUploaderFieldConfig = &sFileUploaderFieldConfig
-var FileUploaderFieldConfig_accessLevel = &sFileUploaderFieldConfig_accessLevel
-var FileUploaderFieldConfig_acceptedFileTypes = &sFileUploaderFieldConfig_acceptedFileTypes
-var FileUploaderFieldConfig_showThumbnails = &sFileUploaderFieldConfig_showThumbnails
-var FileUploaderFieldConfig_isResumable = &sFileUploaderFieldConfig_isResumable
-var FileUploaderFieldConfig_maxFileCount = &sFileUploaderFieldConfig_maxFileCount
-var FileUploaderFieldConfig_maxSize = &sFileUploaderFieldConfig_maxSize
-
-var FixedPosition = &sFixedPosition
-var FixedPosition_FIRST = &sFixedPosition_FIRST
-
-var Form = &sForm
-var Form_appId = &sForm_appId
-var Form_environmentName = &sForm_environmentName
-var Form_id = &sForm_id
-var Form_name = &sForm_name
-var Form_formActionType = &sForm_formActionType
-var Form_style = &sForm_style
-var Form_dataType = &sForm_dataType
-var Form_fields = &sForm_fields
-var Form_sectionalElements = &sForm_sectionalElements
-var Form_schemaVersion = &sForm_schemaVersion
-var Form_tags = &sForm_tags
-var Form_cta = &sForm_cta
-var Form_labelDecorator = &sForm_labelDecorator
-
-var FormActionType = &sFormActionType
-var FormActionType_CREATE = &sFormActionType_CREATE
-var FormActionType_UPDATE = &sFormActionType_UPDATE
-
-var FormBindingElement = &sFormBindingElement
-var FormBindingElement_element = &sFormBindingElement_element
-var FormBindingElement_property = &sFormBindingElement_property
-
-var _FormBindings = &s_FormBindings
-var _FormBindings_key = &s_FormBindings_key
-var _FormBindings_value = &s_FormBindings_value
-
-var FormButton = &sFormButton
-var FormButton_excluded = &sFormButton_excluded
-var FormButton_children = &sFormButton_children
-var FormButton_position = &sFormButton_position
-
-var FormButtonsPosition = &sFormButtonsPosition
-var FormButtonsPosition_TOP = &sFormButtonsPosition_TOP
-var FormButtonsPosition_BOTTOM = &sFormButtonsPosition_BOTTOM
-var FormButtonsPosition_TOP_AND_BOTTOM = &sFormButtonsPosition_TOP_AND_BOTTOM
-
-var FormCTA = &sFormCTA
-var FormCTA_position = &sFormCTA_position
-var FormCTA_clear = &sFormCTA_clear
-var FormCTA_cancel = &sFormCTA_cancel
-var FormCTA_submit = &sFormCTA_submit
-
-var _FormDataSourceType = &s_FormDataSourceType
-
-var FormDataTypeConfig = &sFormDataTypeConfig
-var FormDataTypeConfig_dataSourceType = &sFormDataTypeConfig_dataSourceType
-var FormDataTypeConfig_dataTypeName = &sFormDataTypeConfig_dataTypeName
-
-var _FormInputBindingProperties = &s_FormInputBindingProperties
-var _FormInputBindingProperties_key = &s_FormInputBindingProperties_key
-var _FormInputBindingProperties_value = &s_FormInputBindingProperties_value
-
-var FormInputBindingPropertiesValue = &sFormInputBindingPropertiesValue
-var FormInputBindingPropertiesValue_type = &sFormInputBindingPropertiesValue_type
-var FormInputBindingPropertiesValue_bindingProperties = &sFormInputBindingPropertiesValue_bindingProperties
-
-var FormInputBindingPropertiesValueProperties = &sFormInputBindingPropertiesValueProperties
-var FormInputBindingPropertiesValueProperties_model = &sFormInputBindingPropertiesValueProperties_model
-
-var FormInputValueProperty = &sFormInputValueProperty
-var FormInputValueProperty_value = &sFormInputValueProperty_value
-var FormInputValueProperty_bindingProperties = &sFormInputValueProperty_bindingProperties
-var FormInputValueProperty_concat = &sFormInputValueProperty_concat
-
-var FormInputValuePropertyBindingProperties = &sFormInputValuePropertyBindingProperties
-var FormInputValuePropertyBindingProperties_property = &sFormInputValuePropertyBindingProperties_property
-var FormInputValuePropertyBindingProperties_field = &sFormInputValuePropertyBindingProperties_field
-
-var _FormInputValuePropertyList = &s_FormInputValuePropertyList
-var _FormInputValuePropertyList_member = &s_FormInputValuePropertyList_member
-
-var _FormList = &s_FormList
-var _FormList_member = &s_FormList_member
-
-var _FormName = &s_FormName
-
-var FormStyle = &sFormStyle
-var FormStyle_horizontalGap = &sFormStyle_horizontalGap
-var FormStyle_verticalGap = &sFormStyle_verticalGap
-var FormStyle_outerPadding = &sFormStyle_outerPadding
-
-var FormStyleConfig = &sFormStyleConfig
-var FormStyleConfig_tokenReference = &sFormStyleConfig_tokenReference
-var FormStyleConfig_value = &sFormStyleConfig_value
-
-var FormSummary = &sFormSummary
-var FormSummary_appId = &sFormSummary_appId
-var FormSummary_dataType = &sFormSummary_dataType
-var FormSummary_environmentName = &sFormSummary_environmentName
-var FormSummary_formActionType = &sFormSummary_formActionType
-var FormSummary_id = &sFormSummary_id
-var FormSummary_name = &sFormSummary_name
-
-var _FormSummaryList = &s_FormSummaryList
-var _FormSummaryList_member = &s_FormSummaryList_member
-
-var GenericDataRelationshipType = &sGenericDataRelationshipType
-var GenericDataRelationshipType_HAS_MANY = &sGenericDataRelationshipType_HAS_MANY
-var GenericDataRelationshipType_HAS_ONE = &sGenericDataRelationshipType_HAS_ONE
-var GenericDataRelationshipType_BELONGS_TO = &sGenericDataRelationshipType_BELONGS_TO
-
-var GraphQLRenderConfig = &sGraphQLRenderConfig
-var GraphQLRenderConfig_typesFilePath = &sGraphQLRenderConfig_typesFilePath
-var GraphQLRenderConfig_queriesFilePath = &sGraphQLRenderConfig_queriesFilePath
-var GraphQLRenderConfig_mutationsFilePath = &sGraphQLRenderConfig_mutationsFilePath
-var GraphQLRenderConfig_subscriptionsFilePath = &sGraphQLRenderConfig_subscriptionsFilePath
-var GraphQLRenderConfig_fragmentsFilePath = &sGraphQLRenderConfig_fragmentsFilePath
-
-var _IdentifierList = &s_IdentifierList
-var _IdentifierList_member = &s_IdentifierList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
-
-var JSModule = &sJSModule
-var JSModule_ES2020 = &sJSModule_ES2020
-var JSModule_ESNEXT = &sJSModule_ESNEXT
-
-var JSScript = &sJSScript
-var JSScript_JSX = &sJSScript_JSX
-var JSScript_TSX = &sJSScript_TSX
-var JSScript_JS = &sJSScript_JS
-
-var JSTarget = &sJSTarget
-var JSTarget_ES2015 = &sJSTarget_ES2015
-var JSTarget_ES2020 = &sJSTarget_ES2020
-
-var _LabelDecorator = &s_LabelDecorator
-
-var _ListCodegenJobsLimit = &s_ListCodegenJobsLimit
-
-var _ListEntityLimit = &s_ListEntityLimit
-
-var MutationActionSetStateParameter = &sMutationActionSetStateParameter
-var MutationActionSetStateParameter_componentName = &sMutationActionSetStateParameter_componentName
-var MutationActionSetStateParameter_property = &sMutationActionSetStateParameter_property
-var MutationActionSetStateParameter_set = &sMutationActionSetStateParameter_set
-
-var NoApiRenderConfig = &sNoApiRenderConfig
-
-var _NumValues = &s_NumValues
-var _NumValues_member = &s_NumValues_member
-
-var _OperandType = &s_OperandType
-
-var Predicate = &sPredicate
-var Predicate_or = &sPredicate_or
-var Predicate_and = &sPredicate_and
-var Predicate_field = &sPredicate_field
-var Predicate_operator = &sPredicate_operator
-var Predicate_operand = &sPredicate_operand
-var Predicate_operandType = &sPredicate_operandType
-
-var _PredicateList = &s_PredicateList
-var _PredicateList_member = &s_PredicateList_member
-
-var PutMetadataFlagBody = &sPutMetadataFlagBody
-var PutMetadataFlagBody_newValue = &sPutMetadataFlagBody_newValue
-
-var _ReactCodegenDependencies = &s_ReactCodegenDependencies
-var _ReactCodegenDependencies_key = &s_ReactCodegenDependencies_key
-var _ReactCodegenDependencies_value = &s_ReactCodegenDependencies_value
-
-var ReactStartCodegenJobData = &sReactStartCodegenJobData
-var ReactStartCodegenJobData_module = &sReactStartCodegenJobData_module
-var ReactStartCodegenJobData_target = &sReactStartCodegenJobData_target
-var ReactStartCodegenJobData_script = &sReactStartCodegenJobData_script
-var ReactStartCodegenJobData_renderTypeDeclarations = &sReactStartCodegenJobData_renderTypeDeclarations
-var ReactStartCodegenJobData_inlineSourceMap = &sReactStartCodegenJobData_inlineSourceMap
-var ReactStartCodegenJobData_apiConfiguration = &sReactStartCodegenJobData_apiConfiguration
-var ReactStartCodegenJobData_dependencies = &sReactStartCodegenJobData_dependencies
-
-var RefreshTokenRequestBody = &sRefreshTokenRequestBody
-var RefreshTokenRequestBody_token = &sRefreshTokenRequestBody_token
-var RefreshTokenRequestBody_clientId = &sRefreshTokenRequestBody_clientId
-
-var _RelatedModelFieldsList = &s_RelatedModelFieldsList
-var _RelatedModelFieldsList_member = &s_RelatedModelFieldsList_member
-
-var ResourceConflictException = &sResourceConflictException
-var ResourceConflictException_message = &sResourceConflictException_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var SectionalElement = &sSectionalElement
-var SectionalElement_type = &sSectionalElement_type
-var SectionalElement_position = &sSectionalElement_position
-var SectionalElement_text = &sSectionalElement_text
-var SectionalElement_level = &sSectionalElement_level
-var SectionalElement_orientation = &sSectionalElement_orientation
-var SectionalElement_excluded = &sSectionalElement_excluded
-
-var _SectionalElementMap = &s_SectionalElementMap
-var _SectionalElementMap_key = &s_SectionalElementMap_key
-var _SectionalElementMap_value = &s_SectionalElementMap_value
-
-var _SensitiveString = &s_SensitiveString
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var SortDirection = &sSortDirection
-var SortDirection_ASC = &sSortDirection_ASC
-var SortDirection_DESC = &sSortDirection_DESC
-
-var SortProperty = &sSortProperty
-var SortProperty_field = &sSortProperty_field
-var SortProperty_direction = &sSortProperty_direction
-
-var _SortPropertyList = &s_SortPropertyList
-var _SortPropertyList_member = &s_SortPropertyList_member
-
-var StartCodegenJobData = &sStartCodegenJobData
-var StartCodegenJobData_renderConfig = &sStartCodegenJobData_renderConfig
-var StartCodegenJobData_genericDataSchema = &sStartCodegenJobData_genericDataSchema
-var StartCodegenJobData_autoGenerateForms = &sStartCodegenJobData_autoGenerateForms
-var StartCodegenJobData_features = &sStartCodegenJobData_features
-var StartCodegenJobData_tags = &sStartCodegenJobData_tags
-
-var StorageAccessLevel = &sStorageAccessLevel
-var StorageAccessLevel_PUBLIC = &sStorageAccessLevel_PUBLIC
-var StorageAccessLevel_PROTECTED = &sStorageAccessLevel_PROTECTED
-var StorageAccessLevel_PRIVATE = &sStorageAccessLevel_PRIVATE
-
-var _StrValues = &s_StrValues
-var _StrValues_member = &s_StrValues_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var Theme = &sTheme
-var Theme_appId = &sTheme_appId
-var Theme_environmentName = &sTheme_environmentName
-var Theme_id = &sTheme_id
-var Theme_name = &sTheme_name
-var Theme_createdAt = &sTheme_createdAt
-var Theme_modifiedAt = &sTheme_modifiedAt
-var Theme_values = &sTheme_values
-var Theme_overrides = &sTheme_overrides
-var Theme_tags = &sTheme_tags
-
-var _ThemeList = &s_ThemeList
-var _ThemeList_member = &s_ThemeList_member
-
-var _ThemeName = &s_ThemeName
-
-var ThemeSummary = &sThemeSummary
-var ThemeSummary_appId = &sThemeSummary_appId
-var ThemeSummary_environmentName = &sThemeSummary_environmentName
-var ThemeSummary_id = &sThemeSummary_id
-var ThemeSummary_name = &sThemeSummary_name
-
-var _ThemeSummaryList = &s_ThemeSummaryList
-var _ThemeSummaryList_member = &s_ThemeSummaryList_member
-
-var ThemeValue = &sThemeValue
-var ThemeValue_value = &sThemeValue_value
-var ThemeValue_children = &sThemeValue_children
-
-var ThemeValues = &sThemeValues
-var ThemeValues_key = &sThemeValues_key
-var ThemeValues_value = &sThemeValues_value
-
-var _ThemeValuesList = &s_ThemeValuesList
-var _ThemeValuesList_member = &s_ThemeValuesList_member
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var _TokenProviders = &s_TokenProviders
-
-var UnauthorizedException = &sUnauthorizedException
-var UnauthorizedException_message = &sUnauthorizedException_message
-
-var UpdateComponentData = &sUpdateComponentData
-var UpdateComponentData_id = &sUpdateComponentData_id
-var UpdateComponentData_name = &sUpdateComponentData_name
-var UpdateComponentData_sourceId = &sUpdateComponentData_sourceId
-var UpdateComponentData_componentType = &sUpdateComponentData_componentType
-var UpdateComponentData_properties = &sUpdateComponentData_properties
-var UpdateComponentData_children = &sUpdateComponentData_children
-var UpdateComponentData_variants = &sUpdateComponentData_variants
-var UpdateComponentData_overrides = &sUpdateComponentData_overrides
-var UpdateComponentData_bindingProperties = &sUpdateComponentData_bindingProperties
-var UpdateComponentData_collectionProperties = &sUpdateComponentData_collectionProperties
-var UpdateComponentData_events = &sUpdateComponentData_events
-var UpdateComponentData_schemaVersion = &sUpdateComponentData_schemaVersion
-
-var UpdateFormData = &sUpdateFormData
-var UpdateFormData_name = &sUpdateFormData_name
-var UpdateFormData_dataType = &sUpdateFormData_dataType
-var UpdateFormData_formActionType = &sUpdateFormData_formActionType
-var UpdateFormData_fields = &sUpdateFormData_fields
-var UpdateFormData_style = &sUpdateFormData_style
-var UpdateFormData_sectionalElements = &sUpdateFormData_sectionalElements
-var UpdateFormData_schemaVersion = &sUpdateFormData_schemaVersion
-var UpdateFormData_cta = &sUpdateFormData_cta
-var UpdateFormData_labelDecorator = &sUpdateFormData_labelDecorator
-
-var UpdateThemeData = &sUpdateThemeData
-var UpdateThemeData_id = &sUpdateThemeData_id
-var UpdateThemeData_name = &sUpdateThemeData_name
-var UpdateThemeData_values = &sUpdateThemeData_values
-var UpdateThemeData_overrides = &sUpdateThemeData_overrides
-
-var _Uuid = &s_Uuid
-
-var _ValidationsList = &s_ValidationsList
-var _ValidationsList_member = &s_ValidationsList_member
-
-var ValueMapping = &sValueMapping
-var ValueMapping_displayValue = &sValueMapping_displayValue
-var ValueMapping_value = &sValueMapping_value
-
-var _ValueMappingList = &s_ValueMappingList
-var _ValueMappingList_member = &s_ValueMappingList_member
-
-var ValueMappings = &sValueMappings
-var ValueMappings_values = &sValueMappings_values
-var ValueMappings_bindingProperties = &sValueMappings_bindingProperties
-
-var CreateComponentRequest = &sCreateComponentRequest
-var CreateComponentRequest_appId = &sCreateComponentRequest_appId
-var CreateComponentRequest_environmentName = &sCreateComponentRequest_environmentName
-var CreateComponentRequest_clientToken = &sCreateComponentRequest_clientToken
-var CreateComponentRequest_componentToCreate = &sCreateComponentRequest_componentToCreate
-
-var CreateComponentResponse = &sCreateComponentResponse
-var CreateComponentResponse_entity = &sCreateComponentResponse_entity
-
-var CreateFormRequest = &sCreateFormRequest
-var CreateFormRequest_appId = &sCreateFormRequest_appId
-var CreateFormRequest_environmentName = &sCreateFormRequest_environmentName
-var CreateFormRequest_clientToken = &sCreateFormRequest_clientToken
-var CreateFormRequest_formToCreate = &sCreateFormRequest_formToCreate
-
-var CreateFormResponse = &sCreateFormResponse
-var CreateFormResponse_entity = &sCreateFormResponse_entity
-
-var CreateThemeRequest = &sCreateThemeRequest
-var CreateThemeRequest_appId = &sCreateThemeRequest_appId
-var CreateThemeRequest_environmentName = &sCreateThemeRequest_environmentName
-var CreateThemeRequest_clientToken = &sCreateThemeRequest_clientToken
-var CreateThemeRequest_themeToCreate = &sCreateThemeRequest_themeToCreate
-
-var CreateThemeResponse = &sCreateThemeResponse
-var CreateThemeResponse_entity = &sCreateThemeResponse_entity
-
-var DeleteComponentRequest = &sDeleteComponentRequest
-var DeleteComponentRequest_appId = &sDeleteComponentRequest_appId
-var DeleteComponentRequest_environmentName = &sDeleteComponentRequest_environmentName
-var DeleteComponentRequest_id = &sDeleteComponentRequest_id
-
-var DeleteFormRequest = &sDeleteFormRequest
-var DeleteFormRequest_appId = &sDeleteFormRequest_appId
-var DeleteFormRequest_environmentName = &sDeleteFormRequest_environmentName
-var DeleteFormRequest_id = &sDeleteFormRequest_id
-
-var DeleteThemeRequest = &sDeleteThemeRequest
-var DeleteThemeRequest_appId = &sDeleteThemeRequest_appId
-var DeleteThemeRequest_environmentName = &sDeleteThemeRequest_environmentName
-var DeleteThemeRequest_id = &sDeleteThemeRequest_id
-
-var ExchangeCodeForTokenRequest = &sExchangeCodeForTokenRequest
-var ExchangeCodeForTokenRequest_provider = &sExchangeCodeForTokenRequest_provider
-var ExchangeCodeForTokenRequest_request = &sExchangeCodeForTokenRequest_request
-
-var ExchangeCodeForTokenResponse = &sExchangeCodeForTokenResponse
-var ExchangeCodeForTokenResponse_accessToken = &sExchangeCodeForTokenResponse_accessToken
-var ExchangeCodeForTokenResponse_expiresIn = &sExchangeCodeForTokenResponse_expiresIn
-var ExchangeCodeForTokenResponse_refreshToken = &sExchangeCodeForTokenResponse_refreshToken
-
-var ExportComponentsRequest = &sExportComponentsRequest
-var ExportComponentsRequest_appId = &sExportComponentsRequest_appId
-var ExportComponentsRequest_environmentName = &sExportComponentsRequest_environmentName
-var ExportComponentsRequest_nextToken = &sExportComponentsRequest_nextToken
-
-var ExportComponentsResponse = &sExportComponentsResponse
-var ExportComponentsResponse_entities = &sExportComponentsResponse_entities
-var ExportComponentsResponse_nextToken = &sExportComponentsResponse_nextToken
-
-var ExportFormsRequest = &sExportFormsRequest
-var ExportFormsRequest_appId = &sExportFormsRequest_appId
-var ExportFormsRequest_environmentName = &sExportFormsRequest_environmentName
-var ExportFormsRequest_nextToken = &sExportFormsRequest_nextToken
-
-var ExportFormsResponse = &sExportFormsResponse
-var ExportFormsResponse_entities = &sExportFormsResponse_entities
-var ExportFormsResponse_nextToken = &sExportFormsResponse_nextToken
-
-var ExportThemesRequest = &sExportThemesRequest
-var ExportThemesRequest_appId = &sExportThemesRequest_appId
-var ExportThemesRequest_environmentName = &sExportThemesRequest_environmentName
-var ExportThemesRequest_nextToken = &sExportThemesRequest_nextToken
-
-var ExportThemesResponse = &sExportThemesResponse
-var ExportThemesResponse_entities = &sExportThemesResponse_entities
-var ExportThemesResponse_nextToken = &sExportThemesResponse_nextToken
-
-var GetCodegenJobRequest = &sGetCodegenJobRequest
-var GetCodegenJobRequest_appId = &sGetCodegenJobRequest_appId
-var GetCodegenJobRequest_environmentName = &sGetCodegenJobRequest_environmentName
-var GetCodegenJobRequest_id = &sGetCodegenJobRequest_id
-
-var GetCodegenJobResponse = &sGetCodegenJobResponse
-var GetCodegenJobResponse_job = &sGetCodegenJobResponse_job
-
-var GetComponentRequest = &sGetComponentRequest
-var GetComponentRequest_appId = &sGetComponentRequest_appId
-var GetComponentRequest_environmentName = &sGetComponentRequest_environmentName
-var GetComponentRequest_id = &sGetComponentRequest_id
-
-var GetComponentResponse = &sGetComponentResponse
-var GetComponentResponse_component = &sGetComponentResponse_component
-
-var GetFormRequest = &sGetFormRequest
-var GetFormRequest_appId = &sGetFormRequest_appId
-var GetFormRequest_environmentName = &sGetFormRequest_environmentName
-var GetFormRequest_id = &sGetFormRequest_id
-
-var GetFormResponse = &sGetFormResponse
-var GetFormResponse_form = &sGetFormResponse_form
-
-var GetMetadataRequest = &sGetMetadataRequest
-var GetMetadataRequest_appId = &sGetMetadataRequest_appId
-var GetMetadataRequest_environmentName = &sGetMetadataRequest_environmentName
-
-var GetMetadataResponse = &sGetMetadataResponse
-var GetMetadataResponse_features = &sGetMetadataResponse_features
-
-var GetThemeRequest = &sGetThemeRequest
-var GetThemeRequest_appId = &sGetThemeRequest_appId
-var GetThemeRequest_environmentName = &sGetThemeRequest_environmentName
-var GetThemeRequest_id = &sGetThemeRequest_id
-
-var GetThemeResponse = &sGetThemeResponse
-var GetThemeResponse_theme = &sGetThemeResponse_theme
-
-var ListCodegenJobsRequest = &sListCodegenJobsRequest
-var ListCodegenJobsRequest_appId = &sListCodegenJobsRequest_appId
-var ListCodegenJobsRequest_environmentName = &sListCodegenJobsRequest_environmentName
-var ListCodegenJobsRequest_nextToken = &sListCodegenJobsRequest_nextToken
-var ListCodegenJobsRequest_maxResults = &sListCodegenJobsRequest_maxResults
-
-var ListCodegenJobsResponse = &sListCodegenJobsResponse
-var ListCodegenJobsResponse_entities = &sListCodegenJobsResponse_entities
-var ListCodegenJobsResponse_nextToken = &sListCodegenJobsResponse_nextToken
-
-var ListComponentsRequest = &sListComponentsRequest
-var ListComponentsRequest_appId = &sListComponentsRequest_appId
-var ListComponentsRequest_environmentName = &sListComponentsRequest_environmentName
-var ListComponentsRequest_nextToken = &sListComponentsRequest_nextToken
-var ListComponentsRequest_maxResults = &sListComponentsRequest_maxResults
-
-var ListComponentsResponse = &sListComponentsResponse
-var ListComponentsResponse_entities = &sListComponentsResponse_entities
-var ListComponentsResponse_nextToken = &sListComponentsResponse_nextToken
-
-var ListFormsRequest = &sListFormsRequest
-var ListFormsRequest_appId = &sListFormsRequest_appId
-var ListFormsRequest_environmentName = &sListFormsRequest_environmentName
-var ListFormsRequest_nextToken = &sListFormsRequest_nextToken
-var ListFormsRequest_maxResults = &sListFormsRequest_maxResults
-
-var ListFormsResponse = &sListFormsResponse
-var ListFormsResponse_entities = &sListFormsResponse_entities
-var ListFormsResponse_nextToken = &sListFormsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var ListThemesRequest = &sListThemesRequest
-var ListThemesRequest_appId = &sListThemesRequest_appId
-var ListThemesRequest_environmentName = &sListThemesRequest_environmentName
-var ListThemesRequest_nextToken = &sListThemesRequest_nextToken
-var ListThemesRequest_maxResults = &sListThemesRequest_maxResults
-
-var ListThemesResponse = &sListThemesResponse
-var ListThemesResponse_entities = &sListThemesResponse_entities
-var ListThemesResponse_nextToken = &sListThemesResponse_nextToken
-
-var PutMetadataFlagRequest = &sPutMetadataFlagRequest
-var PutMetadataFlagRequest_appId = &sPutMetadataFlagRequest_appId
-var PutMetadataFlagRequest_environmentName = &sPutMetadataFlagRequest_environmentName
-var PutMetadataFlagRequest_featureName = &sPutMetadataFlagRequest_featureName
-var PutMetadataFlagRequest_body = &sPutMetadataFlagRequest_body
-
-var RefreshTokenRequest = &sRefreshTokenRequest
-var RefreshTokenRequest_provider = &sRefreshTokenRequest_provider
-var RefreshTokenRequest_refreshTokenBody = &sRefreshTokenRequest_refreshTokenBody
-
-var RefreshTokenResponse = &sRefreshTokenResponse
-var RefreshTokenResponse_accessToken = &sRefreshTokenResponse_accessToken
-var RefreshTokenResponse_expiresIn = &sRefreshTokenResponse_expiresIn
-
-var StartCodegenJobRequest = &sStartCodegenJobRequest
-var StartCodegenJobRequest_appId = &sStartCodegenJobRequest_appId
-var StartCodegenJobRequest_environmentName = &sStartCodegenJobRequest_environmentName
-var StartCodegenJobRequest_clientToken = &sStartCodegenJobRequest_clientToken
-var StartCodegenJobRequest_codegenJobToCreate = &sStartCodegenJobRequest_codegenJobToCreate
-
-var StartCodegenJobResponse = &sStartCodegenJobResponse
-var StartCodegenJobResponse_entity = &sStartCodegenJobResponse_entity
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateComponentRequest = &sUpdateComponentRequest
-var UpdateComponentRequest_appId = &sUpdateComponentRequest_appId
-var UpdateComponentRequest_environmentName = &sUpdateComponentRequest_environmentName
-var UpdateComponentRequest_id = &sUpdateComponentRequest_id
-var UpdateComponentRequest_clientToken = &sUpdateComponentRequest_clientToken
-var UpdateComponentRequest_updatedComponent = &sUpdateComponentRequest_updatedComponent
-
-var UpdateComponentResponse = &sUpdateComponentResponse
-var UpdateComponentResponse_entity = &sUpdateComponentResponse_entity
-
-var UpdateFormRequest = &sUpdateFormRequest
-var UpdateFormRequest_appId = &sUpdateFormRequest_appId
-var UpdateFormRequest_environmentName = &sUpdateFormRequest_environmentName
-var UpdateFormRequest_id = &sUpdateFormRequest_id
-var UpdateFormRequest_clientToken = &sUpdateFormRequest_clientToken
-var UpdateFormRequest_updatedForm = &sUpdateFormRequest_updatedForm
-
-var UpdateFormResponse = &sUpdateFormResponse
-var UpdateFormResponse_entity = &sUpdateFormResponse_entity
-
-var UpdateThemeRequest = &sUpdateThemeRequest
-var UpdateThemeRequest_appId = &sUpdateThemeRequest_appId
-var UpdateThemeRequest_environmentName = &sUpdateThemeRequest_environmentName
-var UpdateThemeRequest_id = &sUpdateThemeRequest_id
-var UpdateThemeRequest_clientToken = &sUpdateThemeRequest_clientToken
-var UpdateThemeRequest_updatedTheme = &sUpdateThemeRequest_updatedTheme
-
-var UpdateThemeResponse = &sUpdateThemeResponse
-var UpdateThemeResponse_entity = &sUpdateThemeResponse_entity
-
-var AmplifyUIBuilder = &smithy.ServiceSchema{Schema: &s_AmplifyUIBuilder, Version: "2021-08-11"}
+var _CodegenGenericDataEnumValuesList = &sCjeM
+var _CodegenGenericDataEnumValuesList_member = &sV8C0
+
+var CodegenGenericDataField = &srU4g
+var CodegenGenericDataField_dataType = &sBdAI
+var CodegenGenericDataField_dataTypeValue = &srJJ5
+var CodegenGenericDataField_required = &sD7jH
+var CodegenGenericDataField_readOnly = &s2keF
+var CodegenGenericDataField_isArray = &sQMV2
+var CodegenGenericDataField_relationship = &shA8Y
+
+var CodegenGenericDataFieldDataType = &suc5C
+var CodegenGenericDataFieldDataType_ID = &s6bT7
+var CodegenGenericDataFieldDataType_STRING = &sKbSP
+var CodegenGenericDataFieldDataType_INT = &ssS8v
+var CodegenGenericDataFieldDataType_FLOAT = &sHQcH
+var CodegenGenericDataFieldDataType_AWS_DATE = &srDM7
+var CodegenGenericDataFieldDataType_AWS_TIME = &sHSwv
+var CodegenGenericDataFieldDataType_AWS_DATE_TIME = &sUfwL
+var CodegenGenericDataFieldDataType_AWS_TIMESTAMP = &svoJQ
+var CodegenGenericDataFieldDataType_AWS_EMAIL = &sjVPQ
+var CodegenGenericDataFieldDataType_AWS_URL = &s2HDF
+var CodegenGenericDataFieldDataType_AWS_IP_ADDRESS = &s9dyJ
+var CodegenGenericDataFieldDataType_BOOLEAN = &sr7xr
+var CodegenGenericDataFieldDataType_AWS_JSON = &sXLX3
+var CodegenGenericDataFieldDataType_AWS_PHONE = &s8JgR
+var CodegenGenericDataFieldDataType_ENUM = &sn9Ng
+var CodegenGenericDataFieldDataType_MODEL = &slZHw
+var CodegenGenericDataFieldDataType_NON_MODEL = &sO98I
+
+var _CodegenGenericDataFields = &sw1Z5
+var _CodegenGenericDataFields_key = &s4muR
+var _CodegenGenericDataFields_value = &sLo93
+
+var CodegenGenericDataModel = &sggc8
+var CodegenGenericDataModel_fields = &s5Hw4
+var CodegenGenericDataModel_isJoinTable = &s4CRx
+var CodegenGenericDataModel_primaryKeys = &s38eV
+
+var _CodegenGenericDataModels = &s5PkH
+var _CodegenGenericDataModels_key = &syQ0c
+var _CodegenGenericDataModels_value = &stQHH
+
+var CodegenGenericDataNonModel = &sWIIx
+var CodegenGenericDataNonModel_fields = &sZFSC
+
+var _CodegenGenericDataNonModelFields = &shlyC
+var _CodegenGenericDataNonModelFields_key = &s8AQ0
+var _CodegenGenericDataNonModelFields_value = &sLNW5
+
+var _CodegenGenericDataNonModels = &sbmXu
+var _CodegenGenericDataNonModels_key = &sZgL0
+var _CodegenGenericDataNonModels_value = &sa2Ob
+
+var CodegenGenericDataRelationshipType = &sQev7
+var CodegenGenericDataRelationshipType_type = &sEztI
+var CodegenGenericDataRelationshipType_relatedModelName = &suw5H
+var CodegenGenericDataRelationshipType_relatedModelFields = &s9lg5
+var CodegenGenericDataRelationshipType_canUnlinkAssociatedModel = &sBTWC
+var CodegenGenericDataRelationshipType_relatedJoinFieldName = &s6ODY
+var CodegenGenericDataRelationshipType_relatedJoinTableName = &sH3jr
+var CodegenGenericDataRelationshipType_belongsToFieldOnRelatedModel = &shw6a
+var CodegenGenericDataRelationshipType_associatedFields = &sOOkX
+var CodegenGenericDataRelationshipType_isHasManyIndex = &s4Mb2
+
+var CodegenJob = &s9clq
+var CodegenJob_id = &svVBR
+var CodegenJob_appId = &s4L16
+var CodegenJob_environmentName = &sbW38
+var CodegenJob_renderConfig = &sWaoG
+var CodegenJob_genericDataSchema = &slD0W
+var CodegenJob_autoGenerateForms = &sqilZ
+var CodegenJob_features = &swd0m
+var CodegenJob_status = &sG38I
+var CodegenJob_statusMessage = &s7Wyc
+var CodegenJob_asset = &sv941
+var CodegenJob_tags = &shHEI
+var CodegenJob_createdAt = &sTVvr
+var CodegenJob_modifiedAt = &sUIzI
+var CodegenJob_dependencies = &sFcOG
+
+var CodegenJobAsset = &sVBkj
+var CodegenJobAsset_downloadUrl = &sMo4W
+
+var CodegenJobGenericDataSchema = &sEvsO
+var CodegenJobGenericDataSchema_dataSourceType = &sfVBX
+var CodegenJobGenericDataSchema_models = &s6R4o
+var CodegenJobGenericDataSchema_enums = &s5KCI
+var CodegenJobGenericDataSchema_nonModels = &suCVp
+
+var CodegenJobGenericDataSourceType = &skwC4
+var CodegenJobGenericDataSourceType_DATA_STORE = &sPC2N
+
+var CodegenJobRenderConfig = &sysiQ
+var CodegenJobRenderConfig_react = &sLLHb
+
+var CodegenJobStatus = &s2PAa
+var CodegenJobStatus_IN_PROGRESS = &sowPd
+var CodegenJobStatus_FAILED = &sVWuN
+var CodegenJobStatus_SUCCEEDED = &s9j23
+
+var CodegenJobSummary = &smbJf
+var CodegenJobSummary_appId = &siwpD
+var CodegenJobSummary_environmentName = &svEcm
+var CodegenJobSummary_id = &sizP1
+var CodegenJobSummary_createdAt = &s8sYu
+var CodegenJobSummary_modifiedAt = &syGth
+
+var _CodegenJobSummaryList = &sCTzq
+var _CodegenJobSummaryList_member = &sBtwa
+
+var _CodegenPrimaryKeysList = &sxYFH
+var _CodegenPrimaryKeysList_member = &sVp6d
+
+var Component = &sJOxw
+var Component_appId = &saphR
+var Component_environmentName = &sAPny
+var Component_sourceId = &slSEw
+var Component_id = &sb8sx
+var Component_name = &sxrRa
+var Component_componentType = &sUfya
+var Component_properties = &sLDOt
+var Component_children = &swM6A
+var Component_variants = &sDE2s
+var Component_overrides = &sUhcG
+var Component_bindingProperties = &sGCyP
+var Component_collectionProperties = &sGvvK
+var Component_createdAt = &skgjR
+var Component_modifiedAt = &sGfbH
+var Component_tags = &sFvua
+var Component_events = &sWr7D
+var Component_schemaVersion = &s8hLg
+
+var _ComponentBindingProperties = &spuqd
+var _ComponentBindingProperties_key = &suzfq
+var _ComponentBindingProperties_value = &sbhPT
+
+var ComponentBindingPropertiesValue = &sA761
+var ComponentBindingPropertiesValue_type = &sfoRk
+var ComponentBindingPropertiesValue_bindingProperties = &sLeS2
+var ComponentBindingPropertiesValue_defaultValue = &skvjM
+
+var ComponentBindingPropertiesValueProperties = &sGT8Z
+var ComponentBindingPropertiesValueProperties_model = &skQTA
+var ComponentBindingPropertiesValueProperties_field = &sFJjJ
+var ComponentBindingPropertiesValueProperties_predicates = &s7BHD
+var ComponentBindingPropertiesValueProperties_userAttribute = &sDZny
+var ComponentBindingPropertiesValueProperties_bucket = &sYldE
+var ComponentBindingPropertiesValueProperties_key = &sEeep
+var ComponentBindingPropertiesValueProperties_defaultValue = &s6plc
+var ComponentBindingPropertiesValueProperties_slotName = &s5nop
+
+var ComponentChild = &st7SC
+var ComponentChild_componentType = &sNcKa
+var ComponentChild_name = &sBHSW
+var ComponentChild_properties = &sQj73
+var ComponentChild_children = &sOGnd
+var ComponentChild_events = &s2eye
+var ComponentChild_sourceId = &sifxy
+
+var _ComponentChildList = &s065V
+var _ComponentChildList_member = &sioOX
+
+var _ComponentCollectionProperties = &sFR7o
+var _ComponentCollectionProperties_key = &s9C52
+var _ComponentCollectionProperties_value = &sZj7d
+
+var ComponentConditionProperty = &suxYI
+var ComponentConditionProperty_property = &sq2Dv
+var ComponentConditionProperty_field = &s4CH6
+var ComponentConditionProperty_operator = &slOcN
+var ComponentConditionProperty_operand = &snceC
+var ComponentConditionProperty_then = &s39Rf
+var ComponentConditionProperty_else = &sLA3m
+var ComponentConditionProperty_operandType = &s2PMU
+
+var ComponentDataConfiguration = &s3Uzx
+var ComponentDataConfiguration_model = &sNDJu
+var ComponentDataConfiguration_sort = &syOMS
+var ComponentDataConfiguration_predicate = &svQtj
+var ComponentDataConfiguration_identifiers = &sHiy9
+
+var ComponentEvent = &sVAWJ
+var ComponentEvent_action = &sVYAk
+var ComponentEvent_parameters = &sMVV4
+var ComponentEvent_bindingEvent = &sOC1l
+
+var _ComponentEvents = &stQwt
+var _ComponentEvents_key = &sk0gU
+var _ComponentEvents_value = &s1ldw
+
+var _ComponentList = &sy5hq
+var _ComponentList_member = &sDrl1
+
+var _ComponentName = &shWiB
+
+var _ComponentOverrides = &sxQ4I
+var _ComponentOverrides_key = &seLa0
+var _ComponentOverrides_value = &sGmKY
+
+var _ComponentOverridesValue = &s1u4m
+var _ComponentOverridesValue_key = &sqndn
+var _ComponentOverridesValue_value = &sEopx
+
+var _ComponentProperties = &s9rES
+var _ComponentProperties_key = &sAk3L
+var _ComponentProperties_value = &sTYqg
+
+var ComponentProperty = &se3az
+var ComponentProperty_value = &sIIVu
+var ComponentProperty_bindingProperties = &sorRZ
+var ComponentProperty_collectionBindingProperties = &sDiSQ
+var ComponentProperty_defaultValue = &sUDi0
+var ComponentProperty_model = &susmw
+var ComponentProperty_bindings = &sO9BE
+var ComponentProperty_event = &sdjFT
+var ComponentProperty_userAttribute = &sIxCL
+var ComponentProperty_concat = &sYean
+var ComponentProperty_condition = &sMlFH
+var ComponentProperty_configured = &sEtRn
+var ComponentProperty_type = &sdaLN
+var ComponentProperty_importedValue = &sQfNf
+var ComponentProperty_componentName = &sY126
+var ComponentProperty_property = &sJtGL
+
+var ComponentPropertyBindingProperties = &sFNRH
+var ComponentPropertyBindingProperties_property = &shboE
+var ComponentPropertyBindingProperties_field = &s5rXc
+
+var _ComponentPropertyList = &sr2G9
+var _ComponentPropertyList_member = &sI2o8
+
+var ComponentSummary = &sWiwB
+var ComponentSummary_appId = &smL1l
+var ComponentSummary_environmentName = &sVafD
+var ComponentSummary_id = &sVZ3L
+var ComponentSummary_name = &sNhJB
+var ComponentSummary_componentType = &sloWR
+
+var _ComponentSummaryList = &sYtmI
+var _ComponentSummaryList_member = &sTit2
+
+var _ComponentType = &sk1nb
+
+var ComponentVariant = &sn0Wq
+var ComponentVariant_variantValues = &sopBS
+var ComponentVariant_overrides = &s7qZb
+
+var _ComponentVariants = &ssjeS
+var _ComponentVariants_member = &s5RgY
+
+var _ComponentVariantValues = &sgoBw
+var _ComponentVariantValues_key = &sYB5P
+var _ComponentVariantValues_value = &sQper
+
+var CreateComponentData = &s6skr
+var CreateComponentData_name = &sk5pW
+var CreateComponentData_sourceId = &swfj7
+var CreateComponentData_componentType = &skMXC
+var CreateComponentData_properties = &s8NEv
+var CreateComponentData_children = &sWohu
+var CreateComponentData_variants = &swNFI
+var CreateComponentData_overrides = &stvY3
+var CreateComponentData_bindingProperties = &stDGA
+var CreateComponentData_collectionProperties = &spiiC
+var CreateComponentData_tags = &symdd
+var CreateComponentData_events = &s6v3s
+var CreateComponentData_schemaVersion = &ssMxU
+
+var CreateFormData = &sfJF4
+var CreateFormData_name = &sYzY9
+var CreateFormData_dataType = &seeH3
+var CreateFormData_formActionType = &saSQz
+var CreateFormData_fields = &sPg72
+var CreateFormData_style = &sG6FZ
+var CreateFormData_sectionalElements = &sYLKW
+var CreateFormData_schemaVersion = &s0nch
+var CreateFormData_cta = &sUonv
+var CreateFormData_tags = &sq7mu
+var CreateFormData_labelDecorator = &suiyG
+
+var CreateThemeData = &shFCb
+var CreateThemeData_name = &sVYjN
+var CreateThemeData_values = &s54HT
+var CreateThemeData_overrides = &s1CdW
+var CreateThemeData_tags = &sx641
+
+var DataStoreRenderConfig = &ssonX
+
+var ExchangeCodeForTokenRequestBody = &sQFQ4
+var ExchangeCodeForTokenRequestBody_code = &sUzRf
+var ExchangeCodeForTokenRequestBody_redirectUri = &sBbgO
+var ExchangeCodeForTokenRequestBody_clientId = &sqQXr
+
+var _FeaturesMap = &sQNfj
+var _FeaturesMap_key = &sz7X8
+var _FeaturesMap_value = &s4cgF
+
+var FieldConfig = &sojEn
+var FieldConfig_label = &sN4lr
+var FieldConfig_position = &sAe6Q
+var FieldConfig_excluded = &scyEI
+var FieldConfig_inputType = &s2k73
+var FieldConfig_validations = &sECTO
+
+var FieldInputConfig = &soseU
+var FieldInputConfig_type = &sYBjP
+var FieldInputConfig_required = &sXvxz
+var FieldInputConfig_readOnly = &sHjBj
+var FieldInputConfig_placeholder = &sleF0
+var FieldInputConfig_defaultValue = &szRk0
+var FieldInputConfig_descriptiveText = &sQcQS
+var FieldInputConfig_defaultChecked = &skKK8
+var FieldInputConfig_defaultCountryCode = &sUCZf
+var FieldInputConfig_valueMappings = &s39Xm
+var FieldInputConfig_name = &slzws
+var FieldInputConfig_minValue = &sfhke
+var FieldInputConfig_maxValue = &sObz7
+var FieldInputConfig_step = &sVLl8
+var FieldInputConfig_value = &sTQ2z
+var FieldInputConfig_isArray = &scP3w
+var FieldInputConfig_fileUploaderConfig = &smDh2
+
+var FieldPosition = &seZYV
+var FieldPosition_fixed = &s7ABU
+var FieldPosition_rightOf = &sYajW
+var FieldPosition_below = &soAc3
+
+var _FieldsMap = &sCTGq
+var _FieldsMap_key = &sLfS5
+var _FieldsMap_value = &sT2fK
+
+var FieldValidationConfiguration = &sLloA
+var FieldValidationConfiguration_type = &sFb6n
+var FieldValidationConfiguration_strValues = &soOvu
+var FieldValidationConfiguration_numValues = &sNvwn
+var FieldValidationConfiguration_validationMessage = &si8f2
+
+var FileUploaderFieldConfig = &smjw8
+var FileUploaderFieldConfig_accessLevel = &svRVh
+var FileUploaderFieldConfig_acceptedFileTypes = &sg1Dn
+var FileUploaderFieldConfig_showThumbnails = &s8y6k
+var FileUploaderFieldConfig_isResumable = &sBbTX
+var FileUploaderFieldConfig_maxFileCount = &sDaba
+var FileUploaderFieldConfig_maxSize = &s9aAz
+
+var FixedPosition = &sd4fL
+var FixedPosition_FIRST = &sXdUi
+
+var Form = &sxnxB
+var Form_appId = &s7jZg
+var Form_environmentName = &sRNov
+var Form_id = &s8PPk
+var Form_name = &sra0W
+var Form_formActionType = &ser08
+var Form_style = &sn1zG
+var Form_dataType = &sGizi
+var Form_fields = &sFSr5
+var Form_sectionalElements = &sbDcA
+var Form_schemaVersion = &sPsJ6
+var Form_tags = &sJaNa
+var Form_cta = &se6Cr
+var Form_labelDecorator = &suBnT
+
+var FormActionType = &sHlZQ
+var FormActionType_CREATE = &srDup
+var FormActionType_UPDATE = &sB6on
+
+var FormBindingElement = &shIi9
+var FormBindingElement_element = &sZmXz
+var FormBindingElement_property = &sSkLi
+
+var _FormBindings = &sAOYF
+var _FormBindings_key = &sbOtB
+var _FormBindings_value = &sAZpx
+
+var FormButton = &sWf4Z
+var FormButton_excluded = &sOmNg
+var FormButton_children = &sIJGm
+var FormButton_position = &srDEk
+
+var FormButtonsPosition = &sZMBr
+var FormButtonsPosition_TOP = &sruDd
+var FormButtonsPosition_BOTTOM = &s6LiD
+var FormButtonsPosition_TOP_AND_BOTTOM = &sXTmS
+
+var FormCTA = &sgHSa
+var FormCTA_position = &slIMb
+var FormCTA_clear = &sDIVe
+var FormCTA_cancel = &sMpiI
+var FormCTA_submit = &snNJz
+
+var _FormDataSourceType = &scl1Z
+
+var FormDataTypeConfig = &srlbJ
+var FormDataTypeConfig_dataSourceType = &sRmLb
+var FormDataTypeConfig_dataTypeName = &scvUH
+
+var _FormInputBindingProperties = &sts0k
+var _FormInputBindingProperties_key = &s4sqV
+var _FormInputBindingProperties_value = &sMJ0n
+
+var FormInputBindingPropertiesValue = &sZNRA
+var FormInputBindingPropertiesValue_type = &sf54O
+var FormInputBindingPropertiesValue_bindingProperties = &s4kIk
+
+var FormInputBindingPropertiesValueProperties = &s67BM
+var FormInputBindingPropertiesValueProperties_model = &s5srC
+
+var FormInputValueProperty = &srFJU
+var FormInputValueProperty_value = &sbHBX
+var FormInputValueProperty_bindingProperties = &sFrJs
+var FormInputValueProperty_concat = &s8AzR
+
+var FormInputValuePropertyBindingProperties = &sRfwC
+var FormInputValuePropertyBindingProperties_property = &sClC6
+var FormInputValuePropertyBindingProperties_field = &sj2nl
+
+var _FormInputValuePropertyList = &sHqfx
+var _FormInputValuePropertyList_member = &s5qx7
+
+var _FormList = &s36zg
+var _FormList_member = &sjizx
+
+var _FormName = &sLbbR
+
+var FormStyle = &shTID
+var FormStyle_horizontalGap = &stuFJ
+var FormStyle_verticalGap = &sadIW
+var FormStyle_outerPadding = &sqjyB
+
+var FormStyleConfig = &sB7d2
+var FormStyleConfig_tokenReference = &sect4
+var FormStyleConfig_value = &sp5Zp
+
+var FormSummary = &s2lwO
+var FormSummary_appId = &sTb9P
+var FormSummary_dataType = &sktHQ
+var FormSummary_environmentName = &sCDrO
+var FormSummary_formActionType = &sWUeT
+var FormSummary_id = &s45Vw
+var FormSummary_name = &sd1jp
+
+var _FormSummaryList = &sjWWH
+var _FormSummaryList_member = &sGnKF
+
+var GenericDataRelationshipType = &sX8VQ
+var GenericDataRelationshipType_HAS_MANY = &seBjy
+var GenericDataRelationshipType_HAS_ONE = &suiH1
+var GenericDataRelationshipType_BELONGS_TO = &ssKVC
+
+var GraphQLRenderConfig = &sLNV1
+var GraphQLRenderConfig_typesFilePath = &sxpVb
+var GraphQLRenderConfig_queriesFilePath = &sN8b5
+var GraphQLRenderConfig_mutationsFilePath = &sf9LZ
+var GraphQLRenderConfig_subscriptionsFilePath = &sycgg
+var GraphQLRenderConfig_fragmentsFilePath = &sHN2h
+
+var _IdentifierList = &sRMFK
+var _IdentifierList_member = &shMiz
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+
+var JSModule = &soec3
+var JSModule_ES2020 = &sIkNo
+var JSModule_ESNEXT = &sPSqL
+
+var JSScript = &sDo9m
+var JSScript_JSX = &sQq9E
+var JSScript_TSX = &sl4Po
+var JSScript_JS = &sN6Lx
+
+var JSTarget = &sXBiy
+var JSTarget_ES2015 = &sMG0D
+var JSTarget_ES2020 = &ss1NE
+
+var _LabelDecorator = &sb1cG
+
+var _ListCodegenJobsLimit = &sdB13
+
+var _ListEntityLimit = &sw9WO
+
+var MutationActionSetStateParameter = &sSKpq
+var MutationActionSetStateParameter_componentName = &scuwH
+var MutationActionSetStateParameter_property = &s5lXa
+var MutationActionSetStateParameter_set = &sUuiR
+
+var NoApiRenderConfig = &se4iu
+
+var _NumValues = &s7Di3
+var _NumValues_member = &srOTi
+
+var _OperandType = &skzxf
+
+var Predicate = &sRAMw
+var Predicate_or = &saZ2S
+var Predicate_and = &seVRm
+var Predicate_field = &sgWhO
+var Predicate_operator = &s8oVA
+var Predicate_operand = &sIl47
+var Predicate_operandType = &sazIN
+
+var _PredicateList = &sjGnn
+var _PredicateList_member = &smBKU
+
+var PutMetadataFlagBody = &saDMq
+var PutMetadataFlagBody_newValue = &sl6bZ
+
+var _ReactCodegenDependencies = &seys3
+var _ReactCodegenDependencies_key = &slsL1
+var _ReactCodegenDependencies_value = &s8GKs
+
+var ReactStartCodegenJobData = &s814T
+var ReactStartCodegenJobData_module = &sdDuL
+var ReactStartCodegenJobData_target = &s3yZx
+var ReactStartCodegenJobData_script = &sNmHd
+var ReactStartCodegenJobData_renderTypeDeclarations = &sQFkQ
+var ReactStartCodegenJobData_inlineSourceMap = &silue
+var ReactStartCodegenJobData_apiConfiguration = &sKklm
+var ReactStartCodegenJobData_dependencies = &sPbzo
+
+var RefreshTokenRequestBody = &s8smZ
+var RefreshTokenRequestBody_token = &s8BDJ
+var RefreshTokenRequestBody_clientId = &siHY3
+
+var _RelatedModelFieldsList = &sBlNj
+var _RelatedModelFieldsList_member = &smXsI
+
+var ResourceConflictException = &saY7k
+var ResourceConflictException_message = &sFElH
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var SectionalElement = &s2TIk
+var SectionalElement_type = &sDkkj
+var SectionalElement_position = &su3LN
+var SectionalElement_text = &sq82a
+var SectionalElement_level = &sDDA0
+var SectionalElement_orientation = &s4vtQ
+var SectionalElement_excluded = &sOeqM
+
+var _SectionalElementMap = &saEGl
+var _SectionalElementMap_key = &skF11
+var _SectionalElementMap_value = &sv9GU
+
+var _SensitiveString = &soSOf
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var SortDirection = &sSTms
+var SortDirection_ASC = &sstMd
+var SortDirection_DESC = &sWJlx
+
+var SortProperty = &sYoG3
+var SortProperty_field = &sLnbh
+var SortProperty_direction = &sLyVC
+
+var _SortPropertyList = &sxaqA
+var _SortPropertyList_member = &sezp4
+
+var StartCodegenJobData = &sGlz0
+var StartCodegenJobData_renderConfig = &ssRlK
+var StartCodegenJobData_genericDataSchema = &s7x5T
+var StartCodegenJobData_autoGenerateForms = &szXwP
+var StartCodegenJobData_features = &swEkp
+var StartCodegenJobData_tags = &seVN2
+
+var StorageAccessLevel = &sl0M1
+var StorageAccessLevel_PUBLIC = &sCMx7
+var StorageAccessLevel_PROTECTED = &ssdaO
+var StorageAccessLevel_PRIVATE = &smA1d
+
+var _StrValues = &swu0a
+var _StrValues_member = &sxGkK
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var Theme = &sHyFz
+var Theme_appId = &si1kM
+var Theme_environmentName = &s1S3y
+var Theme_id = &srlOK
+var Theme_name = &sohDz
+var Theme_createdAt = &sb50H
+var Theme_modifiedAt = &sNI1f
+var Theme_values = &ssm4n
+var Theme_overrides = &sOSMz
+var Theme_tags = &s2jNv
+
+var _ThemeList = &si0Wb
+var _ThemeList_member = &s4skM
+
+var _ThemeName = &snSCa
+
+var ThemeSummary = &sUPne
+var ThemeSummary_appId = &sa2VQ
+var ThemeSummary_environmentName = &svVWm
+var ThemeSummary_id = &s5G0q
+var ThemeSummary_name = &sWyAb
+
+var _ThemeSummaryList = &sikR1
+var _ThemeSummaryList_member = &sibAR
+
+var ThemeValue = &smJwR
+var ThemeValue_value = &s7Poq
+var ThemeValue_children = &sSVlH
+
+var ThemeValues = &sObM2
+var ThemeValues_key = &svram
+var ThemeValues_value = &stvIT
+
+var _ThemeValuesList = &sXXdt
+var _ThemeValuesList_member = &sXaMX
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _TokenProviders = &sGOLV
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_message = &s0Bcp
+
+var UpdateComponentData = &s3MxL
+var UpdateComponentData_id = &sQ59x
+var UpdateComponentData_name = &sj9Xw
+var UpdateComponentData_sourceId = &stkAk
+var UpdateComponentData_componentType = &sGy9r
+var UpdateComponentData_properties = &s1Ml2
+var UpdateComponentData_children = &sR8Ev
+var UpdateComponentData_variants = &sWA8j
+var UpdateComponentData_overrides = &sA810
+var UpdateComponentData_bindingProperties = &sccMK
+var UpdateComponentData_collectionProperties = &sOQIj
+var UpdateComponentData_events = &sH83S
+var UpdateComponentData_schemaVersion = &sLGoI
+
+var UpdateFormData = &sCoLB
+var UpdateFormData_name = &sJvwW
+var UpdateFormData_dataType = &sK9i4
+var UpdateFormData_formActionType = &sbvtK
+var UpdateFormData_fields = &su6Fj
+var UpdateFormData_style = &sftuI
+var UpdateFormData_sectionalElements = &slWPl
+var UpdateFormData_schemaVersion = &s24EI
+var UpdateFormData_cta = &sdZeE
+var UpdateFormData_labelDecorator = &srBfA
+
+var UpdateThemeData = &spYk0
+var UpdateThemeData_id = &sQsxv
+var UpdateThemeData_name = &sboHJ
+var UpdateThemeData_values = &sYEcm
+var UpdateThemeData_overrides = &swIxQ
+
+var _Uuid = &sSyfD
+
+var _ValidationsList = &se8dn
+var _ValidationsList_member = &swprq
+
+var ValueMapping = &s8JIn
+var ValueMapping_displayValue = &sh41T
+var ValueMapping_value = &s7nfO
+
+var _ValueMappingList = &sG1Yd
+var _ValueMappingList_member = &sHiUV
+
+var ValueMappings = &sJfdX
+var ValueMappings_values = &sOFJw
+var ValueMappings_bindingProperties = &su5se
+
+var CreateComponentRequest = &sGWRH
+var CreateComponentRequest_appId = &sUSxi
+var CreateComponentRequest_environmentName = &sZmt9
+var CreateComponentRequest_clientToken = &s3Wrj
+var CreateComponentRequest_componentToCreate = &s3x2w
+
+var CreateComponentResponse = &s7wYl
+var CreateComponentResponse_entity = &svvaa
+
+var CreateFormRequest = &soSIk
+var CreateFormRequest_appId = &sg0v1
+var CreateFormRequest_environmentName = &sIWU5
+var CreateFormRequest_clientToken = &skoO7
+var CreateFormRequest_formToCreate = &sRJ9J
+
+var CreateFormResponse = &sTEMJ
+var CreateFormResponse_entity = &ssExE
+
+var CreateThemeRequest = &suUnp
+var CreateThemeRequest_appId = &sWVdN
+var CreateThemeRequest_environmentName = &s4tjK
+var CreateThemeRequest_clientToken = &s0vyb
+var CreateThemeRequest_themeToCreate = &sTpTm
+
+var CreateThemeResponse = &symyE
+var CreateThemeResponse_entity = &sS924
+
+var DeleteComponentRequest = &sXHB4
+var DeleteComponentRequest_appId = &sOtf4
+var DeleteComponentRequest_environmentName = &sR4bw
+var DeleteComponentRequest_id = &sBWLk
+
+var DeleteFormRequest = &sWCGm
+var DeleteFormRequest_appId = &sIOkG
+var DeleteFormRequest_environmentName = &sIvVr
+var DeleteFormRequest_id = &sdG1V
+
+var DeleteThemeRequest = &s36Mc
+var DeleteThemeRequest_appId = &sZpKb
+var DeleteThemeRequest_environmentName = &sP9pA
+var DeleteThemeRequest_id = &suSzB
+
+var ExchangeCodeForTokenRequest = &sZz0I
+var ExchangeCodeForTokenRequest_provider = &souL7
+var ExchangeCodeForTokenRequest_request = &sS3YD
+
+var ExchangeCodeForTokenResponse = &s6au1
+var ExchangeCodeForTokenResponse_accessToken = &shd63
+var ExchangeCodeForTokenResponse_expiresIn = &sLNUs
+var ExchangeCodeForTokenResponse_refreshToken = &sJvbi
+
+var ExportComponentsRequest = &sZ99B
+var ExportComponentsRequest_appId = &sIBRd
+var ExportComponentsRequest_environmentName = &sNiAy
+var ExportComponentsRequest_nextToken = &slbmQ
+
+var ExportComponentsResponse = &s7uxP
+var ExportComponentsResponse_entities = &s9YIf
+var ExportComponentsResponse_nextToken = &sMtsf
+
+var ExportFormsRequest = &sK8yR
+var ExportFormsRequest_appId = &slyUO
+var ExportFormsRequest_environmentName = &s4VsW
+var ExportFormsRequest_nextToken = &s05Oq
+
+var ExportFormsResponse = &sGWXw
+var ExportFormsResponse_entities = &sYSyR
+var ExportFormsResponse_nextToken = &shrPE
+
+var ExportThemesRequest = &sfiSE
+var ExportThemesRequest_appId = &s6mXn
+var ExportThemesRequest_environmentName = &sRPbK
+var ExportThemesRequest_nextToken = &sQpn5
+
+var ExportThemesResponse = &sZ829
+var ExportThemesResponse_entities = &sNwua
+var ExportThemesResponse_nextToken = &s46dl
+
+var GetCodegenJobRequest = &s4rqr
+var GetCodegenJobRequest_appId = &s4bjh
+var GetCodegenJobRequest_environmentName = &smnmN
+var GetCodegenJobRequest_id = &sbzyr
+
+var GetCodegenJobResponse = &sbBFm
+var GetCodegenJobResponse_job = &s1ZiX
+
+var GetComponentRequest = &sBfEu
+var GetComponentRequest_appId = &s9ICn
+var GetComponentRequest_environmentName = &s3Y44
+var GetComponentRequest_id = &siorj
+
+var GetComponentResponse = &s1Las
+var GetComponentResponse_component = &sviZw
+
+var GetFormRequest = &sLZEk
+var GetFormRequest_appId = &sOfuq
+var GetFormRequest_environmentName = &sIvV3
+var GetFormRequest_id = &sdR4d
+
+var GetFormResponse = &s2Z9c
+var GetFormResponse_form = &sM8SY
+
+var GetMetadataRequest = &sPR13
+var GetMetadataRequest_appId = &sZ5ic
+var GetMetadataRequest_environmentName = &s0qDb
+
+var GetMetadataResponse = &scKO9
+var GetMetadataResponse_features = &s40Ou
+
+var GetThemeRequest = &sAd4R
+var GetThemeRequest_appId = &slfD7
+var GetThemeRequest_environmentName = &sgVrr
+var GetThemeRequest_id = &sRHH5
+
+var GetThemeResponse = &szRzB
+var GetThemeResponse_theme = &sqHwV
+
+var ListCodegenJobsRequest = &sWZaI
+var ListCodegenJobsRequest_appId = &sAxvi
+var ListCodegenJobsRequest_environmentName = &sKcJC
+var ListCodegenJobsRequest_nextToken = &stu9m
+var ListCodegenJobsRequest_maxResults = &sMPBN
+
+var ListCodegenJobsResponse = &spbLj
+var ListCodegenJobsResponse_entities = &s4DS4
+var ListCodegenJobsResponse_nextToken = &szip8
+
+var ListComponentsRequest = &sG2yd
+var ListComponentsRequest_appId = &sWeER
+var ListComponentsRequest_environmentName = &sT8fJ
+var ListComponentsRequest_nextToken = &s6dnY
+var ListComponentsRequest_maxResults = &sAxon
+
+var ListComponentsResponse = &sBY3w
+var ListComponentsResponse_entities = &s19Mw
+var ListComponentsResponse_nextToken = &s4Q7Y
+
+var ListFormsRequest = &s1UIw
+var ListFormsRequest_appId = &syIQm
+var ListFormsRequest_environmentName = &skM0P
+var ListFormsRequest_nextToken = &sU5ji
+var ListFormsRequest_maxResults = &srKSZ
+
+var ListFormsResponse = &sN9Hy
+var ListFormsResponse_entities = &sDOvT
+var ListFormsResponse_nextToken = &soYRq
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListThemesRequest = &st67K
+var ListThemesRequest_appId = &sCZQQ
+var ListThemesRequest_environmentName = &sRiNv
+var ListThemesRequest_nextToken = &sV7cu
+var ListThemesRequest_maxResults = &sk8jM
+
+var ListThemesResponse = &socxh
+var ListThemesResponse_entities = &seKns
+var ListThemesResponse_nextToken = &sUgJf
+
+var PutMetadataFlagRequest = &sIl2O
+var PutMetadataFlagRequest_appId = &sbNg5
+var PutMetadataFlagRequest_environmentName = &stf0L
+var PutMetadataFlagRequest_featureName = &smyUy
+var PutMetadataFlagRequest_body = &sJQj6
+
+var RefreshTokenRequest = &sogQi
+var RefreshTokenRequest_provider = &sTNvw
+var RefreshTokenRequest_refreshTokenBody = &s8JiX
+
+var RefreshTokenResponse = &sydjr
+var RefreshTokenResponse_accessToken = &swJtS
+var RefreshTokenResponse_expiresIn = &sjLmq
+
+var StartCodegenJobRequest = &s0LcH
+var StartCodegenJobRequest_appId = &sT1Cx
+var StartCodegenJobRequest_environmentName = &s4oxN
+var StartCodegenJobRequest_clientToken = &sfPF6
+var StartCodegenJobRequest_codegenJobToCreate = &sK9UO
+
+var StartCodegenJobResponse = &srU8v
+var StartCodegenJobResponse_entity = &s7QSL
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateComponentRequest = &sVoFA
+var UpdateComponentRequest_appId = &syhDf
+var UpdateComponentRequest_environmentName = &stw6y
+var UpdateComponentRequest_id = &sc05F
+var UpdateComponentRequest_clientToken = &sUkFr
+var UpdateComponentRequest_updatedComponent = &sdMZY
+
+var UpdateComponentResponse = &svuWT
+var UpdateComponentResponse_entity = &soHBh
+
+var UpdateFormRequest = &s5RDX
+var UpdateFormRequest_appId = &sFzI5
+var UpdateFormRequest_environmentName = &soiQd
+var UpdateFormRequest_id = &sUBNP
+var UpdateFormRequest_clientToken = &sUKpB
+var UpdateFormRequest_updatedForm = &sS8Iu
+
+var UpdateFormResponse = &sADnb
+var UpdateFormResponse_entity = &sTmuv
+
+var UpdateThemeRequest = &sMYHe
+var UpdateThemeRequest_appId = &sRGRp
+var UpdateThemeRequest_environmentName = &s8oeD
+var UpdateThemeRequest_id = &szLeP
+var UpdateThemeRequest_clientToken = &sLHjy
+var UpdateThemeRequest_updatedTheme = &sbKtX
+
+var UpdateThemeResponse = &syKsq
+var UpdateThemeResponse_entity = &sEi8M
+
+var AmplifyUIBuilder = &smithy.ServiceSchema{Schema: &sWRKK, Version: "2021-08-11"}

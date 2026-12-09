@@ -7,1272 +7,1127 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateGatewayToServer                                        smithy.SchemaExtensions
-	eCreateGateway                                                   smithy.SchemaExtensions
-	eDeleteGateway                                                   smithy.SchemaExtensions
-	eDeleteHypervisor                                                smithy.SchemaExtensions
-	eDisassociateGatewayFromServer                                   smithy.SchemaExtensions
-	eGetBandwidthRateLimitSchedule                                   smithy.SchemaExtensions
-	eGetGateway                                                      smithy.SchemaExtensions
-	eGetHypervisor                                                   smithy.SchemaExtensions
-	eGetHypervisorPropertyMappings                                   smithy.SchemaExtensions
-	eGetVirtualMachine                                               smithy.SchemaExtensions
-	eImportHypervisorConfiguration                                   smithy.SchemaExtensions
-	eListGateways                                                    smithy.SchemaExtensions
-	eListHypervisors                                                 smithy.SchemaExtensions
-	eListTagsForResource                                             smithy.SchemaExtensions
-	eListVirtualMachines                                             smithy.SchemaExtensions
-	ePutBandwidthRateLimitSchedule                                   smithy.SchemaExtensions
-	ePutHypervisorPropertyMappings                                   smithy.SchemaExtensions
-	ePutMaintenanceStartTime                                         smithy.SchemaExtensions
-	eStartVirtualMachinesMetadataSync                                smithy.SchemaExtensions
-	eTagResource                                                     smithy.SchemaExtensions
-	eTestHypervisorConfiguration                                     smithy.SchemaExtensions
-	eUntagResource                                                   smithy.SchemaExtensions
-	eUpdateGatewayInformation                                        smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNow                                        smithy.SchemaExtensions
-	eUpdateHypervisor                                                smithy.SchemaExtensions
-	e_BackupOnPremises_v20210101                                     smithy.SchemaExtensions
-	eAccessDeniedException                                           smithy.SchemaExtensions
-	eAccessDeniedException_ErrorCode                                 smithy.SchemaExtensions
-	eAccessDeniedException_Message                                   smithy.SchemaExtensions
-	e_ActivationKey                                                  smithy.SchemaExtensions
-	e_AverageUploadRateLimit                                         smithy.SchemaExtensions
-	eBandwidthRateLimitInterval                                      smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec   smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_StartHourOfDay                       smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_EndHourOfDay                         smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_StartMinuteOfHour                    smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_EndMinuteOfHour                      smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_DaysOfWeek                           smithy.SchemaExtensions
-	e_BandwidthRateLimitIntervals                                    smithy.SchemaExtensions
-	e_BandwidthRateLimitIntervals_member                             smithy.SchemaExtensions
-	eConflictException                                               smithy.SchemaExtensions
-	eConflictException_ErrorCode                                     smithy.SchemaExtensions
-	eConflictException_Message                                       smithy.SchemaExtensions
-	e_DayOfMonth                                                     smithy.SchemaExtensions
-	e_DayOfWeek                                                      smithy.SchemaExtensions
-	e_DaysOfWeek                                                     smithy.SchemaExtensions
-	e_DaysOfWeek_member                                              smithy.SchemaExtensions
-	eGateway                                                         smithy.SchemaExtensions
-	eGateway_GatewayArn                                              smithy.SchemaExtensions
-	eGateway_GatewayDisplayName                                      smithy.SchemaExtensions
-	eGateway_GatewayType                                             smithy.SchemaExtensions
-	eGateway_HypervisorId                                            smithy.SchemaExtensions
-	eGateway_LastSeenTime                                            smithy.SchemaExtensions
-	e_GatewayArn                                                     smithy.SchemaExtensions
-	eGatewayDetails                                                  smithy.SchemaExtensions
-	eGatewayDetails_GatewayArn                                       smithy.SchemaExtensions
-	eGatewayDetails_GatewayDisplayName                               smithy.SchemaExtensions
-	eGatewayDetails_GatewayType                                      smithy.SchemaExtensions
-	eGatewayDetails_HypervisorId                                     smithy.SchemaExtensions
-	eGatewayDetails_LastSeenTime                                     smithy.SchemaExtensions
-	eGatewayDetails_MaintenanceStartTime                             smithy.SchemaExtensions
-	eGatewayDetails_NextUpdateAvailabilityTime                       smithy.SchemaExtensions
-	eGatewayDetails_VpcEndpoint                                      smithy.SchemaExtensions
-	eGatewayDetails_DeprecationDate                                  smithy.SchemaExtensions
-	eGatewayDetails_SoftwareVersion                                  smithy.SchemaExtensions
-	e_Gateways                                                       smithy.SchemaExtensions
-	e_Gateways_member                                                smithy.SchemaExtensions
-	e_GatewayType                                                    smithy.SchemaExtensions
-	e_Host                                                           smithy.SchemaExtensions
-	e_HourOfDay                                                      smithy.SchemaExtensions
-	eHypervisor                                                      smithy.SchemaExtensions
-	eHypervisor_Host                                                 smithy.SchemaExtensions
-	eHypervisor_HypervisorArn                                        smithy.SchemaExtensions
-	eHypervisor_KmsKeyArn                                            smithy.SchemaExtensions
-	eHypervisor_Name                                                 smithy.SchemaExtensions
-	eHypervisor_State                                                smithy.SchemaExtensions
-	eHypervisorDetails                                               smithy.SchemaExtensions
-	eHypervisorDetails_Host                                          smithy.SchemaExtensions
-	eHypervisorDetails_HypervisorArn                                 smithy.SchemaExtensions
-	eHypervisorDetails_KmsKeyArn                                     smithy.SchemaExtensions
-	eHypervisorDetails_Name                                          smithy.SchemaExtensions
-	eHypervisorDetails_LogGroupArn                                   smithy.SchemaExtensions
-	eHypervisorDetails_State                                         smithy.SchemaExtensions
-	eHypervisorDetails_LastSuccessfulMetadataSyncTime                smithy.SchemaExtensions
-	eHypervisorDetails_LatestMetadataSyncStatusMessage               smithy.SchemaExtensions
-	eHypervisorDetails_LatestMetadataSyncStatus                      smithy.SchemaExtensions
-	e_HypervisorId                                                   smithy.SchemaExtensions
-	e_Hypervisors                                                    smithy.SchemaExtensions
-	e_Hypervisors_member                                             smithy.SchemaExtensions
-	e_HypervisorState                                                smithy.SchemaExtensions
-	e_IamRoleArn                                                     smithy.SchemaExtensions
-	eInternalServerException                                         smithy.SchemaExtensions
-	eInternalServerException_ErrorCode                               smithy.SchemaExtensions
-	eInternalServerException_Message                                 smithy.SchemaExtensions
-	e_KmsKeyArn                                                      smithy.SchemaExtensions
-	e_LogGroupArn                                                    smithy.SchemaExtensions
-	eMaintenanceStartTime                                            smithy.SchemaExtensions
-	eMaintenanceStartTime_DayOfMonth                                 smithy.SchemaExtensions
-	eMaintenanceStartTime_DayOfWeek                                  smithy.SchemaExtensions
-	eMaintenanceStartTime_HourOfDay                                  smithy.SchemaExtensions
-	eMaintenanceStartTime_MinuteOfHour                               smithy.SchemaExtensions
-	e_MaxResults                                                     smithy.SchemaExtensions
-	e_MinuteOfHour                                                   smithy.SchemaExtensions
-	e_Name                                                           smithy.SchemaExtensions
-	e_NextToken                                                      smithy.SchemaExtensions
-	e_Password                                                       smithy.SchemaExtensions
-	e_Path                                                           smithy.SchemaExtensions
-	e_ResourceArn                                                    smithy.SchemaExtensions
-	eResourceNotFoundException                                       smithy.SchemaExtensions
-	eResourceNotFoundException_ErrorCode                             smithy.SchemaExtensions
-	eResourceNotFoundException_Message                               smithy.SchemaExtensions
-	e_ServerArn                                                      smithy.SchemaExtensions
-	e_string                                                         smithy.SchemaExtensions
-	e_SyncMetadataStatus                                             smithy.SchemaExtensions
-	eTag                                                             smithy.SchemaExtensions
-	eTag_Key                                                         smithy.SchemaExtensions
-	eTag_Value                                                       smithy.SchemaExtensions
-	e_TagKey                                                         smithy.SchemaExtensions
-	e_TagKeys                                                        smithy.SchemaExtensions
-	e_TagKeys_member                                                 smithy.SchemaExtensions
-	e_Tags                                                           smithy.SchemaExtensions
-	e_Tags_member                                                    smithy.SchemaExtensions
-	e_TagValue                                                       smithy.SchemaExtensions
-	eThrottlingException                                             smithy.SchemaExtensions
-	eThrottlingException_ErrorCode                                   smithy.SchemaExtensions
-	eThrottlingException_Message                                     smithy.SchemaExtensions
-	e_Time                                                           smithy.SchemaExtensions
-	e_Username                                                       smithy.SchemaExtensions
-	eValidationException                                             smithy.SchemaExtensions
-	eValidationException_ErrorCode                                   smithy.SchemaExtensions
-	eValidationException_Message                                     smithy.SchemaExtensions
-	eVirtualMachine                                                  smithy.SchemaExtensions
-	eVirtualMachine_HostName                                         smithy.SchemaExtensions
-	eVirtualMachine_HypervisorId                                     smithy.SchemaExtensions
-	eVirtualMachine_Name                                             smithy.SchemaExtensions
-	eVirtualMachine_Path                                             smithy.SchemaExtensions
-	eVirtualMachine_ResourceArn                                      smithy.SchemaExtensions
-	eVirtualMachine_LastBackupDate                                   smithy.SchemaExtensions
-	eVirtualMachineDetails                                           smithy.SchemaExtensions
-	eVirtualMachineDetails_HostName                                  smithy.SchemaExtensions
-	eVirtualMachineDetails_HypervisorId                              smithy.SchemaExtensions
-	eVirtualMachineDetails_Name                                      smithy.SchemaExtensions
-	eVirtualMachineDetails_Path                                      smithy.SchemaExtensions
-	eVirtualMachineDetails_ResourceArn                               smithy.SchemaExtensions
-	eVirtualMachineDetails_LastBackupDate                            smithy.SchemaExtensions
-	eVirtualMachineDetails_VmwareTags                                smithy.SchemaExtensions
-	e_VirtualMachines                                                smithy.SchemaExtensions
-	e_VirtualMachines_member                                         smithy.SchemaExtensions
-	e_VmwareCategory                                                 smithy.SchemaExtensions
-	eVmwareTag                                                       smithy.SchemaExtensions
-	eVmwareTag_VmwareCategory                                        smithy.SchemaExtensions
-	eVmwareTag_VmwareTagName                                         smithy.SchemaExtensions
-	eVmwareTag_VmwareTagDescription                                  smithy.SchemaExtensions
-	e_VmwareTagName                                                  smithy.SchemaExtensions
-	e_VmwareTags                                                     smithy.SchemaExtensions
-	e_VmwareTags_member                                              smithy.SchemaExtensions
-	eVmwareToAwsTagMapping                                           smithy.SchemaExtensions
-	eVmwareToAwsTagMapping_VmwareCategory                            smithy.SchemaExtensions
-	eVmwareToAwsTagMapping_VmwareTagName                             smithy.SchemaExtensions
-	eVmwareToAwsTagMapping_AwsTagKey                                 smithy.SchemaExtensions
-	eVmwareToAwsTagMapping_AwsTagValue                               smithy.SchemaExtensions
-	e_VmwareToAwsTagMappings                                         smithy.SchemaExtensions
-	e_VmwareToAwsTagMappings_member                                  smithy.SchemaExtensions
-	e_VpcEndpoint                                                    smithy.SchemaExtensions
-	eAssociateGatewayToServerInput                                   smithy.SchemaExtensions
-	eAssociateGatewayToServerInput_GatewayArn                        smithy.SchemaExtensions
-	eAssociateGatewayToServerInput_ServerArn                         smithy.SchemaExtensions
-	eAssociateGatewayToServerOutput                                  smithy.SchemaExtensions
-	eAssociateGatewayToServerOutput_GatewayArn                       smithy.SchemaExtensions
-	eCreateGatewayInput                                              smithy.SchemaExtensions
-	eCreateGatewayInput_ActivationKey                                smithy.SchemaExtensions
-	eCreateGatewayInput_GatewayDisplayName                           smithy.SchemaExtensions
-	eCreateGatewayInput_GatewayType                                  smithy.SchemaExtensions
-	eCreateGatewayInput_Tags                                         smithy.SchemaExtensions
-	eCreateGatewayOutput                                             smithy.SchemaExtensions
-	eCreateGatewayOutput_GatewayArn                                  smithy.SchemaExtensions
-	eDeleteGatewayInput                                              smithy.SchemaExtensions
-	eDeleteGatewayInput_GatewayArn                                   smithy.SchemaExtensions
-	eDeleteGatewayOutput                                             smithy.SchemaExtensions
-	eDeleteGatewayOutput_GatewayArn                                  smithy.SchemaExtensions
-	eDeleteHypervisorInput                                           smithy.SchemaExtensions
-	eDeleteHypervisorInput_HypervisorArn                             smithy.SchemaExtensions
-	eDeleteHypervisorOutput                                          smithy.SchemaExtensions
-	eDeleteHypervisorOutput_HypervisorArn                            smithy.SchemaExtensions
-	eDisassociateGatewayFromServerInput                              smithy.SchemaExtensions
-	eDisassociateGatewayFromServerInput_GatewayArn                   smithy.SchemaExtensions
-	eDisassociateGatewayFromServerOutput                             smithy.SchemaExtensions
-	eDisassociateGatewayFromServerOutput_GatewayArn                  smithy.SchemaExtensions
-	eGetBandwidthRateLimitScheduleInput                              smithy.SchemaExtensions
-	eGetBandwidthRateLimitScheduleInput_GatewayArn                   smithy.SchemaExtensions
-	eGetBandwidthRateLimitScheduleOutput                             smithy.SchemaExtensions
-	eGetBandwidthRateLimitScheduleOutput_GatewayArn                  smithy.SchemaExtensions
-	eGetBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals smithy.SchemaExtensions
-	eGetGatewayInput                                                 smithy.SchemaExtensions
-	eGetGatewayInput_GatewayArn                                      smithy.SchemaExtensions
-	eGetGatewayOutput                                                smithy.SchemaExtensions
-	eGetGatewayOutput_Gateway                                        smithy.SchemaExtensions
-	eGetHypervisorInput                                              smithy.SchemaExtensions
-	eGetHypervisorInput_HypervisorArn                                smithy.SchemaExtensions
-	eGetHypervisorOutput                                             smithy.SchemaExtensions
-	eGetHypervisorOutput_Hypervisor                                  smithy.SchemaExtensions
-	eGetHypervisorPropertyMappingsInput                              smithy.SchemaExtensions
-	eGetHypervisorPropertyMappingsInput_HypervisorArn                smithy.SchemaExtensions
-	eGetHypervisorPropertyMappingsOutput                             smithy.SchemaExtensions
-	eGetHypervisorPropertyMappingsOutput_HypervisorArn               smithy.SchemaExtensions
-	eGetHypervisorPropertyMappingsOutput_VmwareToAwsTagMappings      smithy.SchemaExtensions
-	eGetHypervisorPropertyMappingsOutput_IamRoleArn                  smithy.SchemaExtensions
-	eGetVirtualMachineInput                                          smithy.SchemaExtensions
-	eGetVirtualMachineInput_ResourceArn                              smithy.SchemaExtensions
-	eGetVirtualMachineOutput                                         smithy.SchemaExtensions
-	eGetVirtualMachineOutput_VirtualMachine                          smithy.SchemaExtensions
-	eImportHypervisorConfigurationInput                              smithy.SchemaExtensions
-	eImportHypervisorConfigurationInput_Name                         smithy.SchemaExtensions
-	eImportHypervisorConfigurationInput_Host                         smithy.SchemaExtensions
-	eImportHypervisorConfigurationInput_Username                     smithy.SchemaExtensions
-	eImportHypervisorConfigurationInput_Password                     smithy.SchemaExtensions
-	eImportHypervisorConfigurationInput_KmsKeyArn                    smithy.SchemaExtensions
-	eImportHypervisorConfigurationInput_Tags                         smithy.SchemaExtensions
-	eImportHypervisorConfigurationOutput                             smithy.SchemaExtensions
-	eImportHypervisorConfigurationOutput_HypervisorArn               smithy.SchemaExtensions
-	eListGatewaysInput                                               smithy.SchemaExtensions
-	eListGatewaysInput_MaxResults                                    smithy.SchemaExtensions
-	eListGatewaysInput_NextToken                                     smithy.SchemaExtensions
-	eListGatewaysOutput                                              smithy.SchemaExtensions
-	eListGatewaysOutput_Gateways                                     smithy.SchemaExtensions
-	eListGatewaysOutput_NextToken                                    smithy.SchemaExtensions
-	eListHypervisorsInput                                            smithy.SchemaExtensions
-	eListHypervisorsInput_MaxResults                                 smithy.SchemaExtensions
-	eListHypervisorsInput_NextToken                                  smithy.SchemaExtensions
-	eListHypervisorsOutput                                           smithy.SchemaExtensions
-	eListHypervisorsOutput_Hypervisors                               smithy.SchemaExtensions
-	eListHypervisorsOutput_NextToken                                 smithy.SchemaExtensions
-	eListTagsForResourceInput                                        smithy.SchemaExtensions
-	eListTagsForResourceInput_ResourceArn                            smithy.SchemaExtensions
-	eListTagsForResourceOutput                                       smithy.SchemaExtensions
-	eListTagsForResourceOutput_ResourceArn                           smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags                                  smithy.SchemaExtensions
-	eListVirtualMachinesInput                                        smithy.SchemaExtensions
-	eListVirtualMachinesInput_HypervisorArn                          smithy.SchemaExtensions
-	eListVirtualMachinesInput_MaxResults                             smithy.SchemaExtensions
-	eListVirtualMachinesInput_NextToken                              smithy.SchemaExtensions
-	eListVirtualMachinesOutput                                       smithy.SchemaExtensions
-	eListVirtualMachinesOutput_VirtualMachines                       smithy.SchemaExtensions
-	eListVirtualMachinesOutput_NextToken                             smithy.SchemaExtensions
-	ePutBandwidthRateLimitScheduleInput                              smithy.SchemaExtensions
-	ePutBandwidthRateLimitScheduleInput_GatewayArn                   smithy.SchemaExtensions
-	ePutBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals  smithy.SchemaExtensions
-	ePutBandwidthRateLimitScheduleOutput                             smithy.SchemaExtensions
-	ePutBandwidthRateLimitScheduleOutput_GatewayArn                  smithy.SchemaExtensions
-	ePutHypervisorPropertyMappingsInput                              smithy.SchemaExtensions
-	ePutHypervisorPropertyMappingsInput_HypervisorArn                smithy.SchemaExtensions
-	ePutHypervisorPropertyMappingsInput_VmwareToAwsTagMappings       smithy.SchemaExtensions
-	ePutHypervisorPropertyMappingsInput_IamRoleArn                   smithy.SchemaExtensions
-	ePutHypervisorPropertyMappingsOutput                             smithy.SchemaExtensions
-	ePutHypervisorPropertyMappingsOutput_HypervisorArn               smithy.SchemaExtensions
-	ePutMaintenanceStartTimeInput                                    smithy.SchemaExtensions
-	ePutMaintenanceStartTimeInput_GatewayArn                         smithy.SchemaExtensions
-	ePutMaintenanceStartTimeInput_HourOfDay                          smithy.SchemaExtensions
-	ePutMaintenanceStartTimeInput_MinuteOfHour                       smithy.SchemaExtensions
-	ePutMaintenanceStartTimeInput_DayOfWeek                          smithy.SchemaExtensions
-	ePutMaintenanceStartTimeInput_DayOfMonth                         smithy.SchemaExtensions
-	ePutMaintenanceStartTimeOutput                                   smithy.SchemaExtensions
-	ePutMaintenanceStartTimeOutput_GatewayArn                        smithy.SchemaExtensions
-	eStartVirtualMachinesMetadataSyncInput                           smithy.SchemaExtensions
-	eStartVirtualMachinesMetadataSyncInput_HypervisorArn             smithy.SchemaExtensions
-	eStartVirtualMachinesMetadataSyncOutput                          smithy.SchemaExtensions
-	eStartVirtualMachinesMetadataSyncOutput_HypervisorArn            smithy.SchemaExtensions
-	eTagResourceInput                                                smithy.SchemaExtensions
-	eTagResourceInput_ResourceARN                                    smithy.SchemaExtensions
-	eTagResourceInput_Tags                                           smithy.SchemaExtensions
-	eTagResourceOutput                                               smithy.SchemaExtensions
-	eTagResourceOutput_ResourceARN                                   smithy.SchemaExtensions
-	eTestHypervisorConfigurationInput                                smithy.SchemaExtensions
-	eTestHypervisorConfigurationInput_GatewayArn                     smithy.SchemaExtensions
-	eTestHypervisorConfigurationInput_Host                           smithy.SchemaExtensions
-	eTestHypervisorConfigurationInput_Username                       smithy.SchemaExtensions
-	eTestHypervisorConfigurationInput_Password                       smithy.SchemaExtensions
-	eTestHypervisorConfigurationOutput                               smithy.SchemaExtensions
-	eUntagResourceInput                                              smithy.SchemaExtensions
-	eUntagResourceInput_ResourceARN                                  smithy.SchemaExtensions
-	eUntagResourceInput_TagKeys                                      smithy.SchemaExtensions
-	eUntagResourceOutput                                             smithy.SchemaExtensions
-	eUntagResourceOutput_ResourceARN                                 smithy.SchemaExtensions
-	eUpdateGatewayInformationInput                                   smithy.SchemaExtensions
-	eUpdateGatewayInformationInput_GatewayArn                        smithy.SchemaExtensions
-	eUpdateGatewayInformationInput_GatewayDisplayName                smithy.SchemaExtensions
-	eUpdateGatewayInformationOutput                                  smithy.SchemaExtensions
-	eUpdateGatewayInformationOutput_GatewayArn                       smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNowInput                                   smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNowInput_GatewayArn                        smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNowOutput                                  smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNowOutput_GatewayArn                       smithy.SchemaExtensions
-	eUpdateHypervisorInput                                           smithy.SchemaExtensions
-	eUpdateHypervisorInput_HypervisorArn                             smithy.SchemaExtensions
-	eUpdateHypervisorInput_Host                                      smithy.SchemaExtensions
-	eUpdateHypervisorInput_Username                                  smithy.SchemaExtensions
-	eUpdateHypervisorInput_Password                                  smithy.SchemaExtensions
-	eUpdateHypervisorInput_Name                                      smithy.SchemaExtensions
-	eUpdateHypervisorInput_LogGroupArn                               smithy.SchemaExtensions
-	eUpdateHypervisorOutput                                          smithy.SchemaExtensions
-	eUpdateHypervisorOutput_HypervisorArn                            smithy.SchemaExtensions
+const ns = "com.amazonaws.backupgateway"
+
+const (
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateGatewayToServer               = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "AssociateGatewayToServer"}
-	iCreateGateway                          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "CreateGateway"}
-	iDeleteGateway                          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DeleteGateway"}
-	iDeleteHypervisor                       = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DeleteHypervisor"}
-	iDisassociateGatewayFromServer          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DisassociateGatewayFromServer"}
-	iGetBandwidthRateLimitSchedule          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetBandwidthRateLimitSchedule"}
-	iGetGateway                             = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetGateway"}
-	iGetHypervisor                          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetHypervisor"}
-	iGetHypervisorPropertyMappings          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetHypervisorPropertyMappings"}
-	iGetVirtualMachine                      = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetVirtualMachine"}
-	iImportHypervisorConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ImportHypervisorConfiguration"}
-	iListGateways                           = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListGateways"}
-	iListHypervisors                        = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListHypervisors"}
-	iListTagsForResource                    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListTagsForResource"}
-	iListVirtualMachines                    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListVirtualMachines"}
-	iPutBandwidthRateLimitSchedule          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "PutBandwidthRateLimitSchedule"}
-	iPutHypervisorPropertyMappings          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "PutHypervisorPropertyMappings"}
-	iPutMaintenanceStartTime                = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "PutMaintenanceStartTime"}
-	iStartVirtualMachinesMetadataSync       = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "StartVirtualMachinesMetadataSync"}
-	iTagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "TagResource"}
-	iTestHypervisorConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "TestHypervisorConfiguration"}
-	iUntagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UntagResource"}
-	iUpdateGatewayInformation               = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UpdateGatewayInformation"}
-	iUpdateGatewaySoftwareNow               = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UpdateGatewaySoftwareNow"}
-	iUpdateHypervisor                       = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UpdateHypervisor"}
-	i_BackupOnPremises_v20210101            = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "BackupOnPremises_v20210101"}
-	iAccessDeniedException                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "AccessDeniedException"}
-	i_ActivationKey                         = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ActivationKey"}
-	i_AverageUploadRateLimit                = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "AverageUploadRateLimit"}
-	iBandwidthRateLimitInterval             = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "BandwidthRateLimitInterval"}
-	i_BandwidthRateLimitIntervals           = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "BandwidthRateLimitIntervals"}
-	iConflictException                      = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ConflictException"}
-	i_DayOfMonth                            = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DayOfMonth"}
-	i_DayOfWeek                             = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DayOfWeek"}
-	i_DaysOfWeek                            = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DaysOfWeek"}
-	iGateway                                = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Gateway"}
-	i_GatewayArn                            = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GatewayArn"}
-	iGatewayDetails                         = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GatewayDetails"}
-	i_Gateways                              = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Gateways"}
-	i_GatewayType                           = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GatewayType"}
-	i_Host                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Host"}
-	i_HourOfDay                             = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "HourOfDay"}
-	iHypervisor                             = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Hypervisor"}
-	iHypervisorDetails                      = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "HypervisorDetails"}
-	i_HypervisorId                          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "HypervisorId"}
-	i_Hypervisors                           = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Hypervisors"}
-	i_HypervisorState                       = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "HypervisorState"}
-	i_IamRoleArn                            = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "IamRoleArn"}
-	iInternalServerException                = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "InternalServerException"}
-	i_KmsKeyArn                             = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "KmsKeyArn"}
-	i_LogGroupArn                           = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "LogGroupArn"}
-	iMaintenanceStartTime                   = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "MaintenanceStartTime"}
-	i_MaxResults                            = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "MaxResults"}
-	i_MinuteOfHour                          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "MinuteOfHour"}
-	i_Name                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Name"}
-	i_NextToken                             = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "NextToken"}
-	i_Password                              = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Password"}
-	i_Path                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Path"}
-	i_ResourceArn                           = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ResourceArn"}
-	iResourceNotFoundException              = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ResourceNotFoundException"}
-	i_ServerArn                             = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ServerArn"}
-	i_string                                = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "string"}
-	i_SyncMetadataStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "SyncMetadataStatus"}
-	iTag                                    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Tag"}
-	i_TagKey                                = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "TagKey"}
-	i_TagKeys                               = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "TagKeys"}
-	i_Tags                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Tags"}
-	i_TagValue                              = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "TagValue"}
-	iThrottlingException                    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ThrottlingException"}
-	i_Time                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Time"}
-	i_Username                              = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "Username"}
-	iValidationException                    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ValidationException"}
-	iVirtualMachine                         = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "VirtualMachine"}
-	iVirtualMachineDetails                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "VirtualMachineDetails"}
-	i_VirtualMachines                       = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "VirtualMachines"}
-	i_VmwareCategory                        = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "VmwareCategory"}
-	iVmwareTag                              = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "VmwareTag"}
-	i_VmwareTagName                         = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "VmwareTagName"}
-	i_VmwareTags                            = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "VmwareTags"}
-	iVmwareToAwsTagMapping                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "VmwareToAwsTagMapping"}
-	i_VmwareToAwsTagMappings                = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "VmwareToAwsTagMappings"}
-	i_VpcEndpoint                           = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "VpcEndpoint"}
-	iAssociateGatewayToServerInput          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "AssociateGatewayToServerInput"}
-	iAssociateGatewayToServerOutput         = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "AssociateGatewayToServerOutput"}
-	iCreateGatewayInput                     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "CreateGatewayInput"}
-	iCreateGatewayOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "CreateGatewayOutput"}
-	iDeleteGatewayInput                     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DeleteGatewayInput"}
-	iDeleteGatewayOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DeleteGatewayOutput"}
-	iDeleteHypervisorInput                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DeleteHypervisorInput"}
-	iDeleteHypervisorOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DeleteHypervisorOutput"}
-	iDisassociateGatewayFromServerInput     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DisassociateGatewayFromServerInput"}
-	iDisassociateGatewayFromServerOutput    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "DisassociateGatewayFromServerOutput"}
-	iGetBandwidthRateLimitScheduleInput     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetBandwidthRateLimitScheduleInput"}
-	iGetBandwidthRateLimitScheduleOutput    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetBandwidthRateLimitScheduleOutput"}
-	iGetGatewayInput                        = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetGatewayInput"}
-	iGetGatewayOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetGatewayOutput"}
-	iGetHypervisorInput                     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetHypervisorInput"}
-	iGetHypervisorOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetHypervisorOutput"}
-	iGetHypervisorPropertyMappingsInput     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetHypervisorPropertyMappingsInput"}
-	iGetHypervisorPropertyMappingsOutput    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetHypervisorPropertyMappingsOutput"}
-	iGetVirtualMachineInput                 = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetVirtualMachineInput"}
-	iGetVirtualMachineOutput                = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "GetVirtualMachineOutput"}
-	iImportHypervisorConfigurationInput     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ImportHypervisorConfigurationInput"}
-	iImportHypervisorConfigurationOutput    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ImportHypervisorConfigurationOutput"}
-	iListGatewaysInput                      = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListGatewaysInput"}
-	iListGatewaysOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListGatewaysOutput"}
-	iListHypervisorsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListHypervisorsInput"}
-	iListHypervisorsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListHypervisorsOutput"}
-	iListTagsForResourceInput               = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput              = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListTagsForResourceOutput"}
-	iListVirtualMachinesInput               = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListVirtualMachinesInput"}
-	iListVirtualMachinesOutput              = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "ListVirtualMachinesOutput"}
-	iPutBandwidthRateLimitScheduleInput     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "PutBandwidthRateLimitScheduleInput"}
-	iPutBandwidthRateLimitScheduleOutput    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "PutBandwidthRateLimitScheduleOutput"}
-	iPutHypervisorPropertyMappingsInput     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "PutHypervisorPropertyMappingsInput"}
-	iPutHypervisorPropertyMappingsOutput    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "PutHypervisorPropertyMappingsOutput"}
-	iPutMaintenanceStartTimeInput           = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "PutMaintenanceStartTimeInput"}
-	iPutMaintenanceStartTimeOutput          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "PutMaintenanceStartTimeOutput"}
-	iStartVirtualMachinesMetadataSyncInput  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "StartVirtualMachinesMetadataSyncInput"}
-	iStartVirtualMachinesMetadataSyncOutput = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "StartVirtualMachinesMetadataSyncOutput"}
-	iTagResourceInput                       = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "TagResourceInput"}
-	iTagResourceOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "TagResourceOutput"}
-	iTestHypervisorConfigurationInput       = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "TestHypervisorConfigurationInput"}
-	iTestHypervisorConfigurationOutput      = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "TestHypervisorConfigurationOutput"}
-	iUntagResourceInput                     = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UntagResourceInput"}
-	iUntagResourceOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UntagResourceOutput"}
-	iUpdateGatewayInformationInput          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UpdateGatewayInformationInput"}
-	iUpdateGatewayInformationOutput         = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UpdateGatewayInformationOutput"}
-	iUpdateGatewaySoftwareNowInput          = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UpdateGatewaySoftwareNowInput"}
-	iUpdateGatewaySoftwareNowOutput         = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UpdateGatewaySoftwareNowOutput"}
-	iUpdateHypervisorInput                  = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UpdateHypervisorInput"}
-	iUpdateHypervisorOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.backupgateway", Name: "UpdateHypervisorOutput"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_ErrorCode, &sAccessDeniedException_Message}}
-var mBandwidthRateLimitInterval = smithy.SchemaMembers{List: []*smithy.Schema{&sBandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec, &sBandwidthRateLimitInterval_StartHourOfDay, &sBandwidthRateLimitInterval_EndHourOfDay, &sBandwidthRateLimitInterval_StartMinuteOfHour, &sBandwidthRateLimitInterval_EndMinuteOfHour, &sBandwidthRateLimitInterval_DaysOfWeek}}
-var m_BandwidthRateLimitIntervals = smithy.SchemaMembers{List: []*smithy.Schema{&s_BandwidthRateLimitIntervals_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_ErrorCode, &sConflictException_Message}}
-var m_DaysOfWeek = smithy.SchemaMembers{List: []*smithy.Schema{&s_DaysOfWeek_member}}
-var mGateway = smithy.SchemaMembers{List: []*smithy.Schema{&sGateway_GatewayArn, &sGateway_GatewayDisplayName, &sGateway_GatewayType, &sGateway_HypervisorId, &sGateway_LastSeenTime}}
-var mGatewayDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sGatewayDetails_GatewayArn, &sGatewayDetails_GatewayDisplayName, &sGatewayDetails_GatewayType, &sGatewayDetails_HypervisorId, &sGatewayDetails_LastSeenTime, &sGatewayDetails_MaintenanceStartTime, &sGatewayDetails_NextUpdateAvailabilityTime, &sGatewayDetails_VpcEndpoint, &sGatewayDetails_DeprecationDate, &sGatewayDetails_SoftwareVersion}, Hash: &hGatewayDetails}
-var m_Gateways = smithy.SchemaMembers{List: []*smithy.Schema{&s_Gateways_member}}
-var mHypervisor = smithy.SchemaMembers{List: []*smithy.Schema{&sHypervisor_Host, &sHypervisor_HypervisorArn, &sHypervisor_KmsKeyArn, &sHypervisor_Name, &sHypervisor_State}}
-var mHypervisorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sHypervisorDetails_Host, &sHypervisorDetails_HypervisorArn, &sHypervisorDetails_KmsKeyArn, &sHypervisorDetails_Name, &sHypervisorDetails_LogGroupArn, &sHypervisorDetails_State, &sHypervisorDetails_LastSuccessfulMetadataSyncTime, &sHypervisorDetails_LatestMetadataSyncStatusMessage, &sHypervisorDetails_LatestMetadataSyncStatus}, Hash: &hHypervisorDetails}
-var m_Hypervisors = smithy.SchemaMembers{List: []*smithy.Schema{&s_Hypervisors_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_ErrorCode, &sInternalServerException_Message}}
-var mMaintenanceStartTime = smithy.SchemaMembers{List: []*smithy.Schema{&sMaintenanceStartTime_DayOfMonth, &sMaintenanceStartTime_DayOfWeek, &sMaintenanceStartTime_HourOfDay, &sMaintenanceStartTime_MinuteOfHour}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_ErrorCode, &sResourceNotFoundException_Message}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_ErrorCode, &sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_ErrorCode, &sValidationException_Message}}
-var mVirtualMachine = smithy.SchemaMembers{List: []*smithy.Schema{&sVirtualMachine_HostName, &sVirtualMachine_HypervisorId, &sVirtualMachine_Name, &sVirtualMachine_Path, &sVirtualMachine_ResourceArn, &sVirtualMachine_LastBackupDate}}
-var mVirtualMachineDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sVirtualMachineDetails_HostName, &sVirtualMachineDetails_HypervisorId, &sVirtualMachineDetails_Name, &sVirtualMachineDetails_Path, &sVirtualMachineDetails_ResourceArn, &sVirtualMachineDetails_LastBackupDate, &sVirtualMachineDetails_VmwareTags}}
-var m_VirtualMachines = smithy.SchemaMembers{List: []*smithy.Schema{&s_VirtualMachines_member}}
-var mVmwareTag = smithy.SchemaMembers{List: []*smithy.Schema{&sVmwareTag_VmwareCategory, &sVmwareTag_VmwareTagName, &sVmwareTag_VmwareTagDescription}}
-var m_VmwareTags = smithy.SchemaMembers{List: []*smithy.Schema{&s_VmwareTags_member}}
-var mVmwareToAwsTagMapping = smithy.SchemaMembers{List: []*smithy.Schema{&sVmwareToAwsTagMapping_VmwareCategory, &sVmwareToAwsTagMapping_VmwareTagName, &sVmwareToAwsTagMapping_AwsTagKey, &sVmwareToAwsTagMapping_AwsTagValue}}
-var m_VmwareToAwsTagMappings = smithy.SchemaMembers{List: []*smithy.Schema{&s_VmwareToAwsTagMappings_member}}
-var mAssociateGatewayToServerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateGatewayToServerInput_GatewayArn, &sAssociateGatewayToServerInput_ServerArn}}
-var mAssociateGatewayToServerOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateGatewayToServerOutput_GatewayArn}}
-var mCreateGatewayInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGatewayInput_ActivationKey, &sCreateGatewayInput_GatewayDisplayName, &sCreateGatewayInput_GatewayType, &sCreateGatewayInput_Tags}}
-var mCreateGatewayOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGatewayOutput_GatewayArn}}
-var mDeleteGatewayInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteGatewayInput_GatewayArn}}
-var mDeleteGatewayOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteGatewayOutput_GatewayArn}}
-var mDeleteHypervisorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteHypervisorInput_HypervisorArn}}
-var mDeleteHypervisorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteHypervisorOutput_HypervisorArn}}
-var mDisassociateGatewayFromServerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateGatewayFromServerInput_GatewayArn}}
-var mDisassociateGatewayFromServerOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateGatewayFromServerOutput_GatewayArn}}
-var mGetBandwidthRateLimitScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBandwidthRateLimitScheduleInput_GatewayArn}}
-var mGetBandwidthRateLimitScheduleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBandwidthRateLimitScheduleOutput_GatewayArn, &sGetBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals}}
-var mGetGatewayInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGatewayInput_GatewayArn}}
-var mGetGatewayOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGatewayOutput_Gateway}}
-var mGetHypervisorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHypervisorInput_HypervisorArn}}
-var mGetHypervisorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHypervisorOutput_Hypervisor}}
-var mGetHypervisorPropertyMappingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHypervisorPropertyMappingsInput_HypervisorArn}}
-var mGetHypervisorPropertyMappingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHypervisorPropertyMappingsOutput_HypervisorArn, &sGetHypervisorPropertyMappingsOutput_VmwareToAwsTagMappings, &sGetHypervisorPropertyMappingsOutput_IamRoleArn}}
-var mGetVirtualMachineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVirtualMachineInput_ResourceArn}}
-var mGetVirtualMachineOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVirtualMachineOutput_VirtualMachine}}
-var mImportHypervisorConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sImportHypervisorConfigurationInput_Name, &sImportHypervisorConfigurationInput_Host, &sImportHypervisorConfigurationInput_Username, &sImportHypervisorConfigurationInput_Password, &sImportHypervisorConfigurationInput_KmsKeyArn, &sImportHypervisorConfigurationInput_Tags}}
-var mImportHypervisorConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sImportHypervisorConfigurationOutput_HypervisorArn}}
-var mListGatewaysInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListGatewaysInput_MaxResults, &sListGatewaysInput_NextToken}}
-var mListGatewaysOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListGatewaysOutput_Gateways, &sListGatewaysOutput_NextToken}}
-var mListHypervisorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListHypervisorsInput_MaxResults, &sListHypervisorsInput_NextToken}}
-var mListHypervisorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListHypervisorsOutput_Hypervisors, &sListHypervisorsOutput_NextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_ResourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_ResourceArn, &sListTagsForResourceOutput_Tags}}
-var mListVirtualMachinesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVirtualMachinesInput_HypervisorArn, &sListVirtualMachinesInput_MaxResults, &sListVirtualMachinesInput_NextToken}}
-var mListVirtualMachinesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVirtualMachinesOutput_VirtualMachines, &sListVirtualMachinesOutput_NextToken}}
-var mPutBandwidthRateLimitScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutBandwidthRateLimitScheduleInput_GatewayArn, &sPutBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals}}
-var mPutBandwidthRateLimitScheduleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutBandwidthRateLimitScheduleOutput_GatewayArn}}
-var mPutHypervisorPropertyMappingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutHypervisorPropertyMappingsInput_HypervisorArn, &sPutHypervisorPropertyMappingsInput_VmwareToAwsTagMappings, &sPutHypervisorPropertyMappingsInput_IamRoleArn}}
-var mPutHypervisorPropertyMappingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutHypervisorPropertyMappingsOutput_HypervisorArn}}
-var mPutMaintenanceStartTimeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMaintenanceStartTimeInput_GatewayArn, &sPutMaintenanceStartTimeInput_HourOfDay, &sPutMaintenanceStartTimeInput_MinuteOfHour, &sPutMaintenanceStartTimeInput_DayOfWeek, &sPutMaintenanceStartTimeInput_DayOfMonth}}
-var mPutMaintenanceStartTimeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMaintenanceStartTimeOutput_GatewayArn}}
-var mStartVirtualMachinesMetadataSyncInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartVirtualMachinesMetadataSyncInput_HypervisorArn}}
-var mStartVirtualMachinesMetadataSyncOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartVirtualMachinesMetadataSyncOutput_HypervisorArn}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_ResourceARN, &sTagResourceInput_Tags}}
-var mTagResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceOutput_ResourceARN}}
-var mTestHypervisorConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTestHypervisorConfigurationInput_GatewayArn, &sTestHypervisorConfigurationInput_Host, &sTestHypervisorConfigurationInput_Username, &sTestHypervisorConfigurationInput_Password}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_ResourceARN, &sUntagResourceInput_TagKeys}}
-var mUntagResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceOutput_ResourceARN}}
-var mUpdateGatewayInformationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGatewayInformationInput_GatewayArn, &sUpdateGatewayInformationInput_GatewayDisplayName}}
-var mUpdateGatewayInformationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGatewayInformationOutput_GatewayArn}}
-var mUpdateGatewaySoftwareNowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGatewaySoftwareNowInput_GatewayArn}}
-var mUpdateGatewaySoftwareNowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGatewaySoftwareNowOutput_GatewayArn}}
-var mUpdateHypervisorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateHypervisorInput_HypervisorArn, &sUpdateHypervisorInput_Host, &sUpdateHypervisorInput_Username, &sUpdateHypervisorInput_Password, &sUpdateHypervisorInput_Name, &sUpdateHypervisorInput_LogGroupArn}}
-var mUpdateHypervisorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateHypervisorOutput_HypervisorArn}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hGatewayDetails = smithy.MemberHash{Seed: 2, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egRgf,
+	emIHu,
+	eDoWN,
+	eaAK9,
+	e6h2S,
+	e3Mk5,
+	eDsEe,
+	eQLNB,
+	ePZsB,
+	eHyYf,
+	ey3rM,
+	eupte,
+	eNc8B,
+	eM9Sf,
+	eJdfq,
+	eNymm,
+	eSodB,
+	eA1Um,
+	eq2UD,
+	eTF9d,
+	efSZ4,
+	edZFM,
+	eDLYu,
+	epWSc,
+	eGXu1,
+	eBdYZ,
+	erhKV, eKCdm, exSnA,
+	edNiZ,
+	eR08d,
+	eDNBc, e4s8Z, e4E93, eZ1U6, et0WN, eJmEV, eEEQa,
+	eYNJM, eaCSN,
+	erXRE, eGSeD, eNc7w,
+	ehLl0,
+	eSzxP,
+	e7jDs, eSoAZ,
+	eBGoM, eCvJi, eQZL0, eCAsY, eqVwQ, eZvQT,
+	eC14m,
+	e0HCi, ePyjR, ea5YE, eMj4O, es2QS, e30ub, eVcEn, eBPdh, e5f05, eDFyl, eSWV9,
+	e7koH, eORnr,
+	e8NzP,
+	eNw6I,
+	eHTLy,
+	e7Shn, edqqT, eH3f2, eAvlE, egKH5, eamSM,
+	exOIv, eLbzz, eubRP, ePp3K, e8I99, eMZhN, edWcD, e4QZ7, evIvX, elTPr,
+	eVwuR,
+	eDUcf, ewJky,
+	eWIJe,
+	eXW48,
+	ew1MU, eWfA7, evx6u,
+	eNyb9,
+	e99Z9,
+	emx34, eI2iX, eOdQG, eBgGy, eHxIO,
+	eXYwW,
+	e4m6g,
+	eLDAO,
+	eEW8R,
+	ek0cx,
+	e4gAu,
+	eL3Ec,
+	evunP, e9iEX, eYgrR,
+	eytyk,
+	e3cUl,
+	evsu8,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eH8rv,
+	eOkKV, e3EKS, emGb8,
+	elmv1,
+	eDHqJ,
+	eOfYK, ey5Ki, ed9Ix,
+	eST5D, eyUCV, eP5N4, ebnv7, eyIQj, e8iUg, em94H,
+	e6OdT, eSpVh, e4YPX, emWgD, ekcPi, e1wm5, ewkIX, eV9IA,
+	ecKfZ, e0h4W,
+	e8PJG,
+	ezJnD, eO5Rx, eoyNr, ezBMD,
+	ecpRM,
+	eoSQx, eNVzK,
+	eMJeb, eMmcc, eiSsy, eq1ZX, eDV03,
+	ebzHu, eYdhu,
+	eJuzq,
+	eYpGw, ekQ5g, egWhO,
+	ejIYx, el8D0,
+	ec407, eLKqx, e8L10, eAU79, e9oXq,
+	eXIo7, eY8XR,
+	eULGm, eGf7C,
+	e4Dlm, e4tsj,
+	eBLd2, e10CP,
+	eqrUe, e2en9,
+	ezIuF, ejaxT,
+	eK8bK, euAyB,
+	eadIB, eOcat,
+	eX251, eQVYI, euWRh,
+	eJCF8, esgwp,
+	eCSbR, ejfaX,
+	eKjA3, eS6rp,
+	e5HD1, eTeWE,
+	eDNjC, edOLo,
+	eYSEJ, elt2V, eKAem, e8M5u,
+	eEGHv, eZ62X,
+	erah0, eSouU,
+	elcSs, emtj9, es6l8, emMIa, eG51k, epIkJ, eLhIQ,
+	ecyPI, e7fia,
+	ehQsw, e3qxt, eAOGm,
+	e0ib1, eiD4F, elkFv,
+	ecA22, euLxP, exQFi,
+	eBoyR, efOqQ, eLJe9,
+	eICp0, ee0xn,
+	e1Zyj, ezjQ8, ei1yv,
+	etkCh, eKGs1, etjJr, emrIt,
+	eNdEg, eaNoV, ehh3S,
+	ek1ks, e9Ean, eIwws,
+	eSzpR, eQpCD,
+	efGuo, euJI2, ee4id, edm4W,
+	eIyDE, ee5Lo,
+	e9w7D, eJekK, ebu2V, eEUco, evgnM, enI5J,
+	exSWf, eV3Ly,
+	eh3yW, eCfIM,
+	efmUp, edeQj,
+	eC116, exoZ0, eKSNS,
+	eSplO, ecGJf,
+	erTqv, efcDw, en1G7, eRsDp, eHNLU,
+	etHqf,
+	esgWv, edsPV, e6zNB,
+	eXYR6, e35Uj,
+	euGT3, eo53l, e7Vuk,
+	eIBGY, eLRwu,
+	eb7Wh, e4HCs,
+	eORT5, e24U1,
+	e2K1N, eUGFP, eRXFL, eS8Bp, enans, ec0t3, eGbcx,
+	ejqwc, e2fw7 smithy.SchemaExtensions
+
+var igRgf = n("AssociateGatewayToServer")
+var imIHu = n("CreateGateway")
+var iDoWN = n("DeleteGateway")
+var iaAK9 = n("DeleteHypervisor")
+var i6h2S = n("DisassociateGatewayFromServer")
+var i3Mk5 = n("GetBandwidthRateLimitSchedule")
+var iDsEe = n("GetGateway")
+var iQLNB = n("GetHypervisor")
+var iPZsB = n("GetHypervisorPropertyMappings")
+var iHyYf = n("GetVirtualMachine")
+var iy3rM = n("ImportHypervisorConfiguration")
+var iupte = n("ListGateways")
+var iNc8B = n("ListHypervisors")
+var iM9Sf = n("ListTagsForResource")
+var iJdfq = n("ListVirtualMachines")
+var iNymm = n("PutBandwidthRateLimitSchedule")
+var iSodB = n("PutHypervisorPropertyMappings")
+var iA1Um = n("PutMaintenanceStartTime")
+var iq2UD = n("StartVirtualMachinesMetadataSync")
+var iTF9d = n("TagResource")
+var ifSZ4 = n("TestHypervisorConfiguration")
+var idZFM = n("UntagResource")
+var iDLYu = n("UpdateGatewayInformation")
+var ipWSc = n("UpdateGatewaySoftwareNow")
+var iGXu1 = n("UpdateHypervisor")
+var iBdYZ = n("BackupOnPremises_v20210101")
+var irhKV = n("AccessDeniedException")
+var idNiZ = n("ActivationKey")
+var iR08d = n("AverageUploadRateLimit")
+var iDNBc = n("BandwidthRateLimitInterval")
+var iYNJM = n("BandwidthRateLimitIntervals")
+var irXRE = n("ConflictException")
+var ihLl0 = n("DayOfMonth")
+var iSzxP = n("DayOfWeek")
+var i7jDs = n("DaysOfWeek")
+var iBGoM = n("Gateway")
+var iC14m = n("GatewayArn")
+var i0HCi = n("GatewayDetails")
+var i7koH = n("Gateways")
+var i8NzP = n("GatewayType")
+var iNw6I = n("Host")
+var iHTLy = n("HourOfDay")
+var i7Shn = n("Hypervisor")
+var ixOIv = n("HypervisorDetails")
+var iVwuR = n("HypervisorId")
+var iDUcf = n("Hypervisors")
+var iWIJe = n("HypervisorState")
+var iXW48 = n("IamRoleArn")
+var iw1MU = n("InternalServerException")
+var iNyb9 = n("KmsKeyArn")
+var i99Z9 = n("LogGroupArn")
+var imx34 = n("MaintenanceStartTime")
+var iXYwW = n("MaxResults")
+var i4m6g = n("MinuteOfHour")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var ik0cx = n("Password")
+var i4gAu = n("Path")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var iytyk = n("ServerArn")
+var i3cUl = n("string")
+var ivsu8 = n("SyncMetadataStatus")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ilmv1 = n("Time")
+var iDHqJ = n("Username")
+var iOfYK = n("ValidationException")
+var iST5D = n("VirtualMachine")
+var i6OdT = n("VirtualMachineDetails")
+var icKfZ = n("VirtualMachines")
+var i8PJG = n("VmwareCategory")
+var izJnD = n("VmwareTag")
+var icpRM = n("VmwareTagName")
+var ioSQx = n("VmwareTags")
+var iMJeb = n("VmwareToAwsTagMapping")
+var ibzHu = n("VmwareToAwsTagMappings")
+var iJuzq = n("VpcEndpoint")
+var iYpGw = n("AssociateGatewayToServerInput")
+var ijIYx = n("AssociateGatewayToServerOutput")
+var ic407 = n("CreateGatewayInput")
+var iXIo7 = n("CreateGatewayOutput")
+var iULGm = n("DeleteGatewayInput")
+var i4Dlm = n("DeleteGatewayOutput")
+var iBLd2 = n("DeleteHypervisorInput")
+var iqrUe = n("DeleteHypervisorOutput")
+var izIuF = n("DisassociateGatewayFromServerInput")
+var iK8bK = n("DisassociateGatewayFromServerOutput")
+var iadIB = n("GetBandwidthRateLimitScheduleInput")
+var iX251 = n("GetBandwidthRateLimitScheduleOutput")
+var iJCF8 = n("GetGatewayInput")
+var iCSbR = n("GetGatewayOutput")
+var iKjA3 = n("GetHypervisorInput")
+var i5HD1 = n("GetHypervisorOutput")
+var iDNjC = n("GetHypervisorPropertyMappingsInput")
+var iYSEJ = n("GetHypervisorPropertyMappingsOutput")
+var iEGHv = n("GetVirtualMachineInput")
+var irah0 = n("GetVirtualMachineOutput")
+var ilcSs = n("ImportHypervisorConfigurationInput")
+var icyPI = n("ImportHypervisorConfigurationOutput")
+var ihQsw = n("ListGatewaysInput")
+var i0ib1 = n("ListGatewaysOutput")
+var icA22 = n("ListHypervisorsInput")
+var iBoyR = n("ListHypervisorsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var itkCh = n("ListVirtualMachinesInput")
+var iNdEg = n("ListVirtualMachinesOutput")
+var ik1ks = n("PutBandwidthRateLimitScheduleInput")
+var iSzpR = n("PutBandwidthRateLimitScheduleOutput")
+var ifGuo = n("PutHypervisorPropertyMappingsInput")
+var iIyDE = n("PutHypervisorPropertyMappingsOutput")
+var i9w7D = n("PutMaintenanceStartTimeInput")
+var ixSWf = n("PutMaintenanceStartTimeOutput")
+var ih3yW = n("StartVirtualMachinesMetadataSyncInput")
+var ifmUp = n("StartVirtualMachinesMetadataSyncOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var irTqv = n("TestHypervisorConfigurationInput")
+var itHqf = n("TestHypervisorConfigurationOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iuGT3 = n("UpdateGatewayInformationInput")
+var iIBGY = n("UpdateGatewayInformationOutput")
+var ib7Wh = n("UpdateGatewaySoftwareNowInput")
+var iORT5 = n("UpdateGatewaySoftwareNowOutput")
+var i2K1N = n("UpdateHypervisorInput")
+var ijqwc = n("UpdateHypervisorOutput")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+
+var mrhKV = l(&sKCdm, &sxSnA)
+var mDNBc = l(&s4s8Z, &s4E93, &sZ1U6, &st0WN, &sJmEV, &sEEQa)
+var mYNJM = l(&saCSN)
+var mrXRE = l(&sGSeD, &sNc7w)
+var m7jDs = l(&sSoAZ)
+var mBGoM = l(&sCvJi, &sQZL0, &sCAsY, &sqVwQ, &sZvQT)
+var m0HCi = lh(&h0HCi, &sPyjR, &sa5YE, &sMj4O, &ss2QS, &s30ub, &sVcEn, &sBPdh, &s5f05, &sDFyl, &sSWV9)
+var m7koH = l(&sORnr)
+var m7Shn = l(&sdqqT, &sH3f2, &sAvlE, &sgKH5, &samSM)
+var mxOIv = lh(&hxOIv, &sLbzz, &subRP, &sPp3K, &s8I99, &sMZhN, &sdWcD, &s4QZ7, &svIvX, &slTPr)
+var mDUcf = l(&swJky)
+var mw1MU = l(&sWfA7, &svx6u)
+var mmx34 = l(&sI2iX, &sOdQG, &sBgGy, &sHxIO)
+var mvunP = l(&s9iEX, &sYgrR)
+var m40B7 = l(&stmIz, &sevSQ)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var mOkKV = l(&s3EKS, &smGb8)
+var mOfYK = l(&sy5Ki, &sd9Ix)
+var mST5D = l(&syUCV, &sP5N4, &sbnv7, &syIQj, &s8iUg, &sm94H)
+var m6OdT = l(&sSpVh, &s4YPX, &smWgD, &skcPi, &s1wm5, &swkIX, &sV9IA)
+var mcKfZ = l(&s0h4W)
+var mzJnD = l(&sO5Rx, &soyNr, &szBMD)
+var moSQx = l(&sNVzK)
+var mMJeb = l(&sMmcc, &siSsy, &sq1ZX, &sDV03)
+var mbzHu = l(&sYdhu)
+var mYpGw = l(&skQ5g, &sgWhO)
+var mjIYx = l(&sl8D0)
+var mc407 = l(&sLKqx, &s8L10, &sAU79, &s9oXq)
+var mXIo7 = l(&sY8XR)
+var mULGm = l(&sGf7C)
+var m4Dlm = l(&s4tsj)
+var mBLd2 = l(&s10CP)
+var mqrUe = l(&s2en9)
+var mzIuF = l(&sjaxT)
+var mK8bK = l(&suAyB)
+var madIB = l(&sOcat)
+var mX251 = l(&sQVYI, &suWRh)
+var mJCF8 = l(&ssgwp)
+var mCSbR = l(&sjfaX)
+var mKjA3 = l(&sS6rp)
+var m5HD1 = l(&sTeWE)
+var mDNjC = l(&sdOLo)
+var mYSEJ = l(&slt2V, &sKAem, &s8M5u)
+var mEGHv = l(&sZ62X)
+var mrah0 = l(&sSouU)
+var mlcSs = l(&smtj9, &ss6l8, &smMIa, &sG51k, &spIkJ, &sLhIQ)
+var mcyPI = l(&s7fia)
+var mhQsw = l(&s3qxt, &sAOGm)
+var m0ib1 = l(&siD4F, &slkFv)
+var mcA22 = l(&suLxP, &sxQFi)
+var mBoyR = l(&sfOqQ, &sLJe9)
+var mICp0 = l(&se0xn)
+var m1Zyj = l(&szjQ8, &si1yv)
+var mtkCh = l(&sKGs1, &stjJr, &smrIt)
+var mNdEg = l(&saNoV, &shh3S)
+var mk1ks = l(&s9Ean, &sIwws)
+var mSzpR = l(&sQpCD)
+var mfGuo = l(&suJI2, &se4id, &sdm4W)
+var mIyDE = l(&se5Lo)
+var m9w7D = l(&sJekK, &sbu2V, &sEUco, &svgnM, &snI5J)
+var mxSWf = l(&sV3Ly)
+var mh3yW = l(&sCfIM)
+var mfmUp = l(&sdeQj)
+var mC116 = l(&sxoZ0, &sKSNS)
+var mSplO = l(&scGJf)
+var mrTqv = l(&sfcDw, &sn1G7, &sRsDp, &sHNLU)
+var msgWv = l(&sdsPV, &s6zNB)
+var mXYR6 = l(&s35Uj)
+var muGT3 = l(&so53l, &s7Vuk)
+var mIBGY = l(&sLRwu)
+var mb7Wh = l(&s4HCs)
+var mORT5 = l(&s24U1)
+var m2K1N = l(&sUGFP, &sRXFL, &sS8Bp, &snans, &sc0t3, &sGbcx)
+var mjqwc = l(&s2fw7)
+
+var h0HCi = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 3, 5, 1, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 2, 0, 9, 4,
 	10, 0, 0, 0, 0, 8, 0, 0,
 }}
-var hHypervisorDetails = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hxOIv = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 5, 2, 0, 4, 1, 0, 8, 0, 9, 0, 0, 0, 0,
 	0, 0, 7, 0, 0, 0, 6, 0,
 }}
 
-var sAssociateGatewayToServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateGatewayToServer, Type: smithy.ShapeTypeOperation, Ext: &eAssociateGatewayToServer})
-var sCreateGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGateway, Type: smithy.ShapeTypeOperation, Ext: &eCreateGateway})
-var sDeleteGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGateway, Type: smithy.ShapeTypeOperation, Ext: &eDeleteGateway})
-var sDeleteHypervisor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHypervisor, Type: smithy.ShapeTypeOperation, Ext: &eDeleteHypervisor})
-var sDisassociateGatewayFromServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateGatewayFromServer, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateGatewayFromServer})
-var sGetBandwidthRateLimitSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBandwidthRateLimitSchedule, Type: smithy.ShapeTypeOperation, Ext: &eGetBandwidthRateLimitSchedule})
-var sGetGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGateway, Type: smithy.ShapeTypeOperation, Ext: &eGetGateway})
-var sGetHypervisor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHypervisor, Type: smithy.ShapeTypeOperation, Ext: &eGetHypervisor})
-var sGetHypervisorPropertyMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHypervisorPropertyMappings, Type: smithy.ShapeTypeOperation, Ext: &eGetHypervisorPropertyMappings})
-var sGetVirtualMachine = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVirtualMachine, Type: smithy.ShapeTypeOperation, Ext: &eGetVirtualMachine})
-var sImportHypervisorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportHypervisorConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eImportHypervisorConfiguration})
-var sListGateways = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGateways, Type: smithy.ShapeTypeOperation, Ext: &eListGateways})
-var sListHypervisors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHypervisors, Type: smithy.ShapeTypeOperation, Ext: &eListHypervisors})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListVirtualMachines = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVirtualMachines, Type: smithy.ShapeTypeOperation, Ext: &eListVirtualMachines})
-var sPutBandwidthRateLimitSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutBandwidthRateLimitSchedule, Type: smithy.ShapeTypeOperation, Ext: &ePutBandwidthRateLimitSchedule})
-var sPutHypervisorPropertyMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutHypervisorPropertyMappings, Type: smithy.ShapeTypeOperation, Ext: &ePutHypervisorPropertyMappings})
-var sPutMaintenanceStartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMaintenanceStartTime, Type: smithy.ShapeTypeOperation, Ext: &ePutMaintenanceStartTime})
-var sStartVirtualMachinesMetadataSync = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartVirtualMachinesMetadataSync, Type: smithy.ShapeTypeOperation, Ext: &eStartVirtualMachinesMetadataSync})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTestHypervisorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestHypervisorConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eTestHypervisorConfiguration})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateGatewayInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewayInformation, Type: smithy.ShapeTypeOperation, Ext: &eUpdateGatewayInformation})
-var sUpdateGatewaySoftwareNow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewaySoftwareNow, Type: smithy.ShapeTypeOperation, Ext: &eUpdateGatewaySoftwareNow})
-var sUpdateHypervisor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHypervisor, Type: smithy.ShapeTypeOperation, Ext: &eUpdateHypervisor})
-var s_BackupOnPremises_v20210101 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackupOnPremises_v20210101, Type: smithy.ShapeTypeService, Ext: &e_BackupOnPremises_v20210101})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_ErrorCode})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_ActivationKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivationKey, Type: smithy.ShapeTypeString, Ext: &e_ActivationKey})
-var s_AverageUploadRateLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AverageUploadRateLimit, Type: smithy.ShapeTypeLong, Ext: &e_AverageUploadRateLimit})
-var sBandwidthRateLimitInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBandwidthRateLimitInterval, Members: &mBandwidthRateLimitInterval, Type: smithy.ShapeTypeStructure, Ext: &eBandwidthRateLimitInterval})
-var sBandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AverageUploadRateLimitInBitsPerSec", ID: &i_AverageUploadRateLimit, Type: smithy.ShapeTypeLong, Ext: &eBandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec})
-var sBandwidthRateLimitInterval_StartHourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartHourOfDay", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &eBandwidthRateLimitInterval_StartHourOfDay})
-var sBandwidthRateLimitInterval_EndHourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndHourOfDay", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &eBandwidthRateLimitInterval_EndHourOfDay})
-var sBandwidthRateLimitInterval_StartMinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartMinuteOfHour", ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &eBandwidthRateLimitInterval_StartMinuteOfHour})
-var sBandwidthRateLimitInterval_EndMinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndMinuteOfHour", ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &eBandwidthRateLimitInterval_EndMinuteOfHour})
-var sBandwidthRateLimitInterval_DaysOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DaysOfWeek", ID: &i_DaysOfWeek, Members: &m_DaysOfWeek, Type: smithy.ShapeTypeList, Ext: &eBandwidthRateLimitInterval_DaysOfWeek})
-var s_BandwidthRateLimitIntervals = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BandwidthRateLimitIntervals, Members: &m_BandwidthRateLimitIntervals, Type: smithy.ShapeTypeList, Ext: &e_BandwidthRateLimitIntervals})
-var s_BandwidthRateLimitIntervals_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBandwidthRateLimitInterval, Members: &mBandwidthRateLimitInterval, Type: smithy.ShapeTypeStructure, Ext: &e_BandwidthRateLimitIntervals_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eConflictException_ErrorCode})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_DayOfMonth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DayOfMonth, Type: smithy.ShapeTypeInteger, Ext: &e_DayOfMonth})
-var s_DayOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DayOfWeek, Type: smithy.ShapeTypeInteger, Ext: &e_DayOfWeek})
-var s_DaysOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DaysOfWeek, Members: &m_DaysOfWeek, Type: smithy.ShapeTypeList, Ext: &e_DaysOfWeek})
-var s_DaysOfWeek_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DayOfWeek, Type: smithy.ShapeTypeInteger, Ext: &e_DaysOfWeek_member})
-var sGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGateway, Members: &mGateway, Type: smithy.ShapeTypeStructure, Ext: &eGateway})
-var sGateway_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eGateway_GatewayArn})
-var sGateway_GatewayDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayDisplayName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGateway_GatewayDisplayName})
-var sGateway_GatewayType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayType", ID: &i_GatewayType, Type: smithy.ShapeTypeString, Ext: &eGateway_GatewayType})
-var sGateway_HypervisorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorId", ID: &i_HypervisorId, Type: smithy.ShapeTypeString, Ext: &eGateway_HypervisorId})
-var sGateway_LastSeenTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSeenTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eGateway_LastSeenTime})
-var s_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &e_GatewayArn})
-var sGatewayDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGatewayDetails, Members: &mGatewayDetails, Type: smithy.ShapeTypeStructure, Ext: &eGatewayDetails})
-var sGatewayDetails_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eGatewayDetails_GatewayArn})
-var sGatewayDetails_GatewayDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayDisplayName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGatewayDetails_GatewayDisplayName})
-var sGatewayDetails_GatewayType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayType", ID: &i_GatewayType, Type: smithy.ShapeTypeString, Ext: &eGatewayDetails_GatewayType})
-var sGatewayDetails_HypervisorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorId", ID: &i_HypervisorId, Type: smithy.ShapeTypeString, Ext: &eGatewayDetails_HypervisorId})
-var sGatewayDetails_LastSeenTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSeenTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eGatewayDetails_LastSeenTime})
-var sGatewayDetails_MaintenanceStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaintenanceStartTime", ID: &iMaintenanceStartTime, Members: &mMaintenanceStartTime, Type: smithy.ShapeTypeStructure, Ext: &eGatewayDetails_MaintenanceStartTime})
-var sGatewayDetails_NextUpdateAvailabilityTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextUpdateAvailabilityTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eGatewayDetails_NextUpdateAvailabilityTime})
-var sGatewayDetails_VpcEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEndpoint", ID: &i_VpcEndpoint, Type: smithy.ShapeTypeString, Ext: &eGatewayDetails_VpcEndpoint})
-var sGatewayDetails_DeprecationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeprecationDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eGatewayDetails_DeprecationDate})
-var sGatewayDetails_SoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareVersion", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGatewayDetails_SoftwareVersion})
-var s_Gateways = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Gateways, Members: &m_Gateways, Type: smithy.ShapeTypeList, Ext: &e_Gateways})
-var s_Gateways_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGateway, Members: &mGateway, Type: smithy.ShapeTypeStructure, Ext: &e_Gateways_member})
-var s_GatewayType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayType, Type: smithy.ShapeTypeString, Ext: &e_GatewayType})
-var s_Host = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &e_Host})
-var s_HourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &e_HourOfDay})
-var sHypervisor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHypervisor, Members: &mHypervisor, Type: smithy.ShapeTypeStructure, Ext: &eHypervisor})
-var sHypervisor_Host = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Host", ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &eHypervisor_Host})
-var sHypervisor_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eHypervisor_HypervisorArn})
-var sHypervisor_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eHypervisor_KmsKeyArn})
-var sHypervisor_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eHypervisor_Name})
-var sHypervisor_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_HypervisorState, Type: smithy.ShapeTypeString, Ext: &eHypervisor_State})
-var sHypervisorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHypervisorDetails, Members: &mHypervisorDetails, Type: smithy.ShapeTypeStructure, Ext: &eHypervisorDetails})
-var sHypervisorDetails_Host = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Host", ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &eHypervisorDetails_Host})
-var sHypervisorDetails_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eHypervisorDetails_HypervisorArn})
-var sHypervisorDetails_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eHypervisorDetails_KmsKeyArn})
-var sHypervisorDetails_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eHypervisorDetails_Name})
-var sHypervisorDetails_LogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &eHypervisorDetails_LogGroupArn})
-var sHypervisorDetails_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_HypervisorState, Type: smithy.ShapeTypeString, Ext: &eHypervisorDetails_State})
-var sHypervisorDetails_LastSuccessfulMetadataSyncTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSuccessfulMetadataSyncTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eHypervisorDetails_LastSuccessfulMetadataSyncTime})
-var sHypervisorDetails_LatestMetadataSyncStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestMetadataSyncStatusMessage", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eHypervisorDetails_LatestMetadataSyncStatusMessage})
-var sHypervisorDetails_LatestMetadataSyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestMetadataSyncStatus", ID: &i_SyncMetadataStatus, Type: smithy.ShapeTypeString, Ext: &eHypervisorDetails_LatestMetadataSyncStatus})
-var s_HypervisorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HypervisorId, Type: smithy.ShapeTypeString, Ext: &e_HypervisorId})
-var s_Hypervisors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Hypervisors, Members: &m_Hypervisors, Type: smithy.ShapeTypeList, Ext: &e_Hypervisors})
-var s_Hypervisors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHypervisor, Members: &mHypervisor, Type: smithy.ShapeTypeStructure, Ext: &e_Hypervisors_member})
-var s_HypervisorState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HypervisorState, Type: smithy.ShapeTypeString, Ext: &e_HypervisorState})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_ErrorCode})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_LogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &e_LogGroupArn})
-var sMaintenanceStartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaintenanceStartTime, Members: &mMaintenanceStartTime, Type: smithy.ShapeTypeStructure, Ext: &eMaintenanceStartTime})
-var sMaintenanceStartTime_DayOfMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DayOfMonth", ID: &i_DayOfMonth, Type: smithy.ShapeTypeInteger, Ext: &eMaintenanceStartTime_DayOfMonth})
-var sMaintenanceStartTime_DayOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DayOfWeek", ID: &i_DayOfWeek, Type: smithy.ShapeTypeInteger, Ext: &eMaintenanceStartTime_DayOfWeek})
-var sMaintenanceStartTime_HourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HourOfDay", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &eMaintenanceStartTime_HourOfDay})
-var sMaintenanceStartTime_MinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinuteOfHour", ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &eMaintenanceStartTime_MinuteOfHour})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &e_MinuteOfHour})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_Password = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Password, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &e_Password})
-var s_Path = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &e_Path})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ErrorCode})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_ServerArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &e_ServerArn})
-var s_string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_string})
-var s_SyncMetadataStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SyncMetadataStatus, Type: smithy.ShapeTypeString, Ext: &e_SyncMetadataStatus})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_ErrorCode})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_Time = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &e_Time})
-var s_Username = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Username, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &e_Username})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eValidationException_ErrorCode})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sVirtualMachine = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVirtualMachine, Members: &mVirtualMachine, Type: smithy.ShapeTypeStructure, Ext: &eVirtualMachine})
-var sVirtualMachine_HostName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eVirtualMachine_HostName})
-var sVirtualMachine_HypervisorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eVirtualMachine_HypervisorId})
-var sVirtualMachine_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eVirtualMachine_Name})
-var sVirtualMachine_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &eVirtualMachine_Path})
-var sVirtualMachine_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eVirtualMachine_ResourceArn})
-var sVirtualMachine_LastBackupDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastBackupDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eVirtualMachine_LastBackupDate})
-var sVirtualMachineDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVirtualMachineDetails, Members: &mVirtualMachineDetails, Type: smithy.ShapeTypeStructure, Ext: &eVirtualMachineDetails})
-var sVirtualMachineDetails_HostName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eVirtualMachineDetails_HostName})
-var sVirtualMachineDetails_HypervisorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eVirtualMachineDetails_HypervisorId})
-var sVirtualMachineDetails_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eVirtualMachineDetails_Name})
-var sVirtualMachineDetails_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &eVirtualMachineDetails_Path})
-var sVirtualMachineDetails_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eVirtualMachineDetails_ResourceArn})
-var sVirtualMachineDetails_LastBackupDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastBackupDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eVirtualMachineDetails_LastBackupDate})
-var sVirtualMachineDetails_VmwareTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareTags", ID: &i_VmwareTags, Members: &m_VmwareTags, Type: smithy.ShapeTypeList, Ext: &eVirtualMachineDetails_VmwareTags})
-var s_VirtualMachines = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VirtualMachines, Members: &m_VirtualMachines, Type: smithy.ShapeTypeList, Ext: &e_VirtualMachines})
-var s_VirtualMachines_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVirtualMachine, Members: &mVirtualMachine, Type: smithy.ShapeTypeStructure, Ext: &e_VirtualMachines_member})
-var s_VmwareCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VmwareCategory, Type: smithy.ShapeTypeString, Ext: &e_VmwareCategory})
-var sVmwareTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVmwareTag, Members: &mVmwareTag, Type: smithy.ShapeTypeStructure, Ext: &eVmwareTag})
-var sVmwareTag_VmwareCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareCategory", ID: &i_VmwareCategory, Type: smithy.ShapeTypeString, Ext: &eVmwareTag_VmwareCategory})
-var sVmwareTag_VmwareTagName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareTagName", ID: &i_VmwareTagName, Type: smithy.ShapeTypeString, Ext: &eVmwareTag_VmwareTagName})
-var sVmwareTag_VmwareTagDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareTagDescription", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eVmwareTag_VmwareTagDescription})
-var s_VmwareTagName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VmwareTagName, Type: smithy.ShapeTypeString, Ext: &e_VmwareTagName})
-var s_VmwareTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VmwareTags, Members: &m_VmwareTags, Type: smithy.ShapeTypeList, Ext: &e_VmwareTags})
-var s_VmwareTags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVmwareTag, Members: &mVmwareTag, Type: smithy.ShapeTypeStructure, Ext: &e_VmwareTags_member})
-var sVmwareToAwsTagMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVmwareToAwsTagMapping, Members: &mVmwareToAwsTagMapping, Type: smithy.ShapeTypeStructure, Ext: &eVmwareToAwsTagMapping})
-var sVmwareToAwsTagMapping_VmwareCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareCategory", ID: &i_VmwareCategory, Type: smithy.ShapeTypeString, Ext: &eVmwareToAwsTagMapping_VmwareCategory})
-var sVmwareToAwsTagMapping_VmwareTagName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareTagName", ID: &i_VmwareTagName, Type: smithy.ShapeTypeString, Ext: &eVmwareToAwsTagMapping_VmwareTagName})
-var sVmwareToAwsTagMapping_AwsTagKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsTagKey", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eVmwareToAwsTagMapping_AwsTagKey})
-var sVmwareToAwsTagMapping_AwsTagValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsTagValue", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eVmwareToAwsTagMapping_AwsTagValue})
-var s_VmwareToAwsTagMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VmwareToAwsTagMappings, Members: &m_VmwareToAwsTagMappings, Type: smithy.ShapeTypeList, Ext: &e_VmwareToAwsTagMappings})
-var s_VmwareToAwsTagMappings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVmwareToAwsTagMapping, Members: &mVmwareToAwsTagMapping, Type: smithy.ShapeTypeStructure, Ext: &e_VmwareToAwsTagMappings_member})
-var s_VpcEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpoint, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpoint})
-var sAssociateGatewayToServerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateGatewayToServerInput, Members: &mAssociateGatewayToServerInput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateGatewayToServerInput})
-var sAssociateGatewayToServerInput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eAssociateGatewayToServerInput_GatewayArn})
-var sAssociateGatewayToServerInput_ServerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eAssociateGatewayToServerInput_ServerArn})
-var sAssociateGatewayToServerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateGatewayToServerOutput, Members: &mAssociateGatewayToServerOutput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateGatewayToServerOutput})
-var sAssociateGatewayToServerOutput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eAssociateGatewayToServerOutput_GatewayArn})
-var sCreateGatewayInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGatewayInput, Members: &mCreateGatewayInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateGatewayInput})
-var sCreateGatewayInput_ActivationKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationKey", ID: &i_ActivationKey, Type: smithy.ShapeTypeString, Ext: &eCreateGatewayInput_ActivationKey})
-var sCreateGatewayInput_GatewayDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayDisplayName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateGatewayInput_GatewayDisplayName})
-var sCreateGatewayInput_GatewayType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayType", ID: &i_GatewayType, Type: smithy.ShapeTypeString, Ext: &eCreateGatewayInput_GatewayType})
-var sCreateGatewayInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateGatewayInput_Tags})
-var sCreateGatewayOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGatewayOutput, Members: &mCreateGatewayOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateGatewayOutput})
-var sCreateGatewayOutput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eCreateGatewayOutput_GatewayArn})
-var sDeleteGatewayInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGatewayInput, Members: &mDeleteGatewayInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGatewayInput})
-var sDeleteGatewayInput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eDeleteGatewayInput_GatewayArn})
-var sDeleteGatewayOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGatewayOutput, Members: &mDeleteGatewayOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGatewayOutput})
-var sDeleteGatewayOutput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eDeleteGatewayOutput_GatewayArn})
-var sDeleteHypervisorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHypervisorInput, Members: &mDeleteHypervisorInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteHypervisorInput})
-var sDeleteHypervisorInput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eDeleteHypervisorInput_HypervisorArn})
-var sDeleteHypervisorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHypervisorOutput, Members: &mDeleteHypervisorOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteHypervisorOutput})
-var sDeleteHypervisorOutput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eDeleteHypervisorOutput_HypervisorArn})
-var sDisassociateGatewayFromServerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateGatewayFromServerInput, Members: &mDisassociateGatewayFromServerInput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateGatewayFromServerInput})
-var sDisassociateGatewayFromServerInput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateGatewayFromServerInput_GatewayArn})
-var sDisassociateGatewayFromServerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateGatewayFromServerOutput, Members: &mDisassociateGatewayFromServerOutput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateGatewayFromServerOutput})
-var sDisassociateGatewayFromServerOutput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateGatewayFromServerOutput_GatewayArn})
-var sGetBandwidthRateLimitScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBandwidthRateLimitScheduleInput, Members: &mGetBandwidthRateLimitScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &eGetBandwidthRateLimitScheduleInput})
-var sGetBandwidthRateLimitScheduleInput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eGetBandwidthRateLimitScheduleInput_GatewayArn})
-var sGetBandwidthRateLimitScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBandwidthRateLimitScheduleOutput, Members: &mGetBandwidthRateLimitScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetBandwidthRateLimitScheduleOutput})
-var sGetBandwidthRateLimitScheduleOutput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eGetBandwidthRateLimitScheduleOutput_GatewayArn})
-var sGetBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandwidthRateLimitIntervals", ID: &i_BandwidthRateLimitIntervals, Members: &m_BandwidthRateLimitIntervals, Type: smithy.ShapeTypeList, Ext: &eGetBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals})
-var sGetGatewayInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGatewayInput, Members: &mGetGatewayInput, Type: smithy.ShapeTypeStructure, Ext: &eGetGatewayInput})
-var sGetGatewayInput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eGetGatewayInput_GatewayArn})
-var sGetGatewayOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGatewayOutput, Members: &mGetGatewayOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetGatewayOutput})
-var sGetGatewayOutput_Gateway = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gateway", ID: &iGatewayDetails, Members: &mGatewayDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetGatewayOutput_Gateway})
-var sGetHypervisorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHypervisorInput, Members: &mGetHypervisorInput, Type: smithy.ShapeTypeStructure, Ext: &eGetHypervisorInput})
-var sGetHypervisorInput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eGetHypervisorInput_HypervisorArn})
-var sGetHypervisorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHypervisorOutput, Members: &mGetHypervisorOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetHypervisorOutput})
-var sGetHypervisorOutput_Hypervisor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hypervisor", ID: &iHypervisorDetails, Members: &mHypervisorDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetHypervisorOutput_Hypervisor})
-var sGetHypervisorPropertyMappingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHypervisorPropertyMappingsInput, Members: &mGetHypervisorPropertyMappingsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetHypervisorPropertyMappingsInput})
-var sGetHypervisorPropertyMappingsInput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eGetHypervisorPropertyMappingsInput_HypervisorArn})
-var sGetHypervisorPropertyMappingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHypervisorPropertyMappingsOutput, Members: &mGetHypervisorPropertyMappingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetHypervisorPropertyMappingsOutput})
-var sGetHypervisorPropertyMappingsOutput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eGetHypervisorPropertyMappingsOutput_HypervisorArn})
-var sGetHypervisorPropertyMappingsOutput_VmwareToAwsTagMappings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareToAwsTagMappings", ID: &i_VmwareToAwsTagMappings, Members: &m_VmwareToAwsTagMappings, Type: smithy.ShapeTypeList, Ext: &eGetHypervisorPropertyMappingsOutput_VmwareToAwsTagMappings})
-var sGetHypervisorPropertyMappingsOutput_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetHypervisorPropertyMappingsOutput_IamRoleArn})
-var sGetVirtualMachineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVirtualMachineInput, Members: &mGetVirtualMachineInput, Type: smithy.ShapeTypeStructure, Ext: &eGetVirtualMachineInput})
-var sGetVirtualMachineInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetVirtualMachineInput_ResourceArn})
-var sGetVirtualMachineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVirtualMachineOutput, Members: &mGetVirtualMachineOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetVirtualMachineOutput})
-var sGetVirtualMachineOutput_VirtualMachine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VirtualMachine", ID: &iVirtualMachineDetails, Members: &mVirtualMachineDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetVirtualMachineOutput_VirtualMachine})
-var sImportHypervisorConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportHypervisorConfigurationInput, Members: &mImportHypervisorConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eImportHypervisorConfigurationInput})
-var sImportHypervisorConfigurationInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eImportHypervisorConfigurationInput_Name})
-var sImportHypervisorConfigurationInput_Host = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Host", ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &eImportHypervisorConfigurationInput_Host})
-var sImportHypervisorConfigurationInput_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_Username, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eImportHypervisorConfigurationInput_Username})
-var sImportHypervisorConfigurationInput_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eImportHypervisorConfigurationInput_Password})
-var sImportHypervisorConfigurationInput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eImportHypervisorConfigurationInput_KmsKeyArn})
-var sImportHypervisorConfigurationInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eImportHypervisorConfigurationInput_Tags})
-var sImportHypervisorConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportHypervisorConfigurationOutput, Members: &mImportHypervisorConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eImportHypervisorConfigurationOutput})
-var sImportHypervisorConfigurationOutput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eImportHypervisorConfigurationOutput_HypervisorArn})
-var sListGatewaysInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGatewaysInput, Members: &mListGatewaysInput, Type: smithy.ShapeTypeStructure, Ext: &eListGatewaysInput})
-var sListGatewaysInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListGatewaysInput_MaxResults})
-var sListGatewaysInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListGatewaysInput_NextToken})
-var sListGatewaysOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGatewaysOutput, Members: &mListGatewaysOutput, Type: smithy.ShapeTypeStructure, Ext: &eListGatewaysOutput})
-var sListGatewaysOutput_Gateways = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gateways", ID: &i_Gateways, Members: &m_Gateways, Type: smithy.ShapeTypeList, Ext: &eListGatewaysOutput_Gateways})
-var sListGatewaysOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListGatewaysOutput_NextToken})
-var sListHypervisorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHypervisorsInput, Members: &mListHypervisorsInput, Type: smithy.ShapeTypeStructure, Ext: &eListHypervisorsInput})
-var sListHypervisorsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListHypervisorsInput_MaxResults})
-var sListHypervisorsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListHypervisorsInput_NextToken})
-var sListHypervisorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHypervisorsOutput, Members: &mListHypervisorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListHypervisorsOutput})
-var sListHypervisorsOutput_Hypervisors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hypervisors", ID: &i_Hypervisors, Members: &m_Hypervisors, Type: smithy.ShapeTypeList, Ext: &eListHypervisorsOutput_Hypervisors})
-var sListHypervisorsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListHypervisorsOutput_NextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_ResourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceOutput_ResourceArn})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_Tags})
-var sListVirtualMachinesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVirtualMachinesInput, Members: &mListVirtualMachinesInput, Type: smithy.ShapeTypeStructure, Ext: &eListVirtualMachinesInput})
-var sListVirtualMachinesInput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eListVirtualMachinesInput_HypervisorArn})
-var sListVirtualMachinesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListVirtualMachinesInput_MaxResults})
-var sListVirtualMachinesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListVirtualMachinesInput_NextToken})
-var sListVirtualMachinesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVirtualMachinesOutput, Members: &mListVirtualMachinesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListVirtualMachinesOutput})
-var sListVirtualMachinesOutput_VirtualMachines = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VirtualMachines", ID: &i_VirtualMachines, Members: &m_VirtualMachines, Type: smithy.ShapeTypeList, Ext: &eListVirtualMachinesOutput_VirtualMachines})
-var sListVirtualMachinesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListVirtualMachinesOutput_NextToken})
-var sPutBandwidthRateLimitScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutBandwidthRateLimitScheduleInput, Members: &mPutBandwidthRateLimitScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &ePutBandwidthRateLimitScheduleInput})
-var sPutBandwidthRateLimitScheduleInput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &ePutBandwidthRateLimitScheduleInput_GatewayArn})
-var sPutBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandwidthRateLimitIntervals", ID: &i_BandwidthRateLimitIntervals, Members: &m_BandwidthRateLimitIntervals, Type: smithy.ShapeTypeList, Ext: &ePutBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals})
-var sPutBandwidthRateLimitScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutBandwidthRateLimitScheduleOutput, Members: &mPutBandwidthRateLimitScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutBandwidthRateLimitScheduleOutput})
-var sPutBandwidthRateLimitScheduleOutput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &ePutBandwidthRateLimitScheduleOutput_GatewayArn})
-var sPutHypervisorPropertyMappingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutHypervisorPropertyMappingsInput, Members: &mPutHypervisorPropertyMappingsInput, Type: smithy.ShapeTypeStructure, Ext: &ePutHypervisorPropertyMappingsInput})
-var sPutHypervisorPropertyMappingsInput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &ePutHypervisorPropertyMappingsInput_HypervisorArn})
-var sPutHypervisorPropertyMappingsInput_VmwareToAwsTagMappings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareToAwsTagMappings", ID: &i_VmwareToAwsTagMappings, Members: &m_VmwareToAwsTagMappings, Type: smithy.ShapeTypeList, Ext: &ePutHypervisorPropertyMappingsInput_VmwareToAwsTagMappings})
-var sPutHypervisorPropertyMappingsInput_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &ePutHypervisorPropertyMappingsInput_IamRoleArn})
-var sPutHypervisorPropertyMappingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutHypervisorPropertyMappingsOutput, Members: &mPutHypervisorPropertyMappingsOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutHypervisorPropertyMappingsOutput})
-var sPutHypervisorPropertyMappingsOutput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &ePutHypervisorPropertyMappingsOutput_HypervisorArn})
-var sPutMaintenanceStartTimeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMaintenanceStartTimeInput, Members: &mPutMaintenanceStartTimeInput, Type: smithy.ShapeTypeStructure, Ext: &ePutMaintenanceStartTimeInput})
-var sPutMaintenanceStartTimeInput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &ePutMaintenanceStartTimeInput_GatewayArn})
-var sPutMaintenanceStartTimeInput_HourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HourOfDay", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &ePutMaintenanceStartTimeInput_HourOfDay})
-var sPutMaintenanceStartTimeInput_MinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinuteOfHour", ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &ePutMaintenanceStartTimeInput_MinuteOfHour})
-var sPutMaintenanceStartTimeInput_DayOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DayOfWeek", ID: &i_DayOfWeek, Type: smithy.ShapeTypeInteger, Ext: &ePutMaintenanceStartTimeInput_DayOfWeek})
-var sPutMaintenanceStartTimeInput_DayOfMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DayOfMonth", ID: &i_DayOfMonth, Type: smithy.ShapeTypeInteger, Ext: &ePutMaintenanceStartTimeInput_DayOfMonth})
-var sPutMaintenanceStartTimeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMaintenanceStartTimeOutput, Members: &mPutMaintenanceStartTimeOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutMaintenanceStartTimeOutput})
-var sPutMaintenanceStartTimeOutput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &ePutMaintenanceStartTimeOutput_GatewayArn})
-var sStartVirtualMachinesMetadataSyncInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartVirtualMachinesMetadataSyncInput, Members: &mStartVirtualMachinesMetadataSyncInput, Type: smithy.ShapeTypeStructure, Ext: &eStartVirtualMachinesMetadataSyncInput})
-var sStartVirtualMachinesMetadataSyncInput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eStartVirtualMachinesMetadataSyncInput_HypervisorArn})
-var sStartVirtualMachinesMetadataSyncOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartVirtualMachinesMetadataSyncOutput, Members: &mStartVirtualMachinesMetadataSyncOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartVirtualMachinesMetadataSyncOutput})
-var sStartVirtualMachinesMetadataSyncOutput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eStartVirtualMachinesMetadataSyncOutput_HypervisorArn})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_ResourceARN})
-var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_Tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Members: &mTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sTagResourceOutput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceOutput_ResourceARN})
-var sTestHypervisorConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestHypervisorConfigurationInput, Members: &mTestHypervisorConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eTestHypervisorConfigurationInput})
-var sTestHypervisorConfigurationInput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eTestHypervisorConfigurationInput_GatewayArn})
-var sTestHypervisorConfigurationInput_Host = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Host", ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &eTestHypervisorConfigurationInput_Host})
-var sTestHypervisorConfigurationInput_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_Username, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eTestHypervisorConfigurationInput_Username})
-var sTestHypervisorConfigurationInput_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eTestHypervisorConfigurationInput_Password})
-var sTestHypervisorConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestHypervisorConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eTestHypervisorConfigurationOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_ResourceARN})
-var sUntagResourceInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_TagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Members: &mUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUntagResourceOutput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceOutput_ResourceARN})
-var sUpdateGatewayInformationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewayInformationInput, Members: &mUpdateGatewayInformationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGatewayInformationInput})
-var sUpdateGatewayInformationInput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewayInformationInput_GatewayArn})
-var sUpdateGatewayInformationInput_GatewayDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayDisplayName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewayInformationInput_GatewayDisplayName})
-var sUpdateGatewayInformationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewayInformationOutput, Members: &mUpdateGatewayInformationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGatewayInformationOutput})
-var sUpdateGatewayInformationOutput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewayInformationOutput_GatewayArn})
-var sUpdateGatewaySoftwareNowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewaySoftwareNowInput, Members: &mUpdateGatewaySoftwareNowInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGatewaySoftwareNowInput})
-var sUpdateGatewaySoftwareNowInput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewaySoftwareNowInput_GatewayArn})
-var sUpdateGatewaySoftwareNowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewaySoftwareNowOutput, Members: &mUpdateGatewaySoftwareNowOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGatewaySoftwareNowOutput})
-var sUpdateGatewaySoftwareNowOutput_GatewayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayArn", ID: &i_GatewayArn, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewaySoftwareNowOutput_GatewayArn})
-var sUpdateHypervisorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHypervisorInput, Members: &mUpdateHypervisorInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHypervisorInput})
-var sUpdateHypervisorInput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eUpdateHypervisorInput_HypervisorArn})
-var sUpdateHypervisorInput_Host = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Host", ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &eUpdateHypervisorInput_Host})
-var sUpdateHypervisorInput_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_Username, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eUpdateHypervisorInput_Username})
-var sUpdateHypervisorInput_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eUpdateHypervisorInput_Password})
-var sUpdateHypervisorInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eUpdateHypervisorInput_Name})
-var sUpdateHypervisorInput_LogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &eUpdateHypervisorInput_LogGroupArn})
-var sUpdateHypervisorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHypervisorOutput, Members: &mUpdateHypervisorOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHypervisorOutput})
-var sUpdateHypervisorOutput_HypervisorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HypervisorArn", ID: &i_ServerArn, Type: smithy.ShapeTypeString, Ext: &eUpdateHypervisorOutput_HypervisorArn})
-
-var AssociateGatewayToServer = &sAssociateGatewayToServer
-
-var CreateGateway = &sCreateGateway
-
-var DeleteGateway = &sDeleteGateway
-
-var DeleteHypervisor = &sDeleteHypervisor
-
-var DisassociateGatewayFromServer = &sDisassociateGatewayFromServer
-
-var GetBandwidthRateLimitSchedule = &sGetBandwidthRateLimitSchedule
-
-var GetGateway = &sGetGateway
-
-var GetHypervisor = &sGetHypervisor
-
-var GetHypervisorPropertyMappings = &sGetHypervisorPropertyMappings
-
-var GetVirtualMachine = &sGetVirtualMachine
-
-var ImportHypervisorConfiguration = &sImportHypervisorConfiguration
-
-var ListGateways = &sListGateways
-
-var ListHypervisors = &sListHypervisors
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListVirtualMachines = &sListVirtualMachines
-
-var PutBandwidthRateLimitSchedule = &sPutBandwidthRateLimitSchedule
-
-var PutHypervisorPropertyMappings = &sPutHypervisorPropertyMappings
-
-var PutMaintenanceStartTime = &sPutMaintenanceStartTime
-
-var StartVirtualMachinesMetadataSync = &sStartVirtualMachinesMetadataSync
-
-var TagResource = &sTagResource
-
-var TestHypervisorConfiguration = &sTestHypervisorConfiguration
-
-var UntagResource = &sUntagResource
-
-var UpdateGatewayInformation = &sUpdateGatewayInformation
-
-var UpdateGatewaySoftwareNow = &sUpdateGatewaySoftwareNow
-
-var UpdateHypervisor = &sUpdateHypervisor
-
-var _BackupOnPremises_v20210101 = &s_BackupOnPremises_v20210101
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_ErrorCode = &sAccessDeniedException_ErrorCode
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _ActivationKey = &s_ActivationKey
-
-var _AverageUploadRateLimit = &s_AverageUploadRateLimit
-
-var BandwidthRateLimitInterval = &sBandwidthRateLimitInterval
-var BandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec = &sBandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec
-var BandwidthRateLimitInterval_StartHourOfDay = &sBandwidthRateLimitInterval_StartHourOfDay
-var BandwidthRateLimitInterval_EndHourOfDay = &sBandwidthRateLimitInterval_EndHourOfDay
-var BandwidthRateLimitInterval_StartMinuteOfHour = &sBandwidthRateLimitInterval_StartMinuteOfHour
-var BandwidthRateLimitInterval_EndMinuteOfHour = &sBandwidthRateLimitInterval_EndMinuteOfHour
-var BandwidthRateLimitInterval_DaysOfWeek = &sBandwidthRateLimitInterval_DaysOfWeek
-
-var _BandwidthRateLimitIntervals = &s_BandwidthRateLimitIntervals
-var _BandwidthRateLimitIntervals_member = &s_BandwidthRateLimitIntervals_member
-
-var ConflictException = &sConflictException
-var ConflictException_ErrorCode = &sConflictException_ErrorCode
-var ConflictException_Message = &sConflictException_Message
-
-var _DayOfMonth = &s_DayOfMonth
-
-var _DayOfWeek = &s_DayOfWeek
-
-var _DaysOfWeek = &s_DaysOfWeek
-var _DaysOfWeek_member = &s_DaysOfWeek_member
-
-var Gateway = &sGateway
-var Gateway_GatewayArn = &sGateway_GatewayArn
-var Gateway_GatewayDisplayName = &sGateway_GatewayDisplayName
-var Gateway_GatewayType = &sGateway_GatewayType
-var Gateway_HypervisorId = &sGateway_HypervisorId
-var Gateway_LastSeenTime = &sGateway_LastSeenTime
-
-var _GatewayArn = &s_GatewayArn
-
-var GatewayDetails = &sGatewayDetails
-var GatewayDetails_GatewayArn = &sGatewayDetails_GatewayArn
-var GatewayDetails_GatewayDisplayName = &sGatewayDetails_GatewayDisplayName
-var GatewayDetails_GatewayType = &sGatewayDetails_GatewayType
-var GatewayDetails_HypervisorId = &sGatewayDetails_HypervisorId
-var GatewayDetails_LastSeenTime = &sGatewayDetails_LastSeenTime
-var GatewayDetails_MaintenanceStartTime = &sGatewayDetails_MaintenanceStartTime
-var GatewayDetails_NextUpdateAvailabilityTime = &sGatewayDetails_NextUpdateAvailabilityTime
-var GatewayDetails_VpcEndpoint = &sGatewayDetails_VpcEndpoint
-var GatewayDetails_DeprecationDate = &sGatewayDetails_DeprecationDate
-var GatewayDetails_SoftwareVersion = &sGatewayDetails_SoftwareVersion
-
-var _Gateways = &s_Gateways
-var _Gateways_member = &s_Gateways_member
-
-var _GatewayType = &s_GatewayType
-
-var _Host = &s_Host
-
-var _HourOfDay = &s_HourOfDay
-
-var Hypervisor = &sHypervisor
-var Hypervisor_Host = &sHypervisor_Host
-var Hypervisor_HypervisorArn = &sHypervisor_HypervisorArn
-var Hypervisor_KmsKeyArn = &sHypervisor_KmsKeyArn
-var Hypervisor_Name = &sHypervisor_Name
-var Hypervisor_State = &sHypervisor_State
-
-var HypervisorDetails = &sHypervisorDetails
-var HypervisorDetails_Host = &sHypervisorDetails_Host
-var HypervisorDetails_HypervisorArn = &sHypervisorDetails_HypervisorArn
-var HypervisorDetails_KmsKeyArn = &sHypervisorDetails_KmsKeyArn
-var HypervisorDetails_Name = &sHypervisorDetails_Name
-var HypervisorDetails_LogGroupArn = &sHypervisorDetails_LogGroupArn
-var HypervisorDetails_State = &sHypervisorDetails_State
-var HypervisorDetails_LastSuccessfulMetadataSyncTime = &sHypervisorDetails_LastSuccessfulMetadataSyncTime
-var HypervisorDetails_LatestMetadataSyncStatusMessage = &sHypervisorDetails_LatestMetadataSyncStatusMessage
-var HypervisorDetails_LatestMetadataSyncStatus = &sHypervisorDetails_LatestMetadataSyncStatus
-
-var _HypervisorId = &s_HypervisorId
-
-var _Hypervisors = &s_Hypervisors
-var _Hypervisors_member = &s_Hypervisors_member
-
-var _HypervisorState = &s_HypervisorState
-
-var _IamRoleArn = &s_IamRoleArn
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_ErrorCode = &sInternalServerException_ErrorCode
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _LogGroupArn = &s_LogGroupArn
-
-var MaintenanceStartTime = &sMaintenanceStartTime
-var MaintenanceStartTime_DayOfMonth = &sMaintenanceStartTime_DayOfMonth
-var MaintenanceStartTime_DayOfWeek = &sMaintenanceStartTime_DayOfWeek
-var MaintenanceStartTime_HourOfDay = &sMaintenanceStartTime_HourOfDay
-var MaintenanceStartTime_MinuteOfHour = &sMaintenanceStartTime_MinuteOfHour
-
-var _MaxResults = &s_MaxResults
-
-var _MinuteOfHour = &s_MinuteOfHour
-
-var _Name = &s_Name
-
-var _NextToken = &s_NextToken
-
-var _Password = &s_Password
-
-var _Path = &s_Path
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_ErrorCode = &sResourceNotFoundException_ErrorCode
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _ServerArn = &s_ServerArn
-
-var _string = &s_string
-
-var _SyncMetadataStatus = &s_SyncMetadataStatus
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_ErrorCode = &sThrottlingException_ErrorCode
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _Time = &s_Time
-
-var _Username = &s_Username
-
-var ValidationException = &sValidationException
-var ValidationException_ErrorCode = &sValidationException_ErrorCode
-var ValidationException_Message = &sValidationException_Message
-
-var VirtualMachine = &sVirtualMachine
-var VirtualMachine_HostName = &sVirtualMachine_HostName
-var VirtualMachine_HypervisorId = &sVirtualMachine_HypervisorId
-var VirtualMachine_Name = &sVirtualMachine_Name
-var VirtualMachine_Path = &sVirtualMachine_Path
-var VirtualMachine_ResourceArn = &sVirtualMachine_ResourceArn
-var VirtualMachine_LastBackupDate = &sVirtualMachine_LastBackupDate
-
-var VirtualMachineDetails = &sVirtualMachineDetails
-var VirtualMachineDetails_HostName = &sVirtualMachineDetails_HostName
-var VirtualMachineDetails_HypervisorId = &sVirtualMachineDetails_HypervisorId
-var VirtualMachineDetails_Name = &sVirtualMachineDetails_Name
-var VirtualMachineDetails_Path = &sVirtualMachineDetails_Path
-var VirtualMachineDetails_ResourceArn = &sVirtualMachineDetails_ResourceArn
-var VirtualMachineDetails_LastBackupDate = &sVirtualMachineDetails_LastBackupDate
-var VirtualMachineDetails_VmwareTags = &sVirtualMachineDetails_VmwareTags
-
-var _VirtualMachines = &s_VirtualMachines
-var _VirtualMachines_member = &s_VirtualMachines_member
-
-var _VmwareCategory = &s_VmwareCategory
-
-var VmwareTag = &sVmwareTag
-var VmwareTag_VmwareCategory = &sVmwareTag_VmwareCategory
-var VmwareTag_VmwareTagName = &sVmwareTag_VmwareTagName
-var VmwareTag_VmwareTagDescription = &sVmwareTag_VmwareTagDescription
-
-var _VmwareTagName = &s_VmwareTagName
-
-var _VmwareTags = &s_VmwareTags
-var _VmwareTags_member = &s_VmwareTags_member
-
-var VmwareToAwsTagMapping = &sVmwareToAwsTagMapping
-var VmwareToAwsTagMapping_VmwareCategory = &sVmwareToAwsTagMapping_VmwareCategory
-var VmwareToAwsTagMapping_VmwareTagName = &sVmwareToAwsTagMapping_VmwareTagName
-var VmwareToAwsTagMapping_AwsTagKey = &sVmwareToAwsTagMapping_AwsTagKey
-var VmwareToAwsTagMapping_AwsTagValue = &sVmwareToAwsTagMapping_AwsTagValue
-
-var _VmwareToAwsTagMappings = &s_VmwareToAwsTagMappings
-var _VmwareToAwsTagMappings_member = &s_VmwareToAwsTagMappings_member
-
-var _VpcEndpoint = &s_VpcEndpoint
-
-var AssociateGatewayToServerInput = &sAssociateGatewayToServerInput
-var AssociateGatewayToServerInput_GatewayArn = &sAssociateGatewayToServerInput_GatewayArn
-var AssociateGatewayToServerInput_ServerArn = &sAssociateGatewayToServerInput_ServerArn
-
-var AssociateGatewayToServerOutput = &sAssociateGatewayToServerOutput
-var AssociateGatewayToServerOutput_GatewayArn = &sAssociateGatewayToServerOutput_GatewayArn
-
-var CreateGatewayInput = &sCreateGatewayInput
-var CreateGatewayInput_ActivationKey = &sCreateGatewayInput_ActivationKey
-var CreateGatewayInput_GatewayDisplayName = &sCreateGatewayInput_GatewayDisplayName
-var CreateGatewayInput_GatewayType = &sCreateGatewayInput_GatewayType
-var CreateGatewayInput_Tags = &sCreateGatewayInput_Tags
-
-var CreateGatewayOutput = &sCreateGatewayOutput
-var CreateGatewayOutput_GatewayArn = &sCreateGatewayOutput_GatewayArn
-
-var DeleteGatewayInput = &sDeleteGatewayInput
-var DeleteGatewayInput_GatewayArn = &sDeleteGatewayInput_GatewayArn
-
-var DeleteGatewayOutput = &sDeleteGatewayOutput
-var DeleteGatewayOutput_GatewayArn = &sDeleteGatewayOutput_GatewayArn
-
-var DeleteHypervisorInput = &sDeleteHypervisorInput
-var DeleteHypervisorInput_HypervisorArn = &sDeleteHypervisorInput_HypervisorArn
-
-var DeleteHypervisorOutput = &sDeleteHypervisorOutput
-var DeleteHypervisorOutput_HypervisorArn = &sDeleteHypervisorOutput_HypervisorArn
-
-var DisassociateGatewayFromServerInput = &sDisassociateGatewayFromServerInput
-var DisassociateGatewayFromServerInput_GatewayArn = &sDisassociateGatewayFromServerInput_GatewayArn
-
-var DisassociateGatewayFromServerOutput = &sDisassociateGatewayFromServerOutput
-var DisassociateGatewayFromServerOutput_GatewayArn = &sDisassociateGatewayFromServerOutput_GatewayArn
-
-var GetBandwidthRateLimitScheduleInput = &sGetBandwidthRateLimitScheduleInput
-var GetBandwidthRateLimitScheduleInput_GatewayArn = &sGetBandwidthRateLimitScheduleInput_GatewayArn
-
-var GetBandwidthRateLimitScheduleOutput = &sGetBandwidthRateLimitScheduleOutput
-var GetBandwidthRateLimitScheduleOutput_GatewayArn = &sGetBandwidthRateLimitScheduleOutput_GatewayArn
-var GetBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals = &sGetBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals
-
-var GetGatewayInput = &sGetGatewayInput
-var GetGatewayInput_GatewayArn = &sGetGatewayInput_GatewayArn
-
-var GetGatewayOutput = &sGetGatewayOutput
-var GetGatewayOutput_Gateway = &sGetGatewayOutput_Gateway
-
-var GetHypervisorInput = &sGetHypervisorInput
-var GetHypervisorInput_HypervisorArn = &sGetHypervisorInput_HypervisorArn
-
-var GetHypervisorOutput = &sGetHypervisorOutput
-var GetHypervisorOutput_Hypervisor = &sGetHypervisorOutput_Hypervisor
-
-var GetHypervisorPropertyMappingsInput = &sGetHypervisorPropertyMappingsInput
-var GetHypervisorPropertyMappingsInput_HypervisorArn = &sGetHypervisorPropertyMappingsInput_HypervisorArn
-
-var GetHypervisorPropertyMappingsOutput = &sGetHypervisorPropertyMappingsOutput
-var GetHypervisorPropertyMappingsOutput_HypervisorArn = &sGetHypervisorPropertyMappingsOutput_HypervisorArn
-var GetHypervisorPropertyMappingsOutput_VmwareToAwsTagMappings = &sGetHypervisorPropertyMappingsOutput_VmwareToAwsTagMappings
-var GetHypervisorPropertyMappingsOutput_IamRoleArn = &sGetHypervisorPropertyMappingsOutput_IamRoleArn
-
-var GetVirtualMachineInput = &sGetVirtualMachineInput
-var GetVirtualMachineInput_ResourceArn = &sGetVirtualMachineInput_ResourceArn
-
-var GetVirtualMachineOutput = &sGetVirtualMachineOutput
-var GetVirtualMachineOutput_VirtualMachine = &sGetVirtualMachineOutput_VirtualMachine
-
-var ImportHypervisorConfigurationInput = &sImportHypervisorConfigurationInput
-var ImportHypervisorConfigurationInput_Name = &sImportHypervisorConfigurationInput_Name
-var ImportHypervisorConfigurationInput_Host = &sImportHypervisorConfigurationInput_Host
-var ImportHypervisorConfigurationInput_Username = &sImportHypervisorConfigurationInput_Username
-var ImportHypervisorConfigurationInput_Password = &sImportHypervisorConfigurationInput_Password
-var ImportHypervisorConfigurationInput_KmsKeyArn = &sImportHypervisorConfigurationInput_KmsKeyArn
-var ImportHypervisorConfigurationInput_Tags = &sImportHypervisorConfigurationInput_Tags
-
-var ImportHypervisorConfigurationOutput = &sImportHypervisorConfigurationOutput
-var ImportHypervisorConfigurationOutput_HypervisorArn = &sImportHypervisorConfigurationOutput_HypervisorArn
-
-var ListGatewaysInput = &sListGatewaysInput
-var ListGatewaysInput_MaxResults = &sListGatewaysInput_MaxResults
-var ListGatewaysInput_NextToken = &sListGatewaysInput_NextToken
-
-var ListGatewaysOutput = &sListGatewaysOutput
-var ListGatewaysOutput_Gateways = &sListGatewaysOutput_Gateways
-var ListGatewaysOutput_NextToken = &sListGatewaysOutput_NextToken
-
-var ListHypervisorsInput = &sListHypervisorsInput
-var ListHypervisorsInput_MaxResults = &sListHypervisorsInput_MaxResults
-var ListHypervisorsInput_NextToken = &sListHypervisorsInput_NextToken
-
-var ListHypervisorsOutput = &sListHypervisorsOutput
-var ListHypervisorsOutput_Hypervisors = &sListHypervisorsOutput_Hypervisors
-var ListHypervisorsOutput_NextToken = &sListHypervisorsOutput_NextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_ResourceArn = &sListTagsForResourceInput_ResourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_ResourceArn = &sListTagsForResourceOutput_ResourceArn
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-
-var ListVirtualMachinesInput = &sListVirtualMachinesInput
-var ListVirtualMachinesInput_HypervisorArn = &sListVirtualMachinesInput_HypervisorArn
-var ListVirtualMachinesInput_MaxResults = &sListVirtualMachinesInput_MaxResults
-var ListVirtualMachinesInput_NextToken = &sListVirtualMachinesInput_NextToken
-
-var ListVirtualMachinesOutput = &sListVirtualMachinesOutput
-var ListVirtualMachinesOutput_VirtualMachines = &sListVirtualMachinesOutput_VirtualMachines
-var ListVirtualMachinesOutput_NextToken = &sListVirtualMachinesOutput_NextToken
-
-var PutBandwidthRateLimitScheduleInput = &sPutBandwidthRateLimitScheduleInput
-var PutBandwidthRateLimitScheduleInput_GatewayArn = &sPutBandwidthRateLimitScheduleInput_GatewayArn
-var PutBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals = &sPutBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals
-
-var PutBandwidthRateLimitScheduleOutput = &sPutBandwidthRateLimitScheduleOutput
-var PutBandwidthRateLimitScheduleOutput_GatewayArn = &sPutBandwidthRateLimitScheduleOutput_GatewayArn
-
-var PutHypervisorPropertyMappingsInput = &sPutHypervisorPropertyMappingsInput
-var PutHypervisorPropertyMappingsInput_HypervisorArn = &sPutHypervisorPropertyMappingsInput_HypervisorArn
-var PutHypervisorPropertyMappingsInput_VmwareToAwsTagMappings = &sPutHypervisorPropertyMappingsInput_VmwareToAwsTagMappings
-var PutHypervisorPropertyMappingsInput_IamRoleArn = &sPutHypervisorPropertyMappingsInput_IamRoleArn
-
-var PutHypervisorPropertyMappingsOutput = &sPutHypervisorPropertyMappingsOutput
-var PutHypervisorPropertyMappingsOutput_HypervisorArn = &sPutHypervisorPropertyMappingsOutput_HypervisorArn
-
-var PutMaintenanceStartTimeInput = &sPutMaintenanceStartTimeInput
-var PutMaintenanceStartTimeInput_GatewayArn = &sPutMaintenanceStartTimeInput_GatewayArn
-var PutMaintenanceStartTimeInput_HourOfDay = &sPutMaintenanceStartTimeInput_HourOfDay
-var PutMaintenanceStartTimeInput_MinuteOfHour = &sPutMaintenanceStartTimeInput_MinuteOfHour
-var PutMaintenanceStartTimeInput_DayOfWeek = &sPutMaintenanceStartTimeInput_DayOfWeek
-var PutMaintenanceStartTimeInput_DayOfMonth = &sPutMaintenanceStartTimeInput_DayOfMonth
-
-var PutMaintenanceStartTimeOutput = &sPutMaintenanceStartTimeOutput
-var PutMaintenanceStartTimeOutput_GatewayArn = &sPutMaintenanceStartTimeOutput_GatewayArn
-
-var StartVirtualMachinesMetadataSyncInput = &sStartVirtualMachinesMetadataSyncInput
-var StartVirtualMachinesMetadataSyncInput_HypervisorArn = &sStartVirtualMachinesMetadataSyncInput_HypervisorArn
-
-var StartVirtualMachinesMetadataSyncOutput = &sStartVirtualMachinesMetadataSyncOutput
-var StartVirtualMachinesMetadataSyncOutput_HypervisorArn = &sStartVirtualMachinesMetadataSyncOutput_HypervisorArn
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_ResourceARN = &sTagResourceInput_ResourceARN
-var TagResourceInput_Tags = &sTagResourceInput_Tags
-
-var TagResourceOutput = &sTagResourceOutput
-var TagResourceOutput_ResourceARN = &sTagResourceOutput_ResourceARN
-
-var TestHypervisorConfigurationInput = &sTestHypervisorConfigurationInput
-var TestHypervisorConfigurationInput_GatewayArn = &sTestHypervisorConfigurationInput_GatewayArn
-var TestHypervisorConfigurationInput_Host = &sTestHypervisorConfigurationInput_Host
-var TestHypervisorConfigurationInput_Username = &sTestHypervisorConfigurationInput_Username
-var TestHypervisorConfigurationInput_Password = &sTestHypervisorConfigurationInput_Password
-
-var TestHypervisorConfigurationOutput = &sTestHypervisorConfigurationOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_ResourceARN = &sUntagResourceInput_ResourceARN
-var UntagResourceInput_TagKeys = &sUntagResourceInput_TagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-var UntagResourceOutput_ResourceARN = &sUntagResourceOutput_ResourceARN
-
-var UpdateGatewayInformationInput = &sUpdateGatewayInformationInput
-var UpdateGatewayInformationInput_GatewayArn = &sUpdateGatewayInformationInput_GatewayArn
-var UpdateGatewayInformationInput_GatewayDisplayName = &sUpdateGatewayInformationInput_GatewayDisplayName
-
-var UpdateGatewayInformationOutput = &sUpdateGatewayInformationOutput
-var UpdateGatewayInformationOutput_GatewayArn = &sUpdateGatewayInformationOutput_GatewayArn
-
-var UpdateGatewaySoftwareNowInput = &sUpdateGatewaySoftwareNowInput
-var UpdateGatewaySoftwareNowInput_GatewayArn = &sUpdateGatewaySoftwareNowInput_GatewayArn
-
-var UpdateGatewaySoftwareNowOutput = &sUpdateGatewaySoftwareNowOutput
-var UpdateGatewaySoftwareNowOutput_GatewayArn = &sUpdateGatewaySoftwareNowOutput_GatewayArn
-
-var UpdateHypervisorInput = &sUpdateHypervisorInput
-var UpdateHypervisorInput_HypervisorArn = &sUpdateHypervisorInput_HypervisorArn
-var UpdateHypervisorInput_Host = &sUpdateHypervisorInput_Host
-var UpdateHypervisorInput_Username = &sUpdateHypervisorInput_Username
-var UpdateHypervisorInput_Password = &sUpdateHypervisorInput_Password
-var UpdateHypervisorInput_Name = &sUpdateHypervisorInput_Name
-var UpdateHypervisorInput_LogGroupArn = &sUpdateHypervisorInput_LogGroupArn
-
-var UpdateHypervisorOutput = &sUpdateHypervisorOutput
-var UpdateHypervisorOutput_HypervisorArn = &sUpdateHypervisorOutput_HypervisorArn
-
-var BackupOnPremises_v20210101 = &smithy.ServiceSchema{Schema: &s_BackupOnPremises_v20210101, Version: "2021-01-01"}
+var sgRgf = s(&igRgf, nil, nil, kO, &egRgf)
+var smIHu = s(&imIHu, nil, nil, kO, &emIHu)
+var sDoWN = s(&iDoWN, nil, nil, kO, &eDoWN)
+var saAK9 = s(&iaAK9, nil, nil, kO, &eaAK9)
+var s6h2S = s(&i6h2S, nil, nil, kO, &e6h2S)
+var s3Mk5 = s(&i3Mk5, nil, nil, kO, &e3Mk5)
+var sDsEe = s(&iDsEe, nil, nil, kO, &eDsEe)
+var sQLNB = s(&iQLNB, nil, nil, kO, &eQLNB)
+var sPZsB = s(&iPZsB, nil, nil, kO, &ePZsB)
+var sHyYf = s(&iHyYf, nil, nil, kO, &eHyYf)
+var sy3rM = s(&iy3rM, nil, nil, kO, &ey3rM)
+var supte = s(&iupte, nil, nil, kO, &eupte)
+var sNc8B = s(&iNc8B, nil, nil, kO, &eNc8B)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sJdfq = s(&iJdfq, nil, nil, kO, &eJdfq)
+var sNymm = s(&iNymm, nil, nil, kO, &eNymm)
+var sSodB = s(&iSodB, nil, nil, kO, &eSodB)
+var sA1Um = s(&iA1Um, nil, nil, kO, &eA1Um)
+var sq2UD = s(&iq2UD, nil, nil, kO, &eq2UD)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sfSZ4 = s(&ifSZ4, nil, nil, kO, &efSZ4)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sDLYu = s(&iDLYu, nil, nil, kO, &eDLYu)
+var spWSc = s(&ipWSc, nil, nil, kO, &epWSc)
+var sGXu1 = s(&iGXu1, nil, nil, kO, &eGXu1)
+var sBdYZ = s(&iBdYZ, nil, nil, kV, &eBdYZ)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sKCdm = f("ErrorCode", &i3cUl, nil, nil, ks, &eKCdm)
+var sxSnA = f("Message", &i3cUl, nil, nil, ks, &exSnA)
+var sdNiZ = s(&idNiZ, nil, nil, ks, &edNiZ)
+var sR08d = s(&iR08d, nil, nil, kl, &eR08d)
+var sDNBc = s(&iDNBc, &mDNBc, nil, kT, &eDNBc)
+var s4s8Z = f("AverageUploadRateLimitInBitsPerSec", &iR08d, nil, nil, kl, &e4s8Z)
+var s4E93 = f("StartHourOfDay", &iHTLy, nil, nil, ki, &e4E93)
+var sZ1U6 = f("EndHourOfDay", &iHTLy, nil, nil, ki, &eZ1U6)
+var st0WN = f("StartMinuteOfHour", &i4m6g, nil, nil, ki, &et0WN)
+var sJmEV = f("EndMinuteOfHour", &i4m6g, nil, nil, ki, &eJmEV)
+var sEEQa = f("DaysOfWeek", &i7jDs, &m7jDs, nil, kL, &eEEQa)
+var sYNJM = s(&iYNJM, &mYNJM, nil, kL, &eYNJM)
+var saCSN = f("member", &iDNBc, &mDNBc, nil, kT, &eaCSN)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sGSeD = f("ErrorCode", &i3cUl, nil, nil, ks, &eGSeD)
+var sNc7w = f("Message", &i3cUl, nil, nil, ks, &eNc7w)
+var shLl0 = s(&ihLl0, nil, nil, ki, &ehLl0)
+var sSzxP = s(&iSzxP, nil, nil, ki, &eSzxP)
+var s7jDs = s(&i7jDs, &m7jDs, nil, kL, &e7jDs)
+var sSoAZ = f("member", &iSzxP, nil, nil, ki, &eSoAZ)
+var sBGoM = s(&iBGoM, &mBGoM, nil, kT, &eBGoM)
+var sCvJi = f("GatewayArn", &iC14m, nil, nil, ks, &eCvJi)
+var sQZL0 = f("GatewayDisplayName", &iLDAO, nil, nil, ks, &eQZL0)
+var sCAsY = f("GatewayType", &i8NzP, nil, nil, ks, &eCAsY)
+var sqVwQ = f("HypervisorId", &iVwuR, nil, nil, ks, &eqVwQ)
+var sZvQT = f("LastSeenTime", &ilmv1, nil, nil, kt, &eZvQT)
+var sC14m = s(&iC14m, nil, nil, ks, &eC14m)
+var s0HCi = s(&i0HCi, &m0HCi, nil, kT, &e0HCi)
+var sPyjR = f("GatewayArn", &iC14m, nil, nil, ks, &ePyjR)
+var sa5YE = f("GatewayDisplayName", &iLDAO, nil, nil, ks, &ea5YE)
+var sMj4O = f("GatewayType", &i8NzP, nil, nil, ks, &eMj4O)
+var ss2QS = f("HypervisorId", &iVwuR, nil, nil, ks, &es2QS)
+var s30ub = f("LastSeenTime", &ilmv1, nil, nil, kt, &e30ub)
+var sVcEn = f("MaintenanceStartTime", &imx34, &mmx34, nil, kT, &eVcEn)
+var sBPdh = f("NextUpdateAvailabilityTime", &ilmv1, nil, nil, kt, &eBPdh)
+var s5f05 = f("VpcEndpoint", &iJuzq, nil, nil, ks, &e5f05)
+var sDFyl = f("DeprecationDate", &ilmv1, nil, nil, kt, &eDFyl)
+var sSWV9 = f("SoftwareVersion", &iLDAO, nil, nil, ks, &eSWV9)
+var s7koH = s(&i7koH, &m7koH, nil, kL, &e7koH)
+var sORnr = f("member", &iBGoM, &mBGoM, nil, kT, &eORnr)
+var s8NzP = s(&i8NzP, nil, nil, ks, &e8NzP)
+var sNw6I = s(&iNw6I, nil, nil, ks, &eNw6I)
+var sHTLy = s(&iHTLy, nil, nil, ki, &eHTLy)
+var s7Shn = s(&i7Shn, &m7Shn, nil, kT, &e7Shn)
+var sdqqT = f("Host", &iNw6I, nil, nil, ks, &edqqT)
+var sH3f2 = f("HypervisorArn", &iytyk, nil, nil, ks, &eH3f2)
+var sAvlE = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eAvlE)
+var sgKH5 = f("Name", &iLDAO, nil, nil, ks, &egKH5)
+var samSM = f("State", &iWIJe, nil, nil, ks, &eamSM)
+var sxOIv = s(&ixOIv, &mxOIv, nil, kT, &exOIv)
+var sLbzz = f("Host", &iNw6I, nil, nil, ks, &eLbzz)
+var subRP = f("HypervisorArn", &iytyk, nil, nil, ks, &eubRP)
+var sPp3K = f("KmsKeyArn", &iNyb9, nil, nil, ks, &ePp3K)
+var s8I99 = f("Name", &iLDAO, nil, nil, ks, &e8I99)
+var sMZhN = f("LogGroupArn", &i99Z9, nil, nil, ks, &eMZhN)
+var sdWcD = f("State", &iWIJe, nil, nil, ks, &edWcD)
+var s4QZ7 = f("LastSuccessfulMetadataSyncTime", &ilmv1, nil, nil, kt, &e4QZ7)
+var svIvX = f("LatestMetadataSyncStatusMessage", &i3cUl, nil, nil, ks, &evIvX)
+var slTPr = f("LatestMetadataSyncStatus", &ivsu8, nil, nil, ks, &elTPr)
+var sVwuR = s(&iVwuR, nil, nil, ks, &eVwuR)
+var sDUcf = s(&iDUcf, &mDUcf, nil, kL, &eDUcf)
+var swJky = f("member", &i7Shn, &m7Shn, nil, kT, &ewJky)
+var sWIJe = s(&iWIJe, nil, nil, ks, &eWIJe)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sw1MU = s(&iw1MU, &mw1MU, &t3, kT, &ew1MU)
+var sWfA7 = f("ErrorCode", &i3cUl, nil, nil, ks, &eWfA7)
+var svx6u = f("Message", &i3cUl, nil, nil, ks, &evx6u)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var s99Z9 = s(&i99Z9, nil, nil, ks, &e99Z9)
+var smx34 = s(&imx34, &mmx34, nil, kT, &emx34)
+var sI2iX = f("DayOfMonth", &ihLl0, nil, nil, ki, &eI2iX)
+var sOdQG = f("DayOfWeek", &iSzxP, nil, nil, ki, &eOdQG)
+var sBgGy = f("HourOfDay", &iHTLy, nil, nil, ki, &eBgGy)
+var sHxIO = f("MinuteOfHour", &i4m6g, nil, nil, ki, &eHxIO)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s4m6g = s(&i4m6g, nil, nil, ki, &e4m6g)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sk0cx = s(&ik0cx, nil, &t4, ks, &ek0cx)
+var s4gAu = s(&i4gAu, nil, nil, ks, &e4gAu)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var s9iEX = f("ErrorCode", &i3cUl, nil, nil, ks, &e9iEX)
+var sYgrR = f("Message", &i3cUl, nil, nil, ks, &eYgrR)
+var sytyk = s(&iytyk, nil, nil, ks, &eytyk)
+var s3cUl = s(&i3cUl, nil, nil, ks, &e3cUl)
+var svsu8 = s(&ivsu8, nil, nil, ks, &evsu8)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var s3EKS = f("ErrorCode", &i3cUl, nil, nil, ks, &e3EKS)
+var smGb8 = f("Message", &i3cUl, nil, nil, ks, &emGb8)
+var slmv1 = s(&ilmv1, nil, nil, kt, &elmv1)
+var sDHqJ = s(&iDHqJ, nil, &t4, ks, &eDHqJ)
+var sOfYK = s(&iOfYK, &mOfYK, &t7, kT, &eOfYK)
+var sy5Ki = f("ErrorCode", &i3cUl, nil, nil, ks, &ey5Ki)
+var sd9Ix = f("Message", &i3cUl, nil, nil, ks, &ed9Ix)
+var sST5D = s(&iST5D, &mST5D, nil, kT, &eST5D)
+var syUCV = f("HostName", &iLDAO, nil, nil, ks, &eyUCV)
+var sP5N4 = f("HypervisorId", &i3cUl, nil, nil, ks, &eP5N4)
+var sbnv7 = f("Name", &iLDAO, nil, nil, ks, &ebnv7)
+var syIQj = f("Path", &i4gAu, nil, nil, ks, &eyIQj)
+var s8iUg = f("ResourceArn", &iL3Ec, nil, nil, ks, &e8iUg)
+var sm94H = f("LastBackupDate", &ilmv1, nil, nil, kt, &em94H)
+var s6OdT = s(&i6OdT, &m6OdT, nil, kT, &e6OdT)
+var sSpVh = f("HostName", &iLDAO, nil, nil, ks, &eSpVh)
+var s4YPX = f("HypervisorId", &i3cUl, nil, nil, ks, &e4YPX)
+var smWgD = f("Name", &iLDAO, nil, nil, ks, &emWgD)
+var skcPi = f("Path", &i4gAu, nil, nil, ks, &ekcPi)
+var s1wm5 = f("ResourceArn", &iL3Ec, nil, nil, ks, &e1wm5)
+var swkIX = f("LastBackupDate", &ilmv1, nil, nil, kt, &ewkIX)
+var sV9IA = f("VmwareTags", &ioSQx, &moSQx, nil, kL, &eV9IA)
+var scKfZ = s(&icKfZ, &mcKfZ, nil, kL, &ecKfZ)
+var s0h4W = f("member", &iST5D, &mST5D, nil, kT, &e0h4W)
+var s8PJG = s(&i8PJG, nil, nil, ks, &e8PJG)
+var szJnD = s(&izJnD, &mzJnD, nil, kT, &ezJnD)
+var sO5Rx = f("VmwareCategory", &i8PJG, nil, nil, ks, &eO5Rx)
+var soyNr = f("VmwareTagName", &icpRM, nil, nil, ks, &eoyNr)
+var szBMD = f("VmwareTagDescription", &i3cUl, nil, nil, ks, &ezBMD)
+var scpRM = s(&icpRM, nil, nil, ks, &ecpRM)
+var soSQx = s(&ioSQx, &moSQx, nil, kL, &eoSQx)
+var sNVzK = f("member", &izJnD, &mzJnD, nil, kT, &eNVzK)
+var sMJeb = s(&iMJeb, &mMJeb, nil, kT, &eMJeb)
+var sMmcc = f("VmwareCategory", &i8PJG, nil, nil, ks, &eMmcc)
+var siSsy = f("VmwareTagName", &icpRM, nil, nil, ks, &eiSsy)
+var sq1ZX = f("AwsTagKey", &inU9A, nil, nil, ks, &eq1ZX)
+var sDV03 = f("AwsTagValue", &iH8rv, nil, nil, ks, &eDV03)
+var sbzHu = s(&ibzHu, &mbzHu, nil, kL, &ebzHu)
+var sYdhu = f("member", &iMJeb, &mMJeb, nil, kT, &eYdhu)
+var sJuzq = s(&iJuzq, nil, nil, ks, &eJuzq)
+var sYpGw = s(&iYpGw, &mYpGw, nil, kT, &eYpGw)
+var skQ5g = f("GatewayArn", &iC14m, nil, nil, ks, &ekQ5g)
+var sgWhO = f("ServerArn", &iytyk, nil, nil, ks, &egWhO)
+var sjIYx = s(&ijIYx, &mjIYx, nil, kT, &ejIYx)
+var sl8D0 = f("GatewayArn", &iC14m, nil, nil, ks, &el8D0)
+var sc407 = s(&ic407, &mc407, nil, kT, &ec407)
+var sLKqx = f("ActivationKey", &idNiZ, nil, nil, ks, &eLKqx)
+var s8L10 = f("GatewayDisplayName", &iLDAO, nil, nil, ks, &e8L10)
+var sAU79 = f("GatewayType", &i8NzP, nil, nil, ks, &eAU79)
+var s9oXq = f("Tags", &ioKcR, &moKcR, nil, kL, &e9oXq)
+var sXIo7 = s(&iXIo7, &mXIo7, nil, kT, &eXIo7)
+var sY8XR = f("GatewayArn", &iC14m, nil, nil, ks, &eY8XR)
+var sULGm = s(&iULGm, &mULGm, nil, kT, &eULGm)
+var sGf7C = f("GatewayArn", &iC14m, nil, nil, ks, &eGf7C)
+var s4Dlm = s(&i4Dlm, &m4Dlm, nil, kT, &e4Dlm)
+var s4tsj = f("GatewayArn", &iC14m, nil, nil, ks, &e4tsj)
+var sBLd2 = s(&iBLd2, &mBLd2, nil, kT, &eBLd2)
+var s10CP = f("HypervisorArn", &iytyk, nil, nil, ks, &e10CP)
+var sqrUe = s(&iqrUe, &mqrUe, nil, kT, &eqrUe)
+var s2en9 = f("HypervisorArn", &iytyk, nil, nil, ks, &e2en9)
+var szIuF = s(&izIuF, &mzIuF, nil, kT, &ezIuF)
+var sjaxT = f("GatewayArn", &iC14m, nil, nil, ks, &ejaxT)
+var sK8bK = s(&iK8bK, &mK8bK, nil, kT, &eK8bK)
+var suAyB = f("GatewayArn", &iC14m, nil, nil, ks, &euAyB)
+var sadIB = s(&iadIB, &madIB, nil, kT, &eadIB)
+var sOcat = f("GatewayArn", &iC14m, nil, nil, ks, &eOcat)
+var sX251 = s(&iX251, &mX251, nil, kT, &eX251)
+var sQVYI = f("GatewayArn", &iC14m, nil, nil, ks, &eQVYI)
+var suWRh = f("BandwidthRateLimitIntervals", &iYNJM, &mYNJM, nil, kL, &euWRh)
+var sJCF8 = s(&iJCF8, &mJCF8, nil, kT, &eJCF8)
+var ssgwp = f("GatewayArn", &iC14m, nil, nil, ks, &esgwp)
+var sCSbR = s(&iCSbR, &mCSbR, nil, kT, &eCSbR)
+var sjfaX = f("Gateway", &i0HCi, &m0HCi, nil, kT, &ejfaX)
+var sKjA3 = s(&iKjA3, &mKjA3, nil, kT, &eKjA3)
+var sS6rp = f("HypervisorArn", &iytyk, nil, nil, ks, &eS6rp)
+var s5HD1 = s(&i5HD1, &m5HD1, nil, kT, &e5HD1)
+var sTeWE = f("Hypervisor", &ixOIv, &mxOIv, nil, kT, &eTeWE)
+var sDNjC = s(&iDNjC, &mDNjC, nil, kT, &eDNjC)
+var sdOLo = f("HypervisorArn", &iytyk, nil, nil, ks, &edOLo)
+var sYSEJ = s(&iYSEJ, &mYSEJ, nil, kT, &eYSEJ)
+var slt2V = f("HypervisorArn", &iytyk, nil, nil, ks, &elt2V)
+var sKAem = f("VmwareToAwsTagMappings", &ibzHu, &mbzHu, nil, kL, &eKAem)
+var s8M5u = f("IamRoleArn", &iXW48, nil, nil, ks, &e8M5u)
+var sEGHv = s(&iEGHv, &mEGHv, nil, kT, &eEGHv)
+var sZ62X = f("ResourceArn", &iL3Ec, nil, nil, ks, &eZ62X)
+var srah0 = s(&irah0, &mrah0, nil, kT, &erah0)
+var sSouU = f("VirtualMachine", &i6OdT, &m6OdT, nil, kT, &eSouU)
+var slcSs = s(&ilcSs, &mlcSs, nil, kT, &elcSs)
+var smtj9 = f("Name", &iLDAO, nil, nil, ks, &emtj9)
+var ss6l8 = f("Host", &iNw6I, nil, nil, ks, &es6l8)
+var smMIa = f("Username", &iDHqJ, nil, &t8, ks, &emMIa)
+var sG51k = f("Password", &ik0cx, nil, &t8, ks, &eG51k)
+var spIkJ = f("KmsKeyArn", &iNyb9, nil, nil, ks, &epIkJ)
+var sLhIQ = f("Tags", &ioKcR, &moKcR, nil, kL, &eLhIQ)
+var scyPI = s(&icyPI, &mcyPI, nil, kT, &ecyPI)
+var s7fia = f("HypervisorArn", &iytyk, nil, nil, ks, &e7fia)
+var shQsw = s(&ihQsw, &mhQsw, nil, kT, &ehQsw)
+var s3qxt = f("MaxResults", &iXYwW, nil, nil, ki, &e3qxt)
+var sAOGm = f("NextToken", &iEW8R, nil, nil, ks, &eAOGm)
+var s0ib1 = s(&i0ib1, &m0ib1, nil, kT, &e0ib1)
+var siD4F = f("Gateways", &i7koH, &m7koH, nil, kL, &eiD4F)
+var slkFv = f("NextToken", &iEW8R, nil, nil, ks, &elkFv)
+var scA22 = s(&icA22, &mcA22, nil, kT, &ecA22)
+var suLxP = f("MaxResults", &iXYwW, nil, nil, ki, &euLxP)
+var sxQFi = f("NextToken", &iEW8R, nil, nil, ks, &exQFi)
+var sBoyR = s(&iBoyR, &mBoyR, nil, kT, &eBoyR)
+var sfOqQ = f("Hypervisors", &iDUcf, &mDUcf, nil, kL, &efOqQ)
+var sLJe9 = f("NextToken", &iEW8R, nil, nil, ks, &eLJe9)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var se0xn = f("ResourceArn", &iL3Ec, nil, nil, ks, &ee0xn)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var szjQ8 = f("ResourceArn", &iL3Ec, nil, nil, ks, &ezjQ8)
+var si1yv = f("Tags", &ioKcR, &moKcR, nil, kL, &ei1yv)
+var stkCh = s(&itkCh, &mtkCh, nil, kT, &etkCh)
+var sKGs1 = f("HypervisorArn", &iytyk, nil, nil, ks, &eKGs1)
+var stjJr = f("MaxResults", &iXYwW, nil, nil, ki, &etjJr)
+var smrIt = f("NextToken", &iEW8R, nil, nil, ks, &emrIt)
+var sNdEg = s(&iNdEg, &mNdEg, nil, kT, &eNdEg)
+var saNoV = f("VirtualMachines", &icKfZ, &mcKfZ, nil, kL, &eaNoV)
+var shh3S = f("NextToken", &iEW8R, nil, nil, ks, &ehh3S)
+var sk1ks = s(&ik1ks, &mk1ks, nil, kT, &ek1ks)
+var s9Ean = f("GatewayArn", &iC14m, nil, nil, ks, &e9Ean)
+var sIwws = f("BandwidthRateLimitIntervals", &iYNJM, &mYNJM, nil, kL, &eIwws)
+var sSzpR = s(&iSzpR, &mSzpR, nil, kT, &eSzpR)
+var sQpCD = f("GatewayArn", &iC14m, nil, nil, ks, &eQpCD)
+var sfGuo = s(&ifGuo, &mfGuo, nil, kT, &efGuo)
+var suJI2 = f("HypervisorArn", &iytyk, nil, nil, ks, &euJI2)
+var se4id = f("VmwareToAwsTagMappings", &ibzHu, &mbzHu, nil, kL, &ee4id)
+var sdm4W = f("IamRoleArn", &iXW48, nil, nil, ks, &edm4W)
+var sIyDE = s(&iIyDE, &mIyDE, nil, kT, &eIyDE)
+var se5Lo = f("HypervisorArn", &iytyk, nil, nil, ks, &ee5Lo)
+var s9w7D = s(&i9w7D, &m9w7D, nil, kT, &e9w7D)
+var sJekK = f("GatewayArn", &iC14m, nil, nil, ks, &eJekK)
+var sbu2V = f("HourOfDay", &iHTLy, nil, nil, ki, &ebu2V)
+var sEUco = f("MinuteOfHour", &i4m6g, nil, nil, ki, &eEUco)
+var svgnM = f("DayOfWeek", &iSzxP, nil, nil, ki, &evgnM)
+var snI5J = f("DayOfMonth", &ihLl0, nil, nil, ki, &enI5J)
+var sxSWf = s(&ixSWf, &mxSWf, nil, kT, &exSWf)
+var sV3Ly = f("GatewayArn", &iC14m, nil, nil, ks, &eV3Ly)
+var sh3yW = s(&ih3yW, &mh3yW, nil, kT, &eh3yW)
+var sCfIM = f("HypervisorArn", &iytyk, nil, nil, ks, &eCfIM)
+var sfmUp = s(&ifmUp, &mfmUp, nil, kT, &efmUp)
+var sdeQj = f("HypervisorArn", &iytyk, nil, nil, ks, &edeQj)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var sxoZ0 = f("ResourceARN", &iL3Ec, nil, nil, ks, &exoZ0)
+var sKSNS = f("Tags", &ioKcR, &moKcR, nil, kL, &eKSNS)
+var sSplO = s(&iSplO, &mSplO, nil, kT, &eSplO)
+var scGJf = f("ResourceARN", &iL3Ec, nil, nil, ks, &ecGJf)
+var srTqv = s(&irTqv, &mrTqv, nil, kT, &erTqv)
+var sfcDw = f("GatewayArn", &iC14m, nil, nil, ks, &efcDw)
+var sn1G7 = f("Host", &iNw6I, nil, nil, ks, &en1G7)
+var sRsDp = f("Username", &iDHqJ, nil, &t8, ks, &eRsDp)
+var sHNLU = f("Password", &ik0cx, nil, &t8, ks, &eHNLU)
+var stHqf = s(&itHqf, nil, nil, kT, &etHqf)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sdsPV = f("ResourceARN", &iL3Ec, nil, nil, ks, &edsPV)
+var s6zNB = f("TagKeys", &iZ7sN, &mZ7sN, nil, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, &mXYR6, nil, kT, &eXYR6)
+var s35Uj = f("ResourceARN", &iL3Ec, nil, nil, ks, &e35Uj)
+var suGT3 = s(&iuGT3, &muGT3, nil, kT, &euGT3)
+var so53l = f("GatewayArn", &iC14m, nil, nil, ks, &eo53l)
+var s7Vuk = f("GatewayDisplayName", &iLDAO, nil, nil, ks, &e7Vuk)
+var sIBGY = s(&iIBGY, &mIBGY, nil, kT, &eIBGY)
+var sLRwu = f("GatewayArn", &iC14m, nil, nil, ks, &eLRwu)
+var sb7Wh = s(&ib7Wh, &mb7Wh, nil, kT, &eb7Wh)
+var s4HCs = f("GatewayArn", &iC14m, nil, nil, ks, &e4HCs)
+var sORT5 = s(&iORT5, &mORT5, nil, kT, &eORT5)
+var s24U1 = f("GatewayArn", &iC14m, nil, nil, ks, &e24U1)
+var s2K1N = s(&i2K1N, &m2K1N, nil, kT, &e2K1N)
+var sUGFP = f("HypervisorArn", &iytyk, nil, nil, ks, &eUGFP)
+var sRXFL = f("Host", &iNw6I, nil, nil, ks, &eRXFL)
+var sS8Bp = f("Username", &iDHqJ, nil, &t8, ks, &eS8Bp)
+var snans = f("Password", &ik0cx, nil, &t8, ks, &enans)
+var sc0t3 = f("Name", &iLDAO, nil, nil, ks, &ec0t3)
+var sGbcx = f("LogGroupArn", &i99Z9, nil, nil, ks, &eGbcx)
+var sjqwc = s(&ijqwc, &mjqwc, nil, kT, &ejqwc)
+var s2fw7 = f("HypervisorArn", &iytyk, nil, nil, ks, &e2fw7)
+
+var AssociateGatewayToServer = &sgRgf
+
+var CreateGateway = &smIHu
+
+var DeleteGateway = &sDoWN
+
+var DeleteHypervisor = &saAK9
+
+var DisassociateGatewayFromServer = &s6h2S
+
+var GetBandwidthRateLimitSchedule = &s3Mk5
+
+var GetGateway = &sDsEe
+
+var GetHypervisor = &sQLNB
+
+var GetHypervisorPropertyMappings = &sPZsB
+
+var GetVirtualMachine = &sHyYf
+
+var ImportHypervisorConfiguration = &sy3rM
+
+var ListGateways = &supte
+
+var ListHypervisors = &sNc8B
+
+var ListTagsForResource = &sM9Sf
+
+var ListVirtualMachines = &sJdfq
+
+var PutBandwidthRateLimitSchedule = &sNymm
+
+var PutHypervisorPropertyMappings = &sSodB
+
+var PutMaintenanceStartTime = &sA1Um
+
+var StartVirtualMachinesMetadataSync = &sq2UD
+
+var TagResource = &sTF9d
+
+var TestHypervisorConfiguration = &sfSZ4
+
+var UntagResource = &sdZFM
+
+var UpdateGatewayInformation = &sDLYu
+
+var UpdateGatewaySoftwareNow = &spWSc
+
+var UpdateHypervisor = &sGXu1
+
+var _BackupOnPremises_v20210101 = &sBdYZ
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_ErrorCode = &sKCdm
+var AccessDeniedException_Message = &sxSnA
+
+var _ActivationKey = &sdNiZ
+
+var _AverageUploadRateLimit = &sR08d
+
+var BandwidthRateLimitInterval = &sDNBc
+var BandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec = &s4s8Z
+var BandwidthRateLimitInterval_StartHourOfDay = &s4E93
+var BandwidthRateLimitInterval_EndHourOfDay = &sZ1U6
+var BandwidthRateLimitInterval_StartMinuteOfHour = &st0WN
+var BandwidthRateLimitInterval_EndMinuteOfHour = &sJmEV
+var BandwidthRateLimitInterval_DaysOfWeek = &sEEQa
+
+var _BandwidthRateLimitIntervals = &sYNJM
+var _BandwidthRateLimitIntervals_member = &saCSN
+
+var ConflictException = &srXRE
+var ConflictException_ErrorCode = &sGSeD
+var ConflictException_Message = &sNc7w
+
+var _DayOfMonth = &shLl0
+
+var _DayOfWeek = &sSzxP
+
+var _DaysOfWeek = &s7jDs
+var _DaysOfWeek_member = &sSoAZ
+
+var Gateway = &sBGoM
+var Gateway_GatewayArn = &sCvJi
+var Gateway_GatewayDisplayName = &sQZL0
+var Gateway_GatewayType = &sCAsY
+var Gateway_HypervisorId = &sqVwQ
+var Gateway_LastSeenTime = &sZvQT
+
+var _GatewayArn = &sC14m
+
+var GatewayDetails = &s0HCi
+var GatewayDetails_GatewayArn = &sPyjR
+var GatewayDetails_GatewayDisplayName = &sa5YE
+var GatewayDetails_GatewayType = &sMj4O
+var GatewayDetails_HypervisorId = &ss2QS
+var GatewayDetails_LastSeenTime = &s30ub
+var GatewayDetails_MaintenanceStartTime = &sVcEn
+var GatewayDetails_NextUpdateAvailabilityTime = &sBPdh
+var GatewayDetails_VpcEndpoint = &s5f05
+var GatewayDetails_DeprecationDate = &sDFyl
+var GatewayDetails_SoftwareVersion = &sSWV9
+
+var _Gateways = &s7koH
+var _Gateways_member = &sORnr
+
+var _GatewayType = &s8NzP
+
+var _Host = &sNw6I
+
+var _HourOfDay = &sHTLy
+
+var Hypervisor = &s7Shn
+var Hypervisor_Host = &sdqqT
+var Hypervisor_HypervisorArn = &sH3f2
+var Hypervisor_KmsKeyArn = &sAvlE
+var Hypervisor_Name = &sgKH5
+var Hypervisor_State = &samSM
+
+var HypervisorDetails = &sxOIv
+var HypervisorDetails_Host = &sLbzz
+var HypervisorDetails_HypervisorArn = &subRP
+var HypervisorDetails_KmsKeyArn = &sPp3K
+var HypervisorDetails_Name = &s8I99
+var HypervisorDetails_LogGroupArn = &sMZhN
+var HypervisorDetails_State = &sdWcD
+var HypervisorDetails_LastSuccessfulMetadataSyncTime = &s4QZ7
+var HypervisorDetails_LatestMetadataSyncStatusMessage = &svIvX
+var HypervisorDetails_LatestMetadataSyncStatus = &slTPr
+
+var _HypervisorId = &sVwuR
+
+var _Hypervisors = &sDUcf
+var _Hypervisors_member = &swJky
+
+var _HypervisorState = &sWIJe
+
+var _IamRoleArn = &sXW48
+
+var InternalServerException = &sw1MU
+var InternalServerException_ErrorCode = &sWfA7
+var InternalServerException_Message = &svx6u
+
+var _KmsKeyArn = &sNyb9
+
+var _LogGroupArn = &s99Z9
+
+var MaintenanceStartTime = &smx34
+var MaintenanceStartTime_DayOfMonth = &sI2iX
+var MaintenanceStartTime_DayOfWeek = &sOdQG
+var MaintenanceStartTime_HourOfDay = &sBgGy
+var MaintenanceStartTime_MinuteOfHour = &sHxIO
+
+var _MaxResults = &sXYwW
+
+var _MinuteOfHour = &s4m6g
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var _Password = &sk0cx
+
+var _Path = &s4gAu
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_ErrorCode = &s9iEX
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ServerArn = &sytyk
+
+var _string = &s3cUl
+
+var _SyncMetadataStatus = &svsu8
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_ErrorCode = &s3EKS
+var ThrottlingException_Message = &smGb8
+
+var _Time = &slmv1
+
+var _Username = &sDHqJ
+
+var ValidationException = &sOfYK
+var ValidationException_ErrorCode = &sy5Ki
+var ValidationException_Message = &sd9Ix
+
+var VirtualMachine = &sST5D
+var VirtualMachine_HostName = &syUCV
+var VirtualMachine_HypervisorId = &sP5N4
+var VirtualMachine_Name = &sbnv7
+var VirtualMachine_Path = &syIQj
+var VirtualMachine_ResourceArn = &s8iUg
+var VirtualMachine_LastBackupDate = &sm94H
+
+var VirtualMachineDetails = &s6OdT
+var VirtualMachineDetails_HostName = &sSpVh
+var VirtualMachineDetails_HypervisorId = &s4YPX
+var VirtualMachineDetails_Name = &smWgD
+var VirtualMachineDetails_Path = &skcPi
+var VirtualMachineDetails_ResourceArn = &s1wm5
+var VirtualMachineDetails_LastBackupDate = &swkIX
+var VirtualMachineDetails_VmwareTags = &sV9IA
+
+var _VirtualMachines = &scKfZ
+var _VirtualMachines_member = &s0h4W
+
+var _VmwareCategory = &s8PJG
+
+var VmwareTag = &szJnD
+var VmwareTag_VmwareCategory = &sO5Rx
+var VmwareTag_VmwareTagName = &soyNr
+var VmwareTag_VmwareTagDescription = &szBMD
+
+var _VmwareTagName = &scpRM
+
+var _VmwareTags = &soSQx
+var _VmwareTags_member = &sNVzK
+
+var VmwareToAwsTagMapping = &sMJeb
+var VmwareToAwsTagMapping_VmwareCategory = &sMmcc
+var VmwareToAwsTagMapping_VmwareTagName = &siSsy
+var VmwareToAwsTagMapping_AwsTagKey = &sq1ZX
+var VmwareToAwsTagMapping_AwsTagValue = &sDV03
+
+var _VmwareToAwsTagMappings = &sbzHu
+var _VmwareToAwsTagMappings_member = &sYdhu
+
+var _VpcEndpoint = &sJuzq
+
+var AssociateGatewayToServerInput = &sYpGw
+var AssociateGatewayToServerInput_GatewayArn = &skQ5g
+var AssociateGatewayToServerInput_ServerArn = &sgWhO
+
+var AssociateGatewayToServerOutput = &sjIYx
+var AssociateGatewayToServerOutput_GatewayArn = &sl8D0
+
+var CreateGatewayInput = &sc407
+var CreateGatewayInput_ActivationKey = &sLKqx
+var CreateGatewayInput_GatewayDisplayName = &s8L10
+var CreateGatewayInput_GatewayType = &sAU79
+var CreateGatewayInput_Tags = &s9oXq
+
+var CreateGatewayOutput = &sXIo7
+var CreateGatewayOutput_GatewayArn = &sY8XR
+
+var DeleteGatewayInput = &sULGm
+var DeleteGatewayInput_GatewayArn = &sGf7C
+
+var DeleteGatewayOutput = &s4Dlm
+var DeleteGatewayOutput_GatewayArn = &s4tsj
+
+var DeleteHypervisorInput = &sBLd2
+var DeleteHypervisorInput_HypervisorArn = &s10CP
+
+var DeleteHypervisorOutput = &sqrUe
+var DeleteHypervisorOutput_HypervisorArn = &s2en9
+
+var DisassociateGatewayFromServerInput = &szIuF
+var DisassociateGatewayFromServerInput_GatewayArn = &sjaxT
+
+var DisassociateGatewayFromServerOutput = &sK8bK
+var DisassociateGatewayFromServerOutput_GatewayArn = &suAyB
+
+var GetBandwidthRateLimitScheduleInput = &sadIB
+var GetBandwidthRateLimitScheduleInput_GatewayArn = &sOcat
+
+var GetBandwidthRateLimitScheduleOutput = &sX251
+var GetBandwidthRateLimitScheduleOutput_GatewayArn = &sQVYI
+var GetBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals = &suWRh
+
+var GetGatewayInput = &sJCF8
+var GetGatewayInput_GatewayArn = &ssgwp
+
+var GetGatewayOutput = &sCSbR
+var GetGatewayOutput_Gateway = &sjfaX
+
+var GetHypervisorInput = &sKjA3
+var GetHypervisorInput_HypervisorArn = &sS6rp
+
+var GetHypervisorOutput = &s5HD1
+var GetHypervisorOutput_Hypervisor = &sTeWE
+
+var GetHypervisorPropertyMappingsInput = &sDNjC
+var GetHypervisorPropertyMappingsInput_HypervisorArn = &sdOLo
+
+var GetHypervisorPropertyMappingsOutput = &sYSEJ
+var GetHypervisorPropertyMappingsOutput_HypervisorArn = &slt2V
+var GetHypervisorPropertyMappingsOutput_VmwareToAwsTagMappings = &sKAem
+var GetHypervisorPropertyMappingsOutput_IamRoleArn = &s8M5u
+
+var GetVirtualMachineInput = &sEGHv
+var GetVirtualMachineInput_ResourceArn = &sZ62X
+
+var GetVirtualMachineOutput = &srah0
+var GetVirtualMachineOutput_VirtualMachine = &sSouU
+
+var ImportHypervisorConfigurationInput = &slcSs
+var ImportHypervisorConfigurationInput_Name = &smtj9
+var ImportHypervisorConfigurationInput_Host = &ss6l8
+var ImportHypervisorConfigurationInput_Username = &smMIa
+var ImportHypervisorConfigurationInput_Password = &sG51k
+var ImportHypervisorConfigurationInput_KmsKeyArn = &spIkJ
+var ImportHypervisorConfigurationInput_Tags = &sLhIQ
+
+var ImportHypervisorConfigurationOutput = &scyPI
+var ImportHypervisorConfigurationOutput_HypervisorArn = &s7fia
+
+var ListGatewaysInput = &shQsw
+var ListGatewaysInput_MaxResults = &s3qxt
+var ListGatewaysInput_NextToken = &sAOGm
+
+var ListGatewaysOutput = &s0ib1
+var ListGatewaysOutput_Gateways = &siD4F
+var ListGatewaysOutput_NextToken = &slkFv
+
+var ListHypervisorsInput = &scA22
+var ListHypervisorsInput_MaxResults = &suLxP
+var ListHypervisorsInput_NextToken = &sxQFi
+
+var ListHypervisorsOutput = &sBoyR
+var ListHypervisorsOutput_Hypervisors = &sfOqQ
+var ListHypervisorsOutput_NextToken = &sLJe9
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceArn = &se0xn
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_ResourceArn = &szjQ8
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var ListVirtualMachinesInput = &stkCh
+var ListVirtualMachinesInput_HypervisorArn = &sKGs1
+var ListVirtualMachinesInput_MaxResults = &stjJr
+var ListVirtualMachinesInput_NextToken = &smrIt
+
+var ListVirtualMachinesOutput = &sNdEg
+var ListVirtualMachinesOutput_VirtualMachines = &saNoV
+var ListVirtualMachinesOutput_NextToken = &shh3S
+
+var PutBandwidthRateLimitScheduleInput = &sk1ks
+var PutBandwidthRateLimitScheduleInput_GatewayArn = &s9Ean
+var PutBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals = &sIwws
+
+var PutBandwidthRateLimitScheduleOutput = &sSzpR
+var PutBandwidthRateLimitScheduleOutput_GatewayArn = &sQpCD
+
+var PutHypervisorPropertyMappingsInput = &sfGuo
+var PutHypervisorPropertyMappingsInput_HypervisorArn = &suJI2
+var PutHypervisorPropertyMappingsInput_VmwareToAwsTagMappings = &se4id
+var PutHypervisorPropertyMappingsInput_IamRoleArn = &sdm4W
+
+var PutHypervisorPropertyMappingsOutput = &sIyDE
+var PutHypervisorPropertyMappingsOutput_HypervisorArn = &se5Lo
+
+var PutMaintenanceStartTimeInput = &s9w7D
+var PutMaintenanceStartTimeInput_GatewayArn = &sJekK
+var PutMaintenanceStartTimeInput_HourOfDay = &sbu2V
+var PutMaintenanceStartTimeInput_MinuteOfHour = &sEUco
+var PutMaintenanceStartTimeInput_DayOfWeek = &svgnM
+var PutMaintenanceStartTimeInput_DayOfMonth = &snI5J
+
+var PutMaintenanceStartTimeOutput = &sxSWf
+var PutMaintenanceStartTimeOutput_GatewayArn = &sV3Ly
+
+var StartVirtualMachinesMetadataSyncInput = &sh3yW
+var StartVirtualMachinesMetadataSyncInput_HypervisorArn = &sCfIM
+
+var StartVirtualMachinesMetadataSyncOutput = &sfmUp
+var StartVirtualMachinesMetadataSyncOutput_HypervisorArn = &sdeQj
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceARN = &sxoZ0
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+var TagResourceOutput_ResourceARN = &scGJf
+
+var TestHypervisorConfigurationInput = &srTqv
+var TestHypervisorConfigurationInput_GatewayArn = &sfcDw
+var TestHypervisorConfigurationInput_Host = &sn1G7
+var TestHypervisorConfigurationInput_Username = &sRsDp
+var TestHypervisorConfigurationInput_Password = &sHNLU
+
+var TestHypervisorConfigurationOutput = &stHqf
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceARN = &sdsPV
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+var UntagResourceOutput_ResourceARN = &s35Uj
+
+var UpdateGatewayInformationInput = &suGT3
+var UpdateGatewayInformationInput_GatewayArn = &so53l
+var UpdateGatewayInformationInput_GatewayDisplayName = &s7Vuk
+
+var UpdateGatewayInformationOutput = &sIBGY
+var UpdateGatewayInformationOutput_GatewayArn = &sLRwu
+
+var UpdateGatewaySoftwareNowInput = &sb7Wh
+var UpdateGatewaySoftwareNowInput_GatewayArn = &s4HCs
+
+var UpdateGatewaySoftwareNowOutput = &sORT5
+var UpdateGatewaySoftwareNowOutput_GatewayArn = &s24U1
+
+var UpdateHypervisorInput = &s2K1N
+var UpdateHypervisorInput_HypervisorArn = &sUGFP
+var UpdateHypervisorInput_Host = &sRXFL
+var UpdateHypervisorInput_Username = &sS8Bp
+var UpdateHypervisorInput_Password = &snans
+var UpdateHypervisorInput_Name = &sc0t3
+var UpdateHypervisorInput_LogGroupArn = &sGbcx
+
+var UpdateHypervisorOutput = &sjqwc
+var UpdateHypervisorOutput_HypervisorArn = &s2fw7
+
+var BackupOnPremises_v20210101 = &smithy.ServiceSchema{Schema: &sBdYZ, Version: "2021-01-01"}

@@ -7,2236 +7,1852 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateMarketplaceRevenueShare                                                           smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocation                                                 smithy.SchemaExtensions
-	eCreateRevenueAttribution                                                                smithy.SchemaExtensions
-	eGetMarketplaceRevenueShare                                                              smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocation                                                    smithy.SchemaExtensions
-	eGetRevenueAttribution                                                                   smithy.SchemaExtensions
-	eGetRevenueAttributionAllocation                                                         smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTask                                                    smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocations                                                  smithy.SchemaExtensions
-	eListMarketplaceRevenueShares                                                            smithy.SchemaExtensions
-	eListRevenueAttributionAllocations                                                       smithy.SchemaExtensions
-	eListRevenueAttributions                                                                 smithy.SchemaExtensions
-	eListTagsForResource                                                                     smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTask                                                  smithy.SchemaExtensions
-	eTagResource                                                                             smithy.SchemaExtensions
-	eUntagResource                                                                           smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShare                                                           smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocation                                                 smithy.SchemaExtensions
-	eUpdateRevenueAttribution                                                                smithy.SchemaExtensions
-	e_PartnerCentralRevenueMeasurement                                                       smithy.SchemaExtensions
-	eAccessDeniedException                                                                   smithy.SchemaExtensions
-	eAccessDeniedException_Message                                                           smithy.SchemaExtensions
-	eAccessDeniedException_Reason                                                            smithy.SchemaExtensions
-	eAccessDeniedExceptionReason                                                             smithy.SchemaExtensions
-	eAccessDeniedExceptionReason_ACCESS_DENIED                                               smithy.SchemaExtensions
-	e_AllocationCount                                                                        smithy.SchemaExtensions
-	e_AllocationEffectiveDateString                                                          smithy.SchemaExtensions
-	eAllocationStatus                                                                        smithy.SchemaExtensions
-	eAllocationStatus_ACTIVE                                                                 smithy.SchemaExtensions
-	eAllocationStatus_INACTIVE                                                               smithy.SchemaExtensions
-	eAttributionSortBy                                                                       smithy.SchemaExtensions
-	eAttributionSortBy_LAST_MODIFIED_DATE                                                    smithy.SchemaExtensions
-	eAttributionSummary                                                                      smithy.SchemaExtensions
-	eAttributionSummary_Arn                                                                  smithy.SchemaExtensions
-	eAttributionSummary_Id                                                                   smithy.SchemaExtensions
-	eAttributionSummary_Catalog                                                              smithy.SchemaExtensions
-	eAttributionSummary_Name                                                                 smithy.SchemaExtensions
-	eAttributionSummary_TenancyModel                                                         smithy.SchemaExtensions
-	eAttributionSummary_MarketplaceProduct                                                   smithy.SchemaExtensions
-	eAttributionSummary_CreatedDate                                                          smithy.SchemaExtensions
-	eAttributionSummary_LastModifiedDate                                                     smithy.SchemaExtensions
-	eAttributionSummary_LatestRevision                                                       smithy.SchemaExtensions
-	eAttributionSummary_EffectiveFrom                                                        smithy.SchemaExtensions
-	eAttributionSummary_EffectiveUntil                                                       smithy.SchemaExtensions
-	eAttributionSummary_TotalActiveRevenueAttributionAllocationCount                         smithy.SchemaExtensions
-	eAttributionSummary_TotalRevenueAttributionAllocationCount                               smithy.SchemaExtensions
-	eAttributionSummary_Context                                                              smithy.SchemaExtensions
-	eCatalogName                                                                             smithy.SchemaExtensions
-	eCatalogName_AWS                                                                         smithy.SchemaExtensions
-	eCatalogName_SANDBOX                                                                     smithy.SchemaExtensions
-	e_ClientToken                                                                            smithy.SchemaExtensions
-	eConflictException                                                                       smithy.SchemaExtensions
-	eConflictException_Message                                                               smithy.SchemaExtensions
-	eConflictException_Reason                                                                smithy.SchemaExtensions
-	eConflictExceptionReason                                                                 smithy.SchemaExtensions
-	eConflictExceptionReason_CONFLICT_CLIENT_TOKEN                                           smithy.SchemaExtensions
-	eConflictExceptionReason_CONCURRENT_MODIFICATION                                         smithy.SchemaExtensions
-	eConflictExceptionReason_RESOURCE_ALREADY_EXISTS                                         smithy.SchemaExtensions
-	eConflictExceptionReason_REVISION_MISMATCH                                               smithy.SchemaExtensions
-	eContextFilter                                                                           smithy.SchemaExtensions
-	eContextFilter_Key                                                                       smithy.SchemaExtensions
-	eContextFilter_Values                                                                    smithy.SchemaExtensions
-	e_ContextFilterList                                                                      smithy.SchemaExtensions
-	e_ContextFilterList_member                                                               smithy.SchemaExtensions
-	e_ContextFilterValueList                                                                 smithy.SchemaExtensions
-	e_ContextFilterValueList_member                                                          smithy.SchemaExtensions
-	e_ContextKey                                                                             smithy.SchemaExtensions
-	e_ContextValue                                                                           smithy.SchemaExtensions
-	e_CustomerAwsAccountId                                                                   smithy.SchemaExtensions
-	e_CustomerAwsAccountIdFilterList                                                         smithy.SchemaExtensions
-	e_CustomerAwsAccountIdFilterList_member                                                  smithy.SchemaExtensions
-	e_EntityIdentifier                                                                       smithy.SchemaExtensions
-	e_EntityIdentifierFilterList                                                             smithy.SchemaExtensions
-	e_EntityIdentifierFilterList_member                                                      smithy.SchemaExtensions
-	eEntityType                                                                              smithy.SchemaExtensions
-	eEntityType_OFFER                                                                        smithy.SchemaExtensions
-	eEntityType_OPPORTUNITY                                                                  smithy.SchemaExtensions
-	e_EntityTypeFilterList                                                                   smithy.SchemaExtensions
-	e_EntityTypeFilterList_member                                                            smithy.SchemaExtensions
-	eFieldValidationCode                                                                     smithy.SchemaExtensions
-	eFieldValidationCode_REQUIRED_FIELD_MISSING                                              smithy.SchemaExtensions
-	eFieldValidationCode_DUPLICATE_VALUE                                                     smithy.SchemaExtensions
-	eFieldValidationCode_INVALID_VALUE                                                       smithy.SchemaExtensions
-	eFieldValidationCode_INVALID_STRING_FORMAT                                               smithy.SchemaExtensions
-	eFieldValidationCode_TOO_MANY_VALUES                                                     smithy.SchemaExtensions
-	eFieldValidationCode_ACTION_NOT_PERMITTED                                                smithy.SchemaExtensions
-	eFieldValidationCode_INVALID_ENUM_VALUE                                                  smithy.SchemaExtensions
-	eFieldValidationCode_INVALID_NUMBER_FORMAT                                               smithy.SchemaExtensions
-	eFieldValidationCode_INVALID_STRING_LENGTH                                               smithy.SchemaExtensions
-	eInternalServerException                                                                 smithy.SchemaExtensions
-	eInternalServerException_Message                                                         smithy.SchemaExtensions
-	e_MarketplaceProductId                                                                   smithy.SchemaExtensions
-	e_MarketplaceProductIdentifier                                                           smithy.SchemaExtensions
-	e_MarketplaceProductIdList                                                               smithy.SchemaExtensions
-	e_MarketplaceProductIdList_member                                                        smithy.SchemaExtensions
-	eMarketplaceProductSummary                                                               smithy.SchemaExtensions
-	eMarketplaceProductSummary_ProductId                                                     smithy.SchemaExtensions
-	eMarketplaceProductSummary_ProductCode                                                   smithy.SchemaExtensions
-	eMarketplaceProductSummary_ProductName                                                   smithy.SchemaExtensions
-	e_MarketplaceRevenueShareAllocationId                                                    smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSortField                                              smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSortField_EFFECTIVE_FROM                               smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSummary                                                smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareAllocationId            smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareIdentifier              smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSummary_EffectiveFrom                                  smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSummary_EffectiveUntil                                 smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSummary_RevenueSharePercent                            smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSummary_Status                                         smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSummary_CreatedDate                                    smithy.SchemaExtensions
-	eMarketplaceRevenueShareAllocationSummary_LastModifiedDate                               smithy.SchemaExtensions
-	e_MarketplaceRevenueShareAllocationSummaryList                                           smithy.SchemaExtensions
-	e_MarketplaceRevenueShareAllocationSummaryList_member                                    smithy.SchemaExtensions
-	e_MarketplaceRevenueShareArn                                                             smithy.SchemaExtensions
-	e_MarketplaceRevenueShareId                                                              smithy.SchemaExtensions
-	e_MarketplaceRevenueShareIdentifier                                                      smithy.SchemaExtensions
-	e_MarketplaceRevenueShareIdentifierList                                                  smithy.SchemaExtensions
-	e_MarketplaceRevenueShareIdentifierList_member                                           smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductDetail                                                    smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductDetail_ProductId                                          smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductDetail_ProductCode                                        smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductDetail_ProductName                                        smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductDetail_Accounts                                           smithy.SchemaExtensions
-	e_MarketplaceRevenueShareProductDetailList                                               smithy.SchemaExtensions
-	e_MarketplaceRevenueShareProductDetailList_member                                        smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductEntry                                                     smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductEntry_ProductId                                           smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductEntry_Accounts                                            smithy.SchemaExtensions
-	e_MarketplaceRevenueShareProductEntryList                                                smithy.SchemaExtensions
-	e_MarketplaceRevenueShareProductEntryList_member                                         smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductSummary                                                   smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductSummary_ProductId                                         smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductSummary_ProductCode                                       smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductSummary_ProductName                                       smithy.SchemaExtensions
-	eMarketplaceRevenueShareProductSummary_Accounts                                          smithy.SchemaExtensions
-	e_MarketplaceRevenueShareProductSummaryList                                              smithy.SchemaExtensions
-	e_MarketplaceRevenueShareProductSummaryList_member                                       smithy.SchemaExtensions
-	eMarketplaceRevenueShareSortBy                                                           smithy.SchemaExtensions
-	eMarketplaceRevenueShareSortBy_LAST_MODIFIED_DATE                                        smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary                                                          smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_Id                                                       smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_Arn                                                      smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_Catalog                                                  smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_Products                                                 smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_CreatedDate                                              smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_LastModifiedDate                                         smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_LatestRevision                                           smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_EffectiveFrom                                            smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_EffectiveUntil                                           smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_TotalActiveMarketplaceRevenueShareAllocationCount        smithy.SchemaExtensions
-	eMarketplaceRevenueShareSummary_TotalMarketplaceRevenueShareAllocationCount              smithy.SchemaExtensions
-	e_MarketplaceRevenueShareSummaryList                                                     smithy.SchemaExtensions
-	e_MarketplaceRevenueShareSummaryList_member                                              smithy.SchemaExtensions
-	e_NextToken                                                                              smithy.SchemaExtensions
-	e_ProductCode                                                                            smithy.SchemaExtensions
-	e_ProductCodeList                                                                        smithy.SchemaExtensions
-	e_ProductCodeList_member                                                                 smithy.SchemaExtensions
-	e_ResourceARN                                                                            smithy.SchemaExtensions
-	eResourceNotFoundException                                                               smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                                       smithy.SchemaExtensions
-	eResourceNotFoundException_Reason                                                        smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason                                                         smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason_RESOURCE_NOT_FOUND                                      smithy.SchemaExtensions
-	eRevenueAttributionAllocationAction                                                      smithy.SchemaExtensions
-	eRevenueAttributionAllocationAction_CREATE                                               smithy.SchemaExtensions
-	eRevenueAttributionAllocationAction_UPDATE                                               smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorCode                                                   smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorCode_ALLOCATION_CAP_EXCEEDED                           smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorCode_RESOURCE_NOT_FOUND                                smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorCode_IMMUTABLE_ALLOCATION                              smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorCode_ACCESS_DENIED                                     smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorCode_INVALID_VALUE                                     smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorCode_CONCURRENT_MODIFICATION                           smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorCode_INTERNAL_ERROR                                    smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorDetail                                                 smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorDetail_RevenueAttributionAllocationId                  smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorDetail_EntityType                                      smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorDetail_EntityId                                        smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorDetail_CustomerAwsAccountId                            smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorDetail_EffectiveFrom                                   smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorDetail_EffectiveUntil                                  smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorDetail_Action                                          smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorDetail_ErrorCode                                       smithy.SchemaExtensions
-	eRevenueAttributionAllocationErrorDetail_ErrorMessage                                    smithy.SchemaExtensions
-	e_RevenueAttributionAllocationErrorDetailList                                            smithy.SchemaExtensions
-	e_RevenueAttributionAllocationErrorDetailList_member                                     smithy.SchemaExtensions
-	e_RevenueAttributionAllocationId                                                         smithy.SchemaExtensions
-	eRevenueAttributionAllocationSortField                                                   smithy.SchemaExtensions
-	eRevenueAttributionAllocationSortField_EFFECTIVE_FROM                                    smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary                                                     smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary_RevenueAttributionAllocationId                      smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary_RevenueAttributionIdentifier                        smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary_EntityType                                          smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary_EntityIdentifier                                    smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary_EntityName                                          smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary_CustomerAwsAccountId                                smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary_RevenueSharePercent                                 smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary_EffectiveFrom                                       smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary_EffectiveUntil                                      smithy.SchemaExtensions
-	eRevenueAttributionAllocationSummary_Status                                              smithy.SchemaExtensions
-	e_RevenueAttributionAllocationSummaryList                                                smithy.SchemaExtensions
-	e_RevenueAttributionAllocationSummaryList_member                                         smithy.SchemaExtensions
-	e_RevenueAttributionAllocationTaskId                                                     smithy.SchemaExtensions
-	eRevenueAttributionAllocationTaskStatus                                                  smithy.SchemaExtensions
-	eRevenueAttributionAllocationTaskStatus_IN_PROGRESS                                      smithy.SchemaExtensions
-	eRevenueAttributionAllocationTaskStatus_COMPLETE                                         smithy.SchemaExtensions
-	eRevenueAttributionAllocationTaskStatus_FAILED                                           smithy.SchemaExtensions
-	e_RevenueAttributionContext                                                              smithy.SchemaExtensions
-	e_RevenueAttributionContext_key                                                          smithy.SchemaExtensions
-	e_RevenueAttributionContext_value                                                        smithy.SchemaExtensions
-	e_RevenueAttributionId                                                                   smithy.SchemaExtensions
-	e_RevenueAttributionIdentifier                                                           smithy.SchemaExtensions
-	e_RevenueAttributionIdentifierList                                                       smithy.SchemaExtensions
-	e_RevenueAttributionIdentifierList_member                                                smithy.SchemaExtensions
-	e_RevenueAttributionSummaries                                                            smithy.SchemaExtensions
-	e_RevenueAttributionSummaries_member                                                     smithy.SchemaExtensions
-	eRevenueShareAllocation                                                                  smithy.SchemaExtensions
-	eRevenueShareAllocation_Action                                                           smithy.SchemaExtensions
-	eRevenueShareAllocation_RevenueAttributionAllocationId                                   smithy.SchemaExtensions
-	eRevenueShareAllocation_EntityType                                                       smithy.SchemaExtensions
-	eRevenueShareAllocation_EntityIdentifier                                                 smithy.SchemaExtensions
-	eRevenueShareAllocation_CustomerAwsAccountId                                             smithy.SchemaExtensions
-	eRevenueShareAllocation_RevenueSharePercent                                              smithy.SchemaExtensions
-	eRevenueShareAllocation_EffectiveFrom                                                    smithy.SchemaExtensions
-	eRevenueShareAllocation_EffectiveUntil                                                   smithy.SchemaExtensions
-	eRevenueShareAllocation_Status                                                           smithy.SchemaExtensions
-	e_RevenueShareAllocationChangeList                                                       smithy.SchemaExtensions
-	e_RevenueShareAllocationChangeList_member                                                smithy.SchemaExtensions
-	e_RevenueSharePercent                                                                    smithy.SchemaExtensions
-	e_RevenueShareProductAccountCount                                                        smithy.SchemaExtensions
-	eRevenueShareProductAccountDetail                                                        smithy.SchemaExtensions
-	eRevenueShareProductAccountDetail_AccountType                                            smithy.SchemaExtensions
-	eRevenueShareProductAccountDetail_Count                                                  smithy.SchemaExtensions
-	eRevenueShareProductAccountDetail_AccountIds                                             smithy.SchemaExtensions
-	e_RevenueShareProductAccountDetailList                                                   smithy.SchemaExtensions
-	e_RevenueShareProductAccountDetailList_member                                            smithy.SchemaExtensions
-	eRevenueShareProductAccountEntry                                                         smithy.SchemaExtensions
-	eRevenueShareProductAccountEntry_AccountType                                             smithy.SchemaExtensions
-	eRevenueShareProductAccountEntry_AccountIds                                              smithy.SchemaExtensions
-	e_RevenueShareProductAccountEntryList                                                    smithy.SchemaExtensions
-	e_RevenueShareProductAccountEntryList_member                                             smithy.SchemaExtensions
-	e_RevenueShareProductAccountId                                                           smithy.SchemaExtensions
-	e_RevenueShareProductAccountIdList                                                       smithy.SchemaExtensions
-	e_RevenueShareProductAccountIdList_member                                                smithy.SchemaExtensions
-	eRevenueShareProductAccountSummary                                                       smithy.SchemaExtensions
-	eRevenueShareProductAccountSummary_AccountType                                           smithy.SchemaExtensions
-	eRevenueShareProductAccountSummary_Count                                                 smithy.SchemaExtensions
-	e_RevenueShareProductAccountSummaryList                                                  smithy.SchemaExtensions
-	e_RevenueShareProductAccountSummaryList_member                                           smithy.SchemaExtensions
-	eRevenueShareProductAccountType                                                          smithy.SchemaExtensions
-	eRevenueShareProductAccountType_DEPLOYMENT                                               smithy.SchemaExtensions
-	eRevenueShareProductAccountType_ORGANIZATION                                             smithy.SchemaExtensions
-	e_RevisionToken                                                                          smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_Reason                                                    smithy.SchemaExtensions
-	eServiceQuotaExceededExceptionReason                                                     smithy.SchemaExtensions
-	eServiceQuotaExceededExceptionReason_ATTRIBUTION_LIMIT_EXCEEDED                          smithy.SchemaExtensions
-	eServiceQuotaExceededExceptionReason_TAG_LIMIT_EXCEEDED                                  smithy.SchemaExtensions
-	eSortOrder                                                                               smithy.SchemaExtensions
-	eSortOrder_ASCENDING                                                                     smithy.SchemaExtensions
-	eSortOrder_DESCENDING                                                                    smithy.SchemaExtensions
-	eTag                                                                                     smithy.SchemaExtensions
-	eTag_Key                                                                                 smithy.SchemaExtensions
-	eTag_Value                                                                               smithy.SchemaExtensions
-	e_TagKey                                                                                 smithy.SchemaExtensions
-	e_TagKeyList                                                                             smithy.SchemaExtensions
-	e_TagKeyList_member                                                                      smithy.SchemaExtensions
-	e_TagList                                                                                smithy.SchemaExtensions
-	e_TagList_member                                                                         smithy.SchemaExtensions
-	e_TagValue                                                                               smithy.SchemaExtensions
-	eTenancyModel                                                                            smithy.SchemaExtensions
-	eTenancyModel_MULTI_TENANT                                                               smithy.SchemaExtensions
-	eTenancyModel_SINGLE_TENANT                                                              smithy.SchemaExtensions
-	eThrottlingException                                                                     smithy.SchemaExtensions
-	eThrottlingException_Message                                                             smithy.SchemaExtensions
-	eThrottlingException_ServiceCode                                                         smithy.SchemaExtensions
-	eThrottlingException_QuotaCode                                                           smithy.SchemaExtensions
-	eValidationException                                                                     smithy.SchemaExtensions
-	eValidationException_Message                                                             smithy.SchemaExtensions
-	eValidationException_Reason                                                              smithy.SchemaExtensions
-	eValidationException_FieldList                                                           smithy.SchemaExtensions
-	eValidationExceptionField                                                                smithy.SchemaExtensions
-	eValidationExceptionField_Name                                                           smithy.SchemaExtensions
-	eValidationExceptionField_Message                                                        smithy.SchemaExtensions
-	eValidationExceptionField_Code                                                           smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                                           smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                                    smithy.SchemaExtensions
-	eValidationExceptionReason                                                               smithy.SchemaExtensions
-	eValidationExceptionReason_REQUEST_VALIDATION_FAILED                                     smithy.SchemaExtensions
-	eValidationExceptionReason_BUSINESS_VALIDATION_FAILED                                    smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationInput                                            smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationInput_Catalog                                    smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier          smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationInput_ClientToken                                smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision            smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationInput_EffectiveFrom                              smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationInput_EffectiveUntil                             smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationInput_RevenueSharePercent                        smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput                                           smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId       smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier         smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput_EffectiveFrom                             smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput_EffectiveUntil                            smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent                       smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput_Status                                    smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput_CreatedDate                               smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput_LastModifiedDate                          smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision           smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision     smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareInput                                                      smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareInput_Catalog                                              smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareInput_ClientToken                                          smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareInput_Products                                             smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareInput_Tags                                                 smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareOutput                                                     smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareOutput_Id                                                  smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareOutput_Arn                                                 smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareOutput_Catalog                                             smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareOutput_Products                                            smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareOutput_CreatedDate                                         smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareOutput_LastModifiedDate                                    smithy.SchemaExtensions
-	eCreateMarketplaceRevenueShareOutput_Revision                                            smithy.SchemaExtensions
-	eCreateRevenueAttributionInput                                                           smithy.SchemaExtensions
-	eCreateRevenueAttributionInput_Catalog                                                   smithy.SchemaExtensions
-	eCreateRevenueAttributionInput_ClientToken                                               smithy.SchemaExtensions
-	eCreateRevenueAttributionInput_Name                                                      smithy.SchemaExtensions
-	eCreateRevenueAttributionInput_Description                                               smithy.SchemaExtensions
-	eCreateRevenueAttributionInput_TenancyModel                                              smithy.SchemaExtensions
-	eCreateRevenueAttributionInput_ProductIdentifier                                         smithy.SchemaExtensions
-	eCreateRevenueAttributionInput_Tags                                                      smithy.SchemaExtensions
-	eCreateRevenueAttributionInput_Context                                                   smithy.SchemaExtensions
-	eCreateRevenueAttributionOutput                                                          smithy.SchemaExtensions
-	eCreateRevenueAttributionOutput_Id                                                       smithy.SchemaExtensions
-	eCreateRevenueAttributionOutput_Arn                                                      smithy.SchemaExtensions
-	eCreateRevenueAttributionOutput_Name                                                     smithy.SchemaExtensions
-	eCreateRevenueAttributionOutput_Description                                              smithy.SchemaExtensions
-	eCreateRevenueAttributionOutput_TenancyModel                                             smithy.SchemaExtensions
-	eCreateRevenueAttributionOutput_MarketplaceProduct                                       smithy.SchemaExtensions
-	eCreateRevenueAttributionOutput_Revision                                                 smithy.SchemaExtensions
-	eCreateRevenueAttributionOutput_Context                                                  smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationInput                                               smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationInput_Catalog                                       smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier             smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId           smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision               smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput                                              smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId          smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier            smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput_EffectiveFrom                                smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput_EffectiveUntil                               smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput_RevenueSharePercent                          smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput_Status                                       smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput_CreatedDate                                  smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput_LastModifiedDate                             smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision              smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision        smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareInput                                                         smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareInput_Catalog                                                 smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareInput_Identifier                                              smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareInput_Revision                                                smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput                                                        smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_Id                                                     smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_Arn                                                    smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_Catalog                                                smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_Products                                               smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_CreatedDate                                            smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_LastModifiedDate                                       smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_Revision                                               smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_LatestRevision                                         smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_EffectiveFrom                                          smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_EffectiveUntil                                         smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_TotalActiveMarketplaceRevenueShareAllocationCount      smithy.SchemaExtensions
-	eGetMarketplaceRevenueShareOutput_TotalMarketplaceRevenueShareAllocationCount            smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationInput                                                    smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationInput_Catalog                                            smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationInput_RevenueAttributionIdentifier                       smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationInput_RevenueAttributionAllocationId                     smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationInput_RevenueAttributionRevision                         smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput                                                   smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_RevenueAttributionAllocationId                    smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_RevenueAttributionIdentifier                      smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_EntityType                                        smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_EntityIdentifier                                  smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_EntityName                                        smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_CustomerAwsAccountId                              smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_RevenueSharePercent                               smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_EffectiveFrom                                     smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_EffectiveUntil                                    smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_Status                                            smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_CreatedDate                                       smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_LastModifiedDate                                  smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_RevenueAttributionRevision                        smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationOutput_RevenueAttributionLatestRevision                  smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskInput                                               smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskInput_Catalog                                       smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier                  smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput                                              smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput_TaskId                                       smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput_Status                                       smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput_Catalog                                      smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn                        smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput_StartedAt                                    smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput_EndedAt                                      smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords     smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput_Description                                  smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput_RevenueAttributionLatestRevision             smithy.SchemaExtensions
-	eGetRevenueAttributionAllocationsTaskOutput_ErrorDetailList                              smithy.SchemaExtensions
-	eGetRevenueAttributionInput                                                              smithy.SchemaExtensions
-	eGetRevenueAttributionInput_Catalog                                                      smithy.SchemaExtensions
-	eGetRevenueAttributionInput_Identifier                                                   smithy.SchemaExtensions
-	eGetRevenueAttributionInput_Revision                                                     smithy.SchemaExtensions
-	eGetRevenueAttributionOutput                                                             smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_Arn                                                         smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_Id                                                          smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_Catalog                                                     smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_Name                                                        smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_Description                                                 smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_TenancyModel                                                smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_MarketplaceProduct                                          smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_CreatedDate                                                 smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_LastModifiedDate                                            smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_Revision                                                    smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_LatestRevision                                              smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_EffectiveFrom                                               smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_EffectiveUntil                                              smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_TotalActiveRevenueAttributionAllocationCount                smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_TotalRevenueAttributionAllocationCount                      smithy.SchemaExtensions
-	eGetRevenueAttributionOutput_Context                                                     smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput                                             smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_Catalog                                     smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareIdentifier           smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_StatusFilter                                smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_AfterEffectiveFrom                          smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveFrom                         smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_AfterEffectiveUntil                         smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveUntil                        smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_SortBy                                      smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_SortOrder                                   smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_MaxResults                                  smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_NextToken                                   smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareRevision             smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsOutput                                            smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsOutput_MarketplaceRevenueShareAllocationSummaries smithy.SchemaExtensions
-	eListMarketplaceRevenueShareAllocationsOutput_NextToken                                  smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput                                                       smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput_Catalog                                               smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput_Identifiers                                           smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput_ProductIds                                            smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput_ProductCodes                                          smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput_MaxResults                                            smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput_NextToken                                             smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput_SortBy                                                smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput_SortOrder                                             smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput_CreatedAfter                                          smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesInput_CreatedBefore                                         smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesOutput                                                      smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesOutput_MarketplaceRevenueShareSummaries                     smithy.SchemaExtensions
-	eListMarketplaceRevenueSharesOutput_NextToken                                            smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput                                                  smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_Catalog                                          smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_RevenueAttributionIdentifier                     smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_EntityTypeFilters                                smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_EntityIdentifierFilters                          smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_CustomerAwsAccountIdFilters                      smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_StatusFilter                                     smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_AfterEffectiveFrom                               smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_BeforeEffectiveFrom                              smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_AfterEffectiveUntil                              smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_BeforeEffectiveUntil                             smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_SortBy                                           smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_SortOrder                                        smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_RevenueAttributionRevision                       smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_MaxResults                                       smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsInput_NextToken                                        smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsOutput                                                 smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsOutput_RevenueAttributionAllocationSummaries           smithy.SchemaExtensions
-	eListRevenueAttributionAllocationsOutput_NextToken                                       smithy.SchemaExtensions
-	eListRevenueAttributionsInput                                                            smithy.SchemaExtensions
-	eListRevenueAttributionsInput_Catalog                                                    smithy.SchemaExtensions
-	eListRevenueAttributionsInput_Identifiers                                                smithy.SchemaExtensions
-	eListRevenueAttributionsInput_CreatedAfter                                               smithy.SchemaExtensions
-	eListRevenueAttributionsInput_CreatedBefore                                              smithy.SchemaExtensions
-	eListRevenueAttributionsInput_SortBy                                                     smithy.SchemaExtensions
-	eListRevenueAttributionsInput_SortOrder                                                  smithy.SchemaExtensions
-	eListRevenueAttributionsInput_MaxResults                                                 smithy.SchemaExtensions
-	eListRevenueAttributionsInput_NextToken                                                  smithy.SchemaExtensions
-	eListRevenueAttributionsInput_ContextFilters                                             smithy.SchemaExtensions
-	eListRevenueAttributionsOutput                                                           smithy.SchemaExtensions
-	eListRevenueAttributionsOutput_RevenueAttributionSummaries                               smithy.SchemaExtensions
-	eListRevenueAttributionsOutput_NextToken                                                 smithy.SchemaExtensions
-	eListTagsForResourceInput                                                                smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                                                    smithy.SchemaExtensions
-	eListTagsForResourceOutput                                                               smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                                                          smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskInput                                             smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskInput_Catalog                                     smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier                smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskInput_RevenueAttributionRevision                  smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskInput_RevenueShareAllocations                     smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskInput_ClientToken                                 smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskInput_Description                                 smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskOutput                                            smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskOutput_TaskId                                     smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskOutput_Status                                     smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskOutput_Catalog                                    smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn                      smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskOutput_StartedAt                                  smithy.SchemaExtensions
-	eStartRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords   smithy.SchemaExtensions
-	eTagResourceInput                                                                        smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                                                            smithy.SchemaExtensions
-	eTagResourceInput_tags                                                                   smithy.SchemaExtensions
-	eUntagResourceInput                                                                      smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                                                          smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                                                              smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationInput                                            smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationInput_Catalog                                    smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier          smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId        smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision            smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationInput_ClientToken                                smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationInput_RevenueSharePercent                        smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationInput_Status                                     smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput                                           smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId       smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier         smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput_EffectiveFrom                             smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput_EffectiveUntil                            smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent                       smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput_Status                                    smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput_CreatedDate                               smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput_LastModifiedDate                          smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision           smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision     smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareInput                                                      smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareInput_Catalog                                              smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareInput_Identifier                                           smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareInput_ClientToken                                          smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareInput_Revision                                             smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareInput_Products                                             smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareOutput                                                     smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareOutput_Id                                                  smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareOutput_Arn                                                 smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareOutput_Products                                            smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareOutput_LastModifiedDate                                    smithy.SchemaExtensions
-	eUpdateMarketplaceRevenueShareOutput_LatestRevision                                      smithy.SchemaExtensions
-	eUpdateRevenueAttributionInput                                                           smithy.SchemaExtensions
-	eUpdateRevenueAttributionInput_Catalog                                                   smithy.SchemaExtensions
-	eUpdateRevenueAttributionInput_Identifier                                                smithy.SchemaExtensions
-	eUpdateRevenueAttributionInput_ClientToken                                               smithy.SchemaExtensions
-	eUpdateRevenueAttributionInput_Description                                               smithy.SchemaExtensions
-	eUpdateRevenueAttributionInput_Revision                                                  smithy.SchemaExtensions
-	eUpdateRevenueAttributionInput_Context                                                   smithy.SchemaExtensions
-	eUpdateRevenueAttributionOutput                                                          smithy.SchemaExtensions
-	eUpdateRevenueAttributionOutput_Id                                                       smithy.SchemaExtensions
-	eUpdateRevenueAttributionOutput_Arn                                                      smithy.SchemaExtensions
-	eUpdateRevenueAttributionOutput_Description                                              smithy.SchemaExtensions
-	eUpdateRevenueAttributionOutput_LastModifiedDate                                         smithy.SchemaExtensions
-	eUpdateRevenueAttributionOutput_LatestRevision                                           smithy.SchemaExtensions
-	eUpdateRevenueAttributionOutput_Context                                                  smithy.SchemaExtensions
+const ns = "com.amazonaws.partnercentralrevenuemeasurement"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateMarketplaceRevenueShare                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CreateMarketplaceRevenueShare"}
-	iCreateMarketplaceRevenueShareAllocation       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CreateMarketplaceRevenueShareAllocation"}
-	iCreateRevenueAttribution                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CreateRevenueAttribution"}
-	iGetMarketplaceRevenueShare                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetMarketplaceRevenueShare"}
-	iGetMarketplaceRevenueShareAllocation          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetMarketplaceRevenueShareAllocation"}
-	iGetRevenueAttribution                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetRevenueAttribution"}
-	iGetRevenueAttributionAllocation               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetRevenueAttributionAllocation"}
-	iGetRevenueAttributionAllocationsTask          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetRevenueAttributionAllocationsTask"}
-	iListMarketplaceRevenueShareAllocations        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListMarketplaceRevenueShareAllocations"}
-	iListMarketplaceRevenueShares                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListMarketplaceRevenueShares"}
-	iListRevenueAttributionAllocations             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListRevenueAttributionAllocations"}
-	iListRevenueAttributions                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListRevenueAttributions"}
-	iListTagsForResource                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListTagsForResource"}
-	iStartRevenueAttributionAllocationsTask        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "StartRevenueAttributionAllocationsTask"}
-	iTagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "TagResource"}
-	iUntagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UntagResource"}
-	iUpdateMarketplaceRevenueShare                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UpdateMarketplaceRevenueShare"}
-	iUpdateMarketplaceRevenueShareAllocation       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UpdateMarketplaceRevenueShareAllocation"}
-	iUpdateRevenueAttribution                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UpdateRevenueAttribution"}
-	i_PartnerCentralRevenueMeasurement             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "PartnerCentralRevenueMeasurement"}
-	iAccessDeniedException                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "AccessDeniedException"}
-	iAccessDeniedExceptionReason                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "AccessDeniedExceptionReason"}
-	i_AllocationCount                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "AllocationCount"}
-	i_AllocationEffectiveDateString                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "AllocationEffectiveDateString"}
-	iAllocationStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "AllocationStatus"}
-	iAttributionSortBy                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "AttributionSortBy"}
-	iAttributionSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "AttributionSummary"}
-	iCatalogName                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CatalogName"}
-	i_ClientToken                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ClientToken"}
-	iConflictException                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ConflictException"}
-	iConflictExceptionReason                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ConflictExceptionReason"}
-	iContextFilter                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ContextFilter"}
-	i_ContextFilterList                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ContextFilterList"}
-	i_ContextFilterValueList                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ContextFilterValueList"}
-	i_ContextKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ContextKey"}
-	i_ContextValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ContextValue"}
-	i_CustomerAwsAccountId                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CustomerAwsAccountId"}
-	i_CustomerAwsAccountIdFilterList               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CustomerAwsAccountIdFilterList"}
-	i_EntityIdentifier                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "EntityIdentifier"}
-	i_EntityIdentifierFilterList                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "EntityIdentifierFilterList"}
-	iEntityType                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "EntityType"}
-	i_EntityTypeFilterList                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "EntityTypeFilterList"}
-	iFieldValidationCode                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "FieldValidationCode"}
-	iInternalServerException                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "InternalServerException"}
-	i_MarketplaceProductId                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceProductId"}
-	i_MarketplaceProductIdentifier                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceProductIdentifier"}
-	i_MarketplaceProductIdList                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceProductIdList"}
-	iMarketplaceProductSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceProductSummary"}
-	i_MarketplaceRevenueShareAllocationId          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareAllocationId"}
-	iMarketplaceRevenueShareAllocationSortField    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareAllocationSortField"}
-	iMarketplaceRevenueShareAllocationSummary      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareAllocationSummary"}
-	i_MarketplaceRevenueShareAllocationSummaryList = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareAllocationSummaryList"}
-	i_MarketplaceRevenueShareArn                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareArn"}
-	i_MarketplaceRevenueShareId                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareId"}
-	i_MarketplaceRevenueShareIdentifier            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareIdentifier"}
-	i_MarketplaceRevenueShareIdentifierList        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareIdentifierList"}
-	iMarketplaceRevenueShareProductDetail          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareProductDetail"}
-	i_MarketplaceRevenueShareProductDetailList     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareProductDetailList"}
-	iMarketplaceRevenueShareProductEntry           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareProductEntry"}
-	i_MarketplaceRevenueShareProductEntryList      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareProductEntryList"}
-	iMarketplaceRevenueShareProductSummary         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareProductSummary"}
-	i_MarketplaceRevenueShareProductSummaryList    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareProductSummaryList"}
-	iMarketplaceRevenueShareSortBy                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareSortBy"}
-	iMarketplaceRevenueShareSummary                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareSummary"}
-	i_MarketplaceRevenueShareSummaryList           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "MarketplaceRevenueShareSummaryList"}
-	i_NextToken                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "NextToken"}
-	i_ProductCode                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ProductCode"}
-	i_ProductCodeList                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ProductCodeList"}
-	i_ResourceARN                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ResourceARN"}
-	iResourceNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ResourceNotFoundException"}
-	iResourceNotFoundExceptionReason               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ResourceNotFoundExceptionReason"}
-	iRevenueAttributionAllocationAction            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionAllocationAction"}
-	iRevenueAttributionAllocationErrorCode         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionAllocationErrorCode"}
-	iRevenueAttributionAllocationErrorDetail       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionAllocationErrorDetail"}
-	i_RevenueAttributionAllocationErrorDetailList  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionAllocationErrorDetailList"}
-	i_RevenueAttributionAllocationId               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionAllocationId"}
-	iRevenueAttributionAllocationSortField         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionAllocationSortField"}
-	iRevenueAttributionAllocationSummary           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionAllocationSummary"}
-	i_RevenueAttributionAllocationSummaryList      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionAllocationSummaryList"}
-	i_RevenueAttributionAllocationTaskId           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionAllocationTaskId"}
-	iRevenueAttributionAllocationTaskStatus        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionAllocationTaskStatus"}
-	i_RevenueAttributionContext                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionContext"}
-	i_RevenueAttributionId                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionId"}
-	i_RevenueAttributionIdentifier                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionIdentifier"}
-	i_RevenueAttributionIdentifierList             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionIdentifierList"}
-	i_RevenueAttributionSummaries                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueAttributionSummaries"}
-	iRevenueShareAllocation                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareAllocation"}
-	i_RevenueShareAllocationChangeList             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareAllocationChangeList"}
-	i_RevenueSharePercent                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueSharePercent"}
-	i_RevenueShareProductAccountCount              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareProductAccountCount"}
-	iRevenueShareProductAccountDetail              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareProductAccountDetail"}
-	i_RevenueShareProductAccountDetailList         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareProductAccountDetailList"}
-	iRevenueShareProductAccountEntry               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareProductAccountEntry"}
-	i_RevenueShareProductAccountEntryList          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareProductAccountEntryList"}
-	i_RevenueShareProductAccountId                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareProductAccountId"}
-	i_RevenueShareProductAccountIdList             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareProductAccountIdList"}
-	iRevenueShareProductAccountSummary             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareProductAccountSummary"}
-	i_RevenueShareProductAccountSummaryList        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareProductAccountSummaryList"}
-	iRevenueShareProductAccountType                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevenueShareProductAccountType"}
-	i_RevisionToken                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "RevisionToken"}
-	iServiceQuotaExceededException                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ServiceQuotaExceededException"}
-	iServiceQuotaExceededExceptionReason           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ServiceQuotaExceededExceptionReason"}
-	iSortOrder                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "SortOrder"}
-	iTag                                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "Tag"}
-	i_TagKey                                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "TagKey"}
-	i_TagKeyList                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "TagKeyList"}
-	i_TagList                                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "TagList"}
-	i_TagValue                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "TagValue"}
-	iTenancyModel                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "TenancyModel"}
-	iThrottlingException                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ThrottlingException"}
-	iValidationException                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ValidationException"}
-	iValidationExceptionField                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ValidationExceptionReason"}
-	iCreateMarketplaceRevenueShareAllocationInput  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CreateMarketplaceRevenueShareAllocationInput"}
-	iCreateMarketplaceRevenueShareAllocationOutput = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CreateMarketplaceRevenueShareAllocationOutput"}
-	iCreateMarketplaceRevenueShareInput            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CreateMarketplaceRevenueShareInput"}
-	iCreateMarketplaceRevenueShareOutput           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CreateMarketplaceRevenueShareOutput"}
-	iCreateRevenueAttributionInput                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CreateRevenueAttributionInput"}
-	iCreateRevenueAttributionOutput                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "CreateRevenueAttributionOutput"}
-	iGetMarketplaceRevenueShareAllocationInput     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetMarketplaceRevenueShareAllocationInput"}
-	iGetMarketplaceRevenueShareAllocationOutput    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetMarketplaceRevenueShareAllocationOutput"}
-	iGetMarketplaceRevenueShareInput               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetMarketplaceRevenueShareInput"}
-	iGetMarketplaceRevenueShareOutput              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetMarketplaceRevenueShareOutput"}
-	iGetRevenueAttributionAllocationInput          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetRevenueAttributionAllocationInput"}
-	iGetRevenueAttributionAllocationOutput         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetRevenueAttributionAllocationOutput"}
-	iGetRevenueAttributionAllocationsTaskInput     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetRevenueAttributionAllocationsTaskInput"}
-	iGetRevenueAttributionAllocationsTaskOutput    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetRevenueAttributionAllocationsTaskOutput"}
-	iGetRevenueAttributionInput                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetRevenueAttributionInput"}
-	iGetRevenueAttributionOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "GetRevenueAttributionOutput"}
-	iListMarketplaceRevenueShareAllocationsInput   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListMarketplaceRevenueShareAllocationsInput"}
-	iListMarketplaceRevenueShareAllocationsOutput  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListMarketplaceRevenueShareAllocationsOutput"}
-	iListMarketplaceRevenueSharesInput             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListMarketplaceRevenueSharesInput"}
-	iListMarketplaceRevenueSharesOutput            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListMarketplaceRevenueSharesOutput"}
-	iListRevenueAttributionAllocationsInput        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListRevenueAttributionAllocationsInput"}
-	iListRevenueAttributionAllocationsOutput       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListRevenueAttributionAllocationsOutput"}
-	iListRevenueAttributionsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListRevenueAttributionsInput"}
-	iListRevenueAttributionsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListRevenueAttributionsOutput"}
-	iListTagsForResourceInput                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "ListTagsForResourceOutput"}
-	iStartRevenueAttributionAllocationsTaskInput   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "StartRevenueAttributionAllocationsTaskInput"}
-	iStartRevenueAttributionAllocationsTaskOutput  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "StartRevenueAttributionAllocationsTaskOutput"}
-	iTagResourceInput                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "TagResourceInput"}
-	iUntagResourceInput                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UntagResourceInput"}
-	iUpdateMarketplaceRevenueShareAllocationInput  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UpdateMarketplaceRevenueShareAllocationInput"}
-	iUpdateMarketplaceRevenueShareAllocationOutput = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UpdateMarketplaceRevenueShareAllocationOutput"}
-	iUpdateMarketplaceRevenueShareInput            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UpdateMarketplaceRevenueShareInput"}
-	iUpdateMarketplaceRevenueShareOutput           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UpdateMarketplaceRevenueShareOutput"}
-	iUpdateRevenueAttributionInput                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UpdateRevenueAttributionInput"}
-	iUpdateRevenueAttributionOutput                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralrevenuemeasurement", Name: "UpdateRevenueAttributionOutput"}
-	pString                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ekefO,
+	eNQoD,
+	evJdx,
+	e2y6a,
+	e9kjI,
+	e3Qwc,
+	ecdsY,
+	eLj4r,
+	ets3B,
+	e8sBB,
+	eNki5,
+	eYpmo,
+	eM9Sf,
+	ew9QL,
+	eTF9d,
+	edZFM,
+	eTODE,
+	euVEt,
+	engVE,
+	exSY3,
+	erhKV, exSnA, eSATV,
+	eL5m1, e7NMl,
+	eXivy,
+	ewFPx,
+	eaNdC, eilYV, ed8U8,
+	eRnqC, eKX23,
+	eijUU, enYww, eiR8A, e48Lf, eUdya, e4IVa, eqptM, eRtOt, eaWPy, eSXsU, eEO7a, eBZgM, ekqr1, e0xSn, eNszU,
+	eN7aN, ech4T, efRNB,
+	eMQq9,
+	erXRE, eNc7w, eQodh,
+	ee7bz, e4YTh, eJV2X, eCgni, ed9lO,
+	eGr1z, eGQmb, eN0cm,
+	ewUzS, eC8ej,
+	eTSiR, e1mK6,
+	eaoOx,
+	eIH7y,
+	eix2A,
+	eR5sP, earsX,
+	eplBA,
+	eI9JR, eWJGL,
+	eKOhj, ehyEO, eluHg,
+	eJyAR, ecxlE,
+	eevVV, euavX, eyNFb, eNJxW, eDwr5, eVB99, e4Wwx, efm5t, elPKS, eLBdw,
+	ew1MU, evx6u,
+	eIQd7,
+	ejTOk,
+	ePC6r, e7U2j,
+	e3m4r, eWjtC, eE3sc, elfPY,
+	eixwt,
+	eAUaV, ezDbh,
+	euEj2, eakS0, eQO4j, etTlA, e92Xw, e9teL, etX2A, eOhdj, eJjLX,
+	e46FT, edHuA,
+	eqKwj,
+	ej6s0,
+	e7AGu,
+	eeFdI, eRI8o,
+	eJbxH, eNhg8, evsYZ, ejVdd, eJb5w,
+	eRCZH, ewvKS,
+	eEQAn, eWod4, e0iqZ,
+	eH2nG, e4P6e,
+	efAPE, e8eD5, eVhrk, eL63i, eWdRT,
+	e36hq, ee7Sn,
+	e30LE, efPxd,
+	ejPXy, elgvv, eVf1R, egoVJ, ex5Vi, en3OK, epGik, esGbj, eHhTy, eQQpP, eRIMF, ea6zh,
+	eDaKg, eINOR,
+	eEW8R,
+	e5VXx,
+	eZzI4, evS6z,
+	eOvvl,
+	evunP, eYgrR, eaJTV,
+	e0P8m, e2K63,
+	eHChE, ewPr8, eU6Nh,
+	ebJqM, e32S8, et67W, e7RpP, ec0xh, eIZsl, ezPwH, eyDtV,
+	eI28v, euoiN, e9o7h, eKZdr, eGvIi, e5Mxq, eDSKf, edDlh, eXzOq, ewny8,
+	ecGrU, ecF8Y,
+	eHmu9,
+	eIDpT, e4Nmy,
+	eo5Qu, eNAp4, eAXeh, eI6Br, ePF2A, enJYR, eyaQQ, eG4au, e4u49, eLnhD, ewm3V,
+	ekguS, e9cIB,
+	eSIgb,
+	e32pt, eVKbn, eSoKC, eSkr3,
+	e3jzp, exFpF, edk7O,
+	ew5wk,
+	eQxlE,
+	ecT13, edUga,
+	ehZAx, eP3Jo,
+	esbLr, el4zG, e7uKN, eoaEl, ehlCU, eipgs, egLfj, eTUKn, eUqlm, eRZW0,
+	evxjg, edtFN,
+	e96X9,
+	efa5K,
+	e9TH2, eFv4z, eIW7Y, e4J8y,
+	e7ZFc, esQhf,
+	eXsTZ, e5hdu, eVyTH,
+	e7R0D, eTMxQ,
+	eatHo,
+	etZpV, e1COt,
+	enPv4, eIi9r, ecppW,
+	ec6YG, eyvnG,
+	eFmLh, eep6Y, eyaxc,
+	eeXYR,
+	e0a0b, eCqnO, egyed,
+	eVm8P, efqFH, e5ilg,
+	eUAS0, e3j2g, eDAXC,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eUfDq, elnN0, e9Bx4,
+	eOkKV, emGb8, eh3rv, esNRa,
+	eOfYK, ed9Ix, eD5fK, exS1L,
+	eaupK, eOabi, eDjRF, eo1ke,
+	ein10, efRly,
+	eKUWJ, e5cno, ehOBy,
+	eJy81, eL5Ds, ezTvt, eMnL2, eKbyB, exckp, e6TZi, e3FSA,
+	e1V3C, e6N9i, eBm4m, ebnPb, e4F8k, eA4sJ, e4PV7, e1AwR, eEpZU, eHxs9, earTR,
+	epCcT, eMU6o, ezuRz, ehhP0, eVc3X,
+	eFxCS, eQECM, elEDG, ee2t2, e8hLz, eXQkh, eUS0n, e3X2Z,
+	eFPTF, e7WQ3, evV1t, e8fmD, esxb5, e3MrP, eJ0m9, e7xxV, eez2t,
+	eLwMx, ejhyU, e5GlU, eQymo, eK4qV, e2HM1, eSujn, e7sRH, eD7ee,
+	eU2At, e0stm, ezGZ9, eYq6L, ealp4,
+	eX9nH, ejwHU, e7Z1n, ekkVk, eflIE, eCK11, eygaC, eNxm7, eBqTT, e27XK, eT1cU,
+	efJqt, eb8eQ, emCDK, eSiEw,
+	eTtBA, er6T0, egRp1, ek9i0, eiy9N, eh8Re, eaaVF, e2dYa, emukj, eeSGA, ePWu9, eBmvY, eCv8S,
+	e5Gfq, epmr4, ewb4g, ezuU2, ePwHH,
+	egqVO, enhtK, eY2bS, ea0mn, eUbnS, eufOI, eNVZQ, eMxwr, el07q, e2Edr, eUGPH, ePaST, eEXDx, emYEH, eV2KG,
+	e81ek, eHuGw, eNbPx,
+	eG2U7, ehTHo, epyCN, e1O5E, eTgdI, e8o92, e726H, efzwD, eEB8J, eHIiU, e05PZ,
+	eP1Ge, e2boS, e3NmI, eaAv5,
+	eU5Ld, ejD9H, exgWb, eqP52, ejaKX, eIzcm, eWm1d, ewpJF, eqcIc, evCmi, eivsU, eEzF4, eSxQB, eh6p2, eShH6, ena8T, e1qXN,
+	eBcVc, exYOi, eWku9, eQSfg, erUja, ehCeF, eSRHW, eQE7L, eqjqM, ewCE8, edHcH, eCaTJ, esPMm,
+	ecPCr, eaM9d, euP5G,
+	eYLGX, emu04, enc05, edjNt, eXGTN, ecW6X, eoGWv, efEuv, en4Ku, essX0, edn7C,
+	efzvw, eu1hq, exbII,
+	eALVb, esQyV, e0YV7, eHYjI, eBaOp, ermBU, eOnmS, eKxHZ, e8hH2, eNbRC, eUc59, eVWPQ, e7vYN, emUPK, eRljm, e3cur,
+	eQZYn, eZ00b, eI4xp,
+	esk5l, eMdPX, euFiK, ebz9d, euo3M, eNmmS, e5ULm, ev8td, eXEkz, eMdm8,
+	eFLFA, eBKg3, eBY18,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	e0oQu, eOYfs, eZIWH, eJvFh, eesWE, e1G0D, evxLL,
+	etmCQ, eKmtK, eP5Vw, eJzFu, ebbUC, eQKGH, eBeCD,
+	eC116, esAPj, eYvO8,
+	esgWv, era5Z, etH3x,
+	e4iws, essZO, eBSUO, e6cN0, eeOPi, eUCom, eQcxz, eY1Uk,
+	eLg8g, e7oyP, eOXzS, eq65X, ew2Aq, eD1ko, erCnD, eIVWO, ee461, ebFbG, e0Zui,
+	ea79K, ecqa8, e59Pe, eyf3P, eXm6e, eV2nx,
+	exTqR, eoDcd, eem8V, ee13P, eXDrc, e0RsD,
+	ez4YD, epE2j, e97i0, erA1G, esyKI, e0iAc, eJ7XD,
+	eYVp5, eBdZg, eCliS, e22v2, eBYEd, eU4qC, exFjC smithy.SchemaExtensions
+
+var ikefO = n("CreateMarketplaceRevenueShare")
+var iNQoD = n("CreateMarketplaceRevenueShareAllocation")
+var ivJdx = n("CreateRevenueAttribution")
+var i2y6a = n("GetMarketplaceRevenueShare")
+var i9kjI = n("GetMarketplaceRevenueShareAllocation")
+var i3Qwc = n("GetRevenueAttribution")
+var icdsY = n("GetRevenueAttributionAllocation")
+var iLj4r = n("GetRevenueAttributionAllocationsTask")
+var its3B = n("ListMarketplaceRevenueShareAllocations")
+var i8sBB = n("ListMarketplaceRevenueShares")
+var iNki5 = n("ListRevenueAttributionAllocations")
+var iYpmo = n("ListRevenueAttributions")
+var iM9Sf = n("ListTagsForResource")
+var iw9QL = n("StartRevenueAttributionAllocationsTask")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iTODE = n("UpdateMarketplaceRevenueShare")
+var iuVEt = n("UpdateMarketplaceRevenueShareAllocation")
+var ingVE = n("UpdateRevenueAttribution")
+var ixSY3 = n("PartnerCentralRevenueMeasurement")
+var irhKV = n("AccessDeniedException")
+var iL5m1 = n("AccessDeniedExceptionReason")
+var iXivy = n("AllocationCount")
+var iwFPx = n("AllocationEffectiveDateString")
+var iaNdC = n("AllocationStatus")
+var iRnqC = n("AttributionSortBy")
+var iijUU = n("AttributionSummary")
+var iN7aN = n("CatalogName")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var ie7bz = n("ConflictExceptionReason")
+var iGr1z = n("ContextFilter")
+var iwUzS = n("ContextFilterList")
+var iTSiR = n("ContextFilterValueList")
+var iaoOx = n("ContextKey")
+var iIH7y = n("ContextValue")
+var iix2A = n("CustomerAwsAccountId")
+var iR5sP = n("CustomerAwsAccountIdFilterList")
+var iplBA = n("EntityIdentifier")
+var iI9JR = n("EntityIdentifierFilterList")
+var iKOhj = n("EntityType")
+var iJyAR = n("EntityTypeFilterList")
+var ievVV = n("FieldValidationCode")
+var iw1MU = n("InternalServerException")
+var iIQd7 = n("MarketplaceProductId")
+var ijTOk = n("MarketplaceProductIdentifier")
+var iPC6r = n("MarketplaceProductIdList")
+var i3m4r = n("MarketplaceProductSummary")
+var iixwt = n("MarketplaceRevenueShareAllocationId")
+var iAUaV = n("MarketplaceRevenueShareAllocationSortField")
+var iuEj2 = n("MarketplaceRevenueShareAllocationSummary")
+var i46FT = n("MarketplaceRevenueShareAllocationSummaryList")
+var iqKwj = n("MarketplaceRevenueShareArn")
+var ij6s0 = n("MarketplaceRevenueShareId")
+var i7AGu = n("MarketplaceRevenueShareIdentifier")
+var ieFdI = n("MarketplaceRevenueShareIdentifierList")
+var iJbxH = n("MarketplaceRevenueShareProductDetail")
+var iRCZH = n("MarketplaceRevenueShareProductDetailList")
+var iEQAn = n("MarketplaceRevenueShareProductEntry")
+var iH2nG = n("MarketplaceRevenueShareProductEntryList")
+var ifAPE = n("MarketplaceRevenueShareProductSummary")
+var i36hq = n("MarketplaceRevenueShareProductSummaryList")
+var i30LE = n("MarketplaceRevenueShareSortBy")
+var ijPXy = n("MarketplaceRevenueShareSummary")
+var iDaKg = n("MarketplaceRevenueShareSummaryList")
+var iEW8R = n("NextToken")
+var i5VXx = n("ProductCode")
+var iZzI4 = n("ProductCodeList")
+var iOvvl = n("ResourceARN")
+var ivunP = n("ResourceNotFoundException")
+var i0P8m = n("ResourceNotFoundExceptionReason")
+var iHChE = n("RevenueAttributionAllocationAction")
+var ibJqM = n("RevenueAttributionAllocationErrorCode")
+var iI28v = n("RevenueAttributionAllocationErrorDetail")
+var icGrU = n("RevenueAttributionAllocationErrorDetailList")
+var iHmu9 = n("RevenueAttributionAllocationId")
+var iIDpT = n("RevenueAttributionAllocationSortField")
+var io5Qu = n("RevenueAttributionAllocationSummary")
+var ikguS = n("RevenueAttributionAllocationSummaryList")
+var iSIgb = n("RevenueAttributionAllocationTaskId")
+var i32pt = n("RevenueAttributionAllocationTaskStatus")
+var i3jzp = n("RevenueAttributionContext")
+var iw5wk = n("RevenueAttributionId")
+var iQxlE = n("RevenueAttributionIdentifier")
+var icT13 = n("RevenueAttributionIdentifierList")
+var ihZAx = n("RevenueAttributionSummaries")
+var isbLr = n("RevenueShareAllocation")
+var ivxjg = n("RevenueShareAllocationChangeList")
+var i96X9 = n("RevenueSharePercent")
+var ifa5K = n("RevenueShareProductAccountCount")
+var i9TH2 = n("RevenueShareProductAccountDetail")
+var i7ZFc = n("RevenueShareProductAccountDetailList")
+var iXsTZ = n("RevenueShareProductAccountEntry")
+var i7R0D = n("RevenueShareProductAccountEntryList")
+var iatHo = n("RevenueShareProductAccountId")
+var itZpV = n("RevenueShareProductAccountIdList")
+var inPv4 = n("RevenueShareProductAccountSummary")
+var ic6YG = n("RevenueShareProductAccountSummaryList")
+var iFmLh = n("RevenueShareProductAccountType")
+var ieXYR = n("RevisionToken")
+var i0a0b = n("ServiceQuotaExceededException")
+var iVm8P = n("ServiceQuotaExceededExceptionReason")
+var iUAS0 = n("SortOrder")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iUfDq = n("TenancyModel")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iJy81 = n("CreateMarketplaceRevenueShareAllocationInput")
+var i1V3C = n("CreateMarketplaceRevenueShareAllocationOutput")
+var ipCcT = n("CreateMarketplaceRevenueShareInput")
+var iFxCS = n("CreateMarketplaceRevenueShareOutput")
+var iFPTF = n("CreateRevenueAttributionInput")
+var iLwMx = n("CreateRevenueAttributionOutput")
+var iU2At = n("GetMarketplaceRevenueShareAllocationInput")
+var iX9nH = n("GetMarketplaceRevenueShareAllocationOutput")
+var ifJqt = n("GetMarketplaceRevenueShareInput")
+var iTtBA = n("GetMarketplaceRevenueShareOutput")
+var i5Gfq = n("GetRevenueAttributionAllocationInput")
+var igqVO = n("GetRevenueAttributionAllocationOutput")
+var i81ek = n("GetRevenueAttributionAllocationsTaskInput")
+var iG2U7 = n("GetRevenueAttributionAllocationsTaskOutput")
+var iP1Ge = n("GetRevenueAttributionInput")
+var iU5Ld = n("GetRevenueAttributionOutput")
+var iBcVc = n("ListMarketplaceRevenueShareAllocationsInput")
+var icPCr = n("ListMarketplaceRevenueShareAllocationsOutput")
+var iYLGX = n("ListMarketplaceRevenueSharesInput")
+var ifzvw = n("ListMarketplaceRevenueSharesOutput")
+var iALVb = n("ListRevenueAttributionAllocationsInput")
+var iQZYn = n("ListRevenueAttributionAllocationsOutput")
+var isk5l = n("ListRevenueAttributionsInput")
+var iFLFA = n("ListRevenueAttributionsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var i0oQu = n("StartRevenueAttributionAllocationsTaskInput")
+var itmCQ = n("StartRevenueAttributionAllocationsTaskOutput")
+var iC116 = n("TagResourceInput")
+var isgWv = n("UntagResourceInput")
+var i4iws = n("UpdateMarketplaceRevenueShareAllocationInput")
+var iLg8g = n("UpdateMarketplaceRevenueShareAllocationOutput")
+var ia79K = n("UpdateMarketplaceRevenueShareInput")
+var ixTqR = n("UpdateMarketplaceRevenueShareOutput")
+var iz4YD = n("UpdateRevenueAttributionInput")
+var iYVp5 = n("UpdateRevenueAttributionOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateMarketplaceRevenueShare",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateMarketplaceRevenueShareAllocation",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateRevenueAttribution",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetMarketplaceRevenueShare",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetMarketplaceRevenueShareAllocation",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetRevenueAttribution",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetRevenueAttributionAllocation",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetRevenueAttributionAllocationsTask",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListMarketplaceRevenueShareAllocations",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListMarketplaceRevenueShares",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListRevenueAttributionAllocations",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListRevenueAttributions",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListTagsForResource",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StartRevenueAttributionAllocationsTask",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/TagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UntagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateMarketplaceRevenueShare",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateMarketplaceRevenueShareAllocation",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateRevenueAttribution",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message, &sAccessDeniedException_Reason}}
-var mAccessDeniedExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedExceptionReason_ACCESS_DENIED}}
-var mAllocationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAllocationStatus_ACTIVE, &sAllocationStatus_INACTIVE}}
-var mAttributionSortBy = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributionSortBy_LAST_MODIFIED_DATE}}
-var mAttributionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributionSummary_Arn, &sAttributionSummary_Id, &sAttributionSummary_Catalog, &sAttributionSummary_Name, &sAttributionSummary_TenancyModel, &sAttributionSummary_MarketplaceProduct, &sAttributionSummary_CreatedDate, &sAttributionSummary_LastModifiedDate, &sAttributionSummary_LatestRevision, &sAttributionSummary_EffectiveFrom, &sAttributionSummary_EffectiveUntil, &sAttributionSummary_TotalActiveRevenueAttributionAllocationCount, &sAttributionSummary_TotalRevenueAttributionAllocationCount, &sAttributionSummary_Context}, Hash: &hAttributionSummary}
-var mCatalogName = smithy.SchemaMembers{List: []*smithy.Schema{&sCatalogName_AWS, &sCatalogName_SANDBOX}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_Reason}}
-var mConflictExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictExceptionReason_CONFLICT_CLIENT_TOKEN, &sConflictExceptionReason_CONCURRENT_MODIFICATION, &sConflictExceptionReason_RESOURCE_ALREADY_EXISTS, &sConflictExceptionReason_REVISION_MISMATCH}}
-var mContextFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sContextFilter_Key, &sContextFilter_Values}}
-var m_ContextFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContextFilterList_member}}
-var m_ContextFilterValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContextFilterValueList_member}}
-var m_CustomerAwsAccountIdFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomerAwsAccountIdFilterList_member}}
-var m_EntityIdentifierFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityIdentifierFilterList_member}}
-var mEntityType = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityType_OFFER, &sEntityType_OPPORTUNITY}}
-var m_EntityTypeFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityTypeFilterList_member}}
-var mFieldValidationCode = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldValidationCode_REQUIRED_FIELD_MISSING, &sFieldValidationCode_DUPLICATE_VALUE, &sFieldValidationCode_INVALID_VALUE, &sFieldValidationCode_INVALID_STRING_FORMAT, &sFieldValidationCode_TOO_MANY_VALUES, &sFieldValidationCode_ACTION_NOT_PERMITTED, &sFieldValidationCode_INVALID_ENUM_VALUE, &sFieldValidationCode_INVALID_NUMBER_FORMAT, &sFieldValidationCode_INVALID_STRING_LENGTH}, Hash: &hFieldValidationCode}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var m_MarketplaceProductIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MarketplaceProductIdList_member}}
-var mMarketplaceProductSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketplaceProductSummary_ProductId, &sMarketplaceProductSummary_ProductCode, &sMarketplaceProductSummary_ProductName}}
-var mMarketplaceRevenueShareAllocationSortField = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketplaceRevenueShareAllocationSortField_EFFECTIVE_FROM}}
-var mMarketplaceRevenueShareAllocationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareAllocationId, &sMarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareIdentifier, &sMarketplaceRevenueShareAllocationSummary_EffectiveFrom, &sMarketplaceRevenueShareAllocationSummary_EffectiveUntil, &sMarketplaceRevenueShareAllocationSummary_RevenueSharePercent, &sMarketplaceRevenueShareAllocationSummary_Status, &sMarketplaceRevenueShareAllocationSummary_CreatedDate, &sMarketplaceRevenueShareAllocationSummary_LastModifiedDate}}
-var m_MarketplaceRevenueShareAllocationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MarketplaceRevenueShareAllocationSummaryList_member}}
-var m_MarketplaceRevenueShareIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MarketplaceRevenueShareIdentifierList_member}}
-var mMarketplaceRevenueShareProductDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketplaceRevenueShareProductDetail_ProductId, &sMarketplaceRevenueShareProductDetail_ProductCode, &sMarketplaceRevenueShareProductDetail_ProductName, &sMarketplaceRevenueShareProductDetail_Accounts}}
-var m_MarketplaceRevenueShareProductDetailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MarketplaceRevenueShareProductDetailList_member}}
-var mMarketplaceRevenueShareProductEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketplaceRevenueShareProductEntry_ProductId, &sMarketplaceRevenueShareProductEntry_Accounts}}
-var m_MarketplaceRevenueShareProductEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MarketplaceRevenueShareProductEntryList_member}}
-var mMarketplaceRevenueShareProductSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketplaceRevenueShareProductSummary_ProductId, &sMarketplaceRevenueShareProductSummary_ProductCode, &sMarketplaceRevenueShareProductSummary_ProductName, &sMarketplaceRevenueShareProductSummary_Accounts}}
-var m_MarketplaceRevenueShareProductSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MarketplaceRevenueShareProductSummaryList_member}}
-var mMarketplaceRevenueShareSortBy = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketplaceRevenueShareSortBy_LAST_MODIFIED_DATE}}
-var mMarketplaceRevenueShareSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketplaceRevenueShareSummary_Id, &sMarketplaceRevenueShareSummary_Arn, &sMarketplaceRevenueShareSummary_Catalog, &sMarketplaceRevenueShareSummary_Products, &sMarketplaceRevenueShareSummary_CreatedDate, &sMarketplaceRevenueShareSummary_LastModifiedDate, &sMarketplaceRevenueShareSummary_LatestRevision, &sMarketplaceRevenueShareSummary_EffectiveFrom, &sMarketplaceRevenueShareSummary_EffectiveUntil, &sMarketplaceRevenueShareSummary_TotalActiveMarketplaceRevenueShareAllocationCount, &sMarketplaceRevenueShareSummary_TotalMarketplaceRevenueShareAllocationCount}, Hash: &hMarketplaceRevenueShareSummary}
-var m_MarketplaceRevenueShareSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MarketplaceRevenueShareSummaryList_member}}
-var m_ProductCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProductCodeList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_Reason}}
-var mResourceNotFoundExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundExceptionReason_RESOURCE_NOT_FOUND}}
-var mRevenueAttributionAllocationAction = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueAttributionAllocationAction_CREATE, &sRevenueAttributionAllocationAction_UPDATE}}
-var mRevenueAttributionAllocationErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueAttributionAllocationErrorCode_ALLOCATION_CAP_EXCEEDED, &sRevenueAttributionAllocationErrorCode_RESOURCE_NOT_FOUND, &sRevenueAttributionAllocationErrorCode_IMMUTABLE_ALLOCATION, &sRevenueAttributionAllocationErrorCode_ACCESS_DENIED, &sRevenueAttributionAllocationErrorCode_INVALID_VALUE, &sRevenueAttributionAllocationErrorCode_CONCURRENT_MODIFICATION, &sRevenueAttributionAllocationErrorCode_INTERNAL_ERROR}}
-var mRevenueAttributionAllocationErrorDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueAttributionAllocationErrorDetail_RevenueAttributionAllocationId, &sRevenueAttributionAllocationErrorDetail_EntityType, &sRevenueAttributionAllocationErrorDetail_EntityId, &sRevenueAttributionAllocationErrorDetail_CustomerAwsAccountId, &sRevenueAttributionAllocationErrorDetail_EffectiveFrom, &sRevenueAttributionAllocationErrorDetail_EffectiveUntil, &sRevenueAttributionAllocationErrorDetail_Action, &sRevenueAttributionAllocationErrorDetail_ErrorCode, &sRevenueAttributionAllocationErrorDetail_ErrorMessage}, Hash: &hRevenueAttributionAllocationErrorDetail}
-var m_RevenueAttributionAllocationErrorDetailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueAttributionAllocationErrorDetailList_member}}
-var mRevenueAttributionAllocationSortField = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueAttributionAllocationSortField_EFFECTIVE_FROM}}
-var mRevenueAttributionAllocationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueAttributionAllocationSummary_RevenueAttributionAllocationId, &sRevenueAttributionAllocationSummary_RevenueAttributionIdentifier, &sRevenueAttributionAllocationSummary_EntityType, &sRevenueAttributionAllocationSummary_EntityIdentifier, &sRevenueAttributionAllocationSummary_EntityName, &sRevenueAttributionAllocationSummary_CustomerAwsAccountId, &sRevenueAttributionAllocationSummary_RevenueSharePercent, &sRevenueAttributionAllocationSummary_EffectiveFrom, &sRevenueAttributionAllocationSummary_EffectiveUntil, &sRevenueAttributionAllocationSummary_Status}, Hash: &hRevenueAttributionAllocationSummary}
-var m_RevenueAttributionAllocationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueAttributionAllocationSummaryList_member}}
-var mRevenueAttributionAllocationTaskStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueAttributionAllocationTaskStatus_IN_PROGRESS, &sRevenueAttributionAllocationTaskStatus_COMPLETE, &sRevenueAttributionAllocationTaskStatus_FAILED}}
-var m_RevenueAttributionContext = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueAttributionContext_key, &s_RevenueAttributionContext_value}}
-var m_RevenueAttributionIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueAttributionIdentifierList_member}}
-var m_RevenueAttributionSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueAttributionSummaries_member}}
-var mRevenueShareAllocation = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueShareAllocation_Action, &sRevenueShareAllocation_RevenueAttributionAllocationId, &sRevenueShareAllocation_EntityType, &sRevenueShareAllocation_EntityIdentifier, &sRevenueShareAllocation_CustomerAwsAccountId, &sRevenueShareAllocation_RevenueSharePercent, &sRevenueShareAllocation_EffectiveFrom, &sRevenueShareAllocation_EffectiveUntil, &sRevenueShareAllocation_Status}, Hash: &hRevenueShareAllocation}
-var m_RevenueShareAllocationChangeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueShareAllocationChangeList_member}}
-var mRevenueShareProductAccountDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueShareProductAccountDetail_AccountType, &sRevenueShareProductAccountDetail_Count, &sRevenueShareProductAccountDetail_AccountIds}}
-var m_RevenueShareProductAccountDetailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueShareProductAccountDetailList_member}}
-var mRevenueShareProductAccountEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueShareProductAccountEntry_AccountType, &sRevenueShareProductAccountEntry_AccountIds}}
-var m_RevenueShareProductAccountEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueShareProductAccountEntryList_member}}
-var m_RevenueShareProductAccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueShareProductAccountIdList_member}}
-var mRevenueShareProductAccountSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueShareProductAccountSummary_AccountType, &sRevenueShareProductAccountSummary_Count}}
-var m_RevenueShareProductAccountSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueShareProductAccountSummaryList_member}}
-var mRevenueShareProductAccountType = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueShareProductAccountType_DEPLOYMENT, &sRevenueShareProductAccountType_ORGANIZATION}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_Reason}}
-var mServiceQuotaExceededExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededExceptionReason_ATTRIBUTION_LIMIT_EXCEEDED, &sServiceQuotaExceededExceptionReason_TAG_LIMIT_EXCEEDED}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASCENDING, &sSortOrder_DESCENDING}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTenancyModel = smithy.SchemaMembers{List: []*smithy.Schema{&sTenancyModel_MULTI_TENANT, &sTenancyModel_SINGLE_TENANT}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_ServiceCode, &sThrottlingException_QuotaCode}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason, &sValidationException_FieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_Name, &sValidationExceptionField_Message, &sValidationExceptionField_Code}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_REQUEST_VALIDATION_FAILED, &sValidationExceptionReason_BUSINESS_VALIDATION_FAILED}}
-var mCreateMarketplaceRevenueShareAllocationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMarketplaceRevenueShareAllocationInput_Catalog, &sCreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier, &sCreateMarketplaceRevenueShareAllocationInput_ClientToken, &sCreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision, &sCreateMarketplaceRevenueShareAllocationInput_EffectiveFrom, &sCreateMarketplaceRevenueShareAllocationInput_EffectiveUntil, &sCreateMarketplaceRevenueShareAllocationInput_RevenueSharePercent}}
-var mCreateMarketplaceRevenueShareAllocationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId, &sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier, &sCreateMarketplaceRevenueShareAllocationOutput_EffectiveFrom, &sCreateMarketplaceRevenueShareAllocationOutput_EffectiveUntil, &sCreateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent, &sCreateMarketplaceRevenueShareAllocationOutput_Status, &sCreateMarketplaceRevenueShareAllocationOutput_CreatedDate, &sCreateMarketplaceRevenueShareAllocationOutput_LastModifiedDate, &sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision, &sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision}, Hash: &hCreateMarketplaceRevenueShareAllocationOutput}
-var mCreateMarketplaceRevenueShareInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMarketplaceRevenueShareInput_Catalog, &sCreateMarketplaceRevenueShareInput_ClientToken, &sCreateMarketplaceRevenueShareInput_Products, &sCreateMarketplaceRevenueShareInput_Tags}}
-var mCreateMarketplaceRevenueShareOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMarketplaceRevenueShareOutput_Id, &sCreateMarketplaceRevenueShareOutput_Arn, &sCreateMarketplaceRevenueShareOutput_Catalog, &sCreateMarketplaceRevenueShareOutput_Products, &sCreateMarketplaceRevenueShareOutput_CreatedDate, &sCreateMarketplaceRevenueShareOutput_LastModifiedDate, &sCreateMarketplaceRevenueShareOutput_Revision}}
-var mCreateRevenueAttributionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRevenueAttributionInput_Catalog, &sCreateRevenueAttributionInput_ClientToken, &sCreateRevenueAttributionInput_Name, &sCreateRevenueAttributionInput_Description, &sCreateRevenueAttributionInput_TenancyModel, &sCreateRevenueAttributionInput_ProductIdentifier, &sCreateRevenueAttributionInput_Tags, &sCreateRevenueAttributionInput_Context}}
-var mCreateRevenueAttributionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRevenueAttributionOutput_Id, &sCreateRevenueAttributionOutput_Arn, &sCreateRevenueAttributionOutput_Name, &sCreateRevenueAttributionOutput_Description, &sCreateRevenueAttributionOutput_TenancyModel, &sCreateRevenueAttributionOutput_MarketplaceProduct, &sCreateRevenueAttributionOutput_Revision, &sCreateRevenueAttributionOutput_Context}}
-var mGetMarketplaceRevenueShareAllocationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMarketplaceRevenueShareAllocationInput_Catalog, &sGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier, &sGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId, &sGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision}}
-var mGetMarketplaceRevenueShareAllocationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId, &sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier, &sGetMarketplaceRevenueShareAllocationOutput_EffectiveFrom, &sGetMarketplaceRevenueShareAllocationOutput_EffectiveUntil, &sGetMarketplaceRevenueShareAllocationOutput_RevenueSharePercent, &sGetMarketplaceRevenueShareAllocationOutput_Status, &sGetMarketplaceRevenueShareAllocationOutput_CreatedDate, &sGetMarketplaceRevenueShareAllocationOutput_LastModifiedDate, &sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision, &sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision}, Hash: &hGetMarketplaceRevenueShareAllocationOutput}
-var mGetMarketplaceRevenueShareInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMarketplaceRevenueShareInput_Catalog, &sGetMarketplaceRevenueShareInput_Identifier, &sGetMarketplaceRevenueShareInput_Revision}}
-var mGetMarketplaceRevenueShareOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMarketplaceRevenueShareOutput_Id, &sGetMarketplaceRevenueShareOutput_Arn, &sGetMarketplaceRevenueShareOutput_Catalog, &sGetMarketplaceRevenueShareOutput_Products, &sGetMarketplaceRevenueShareOutput_CreatedDate, &sGetMarketplaceRevenueShareOutput_LastModifiedDate, &sGetMarketplaceRevenueShareOutput_Revision, &sGetMarketplaceRevenueShareOutput_LatestRevision, &sGetMarketplaceRevenueShareOutput_EffectiveFrom, &sGetMarketplaceRevenueShareOutput_EffectiveUntil, &sGetMarketplaceRevenueShareOutput_TotalActiveMarketplaceRevenueShareAllocationCount, &sGetMarketplaceRevenueShareOutput_TotalMarketplaceRevenueShareAllocationCount}, Hash: &hGetMarketplaceRevenueShareOutput}
-var mGetRevenueAttributionAllocationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevenueAttributionAllocationInput_Catalog, &sGetRevenueAttributionAllocationInput_RevenueAttributionIdentifier, &sGetRevenueAttributionAllocationInput_RevenueAttributionAllocationId, &sGetRevenueAttributionAllocationInput_RevenueAttributionRevision}}
-var mGetRevenueAttributionAllocationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevenueAttributionAllocationOutput_RevenueAttributionAllocationId, &sGetRevenueAttributionAllocationOutput_RevenueAttributionIdentifier, &sGetRevenueAttributionAllocationOutput_EntityType, &sGetRevenueAttributionAllocationOutput_EntityIdentifier, &sGetRevenueAttributionAllocationOutput_EntityName, &sGetRevenueAttributionAllocationOutput_CustomerAwsAccountId, &sGetRevenueAttributionAllocationOutput_RevenueSharePercent, &sGetRevenueAttributionAllocationOutput_EffectiveFrom, &sGetRevenueAttributionAllocationOutput_EffectiveUntil, &sGetRevenueAttributionAllocationOutput_Status, &sGetRevenueAttributionAllocationOutput_CreatedDate, &sGetRevenueAttributionAllocationOutput_LastModifiedDate, &sGetRevenueAttributionAllocationOutput_RevenueAttributionRevision, &sGetRevenueAttributionAllocationOutput_RevenueAttributionLatestRevision}, Hash: &hGetRevenueAttributionAllocationOutput}
-var mGetRevenueAttributionAllocationsTaskInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevenueAttributionAllocationsTaskInput_Catalog, &sGetRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier}}
-var mGetRevenueAttributionAllocationsTaskOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevenueAttributionAllocationsTaskOutput_TaskId, &sGetRevenueAttributionAllocationsTaskOutput_Status, &sGetRevenueAttributionAllocationsTaskOutput_Catalog, &sGetRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn, &sGetRevenueAttributionAllocationsTaskOutput_StartedAt, &sGetRevenueAttributionAllocationsTaskOutput_EndedAt, &sGetRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords, &sGetRevenueAttributionAllocationsTaskOutput_Description, &sGetRevenueAttributionAllocationsTaskOutput_RevenueAttributionLatestRevision, &sGetRevenueAttributionAllocationsTaskOutput_ErrorDetailList}, Hash: &hGetRevenueAttributionAllocationsTaskOutput}
-var mGetRevenueAttributionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevenueAttributionInput_Catalog, &sGetRevenueAttributionInput_Identifier, &sGetRevenueAttributionInput_Revision}}
-var mGetRevenueAttributionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevenueAttributionOutput_Arn, &sGetRevenueAttributionOutput_Id, &sGetRevenueAttributionOutput_Catalog, &sGetRevenueAttributionOutput_Name, &sGetRevenueAttributionOutput_Description, &sGetRevenueAttributionOutput_TenancyModel, &sGetRevenueAttributionOutput_MarketplaceProduct, &sGetRevenueAttributionOutput_CreatedDate, &sGetRevenueAttributionOutput_LastModifiedDate, &sGetRevenueAttributionOutput_Revision, &sGetRevenueAttributionOutput_LatestRevision, &sGetRevenueAttributionOutput_EffectiveFrom, &sGetRevenueAttributionOutput_EffectiveUntil, &sGetRevenueAttributionOutput_TotalActiveRevenueAttributionAllocationCount, &sGetRevenueAttributionOutput_TotalRevenueAttributionAllocationCount, &sGetRevenueAttributionOutput_Context}, Hash: &hGetRevenueAttributionOutput}
-var mListMarketplaceRevenueShareAllocationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMarketplaceRevenueShareAllocationsInput_Catalog, &sListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareIdentifier, &sListMarketplaceRevenueShareAllocationsInput_StatusFilter, &sListMarketplaceRevenueShareAllocationsInput_AfterEffectiveFrom, &sListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveFrom, &sListMarketplaceRevenueShareAllocationsInput_AfterEffectiveUntil, &sListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveUntil, &sListMarketplaceRevenueShareAllocationsInput_SortBy, &sListMarketplaceRevenueShareAllocationsInput_SortOrder, &sListMarketplaceRevenueShareAllocationsInput_MaxResults, &sListMarketplaceRevenueShareAllocationsInput_NextToken, &sListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareRevision}, Hash: &hListMarketplaceRevenueShareAllocationsInput}
-var mListMarketplaceRevenueShareAllocationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMarketplaceRevenueShareAllocationsOutput_MarketplaceRevenueShareAllocationSummaries, &sListMarketplaceRevenueShareAllocationsOutput_NextToken}}
-var mListMarketplaceRevenueSharesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMarketplaceRevenueSharesInput_Catalog, &sListMarketplaceRevenueSharesInput_Identifiers, &sListMarketplaceRevenueSharesInput_ProductIds, &sListMarketplaceRevenueSharesInput_ProductCodes, &sListMarketplaceRevenueSharesInput_MaxResults, &sListMarketplaceRevenueSharesInput_NextToken, &sListMarketplaceRevenueSharesInput_SortBy, &sListMarketplaceRevenueSharesInput_SortOrder, &sListMarketplaceRevenueSharesInput_CreatedAfter, &sListMarketplaceRevenueSharesInput_CreatedBefore}, Hash: &hListMarketplaceRevenueSharesInput}
-var mListMarketplaceRevenueSharesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMarketplaceRevenueSharesOutput_MarketplaceRevenueShareSummaries, &sListMarketplaceRevenueSharesOutput_NextToken}}
-var mListRevenueAttributionAllocationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRevenueAttributionAllocationsInput_Catalog, &sListRevenueAttributionAllocationsInput_RevenueAttributionIdentifier, &sListRevenueAttributionAllocationsInput_EntityTypeFilters, &sListRevenueAttributionAllocationsInput_EntityIdentifierFilters, &sListRevenueAttributionAllocationsInput_CustomerAwsAccountIdFilters, &sListRevenueAttributionAllocationsInput_StatusFilter, &sListRevenueAttributionAllocationsInput_AfterEffectiveFrom, &sListRevenueAttributionAllocationsInput_BeforeEffectiveFrom, &sListRevenueAttributionAllocationsInput_AfterEffectiveUntil, &sListRevenueAttributionAllocationsInput_BeforeEffectiveUntil, &sListRevenueAttributionAllocationsInput_SortBy, &sListRevenueAttributionAllocationsInput_SortOrder, &sListRevenueAttributionAllocationsInput_RevenueAttributionRevision, &sListRevenueAttributionAllocationsInput_MaxResults, &sListRevenueAttributionAllocationsInput_NextToken}, Hash: &hListRevenueAttributionAllocationsInput}
-var mListRevenueAttributionAllocationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRevenueAttributionAllocationsOutput_RevenueAttributionAllocationSummaries, &sListRevenueAttributionAllocationsOutput_NextToken}}
-var mListRevenueAttributionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRevenueAttributionsInput_Catalog, &sListRevenueAttributionsInput_Identifiers, &sListRevenueAttributionsInput_CreatedAfter, &sListRevenueAttributionsInput_CreatedBefore, &sListRevenueAttributionsInput_SortBy, &sListRevenueAttributionsInput_SortOrder, &sListRevenueAttributionsInput_MaxResults, &sListRevenueAttributionsInput_NextToken, &sListRevenueAttributionsInput_ContextFilters}, Hash: &hListRevenueAttributionsInput}
-var mListRevenueAttributionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRevenueAttributionsOutput_RevenueAttributionSummaries, &sListRevenueAttributionsOutput_NextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mStartRevenueAttributionAllocationsTaskInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRevenueAttributionAllocationsTaskInput_Catalog, &sStartRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier, &sStartRevenueAttributionAllocationsTaskInput_RevenueAttributionRevision, &sStartRevenueAttributionAllocationsTaskInput_RevenueShareAllocations, &sStartRevenueAttributionAllocationsTaskInput_ClientToken, &sStartRevenueAttributionAllocationsTaskInput_Description}}
-var mStartRevenueAttributionAllocationsTaskOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRevenueAttributionAllocationsTaskOutput_TaskId, &sStartRevenueAttributionAllocationsTaskOutput_Status, &sStartRevenueAttributionAllocationsTaskOutput_Catalog, &sStartRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn, &sStartRevenueAttributionAllocationsTaskOutput_StartedAt, &sStartRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
-var mUpdateMarketplaceRevenueShareAllocationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMarketplaceRevenueShareAllocationInput_Catalog, &sUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier, &sUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId, &sUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision, &sUpdateMarketplaceRevenueShareAllocationInput_ClientToken, &sUpdateMarketplaceRevenueShareAllocationInput_RevenueSharePercent, &sUpdateMarketplaceRevenueShareAllocationInput_Status}}
-var mUpdateMarketplaceRevenueShareAllocationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId, &sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier, &sUpdateMarketplaceRevenueShareAllocationOutput_EffectiveFrom, &sUpdateMarketplaceRevenueShareAllocationOutput_EffectiveUntil, &sUpdateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent, &sUpdateMarketplaceRevenueShareAllocationOutput_Status, &sUpdateMarketplaceRevenueShareAllocationOutput_CreatedDate, &sUpdateMarketplaceRevenueShareAllocationOutput_LastModifiedDate, &sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision, &sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision}, Hash: &hUpdateMarketplaceRevenueShareAllocationOutput}
-var mUpdateMarketplaceRevenueShareInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMarketplaceRevenueShareInput_Catalog, &sUpdateMarketplaceRevenueShareInput_Identifier, &sUpdateMarketplaceRevenueShareInput_ClientToken, &sUpdateMarketplaceRevenueShareInput_Revision, &sUpdateMarketplaceRevenueShareInput_Products}}
-var mUpdateMarketplaceRevenueShareOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMarketplaceRevenueShareOutput_Id, &sUpdateMarketplaceRevenueShareOutput_Arn, &sUpdateMarketplaceRevenueShareOutput_Products, &sUpdateMarketplaceRevenueShareOutput_LastModifiedDate, &sUpdateMarketplaceRevenueShareOutput_LatestRevision}}
-var mUpdateRevenueAttributionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRevenueAttributionInput_Catalog, &sUpdateRevenueAttributionInput_Identifier, &sUpdateRevenueAttributionInput_ClientToken, &sUpdateRevenueAttributionInput_Description, &sUpdateRevenueAttributionInput_Revision, &sUpdateRevenueAttributionInput_Context}}
-var mUpdateRevenueAttributionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRevenueAttributionOutput_Id, &sUpdateRevenueAttributionOutput_Arn, &sUpdateRevenueAttributionOutput_Description, &sUpdateRevenueAttributionOutput_LastModifiedDate, &sUpdateRevenueAttributionOutput_LatestRevision, &sUpdateRevenueAttributionOutput_Context}}
+var mrhKV = l(&sxSnA, &sSATV)
+var mL5m1 = l(&s7NMl)
+var maNdC = l(&silYV, &sd8U8)
+var mRnqC = l(&sKX23)
+var mijUU = lh(&hijUU, &snYww, &siR8A, &s48Lf, &sUdya, &s4IVa, &sqptM, &sRtOt, &saWPy, &sSXsU, &sEO7a, &sBZgM, &skqr1, &s0xSn, &sNszU)
+var mN7aN = l(&sch4T, &sfRNB)
+var mrXRE = l(&sNc7w, &sQodh)
+var me7bz = l(&s4YTh, &sJV2X, &sCgni, &sd9lO)
+var mGr1z = l(&sGQmb, &sN0cm)
+var mwUzS = l(&sC8ej)
+var mTSiR = l(&s1mK6)
+var mR5sP = l(&sarsX)
+var mI9JR = l(&sWJGL)
+var mKOhj = l(&shyEO, &sluHg)
+var mJyAR = l(&scxlE)
+var mevVV = lh(&hevVV, &suavX, &syNFb, &sNJxW, &sDwr5, &sVB99, &s4Wwx, &sfm5t, &slPKS, &sLBdw)
+var mw1MU = l(&svx6u)
+var mPC6r = l(&s7U2j)
+var m3m4r = l(&sWjtC, &sE3sc, &slfPY)
+var mAUaV = l(&szDbh)
+var muEj2 = l(&sakS0, &sQO4j, &stTlA, &s92Xw, &s9teL, &stX2A, &sOhdj, &sJjLX)
+var m46FT = l(&sdHuA)
+var meFdI = l(&sRI8o)
+var mJbxH = l(&sNhg8, &svsYZ, &sjVdd, &sJb5w)
+var mRCZH = l(&swvKS)
+var mEQAn = l(&sWod4, &s0iqZ)
+var mH2nG = l(&s4P6e)
+var mfAPE = l(&s8eD5, &sVhrk, &sL63i, &sWdRT)
+var m36hq = l(&se7Sn)
+var m30LE = l(&sfPxd)
+var mjPXy = lh(&hjPXy, &slgvv, &sVf1R, &sgoVJ, &sx5Vi, &sn3OK, &spGik, &ssGbj, &sHhTy, &sQQpP, &sRIMF, &sa6zh)
+var mDaKg = l(&sINOR)
+var mZzI4 = l(&svS6z)
+var mvunP = l(&sYgrR, &saJTV)
+var m0P8m = l(&s2K63)
+var mHChE = l(&swPr8, &sU6Nh)
+var mbJqM = l(&s32S8, &st67W, &s7RpP, &sc0xh, &sIZsl, &szPwH, &syDtV)
+var mI28v = lh(&hI28v, &suoiN, &s9o7h, &sKZdr, &sGvIi, &s5Mxq, &sDSKf, &sdDlh, &sXzOq, &swny8)
+var mcGrU = l(&scF8Y)
+var mIDpT = l(&s4Nmy)
+var mo5Qu = lh(&ho5Qu, &sNAp4, &sAXeh, &sI6Br, &sPF2A, &snJYR, &syaQQ, &sG4au, &s4u49, &sLnhD, &swm3V)
+var mkguS = l(&s9cIB)
+var m32pt = l(&sVKbn, &sSoKC, &sSkr3)
+var m3jzp = l(&sxFpF, &sdk7O)
+var mcT13 = l(&sdUga)
+var mhZAx = l(&sP3Jo)
+var msbLr = lh(&hsbLr, &sl4zG, &s7uKN, &soaEl, &shlCU, &sipgs, &sgLfj, &sTUKn, &sUqlm, &sRZW0)
+var mvxjg = l(&sdtFN)
+var m9TH2 = l(&sFv4z, &sIW7Y, &s4J8y)
+var m7ZFc = l(&ssQhf)
+var mXsTZ = l(&s5hdu, &sVyTH)
+var m7R0D = l(&sTMxQ)
+var mtZpV = l(&s1COt)
+var mnPv4 = l(&sIi9r, &scppW)
+var mc6YG = l(&syvnG)
+var mFmLh = l(&sep6Y, &syaxc)
+var m0a0b = l(&sCqnO, &sgyed)
+var mVm8P = l(&sfqFH, &s5ilg)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mUfDq = l(&slnN0, &s9Bx4)
+var mOkKV = l(&smGb8, &sh3rv, &ssNRa)
+var mOfYK = l(&sd9Ix, &sD5fK, &sxS1L)
+var maupK = l(&sOabi, &sDjRF, &so1ke)
+var min10 = l(&sfRly)
+var mKUWJ = l(&s5cno, &shOBy)
+var mJy81 = l(&sL5Ds, &szTvt, &sMnL2, &sKbyB, &sxckp, &s6TZi, &s3FSA)
+var m1V3C = lh(&h1V3C, &s6N9i, &sBm4m, &sbnPb, &s4F8k, &sA4sJ, &s4PV7, &s1AwR, &sEpZU, &sHxs9, &sarTR)
+var mpCcT = l(&sMU6o, &szuRz, &shhP0, &sVc3X)
+var mFxCS = l(&sQECM, &slEDG, &se2t2, &s8hLz, &sXQkh, &sUS0n, &s3X2Z)
+var mFPTF = l(&s7WQ3, &svV1t, &s8fmD, &ssxb5, &s3MrP, &sJ0m9, &s7xxV, &sez2t)
+var mLwMx = l(&sjhyU, &s5GlU, &sQymo, &sK4qV, &s2HM1, &sSujn, &s7sRH, &sD7ee)
+var mU2At = l(&s0stm, &szGZ9, &sYq6L, &salp4)
+var mX9nH = lh(&hX9nH, &sjwHU, &s7Z1n, &skkVk, &sflIE, &sCK11, &sygaC, &sNxm7, &sBqTT, &s27XK, &sT1cU)
+var mfJqt = l(&sb8eQ, &smCDK, &sSiEw)
+var mTtBA = lh(&hTtBA, &sr6T0, &sgRp1, &sk9i0, &siy9N, &sh8Re, &saaVF, &s2dYa, &smukj, &seSGA, &sPWu9, &sBmvY, &sCv8S)
+var m5Gfq = l(&spmr4, &swb4g, &szuU2, &sPwHH)
+var mgqVO = lh(&hgqVO, &snhtK, &sY2bS, &sa0mn, &sUbnS, &sufOI, &sNVZQ, &sMxwr, &sl07q, &s2Edr, &sUGPH, &sPaST, &sEXDx, &smYEH, &sV2KG)
+var m81ek = l(&sHuGw, &sNbPx)
+var mG2U7 = lh(&hG2U7, &shTHo, &spyCN, &s1O5E, &sTgdI, &s8o92, &s726H, &sfzwD, &sEB8J, &sHIiU, &s05PZ)
+var mP1Ge = l(&s2boS, &s3NmI, &saAv5)
+var mU5Ld = lh(&hU5Ld, &sjD9H, &sxgWb, &sqP52, &sjaKX, &sIzcm, &sWm1d, &swpJF, &sqcIc, &svCmi, &sivsU, &sEzF4, &sSxQB, &sh6p2, &sShH6, &sna8T, &s1qXN)
+var mBcVc = lh(&hBcVc, &sxYOi, &sWku9, &sQSfg, &srUja, &shCeF, &sSRHW, &sQE7L, &sqjqM, &swCE8, &sdHcH, &sCaTJ, &ssPMm)
+var mcPCr = l(&saM9d, &suP5G)
+var mYLGX = lh(&hYLGX, &smu04, &snc05, &sdjNt, &sXGTN, &scW6X, &soGWv, &sfEuv, &sn4Ku, &sssX0, &sdn7C)
+var mfzvw = l(&su1hq, &sxbII)
+var mALVb = lh(&hALVb, &ssQyV, &s0YV7, &sHYjI, &sBaOp, &srmBU, &sOnmS, &sKxHZ, &s8hH2, &sNbRC, &sUc59, &sVWPQ, &s7vYN, &smUPK, &sRljm, &s3cur)
+var mQZYn = l(&sZ00b, &sI4xp)
+var msk5l = lh(&hsk5l, &sMdPX, &suFiK, &sbz9d, &suo3M, &sNmmS, &s5ULm, &sv8td, &sXEkz, &sMdm8)
+var mFLFA = l(&sBKg3, &sBY18)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var m0oQu = l(&sOYfs, &sZIWH, &sJvFh, &sesWE, &s1G0D, &svxLL)
+var mtmCQ = l(&sKmtK, &sP5Vw, &sJzFu, &sbbUC, &sQKGH, &sBeCD)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var m4iws = l(&sssZO, &sBSUO, &s6cN0, &seOPi, &sUCom, &sQcxz, &sY1Uk)
+var mLg8g = lh(&hLg8g, &s7oyP, &sOXzS, &sq65X, &sw2Aq, &sD1ko, &srCnD, &sIVWO, &se461, &sbFbG, &s0Zui)
+var ma79K = l(&scqa8, &s59Pe, &syf3P, &sXm6e, &sV2nx)
+var mxTqR = l(&soDcd, &sem8V, &se13P, &sXDrc, &s0RsD)
+var mz4YD = l(&spE2j, &s97i0, &srA1G, &ssyKI, &s0iAc, &sJ7XD)
+var mYVp5 = l(&sBdZg, &sCliS, &s22v2, &sBYEd, &sU4qC, &sxFjC)
 
-var hAttributionSummary = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var hijUU = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	0, 2, 6, 0, 0, 0, 0, 0, 3, 4, 0, 0, 0, 13, 14, 0, 0, 0, 0, 0, 12, 11, 0, 10,
 	0, 0, 7, 0, 8, 5, 9, 1,
 }}
-var hFieldValidationCode = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hevVV = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	8, 0, 0, 0, 0, 0, 0, 0, 0, 9, 7, 0, 0, 0, 0, 5, 0, 0, 6, 2, 0, 0, 0, 0,
 	3, 0, 4, 0, 0, 0, 0, 1,
 }}
-var hMarketplaceRevenueShareSummary = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hjPXy = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	5, 0, 0, 0, 0, 0, 4, 0, 0, 3, 0, 0, 0, 1, 8, 0, 0, 0, 11, 0, 0, 0, 2, 0,
 	0, 10, 9, 7, 0, 6, 0, 0,
 }}
-var hRevenueAttributionAllocationErrorDetail = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hI28v = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 3, 6, 8, 0, 0, 0, 0, 0, 0, 0, 4, 0, 9, 0, 5, 7, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 1, 0, 0, 2, 0,
 }}
-var hRevenueAttributionAllocationSummary = smithy.MemberHash{Seed: 25, Slots: []uint16{
+var ho5Qu = smithy.MemberHash{Seed: 25, Slots: []uint16{
 	0, 0, 8, 9, 0, 1, 0, 4, 7, 0, 6, 0, 0, 0, 10, 0, 0, 0, 0, 5, 2, 0, 0, 0,
 	3, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hRevenueShareAllocation = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hsbLr = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 7, 4, 0, 0, 0, 0, 3, 0, 0, 9, 0, 0, 0, 5, 0, 8, 0, 0, 0, 0, 0, 0,
 	2, 0, 1, 0, 0, 6, 0, 0,
 }}
-var hCreateMarketplaceRevenueShareAllocationOutput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h1V3C = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	7, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 5, 0, 0, 10,
 	6, 0, 4, 0, 2, 8, 0, 0,
 }}
-var hGetMarketplaceRevenueShareAllocationOutput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hX9nH = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	7, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 5, 0, 0, 10,
 	6, 0, 4, 0, 2, 8, 0, 0,
 }}
-var hGetMarketplaceRevenueShareOutput = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var hTtBA = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	0, 1, 0, 0, 12, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 10, 11, 9,
 	0, 7, 5, 0, 6, 0, 8, 2,
 }}
-var hGetRevenueAttributionAllocationOutput = smithy.MemberHash{Seed: 25, Slots: []uint16{
+var hgqVO = smithy.MemberHash{Seed: 25, Slots: []uint16{
 	0, 0, 8, 9, 0, 1, 0, 4, 7, 0, 6, 0, 0, 0, 10, 0, 12, 0, 0, 5, 2, 13, 14, 0,
 	3, 0, 0, 0, 11, 0, 0, 0,
 }}
-var hGetRevenueAttributionAllocationsTaskOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hG2U7 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	7, 0, 0, 0, 2, 3, 9, 0, 8, 0, 0, 0, 0, 0, 0, 0, 1, 0, 10, 0, 0, 0, 0, 0,
 	4, 0, 0, 6, 0, 5, 0, 0,
 }}
-var hGetRevenueAttributionOutput = smithy.MemberHash{Seed: 102, Slots: []uint16{
+var hU5Ld = smithy.MemberHash{Seed: 102, Slots: []uint16{
 	10, 8, 0, 13, 0, 1, 5, 9, 0, 4, 12, 7, 0, 6, 0, 2, 15, 0, 0, 0, 0, 0, 14, 0,
 	0, 0, 11, 0, 0, 16, 0, 3,
 }}
-var hListMarketplaceRevenueShareAllocationsInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hBcVc = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 12, 0, 0, 7, 3, 2, 11, 8, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 0,
 	9, 0, 0, 0, 0, 10, 0, 6,
 }}
-var hListMarketplaceRevenueSharesInput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hYLGX = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 7, 0, 0, 0, 1, 0, 4, 2, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 8, 0,
 	5, 9, 0, 6, 0, 0, 0, 0,
 }}
-var hListRevenueAttributionAllocationsInput = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hALVb = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	6, 0, 0, 0, 4, 14, 0, 11, 0, 0, 5, 0, 9, 0, 0, 0, 7, 13, 2, 8, 3, 0, 0, 0,
 	0, 15, 0, 10, 0, 12, 0, 1,
 }}
-var hListRevenueAttributionsInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hsk5l = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 4, 2, 0, 0, 0, 0, 8, 5, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 0, 0, 3,
 	6, 0, 0, 0, 0, 7, 0, 0,
 }}
-var hUpdateMarketplaceRevenueShareAllocationOutput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hLg8g = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	7, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 5, 0, 0, 10,
 	6, 0, 4, 0, 2, 8, 0, 0,
 }}
 
-var sCreateMarketplaceRevenueShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMarketplaceRevenueShare, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateMarketplaceRevenueShare})
-var sCreateMarketplaceRevenueShareAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMarketplaceRevenueShareAllocation, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateMarketplaceRevenueShareAllocation})
-var sCreateRevenueAttribution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRevenueAttribution, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateRevenueAttribution})
-var sGetMarketplaceRevenueShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMarketplaceRevenueShare, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetMarketplaceRevenueShare})
-var sGetMarketplaceRevenueShareAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMarketplaceRevenueShareAllocation, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetMarketplaceRevenueShareAllocation})
-var sGetRevenueAttribution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevenueAttribution, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetRevenueAttribution})
-var sGetRevenueAttributionAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevenueAttributionAllocation, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetRevenueAttributionAllocation})
-var sGetRevenueAttributionAllocationsTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevenueAttributionAllocationsTask, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetRevenueAttributionAllocationsTask})
-var sListMarketplaceRevenueShareAllocations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMarketplaceRevenueShareAllocations, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListMarketplaceRevenueShareAllocations})
-var sListMarketplaceRevenueShares = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMarketplaceRevenueShares, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListMarketplaceRevenueShares})
-var sListRevenueAttributionAllocations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRevenueAttributionAllocations, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListRevenueAttributionAllocations})
-var sListRevenueAttributions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRevenueAttributions, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListRevenueAttributions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartRevenueAttributionAllocationsTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRevenueAttributionAllocationsTask, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eStartRevenueAttributionAllocationsTask})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateMarketplaceRevenueShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMarketplaceRevenueShare, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMarketplaceRevenueShare})
-var sUpdateMarketplaceRevenueShareAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMarketplaceRevenueShareAllocation, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMarketplaceRevenueShareAllocation})
-var sUpdateRevenueAttribution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRevenueAttribution, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRevenueAttribution})
-var s_PartnerCentralRevenueMeasurement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartnerCentralRevenueMeasurement, Type: smithy.ShapeTypeService, Ext: &e_PartnerCentralRevenueMeasurement})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccessDeniedException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iAccessDeniedExceptionReason, Members: &mAccessDeniedExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedException_Reason})
-var sAccessDeniedExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedExceptionReason, Members: &mAccessDeniedExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedExceptionReason})
-var sAccessDeniedExceptionReason_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedExceptionReason_ACCESS_DENIED})
-var s_AllocationCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllocationCount, Type: smithy.ShapeTypeInteger, Ext: &e_AllocationCount})
-var s_AllocationEffectiveDateString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &e_AllocationEffectiveDateString})
-var sAllocationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAllocationStatus})
-var sAllocationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAllocationStatus_ACTIVE})
-var sAllocationStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAllocationStatus_INACTIVE})
-var sAttributionSortBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributionSortBy, Members: &mAttributionSortBy, Type: smithy.ShapeTypeEnum, Ext: &eAttributionSortBy})
-var sAttributionSortBy_LAST_MODIFIED_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST_MODIFIED_DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttributionSortBy_LAST_MODIFIED_DATE})
-var sAttributionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributionSummary, Members: &mAttributionSummary, Type: smithy.ShapeTypeStructure, Ext: &eAttributionSummary})
-var sAttributionSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAttributionSummary_Arn})
-var sAttributionSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_RevenueAttributionId, Type: smithy.ShapeTypeString, Ext: &eAttributionSummary_Id})
-var sAttributionSummary_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eAttributionSummary_Catalog})
-var sAttributionSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAttributionSummary_Name})
-var sAttributionSummary_TenancyModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TenancyModel", ID: &iTenancyModel, Members: &mTenancyModel, Type: smithy.ShapeTypeEnum, Ext: &eAttributionSummary_TenancyModel})
-var sAttributionSummary_MarketplaceProduct = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceProduct", ID: &iMarketplaceProductSummary, Members: &mMarketplaceProductSummary, Type: smithy.ShapeTypeStructure, Ext: &eAttributionSummary_MarketplaceProduct})
-var sAttributionSummary_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAttributionSummary_CreatedDate})
-var sAttributionSummary_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAttributionSummary_LastModifiedDate})
-var sAttributionSummary_LatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eAttributionSummary_LatestRevision})
-var sAttributionSummary_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eAttributionSummary_EffectiveFrom})
-var sAttributionSummary_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eAttributionSummary_EffectiveUntil})
-var sAttributionSummary_TotalActiveRevenueAttributionAllocationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalActiveRevenueAttributionAllocationCount", ID: &i_AllocationCount, Type: smithy.ShapeTypeInteger, Ext: &eAttributionSummary_TotalActiveRevenueAttributionAllocationCount})
-var sAttributionSummary_TotalRevenueAttributionAllocationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalRevenueAttributionAllocationCount", ID: &i_AllocationCount, Type: smithy.ShapeTypeInteger, Ext: &eAttributionSummary_TotalRevenueAttributionAllocationCount})
-var sAttributionSummary_Context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Context", ID: &i_RevenueAttributionContext, Members: &m_RevenueAttributionContext, Type: smithy.ShapeTypeMap, Ext: &eAttributionSummary_Context})
-var sCatalogName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eCatalogName})
-var sCatalogName_AWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCatalogName_AWS})
-var sCatalogName_SANDBOX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SANDBOX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCatalogName_SANDBOX})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iConflictExceptionReason, Members: &mConflictExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eConflictException_Reason})
-var sConflictExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictExceptionReason, Members: &mConflictExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eConflictExceptionReason})
-var sConflictExceptionReason_CONFLICT_CLIENT_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFLICT_CLIENT_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_CONFLICT_CLIENT_TOKEN})
-var sConflictExceptionReason_CONCURRENT_MODIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONCURRENT_MODIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_CONCURRENT_MODIFICATION})
-var sConflictExceptionReason_RESOURCE_ALREADY_EXISTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_ALREADY_EXISTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_RESOURCE_ALREADY_EXISTS})
-var sConflictExceptionReason_REVISION_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVISION_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_REVISION_MISMATCH})
-var sContextFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContextFilter, Members: &mContextFilter, Type: smithy.ShapeTypeStructure, Ext: &eContextFilter})
-var sContextFilter_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ContextKey, Type: smithy.ShapeTypeString, Ext: &eContextFilter_Key})
-var sContextFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_ContextFilterValueList, Members: &m_ContextFilterValueList, Type: smithy.ShapeTypeList, Ext: &eContextFilter_Values})
-var s_ContextFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContextFilterList, Members: &m_ContextFilterList, Type: smithy.ShapeTypeList, Ext: &e_ContextFilterList})
-var s_ContextFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContextFilter, Members: &mContextFilter, Type: smithy.ShapeTypeStructure, Ext: &e_ContextFilterList_member})
-var s_ContextFilterValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContextFilterValueList, Members: &m_ContextFilterValueList, Type: smithy.ShapeTypeList, Ext: &e_ContextFilterValueList})
-var s_ContextFilterValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ContextValue, Type: smithy.ShapeTypeString, Ext: &e_ContextFilterValueList_member})
-var s_ContextKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContextKey, Type: smithy.ShapeTypeString, Ext: &e_ContextKey})
-var s_ContextValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContextValue, Type: smithy.ShapeTypeString, Ext: &e_ContextValue})
-var s_CustomerAwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerAwsAccountId, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_CustomerAwsAccountId})
-var s_CustomerAwsAccountIdFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerAwsAccountIdFilterList, Members: &m_CustomerAwsAccountIdFilterList, Type: smithy.ShapeTypeList, Ext: &e_CustomerAwsAccountIdFilterList})
-var s_CustomerAwsAccountIdFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CustomerAwsAccountId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_CustomerAwsAccountIdFilterList_member})
-var s_EntityIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &e_EntityIdentifier})
-var s_EntityIdentifierFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityIdentifierFilterList, Members: &m_EntityIdentifierFilterList, Type: smithy.ShapeTypeList, Ext: &e_EntityIdentifierFilterList})
-var s_EntityIdentifierFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &e_EntityIdentifierFilterList_member})
-var sEntityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eEntityType})
-var sEntityType_OFFER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFFER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_OFFER})
-var sEntityType_OPPORTUNITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPPORTUNITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_OPPORTUNITY})
-var s_EntityTypeFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityTypeFilterList, Members: &m_EntityTypeFilterList, Type: smithy.ShapeTypeList, Ext: &e_EntityTypeFilterList})
-var s_EntityTypeFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &e_EntityTypeFilterList_member})
-var sFieldValidationCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldValidationCode, Members: &mFieldValidationCode, Type: smithy.ShapeTypeEnum, Ext: &eFieldValidationCode})
-var sFieldValidationCode_REQUIRED_FIELD_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRED_FIELD_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFieldValidationCode_REQUIRED_FIELD_MISSING})
-var sFieldValidationCode_DUPLICATE_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUPLICATE_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFieldValidationCode_DUPLICATE_VALUE})
-var sFieldValidationCode_INVALID_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFieldValidationCode_INVALID_VALUE})
-var sFieldValidationCode_INVALID_STRING_FORMAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_STRING_FORMAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFieldValidationCode_INVALID_STRING_FORMAT})
-var sFieldValidationCode_TOO_MANY_VALUES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOO_MANY_VALUES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFieldValidationCode_TOO_MANY_VALUES})
-var sFieldValidationCode_ACTION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFieldValidationCode_ACTION_NOT_PERMITTED})
-var sFieldValidationCode_INVALID_ENUM_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ENUM_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFieldValidationCode_INVALID_ENUM_VALUE})
-var sFieldValidationCode_INVALID_NUMBER_FORMAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_NUMBER_FORMAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFieldValidationCode_INVALID_NUMBER_FORMAT})
-var sFieldValidationCode_INVALID_STRING_LENGTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_STRING_LENGTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFieldValidationCode_INVALID_STRING_LENGTH})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_MarketplaceProductId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceProductId, Type: smithy.ShapeTypeString, Ext: &e_MarketplaceProductId})
-var s_MarketplaceProductIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceProductIdentifier, Type: smithy.ShapeTypeString, Ext: &e_MarketplaceProductIdentifier})
-var s_MarketplaceProductIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceProductIdList, Members: &m_MarketplaceProductIdList, Type: smithy.ShapeTypeList, Ext: &e_MarketplaceProductIdList})
-var s_MarketplaceProductIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MarketplaceProductIdentifier, Type: smithy.ShapeTypeString, Ext: &e_MarketplaceProductIdList_member})
-var sMarketplaceProductSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketplaceProductSummary, Members: &mMarketplaceProductSummary, Type: smithy.ShapeTypeStructure, Ext: &eMarketplaceProductSummary})
-var sMarketplaceProductSummary_ProductId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMarketplaceProductSummary_ProductId})
-var sMarketplaceProductSummary_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMarketplaceProductSummary_ProductCode})
-var sMarketplaceProductSummary_ProductName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMarketplaceProductSummary_ProductName})
-var s_MarketplaceRevenueShareAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceRevenueShareAllocationId, Type: smithy.ShapeTypeString, Ext: &e_MarketplaceRevenueShareAllocationId})
-var sMarketplaceRevenueShareAllocationSortField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketplaceRevenueShareAllocationSortField, Members: &mMarketplaceRevenueShareAllocationSortField, Type: smithy.ShapeTypeEnum, Ext: &eMarketplaceRevenueShareAllocationSortField})
-var sMarketplaceRevenueShareAllocationSortField_EFFECTIVE_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EFFECTIVE_FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMarketplaceRevenueShareAllocationSortField_EFFECTIVE_FROM})
-var sMarketplaceRevenueShareAllocationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketplaceRevenueShareAllocationSummary, Members: &mMarketplaceRevenueShareAllocationSummary, Type: smithy.ShapeTypeStructure, Ext: &eMarketplaceRevenueShareAllocationSummary})
-var sMarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareAllocationId", ID: &i_MarketplaceRevenueShareAllocationId, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareAllocationId})
-var sMarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareIdentifier", ID: &i_MarketplaceRevenueShareId, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareIdentifier})
-var sMarketplaceRevenueShareAllocationSummary_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareAllocationSummary_EffectiveFrom})
-var sMarketplaceRevenueShareAllocationSummary_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareAllocationSummary_EffectiveUntil})
-var sMarketplaceRevenueShareAllocationSummary_RevenueSharePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueSharePercent", ID: &i_RevenueSharePercent, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareAllocationSummary_RevenueSharePercent})
-var sMarketplaceRevenueShareAllocationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eMarketplaceRevenueShareAllocationSummary_Status})
-var sMarketplaceRevenueShareAllocationSummary_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMarketplaceRevenueShareAllocationSummary_CreatedDate})
-var sMarketplaceRevenueShareAllocationSummary_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMarketplaceRevenueShareAllocationSummary_LastModifiedDate})
-var s_MarketplaceRevenueShareAllocationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceRevenueShareAllocationSummaryList, Members: &m_MarketplaceRevenueShareAllocationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_MarketplaceRevenueShareAllocationSummaryList})
-var s_MarketplaceRevenueShareAllocationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMarketplaceRevenueShareAllocationSummary, Members: &mMarketplaceRevenueShareAllocationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MarketplaceRevenueShareAllocationSummaryList_member})
-var s_MarketplaceRevenueShareArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceRevenueShareArn, Type: smithy.ShapeTypeString, Ext: &e_MarketplaceRevenueShareArn})
-var s_MarketplaceRevenueShareId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceRevenueShareId, Type: smithy.ShapeTypeString, Ext: &e_MarketplaceRevenueShareId})
-var s_MarketplaceRevenueShareIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceRevenueShareIdentifier, Type: smithy.ShapeTypeString, Ext: &e_MarketplaceRevenueShareIdentifier})
-var s_MarketplaceRevenueShareIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceRevenueShareIdentifierList, Members: &m_MarketplaceRevenueShareIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_MarketplaceRevenueShareIdentifierList})
-var s_MarketplaceRevenueShareIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MarketplaceRevenueShareIdentifier, Type: smithy.ShapeTypeString, Ext: &e_MarketplaceRevenueShareIdentifierList_member})
-var sMarketplaceRevenueShareProductDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketplaceRevenueShareProductDetail, Members: &mMarketplaceRevenueShareProductDetail, Type: smithy.ShapeTypeStructure, Ext: &eMarketplaceRevenueShareProductDetail})
-var sMarketplaceRevenueShareProductDetail_ProductId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductId", ID: &i_MarketplaceProductId, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareProductDetail_ProductId})
-var sMarketplaceRevenueShareProductDetail_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCode", ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareProductDetail_ProductCode})
-var sMarketplaceRevenueShareProductDetail_ProductName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareProductDetail_ProductName})
-var sMarketplaceRevenueShareProductDetail_Accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accounts", ID: &i_RevenueShareProductAccountDetailList, Members: &m_RevenueShareProductAccountDetailList, Type: smithy.ShapeTypeList, Ext: &eMarketplaceRevenueShareProductDetail_Accounts})
-var s_MarketplaceRevenueShareProductDetailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceRevenueShareProductDetailList, Members: &m_MarketplaceRevenueShareProductDetailList, Type: smithy.ShapeTypeList, Ext: &e_MarketplaceRevenueShareProductDetailList})
-var s_MarketplaceRevenueShareProductDetailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMarketplaceRevenueShareProductDetail, Members: &mMarketplaceRevenueShareProductDetail, Type: smithy.ShapeTypeStructure, Ext: &e_MarketplaceRevenueShareProductDetailList_member})
-var sMarketplaceRevenueShareProductEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketplaceRevenueShareProductEntry, Members: &mMarketplaceRevenueShareProductEntry, Type: smithy.ShapeTypeStructure, Ext: &eMarketplaceRevenueShareProductEntry})
-var sMarketplaceRevenueShareProductEntry_ProductId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductId", ID: &i_MarketplaceProductIdentifier, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareProductEntry_ProductId})
-var sMarketplaceRevenueShareProductEntry_Accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accounts", ID: &i_RevenueShareProductAccountEntryList, Members: &m_RevenueShareProductAccountEntryList, Type: smithy.ShapeTypeList, Ext: &eMarketplaceRevenueShareProductEntry_Accounts})
-var s_MarketplaceRevenueShareProductEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceRevenueShareProductEntryList, Members: &m_MarketplaceRevenueShareProductEntryList, Type: smithy.ShapeTypeList, Ext: &e_MarketplaceRevenueShareProductEntryList})
-var s_MarketplaceRevenueShareProductEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMarketplaceRevenueShareProductEntry, Members: &mMarketplaceRevenueShareProductEntry, Type: smithy.ShapeTypeStructure, Ext: &e_MarketplaceRevenueShareProductEntryList_member})
-var sMarketplaceRevenueShareProductSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketplaceRevenueShareProductSummary, Members: &mMarketplaceRevenueShareProductSummary, Type: smithy.ShapeTypeStructure, Ext: &eMarketplaceRevenueShareProductSummary})
-var sMarketplaceRevenueShareProductSummary_ProductId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductId", ID: &i_MarketplaceProductId, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareProductSummary_ProductId})
-var sMarketplaceRevenueShareProductSummary_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCode", ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareProductSummary_ProductCode})
-var sMarketplaceRevenueShareProductSummary_ProductName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareProductSummary_ProductName})
-var sMarketplaceRevenueShareProductSummary_Accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accounts", ID: &i_RevenueShareProductAccountSummaryList, Members: &m_RevenueShareProductAccountSummaryList, Type: smithy.ShapeTypeList, Ext: &eMarketplaceRevenueShareProductSummary_Accounts})
-var s_MarketplaceRevenueShareProductSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceRevenueShareProductSummaryList, Members: &m_MarketplaceRevenueShareProductSummaryList, Type: smithy.ShapeTypeList, Ext: &e_MarketplaceRevenueShareProductSummaryList})
-var s_MarketplaceRevenueShareProductSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMarketplaceRevenueShareProductSummary, Members: &mMarketplaceRevenueShareProductSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MarketplaceRevenueShareProductSummaryList_member})
-var sMarketplaceRevenueShareSortBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketplaceRevenueShareSortBy, Members: &mMarketplaceRevenueShareSortBy, Type: smithy.ShapeTypeEnum, Ext: &eMarketplaceRevenueShareSortBy})
-var sMarketplaceRevenueShareSortBy_LAST_MODIFIED_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST_MODIFIED_DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMarketplaceRevenueShareSortBy_LAST_MODIFIED_DATE})
-var sMarketplaceRevenueShareSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketplaceRevenueShareSummary, Members: &mMarketplaceRevenueShareSummary, Type: smithy.ShapeTypeStructure, Ext: &eMarketplaceRevenueShareSummary})
-var sMarketplaceRevenueShareSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_MarketplaceRevenueShareId, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareSummary_Id})
-var sMarketplaceRevenueShareSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_MarketplaceRevenueShareArn, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareSummary_Arn})
-var sMarketplaceRevenueShareSummary_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eMarketplaceRevenueShareSummary_Catalog})
-var sMarketplaceRevenueShareSummary_Products = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Products", ID: &i_MarketplaceRevenueShareProductSummaryList, Members: &m_MarketplaceRevenueShareProductSummaryList, Type: smithy.ShapeTypeList, Ext: &eMarketplaceRevenueShareSummary_Products})
-var sMarketplaceRevenueShareSummary_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMarketplaceRevenueShareSummary_CreatedDate})
-var sMarketplaceRevenueShareSummary_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMarketplaceRevenueShareSummary_LastModifiedDate})
-var sMarketplaceRevenueShareSummary_LatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareSummary_LatestRevision})
-var sMarketplaceRevenueShareSummary_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareSummary_EffectiveFrom})
-var sMarketplaceRevenueShareSummary_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eMarketplaceRevenueShareSummary_EffectiveUntil})
-var sMarketplaceRevenueShareSummary_TotalActiveMarketplaceRevenueShareAllocationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalActiveMarketplaceRevenueShareAllocationCount", ID: &i_AllocationCount, Type: smithy.ShapeTypeInteger, Ext: &eMarketplaceRevenueShareSummary_TotalActiveMarketplaceRevenueShareAllocationCount})
-var sMarketplaceRevenueShareSummary_TotalMarketplaceRevenueShareAllocationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalMarketplaceRevenueShareAllocationCount", ID: &i_AllocationCount, Type: smithy.ShapeTypeInteger, Ext: &eMarketplaceRevenueShareSummary_TotalMarketplaceRevenueShareAllocationCount})
-var s_MarketplaceRevenueShareSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceRevenueShareSummaryList, Members: &m_MarketplaceRevenueShareSummaryList, Type: smithy.ShapeTypeList, Ext: &e_MarketplaceRevenueShareSummaryList})
-var s_MarketplaceRevenueShareSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMarketplaceRevenueShareSummary, Members: &mMarketplaceRevenueShareSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MarketplaceRevenueShareSummaryList_member})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &e_ProductCode})
-var s_ProductCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductCodeList, Members: &m_ProductCodeList, Type: smithy.ShapeTypeList, Ext: &e_ProductCodeList})
-var s_ProductCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &e_ProductCodeList_member})
-var s_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_ResourceARN})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iResourceNotFoundExceptionReason, Members: &mResourceNotFoundExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundException_Reason})
-var sResourceNotFoundExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundExceptionReason, Members: &mResourceNotFoundExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundExceptionReason})
-var sResourceNotFoundExceptionReason_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundExceptionReason_RESOURCE_NOT_FOUND})
-var sRevenueAttributionAllocationAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueAttributionAllocationAction, Members: &mRevenueAttributionAllocationAction, Type: smithy.ShapeTypeEnum, Ext: &eRevenueAttributionAllocationAction})
-var sRevenueAttributionAllocationAction_CREATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationAction_CREATE})
-var sRevenueAttributionAllocationAction_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationAction_UPDATE})
-var sRevenueAttributionAllocationErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueAttributionAllocationErrorCode, Members: &mRevenueAttributionAllocationErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eRevenueAttributionAllocationErrorCode})
-var sRevenueAttributionAllocationErrorCode_ALLOCATION_CAP_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOCATION_CAP_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationErrorCode_ALLOCATION_CAP_EXCEEDED})
-var sRevenueAttributionAllocationErrorCode_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationErrorCode_RESOURCE_NOT_FOUND})
-var sRevenueAttributionAllocationErrorCode_IMMUTABLE_ALLOCATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMMUTABLE_ALLOCATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationErrorCode_IMMUTABLE_ALLOCATION})
-var sRevenueAttributionAllocationErrorCode_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationErrorCode_ACCESS_DENIED})
-var sRevenueAttributionAllocationErrorCode_INVALID_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationErrorCode_INVALID_VALUE})
-var sRevenueAttributionAllocationErrorCode_CONCURRENT_MODIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONCURRENT_MODIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationErrorCode_CONCURRENT_MODIFICATION})
-var sRevenueAttributionAllocationErrorCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationErrorCode_INTERNAL_ERROR})
-var sRevenueAttributionAllocationErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueAttributionAllocationErrorDetail, Members: &mRevenueAttributionAllocationErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationErrorDetail})
-var sRevenueAttributionAllocationErrorDetail_RevenueAttributionAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionAllocationId", ID: &i_RevenueAttributionAllocationId, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationErrorDetail_RevenueAttributionAllocationId})
-var sRevenueAttributionAllocationErrorDetail_EntityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityType", ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eRevenueAttributionAllocationErrorDetail_EntityType})
-var sRevenueAttributionAllocationErrorDetail_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationErrorDetail_EntityId})
-var sRevenueAttributionAllocationErrorDetail_CustomerAwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerAwsAccountId", ID: &i_CustomerAwsAccountId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationErrorDetail_CustomerAwsAccountId})
-var sRevenueAttributionAllocationErrorDetail_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationErrorDetail_EffectiveFrom})
-var sRevenueAttributionAllocationErrorDetail_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationErrorDetail_EffectiveUntil})
-var sRevenueAttributionAllocationErrorDetail_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iRevenueAttributionAllocationAction, Members: &mRevenueAttributionAllocationAction, Type: smithy.ShapeTypeEnum, Ext: &eRevenueAttributionAllocationErrorDetail_Action})
-var sRevenueAttributionAllocationErrorDetail_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &iRevenueAttributionAllocationErrorCode, Members: &mRevenueAttributionAllocationErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eRevenueAttributionAllocationErrorDetail_ErrorCode})
-var sRevenueAttributionAllocationErrorDetail_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationErrorDetail_ErrorMessage})
-var s_RevenueAttributionAllocationErrorDetailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueAttributionAllocationErrorDetailList, Members: &m_RevenueAttributionAllocationErrorDetailList, Type: smithy.ShapeTypeList, Ext: &e_RevenueAttributionAllocationErrorDetailList})
-var s_RevenueAttributionAllocationErrorDetailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevenueAttributionAllocationErrorDetail, Members: &mRevenueAttributionAllocationErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &e_RevenueAttributionAllocationErrorDetailList_member})
-var s_RevenueAttributionAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueAttributionAllocationId, Type: smithy.ShapeTypeString, Ext: &e_RevenueAttributionAllocationId})
-var sRevenueAttributionAllocationSortField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueAttributionAllocationSortField, Members: &mRevenueAttributionAllocationSortField, Type: smithy.ShapeTypeEnum, Ext: &eRevenueAttributionAllocationSortField})
-var sRevenueAttributionAllocationSortField_EFFECTIVE_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EFFECTIVE_FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationSortField_EFFECTIVE_FROM})
-var sRevenueAttributionAllocationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueAttributionAllocationSummary, Members: &mRevenueAttributionAllocationSummary, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationSummary})
-var sRevenueAttributionAllocationSummary_RevenueAttributionAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionAllocationId", ID: &i_RevenueAttributionAllocationId, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationSummary_RevenueAttributionAllocationId})
-var sRevenueAttributionAllocationSummary_RevenueAttributionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionIdentifier", ID: &i_RevenueAttributionIdentifier, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationSummary_RevenueAttributionIdentifier})
-var sRevenueAttributionAllocationSummary_EntityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityType", ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eRevenueAttributionAllocationSummary_EntityType})
-var sRevenueAttributionAllocationSummary_EntityIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityIdentifier", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationSummary_EntityIdentifier})
-var sRevenueAttributionAllocationSummary_EntityName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationSummary_EntityName})
-var sRevenueAttributionAllocationSummary_CustomerAwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerAwsAccountId", ID: &i_CustomerAwsAccountId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationSummary_CustomerAwsAccountId})
-var sRevenueAttributionAllocationSummary_RevenueSharePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueSharePercent", ID: &i_RevenueSharePercent, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationSummary_RevenueSharePercent})
-var sRevenueAttributionAllocationSummary_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationSummary_EffectiveFrom})
-var sRevenueAttributionAllocationSummary_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eRevenueAttributionAllocationSummary_EffectiveUntil})
-var sRevenueAttributionAllocationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eRevenueAttributionAllocationSummary_Status})
-var s_RevenueAttributionAllocationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueAttributionAllocationSummaryList, Members: &m_RevenueAttributionAllocationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RevenueAttributionAllocationSummaryList})
-var s_RevenueAttributionAllocationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevenueAttributionAllocationSummary, Members: &mRevenueAttributionAllocationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RevenueAttributionAllocationSummaryList_member})
-var s_RevenueAttributionAllocationTaskId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueAttributionAllocationTaskId, Type: smithy.ShapeTypeString, Ext: &e_RevenueAttributionAllocationTaskId})
-var sRevenueAttributionAllocationTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueAttributionAllocationTaskStatus, Members: &mRevenueAttributionAllocationTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eRevenueAttributionAllocationTaskStatus})
-var sRevenueAttributionAllocationTaskStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationTaskStatus_IN_PROGRESS})
-var sRevenueAttributionAllocationTaskStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationTaskStatus_COMPLETE})
-var sRevenueAttributionAllocationTaskStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueAttributionAllocationTaskStatus_FAILED})
-var s_RevenueAttributionContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueAttributionContext, Members: &m_RevenueAttributionContext, Type: smithy.ShapeTypeMap, Ext: &e_RevenueAttributionContext})
-var s_RevenueAttributionContext_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ContextKey, Type: smithy.ShapeTypeString, Ext: &e_RevenueAttributionContext_key})
-var s_RevenueAttributionContext_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ContextValue, Type: smithy.ShapeTypeString, Ext: &e_RevenueAttributionContext_value})
-var s_RevenueAttributionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueAttributionId, Type: smithy.ShapeTypeString, Ext: &e_RevenueAttributionId})
-var s_RevenueAttributionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueAttributionIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RevenueAttributionIdentifier})
-var s_RevenueAttributionIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueAttributionIdentifierList, Members: &m_RevenueAttributionIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_RevenueAttributionIdentifierList})
-var s_RevenueAttributionIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RevenueAttributionIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RevenueAttributionIdentifierList_member})
-var s_RevenueAttributionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueAttributionSummaries, Members: &m_RevenueAttributionSummaries, Type: smithy.ShapeTypeList, Ext: &e_RevenueAttributionSummaries})
-var s_RevenueAttributionSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttributionSummary, Members: &mAttributionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RevenueAttributionSummaries_member})
-var sRevenueShareAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueShareAllocation, Members: &mRevenueShareAllocation, Type: smithy.ShapeTypeStructure, Ext: &eRevenueShareAllocation})
-var sRevenueShareAllocation_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iRevenueAttributionAllocationAction, Members: &mRevenueAttributionAllocationAction, Type: smithy.ShapeTypeEnum, Ext: &eRevenueShareAllocation_Action})
-var sRevenueShareAllocation_RevenueAttributionAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionAllocationId", ID: &i_RevenueAttributionAllocationId, Type: smithy.ShapeTypeString, Ext: &eRevenueShareAllocation_RevenueAttributionAllocationId})
-var sRevenueShareAllocation_EntityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityType", ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eRevenueShareAllocation_EntityType})
-var sRevenueShareAllocation_EntityIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityIdentifier", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eRevenueShareAllocation_EntityIdentifier})
-var sRevenueShareAllocation_CustomerAwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerAwsAccountId", ID: &i_CustomerAwsAccountId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eRevenueShareAllocation_CustomerAwsAccountId})
-var sRevenueShareAllocation_RevenueSharePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueSharePercent", ID: &i_RevenueSharePercent, Type: smithy.ShapeTypeString, Ext: &eRevenueShareAllocation_RevenueSharePercent})
-var sRevenueShareAllocation_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eRevenueShareAllocation_EffectiveFrom})
-var sRevenueShareAllocation_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eRevenueShareAllocation_EffectiveUntil})
-var sRevenueShareAllocation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eRevenueShareAllocation_Status})
-var s_RevenueShareAllocationChangeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueShareAllocationChangeList, Members: &m_RevenueShareAllocationChangeList, Type: smithy.ShapeTypeList, Ext: &e_RevenueShareAllocationChangeList})
-var s_RevenueShareAllocationChangeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevenueShareAllocation, Members: &mRevenueShareAllocation, Type: smithy.ShapeTypeStructure, Ext: &e_RevenueShareAllocationChangeList_member})
-var s_RevenueSharePercent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueSharePercent, Type: smithy.ShapeTypeString, Ext: &e_RevenueSharePercent})
-var s_RevenueShareProductAccountCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueShareProductAccountCount, Type: smithy.ShapeTypeInteger, Ext: &e_RevenueShareProductAccountCount})
-var sRevenueShareProductAccountDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueShareProductAccountDetail, Members: &mRevenueShareProductAccountDetail, Type: smithy.ShapeTypeStructure, Ext: &eRevenueShareProductAccountDetail})
-var sRevenueShareProductAccountDetail_AccountType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountType", ID: &iRevenueShareProductAccountType, Members: &mRevenueShareProductAccountType, Type: smithy.ShapeTypeEnum, Ext: &eRevenueShareProductAccountDetail_AccountType})
-var sRevenueShareProductAccountDetail_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_RevenueShareProductAccountCount, Type: smithy.ShapeTypeInteger, Ext: &eRevenueShareProductAccountDetail_Count})
-var sRevenueShareProductAccountDetail_AccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountIds", ID: &i_RevenueShareProductAccountIdList, Members: &m_RevenueShareProductAccountIdList, Type: smithy.ShapeTypeList, Ext: &eRevenueShareProductAccountDetail_AccountIds})
-var s_RevenueShareProductAccountDetailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueShareProductAccountDetailList, Members: &m_RevenueShareProductAccountDetailList, Type: smithy.ShapeTypeList, Ext: &e_RevenueShareProductAccountDetailList})
-var s_RevenueShareProductAccountDetailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevenueShareProductAccountDetail, Members: &mRevenueShareProductAccountDetail, Type: smithy.ShapeTypeStructure, Ext: &e_RevenueShareProductAccountDetailList_member})
-var sRevenueShareProductAccountEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueShareProductAccountEntry, Members: &mRevenueShareProductAccountEntry, Type: smithy.ShapeTypeStructure, Ext: &eRevenueShareProductAccountEntry})
-var sRevenueShareProductAccountEntry_AccountType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountType", ID: &iRevenueShareProductAccountType, Members: &mRevenueShareProductAccountType, Type: smithy.ShapeTypeEnum, Ext: &eRevenueShareProductAccountEntry_AccountType})
-var sRevenueShareProductAccountEntry_AccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountIds", ID: &i_RevenueShareProductAccountIdList, Members: &m_RevenueShareProductAccountIdList, Type: smithy.ShapeTypeList, Ext: &eRevenueShareProductAccountEntry_AccountIds})
-var s_RevenueShareProductAccountEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueShareProductAccountEntryList, Members: &m_RevenueShareProductAccountEntryList, Type: smithy.ShapeTypeList, Ext: &e_RevenueShareProductAccountEntryList})
-var s_RevenueShareProductAccountEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevenueShareProductAccountEntry, Members: &mRevenueShareProductAccountEntry, Type: smithy.ShapeTypeStructure, Ext: &e_RevenueShareProductAccountEntryList_member})
-var s_RevenueShareProductAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueShareProductAccountId, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_RevenueShareProductAccountId})
-var s_RevenueShareProductAccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueShareProductAccountIdList, Members: &m_RevenueShareProductAccountIdList, Type: smithy.ShapeTypeList, Ext: &e_RevenueShareProductAccountIdList})
-var s_RevenueShareProductAccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RevenueShareProductAccountId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_RevenueShareProductAccountIdList_member})
-var sRevenueShareProductAccountSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueShareProductAccountSummary, Members: &mRevenueShareProductAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &eRevenueShareProductAccountSummary})
-var sRevenueShareProductAccountSummary_AccountType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountType", ID: &iRevenueShareProductAccountType, Members: &mRevenueShareProductAccountType, Type: smithy.ShapeTypeEnum, Ext: &eRevenueShareProductAccountSummary_AccountType})
-var sRevenueShareProductAccountSummary_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_RevenueShareProductAccountCount, Type: smithy.ShapeTypeInteger, Ext: &eRevenueShareProductAccountSummary_Count})
-var s_RevenueShareProductAccountSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueShareProductAccountSummaryList, Members: &m_RevenueShareProductAccountSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RevenueShareProductAccountSummaryList})
-var s_RevenueShareProductAccountSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevenueShareProductAccountSummary, Members: &mRevenueShareProductAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RevenueShareProductAccountSummaryList_member})
-var sRevenueShareProductAccountType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueShareProductAccountType, Members: &mRevenueShareProductAccountType, Type: smithy.ShapeTypeEnum, Ext: &eRevenueShareProductAccountType})
-var sRevenueShareProductAccountType_DEPLOYMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPLOYMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueShareProductAccountType_DEPLOYMENT})
-var sRevenueShareProductAccountType_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueShareProductAccountType_ORGANIZATION})
-var s_RevisionToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &e_RevisionToken})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceQuotaExceededException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iServiceQuotaExceededExceptionReason, Members: &mServiceQuotaExceededExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaExceededException_Reason})
-var sServiceQuotaExceededExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededExceptionReason, Members: &mServiceQuotaExceededExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaExceededExceptionReason})
-var sServiceQuotaExceededExceptionReason_ATTRIBUTION_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ATTRIBUTION_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededExceptionReason_ATTRIBUTION_LIMIT_EXCEEDED})
-var sServiceQuotaExceededExceptionReason_TAG_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAG_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededExceptionReason_TAG_LIMIT_EXCEEDED})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASCENDING})
-var sSortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESCENDING})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTenancyModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTenancyModel, Members: &mTenancyModel, Type: smithy.ShapeTypeEnum, Ext: &eTenancyModel})
-var sTenancyModel_MULTI_TENANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTI_TENANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTenancyModel_MULTI_TENANT})
-var sTenancyModel_SINGLE_TENANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_TENANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTenancyModel_SINGLE_TENANT})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sThrottlingException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_ServiceCode})
-var sThrottlingException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_QuotaCode})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationException_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_FieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Name})
-var sValidationExceptionField_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Message})
-var sValidationExceptionField_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iFieldValidationCode, Members: &mFieldValidationCode, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionField_Code})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_REQUEST_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_REQUEST_VALIDATION_FAILED})
-var sValidationExceptionReason_BUSINESS_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_BUSINESS_VALIDATION_FAILED})
-var sCreateMarketplaceRevenueShareAllocationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMarketplaceRevenueShareAllocationInput, Members: &mCreateMarketplaceRevenueShareAllocationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMarketplaceRevenueShareAllocationInput})
-var sCreateMarketplaceRevenueShareAllocationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eCreateMarketplaceRevenueShareAllocationInput_Catalog})
-var sCreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareIdentifier", ID: &i_MarketplaceRevenueShareIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier})
-var sCreateMarketplaceRevenueShareAllocationInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationInput_ClientToken})
-var sCreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision})
-var sCreateMarketplaceRevenueShareAllocationInput_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationInput_EffectiveFrom})
-var sCreateMarketplaceRevenueShareAllocationInput_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationInput_EffectiveUntil})
-var sCreateMarketplaceRevenueShareAllocationInput_RevenueSharePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueSharePercent", ID: &i_RevenueSharePercent, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationInput_RevenueSharePercent})
-var sCreateMarketplaceRevenueShareAllocationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMarketplaceRevenueShareAllocationOutput, Members: &mCreateMarketplaceRevenueShareAllocationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMarketplaceRevenueShareAllocationOutput})
-var sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareAllocationId", ID: &i_MarketplaceRevenueShareAllocationId, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId})
-var sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareIdentifier", ID: &i_MarketplaceRevenueShareId, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier})
-var sCreateMarketplaceRevenueShareAllocationOutput_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationOutput_EffectiveFrom})
-var sCreateMarketplaceRevenueShareAllocationOutput_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationOutput_EffectiveUntil})
-var sCreateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueSharePercent", ID: &i_RevenueSharePercent, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent})
-var sCreateMarketplaceRevenueShareAllocationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateMarketplaceRevenueShareAllocationOutput_Status})
-var sCreateMarketplaceRevenueShareAllocationOutput_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateMarketplaceRevenueShareAllocationOutput_CreatedDate})
-var sCreateMarketplaceRevenueShareAllocationOutput_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateMarketplaceRevenueShareAllocationOutput_LastModifiedDate})
-var sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision})
-var sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareLatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision})
-var sCreateMarketplaceRevenueShareInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMarketplaceRevenueShareInput, Members: &mCreateMarketplaceRevenueShareInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMarketplaceRevenueShareInput})
-var sCreateMarketplaceRevenueShareInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eCreateMarketplaceRevenueShareInput_Catalog})
-var sCreateMarketplaceRevenueShareInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareInput_ClientToken})
-var sCreateMarketplaceRevenueShareInput_Products = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Products", ID: &i_MarketplaceRevenueShareProductEntryList, Members: &m_MarketplaceRevenueShareProductEntryList, Type: smithy.ShapeTypeList, Ext: &eCreateMarketplaceRevenueShareInput_Products})
-var sCreateMarketplaceRevenueShareInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateMarketplaceRevenueShareInput_Tags})
-var sCreateMarketplaceRevenueShareOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMarketplaceRevenueShareOutput, Members: &mCreateMarketplaceRevenueShareOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMarketplaceRevenueShareOutput})
-var sCreateMarketplaceRevenueShareOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_MarketplaceRevenueShareId, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareOutput_Id})
-var sCreateMarketplaceRevenueShareOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_MarketplaceRevenueShareArn, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareOutput_Arn})
-var sCreateMarketplaceRevenueShareOutput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eCreateMarketplaceRevenueShareOutput_Catalog})
-var sCreateMarketplaceRevenueShareOutput_Products = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Products", ID: &i_MarketplaceRevenueShareProductSummaryList, Members: &m_MarketplaceRevenueShareProductSummaryList, Type: smithy.ShapeTypeList, Ext: &eCreateMarketplaceRevenueShareOutput_Products})
-var sCreateMarketplaceRevenueShareOutput_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateMarketplaceRevenueShareOutput_CreatedDate})
-var sCreateMarketplaceRevenueShareOutput_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateMarketplaceRevenueShareOutput_LastModifiedDate})
-var sCreateMarketplaceRevenueShareOutput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eCreateMarketplaceRevenueShareOutput_Revision})
-var sCreateRevenueAttributionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRevenueAttributionInput, Members: &mCreateRevenueAttributionInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRevenueAttributionInput})
-var sCreateRevenueAttributionInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eCreateRevenueAttributionInput_Catalog})
-var sCreateRevenueAttributionInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateRevenueAttributionInput_ClientToken})
-var sCreateRevenueAttributionInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRevenueAttributionInput_Name})
-var sCreateRevenueAttributionInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRevenueAttributionInput_Description})
-var sCreateRevenueAttributionInput_TenancyModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TenancyModel", ID: &iTenancyModel, Members: &mTenancyModel, Type: smithy.ShapeTypeEnum, Ext: &eCreateRevenueAttributionInput_TenancyModel})
-var sCreateRevenueAttributionInput_ProductIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRevenueAttributionInput_ProductIdentifier})
-var sCreateRevenueAttributionInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRevenueAttributionInput_Tags})
-var sCreateRevenueAttributionInput_Context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Context", ID: &i_RevenueAttributionContext, Members: &m_RevenueAttributionContext, Type: smithy.ShapeTypeMap, Ext: &eCreateRevenueAttributionInput_Context})
-var sCreateRevenueAttributionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRevenueAttributionOutput, Members: &mCreateRevenueAttributionOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRevenueAttributionOutput})
-var sCreateRevenueAttributionOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_RevenueAttributionId, Type: smithy.ShapeTypeString, Ext: &eCreateRevenueAttributionOutput_Id})
-var sCreateRevenueAttributionOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRevenueAttributionOutput_Arn})
-var sCreateRevenueAttributionOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRevenueAttributionOutput_Name})
-var sCreateRevenueAttributionOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRevenueAttributionOutput_Description})
-var sCreateRevenueAttributionOutput_TenancyModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TenancyModel", ID: &iTenancyModel, Members: &mTenancyModel, Type: smithy.ShapeTypeEnum, Ext: &eCreateRevenueAttributionOutput_TenancyModel})
-var sCreateRevenueAttributionOutput_MarketplaceProduct = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceProduct", ID: &iMarketplaceProductSummary, Members: &mMarketplaceProductSummary, Type: smithy.ShapeTypeStructure, Ext: &eCreateRevenueAttributionOutput_MarketplaceProduct})
-var sCreateRevenueAttributionOutput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eCreateRevenueAttributionOutput_Revision})
-var sCreateRevenueAttributionOutput_Context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Context", ID: &i_RevenueAttributionContext, Members: &m_RevenueAttributionContext, Type: smithy.ShapeTypeMap, Ext: &eCreateRevenueAttributionOutput_Context})
-var sGetMarketplaceRevenueShareAllocationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMarketplaceRevenueShareAllocationInput, Members: &mGetMarketplaceRevenueShareAllocationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMarketplaceRevenueShareAllocationInput})
-var sGetMarketplaceRevenueShareAllocationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eGetMarketplaceRevenueShareAllocationInput_Catalog})
-var sGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareIdentifier", ID: &i_MarketplaceRevenueShareIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier})
-var sGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareAllocationId", ID: &i_MarketplaceRevenueShareAllocationId, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId})
-var sGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision})
-var sGetMarketplaceRevenueShareAllocationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMarketplaceRevenueShareAllocationOutput, Members: &mGetMarketplaceRevenueShareAllocationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMarketplaceRevenueShareAllocationOutput})
-var sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareAllocationId", ID: &i_MarketplaceRevenueShareAllocationId, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId})
-var sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareIdentifier", ID: &i_MarketplaceRevenueShareId, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier})
-var sGetMarketplaceRevenueShareAllocationOutput_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareAllocationOutput_EffectiveFrom})
-var sGetMarketplaceRevenueShareAllocationOutput_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareAllocationOutput_EffectiveUntil})
-var sGetMarketplaceRevenueShareAllocationOutput_RevenueSharePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueSharePercent", ID: &i_RevenueSharePercent, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareAllocationOutput_RevenueSharePercent})
-var sGetMarketplaceRevenueShareAllocationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetMarketplaceRevenueShareAllocationOutput_Status})
-var sGetMarketplaceRevenueShareAllocationOutput_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMarketplaceRevenueShareAllocationOutput_CreatedDate})
-var sGetMarketplaceRevenueShareAllocationOutput_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMarketplaceRevenueShareAllocationOutput_LastModifiedDate})
-var sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision})
-var sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareLatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision})
-var sGetMarketplaceRevenueShareInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMarketplaceRevenueShareInput, Members: &mGetMarketplaceRevenueShareInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMarketplaceRevenueShareInput})
-var sGetMarketplaceRevenueShareInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eGetMarketplaceRevenueShareInput_Catalog})
-var sGetMarketplaceRevenueShareInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_MarketplaceRevenueShareIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareInput_Identifier})
-var sGetMarketplaceRevenueShareInput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareInput_Revision})
-var sGetMarketplaceRevenueShareOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMarketplaceRevenueShareOutput, Members: &mGetMarketplaceRevenueShareOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMarketplaceRevenueShareOutput})
-var sGetMarketplaceRevenueShareOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_MarketplaceRevenueShareId, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareOutput_Id})
-var sGetMarketplaceRevenueShareOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_MarketplaceRevenueShareArn, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareOutput_Arn})
-var sGetMarketplaceRevenueShareOutput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eGetMarketplaceRevenueShareOutput_Catalog})
-var sGetMarketplaceRevenueShareOutput_Products = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Products", ID: &i_MarketplaceRevenueShareProductDetailList, Members: &m_MarketplaceRevenueShareProductDetailList, Type: smithy.ShapeTypeList, Ext: &eGetMarketplaceRevenueShareOutput_Products})
-var sGetMarketplaceRevenueShareOutput_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMarketplaceRevenueShareOutput_CreatedDate})
-var sGetMarketplaceRevenueShareOutput_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMarketplaceRevenueShareOutput_LastModifiedDate})
-var sGetMarketplaceRevenueShareOutput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareOutput_Revision})
-var sGetMarketplaceRevenueShareOutput_LatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareOutput_LatestRevision})
-var sGetMarketplaceRevenueShareOutput_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareOutput_EffectiveFrom})
-var sGetMarketplaceRevenueShareOutput_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eGetMarketplaceRevenueShareOutput_EffectiveUntil})
-var sGetMarketplaceRevenueShareOutput_TotalActiveMarketplaceRevenueShareAllocationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalActiveMarketplaceRevenueShareAllocationCount", ID: &i_AllocationCount, Type: smithy.ShapeTypeInteger, Ext: &eGetMarketplaceRevenueShareOutput_TotalActiveMarketplaceRevenueShareAllocationCount})
-var sGetMarketplaceRevenueShareOutput_TotalMarketplaceRevenueShareAllocationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalMarketplaceRevenueShareAllocationCount", ID: &i_AllocationCount, Type: smithy.ShapeTypeInteger, Ext: &eGetMarketplaceRevenueShareOutput_TotalMarketplaceRevenueShareAllocationCount})
-var sGetRevenueAttributionAllocationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevenueAttributionAllocationInput, Members: &mGetRevenueAttributionAllocationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetRevenueAttributionAllocationInput})
-var sGetRevenueAttributionAllocationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eGetRevenueAttributionAllocationInput_Catalog})
-var sGetRevenueAttributionAllocationInput_RevenueAttributionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionIdentifier", ID: &i_RevenueAttributionIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationInput_RevenueAttributionIdentifier})
-var sGetRevenueAttributionAllocationInput_RevenueAttributionAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionAllocationId", ID: &i_RevenueAttributionAllocationId, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationInput_RevenueAttributionAllocationId})
-var sGetRevenueAttributionAllocationInput_RevenueAttributionRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationInput_RevenueAttributionRevision})
-var sGetRevenueAttributionAllocationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevenueAttributionAllocationOutput, Members: &mGetRevenueAttributionAllocationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetRevenueAttributionAllocationOutput})
-var sGetRevenueAttributionAllocationOutput_RevenueAttributionAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionAllocationId", ID: &i_RevenueAttributionAllocationId, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationOutput_RevenueAttributionAllocationId})
-var sGetRevenueAttributionAllocationOutput_RevenueAttributionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionIdentifier", ID: &i_RevenueAttributionIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationOutput_RevenueAttributionIdentifier})
-var sGetRevenueAttributionAllocationOutput_EntityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityType", ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eGetRevenueAttributionAllocationOutput_EntityType})
-var sGetRevenueAttributionAllocationOutput_EntityIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityIdentifier", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationOutput_EntityIdentifier})
-var sGetRevenueAttributionAllocationOutput_EntityName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationOutput_EntityName})
-var sGetRevenueAttributionAllocationOutput_CustomerAwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerAwsAccountId", ID: &i_CustomerAwsAccountId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationOutput_CustomerAwsAccountId})
-var sGetRevenueAttributionAllocationOutput_RevenueSharePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueSharePercent", ID: &i_RevenueSharePercent, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationOutput_RevenueSharePercent})
-var sGetRevenueAttributionAllocationOutput_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationOutput_EffectiveFrom})
-var sGetRevenueAttributionAllocationOutput_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationOutput_EffectiveUntil})
-var sGetRevenueAttributionAllocationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetRevenueAttributionAllocationOutput_Status})
-var sGetRevenueAttributionAllocationOutput_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevenueAttributionAllocationOutput_CreatedDate})
-var sGetRevenueAttributionAllocationOutput_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevenueAttributionAllocationOutput_LastModifiedDate})
-var sGetRevenueAttributionAllocationOutput_RevenueAttributionRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationOutput_RevenueAttributionRevision})
-var sGetRevenueAttributionAllocationOutput_RevenueAttributionLatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionLatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationOutput_RevenueAttributionLatestRevision})
-var sGetRevenueAttributionAllocationsTaskInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevenueAttributionAllocationsTaskInput, Members: &mGetRevenueAttributionAllocationsTaskInput, Type: smithy.ShapeTypeStructure, Ext: &eGetRevenueAttributionAllocationsTaskInput})
-var sGetRevenueAttributionAllocationsTaskInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eGetRevenueAttributionAllocationsTaskInput_Catalog})
-var sGetRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionIdentifier", ID: &i_RevenueAttributionIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier})
-var sGetRevenueAttributionAllocationsTaskOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevenueAttributionAllocationsTaskOutput, Members: &mGetRevenueAttributionAllocationsTaskOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetRevenueAttributionAllocationsTaskOutput})
-var sGetRevenueAttributionAllocationsTaskOutput_TaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskId", ID: &i_RevenueAttributionAllocationTaskId, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationsTaskOutput_TaskId})
-var sGetRevenueAttributionAllocationsTaskOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRevenueAttributionAllocationTaskStatus, Members: &mRevenueAttributionAllocationTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetRevenueAttributionAllocationsTaskOutput_Status})
-var sGetRevenueAttributionAllocationsTaskOutput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eGetRevenueAttributionAllocationsTaskOutput_Catalog})
-var sGetRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn})
-var sGetRevenueAttributionAllocationsTaskOutput_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevenueAttributionAllocationsTaskOutput_StartedAt})
-var sGetRevenueAttributionAllocationsTaskOutput_EndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevenueAttributionAllocationsTaskOutput_EndedAt})
-var sGetRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalRevenueAttributionAllocationRecords", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords})
-var sGetRevenueAttributionAllocationsTaskOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationsTaskOutput_Description})
-var sGetRevenueAttributionAllocationsTaskOutput_RevenueAttributionLatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionLatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionAllocationsTaskOutput_RevenueAttributionLatestRevision})
-var sGetRevenueAttributionAllocationsTaskOutput_ErrorDetailList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorDetailList", ID: &i_RevenueAttributionAllocationErrorDetailList, Members: &m_RevenueAttributionAllocationErrorDetailList, Type: smithy.ShapeTypeList, Ext: &eGetRevenueAttributionAllocationsTaskOutput_ErrorDetailList})
-var sGetRevenueAttributionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevenueAttributionInput, Members: &mGetRevenueAttributionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetRevenueAttributionInput})
-var sGetRevenueAttributionInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eGetRevenueAttributionInput_Catalog})
-var sGetRevenueAttributionInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RevenueAttributionIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionInput_Identifier})
-var sGetRevenueAttributionInput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionInput_Revision})
-var sGetRevenueAttributionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevenueAttributionOutput, Members: &mGetRevenueAttributionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetRevenueAttributionOutput})
-var sGetRevenueAttributionOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionOutput_Arn})
-var sGetRevenueAttributionOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_RevenueAttributionId, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionOutput_Id})
-var sGetRevenueAttributionOutput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eGetRevenueAttributionOutput_Catalog})
-var sGetRevenueAttributionOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionOutput_Name})
-var sGetRevenueAttributionOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionOutput_Description})
-var sGetRevenueAttributionOutput_TenancyModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TenancyModel", ID: &iTenancyModel, Members: &mTenancyModel, Type: smithy.ShapeTypeEnum, Ext: &eGetRevenueAttributionOutput_TenancyModel})
-var sGetRevenueAttributionOutput_MarketplaceProduct = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceProduct", ID: &iMarketplaceProductSummary, Members: &mMarketplaceProductSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetRevenueAttributionOutput_MarketplaceProduct})
-var sGetRevenueAttributionOutput_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevenueAttributionOutput_CreatedDate})
-var sGetRevenueAttributionOutput_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevenueAttributionOutput_LastModifiedDate})
-var sGetRevenueAttributionOutput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionOutput_Revision})
-var sGetRevenueAttributionOutput_LatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionOutput_LatestRevision})
-var sGetRevenueAttributionOutput_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionOutput_EffectiveFrom})
-var sGetRevenueAttributionOutput_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eGetRevenueAttributionOutput_EffectiveUntil})
-var sGetRevenueAttributionOutput_TotalActiveRevenueAttributionAllocationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalActiveRevenueAttributionAllocationCount", ID: &i_AllocationCount, Type: smithy.ShapeTypeInteger, Ext: &eGetRevenueAttributionOutput_TotalActiveRevenueAttributionAllocationCount})
-var sGetRevenueAttributionOutput_TotalRevenueAttributionAllocationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalRevenueAttributionAllocationCount", ID: &i_AllocationCount, Type: smithy.ShapeTypeInteger, Ext: &eGetRevenueAttributionOutput_TotalRevenueAttributionAllocationCount})
-var sGetRevenueAttributionOutput_Context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Context", ID: &i_RevenueAttributionContext, Members: &m_RevenueAttributionContext, Type: smithy.ShapeTypeMap, Ext: &eGetRevenueAttributionOutput_Context})
-var sListMarketplaceRevenueShareAllocationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMarketplaceRevenueShareAllocationsInput, Members: &mListMarketplaceRevenueShareAllocationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMarketplaceRevenueShareAllocationsInput})
-var sListMarketplaceRevenueShareAllocationsInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eListMarketplaceRevenueShareAllocationsInput_Catalog})
-var sListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareIdentifier", ID: &i_MarketplaceRevenueShareIdentifier, Type: smithy.ShapeTypeString, Ext: &eListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareIdentifier})
-var sListMarketplaceRevenueShareAllocationsInput_StatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusFilter", ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eListMarketplaceRevenueShareAllocationsInput_StatusFilter})
-var sListMarketplaceRevenueShareAllocationsInput_AfterEffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AfterEffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eListMarketplaceRevenueShareAllocationsInput_AfterEffectiveFrom})
-var sListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BeforeEffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveFrom})
-var sListMarketplaceRevenueShareAllocationsInput_AfterEffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AfterEffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eListMarketplaceRevenueShareAllocationsInput_AfterEffectiveUntil})
-var sListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BeforeEffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveUntil})
-var sListMarketplaceRevenueShareAllocationsInput_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &iMarketplaceRevenueShareAllocationSortField, Members: &mMarketplaceRevenueShareAllocationSortField, Type: smithy.ShapeTypeEnum, Ext: &eListMarketplaceRevenueShareAllocationsInput_SortBy})
-var sListMarketplaceRevenueShareAllocationsInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListMarketplaceRevenueShareAllocationsInput_SortOrder})
-var sListMarketplaceRevenueShareAllocationsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListMarketplaceRevenueShareAllocationsInput_MaxResults})
-var sListMarketplaceRevenueShareAllocationsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMarketplaceRevenueShareAllocationsInput_NextToken})
-var sListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareRevision})
-var sListMarketplaceRevenueShareAllocationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMarketplaceRevenueShareAllocationsOutput, Members: &mListMarketplaceRevenueShareAllocationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMarketplaceRevenueShareAllocationsOutput})
-var sListMarketplaceRevenueShareAllocationsOutput_MarketplaceRevenueShareAllocationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareAllocationSummaries", ID: &i_MarketplaceRevenueShareAllocationSummaryList, Members: &m_MarketplaceRevenueShareAllocationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListMarketplaceRevenueShareAllocationsOutput_MarketplaceRevenueShareAllocationSummaries})
-var sListMarketplaceRevenueShareAllocationsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMarketplaceRevenueShareAllocationsOutput_NextToken})
-var sListMarketplaceRevenueSharesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMarketplaceRevenueSharesInput, Members: &mListMarketplaceRevenueSharesInput, Type: smithy.ShapeTypeStructure, Ext: &eListMarketplaceRevenueSharesInput})
-var sListMarketplaceRevenueSharesInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eListMarketplaceRevenueSharesInput_Catalog})
-var sListMarketplaceRevenueSharesInput_Identifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifiers", ID: &i_MarketplaceRevenueShareIdentifierList, Members: &m_MarketplaceRevenueShareIdentifierList, Type: smithy.ShapeTypeList, Ext: &eListMarketplaceRevenueSharesInput_Identifiers})
-var sListMarketplaceRevenueSharesInput_ProductIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductIds", ID: &i_MarketplaceProductIdList, Members: &m_MarketplaceProductIdList, Type: smithy.ShapeTypeList, Ext: &eListMarketplaceRevenueSharesInput_ProductIds})
-var sListMarketplaceRevenueSharesInput_ProductCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCodes", ID: &i_ProductCodeList, Members: &m_ProductCodeList, Type: smithy.ShapeTypeList, Ext: &eListMarketplaceRevenueSharesInput_ProductCodes})
-var sListMarketplaceRevenueSharesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListMarketplaceRevenueSharesInput_MaxResults})
-var sListMarketplaceRevenueSharesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMarketplaceRevenueSharesInput_NextToken})
-var sListMarketplaceRevenueSharesInput_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &iMarketplaceRevenueShareSortBy, Members: &mMarketplaceRevenueShareSortBy, Type: smithy.ShapeTypeEnum, Ext: &eListMarketplaceRevenueSharesInput_SortBy})
-var sListMarketplaceRevenueSharesInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListMarketplaceRevenueSharesInput_SortOrder})
-var sListMarketplaceRevenueSharesInput_CreatedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAfter", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListMarketplaceRevenueSharesInput_CreatedAfter})
-var sListMarketplaceRevenueSharesInput_CreatedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedBefore", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListMarketplaceRevenueSharesInput_CreatedBefore})
-var sListMarketplaceRevenueSharesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMarketplaceRevenueSharesOutput, Members: &mListMarketplaceRevenueSharesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMarketplaceRevenueSharesOutput})
-var sListMarketplaceRevenueSharesOutput_MarketplaceRevenueShareSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareSummaries", ID: &i_MarketplaceRevenueShareSummaryList, Members: &m_MarketplaceRevenueShareSummaryList, Type: smithy.ShapeTypeList, Ext: &eListMarketplaceRevenueSharesOutput_MarketplaceRevenueShareSummaries})
-var sListMarketplaceRevenueSharesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMarketplaceRevenueSharesOutput_NextToken})
-var sListRevenueAttributionAllocationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRevenueAttributionAllocationsInput, Members: &mListRevenueAttributionAllocationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListRevenueAttributionAllocationsInput})
-var sListRevenueAttributionAllocationsInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eListRevenueAttributionAllocationsInput_Catalog})
-var sListRevenueAttributionAllocationsInput_RevenueAttributionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionIdentifier", ID: &i_RevenueAttributionIdentifier, Type: smithy.ShapeTypeString, Ext: &eListRevenueAttributionAllocationsInput_RevenueAttributionIdentifier})
-var sListRevenueAttributionAllocationsInput_EntityTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityTypeFilters", ID: &i_EntityTypeFilterList, Members: &m_EntityTypeFilterList, Type: smithy.ShapeTypeList, Ext: &eListRevenueAttributionAllocationsInput_EntityTypeFilters})
-var sListRevenueAttributionAllocationsInput_EntityIdentifierFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityIdentifierFilters", ID: &i_EntityIdentifierFilterList, Members: &m_EntityIdentifierFilterList, Type: smithy.ShapeTypeList, Ext: &eListRevenueAttributionAllocationsInput_EntityIdentifierFilters})
-var sListRevenueAttributionAllocationsInput_CustomerAwsAccountIdFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerAwsAccountIdFilters", ID: &i_CustomerAwsAccountIdFilterList, Members: &m_CustomerAwsAccountIdFilterList, Type: smithy.ShapeTypeList, Ext: &eListRevenueAttributionAllocationsInput_CustomerAwsAccountIdFilters})
-var sListRevenueAttributionAllocationsInput_StatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusFilter", ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eListRevenueAttributionAllocationsInput_StatusFilter})
-var sListRevenueAttributionAllocationsInput_AfterEffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AfterEffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eListRevenueAttributionAllocationsInput_AfterEffectiveFrom})
-var sListRevenueAttributionAllocationsInput_BeforeEffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BeforeEffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eListRevenueAttributionAllocationsInput_BeforeEffectiveFrom})
-var sListRevenueAttributionAllocationsInput_AfterEffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AfterEffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eListRevenueAttributionAllocationsInput_AfterEffectiveUntil})
-var sListRevenueAttributionAllocationsInput_BeforeEffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BeforeEffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eListRevenueAttributionAllocationsInput_BeforeEffectiveUntil})
-var sListRevenueAttributionAllocationsInput_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &iRevenueAttributionAllocationSortField, Members: &mRevenueAttributionAllocationSortField, Type: smithy.ShapeTypeEnum, Ext: &eListRevenueAttributionAllocationsInput_SortBy})
-var sListRevenueAttributionAllocationsInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListRevenueAttributionAllocationsInput_SortOrder})
-var sListRevenueAttributionAllocationsInput_RevenueAttributionRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eListRevenueAttributionAllocationsInput_RevenueAttributionRevision})
-var sListRevenueAttributionAllocationsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListRevenueAttributionAllocationsInput_MaxResults})
-var sListRevenueAttributionAllocationsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRevenueAttributionAllocationsInput_NextToken})
-var sListRevenueAttributionAllocationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRevenueAttributionAllocationsOutput, Members: &mListRevenueAttributionAllocationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRevenueAttributionAllocationsOutput})
-var sListRevenueAttributionAllocationsOutput_RevenueAttributionAllocationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionAllocationSummaries", ID: &i_RevenueAttributionAllocationSummaryList, Members: &m_RevenueAttributionAllocationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRevenueAttributionAllocationsOutput_RevenueAttributionAllocationSummaries})
-var sListRevenueAttributionAllocationsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRevenueAttributionAllocationsOutput_NextToken})
-var sListRevenueAttributionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRevenueAttributionsInput, Members: &mListRevenueAttributionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListRevenueAttributionsInput})
-var sListRevenueAttributionsInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eListRevenueAttributionsInput_Catalog})
-var sListRevenueAttributionsInput_Identifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifiers", ID: &i_RevenueAttributionIdentifierList, Members: &m_RevenueAttributionIdentifierList, Type: smithy.ShapeTypeList, Ext: &eListRevenueAttributionsInput_Identifiers})
-var sListRevenueAttributionsInput_CreatedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAfter", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListRevenueAttributionsInput_CreatedAfter})
-var sListRevenueAttributionsInput_CreatedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedBefore", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListRevenueAttributionsInput_CreatedBefore})
-var sListRevenueAttributionsInput_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &iAttributionSortBy, Members: &mAttributionSortBy, Type: smithy.ShapeTypeEnum, Ext: &eListRevenueAttributionsInput_SortBy})
-var sListRevenueAttributionsInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListRevenueAttributionsInput_SortOrder})
-var sListRevenueAttributionsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListRevenueAttributionsInput_MaxResults})
-var sListRevenueAttributionsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRevenueAttributionsInput_NextToken})
-var sListRevenueAttributionsInput_ContextFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContextFilters", ID: &i_ContextFilterList, Members: &m_ContextFilterList, Type: smithy.ShapeTypeList, Ext: &eListRevenueAttributionsInput_ContextFilters})
-var sListRevenueAttributionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRevenueAttributionsOutput, Members: &mListRevenueAttributionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRevenueAttributionsOutput})
-var sListRevenueAttributionsOutput_RevenueAttributionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionSummaries", ID: &i_RevenueAttributionSummaries, Members: &m_RevenueAttributionSummaries, Type: smithy.ShapeTypeList, Ext: &eListRevenueAttributionsOutput_RevenueAttributionSummaries})
-var sListRevenueAttributionsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRevenueAttributionsOutput_NextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_tags})
-var sStartRevenueAttributionAllocationsTaskInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRevenueAttributionAllocationsTaskInput, Members: &mStartRevenueAttributionAllocationsTaskInput, Type: smithy.ShapeTypeStructure, Ext: &eStartRevenueAttributionAllocationsTaskInput})
-var sStartRevenueAttributionAllocationsTaskInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eStartRevenueAttributionAllocationsTaskInput_Catalog})
-var sStartRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionIdentifier", ID: &i_RevenueAttributionIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier})
-var sStartRevenueAttributionAllocationsTaskInput_RevenueAttributionRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eStartRevenueAttributionAllocationsTaskInput_RevenueAttributionRevision})
-var sStartRevenueAttributionAllocationsTaskInput_RevenueShareAllocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueShareAllocations", ID: &i_RevenueShareAllocationChangeList, Members: &m_RevenueShareAllocationChangeList, Type: smithy.ShapeTypeList, Ext: &eStartRevenueAttributionAllocationsTaskInput_RevenueShareAllocations})
-var sStartRevenueAttributionAllocationsTaskInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartRevenueAttributionAllocationsTaskInput_ClientToken})
-var sStartRevenueAttributionAllocationsTaskInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartRevenueAttributionAllocationsTaskInput_Description})
-var sStartRevenueAttributionAllocationsTaskOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRevenueAttributionAllocationsTaskOutput, Members: &mStartRevenueAttributionAllocationsTaskOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartRevenueAttributionAllocationsTaskOutput})
-var sStartRevenueAttributionAllocationsTaskOutput_TaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskId", ID: &i_RevenueAttributionAllocationTaskId, Type: smithy.ShapeTypeString, Ext: &eStartRevenueAttributionAllocationsTaskOutput_TaskId})
-var sStartRevenueAttributionAllocationsTaskOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRevenueAttributionAllocationTaskStatus, Members: &mRevenueAttributionAllocationTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartRevenueAttributionAllocationsTaskOutput_Status})
-var sStartRevenueAttributionAllocationsTaskOutput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eStartRevenueAttributionAllocationsTaskOutput_Catalog})
-var sStartRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueAttributionArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn})
-var sStartRevenueAttributionAllocationsTaskOutput_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartRevenueAttributionAllocationsTaskOutput_StartedAt})
-var sStartRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalRevenueAttributionAllocationRecords", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eStartRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_tags})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUpdateMarketplaceRevenueShareAllocationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMarketplaceRevenueShareAllocationInput, Members: &mUpdateMarketplaceRevenueShareAllocationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMarketplaceRevenueShareAllocationInput})
-var sUpdateMarketplaceRevenueShareAllocationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMarketplaceRevenueShareAllocationInput_Catalog})
-var sUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareIdentifier", ID: &i_MarketplaceRevenueShareIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier})
-var sUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareAllocationId", ID: &i_MarketplaceRevenueShareAllocationId, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId})
-var sUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision})
-var sUpdateMarketplaceRevenueShareAllocationInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationInput_ClientToken})
-var sUpdateMarketplaceRevenueShareAllocationInput_RevenueSharePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueSharePercent", ID: &i_RevenueSharePercent, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationInput_RevenueSharePercent})
-var sUpdateMarketplaceRevenueShareAllocationInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMarketplaceRevenueShareAllocationInput_Status})
-var sUpdateMarketplaceRevenueShareAllocationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMarketplaceRevenueShareAllocationOutput, Members: &mUpdateMarketplaceRevenueShareAllocationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput})
-var sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareAllocationId", ID: &i_MarketplaceRevenueShareAllocationId, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId})
-var sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareIdentifier", ID: &i_MarketplaceRevenueShareId, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier})
-var sUpdateMarketplaceRevenueShareAllocationOutput_EffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveFrom", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput_EffectiveFrom})
-var sUpdateMarketplaceRevenueShareAllocationOutput_EffectiveUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveUntil", ID: &i_AllocationEffectiveDateString, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput_EffectiveUntil})
-var sUpdateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevenueSharePercent", ID: &i_RevenueSharePercent, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent})
-var sUpdateMarketplaceRevenueShareAllocationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAllocationStatus, Members: &mAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput_Status})
-var sUpdateMarketplaceRevenueShareAllocationOutput_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput_CreatedDate})
-var sUpdateMarketplaceRevenueShareAllocationOutput_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput_LastModifiedDate})
-var sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision})
-var sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketplaceRevenueShareLatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision})
-var sUpdateMarketplaceRevenueShareInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMarketplaceRevenueShareInput, Members: &mUpdateMarketplaceRevenueShareInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMarketplaceRevenueShareInput})
-var sUpdateMarketplaceRevenueShareInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMarketplaceRevenueShareInput_Catalog})
-var sUpdateMarketplaceRevenueShareInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_MarketplaceRevenueShareIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareInput_Identifier})
-var sUpdateMarketplaceRevenueShareInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareInput_ClientToken})
-var sUpdateMarketplaceRevenueShareInput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareInput_Revision})
-var sUpdateMarketplaceRevenueShareInput_Products = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Products", ID: &i_MarketplaceRevenueShareProductEntryList, Members: &m_MarketplaceRevenueShareProductEntryList, Type: smithy.ShapeTypeList, Ext: &eUpdateMarketplaceRevenueShareInput_Products})
-var sUpdateMarketplaceRevenueShareOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMarketplaceRevenueShareOutput, Members: &mUpdateMarketplaceRevenueShareOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMarketplaceRevenueShareOutput})
-var sUpdateMarketplaceRevenueShareOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_MarketplaceRevenueShareId, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareOutput_Id})
-var sUpdateMarketplaceRevenueShareOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_MarketplaceRevenueShareArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareOutput_Arn})
-var sUpdateMarketplaceRevenueShareOutput_Products = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Products", ID: &i_MarketplaceRevenueShareProductSummaryList, Members: &m_MarketplaceRevenueShareProductSummaryList, Type: smithy.ShapeTypeList, Ext: &eUpdateMarketplaceRevenueShareOutput_Products})
-var sUpdateMarketplaceRevenueShareOutput_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMarketplaceRevenueShareOutput_LastModifiedDate})
-var sUpdateMarketplaceRevenueShareOutput_LatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eUpdateMarketplaceRevenueShareOutput_LatestRevision})
-var sUpdateRevenueAttributionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRevenueAttributionInput, Members: &mUpdateRevenueAttributionInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRevenueAttributionInput})
-var sUpdateRevenueAttributionInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalogName, Members: &mCatalogName, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRevenueAttributionInput_Catalog})
-var sUpdateRevenueAttributionInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RevenueAttributionIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateRevenueAttributionInput_Identifier})
-var sUpdateRevenueAttributionInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRevenueAttributionInput_ClientToken})
-var sUpdateRevenueAttributionInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRevenueAttributionInput_Description})
-var sUpdateRevenueAttributionInput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRevenueAttributionInput_Revision})
-var sUpdateRevenueAttributionInput_Context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Context", ID: &i_RevenueAttributionContext, Members: &m_RevenueAttributionContext, Type: smithy.ShapeTypeMap, Ext: &eUpdateRevenueAttributionInput_Context})
-var sUpdateRevenueAttributionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRevenueAttributionOutput, Members: &mUpdateRevenueAttributionOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRevenueAttributionOutput})
-var sUpdateRevenueAttributionOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_RevenueAttributionId, Type: smithy.ShapeTypeString, Ext: &eUpdateRevenueAttributionOutput_Id})
-var sUpdateRevenueAttributionOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRevenueAttributionOutput_Arn})
-var sUpdateRevenueAttributionOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRevenueAttributionOutput_Description})
-var sUpdateRevenueAttributionOutput_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRevenueAttributionOutput_LastModifiedDate})
-var sUpdateRevenueAttributionOutput_LatestRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestRevision", ID: &i_RevisionToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRevenueAttributionOutput_LatestRevision})
-var sUpdateRevenueAttributionOutput_Context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Context", ID: &i_RevenueAttributionContext, Members: &m_RevenueAttributionContext, Type: smithy.ShapeTypeMap, Ext: &eUpdateRevenueAttributionOutput_Context})
-
-var CreateMarketplaceRevenueShare = &sCreateMarketplaceRevenueShare
-
-var CreateMarketplaceRevenueShareAllocation = &sCreateMarketplaceRevenueShareAllocation
-
-var CreateRevenueAttribution = &sCreateRevenueAttribution
-
-var GetMarketplaceRevenueShare = &sGetMarketplaceRevenueShare
-
-var GetMarketplaceRevenueShareAllocation = &sGetMarketplaceRevenueShareAllocation
-
-var GetRevenueAttribution = &sGetRevenueAttribution
-
-var GetRevenueAttributionAllocation = &sGetRevenueAttributionAllocation
-
-var GetRevenueAttributionAllocationsTask = &sGetRevenueAttributionAllocationsTask
-
-var ListMarketplaceRevenueShareAllocations = &sListMarketplaceRevenueShareAllocations
-
-var ListMarketplaceRevenueShares = &sListMarketplaceRevenueShares
-
-var ListRevenueAttributionAllocations = &sListRevenueAttributionAllocations
-
-var ListRevenueAttributions = &sListRevenueAttributions
-
-var ListTagsForResource = &sListTagsForResource
-
-var StartRevenueAttributionAllocationsTask = &sStartRevenueAttributionAllocationsTask
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateMarketplaceRevenueShare = &sUpdateMarketplaceRevenueShare
-
-var UpdateMarketplaceRevenueShareAllocation = &sUpdateMarketplaceRevenueShareAllocation
-
-var UpdateRevenueAttribution = &sUpdateRevenueAttribution
-
-var _PartnerCentralRevenueMeasurement = &s_PartnerCentralRevenueMeasurement
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-var AccessDeniedException_Reason = &sAccessDeniedException_Reason
-
-var AccessDeniedExceptionReason = &sAccessDeniedExceptionReason
-var AccessDeniedExceptionReason_ACCESS_DENIED = &sAccessDeniedExceptionReason_ACCESS_DENIED
-
-var _AllocationCount = &s_AllocationCount
-
-var _AllocationEffectiveDateString = &s_AllocationEffectiveDateString
-
-var AllocationStatus = &sAllocationStatus
-var AllocationStatus_ACTIVE = &sAllocationStatus_ACTIVE
-var AllocationStatus_INACTIVE = &sAllocationStatus_INACTIVE
-
-var AttributionSortBy = &sAttributionSortBy
-var AttributionSortBy_LAST_MODIFIED_DATE = &sAttributionSortBy_LAST_MODIFIED_DATE
-
-var AttributionSummary = &sAttributionSummary
-var AttributionSummary_Arn = &sAttributionSummary_Arn
-var AttributionSummary_Id = &sAttributionSummary_Id
-var AttributionSummary_Catalog = &sAttributionSummary_Catalog
-var AttributionSummary_Name = &sAttributionSummary_Name
-var AttributionSummary_TenancyModel = &sAttributionSummary_TenancyModel
-var AttributionSummary_MarketplaceProduct = &sAttributionSummary_MarketplaceProduct
-var AttributionSummary_CreatedDate = &sAttributionSummary_CreatedDate
-var AttributionSummary_LastModifiedDate = &sAttributionSummary_LastModifiedDate
-var AttributionSummary_LatestRevision = &sAttributionSummary_LatestRevision
-var AttributionSummary_EffectiveFrom = &sAttributionSummary_EffectiveFrom
-var AttributionSummary_EffectiveUntil = &sAttributionSummary_EffectiveUntil
-var AttributionSummary_TotalActiveRevenueAttributionAllocationCount = &sAttributionSummary_TotalActiveRevenueAttributionAllocationCount
-var AttributionSummary_TotalRevenueAttributionAllocationCount = &sAttributionSummary_TotalRevenueAttributionAllocationCount
-var AttributionSummary_Context = &sAttributionSummary_Context
-
-var CatalogName = &sCatalogName
-var CatalogName_AWS = &sCatalogName_AWS
-var CatalogName_SANDBOX = &sCatalogName_SANDBOX
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_Reason = &sConflictException_Reason
-
-var ConflictExceptionReason = &sConflictExceptionReason
-var ConflictExceptionReason_CONFLICT_CLIENT_TOKEN = &sConflictExceptionReason_CONFLICT_CLIENT_TOKEN
-var ConflictExceptionReason_CONCURRENT_MODIFICATION = &sConflictExceptionReason_CONCURRENT_MODIFICATION
-var ConflictExceptionReason_RESOURCE_ALREADY_EXISTS = &sConflictExceptionReason_RESOURCE_ALREADY_EXISTS
-var ConflictExceptionReason_REVISION_MISMATCH = &sConflictExceptionReason_REVISION_MISMATCH
-
-var ContextFilter = &sContextFilter
-var ContextFilter_Key = &sContextFilter_Key
-var ContextFilter_Values = &sContextFilter_Values
-
-var _ContextFilterList = &s_ContextFilterList
-var _ContextFilterList_member = &s_ContextFilterList_member
-
-var _ContextFilterValueList = &s_ContextFilterValueList
-var _ContextFilterValueList_member = &s_ContextFilterValueList_member
-
-var _ContextKey = &s_ContextKey
-
-var _ContextValue = &s_ContextValue
-
-var _CustomerAwsAccountId = &s_CustomerAwsAccountId
-
-var _CustomerAwsAccountIdFilterList = &s_CustomerAwsAccountIdFilterList
-var _CustomerAwsAccountIdFilterList_member = &s_CustomerAwsAccountIdFilterList_member
-
-var _EntityIdentifier = &s_EntityIdentifier
-
-var _EntityIdentifierFilterList = &s_EntityIdentifierFilterList
-var _EntityIdentifierFilterList_member = &s_EntityIdentifierFilterList_member
-
-var EntityType = &sEntityType
-var EntityType_OFFER = &sEntityType_OFFER
-var EntityType_OPPORTUNITY = &sEntityType_OPPORTUNITY
-
-var _EntityTypeFilterList = &s_EntityTypeFilterList
-var _EntityTypeFilterList_member = &s_EntityTypeFilterList_member
-
-var FieldValidationCode = &sFieldValidationCode
-var FieldValidationCode_REQUIRED_FIELD_MISSING = &sFieldValidationCode_REQUIRED_FIELD_MISSING
-var FieldValidationCode_DUPLICATE_VALUE = &sFieldValidationCode_DUPLICATE_VALUE
-var FieldValidationCode_INVALID_VALUE = &sFieldValidationCode_INVALID_VALUE
-var FieldValidationCode_INVALID_STRING_FORMAT = &sFieldValidationCode_INVALID_STRING_FORMAT
-var FieldValidationCode_TOO_MANY_VALUES = &sFieldValidationCode_TOO_MANY_VALUES
-var FieldValidationCode_ACTION_NOT_PERMITTED = &sFieldValidationCode_ACTION_NOT_PERMITTED
-var FieldValidationCode_INVALID_ENUM_VALUE = &sFieldValidationCode_INVALID_ENUM_VALUE
-var FieldValidationCode_INVALID_NUMBER_FORMAT = &sFieldValidationCode_INVALID_NUMBER_FORMAT
-var FieldValidationCode_INVALID_STRING_LENGTH = &sFieldValidationCode_INVALID_STRING_LENGTH
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _MarketplaceProductId = &s_MarketplaceProductId
-
-var _MarketplaceProductIdentifier = &s_MarketplaceProductIdentifier
-
-var _MarketplaceProductIdList = &s_MarketplaceProductIdList
-var _MarketplaceProductIdList_member = &s_MarketplaceProductIdList_member
-
-var MarketplaceProductSummary = &sMarketplaceProductSummary
-var MarketplaceProductSummary_ProductId = &sMarketplaceProductSummary_ProductId
-var MarketplaceProductSummary_ProductCode = &sMarketplaceProductSummary_ProductCode
-var MarketplaceProductSummary_ProductName = &sMarketplaceProductSummary_ProductName
-
-var _MarketplaceRevenueShareAllocationId = &s_MarketplaceRevenueShareAllocationId
-
-var MarketplaceRevenueShareAllocationSortField = &sMarketplaceRevenueShareAllocationSortField
-var MarketplaceRevenueShareAllocationSortField_EFFECTIVE_FROM = &sMarketplaceRevenueShareAllocationSortField_EFFECTIVE_FROM
-
-var MarketplaceRevenueShareAllocationSummary = &sMarketplaceRevenueShareAllocationSummary
-var MarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareAllocationId = &sMarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareAllocationId
-var MarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareIdentifier = &sMarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareIdentifier
-var MarketplaceRevenueShareAllocationSummary_EffectiveFrom = &sMarketplaceRevenueShareAllocationSummary_EffectiveFrom
-var MarketplaceRevenueShareAllocationSummary_EffectiveUntil = &sMarketplaceRevenueShareAllocationSummary_EffectiveUntil
-var MarketplaceRevenueShareAllocationSummary_RevenueSharePercent = &sMarketplaceRevenueShareAllocationSummary_RevenueSharePercent
-var MarketplaceRevenueShareAllocationSummary_Status = &sMarketplaceRevenueShareAllocationSummary_Status
-var MarketplaceRevenueShareAllocationSummary_CreatedDate = &sMarketplaceRevenueShareAllocationSummary_CreatedDate
-var MarketplaceRevenueShareAllocationSummary_LastModifiedDate = &sMarketplaceRevenueShareAllocationSummary_LastModifiedDate
-
-var _MarketplaceRevenueShareAllocationSummaryList = &s_MarketplaceRevenueShareAllocationSummaryList
-var _MarketplaceRevenueShareAllocationSummaryList_member = &s_MarketplaceRevenueShareAllocationSummaryList_member
-
-var _MarketplaceRevenueShareArn = &s_MarketplaceRevenueShareArn
-
-var _MarketplaceRevenueShareId = &s_MarketplaceRevenueShareId
-
-var _MarketplaceRevenueShareIdentifier = &s_MarketplaceRevenueShareIdentifier
-
-var _MarketplaceRevenueShareIdentifierList = &s_MarketplaceRevenueShareIdentifierList
-var _MarketplaceRevenueShareIdentifierList_member = &s_MarketplaceRevenueShareIdentifierList_member
-
-var MarketplaceRevenueShareProductDetail = &sMarketplaceRevenueShareProductDetail
-var MarketplaceRevenueShareProductDetail_ProductId = &sMarketplaceRevenueShareProductDetail_ProductId
-var MarketplaceRevenueShareProductDetail_ProductCode = &sMarketplaceRevenueShareProductDetail_ProductCode
-var MarketplaceRevenueShareProductDetail_ProductName = &sMarketplaceRevenueShareProductDetail_ProductName
-var MarketplaceRevenueShareProductDetail_Accounts = &sMarketplaceRevenueShareProductDetail_Accounts
-
-var _MarketplaceRevenueShareProductDetailList = &s_MarketplaceRevenueShareProductDetailList
-var _MarketplaceRevenueShareProductDetailList_member = &s_MarketplaceRevenueShareProductDetailList_member
-
-var MarketplaceRevenueShareProductEntry = &sMarketplaceRevenueShareProductEntry
-var MarketplaceRevenueShareProductEntry_ProductId = &sMarketplaceRevenueShareProductEntry_ProductId
-var MarketplaceRevenueShareProductEntry_Accounts = &sMarketplaceRevenueShareProductEntry_Accounts
-
-var _MarketplaceRevenueShareProductEntryList = &s_MarketplaceRevenueShareProductEntryList
-var _MarketplaceRevenueShareProductEntryList_member = &s_MarketplaceRevenueShareProductEntryList_member
-
-var MarketplaceRevenueShareProductSummary = &sMarketplaceRevenueShareProductSummary
-var MarketplaceRevenueShareProductSummary_ProductId = &sMarketplaceRevenueShareProductSummary_ProductId
-var MarketplaceRevenueShareProductSummary_ProductCode = &sMarketplaceRevenueShareProductSummary_ProductCode
-var MarketplaceRevenueShareProductSummary_ProductName = &sMarketplaceRevenueShareProductSummary_ProductName
-var MarketplaceRevenueShareProductSummary_Accounts = &sMarketplaceRevenueShareProductSummary_Accounts
-
-var _MarketplaceRevenueShareProductSummaryList = &s_MarketplaceRevenueShareProductSummaryList
-var _MarketplaceRevenueShareProductSummaryList_member = &s_MarketplaceRevenueShareProductSummaryList_member
-
-var MarketplaceRevenueShareSortBy = &sMarketplaceRevenueShareSortBy
-var MarketplaceRevenueShareSortBy_LAST_MODIFIED_DATE = &sMarketplaceRevenueShareSortBy_LAST_MODIFIED_DATE
-
-var MarketplaceRevenueShareSummary = &sMarketplaceRevenueShareSummary
-var MarketplaceRevenueShareSummary_Id = &sMarketplaceRevenueShareSummary_Id
-var MarketplaceRevenueShareSummary_Arn = &sMarketplaceRevenueShareSummary_Arn
-var MarketplaceRevenueShareSummary_Catalog = &sMarketplaceRevenueShareSummary_Catalog
-var MarketplaceRevenueShareSummary_Products = &sMarketplaceRevenueShareSummary_Products
-var MarketplaceRevenueShareSummary_CreatedDate = &sMarketplaceRevenueShareSummary_CreatedDate
-var MarketplaceRevenueShareSummary_LastModifiedDate = &sMarketplaceRevenueShareSummary_LastModifiedDate
-var MarketplaceRevenueShareSummary_LatestRevision = &sMarketplaceRevenueShareSummary_LatestRevision
-var MarketplaceRevenueShareSummary_EffectiveFrom = &sMarketplaceRevenueShareSummary_EffectiveFrom
-var MarketplaceRevenueShareSummary_EffectiveUntil = &sMarketplaceRevenueShareSummary_EffectiveUntil
-var MarketplaceRevenueShareSummary_TotalActiveMarketplaceRevenueShareAllocationCount = &sMarketplaceRevenueShareSummary_TotalActiveMarketplaceRevenueShareAllocationCount
-var MarketplaceRevenueShareSummary_TotalMarketplaceRevenueShareAllocationCount = &sMarketplaceRevenueShareSummary_TotalMarketplaceRevenueShareAllocationCount
-
-var _MarketplaceRevenueShareSummaryList = &s_MarketplaceRevenueShareSummaryList
-var _MarketplaceRevenueShareSummaryList_member = &s_MarketplaceRevenueShareSummaryList_member
-
-var _NextToken = &s_NextToken
-
-var _ProductCode = &s_ProductCode
-
-var _ProductCodeList = &s_ProductCodeList
-var _ProductCodeList_member = &s_ProductCodeList_member
-
-var _ResourceARN = &s_ResourceARN
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_Reason = &sResourceNotFoundException_Reason
-
-var ResourceNotFoundExceptionReason = &sResourceNotFoundExceptionReason
-var ResourceNotFoundExceptionReason_RESOURCE_NOT_FOUND = &sResourceNotFoundExceptionReason_RESOURCE_NOT_FOUND
-
-var RevenueAttributionAllocationAction = &sRevenueAttributionAllocationAction
-var RevenueAttributionAllocationAction_CREATE = &sRevenueAttributionAllocationAction_CREATE
-var RevenueAttributionAllocationAction_UPDATE = &sRevenueAttributionAllocationAction_UPDATE
-
-var RevenueAttributionAllocationErrorCode = &sRevenueAttributionAllocationErrorCode
-var RevenueAttributionAllocationErrorCode_ALLOCATION_CAP_EXCEEDED = &sRevenueAttributionAllocationErrorCode_ALLOCATION_CAP_EXCEEDED
-var RevenueAttributionAllocationErrorCode_RESOURCE_NOT_FOUND = &sRevenueAttributionAllocationErrorCode_RESOURCE_NOT_FOUND
-var RevenueAttributionAllocationErrorCode_IMMUTABLE_ALLOCATION = &sRevenueAttributionAllocationErrorCode_IMMUTABLE_ALLOCATION
-var RevenueAttributionAllocationErrorCode_ACCESS_DENIED = &sRevenueAttributionAllocationErrorCode_ACCESS_DENIED
-var RevenueAttributionAllocationErrorCode_INVALID_VALUE = &sRevenueAttributionAllocationErrorCode_INVALID_VALUE
-var RevenueAttributionAllocationErrorCode_CONCURRENT_MODIFICATION = &sRevenueAttributionAllocationErrorCode_CONCURRENT_MODIFICATION
-var RevenueAttributionAllocationErrorCode_INTERNAL_ERROR = &sRevenueAttributionAllocationErrorCode_INTERNAL_ERROR
-
-var RevenueAttributionAllocationErrorDetail = &sRevenueAttributionAllocationErrorDetail
-var RevenueAttributionAllocationErrorDetail_RevenueAttributionAllocationId = &sRevenueAttributionAllocationErrorDetail_RevenueAttributionAllocationId
-var RevenueAttributionAllocationErrorDetail_EntityType = &sRevenueAttributionAllocationErrorDetail_EntityType
-var RevenueAttributionAllocationErrorDetail_EntityId = &sRevenueAttributionAllocationErrorDetail_EntityId
-var RevenueAttributionAllocationErrorDetail_CustomerAwsAccountId = &sRevenueAttributionAllocationErrorDetail_CustomerAwsAccountId
-var RevenueAttributionAllocationErrorDetail_EffectiveFrom = &sRevenueAttributionAllocationErrorDetail_EffectiveFrom
-var RevenueAttributionAllocationErrorDetail_EffectiveUntil = &sRevenueAttributionAllocationErrorDetail_EffectiveUntil
-var RevenueAttributionAllocationErrorDetail_Action = &sRevenueAttributionAllocationErrorDetail_Action
-var RevenueAttributionAllocationErrorDetail_ErrorCode = &sRevenueAttributionAllocationErrorDetail_ErrorCode
-var RevenueAttributionAllocationErrorDetail_ErrorMessage = &sRevenueAttributionAllocationErrorDetail_ErrorMessage
-
-var _RevenueAttributionAllocationErrorDetailList = &s_RevenueAttributionAllocationErrorDetailList
-var _RevenueAttributionAllocationErrorDetailList_member = &s_RevenueAttributionAllocationErrorDetailList_member
-
-var _RevenueAttributionAllocationId = &s_RevenueAttributionAllocationId
-
-var RevenueAttributionAllocationSortField = &sRevenueAttributionAllocationSortField
-var RevenueAttributionAllocationSortField_EFFECTIVE_FROM = &sRevenueAttributionAllocationSortField_EFFECTIVE_FROM
-
-var RevenueAttributionAllocationSummary = &sRevenueAttributionAllocationSummary
-var RevenueAttributionAllocationSummary_RevenueAttributionAllocationId = &sRevenueAttributionAllocationSummary_RevenueAttributionAllocationId
-var RevenueAttributionAllocationSummary_RevenueAttributionIdentifier = &sRevenueAttributionAllocationSummary_RevenueAttributionIdentifier
-var RevenueAttributionAllocationSummary_EntityType = &sRevenueAttributionAllocationSummary_EntityType
-var RevenueAttributionAllocationSummary_EntityIdentifier = &sRevenueAttributionAllocationSummary_EntityIdentifier
-var RevenueAttributionAllocationSummary_EntityName = &sRevenueAttributionAllocationSummary_EntityName
-var RevenueAttributionAllocationSummary_CustomerAwsAccountId = &sRevenueAttributionAllocationSummary_CustomerAwsAccountId
-var RevenueAttributionAllocationSummary_RevenueSharePercent = &sRevenueAttributionAllocationSummary_RevenueSharePercent
-var RevenueAttributionAllocationSummary_EffectiveFrom = &sRevenueAttributionAllocationSummary_EffectiveFrom
-var RevenueAttributionAllocationSummary_EffectiveUntil = &sRevenueAttributionAllocationSummary_EffectiveUntil
-var RevenueAttributionAllocationSummary_Status = &sRevenueAttributionAllocationSummary_Status
-
-var _RevenueAttributionAllocationSummaryList = &s_RevenueAttributionAllocationSummaryList
-var _RevenueAttributionAllocationSummaryList_member = &s_RevenueAttributionAllocationSummaryList_member
-
-var _RevenueAttributionAllocationTaskId = &s_RevenueAttributionAllocationTaskId
-
-var RevenueAttributionAllocationTaskStatus = &sRevenueAttributionAllocationTaskStatus
-var RevenueAttributionAllocationTaskStatus_IN_PROGRESS = &sRevenueAttributionAllocationTaskStatus_IN_PROGRESS
-var RevenueAttributionAllocationTaskStatus_COMPLETE = &sRevenueAttributionAllocationTaskStatus_COMPLETE
-var RevenueAttributionAllocationTaskStatus_FAILED = &sRevenueAttributionAllocationTaskStatus_FAILED
-
-var _RevenueAttributionContext = &s_RevenueAttributionContext
-var _RevenueAttributionContext_key = &s_RevenueAttributionContext_key
-var _RevenueAttributionContext_value = &s_RevenueAttributionContext_value
-
-var _RevenueAttributionId = &s_RevenueAttributionId
-
-var _RevenueAttributionIdentifier = &s_RevenueAttributionIdentifier
-
-var _RevenueAttributionIdentifierList = &s_RevenueAttributionIdentifierList
-var _RevenueAttributionIdentifierList_member = &s_RevenueAttributionIdentifierList_member
-
-var _RevenueAttributionSummaries = &s_RevenueAttributionSummaries
-var _RevenueAttributionSummaries_member = &s_RevenueAttributionSummaries_member
-
-var RevenueShareAllocation = &sRevenueShareAllocation
-var RevenueShareAllocation_Action = &sRevenueShareAllocation_Action
-var RevenueShareAllocation_RevenueAttributionAllocationId = &sRevenueShareAllocation_RevenueAttributionAllocationId
-var RevenueShareAllocation_EntityType = &sRevenueShareAllocation_EntityType
-var RevenueShareAllocation_EntityIdentifier = &sRevenueShareAllocation_EntityIdentifier
-var RevenueShareAllocation_CustomerAwsAccountId = &sRevenueShareAllocation_CustomerAwsAccountId
-var RevenueShareAllocation_RevenueSharePercent = &sRevenueShareAllocation_RevenueSharePercent
-var RevenueShareAllocation_EffectiveFrom = &sRevenueShareAllocation_EffectiveFrom
-var RevenueShareAllocation_EffectiveUntil = &sRevenueShareAllocation_EffectiveUntil
-var RevenueShareAllocation_Status = &sRevenueShareAllocation_Status
-
-var _RevenueShareAllocationChangeList = &s_RevenueShareAllocationChangeList
-var _RevenueShareAllocationChangeList_member = &s_RevenueShareAllocationChangeList_member
-
-var _RevenueSharePercent = &s_RevenueSharePercent
-
-var _RevenueShareProductAccountCount = &s_RevenueShareProductAccountCount
-
-var RevenueShareProductAccountDetail = &sRevenueShareProductAccountDetail
-var RevenueShareProductAccountDetail_AccountType = &sRevenueShareProductAccountDetail_AccountType
-var RevenueShareProductAccountDetail_Count = &sRevenueShareProductAccountDetail_Count
-var RevenueShareProductAccountDetail_AccountIds = &sRevenueShareProductAccountDetail_AccountIds
-
-var _RevenueShareProductAccountDetailList = &s_RevenueShareProductAccountDetailList
-var _RevenueShareProductAccountDetailList_member = &s_RevenueShareProductAccountDetailList_member
-
-var RevenueShareProductAccountEntry = &sRevenueShareProductAccountEntry
-var RevenueShareProductAccountEntry_AccountType = &sRevenueShareProductAccountEntry_AccountType
-var RevenueShareProductAccountEntry_AccountIds = &sRevenueShareProductAccountEntry_AccountIds
-
-var _RevenueShareProductAccountEntryList = &s_RevenueShareProductAccountEntryList
-var _RevenueShareProductAccountEntryList_member = &s_RevenueShareProductAccountEntryList_member
-
-var _RevenueShareProductAccountId = &s_RevenueShareProductAccountId
-
-var _RevenueShareProductAccountIdList = &s_RevenueShareProductAccountIdList
-var _RevenueShareProductAccountIdList_member = &s_RevenueShareProductAccountIdList_member
-
-var RevenueShareProductAccountSummary = &sRevenueShareProductAccountSummary
-var RevenueShareProductAccountSummary_AccountType = &sRevenueShareProductAccountSummary_AccountType
-var RevenueShareProductAccountSummary_Count = &sRevenueShareProductAccountSummary_Count
-
-var _RevenueShareProductAccountSummaryList = &s_RevenueShareProductAccountSummaryList
-var _RevenueShareProductAccountSummaryList_member = &s_RevenueShareProductAccountSummaryList_member
-
-var RevenueShareProductAccountType = &sRevenueShareProductAccountType
-var RevenueShareProductAccountType_DEPLOYMENT = &sRevenueShareProductAccountType_DEPLOYMENT
-var RevenueShareProductAccountType_ORGANIZATION = &sRevenueShareProductAccountType_ORGANIZATION
-
-var _RevisionToken = &s_RevisionToken
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-var ServiceQuotaExceededException_Reason = &sServiceQuotaExceededException_Reason
-
-var ServiceQuotaExceededExceptionReason = &sServiceQuotaExceededExceptionReason
-var ServiceQuotaExceededExceptionReason_ATTRIBUTION_LIMIT_EXCEEDED = &sServiceQuotaExceededExceptionReason_ATTRIBUTION_LIMIT_EXCEEDED
-var ServiceQuotaExceededExceptionReason_TAG_LIMIT_EXCEEDED = &sServiceQuotaExceededExceptionReason_TAG_LIMIT_EXCEEDED
-
-var SortOrder = &sSortOrder
-var SortOrder_ASCENDING = &sSortOrder_ASCENDING
-var SortOrder_DESCENDING = &sSortOrder_DESCENDING
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var TenancyModel = &sTenancyModel
-var TenancyModel_MULTI_TENANT = &sTenancyModel_MULTI_TENANT
-var TenancyModel_SINGLE_TENANT = &sTenancyModel_SINGLE_TENANT
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-var ThrottlingException_ServiceCode = &sThrottlingException_ServiceCode
-var ThrottlingException_QuotaCode = &sThrottlingException_QuotaCode
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-var ValidationException_FieldList = &sValidationException_FieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_Name = &sValidationExceptionField_Name
-var ValidationExceptionField_Message = &sValidationExceptionField_Message
-var ValidationExceptionField_Code = &sValidationExceptionField_Code
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_REQUEST_VALIDATION_FAILED = &sValidationExceptionReason_REQUEST_VALIDATION_FAILED
-var ValidationExceptionReason_BUSINESS_VALIDATION_FAILED = &sValidationExceptionReason_BUSINESS_VALIDATION_FAILED
-
-var CreateMarketplaceRevenueShareAllocationInput = &sCreateMarketplaceRevenueShareAllocationInput
-var CreateMarketplaceRevenueShareAllocationInput_Catalog = &sCreateMarketplaceRevenueShareAllocationInput_Catalog
-var CreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier = &sCreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier
-var CreateMarketplaceRevenueShareAllocationInput_ClientToken = &sCreateMarketplaceRevenueShareAllocationInput_ClientToken
-var CreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision = &sCreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision
-var CreateMarketplaceRevenueShareAllocationInput_EffectiveFrom = &sCreateMarketplaceRevenueShareAllocationInput_EffectiveFrom
-var CreateMarketplaceRevenueShareAllocationInput_EffectiveUntil = &sCreateMarketplaceRevenueShareAllocationInput_EffectiveUntil
-var CreateMarketplaceRevenueShareAllocationInput_RevenueSharePercent = &sCreateMarketplaceRevenueShareAllocationInput_RevenueSharePercent
-
-var CreateMarketplaceRevenueShareAllocationOutput = &sCreateMarketplaceRevenueShareAllocationOutput
-var CreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId = &sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId
-var CreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier = &sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier
-var CreateMarketplaceRevenueShareAllocationOutput_EffectiveFrom = &sCreateMarketplaceRevenueShareAllocationOutput_EffectiveFrom
-var CreateMarketplaceRevenueShareAllocationOutput_EffectiveUntil = &sCreateMarketplaceRevenueShareAllocationOutput_EffectiveUntil
-var CreateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent = &sCreateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent
-var CreateMarketplaceRevenueShareAllocationOutput_Status = &sCreateMarketplaceRevenueShareAllocationOutput_Status
-var CreateMarketplaceRevenueShareAllocationOutput_CreatedDate = &sCreateMarketplaceRevenueShareAllocationOutput_CreatedDate
-var CreateMarketplaceRevenueShareAllocationOutput_LastModifiedDate = &sCreateMarketplaceRevenueShareAllocationOutput_LastModifiedDate
-var CreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision = &sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision
-var CreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision = &sCreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision
-
-var CreateMarketplaceRevenueShareInput = &sCreateMarketplaceRevenueShareInput
-var CreateMarketplaceRevenueShareInput_Catalog = &sCreateMarketplaceRevenueShareInput_Catalog
-var CreateMarketplaceRevenueShareInput_ClientToken = &sCreateMarketplaceRevenueShareInput_ClientToken
-var CreateMarketplaceRevenueShareInput_Products = &sCreateMarketplaceRevenueShareInput_Products
-var CreateMarketplaceRevenueShareInput_Tags = &sCreateMarketplaceRevenueShareInput_Tags
-
-var CreateMarketplaceRevenueShareOutput = &sCreateMarketplaceRevenueShareOutput
-var CreateMarketplaceRevenueShareOutput_Id = &sCreateMarketplaceRevenueShareOutput_Id
-var CreateMarketplaceRevenueShareOutput_Arn = &sCreateMarketplaceRevenueShareOutput_Arn
-var CreateMarketplaceRevenueShareOutput_Catalog = &sCreateMarketplaceRevenueShareOutput_Catalog
-var CreateMarketplaceRevenueShareOutput_Products = &sCreateMarketplaceRevenueShareOutput_Products
-var CreateMarketplaceRevenueShareOutput_CreatedDate = &sCreateMarketplaceRevenueShareOutput_CreatedDate
-var CreateMarketplaceRevenueShareOutput_LastModifiedDate = &sCreateMarketplaceRevenueShareOutput_LastModifiedDate
-var CreateMarketplaceRevenueShareOutput_Revision = &sCreateMarketplaceRevenueShareOutput_Revision
-
-var CreateRevenueAttributionInput = &sCreateRevenueAttributionInput
-var CreateRevenueAttributionInput_Catalog = &sCreateRevenueAttributionInput_Catalog
-var CreateRevenueAttributionInput_ClientToken = &sCreateRevenueAttributionInput_ClientToken
-var CreateRevenueAttributionInput_Name = &sCreateRevenueAttributionInput_Name
-var CreateRevenueAttributionInput_Description = &sCreateRevenueAttributionInput_Description
-var CreateRevenueAttributionInput_TenancyModel = &sCreateRevenueAttributionInput_TenancyModel
-var CreateRevenueAttributionInput_ProductIdentifier = &sCreateRevenueAttributionInput_ProductIdentifier
-var CreateRevenueAttributionInput_Tags = &sCreateRevenueAttributionInput_Tags
-var CreateRevenueAttributionInput_Context = &sCreateRevenueAttributionInput_Context
-
-var CreateRevenueAttributionOutput = &sCreateRevenueAttributionOutput
-var CreateRevenueAttributionOutput_Id = &sCreateRevenueAttributionOutput_Id
-var CreateRevenueAttributionOutput_Arn = &sCreateRevenueAttributionOutput_Arn
-var CreateRevenueAttributionOutput_Name = &sCreateRevenueAttributionOutput_Name
-var CreateRevenueAttributionOutput_Description = &sCreateRevenueAttributionOutput_Description
-var CreateRevenueAttributionOutput_TenancyModel = &sCreateRevenueAttributionOutput_TenancyModel
-var CreateRevenueAttributionOutput_MarketplaceProduct = &sCreateRevenueAttributionOutput_MarketplaceProduct
-var CreateRevenueAttributionOutput_Revision = &sCreateRevenueAttributionOutput_Revision
-var CreateRevenueAttributionOutput_Context = &sCreateRevenueAttributionOutput_Context
-
-var GetMarketplaceRevenueShareAllocationInput = &sGetMarketplaceRevenueShareAllocationInput
-var GetMarketplaceRevenueShareAllocationInput_Catalog = &sGetMarketplaceRevenueShareAllocationInput_Catalog
-var GetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier = &sGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier
-var GetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId = &sGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId
-var GetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision = &sGetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision
-
-var GetMarketplaceRevenueShareAllocationOutput = &sGetMarketplaceRevenueShareAllocationOutput
-var GetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId = &sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId
-var GetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier = &sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier
-var GetMarketplaceRevenueShareAllocationOutput_EffectiveFrom = &sGetMarketplaceRevenueShareAllocationOutput_EffectiveFrom
-var GetMarketplaceRevenueShareAllocationOutput_EffectiveUntil = &sGetMarketplaceRevenueShareAllocationOutput_EffectiveUntil
-var GetMarketplaceRevenueShareAllocationOutput_RevenueSharePercent = &sGetMarketplaceRevenueShareAllocationOutput_RevenueSharePercent
-var GetMarketplaceRevenueShareAllocationOutput_Status = &sGetMarketplaceRevenueShareAllocationOutput_Status
-var GetMarketplaceRevenueShareAllocationOutput_CreatedDate = &sGetMarketplaceRevenueShareAllocationOutput_CreatedDate
-var GetMarketplaceRevenueShareAllocationOutput_LastModifiedDate = &sGetMarketplaceRevenueShareAllocationOutput_LastModifiedDate
-var GetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision = &sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision
-var GetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision = &sGetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision
-
-var GetMarketplaceRevenueShareInput = &sGetMarketplaceRevenueShareInput
-var GetMarketplaceRevenueShareInput_Catalog = &sGetMarketplaceRevenueShareInput_Catalog
-var GetMarketplaceRevenueShareInput_Identifier = &sGetMarketplaceRevenueShareInput_Identifier
-var GetMarketplaceRevenueShareInput_Revision = &sGetMarketplaceRevenueShareInput_Revision
-
-var GetMarketplaceRevenueShareOutput = &sGetMarketplaceRevenueShareOutput
-var GetMarketplaceRevenueShareOutput_Id = &sGetMarketplaceRevenueShareOutput_Id
-var GetMarketplaceRevenueShareOutput_Arn = &sGetMarketplaceRevenueShareOutput_Arn
-var GetMarketplaceRevenueShareOutput_Catalog = &sGetMarketplaceRevenueShareOutput_Catalog
-var GetMarketplaceRevenueShareOutput_Products = &sGetMarketplaceRevenueShareOutput_Products
-var GetMarketplaceRevenueShareOutput_CreatedDate = &sGetMarketplaceRevenueShareOutput_CreatedDate
-var GetMarketplaceRevenueShareOutput_LastModifiedDate = &sGetMarketplaceRevenueShareOutput_LastModifiedDate
-var GetMarketplaceRevenueShareOutput_Revision = &sGetMarketplaceRevenueShareOutput_Revision
-var GetMarketplaceRevenueShareOutput_LatestRevision = &sGetMarketplaceRevenueShareOutput_LatestRevision
-var GetMarketplaceRevenueShareOutput_EffectiveFrom = &sGetMarketplaceRevenueShareOutput_EffectiveFrom
-var GetMarketplaceRevenueShareOutput_EffectiveUntil = &sGetMarketplaceRevenueShareOutput_EffectiveUntil
-var GetMarketplaceRevenueShareOutput_TotalActiveMarketplaceRevenueShareAllocationCount = &sGetMarketplaceRevenueShareOutput_TotalActiveMarketplaceRevenueShareAllocationCount
-var GetMarketplaceRevenueShareOutput_TotalMarketplaceRevenueShareAllocationCount = &sGetMarketplaceRevenueShareOutput_TotalMarketplaceRevenueShareAllocationCount
-
-var GetRevenueAttributionAllocationInput = &sGetRevenueAttributionAllocationInput
-var GetRevenueAttributionAllocationInput_Catalog = &sGetRevenueAttributionAllocationInput_Catalog
-var GetRevenueAttributionAllocationInput_RevenueAttributionIdentifier = &sGetRevenueAttributionAllocationInput_RevenueAttributionIdentifier
-var GetRevenueAttributionAllocationInput_RevenueAttributionAllocationId = &sGetRevenueAttributionAllocationInput_RevenueAttributionAllocationId
-var GetRevenueAttributionAllocationInput_RevenueAttributionRevision = &sGetRevenueAttributionAllocationInput_RevenueAttributionRevision
-
-var GetRevenueAttributionAllocationOutput = &sGetRevenueAttributionAllocationOutput
-var GetRevenueAttributionAllocationOutput_RevenueAttributionAllocationId = &sGetRevenueAttributionAllocationOutput_RevenueAttributionAllocationId
-var GetRevenueAttributionAllocationOutput_RevenueAttributionIdentifier = &sGetRevenueAttributionAllocationOutput_RevenueAttributionIdentifier
-var GetRevenueAttributionAllocationOutput_EntityType = &sGetRevenueAttributionAllocationOutput_EntityType
-var GetRevenueAttributionAllocationOutput_EntityIdentifier = &sGetRevenueAttributionAllocationOutput_EntityIdentifier
-var GetRevenueAttributionAllocationOutput_EntityName = &sGetRevenueAttributionAllocationOutput_EntityName
-var GetRevenueAttributionAllocationOutput_CustomerAwsAccountId = &sGetRevenueAttributionAllocationOutput_CustomerAwsAccountId
-var GetRevenueAttributionAllocationOutput_RevenueSharePercent = &sGetRevenueAttributionAllocationOutput_RevenueSharePercent
-var GetRevenueAttributionAllocationOutput_EffectiveFrom = &sGetRevenueAttributionAllocationOutput_EffectiveFrom
-var GetRevenueAttributionAllocationOutput_EffectiveUntil = &sGetRevenueAttributionAllocationOutput_EffectiveUntil
-var GetRevenueAttributionAllocationOutput_Status = &sGetRevenueAttributionAllocationOutput_Status
-var GetRevenueAttributionAllocationOutput_CreatedDate = &sGetRevenueAttributionAllocationOutput_CreatedDate
-var GetRevenueAttributionAllocationOutput_LastModifiedDate = &sGetRevenueAttributionAllocationOutput_LastModifiedDate
-var GetRevenueAttributionAllocationOutput_RevenueAttributionRevision = &sGetRevenueAttributionAllocationOutput_RevenueAttributionRevision
-var GetRevenueAttributionAllocationOutput_RevenueAttributionLatestRevision = &sGetRevenueAttributionAllocationOutput_RevenueAttributionLatestRevision
-
-var GetRevenueAttributionAllocationsTaskInput = &sGetRevenueAttributionAllocationsTaskInput
-var GetRevenueAttributionAllocationsTaskInput_Catalog = &sGetRevenueAttributionAllocationsTaskInput_Catalog
-var GetRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier = &sGetRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier
-
-var GetRevenueAttributionAllocationsTaskOutput = &sGetRevenueAttributionAllocationsTaskOutput
-var GetRevenueAttributionAllocationsTaskOutput_TaskId = &sGetRevenueAttributionAllocationsTaskOutput_TaskId
-var GetRevenueAttributionAllocationsTaskOutput_Status = &sGetRevenueAttributionAllocationsTaskOutput_Status
-var GetRevenueAttributionAllocationsTaskOutput_Catalog = &sGetRevenueAttributionAllocationsTaskOutput_Catalog
-var GetRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn = &sGetRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn
-var GetRevenueAttributionAllocationsTaskOutput_StartedAt = &sGetRevenueAttributionAllocationsTaskOutput_StartedAt
-var GetRevenueAttributionAllocationsTaskOutput_EndedAt = &sGetRevenueAttributionAllocationsTaskOutput_EndedAt
-var GetRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords = &sGetRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords
-var GetRevenueAttributionAllocationsTaskOutput_Description = &sGetRevenueAttributionAllocationsTaskOutput_Description
-var GetRevenueAttributionAllocationsTaskOutput_RevenueAttributionLatestRevision = &sGetRevenueAttributionAllocationsTaskOutput_RevenueAttributionLatestRevision
-var GetRevenueAttributionAllocationsTaskOutput_ErrorDetailList = &sGetRevenueAttributionAllocationsTaskOutput_ErrorDetailList
-
-var GetRevenueAttributionInput = &sGetRevenueAttributionInput
-var GetRevenueAttributionInput_Catalog = &sGetRevenueAttributionInput_Catalog
-var GetRevenueAttributionInput_Identifier = &sGetRevenueAttributionInput_Identifier
-var GetRevenueAttributionInput_Revision = &sGetRevenueAttributionInput_Revision
-
-var GetRevenueAttributionOutput = &sGetRevenueAttributionOutput
-var GetRevenueAttributionOutput_Arn = &sGetRevenueAttributionOutput_Arn
-var GetRevenueAttributionOutput_Id = &sGetRevenueAttributionOutput_Id
-var GetRevenueAttributionOutput_Catalog = &sGetRevenueAttributionOutput_Catalog
-var GetRevenueAttributionOutput_Name = &sGetRevenueAttributionOutput_Name
-var GetRevenueAttributionOutput_Description = &sGetRevenueAttributionOutput_Description
-var GetRevenueAttributionOutput_TenancyModel = &sGetRevenueAttributionOutput_TenancyModel
-var GetRevenueAttributionOutput_MarketplaceProduct = &sGetRevenueAttributionOutput_MarketplaceProduct
-var GetRevenueAttributionOutput_CreatedDate = &sGetRevenueAttributionOutput_CreatedDate
-var GetRevenueAttributionOutput_LastModifiedDate = &sGetRevenueAttributionOutput_LastModifiedDate
-var GetRevenueAttributionOutput_Revision = &sGetRevenueAttributionOutput_Revision
-var GetRevenueAttributionOutput_LatestRevision = &sGetRevenueAttributionOutput_LatestRevision
-var GetRevenueAttributionOutput_EffectiveFrom = &sGetRevenueAttributionOutput_EffectiveFrom
-var GetRevenueAttributionOutput_EffectiveUntil = &sGetRevenueAttributionOutput_EffectiveUntil
-var GetRevenueAttributionOutput_TotalActiveRevenueAttributionAllocationCount = &sGetRevenueAttributionOutput_TotalActiveRevenueAttributionAllocationCount
-var GetRevenueAttributionOutput_TotalRevenueAttributionAllocationCount = &sGetRevenueAttributionOutput_TotalRevenueAttributionAllocationCount
-var GetRevenueAttributionOutput_Context = &sGetRevenueAttributionOutput_Context
-
-var ListMarketplaceRevenueShareAllocationsInput = &sListMarketplaceRevenueShareAllocationsInput
-var ListMarketplaceRevenueShareAllocationsInput_Catalog = &sListMarketplaceRevenueShareAllocationsInput_Catalog
-var ListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareIdentifier = &sListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareIdentifier
-var ListMarketplaceRevenueShareAllocationsInput_StatusFilter = &sListMarketplaceRevenueShareAllocationsInput_StatusFilter
-var ListMarketplaceRevenueShareAllocationsInput_AfterEffectiveFrom = &sListMarketplaceRevenueShareAllocationsInput_AfterEffectiveFrom
-var ListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveFrom = &sListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveFrom
-var ListMarketplaceRevenueShareAllocationsInput_AfterEffectiveUntil = &sListMarketplaceRevenueShareAllocationsInput_AfterEffectiveUntil
-var ListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveUntil = &sListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveUntil
-var ListMarketplaceRevenueShareAllocationsInput_SortBy = &sListMarketplaceRevenueShareAllocationsInput_SortBy
-var ListMarketplaceRevenueShareAllocationsInput_SortOrder = &sListMarketplaceRevenueShareAllocationsInput_SortOrder
-var ListMarketplaceRevenueShareAllocationsInput_MaxResults = &sListMarketplaceRevenueShareAllocationsInput_MaxResults
-var ListMarketplaceRevenueShareAllocationsInput_NextToken = &sListMarketplaceRevenueShareAllocationsInput_NextToken
-var ListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareRevision = &sListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareRevision
-
-var ListMarketplaceRevenueShareAllocationsOutput = &sListMarketplaceRevenueShareAllocationsOutput
-var ListMarketplaceRevenueShareAllocationsOutput_MarketplaceRevenueShareAllocationSummaries = &sListMarketplaceRevenueShareAllocationsOutput_MarketplaceRevenueShareAllocationSummaries
-var ListMarketplaceRevenueShareAllocationsOutput_NextToken = &sListMarketplaceRevenueShareAllocationsOutput_NextToken
-
-var ListMarketplaceRevenueSharesInput = &sListMarketplaceRevenueSharesInput
-var ListMarketplaceRevenueSharesInput_Catalog = &sListMarketplaceRevenueSharesInput_Catalog
-var ListMarketplaceRevenueSharesInput_Identifiers = &sListMarketplaceRevenueSharesInput_Identifiers
-var ListMarketplaceRevenueSharesInput_ProductIds = &sListMarketplaceRevenueSharesInput_ProductIds
-var ListMarketplaceRevenueSharesInput_ProductCodes = &sListMarketplaceRevenueSharesInput_ProductCodes
-var ListMarketplaceRevenueSharesInput_MaxResults = &sListMarketplaceRevenueSharesInput_MaxResults
-var ListMarketplaceRevenueSharesInput_NextToken = &sListMarketplaceRevenueSharesInput_NextToken
-var ListMarketplaceRevenueSharesInput_SortBy = &sListMarketplaceRevenueSharesInput_SortBy
-var ListMarketplaceRevenueSharesInput_SortOrder = &sListMarketplaceRevenueSharesInput_SortOrder
-var ListMarketplaceRevenueSharesInput_CreatedAfter = &sListMarketplaceRevenueSharesInput_CreatedAfter
-var ListMarketplaceRevenueSharesInput_CreatedBefore = &sListMarketplaceRevenueSharesInput_CreatedBefore
-
-var ListMarketplaceRevenueSharesOutput = &sListMarketplaceRevenueSharesOutput
-var ListMarketplaceRevenueSharesOutput_MarketplaceRevenueShareSummaries = &sListMarketplaceRevenueSharesOutput_MarketplaceRevenueShareSummaries
-var ListMarketplaceRevenueSharesOutput_NextToken = &sListMarketplaceRevenueSharesOutput_NextToken
-
-var ListRevenueAttributionAllocationsInput = &sListRevenueAttributionAllocationsInput
-var ListRevenueAttributionAllocationsInput_Catalog = &sListRevenueAttributionAllocationsInput_Catalog
-var ListRevenueAttributionAllocationsInput_RevenueAttributionIdentifier = &sListRevenueAttributionAllocationsInput_RevenueAttributionIdentifier
-var ListRevenueAttributionAllocationsInput_EntityTypeFilters = &sListRevenueAttributionAllocationsInput_EntityTypeFilters
-var ListRevenueAttributionAllocationsInput_EntityIdentifierFilters = &sListRevenueAttributionAllocationsInput_EntityIdentifierFilters
-var ListRevenueAttributionAllocationsInput_CustomerAwsAccountIdFilters = &sListRevenueAttributionAllocationsInput_CustomerAwsAccountIdFilters
-var ListRevenueAttributionAllocationsInput_StatusFilter = &sListRevenueAttributionAllocationsInput_StatusFilter
-var ListRevenueAttributionAllocationsInput_AfterEffectiveFrom = &sListRevenueAttributionAllocationsInput_AfterEffectiveFrom
-var ListRevenueAttributionAllocationsInput_BeforeEffectiveFrom = &sListRevenueAttributionAllocationsInput_BeforeEffectiveFrom
-var ListRevenueAttributionAllocationsInput_AfterEffectiveUntil = &sListRevenueAttributionAllocationsInput_AfterEffectiveUntil
-var ListRevenueAttributionAllocationsInput_BeforeEffectiveUntil = &sListRevenueAttributionAllocationsInput_BeforeEffectiveUntil
-var ListRevenueAttributionAllocationsInput_SortBy = &sListRevenueAttributionAllocationsInput_SortBy
-var ListRevenueAttributionAllocationsInput_SortOrder = &sListRevenueAttributionAllocationsInput_SortOrder
-var ListRevenueAttributionAllocationsInput_RevenueAttributionRevision = &sListRevenueAttributionAllocationsInput_RevenueAttributionRevision
-var ListRevenueAttributionAllocationsInput_MaxResults = &sListRevenueAttributionAllocationsInput_MaxResults
-var ListRevenueAttributionAllocationsInput_NextToken = &sListRevenueAttributionAllocationsInput_NextToken
-
-var ListRevenueAttributionAllocationsOutput = &sListRevenueAttributionAllocationsOutput
-var ListRevenueAttributionAllocationsOutput_RevenueAttributionAllocationSummaries = &sListRevenueAttributionAllocationsOutput_RevenueAttributionAllocationSummaries
-var ListRevenueAttributionAllocationsOutput_NextToken = &sListRevenueAttributionAllocationsOutput_NextToken
-
-var ListRevenueAttributionsInput = &sListRevenueAttributionsInput
-var ListRevenueAttributionsInput_Catalog = &sListRevenueAttributionsInput_Catalog
-var ListRevenueAttributionsInput_Identifiers = &sListRevenueAttributionsInput_Identifiers
-var ListRevenueAttributionsInput_CreatedAfter = &sListRevenueAttributionsInput_CreatedAfter
-var ListRevenueAttributionsInput_CreatedBefore = &sListRevenueAttributionsInput_CreatedBefore
-var ListRevenueAttributionsInput_SortBy = &sListRevenueAttributionsInput_SortBy
-var ListRevenueAttributionsInput_SortOrder = &sListRevenueAttributionsInput_SortOrder
-var ListRevenueAttributionsInput_MaxResults = &sListRevenueAttributionsInput_MaxResults
-var ListRevenueAttributionsInput_NextToken = &sListRevenueAttributionsInput_NextToken
-var ListRevenueAttributionsInput_ContextFilters = &sListRevenueAttributionsInput_ContextFilters
-
-var ListRevenueAttributionsOutput = &sListRevenueAttributionsOutput
-var ListRevenueAttributionsOutput_RevenueAttributionSummaries = &sListRevenueAttributionsOutput_RevenueAttributionSummaries
-var ListRevenueAttributionsOutput_NextToken = &sListRevenueAttributionsOutput_NextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var StartRevenueAttributionAllocationsTaskInput = &sStartRevenueAttributionAllocationsTaskInput
-var StartRevenueAttributionAllocationsTaskInput_Catalog = &sStartRevenueAttributionAllocationsTaskInput_Catalog
-var StartRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier = &sStartRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier
-var StartRevenueAttributionAllocationsTaskInput_RevenueAttributionRevision = &sStartRevenueAttributionAllocationsTaskInput_RevenueAttributionRevision
-var StartRevenueAttributionAllocationsTaskInput_RevenueShareAllocations = &sStartRevenueAttributionAllocationsTaskInput_RevenueShareAllocations
-var StartRevenueAttributionAllocationsTaskInput_ClientToken = &sStartRevenueAttributionAllocationsTaskInput_ClientToken
-var StartRevenueAttributionAllocationsTaskInput_Description = &sStartRevenueAttributionAllocationsTaskInput_Description
-
-var StartRevenueAttributionAllocationsTaskOutput = &sStartRevenueAttributionAllocationsTaskOutput
-var StartRevenueAttributionAllocationsTaskOutput_TaskId = &sStartRevenueAttributionAllocationsTaskOutput_TaskId
-var StartRevenueAttributionAllocationsTaskOutput_Status = &sStartRevenueAttributionAllocationsTaskOutput_Status
-var StartRevenueAttributionAllocationsTaskOutput_Catalog = &sStartRevenueAttributionAllocationsTaskOutput_Catalog
-var StartRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn = &sStartRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn
-var StartRevenueAttributionAllocationsTaskOutput_StartedAt = &sStartRevenueAttributionAllocationsTaskOutput_StartedAt
-var StartRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords = &sStartRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UpdateMarketplaceRevenueShareAllocationInput = &sUpdateMarketplaceRevenueShareAllocationInput
-var UpdateMarketplaceRevenueShareAllocationInput_Catalog = &sUpdateMarketplaceRevenueShareAllocationInput_Catalog
-var UpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier = &sUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier
-var UpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId = &sUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId
-var UpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision = &sUpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision
-var UpdateMarketplaceRevenueShareAllocationInput_ClientToken = &sUpdateMarketplaceRevenueShareAllocationInput_ClientToken
-var UpdateMarketplaceRevenueShareAllocationInput_RevenueSharePercent = &sUpdateMarketplaceRevenueShareAllocationInput_RevenueSharePercent
-var UpdateMarketplaceRevenueShareAllocationInput_Status = &sUpdateMarketplaceRevenueShareAllocationInput_Status
-
-var UpdateMarketplaceRevenueShareAllocationOutput = &sUpdateMarketplaceRevenueShareAllocationOutput
-var UpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId = &sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId
-var UpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier = &sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier
-var UpdateMarketplaceRevenueShareAllocationOutput_EffectiveFrom = &sUpdateMarketplaceRevenueShareAllocationOutput_EffectiveFrom
-var UpdateMarketplaceRevenueShareAllocationOutput_EffectiveUntil = &sUpdateMarketplaceRevenueShareAllocationOutput_EffectiveUntil
-var UpdateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent = &sUpdateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent
-var UpdateMarketplaceRevenueShareAllocationOutput_Status = &sUpdateMarketplaceRevenueShareAllocationOutput_Status
-var UpdateMarketplaceRevenueShareAllocationOutput_CreatedDate = &sUpdateMarketplaceRevenueShareAllocationOutput_CreatedDate
-var UpdateMarketplaceRevenueShareAllocationOutput_LastModifiedDate = &sUpdateMarketplaceRevenueShareAllocationOutput_LastModifiedDate
-var UpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision = &sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision
-var UpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision = &sUpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision
-
-var UpdateMarketplaceRevenueShareInput = &sUpdateMarketplaceRevenueShareInput
-var UpdateMarketplaceRevenueShareInput_Catalog = &sUpdateMarketplaceRevenueShareInput_Catalog
-var UpdateMarketplaceRevenueShareInput_Identifier = &sUpdateMarketplaceRevenueShareInput_Identifier
-var UpdateMarketplaceRevenueShareInput_ClientToken = &sUpdateMarketplaceRevenueShareInput_ClientToken
-var UpdateMarketplaceRevenueShareInput_Revision = &sUpdateMarketplaceRevenueShareInput_Revision
-var UpdateMarketplaceRevenueShareInput_Products = &sUpdateMarketplaceRevenueShareInput_Products
-
-var UpdateMarketplaceRevenueShareOutput = &sUpdateMarketplaceRevenueShareOutput
-var UpdateMarketplaceRevenueShareOutput_Id = &sUpdateMarketplaceRevenueShareOutput_Id
-var UpdateMarketplaceRevenueShareOutput_Arn = &sUpdateMarketplaceRevenueShareOutput_Arn
-var UpdateMarketplaceRevenueShareOutput_Products = &sUpdateMarketplaceRevenueShareOutput_Products
-var UpdateMarketplaceRevenueShareOutput_LastModifiedDate = &sUpdateMarketplaceRevenueShareOutput_LastModifiedDate
-var UpdateMarketplaceRevenueShareOutput_LatestRevision = &sUpdateMarketplaceRevenueShareOutput_LatestRevision
-
-var UpdateRevenueAttributionInput = &sUpdateRevenueAttributionInput
-var UpdateRevenueAttributionInput_Catalog = &sUpdateRevenueAttributionInput_Catalog
-var UpdateRevenueAttributionInput_Identifier = &sUpdateRevenueAttributionInput_Identifier
-var UpdateRevenueAttributionInput_ClientToken = &sUpdateRevenueAttributionInput_ClientToken
-var UpdateRevenueAttributionInput_Description = &sUpdateRevenueAttributionInput_Description
-var UpdateRevenueAttributionInput_Revision = &sUpdateRevenueAttributionInput_Revision
-var UpdateRevenueAttributionInput_Context = &sUpdateRevenueAttributionInput_Context
-
-var UpdateRevenueAttributionOutput = &sUpdateRevenueAttributionOutput
-var UpdateRevenueAttributionOutput_Id = &sUpdateRevenueAttributionOutput_Id
-var UpdateRevenueAttributionOutput_Arn = &sUpdateRevenueAttributionOutput_Arn
-var UpdateRevenueAttributionOutput_Description = &sUpdateRevenueAttributionOutput_Description
-var UpdateRevenueAttributionOutput_LastModifiedDate = &sUpdateRevenueAttributionOutput_LastModifiedDate
-var UpdateRevenueAttributionOutput_LatestRevision = &sUpdateRevenueAttributionOutput_LatestRevision
-var UpdateRevenueAttributionOutput_Context = &sUpdateRevenueAttributionOutput_Context
-
-var PartnerCentralRevenueMeasurement = &smithy.ServiceSchema{Schema: &s_PartnerCentralRevenueMeasurement, Version: "2022-07-26"}
+var skefO = s(&ikefO, nil, &t1, kO, &ekefO)
+var sNQoD = s(&iNQoD, nil, &t2, kO, &eNQoD)
+var svJdx = s(&ivJdx, nil, &t3, kO, &evJdx)
+var s2y6a = s(&i2y6a, nil, &t4, kO, &e2y6a)
+var s9kjI = s(&i9kjI, nil, &t5, kO, &e9kjI)
+var s3Qwc = s(&i3Qwc, nil, &t6, kO, &e3Qwc)
+var scdsY = s(&icdsY, nil, &t7, kO, &ecdsY)
+var sLj4r = s(&iLj4r, nil, &t8, kO, &eLj4r)
+var sts3B = s(&its3B, nil, &t9, kO, &ets3B)
+var s8sBB = s(&i8sBB, nil, &t10, kO, &e8sBB)
+var sNki5 = s(&iNki5, nil, &t11, kO, &eNki5)
+var sYpmo = s(&iYpmo, nil, &t12, kO, &eYpmo)
+var sM9Sf = s(&iM9Sf, nil, &t13, kO, &eM9Sf)
+var sw9QL = s(&iw9QL, nil, &t14, kO, &ew9QL)
+var sTF9d = s(&iTF9d, nil, &t15, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t16, kO, &edZFM)
+var sTODE = s(&iTODE, nil, &t17, kO, &eTODE)
+var suVEt = s(&iuVEt, nil, &t18, kO, &euVEt)
+var sngVE = s(&ingVE, nil, &t19, kO, &engVE)
+var sxSY3 = s(&ixSY3, nil, nil, kV, &exSY3)
+var srhKV = s(&irhKV, &mrhKV, &t20, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var sSATV = f("Reason", &iL5m1, &mL5m1, nil, ke, &eSATV)
+var sL5m1 = s(&iL5m1, &mL5m1, nil, ke, &eL5m1)
+var s7NMl = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &e7NMl)
+var sXivy = s(&iXivy, nil, nil, ki, &eXivy)
+var swFPx = s(&iwFPx, nil, nil, ks, &ewFPx)
+var saNdC = s(&iaNdC, &maNdC, nil, ke, &eaNdC)
+var silYV = f("ACTIVE", &pUnit, nil, nil, kT, &eilYV)
+var sd8U8 = f("INACTIVE", &pUnit, nil, nil, kT, &ed8U8)
+var sRnqC = s(&iRnqC, &mRnqC, nil, ke, &eRnqC)
+var sKX23 = f("LAST_MODIFIED_DATE", &pUnit, nil, nil, kT, &eKX23)
+var sijUU = s(&iijUU, &mijUU, nil, kT, &eijUU)
+var snYww = f("Arn", &pString, nil, nil, ks, &enYww)
+var siR8A = f("Id", &iw5wk, nil, nil, ks, &eiR8A)
+var s48Lf = f("Catalog", &iN7aN, &mN7aN, nil, ke, &e48Lf)
+var sUdya = f("Name", &pString, nil, nil, ks, &eUdya)
+var s4IVa = f("TenancyModel", &iUfDq, &mUfDq, nil, ke, &e4IVa)
+var sqptM = f("MarketplaceProduct", &i3m4r, &m3m4r, nil, kT, &eqptM)
+var sRtOt = f("CreatedDate", &pTimestamp, nil, nil, kt, &eRtOt)
+var saWPy = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &eaWPy)
+var sSXsU = f("LatestRevision", &ieXYR, nil, nil, ks, &eSXsU)
+var sEO7a = f("EffectiveFrom", &iwFPx, nil, nil, ks, &eEO7a)
+var sBZgM = f("EffectiveUntil", &iwFPx, nil, nil, ks, &eBZgM)
+var skqr1 = f("TotalActiveRevenueAttributionAllocationCount", &iXivy, nil, nil, ki, &ekqr1)
+var s0xSn = f("TotalRevenueAttributionAllocationCount", &iXivy, nil, nil, ki, &e0xSn)
+var sNszU = f("Context", &i3jzp, &m3jzp, nil, kM, &eNszU)
+var sN7aN = s(&iN7aN, &mN7aN, nil, ke, &eN7aN)
+var sch4T = f("AWS", &pUnit, nil, nil, kT, &ech4T)
+var sfRNB = f("SANDBOX", &pUnit, nil, nil, kT, &efRNB)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t21, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var sQodh = f("Reason", &ie7bz, &me7bz, nil, ke, &eQodh)
+var se7bz = s(&ie7bz, &me7bz, nil, ke, &ee7bz)
+var s4YTh = f("CONFLICT_CLIENT_TOKEN", &pUnit, nil, nil, kT, &e4YTh)
+var sJV2X = f("CONCURRENT_MODIFICATION", &pUnit, nil, nil, kT, &eJV2X)
+var sCgni = f("RESOURCE_ALREADY_EXISTS", &pUnit, nil, nil, kT, &eCgni)
+var sd9lO = f("REVISION_MISMATCH", &pUnit, nil, nil, kT, &ed9lO)
+var sGr1z = s(&iGr1z, &mGr1z, nil, kT, &eGr1z)
+var sGQmb = f("Key", &iaoOx, nil, nil, ks, &eGQmb)
+var sN0cm = f("Values", &iTSiR, &mTSiR, nil, kL, &eN0cm)
+var swUzS = s(&iwUzS, &mwUzS, nil, kL, &ewUzS)
+var sC8ej = f("member", &iGr1z, &mGr1z, nil, kT, &eC8ej)
+var sTSiR = s(&iTSiR, &mTSiR, nil, kL, &eTSiR)
+var s1mK6 = f("member", &iIH7y, nil, nil, ks, &e1mK6)
+var saoOx = s(&iaoOx, nil, nil, ks, &eaoOx)
+var sIH7y = s(&iIH7y, nil, nil, ks, &eIH7y)
+var six2A = s(&iix2A, nil, &t22, ks, &eix2A)
+var sR5sP = s(&iR5sP, &mR5sP, nil, kL, &eR5sP)
+var sarsX = f("member", &iix2A, nil, &t23, ks, &earsX)
+var splBA = s(&iplBA, nil, nil, ks, &eplBA)
+var sI9JR = s(&iI9JR, &mI9JR, nil, kL, &eI9JR)
+var sWJGL = f("member", &iplBA, nil, nil, ks, &eWJGL)
+var sKOhj = s(&iKOhj, &mKOhj, nil, ke, &eKOhj)
+var shyEO = f("OFFER", &pUnit, nil, nil, kT, &ehyEO)
+var sluHg = f("OPPORTUNITY", &pUnit, nil, nil, kT, &eluHg)
+var sJyAR = s(&iJyAR, &mJyAR, nil, kL, &eJyAR)
+var scxlE = f("member", &iKOhj, &mKOhj, nil, ke, &ecxlE)
+var sevVV = s(&ievVV, &mevVV, nil, ke, &eevVV)
+var suavX = f("REQUIRED_FIELD_MISSING", &pUnit, nil, nil, kT, &euavX)
+var syNFb = f("DUPLICATE_VALUE", &pUnit, nil, nil, kT, &eyNFb)
+var sNJxW = f("INVALID_VALUE", &pUnit, nil, nil, kT, &eNJxW)
+var sDwr5 = f("INVALID_STRING_FORMAT", &pUnit, nil, nil, kT, &eDwr5)
+var sVB99 = f("TOO_MANY_VALUES", &pUnit, nil, nil, kT, &eVB99)
+var s4Wwx = f("ACTION_NOT_PERMITTED", &pUnit, nil, nil, kT, &e4Wwx)
+var sfm5t = f("INVALID_ENUM_VALUE", &pUnit, nil, nil, kT, &efm5t)
+var slPKS = f("INVALID_NUMBER_FORMAT", &pUnit, nil, nil, kT, &elPKS)
+var sLBdw = f("INVALID_STRING_LENGTH", &pUnit, nil, nil, kT, &eLBdw)
+var sw1MU = s(&iw1MU, &mw1MU, &t24, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var sIQd7 = s(&iIQd7, nil, nil, ks, &eIQd7)
+var sjTOk = s(&ijTOk, nil, nil, ks, &ejTOk)
+var sPC6r = s(&iPC6r, &mPC6r, nil, kL, &ePC6r)
+var s7U2j = f("member", &ijTOk, nil, nil, ks, &e7U2j)
+var s3m4r = s(&i3m4r, &m3m4r, nil, kT, &e3m4r)
+var sWjtC = f("ProductId", &pString, nil, nil, ks, &eWjtC)
+var sE3sc = f("ProductCode", &pString, nil, nil, ks, &eE3sc)
+var slfPY = f("ProductName", &pString, nil, nil, ks, &elfPY)
+var sixwt = s(&iixwt, nil, nil, ks, &eixwt)
+var sAUaV = s(&iAUaV, &mAUaV, nil, ke, &eAUaV)
+var szDbh = f("EFFECTIVE_FROM", &pUnit, nil, nil, kT, &ezDbh)
+var suEj2 = s(&iuEj2, &muEj2, nil, kT, &euEj2)
+var sakS0 = f("MarketplaceRevenueShareAllocationId", &iixwt, nil, nil, ks, &eakS0)
+var sQO4j = f("MarketplaceRevenueShareIdentifier", &ij6s0, nil, nil, ks, &eQO4j)
+var stTlA = f("EffectiveFrom", &iwFPx, nil, nil, ks, &etTlA)
+var s92Xw = f("EffectiveUntil", &iwFPx, nil, nil, ks, &e92Xw)
+var s9teL = f("RevenueSharePercent", &i96X9, nil, nil, ks, &e9teL)
+var stX2A = f("Status", &iaNdC, &maNdC, nil, ke, &etX2A)
+var sOhdj = f("CreatedDate", &pTimestamp, nil, nil, kt, &eOhdj)
+var sJjLX = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &eJjLX)
+var s46FT = s(&i46FT, &m46FT, nil, kL, &e46FT)
+var sdHuA = f("member", &iuEj2, &muEj2, nil, kT, &edHuA)
+var sqKwj = s(&iqKwj, nil, nil, ks, &eqKwj)
+var sj6s0 = s(&ij6s0, nil, nil, ks, &ej6s0)
+var s7AGu = s(&i7AGu, nil, nil, ks, &e7AGu)
+var seFdI = s(&ieFdI, &meFdI, nil, kL, &eeFdI)
+var sRI8o = f("member", &i7AGu, nil, nil, ks, &eRI8o)
+var sJbxH = s(&iJbxH, &mJbxH, nil, kT, &eJbxH)
+var sNhg8 = f("ProductId", &iIQd7, nil, nil, ks, &eNhg8)
+var svsYZ = f("ProductCode", &i5VXx, nil, nil, ks, &evsYZ)
+var sjVdd = f("ProductName", &pString, nil, nil, ks, &ejVdd)
+var sJb5w = f("Accounts", &i7ZFc, &m7ZFc, nil, kL, &eJb5w)
+var sRCZH = s(&iRCZH, &mRCZH, nil, kL, &eRCZH)
+var swvKS = f("member", &iJbxH, &mJbxH, nil, kT, &ewvKS)
+var sEQAn = s(&iEQAn, &mEQAn, nil, kT, &eEQAn)
+var sWod4 = f("ProductId", &ijTOk, nil, nil, ks, &eWod4)
+var s0iqZ = f("Accounts", &i7R0D, &m7R0D, nil, kL, &e0iqZ)
+var sH2nG = s(&iH2nG, &mH2nG, nil, kL, &eH2nG)
+var s4P6e = f("member", &iEQAn, &mEQAn, nil, kT, &e4P6e)
+var sfAPE = s(&ifAPE, &mfAPE, nil, kT, &efAPE)
+var s8eD5 = f("ProductId", &iIQd7, nil, nil, ks, &e8eD5)
+var sVhrk = f("ProductCode", &i5VXx, nil, nil, ks, &eVhrk)
+var sL63i = f("ProductName", &pString, nil, nil, ks, &eL63i)
+var sWdRT = f("Accounts", &ic6YG, &mc6YG, nil, kL, &eWdRT)
+var s36hq = s(&i36hq, &m36hq, nil, kL, &e36hq)
+var se7Sn = f("member", &ifAPE, &mfAPE, nil, kT, &ee7Sn)
+var s30LE = s(&i30LE, &m30LE, nil, ke, &e30LE)
+var sfPxd = f("LAST_MODIFIED_DATE", &pUnit, nil, nil, kT, &efPxd)
+var sjPXy = s(&ijPXy, &mjPXy, nil, kT, &ejPXy)
+var slgvv = f("Id", &ij6s0, nil, nil, ks, &elgvv)
+var sVf1R = f("Arn", &iqKwj, nil, nil, ks, &eVf1R)
+var sgoVJ = f("Catalog", &iN7aN, &mN7aN, nil, ke, &egoVJ)
+var sx5Vi = f("Products", &i36hq, &m36hq, nil, kL, &ex5Vi)
+var sn3OK = f("CreatedDate", &pTimestamp, nil, nil, kt, &en3OK)
+var spGik = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &epGik)
+var ssGbj = f("LatestRevision", &ieXYR, nil, nil, ks, &esGbj)
+var sHhTy = f("EffectiveFrom", &iwFPx, nil, nil, ks, &eHhTy)
+var sQQpP = f("EffectiveUntil", &iwFPx, nil, nil, ks, &eQQpP)
+var sRIMF = f("TotalActiveMarketplaceRevenueShareAllocationCount", &iXivy, nil, nil, ki, &eRIMF)
+var sa6zh = f("TotalMarketplaceRevenueShareAllocationCount", &iXivy, nil, nil, ki, &ea6zh)
+var sDaKg = s(&iDaKg, &mDaKg, nil, kL, &eDaKg)
+var sINOR = f("member", &ijPXy, &mjPXy, nil, kT, &eINOR)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s5VXx = s(&i5VXx, nil, nil, ks, &e5VXx)
+var sZzI4 = s(&iZzI4, &mZzI4, nil, kL, &eZzI4)
+var svS6z = f("member", &i5VXx, nil, nil, ks, &evS6z)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var svunP = s(&ivunP, &mvunP, &t25, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var saJTV = f("Reason", &i0P8m, &m0P8m, nil, ke, &eaJTV)
+var s0P8m = s(&i0P8m, &m0P8m, nil, ke, &e0P8m)
+var s2K63 = f("RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &e2K63)
+var sHChE = s(&iHChE, &mHChE, nil, ke, &eHChE)
+var swPr8 = f("CREATE", &pUnit, nil, nil, kT, &ewPr8)
+var sU6Nh = f("UPDATE", &pUnit, nil, nil, kT, &eU6Nh)
+var sbJqM = s(&ibJqM, &mbJqM, nil, ke, &ebJqM)
+var s32S8 = f("ALLOCATION_CAP_EXCEEDED", &pUnit, nil, nil, kT, &e32S8)
+var st67W = f("RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &et67W)
+var s7RpP = f("IMMUTABLE_ALLOCATION", &pUnit, nil, nil, kT, &e7RpP)
+var sc0xh = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &ec0xh)
+var sIZsl = f("INVALID_VALUE", &pUnit, nil, nil, kT, &eIZsl)
+var szPwH = f("CONCURRENT_MODIFICATION", &pUnit, nil, nil, kT, &ezPwH)
+var syDtV = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eyDtV)
+var sI28v = s(&iI28v, &mI28v, nil, kT, &eI28v)
+var suoiN = f("RevenueAttributionAllocationId", &iHmu9, nil, nil, ks, &euoiN)
+var s9o7h = f("EntityType", &iKOhj, &mKOhj, nil, ke, &e9o7h)
+var sKZdr = f("EntityId", &iplBA, nil, nil, ks, &eKZdr)
+var sGvIi = f("CustomerAwsAccountId", &iix2A, nil, &t23, ks, &eGvIi)
+var s5Mxq = f("EffectiveFrom", &iwFPx, nil, nil, ks, &e5Mxq)
+var sDSKf = f("EffectiveUntil", &iwFPx, nil, nil, ks, &eDSKf)
+var sdDlh = f("Action", &iHChE, &mHChE, nil, ke, &edDlh)
+var sXzOq = f("ErrorCode", &ibJqM, &mbJqM, nil, ke, &eXzOq)
+var swny8 = f("ErrorMessage", &pString, nil, nil, ks, &ewny8)
+var scGrU = s(&icGrU, &mcGrU, nil, kL, &ecGrU)
+var scF8Y = f("member", &iI28v, &mI28v, nil, kT, &ecF8Y)
+var sHmu9 = s(&iHmu9, nil, nil, ks, &eHmu9)
+var sIDpT = s(&iIDpT, &mIDpT, nil, ke, &eIDpT)
+var s4Nmy = f("EFFECTIVE_FROM", &pUnit, nil, nil, kT, &e4Nmy)
+var so5Qu = s(&io5Qu, &mo5Qu, nil, kT, &eo5Qu)
+var sNAp4 = f("RevenueAttributionAllocationId", &iHmu9, nil, nil, ks, &eNAp4)
+var sAXeh = f("RevenueAttributionIdentifier", &iQxlE, nil, nil, ks, &eAXeh)
+var sI6Br = f("EntityType", &iKOhj, &mKOhj, nil, ke, &eI6Br)
+var sPF2A = f("EntityIdentifier", &iplBA, nil, nil, ks, &ePF2A)
+var snJYR = f("EntityName", &pString, nil, nil, ks, &enJYR)
+var syaQQ = f("CustomerAwsAccountId", &iix2A, nil, &t23, ks, &eyaQQ)
+var sG4au = f("RevenueSharePercent", &i96X9, nil, nil, ks, &eG4au)
+var s4u49 = f("EffectiveFrom", &iwFPx, nil, nil, ks, &e4u49)
+var sLnhD = f("EffectiveUntil", &iwFPx, nil, nil, ks, &eLnhD)
+var swm3V = f("Status", &iaNdC, &maNdC, nil, ke, &ewm3V)
+var skguS = s(&ikguS, &mkguS, nil, kL, &ekguS)
+var s9cIB = f("member", &io5Qu, &mo5Qu, nil, kT, &e9cIB)
+var sSIgb = s(&iSIgb, nil, nil, ks, &eSIgb)
+var s32pt = s(&i32pt, &m32pt, nil, ke, &e32pt)
+var sVKbn = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eVKbn)
+var sSoKC = f("COMPLETE", &pUnit, nil, nil, kT, &eSoKC)
+var sSkr3 = f("FAILED", &pUnit, nil, nil, kT, &eSkr3)
+var s3jzp = s(&i3jzp, &m3jzp, nil, kM, &e3jzp)
+var sxFpF = f("key", &iaoOx, nil, nil, ks, &exFpF)
+var sdk7O = f("value", &iIH7y, nil, nil, ks, &edk7O)
+var sw5wk = s(&iw5wk, nil, nil, ks, &ew5wk)
+var sQxlE = s(&iQxlE, nil, nil, ks, &eQxlE)
+var scT13 = s(&icT13, &mcT13, nil, kL, &ecT13)
+var sdUga = f("member", &iQxlE, nil, nil, ks, &edUga)
+var shZAx = s(&ihZAx, &mhZAx, nil, kL, &ehZAx)
+var sP3Jo = f("member", &iijUU, &mijUU, nil, kT, &eP3Jo)
+var ssbLr = s(&isbLr, &msbLr, nil, kT, &esbLr)
+var sl4zG = f("Action", &iHChE, &mHChE, nil, ke, &el4zG)
+var s7uKN = f("RevenueAttributionAllocationId", &iHmu9, nil, nil, ks, &e7uKN)
+var soaEl = f("EntityType", &iKOhj, &mKOhj, nil, ke, &eoaEl)
+var shlCU = f("EntityIdentifier", &iplBA, nil, nil, ks, &ehlCU)
+var sipgs = f("CustomerAwsAccountId", &iix2A, nil, &t23, ks, &eipgs)
+var sgLfj = f("RevenueSharePercent", &i96X9, nil, nil, ks, &egLfj)
+var sTUKn = f("EffectiveFrom", &iwFPx, nil, nil, ks, &eTUKn)
+var sUqlm = f("EffectiveUntil", &iwFPx, nil, nil, ks, &eUqlm)
+var sRZW0 = f("Status", &iaNdC, &maNdC, nil, ke, &eRZW0)
+var svxjg = s(&ivxjg, &mvxjg, nil, kL, &evxjg)
+var sdtFN = f("member", &isbLr, &msbLr, nil, kT, &edtFN)
+var s96X9 = s(&i96X9, nil, nil, ks, &e96X9)
+var sfa5K = s(&ifa5K, nil, nil, ki, &efa5K)
+var s9TH2 = s(&i9TH2, &m9TH2, nil, kT, &e9TH2)
+var sFv4z = f("AccountType", &iFmLh, &mFmLh, nil, ke, &eFv4z)
+var sIW7Y = f("Count", &ifa5K, nil, nil, ki, &eIW7Y)
+var s4J8y = f("AccountIds", &itZpV, &mtZpV, nil, kL, &e4J8y)
+var s7ZFc = s(&i7ZFc, &m7ZFc, nil, kL, &e7ZFc)
+var ssQhf = f("member", &i9TH2, &m9TH2, nil, kT, &esQhf)
+var sXsTZ = s(&iXsTZ, &mXsTZ, nil, kT, &eXsTZ)
+var s5hdu = f("AccountType", &iFmLh, &mFmLh, nil, ke, &e5hdu)
+var sVyTH = f("AccountIds", &itZpV, &mtZpV, nil, kL, &eVyTH)
+var s7R0D = s(&i7R0D, &m7R0D, nil, kL, &e7R0D)
+var sTMxQ = f("member", &iXsTZ, &mXsTZ, nil, kT, &eTMxQ)
+var satHo = s(&iatHo, nil, &t22, ks, &eatHo)
+var stZpV = s(&itZpV, &mtZpV, nil, kL, &etZpV)
+var s1COt = f("member", &iatHo, nil, &t23, ks, &e1COt)
+var snPv4 = s(&inPv4, &mnPv4, nil, kT, &enPv4)
+var sIi9r = f("AccountType", &iFmLh, &mFmLh, nil, ke, &eIi9r)
+var scppW = f("Count", &ifa5K, nil, nil, ki, &ecppW)
+var sc6YG = s(&ic6YG, &mc6YG, nil, kL, &ec6YG)
+var syvnG = f("member", &inPv4, &mnPv4, nil, kT, &eyvnG)
+var sFmLh = s(&iFmLh, &mFmLh, nil, ke, &eFmLh)
+var sep6Y = f("DEPLOYMENT", &pUnit, nil, nil, kT, &eep6Y)
+var syaxc = f("ORGANIZATION", &pUnit, nil, nil, kT, &eyaxc)
+var seXYR = s(&ieXYR, nil, nil, ks, &eeXYR)
+var s0a0b = s(&i0a0b, &m0a0b, &t26, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var sgyed = f("Reason", &iVm8P, &mVm8P, nil, ke, &egyed)
+var sVm8P = s(&iVm8P, &mVm8P, nil, ke, &eVm8P)
+var sfqFH = f("ATTRIBUTION_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &efqFH)
+var s5ilg = f("TAG_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e5ilg)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sUfDq = s(&iUfDq, &mUfDq, nil, ke, &eUfDq)
+var slnN0 = f("MULTI_TENANT", &pUnit, nil, nil, kT, &elnN0)
+var s9Bx4 = f("SINGLE_TENANT", &pUnit, nil, nil, kT, &e9Bx4)
+var sOkKV = s(&iOkKV, &mOkKV, &t27, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var sh3rv = f("ServiceCode", &pString, nil, nil, ks, &eh3rv)
+var ssNRa = f("QuotaCode", &pString, nil, nil, ks, &esNRa)
+var sOfYK = s(&iOfYK, &mOfYK, &t28, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sxS1L = f("FieldList", &iin10, &min10, nil, kL, &exS1L)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &pString, nil, nil, ks, &eOabi)
+var sDjRF = f("Message", &pString, nil, nil, ks, &eDjRF)
+var so1ke = f("Code", &ievVV, &mevVV, nil, ke, &eo1ke)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var s5cno = f("REQUEST_VALIDATION_FAILED", &pUnit, nil, nil, kT, &e5cno)
+var shOBy = f("BUSINESS_VALIDATION_FAILED", &pUnit, nil, nil, kT, &ehOBy)
+var sJy81 = s(&iJy81, &mJy81, nil, kT, &eJy81)
+var sL5Ds = f("Catalog", &iN7aN, &mN7aN, nil, ke, &eL5Ds)
+var szTvt = f("MarketplaceRevenueShareIdentifier", &i7AGu, nil, nil, ks, &ezTvt)
+var sMnL2 = f("ClientToken", &iMQq9, nil, nil, ks, &eMnL2)
+var sKbyB = f("MarketplaceRevenueShareRevision", &ieXYR, nil, nil, ks, &eKbyB)
+var sxckp = f("EffectiveFrom", &iwFPx, nil, nil, ks, &exckp)
+var s6TZi = f("EffectiveUntil", &iwFPx, nil, nil, ks, &e6TZi)
+var s3FSA = f("RevenueSharePercent", &i96X9, nil, nil, ks, &e3FSA)
+var s1V3C = s(&i1V3C, &m1V3C, nil, kT, &e1V3C)
+var s6N9i = f("MarketplaceRevenueShareAllocationId", &iixwt, nil, nil, ks, &e6N9i)
+var sBm4m = f("MarketplaceRevenueShareIdentifier", &ij6s0, nil, nil, ks, &eBm4m)
+var sbnPb = f("EffectiveFrom", &iwFPx, nil, nil, ks, &ebnPb)
+var s4F8k = f("EffectiveUntil", &iwFPx, nil, nil, ks, &e4F8k)
+var sA4sJ = f("RevenueSharePercent", &i96X9, nil, nil, ks, &eA4sJ)
+var s4PV7 = f("Status", &iaNdC, &maNdC, nil, ke, &e4PV7)
+var s1AwR = f("CreatedDate", &pTimestamp, nil, nil, kt, &e1AwR)
+var sEpZU = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &eEpZU)
+var sHxs9 = f("MarketplaceRevenueShareRevision", &ieXYR, nil, nil, ks, &eHxs9)
+var sarTR = f("MarketplaceRevenueShareLatestRevision", &ieXYR, nil, nil, ks, &earTR)
+var spCcT = s(&ipCcT, &mpCcT, nil, kT, &epCcT)
+var sMU6o = f("Catalog", &iN7aN, &mN7aN, nil, ke, &eMU6o)
+var szuRz = f("ClientToken", &iMQq9, nil, nil, ks, &ezuRz)
+var shhP0 = f("Products", &iH2nG, &mH2nG, nil, kL, &ehhP0)
+var sVc3X = f("Tags", &ivT8A, &mvT8A, nil, kL, &eVc3X)
+var sFxCS = s(&iFxCS, &mFxCS, nil, kT, &eFxCS)
+var sQECM = f("Id", &ij6s0, nil, nil, ks, &eQECM)
+var slEDG = f("Arn", &iqKwj, nil, nil, ks, &elEDG)
+var se2t2 = f("Catalog", &iN7aN, &mN7aN, nil, ke, &ee2t2)
+var s8hLz = f("Products", &i36hq, &m36hq, nil, kL, &e8hLz)
+var sXQkh = f("CreatedDate", &pTimestamp, nil, nil, kt, &eXQkh)
+var sUS0n = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &eUS0n)
+var s3X2Z = f("Revision", &ieXYR, nil, nil, ks, &e3X2Z)
+var sFPTF = s(&iFPTF, &mFPTF, nil, kT, &eFPTF)
+var s7WQ3 = f("Catalog", &iN7aN, &mN7aN, nil, ke, &e7WQ3)
+var svV1t = f("ClientToken", &iMQq9, nil, nil, ks, &evV1t)
+var s8fmD = f("Name", &pString, nil, nil, ks, &e8fmD)
+var ssxb5 = f("Description", &pString, nil, nil, ks, &esxb5)
+var s3MrP = f("TenancyModel", &iUfDq, &mUfDq, nil, ke, &e3MrP)
+var sJ0m9 = f("ProductIdentifier", &pString, nil, nil, ks, &eJ0m9)
+var s7xxV = f("Tags", &ivT8A, &mvT8A, nil, kL, &e7xxV)
+var sez2t = f("Context", &i3jzp, &m3jzp, nil, kM, &eez2t)
+var sLwMx = s(&iLwMx, &mLwMx, nil, kT, &eLwMx)
+var sjhyU = f("Id", &iw5wk, nil, nil, ks, &ejhyU)
+var s5GlU = f("Arn", &pString, nil, nil, ks, &e5GlU)
+var sQymo = f("Name", &pString, nil, nil, ks, &eQymo)
+var sK4qV = f("Description", &pString, nil, nil, ks, &eK4qV)
+var s2HM1 = f("TenancyModel", &iUfDq, &mUfDq, nil, ke, &e2HM1)
+var sSujn = f("MarketplaceProduct", &i3m4r, &m3m4r, nil, kT, &eSujn)
+var s7sRH = f("Revision", &ieXYR, nil, nil, ks, &e7sRH)
+var sD7ee = f("Context", &i3jzp, &m3jzp, nil, kM, &eD7ee)
+var sU2At = s(&iU2At, &mU2At, nil, kT, &eU2At)
+var s0stm = f("Catalog", &iN7aN, &mN7aN, nil, ke, &e0stm)
+var szGZ9 = f("MarketplaceRevenueShareIdentifier", &i7AGu, nil, nil, ks, &ezGZ9)
+var sYq6L = f("MarketplaceRevenueShareAllocationId", &iixwt, nil, nil, ks, &eYq6L)
+var salp4 = f("MarketplaceRevenueShareRevision", &ieXYR, nil, nil, ks, &ealp4)
+var sX9nH = s(&iX9nH, &mX9nH, nil, kT, &eX9nH)
+var sjwHU = f("MarketplaceRevenueShareAllocationId", &iixwt, nil, nil, ks, &ejwHU)
+var s7Z1n = f("MarketplaceRevenueShareIdentifier", &ij6s0, nil, nil, ks, &e7Z1n)
+var skkVk = f("EffectiveFrom", &iwFPx, nil, nil, ks, &ekkVk)
+var sflIE = f("EffectiveUntil", &iwFPx, nil, nil, ks, &eflIE)
+var sCK11 = f("RevenueSharePercent", &i96X9, nil, nil, ks, &eCK11)
+var sygaC = f("Status", &iaNdC, &maNdC, nil, ke, &eygaC)
+var sNxm7 = f("CreatedDate", &pTimestamp, nil, nil, kt, &eNxm7)
+var sBqTT = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &eBqTT)
+var s27XK = f("MarketplaceRevenueShareRevision", &ieXYR, nil, nil, ks, &e27XK)
+var sT1cU = f("MarketplaceRevenueShareLatestRevision", &ieXYR, nil, nil, ks, &eT1cU)
+var sfJqt = s(&ifJqt, &mfJqt, nil, kT, &efJqt)
+var sb8eQ = f("Catalog", &iN7aN, &mN7aN, nil, ke, &eb8eQ)
+var smCDK = f("Identifier", &i7AGu, nil, nil, ks, &emCDK)
+var sSiEw = f("Revision", &ieXYR, nil, nil, ks, &eSiEw)
+var sTtBA = s(&iTtBA, &mTtBA, nil, kT, &eTtBA)
+var sr6T0 = f("Id", &ij6s0, nil, nil, ks, &er6T0)
+var sgRp1 = f("Arn", &iqKwj, nil, nil, ks, &egRp1)
+var sk9i0 = f("Catalog", &iN7aN, &mN7aN, nil, ke, &ek9i0)
+var siy9N = f("Products", &iRCZH, &mRCZH, nil, kL, &eiy9N)
+var sh8Re = f("CreatedDate", &pTimestamp, nil, nil, kt, &eh8Re)
+var saaVF = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &eaaVF)
+var s2dYa = f("Revision", &ieXYR, nil, nil, ks, &e2dYa)
+var smukj = f("LatestRevision", &ieXYR, nil, nil, ks, &emukj)
+var seSGA = f("EffectiveFrom", &iwFPx, nil, nil, ks, &eeSGA)
+var sPWu9 = f("EffectiveUntil", &iwFPx, nil, nil, ks, &ePWu9)
+var sBmvY = f("TotalActiveMarketplaceRevenueShareAllocationCount", &iXivy, nil, nil, ki, &eBmvY)
+var sCv8S = f("TotalMarketplaceRevenueShareAllocationCount", &iXivy, nil, nil, ki, &eCv8S)
+var s5Gfq = s(&i5Gfq, &m5Gfq, nil, kT, &e5Gfq)
+var spmr4 = f("Catalog", &iN7aN, &mN7aN, nil, ke, &epmr4)
+var swb4g = f("RevenueAttributionIdentifier", &iQxlE, nil, nil, ks, &ewb4g)
+var szuU2 = f("RevenueAttributionAllocationId", &iHmu9, nil, nil, ks, &ezuU2)
+var sPwHH = f("RevenueAttributionRevision", &ieXYR, nil, nil, ks, &ePwHH)
+var sgqVO = s(&igqVO, &mgqVO, nil, kT, &egqVO)
+var snhtK = f("RevenueAttributionAllocationId", &iHmu9, nil, nil, ks, &enhtK)
+var sY2bS = f("RevenueAttributionIdentifier", &iQxlE, nil, nil, ks, &eY2bS)
+var sa0mn = f("EntityType", &iKOhj, &mKOhj, nil, ke, &ea0mn)
+var sUbnS = f("EntityIdentifier", &iplBA, nil, nil, ks, &eUbnS)
+var sufOI = f("EntityName", &pString, nil, nil, ks, &eufOI)
+var sNVZQ = f("CustomerAwsAccountId", &iix2A, nil, &t23, ks, &eNVZQ)
+var sMxwr = f("RevenueSharePercent", &i96X9, nil, nil, ks, &eMxwr)
+var sl07q = f("EffectiveFrom", &iwFPx, nil, nil, ks, &el07q)
+var s2Edr = f("EffectiveUntil", &iwFPx, nil, nil, ks, &e2Edr)
+var sUGPH = f("Status", &iaNdC, &maNdC, nil, ke, &eUGPH)
+var sPaST = f("CreatedDate", &pTimestamp, nil, nil, kt, &ePaST)
+var sEXDx = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &eEXDx)
+var smYEH = f("RevenueAttributionRevision", &ieXYR, nil, nil, ks, &emYEH)
+var sV2KG = f("RevenueAttributionLatestRevision", &ieXYR, nil, nil, ks, &eV2KG)
+var s81ek = s(&i81ek, &m81ek, nil, kT, &e81ek)
+var sHuGw = f("Catalog", &iN7aN, &mN7aN, nil, ke, &eHuGw)
+var sNbPx = f("RevenueAttributionIdentifier", &iQxlE, nil, nil, ks, &eNbPx)
+var sG2U7 = s(&iG2U7, &mG2U7, nil, kT, &eG2U7)
+var shTHo = f("TaskId", &iSIgb, nil, nil, ks, &ehTHo)
+var spyCN = f("Status", &i32pt, &m32pt, nil, ke, &epyCN)
+var s1O5E = f("Catalog", &iN7aN, &mN7aN, nil, ke, &e1O5E)
+var sTgdI = f("RevenueAttributionArn", &pString, nil, nil, ks, &eTgdI)
+var s8o92 = f("StartedAt", &pTimestamp, nil, nil, kt, &e8o92)
+var s726H = f("EndedAt", &pTimestamp, nil, nil, kt, &e726H)
+var sfzwD = f("TotalRevenueAttributionAllocationRecords", &pInteger, nil, nil, ki, &efzwD)
+var sEB8J = f("Description", &pString, nil, nil, ks, &eEB8J)
+var sHIiU = f("RevenueAttributionLatestRevision", &ieXYR, nil, nil, ks, &eHIiU)
+var s05PZ = f("ErrorDetailList", &icGrU, &mcGrU, nil, kL, &e05PZ)
+var sP1Ge = s(&iP1Ge, &mP1Ge, nil, kT, &eP1Ge)
+var s2boS = f("Catalog", &iN7aN, &mN7aN, nil, ke, &e2boS)
+var s3NmI = f("Identifier", &iQxlE, nil, nil, ks, &e3NmI)
+var saAv5 = f("Revision", &ieXYR, nil, nil, ks, &eaAv5)
+var sU5Ld = s(&iU5Ld, &mU5Ld, nil, kT, &eU5Ld)
+var sjD9H = f("Arn", &pString, nil, nil, ks, &ejD9H)
+var sxgWb = f("Id", &iw5wk, nil, nil, ks, &exgWb)
+var sqP52 = f("Catalog", &iN7aN, &mN7aN, nil, ke, &eqP52)
+var sjaKX = f("Name", &pString, nil, nil, ks, &ejaKX)
+var sIzcm = f("Description", &pString, nil, nil, ks, &eIzcm)
+var sWm1d = f("TenancyModel", &iUfDq, &mUfDq, nil, ke, &eWm1d)
+var swpJF = f("MarketplaceProduct", &i3m4r, &m3m4r, nil, kT, &ewpJF)
+var sqcIc = f("CreatedDate", &pTimestamp, nil, nil, kt, &eqcIc)
+var svCmi = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &evCmi)
+var sivsU = f("Revision", &ieXYR, nil, nil, ks, &eivsU)
+var sEzF4 = f("LatestRevision", &ieXYR, nil, nil, ks, &eEzF4)
+var sSxQB = f("EffectiveFrom", &iwFPx, nil, nil, ks, &eSxQB)
+var sh6p2 = f("EffectiveUntil", &iwFPx, nil, nil, ks, &eh6p2)
+var sShH6 = f("TotalActiveRevenueAttributionAllocationCount", &iXivy, nil, nil, ki, &eShH6)
+var sna8T = f("TotalRevenueAttributionAllocationCount", &iXivy, nil, nil, ki, &ena8T)
+var s1qXN = f("Context", &i3jzp, &m3jzp, nil, kM, &e1qXN)
+var sBcVc = s(&iBcVc, &mBcVc, nil, kT, &eBcVc)
+var sxYOi = f("Catalog", &iN7aN, &mN7aN, nil, ke, &exYOi)
+var sWku9 = f("MarketplaceRevenueShareIdentifier", &i7AGu, nil, nil, ks, &eWku9)
+var sQSfg = f("StatusFilter", &iaNdC, &maNdC, nil, ke, &eQSfg)
+var srUja = f("AfterEffectiveFrom", &iwFPx, nil, nil, ks, &erUja)
+var shCeF = f("BeforeEffectiveFrom", &iwFPx, nil, nil, ks, &ehCeF)
+var sSRHW = f("AfterEffectiveUntil", &iwFPx, nil, nil, ks, &eSRHW)
+var sQE7L = f("BeforeEffectiveUntil", &iwFPx, nil, nil, ks, &eQE7L)
+var sqjqM = f("SortBy", &iAUaV, &mAUaV, nil, ke, &eqjqM)
+var swCE8 = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &ewCE8)
+var sdHcH = f("MaxResults", &pInteger, nil, nil, ki, &edHcH)
+var sCaTJ = f("NextToken", &iEW8R, nil, nil, ks, &eCaTJ)
+var ssPMm = f("MarketplaceRevenueShareRevision", &ieXYR, nil, nil, ks, &esPMm)
+var scPCr = s(&icPCr, &mcPCr, nil, kT, &ecPCr)
+var saM9d = f("MarketplaceRevenueShareAllocationSummaries", &i46FT, &m46FT, nil, kL, &eaM9d)
+var suP5G = f("NextToken", &iEW8R, nil, nil, ks, &euP5G)
+var sYLGX = s(&iYLGX, &mYLGX, nil, kT, &eYLGX)
+var smu04 = f("Catalog", &iN7aN, &mN7aN, nil, ke, &emu04)
+var snc05 = f("Identifiers", &ieFdI, &meFdI, nil, kL, &enc05)
+var sdjNt = f("ProductIds", &iPC6r, &mPC6r, nil, kL, &edjNt)
+var sXGTN = f("ProductCodes", &iZzI4, &mZzI4, nil, kL, &eXGTN)
+var scW6X = f("MaxResults", &pInteger, nil, nil, ki, &ecW6X)
+var soGWv = f("NextToken", &iEW8R, nil, nil, ks, &eoGWv)
+var sfEuv = f("SortBy", &i30LE, &m30LE, nil, ke, &efEuv)
+var sn4Ku = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &en4Ku)
+var sssX0 = f("CreatedAfter", &pTimestamp, nil, nil, kt, &essX0)
+var sdn7C = f("CreatedBefore", &pTimestamp, nil, nil, kt, &edn7C)
+var sfzvw = s(&ifzvw, &mfzvw, nil, kT, &efzvw)
+var su1hq = f("MarketplaceRevenueShareSummaries", &iDaKg, &mDaKg, nil, kL, &eu1hq)
+var sxbII = f("NextToken", &iEW8R, nil, nil, ks, &exbII)
+var sALVb = s(&iALVb, &mALVb, nil, kT, &eALVb)
+var ssQyV = f("Catalog", &iN7aN, &mN7aN, nil, ke, &esQyV)
+var s0YV7 = f("RevenueAttributionIdentifier", &iQxlE, nil, nil, ks, &e0YV7)
+var sHYjI = f("EntityTypeFilters", &iJyAR, &mJyAR, nil, kL, &eHYjI)
+var sBaOp = f("EntityIdentifierFilters", &iI9JR, &mI9JR, nil, kL, &eBaOp)
+var srmBU = f("CustomerAwsAccountIdFilters", &iR5sP, &mR5sP, nil, kL, &ermBU)
+var sOnmS = f("StatusFilter", &iaNdC, &maNdC, nil, ke, &eOnmS)
+var sKxHZ = f("AfterEffectiveFrom", &iwFPx, nil, nil, ks, &eKxHZ)
+var s8hH2 = f("BeforeEffectiveFrom", &iwFPx, nil, nil, ks, &e8hH2)
+var sNbRC = f("AfterEffectiveUntil", &iwFPx, nil, nil, ks, &eNbRC)
+var sUc59 = f("BeforeEffectiveUntil", &iwFPx, nil, nil, ks, &eUc59)
+var sVWPQ = f("SortBy", &iIDpT, &mIDpT, nil, ke, &eVWPQ)
+var s7vYN = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &e7vYN)
+var smUPK = f("RevenueAttributionRevision", &ieXYR, nil, nil, ks, &emUPK)
+var sRljm = f("MaxResults", &pInteger, nil, nil, ki, &eRljm)
+var s3cur = f("NextToken", &iEW8R, nil, nil, ks, &e3cur)
+var sQZYn = s(&iQZYn, &mQZYn, nil, kT, &eQZYn)
+var sZ00b = f("RevenueAttributionAllocationSummaries", &ikguS, &mkguS, nil, kL, &eZ00b)
+var sI4xp = f("NextToken", &iEW8R, nil, nil, ks, &eI4xp)
+var ssk5l = s(&isk5l, &msk5l, nil, kT, &esk5l)
+var sMdPX = f("Catalog", &iN7aN, &mN7aN, nil, ke, &eMdPX)
+var suFiK = f("Identifiers", &icT13, &mcT13, nil, kL, &euFiK)
+var sbz9d = f("CreatedAfter", &pTimestamp, nil, nil, kt, &ebz9d)
+var suo3M = f("CreatedBefore", &pTimestamp, nil, nil, kt, &euo3M)
+var sNmmS = f("SortBy", &iRnqC, &mRnqC, nil, ke, &eNmmS)
+var s5ULm = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &e5ULm)
+var sv8td = f("MaxResults", &pInteger, nil, nil, ki, &ev8td)
+var sXEkz = f("NextToken", &iEW8R, nil, nil, ks, &eXEkz)
+var sMdm8 = f("ContextFilters", &iwUzS, &mwUzS, nil, kL, &eMdm8)
+var sFLFA = s(&iFLFA, &mFLFA, nil, kT, &eFLFA)
+var sBKg3 = f("RevenueAttributionSummaries", &ihZAx, &mhZAx, nil, kL, &eBKg3)
+var sBY18 = f("NextToken", &iEW8R, nil, nil, ks, &eBY18)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &iOvvl, nil, nil, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &ivT8A, &mvT8A, nil, kL, &e1hHY)
+var s0oQu = s(&i0oQu, &m0oQu, nil, kT, &e0oQu)
+var sOYfs = f("Catalog", &iN7aN, &mN7aN, nil, ke, &eOYfs)
+var sZIWH = f("RevenueAttributionIdentifier", &iQxlE, nil, nil, ks, &eZIWH)
+var sJvFh = f("RevenueAttributionRevision", &ieXYR, nil, nil, ks, &eJvFh)
+var sesWE = f("RevenueShareAllocations", &ivxjg, &mvxjg, nil, kL, &eesWE)
+var s1G0D = f("ClientToken", &iMQq9, nil, nil, ks, &e1G0D)
+var svxLL = f("Description", &pString, nil, nil, ks, &evxLL)
+var stmCQ = s(&itmCQ, &mtmCQ, nil, kT, &etmCQ)
+var sKmtK = f("TaskId", &iSIgb, nil, nil, ks, &eKmtK)
+var sP5Vw = f("Status", &i32pt, &m32pt, nil, ke, &eP5Vw)
+var sJzFu = f("Catalog", &iN7aN, &mN7aN, nil, ke, &eJzFu)
+var sbbUC = f("RevenueAttributionArn", &pString, nil, nil, ks, &ebbUC)
+var sQKGH = f("StartedAt", &pTimestamp, nil, nil, kt, &eQKGH)
+var sBeCD = f("TotalRevenueAttributionAllocationRecords", &pInteger, nil, nil, ki, &eBeCD)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &iOvvl, nil, nil, ks, &esAPj)
+var sYvO8 = f("tags", &ivT8A, &mvT8A, nil, kL, &eYvO8)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &iOvvl, nil, nil, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &etH3x)
+var s4iws = s(&i4iws, &m4iws, nil, kT, &e4iws)
+var sssZO = f("Catalog", &iN7aN, &mN7aN, nil, ke, &essZO)
+var sBSUO = f("MarketplaceRevenueShareIdentifier", &i7AGu, nil, nil, ks, &eBSUO)
+var s6cN0 = f("MarketplaceRevenueShareAllocationId", &iixwt, nil, nil, ks, &e6cN0)
+var seOPi = f("MarketplaceRevenueShareRevision", &ieXYR, nil, nil, ks, &eeOPi)
+var sUCom = f("ClientToken", &iMQq9, nil, nil, ks, &eUCom)
+var sQcxz = f("RevenueSharePercent", &i96X9, nil, nil, ks, &eQcxz)
+var sY1Uk = f("Status", &iaNdC, &maNdC, nil, ke, &eY1Uk)
+var sLg8g = s(&iLg8g, &mLg8g, nil, kT, &eLg8g)
+var s7oyP = f("MarketplaceRevenueShareAllocationId", &iixwt, nil, nil, ks, &e7oyP)
+var sOXzS = f("MarketplaceRevenueShareIdentifier", &ij6s0, nil, nil, ks, &eOXzS)
+var sq65X = f("EffectiveFrom", &iwFPx, nil, nil, ks, &eq65X)
+var sw2Aq = f("EffectiveUntil", &iwFPx, nil, nil, ks, &ew2Aq)
+var sD1ko = f("RevenueSharePercent", &i96X9, nil, nil, ks, &eD1ko)
+var srCnD = f("Status", &iaNdC, &maNdC, nil, ke, &erCnD)
+var sIVWO = f("CreatedDate", &pTimestamp, nil, nil, kt, &eIVWO)
+var se461 = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &ee461)
+var sbFbG = f("MarketplaceRevenueShareRevision", &ieXYR, nil, nil, ks, &ebFbG)
+var s0Zui = f("MarketplaceRevenueShareLatestRevision", &ieXYR, nil, nil, ks, &e0Zui)
+var sa79K = s(&ia79K, &ma79K, nil, kT, &ea79K)
+var scqa8 = f("Catalog", &iN7aN, &mN7aN, nil, ke, &ecqa8)
+var s59Pe = f("Identifier", &i7AGu, nil, nil, ks, &e59Pe)
+var syf3P = f("ClientToken", &iMQq9, nil, nil, ks, &eyf3P)
+var sXm6e = f("Revision", &ieXYR, nil, nil, ks, &eXm6e)
+var sV2nx = f("Products", &iH2nG, &mH2nG, nil, kL, &eV2nx)
+var sxTqR = s(&ixTqR, &mxTqR, nil, kT, &exTqR)
+var soDcd = f("Id", &ij6s0, nil, nil, ks, &eoDcd)
+var sem8V = f("Arn", &iqKwj, nil, nil, ks, &eem8V)
+var se13P = f("Products", &i36hq, &m36hq, nil, kL, &ee13P)
+var sXDrc = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &eXDrc)
+var s0RsD = f("LatestRevision", &ieXYR, nil, nil, ks, &e0RsD)
+var sz4YD = s(&iz4YD, &mz4YD, nil, kT, &ez4YD)
+var spE2j = f("Catalog", &iN7aN, &mN7aN, nil, ke, &epE2j)
+var s97i0 = f("Identifier", &iQxlE, nil, nil, ks, &e97i0)
+var srA1G = f("ClientToken", &iMQq9, nil, nil, ks, &erA1G)
+var ssyKI = f("Description", &pString, nil, nil, ks, &esyKI)
+var s0iAc = f("Revision", &ieXYR, nil, nil, ks, &e0iAc)
+var sJ7XD = f("Context", &i3jzp, &m3jzp, nil, kM, &eJ7XD)
+var sYVp5 = s(&iYVp5, &mYVp5, nil, kT, &eYVp5)
+var sBdZg = f("Id", &iw5wk, nil, nil, ks, &eBdZg)
+var sCliS = f("Arn", &pString, nil, nil, ks, &eCliS)
+var s22v2 = f("Description", &pString, nil, nil, ks, &e22v2)
+var sBYEd = f("LastModifiedDate", &pTimestamp, nil, nil, kt, &eBYEd)
+var sU4qC = f("LatestRevision", &ieXYR, nil, nil, ks, &eU4qC)
+var sxFjC = f("Context", &i3jzp, &m3jzp, nil, kM, &exFjC)
+
+var CreateMarketplaceRevenueShare = &skefO
+
+var CreateMarketplaceRevenueShareAllocation = &sNQoD
+
+var CreateRevenueAttribution = &svJdx
+
+var GetMarketplaceRevenueShare = &s2y6a
+
+var GetMarketplaceRevenueShareAllocation = &s9kjI
+
+var GetRevenueAttribution = &s3Qwc
+
+var GetRevenueAttributionAllocation = &scdsY
+
+var GetRevenueAttributionAllocationsTask = &sLj4r
+
+var ListMarketplaceRevenueShareAllocations = &sts3B
+
+var ListMarketplaceRevenueShares = &s8sBB
+
+var ListRevenueAttributionAllocations = &sNki5
+
+var ListRevenueAttributions = &sYpmo
+
+var ListTagsForResource = &sM9Sf
+
+var StartRevenueAttributionAllocationsTask = &sw9QL
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateMarketplaceRevenueShare = &sTODE
+
+var UpdateMarketplaceRevenueShareAllocation = &suVEt
+
+var UpdateRevenueAttribution = &sngVE
+
+var _PartnerCentralRevenueMeasurement = &sxSY3
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+var AccessDeniedException_Reason = &sSATV
+
+var AccessDeniedExceptionReason = &sL5m1
+var AccessDeniedExceptionReason_ACCESS_DENIED = &s7NMl
+
+var _AllocationCount = &sXivy
+
+var _AllocationEffectiveDateString = &swFPx
+
+var AllocationStatus = &saNdC
+var AllocationStatus_ACTIVE = &silYV
+var AllocationStatus_INACTIVE = &sd8U8
+
+var AttributionSortBy = &sRnqC
+var AttributionSortBy_LAST_MODIFIED_DATE = &sKX23
+
+var AttributionSummary = &sijUU
+var AttributionSummary_Arn = &snYww
+var AttributionSummary_Id = &siR8A
+var AttributionSummary_Catalog = &s48Lf
+var AttributionSummary_Name = &sUdya
+var AttributionSummary_TenancyModel = &s4IVa
+var AttributionSummary_MarketplaceProduct = &sqptM
+var AttributionSummary_CreatedDate = &sRtOt
+var AttributionSummary_LastModifiedDate = &saWPy
+var AttributionSummary_LatestRevision = &sSXsU
+var AttributionSummary_EffectiveFrom = &sEO7a
+var AttributionSummary_EffectiveUntil = &sBZgM
+var AttributionSummary_TotalActiveRevenueAttributionAllocationCount = &skqr1
+var AttributionSummary_TotalRevenueAttributionAllocationCount = &s0xSn
+var AttributionSummary_Context = &sNszU
+
+var CatalogName = &sN7aN
+var CatalogName_AWS = &sch4T
+var CatalogName_SANDBOX = &sfRNB
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_Reason = &sQodh
+
+var ConflictExceptionReason = &se7bz
+var ConflictExceptionReason_CONFLICT_CLIENT_TOKEN = &s4YTh
+var ConflictExceptionReason_CONCURRENT_MODIFICATION = &sJV2X
+var ConflictExceptionReason_RESOURCE_ALREADY_EXISTS = &sCgni
+var ConflictExceptionReason_REVISION_MISMATCH = &sd9lO
+
+var ContextFilter = &sGr1z
+var ContextFilter_Key = &sGQmb
+var ContextFilter_Values = &sN0cm
+
+var _ContextFilterList = &swUzS
+var _ContextFilterList_member = &sC8ej
+
+var _ContextFilterValueList = &sTSiR
+var _ContextFilterValueList_member = &s1mK6
+
+var _ContextKey = &saoOx
+
+var _ContextValue = &sIH7y
+
+var _CustomerAwsAccountId = &six2A
+
+var _CustomerAwsAccountIdFilterList = &sR5sP
+var _CustomerAwsAccountIdFilterList_member = &sarsX
+
+var _EntityIdentifier = &splBA
+
+var _EntityIdentifierFilterList = &sI9JR
+var _EntityIdentifierFilterList_member = &sWJGL
+
+var EntityType = &sKOhj
+var EntityType_OFFER = &shyEO
+var EntityType_OPPORTUNITY = &sluHg
+
+var _EntityTypeFilterList = &sJyAR
+var _EntityTypeFilterList_member = &scxlE
+
+var FieldValidationCode = &sevVV
+var FieldValidationCode_REQUIRED_FIELD_MISSING = &suavX
+var FieldValidationCode_DUPLICATE_VALUE = &syNFb
+var FieldValidationCode_INVALID_VALUE = &sNJxW
+var FieldValidationCode_INVALID_STRING_FORMAT = &sDwr5
+var FieldValidationCode_TOO_MANY_VALUES = &sVB99
+var FieldValidationCode_ACTION_NOT_PERMITTED = &s4Wwx
+var FieldValidationCode_INVALID_ENUM_VALUE = &sfm5t
+var FieldValidationCode_INVALID_NUMBER_FORMAT = &slPKS
+var FieldValidationCode_INVALID_STRING_LENGTH = &sLBdw
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _MarketplaceProductId = &sIQd7
+
+var _MarketplaceProductIdentifier = &sjTOk
+
+var _MarketplaceProductIdList = &sPC6r
+var _MarketplaceProductIdList_member = &s7U2j
+
+var MarketplaceProductSummary = &s3m4r
+var MarketplaceProductSummary_ProductId = &sWjtC
+var MarketplaceProductSummary_ProductCode = &sE3sc
+var MarketplaceProductSummary_ProductName = &slfPY
+
+var _MarketplaceRevenueShareAllocationId = &sixwt
+
+var MarketplaceRevenueShareAllocationSortField = &sAUaV
+var MarketplaceRevenueShareAllocationSortField_EFFECTIVE_FROM = &szDbh
+
+var MarketplaceRevenueShareAllocationSummary = &suEj2
+var MarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareAllocationId = &sakS0
+var MarketplaceRevenueShareAllocationSummary_MarketplaceRevenueShareIdentifier = &sQO4j
+var MarketplaceRevenueShareAllocationSummary_EffectiveFrom = &stTlA
+var MarketplaceRevenueShareAllocationSummary_EffectiveUntil = &s92Xw
+var MarketplaceRevenueShareAllocationSummary_RevenueSharePercent = &s9teL
+var MarketplaceRevenueShareAllocationSummary_Status = &stX2A
+var MarketplaceRevenueShareAllocationSummary_CreatedDate = &sOhdj
+var MarketplaceRevenueShareAllocationSummary_LastModifiedDate = &sJjLX
+
+var _MarketplaceRevenueShareAllocationSummaryList = &s46FT
+var _MarketplaceRevenueShareAllocationSummaryList_member = &sdHuA
+
+var _MarketplaceRevenueShareArn = &sqKwj
+
+var _MarketplaceRevenueShareId = &sj6s0
+
+var _MarketplaceRevenueShareIdentifier = &s7AGu
+
+var _MarketplaceRevenueShareIdentifierList = &seFdI
+var _MarketplaceRevenueShareIdentifierList_member = &sRI8o
+
+var MarketplaceRevenueShareProductDetail = &sJbxH
+var MarketplaceRevenueShareProductDetail_ProductId = &sNhg8
+var MarketplaceRevenueShareProductDetail_ProductCode = &svsYZ
+var MarketplaceRevenueShareProductDetail_ProductName = &sjVdd
+var MarketplaceRevenueShareProductDetail_Accounts = &sJb5w
+
+var _MarketplaceRevenueShareProductDetailList = &sRCZH
+var _MarketplaceRevenueShareProductDetailList_member = &swvKS
+
+var MarketplaceRevenueShareProductEntry = &sEQAn
+var MarketplaceRevenueShareProductEntry_ProductId = &sWod4
+var MarketplaceRevenueShareProductEntry_Accounts = &s0iqZ
+
+var _MarketplaceRevenueShareProductEntryList = &sH2nG
+var _MarketplaceRevenueShareProductEntryList_member = &s4P6e
+
+var MarketplaceRevenueShareProductSummary = &sfAPE
+var MarketplaceRevenueShareProductSummary_ProductId = &s8eD5
+var MarketplaceRevenueShareProductSummary_ProductCode = &sVhrk
+var MarketplaceRevenueShareProductSummary_ProductName = &sL63i
+var MarketplaceRevenueShareProductSummary_Accounts = &sWdRT
+
+var _MarketplaceRevenueShareProductSummaryList = &s36hq
+var _MarketplaceRevenueShareProductSummaryList_member = &se7Sn
+
+var MarketplaceRevenueShareSortBy = &s30LE
+var MarketplaceRevenueShareSortBy_LAST_MODIFIED_DATE = &sfPxd
+
+var MarketplaceRevenueShareSummary = &sjPXy
+var MarketplaceRevenueShareSummary_Id = &slgvv
+var MarketplaceRevenueShareSummary_Arn = &sVf1R
+var MarketplaceRevenueShareSummary_Catalog = &sgoVJ
+var MarketplaceRevenueShareSummary_Products = &sx5Vi
+var MarketplaceRevenueShareSummary_CreatedDate = &sn3OK
+var MarketplaceRevenueShareSummary_LastModifiedDate = &spGik
+var MarketplaceRevenueShareSummary_LatestRevision = &ssGbj
+var MarketplaceRevenueShareSummary_EffectiveFrom = &sHhTy
+var MarketplaceRevenueShareSummary_EffectiveUntil = &sQQpP
+var MarketplaceRevenueShareSummary_TotalActiveMarketplaceRevenueShareAllocationCount = &sRIMF
+var MarketplaceRevenueShareSummary_TotalMarketplaceRevenueShareAllocationCount = &sa6zh
+
+var _MarketplaceRevenueShareSummaryList = &sDaKg
+var _MarketplaceRevenueShareSummaryList_member = &sINOR
+
+var _NextToken = &sEW8R
+
+var _ProductCode = &s5VXx
+
+var _ProductCodeList = &sZzI4
+var _ProductCodeList_member = &svS6z
+
+var _ResourceARN = &sOvvl
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_Reason = &saJTV
+
+var ResourceNotFoundExceptionReason = &s0P8m
+var ResourceNotFoundExceptionReason_RESOURCE_NOT_FOUND = &s2K63
+
+var RevenueAttributionAllocationAction = &sHChE
+var RevenueAttributionAllocationAction_CREATE = &swPr8
+var RevenueAttributionAllocationAction_UPDATE = &sU6Nh
+
+var RevenueAttributionAllocationErrorCode = &sbJqM
+var RevenueAttributionAllocationErrorCode_ALLOCATION_CAP_EXCEEDED = &s32S8
+var RevenueAttributionAllocationErrorCode_RESOURCE_NOT_FOUND = &st67W
+var RevenueAttributionAllocationErrorCode_IMMUTABLE_ALLOCATION = &s7RpP
+var RevenueAttributionAllocationErrorCode_ACCESS_DENIED = &sc0xh
+var RevenueAttributionAllocationErrorCode_INVALID_VALUE = &sIZsl
+var RevenueAttributionAllocationErrorCode_CONCURRENT_MODIFICATION = &szPwH
+var RevenueAttributionAllocationErrorCode_INTERNAL_ERROR = &syDtV
+
+var RevenueAttributionAllocationErrorDetail = &sI28v
+var RevenueAttributionAllocationErrorDetail_RevenueAttributionAllocationId = &suoiN
+var RevenueAttributionAllocationErrorDetail_EntityType = &s9o7h
+var RevenueAttributionAllocationErrorDetail_EntityId = &sKZdr
+var RevenueAttributionAllocationErrorDetail_CustomerAwsAccountId = &sGvIi
+var RevenueAttributionAllocationErrorDetail_EffectiveFrom = &s5Mxq
+var RevenueAttributionAllocationErrorDetail_EffectiveUntil = &sDSKf
+var RevenueAttributionAllocationErrorDetail_Action = &sdDlh
+var RevenueAttributionAllocationErrorDetail_ErrorCode = &sXzOq
+var RevenueAttributionAllocationErrorDetail_ErrorMessage = &swny8
+
+var _RevenueAttributionAllocationErrorDetailList = &scGrU
+var _RevenueAttributionAllocationErrorDetailList_member = &scF8Y
+
+var _RevenueAttributionAllocationId = &sHmu9
+
+var RevenueAttributionAllocationSortField = &sIDpT
+var RevenueAttributionAllocationSortField_EFFECTIVE_FROM = &s4Nmy
+
+var RevenueAttributionAllocationSummary = &so5Qu
+var RevenueAttributionAllocationSummary_RevenueAttributionAllocationId = &sNAp4
+var RevenueAttributionAllocationSummary_RevenueAttributionIdentifier = &sAXeh
+var RevenueAttributionAllocationSummary_EntityType = &sI6Br
+var RevenueAttributionAllocationSummary_EntityIdentifier = &sPF2A
+var RevenueAttributionAllocationSummary_EntityName = &snJYR
+var RevenueAttributionAllocationSummary_CustomerAwsAccountId = &syaQQ
+var RevenueAttributionAllocationSummary_RevenueSharePercent = &sG4au
+var RevenueAttributionAllocationSummary_EffectiveFrom = &s4u49
+var RevenueAttributionAllocationSummary_EffectiveUntil = &sLnhD
+var RevenueAttributionAllocationSummary_Status = &swm3V
+
+var _RevenueAttributionAllocationSummaryList = &skguS
+var _RevenueAttributionAllocationSummaryList_member = &s9cIB
+
+var _RevenueAttributionAllocationTaskId = &sSIgb
+
+var RevenueAttributionAllocationTaskStatus = &s32pt
+var RevenueAttributionAllocationTaskStatus_IN_PROGRESS = &sVKbn
+var RevenueAttributionAllocationTaskStatus_COMPLETE = &sSoKC
+var RevenueAttributionAllocationTaskStatus_FAILED = &sSkr3
+
+var _RevenueAttributionContext = &s3jzp
+var _RevenueAttributionContext_key = &sxFpF
+var _RevenueAttributionContext_value = &sdk7O
+
+var _RevenueAttributionId = &sw5wk
+
+var _RevenueAttributionIdentifier = &sQxlE
+
+var _RevenueAttributionIdentifierList = &scT13
+var _RevenueAttributionIdentifierList_member = &sdUga
+
+var _RevenueAttributionSummaries = &shZAx
+var _RevenueAttributionSummaries_member = &sP3Jo
+
+var RevenueShareAllocation = &ssbLr
+var RevenueShareAllocation_Action = &sl4zG
+var RevenueShareAllocation_RevenueAttributionAllocationId = &s7uKN
+var RevenueShareAllocation_EntityType = &soaEl
+var RevenueShareAllocation_EntityIdentifier = &shlCU
+var RevenueShareAllocation_CustomerAwsAccountId = &sipgs
+var RevenueShareAllocation_RevenueSharePercent = &sgLfj
+var RevenueShareAllocation_EffectiveFrom = &sTUKn
+var RevenueShareAllocation_EffectiveUntil = &sUqlm
+var RevenueShareAllocation_Status = &sRZW0
+
+var _RevenueShareAllocationChangeList = &svxjg
+var _RevenueShareAllocationChangeList_member = &sdtFN
+
+var _RevenueSharePercent = &s96X9
+
+var _RevenueShareProductAccountCount = &sfa5K
+
+var RevenueShareProductAccountDetail = &s9TH2
+var RevenueShareProductAccountDetail_AccountType = &sFv4z
+var RevenueShareProductAccountDetail_Count = &sIW7Y
+var RevenueShareProductAccountDetail_AccountIds = &s4J8y
+
+var _RevenueShareProductAccountDetailList = &s7ZFc
+var _RevenueShareProductAccountDetailList_member = &ssQhf
+
+var RevenueShareProductAccountEntry = &sXsTZ
+var RevenueShareProductAccountEntry_AccountType = &s5hdu
+var RevenueShareProductAccountEntry_AccountIds = &sVyTH
+
+var _RevenueShareProductAccountEntryList = &s7R0D
+var _RevenueShareProductAccountEntryList_member = &sTMxQ
+
+var _RevenueShareProductAccountId = &satHo
+
+var _RevenueShareProductAccountIdList = &stZpV
+var _RevenueShareProductAccountIdList_member = &s1COt
+
+var RevenueShareProductAccountSummary = &snPv4
+var RevenueShareProductAccountSummary_AccountType = &sIi9r
+var RevenueShareProductAccountSummary_Count = &scppW
+
+var _RevenueShareProductAccountSummaryList = &sc6YG
+var _RevenueShareProductAccountSummaryList_member = &syvnG
+
+var RevenueShareProductAccountType = &sFmLh
+var RevenueShareProductAccountType_DEPLOYMENT = &sep6Y
+var RevenueShareProductAccountType_ORGANIZATION = &syaxc
+
+var _RevisionToken = &seXYR
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_Reason = &sgyed
+
+var ServiceQuotaExceededExceptionReason = &sVm8P
+var ServiceQuotaExceededExceptionReason_ATTRIBUTION_LIMIT_EXCEEDED = &sfqFH
+var ServiceQuotaExceededExceptionReason_TAG_LIMIT_EXCEEDED = &s5ilg
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TenancyModel = &sUfDq
+var TenancyModel_MULTI_TENANT = &slnN0
+var TenancyModel_SINGLE_TENANT = &s9Bx4
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_ServiceCode = &sh3rv
+var ThrottlingException_QuotaCode = &ssNRa
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_FieldList = &sxS1L
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
+var ValidationExceptionField_Code = &so1ke
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_REQUEST_VALIDATION_FAILED = &s5cno
+var ValidationExceptionReason_BUSINESS_VALIDATION_FAILED = &shOBy
+
+var CreateMarketplaceRevenueShareAllocationInput = &sJy81
+var CreateMarketplaceRevenueShareAllocationInput_Catalog = &sL5Ds
+var CreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier = &szTvt
+var CreateMarketplaceRevenueShareAllocationInput_ClientToken = &sMnL2
+var CreateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision = &sKbyB
+var CreateMarketplaceRevenueShareAllocationInput_EffectiveFrom = &sxckp
+var CreateMarketplaceRevenueShareAllocationInput_EffectiveUntil = &s6TZi
+var CreateMarketplaceRevenueShareAllocationInput_RevenueSharePercent = &s3FSA
+
+var CreateMarketplaceRevenueShareAllocationOutput = &s1V3C
+var CreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId = &s6N9i
+var CreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier = &sBm4m
+var CreateMarketplaceRevenueShareAllocationOutput_EffectiveFrom = &sbnPb
+var CreateMarketplaceRevenueShareAllocationOutput_EffectiveUntil = &s4F8k
+var CreateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent = &sA4sJ
+var CreateMarketplaceRevenueShareAllocationOutput_Status = &s4PV7
+var CreateMarketplaceRevenueShareAllocationOutput_CreatedDate = &s1AwR
+var CreateMarketplaceRevenueShareAllocationOutput_LastModifiedDate = &sEpZU
+var CreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision = &sHxs9
+var CreateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision = &sarTR
+
+var CreateMarketplaceRevenueShareInput = &spCcT
+var CreateMarketplaceRevenueShareInput_Catalog = &sMU6o
+var CreateMarketplaceRevenueShareInput_ClientToken = &szuRz
+var CreateMarketplaceRevenueShareInput_Products = &shhP0
+var CreateMarketplaceRevenueShareInput_Tags = &sVc3X
+
+var CreateMarketplaceRevenueShareOutput = &sFxCS
+var CreateMarketplaceRevenueShareOutput_Id = &sQECM
+var CreateMarketplaceRevenueShareOutput_Arn = &slEDG
+var CreateMarketplaceRevenueShareOutput_Catalog = &se2t2
+var CreateMarketplaceRevenueShareOutput_Products = &s8hLz
+var CreateMarketplaceRevenueShareOutput_CreatedDate = &sXQkh
+var CreateMarketplaceRevenueShareOutput_LastModifiedDate = &sUS0n
+var CreateMarketplaceRevenueShareOutput_Revision = &s3X2Z
+
+var CreateRevenueAttributionInput = &sFPTF
+var CreateRevenueAttributionInput_Catalog = &s7WQ3
+var CreateRevenueAttributionInput_ClientToken = &svV1t
+var CreateRevenueAttributionInput_Name = &s8fmD
+var CreateRevenueAttributionInput_Description = &ssxb5
+var CreateRevenueAttributionInput_TenancyModel = &s3MrP
+var CreateRevenueAttributionInput_ProductIdentifier = &sJ0m9
+var CreateRevenueAttributionInput_Tags = &s7xxV
+var CreateRevenueAttributionInput_Context = &sez2t
+
+var CreateRevenueAttributionOutput = &sLwMx
+var CreateRevenueAttributionOutput_Id = &sjhyU
+var CreateRevenueAttributionOutput_Arn = &s5GlU
+var CreateRevenueAttributionOutput_Name = &sQymo
+var CreateRevenueAttributionOutput_Description = &sK4qV
+var CreateRevenueAttributionOutput_TenancyModel = &s2HM1
+var CreateRevenueAttributionOutput_MarketplaceProduct = &sSujn
+var CreateRevenueAttributionOutput_Revision = &s7sRH
+var CreateRevenueAttributionOutput_Context = &sD7ee
+
+var GetMarketplaceRevenueShareAllocationInput = &sU2At
+var GetMarketplaceRevenueShareAllocationInput_Catalog = &s0stm
+var GetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier = &szGZ9
+var GetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId = &sYq6L
+var GetMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision = &salp4
+
+var GetMarketplaceRevenueShareAllocationOutput = &sX9nH
+var GetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId = &sjwHU
+var GetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier = &s7Z1n
+var GetMarketplaceRevenueShareAllocationOutput_EffectiveFrom = &skkVk
+var GetMarketplaceRevenueShareAllocationOutput_EffectiveUntil = &sflIE
+var GetMarketplaceRevenueShareAllocationOutput_RevenueSharePercent = &sCK11
+var GetMarketplaceRevenueShareAllocationOutput_Status = &sygaC
+var GetMarketplaceRevenueShareAllocationOutput_CreatedDate = &sNxm7
+var GetMarketplaceRevenueShareAllocationOutput_LastModifiedDate = &sBqTT
+var GetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision = &s27XK
+var GetMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision = &sT1cU
+
+var GetMarketplaceRevenueShareInput = &sfJqt
+var GetMarketplaceRevenueShareInput_Catalog = &sb8eQ
+var GetMarketplaceRevenueShareInput_Identifier = &smCDK
+var GetMarketplaceRevenueShareInput_Revision = &sSiEw
+
+var GetMarketplaceRevenueShareOutput = &sTtBA
+var GetMarketplaceRevenueShareOutput_Id = &sr6T0
+var GetMarketplaceRevenueShareOutput_Arn = &sgRp1
+var GetMarketplaceRevenueShareOutput_Catalog = &sk9i0
+var GetMarketplaceRevenueShareOutput_Products = &siy9N
+var GetMarketplaceRevenueShareOutput_CreatedDate = &sh8Re
+var GetMarketplaceRevenueShareOutput_LastModifiedDate = &saaVF
+var GetMarketplaceRevenueShareOutput_Revision = &s2dYa
+var GetMarketplaceRevenueShareOutput_LatestRevision = &smukj
+var GetMarketplaceRevenueShareOutput_EffectiveFrom = &seSGA
+var GetMarketplaceRevenueShareOutput_EffectiveUntil = &sPWu9
+var GetMarketplaceRevenueShareOutput_TotalActiveMarketplaceRevenueShareAllocationCount = &sBmvY
+var GetMarketplaceRevenueShareOutput_TotalMarketplaceRevenueShareAllocationCount = &sCv8S
+
+var GetRevenueAttributionAllocationInput = &s5Gfq
+var GetRevenueAttributionAllocationInput_Catalog = &spmr4
+var GetRevenueAttributionAllocationInput_RevenueAttributionIdentifier = &swb4g
+var GetRevenueAttributionAllocationInput_RevenueAttributionAllocationId = &szuU2
+var GetRevenueAttributionAllocationInput_RevenueAttributionRevision = &sPwHH
+
+var GetRevenueAttributionAllocationOutput = &sgqVO
+var GetRevenueAttributionAllocationOutput_RevenueAttributionAllocationId = &snhtK
+var GetRevenueAttributionAllocationOutput_RevenueAttributionIdentifier = &sY2bS
+var GetRevenueAttributionAllocationOutput_EntityType = &sa0mn
+var GetRevenueAttributionAllocationOutput_EntityIdentifier = &sUbnS
+var GetRevenueAttributionAllocationOutput_EntityName = &sufOI
+var GetRevenueAttributionAllocationOutput_CustomerAwsAccountId = &sNVZQ
+var GetRevenueAttributionAllocationOutput_RevenueSharePercent = &sMxwr
+var GetRevenueAttributionAllocationOutput_EffectiveFrom = &sl07q
+var GetRevenueAttributionAllocationOutput_EffectiveUntil = &s2Edr
+var GetRevenueAttributionAllocationOutput_Status = &sUGPH
+var GetRevenueAttributionAllocationOutput_CreatedDate = &sPaST
+var GetRevenueAttributionAllocationOutput_LastModifiedDate = &sEXDx
+var GetRevenueAttributionAllocationOutput_RevenueAttributionRevision = &smYEH
+var GetRevenueAttributionAllocationOutput_RevenueAttributionLatestRevision = &sV2KG
+
+var GetRevenueAttributionAllocationsTaskInput = &s81ek
+var GetRevenueAttributionAllocationsTaskInput_Catalog = &sHuGw
+var GetRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier = &sNbPx
+
+var GetRevenueAttributionAllocationsTaskOutput = &sG2U7
+var GetRevenueAttributionAllocationsTaskOutput_TaskId = &shTHo
+var GetRevenueAttributionAllocationsTaskOutput_Status = &spyCN
+var GetRevenueAttributionAllocationsTaskOutput_Catalog = &s1O5E
+var GetRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn = &sTgdI
+var GetRevenueAttributionAllocationsTaskOutput_StartedAt = &s8o92
+var GetRevenueAttributionAllocationsTaskOutput_EndedAt = &s726H
+var GetRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords = &sfzwD
+var GetRevenueAttributionAllocationsTaskOutput_Description = &sEB8J
+var GetRevenueAttributionAllocationsTaskOutput_RevenueAttributionLatestRevision = &sHIiU
+var GetRevenueAttributionAllocationsTaskOutput_ErrorDetailList = &s05PZ
+
+var GetRevenueAttributionInput = &sP1Ge
+var GetRevenueAttributionInput_Catalog = &s2boS
+var GetRevenueAttributionInput_Identifier = &s3NmI
+var GetRevenueAttributionInput_Revision = &saAv5
+
+var GetRevenueAttributionOutput = &sU5Ld
+var GetRevenueAttributionOutput_Arn = &sjD9H
+var GetRevenueAttributionOutput_Id = &sxgWb
+var GetRevenueAttributionOutput_Catalog = &sqP52
+var GetRevenueAttributionOutput_Name = &sjaKX
+var GetRevenueAttributionOutput_Description = &sIzcm
+var GetRevenueAttributionOutput_TenancyModel = &sWm1d
+var GetRevenueAttributionOutput_MarketplaceProduct = &swpJF
+var GetRevenueAttributionOutput_CreatedDate = &sqcIc
+var GetRevenueAttributionOutput_LastModifiedDate = &svCmi
+var GetRevenueAttributionOutput_Revision = &sivsU
+var GetRevenueAttributionOutput_LatestRevision = &sEzF4
+var GetRevenueAttributionOutput_EffectiveFrom = &sSxQB
+var GetRevenueAttributionOutput_EffectiveUntil = &sh6p2
+var GetRevenueAttributionOutput_TotalActiveRevenueAttributionAllocationCount = &sShH6
+var GetRevenueAttributionOutput_TotalRevenueAttributionAllocationCount = &sna8T
+var GetRevenueAttributionOutput_Context = &s1qXN
+
+var ListMarketplaceRevenueShareAllocationsInput = &sBcVc
+var ListMarketplaceRevenueShareAllocationsInput_Catalog = &sxYOi
+var ListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareIdentifier = &sWku9
+var ListMarketplaceRevenueShareAllocationsInput_StatusFilter = &sQSfg
+var ListMarketplaceRevenueShareAllocationsInput_AfterEffectiveFrom = &srUja
+var ListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveFrom = &shCeF
+var ListMarketplaceRevenueShareAllocationsInput_AfterEffectiveUntil = &sSRHW
+var ListMarketplaceRevenueShareAllocationsInput_BeforeEffectiveUntil = &sQE7L
+var ListMarketplaceRevenueShareAllocationsInput_SortBy = &sqjqM
+var ListMarketplaceRevenueShareAllocationsInput_SortOrder = &swCE8
+var ListMarketplaceRevenueShareAllocationsInput_MaxResults = &sdHcH
+var ListMarketplaceRevenueShareAllocationsInput_NextToken = &sCaTJ
+var ListMarketplaceRevenueShareAllocationsInput_MarketplaceRevenueShareRevision = &ssPMm
+
+var ListMarketplaceRevenueShareAllocationsOutput = &scPCr
+var ListMarketplaceRevenueShareAllocationsOutput_MarketplaceRevenueShareAllocationSummaries = &saM9d
+var ListMarketplaceRevenueShareAllocationsOutput_NextToken = &suP5G
+
+var ListMarketplaceRevenueSharesInput = &sYLGX
+var ListMarketplaceRevenueSharesInput_Catalog = &smu04
+var ListMarketplaceRevenueSharesInput_Identifiers = &snc05
+var ListMarketplaceRevenueSharesInput_ProductIds = &sdjNt
+var ListMarketplaceRevenueSharesInput_ProductCodes = &sXGTN
+var ListMarketplaceRevenueSharesInput_MaxResults = &scW6X
+var ListMarketplaceRevenueSharesInput_NextToken = &soGWv
+var ListMarketplaceRevenueSharesInput_SortBy = &sfEuv
+var ListMarketplaceRevenueSharesInput_SortOrder = &sn4Ku
+var ListMarketplaceRevenueSharesInput_CreatedAfter = &sssX0
+var ListMarketplaceRevenueSharesInput_CreatedBefore = &sdn7C
+
+var ListMarketplaceRevenueSharesOutput = &sfzvw
+var ListMarketplaceRevenueSharesOutput_MarketplaceRevenueShareSummaries = &su1hq
+var ListMarketplaceRevenueSharesOutput_NextToken = &sxbII
+
+var ListRevenueAttributionAllocationsInput = &sALVb
+var ListRevenueAttributionAllocationsInput_Catalog = &ssQyV
+var ListRevenueAttributionAllocationsInput_RevenueAttributionIdentifier = &s0YV7
+var ListRevenueAttributionAllocationsInput_EntityTypeFilters = &sHYjI
+var ListRevenueAttributionAllocationsInput_EntityIdentifierFilters = &sBaOp
+var ListRevenueAttributionAllocationsInput_CustomerAwsAccountIdFilters = &srmBU
+var ListRevenueAttributionAllocationsInput_StatusFilter = &sOnmS
+var ListRevenueAttributionAllocationsInput_AfterEffectiveFrom = &sKxHZ
+var ListRevenueAttributionAllocationsInput_BeforeEffectiveFrom = &s8hH2
+var ListRevenueAttributionAllocationsInput_AfterEffectiveUntil = &sNbRC
+var ListRevenueAttributionAllocationsInput_BeforeEffectiveUntil = &sUc59
+var ListRevenueAttributionAllocationsInput_SortBy = &sVWPQ
+var ListRevenueAttributionAllocationsInput_SortOrder = &s7vYN
+var ListRevenueAttributionAllocationsInput_RevenueAttributionRevision = &smUPK
+var ListRevenueAttributionAllocationsInput_MaxResults = &sRljm
+var ListRevenueAttributionAllocationsInput_NextToken = &s3cur
+
+var ListRevenueAttributionAllocationsOutput = &sQZYn
+var ListRevenueAttributionAllocationsOutput_RevenueAttributionAllocationSummaries = &sZ00b
+var ListRevenueAttributionAllocationsOutput_NextToken = &sI4xp
+
+var ListRevenueAttributionsInput = &ssk5l
+var ListRevenueAttributionsInput_Catalog = &sMdPX
+var ListRevenueAttributionsInput_Identifiers = &suFiK
+var ListRevenueAttributionsInput_CreatedAfter = &sbz9d
+var ListRevenueAttributionsInput_CreatedBefore = &suo3M
+var ListRevenueAttributionsInput_SortBy = &sNmmS
+var ListRevenueAttributionsInput_SortOrder = &s5ULm
+var ListRevenueAttributionsInput_MaxResults = &sv8td
+var ListRevenueAttributionsInput_NextToken = &sXEkz
+var ListRevenueAttributionsInput_ContextFilters = &sMdm8
+
+var ListRevenueAttributionsOutput = &sFLFA
+var ListRevenueAttributionsOutput_RevenueAttributionSummaries = &sBKg3
+var ListRevenueAttributionsOutput_NextToken = &sBY18
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var StartRevenueAttributionAllocationsTaskInput = &s0oQu
+var StartRevenueAttributionAllocationsTaskInput_Catalog = &sOYfs
+var StartRevenueAttributionAllocationsTaskInput_RevenueAttributionIdentifier = &sZIWH
+var StartRevenueAttributionAllocationsTaskInput_RevenueAttributionRevision = &sJvFh
+var StartRevenueAttributionAllocationsTaskInput_RevenueShareAllocations = &sesWE
+var StartRevenueAttributionAllocationsTaskInput_ClientToken = &s1G0D
+var StartRevenueAttributionAllocationsTaskInput_Description = &svxLL
+
+var StartRevenueAttributionAllocationsTaskOutput = &stmCQ
+var StartRevenueAttributionAllocationsTaskOutput_TaskId = &sKmtK
+var StartRevenueAttributionAllocationsTaskOutput_Status = &sP5Vw
+var StartRevenueAttributionAllocationsTaskOutput_Catalog = &sJzFu
+var StartRevenueAttributionAllocationsTaskOutput_RevenueAttributionArn = &sbbUC
+var StartRevenueAttributionAllocationsTaskOutput_StartedAt = &sQKGH
+var StartRevenueAttributionAllocationsTaskOutput_TotalRevenueAttributionAllocationRecords = &sBeCD
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UpdateMarketplaceRevenueShareAllocationInput = &s4iws
+var UpdateMarketplaceRevenueShareAllocationInput_Catalog = &sssZO
+var UpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareIdentifier = &sBSUO
+var UpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareAllocationId = &s6cN0
+var UpdateMarketplaceRevenueShareAllocationInput_MarketplaceRevenueShareRevision = &seOPi
+var UpdateMarketplaceRevenueShareAllocationInput_ClientToken = &sUCom
+var UpdateMarketplaceRevenueShareAllocationInput_RevenueSharePercent = &sQcxz
+var UpdateMarketplaceRevenueShareAllocationInput_Status = &sY1Uk
+
+var UpdateMarketplaceRevenueShareAllocationOutput = &sLg8g
+var UpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareAllocationId = &s7oyP
+var UpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareIdentifier = &sOXzS
+var UpdateMarketplaceRevenueShareAllocationOutput_EffectiveFrom = &sq65X
+var UpdateMarketplaceRevenueShareAllocationOutput_EffectiveUntil = &sw2Aq
+var UpdateMarketplaceRevenueShareAllocationOutput_RevenueSharePercent = &sD1ko
+var UpdateMarketplaceRevenueShareAllocationOutput_Status = &srCnD
+var UpdateMarketplaceRevenueShareAllocationOutput_CreatedDate = &sIVWO
+var UpdateMarketplaceRevenueShareAllocationOutput_LastModifiedDate = &se461
+var UpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareRevision = &sbFbG
+var UpdateMarketplaceRevenueShareAllocationOutput_MarketplaceRevenueShareLatestRevision = &s0Zui
+
+var UpdateMarketplaceRevenueShareInput = &sa79K
+var UpdateMarketplaceRevenueShareInput_Catalog = &scqa8
+var UpdateMarketplaceRevenueShareInput_Identifier = &s59Pe
+var UpdateMarketplaceRevenueShareInput_ClientToken = &syf3P
+var UpdateMarketplaceRevenueShareInput_Revision = &sXm6e
+var UpdateMarketplaceRevenueShareInput_Products = &sV2nx
+
+var UpdateMarketplaceRevenueShareOutput = &sxTqR
+var UpdateMarketplaceRevenueShareOutput_Id = &soDcd
+var UpdateMarketplaceRevenueShareOutput_Arn = &sem8V
+var UpdateMarketplaceRevenueShareOutput_Products = &se13P
+var UpdateMarketplaceRevenueShareOutput_LastModifiedDate = &sXDrc
+var UpdateMarketplaceRevenueShareOutput_LatestRevision = &s0RsD
+
+var UpdateRevenueAttributionInput = &sz4YD
+var UpdateRevenueAttributionInput_Catalog = &spE2j
+var UpdateRevenueAttributionInput_Identifier = &s97i0
+var UpdateRevenueAttributionInput_ClientToken = &srA1G
+var UpdateRevenueAttributionInput_Description = &ssyKI
+var UpdateRevenueAttributionInput_Revision = &s0iAc
+var UpdateRevenueAttributionInput_Context = &sJ7XD
+
+var UpdateRevenueAttributionOutput = &sYVp5
+var UpdateRevenueAttributionOutput_Id = &sBdZg
+var UpdateRevenueAttributionOutput_Arn = &sCliS
+var UpdateRevenueAttributionOutput_Description = &s22v2
+var UpdateRevenueAttributionOutput_LastModifiedDate = &sBYEd
+var UpdateRevenueAttributionOutput_LatestRevision = &sU4qC
+var UpdateRevenueAttributionOutput_Context = &sxFjC
+
+var PartnerCentralRevenueMeasurement = &smithy.ServiceSchema{Schema: &sxSY3, Version: "2022-07-26"}

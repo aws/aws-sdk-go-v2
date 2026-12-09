@@ -7,851 +7,783 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDeleteConnection                                smithy.SchemaExtensions
-	eDeleteThingShadow                               smithy.SchemaExtensions
-	eGetConnection                                   smithy.SchemaExtensions
-	eGetRetainedMessage                              smithy.SchemaExtensions
-	eGetThingShadow                                  smithy.SchemaExtensions
-	eListNamedShadowsForThing                        smithy.SchemaExtensions
-	eListRetainedMessages                            smithy.SchemaExtensions
-	eListSubscriptions                               smithy.SchemaExtensions
-	ePublish                                         smithy.SchemaExtensions
-	eSendDirectMessage                               smithy.SchemaExtensions
-	eUpdateThingShadow                               smithy.SchemaExtensions
-	e_IotMoonrakerService                            smithy.SchemaExtensions
-	e_CleanSession                                   smithy.SchemaExtensions
-	e_ClientId                                       smithy.SchemaExtensions
-	e_Confirmation                                   smithy.SchemaExtensions
-	eConflictException                               smithy.SchemaExtensions
-	eConflictException_message                       smithy.SchemaExtensions
-	e_Connected                                      smithy.SchemaExtensions
-	e_ContentType                                    smithy.SchemaExtensions
-	e_CorrelationData                                smithy.SchemaExtensions
-	e_DisconnectReason                               smithy.SchemaExtensions
-	e_errorMessage                                   smithy.SchemaExtensions
-	eForbiddenException                              smithy.SchemaExtensions
-	eForbiddenException_message                      smithy.SchemaExtensions
-	eGatewayTimeoutException                         smithy.SchemaExtensions
-	eGatewayTimeoutException_message                 smithy.SchemaExtensions
-	e_IncludeSocketInformation                       smithy.SchemaExtensions
-	eInternalFailureException                        smithy.SchemaExtensions
-	eInternalFailureException_message                smithy.SchemaExtensions
-	eInvalidRequestException                         smithy.SchemaExtensions
-	eInvalidRequestException_message                 smithy.SchemaExtensions
-	e_JsonDocument                                   smithy.SchemaExtensions
-	e_KeepAliveDuration                              smithy.SchemaExtensions
-	e_MaxResults                                     smithy.SchemaExtensions
-	e_MessageExpiry                                  smithy.SchemaExtensions
-	eMethodNotAllowedException                       smithy.SchemaExtensions
-	eMethodNotAllowedException_message               smithy.SchemaExtensions
-	e_NamedShadowList                                smithy.SchemaExtensions
-	e_NamedShadowList_member                         smithy.SchemaExtensions
-	e_NextToken                                      smithy.SchemaExtensions
-	e_PageSize                                       smithy.SchemaExtensions
-	e_Payload                                        smithy.SchemaExtensions
-	ePayloadFormatIndicator                          smithy.SchemaExtensions
-	ePayloadFormatIndicator_UNSPECIFIED_BYTES        smithy.SchemaExtensions
-	ePayloadFormatIndicator_UTF8_DATA                smithy.SchemaExtensions
-	e_PayloadSize                                    smithy.SchemaExtensions
-	e_PreventWillMessage                             smithy.SchemaExtensions
-	e_Qos                                            smithy.SchemaExtensions
-	eRequestEntityTooLargeException                  smithy.SchemaExtensions
-	eRequestEntityTooLargeException_message          smithy.SchemaExtensions
-	eResourceNotFoundException                       smithy.SchemaExtensions
-	eResourceNotFoundException_message               smithy.SchemaExtensions
-	e_ResponseMessage                                smithy.SchemaExtensions
-	e_ResponseTopic                                  smithy.SchemaExtensions
-	e_Retain                                         smithy.SchemaExtensions
-	e_RetainedMessageList                            smithy.SchemaExtensions
-	e_RetainedMessageList_member                     smithy.SchemaExtensions
-	eRetainedMessageSummary                          smithy.SchemaExtensions
-	eRetainedMessageSummary_topic                    smithy.SchemaExtensions
-	eRetainedMessageSummary_payloadSize              smithy.SchemaExtensions
-	eRetainedMessageSummary_qos                      smithy.SchemaExtensions
-	eRetainedMessageSummary_lastModifiedTime         smithy.SchemaExtensions
-	eServiceUnavailableException                     smithy.SchemaExtensions
-	eServiceUnavailableException_message             smithy.SchemaExtensions
-	e_SessionExpiry                                  smithy.SchemaExtensions
-	e_ShadowName                                     smithy.SchemaExtensions
-	e_SourceIp                                       smithy.SchemaExtensions
-	e_SourcePort                                     smithy.SchemaExtensions
-	e_SubscriptionList                               smithy.SchemaExtensions
-	e_SubscriptionList_member                        smithy.SchemaExtensions
-	eSubscriptionSummary                             smithy.SchemaExtensions
-	eSubscriptionSummary_topicFilter                 smithy.SchemaExtensions
-	eSubscriptionSummary_qos                         smithy.SchemaExtensions
-	e_SynthesizedJsonUserProperties                  smithy.SchemaExtensions
-	e_TargetIp                                       smithy.SchemaExtensions
-	e_TargetPort                                     smithy.SchemaExtensions
-	e_ThingName                                      smithy.SchemaExtensions
-	eThrottlingException                             smithy.SchemaExtensions
-	eThrottlingException_message                     smithy.SchemaExtensions
-	e_TimeoutInSeconds                               smithy.SchemaExtensions
-	e_Timestamp                                      smithy.SchemaExtensions
-	e_Topic                                          smithy.SchemaExtensions
-	e_TopicFilter                                    smithy.SchemaExtensions
-	e_TraceId                                        smithy.SchemaExtensions
-	eUnauthorizedException                           smithy.SchemaExtensions
-	eUnauthorizedException_message                   smithy.SchemaExtensions
-	eUnsupportedDocumentEncodingException            smithy.SchemaExtensions
-	eUnsupportedDocumentEncodingException_message    smithy.SchemaExtensions
-	e_UserPropertiesBlob                             smithy.SchemaExtensions
-	e_VpcEndpointId                                  smithy.SchemaExtensions
-	eDeleteConnectionRequest                         smithy.SchemaExtensions
-	eDeleteConnectionRequest_clientId                smithy.SchemaExtensions
-	eDeleteConnectionRequest_cleanSession            smithy.SchemaExtensions
-	eDeleteConnectionRequest_preventWillMessage      smithy.SchemaExtensions
-	eDeleteThingShadowRequest                        smithy.SchemaExtensions
-	eDeleteThingShadowRequest_thingName              smithy.SchemaExtensions
-	eDeleteThingShadowRequest_shadowName             smithy.SchemaExtensions
-	eDeleteThingShadowResponse                       smithy.SchemaExtensions
-	eDeleteThingShadowResponse_payload               smithy.SchemaExtensions
-	eGetConnectionRequest                            smithy.SchemaExtensions
-	eGetConnectionRequest_clientId                   smithy.SchemaExtensions
-	eGetConnectionRequest_includeSocketInformation   smithy.SchemaExtensions
-	eGetConnectionResponse                           smithy.SchemaExtensions
-	eGetConnectionResponse_connected                 smithy.SchemaExtensions
-	eGetConnectionResponse_thingName                 smithy.SchemaExtensions
-	eGetConnectionResponse_cleanSession              smithy.SchemaExtensions
-	eGetConnectionResponse_sourceIp                  smithy.SchemaExtensions
-	eGetConnectionResponse_sourcePort                smithy.SchemaExtensions
-	eGetConnectionResponse_targetIp                  smithy.SchemaExtensions
-	eGetConnectionResponse_targetPort                smithy.SchemaExtensions
-	eGetConnectionResponse_keepAliveDuration         smithy.SchemaExtensions
-	eGetConnectionResponse_connectedSince            smithy.SchemaExtensions
-	eGetConnectionResponse_disconnectedSince         smithy.SchemaExtensions
-	eGetConnectionResponse_disconnectReason          smithy.SchemaExtensions
-	eGetConnectionResponse_sessionExpiry             smithy.SchemaExtensions
-	eGetConnectionResponse_clientId                  smithy.SchemaExtensions
-	eGetConnectionResponse_vpcEndpointId             smithy.SchemaExtensions
-	eGetRetainedMessageRequest                       smithy.SchemaExtensions
-	eGetRetainedMessageRequest_topic                 smithy.SchemaExtensions
-	eGetRetainedMessageResponse                      smithy.SchemaExtensions
-	eGetRetainedMessageResponse_topic                smithy.SchemaExtensions
-	eGetRetainedMessageResponse_payload              smithy.SchemaExtensions
-	eGetRetainedMessageResponse_qos                  smithy.SchemaExtensions
-	eGetRetainedMessageResponse_lastModifiedTime     smithy.SchemaExtensions
-	eGetRetainedMessageResponse_userProperties       smithy.SchemaExtensions
-	eGetThingShadowRequest                           smithy.SchemaExtensions
-	eGetThingShadowRequest_thingName                 smithy.SchemaExtensions
-	eGetThingShadowRequest_shadowName                smithy.SchemaExtensions
-	eGetThingShadowResponse                          smithy.SchemaExtensions
-	eGetThingShadowResponse_payload                  smithy.SchemaExtensions
-	eListNamedShadowsForThingRequest                 smithy.SchemaExtensions
-	eListNamedShadowsForThingRequest_thingName       smithy.SchemaExtensions
-	eListNamedShadowsForThingRequest_nextToken       smithy.SchemaExtensions
-	eListNamedShadowsForThingRequest_pageSize        smithy.SchemaExtensions
-	eListNamedShadowsForThingResponse                smithy.SchemaExtensions
-	eListNamedShadowsForThingResponse_results        smithy.SchemaExtensions
-	eListNamedShadowsForThingResponse_nextToken      smithy.SchemaExtensions
-	eListNamedShadowsForThingResponse_timestamp      smithy.SchemaExtensions
-	eListRetainedMessagesRequest                     smithy.SchemaExtensions
-	eListRetainedMessagesRequest_nextToken           smithy.SchemaExtensions
-	eListRetainedMessagesRequest_maxResults          smithy.SchemaExtensions
-	eListRetainedMessagesResponse                    smithy.SchemaExtensions
-	eListRetainedMessagesResponse_retainedTopics     smithy.SchemaExtensions
-	eListRetainedMessagesResponse_nextToken          smithy.SchemaExtensions
-	eListSubscriptionsRequest                        smithy.SchemaExtensions
-	eListSubscriptionsRequest_clientId               smithy.SchemaExtensions
-	eListSubscriptionsRequest_nextToken              smithy.SchemaExtensions
-	eListSubscriptionsRequest_maxResults             smithy.SchemaExtensions
-	eListSubscriptionsResponse                       smithy.SchemaExtensions
-	eListSubscriptionsResponse_subscriptions         smithy.SchemaExtensions
-	eListSubscriptionsResponse_nextToken             smithy.SchemaExtensions
-	ePublishRequest                                  smithy.SchemaExtensions
-	ePublishRequest_topic                            smithy.SchemaExtensions
-	ePublishRequest_qos                              smithy.SchemaExtensions
-	ePublishRequest_retain                           smithy.SchemaExtensions
-	ePublishRequest_payload                          smithy.SchemaExtensions
-	ePublishRequest_userProperties                   smithy.SchemaExtensions
-	ePublishRequest_payloadFormatIndicator           smithy.SchemaExtensions
-	ePublishRequest_contentType                      smithy.SchemaExtensions
-	ePublishRequest_responseTopic                    smithy.SchemaExtensions
-	ePublishRequest_correlationData                  smithy.SchemaExtensions
-	ePublishRequest_messageExpiry                    smithy.SchemaExtensions
-	eSendDirectMessageRequest                        smithy.SchemaExtensions
-	eSendDirectMessageRequest_clientId               smithy.SchemaExtensions
-	eSendDirectMessageRequest_topic                  smithy.SchemaExtensions
-	eSendDirectMessageRequest_contentType            smithy.SchemaExtensions
-	eSendDirectMessageRequest_responseTopic          smithy.SchemaExtensions
-	eSendDirectMessageRequest_confirmation           smithy.SchemaExtensions
-	eSendDirectMessageRequest_timeout                smithy.SchemaExtensions
-	eSendDirectMessageRequest_payload                smithy.SchemaExtensions
-	eSendDirectMessageRequest_userProperties         smithy.SchemaExtensions
-	eSendDirectMessageRequest_payloadFormatIndicator smithy.SchemaExtensions
-	eSendDirectMessageRequest_correlationData        smithy.SchemaExtensions
-	eSendDirectMessageResponse                       smithy.SchemaExtensions
-	eSendDirectMessageResponse_message               smithy.SchemaExtensions
-	eSendDirectMessageResponse_traceId               smithy.SchemaExtensions
-	eUpdateThingShadowRequest                        smithy.SchemaExtensions
-	eUpdateThingShadowRequest_thingName              smithy.SchemaExtensions
-	eUpdateThingShadowRequest_shadowName             smithy.SchemaExtensions
-	eUpdateThingShadowRequest_payload                smithy.SchemaExtensions
-	eUpdateThingShadowResponse                       smithy.SchemaExtensions
-	eUpdateThingShadowResponse_payload               smithy.SchemaExtensions
+const ns = "com.amazonaws.iotdataplane"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iDeleteConnection                     = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "DeleteConnection"}
-	iDeleteThingShadow                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "DeleteThingShadow"}
-	iGetConnection                        = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "GetConnection"}
-	iGetRetainedMessage                   = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "GetRetainedMessage"}
-	iGetThingShadow                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "GetThingShadow"}
-	iListNamedShadowsForThing             = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ListNamedShadowsForThing"}
-	iListRetainedMessages                 = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ListRetainedMessages"}
-	iListSubscriptions                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ListSubscriptions"}
-	iPublish                              = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "Publish"}
-	iSendDirectMessage                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "SendDirectMessage"}
-	iUpdateThingShadow                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "UpdateThingShadow"}
-	i_IotMoonrakerService                 = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "IotMoonrakerService"}
-	i_CleanSession                        = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "CleanSession"}
-	i_ClientId                            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ClientId"}
-	i_Confirmation                        = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "Confirmation"}
-	iConflictException                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ConflictException"}
-	i_Connected                           = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "Connected"}
-	i_ContentType                         = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ContentType"}
-	i_CorrelationData                     = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "CorrelationData"}
-	i_DisconnectReason                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "DisconnectReason"}
-	i_errorMessage                        = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "errorMessage"}
-	iForbiddenException                   = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ForbiddenException"}
-	iGatewayTimeoutException              = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "GatewayTimeoutException"}
-	i_IncludeSocketInformation            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "IncludeSocketInformation"}
-	iInternalFailureException             = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "InternalFailureException"}
-	iInvalidRequestException              = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "InvalidRequestException"}
-	i_JsonDocument                        = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "JsonDocument"}
-	i_KeepAliveDuration                   = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "KeepAliveDuration"}
-	i_MaxResults                          = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "MaxResults"}
-	i_MessageExpiry                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "MessageExpiry"}
-	iMethodNotAllowedException            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "MethodNotAllowedException"}
-	i_NamedShadowList                     = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "NamedShadowList"}
-	i_NextToken                           = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "NextToken"}
-	i_PageSize                            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "PageSize"}
-	i_Payload                             = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "Payload"}
-	iPayloadFormatIndicator               = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "PayloadFormatIndicator"}
-	i_PayloadSize                         = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "PayloadSize"}
-	i_PreventWillMessage                  = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "PreventWillMessage"}
-	i_Qos                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "Qos"}
-	iRequestEntityTooLargeException       = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "RequestEntityTooLargeException"}
-	iResourceNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ResourceNotFoundException"}
-	i_ResponseMessage                     = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ResponseMessage"}
-	i_ResponseTopic                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ResponseTopic"}
-	i_Retain                              = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "Retain"}
-	i_RetainedMessageList                 = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "RetainedMessageList"}
-	iRetainedMessageSummary               = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "RetainedMessageSummary"}
-	iServiceUnavailableException          = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ServiceUnavailableException"}
-	i_SessionExpiry                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "SessionExpiry"}
-	i_ShadowName                          = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ShadowName"}
-	i_SourceIp                            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "SourceIp"}
-	i_SourcePort                          = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "SourcePort"}
-	i_SubscriptionList                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "SubscriptionList"}
-	iSubscriptionSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "SubscriptionSummary"}
-	i_SynthesizedJsonUserProperties       = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "SynthesizedJsonUserProperties"}
-	i_TargetIp                            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "TargetIp"}
-	i_TargetPort                          = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "TargetPort"}
-	i_ThingName                           = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ThingName"}
-	iThrottlingException                  = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ThrottlingException"}
-	i_TimeoutInSeconds                    = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "TimeoutInSeconds"}
-	i_Timestamp                           = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "Timestamp"}
-	i_Topic                               = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "Topic"}
-	i_TopicFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "TopicFilter"}
-	i_TraceId                             = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "TraceId"}
-	iUnauthorizedException                = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "UnauthorizedException"}
-	iUnsupportedDocumentEncodingException = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "UnsupportedDocumentEncodingException"}
-	i_UserPropertiesBlob                  = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "UserPropertiesBlob"}
-	i_VpcEndpointId                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "VpcEndpointId"}
-	iDeleteConnectionRequest              = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "DeleteConnectionRequest"}
-	iDeleteThingShadowRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "DeleteThingShadowRequest"}
-	iDeleteThingShadowResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "DeleteThingShadowResponse"}
-	iGetConnectionRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "GetConnectionRequest"}
-	iGetConnectionResponse                = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "GetConnectionResponse"}
-	iGetRetainedMessageRequest            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "GetRetainedMessageRequest"}
-	iGetRetainedMessageResponse           = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "GetRetainedMessageResponse"}
-	iGetThingShadowRequest                = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "GetThingShadowRequest"}
-	iGetThingShadowResponse               = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "GetThingShadowResponse"}
-	iListNamedShadowsForThingRequest      = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ListNamedShadowsForThingRequest"}
-	iListNamedShadowsForThingResponse     = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ListNamedShadowsForThingResponse"}
-	iListRetainedMessagesRequest          = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ListRetainedMessagesRequest"}
-	iListRetainedMessagesResponse         = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ListRetainedMessagesResponse"}
-	iListSubscriptionsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ListSubscriptionsRequest"}
-	iListSubscriptionsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "ListSubscriptionsResponse"}
-	iPublishRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "PublishRequest"}
-	iSendDirectMessageRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "SendDirectMessageRequest"}
-	iSendDirectMessageResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "SendDirectMessageResponse"}
-	iUpdateThingShadowRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "UpdateThingShadowRequest"}
-	iUpdateThingShadowResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotdataplane", Name: "UpdateThingShadowResponse"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/connections/{clientId}",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egA3c,
+	e0luG,
+	eQGoK,
+	eFhMS,
+	epiXc,
+	eicY5,
+	e2T1P,
+	eY03y,
+	ewEVf,
+	eFnnd,
+	evBd9,
+	eILX2,
+	eB08A,
+	eMLTc,
+	eGN77,
+	erXRE, eXdI4,
+	e6vgA,
+	euBZk,
+	evBHQ,
+	ejQhe,
+	elIeI,
+	ejwP3, euAIt,
+	edLQf, e6Htn,
+	euy3x,
+	eOYX5, eL8CD,
+	eZR0K, eqwdQ,
+	ey0H2,
+	eEqje,
+	eXYwW,
+	e5dPR,
+	eMsBS, eekNS,
+	etwnA, ewgFB,
+	eEW8R,
+	e8Rgu,
+	eG5ZU,
+	eFjEh, eCDfn, ebZC3,
+	eEwv7,
+	e7nGq,
+	eTFdw,
+	eNXn8, e9MbM,
+	evunP, ezfzD,
+	eKZXG,
+	eXgG1,
+	eVBpv,
+	eNokH, eX0ac,
+	eyXft, epkeH, eOlKS, eDFP6, exENs,
+	eywKk, elNco,
+	eUCMG,
+	e8aDH,
+	e8tq8,
+	e8gG6,
+	egwLe, eNGcs,
+	efi4R, eXttj, eSbXH,
+	eynKD,
+	eklxK,
+	eGYM6,
+	eThOM,
+	eOkKV, eJb8b,
+	eKfyX,
+	enIVj,
+	eSCx7,
+	eNN9Y,
+	eR7TL,
+	eZNCy, e0Bcp,
+	eh7GL, eagnW,
+	ek1eN,
+	eFV0Q,
+	eVqCG, elhJt, exoIb, emz47,
+	eMOoo, eeqkV, eUIxL,
+	eaNRj, ejhqL,
+	eKx5P, eYerp, eKEFR,
+	eLxZc, eqKsg, esQBs, eSqiY, eLygF, eEP99, ecz6O, ejt5O, epsbs, enGdd, eoHSR, edjgz, e8nno, e1g8a, eTHu5,
+	eimDA, emStC,
+	eUHdO, e6oKG, exQxc, e6LlY, eQ0n7, eXn0z,
+	eonqg, eI5GA, eA9x3,
+	eSYFe, eNXRQ,
+	e32Pe, evLIR, ee7Nt, eWVfC,
+	e3b2U, epeMA, ecyXm, eSmcd,
+	eEc6g, enFwN, eXjlZ,
+	eDKEX, eGk3n, elHsy,
+	eqXkU, eoZz3, eFD0R, eHeDq,
+	er3et, eGcPX, edoWU,
+	eRZ5s, e3BZf, esQdK, e2xwH, eRC6h, e3wbh, eyAZD, eHoCZ, edAI3, eAOLR, eF9oE,
+	eW0bt, esN01, erGDo, e7Vu2, eeOPK, e6Fuj, eEatQ, e7Epk, eYE6s, eh8tO, e93O3,
+	elWMh, ega5e, e7uk9,
+	evOdO, e8bh7, e9Dmw, efZvG,
+	eDvMA, eUtFj smithy.SchemaExtensions
+
+var igA3c = n("DeleteConnection")
+var i0luG = n("DeleteThingShadow")
+var iQGoK = n("GetConnection")
+var iFhMS = n("GetRetainedMessage")
+var ipiXc = n("GetThingShadow")
+var iicY5 = n("ListNamedShadowsForThing")
+var i2T1P = n("ListRetainedMessages")
+var iY03y = n("ListSubscriptions")
+var iwEVf = n("Publish")
+var iFnnd = n("SendDirectMessage")
+var ivBd9 = n("UpdateThingShadow")
+var iILX2 = n("IotMoonrakerService")
+var iB08A = n("CleanSession")
+var iMLTc = n("ClientId")
+var iGN77 = n("Confirmation")
+var irXRE = n("ConflictException")
+var i6vgA = n("Connected")
+var iuBZk = n("ContentType")
+var ivBHQ = n("CorrelationData")
+var ijQhe = n("DisconnectReason")
+var ilIeI = n("errorMessage")
+var ijwP3 = n("ForbiddenException")
+var idLQf = n("GatewayTimeoutException")
+var iuy3x = n("IncludeSocketInformation")
+var iOYX5 = n("InternalFailureException")
+var iZR0K = n("InvalidRequestException")
+var iy0H2 = n("JsonDocument")
+var iEqje = n("KeepAliveDuration")
+var iXYwW = n("MaxResults")
+var i5dPR = n("MessageExpiry")
+var iMsBS = n("MethodNotAllowedException")
+var itwnA = n("NamedShadowList")
+var iEW8R = n("NextToken")
+var i8Rgu = n("PageSize")
+var iG5ZU = n("Payload")
+var iFjEh = n("PayloadFormatIndicator")
+var iEwv7 = n("PayloadSize")
+var i7nGq = n("PreventWillMessage")
+var iTFdw = n("Qos")
+var iNXn8 = n("RequestEntityTooLargeException")
+var ivunP = n("ResourceNotFoundException")
+var iKZXG = n("ResponseMessage")
+var iXgG1 = n("ResponseTopic")
+var iVBpv = n("Retain")
+var iNokH = n("RetainedMessageList")
+var iyXft = n("RetainedMessageSummary")
+var iywKk = n("ServiceUnavailableException")
+var iUCMG = n("SessionExpiry")
+var i8aDH = n("ShadowName")
+var i8tq8 = n("SourceIp")
+var i8gG6 = n("SourcePort")
+var igwLe = n("SubscriptionList")
+var ifi4R = n("SubscriptionSummary")
+var iynKD = n("SynthesizedJsonUserProperties")
+var iklxK = n("TargetIp")
+var iGYM6 = n("TargetPort")
+var iThOM = n("ThingName")
+var iOkKV = n("ThrottlingException")
+var iKfyX = n("TimeoutInSeconds")
+var inIVj = n("Timestamp")
+var iSCx7 = n("Topic")
+var iNN9Y = n("TopicFilter")
+var iR7TL = n("TraceId")
+var iZNCy = n("UnauthorizedException")
+var ih7GL = n("UnsupportedDocumentEncodingException")
+var ik1eN = n("UserPropertiesBlob")
+var iFV0Q = n("VpcEndpointId")
+var iVqCG = n("DeleteConnectionRequest")
+var iMOoo = n("DeleteThingShadowRequest")
+var iaNRj = n("DeleteThingShadowResponse")
+var iKx5P = n("GetConnectionRequest")
+var iLxZc = n("GetConnectionResponse")
+var iimDA = n("GetRetainedMessageRequest")
+var iUHdO = n("GetRetainedMessageResponse")
+var ionqg = n("GetThingShadowRequest")
+var iSYFe = n("GetThingShadowResponse")
+var i32Pe = n("ListNamedShadowsForThingRequest")
+var i3b2U = n("ListNamedShadowsForThingResponse")
+var iEc6g = n("ListRetainedMessagesRequest")
+var iDKEX = n("ListRetainedMessagesResponse")
+var iqXkU = n("ListSubscriptionsRequest")
+var ir3et = n("ListSubscriptionsResponse")
+var iRZ5s = n("PublishRequest")
+var iW0bt = n("SendDirectMessageRequest")
+var ilWMh = n("SendDirectMessageResponse")
+var ivOdO = n("UpdateThingShadowRequest")
+var iDvMA = n("UpdateThingShadowResponse")
+var pUnit = p("Unit")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/things/{thingName}/shadow",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/connections/{clientId}",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/things/{thingName}/shadow",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/retainedMessage/{topic}",
+	URI:  "/connections/{clientId}",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/things/{thingName}/shadow",
+	URI:  "/retainedMessage/{topic}",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/things/shadow/ListNamedShadowsForThing/{thingName}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/retainedMessage",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/connections/{clientId}/subscriptions",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/topics/{topic}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/connections/{clientId}/messages",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/things/{thingName}/shadow",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 504}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 405}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 415}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "cleanSession"}}, DirectMask: 0x10}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "preventWillMessage"}}, DirectMask: 0x10}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeSocketInformation"}}, DirectMask: 0x10}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pageSize"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "qos"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "retain"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-mqtt5-user-properties"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-mqtt5-payload-format-indicator"}}, DirectMask: 0x80}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "contentType"}}, DirectMask: 0x10}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "responseTopic"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-mqtt5-correlation-data"}}, DirectMask: 0x80}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "messageExpiry"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "topic"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "confirmation"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "timeout"}}, DirectMask: 0x10}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/things/shadow/ListNamedShadowsForThing/{thingName}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/retainedMessage",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/connections/{clientId}/subscriptions",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/topics/{topic}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/connections/{clientId}/messages",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/things/{thingName}/shadow",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 504}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 405}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 415}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "cleanSession"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "preventWillMessage"}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeSocketInformation"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pageSize"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "qos"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "retain"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-mqtt5-user-properties"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-mqtt5-payload-format-indicator"}}, DirectMask: 0x80}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "contentType"}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "responseTopic"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-mqtt5-correlation-data"}}, DirectMask: 0x80}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "messageExpiry"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "topic"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "confirmation"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "timeout"}}, DirectMask: 0x10}
 
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mForbiddenException = smithy.SchemaMembers{List: []*smithy.Schema{&sForbiddenException_message}}
-var mGatewayTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sGatewayTimeoutException_message}}
-var mInternalFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalFailureException_message}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_message}}
-var mMethodNotAllowedException = smithy.SchemaMembers{List: []*smithy.Schema{&sMethodNotAllowedException_message}}
-var m_NamedShadowList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NamedShadowList_member}}
-var mPayloadFormatIndicator = smithy.SchemaMembers{List: []*smithy.Schema{&sPayloadFormatIndicator_UNSPECIFIED_BYTES, &sPayloadFormatIndicator_UTF8_DATA}}
-var mRequestEntityTooLargeException = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestEntityTooLargeException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var m_RetainedMessageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RetainedMessageList_member}}
-var mRetainedMessageSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRetainedMessageSummary_topic, &sRetainedMessageSummary_payloadSize, &sRetainedMessageSummary_qos, &sRetainedMessageSummary_lastModifiedTime}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message}}
-var m_SubscriptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionList_member}}
-var mSubscriptionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionSummary_topicFilter, &sSubscriptionSummary_qos}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUnauthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedException_message}}
-var mUnsupportedDocumentEncodingException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedDocumentEncodingException_message}}
-var mDeleteConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConnectionRequest_clientId, &sDeleteConnectionRequest_cleanSession, &sDeleteConnectionRequest_preventWillMessage}}
-var mDeleteThingShadowRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteThingShadowRequest_thingName, &sDeleteThingShadowRequest_shadowName}}
-var mDeleteThingShadowResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteThingShadowResponse_payload}}
-var mGetConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectionRequest_clientId, &sGetConnectionRequest_includeSocketInformation}}
-var mGetConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectionResponse_connected, &sGetConnectionResponse_thingName, &sGetConnectionResponse_cleanSession, &sGetConnectionResponse_sourceIp, &sGetConnectionResponse_sourcePort, &sGetConnectionResponse_targetIp, &sGetConnectionResponse_targetPort, &sGetConnectionResponse_keepAliveDuration, &sGetConnectionResponse_connectedSince, &sGetConnectionResponse_disconnectedSince, &sGetConnectionResponse_disconnectReason, &sGetConnectionResponse_sessionExpiry, &sGetConnectionResponse_clientId, &sGetConnectionResponse_vpcEndpointId}, Hash: &hGetConnectionResponse}
-var mGetRetainedMessageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRetainedMessageRequest_topic}}
-var mGetRetainedMessageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRetainedMessageResponse_topic, &sGetRetainedMessageResponse_payload, &sGetRetainedMessageResponse_qos, &sGetRetainedMessageResponse_lastModifiedTime, &sGetRetainedMessageResponse_userProperties}}
-var mGetThingShadowRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetThingShadowRequest_thingName, &sGetThingShadowRequest_shadowName}}
-var mGetThingShadowResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetThingShadowResponse_payload}}
-var mListNamedShadowsForThingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNamedShadowsForThingRequest_thingName, &sListNamedShadowsForThingRequest_nextToken, &sListNamedShadowsForThingRequest_pageSize}}
-var mListNamedShadowsForThingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListNamedShadowsForThingResponse_results, &sListNamedShadowsForThingResponse_nextToken, &sListNamedShadowsForThingResponse_timestamp}}
-var mListRetainedMessagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRetainedMessagesRequest_nextToken, &sListRetainedMessagesRequest_maxResults}}
-var mListRetainedMessagesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRetainedMessagesResponse_retainedTopics, &sListRetainedMessagesResponse_nextToken}}
-var mListSubscriptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscriptionsRequest_clientId, &sListSubscriptionsRequest_nextToken, &sListSubscriptionsRequest_maxResults}}
-var mListSubscriptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscriptionsResponse_subscriptions, &sListSubscriptionsResponse_nextToken}}
-var mPublishRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishRequest_topic, &sPublishRequest_qos, &sPublishRequest_retain, &sPublishRequest_payload, &sPublishRequest_userProperties, &sPublishRequest_payloadFormatIndicator, &sPublishRequest_contentType, &sPublishRequest_responseTopic, &sPublishRequest_correlationData, &sPublishRequest_messageExpiry}, Hash: &hPublishRequest}
-var mSendDirectMessageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendDirectMessageRequest_clientId, &sSendDirectMessageRequest_topic, &sSendDirectMessageRequest_contentType, &sSendDirectMessageRequest_responseTopic, &sSendDirectMessageRequest_confirmation, &sSendDirectMessageRequest_timeout, &sSendDirectMessageRequest_payload, &sSendDirectMessageRequest_userProperties, &sSendDirectMessageRequest_payloadFormatIndicator, &sSendDirectMessageRequest_correlationData}, Hash: &hSendDirectMessageRequest}
-var mSendDirectMessageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendDirectMessageResponse_message, &sSendDirectMessageResponse_traceId}}
-var mUpdateThingShadowRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateThingShadowRequest_thingName, &sUpdateThingShadowRequest_shadowName, &sUpdateThingShadowRequest_payload}}
-var mUpdateThingShadowResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateThingShadowResponse_payload}}
+var mrXRE = l(&sXdI4)
+var mjwP3 = l(&suAIt)
+var mdLQf = l(&s6Htn)
+var mOYX5 = l(&sL8CD)
+var mZR0K = l(&sqwdQ)
+var mMsBS = l(&sekNS)
+var mtwnA = l(&swgFB)
+var mFjEh = l(&sCDfn, &sbZC3)
+var mNXn8 = l(&s9MbM)
+var mvunP = l(&szfzD)
+var mNokH = l(&sX0ac)
+var myXft = l(&spkeH, &sOlKS, &sDFP6, &sxENs)
+var mywKk = l(&slNco)
+var mgwLe = l(&sNGcs)
+var mfi4R = l(&sXttj, &sSbXH)
+var mOkKV = l(&sJb8b)
+var mZNCy = l(&s0Bcp)
+var mh7GL = l(&sagnW)
+var mVqCG = l(&slhJt, &sxoIb, &smz47)
+var mMOoo = l(&seqkV, &sUIxL)
+var maNRj = l(&sjhqL)
+var mKx5P = l(&sYerp, &sKEFR)
+var mLxZc = lh(&hLxZc, &sqKsg, &ssQBs, &sSqiY, &sLygF, &sEP99, &scz6O, &sjt5O, &spsbs, &snGdd, &soHSR, &sdjgz, &s8nno, &s1g8a, &sTHu5)
+var mimDA = l(&smStC)
+var mUHdO = l(&s6oKG, &sxQxc, &s6LlY, &sQ0n7, &sXn0z)
+var monqg = l(&sI5GA, &sA9x3)
+var mSYFe = l(&sNXRQ)
+var m32Pe = l(&svLIR, &se7Nt, &sWVfC)
+var m3b2U = l(&speMA, &scyXm, &sSmcd)
+var mEc6g = l(&snFwN, &sXjlZ)
+var mDKEX = l(&sGk3n, &slHsy)
+var mqXkU = l(&soZz3, &sFD0R, &sHeDq)
+var mr3et = l(&sGcPX, &sdoWU)
+var mRZ5s = lh(&hRZ5s, &s3BZf, &ssQdK, &s2xwH, &sRC6h, &s3wbh, &syAZD, &sHoCZ, &sdAI3, &sAOLR, &sF9oE)
+var mW0bt = lh(&hW0bt, &ssN01, &srGDo, &s7Vu2, &seOPK, &s6Fuj, &sEatQ, &s7Epk, &sYE6s, &sh8tO, &s93O3)
+var mlWMh = l(&sga5e, &s7uk9)
+var mvOdO = l(&s8bh7, &s9Dmw, &sfZvG)
+var mDvMA = l(&sUtFj)
 
-var hGetConnectionResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hLxZc = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 8, 4, 0, 0, 2, 12, 0, 0, 0, 0, 0, 14, 1, 0, 0, 0, 7, 10, 6, 0, 11, 0, 0,
 	13, 0, 5, 0, 3, 0, 9, 0,
 }}
-var hPublishRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hRZ5s = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 2, 0, 1, 0, 10, 0, 0, 0, 0, 0, 7, 5, 9, 8, 0, 0, 0, 0, 6, 0,
 	0, 0, 4, 3, 0, 0, 0, 0,
 }}
-var hSendDirectMessageRequest = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hW0bt = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	9, 0, 2, 0, 0, 0, 0, 0, 10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 6, 4,
 	5, 8, 7, 0, 0, 0, 0, 0,
 }}
 
-var sDeleteConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnection, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConnection})
-var sDeleteThingShadow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteThingShadow, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteThingShadow})
-var sGetConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnection, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetConnection})
-var sGetRetainedMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRetainedMessage, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetRetainedMessage})
-var sGetThingShadow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetThingShadow, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetThingShadow})
-var sListNamedShadowsForThing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNamedShadowsForThing, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListNamedShadowsForThing})
-var sListRetainedMessages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRetainedMessages, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListRetainedMessages})
-var sListSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptions, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListSubscriptions})
-var sPublish = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublish, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &ePublish})
-var sSendDirectMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendDirectMessage, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eSendDirectMessage})
-var sUpdateThingShadow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateThingShadow, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUpdateThingShadow})
-var s_IotMoonrakerService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IotMoonrakerService, Type: smithy.ShapeTypeService, Ext: &e_IotMoonrakerService})
-var s_CleanSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CleanSession, Type: smithy.ShapeTypeBoolean, Ext: &e_CleanSession})
-var s_ClientId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &e_ClientId})
-var s_Confirmation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Confirmation, Type: smithy.ShapeTypeBoolean, Ext: &e_Confirmation})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_Connected = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Connected, Type: smithy.ShapeTypeBoolean, Ext: &e_Connected})
-var s_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentType, Type: smithy.ShapeTypeString, Ext: &e_ContentType})
-var s_CorrelationData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CorrelationData, Type: smithy.ShapeTypeString, Ext: &e_CorrelationData})
-var s_DisconnectReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisconnectReason, Type: smithy.ShapeTypeString, Ext: &e_DisconnectReason})
-var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
-var sForbiddenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForbiddenException, Members: &mForbiddenException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eForbiddenException})
-var sForbiddenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eForbiddenException_message})
-var sGatewayTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGatewayTimeoutException, Members: &mGatewayTimeoutException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eGatewayTimeoutException})
-var sGatewayTimeoutException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eGatewayTimeoutException_message})
-var s_IncludeSocketInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncludeSocketInformation, Type: smithy.ShapeTypeBoolean, Ext: &e_IncludeSocketInformation})
-var sInternalFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalFailureException, Members: &mInternalFailureException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eInternalFailureException})
-var sInternalFailureException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalFailureException_message})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_message})
-var s_JsonDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JsonDocument, Type: smithy.ShapeTypeBlob, Ext: &e_JsonDocument})
-var s_KeepAliveDuration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeepAliveDuration, Type: smithy.ShapeTypeInteger, Ext: &e_KeepAliveDuration})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MessageExpiry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageExpiry, Type: smithy.ShapeTypeLong, Ext: &e_MessageExpiry})
-var sMethodNotAllowedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMethodNotAllowedException, Members: &mMethodNotAllowedException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eMethodNotAllowedException})
-var sMethodNotAllowedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eMethodNotAllowedException_message})
-var s_NamedShadowList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamedShadowList, Members: &m_NamedShadowList, Type: smithy.ShapeTypeList, Ext: &e_NamedShadowList})
-var s_NamedShadowList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ShadowName, Type: smithy.ShapeTypeString, Ext: &e_NamedShadowList_member})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &e_PageSize})
-var s_Payload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Payload, Type: smithy.ShapeTypeBlob, Ext: &e_Payload})
-var sPayloadFormatIndicator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPayloadFormatIndicator, Members: &mPayloadFormatIndicator, Type: smithy.ShapeTypeEnum, Ext: &ePayloadFormatIndicator})
-var sPayloadFormatIndicator_UNSPECIFIED_BYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSPECIFIED_BYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePayloadFormatIndicator_UNSPECIFIED_BYTES})
-var sPayloadFormatIndicator_UTF8_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UTF8_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePayloadFormatIndicator_UTF8_DATA})
-var s_PayloadSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PayloadSize, Type: smithy.ShapeTypeLong, Ext: &e_PayloadSize})
-var s_PreventWillMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PreventWillMessage, Type: smithy.ShapeTypeBoolean, Ext: &e_PreventWillMessage})
-var s_Qos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Qos, Type: smithy.ShapeTypeInteger, Ext: &e_Qos})
-var sRequestEntityTooLargeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestEntityTooLargeException, Members: &mRequestEntityTooLargeException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eRequestEntityTooLargeException})
-var sRequestEntityTooLargeException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eRequestEntityTooLargeException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_ResponseMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponseMessage, Type: smithy.ShapeTypeString, Ext: &e_ResponseMessage})
-var s_ResponseTopic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponseTopic, Type: smithy.ShapeTypeString, Ext: &e_ResponseTopic})
-var s_Retain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Retain, Type: smithy.ShapeTypeBoolean, Ext: &e_Retain})
-var s_RetainedMessageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetainedMessageList, Members: &m_RetainedMessageList, Type: smithy.ShapeTypeList, Ext: &e_RetainedMessageList})
-var s_RetainedMessageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRetainedMessageSummary, Members: &mRetainedMessageSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RetainedMessageList_member})
-var sRetainedMessageSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetainedMessageSummary, Members: &mRetainedMessageSummary, Type: smithy.ShapeTypeStructure, Ext: &eRetainedMessageSummary})
-var sRetainedMessageSummary_topic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topic", ID: &i_Topic, Type: smithy.ShapeTypeString, Ext: &eRetainedMessageSummary_topic})
-var sRetainedMessageSummary_payloadSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payloadSize", ID: &i_PayloadSize, Type: smithy.ShapeTypeLong, Ext: &eRetainedMessageSummary_payloadSize})
-var sRetainedMessageSummary_qos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qos", ID: &i_Qos, Type: smithy.ShapeTypeInteger, Ext: &eRetainedMessageSummary_qos})
-var sRetainedMessageSummary_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeLong, Ext: &eRetainedMessageSummary_lastModifiedTime})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var s_SessionExpiry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionExpiry, Type: smithy.ShapeTypeLong, Ext: &e_SessionExpiry})
-var s_ShadowName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShadowName, Type: smithy.ShapeTypeString, Ext: &e_ShadowName})
-var s_SourceIp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceIp, Type: smithy.ShapeTypeString, Ext: &e_SourceIp})
-var s_SourcePort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourcePort, Type: smithy.ShapeTypeInteger, Ext: &e_SourcePort})
-var s_SubscriptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionList, Members: &m_SubscriptionList, Type: smithy.ShapeTypeList, Ext: &e_SubscriptionList})
-var s_SubscriptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubscriptionSummary, Members: &mSubscriptionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SubscriptionList_member})
-var sSubscriptionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionSummary, Members: &mSubscriptionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionSummary})
-var sSubscriptionSummary_topicFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topicFilter", ID: &i_TopicFilter, Type: smithy.ShapeTypeString, Ext: &eSubscriptionSummary_topicFilter})
-var sSubscriptionSummary_qos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qos", ID: &i_Qos, Type: smithy.ShapeTypeInteger, Ext: &eSubscriptionSummary_qos})
-var s_SynthesizedJsonUserProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SynthesizedJsonUserProperties, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_SynthesizedJsonUserProperties})
-var s_TargetIp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetIp, Type: smithy.ShapeTypeString, Ext: &e_TargetIp})
-var s_TargetPort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetPort, Type: smithy.ShapeTypeInteger, Ext: &e_TargetPort})
-var s_ThingName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThingName, Type: smithy.ShapeTypeString, Ext: &e_ThingName})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_TimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeoutInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_TimeoutInSeconds})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeLong, Ext: &e_Timestamp})
-var s_Topic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Topic, Type: smithy.ShapeTypeString, Ext: &e_Topic})
-var s_TopicFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopicFilter, Type: smithy.ShapeTypeString, Ext: &e_TopicFilter})
-var s_TraceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TraceId, Type: smithy.ShapeTypeString, Ext: &e_TraceId})
-var sUnauthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedException, Members: &mUnauthorizedException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedException})
-var sUnauthorizedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedException_message})
-var sUnsupportedDocumentEncodingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedDocumentEncodingException, Members: &mUnsupportedDocumentEncodingException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedDocumentEncodingException})
-var sUnsupportedDocumentEncodingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedDocumentEncodingException_message})
-var s_UserPropertiesBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserPropertiesBlob, Type: smithy.ShapeTypeBlob, Ext: &e_UserPropertiesBlob})
-var s_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpointId})
-var sDeleteConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectionRequest, Members: &mDeleteConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectionRequest})
-var sDeleteConnectionRequest_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_ClientId, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eDeleteConnectionRequest_clientId})
-var sDeleteConnectionRequest_cleanSession = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cleanSession", ID: &i_CleanSession, Traits: &t25, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteConnectionRequest_cleanSession})
-var sDeleteConnectionRequest_preventWillMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preventWillMessage", ID: &i_PreventWillMessage, Traits: &t26, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteConnectionRequest_preventWillMessage})
-var sDeleteThingShadowRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteThingShadowRequest, Members: &mDeleteThingShadowRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteThingShadowRequest})
-var sDeleteThingShadowRequest_thingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingName", ID: &i_ThingName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eDeleteThingShadowRequest_thingName})
-var sDeleteThingShadowRequest_shadowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shadowName", ID: &i_ShadowName, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eDeleteThingShadowRequest_shadowName})
-var sDeleteThingShadowResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteThingShadowResponse, Members: &mDeleteThingShadowResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteThingShadowResponse})
-var sDeleteThingShadowResponse_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &i_JsonDocument, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &eDeleteThingShadowResponse_payload})
-var sGetConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectionRequest, Members: &mGetConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectionRequest})
-var sGetConnectionRequest_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_ClientId, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eGetConnectionRequest_clientId})
-var sGetConnectionRequest_includeSocketInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeSocketInformation", ID: &i_IncludeSocketInformation, Traits: &t29, Type: smithy.ShapeTypeBoolean, Ext: &eGetConnectionRequest_includeSocketInformation})
-var sGetConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectionResponse, Members: &mGetConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectionResponse})
-var sGetConnectionResponse_connected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connected", ID: &i_Connected, Type: smithy.ShapeTypeBoolean, Ext: &eGetConnectionResponse_connected})
-var sGetConnectionResponse_thingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingName", ID: &i_ThingName, Type: smithy.ShapeTypeString, Ext: &eGetConnectionResponse_thingName})
-var sGetConnectionResponse_cleanSession = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cleanSession", ID: &i_CleanSession, Type: smithy.ShapeTypeBoolean, Ext: &eGetConnectionResponse_cleanSession})
-var sGetConnectionResponse_sourceIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceIp", ID: &i_SourceIp, Type: smithy.ShapeTypeString, Ext: &eGetConnectionResponse_sourceIp})
-var sGetConnectionResponse_sourcePort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourcePort", ID: &i_SourcePort, Type: smithy.ShapeTypeInteger, Ext: &eGetConnectionResponse_sourcePort})
-var sGetConnectionResponse_targetIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIp", ID: &i_TargetIp, Type: smithy.ShapeTypeString, Ext: &eGetConnectionResponse_targetIp})
-var sGetConnectionResponse_targetPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetPort", ID: &i_TargetPort, Type: smithy.ShapeTypeInteger, Ext: &eGetConnectionResponse_targetPort})
-var sGetConnectionResponse_keepAliveDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keepAliveDuration", ID: &i_KeepAliveDuration, Type: smithy.ShapeTypeInteger, Ext: &eGetConnectionResponse_keepAliveDuration})
-var sGetConnectionResponse_connectedSince = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectedSince", ID: &i_Timestamp, Type: smithy.ShapeTypeLong, Ext: &eGetConnectionResponse_connectedSince})
-var sGetConnectionResponse_disconnectedSince = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disconnectedSince", ID: &i_Timestamp, Type: smithy.ShapeTypeLong, Ext: &eGetConnectionResponse_disconnectedSince})
-var sGetConnectionResponse_disconnectReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disconnectReason", ID: &i_DisconnectReason, Type: smithy.ShapeTypeString, Ext: &eGetConnectionResponse_disconnectReason})
-var sGetConnectionResponse_sessionExpiry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionExpiry", ID: &i_SessionExpiry, Type: smithy.ShapeTypeLong, Ext: &eGetConnectionResponse_sessionExpiry})
-var sGetConnectionResponse_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &eGetConnectionResponse_clientId})
-var sGetConnectionResponse_vpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcEndpointId", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eGetConnectionResponse_vpcEndpointId})
-var sGetRetainedMessageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRetainedMessageRequest, Members: &mGetRetainedMessageRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRetainedMessageRequest})
-var sGetRetainedMessageRequest_topic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topic", ID: &i_Topic, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eGetRetainedMessageRequest_topic})
-var sGetRetainedMessageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRetainedMessageResponse, Members: &mGetRetainedMessageResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRetainedMessageResponse})
-var sGetRetainedMessageResponse_topic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topic", ID: &i_Topic, Type: smithy.ShapeTypeString, Ext: &eGetRetainedMessageResponse_topic})
-var sGetRetainedMessageResponse_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &i_Payload, Type: smithy.ShapeTypeBlob, Ext: &eGetRetainedMessageResponse_payload})
-var sGetRetainedMessageResponse_qos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qos", ID: &i_Qos, Type: smithy.ShapeTypeInteger, Ext: &eGetRetainedMessageResponse_qos})
-var sGetRetainedMessageResponse_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeLong, Ext: &eGetRetainedMessageResponse_lastModifiedTime})
-var sGetRetainedMessageResponse_userProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userProperties", ID: &i_UserPropertiesBlob, Type: smithy.ShapeTypeBlob, Ext: &eGetRetainedMessageResponse_userProperties})
-var sGetThingShadowRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetThingShadowRequest, Members: &mGetThingShadowRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetThingShadowRequest})
-var sGetThingShadowRequest_thingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingName", ID: &i_ThingName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eGetThingShadowRequest_thingName})
-var sGetThingShadowRequest_shadowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shadowName", ID: &i_ShadowName, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eGetThingShadowRequest_shadowName})
-var sGetThingShadowResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetThingShadowResponse, Members: &mGetThingShadowResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetThingShadowResponse})
-var sGetThingShadowResponse_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &i_JsonDocument, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &eGetThingShadowResponse_payload})
-var sListNamedShadowsForThingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNamedShadowsForThingRequest, Members: &mListNamedShadowsForThingRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNamedShadowsForThingRequest})
-var sListNamedShadowsForThingRequest_thingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingName", ID: &i_ThingName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListNamedShadowsForThingRequest_thingName})
-var sListNamedShadowsForThingRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListNamedShadowsForThingRequest_nextToken})
-var sListNamedShadowsForThingRequest_pageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pageSize", ID: &i_PageSize, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eListNamedShadowsForThingRequest_pageSize})
-var sListNamedShadowsForThingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNamedShadowsForThingResponse, Members: &mListNamedShadowsForThingResponse, Type: smithy.ShapeTypeStructure, Ext: &eListNamedShadowsForThingResponse})
-var sListNamedShadowsForThingResponse_results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "results", ID: &i_NamedShadowList, Members: &m_NamedShadowList, Type: smithy.ShapeTypeList, Ext: &eListNamedShadowsForThingResponse_results})
-var sListNamedShadowsForThingResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListNamedShadowsForThingResponse_nextToken})
-var sListNamedShadowsForThingResponse_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeLong, Ext: &eListNamedShadowsForThingResponse_timestamp})
-var sListRetainedMessagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRetainedMessagesRequest, Members: &mListRetainedMessagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRetainedMessagesRequest})
-var sListRetainedMessagesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListRetainedMessagesRequest_nextToken})
-var sListRetainedMessagesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t32, Type: smithy.ShapeTypeInteger, Ext: &eListRetainedMessagesRequest_maxResults})
-var sListRetainedMessagesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRetainedMessagesResponse, Members: &mListRetainedMessagesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRetainedMessagesResponse})
-var sListRetainedMessagesResponse_retainedTopics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retainedTopics", ID: &i_RetainedMessageList, Members: &m_RetainedMessageList, Type: smithy.ShapeTypeList, Ext: &eListRetainedMessagesResponse_retainedTopics})
-var sListRetainedMessagesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRetainedMessagesResponse_nextToken})
-var sListSubscriptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsRequest, Members: &mListSubscriptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSubscriptionsRequest})
-var sListSubscriptionsRequest_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_ClientId, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsRequest_clientId})
-var sListSubscriptionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsRequest_nextToken})
-var sListSubscriptionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t32, Type: smithy.ShapeTypeInteger, Ext: &eListSubscriptionsRequest_maxResults})
-var sListSubscriptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsResponse, Members: &mListSubscriptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSubscriptionsResponse})
-var sListSubscriptionsResponse_subscriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptions", ID: &i_SubscriptionList, Members: &m_SubscriptionList, Type: smithy.ShapeTypeList, Ext: &eListSubscriptionsResponse_subscriptions})
-var sListSubscriptionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsResponse_nextToken})
-var sPublishRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishRequest, Members: &mPublishRequest, Type: smithy.ShapeTypeStructure, Ext: &ePublishRequest})
-var sPublishRequest_topic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topic", ID: &i_Topic, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &ePublishRequest_topic})
-var sPublishRequest_qos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qos", ID: &i_Qos, Traits: &t33, Type: smithy.ShapeTypeInteger, Ext: &ePublishRequest_qos})
-var sPublishRequest_retain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retain", ID: &i_Retain, Traits: &t34, Type: smithy.ShapeTypeBoolean, Ext: &ePublishRequest_retain})
-var sPublishRequest_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &i_Payload, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &ePublishRequest_payload})
-var sPublishRequest_userProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userProperties", ID: &i_SynthesizedJsonUserProperties, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &ePublishRequest_userProperties})
-var sPublishRequest_payloadFormatIndicator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payloadFormatIndicator", ID: &iPayloadFormatIndicator, Members: &mPayloadFormatIndicator, Traits: &t36, Type: smithy.ShapeTypeEnum, Ext: &ePublishRequest_payloadFormatIndicator})
-var sPublishRequest_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_ContentType, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &ePublishRequest_contentType})
-var sPublishRequest_responseTopic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responseTopic", ID: &i_ResponseTopic, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &ePublishRequest_responseTopic})
-var sPublishRequest_correlationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "correlationData", ID: &i_CorrelationData, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &ePublishRequest_correlationData})
-var sPublishRequest_messageExpiry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageExpiry", ID: &i_MessageExpiry, Traits: &t40, Type: smithy.ShapeTypeLong, Ext: &ePublishRequest_messageExpiry})
-var sSendDirectMessageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendDirectMessageRequest, Members: &mSendDirectMessageRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendDirectMessageRequest})
-var sSendDirectMessageRequest_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_ClientId, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eSendDirectMessageRequest_clientId})
-var sSendDirectMessageRequest_topic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topic", ID: &i_Topic, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eSendDirectMessageRequest_topic})
-var sSendDirectMessageRequest_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_ContentType, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eSendDirectMessageRequest_contentType})
-var sSendDirectMessageRequest_responseTopic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responseTopic", ID: &i_ResponseTopic, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eSendDirectMessageRequest_responseTopic})
-var sSendDirectMessageRequest_confirmation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confirmation", ID: &i_Confirmation, Traits: &t42, Type: smithy.ShapeTypeBoolean, Ext: &eSendDirectMessageRequest_confirmation})
-var sSendDirectMessageRequest_timeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeout", ID: &i_TimeoutInSeconds, Traits: &t43, Type: smithy.ShapeTypeInteger, Ext: &eSendDirectMessageRequest_timeout})
-var sSendDirectMessageRequest_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &i_Payload, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &eSendDirectMessageRequest_payload})
-var sSendDirectMessageRequest_userProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userProperties", ID: &i_SynthesizedJsonUserProperties, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eSendDirectMessageRequest_userProperties})
-var sSendDirectMessageRequest_payloadFormatIndicator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payloadFormatIndicator", ID: &iPayloadFormatIndicator, Members: &mPayloadFormatIndicator, Traits: &t36, Type: smithy.ShapeTypeEnum, Ext: &eSendDirectMessageRequest_payloadFormatIndicator})
-var sSendDirectMessageRequest_correlationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "correlationData", ID: &i_CorrelationData, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eSendDirectMessageRequest_correlationData})
-var sSendDirectMessageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendDirectMessageResponse, Members: &mSendDirectMessageResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendDirectMessageResponse})
-var sSendDirectMessageResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ResponseMessage, Type: smithy.ShapeTypeString, Ext: &eSendDirectMessageResponse_message})
-var sSendDirectMessageResponse_traceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "traceId", ID: &i_TraceId, Type: smithy.ShapeTypeString, Ext: &eSendDirectMessageResponse_traceId})
-var sUpdateThingShadowRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateThingShadowRequest, Members: &mUpdateThingShadowRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateThingShadowRequest})
-var sUpdateThingShadowRequest_thingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingName", ID: &i_ThingName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eUpdateThingShadowRequest_thingName})
-var sUpdateThingShadowRequest_shadowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shadowName", ID: &i_ShadowName, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eUpdateThingShadowRequest_shadowName})
-var sUpdateThingShadowRequest_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &i_JsonDocument, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &eUpdateThingShadowRequest_payload})
-var sUpdateThingShadowResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateThingShadowResponse, Members: &mUpdateThingShadowResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateThingShadowResponse})
-var sUpdateThingShadowResponse_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &i_JsonDocument, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &eUpdateThingShadowResponse_payload})
-
-var DeleteConnection = &sDeleteConnection
-
-var DeleteThingShadow = &sDeleteThingShadow
-
-var GetConnection = &sGetConnection
-
-var GetRetainedMessage = &sGetRetainedMessage
-
-var GetThingShadow = &sGetThingShadow
-
-var ListNamedShadowsForThing = &sListNamedShadowsForThing
-
-var ListRetainedMessages = &sListRetainedMessages
+var sgA3c = s(&igA3c, nil, &t1, kO, &egA3c)
+var s0luG = s(&i0luG, nil, &t2, kO, &e0luG)
+var sQGoK = s(&iQGoK, nil, &t3, kO, &eQGoK)
+var sFhMS = s(&iFhMS, nil, &t4, kO, &eFhMS)
+var spiXc = s(&ipiXc, nil, &t5, kO, &epiXc)
+var sicY5 = s(&iicY5, nil, &t6, kO, &eicY5)
+var s2T1P = s(&i2T1P, nil, &t7, kO, &e2T1P)
+var sY03y = s(&iY03y, nil, &t8, kO, &eY03y)
+var swEVf = s(&iwEVf, nil, &t9, kO, &ewEVf)
+var sFnnd = s(&iFnnd, nil, &t10, kO, &eFnnd)
+var svBd9 = s(&ivBd9, nil, &t11, kO, &evBd9)
+var sILX2 = s(&iILX2, nil, nil, kV, &eILX2)
+var sB08A = s(&iB08A, nil, nil, kz, &eB08A)
+var sMLTc = s(&iMLTc, nil, nil, ks, &eMLTc)
+var sGN77 = s(&iGN77, nil, nil, kz, &eGN77)
+var srXRE = s(&irXRE, &mrXRE, &t12, kT, &erXRE)
+var sXdI4 = f("message", &ilIeI, nil, nil, ks, &eXdI4)
+var s6vgA = s(&i6vgA, nil, nil, kz, &e6vgA)
+var suBZk = s(&iuBZk, nil, nil, ks, &euBZk)
+var svBHQ = s(&ivBHQ, nil, nil, ks, &evBHQ)
+var sjQhe = s(&ijQhe, nil, nil, ks, &ejQhe)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var sjwP3 = s(&ijwP3, &mjwP3, &t13, kT, &ejwP3)
+var suAIt = f("message", &ilIeI, nil, nil, ks, &euAIt)
+var sdLQf = s(&idLQf, &mdLQf, &t14, kT, &edLQf)
+var s6Htn = f("message", &ilIeI, nil, nil, ks, &e6Htn)
+var suy3x = s(&iuy3x, nil, nil, kz, &euy3x)
+var sOYX5 = s(&iOYX5, &mOYX5, &t15, kT, &eOYX5)
+var sL8CD = f("message", &ilIeI, nil, nil, ks, &eL8CD)
+var sZR0K = s(&iZR0K, &mZR0K, &t16, kT, &eZR0K)
+var sqwdQ = f("message", &ilIeI, nil, nil, ks, &eqwdQ)
+var sy0H2 = s(&iy0H2, nil, nil, kb, &ey0H2)
+var sEqje = s(&iEqje, nil, nil, ki, &eEqje)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s5dPR = s(&i5dPR, nil, nil, kl, &e5dPR)
+var sMsBS = s(&iMsBS, &mMsBS, &t17, kT, &eMsBS)
+var sekNS = f("message", &ilIeI, nil, nil, ks, &eekNS)
+var stwnA = s(&itwnA, &mtwnA, nil, kL, &etwnA)
+var swgFB = f("member", &i8aDH, nil, nil, ks, &ewgFB)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s8Rgu = s(&i8Rgu, nil, nil, ki, &e8Rgu)
+var sG5ZU = s(&iG5ZU, nil, nil, kb, &eG5ZU)
+var sFjEh = s(&iFjEh, &mFjEh, nil, ke, &eFjEh)
+var sCDfn = f("UNSPECIFIED_BYTES", &pUnit, nil, nil, kT, &eCDfn)
+var sbZC3 = f("UTF8_DATA", &pUnit, nil, nil, kT, &ebZC3)
+var sEwv7 = s(&iEwv7, nil, nil, kl, &eEwv7)
+var s7nGq = s(&i7nGq, nil, nil, kz, &e7nGq)
+var sTFdw = s(&iTFdw, nil, nil, ki, &eTFdw)
+var sNXn8 = s(&iNXn8, &mNXn8, &t18, kT, &eNXn8)
+var s9MbM = f("message", &ilIeI, nil, nil, ks, &e9MbM)
+var svunP = s(&ivunP, &mvunP, &t19, kT, &evunP)
+var szfzD = f("message", &ilIeI, nil, nil, ks, &ezfzD)
+var sKZXG = s(&iKZXG, nil, nil, ks, &eKZXG)
+var sXgG1 = s(&iXgG1, nil, nil, ks, &eXgG1)
+var sVBpv = s(&iVBpv, nil, nil, kz, &eVBpv)
+var sNokH = s(&iNokH, &mNokH, nil, kL, &eNokH)
+var sX0ac = f("member", &iyXft, &myXft, nil, kT, &eX0ac)
+var syXft = s(&iyXft, &myXft, nil, kT, &eyXft)
+var spkeH = f("topic", &iSCx7, nil, nil, ks, &epkeH)
+var sOlKS = f("payloadSize", &iEwv7, nil, nil, kl, &eOlKS)
+var sDFP6 = f("qos", &iTFdw, nil, nil, ki, &eDFP6)
+var sxENs = f("lastModifiedTime", &inIVj, nil, nil, kl, &exENs)
+var sywKk = s(&iywKk, &mywKk, &t20, kT, &eywKk)
+var slNco = f("message", &ilIeI, nil, nil, ks, &elNco)
+var sUCMG = s(&iUCMG, nil, nil, kl, &eUCMG)
+var s8aDH = s(&i8aDH, nil, nil, ks, &e8aDH)
+var s8tq8 = s(&i8tq8, nil, nil, ks, &e8tq8)
+var s8gG6 = s(&i8gG6, nil, nil, ki, &e8gG6)
+var sgwLe = s(&igwLe, &mgwLe, nil, kL, &egwLe)
+var sNGcs = f("member", &ifi4R, &mfi4R, nil, kT, &eNGcs)
+var sfi4R = s(&ifi4R, &mfi4R, nil, kT, &efi4R)
+var sXttj = f("topicFilter", &iNN9Y, nil, nil, ks, &eXttj)
+var sSbXH = f("qos", &iTFdw, nil, nil, ki, &eSbXH)
+var synKD = s(&iynKD, nil, &t21, ks, &eynKD)
+var sklxK = s(&iklxK, nil, nil, ks, &eklxK)
+var sGYM6 = s(&iGYM6, nil, nil, ki, &eGYM6)
+var sThOM = s(&iThOM, nil, nil, ks, &eThOM)
+var sOkKV = s(&iOkKV, &mOkKV, &t22, kT, &eOkKV)
+var sJb8b = f("message", &ilIeI, nil, nil, ks, &eJb8b)
+var sKfyX = s(&iKfyX, nil, nil, ki, &eKfyX)
+var snIVj = s(&inIVj, nil, nil, kl, &enIVj)
+var sSCx7 = s(&iSCx7, nil, nil, ks, &eSCx7)
+var sNN9Y = s(&iNN9Y, nil, nil, ks, &eNN9Y)
+var sR7TL = s(&iR7TL, nil, nil, ks, &eR7TL)
+var sZNCy = s(&iZNCy, &mZNCy, &t23, kT, &eZNCy)
+var s0Bcp = f("message", &ilIeI, nil, nil, ks, &e0Bcp)
+var sh7GL = s(&ih7GL, &mh7GL, &t24, kT, &eh7GL)
+var sagnW = f("message", &ilIeI, nil, nil, ks, &eagnW)
+var sk1eN = s(&ik1eN, nil, nil, kb, &ek1eN)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var sVqCG = s(&iVqCG, &mVqCG, nil, kT, &eVqCG)
+var slhJt = f("clientId", &iMLTc, nil, &t25, ks, &elhJt)
+var sxoIb = f("cleanSession", &iB08A, nil, &t26, kz, &exoIb)
+var smz47 = f("preventWillMessage", &i7nGq, nil, &t27, kz, &emz47)
+var sMOoo = s(&iMOoo, &mMOoo, nil, kT, &eMOoo)
+var seqkV = f("thingName", &iThOM, nil, &t25, ks, &eeqkV)
+var sUIxL = f("shadowName", &i8aDH, nil, &t28, ks, &eUIxL)
+var saNRj = s(&iaNRj, &maNRj, nil, kT, &eaNRj)
+var sjhqL = f("payload", &iy0H2, nil, &t29, kb, &ejhqL)
+var sKx5P = s(&iKx5P, &mKx5P, nil, kT, &eKx5P)
+var sYerp = f("clientId", &iMLTc, nil, &t25, ks, &eYerp)
+var sKEFR = f("includeSocketInformation", &iuy3x, nil, &t30, kz, &eKEFR)
+var sLxZc = s(&iLxZc, &mLxZc, nil, kT, &eLxZc)
+var sqKsg = f("connected", &i6vgA, nil, nil, kz, &eqKsg)
+var ssQBs = f("thingName", &iThOM, nil, nil, ks, &esQBs)
+var sSqiY = f("cleanSession", &iB08A, nil, nil, kz, &eSqiY)
+var sLygF = f("sourceIp", &i8tq8, nil, nil, ks, &eLygF)
+var sEP99 = f("sourcePort", &i8gG6, nil, nil, ki, &eEP99)
+var scz6O = f("targetIp", &iklxK, nil, nil, ks, &ecz6O)
+var sjt5O = f("targetPort", &iGYM6, nil, nil, ki, &ejt5O)
+var spsbs = f("keepAliveDuration", &iEqje, nil, nil, ki, &epsbs)
+var snGdd = f("connectedSince", &inIVj, nil, nil, kl, &enGdd)
+var soHSR = f("disconnectedSince", &inIVj, nil, nil, kl, &eoHSR)
+var sdjgz = f("disconnectReason", &ijQhe, nil, nil, ks, &edjgz)
+var s8nno = f("sessionExpiry", &iUCMG, nil, nil, kl, &e8nno)
+var s1g8a = f("clientId", &iMLTc, nil, nil, ks, &e1g8a)
+var sTHu5 = f("vpcEndpointId", &iFV0Q, nil, nil, ks, &eTHu5)
+var simDA = s(&iimDA, &mimDA, nil, kT, &eimDA)
+var smStC = f("topic", &iSCx7, nil, &t25, ks, &emStC)
+var sUHdO = s(&iUHdO, &mUHdO, nil, kT, &eUHdO)
+var s6oKG = f("topic", &iSCx7, nil, nil, ks, &e6oKG)
+var sxQxc = f("payload", &iG5ZU, nil, nil, kb, &exQxc)
+var s6LlY = f("qos", &iTFdw, nil, nil, ki, &e6LlY)
+var sQ0n7 = f("lastModifiedTime", &inIVj, nil, nil, kl, &eQ0n7)
+var sXn0z = f("userProperties", &ik1eN, nil, nil, kb, &eXn0z)
+var sonqg = s(&ionqg, &monqg, nil, kT, &eonqg)
+var sI5GA = f("thingName", &iThOM, nil, &t25, ks, &eI5GA)
+var sA9x3 = f("shadowName", &i8aDH, nil, &t28, ks, &eA9x3)
+var sSYFe = s(&iSYFe, &mSYFe, nil, kT, &eSYFe)
+var sNXRQ = f("payload", &iy0H2, nil, &t29, kb, &eNXRQ)
+var s32Pe = s(&i32Pe, &m32Pe, nil, kT, &e32Pe)
+var svLIR = f("thingName", &iThOM, nil, &t25, ks, &evLIR)
+var se7Nt = f("nextToken", &iEW8R, nil, &t31, ks, &ee7Nt)
+var sWVfC = f("pageSize", &i8Rgu, nil, &t32, ki, &eWVfC)
+var s3b2U = s(&i3b2U, &m3b2U, nil, kT, &e3b2U)
+var speMA = f("results", &itwnA, &mtwnA, nil, kL, &epeMA)
+var scyXm = f("nextToken", &iEW8R, nil, nil, ks, &ecyXm)
+var sSmcd = f("timestamp", &inIVj, nil, nil, kl, &eSmcd)
+var sEc6g = s(&iEc6g, &mEc6g, nil, kT, &eEc6g)
+var snFwN = f("nextToken", &iEW8R, nil, &t31, ks, &enFwN)
+var sXjlZ = f("maxResults", &iXYwW, nil, &t33, ki, &eXjlZ)
+var sDKEX = s(&iDKEX, &mDKEX, nil, kT, &eDKEX)
+var sGk3n = f("retainedTopics", &iNokH, &mNokH, nil, kL, &eGk3n)
+var slHsy = f("nextToken", &iEW8R, nil, nil, ks, &elHsy)
+var sqXkU = s(&iqXkU, &mqXkU, nil, kT, &eqXkU)
+var soZz3 = f("clientId", &iMLTc, nil, &t25, ks, &eoZz3)
+var sFD0R = f("nextToken", &iEW8R, nil, &t31, ks, &eFD0R)
+var sHeDq = f("maxResults", &iXYwW, nil, &t33, ki, &eHeDq)
+var sr3et = s(&ir3et, &mr3et, nil, kT, &er3et)
+var sGcPX = f("subscriptions", &igwLe, &mgwLe, nil, kL, &eGcPX)
+var sdoWU = f("nextToken", &iEW8R, nil, nil, ks, &edoWU)
+var sRZ5s = s(&iRZ5s, &mRZ5s, nil, kT, &eRZ5s)
+var s3BZf = f("topic", &iSCx7, nil, &t25, ks, &e3BZf)
+var ssQdK = f("qos", &iTFdw, nil, &t34, ki, &esQdK)
+var s2xwH = f("retain", &iVBpv, nil, &t35, kz, &e2xwH)
+var sRC6h = f("payload", &iG5ZU, nil, &t29, kb, &eRC6h)
+var s3wbh = f("userProperties", &iynKD, nil, &t36, ks, &e3wbh)
+var syAZD = f("payloadFormatIndicator", &iFjEh, &mFjEh, &t37, ke, &eyAZD)
+var sHoCZ = f("contentType", &iuBZk, nil, &t38, ks, &eHoCZ)
+var sdAI3 = f("responseTopic", &iXgG1, nil, &t39, ks, &edAI3)
+var sAOLR = f("correlationData", &ivBHQ, nil, &t40, ks, &eAOLR)
+var sF9oE = f("messageExpiry", &i5dPR, nil, &t41, kl, &eF9oE)
+var sW0bt = s(&iW0bt, &mW0bt, nil, kT, &eW0bt)
+var ssN01 = f("clientId", &iMLTc, nil, &t25, ks, &esN01)
+var srGDo = f("topic", &iSCx7, nil, &t42, ks, &erGDo)
+var s7Vu2 = f("contentType", &iuBZk, nil, &t38, ks, &e7Vu2)
+var seOPK = f("responseTopic", &iXgG1, nil, &t39, ks, &eeOPK)
+var s6Fuj = f("confirmation", &iGN77, nil, &t43, kz, &e6Fuj)
+var sEatQ = f("timeout", &iKfyX, nil, &t44, ki, &eEatQ)
+var s7Epk = f("payload", &iG5ZU, nil, &t29, kb, &e7Epk)
+var sYE6s = f("userProperties", &iynKD, nil, &t36, ks, &eYE6s)
+var sh8tO = f("payloadFormatIndicator", &iFjEh, &mFjEh, &t37, ke, &eh8tO)
+var s93O3 = f("correlationData", &ivBHQ, nil, &t40, ks, &e93O3)
+var slWMh = s(&ilWMh, &mlWMh, nil, kT, &elWMh)
+var sga5e = f("message", &iKZXG, nil, nil, ks, &ega5e)
+var s7uk9 = f("traceId", &iR7TL, nil, nil, ks, &e7uk9)
+var svOdO = s(&ivOdO, &mvOdO, nil, kT, &evOdO)
+var s8bh7 = f("thingName", &iThOM, nil, &t25, ks, &e8bh7)
+var s9Dmw = f("shadowName", &i8aDH, nil, &t28, ks, &e9Dmw)
+var sfZvG = f("payload", &iy0H2, nil, &t29, kb, &efZvG)
+var sDvMA = s(&iDvMA, &mDvMA, nil, kT, &eDvMA)
+var sUtFj = f("payload", &iy0H2, nil, &t29, kb, &eUtFj)
+
+var DeleteConnection = &sgA3c
+
+var DeleteThingShadow = &s0luG
+
+var GetConnection = &sQGoK
+
+var GetRetainedMessage = &sFhMS
+
+var GetThingShadow = &spiXc
+
+var ListNamedShadowsForThing = &sicY5
+
+var ListRetainedMessages = &s2T1P
 
-var ListSubscriptions = &sListSubscriptions
+var ListSubscriptions = &sY03y
 
-var Publish = &sPublish
+var Publish = &swEVf
 
-var SendDirectMessage = &sSendDirectMessage
+var SendDirectMessage = &sFnnd
 
-var UpdateThingShadow = &sUpdateThingShadow
+var UpdateThingShadow = &svBd9
 
-var _IotMoonrakerService = &s_IotMoonrakerService
+var _IotMoonrakerService = &sILX2
 
-var _CleanSession = &s_CleanSession
+var _CleanSession = &sB08A
 
-var _ClientId = &s_ClientId
+var _ClientId = &sMLTc
 
-var _Confirmation = &s_Confirmation
+var _Confirmation = &sGN77
 
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
 
-var _Connected = &s_Connected
+var _Connected = &s6vgA
 
-var _ContentType = &s_ContentType
+var _ContentType = &suBZk
 
-var _CorrelationData = &s_CorrelationData
+var _CorrelationData = &svBHQ
 
-var _DisconnectReason = &s_DisconnectReason
+var _DisconnectReason = &sjQhe
 
-var _errorMessage = &s_errorMessage
+var _errorMessage = &slIeI
 
-var ForbiddenException = &sForbiddenException
-var ForbiddenException_message = &sForbiddenException_message
+var ForbiddenException = &sjwP3
+var ForbiddenException_message = &suAIt
 
-var GatewayTimeoutException = &sGatewayTimeoutException
-var GatewayTimeoutException_message = &sGatewayTimeoutException_message
+var GatewayTimeoutException = &sdLQf
+var GatewayTimeoutException_message = &s6Htn
 
-var _IncludeSocketInformation = &s_IncludeSocketInformation
+var _IncludeSocketInformation = &suy3x
 
-var InternalFailureException = &sInternalFailureException
-var InternalFailureException_message = &sInternalFailureException_message
+var InternalFailureException = &sOYX5
+var InternalFailureException_message = &sL8CD
 
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_message = &sInvalidRequestException_message
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_message = &sqwdQ
 
-var _JsonDocument = &s_JsonDocument
+var _JsonDocument = &sy0H2
 
-var _KeepAliveDuration = &s_KeepAliveDuration
+var _KeepAliveDuration = &sEqje
 
-var _MaxResults = &s_MaxResults
+var _MaxResults = &sXYwW
 
-var _MessageExpiry = &s_MessageExpiry
+var _MessageExpiry = &s5dPR
 
-var MethodNotAllowedException = &sMethodNotAllowedException
-var MethodNotAllowedException_message = &sMethodNotAllowedException_message
+var MethodNotAllowedException = &sMsBS
+var MethodNotAllowedException_message = &sekNS
 
-var _NamedShadowList = &s_NamedShadowList
-var _NamedShadowList_member = &s_NamedShadowList_member
+var _NamedShadowList = &stwnA
+var _NamedShadowList_member = &swgFB
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var _PageSize = &s_PageSize
+var _PageSize = &s8Rgu
 
-var _Payload = &s_Payload
+var _Payload = &sG5ZU
 
-var PayloadFormatIndicator = &sPayloadFormatIndicator
-var PayloadFormatIndicator_UNSPECIFIED_BYTES = &sPayloadFormatIndicator_UNSPECIFIED_BYTES
-var PayloadFormatIndicator_UTF8_DATA = &sPayloadFormatIndicator_UTF8_DATA
+var PayloadFormatIndicator = &sFjEh
+var PayloadFormatIndicator_UNSPECIFIED_BYTES = &sCDfn
+var PayloadFormatIndicator_UTF8_DATA = &sbZC3
 
-var _PayloadSize = &s_PayloadSize
+var _PayloadSize = &sEwv7
 
-var _PreventWillMessage = &s_PreventWillMessage
+var _PreventWillMessage = &s7nGq
 
-var _Qos = &s_Qos
+var _Qos = &sTFdw
 
-var RequestEntityTooLargeException = &sRequestEntityTooLargeException
-var RequestEntityTooLargeException_message = &sRequestEntityTooLargeException_message
+var RequestEntityTooLargeException = &sNXn8
+var RequestEntityTooLargeException_message = &s9MbM
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
 
-var _ResponseMessage = &s_ResponseMessage
+var _ResponseMessage = &sKZXG
 
-var _ResponseTopic = &s_ResponseTopic
+var _ResponseTopic = &sXgG1
 
-var _Retain = &s_Retain
+var _Retain = &sVBpv
 
-var _RetainedMessageList = &s_RetainedMessageList
-var _RetainedMessageList_member = &s_RetainedMessageList_member
+var _RetainedMessageList = &sNokH
+var _RetainedMessageList_member = &sX0ac
 
-var RetainedMessageSummary = &sRetainedMessageSummary
-var RetainedMessageSummary_topic = &sRetainedMessageSummary_topic
-var RetainedMessageSummary_payloadSize = &sRetainedMessageSummary_payloadSize
-var RetainedMessageSummary_qos = &sRetainedMessageSummary_qos
-var RetainedMessageSummary_lastModifiedTime = &sRetainedMessageSummary_lastModifiedTime
+var RetainedMessageSummary = &syXft
+var RetainedMessageSummary_topic = &spkeH
+var RetainedMessageSummary_payloadSize = &sOlKS
+var RetainedMessageSummary_qos = &sDFP6
+var RetainedMessageSummary_lastModifiedTime = &sxENs
 
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
 
-var _SessionExpiry = &s_SessionExpiry
+var _SessionExpiry = &sUCMG
 
-var _ShadowName = &s_ShadowName
+var _ShadowName = &s8aDH
 
-var _SourceIp = &s_SourceIp
+var _SourceIp = &s8tq8
 
-var _SourcePort = &s_SourcePort
+var _SourcePort = &s8gG6
 
-var _SubscriptionList = &s_SubscriptionList
-var _SubscriptionList_member = &s_SubscriptionList_member
+var _SubscriptionList = &sgwLe
+var _SubscriptionList_member = &sNGcs
 
-var SubscriptionSummary = &sSubscriptionSummary
-var SubscriptionSummary_topicFilter = &sSubscriptionSummary_topicFilter
-var SubscriptionSummary_qos = &sSubscriptionSummary_qos
+var SubscriptionSummary = &sfi4R
+var SubscriptionSummary_topicFilter = &sXttj
+var SubscriptionSummary_qos = &sSbXH
 
-var _SynthesizedJsonUserProperties = &s_SynthesizedJsonUserProperties
+var _SynthesizedJsonUserProperties = &synKD
 
-var _TargetIp = &s_TargetIp
+var _TargetIp = &sklxK
 
-var _TargetPort = &s_TargetPort
+var _TargetPort = &sGYM6
 
-var _ThingName = &s_ThingName
+var _ThingName = &sThOM
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
 
-var _TimeoutInSeconds = &s_TimeoutInSeconds
+var _TimeoutInSeconds = &sKfyX
 
-var _Timestamp = &s_Timestamp
+var _Timestamp = &snIVj
 
-var _Topic = &s_Topic
+var _Topic = &sSCx7
 
-var _TopicFilter = &s_TopicFilter
+var _TopicFilter = &sNN9Y
 
-var _TraceId = &s_TraceId
+var _TraceId = &sR7TL
 
-var UnauthorizedException = &sUnauthorizedException
-var UnauthorizedException_message = &sUnauthorizedException_message
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_message = &s0Bcp
 
-var UnsupportedDocumentEncodingException = &sUnsupportedDocumentEncodingException
-var UnsupportedDocumentEncodingException_message = &sUnsupportedDocumentEncodingException_message
+var UnsupportedDocumentEncodingException = &sh7GL
+var UnsupportedDocumentEncodingException_message = &sagnW
 
-var _UserPropertiesBlob = &s_UserPropertiesBlob
-
-var _VpcEndpointId = &s_VpcEndpointId
-
-var DeleteConnectionRequest = &sDeleteConnectionRequest
-var DeleteConnectionRequest_clientId = &sDeleteConnectionRequest_clientId
-var DeleteConnectionRequest_cleanSession = &sDeleteConnectionRequest_cleanSession
-var DeleteConnectionRequest_preventWillMessage = &sDeleteConnectionRequest_preventWillMessage
+var _UserPropertiesBlob = &sk1eN
+
+var _VpcEndpointId = &sFV0Q
+
+var DeleteConnectionRequest = &sVqCG
+var DeleteConnectionRequest_clientId = &slhJt
+var DeleteConnectionRequest_cleanSession = &sxoIb
+var DeleteConnectionRequest_preventWillMessage = &smz47
 
-var DeleteThingShadowRequest = &sDeleteThingShadowRequest
-var DeleteThingShadowRequest_thingName = &sDeleteThingShadowRequest_thingName
-var DeleteThingShadowRequest_shadowName = &sDeleteThingShadowRequest_shadowName
-
-var DeleteThingShadowResponse = &sDeleteThingShadowResponse
-var DeleteThingShadowResponse_payload = &sDeleteThingShadowResponse_payload
-
-var GetConnectionRequest = &sGetConnectionRequest
-var GetConnectionRequest_clientId = &sGetConnectionRequest_clientId
-var GetConnectionRequest_includeSocketInformation = &sGetConnectionRequest_includeSocketInformation
-
-var GetConnectionResponse = &sGetConnectionResponse
-var GetConnectionResponse_connected = &sGetConnectionResponse_connected
-var GetConnectionResponse_thingName = &sGetConnectionResponse_thingName
-var GetConnectionResponse_cleanSession = &sGetConnectionResponse_cleanSession
-var GetConnectionResponse_sourceIp = &sGetConnectionResponse_sourceIp
-var GetConnectionResponse_sourcePort = &sGetConnectionResponse_sourcePort
-var GetConnectionResponse_targetIp = &sGetConnectionResponse_targetIp
-var GetConnectionResponse_targetPort = &sGetConnectionResponse_targetPort
-var GetConnectionResponse_keepAliveDuration = &sGetConnectionResponse_keepAliveDuration
-var GetConnectionResponse_connectedSince = &sGetConnectionResponse_connectedSince
-var GetConnectionResponse_disconnectedSince = &sGetConnectionResponse_disconnectedSince
-var GetConnectionResponse_disconnectReason = &sGetConnectionResponse_disconnectReason
-var GetConnectionResponse_sessionExpiry = &sGetConnectionResponse_sessionExpiry
-var GetConnectionResponse_clientId = &sGetConnectionResponse_clientId
-var GetConnectionResponse_vpcEndpointId = &sGetConnectionResponse_vpcEndpointId
-
-var GetRetainedMessageRequest = &sGetRetainedMessageRequest
-var GetRetainedMessageRequest_topic = &sGetRetainedMessageRequest_topic
-
-var GetRetainedMessageResponse = &sGetRetainedMessageResponse
-var GetRetainedMessageResponse_topic = &sGetRetainedMessageResponse_topic
-var GetRetainedMessageResponse_payload = &sGetRetainedMessageResponse_payload
-var GetRetainedMessageResponse_qos = &sGetRetainedMessageResponse_qos
-var GetRetainedMessageResponse_lastModifiedTime = &sGetRetainedMessageResponse_lastModifiedTime
-var GetRetainedMessageResponse_userProperties = &sGetRetainedMessageResponse_userProperties
-
-var GetThingShadowRequest = &sGetThingShadowRequest
-var GetThingShadowRequest_thingName = &sGetThingShadowRequest_thingName
-var GetThingShadowRequest_shadowName = &sGetThingShadowRequest_shadowName
-
-var GetThingShadowResponse = &sGetThingShadowResponse
-var GetThingShadowResponse_payload = &sGetThingShadowResponse_payload
-
-var ListNamedShadowsForThingRequest = &sListNamedShadowsForThingRequest
-var ListNamedShadowsForThingRequest_thingName = &sListNamedShadowsForThingRequest_thingName
-var ListNamedShadowsForThingRequest_nextToken = &sListNamedShadowsForThingRequest_nextToken
-var ListNamedShadowsForThingRequest_pageSize = &sListNamedShadowsForThingRequest_pageSize
-
-var ListNamedShadowsForThingResponse = &sListNamedShadowsForThingResponse
-var ListNamedShadowsForThingResponse_results = &sListNamedShadowsForThingResponse_results
-var ListNamedShadowsForThingResponse_nextToken = &sListNamedShadowsForThingResponse_nextToken
-var ListNamedShadowsForThingResponse_timestamp = &sListNamedShadowsForThingResponse_timestamp
-
-var ListRetainedMessagesRequest = &sListRetainedMessagesRequest
-var ListRetainedMessagesRequest_nextToken = &sListRetainedMessagesRequest_nextToken
-var ListRetainedMessagesRequest_maxResults = &sListRetainedMessagesRequest_maxResults
-
-var ListRetainedMessagesResponse = &sListRetainedMessagesResponse
-var ListRetainedMessagesResponse_retainedTopics = &sListRetainedMessagesResponse_retainedTopics
-var ListRetainedMessagesResponse_nextToken = &sListRetainedMessagesResponse_nextToken
-
-var ListSubscriptionsRequest = &sListSubscriptionsRequest
-var ListSubscriptionsRequest_clientId = &sListSubscriptionsRequest_clientId
-var ListSubscriptionsRequest_nextToken = &sListSubscriptionsRequest_nextToken
-var ListSubscriptionsRequest_maxResults = &sListSubscriptionsRequest_maxResults
-
-var ListSubscriptionsResponse = &sListSubscriptionsResponse
-var ListSubscriptionsResponse_subscriptions = &sListSubscriptionsResponse_subscriptions
-var ListSubscriptionsResponse_nextToken = &sListSubscriptionsResponse_nextToken
-
-var PublishRequest = &sPublishRequest
-var PublishRequest_topic = &sPublishRequest_topic
-var PublishRequest_qos = &sPublishRequest_qos
-var PublishRequest_retain = &sPublishRequest_retain
-var PublishRequest_payload = &sPublishRequest_payload
-var PublishRequest_userProperties = &sPublishRequest_userProperties
-var PublishRequest_payloadFormatIndicator = &sPublishRequest_payloadFormatIndicator
-var PublishRequest_contentType = &sPublishRequest_contentType
-var PublishRequest_responseTopic = &sPublishRequest_responseTopic
-var PublishRequest_correlationData = &sPublishRequest_correlationData
-var PublishRequest_messageExpiry = &sPublishRequest_messageExpiry
-
-var SendDirectMessageRequest = &sSendDirectMessageRequest
-var SendDirectMessageRequest_clientId = &sSendDirectMessageRequest_clientId
-var SendDirectMessageRequest_topic = &sSendDirectMessageRequest_topic
-var SendDirectMessageRequest_contentType = &sSendDirectMessageRequest_contentType
-var SendDirectMessageRequest_responseTopic = &sSendDirectMessageRequest_responseTopic
-var SendDirectMessageRequest_confirmation = &sSendDirectMessageRequest_confirmation
-var SendDirectMessageRequest_timeout = &sSendDirectMessageRequest_timeout
-var SendDirectMessageRequest_payload = &sSendDirectMessageRequest_payload
-var SendDirectMessageRequest_userProperties = &sSendDirectMessageRequest_userProperties
-var SendDirectMessageRequest_payloadFormatIndicator = &sSendDirectMessageRequest_payloadFormatIndicator
-var SendDirectMessageRequest_correlationData = &sSendDirectMessageRequest_correlationData
-
-var SendDirectMessageResponse = &sSendDirectMessageResponse
-var SendDirectMessageResponse_message = &sSendDirectMessageResponse_message
-var SendDirectMessageResponse_traceId = &sSendDirectMessageResponse_traceId
-
-var UpdateThingShadowRequest = &sUpdateThingShadowRequest
-var UpdateThingShadowRequest_thingName = &sUpdateThingShadowRequest_thingName
-var UpdateThingShadowRequest_shadowName = &sUpdateThingShadowRequest_shadowName
-var UpdateThingShadowRequest_payload = &sUpdateThingShadowRequest_payload
-
-var UpdateThingShadowResponse = &sUpdateThingShadowResponse
-var UpdateThingShadowResponse_payload = &sUpdateThingShadowResponse_payload
-
-var IotMoonrakerService = &smithy.ServiceSchema{Schema: &s_IotMoonrakerService, Version: "2015-05-28"}
+var DeleteThingShadowRequest = &sMOoo
+var DeleteThingShadowRequest_thingName = &seqkV
+var DeleteThingShadowRequest_shadowName = &sUIxL
+
+var DeleteThingShadowResponse = &saNRj
+var DeleteThingShadowResponse_payload = &sjhqL
+
+var GetConnectionRequest = &sKx5P
+var GetConnectionRequest_clientId = &sYerp
+var GetConnectionRequest_includeSocketInformation = &sKEFR
+
+var GetConnectionResponse = &sLxZc
+var GetConnectionResponse_connected = &sqKsg
+var GetConnectionResponse_thingName = &ssQBs
+var GetConnectionResponse_cleanSession = &sSqiY
+var GetConnectionResponse_sourceIp = &sLygF
+var GetConnectionResponse_sourcePort = &sEP99
+var GetConnectionResponse_targetIp = &scz6O
+var GetConnectionResponse_targetPort = &sjt5O
+var GetConnectionResponse_keepAliveDuration = &spsbs
+var GetConnectionResponse_connectedSince = &snGdd
+var GetConnectionResponse_disconnectedSince = &soHSR
+var GetConnectionResponse_disconnectReason = &sdjgz
+var GetConnectionResponse_sessionExpiry = &s8nno
+var GetConnectionResponse_clientId = &s1g8a
+var GetConnectionResponse_vpcEndpointId = &sTHu5
+
+var GetRetainedMessageRequest = &simDA
+var GetRetainedMessageRequest_topic = &smStC
+
+var GetRetainedMessageResponse = &sUHdO
+var GetRetainedMessageResponse_topic = &s6oKG
+var GetRetainedMessageResponse_payload = &sxQxc
+var GetRetainedMessageResponse_qos = &s6LlY
+var GetRetainedMessageResponse_lastModifiedTime = &sQ0n7
+var GetRetainedMessageResponse_userProperties = &sXn0z
+
+var GetThingShadowRequest = &sonqg
+var GetThingShadowRequest_thingName = &sI5GA
+var GetThingShadowRequest_shadowName = &sA9x3
+
+var GetThingShadowResponse = &sSYFe
+var GetThingShadowResponse_payload = &sNXRQ
+
+var ListNamedShadowsForThingRequest = &s32Pe
+var ListNamedShadowsForThingRequest_thingName = &svLIR
+var ListNamedShadowsForThingRequest_nextToken = &se7Nt
+var ListNamedShadowsForThingRequest_pageSize = &sWVfC
+
+var ListNamedShadowsForThingResponse = &s3b2U
+var ListNamedShadowsForThingResponse_results = &speMA
+var ListNamedShadowsForThingResponse_nextToken = &scyXm
+var ListNamedShadowsForThingResponse_timestamp = &sSmcd
+
+var ListRetainedMessagesRequest = &sEc6g
+var ListRetainedMessagesRequest_nextToken = &snFwN
+var ListRetainedMessagesRequest_maxResults = &sXjlZ
+
+var ListRetainedMessagesResponse = &sDKEX
+var ListRetainedMessagesResponse_retainedTopics = &sGk3n
+var ListRetainedMessagesResponse_nextToken = &slHsy
+
+var ListSubscriptionsRequest = &sqXkU
+var ListSubscriptionsRequest_clientId = &soZz3
+var ListSubscriptionsRequest_nextToken = &sFD0R
+var ListSubscriptionsRequest_maxResults = &sHeDq
+
+var ListSubscriptionsResponse = &sr3et
+var ListSubscriptionsResponse_subscriptions = &sGcPX
+var ListSubscriptionsResponse_nextToken = &sdoWU
+
+var PublishRequest = &sRZ5s
+var PublishRequest_topic = &s3BZf
+var PublishRequest_qos = &ssQdK
+var PublishRequest_retain = &s2xwH
+var PublishRequest_payload = &sRC6h
+var PublishRequest_userProperties = &s3wbh
+var PublishRequest_payloadFormatIndicator = &syAZD
+var PublishRequest_contentType = &sHoCZ
+var PublishRequest_responseTopic = &sdAI3
+var PublishRequest_correlationData = &sAOLR
+var PublishRequest_messageExpiry = &sF9oE
+
+var SendDirectMessageRequest = &sW0bt
+var SendDirectMessageRequest_clientId = &ssN01
+var SendDirectMessageRequest_topic = &srGDo
+var SendDirectMessageRequest_contentType = &s7Vu2
+var SendDirectMessageRequest_responseTopic = &seOPK
+var SendDirectMessageRequest_confirmation = &s6Fuj
+var SendDirectMessageRequest_timeout = &sEatQ
+var SendDirectMessageRequest_payload = &s7Epk
+var SendDirectMessageRequest_userProperties = &sYE6s
+var SendDirectMessageRequest_payloadFormatIndicator = &sh8tO
+var SendDirectMessageRequest_correlationData = &s93O3
+
+var SendDirectMessageResponse = &slWMh
+var SendDirectMessageResponse_message = &sga5e
+var SendDirectMessageResponse_traceId = &s7uk9
+
+var UpdateThingShadowRequest = &svOdO
+var UpdateThingShadowRequest_thingName = &s8bh7
+var UpdateThingShadowRequest_shadowName = &s9Dmw
+var UpdateThingShadowRequest_payload = &sfZvG
+
+var UpdateThingShadowResponse = &sDvMA
+var UpdateThingShadowResponse_payload = &sUtFj
+
+var IotMoonrakerService = &smithy.ServiceSchema{Schema: &sILX2, Version: "2015-05-28"}

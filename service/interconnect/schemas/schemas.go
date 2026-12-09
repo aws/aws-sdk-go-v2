@@ -7,888 +7,785 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptConnectionProposal                         smithy.SchemaExtensions
-	eCreateConnection                                 smithy.SchemaExtensions
-	eDeleteConnection                                 smithy.SchemaExtensions
-	eDescribeConnectionProposal                       smithy.SchemaExtensions
-	eGetConnection                                    smithy.SchemaExtensions
-	eGetEnvironment                                   smithy.SchemaExtensions
-	eListAttachPoints                                 smithy.SchemaExtensions
-	eListConnections                                  smithy.SchemaExtensions
-	eListEnvironments                                 smithy.SchemaExtensions
-	eListTagsForResource                              smithy.SchemaExtensions
-	eTagResource                                      smithy.SchemaExtensions
-	eUntagResource                                    smithy.SchemaExtensions
-	eUpdateConnection                                 smithy.SchemaExtensions
-	e_Interconnect                                    smithy.SchemaExtensions
-	eAccessDeniedException                            smithy.SchemaExtensions
-	eAccessDeniedException_message                    smithy.SchemaExtensions
-	e_ActivationKey                                   smithy.SchemaExtensions
-	e_AmazonResourceName                              smithy.SchemaExtensions
-	eAttachPoint                                      smithy.SchemaExtensions
-	eAttachPoint_directConnectGateway                 smithy.SchemaExtensions
-	eAttachPoint_arn                                  smithy.SchemaExtensions
-	eAttachPointDescriptor                            smithy.SchemaExtensions
-	eAttachPointDescriptor_type                       smithy.SchemaExtensions
-	eAttachPointDescriptor_identifier                 smithy.SchemaExtensions
-	eAttachPointDescriptor_name                       smithy.SchemaExtensions
-	e_AttachPointDescriptorList                       smithy.SchemaExtensions
-	e_AttachPointDescriptorList_member                smithy.SchemaExtensions
-	eAttachPointType                                  smithy.SchemaExtensions
-	eAttachPointType_DirectConnectGateway             smithy.SchemaExtensions
-	e_BandwidthList                                   smithy.SchemaExtensions
-	e_BandwidthList_member                            smithy.SchemaExtensions
-	eBandwidths                                       smithy.SchemaExtensions
-	eBandwidths_available                             smithy.SchemaExtensions
-	eBandwidths_supported                             smithy.SchemaExtensions
-	e_BillingTier                                     smithy.SchemaExtensions
-	e_CloudServiceProvider                            smithy.SchemaExtensions
-	eConnection                                       smithy.SchemaExtensions
-	eConnection_id                                    smithy.SchemaExtensions
-	eConnection_arn                                   smithy.SchemaExtensions
-	eConnection_description                           smithy.SchemaExtensions
-	eConnection_bandwidth                             smithy.SchemaExtensions
-	eConnection_attachPoint                           smithy.SchemaExtensions
-	eConnection_environmentId                         smithy.SchemaExtensions
-	eConnection_provider                              smithy.SchemaExtensions
-	eConnection_location                              smithy.SchemaExtensions
-	eConnection_type                                  smithy.SchemaExtensions
-	eConnection_state                                 smithy.SchemaExtensions
-	eConnection_sharedId                              smithy.SchemaExtensions
-	eConnection_billingTier                           smithy.SchemaExtensions
-	eConnection_ownerAccount                          smithy.SchemaExtensions
-	eConnection_activationKey                         smithy.SchemaExtensions
-	eConnection_tags                                  smithy.SchemaExtensions
-	e_ConnectionBandwidth                             smithy.SchemaExtensions
-	e_ConnectionDescription                           smithy.SchemaExtensions
-	e_ConnectionId                                    smithy.SchemaExtensions
-	e_ConnectionSharedId                              smithy.SchemaExtensions
-	eConnectionState                                  smithy.SchemaExtensions
-	eConnectionState_AVAILABLE                        smithy.SchemaExtensions
-	eConnectionState_REQUESTED                        smithy.SchemaExtensions
-	eConnectionState_PENDING                          smithy.SchemaExtensions
-	eConnectionState_DOWN                             smithy.SchemaExtensions
-	eConnectionState_DELETING                         smithy.SchemaExtensions
-	eConnectionState_DELETED                          smithy.SchemaExtensions
-	eConnectionState_FAILED                           smithy.SchemaExtensions
-	eConnectionState_UPDATING                         smithy.SchemaExtensions
-	e_ConnectionSummariesList                         smithy.SchemaExtensions
-	e_ConnectionSummariesList_member                  smithy.SchemaExtensions
-	eConnectionSummary                                smithy.SchemaExtensions
-	eConnectionSummary_id                             smithy.SchemaExtensions
-	eConnectionSummary_arn                            smithy.SchemaExtensions
-	eConnectionSummary_description                    smithy.SchemaExtensions
-	eConnectionSummary_bandwidth                      smithy.SchemaExtensions
-	eConnectionSummary_attachPoint                    smithy.SchemaExtensions
-	eConnectionSummary_environmentId                  smithy.SchemaExtensions
-	eConnectionSummary_provider                       smithy.SchemaExtensions
-	eConnectionSummary_location                       smithy.SchemaExtensions
-	eConnectionSummary_type                           smithy.SchemaExtensions
-	eConnectionSummary_state                          smithy.SchemaExtensions
-	eConnectionSummary_sharedId                       smithy.SchemaExtensions
-	eConnectionSummary_billingTier                    smithy.SchemaExtensions
-	e_DirectConnectGatewayAttachPoint                 smithy.SchemaExtensions
-	eEnvironment                                      smithy.SchemaExtensions
-	eEnvironment_provider                             smithy.SchemaExtensions
-	eEnvironment_location                             smithy.SchemaExtensions
-	eEnvironment_environmentId                        smithy.SchemaExtensions
-	eEnvironment_state                                smithy.SchemaExtensions
-	eEnvironment_bandwidths                           smithy.SchemaExtensions
-	eEnvironment_type                                 smithy.SchemaExtensions
-	eEnvironment_activationPageUrl                    smithy.SchemaExtensions
-	eEnvironment_remoteIdentifierType                 smithy.SchemaExtensions
-	e_EnvironmentId                                   smithy.SchemaExtensions
-	e_EnvironmentList                                 smithy.SchemaExtensions
-	e_EnvironmentList_member                          smithy.SchemaExtensions
-	eEnvironmentState                                 smithy.SchemaExtensions
-	eEnvironmentState_AVAILABLE                       smithy.SchemaExtensions
-	eEnvironmentState_LIMITED                         smithy.SchemaExtensions
-	eEnvironmentState_UNAVAILABLE                     smithy.SchemaExtensions
-	eInterconnectClientException                      smithy.SchemaExtensions
-	eInterconnectClientException_message              smithy.SchemaExtensions
-	eInterconnectServerException                      smithy.SchemaExtensions
-	eInterconnectServerException_message              smithy.SchemaExtensions
-	eInterconnectValidationException                  smithy.SchemaExtensions
-	eInterconnectValidationException_message          smithy.SchemaExtensions
-	e_LastMileProvider                                smithy.SchemaExtensions
-	e_Location                                        smithy.SchemaExtensions
-	e_MaxResults                                      smithy.SchemaExtensions
-	e_NextToken                                       smithy.SchemaExtensions
-	e_OwnerAccountId                                  smithy.SchemaExtensions
-	e_ProductType                                     smithy.SchemaExtensions
-	eProvider                                         smithy.SchemaExtensions
-	eProvider_cloudServiceProvider                    smithy.SchemaExtensions
-	eProvider_lastMileProvider                        smithy.SchemaExtensions
-	eRemoteAccountIdentifier                          smithy.SchemaExtensions
-	eRemoteAccountIdentifier_identifier               smithy.SchemaExtensions
-	eRemoteAccountIdentifierType                      smithy.SchemaExtensions
-	eRemoteAccountIdentifierType_ACCOUNT              smithy.SchemaExtensions
-	eRemoteAccountIdentifierType_EMAIL                smithy.SchemaExtensions
-	e_RemoteOwnerAccount                              smithy.SchemaExtensions
-	eResourceNotFoundException                        smithy.SchemaExtensions
-	eResourceNotFoundException_message                smithy.SchemaExtensions
-	eServiceQuotaExceededException                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_message            smithy.SchemaExtensions
-	e_TagKey                                          smithy.SchemaExtensions
-	e_TagKeyList                                      smithy.SchemaExtensions
-	e_TagKeyList_member                               smithy.SchemaExtensions
-	e_TagMap                                          smithy.SchemaExtensions
-	e_TagMap_key                                      smithy.SchemaExtensions
-	e_TagMap_value                                    smithy.SchemaExtensions
-	e_TagValue                                        smithy.SchemaExtensions
-	eThrottlingException                              smithy.SchemaExtensions
-	eThrottlingException_message                      smithy.SchemaExtensions
-	eAcceptConnectionProposalRequest                  smithy.SchemaExtensions
-	eAcceptConnectionProposalRequest_attachPoint      smithy.SchemaExtensions
-	eAcceptConnectionProposalRequest_activationKey    smithy.SchemaExtensions
-	eAcceptConnectionProposalRequest_description      smithy.SchemaExtensions
-	eAcceptConnectionProposalRequest_tags             smithy.SchemaExtensions
-	eAcceptConnectionProposalRequest_clientToken      smithy.SchemaExtensions
-	eAcceptConnectionProposalResponse                 smithy.SchemaExtensions
-	eAcceptConnectionProposalResponse_connection      smithy.SchemaExtensions
-	eCreateConnectionRequest                          smithy.SchemaExtensions
-	eCreateConnectionRequest_description              smithy.SchemaExtensions
-	eCreateConnectionRequest_bandwidth                smithy.SchemaExtensions
-	eCreateConnectionRequest_attachPoint              smithy.SchemaExtensions
-	eCreateConnectionRequest_environmentId            smithy.SchemaExtensions
-	eCreateConnectionRequest_remoteAccount            smithy.SchemaExtensions
-	eCreateConnectionRequest_tags                     smithy.SchemaExtensions
-	eCreateConnectionRequest_clientToken              smithy.SchemaExtensions
-	eCreateConnectionResponse                         smithy.SchemaExtensions
-	eCreateConnectionResponse_connection              smithy.SchemaExtensions
-	eDeleteConnectionRequest                          smithy.SchemaExtensions
-	eDeleteConnectionRequest_identifier               smithy.SchemaExtensions
-	eDeleteConnectionRequest_clientToken              smithy.SchemaExtensions
-	eDeleteConnectionResponse                         smithy.SchemaExtensions
-	eDeleteConnectionResponse_connection              smithy.SchemaExtensions
-	eDescribeConnectionProposalRequest                smithy.SchemaExtensions
-	eDescribeConnectionProposalRequest_activationKey  smithy.SchemaExtensions
-	eDescribeConnectionProposalResponse               smithy.SchemaExtensions
-	eDescribeConnectionProposalResponse_bandwidth     smithy.SchemaExtensions
-	eDescribeConnectionProposalResponse_environmentId smithy.SchemaExtensions
-	eDescribeConnectionProposalResponse_provider      smithy.SchemaExtensions
-	eDescribeConnectionProposalResponse_location      smithy.SchemaExtensions
-	eGetConnectionRequest                             smithy.SchemaExtensions
-	eGetConnectionRequest_identifier                  smithy.SchemaExtensions
-	eGetConnectionResponse                            smithy.SchemaExtensions
-	eGetConnectionResponse_connection                 smithy.SchemaExtensions
-	eGetEnvironmentRequest                            smithy.SchemaExtensions
-	eGetEnvironmentRequest_id                         smithy.SchemaExtensions
-	eGetEnvironmentResponse                           smithy.SchemaExtensions
-	eGetEnvironmentResponse_environment               smithy.SchemaExtensions
-	eListAttachPointsRequest                          smithy.SchemaExtensions
-	eListAttachPointsRequest_environmentId            smithy.SchemaExtensions
-	eListAttachPointsRequest_maxResults               smithy.SchemaExtensions
-	eListAttachPointsRequest_nextToken                smithy.SchemaExtensions
-	eListAttachPointsResponse                         smithy.SchemaExtensions
-	eListAttachPointsResponse_attachPoints            smithy.SchemaExtensions
-	eListAttachPointsResponse_nextToken               smithy.SchemaExtensions
-	eListConnectionsRequest                           smithy.SchemaExtensions
-	eListConnectionsRequest_maxResults                smithy.SchemaExtensions
-	eListConnectionsRequest_nextToken                 smithy.SchemaExtensions
-	eListConnectionsRequest_state                     smithy.SchemaExtensions
-	eListConnectionsRequest_environmentId             smithy.SchemaExtensions
-	eListConnectionsRequest_provider                  smithy.SchemaExtensions
-	eListConnectionsRequest_attachPoint               smithy.SchemaExtensions
-	eListConnectionsResponse                          smithy.SchemaExtensions
-	eListConnectionsResponse_connections              smithy.SchemaExtensions
-	eListConnectionsResponse_nextToken                smithy.SchemaExtensions
-	eListEnvironmentsRequest                          smithy.SchemaExtensions
-	eListEnvironmentsRequest_maxResults               smithy.SchemaExtensions
-	eListEnvironmentsRequest_nextToken                smithy.SchemaExtensions
-	eListEnvironmentsRequest_provider                 smithy.SchemaExtensions
-	eListEnvironmentsRequest_location                 smithy.SchemaExtensions
-	eListEnvironmentsResponse                         smithy.SchemaExtensions
-	eListEnvironmentsResponse_environments            smithy.SchemaExtensions
-	eListEnvironmentsResponse_nextToken               smithy.SchemaExtensions
-	eListTagsForResourceRequest                       smithy.SchemaExtensions
-	eListTagsForResourceRequest_arn                   smithy.SchemaExtensions
-	eListTagsForResourceResponse                      smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                 smithy.SchemaExtensions
-	eTagResourceRequest                               smithy.SchemaExtensions
-	eTagResourceRequest_arn                           smithy.SchemaExtensions
-	eTagResourceRequest_tags                          smithy.SchemaExtensions
-	eTagResourceResponse                              smithy.SchemaExtensions
-	eUntagResourceRequest                             smithy.SchemaExtensions
-	eUntagResourceRequest_arn                         smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                     smithy.SchemaExtensions
-	eUntagResourceResponse                            smithy.SchemaExtensions
-	eUpdateConnectionRequest                          smithy.SchemaExtensions
-	eUpdateConnectionRequest_identifier               smithy.SchemaExtensions
-	eUpdateConnectionRequest_description              smithy.SchemaExtensions
-	eUpdateConnectionRequest_bandwidth                smithy.SchemaExtensions
-	eUpdateConnectionRequest_clientToken              smithy.SchemaExtensions
-	eUpdateConnectionResponse                         smithy.SchemaExtensions
-	eUpdateConnectionResponse_connection              smithy.SchemaExtensions
+const ns = "com.amazonaws.interconnect"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAcceptConnectionProposal           = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "AcceptConnectionProposal"}
-	iCreateConnection                   = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "CreateConnection"}
-	iDeleteConnection                   = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "DeleteConnection"}
-	iDescribeConnectionProposal         = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "DescribeConnectionProposal"}
-	iGetConnection                      = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "GetConnection"}
-	iGetEnvironment                     = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "GetEnvironment"}
-	iListAttachPoints                   = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListAttachPoints"}
-	iListConnections                    = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListConnections"}
-	iListEnvironments                   = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListEnvironments"}
-	iListTagsForResource                = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListTagsForResource"}
-	iTagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "TagResource"}
-	iUntagResource                      = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "UntagResource"}
-	iUpdateConnection                   = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "UpdateConnection"}
-	i_Interconnect                      = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "Interconnect"}
-	iAccessDeniedException              = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "AccessDeniedException"}
-	i_ActivationKey                     = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ActivationKey"}
-	i_AmazonResourceName                = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "AmazonResourceName"}
-	iAttachPoint                        = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "AttachPoint"}
-	iAttachPointDescriptor              = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "AttachPointDescriptor"}
-	i_AttachPointDescriptorList         = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "AttachPointDescriptorList"}
-	iAttachPointType                    = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "AttachPointType"}
-	i_BandwidthList                     = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "BandwidthList"}
-	iBandwidths                         = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "Bandwidths"}
-	i_BillingTier                       = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "BillingTier"}
-	i_CloudServiceProvider              = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "CloudServiceProvider"}
-	iConnection                         = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "Connection"}
-	i_ConnectionBandwidth               = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ConnectionBandwidth"}
-	i_ConnectionDescription             = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ConnectionDescription"}
-	i_ConnectionId                      = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ConnectionId"}
-	i_ConnectionSharedId                = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ConnectionSharedId"}
-	iConnectionState                    = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ConnectionState"}
-	i_ConnectionSummariesList           = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ConnectionSummariesList"}
-	iConnectionSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ConnectionSummary"}
-	i_DirectConnectGatewayAttachPoint   = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "DirectConnectGatewayAttachPoint"}
-	iEnvironment                        = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "Environment"}
-	i_EnvironmentId                     = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "EnvironmentId"}
-	i_EnvironmentList                   = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "EnvironmentList"}
-	iEnvironmentState                   = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "EnvironmentState"}
-	iInterconnectClientException        = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "InterconnectClientException"}
-	iInterconnectServerException        = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "InterconnectServerException"}
-	iInterconnectValidationException    = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "InterconnectValidationException"}
-	i_LastMileProvider                  = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "LastMileProvider"}
-	i_Location                          = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "Location"}
-	i_MaxResults                        = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "MaxResults"}
-	i_NextToken                         = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "NextToken"}
-	i_OwnerAccountId                    = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "OwnerAccountId"}
-	i_ProductType                       = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ProductType"}
-	iProvider                           = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "Provider"}
-	iRemoteAccountIdentifier            = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "RemoteAccountIdentifier"}
-	iRemoteAccountIdentifierType        = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "RemoteAccountIdentifierType"}
-	i_RemoteOwnerAccount                = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "RemoteOwnerAccount"}
-	iResourceNotFoundException          = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ResourceNotFoundException"}
-	iServiceQuotaExceededException      = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ServiceQuotaExceededException"}
-	i_TagKey                            = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "TagKey"}
-	i_TagKeyList                        = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "TagKeyList"}
-	i_TagMap                            = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "TagMap"}
-	i_TagValue                          = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "TagValue"}
-	iThrottlingException                = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ThrottlingException"}
-	iAcceptConnectionProposalRequest    = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "AcceptConnectionProposalRequest"}
-	iAcceptConnectionProposalResponse   = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "AcceptConnectionProposalResponse"}
-	iCreateConnectionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "CreateConnectionRequest"}
-	iCreateConnectionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "CreateConnectionResponse"}
-	iDeleteConnectionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "DeleteConnectionRequest"}
-	iDeleteConnectionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "DeleteConnectionResponse"}
-	iDescribeConnectionProposalRequest  = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "DescribeConnectionProposalRequest"}
-	iDescribeConnectionProposalResponse = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "DescribeConnectionProposalResponse"}
-	iGetConnectionRequest               = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "GetConnectionRequest"}
-	iGetConnectionResponse              = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "GetConnectionResponse"}
-	iGetEnvironmentRequest              = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "GetEnvironmentRequest"}
-	iGetEnvironmentResponse             = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "GetEnvironmentResponse"}
-	iListAttachPointsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListAttachPointsRequest"}
-	iListAttachPointsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListAttachPointsResponse"}
-	iListConnectionsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListConnectionsRequest"}
-	iListConnectionsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListConnectionsResponse"}
-	iListEnvironmentsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListEnvironmentsRequest"}
-	iListEnvironmentsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListEnvironmentsResponse"}
-	iListTagsForResourceRequest         = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse        = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "ListTagsForResourceResponse"}
-	iTagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "TagResourceRequest"}
-	iTagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "TagResourceResponse"}
-	iUntagResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "UntagResourceRequest"}
-	iUntagResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "UntagResourceResponse"}
-	iUpdateConnectionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "UpdateConnectionRequest"}
-	iUpdateConnectionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.interconnect", Name: "UpdateConnectionResponse"}
-	pString                             = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAttachPoint = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachPoint_directConnectGateway, &sAttachPoint_arn}}
-var mAttachPointDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachPointDescriptor_type, &sAttachPointDescriptor_identifier, &sAttachPointDescriptor_name}}
-var m_AttachPointDescriptorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttachPointDescriptorList_member}}
-var mAttachPointType = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachPointType_DirectConnectGateway}}
-var m_BandwidthList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BandwidthList_member}}
-var mBandwidths = smithy.SchemaMembers{List: []*smithy.Schema{&sBandwidths_available, &sBandwidths_supported}}
-var mConnection = smithy.SchemaMembers{List: []*smithy.Schema{&sConnection_id, &sConnection_arn, &sConnection_description, &sConnection_bandwidth, &sConnection_attachPoint, &sConnection_environmentId, &sConnection_provider, &sConnection_location, &sConnection_type, &sConnection_state, &sConnection_sharedId, &sConnection_billingTier, &sConnection_ownerAccount, &sConnection_activationKey, &sConnection_tags}, Hash: &hConnection}
-var mConnectionState = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionState_AVAILABLE, &sConnectionState_REQUESTED, &sConnectionState_PENDING, &sConnectionState_DOWN, &sConnectionState_DELETING, &sConnectionState_DELETED, &sConnectionState_FAILED, &sConnectionState_UPDATING}}
-var m_ConnectionSummariesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConnectionSummariesList_member}}
-var mConnectionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionSummary_id, &sConnectionSummary_arn, &sConnectionSummary_description, &sConnectionSummary_bandwidth, &sConnectionSummary_attachPoint, &sConnectionSummary_environmentId, &sConnectionSummary_provider, &sConnectionSummary_location, &sConnectionSummary_type, &sConnectionSummary_state, &sConnectionSummary_sharedId, &sConnectionSummary_billingTier}, Hash: &hConnectionSummary}
-var mEnvironment = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironment_provider, &sEnvironment_location, &sEnvironment_environmentId, &sEnvironment_state, &sEnvironment_bandwidths, &sEnvironment_type, &sEnvironment_activationPageUrl, &sEnvironment_remoteIdentifierType}}
-var m_EnvironmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentList_member}}
-var mEnvironmentState = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentState_AVAILABLE, &sEnvironmentState_LIMITED, &sEnvironmentState_UNAVAILABLE}}
-var mInterconnectClientException = smithy.SchemaMembers{List: []*smithy.Schema{&sInterconnectClientException_message}}
-var mInterconnectServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInterconnectServerException_message}}
-var mInterconnectValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInterconnectValidationException_message}}
-var mProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sProvider_cloudServiceProvider, &sProvider_lastMileProvider}}
-var mRemoteAccountIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoteAccountIdentifier_identifier}}
-var mRemoteAccountIdentifierType = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoteAccountIdentifierType_ACCOUNT, &sRemoteAccountIdentifierType_EMAIL}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mAcceptConnectionProposalRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptConnectionProposalRequest_attachPoint, &sAcceptConnectionProposalRequest_activationKey, &sAcceptConnectionProposalRequest_description, &sAcceptConnectionProposalRequest_tags, &sAcceptConnectionProposalRequest_clientToken}}
-var mAcceptConnectionProposalResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptConnectionProposalResponse_connection}}
-var mCreateConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConnectionRequest_description, &sCreateConnectionRequest_bandwidth, &sCreateConnectionRequest_attachPoint, &sCreateConnectionRequest_environmentId, &sCreateConnectionRequest_remoteAccount, &sCreateConnectionRequest_tags, &sCreateConnectionRequest_clientToken}}
-var mCreateConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConnectionResponse_connection}}
-var mDeleteConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConnectionRequest_identifier, &sDeleteConnectionRequest_clientToken}}
-var mDeleteConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConnectionResponse_connection}}
-var mDescribeConnectionProposalRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeConnectionProposalRequest_activationKey}}
-var mDescribeConnectionProposalResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeConnectionProposalResponse_bandwidth, &sDescribeConnectionProposalResponse_environmentId, &sDescribeConnectionProposalResponse_provider, &sDescribeConnectionProposalResponse_location}}
-var mGetConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectionRequest_identifier}}
-var mGetConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectionResponse_connection}}
-var mGetEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentRequest_id}}
-var mGetEnvironmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentResponse_environment}}
-var mListAttachPointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAttachPointsRequest_environmentId, &sListAttachPointsRequest_maxResults, &sListAttachPointsRequest_nextToken}}
-var mListAttachPointsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAttachPointsResponse_attachPoints, &sListAttachPointsResponse_nextToken}}
-var mListConnectionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListConnectionsRequest_maxResults, &sListConnectionsRequest_nextToken, &sListConnectionsRequest_state, &sListConnectionsRequest_environmentId, &sListConnectionsRequest_provider, &sListConnectionsRequest_attachPoint}}
-var mListConnectionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListConnectionsResponse_connections, &sListConnectionsResponse_nextToken}}
-var mListEnvironmentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentsRequest_maxResults, &sListEnvironmentsRequest_nextToken, &sListEnvironmentsRequest_provider, &sListEnvironmentsRequest_location}}
-var mListEnvironmentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentsResponse_environments, &sListEnvironmentsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_arn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_arn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_arn, &sUntagResourceRequest_tagKeys}}
-var mUpdateConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateConnectionRequest_identifier, &sUpdateConnectionRequest_description, &sUpdateConnectionRequest_bandwidth, &sUpdateConnectionRequest_clientToken}}
-var mUpdateConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateConnectionResponse_connection}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hConnection = smithy.MemberHash{Seed: 1, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var edkkj,
+	e0Ivg,
+	egA3c,
+	eDiEl,
+	eQGoK,
+	e8Qmn,
+	e9Cgu,
+	eEZnD,
+	enuhj,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	e6a4q,
+	eGnJ1,
+	erhKV, eeVOu,
+	edNiZ,
+	e5dau,
+	ekgeP, e2Vw2, esGkI,
+	eI7TX, eCrM4, eG0xS, eXtHZ,
+	eGMCX, efZDT,
+	eHPr3, eklwk,
+	ejBUH, episz,
+	eEb5s, enivE, egVWM,
+	eX7RK,
+	eb0yx,
+	ejTBm, eFQNb, ex6J9, ejixG, e2ZOE, e7oiL, eMG1l, eAsOv, ekDfC, ev0pe, eroUT, edIU0, eqDp5, e1YVk, eWiWc, eJiwf,
+	eeBxK,
+	eRPK6,
+	eNIDC,
+	e7xRf,
+	eJCVz, ex97m, eac4Q, eYaPj, e7E2x, epZFs, eNIFZ, eJioI, eQ9Zo,
+	evoVH, eQqFu,
+	eOh3w, eoIOG, eLrtQ, eJJST, eS25x, eKsAH, eucNK, eGIqh, eHsrT, emz8N, eITK5, eXaVQ, eCckf,
+	eAV8f,
+	ePFhA, eNuIw, ele5T, elADN, eFzOh, es2Fl, evFGf, eXwQv, eKj6d,
+	eRgdw,
+	e1XVE, ejMht,
+	eLGkq, egCyW, e3Ojp, eH63m,
+	ebW1C, em1DE,
+	e6Whq, e3RI3,
+	emxCn, eRFqI,
+	ewOLa,
+	eL9j0,
+	eXYwW,
+	eEW8R,
+	eZPy0,
+	eJmMJ,
+	eDMMn, e3y9c, eiZS6,
+	eM5jB, esmfS,
+	eW8LC, eR9ev, eLz5D,
+	ex1OA,
+	evunP, ezfzD,
+	e0a0b, eqpX5,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b,
+	eWWBQ, eqJqV, emHqG, edTYF, e4cCs, eMrK1,
+	eqvFg, etPGC,
+	eSPe5, erIAb, eaBdx, eMkfL, eYpgQ, eGpqU, epP2r, edXDN,
+	eMAsX, exota,
+	eVqCG, e02C0, e72ZB,
+	eyGD7, e8LlR,
+	eYPgc, ehDBd,
+	eg2w4, egzl3, ewnvu, egS1M, eAGQc,
+	eKx5P, edFR5,
+	eLxZc, exKkM,
+	e2a79, enVbo,
+	ePjle, epN1J,
+	emZ5t, eL4yq, eRxBg, e9AMj,
+	e6LzK, epkyF, eH9z3,
+	e6NeS, e2xrf, eu8Vv, epeyh, edVSI, e8MF7, eTGe9,
+	eoxIh, esxRU, eLZBx,
+	enBNF, eOd5S, eZV8U, e2xcU, e8soT,
+	eIC2g, eoAlg, e9qHO,
+	ehTxW, e7hRG,
+	eafXZ, eHWdi,
+	eHpCO, elf6x, eTwZT,
+	euaLD,
+	eHL0K, eAU1C, e38Ee,
+	eR4oi,
+	e2upC, eYJAd, emQVs, e7zMN, e9cZ5,
+	epM0v, eG3Yq smithy.SchemaExtensions
+
+var idkkj = n("AcceptConnectionProposal")
+var i0Ivg = n("CreateConnection")
+var igA3c = n("DeleteConnection")
+var iDiEl = n("DescribeConnectionProposal")
+var iQGoK = n("GetConnection")
+var i8Qmn = n("GetEnvironment")
+var i9Cgu = n("ListAttachPoints")
+var iEZnD = n("ListConnections")
+var inuhj = n("ListEnvironments")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i6a4q = n("UpdateConnection")
+var iGnJ1 = n("Interconnect")
+var irhKV = n("AccessDeniedException")
+var idNiZ = n("ActivationKey")
+var i5dau = n("AmazonResourceName")
+var ikgeP = n("AttachPoint")
+var iI7TX = n("AttachPointDescriptor")
+var iGMCX = n("AttachPointDescriptorList")
+var iHPr3 = n("AttachPointType")
+var ijBUH = n("BandwidthList")
+var iEb5s = n("Bandwidths")
+var iX7RK = n("BillingTier")
+var ib0yx = n("CloudServiceProvider")
+var ijTBm = n("Connection")
+var ieBxK = n("ConnectionBandwidth")
+var iRPK6 = n("ConnectionDescription")
+var iNIDC = n("ConnectionId")
+var i7xRf = n("ConnectionSharedId")
+var iJCVz = n("ConnectionState")
+var ivoVH = n("ConnectionSummariesList")
+var iOh3w = n("ConnectionSummary")
+var iAV8f = n("DirectConnectGatewayAttachPoint")
+var iPFhA = n("Environment")
+var iRgdw = n("EnvironmentId")
+var i1XVE = n("EnvironmentList")
+var iLGkq = n("EnvironmentState")
+var ibW1C = n("InterconnectClientException")
+var i6Whq = n("InterconnectServerException")
+var imxCn = n("InterconnectValidationException")
+var iwOLa = n("LastMileProvider")
+var iL9j0 = n("Location")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iZPy0 = n("OwnerAccountId")
+var iJmMJ = n("ProductType")
+var iDMMn = n("Provider")
+var iM5jB = n("RemoteAccountIdentifier")
+var iW8LC = n("RemoteAccountIdentifierType")
+var ix1OA = n("RemoteOwnerAccount")
+var ivunP = n("ResourceNotFoundException")
+var i0a0b = n("ServiceQuotaExceededException")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iWWBQ = n("AcceptConnectionProposalRequest")
+var iqvFg = n("AcceptConnectionProposalResponse")
+var iSPe5 = n("CreateConnectionRequest")
+var iMAsX = n("CreateConnectionResponse")
+var iVqCG = n("DeleteConnectionRequest")
+var iyGD7 = n("DeleteConnectionResponse")
+var iYPgc = n("DescribeConnectionProposalRequest")
+var ig2w4 = n("DescribeConnectionProposalResponse")
+var iKx5P = n("GetConnectionRequest")
+var iLxZc = n("GetConnectionResponse")
+var i2a79 = n("GetEnvironmentRequest")
+var iPjle = n("GetEnvironmentResponse")
+var imZ5t = n("ListAttachPointsRequest")
+var i6LzK = n("ListAttachPointsResponse")
+var i6NeS = n("ListConnectionsRequest")
+var ioxIh = n("ListConnectionsResponse")
+var inBNF = n("ListEnvironmentsRequest")
+var iIC2g = n("ListEnvironmentsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i2upC = n("UpdateConnectionRequest")
+var ipM0v = n("UpdateConnectionResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&seVOu)
+var mkgeP = l(&s2Vw2, &ssGkI)
+var mI7TX = l(&sCrM4, &sG0xS, &sXtHZ)
+var mGMCX = l(&sfZDT)
+var mHPr3 = l(&sklwk)
+var mjBUH = l(&spisz)
+var mEb5s = l(&snivE, &sgVWM)
+var mjTBm = lh(&hjTBm, &sFQNb, &sx6J9, &sjixG, &s2ZOE, &s7oiL, &sMG1l, &sAsOv, &skDfC, &sv0pe, &sroUT, &sdIU0, &sqDp5, &s1YVk, &sWiWc, &sJiwf)
+var mJCVz = l(&sx97m, &sac4Q, &sYaPj, &s7E2x, &spZFs, &sNIFZ, &sJioI, &sQ9Zo)
+var mvoVH = l(&sQqFu)
+var mOh3w = lh(&hOh3w, &soIOG, &sLrtQ, &sJJST, &sS25x, &sKsAH, &sucNK, &sGIqh, &sHsrT, &smz8N, &sITK5, &sXaVQ, &sCckf)
+var mPFhA = l(&sNuIw, &sle5T, &slADN, &sFzOh, &ss2Fl, &svFGf, &sXwQv, &sKj6d)
+var m1XVE = l(&sjMht)
+var mLGkq = l(&sgCyW, &s3Ojp, &sH63m)
+var mbW1C = l(&sm1DE)
+var m6Whq = l(&s3RI3)
+var mmxCn = l(&sRFqI)
+var mDMMn = l(&s3y9c, &siZS6)
+var mM5jB = l(&ssmfS)
+var mW8LC = l(&sR9ev, &sLz5D)
+var mvunP = l(&szfzD)
+var m0a0b = l(&sqpX5)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b)
+var mWWBQ = l(&sqJqV, &smHqG, &sdTYF, &s4cCs, &sMrK1)
+var mqvFg = l(&stPGC)
+var mSPe5 = l(&srIAb, &saBdx, &sMkfL, &sYpgQ, &sGpqU, &spP2r, &sdXDN)
+var mMAsX = l(&sxota)
+var mVqCG = l(&s02C0, &s72ZB)
+var myGD7 = l(&s8LlR)
+var mYPgc = l(&shDBd)
+var mg2w4 = l(&sgzl3, &swnvu, &sgS1M, &sAGQc)
+var mKx5P = l(&sdFR5)
+var mLxZc = l(&sxKkM)
+var m2a79 = l(&snVbo)
+var mPjle = l(&spN1J)
+var mmZ5t = l(&sL4yq, &sRxBg, &s9AMj)
+var m6LzK = l(&spkyF, &sH9z3)
+var m6NeS = l(&s2xrf, &su8Vv, &speyh, &sdVSI, &s8MF7, &sTGe9)
+var moxIh = l(&ssxRU, &sLZBx)
+var mnBNF = l(&sOd5S, &sZV8U, &s2xcU, &s8soT)
+var mIC2g = l(&soAlg, &s9qHO)
+var mhTxW = l(&s7hRG)
+var mafXZ = l(&sHWdi)
+var mHpCO = l(&slf6x, &sTwZT)
+var mHL0K = l(&sAU1C, &s38Ee)
+var m2upC = l(&sYJAd, &smQVs, &s7zMN, &s9cZ5)
+var mpM0v = l(&sG3Yq)
+
+var hjTBm = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 1, 10, 0, 15, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 12, 11, 7, 5, 14,
 	3, 4, 9, 0, 13, 0, 0, 0,
 }}
-var hConnectionSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hOh3w = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 1, 10, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 12, 11, 7, 5, 0,
 	3, 4, 9, 0, 0, 0, 0, 0,
 }}
 
-var sAcceptConnectionProposal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptConnectionProposal, Type: smithy.ShapeTypeOperation, Ext: &eAcceptConnectionProposal})
-var sCreateConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnection, Type: smithy.ShapeTypeOperation, Ext: &eCreateConnection})
-var sDeleteConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnection, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConnection})
-var sDescribeConnectionProposal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeConnectionProposal, Type: smithy.ShapeTypeOperation, Ext: &eDescribeConnectionProposal})
-var sGetConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnection, Type: smithy.ShapeTypeOperation, Ext: &eGetConnection})
-var sGetEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironment, Type: smithy.ShapeTypeOperation, Ext: &eGetEnvironment})
-var sListAttachPoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttachPoints, Type: smithy.ShapeTypeOperation, Ext: &eListAttachPoints})
-var sListConnections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnections, Type: smithy.ShapeTypeOperation, Ext: &eListConnections})
-var sListEnvironments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironments, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironments})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConnection, Type: smithy.ShapeTypeOperation, Ext: &eUpdateConnection})
-var s_Interconnect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Interconnect, Type: smithy.ShapeTypeService, Ext: &e_Interconnect})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_ActivationKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivationKey, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_ActivationKey})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var sAttachPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachPoint, Members: &mAttachPoint, Type: smithy.ShapeTypeUnion, Ext: &eAttachPoint})
-var sAttachPoint_directConnectGateway = smithy.NewStaticSchema(smithy.StaticSchema{Member: "directConnectGateway", ID: &i_DirectConnectGatewayAttachPoint, Type: smithy.ShapeTypeString, Ext: &eAttachPoint_directConnectGateway})
-var sAttachPoint_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eAttachPoint_arn})
-var sAttachPointDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachPointDescriptor, Members: &mAttachPointDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eAttachPointDescriptor})
-var sAttachPointDescriptor_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iAttachPointType, Members: &mAttachPointType, Type: smithy.ShapeTypeEnum, Ext: &eAttachPointDescriptor_type})
-var sAttachPointDescriptor_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAttachPointDescriptor_identifier})
-var sAttachPointDescriptor_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAttachPointDescriptor_name})
-var s_AttachPointDescriptorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttachPointDescriptorList, Members: &m_AttachPointDescriptorList, Type: smithy.ShapeTypeList, Ext: &e_AttachPointDescriptorList})
-var s_AttachPointDescriptorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttachPointDescriptor, Members: &mAttachPointDescriptor, Type: smithy.ShapeTypeStructure, Ext: &e_AttachPointDescriptorList_member})
-var sAttachPointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachPointType, Members: &mAttachPointType, Type: smithy.ShapeTypeEnum, Ext: &eAttachPointType})
-var sAttachPointType_DirectConnectGateway = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectConnectGateway", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttachPointType_DirectConnectGateway})
-var s_BandwidthList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BandwidthList, Members: &m_BandwidthList, Type: smithy.ShapeTypeList, Ext: &e_BandwidthList})
-var s_BandwidthList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ConnectionBandwidth, Type: smithy.ShapeTypeString, Ext: &e_BandwidthList_member})
-var sBandwidths = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBandwidths, Members: &mBandwidths, Type: smithy.ShapeTypeStructure, Ext: &eBandwidths})
-var sBandwidths_available = smithy.NewStaticSchema(smithy.StaticSchema{Member: "available", ID: &i_BandwidthList, Members: &m_BandwidthList, Type: smithy.ShapeTypeList, Ext: &eBandwidths_available})
-var sBandwidths_supported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supported", ID: &i_BandwidthList, Members: &m_BandwidthList, Type: smithy.ShapeTypeList, Ext: &eBandwidths_supported})
-var s_BillingTier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BillingTier, Type: smithy.ShapeTypeInteger, Ext: &e_BillingTier})
-var s_CloudServiceProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudServiceProvider, Type: smithy.ShapeTypeString, Ext: &e_CloudServiceProvider})
-var sConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnection, Members: &mConnection, Type: smithy.ShapeTypeStructure, Ext: &eConnection})
-var sConnection_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ConnectionId, Type: smithy.ShapeTypeString, Ext: &eConnection_id})
-var sConnection_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eConnection_arn})
-var sConnection_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ConnectionDescription, Type: smithy.ShapeTypeString, Ext: &eConnection_description})
-var sConnection_bandwidth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidth", ID: &i_ConnectionBandwidth, Type: smithy.ShapeTypeString, Ext: &eConnection_bandwidth})
-var sConnection_attachPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachPoint", ID: &iAttachPoint, Members: &mAttachPoint, Type: smithy.ShapeTypeUnion, Ext: &eConnection_attachPoint})
-var sConnection_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eConnection_environmentId})
-var sConnection_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &iProvider, Members: &mProvider, Type: smithy.ShapeTypeUnion, Ext: &eConnection_provider})
-var sConnection_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_Location, Type: smithy.ShapeTypeString, Ext: &eConnection_location})
-var sConnection_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_ProductType, Type: smithy.ShapeTypeString, Ext: &eConnection_type})
-var sConnection_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iConnectionState, Members: &mConnectionState, Type: smithy.ShapeTypeEnum, Ext: &eConnection_state})
-var sConnection_sharedId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharedId", ID: &i_ConnectionSharedId, Type: smithy.ShapeTypeString, Ext: &eConnection_sharedId})
-var sConnection_billingTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingTier", ID: &i_BillingTier, Type: smithy.ShapeTypeInteger, Ext: &eConnection_billingTier})
-var sConnection_ownerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerAccount", ID: &i_OwnerAccountId, Type: smithy.ShapeTypeString, Ext: &eConnection_ownerAccount})
-var sConnection_activationKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activationKey", ID: &i_ActivationKey, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eConnection_activationKey})
-var sConnection_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eConnection_tags})
-var s_ConnectionBandwidth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionBandwidth, Type: smithy.ShapeTypeString, Ext: &e_ConnectionBandwidth})
-var s_ConnectionDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionDescription, Type: smithy.ShapeTypeString, Ext: &e_ConnectionDescription})
-var s_ConnectionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionId, Type: smithy.ShapeTypeString, Ext: &e_ConnectionId})
-var s_ConnectionSharedId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionSharedId, Type: smithy.ShapeTypeString, Ext: &e_ConnectionSharedId})
-var sConnectionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionState, Members: &mConnectionState, Type: smithy.ShapeTypeEnum, Ext: &eConnectionState})
-var sConnectionState_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionState_AVAILABLE})
-var sConnectionState_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionState_REQUESTED})
-var sConnectionState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionState_PENDING})
-var sConnectionState_DOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionState_DOWN})
-var sConnectionState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionState_DELETING})
-var sConnectionState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionState_DELETED})
-var sConnectionState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionState_FAILED})
-var sConnectionState_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionState_UPDATING})
-var s_ConnectionSummariesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionSummariesList, Members: &m_ConnectionSummariesList, Type: smithy.ShapeTypeList, Ext: &e_ConnectionSummariesList})
-var s_ConnectionSummariesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConnectionSummary, Members: &mConnectionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ConnectionSummariesList_member})
-var sConnectionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionSummary, Members: &mConnectionSummary, Type: smithy.ShapeTypeStructure, Ext: &eConnectionSummary})
-var sConnectionSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ConnectionId, Type: smithy.ShapeTypeString, Ext: &eConnectionSummary_id})
-var sConnectionSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eConnectionSummary_arn})
-var sConnectionSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ConnectionDescription, Type: smithy.ShapeTypeString, Ext: &eConnectionSummary_description})
-var sConnectionSummary_bandwidth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidth", ID: &i_ConnectionBandwidth, Type: smithy.ShapeTypeString, Ext: &eConnectionSummary_bandwidth})
-var sConnectionSummary_attachPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachPoint", ID: &iAttachPoint, Members: &mAttachPoint, Type: smithy.ShapeTypeUnion, Ext: &eConnectionSummary_attachPoint})
-var sConnectionSummary_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eConnectionSummary_environmentId})
-var sConnectionSummary_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &iProvider, Members: &mProvider, Type: smithy.ShapeTypeUnion, Ext: &eConnectionSummary_provider})
-var sConnectionSummary_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_Location, Type: smithy.ShapeTypeString, Ext: &eConnectionSummary_location})
-var sConnectionSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_ProductType, Type: smithy.ShapeTypeString, Ext: &eConnectionSummary_type})
-var sConnectionSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iConnectionState, Members: &mConnectionState, Type: smithy.ShapeTypeEnum, Ext: &eConnectionSummary_state})
-var sConnectionSummary_sharedId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharedId", ID: &i_ConnectionSharedId, Type: smithy.ShapeTypeString, Ext: &eConnectionSummary_sharedId})
-var sConnectionSummary_billingTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingTier", ID: &i_BillingTier, Type: smithy.ShapeTypeInteger, Ext: &eConnectionSummary_billingTier})
-var s_DirectConnectGatewayAttachPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectConnectGatewayAttachPoint, Type: smithy.ShapeTypeString, Ext: &e_DirectConnectGatewayAttachPoint})
-var sEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eEnvironment})
-var sEnvironment_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &iProvider, Members: &mProvider, Type: smithy.ShapeTypeUnion, Ext: &eEnvironment_provider})
-var sEnvironment_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_Location, Type: smithy.ShapeTypeString, Ext: &eEnvironment_location})
-var sEnvironment_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eEnvironment_environmentId})
-var sEnvironment_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iEnvironmentState, Members: &mEnvironmentState, Type: smithy.ShapeTypeEnum, Ext: &eEnvironment_state})
-var sEnvironment_bandwidths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidths", ID: &iBandwidths, Members: &mBandwidths, Type: smithy.ShapeTypeStructure, Ext: &eEnvironment_bandwidths})
-var sEnvironment_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_ProductType, Type: smithy.ShapeTypeString, Ext: &eEnvironment_type})
-var sEnvironment_activationPageUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activationPageUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnvironment_activationPageUrl})
-var sEnvironment_remoteIdentifierType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteIdentifierType", ID: &iRemoteAccountIdentifierType, Members: &mRemoteAccountIdentifierType, Type: smithy.ShapeTypeEnum, Ext: &eEnvironment_remoteIdentifierType})
-var s_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentId})
-var s_EnvironmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentList, Members: &m_EnvironmentList, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentList})
-var s_EnvironmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentList_member})
-var sEnvironmentState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentState, Members: &mEnvironmentState, Type: smithy.ShapeTypeEnum, Ext: &eEnvironmentState})
-var sEnvironmentState_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentState_AVAILABLE})
-var sEnvironmentState_LIMITED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIMITED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentState_LIMITED})
-var sEnvironmentState_UNAVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNAVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentState_UNAVAILABLE})
-var sInterconnectClientException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInterconnectClientException, Members: &mInterconnectClientException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInterconnectClientException})
-var sInterconnectClientException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInterconnectClientException_message})
-var sInterconnectServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInterconnectServerException, Members: &mInterconnectServerException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInterconnectServerException})
-var sInterconnectServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInterconnectServerException_message})
-var sInterconnectValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInterconnectValidationException, Members: &mInterconnectValidationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInterconnectValidationException})
-var sInterconnectValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInterconnectValidationException_message})
-var s_LastMileProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastMileProvider, Type: smithy.ShapeTypeString, Ext: &e_LastMileProvider})
-var s_Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Location, Type: smithy.ShapeTypeString, Ext: &e_Location})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OwnerAccountId, Type: smithy.ShapeTypeString, Ext: &e_OwnerAccountId})
-var s_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductType, Type: smithy.ShapeTypeString, Ext: &e_ProductType})
-var sProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvider, Members: &mProvider, Type: smithy.ShapeTypeUnion, Ext: &eProvider})
-var sProvider_cloudServiceProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudServiceProvider", ID: &i_CloudServiceProvider, Type: smithy.ShapeTypeString, Ext: &eProvider_cloudServiceProvider})
-var sProvider_lastMileProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastMileProvider", ID: &i_LastMileProvider, Type: smithy.ShapeTypeString, Ext: &eProvider_lastMileProvider})
-var sRemoteAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoteAccountIdentifier, Members: &mRemoteAccountIdentifier, Type: smithy.ShapeTypeUnion, Ext: &eRemoteAccountIdentifier})
-var sRemoteAccountIdentifier_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_RemoteOwnerAccount, Type: smithy.ShapeTypeString, Ext: &eRemoteAccountIdentifier_identifier})
-var sRemoteAccountIdentifierType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoteAccountIdentifierType, Members: &mRemoteAccountIdentifierType, Type: smithy.ShapeTypeEnum, Ext: &eRemoteAccountIdentifierType})
-var sRemoteAccountIdentifierType_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRemoteAccountIdentifierType_ACCOUNT})
-var sRemoteAccountIdentifierType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRemoteAccountIdentifierType_EMAIL})
-var s_RemoteOwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RemoteOwnerAccount, Type: smithy.ShapeTypeString, Ext: &e_RemoteOwnerAccount})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sAcceptConnectionProposalRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptConnectionProposalRequest, Members: &mAcceptConnectionProposalRequest, Type: smithy.ShapeTypeStructure, Ext: &eAcceptConnectionProposalRequest})
-var sAcceptConnectionProposalRequest_attachPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachPoint", ID: &iAttachPoint, Members: &mAttachPoint, Type: smithy.ShapeTypeUnion, Ext: &eAcceptConnectionProposalRequest_attachPoint})
-var sAcceptConnectionProposalRequest_activationKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activationKey", ID: &i_ActivationKey, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eAcceptConnectionProposalRequest_activationKey})
-var sAcceptConnectionProposalRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ConnectionDescription, Type: smithy.ShapeTypeString, Ext: &eAcceptConnectionProposalRequest_description})
-var sAcceptConnectionProposalRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eAcceptConnectionProposalRequest_tags})
-var sAcceptConnectionProposalRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAcceptConnectionProposalRequest_clientToken})
-var sAcceptConnectionProposalResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptConnectionProposalResponse, Members: &mAcceptConnectionProposalResponse, Type: smithy.ShapeTypeStructure, Ext: &eAcceptConnectionProposalResponse})
-var sAcceptConnectionProposalResponse_connection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connection", ID: &iConnection, Members: &mConnection, Type: smithy.ShapeTypeStructure, Ext: &eAcceptConnectionProposalResponse_connection})
-var sCreateConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnectionRequest, Members: &mCreateConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectionRequest})
-var sCreateConnectionRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ConnectionDescription, Type: smithy.ShapeTypeString, Ext: &eCreateConnectionRequest_description})
-var sCreateConnectionRequest_bandwidth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidth", ID: &i_ConnectionBandwidth, Type: smithy.ShapeTypeString, Ext: &eCreateConnectionRequest_bandwidth})
-var sCreateConnectionRequest_attachPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachPoint", ID: &iAttachPoint, Members: &mAttachPoint, Type: smithy.ShapeTypeUnion, Ext: &eCreateConnectionRequest_attachPoint})
-var sCreateConnectionRequest_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eCreateConnectionRequest_environmentId})
-var sCreateConnectionRequest_remoteAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteAccount", ID: &iRemoteAccountIdentifier, Members: &mRemoteAccountIdentifier, Type: smithy.ShapeTypeUnion, Ext: &eCreateConnectionRequest_remoteAccount})
-var sCreateConnectionRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateConnectionRequest_tags})
-var sCreateConnectionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateConnectionRequest_clientToken})
-var sCreateConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnectionResponse, Members: &mCreateConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectionResponse})
-var sCreateConnectionResponse_connection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connection", ID: &iConnection, Members: &mConnection, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectionResponse_connection})
-var sDeleteConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectionRequest, Members: &mDeleteConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectionRequest})
-var sDeleteConnectionRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ConnectionId, Type: smithy.ShapeTypeString, Ext: &eDeleteConnectionRequest_identifier})
-var sDeleteConnectionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteConnectionRequest_clientToken})
-var sDeleteConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectionResponse, Members: &mDeleteConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectionResponse})
-var sDeleteConnectionResponse_connection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connection", ID: &iConnection, Members: &mConnection, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectionResponse_connection})
-var sDescribeConnectionProposalRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeConnectionProposalRequest, Members: &mDescribeConnectionProposalRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeConnectionProposalRequest})
-var sDescribeConnectionProposalRequest_activationKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activationKey", ID: &i_ActivationKey, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eDescribeConnectionProposalRequest_activationKey})
-var sDescribeConnectionProposalResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeConnectionProposalResponse, Members: &mDescribeConnectionProposalResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeConnectionProposalResponse})
-var sDescribeConnectionProposalResponse_bandwidth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidth", ID: &i_ConnectionBandwidth, Type: smithy.ShapeTypeString, Ext: &eDescribeConnectionProposalResponse_bandwidth})
-var sDescribeConnectionProposalResponse_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eDescribeConnectionProposalResponse_environmentId})
-var sDescribeConnectionProposalResponse_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &iProvider, Members: &mProvider, Type: smithy.ShapeTypeUnion, Ext: &eDescribeConnectionProposalResponse_provider})
-var sDescribeConnectionProposalResponse_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_Location, Type: smithy.ShapeTypeString, Ext: &eDescribeConnectionProposalResponse_location})
-var sGetConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectionRequest, Members: &mGetConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectionRequest})
-var sGetConnectionRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ConnectionId, Type: smithy.ShapeTypeString, Ext: &eGetConnectionRequest_identifier})
-var sGetConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectionResponse, Members: &mGetConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectionResponse})
-var sGetConnectionResponse_connection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connection", ID: &iConnection, Members: &mConnection, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectionResponse_connection})
-var sGetEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentRequest, Members: &mGetEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentRequest})
-var sGetEnvironmentRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentRequest_id})
-var sGetEnvironmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentResponse, Members: &mGetEnvironmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentResponse})
-var sGetEnvironmentResponse_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentResponse_environment})
-var sListAttachPointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttachPointsRequest, Members: &mListAttachPointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAttachPointsRequest})
-var sListAttachPointsRequest_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eListAttachPointsRequest_environmentId})
-var sListAttachPointsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAttachPointsRequest_maxResults})
-var sListAttachPointsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAttachPointsRequest_nextToken})
-var sListAttachPointsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttachPointsResponse, Members: &mListAttachPointsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAttachPointsResponse})
-var sListAttachPointsResponse_attachPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachPoints", ID: &i_AttachPointDescriptorList, Members: &m_AttachPointDescriptorList, Type: smithy.ShapeTypeList, Ext: &eListAttachPointsResponse_attachPoints})
-var sListAttachPointsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAttachPointsResponse_nextToken})
-var sListConnectionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnectionsRequest, Members: &mListConnectionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListConnectionsRequest})
-var sListConnectionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListConnectionsRequest_maxResults})
-var sListConnectionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListConnectionsRequest_nextToken})
-var sListConnectionsRequest_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iConnectionState, Members: &mConnectionState, Type: smithy.ShapeTypeEnum, Ext: &eListConnectionsRequest_state})
-var sListConnectionsRequest_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eListConnectionsRequest_environmentId})
-var sListConnectionsRequest_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &iProvider, Members: &mProvider, Type: smithy.ShapeTypeUnion, Ext: &eListConnectionsRequest_provider})
-var sListConnectionsRequest_attachPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachPoint", ID: &iAttachPoint, Members: &mAttachPoint, Type: smithy.ShapeTypeUnion, Ext: &eListConnectionsRequest_attachPoint})
-var sListConnectionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnectionsResponse, Members: &mListConnectionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListConnectionsResponse})
-var sListConnectionsResponse_connections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connections", ID: &i_ConnectionSummariesList, Members: &m_ConnectionSummariesList, Type: smithy.ShapeTypeList, Ext: &eListConnectionsResponse_connections})
-var sListConnectionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListConnectionsResponse_nextToken})
-var sListEnvironmentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentsRequest, Members: &mListEnvironmentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentsRequest})
-var sListEnvironmentsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEnvironmentsRequest_maxResults})
-var sListEnvironmentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsRequest_nextToken})
-var sListEnvironmentsRequest_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &iProvider, Members: &mProvider, Type: smithy.ShapeTypeUnion, Ext: &eListEnvironmentsRequest_provider})
-var sListEnvironmentsRequest_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_Location, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsRequest_location})
-var sListEnvironmentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentsResponse, Members: &mListEnvironmentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentsResponse})
-var sListEnvironmentsResponse_environments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environments", ID: &i_EnvironmentList, Members: &m_EnvironmentList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentsResponse_environments})
-var sListEnvironmentsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_arn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_arn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_arn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConnectionRequest, Members: &mUpdateConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConnectionRequest})
-var sUpdateConnectionRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ConnectionId, Type: smithy.ShapeTypeString, Ext: &eUpdateConnectionRequest_identifier})
-var sUpdateConnectionRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ConnectionDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateConnectionRequest_description})
-var sUpdateConnectionRequest_bandwidth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidth", ID: &i_ConnectionBandwidth, Type: smithy.ShapeTypeString, Ext: &eUpdateConnectionRequest_bandwidth})
-var sUpdateConnectionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateConnectionRequest_clientToken})
-var sUpdateConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConnectionResponse, Members: &mUpdateConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConnectionResponse})
-var sUpdateConnectionResponse_connection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connection", ID: &iConnection, Members: &mConnection, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConnectionResponse_connection})
-
-var AcceptConnectionProposal = &sAcceptConnectionProposal
-
-var CreateConnection = &sCreateConnection
-
-var DeleteConnection = &sDeleteConnection
-
-var DescribeConnectionProposal = &sDescribeConnectionProposal
-
-var GetConnection = &sGetConnection
-
-var GetEnvironment = &sGetEnvironment
-
-var ListAttachPoints = &sListAttachPoints
-
-var ListConnections = &sListConnections
-
-var ListEnvironments = &sListEnvironments
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateConnection = &sUpdateConnection
-
-var _Interconnect = &s_Interconnect
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _ActivationKey = &s_ActivationKey
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var AttachPoint = &sAttachPoint
-var AttachPoint_directConnectGateway = &sAttachPoint_directConnectGateway
-var AttachPoint_arn = &sAttachPoint_arn
-
-var AttachPointDescriptor = &sAttachPointDescriptor
-var AttachPointDescriptor_type = &sAttachPointDescriptor_type
-var AttachPointDescriptor_identifier = &sAttachPointDescriptor_identifier
-var AttachPointDescriptor_name = &sAttachPointDescriptor_name
-
-var _AttachPointDescriptorList = &s_AttachPointDescriptorList
-var _AttachPointDescriptorList_member = &s_AttachPointDescriptorList_member
-
-var AttachPointType = &sAttachPointType
-var AttachPointType_DirectConnectGateway = &sAttachPointType_DirectConnectGateway
-
-var _BandwidthList = &s_BandwidthList
-var _BandwidthList_member = &s_BandwidthList_member
-
-var Bandwidths = &sBandwidths
-var Bandwidths_available = &sBandwidths_available
-var Bandwidths_supported = &sBandwidths_supported
-
-var _BillingTier = &s_BillingTier
-
-var _CloudServiceProvider = &s_CloudServiceProvider
-
-var Connection = &sConnection
-var Connection_id = &sConnection_id
-var Connection_arn = &sConnection_arn
-var Connection_description = &sConnection_description
-var Connection_bandwidth = &sConnection_bandwidth
-var Connection_attachPoint = &sConnection_attachPoint
-var Connection_environmentId = &sConnection_environmentId
-var Connection_provider = &sConnection_provider
-var Connection_location = &sConnection_location
-var Connection_type = &sConnection_type
-var Connection_state = &sConnection_state
-var Connection_sharedId = &sConnection_sharedId
-var Connection_billingTier = &sConnection_billingTier
-var Connection_ownerAccount = &sConnection_ownerAccount
-var Connection_activationKey = &sConnection_activationKey
-var Connection_tags = &sConnection_tags
-
-var _ConnectionBandwidth = &s_ConnectionBandwidth
-
-var _ConnectionDescription = &s_ConnectionDescription
-
-var _ConnectionId = &s_ConnectionId
-
-var _ConnectionSharedId = &s_ConnectionSharedId
-
-var ConnectionState = &sConnectionState
-var ConnectionState_AVAILABLE = &sConnectionState_AVAILABLE
-var ConnectionState_REQUESTED = &sConnectionState_REQUESTED
-var ConnectionState_PENDING = &sConnectionState_PENDING
-var ConnectionState_DOWN = &sConnectionState_DOWN
-var ConnectionState_DELETING = &sConnectionState_DELETING
-var ConnectionState_DELETED = &sConnectionState_DELETED
-var ConnectionState_FAILED = &sConnectionState_FAILED
-var ConnectionState_UPDATING = &sConnectionState_UPDATING
-
-var _ConnectionSummariesList = &s_ConnectionSummariesList
-var _ConnectionSummariesList_member = &s_ConnectionSummariesList_member
-
-var ConnectionSummary = &sConnectionSummary
-var ConnectionSummary_id = &sConnectionSummary_id
-var ConnectionSummary_arn = &sConnectionSummary_arn
-var ConnectionSummary_description = &sConnectionSummary_description
-var ConnectionSummary_bandwidth = &sConnectionSummary_bandwidth
-var ConnectionSummary_attachPoint = &sConnectionSummary_attachPoint
-var ConnectionSummary_environmentId = &sConnectionSummary_environmentId
-var ConnectionSummary_provider = &sConnectionSummary_provider
-var ConnectionSummary_location = &sConnectionSummary_location
-var ConnectionSummary_type = &sConnectionSummary_type
-var ConnectionSummary_state = &sConnectionSummary_state
-var ConnectionSummary_sharedId = &sConnectionSummary_sharedId
-var ConnectionSummary_billingTier = &sConnectionSummary_billingTier
-
-var _DirectConnectGatewayAttachPoint = &s_DirectConnectGatewayAttachPoint
-
-var Environment = &sEnvironment
-var Environment_provider = &sEnvironment_provider
-var Environment_location = &sEnvironment_location
-var Environment_environmentId = &sEnvironment_environmentId
-var Environment_state = &sEnvironment_state
-var Environment_bandwidths = &sEnvironment_bandwidths
-var Environment_type = &sEnvironment_type
-var Environment_activationPageUrl = &sEnvironment_activationPageUrl
-var Environment_remoteIdentifierType = &sEnvironment_remoteIdentifierType
-
-var _EnvironmentId = &s_EnvironmentId
-
-var _EnvironmentList = &s_EnvironmentList
-var _EnvironmentList_member = &s_EnvironmentList_member
-
-var EnvironmentState = &sEnvironmentState
-var EnvironmentState_AVAILABLE = &sEnvironmentState_AVAILABLE
-var EnvironmentState_LIMITED = &sEnvironmentState_LIMITED
-var EnvironmentState_UNAVAILABLE = &sEnvironmentState_UNAVAILABLE
-
-var InterconnectClientException = &sInterconnectClientException
-var InterconnectClientException_message = &sInterconnectClientException_message
-
-var InterconnectServerException = &sInterconnectServerException
-var InterconnectServerException_message = &sInterconnectServerException_message
-
-var InterconnectValidationException = &sInterconnectValidationException
-var InterconnectValidationException_message = &sInterconnectValidationException_message
-
-var _LastMileProvider = &s_LastMileProvider
-
-var _Location = &s_Location
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var _OwnerAccountId = &s_OwnerAccountId
-
-var _ProductType = &s_ProductType
-
-var Provider = &sProvider
-var Provider_cloudServiceProvider = &sProvider_cloudServiceProvider
-var Provider_lastMileProvider = &sProvider_lastMileProvider
-
-var RemoteAccountIdentifier = &sRemoteAccountIdentifier
-var RemoteAccountIdentifier_identifier = &sRemoteAccountIdentifier_identifier
-
-var RemoteAccountIdentifierType = &sRemoteAccountIdentifierType
-var RemoteAccountIdentifierType_ACCOUNT = &sRemoteAccountIdentifierType_ACCOUNT
-var RemoteAccountIdentifierType_EMAIL = &sRemoteAccountIdentifierType_EMAIL
-
-var _RemoteOwnerAccount = &s_RemoteOwnerAccount
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var AcceptConnectionProposalRequest = &sAcceptConnectionProposalRequest
-var AcceptConnectionProposalRequest_attachPoint = &sAcceptConnectionProposalRequest_attachPoint
-var AcceptConnectionProposalRequest_activationKey = &sAcceptConnectionProposalRequest_activationKey
-var AcceptConnectionProposalRequest_description = &sAcceptConnectionProposalRequest_description
-var AcceptConnectionProposalRequest_tags = &sAcceptConnectionProposalRequest_tags
-var AcceptConnectionProposalRequest_clientToken = &sAcceptConnectionProposalRequest_clientToken
-
-var AcceptConnectionProposalResponse = &sAcceptConnectionProposalResponse
-var AcceptConnectionProposalResponse_connection = &sAcceptConnectionProposalResponse_connection
-
-var CreateConnectionRequest = &sCreateConnectionRequest
-var CreateConnectionRequest_description = &sCreateConnectionRequest_description
-var CreateConnectionRequest_bandwidth = &sCreateConnectionRequest_bandwidth
-var CreateConnectionRequest_attachPoint = &sCreateConnectionRequest_attachPoint
-var CreateConnectionRequest_environmentId = &sCreateConnectionRequest_environmentId
-var CreateConnectionRequest_remoteAccount = &sCreateConnectionRequest_remoteAccount
-var CreateConnectionRequest_tags = &sCreateConnectionRequest_tags
-var CreateConnectionRequest_clientToken = &sCreateConnectionRequest_clientToken
-
-var CreateConnectionResponse = &sCreateConnectionResponse
-var CreateConnectionResponse_connection = &sCreateConnectionResponse_connection
-
-var DeleteConnectionRequest = &sDeleteConnectionRequest
-var DeleteConnectionRequest_identifier = &sDeleteConnectionRequest_identifier
-var DeleteConnectionRequest_clientToken = &sDeleteConnectionRequest_clientToken
-
-var DeleteConnectionResponse = &sDeleteConnectionResponse
-var DeleteConnectionResponse_connection = &sDeleteConnectionResponse_connection
-
-var DescribeConnectionProposalRequest = &sDescribeConnectionProposalRequest
-var DescribeConnectionProposalRequest_activationKey = &sDescribeConnectionProposalRequest_activationKey
-
-var DescribeConnectionProposalResponse = &sDescribeConnectionProposalResponse
-var DescribeConnectionProposalResponse_bandwidth = &sDescribeConnectionProposalResponse_bandwidth
-var DescribeConnectionProposalResponse_environmentId = &sDescribeConnectionProposalResponse_environmentId
-var DescribeConnectionProposalResponse_provider = &sDescribeConnectionProposalResponse_provider
-var DescribeConnectionProposalResponse_location = &sDescribeConnectionProposalResponse_location
-
-var GetConnectionRequest = &sGetConnectionRequest
-var GetConnectionRequest_identifier = &sGetConnectionRequest_identifier
-
-var GetConnectionResponse = &sGetConnectionResponse
-var GetConnectionResponse_connection = &sGetConnectionResponse_connection
-
-var GetEnvironmentRequest = &sGetEnvironmentRequest
-var GetEnvironmentRequest_id = &sGetEnvironmentRequest_id
-
-var GetEnvironmentResponse = &sGetEnvironmentResponse
-var GetEnvironmentResponse_environment = &sGetEnvironmentResponse_environment
-
-var ListAttachPointsRequest = &sListAttachPointsRequest
-var ListAttachPointsRequest_environmentId = &sListAttachPointsRequest_environmentId
-var ListAttachPointsRequest_maxResults = &sListAttachPointsRequest_maxResults
-var ListAttachPointsRequest_nextToken = &sListAttachPointsRequest_nextToken
-
-var ListAttachPointsResponse = &sListAttachPointsResponse
-var ListAttachPointsResponse_attachPoints = &sListAttachPointsResponse_attachPoints
-var ListAttachPointsResponse_nextToken = &sListAttachPointsResponse_nextToken
-
-var ListConnectionsRequest = &sListConnectionsRequest
-var ListConnectionsRequest_maxResults = &sListConnectionsRequest_maxResults
-var ListConnectionsRequest_nextToken = &sListConnectionsRequest_nextToken
-var ListConnectionsRequest_state = &sListConnectionsRequest_state
-var ListConnectionsRequest_environmentId = &sListConnectionsRequest_environmentId
-var ListConnectionsRequest_provider = &sListConnectionsRequest_provider
-var ListConnectionsRequest_attachPoint = &sListConnectionsRequest_attachPoint
-
-var ListConnectionsResponse = &sListConnectionsResponse
-var ListConnectionsResponse_connections = &sListConnectionsResponse_connections
-var ListConnectionsResponse_nextToken = &sListConnectionsResponse_nextToken
-
-var ListEnvironmentsRequest = &sListEnvironmentsRequest
-var ListEnvironmentsRequest_maxResults = &sListEnvironmentsRequest_maxResults
-var ListEnvironmentsRequest_nextToken = &sListEnvironmentsRequest_nextToken
-var ListEnvironmentsRequest_provider = &sListEnvironmentsRequest_provider
-var ListEnvironmentsRequest_location = &sListEnvironmentsRequest_location
-
-var ListEnvironmentsResponse = &sListEnvironmentsResponse
-var ListEnvironmentsResponse_environments = &sListEnvironmentsResponse_environments
-var ListEnvironmentsResponse_nextToken = &sListEnvironmentsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_arn = &sListTagsForResourceRequest_arn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_arn = &sTagResourceRequest_arn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_arn = &sUntagResourceRequest_arn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateConnectionRequest = &sUpdateConnectionRequest
-var UpdateConnectionRequest_identifier = &sUpdateConnectionRequest_identifier
-var UpdateConnectionRequest_description = &sUpdateConnectionRequest_description
-var UpdateConnectionRequest_bandwidth = &sUpdateConnectionRequest_bandwidth
-var UpdateConnectionRequest_clientToken = &sUpdateConnectionRequest_clientToken
-
-var UpdateConnectionResponse = &sUpdateConnectionResponse
-var UpdateConnectionResponse_connection = &sUpdateConnectionResponse_connection
-
-var Interconnect = &smithy.ServiceSchema{Schema: &s_Interconnect, Version: "2022-07-26"}
+var sdkkj = s(&idkkj, nil, nil, kO, &edkkj)
+var s0Ivg = s(&i0Ivg, nil, nil, kO, &e0Ivg)
+var sgA3c = s(&igA3c, nil, nil, kO, &egA3c)
+var sDiEl = s(&iDiEl, nil, nil, kO, &eDiEl)
+var sQGoK = s(&iQGoK, nil, nil, kO, &eQGoK)
+var s8Qmn = s(&i8Qmn, nil, nil, kO, &e8Qmn)
+var s9Cgu = s(&i9Cgu, nil, nil, kO, &e9Cgu)
+var sEZnD = s(&iEZnD, nil, nil, kO, &eEZnD)
+var snuhj = s(&inuhj, nil, nil, kO, &enuhj)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s6a4q = s(&i6a4q, nil, nil, kO, &e6a4q)
+var sGnJ1 = s(&iGnJ1, nil, nil, kV, &eGnJ1)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sdNiZ = s(&idNiZ, nil, &t2, ks, &edNiZ)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var skgeP = s(&ikgeP, &mkgeP, nil, kU, &ekgeP)
+var s2Vw2 = f("directConnectGateway", &iAV8f, nil, nil, ks, &e2Vw2)
+var ssGkI = f("arn", &i5dau, nil, nil, ks, &esGkI)
+var sI7TX = s(&iI7TX, &mI7TX, nil, kT, &eI7TX)
+var sCrM4 = f("type", &iHPr3, &mHPr3, nil, ke, &eCrM4)
+var sG0xS = f("identifier", &pString, nil, nil, ks, &eG0xS)
+var sXtHZ = f("name", &pString, nil, nil, ks, &eXtHZ)
+var sGMCX = s(&iGMCX, &mGMCX, nil, kL, &eGMCX)
+var sfZDT = f("member", &iI7TX, &mI7TX, nil, kT, &efZDT)
+var sHPr3 = s(&iHPr3, &mHPr3, nil, ke, &eHPr3)
+var sklwk = f("DirectConnectGateway", &pUnit, nil, nil, kT, &eklwk)
+var sjBUH = s(&ijBUH, &mjBUH, nil, kL, &ejBUH)
+var spisz = f("member", &ieBxK, nil, nil, ks, &episz)
+var sEb5s = s(&iEb5s, &mEb5s, nil, kT, &eEb5s)
+var snivE = f("available", &ijBUH, &mjBUH, nil, kL, &enivE)
+var sgVWM = f("supported", &ijBUH, &mjBUH, nil, kL, &egVWM)
+var sX7RK = s(&iX7RK, nil, nil, ki, &eX7RK)
+var sb0yx = s(&ib0yx, nil, nil, ks, &eb0yx)
+var sjTBm = s(&ijTBm, &mjTBm, nil, kT, &ejTBm)
+var sFQNb = f("id", &iNIDC, nil, nil, ks, &eFQNb)
+var sx6J9 = f("arn", &i5dau, nil, nil, ks, &ex6J9)
+var sjixG = f("description", &iRPK6, nil, nil, ks, &ejixG)
+var s2ZOE = f("bandwidth", &ieBxK, nil, nil, ks, &e2ZOE)
+var s7oiL = f("attachPoint", &ikgeP, &mkgeP, nil, kU, &e7oiL)
+var sMG1l = f("environmentId", &iRgdw, nil, nil, ks, &eMG1l)
+var sAsOv = f("provider", &iDMMn, &mDMMn, nil, kU, &eAsOv)
+var skDfC = f("location", &iL9j0, nil, nil, ks, &ekDfC)
+var sv0pe = f("type", &iJmMJ, nil, nil, ks, &ev0pe)
+var sroUT = f("state", &iJCVz, &mJCVz, nil, ke, &eroUT)
+var sdIU0 = f("sharedId", &i7xRf, nil, nil, ks, &edIU0)
+var sqDp5 = f("billingTier", &iX7RK, nil, nil, ki, &eqDp5)
+var s1YVk = f("ownerAccount", &iZPy0, nil, nil, ks, &e1YVk)
+var sWiWc = f("activationKey", &idNiZ, nil, &t3, ks, &eWiWc)
+var sJiwf = f("tags", &i3suJ, &m3suJ, nil, kM, &eJiwf)
+var seBxK = s(&ieBxK, nil, nil, ks, &eeBxK)
+var sRPK6 = s(&iRPK6, nil, nil, ks, &eRPK6)
+var sNIDC = s(&iNIDC, nil, nil, ks, &eNIDC)
+var s7xRf = s(&i7xRf, nil, nil, ks, &e7xRf)
+var sJCVz = s(&iJCVz, &mJCVz, nil, ke, &eJCVz)
+var sx97m = f("AVAILABLE", &pUnit, nil, nil, kT, &ex97m)
+var sac4Q = f("REQUESTED", &pUnit, nil, nil, kT, &eac4Q)
+var sYaPj = f("PENDING", &pUnit, nil, nil, kT, &eYaPj)
+var s7E2x = f("DOWN", &pUnit, nil, nil, kT, &e7E2x)
+var spZFs = f("DELETING", &pUnit, nil, nil, kT, &epZFs)
+var sNIFZ = f("DELETED", &pUnit, nil, nil, kT, &eNIFZ)
+var sJioI = f("FAILED", &pUnit, nil, nil, kT, &eJioI)
+var sQ9Zo = f("UPDATING", &pUnit, nil, nil, kT, &eQ9Zo)
+var svoVH = s(&ivoVH, &mvoVH, nil, kL, &evoVH)
+var sQqFu = f("member", &iOh3w, &mOh3w, nil, kT, &eQqFu)
+var sOh3w = s(&iOh3w, &mOh3w, nil, kT, &eOh3w)
+var soIOG = f("id", &iNIDC, nil, nil, ks, &eoIOG)
+var sLrtQ = f("arn", &i5dau, nil, nil, ks, &eLrtQ)
+var sJJST = f("description", &iRPK6, nil, nil, ks, &eJJST)
+var sS25x = f("bandwidth", &ieBxK, nil, nil, ks, &eS25x)
+var sKsAH = f("attachPoint", &ikgeP, &mkgeP, nil, kU, &eKsAH)
+var sucNK = f("environmentId", &iRgdw, nil, nil, ks, &eucNK)
+var sGIqh = f("provider", &iDMMn, &mDMMn, nil, kU, &eGIqh)
+var sHsrT = f("location", &iL9j0, nil, nil, ks, &eHsrT)
+var smz8N = f("type", &iJmMJ, nil, nil, ks, &emz8N)
+var sITK5 = f("state", &iJCVz, &mJCVz, nil, ke, &eITK5)
+var sXaVQ = f("sharedId", &i7xRf, nil, nil, ks, &eXaVQ)
+var sCckf = f("billingTier", &iX7RK, nil, nil, ki, &eCckf)
+var sAV8f = s(&iAV8f, nil, nil, ks, &eAV8f)
+var sPFhA = s(&iPFhA, &mPFhA, nil, kT, &ePFhA)
+var sNuIw = f("provider", &iDMMn, &mDMMn, nil, kU, &eNuIw)
+var sle5T = f("location", &iL9j0, nil, nil, ks, &ele5T)
+var slADN = f("environmentId", &iRgdw, nil, nil, ks, &elADN)
+var sFzOh = f("state", &iLGkq, &mLGkq, nil, ke, &eFzOh)
+var ss2Fl = f("bandwidths", &iEb5s, &mEb5s, nil, kT, &es2Fl)
+var svFGf = f("type", &iJmMJ, nil, nil, ks, &evFGf)
+var sXwQv = f("activationPageUrl", &pString, nil, nil, ks, &eXwQv)
+var sKj6d = f("remoteIdentifierType", &iW8LC, &mW8LC, nil, ke, &eKj6d)
+var sRgdw = s(&iRgdw, nil, nil, ks, &eRgdw)
+var s1XVE = s(&i1XVE, &m1XVE, nil, kL, &e1XVE)
+var sjMht = f("member", &iPFhA, &mPFhA, nil, kT, &ejMht)
+var sLGkq = s(&iLGkq, &mLGkq, nil, ke, &eLGkq)
+var sgCyW = f("AVAILABLE", &pUnit, nil, nil, kT, &egCyW)
+var s3Ojp = f("LIMITED", &pUnit, nil, nil, kT, &e3Ojp)
+var sH63m = f("UNAVAILABLE", &pUnit, nil, nil, kT, &eH63m)
+var sbW1C = s(&ibW1C, &mbW1C, &t4, kT, &ebW1C)
+var sm1DE = f("message", &pString, nil, nil, ks, &em1DE)
+var s6Whq = s(&i6Whq, &m6Whq, &t5, kT, &e6Whq)
+var s3RI3 = f("message", &pString, nil, nil, ks, &e3RI3)
+var smxCn = s(&imxCn, &mmxCn, &t4, kT, &emxCn)
+var sRFqI = f("message", &pString, nil, nil, ks, &eRFqI)
+var swOLa = s(&iwOLa, nil, nil, ks, &ewOLa)
+var sL9j0 = s(&iL9j0, nil, nil, ks, &eL9j0)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sZPy0 = s(&iZPy0, nil, nil, ks, &eZPy0)
+var sJmMJ = s(&iJmMJ, nil, nil, ks, &eJmMJ)
+var sDMMn = s(&iDMMn, &mDMMn, nil, kU, &eDMMn)
+var s3y9c = f("cloudServiceProvider", &ib0yx, nil, nil, ks, &e3y9c)
+var siZS6 = f("lastMileProvider", &iwOLa, nil, nil, ks, &eiZS6)
+var sM5jB = s(&iM5jB, &mM5jB, nil, kU, &eM5jB)
+var ssmfS = f("identifier", &ix1OA, nil, nil, ks, &esmfS)
+var sW8LC = s(&iW8LC, &mW8LC, nil, ke, &eW8LC)
+var sR9ev = f("ACCOUNT", &pUnit, nil, nil, kT, &eR9ev)
+var sLz5D = f("EMAIL", &pUnit, nil, nil, kT, &eLz5D)
+var sx1OA = s(&ix1OA, nil, nil, ks, &ex1OA)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var s0a0b = s(&i0a0b, &m0a0b, &t7, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sWWBQ = s(&iWWBQ, &mWWBQ, nil, kT, &eWWBQ)
+var sqJqV = f("attachPoint", &ikgeP, &mkgeP, nil, kU, &eqJqV)
+var smHqG = f("activationKey", &idNiZ, nil, &t3, ks, &emHqG)
+var sdTYF = f("description", &iRPK6, nil, nil, ks, &edTYF)
+var s4cCs = f("tags", &i3suJ, &m3suJ, nil, kM, &e4cCs)
+var sMrK1 = f("clientToken", &pString, nil, nil, ks, &eMrK1)
+var sqvFg = s(&iqvFg, &mqvFg, nil, kT, &eqvFg)
+var stPGC = f("connection", &ijTBm, &mjTBm, nil, kT, &etPGC)
+var sSPe5 = s(&iSPe5, &mSPe5, nil, kT, &eSPe5)
+var srIAb = f("description", &iRPK6, nil, nil, ks, &erIAb)
+var saBdx = f("bandwidth", &ieBxK, nil, nil, ks, &eaBdx)
+var sMkfL = f("attachPoint", &ikgeP, &mkgeP, nil, kU, &eMkfL)
+var sYpgQ = f("environmentId", &iRgdw, nil, nil, ks, &eYpgQ)
+var sGpqU = f("remoteAccount", &iM5jB, &mM5jB, nil, kU, &eGpqU)
+var spP2r = f("tags", &i3suJ, &m3suJ, nil, kM, &epP2r)
+var sdXDN = f("clientToken", &pString, nil, nil, ks, &edXDN)
+var sMAsX = s(&iMAsX, &mMAsX, nil, kT, &eMAsX)
+var sxota = f("connection", &ijTBm, &mjTBm, nil, kT, &exota)
+var sVqCG = s(&iVqCG, &mVqCG, nil, kT, &eVqCG)
+var s02C0 = f("identifier", &iNIDC, nil, nil, ks, &e02C0)
+var s72ZB = f("clientToken", &pString, nil, nil, ks, &e72ZB)
+var syGD7 = s(&iyGD7, &myGD7, nil, kT, &eyGD7)
+var s8LlR = f("connection", &ijTBm, &mjTBm, nil, kT, &e8LlR)
+var sYPgc = s(&iYPgc, &mYPgc, nil, kT, &eYPgc)
+var shDBd = f("activationKey", &idNiZ, nil, &t3, ks, &ehDBd)
+var sg2w4 = s(&ig2w4, &mg2w4, nil, kT, &eg2w4)
+var sgzl3 = f("bandwidth", &ieBxK, nil, nil, ks, &egzl3)
+var swnvu = f("environmentId", &iRgdw, nil, nil, ks, &ewnvu)
+var sgS1M = f("provider", &iDMMn, &mDMMn, nil, kU, &egS1M)
+var sAGQc = f("location", &iL9j0, nil, nil, ks, &eAGQc)
+var sKx5P = s(&iKx5P, &mKx5P, nil, kT, &eKx5P)
+var sdFR5 = f("identifier", &iNIDC, nil, nil, ks, &edFR5)
+var sLxZc = s(&iLxZc, &mLxZc, nil, kT, &eLxZc)
+var sxKkM = f("connection", &ijTBm, &mjTBm, nil, kT, &exKkM)
+var s2a79 = s(&i2a79, &m2a79, nil, kT, &e2a79)
+var snVbo = f("id", &iRgdw, nil, nil, ks, &enVbo)
+var sPjle = s(&iPjle, &mPjle, nil, kT, &ePjle)
+var spN1J = f("environment", &iPFhA, &mPFhA, nil, kT, &epN1J)
+var smZ5t = s(&imZ5t, &mmZ5t, nil, kT, &emZ5t)
+var sL4yq = f("environmentId", &iRgdw, nil, nil, ks, &eL4yq)
+var sRxBg = f("maxResults", &iXYwW, nil, nil, ki, &eRxBg)
+var s9AMj = f("nextToken", &iEW8R, nil, nil, ks, &e9AMj)
+var s6LzK = s(&i6LzK, &m6LzK, nil, kT, &e6LzK)
+var spkyF = f("attachPoints", &iGMCX, &mGMCX, nil, kL, &epkyF)
+var sH9z3 = f("nextToken", &iEW8R, nil, nil, ks, &eH9z3)
+var s6NeS = s(&i6NeS, &m6NeS, nil, kT, &e6NeS)
+var s2xrf = f("maxResults", &iXYwW, nil, nil, ki, &e2xrf)
+var su8Vv = f("nextToken", &iEW8R, nil, nil, ks, &eu8Vv)
+var speyh = f("state", &iJCVz, &mJCVz, nil, ke, &epeyh)
+var sdVSI = f("environmentId", &iRgdw, nil, nil, ks, &edVSI)
+var s8MF7 = f("provider", &iDMMn, &mDMMn, nil, kU, &e8MF7)
+var sTGe9 = f("attachPoint", &ikgeP, &mkgeP, nil, kU, &eTGe9)
+var soxIh = s(&ioxIh, &moxIh, nil, kT, &eoxIh)
+var ssxRU = f("connections", &ivoVH, &mvoVH, nil, kL, &esxRU)
+var sLZBx = f("nextToken", &iEW8R, nil, nil, ks, &eLZBx)
+var snBNF = s(&inBNF, &mnBNF, nil, kT, &enBNF)
+var sOd5S = f("maxResults", &iXYwW, nil, nil, ki, &eOd5S)
+var sZV8U = f("nextToken", &iEW8R, nil, nil, ks, &eZV8U)
+var s2xcU = f("provider", &iDMMn, &mDMMn, nil, kU, &e2xcU)
+var s8soT = f("location", &iL9j0, nil, nil, ks, &e8soT)
+var sIC2g = s(&iIC2g, &mIC2g, nil, kT, &eIC2g)
+var soAlg = f("environments", &i1XVE, &m1XVE, nil, kL, &eoAlg)
+var s9qHO = f("nextToken", &pString, nil, nil, ks, &e9qHO)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var s7hRG = f("arn", &i5dau, nil, nil, ks, &e7hRG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var slf6x = f("arn", &i5dau, nil, nil, ks, &elf6x)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sAU1C = f("arn", &i5dau, nil, nil, ks, &eAU1C)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s2upC = s(&i2upC, &m2upC, nil, kT, &e2upC)
+var sYJAd = f("identifier", &iNIDC, nil, nil, ks, &eYJAd)
+var smQVs = f("description", &iRPK6, nil, nil, ks, &emQVs)
+var s7zMN = f("bandwidth", &ieBxK, nil, nil, ks, &e7zMN)
+var s9cZ5 = f("clientToken", &pString, nil, nil, ks, &e9cZ5)
+var spM0v = s(&ipM0v, &mpM0v, nil, kT, &epM0v)
+var sG3Yq = f("connection", &ijTBm, &mjTBm, nil, kT, &eG3Yq)
+
+var AcceptConnectionProposal = &sdkkj
+
+var CreateConnection = &s0Ivg
+
+var DeleteConnection = &sgA3c
+
+var DescribeConnectionProposal = &sDiEl
+
+var GetConnection = &sQGoK
+
+var GetEnvironment = &s8Qmn
+
+var ListAttachPoints = &s9Cgu
+
+var ListConnections = &sEZnD
+
+var ListEnvironments = &snuhj
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateConnection = &s6a4q
+
+var _Interconnect = &sGnJ1
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _ActivationKey = &sdNiZ
+
+var _AmazonResourceName = &s5dau
+
+var AttachPoint = &skgeP
+var AttachPoint_directConnectGateway = &s2Vw2
+var AttachPoint_arn = &ssGkI
+
+var AttachPointDescriptor = &sI7TX
+var AttachPointDescriptor_type = &sCrM4
+var AttachPointDescriptor_identifier = &sG0xS
+var AttachPointDescriptor_name = &sXtHZ
+
+var _AttachPointDescriptorList = &sGMCX
+var _AttachPointDescriptorList_member = &sfZDT
+
+var AttachPointType = &sHPr3
+var AttachPointType_DirectConnectGateway = &sklwk
+
+var _BandwidthList = &sjBUH
+var _BandwidthList_member = &spisz
+
+var Bandwidths = &sEb5s
+var Bandwidths_available = &snivE
+var Bandwidths_supported = &sgVWM
+
+var _BillingTier = &sX7RK
+
+var _CloudServiceProvider = &sb0yx
+
+var Connection = &sjTBm
+var Connection_id = &sFQNb
+var Connection_arn = &sx6J9
+var Connection_description = &sjixG
+var Connection_bandwidth = &s2ZOE
+var Connection_attachPoint = &s7oiL
+var Connection_environmentId = &sMG1l
+var Connection_provider = &sAsOv
+var Connection_location = &skDfC
+var Connection_type = &sv0pe
+var Connection_state = &sroUT
+var Connection_sharedId = &sdIU0
+var Connection_billingTier = &sqDp5
+var Connection_ownerAccount = &s1YVk
+var Connection_activationKey = &sWiWc
+var Connection_tags = &sJiwf
+
+var _ConnectionBandwidth = &seBxK
+
+var _ConnectionDescription = &sRPK6
+
+var _ConnectionId = &sNIDC
+
+var _ConnectionSharedId = &s7xRf
+
+var ConnectionState = &sJCVz
+var ConnectionState_AVAILABLE = &sx97m
+var ConnectionState_REQUESTED = &sac4Q
+var ConnectionState_PENDING = &sYaPj
+var ConnectionState_DOWN = &s7E2x
+var ConnectionState_DELETING = &spZFs
+var ConnectionState_DELETED = &sNIFZ
+var ConnectionState_FAILED = &sJioI
+var ConnectionState_UPDATING = &sQ9Zo
+
+var _ConnectionSummariesList = &svoVH
+var _ConnectionSummariesList_member = &sQqFu
+
+var ConnectionSummary = &sOh3w
+var ConnectionSummary_id = &soIOG
+var ConnectionSummary_arn = &sLrtQ
+var ConnectionSummary_description = &sJJST
+var ConnectionSummary_bandwidth = &sS25x
+var ConnectionSummary_attachPoint = &sKsAH
+var ConnectionSummary_environmentId = &sucNK
+var ConnectionSummary_provider = &sGIqh
+var ConnectionSummary_location = &sHsrT
+var ConnectionSummary_type = &smz8N
+var ConnectionSummary_state = &sITK5
+var ConnectionSummary_sharedId = &sXaVQ
+var ConnectionSummary_billingTier = &sCckf
+
+var _DirectConnectGatewayAttachPoint = &sAV8f
+
+var Environment = &sPFhA
+var Environment_provider = &sNuIw
+var Environment_location = &sle5T
+var Environment_environmentId = &slADN
+var Environment_state = &sFzOh
+var Environment_bandwidths = &ss2Fl
+var Environment_type = &svFGf
+var Environment_activationPageUrl = &sXwQv
+var Environment_remoteIdentifierType = &sKj6d
+
+var _EnvironmentId = &sRgdw
+
+var _EnvironmentList = &s1XVE
+var _EnvironmentList_member = &sjMht
+
+var EnvironmentState = &sLGkq
+var EnvironmentState_AVAILABLE = &sgCyW
+var EnvironmentState_LIMITED = &s3Ojp
+var EnvironmentState_UNAVAILABLE = &sH63m
+
+var InterconnectClientException = &sbW1C
+var InterconnectClientException_message = &sm1DE
+
+var InterconnectServerException = &s6Whq
+var InterconnectServerException_message = &s3RI3
+
+var InterconnectValidationException = &smxCn
+var InterconnectValidationException_message = &sRFqI
+
+var _LastMileProvider = &swOLa
+
+var _Location = &sL9j0
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var _OwnerAccountId = &sZPy0
+
+var _ProductType = &sJmMJ
+
+var Provider = &sDMMn
+var Provider_cloudServiceProvider = &s3y9c
+var Provider_lastMileProvider = &siZS6
+
+var RemoteAccountIdentifier = &sM5jB
+var RemoteAccountIdentifier_identifier = &ssmfS
+
+var RemoteAccountIdentifierType = &sW8LC
+var RemoteAccountIdentifierType_ACCOUNT = &sR9ev
+var RemoteAccountIdentifierType_EMAIL = &sLz5D
+
+var _RemoteOwnerAccount = &sx1OA
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var AcceptConnectionProposalRequest = &sWWBQ
+var AcceptConnectionProposalRequest_attachPoint = &sqJqV
+var AcceptConnectionProposalRequest_activationKey = &smHqG
+var AcceptConnectionProposalRequest_description = &sdTYF
+var AcceptConnectionProposalRequest_tags = &s4cCs
+var AcceptConnectionProposalRequest_clientToken = &sMrK1
+
+var AcceptConnectionProposalResponse = &sqvFg
+var AcceptConnectionProposalResponse_connection = &stPGC
+
+var CreateConnectionRequest = &sSPe5
+var CreateConnectionRequest_description = &srIAb
+var CreateConnectionRequest_bandwidth = &saBdx
+var CreateConnectionRequest_attachPoint = &sMkfL
+var CreateConnectionRequest_environmentId = &sYpgQ
+var CreateConnectionRequest_remoteAccount = &sGpqU
+var CreateConnectionRequest_tags = &spP2r
+var CreateConnectionRequest_clientToken = &sdXDN
+
+var CreateConnectionResponse = &sMAsX
+var CreateConnectionResponse_connection = &sxota
+
+var DeleteConnectionRequest = &sVqCG
+var DeleteConnectionRequest_identifier = &s02C0
+var DeleteConnectionRequest_clientToken = &s72ZB
+
+var DeleteConnectionResponse = &syGD7
+var DeleteConnectionResponse_connection = &s8LlR
+
+var DescribeConnectionProposalRequest = &sYPgc
+var DescribeConnectionProposalRequest_activationKey = &shDBd
+
+var DescribeConnectionProposalResponse = &sg2w4
+var DescribeConnectionProposalResponse_bandwidth = &sgzl3
+var DescribeConnectionProposalResponse_environmentId = &swnvu
+var DescribeConnectionProposalResponse_provider = &sgS1M
+var DescribeConnectionProposalResponse_location = &sAGQc
+
+var GetConnectionRequest = &sKx5P
+var GetConnectionRequest_identifier = &sdFR5
+
+var GetConnectionResponse = &sLxZc
+var GetConnectionResponse_connection = &sxKkM
+
+var GetEnvironmentRequest = &s2a79
+var GetEnvironmentRequest_id = &snVbo
+
+var GetEnvironmentResponse = &sPjle
+var GetEnvironmentResponse_environment = &spN1J
+
+var ListAttachPointsRequest = &smZ5t
+var ListAttachPointsRequest_environmentId = &sL4yq
+var ListAttachPointsRequest_maxResults = &sRxBg
+var ListAttachPointsRequest_nextToken = &s9AMj
+
+var ListAttachPointsResponse = &s6LzK
+var ListAttachPointsResponse_attachPoints = &spkyF
+var ListAttachPointsResponse_nextToken = &sH9z3
+
+var ListConnectionsRequest = &s6NeS
+var ListConnectionsRequest_maxResults = &s2xrf
+var ListConnectionsRequest_nextToken = &su8Vv
+var ListConnectionsRequest_state = &speyh
+var ListConnectionsRequest_environmentId = &sdVSI
+var ListConnectionsRequest_provider = &s8MF7
+var ListConnectionsRequest_attachPoint = &sTGe9
+
+var ListConnectionsResponse = &soxIh
+var ListConnectionsResponse_connections = &ssxRU
+var ListConnectionsResponse_nextToken = &sLZBx
+
+var ListEnvironmentsRequest = &snBNF
+var ListEnvironmentsRequest_maxResults = &sOd5S
+var ListEnvironmentsRequest_nextToken = &sZV8U
+var ListEnvironmentsRequest_provider = &s2xcU
+var ListEnvironmentsRequest_location = &s8soT
+
+var ListEnvironmentsResponse = &sIC2g
+var ListEnvironmentsResponse_environments = &soAlg
+var ListEnvironmentsResponse_nextToken = &s9qHO
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_arn = &s7hRG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_arn = &slf6x
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_arn = &sAU1C
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateConnectionRequest = &s2upC
+var UpdateConnectionRequest_identifier = &sYJAd
+var UpdateConnectionRequest_description = &smQVs
+var UpdateConnectionRequest_bandwidth = &s7zMN
+var UpdateConnectionRequest_clientToken = &s9cZ5
+
+var UpdateConnectionResponse = &spM0v
+var UpdateConnectionResponse_connection = &sG3Yq
+
+var Interconnect = &smithy.ServiceSchema{Schema: &sGnJ1, Version: "2022-07-26"}

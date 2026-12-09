@@ -7,164 +7,170 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetRawMessageContent                        smithy.SchemaExtensions
-	ePutRawMessageContent                        smithy.SchemaExtensions
-	e_GiraffeMessageInTransitService             smithy.SchemaExtensions
-	e_errorMessage                               smithy.SchemaExtensions
-	eInvalidContentLocation                      smithy.SchemaExtensions
-	eInvalidContentLocation_message              smithy.SchemaExtensions
-	e_messageContentBlob                         smithy.SchemaExtensions
-	eMessageFrozen                               smithy.SchemaExtensions
-	eMessageFrozen_message                       smithy.SchemaExtensions
-	e_messageIdType                              smithy.SchemaExtensions
-	eMessageRejected                             smithy.SchemaExtensions
-	eMessageRejected_message                     smithy.SchemaExtensions
-	eRawMessageContent                           smithy.SchemaExtensions
-	eRawMessageContent_s3Reference               smithy.SchemaExtensions
-	eResourceNotFoundException                   smithy.SchemaExtensions
-	eResourceNotFoundException_message           smithy.SchemaExtensions
-	e_s3BucketIdType                             smithy.SchemaExtensions
-	e_s3KeyIdType                                smithy.SchemaExtensions
-	eS3Reference                                 smithy.SchemaExtensions
-	eS3Reference_bucket                          smithy.SchemaExtensions
-	eS3Reference_key                             smithy.SchemaExtensions
-	eS3Reference_objectVersion                   smithy.SchemaExtensions
-	e_s3VersionType                              smithy.SchemaExtensions
-	eGetRawMessageContentRequest                 smithy.SchemaExtensions
-	eGetRawMessageContentRequest_messageId       smithy.SchemaExtensions
-	eGetRawMessageContentResponse                smithy.SchemaExtensions
-	eGetRawMessageContentResponse_messageContent smithy.SchemaExtensions
-	ePutRawMessageContentRequest                 smithy.SchemaExtensions
-	ePutRawMessageContentRequest_messageId       smithy.SchemaExtensions
-	ePutRawMessageContentRequest_content         smithy.SchemaExtensions
-	ePutRawMessageContentResponse                smithy.SchemaExtensions
+const ns = "com.amazonaws.workmailmessageflow"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iGetRawMessageContent            = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "GetRawMessageContent"}
-	iPutRawMessageContent            = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "PutRawMessageContent"}
-	i_GiraffeMessageInTransitService = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "GiraffeMessageInTransitService"}
-	i_errorMessage                   = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "errorMessage"}
-	iInvalidContentLocation          = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "InvalidContentLocation"}
-	i_messageContentBlob             = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "messageContentBlob"}
-	iMessageFrozen                   = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "MessageFrozen"}
-	i_messageIdType                  = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "messageIdType"}
-	iMessageRejected                 = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "MessageRejected"}
-	iRawMessageContent               = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "RawMessageContent"}
-	iResourceNotFoundException       = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "ResourceNotFoundException"}
-	i_s3BucketIdType                 = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "s3BucketIdType"}
-	i_s3KeyIdType                    = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "s3KeyIdType"}
-	iS3Reference                     = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "S3Reference"}
-	i_s3VersionType                  = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "s3VersionType"}
-	iGetRawMessageContentRequest     = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "GetRawMessageContentRequest"}
-	iGetRawMessageContentResponse    = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "GetRawMessageContentResponse"}
-	iPutRawMessageContentRequest     = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "PutRawMessageContentRequest"}
-	iPutRawMessageContentResponse    = smithy.ShapeName{Namespace: "com.amazonaws.workmailmessageflow", Name: "PutRawMessageContentResponse"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var ekMz1,
+	e71xd,
+	ey0c8,
+	elIeI,
+	emp8r, enFYs,
+	e2ybu,
+	eL7mD, eMbze,
+	eyIHk,
+	eNsuj, e5GN0,
+	emXuL, en6nB,
+	evunP, ezfzD,
+	e7Yzw,
+	e7rdf,
+	ewpVI, emLO7, ewo47, eEmQr,
+	eupfx,
+	eC7AW, eugmZ,
+	eGoBx, eJr4g,
+	emOc5, eAlY8, eSXrp,
+	eWmL2 smithy.SchemaExtensions
+
+var ikMz1 = n("GetRawMessageContent")
+var i71xd = n("PutRawMessageContent")
+var iy0c8 = n("GiraffeMessageInTransitService")
+var ilIeI = n("errorMessage")
+var imp8r = n("InvalidContentLocation")
+var i2ybu = n("messageContentBlob")
+var iL7mD = n("MessageFrozen")
+var iyIHk = n("messageIdType")
+var iNsuj = n("MessageRejected")
+var imXuL = n("RawMessageContent")
+var ivunP = n("ResourceNotFoundException")
+var i7Yzw = n("s3BucketIdType")
+var i7rdf = n("s3KeyIdType")
+var iwpVI = n("S3Reference")
+var iupfx = n("s3VersionType")
+var iC7AW = n("GetRawMessageContentRequest")
+var iGoBx = n("GetRawMessageContentResponse")
+var imOc5 = n("PutRawMessageContentRequest")
+var iWmL2 = n("PutRawMessageContentResponse")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/messages/{messageId}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/messages/{messageId}",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
 
-var mInvalidContentLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidContentLocation_message}}
-var mMessageFrozen = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageFrozen_message}}
-var mMessageRejected = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageRejected_message}}
-var mRawMessageContent = smithy.SchemaMembers{List: []*smithy.Schema{&sRawMessageContent_s3Reference}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mS3Reference = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Reference_bucket, &sS3Reference_key, &sS3Reference_objectVersion}}
-var mGetRawMessageContentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRawMessageContentRequest_messageId}}
-var mGetRawMessageContentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRawMessageContentResponse_messageContent}}
-var mPutRawMessageContentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRawMessageContentRequest_messageId, &sPutRawMessageContentRequest_content}}
+var mmp8r = l(&snFYs)
+var mL7mD = l(&sMbze)
+var mNsuj = l(&s5GN0)
+var mmXuL = l(&sn6nB)
+var mvunP = l(&szfzD)
+var mwpVI = l(&smLO7, &swo47, &sEmQr)
+var mC7AW = l(&sugmZ)
+var mGoBx = l(&sJr4g)
+var mmOc5 = l(&sAlY8, &sSXrp)
 
-var sGetRawMessageContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRawMessageContent, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetRawMessageContent})
-var sPutRawMessageContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRawMessageContent, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &ePutRawMessageContent})
-var s_GiraffeMessageInTransitService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GiraffeMessageInTransitService, Type: smithy.ShapeTypeService, Ext: &e_GiraffeMessageInTransitService})
-var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
-var sInvalidContentLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidContentLocation, Members: &mInvalidContentLocation, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidContentLocation})
-var sInvalidContentLocation_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidContentLocation_message})
-var s_messageContentBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_messageContentBlob, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_messageContentBlob})
-var sMessageFrozen = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageFrozen, Members: &mMessageFrozen, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eMessageFrozen})
-var sMessageFrozen_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eMessageFrozen_message})
-var s_messageIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_messageIdType, Type: smithy.ShapeTypeString, Ext: &e_messageIdType})
-var sMessageRejected = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageRejected, Members: &mMessageRejected, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eMessageRejected})
-var sMessageRejected_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eMessageRejected_message})
-var sRawMessageContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRawMessageContent, Members: &mRawMessageContent, Type: smithy.ShapeTypeStructure, Ext: &eRawMessageContent})
-var sRawMessageContent_s3Reference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Reference", ID: &iS3Reference, Members: &mS3Reference, Type: smithy.ShapeTypeStructure, Ext: &eRawMessageContent_s3Reference})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_s3BucketIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_s3BucketIdType, Type: smithy.ShapeTypeString, Ext: &e_s3BucketIdType})
-var s_s3KeyIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_s3KeyIdType, Type: smithy.ShapeTypeString, Ext: &e_s3KeyIdType})
-var sS3Reference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Reference, Members: &mS3Reference, Type: smithy.ShapeTypeStructure, Ext: &eS3Reference})
-var sS3Reference_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_s3BucketIdType, Type: smithy.ShapeTypeString, Ext: &eS3Reference_bucket})
-var sS3Reference_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_s3KeyIdType, Type: smithy.ShapeTypeString, Ext: &eS3Reference_key})
-var sS3Reference_objectVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "objectVersion", ID: &i_s3VersionType, Type: smithy.ShapeTypeString, Ext: &eS3Reference_objectVersion})
-var s_s3VersionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_s3VersionType, Type: smithy.ShapeTypeString, Ext: &e_s3VersionType})
-var sGetRawMessageContentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRawMessageContentRequest, Members: &mGetRawMessageContentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRawMessageContentRequest})
-var sGetRawMessageContentRequest_messageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageId", ID: &i_messageIdType, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &eGetRawMessageContentRequest_messageId})
-var sGetRawMessageContentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRawMessageContentResponse, Members: &mGetRawMessageContentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRawMessageContentResponse})
-var sGetRawMessageContentResponse_messageContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageContent", ID: &i_messageContentBlob, Traits: &t6, Type: smithy.ShapeTypeBlob, Ext: &eGetRawMessageContentResponse_messageContent})
-var sPutRawMessageContentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRawMessageContentRequest, Members: &mPutRawMessageContentRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRawMessageContentRequest})
-var sPutRawMessageContentRequest_messageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageId", ID: &i_messageIdType, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &ePutRawMessageContentRequest_messageId})
-var sPutRawMessageContentRequest_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &iRawMessageContent, Members: &mRawMessageContent, Type: smithy.ShapeTypeStructure, Ext: &ePutRawMessageContentRequest_content})
-var sPutRawMessageContentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRawMessageContentResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutRawMessageContentResponse})
+var skMz1 = s(&ikMz1, nil, &t1, kO, &ekMz1)
+var s71xd = s(&i71xd, nil, &t2, kO, &e71xd)
+var sy0c8 = s(&iy0c8, nil, nil, kV, &ey0c8)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var smp8r = s(&imp8r, &mmp8r, &t3, kT, &emp8r)
+var snFYs = f("message", &ilIeI, nil, nil, ks, &enFYs)
+var s2ybu = s(&i2ybu, nil, &t4, kb, &e2ybu)
+var sL7mD = s(&iL7mD, &mL7mD, &t3, kT, &eL7mD)
+var sMbze = f("message", &ilIeI, nil, nil, ks, &eMbze)
+var syIHk = s(&iyIHk, nil, nil, ks, &eyIHk)
+var sNsuj = s(&iNsuj, &mNsuj, &t3, kT, &eNsuj)
+var s5GN0 = f("message", &ilIeI, nil, nil, ks, &e5GN0)
+var smXuL = s(&imXuL, &mmXuL, nil, kT, &emXuL)
+var sn6nB = f("s3Reference", &iwpVI, &mwpVI, nil, kT, &en6nB)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var szfzD = f("message", &ilIeI, nil, nil, ks, &ezfzD)
+var s7Yzw = s(&i7Yzw, nil, nil, ks, &e7Yzw)
+var s7rdf = s(&i7rdf, nil, nil, ks, &e7rdf)
+var swpVI = s(&iwpVI, &mwpVI, nil, kT, &ewpVI)
+var smLO7 = f("bucket", &i7Yzw, nil, nil, ks, &emLO7)
+var swo47 = f("key", &i7rdf, nil, nil, ks, &ewo47)
+var sEmQr = f("objectVersion", &iupfx, nil, nil, ks, &eEmQr)
+var supfx = s(&iupfx, nil, nil, ks, &eupfx)
+var sC7AW = s(&iC7AW, &mC7AW, nil, kT, &eC7AW)
+var sugmZ = f("messageId", &iyIHk, nil, &t6, ks, &eugmZ)
+var sGoBx = s(&iGoBx, &mGoBx, nil, kT, &eGoBx)
+var sJr4g = f("messageContent", &i2ybu, nil, &t7, kb, &eJr4g)
+var smOc5 = s(&imOc5, &mmOc5, nil, kT, &emOc5)
+var sAlY8 = f("messageId", &iyIHk, nil, &t6, ks, &eAlY8)
+var sSXrp = f("content", &imXuL, &mmXuL, nil, kT, &eSXrp)
+var sWmL2 = s(&iWmL2, nil, nil, kT, &eWmL2)
 
-var GetRawMessageContent = &sGetRawMessageContent
+var GetRawMessageContent = &skMz1
 
-var PutRawMessageContent = &sPutRawMessageContent
+var PutRawMessageContent = &s71xd
 
-var _GiraffeMessageInTransitService = &s_GiraffeMessageInTransitService
+var _GiraffeMessageInTransitService = &sy0c8
 
-var _errorMessage = &s_errorMessage
+var _errorMessage = &slIeI
 
-var InvalidContentLocation = &sInvalidContentLocation
-var InvalidContentLocation_message = &sInvalidContentLocation_message
+var InvalidContentLocation = &smp8r
+var InvalidContentLocation_message = &snFYs
 
-var _messageContentBlob = &s_messageContentBlob
+var _messageContentBlob = &s2ybu
 
-var MessageFrozen = &sMessageFrozen
-var MessageFrozen_message = &sMessageFrozen_message
+var MessageFrozen = &sL7mD
+var MessageFrozen_message = &sMbze
 
-var _messageIdType = &s_messageIdType
+var _messageIdType = &syIHk
 
-var MessageRejected = &sMessageRejected
-var MessageRejected_message = &sMessageRejected_message
+var MessageRejected = &sNsuj
+var MessageRejected_message = &s5GN0
 
-var RawMessageContent = &sRawMessageContent
-var RawMessageContent_s3Reference = &sRawMessageContent_s3Reference
+var RawMessageContent = &smXuL
+var RawMessageContent_s3Reference = &sn6nB
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
 
-var _s3BucketIdType = &s_s3BucketIdType
+var _s3BucketIdType = &s7Yzw
 
-var _s3KeyIdType = &s_s3KeyIdType
+var _s3KeyIdType = &s7rdf
 
-var S3Reference = &sS3Reference
-var S3Reference_bucket = &sS3Reference_bucket
-var S3Reference_key = &sS3Reference_key
-var S3Reference_objectVersion = &sS3Reference_objectVersion
+var S3Reference = &swpVI
+var S3Reference_bucket = &smLO7
+var S3Reference_key = &swo47
+var S3Reference_objectVersion = &sEmQr
 
-var _s3VersionType = &s_s3VersionType
+var _s3VersionType = &supfx
 
-var GetRawMessageContentRequest = &sGetRawMessageContentRequest
-var GetRawMessageContentRequest_messageId = &sGetRawMessageContentRequest_messageId
+var GetRawMessageContentRequest = &sC7AW
+var GetRawMessageContentRequest_messageId = &sugmZ
 
-var GetRawMessageContentResponse = &sGetRawMessageContentResponse
-var GetRawMessageContentResponse_messageContent = &sGetRawMessageContentResponse_messageContent
+var GetRawMessageContentResponse = &sGoBx
+var GetRawMessageContentResponse_messageContent = &sJr4g
 
-var PutRawMessageContentRequest = &sPutRawMessageContentRequest
-var PutRawMessageContentRequest_messageId = &sPutRawMessageContentRequest_messageId
-var PutRawMessageContentRequest_content = &sPutRawMessageContentRequest_content
+var PutRawMessageContentRequest = &smOc5
+var PutRawMessageContentRequest_messageId = &sAlY8
+var PutRawMessageContentRequest_content = &sSXrp
 
-var PutRawMessageContentResponse = &sPutRawMessageContentResponse
+var PutRawMessageContentResponse = &sWmL2
 
-var GiraffeMessageInTransitService = &smithy.ServiceSchema{Schema: &s_GiraffeMessageInTransitService, Version: "2019-05-01"}
+var GiraffeMessageInTransitService = &smithy.ServiceSchema{Schema: &sy0c8, Version: "2019-05-01"}

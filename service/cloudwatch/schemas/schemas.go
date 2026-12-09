@@ -7,2012 +7,1272 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateDatasetKmsKey                                                smithy.SchemaExtensions
-	eCreateResourceMetricsConfiguration                                    smithy.SchemaExtensions
-	eDeleteAlarmMuteRule                                                   smithy.SchemaExtensions
-	eDeleteAlarms                                                          smithy.SchemaExtensions
-	eDeleteAnomalyDetector                                                 smithy.SchemaExtensions
-	eDeleteDashboards                                                      smithy.SchemaExtensions
-	eDeleteInsightRules                                                    smithy.SchemaExtensions
-	eDeleteMetricDataQueryDefinition                                       smithy.SchemaExtensions
-	eDeleteMetricStream                                                    smithy.SchemaExtensions
-	eDeleteResourceMetricsConfiguration                                    smithy.SchemaExtensions
-	eDescribeAlarmContributors                                             smithy.SchemaExtensions
-	eDescribeAlarmHistory                                                  smithy.SchemaExtensions
-	eDescribeAlarms                                                        smithy.SchemaExtensions
-	eDescribeAlarmsForMetric                                               smithy.SchemaExtensions
-	eDescribeAnomalyDetectors                                              smithy.SchemaExtensions
-	eDescribeInsightRules                                                  smithy.SchemaExtensions
-	eDisableAlarmActions                                                   smithy.SchemaExtensions
-	eDisableInsightRules                                                   smithy.SchemaExtensions
-	eDisassociateDatasetKmsKey                                             smithy.SchemaExtensions
-	eEnableAlarmActions                                                    smithy.SchemaExtensions
-	eEnableInsightRules                                                    smithy.SchemaExtensions
-	eGetAlarmMuteRule                                                      smithy.SchemaExtensions
-	eGetDashboard                                                          smithy.SchemaExtensions
-	eGetDataset                                                            smithy.SchemaExtensions
-	eGetInsightRuleReport                                                  smithy.SchemaExtensions
-	eGetMetricData                                                         smithy.SchemaExtensions
-	eGetMetricDataQueryDefinition                                          smithy.SchemaExtensions
-	eGetMetricStatistics                                                   smithy.SchemaExtensions
-	eGetMetricStream                                                       smithy.SchemaExtensions
-	eGetMetricWidgetImage                                                  smithy.SchemaExtensions
-	eGetOTelEnrichment                                                     smithy.SchemaExtensions
-	eGetResourceMetricsConfiguration                                       smithy.SchemaExtensions
-	eListAlarmMuteRules                                                    smithy.SchemaExtensions
-	eListDashboards                                                        smithy.SchemaExtensions
-	eListManagedInsightRules                                               smithy.SchemaExtensions
-	eListMetricDataQueryDefinitions                                        smithy.SchemaExtensions
-	eListMetrics                                                           smithy.SchemaExtensions
-	eListMetricStreams                                                     smithy.SchemaExtensions
-	eListTagsForResource                                                   smithy.SchemaExtensions
-	ePutAlarmMuteRule                                                      smithy.SchemaExtensions
-	ePutAnomalyDetector                                                    smithy.SchemaExtensions
-	ePutCompositeAlarm                                                     smithy.SchemaExtensions
-	ePutDashboard                                                          smithy.SchemaExtensions
-	ePutInsightRule                                                        smithy.SchemaExtensions
-	ePutLogAlarm                                                           smithy.SchemaExtensions
-	ePutManagedInsightRules                                                smithy.SchemaExtensions
-	ePutMetricAlarm                                                        smithy.SchemaExtensions
-	ePutMetricData                                                         smithy.SchemaExtensions
-	ePutMetricDataQueryDefinition                                          smithy.SchemaExtensions
-	ePutMetricStream                                                       smithy.SchemaExtensions
-	eSetAlarmState                                                         smithy.SchemaExtensions
-	eStartMetricStreams                                                    smithy.SchemaExtensions
-	eStartOTelEnrichment                                                   smithy.SchemaExtensions
-	eStopMetricStreams                                                     smithy.SchemaExtensions
-	eStopOTelEnrichment                                                    smithy.SchemaExtensions
-	eTagResource                                                           smithy.SchemaExtensions
-	eUntagResource                                                         smithy.SchemaExtensions
-	eUpdateOTelEnrichment                                                  smithy.SchemaExtensions
-	eUpdateResourceMetricsConfiguration                                    smithy.SchemaExtensions
-	e_GraniteServiceVersion20100801                                        smithy.SchemaExtensions
-	e_AccountId                                                            smithy.SchemaExtensions
-	eActionConfiguration                                                   smithy.SchemaExtensions
-	eActionConfiguration_AlarmTagsPropagation                              smithy.SchemaExtensions
-	e_ActionLogLineCount                                                   smithy.SchemaExtensions
-	e_ActionLogLineRoleArn                                                 smithy.SchemaExtensions
-	e_ActionPrefix                                                         smithy.SchemaExtensions
-	e_ActionsEnabled                                                       smithy.SchemaExtensions
-	eActionsSuppressedBy                                                   smithy.SchemaExtensions
-	eActionsSuppressedBy_WaitPeriod                                        smithy.SchemaExtensions
-	eActionsSuppressedBy_ExtensionPeriod                                   smithy.SchemaExtensions
-	eActionsSuppressedBy_Alarm                                             smithy.SchemaExtensions
-	e_ActionsSuppressedReason                                              smithy.SchemaExtensions
-	e_AggregationExpression                                                smithy.SchemaExtensions
-	e_AlarmArn                                                             smithy.SchemaExtensions
-	eAlarmContributor                                                      smithy.SchemaExtensions
-	eAlarmContributor_ContributorId                                        smithy.SchemaExtensions
-	eAlarmContributor_ContributorAttributes                                smithy.SchemaExtensions
-	eAlarmContributor_StateReason                                          smithy.SchemaExtensions
-	eAlarmContributor_StateTransitionedTimestamp                           smithy.SchemaExtensions
-	e_AlarmContributors                                                    smithy.SchemaExtensions
-	e_AlarmContributors_member                                             smithy.SchemaExtensions
-	e_AlarmDescription                                                     smithy.SchemaExtensions
-	eAlarmHistoryItem                                                      smithy.SchemaExtensions
-	eAlarmHistoryItem_AlarmName                                            smithy.SchemaExtensions
-	eAlarmHistoryItem_AlarmContributorId                                   smithy.SchemaExtensions
-	eAlarmHistoryItem_AlarmType                                            smithy.SchemaExtensions
-	eAlarmHistoryItem_Timestamp                                            smithy.SchemaExtensions
-	eAlarmHistoryItem_HistoryItemType                                      smithy.SchemaExtensions
-	eAlarmHistoryItem_HistorySummary                                       smithy.SchemaExtensions
-	eAlarmHistoryItem_HistoryData                                          smithy.SchemaExtensions
-	eAlarmHistoryItem_AlarmContributorAttributes                           smithy.SchemaExtensions
-	e_AlarmHistoryItems                                                    smithy.SchemaExtensions
-	e_AlarmHistoryItems_member                                             smithy.SchemaExtensions
-	eAlarmMuteRuleStatus                                                   smithy.SchemaExtensions
-	eAlarmMuteRuleStatus_SCHEDULED                                         smithy.SchemaExtensions
-	eAlarmMuteRuleStatus_ACTIVE                                            smithy.SchemaExtensions
-	eAlarmMuteRuleStatus_EXPIRED                                           smithy.SchemaExtensions
-	e_AlarmMuteRuleStatuses                                                smithy.SchemaExtensions
-	e_AlarmMuteRuleStatuses_member                                         smithy.SchemaExtensions
-	e_AlarmMuteRuleSummaries                                               smithy.SchemaExtensions
-	e_AlarmMuteRuleSummaries_member                                        smithy.SchemaExtensions
-	eAlarmMuteRuleSummary                                                  smithy.SchemaExtensions
-	eAlarmMuteRuleSummary_AlarmMuteRuleArn                                 smithy.SchemaExtensions
-	eAlarmMuteRuleSummary_ExpireDate                                       smithy.SchemaExtensions
-	eAlarmMuteRuleSummary_Status                                           smithy.SchemaExtensions
-	eAlarmMuteRuleSummary_MuteType                                         smithy.SchemaExtensions
-	eAlarmMuteRuleSummary_LastUpdatedTimestamp                             smithy.SchemaExtensions
-	e_AlarmName                                                            smithy.SchemaExtensions
-	e_AlarmNamePrefix                                                      smithy.SchemaExtensions
-	e_AlarmNames                                                           smithy.SchemaExtensions
-	e_AlarmNames_member                                                    smithy.SchemaExtensions
-	eAlarmPromQLCriteria                                                   smithy.SchemaExtensions
-	eAlarmPromQLCriteria_Query                                             smithy.SchemaExtensions
-	eAlarmPromQLCriteria_PendingPeriod                                     smithy.SchemaExtensions
-	eAlarmPromQLCriteria_RecoveryPeriod                                    smithy.SchemaExtensions
-	e_AlarmRule                                                            smithy.SchemaExtensions
-	eAlarmTagsPropagation                                                  smithy.SchemaExtensions
-	eAlarmTagsPropagation_Enabled                                          smithy.SchemaExtensions
-	eAlarmTagsPropagation_IncludedTagKeys                                  smithy.SchemaExtensions
-	eAlarmTagsPropagation_ExcludedTagKeys                                  smithy.SchemaExtensions
-	e_AlarmTagsPropagationEnabled                                          smithy.SchemaExtensions
-	e_AlarmTagsPropagationTagKey                                           smithy.SchemaExtensions
-	e_AlarmTagsPropagationTagKeys                                          smithy.SchemaExtensions
-	e_AlarmTagsPropagationTagKeys_member                                   smithy.SchemaExtensions
-	eAlarmType                                                             smithy.SchemaExtensions
-	eAlarmType_CompositeAlarm                                              smithy.SchemaExtensions
-	eAlarmType_MetricAlarm                                                 smithy.SchemaExtensions
-	eAlarmType_LogAlarm                                                    smithy.SchemaExtensions
-	e_AlarmTypes                                                           smithy.SchemaExtensions
-	e_AlarmTypes_member                                                    smithy.SchemaExtensions
-	e_AmazonResourceName                                                   smithy.SchemaExtensions
-	eAnomalyDetector                                                       smithy.SchemaExtensions
-	eAnomalyDetector_AnomalyDetectorId                                     smithy.SchemaExtensions
-	eAnomalyDetector_Namespace                                             smithy.SchemaExtensions
-	eAnomalyDetector_MetricName                                            smithy.SchemaExtensions
-	eAnomalyDetector_Dimensions                                            smithy.SchemaExtensions
-	eAnomalyDetector_Stat                                                  smithy.SchemaExtensions
-	eAnomalyDetector_Configuration                                         smithy.SchemaExtensions
-	eAnomalyDetector_StateValue                                            smithy.SchemaExtensions
-	eAnomalyDetector_MetricCharacteristics                                 smithy.SchemaExtensions
-	eAnomalyDetector_SingleMetricAnomalyDetector                           smithy.SchemaExtensions
-	eAnomalyDetector_MetricMathAnomalyDetector                             smithy.SchemaExtensions
-	eAnomalyDetectorAdaptationSpeed                                        smithy.SchemaExtensions
-	eAnomalyDetectorAdaptationSpeed_FAST                                   smithy.SchemaExtensions
-	eAnomalyDetectorAdaptationSpeed_NORMAL                                 smithy.SchemaExtensions
-	eAnomalyDetectorAdaptationSpeed_SLOW                                   smithy.SchemaExtensions
-	eAnomalyDetectorConfiguration                                          smithy.SchemaExtensions
-	eAnomalyDetectorConfiguration_ExcludedTimeRanges                       smithy.SchemaExtensions
-	eAnomalyDetectorConfiguration_MetricTimezone                           smithy.SchemaExtensions
-	eAnomalyDetectorConfiguration_AdaptationSpeed                          smithy.SchemaExtensions
-	eAnomalyDetectorConfiguration_OutlierFilteringStrength                 smithy.SchemaExtensions
-	e_AnomalyDetectorExcludedTimeRanges                                    smithy.SchemaExtensions
-	e_AnomalyDetectorExcludedTimeRanges_member                             smithy.SchemaExtensions
-	e_AnomalyDetectorId                                                    smithy.SchemaExtensions
-	e_AnomalyDetectorIds                                                   smithy.SchemaExtensions
-	e_AnomalyDetectorIds_member                                            smithy.SchemaExtensions
-	e_AnomalyDetectorMetricStat                                            smithy.SchemaExtensions
-	e_AnomalyDetectorMetricTimezone                                        smithy.SchemaExtensions
-	eAnomalyDetectorOutlierFilteringStrength                               smithy.SchemaExtensions
-	eAnomalyDetectorOutlierFilteringStrength_MINIMAL                       smithy.SchemaExtensions
-	eAnomalyDetectorOutlierFilteringStrength_MODERATE                      smithy.SchemaExtensions
-	eAnomalyDetectorOutlierFilteringStrength_STRICT                        smithy.SchemaExtensions
-	e_AnomalyDetectors                                                     smithy.SchemaExtensions
-	e_AnomalyDetectors_member                                              smithy.SchemaExtensions
-	eAnomalyDetectorStateValue                                             smithy.SchemaExtensions
-	eAnomalyDetectorStateValue_PENDING_TRAINING                            smithy.SchemaExtensions
-	eAnomalyDetectorStateValue_TRAINED_INSUFFICIENT_DATA                   smithy.SchemaExtensions
-	eAnomalyDetectorStateValue_TRAINED                                     smithy.SchemaExtensions
-	eAnomalyDetectorType                                                   smithy.SchemaExtensions
-	eAnomalyDetectorType_SINGLE_METRIC                                     smithy.SchemaExtensions
-	eAnomalyDetectorType_METRIC_MATH                                       smithy.SchemaExtensions
-	e_AnomalyDetectorTypes                                                 smithy.SchemaExtensions
-	e_AnomalyDetectorTypes_member                                          smithy.SchemaExtensions
-	e_Arn                                                                  smithy.SchemaExtensions
-	e_AttributeName                                                        smithy.SchemaExtensions
-	e_AttributeValue                                                       smithy.SchemaExtensions
-	e_AwsQueryErrorMessage                                                 smithy.SchemaExtensions
-	e_BatchFailures                                                        smithy.SchemaExtensions
-	e_BatchFailures_member                                                 smithy.SchemaExtensions
-	e_Boolean                                                              smithy.SchemaExtensions
-	eComparisonOperator                                                    smithy.SchemaExtensions
-	eComparisonOperator_GreaterThanOrEqualToThreshold                      smithy.SchemaExtensions
-	eComparisonOperator_GreaterThanThreshold                               smithy.SchemaExtensions
-	eComparisonOperator_LessThanThreshold                                  smithy.SchemaExtensions
-	eComparisonOperator_LessThanOrEqualToThreshold                         smithy.SchemaExtensions
-	eComparisonOperator_LessThanLowerOrGreaterThanUpperThreshold           smithy.SchemaExtensions
-	eComparisonOperator_LessThanLowerThreshold                             smithy.SchemaExtensions
-	eComparisonOperator_GreaterThanUpperThreshold                          smithy.SchemaExtensions
-	eCompositeAlarm                                                        smithy.SchemaExtensions
-	eCompositeAlarm_ActionsEnabled                                         smithy.SchemaExtensions
-	eCompositeAlarm_AlarmActions                                           smithy.SchemaExtensions
-	eCompositeAlarm_AlarmArn                                               smithy.SchemaExtensions
-	eCompositeAlarm_AlarmConfigurationUpdatedTimestamp                     smithy.SchemaExtensions
-	eCompositeAlarm_AlarmDescription                                       smithy.SchemaExtensions
-	eCompositeAlarm_AlarmName                                              smithy.SchemaExtensions
-	eCompositeAlarm_AlarmRule                                              smithy.SchemaExtensions
-	eCompositeAlarm_InsufficientDataActions                                smithy.SchemaExtensions
-	eCompositeAlarm_OKActions                                              smithy.SchemaExtensions
-	eCompositeAlarm_StateReason                                            smithy.SchemaExtensions
-	eCompositeAlarm_StateReasonData                                        smithy.SchemaExtensions
-	eCompositeAlarm_StateUpdatedTimestamp                                  smithy.SchemaExtensions
-	eCompositeAlarm_StateValue                                             smithy.SchemaExtensions
-	eCompositeAlarm_StateTransitionedTimestamp                             smithy.SchemaExtensions
-	eCompositeAlarm_ActionsSuppressedBy                                    smithy.SchemaExtensions
-	eCompositeAlarm_ActionsSuppressedReason                                smithy.SchemaExtensions
-	eCompositeAlarm_ActionsSuppressor                                      smithy.SchemaExtensions
-	eCompositeAlarm_ActionsSuppressorWaitPeriod                            smithy.SchemaExtensions
-	eCompositeAlarm_ActionsSuppressorExtensionPeriod                       smithy.SchemaExtensions
-	eCompositeAlarm_ActionConfiguration                                    smithy.SchemaExtensions
-	e_CompositeAlarms                                                      smithy.SchemaExtensions
-	e_CompositeAlarms_member                                               smithy.SchemaExtensions
-	eConcurrentModificationException                                       smithy.SchemaExtensions
-	eConcurrentModificationException_Message                               smithy.SchemaExtensions
-	eConflictException                                                     smithy.SchemaExtensions
-	eConflictException_Message                                             smithy.SchemaExtensions
-	e_ContributorAttributes                                                smithy.SchemaExtensions
-	e_ContributorAttributes_key                                            smithy.SchemaExtensions
-	e_ContributorAttributes_value                                          smithy.SchemaExtensions
-	e_ContributorId                                                        smithy.SchemaExtensions
-	e_Counts                                                               smithy.SchemaExtensions
-	e_Counts_member                                                        smithy.SchemaExtensions
-	e_DashboardArn                                                         smithy.SchemaExtensions
-	e_DashboardBody                                                        smithy.SchemaExtensions
-	e_DashboardEntries                                                     smithy.SchemaExtensions
-	e_DashboardEntries_member                                              smithy.SchemaExtensions
-	eDashboardEntry                                                        smithy.SchemaExtensions
-	eDashboardEntry_DashboardName                                          smithy.SchemaExtensions
-	eDashboardEntry_DashboardArn                                           smithy.SchemaExtensions
-	eDashboardEntry_LastModified                                           smithy.SchemaExtensions
-	eDashboardEntry_Size                                                   smithy.SchemaExtensions
-	e_DashboardErrorMessage                                                smithy.SchemaExtensions
-	eDashboardInvalidInputError                                            smithy.SchemaExtensions
-	eDashboardInvalidInputError_message                                    smithy.SchemaExtensions
-	eDashboardInvalidInputError_dashboardValidationMessages                smithy.SchemaExtensions
-	e_DashboardName                                                        smithy.SchemaExtensions
-	e_DashboardNamePrefix                                                  smithy.SchemaExtensions
-	e_DashboardNames                                                       smithy.SchemaExtensions
-	e_DashboardNames_member                                                smithy.SchemaExtensions
-	eDashboardNotFoundError                                                smithy.SchemaExtensions
-	eDashboardNotFoundError_message                                        smithy.SchemaExtensions
-	eDashboardValidationMessage                                            smithy.SchemaExtensions
-	eDashboardValidationMessage_DataPath                                   smithy.SchemaExtensions
-	eDashboardValidationMessage_Message                                    smithy.SchemaExtensions
-	e_DashboardValidationMessages                                          smithy.SchemaExtensions
-	e_DashboardValidationMessages_member                                   smithy.SchemaExtensions
-	e_DataPath                                                             smithy.SchemaExtensions
-	eDatapoint                                                             smithy.SchemaExtensions
-	eDatapoint_Timestamp                                                   smithy.SchemaExtensions
-	eDatapoint_SampleCount                                                 smithy.SchemaExtensions
-	eDatapoint_Average                                                     smithy.SchemaExtensions
-	eDatapoint_Sum                                                         smithy.SchemaExtensions
-	eDatapoint_Minimum                                                     smithy.SchemaExtensions
-	eDatapoint_Maximum                                                     smithy.SchemaExtensions
-	eDatapoint_Unit                                                        smithy.SchemaExtensions
-	eDatapoint_ExtendedStatistics                                          smithy.SchemaExtensions
-	e_Datapoints                                                           smithy.SchemaExtensions
-	e_Datapoints_member                                                    smithy.SchemaExtensions
-	e_DatapointsToAlarm                                                    smithy.SchemaExtensions
-	e_DatapointValue                                                       smithy.SchemaExtensions
-	e_DatapointValueMap                                                    smithy.SchemaExtensions
-	e_DatapointValueMap_key                                                smithy.SchemaExtensions
-	e_DatapointValueMap_value                                              smithy.SchemaExtensions
-	e_DatapointValues                                                      smithy.SchemaExtensions
-	e_DatapointValues_member                                               smithy.SchemaExtensions
-	e_DatasetArn                                                           smithy.SchemaExtensions
-	e_DatasetId                                                            smithy.SchemaExtensions
-	e_DatasetIdentifier                                                    smithy.SchemaExtensions
-	e_DefinitionId                                                         smithy.SchemaExtensions
-	e_DefinitionPath                                                       smithy.SchemaExtensions
-	eDimension                                                             smithy.SchemaExtensions
-	eDimension_Name                                                        smithy.SchemaExtensions
-	eDimension_Value                                                       smithy.SchemaExtensions
-	eDimensionFilter                                                       smithy.SchemaExtensions
-	eDimensionFilter_Name                                                  smithy.SchemaExtensions
-	eDimensionFilter_Value                                                 smithy.SchemaExtensions
-	e_DimensionFilters                                                     smithy.SchemaExtensions
-	e_DimensionFilters_member                                              smithy.SchemaExtensions
-	e_DimensionName                                                        smithy.SchemaExtensions
-	e_Dimensions                                                           smithy.SchemaExtensions
-	e_Dimensions_member                                                    smithy.SchemaExtensions
-	e_DimensionValue                                                       smithy.SchemaExtensions
-	e_Duration                                                             smithy.SchemaExtensions
-	e_EndTimeOffset                                                        smithy.SchemaExtensions
-	eEntity                                                                smithy.SchemaExtensions
-	eEntity_KeyAttributes                                                  smithy.SchemaExtensions
-	eEntity_Attributes                                                     smithy.SchemaExtensions
-	e_EntityAttributesMap                                                  smithy.SchemaExtensions
-	e_EntityAttributesMap_key                                              smithy.SchemaExtensions
-	e_EntityAttributesMap_value                                            smithy.SchemaExtensions
-	e_EntityAttributesMapKeyString                                         smithy.SchemaExtensions
-	e_EntityAttributesMapValueString                                       smithy.SchemaExtensions
-	e_EntityKeyAttributesMap                                               smithy.SchemaExtensions
-	e_EntityKeyAttributesMap_key                                           smithy.SchemaExtensions
-	e_EntityKeyAttributesMap_value                                         smithy.SchemaExtensions
-	e_EntityKeyAttributesMapKeyString                                      smithy.SchemaExtensions
-	e_EntityKeyAttributesMapValueString                                    smithy.SchemaExtensions
-	eEntityMetricData                                                      smithy.SchemaExtensions
-	eEntityMetricData_Entity                                               smithy.SchemaExtensions
-	eEntityMetricData_MetricData                                           smithy.SchemaExtensions
-	e_EntityMetricDataList                                                 smithy.SchemaExtensions
-	e_EntityMetricDataList_member                                          smithy.SchemaExtensions
-	e_ErrorMessage                                                         smithy.SchemaExtensions
-	e_EvaluateLowSampleCountPercentile                                     smithy.SchemaExtensions
-	eEvaluationCriteria                                                    smithy.SchemaExtensions
-	eEvaluationCriteria_PromQLCriteria                                     smithy.SchemaExtensions
-	e_EvaluationInterval                                                   smithy.SchemaExtensions
-	e_EvaluationPeriods                                                    smithy.SchemaExtensions
-	eEvaluationState                                                       smithy.SchemaExtensions
-	eEvaluationState_PARTIAL_DATA                                          smithy.SchemaExtensions
-	eEvaluationState_EVALUATION_FAILURE                                    smithy.SchemaExtensions
-	eEvaluationState_EVALUATION_ERROR                                      smithy.SchemaExtensions
-	eEvaluationWindow                                                      smithy.SchemaExtensions
-	eEvaluationWindow_WallClockWindow                                      smithy.SchemaExtensions
-	eEvaluationWindow_SlidingWindow                                        smithy.SchemaExtensions
-	e_ExceptionType                                                        smithy.SchemaExtensions
-	e_Expression                                                           smithy.SchemaExtensions
-	e_ExtendedStatistic                                                    smithy.SchemaExtensions
-	e_ExtendedStatistics                                                   smithy.SchemaExtensions
-	e_ExtendedStatistics_member                                            smithy.SchemaExtensions
-	e_FailureCode                                                          smithy.SchemaExtensions
-	e_FailureDescription                                                   smithy.SchemaExtensions
-	e_FailureResource                                                      smithy.SchemaExtensions
-	e_FaultDescription                                                     smithy.SchemaExtensions
-	e_GetMetricDataLabelTimezone                                           smithy.SchemaExtensions
-	e_GetMetricDataMaxDatapoints                                           smithy.SchemaExtensions
-	e_HistoryData                                                          smithy.SchemaExtensions
-	eHistoryItemType                                                       smithy.SchemaExtensions
-	eHistoryItemType_ConfigurationUpdate                                   smithy.SchemaExtensions
-	eHistoryItemType_StateUpdate                                           smithy.SchemaExtensions
-	eHistoryItemType_Action                                                smithy.SchemaExtensions
-	eHistoryItemType_AlarmContributorStateUpdate                           smithy.SchemaExtensions
-	eHistoryItemType_AlarmContributorAction                                smithy.SchemaExtensions
-	e_HistorySummary                                                       smithy.SchemaExtensions
-	e_IncludeLinkedAccounts                                                smithy.SchemaExtensions
-	e_IncludeLinkedAccountsMetrics                                         smithy.SchemaExtensions
-	eInsightRule                                                           smithy.SchemaExtensions
-	eInsightRule_Name                                                      smithy.SchemaExtensions
-	eInsightRule_State                                                     smithy.SchemaExtensions
-	eInsightRule_Schema                                                    smithy.SchemaExtensions
-	eInsightRule_Definition                                                smithy.SchemaExtensions
-	eInsightRule_ManagedRule                                               smithy.SchemaExtensions
-	eInsightRule_ApplyOnTransformedLogs                                    smithy.SchemaExtensions
-	e_InsightRuleAggregationStatistic                                      smithy.SchemaExtensions
-	eInsightRuleContributor                                                smithy.SchemaExtensions
-	eInsightRuleContributor_Keys                                           smithy.SchemaExtensions
-	eInsightRuleContributor_ApproximateAggregateValue                      smithy.SchemaExtensions
-	eInsightRuleContributor_Datapoints                                     smithy.SchemaExtensions
-	eInsightRuleContributorDatapoint                                       smithy.SchemaExtensions
-	eInsightRuleContributorDatapoint_Timestamp                             smithy.SchemaExtensions
-	eInsightRuleContributorDatapoint_ApproximateValue                      smithy.SchemaExtensions
-	e_InsightRuleContributorDatapoints                                     smithy.SchemaExtensions
-	e_InsightRuleContributorDatapoints_member                              smithy.SchemaExtensions
-	e_InsightRuleContributorKey                                            smithy.SchemaExtensions
-	e_InsightRuleContributorKeyLabel                                       smithy.SchemaExtensions
-	e_InsightRuleContributorKeyLabels                                      smithy.SchemaExtensions
-	e_InsightRuleContributorKeyLabels_member                               smithy.SchemaExtensions
-	e_InsightRuleContributorKeys                                           smithy.SchemaExtensions
-	e_InsightRuleContributorKeys_member                                    smithy.SchemaExtensions
-	e_InsightRuleContributors                                              smithy.SchemaExtensions
-	e_InsightRuleContributors_member                                       smithy.SchemaExtensions
-	e_InsightRuleDefinition                                                smithy.SchemaExtensions
-	e_InsightRuleIsManaged                                                 smithy.SchemaExtensions
-	e_InsightRuleMaxResults                                                smithy.SchemaExtensions
-	eInsightRuleMetricDatapoint                                            smithy.SchemaExtensions
-	eInsightRuleMetricDatapoint_Timestamp                                  smithy.SchemaExtensions
-	eInsightRuleMetricDatapoint_UniqueContributors                         smithy.SchemaExtensions
-	eInsightRuleMetricDatapoint_MaxContributorValue                        smithy.SchemaExtensions
-	eInsightRuleMetricDatapoint_SampleCount                                smithy.SchemaExtensions
-	eInsightRuleMetricDatapoint_Average                                    smithy.SchemaExtensions
-	eInsightRuleMetricDatapoint_Sum                                        smithy.SchemaExtensions
-	eInsightRuleMetricDatapoint_Minimum                                    smithy.SchemaExtensions
-	eInsightRuleMetricDatapoint_Maximum                                    smithy.SchemaExtensions
-	e_InsightRuleMetricDatapoints                                          smithy.SchemaExtensions
-	e_InsightRuleMetricDatapoints_member                                   smithy.SchemaExtensions
-	e_InsightRuleMetricList                                                smithy.SchemaExtensions
-	e_InsightRuleMetricList_member                                         smithy.SchemaExtensions
-	e_InsightRuleMetricName                                                smithy.SchemaExtensions
-	e_InsightRuleName                                                      smithy.SchemaExtensions
-	e_InsightRuleNames                                                     smithy.SchemaExtensions
-	e_InsightRuleNames_member                                              smithy.SchemaExtensions
-	e_InsightRuleOnTransformedLogs                                         smithy.SchemaExtensions
-	e_InsightRuleOrderBy                                                   smithy.SchemaExtensions
-	e_InsightRules                                                         smithy.SchemaExtensions
-	e_InsightRules_member                                                  smithy.SchemaExtensions
-	e_InsightRuleSchema                                                    smithy.SchemaExtensions
-	e_InsightRuleState                                                     smithy.SchemaExtensions
-	e_InsightRuleUnboundDouble                                             smithy.SchemaExtensions
-	e_InsightRuleUnboundInteger                                            smithy.SchemaExtensions
-	e_InsightRuleUnboundLong                                               smithy.SchemaExtensions
-	eInternalServiceFault                                                  smithy.SchemaExtensions
-	eInternalServiceFault_Message                                          smithy.SchemaExtensions
-	eInvalidFormatFault                                                    smithy.SchemaExtensions
-	eInvalidFormatFault_message                                            smithy.SchemaExtensions
-	eInvalidNextToken                                                      smithy.SchemaExtensions
-	eInvalidNextToken_message                                              smithy.SchemaExtensions
-	eInvalidParameterCombinationException                                  smithy.SchemaExtensions
-	eInvalidParameterCombinationException_message                          smithy.SchemaExtensions
-	eInvalidParameterValueException                                        smithy.SchemaExtensions
-	eInvalidParameterValueException_message                                smithy.SchemaExtensions
-	eKmsAccessDeniedException                                              smithy.SchemaExtensions
-	eKmsAccessDeniedException_Message                                      smithy.SchemaExtensions
-	e_KmsKeyArn                                                            smithy.SchemaExtensions
-	eKmsKeyDisabledException                                               smithy.SchemaExtensions
-	eKmsKeyDisabledException_Message                                       smithy.SchemaExtensions
-	eKmsKeyNotFoundException                                               smithy.SchemaExtensions
-	eKmsKeyNotFoundException_Message                                       smithy.SchemaExtensions
-	eLabelOptions                                                          smithy.SchemaExtensions
-	eLabelOptions_Timezone                                                 smithy.SchemaExtensions
-	e_LastModified                                                         smithy.SchemaExtensions
-	eLimitExceededException                                                smithy.SchemaExtensions
-	eLimitExceededException_Message                                        smithy.SchemaExtensions
-	eLimitExceededFault                                                    smithy.SchemaExtensions
-	eLimitExceededFault_message                                            smithy.SchemaExtensions
-	e_ListMetricStreamsMaxResults                                          smithy.SchemaExtensions
-	eLogAlarm                                                              smithy.SchemaExtensions
-	eLogAlarm_AlarmName                                                    smithy.SchemaExtensions
-	eLogAlarm_AlarmArn                                                     smithy.SchemaExtensions
-	eLogAlarm_AlarmDescription                                             smithy.SchemaExtensions
-	eLogAlarm_AlarmConfigurationUpdatedTimestamp                           smithy.SchemaExtensions
-	eLogAlarm_ActionsEnabled                                               smithy.SchemaExtensions
-	eLogAlarm_OKActions                                                    smithy.SchemaExtensions
-	eLogAlarm_AlarmActions                                                 smithy.SchemaExtensions
-	eLogAlarm_InsufficientDataActions                                      smithy.SchemaExtensions
-	eLogAlarm_StateValue                                                   smithy.SchemaExtensions
-	eLogAlarm_StateReason                                                  smithy.SchemaExtensions
-	eLogAlarm_StateReasonData                                              smithy.SchemaExtensions
-	eLogAlarm_StateUpdatedTimestamp                                        smithy.SchemaExtensions
-	eLogAlarm_ScheduledQueryConfiguration                                  smithy.SchemaExtensions
-	eLogAlarm_QueryResultsToEvaluate                                       smithy.SchemaExtensions
-	eLogAlarm_QueryResultsToAlarm                                          smithy.SchemaExtensions
-	eLogAlarm_Threshold                                                    smithy.SchemaExtensions
-	eLogAlarm_ComparisonOperator                                           smithy.SchemaExtensions
-	eLogAlarm_TreatMissingData                                             smithy.SchemaExtensions
-	eLogAlarm_StateTransitionedTimestamp                                   smithy.SchemaExtensions
-	eLogAlarm_EvaluationState                                              smithy.SchemaExtensions
-	eLogAlarm_ActionLogLineCount                                           smithy.SchemaExtensions
-	eLogAlarm_ActionLogLineRoleArn                                         smithy.SchemaExtensions
-	eLogAlarm_WarmUpConfiguration                                          smithy.SchemaExtensions
-	eLogAlarm_ActionConfiguration                                          smithy.SchemaExtensions
-	e_LogAlarms                                                            smithy.SchemaExtensions
-	e_LogAlarms_member                                                     smithy.SchemaExtensions
-	e_LogGroupIdentifiers                                                  smithy.SchemaExtensions
-	e_LogGroupIdentifiers_member                                           smithy.SchemaExtensions
-	eManagedRule                                                           smithy.SchemaExtensions
-	eManagedRule_TemplateName                                              smithy.SchemaExtensions
-	eManagedRule_ResourceARN                                               smithy.SchemaExtensions
-	eManagedRule_Tags                                                      smithy.SchemaExtensions
-	eManagedRuleDescription                                                smithy.SchemaExtensions
-	eManagedRuleDescription_TemplateName                                   smithy.SchemaExtensions
-	eManagedRuleDescription_ResourceARN                                    smithy.SchemaExtensions
-	eManagedRuleDescription_RuleState                                      smithy.SchemaExtensions
-	e_ManagedRuleDescriptions                                              smithy.SchemaExtensions
-	e_ManagedRuleDescriptions_member                                       smithy.SchemaExtensions
-	e_ManagedRules                                                         smithy.SchemaExtensions
-	e_ManagedRules_member                                                  smithy.SchemaExtensions
-	eManagedRuleState                                                      smithy.SchemaExtensions
-	eManagedRuleState_RuleName                                             smithy.SchemaExtensions
-	eManagedRuleState_State                                                smithy.SchemaExtensions
-	e_MaxRecords                                                           smithy.SchemaExtensions
-	e_MaxResults                                                           smithy.SchemaExtensions
-	e_MaxReturnedResultsCount                                              smithy.SchemaExtensions
-	e_Message                                                              smithy.SchemaExtensions
-	eMessageData                                                           smithy.SchemaExtensions
-	eMessageData_Code                                                      smithy.SchemaExtensions
-	eMessageData_Value                                                     smithy.SchemaExtensions
-	e_MessageDataCode                                                      smithy.SchemaExtensions
-	e_MessageDataValue                                                     smithy.SchemaExtensions
-	eMetric                                                                smithy.SchemaExtensions
-	eMetric_Namespace                                                      smithy.SchemaExtensions
-	eMetric_MetricName                                                     smithy.SchemaExtensions
-	eMetric_Dimensions                                                     smithy.SchemaExtensions
-	eMetricAlarm                                                           smithy.SchemaExtensions
-	eMetricAlarm_AlarmName                                                 smithy.SchemaExtensions
-	eMetricAlarm_AlarmArn                                                  smithy.SchemaExtensions
-	eMetricAlarm_AlarmDescription                                          smithy.SchemaExtensions
-	eMetricAlarm_AlarmConfigurationUpdatedTimestamp                        smithy.SchemaExtensions
-	eMetricAlarm_ActionsEnabled                                            smithy.SchemaExtensions
-	eMetricAlarm_OKActions                                                 smithy.SchemaExtensions
-	eMetricAlarm_AlarmActions                                              smithy.SchemaExtensions
-	eMetricAlarm_InsufficientDataActions                                   smithy.SchemaExtensions
-	eMetricAlarm_StateValue                                                smithy.SchemaExtensions
-	eMetricAlarm_StateReason                                               smithy.SchemaExtensions
-	eMetricAlarm_StateReasonData                                           smithy.SchemaExtensions
-	eMetricAlarm_StateUpdatedTimestamp                                     smithy.SchemaExtensions
-	eMetricAlarm_MetricName                                                smithy.SchemaExtensions
-	eMetricAlarm_Namespace                                                 smithy.SchemaExtensions
-	eMetricAlarm_Statistic                                                 smithy.SchemaExtensions
-	eMetricAlarm_ExtendedStatistic                                         smithy.SchemaExtensions
-	eMetricAlarm_Dimensions                                                smithy.SchemaExtensions
-	eMetricAlarm_Period                                                    smithy.SchemaExtensions
-	eMetricAlarm_Unit                                                      smithy.SchemaExtensions
-	eMetricAlarm_EvaluationPeriods                                         smithy.SchemaExtensions
-	eMetricAlarm_DatapointsToAlarm                                         smithy.SchemaExtensions
-	eMetricAlarm_Threshold                                                 smithy.SchemaExtensions
-	eMetricAlarm_ComparisonOperator                                        smithy.SchemaExtensions
-	eMetricAlarm_TreatMissingData                                          smithy.SchemaExtensions
-	eMetricAlarm_EvaluateLowSampleCountPercentile                          smithy.SchemaExtensions
-	eMetricAlarm_Metrics                                                   smithy.SchemaExtensions
-	eMetricAlarm_ThresholdMetricId                                         smithy.SchemaExtensions
-	eMetricAlarm_EvaluationState                                           smithy.SchemaExtensions
-	eMetricAlarm_StateTransitionedTimestamp                                smithy.SchemaExtensions
-	eMetricAlarm_EvaluationWindow                                          smithy.SchemaExtensions
-	eMetricAlarm_WarmUpConfiguration                                       smithy.SchemaExtensions
-	eMetricAlarm_EvaluationCriteria                                        smithy.SchemaExtensions
-	eMetricAlarm_EvaluationInterval                                        smithy.SchemaExtensions
-	eMetricAlarm_ActionConfiguration                                       smithy.SchemaExtensions
-	e_MetricAlarms                                                         smithy.SchemaExtensions
-	e_MetricAlarms_member                                                  smithy.SchemaExtensions
-	eMetricCharacteristics                                                 smithy.SchemaExtensions
-	eMetricCharacteristics_PeriodicSpikes                                  smithy.SchemaExtensions
-	e_MetricData                                                           smithy.SchemaExtensions
-	e_MetricData_member                                                    smithy.SchemaExtensions
-	e_MetricDataQueries                                                    smithy.SchemaExtensions
-	e_MetricDataQueries_member                                             smithy.SchemaExtensions
-	eMetricDataQuery                                                       smithy.SchemaExtensions
-	eMetricDataQuery_Id                                                    smithy.SchemaExtensions
-	eMetricDataQuery_MetricStat                                            smithy.SchemaExtensions
-	eMetricDataQuery_Expression                                            smithy.SchemaExtensions
-	eMetricDataQuery_Label                                                 smithy.SchemaExtensions
-	eMetricDataQuery_ReturnData                                            smithy.SchemaExtensions
-	eMetricDataQuery_Period                                                smithy.SchemaExtensions
-	eMetricDataQuery_AccountId                                             smithy.SchemaExtensions
-	e_MetricDataQueryDefinitionNextToken                                   smithy.SchemaExtensions
-	e_MetricDataQueryDefinitionSummaries                                   smithy.SchemaExtensions
-	e_MetricDataQueryDefinitionSummaries_member                            smithy.SchemaExtensions
-	eMetricDataQueryDefinitionSummary                                      smithy.SchemaExtensions
-	eMetricDataQueryDefinitionSummary_Id                                   smithy.SchemaExtensions
-	eMetricDataQueryDefinitionSummary_Path                                 smithy.SchemaExtensions
-	eMetricDataQueryDefinitionSummary_Type                                 smithy.SchemaExtensions
-	eMetricDataQueryDefinitionSummary_UpdatedAt                            smithy.SchemaExtensions
-	eMetricDataResult                                                      smithy.SchemaExtensions
-	eMetricDataResult_Id                                                   smithy.SchemaExtensions
-	eMetricDataResult_Label                                                smithy.SchemaExtensions
-	eMetricDataResult_Timestamps                                           smithy.SchemaExtensions
-	eMetricDataResult_Values                                               smithy.SchemaExtensions
-	eMetricDataResult_StatusCode                                           smithy.SchemaExtensions
-	eMetricDataResult_Messages                                             smithy.SchemaExtensions
-	e_MetricDataResultMessages                                             smithy.SchemaExtensions
-	e_MetricDataResultMessages_member                                      smithy.SchemaExtensions
-	e_MetricDataResults                                                    smithy.SchemaExtensions
-	e_MetricDataResults_member                                             smithy.SchemaExtensions
-	eMetricDatum                                                           smithy.SchemaExtensions
-	eMetricDatum_MetricName                                                smithy.SchemaExtensions
-	eMetricDatum_Dimensions                                                smithy.SchemaExtensions
-	eMetricDatum_Timestamp                                                 smithy.SchemaExtensions
-	eMetricDatum_Value                                                     smithy.SchemaExtensions
-	eMetricDatum_StatisticValues                                           smithy.SchemaExtensions
-	eMetricDatum_Values                                                    smithy.SchemaExtensions
-	eMetricDatum_Counts                                                    smithy.SchemaExtensions
-	eMetricDatum_Unit                                                      smithy.SchemaExtensions
-	eMetricDatum_StorageResolution                                         smithy.SchemaExtensions
-	e_MetricExpression                                                     smithy.SchemaExtensions
-	e_MetricExpressionString                                               smithy.SchemaExtensions
-	e_MetricId                                                             smithy.SchemaExtensions
-	e_MetricLabel                                                          smithy.SchemaExtensions
-	eMetricMathAnomalyDetector                                             smithy.SchemaExtensions
-	eMetricMathAnomalyDetector_MetricDataQueries                           smithy.SchemaExtensions
-	e_MetricName                                                           smithy.SchemaExtensions
-	e_MetricNameList                                                       smithy.SchemaExtensions
-	e_MetricNameList_member                                                smithy.SchemaExtensions
-	e_Metrics                                                              smithy.SchemaExtensions
-	e_Metrics_member                                                       smithy.SchemaExtensions
-	eMetricStat                                                            smithy.SchemaExtensions
-	eMetricStat_Metric                                                     smithy.SchemaExtensions
-	eMetricStat_Period                                                     smithy.SchemaExtensions
-	eMetricStat_Stat                                                       smithy.SchemaExtensions
-	eMetricStat_Unit                                                       smithy.SchemaExtensions
-	e_MetricStreamEntries                                                  smithy.SchemaExtensions
-	e_MetricStreamEntries_member                                           smithy.SchemaExtensions
-	eMetricStreamEntry                                                     smithy.SchemaExtensions
-	eMetricStreamEntry_Arn                                                 smithy.SchemaExtensions
-	eMetricStreamEntry_CreationDate                                        smithy.SchemaExtensions
-	eMetricStreamEntry_LastUpdateDate                                      smithy.SchemaExtensions
-	eMetricStreamEntry_Name                                                smithy.SchemaExtensions
-	eMetricStreamEntry_FirehoseArn                                         smithy.SchemaExtensions
-	eMetricStreamEntry_State                                               smithy.SchemaExtensions
-	eMetricStreamEntry_OutputFormat                                        smithy.SchemaExtensions
-	eMetricStreamFilter                                                    smithy.SchemaExtensions
-	eMetricStreamFilter_Namespace                                          smithy.SchemaExtensions
-	eMetricStreamFilter_MetricNames                                        smithy.SchemaExtensions
-	e_MetricStreamFilterMetricNames                                        smithy.SchemaExtensions
-	e_MetricStreamFilterMetricNames_member                                 smithy.SchemaExtensions
-	e_MetricStreamFilters                                                  smithy.SchemaExtensions
-	e_MetricStreamFilters_member                                           smithy.SchemaExtensions
-	e_MetricStreamName                                                     smithy.SchemaExtensions
-	e_MetricStreamNames                                                    smithy.SchemaExtensions
-	e_MetricStreamNames_member                                             smithy.SchemaExtensions
-	eMetricStreamOutputFormat                                              smithy.SchemaExtensions
-	eMetricStreamOutputFormat_JSON                                         smithy.SchemaExtensions
-	eMetricStreamOutputFormat_OPEN_TELEMETRY_0_7                           smithy.SchemaExtensions
-	eMetricStreamOutputFormat_OPEN_TELEMETRY_1_0                           smithy.SchemaExtensions
-	e_MetricStreamState                                                    smithy.SchemaExtensions
-	e_MetricStreamStatistic                                                smithy.SchemaExtensions
-	e_MetricStreamStatisticsAdditionalStatistics                           smithy.SchemaExtensions
-	e_MetricStreamStatisticsAdditionalStatistics_member                    smithy.SchemaExtensions
-	eMetricStreamStatisticsConfiguration                                   smithy.SchemaExtensions
-	eMetricStreamStatisticsConfiguration_IncludeMetrics                    smithy.SchemaExtensions
-	eMetricStreamStatisticsConfiguration_AdditionalStatistics              smithy.SchemaExtensions
-	e_MetricStreamStatisticsConfigurations                                 smithy.SchemaExtensions
-	e_MetricStreamStatisticsConfigurations_member                          smithy.SchemaExtensions
-	e_MetricStreamStatisticsIncludeMetrics                                 smithy.SchemaExtensions
-	e_MetricStreamStatisticsIncludeMetrics_member                          smithy.SchemaExtensions
-	eMetricStreamStatisticsMetric                                          smithy.SchemaExtensions
-	eMetricStreamStatisticsMetric_Namespace                                smithy.SchemaExtensions
-	eMetricStreamStatisticsMetric_MetricName                               smithy.SchemaExtensions
-	e_MetricWidget                                                         smithy.SchemaExtensions
-	e_MetricWidgetImage                                                    smithy.SchemaExtensions
-	eMissingRequiredParameterException                                     smithy.SchemaExtensions
-	eMissingRequiredParameterException_message                             smithy.SchemaExtensions
-	e_MuteTargetAlarmNameList                                              smithy.SchemaExtensions
-	e_MuteTargetAlarmNameList_member                                       smithy.SchemaExtensions
-	eMuteTargets                                                           smithy.SchemaExtensions
-	eMuteTargets_AlarmNames                                                smithy.SchemaExtensions
-	e_MuteType                                                             smithy.SchemaExtensions
-	e_Name                                                                 smithy.SchemaExtensions
-	e_Namespace                                                            smithy.SchemaExtensions
-	e_NextToken                                                            smithy.SchemaExtensions
-	e_OnlyStartEvaluatingAfterWarmUpPeriodEnds                             smithy.SchemaExtensions
-	e_OTelEnrichmentMetricNameList                                         smithy.SchemaExtensions
-	e_OTelEnrichmentMetricNameList_member                                  smithy.SchemaExtensions
-	eOTelEnrichmentMetricSelector                                          smithy.SchemaExtensions
-	eOTelEnrichmentMetricSelector_Namespace                                smithy.SchemaExtensions
-	eOTelEnrichmentMetricSelector_MetricNames                              smithy.SchemaExtensions
-	e_OTelEnrichmentMetricSelectorList                                     smithy.SchemaExtensions
-	e_OTelEnrichmentMetricSelectorList_member                              smithy.SchemaExtensions
-	eOTelEnrichmentStatus                                                  smithy.SchemaExtensions
-	eOTelEnrichmentStatus_RUNNING                                          smithy.SchemaExtensions
-	eOTelEnrichmentStatus_STOPPED                                          smithy.SchemaExtensions
-	e_OutputFormat                                                         smithy.SchemaExtensions
-	e_OwningAccounts                                                       smithy.SchemaExtensions
-	e_OwningAccounts_member                                                smithy.SchemaExtensions
-	ePartialFailure                                                        smithy.SchemaExtensions
-	ePartialFailure_FailureResource                                        smithy.SchemaExtensions
-	ePartialFailure_ExceptionType                                          smithy.SchemaExtensions
-	ePartialFailure_FailureCode                                            smithy.SchemaExtensions
-	ePartialFailure_FailureDescription                                     smithy.SchemaExtensions
-	e_PendingPeriod                                                        smithy.SchemaExtensions
-	e_Period                                                               smithy.SchemaExtensions
-	e_PeriodicSpikes                                                       smithy.SchemaExtensions
-	e_Query                                                                smithy.SchemaExtensions
-	e_QueryResultsToAlarm                                                  smithy.SchemaExtensions
-	e_QueryResultsToEvaluate                                               smithy.SchemaExtensions
-	e_QueryString                                                          smithy.SchemaExtensions
-	eQueryType                                                             smithy.SchemaExtensions
-	eQueryType_PROMQL                                                      smithy.SchemaExtensions
-	eQueryType_SQL                                                         smithy.SchemaExtensions
-	eQueryType_METRIC_MATH                                                 smithy.SchemaExtensions
-	eRange                                                                 smithy.SchemaExtensions
-	eRange_StartTime                                                       smithy.SchemaExtensions
-	eRange_EndTime                                                         smithy.SchemaExtensions
-	eRecentlyActive                                                        smithy.SchemaExtensions
-	eRecentlyActive_PT3H                                                   smithy.SchemaExtensions
-	e_RecoveryPeriod                                                       smithy.SchemaExtensions
-	e_ResourceArn                                                          smithy.SchemaExtensions
-	eResourceConflict                                                      smithy.SchemaExtensions
-	eResourceConflict_message                                              smithy.SchemaExtensions
-	e_ResourceId                                                           smithy.SchemaExtensions
-	e_ResourceList                                                         smithy.SchemaExtensions
-	e_ResourceList_member                                                  smithy.SchemaExtensions
-	eResourceMetricsConfiguration                                          smithy.SchemaExtensions
-	eResourceMetricsConfiguration_ResourceArn                              smithy.SchemaExtensions
-	eResourceMetricsConfiguration_CreatedAt                                smithy.SchemaExtensions
-	eResourceMetricsConfiguration_UpdatedAt                                smithy.SchemaExtensions
-	eResourceMetricsConfiguration_MetricSelections                         smithy.SchemaExtensions
-	eResourceMetricSelection                                               smithy.SchemaExtensions
-	eResourceMetricSelection_IncludeMetrics                                smithy.SchemaExtensions
-	e_ResourceMetricSelectionList                                          smithy.SchemaExtensions
-	e_ResourceMetricSelectionList_member                                   smithy.SchemaExtensions
-	e_ResourceName                                                         smithy.SchemaExtensions
-	eResourceNotFound                                                      smithy.SchemaExtensions
-	eResourceNotFound_message                                              smithy.SchemaExtensions
-	eResourceNotFoundException                                             smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceType                                smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId                                  smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                     smithy.SchemaExtensions
-	e_ResourceType                                                         smithy.SchemaExtensions
-	e_ReturnData                                                           smithy.SchemaExtensions
-	eRule                                                                  smithy.SchemaExtensions
-	eRule_Schedule                                                         smithy.SchemaExtensions
-	eScanBy                                                                smithy.SchemaExtensions
-	eScanBy_TIMESTAMP_DESCENDING                                           smithy.SchemaExtensions
-	eScanBy_TIMESTAMP_ASCENDING                                            smithy.SchemaExtensions
-	eSchedule                                                              smithy.SchemaExtensions
-	eSchedule_Expression                                                   smithy.SchemaExtensions
-	eSchedule_Duration                                                     smithy.SchemaExtensions
-	eSchedule_Timezone                                                     smithy.SchemaExtensions
-	eScheduleConfiguration                                                 smithy.SchemaExtensions
-	eScheduleConfiguration_ScheduleExpression                              smithy.SchemaExtensions
-	eScheduleConfiguration_StartTimeOffset                                 smithy.SchemaExtensions
-	eScheduleConfiguration_EndTimeOffset                                   smithy.SchemaExtensions
-	eScheduledQueryConfiguration                                           smithy.SchemaExtensions
-	eScheduledQueryConfiguration_QueryString                               smithy.SchemaExtensions
-	eScheduledQueryConfiguration_LogGroupIdentifiers                       smithy.SchemaExtensions
-	eScheduledQueryConfiguration_QueryARN                                  smithy.SchemaExtensions
-	eScheduledQueryConfiguration_ScheduledQueryRoleARN                     smithy.SchemaExtensions
-	eScheduledQueryConfiguration_ScheduleConfiguration                     smithy.SchemaExtensions
-	eScheduledQueryConfiguration_AggregationExpression                     smithy.SchemaExtensions
-	eScheduledQueryConfiguration_Tags                                      smithy.SchemaExtensions
-	e_ScheduleExpression                                                   smithy.SchemaExtensions
-	eSingleMetricAnomalyDetector                                           smithy.SchemaExtensions
-	eSingleMetricAnomalyDetector_AccountId                                 smithy.SchemaExtensions
-	eSingleMetricAnomalyDetector_Namespace                                 smithy.SchemaExtensions
-	eSingleMetricAnomalyDetector_MetricName                                smithy.SchemaExtensions
-	eSingleMetricAnomalyDetector_Dimensions                                smithy.SchemaExtensions
-	eSingleMetricAnomalyDetector_Stat                                      smithy.SchemaExtensions
-	e_Size                                                                 smithy.SchemaExtensions
-	eSlidingWindow                                                         smithy.SchemaExtensions
-	eStandardUnit                                                          smithy.SchemaExtensions
-	eStandardUnit_Seconds                                                  smithy.SchemaExtensions
-	eStandardUnit_Microseconds                                             smithy.SchemaExtensions
-	eStandardUnit_Milliseconds                                             smithy.SchemaExtensions
-	eStandardUnit_Bytes                                                    smithy.SchemaExtensions
-	eStandardUnit_Kilobytes                                                smithy.SchemaExtensions
-	eStandardUnit_Megabytes                                                smithy.SchemaExtensions
-	eStandardUnit_Gigabytes                                                smithy.SchemaExtensions
-	eStandardUnit_Terabytes                                                smithy.SchemaExtensions
-	eStandardUnit_Bits                                                     smithy.SchemaExtensions
-	eStandardUnit_Kilobits                                                 smithy.SchemaExtensions
-	eStandardUnit_Megabits                                                 smithy.SchemaExtensions
-	eStandardUnit_Gigabits                                                 smithy.SchemaExtensions
-	eStandardUnit_Terabits                                                 smithy.SchemaExtensions
-	eStandardUnit_Percent                                                  smithy.SchemaExtensions
-	eStandardUnit_Count                                                    smithy.SchemaExtensions
-	eStandardUnit_Bytes_Second                                             smithy.SchemaExtensions
-	eStandardUnit_Kilobytes_Second                                         smithy.SchemaExtensions
-	eStandardUnit_Megabytes_Second                                         smithy.SchemaExtensions
-	eStandardUnit_Gigabytes_Second                                         smithy.SchemaExtensions
-	eStandardUnit_Terabytes_Second                                         smithy.SchemaExtensions
-	eStandardUnit_Bits_Second                                              smithy.SchemaExtensions
-	eStandardUnit_Kilobits_Second                                          smithy.SchemaExtensions
-	eStandardUnit_Megabits_Second                                          smithy.SchemaExtensions
-	eStandardUnit_Gigabits_Second                                          smithy.SchemaExtensions
-	eStandardUnit_Terabits_Second                                          smithy.SchemaExtensions
-	eStandardUnit_Count_Second                                             smithy.SchemaExtensions
-	eStandardUnit_None                                                     smithy.SchemaExtensions
-	e_StartTimeOffset                                                      smithy.SchemaExtensions
-	e_Stat                                                                 smithy.SchemaExtensions
-	e_StateReason                                                          smithy.SchemaExtensions
-	e_StateReasonData                                                      smithy.SchemaExtensions
-	eStateValue                                                            smithy.SchemaExtensions
-	eStateValue_OK                                                         smithy.SchemaExtensions
-	eStateValue_ALARM                                                      smithy.SchemaExtensions
-	eStateValue_INSUFFICIENT_DATA                                          smithy.SchemaExtensions
-	eStatistic                                                             smithy.SchemaExtensions
-	eStatistic_SampleCount                                                 smithy.SchemaExtensions
-	eStatistic_Average                                                     smithy.SchemaExtensions
-	eStatistic_Sum                                                         smithy.SchemaExtensions
-	eStatistic_Minimum                                                     smithy.SchemaExtensions
-	eStatistic_Maximum                                                     smithy.SchemaExtensions
-	e_Statistics                                                           smithy.SchemaExtensions
-	e_Statistics_member                                                    smithy.SchemaExtensions
-	eStatisticSet                                                          smithy.SchemaExtensions
-	eStatisticSet_SampleCount                                              smithy.SchemaExtensions
-	eStatisticSet_Sum                                                      smithy.SchemaExtensions
-	eStatisticSet_Minimum                                                  smithy.SchemaExtensions
-	eStatisticSet_Maximum                                                  smithy.SchemaExtensions
-	eStatusCode                                                            smithy.SchemaExtensions
-	eStatusCode_COMPLETE                                                   smithy.SchemaExtensions
-	eStatusCode_INTERNAL_ERROR                                             smithy.SchemaExtensions
-	eStatusCode_PARTIAL_DATA                                               smithy.SchemaExtensions
-	eStatusCode_FORBIDDEN                                                  smithy.SchemaExtensions
-	e_StorageResolution                                                    smithy.SchemaExtensions
-	e_StrictEntityValidation                                               smithy.SchemaExtensions
-	e_String                                                               smithy.SchemaExtensions
-	e_SuppressorPeriod                                                     smithy.SchemaExtensions
-	eTag                                                                   smithy.SchemaExtensions
-	eTag_Key                                                               smithy.SchemaExtensions
-	eTag_Value                                                             smithy.SchemaExtensions
-	e_TagKey                                                               smithy.SchemaExtensions
-	e_TagKeyList                                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                                    smithy.SchemaExtensions
-	e_TagList                                                              smithy.SchemaExtensions
-	e_TagList_member                                                       smithy.SchemaExtensions
-	e_TagValue                                                             smithy.SchemaExtensions
-	e_TemplateName                                                         smithy.SchemaExtensions
-	e_Threshold                                                            smithy.SchemaExtensions
-	e_Timestamp                                                            smithy.SchemaExtensions
-	e_Timestamps                                                           smithy.SchemaExtensions
-	e_Timestamps_member                                                    smithy.SchemaExtensions
-	e_Timezone                                                             smithy.SchemaExtensions
-	e_TreatMissingData                                                     smithy.SchemaExtensions
-	eValidationException                                                   smithy.SchemaExtensions
-	eValidationException_message                                           smithy.SchemaExtensions
-	e_ValidationExceptionMessage                                           smithy.SchemaExtensions
-	e_Values                                                               smithy.SchemaExtensions
-	e_Values_member                                                        smithy.SchemaExtensions
-	eWallClockWindow                                                       smithy.SchemaExtensions
-	eWallClockWindow_Timezone                                              smithy.SchemaExtensions
-	eWarmUpConfiguration                                                   smithy.SchemaExtensions
-	eWarmUpConfiguration_WarmUpPeriodDurationInMinutes                     smithy.SchemaExtensions
-	eWarmUpConfiguration_OnlyStartEvaluatingAfterWarmUpPeriodEnds          smithy.SchemaExtensions
-	e_WarmUpPeriodDurationInMinutes                                        smithy.SchemaExtensions
-	eAssociateDatasetKmsKeyInput                                           smithy.SchemaExtensions
-	eAssociateDatasetKmsKeyInput_DatasetIdentifier                         smithy.SchemaExtensions
-	eAssociateDatasetKmsKeyInput_KmsKeyArn                                 smithy.SchemaExtensions
-	eAssociateDatasetKmsKeyOutput                                          smithy.SchemaExtensions
-	eCreateResourceMetricsConfigurationInput                               smithy.SchemaExtensions
-	eCreateResourceMetricsConfigurationInput_ResourceArn                   smithy.SchemaExtensions
-	eCreateResourceMetricsConfigurationInput_MetricSelections              smithy.SchemaExtensions
-	eCreateResourceMetricsConfigurationOutput                              smithy.SchemaExtensions
-	eCreateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration smithy.SchemaExtensions
-	eDeleteAlarmMuteRuleInput                                              smithy.SchemaExtensions
-	eDeleteAlarmMuteRuleInput_AlarmMuteRuleName                            smithy.SchemaExtensions
-	eDeleteAlarmsInput                                                     smithy.SchemaExtensions
-	eDeleteAlarmsInput_AlarmNames                                          smithy.SchemaExtensions
-	eDeleteAnomalyDetectorInput                                            smithy.SchemaExtensions
-	eDeleteAnomalyDetectorInput_AnomalyDetectorId                          smithy.SchemaExtensions
-	eDeleteAnomalyDetectorInput_Namespace                                  smithy.SchemaExtensions
-	eDeleteAnomalyDetectorInput_MetricName                                 smithy.SchemaExtensions
-	eDeleteAnomalyDetectorInput_Dimensions                                 smithy.SchemaExtensions
-	eDeleteAnomalyDetectorInput_Stat                                       smithy.SchemaExtensions
-	eDeleteAnomalyDetectorInput_SingleMetricAnomalyDetector                smithy.SchemaExtensions
-	eDeleteAnomalyDetectorInput_MetricMathAnomalyDetector                  smithy.SchemaExtensions
-	eDeleteAnomalyDetectorOutput                                           smithy.SchemaExtensions
-	eDeleteDashboardsInput                                                 smithy.SchemaExtensions
-	eDeleteDashboardsInput_DashboardNames                                  smithy.SchemaExtensions
-	eDeleteDashboardsOutput                                                smithy.SchemaExtensions
-	eDeleteInsightRulesInput                                               smithy.SchemaExtensions
-	eDeleteInsightRulesInput_RuleNames                                     smithy.SchemaExtensions
-	eDeleteInsightRulesOutput                                              smithy.SchemaExtensions
-	eDeleteInsightRulesOutput_Failures                                     smithy.SchemaExtensions
-	eDeleteMetricDataQueryDefinitionInput                                  smithy.SchemaExtensions
-	eDeleteMetricDataQueryDefinitionInput_Id                               smithy.SchemaExtensions
-	eDeleteMetricDataQueryDefinitionOutput                                 smithy.SchemaExtensions
-	eDeleteMetricStreamInput                                               smithy.SchemaExtensions
-	eDeleteMetricStreamInput_Name                                          smithy.SchemaExtensions
-	eDeleteMetricStreamOutput                                              smithy.SchemaExtensions
-	eDeleteResourceMetricsConfigurationInput                               smithy.SchemaExtensions
-	eDeleteResourceMetricsConfigurationInput_ResourceArn                   smithy.SchemaExtensions
-	eDeleteResourceMetricsConfigurationOutput                              smithy.SchemaExtensions
-	eDescribeAlarmContributorsInput                                        smithy.SchemaExtensions
-	eDescribeAlarmContributorsInput_AlarmName                              smithy.SchemaExtensions
-	eDescribeAlarmContributorsInput_NextToken                              smithy.SchemaExtensions
-	eDescribeAlarmContributorsOutput                                       smithy.SchemaExtensions
-	eDescribeAlarmContributorsOutput_AlarmContributors                     smithy.SchemaExtensions
-	eDescribeAlarmContributorsOutput_NextToken                             smithy.SchemaExtensions
-	eDescribeAlarmHistoryInput                                             smithy.SchemaExtensions
-	eDescribeAlarmHistoryInput_AlarmName                                   smithy.SchemaExtensions
-	eDescribeAlarmHistoryInput_AlarmContributorId                          smithy.SchemaExtensions
-	eDescribeAlarmHistoryInput_AlarmTypes                                  smithy.SchemaExtensions
-	eDescribeAlarmHistoryInput_HistoryItemType                             smithy.SchemaExtensions
-	eDescribeAlarmHistoryInput_StartDate                                   smithy.SchemaExtensions
-	eDescribeAlarmHistoryInput_EndDate                                     smithy.SchemaExtensions
-	eDescribeAlarmHistoryInput_MaxRecords                                  smithy.SchemaExtensions
-	eDescribeAlarmHistoryInput_NextToken                                   smithy.SchemaExtensions
-	eDescribeAlarmHistoryInput_ScanBy                                      smithy.SchemaExtensions
-	eDescribeAlarmHistoryOutput                                            smithy.SchemaExtensions
-	eDescribeAlarmHistoryOutput_AlarmHistoryItems                          smithy.SchemaExtensions
-	eDescribeAlarmHistoryOutput_NextToken                                  smithy.SchemaExtensions
-	eDescribeAlarmsForMetricInput                                          smithy.SchemaExtensions
-	eDescribeAlarmsForMetricInput_MetricName                               smithy.SchemaExtensions
-	eDescribeAlarmsForMetricInput_Namespace                                smithy.SchemaExtensions
-	eDescribeAlarmsForMetricInput_Statistic                                smithy.SchemaExtensions
-	eDescribeAlarmsForMetricInput_ExtendedStatistic                        smithy.SchemaExtensions
-	eDescribeAlarmsForMetricInput_Dimensions                               smithy.SchemaExtensions
-	eDescribeAlarmsForMetricInput_Period                                   smithy.SchemaExtensions
-	eDescribeAlarmsForMetricInput_Unit                                     smithy.SchemaExtensions
-	eDescribeAlarmsForMetricOutput                                         smithy.SchemaExtensions
-	eDescribeAlarmsForMetricOutput_MetricAlarms                            smithy.SchemaExtensions
-	eDescribeAlarmsInput                                                   smithy.SchemaExtensions
-	eDescribeAlarmsInput_AlarmNames                                        smithy.SchemaExtensions
-	eDescribeAlarmsInput_AlarmNamePrefix                                   smithy.SchemaExtensions
-	eDescribeAlarmsInput_AlarmTypes                                        smithy.SchemaExtensions
-	eDescribeAlarmsInput_ChildrenOfAlarmName                               smithy.SchemaExtensions
-	eDescribeAlarmsInput_ParentsOfAlarmName                                smithy.SchemaExtensions
-	eDescribeAlarmsInput_StateValue                                        smithy.SchemaExtensions
-	eDescribeAlarmsInput_ActionPrefix                                      smithy.SchemaExtensions
-	eDescribeAlarmsInput_MaxRecords                                        smithy.SchemaExtensions
-	eDescribeAlarmsInput_NextToken                                         smithy.SchemaExtensions
-	eDescribeAlarmsOutput                                                  smithy.SchemaExtensions
-	eDescribeAlarmsOutput_CompositeAlarms                                  smithy.SchemaExtensions
-	eDescribeAlarmsOutput_MetricAlarms                                     smithy.SchemaExtensions
-	eDescribeAlarmsOutput_LogAlarms                                        smithy.SchemaExtensions
-	eDescribeAlarmsOutput_NextToken                                        smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsInput                                         smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsInput_AnomalyDetectorIds                      smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsInput_NextToken                               smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsInput_MaxResults                              smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsInput_Namespace                               smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsInput_MetricName                              smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsInput_Dimensions                              smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsInput_AnomalyDetectorTypes                    smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsOutput                                        smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsOutput_AnomalyDetectors                       smithy.SchemaExtensions
-	eDescribeAnomalyDetectorsOutput_NextToken                              smithy.SchemaExtensions
-	eDescribeInsightRulesInput                                             smithy.SchemaExtensions
-	eDescribeInsightRulesInput_NextToken                                   smithy.SchemaExtensions
-	eDescribeInsightRulesInput_MaxResults                                  smithy.SchemaExtensions
-	eDescribeInsightRulesOutput                                            smithy.SchemaExtensions
-	eDescribeInsightRulesOutput_NextToken                                  smithy.SchemaExtensions
-	eDescribeInsightRulesOutput_InsightRules                               smithy.SchemaExtensions
-	eDisableAlarmActionsInput                                              smithy.SchemaExtensions
-	eDisableAlarmActionsInput_AlarmNames                                   smithy.SchemaExtensions
-	eDisableInsightRulesInput                                              smithy.SchemaExtensions
-	eDisableInsightRulesInput_RuleNames                                    smithy.SchemaExtensions
-	eDisableInsightRulesOutput                                             smithy.SchemaExtensions
-	eDisableInsightRulesOutput_Failures                                    smithy.SchemaExtensions
-	eDisassociateDatasetKmsKeyInput                                        smithy.SchemaExtensions
-	eDisassociateDatasetKmsKeyInput_DatasetIdentifier                      smithy.SchemaExtensions
-	eDisassociateDatasetKmsKeyOutput                                       smithy.SchemaExtensions
-	eEnableAlarmActionsInput                                               smithy.SchemaExtensions
-	eEnableAlarmActionsInput_AlarmNames                                    smithy.SchemaExtensions
-	eEnableInsightRulesInput                                               smithy.SchemaExtensions
-	eEnableInsightRulesInput_RuleNames                                     smithy.SchemaExtensions
-	eEnableInsightRulesOutput                                              smithy.SchemaExtensions
-	eEnableInsightRulesOutput_Failures                                     smithy.SchemaExtensions
-	eGetAlarmMuteRuleInput                                                 smithy.SchemaExtensions
-	eGetAlarmMuteRuleInput_AlarmMuteRuleName                               smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput                                                smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput_Name                                           smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput_AlarmMuteRuleArn                               smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput_Description                                    smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput_Rule                                           smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput_MuteTargets                                    smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput_StartDate                                      smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput_ExpireDate                                     smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput_Status                                         smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput_LastUpdatedTimestamp                           smithy.SchemaExtensions
-	eGetAlarmMuteRuleOutput_MuteType                                       smithy.SchemaExtensions
-	eGetDashboardInput                                                     smithy.SchemaExtensions
-	eGetDashboardInput_DashboardName                                       smithy.SchemaExtensions
-	eGetDashboardOutput                                                    smithy.SchemaExtensions
-	eGetDashboardOutput_DashboardArn                                       smithy.SchemaExtensions
-	eGetDashboardOutput_DashboardBody                                      smithy.SchemaExtensions
-	eGetDashboardOutput_DashboardName                                      smithy.SchemaExtensions
-	eGetDatasetInput                                                       smithy.SchemaExtensions
-	eGetDatasetInput_DatasetIdentifier                                     smithy.SchemaExtensions
-	eGetDatasetOutput                                                      smithy.SchemaExtensions
-	eGetDatasetOutput_DatasetId                                            smithy.SchemaExtensions
-	eGetDatasetOutput_Arn                                                  smithy.SchemaExtensions
-	eGetDatasetOutput_KmsKeyArn                                            smithy.SchemaExtensions
-	eGetInsightRuleReportInput                                             smithy.SchemaExtensions
-	eGetInsightRuleReportInput_RuleName                                    smithy.SchemaExtensions
-	eGetInsightRuleReportInput_StartTime                                   smithy.SchemaExtensions
-	eGetInsightRuleReportInput_EndTime                                     smithy.SchemaExtensions
-	eGetInsightRuleReportInput_Period                                      smithy.SchemaExtensions
-	eGetInsightRuleReportInput_MaxContributorCount                         smithy.SchemaExtensions
-	eGetInsightRuleReportInput_Metrics                                     smithy.SchemaExtensions
-	eGetInsightRuleReportInput_OrderBy                                     smithy.SchemaExtensions
-	eGetInsightRuleReportOutput                                            smithy.SchemaExtensions
-	eGetInsightRuleReportOutput_KeyLabels                                  smithy.SchemaExtensions
-	eGetInsightRuleReportOutput_AggregationStatistic                       smithy.SchemaExtensions
-	eGetInsightRuleReportOutput_AggregateValue                             smithy.SchemaExtensions
-	eGetInsightRuleReportOutput_ApproximateUniqueCount                     smithy.SchemaExtensions
-	eGetInsightRuleReportOutput_Contributors                               smithy.SchemaExtensions
-	eGetInsightRuleReportOutput_MetricDatapoints                           smithy.SchemaExtensions
-	eGetMetricDataInput                                                    smithy.SchemaExtensions
-	eGetMetricDataInput_MetricDataQueries                                  smithy.SchemaExtensions
-	eGetMetricDataInput_StartTime                                          smithy.SchemaExtensions
-	eGetMetricDataInput_EndTime                                            smithy.SchemaExtensions
-	eGetMetricDataInput_NextToken                                          smithy.SchemaExtensions
-	eGetMetricDataInput_ScanBy                                             smithy.SchemaExtensions
-	eGetMetricDataInput_MaxDatapoints                                      smithy.SchemaExtensions
-	eGetMetricDataInput_LabelOptions                                       smithy.SchemaExtensions
-	eGetMetricDataOutput                                                   smithy.SchemaExtensions
-	eGetMetricDataOutput_MetricDataResults                                 smithy.SchemaExtensions
-	eGetMetricDataOutput_NextToken                                         smithy.SchemaExtensions
-	eGetMetricDataOutput_Messages                                          smithy.SchemaExtensions
-	eGetMetricDataQueryDefinitionInput                                     smithy.SchemaExtensions
-	eGetMetricDataQueryDefinitionInput_Id                                  smithy.SchemaExtensions
-	eGetMetricDataQueryDefinitionOutput                                    smithy.SchemaExtensions
-	eGetMetricDataQueryDefinitionOutput_Id                                 smithy.SchemaExtensions
-	eGetMetricDataQueryDefinitionOutput_Arn                                smithy.SchemaExtensions
-	eGetMetricDataQueryDefinitionOutput_Path                               smithy.SchemaExtensions
-	eGetMetricDataQueryDefinitionOutput_Expression                         smithy.SchemaExtensions
-	eGetMetricDataQueryDefinitionOutput_Type                               smithy.SchemaExtensions
-	eGetMetricDataQueryDefinitionOutput_CreatedAt                          smithy.SchemaExtensions
-	eGetMetricDataQueryDefinitionOutput_UpdatedAt                          smithy.SchemaExtensions
-	eGetMetricStatisticsInput                                              smithy.SchemaExtensions
-	eGetMetricStatisticsInput_Namespace                                    smithy.SchemaExtensions
-	eGetMetricStatisticsInput_MetricName                                   smithy.SchemaExtensions
-	eGetMetricStatisticsInput_Dimensions                                   smithy.SchemaExtensions
-	eGetMetricStatisticsInput_StartTime                                    smithy.SchemaExtensions
-	eGetMetricStatisticsInput_EndTime                                      smithy.SchemaExtensions
-	eGetMetricStatisticsInput_Period                                       smithy.SchemaExtensions
-	eGetMetricStatisticsInput_Statistics                                   smithy.SchemaExtensions
-	eGetMetricStatisticsInput_ExtendedStatistics                           smithy.SchemaExtensions
-	eGetMetricStatisticsInput_Unit                                         smithy.SchemaExtensions
-	eGetMetricStatisticsOutput                                             smithy.SchemaExtensions
-	eGetMetricStatisticsOutput_Label                                       smithy.SchemaExtensions
-	eGetMetricStatisticsOutput_Datapoints                                  smithy.SchemaExtensions
-	eGetMetricStreamInput                                                  smithy.SchemaExtensions
-	eGetMetricStreamInput_Name                                             smithy.SchemaExtensions
-	eGetMetricStreamOutput                                                 smithy.SchemaExtensions
-	eGetMetricStreamOutput_Arn                                             smithy.SchemaExtensions
-	eGetMetricStreamOutput_Name                                            smithy.SchemaExtensions
-	eGetMetricStreamOutput_IncludeFilters                                  smithy.SchemaExtensions
-	eGetMetricStreamOutput_ExcludeFilters                                  smithy.SchemaExtensions
-	eGetMetricStreamOutput_FirehoseArn                                     smithy.SchemaExtensions
-	eGetMetricStreamOutput_RoleArn                                         smithy.SchemaExtensions
-	eGetMetricStreamOutput_State                                           smithy.SchemaExtensions
-	eGetMetricStreamOutput_CreationDate                                    smithy.SchemaExtensions
-	eGetMetricStreamOutput_LastUpdateDate                                  smithy.SchemaExtensions
-	eGetMetricStreamOutput_OutputFormat                                    smithy.SchemaExtensions
-	eGetMetricStreamOutput_StatisticsConfigurations                        smithy.SchemaExtensions
-	eGetMetricStreamOutput_IncludeLinkedAccountsMetrics                    smithy.SchemaExtensions
-	eGetMetricWidgetImageInput                                             smithy.SchemaExtensions
-	eGetMetricWidgetImageInput_MetricWidget                                smithy.SchemaExtensions
-	eGetMetricWidgetImageInput_OutputFormat                                smithy.SchemaExtensions
-	eGetMetricWidgetImageOutput                                            smithy.SchemaExtensions
-	eGetMetricWidgetImageOutput_MetricWidgetImage                          smithy.SchemaExtensions
-	eGetOTelEnrichmentInput                                                smithy.SchemaExtensions
-	eGetOTelEnrichmentOutput                                               smithy.SchemaExtensions
-	eGetOTelEnrichmentOutput_Status                                        smithy.SchemaExtensions
-	eGetOTelEnrichmentOutput_IncludeFilters                                smithy.SchemaExtensions
-	eGetOTelEnrichmentOutput_ExcludeFilters                                smithy.SchemaExtensions
-	eGetOTelEnrichmentOutput_CreatedAt                                     smithy.SchemaExtensions
-	eGetOTelEnrichmentOutput_UpdatedAt                                     smithy.SchemaExtensions
-	eGetOTelEnrichmentOutput_EnableTagEnrichment                           smithy.SchemaExtensions
-	eGetResourceMetricsConfigurationInput                                  smithy.SchemaExtensions
-	eGetResourceMetricsConfigurationInput_ResourceArn                      smithy.SchemaExtensions
-	eGetResourceMetricsConfigurationOutput                                 smithy.SchemaExtensions
-	eGetResourceMetricsConfigurationOutput_ResourceMetricsConfiguration    smithy.SchemaExtensions
-	eListAlarmMuteRulesInput                                               smithy.SchemaExtensions
-	eListAlarmMuteRulesInput_AlarmName                                     smithy.SchemaExtensions
-	eListAlarmMuteRulesInput_Statuses                                      smithy.SchemaExtensions
-	eListAlarmMuteRulesInput_MaxRecords                                    smithy.SchemaExtensions
-	eListAlarmMuteRulesInput_NextToken                                     smithy.SchemaExtensions
-	eListAlarmMuteRulesOutput                                              smithy.SchemaExtensions
-	eListAlarmMuteRulesOutput_AlarmMuteRuleSummaries                       smithy.SchemaExtensions
-	eListAlarmMuteRulesOutput_NextToken                                    smithy.SchemaExtensions
-	eListDashboardsInput                                                   smithy.SchemaExtensions
-	eListDashboardsInput_DashboardNamePrefix                               smithy.SchemaExtensions
-	eListDashboardsInput_NextToken                                         smithy.SchemaExtensions
-	eListDashboardsOutput                                                  smithy.SchemaExtensions
-	eListDashboardsOutput_DashboardEntries                                 smithy.SchemaExtensions
-	eListDashboardsOutput_NextToken                                        smithy.SchemaExtensions
-	eListManagedInsightRulesInput                                          smithy.SchemaExtensions
-	eListManagedInsightRulesInput_ResourceARN                              smithy.SchemaExtensions
-	eListManagedInsightRulesInput_NextToken                                smithy.SchemaExtensions
-	eListManagedInsightRulesInput_MaxResults                               smithy.SchemaExtensions
-	eListManagedInsightRulesOutput                                         smithy.SchemaExtensions
-	eListManagedInsightRulesOutput_ManagedRules                            smithy.SchemaExtensions
-	eListManagedInsightRulesOutput_NextToken                               smithy.SchemaExtensions
-	eListMetricDataQueryDefinitionsInput                                   smithy.SchemaExtensions
-	eListMetricDataQueryDefinitionsInput_MaxResults                        smithy.SchemaExtensions
-	eListMetricDataQueryDefinitionsInput_NextToken                         smithy.SchemaExtensions
-	eListMetricDataQueryDefinitionsOutput                                  smithy.SchemaExtensions
-	eListMetricDataQueryDefinitionsOutput_Items                            smithy.SchemaExtensions
-	eListMetricDataQueryDefinitionsOutput_NextToken                        smithy.SchemaExtensions
-	eListMetricsInput                                                      smithy.SchemaExtensions
-	eListMetricsInput_Namespace                                            smithy.SchemaExtensions
-	eListMetricsInput_MetricName                                           smithy.SchemaExtensions
-	eListMetricsInput_Dimensions                                           smithy.SchemaExtensions
-	eListMetricsInput_NextToken                                            smithy.SchemaExtensions
-	eListMetricsInput_RecentlyActive                                       smithy.SchemaExtensions
-	eListMetricsInput_IncludeLinkedAccounts                                smithy.SchemaExtensions
-	eListMetricsInput_OwningAccount                                        smithy.SchemaExtensions
-	eListMetricsOutput                                                     smithy.SchemaExtensions
-	eListMetricsOutput_Metrics                                             smithy.SchemaExtensions
-	eListMetricsOutput_NextToken                                           smithy.SchemaExtensions
-	eListMetricsOutput_OwningAccounts                                      smithy.SchemaExtensions
-	eListMetricStreamsInput                                                smithy.SchemaExtensions
-	eListMetricStreamsInput_NextToken                                      smithy.SchemaExtensions
-	eListMetricStreamsInput_MaxResults                                     smithy.SchemaExtensions
-	eListMetricStreamsOutput                                               smithy.SchemaExtensions
-	eListMetricStreamsOutput_NextToken                                     smithy.SchemaExtensions
-	eListMetricStreamsOutput_Entries                                       smithy.SchemaExtensions
-	eListTagsForResourceInput                                              smithy.SchemaExtensions
-	eListTagsForResourceInput_ResourceARN                                  smithy.SchemaExtensions
-	eListTagsForResourceOutput                                             smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags                                        smithy.SchemaExtensions
-	ePutAlarmMuteRuleInput                                                 smithy.SchemaExtensions
-	ePutAlarmMuteRuleInput_Name                                            smithy.SchemaExtensions
-	ePutAlarmMuteRuleInput_Description                                     smithy.SchemaExtensions
-	ePutAlarmMuteRuleInput_Rule                                            smithy.SchemaExtensions
-	ePutAlarmMuteRuleInput_MuteTargets                                     smithy.SchemaExtensions
-	ePutAlarmMuteRuleInput_Tags                                            smithy.SchemaExtensions
-	ePutAlarmMuteRuleInput_StartDate                                       smithy.SchemaExtensions
-	ePutAlarmMuteRuleInput_ExpireDate                                      smithy.SchemaExtensions
-	ePutAnomalyDetectorInput                                               smithy.SchemaExtensions
-	ePutAnomalyDetectorInput_Namespace                                     smithy.SchemaExtensions
-	ePutAnomalyDetectorInput_MetricName                                    smithy.SchemaExtensions
-	ePutAnomalyDetectorInput_Dimensions                                    smithy.SchemaExtensions
-	ePutAnomalyDetectorInput_Stat                                          smithy.SchemaExtensions
-	ePutAnomalyDetectorInput_Configuration                                 smithy.SchemaExtensions
-	ePutAnomalyDetectorInput_MetricCharacteristics                         smithy.SchemaExtensions
-	ePutAnomalyDetectorInput_SingleMetricAnomalyDetector                   smithy.SchemaExtensions
-	ePutAnomalyDetectorInput_MetricMathAnomalyDetector                     smithy.SchemaExtensions
-	ePutAnomalyDetectorOutput                                              smithy.SchemaExtensions
-	ePutAnomalyDetectorOutput_AnomalyDetectorId                            smithy.SchemaExtensions
-	ePutCompositeAlarmInput                                                smithy.SchemaExtensions
-	ePutCompositeAlarmInput_ActionsEnabled                                 smithy.SchemaExtensions
-	ePutCompositeAlarmInput_AlarmActions                                   smithy.SchemaExtensions
-	ePutCompositeAlarmInput_AlarmDescription                               smithy.SchemaExtensions
-	ePutCompositeAlarmInput_AlarmName                                      smithy.SchemaExtensions
-	ePutCompositeAlarmInput_AlarmRule                                      smithy.SchemaExtensions
-	ePutCompositeAlarmInput_InsufficientDataActions                        smithy.SchemaExtensions
-	ePutCompositeAlarmInput_OKActions                                      smithy.SchemaExtensions
-	ePutCompositeAlarmInput_Tags                                           smithy.SchemaExtensions
-	ePutCompositeAlarmInput_ActionsSuppressor                              smithy.SchemaExtensions
-	ePutCompositeAlarmInput_ActionsSuppressorWaitPeriod                    smithy.SchemaExtensions
-	ePutCompositeAlarmInput_ActionsSuppressorExtensionPeriod               smithy.SchemaExtensions
-	ePutCompositeAlarmInput_ActionConfiguration                            smithy.SchemaExtensions
-	ePutDashboardInput                                                     smithy.SchemaExtensions
-	ePutDashboardInput_DashboardName                                       smithy.SchemaExtensions
-	ePutDashboardInput_DashboardBody                                       smithy.SchemaExtensions
-	ePutDashboardInput_Tags                                                smithy.SchemaExtensions
-	ePutDashboardOutput                                                    smithy.SchemaExtensions
-	ePutDashboardOutput_DashboardValidationMessages                        smithy.SchemaExtensions
-	ePutInsightRuleInput                                                   smithy.SchemaExtensions
-	ePutInsightRuleInput_RuleName                                          smithy.SchemaExtensions
-	ePutInsightRuleInput_RuleState                                         smithy.SchemaExtensions
-	ePutInsightRuleInput_RuleDefinition                                    smithy.SchemaExtensions
-	ePutInsightRuleInput_Tags                                              smithy.SchemaExtensions
-	ePutInsightRuleInput_ApplyOnTransformedLogs                            smithy.SchemaExtensions
-	ePutInsightRuleOutput                                                  smithy.SchemaExtensions
-	ePutLogAlarmInput                                                      smithy.SchemaExtensions
-	ePutLogAlarmInput_AlarmName                                            smithy.SchemaExtensions
-	ePutLogAlarmInput_AlarmDescription                                     smithy.SchemaExtensions
-	ePutLogAlarmInput_ScheduledQueryConfiguration                          smithy.SchemaExtensions
-	ePutLogAlarmInput_ActionLogLineCount                                   smithy.SchemaExtensions
-	ePutLogAlarmInput_ActionLogLineRoleArn                                 smithy.SchemaExtensions
-	ePutLogAlarmInput_ActionsEnabled                                       smithy.SchemaExtensions
-	ePutLogAlarmInput_OKActions                                            smithy.SchemaExtensions
-	ePutLogAlarmInput_AlarmActions                                         smithy.SchemaExtensions
-	ePutLogAlarmInput_InsufficientDataActions                              smithy.SchemaExtensions
-	ePutLogAlarmInput_QueryResultsToEvaluate                               smithy.SchemaExtensions
-	ePutLogAlarmInput_QueryResultsToAlarm                                  smithy.SchemaExtensions
-	ePutLogAlarmInput_Threshold                                            smithy.SchemaExtensions
-	ePutLogAlarmInput_ComparisonOperator                                   smithy.SchemaExtensions
-	ePutLogAlarmInput_TreatMissingData                                     smithy.SchemaExtensions
-	ePutLogAlarmInput_Tags                                                 smithy.SchemaExtensions
-	ePutLogAlarmInput_WarmUpConfiguration                                  smithy.SchemaExtensions
-	ePutLogAlarmInput_ActionConfiguration                                  smithy.SchemaExtensions
-	ePutManagedInsightRulesInput                                           smithy.SchemaExtensions
-	ePutManagedInsightRulesInput_ManagedRules                              smithy.SchemaExtensions
-	ePutManagedInsightRulesOutput                                          smithy.SchemaExtensions
-	ePutManagedInsightRulesOutput_Failures                                 smithy.SchemaExtensions
-	ePutMetricAlarmInput                                                   smithy.SchemaExtensions
-	ePutMetricAlarmInput_AlarmName                                         smithy.SchemaExtensions
-	ePutMetricAlarmInput_AlarmDescription                                  smithy.SchemaExtensions
-	ePutMetricAlarmInput_ActionsEnabled                                    smithy.SchemaExtensions
-	ePutMetricAlarmInput_OKActions                                         smithy.SchemaExtensions
-	ePutMetricAlarmInput_AlarmActions                                      smithy.SchemaExtensions
-	ePutMetricAlarmInput_InsufficientDataActions                           smithy.SchemaExtensions
-	ePutMetricAlarmInput_MetricName                                        smithy.SchemaExtensions
-	ePutMetricAlarmInput_Namespace                                         smithy.SchemaExtensions
-	ePutMetricAlarmInput_Statistic                                         smithy.SchemaExtensions
-	ePutMetricAlarmInput_ExtendedStatistic                                 smithy.SchemaExtensions
-	ePutMetricAlarmInput_Dimensions                                        smithy.SchemaExtensions
-	ePutMetricAlarmInput_Period                                            smithy.SchemaExtensions
-	ePutMetricAlarmInput_Unit                                              smithy.SchemaExtensions
-	ePutMetricAlarmInput_EvaluationPeriods                                 smithy.SchemaExtensions
-	ePutMetricAlarmInput_DatapointsToAlarm                                 smithy.SchemaExtensions
-	ePutMetricAlarmInput_Threshold                                         smithy.SchemaExtensions
-	ePutMetricAlarmInput_ComparisonOperator                                smithy.SchemaExtensions
-	ePutMetricAlarmInput_TreatMissingData                                  smithy.SchemaExtensions
-	ePutMetricAlarmInput_EvaluateLowSampleCountPercentile                  smithy.SchemaExtensions
-	ePutMetricAlarmInput_Metrics                                           smithy.SchemaExtensions
-	ePutMetricAlarmInput_Tags                                              smithy.SchemaExtensions
-	ePutMetricAlarmInput_ThresholdMetricId                                 smithy.SchemaExtensions
-	ePutMetricAlarmInput_EvaluationWindow                                  smithy.SchemaExtensions
-	ePutMetricAlarmInput_WarmUpConfiguration                               smithy.SchemaExtensions
-	ePutMetricAlarmInput_EvaluationCriteria                                smithy.SchemaExtensions
-	ePutMetricAlarmInput_EvaluationInterval                                smithy.SchemaExtensions
-	ePutMetricAlarmInput_ActionConfiguration                               smithy.SchemaExtensions
-	ePutMetricDataInput                                                    smithy.SchemaExtensions
-	ePutMetricDataInput_Namespace                                          smithy.SchemaExtensions
-	ePutMetricDataInput_MetricData                                         smithy.SchemaExtensions
-	ePutMetricDataInput_EntityMetricData                                   smithy.SchemaExtensions
-	ePutMetricDataInput_StrictEntityValidation                             smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionInput                                     smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionInput_Id                                  smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionInput_Path                                smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionInput_Expression                          smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionInput_Type                                smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionInput_Tags                                smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionOutput                                    smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionOutput_Id                                 smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionOutput_Arn                                smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionOutput_Path                               smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionOutput_Expression                         smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionOutput_Type                               smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionOutput_CreatedAt                          smithy.SchemaExtensions
-	ePutMetricDataQueryDefinitionOutput_UpdatedAt                          smithy.SchemaExtensions
-	ePutMetricStreamInput                                                  smithy.SchemaExtensions
-	ePutMetricStreamInput_Name                                             smithy.SchemaExtensions
-	ePutMetricStreamInput_IncludeFilters                                   smithy.SchemaExtensions
-	ePutMetricStreamInput_ExcludeFilters                                   smithy.SchemaExtensions
-	ePutMetricStreamInput_FirehoseArn                                      smithy.SchemaExtensions
-	ePutMetricStreamInput_RoleArn                                          smithy.SchemaExtensions
-	ePutMetricStreamInput_OutputFormat                                     smithy.SchemaExtensions
-	ePutMetricStreamInput_Tags                                             smithy.SchemaExtensions
-	ePutMetricStreamInput_StatisticsConfigurations                         smithy.SchemaExtensions
-	ePutMetricStreamInput_IncludeLinkedAccountsMetrics                     smithy.SchemaExtensions
-	ePutMetricStreamOutput                                                 smithy.SchemaExtensions
-	ePutMetricStreamOutput_Arn                                             smithy.SchemaExtensions
-	eSetAlarmStateInput                                                    smithy.SchemaExtensions
-	eSetAlarmStateInput_AlarmName                                          smithy.SchemaExtensions
-	eSetAlarmStateInput_StateValue                                         smithy.SchemaExtensions
-	eSetAlarmStateInput_StateReason                                        smithy.SchemaExtensions
-	eSetAlarmStateInput_StateReasonData                                    smithy.SchemaExtensions
-	eStartMetricStreamsInput                                               smithy.SchemaExtensions
-	eStartMetricStreamsInput_Names                                         smithy.SchemaExtensions
-	eStartMetricStreamsOutput                                              smithy.SchemaExtensions
-	eStartOTelEnrichmentInput                                              smithy.SchemaExtensions
-	eStartOTelEnrichmentInput_IncludeFilters                               smithy.SchemaExtensions
-	eStartOTelEnrichmentInput_ExcludeFilters                               smithy.SchemaExtensions
-	eStartOTelEnrichmentInput_EnableTagEnrichment                          smithy.SchemaExtensions
-	eStartOTelEnrichmentOutput                                             smithy.SchemaExtensions
-	eStartOTelEnrichmentOutput_IncludeFilters                              smithy.SchemaExtensions
-	eStartOTelEnrichmentOutput_ExcludeFilters                              smithy.SchemaExtensions
-	eStartOTelEnrichmentOutput_CreatedAt                                   smithy.SchemaExtensions
-	eStartOTelEnrichmentOutput_UpdatedAt                                   smithy.SchemaExtensions
-	eStartOTelEnrichmentOutput_EnableTagEnrichment                         smithy.SchemaExtensions
-	eStopMetricStreamsInput                                                smithy.SchemaExtensions
-	eStopMetricStreamsInput_Names                                          smithy.SchemaExtensions
-	eStopMetricStreamsOutput                                               smithy.SchemaExtensions
-	eStopOTelEnrichmentInput                                               smithy.SchemaExtensions
-	eStopOTelEnrichmentOutput                                              smithy.SchemaExtensions
-	eTagResourceInput                                                      smithy.SchemaExtensions
-	eTagResourceInput_ResourceARN                                          smithy.SchemaExtensions
-	eTagResourceInput_Tags                                                 smithy.SchemaExtensions
-	eTagResourceOutput                                                     smithy.SchemaExtensions
-	eUntagResourceInput                                                    smithy.SchemaExtensions
-	eUntagResourceInput_ResourceARN                                        smithy.SchemaExtensions
-	eUntagResourceInput_TagKeys                                            smithy.SchemaExtensions
-	eUntagResourceOutput                                                   smithy.SchemaExtensions
-	eUpdateOTelEnrichmentInput                                             smithy.SchemaExtensions
-	eUpdateOTelEnrichmentInput_IncludeFilters                              smithy.SchemaExtensions
-	eUpdateOTelEnrichmentInput_ExcludeFilters                              smithy.SchemaExtensions
-	eUpdateOTelEnrichmentInput_EnableTagEnrichment                         smithy.SchemaExtensions
-	eUpdateOTelEnrichmentOutput                                            smithy.SchemaExtensions
-	eUpdateOTelEnrichmentOutput_IncludeFilters                             smithy.SchemaExtensions
-	eUpdateOTelEnrichmentOutput_ExcludeFilters                             smithy.SchemaExtensions
-	eUpdateOTelEnrichmentOutput_CreatedAt                                  smithy.SchemaExtensions
-	eUpdateOTelEnrichmentOutput_UpdatedAt                                  smithy.SchemaExtensions
-	eUpdateOTelEnrichmentOutput_EnableTagEnrichment                        smithy.SchemaExtensions
-	eUpdateResourceMetricsConfigurationInput                               smithy.SchemaExtensions
-	eUpdateResourceMetricsConfigurationInput_ResourceArn                   smithy.SchemaExtensions
-	eUpdateResourceMetricsConfigurationInput_MetricSelections              smithy.SchemaExtensions
-	eUpdateResourceMetricsConfigurationOutput                              smithy.SchemaExtensions
-	eUpdateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration smithy.SchemaExtensions
+const ns = "com.amazonaws.cloudwatch"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAssociateDatasetKmsKey                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AssociateDatasetKmsKey"}
-	iCreateResourceMetricsConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "CreateResourceMetricsConfiguration"}
-	iDeleteAlarmMuteRule                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteAlarmMuteRule"}
-	iDeleteAlarms                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteAlarms"}
-	iDeleteAnomalyDetector                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteAnomalyDetector"}
-	iDeleteDashboards                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteDashboards"}
-	iDeleteInsightRules                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteInsightRules"}
-	iDeleteMetricDataQueryDefinition             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteMetricDataQueryDefinition"}
-	iDeleteMetricStream                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteMetricStream"}
-	iDeleteResourceMetricsConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteResourceMetricsConfiguration"}
-	iDescribeAlarmContributors                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmContributors"}
-	iDescribeAlarmHistory                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmHistory"}
-	iDescribeAlarms                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarms"}
-	iDescribeAlarmsForMetric                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmsForMetric"}
-	iDescribeAnomalyDetectors                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAnomalyDetectors"}
-	iDescribeInsightRules                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeInsightRules"}
-	iDisableAlarmActions                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DisableAlarmActions"}
-	iDisableInsightRules                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DisableInsightRules"}
-	iDisassociateDatasetKmsKey                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DisassociateDatasetKmsKey"}
-	iEnableAlarmActions                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EnableAlarmActions"}
-	iEnableInsightRules                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EnableInsightRules"}
-	iGetAlarmMuteRule                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetAlarmMuteRule"}
-	iGetDashboard                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetDashboard"}
-	iGetDataset                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetDataset"}
-	iGetInsightRuleReport                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetInsightRuleReport"}
-	iGetMetricData                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricData"}
-	iGetMetricDataQueryDefinition                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricDataQueryDefinition"}
-	iGetMetricStatistics                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricStatistics"}
-	iGetMetricStream                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricStream"}
-	iGetMetricWidgetImage                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricWidgetImage"}
-	iGetOTelEnrichment                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetOTelEnrichment"}
-	iGetResourceMetricsConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetResourceMetricsConfiguration"}
-	iListAlarmMuteRules                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListAlarmMuteRules"}
-	iListDashboards                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListDashboards"}
-	iListManagedInsightRules                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListManagedInsightRules"}
-	iListMetricDataQueryDefinitions              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListMetricDataQueryDefinitions"}
-	iListMetrics                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListMetrics"}
-	iListMetricStreams                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListMetricStreams"}
-	iListTagsForResource                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListTagsForResource"}
-	iPutAlarmMuteRule                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutAlarmMuteRule"}
-	iPutAnomalyDetector                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutAnomalyDetector"}
-	iPutCompositeAlarm                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutCompositeAlarm"}
-	iPutDashboard                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutDashboard"}
-	iPutInsightRule                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutInsightRule"}
-	iPutLogAlarm                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutLogAlarm"}
-	iPutManagedInsightRules                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutManagedInsightRules"}
-	iPutMetricAlarm                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutMetricAlarm"}
-	iPutMetricData                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutMetricData"}
-	iPutMetricDataQueryDefinition                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutMetricDataQueryDefinition"}
-	iPutMetricStream                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutMetricStream"}
-	iSetAlarmState                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "SetAlarmState"}
-	iStartMetricStreams                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StartMetricStreams"}
-	iStartOTelEnrichment                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StartOTelEnrichment"}
-	iStopMetricStreams                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StopMetricStreams"}
-	iStopOTelEnrichment                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StopOTelEnrichment"}
-	iTagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "TagResource"}
-	iUntagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "UntagResource"}
-	iUpdateOTelEnrichment                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "UpdateOTelEnrichment"}
-	iUpdateResourceMetricsConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "UpdateResourceMetricsConfiguration"}
-	i_GraniteServiceVersion20100801              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GraniteServiceVersion20100801"}
-	i_AccountId                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AccountId"}
-	iActionConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ActionConfiguration"}
-	i_ActionLogLineCount                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ActionLogLineCount"}
-	i_ActionLogLineRoleArn                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ActionLogLineRoleArn"}
-	i_ActionPrefix                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ActionPrefix"}
-	i_ActionsEnabled                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ActionsEnabled"}
-	iActionsSuppressedBy                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ActionsSuppressedBy"}
-	i_ActionsSuppressedReason                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ActionsSuppressedReason"}
-	i_AggregationExpression                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AggregationExpression"}
-	i_AlarmArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmArn"}
-	iAlarmContributor                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmContributor"}
-	i_AlarmContributors                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmContributors"}
-	i_AlarmDescription                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmDescription"}
-	iAlarmHistoryItem                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmHistoryItem"}
-	i_AlarmHistoryItems                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmHistoryItems"}
-	iAlarmMuteRuleStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmMuteRuleStatus"}
-	i_AlarmMuteRuleStatuses                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmMuteRuleStatuses"}
-	i_AlarmMuteRuleSummaries                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmMuteRuleSummaries"}
-	iAlarmMuteRuleSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmMuteRuleSummary"}
-	i_AlarmName                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmName"}
-	i_AlarmNamePrefix                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmNamePrefix"}
-	i_AlarmNames                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmNames"}
-	iAlarmPromQLCriteria                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmPromQLCriteria"}
-	i_AlarmRule                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmRule"}
-	iAlarmTagsPropagation                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmTagsPropagation"}
-	i_AlarmTagsPropagationEnabled                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmTagsPropagationEnabled"}
-	i_AlarmTagsPropagationTagKey                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmTagsPropagationTagKey"}
-	i_AlarmTagsPropagationTagKeys                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmTagsPropagationTagKeys"}
-	iAlarmType                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmType"}
-	i_AlarmTypes                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AlarmTypes"}
-	i_AmazonResourceName                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AmazonResourceName"}
-	iAnomalyDetector                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetector"}
-	iAnomalyDetectorAdaptationSpeed              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorAdaptationSpeed"}
-	iAnomalyDetectorConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorConfiguration"}
-	i_AnomalyDetectorExcludedTimeRanges          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorExcludedTimeRanges"}
-	i_AnomalyDetectorId                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorId"}
-	i_AnomalyDetectorIds                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorIds"}
-	i_AnomalyDetectorMetricStat                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorMetricStat"}
-	i_AnomalyDetectorMetricTimezone              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorMetricTimezone"}
-	iAnomalyDetectorOutlierFilteringStrength     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorOutlierFilteringStrength"}
-	i_AnomalyDetectors                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectors"}
-	iAnomalyDetectorStateValue                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorStateValue"}
-	iAnomalyDetectorType                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorType"}
-	i_AnomalyDetectorTypes                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AnomalyDetectorTypes"}
-	i_Arn                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Arn"}
-	i_AttributeName                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AttributeName"}
-	i_AttributeValue                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AttributeValue"}
-	i_AwsQueryErrorMessage                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AwsQueryErrorMessage"}
-	i_BatchFailures                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "BatchFailures"}
-	i_Boolean                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Boolean"}
-	iComparisonOperator                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ComparisonOperator"}
-	iCompositeAlarm                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "CompositeAlarm"}
-	i_CompositeAlarms                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "CompositeAlarms"}
-	iConcurrentModificationException             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ConcurrentModificationException"}
-	iConflictException                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ConflictException"}
-	i_ContributorAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ContributorAttributes"}
-	i_ContributorId                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ContributorId"}
-	i_Counts                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Counts"}
-	i_DashboardArn                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardArn"}
-	i_DashboardBody                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardBody"}
-	i_DashboardEntries                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardEntries"}
-	iDashboardEntry                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardEntry"}
-	i_DashboardErrorMessage                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardErrorMessage"}
-	iDashboardInvalidInputError                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardInvalidInputError"}
-	i_DashboardName                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardName"}
-	i_DashboardNamePrefix                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardNamePrefix"}
-	i_DashboardNames                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardNames"}
-	iDashboardNotFoundError                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardNotFoundError"}
-	iDashboardValidationMessage                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardValidationMessage"}
-	i_DashboardValidationMessages                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DashboardValidationMessages"}
-	i_DataPath                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DataPath"}
-	iDatapoint                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Datapoint"}
-	i_Datapoints                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Datapoints"}
-	i_DatapointsToAlarm                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DatapointsToAlarm"}
-	i_DatapointValue                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DatapointValue"}
-	i_DatapointValueMap                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DatapointValueMap"}
-	i_DatapointValues                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DatapointValues"}
-	i_DatasetArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DatasetArn"}
-	i_DatasetId                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DatasetId"}
-	i_DatasetIdentifier                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DatasetIdentifier"}
-	i_DefinitionId                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DefinitionId"}
-	i_DefinitionPath                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DefinitionPath"}
-	iDimension                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Dimension"}
-	iDimensionFilter                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DimensionFilter"}
-	i_DimensionFilters                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DimensionFilters"}
-	i_DimensionName                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DimensionName"}
-	i_Dimensions                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Dimensions"}
-	i_DimensionValue                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DimensionValue"}
-	i_Duration                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Duration"}
-	i_EndTimeOffset                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EndTimeOffset"}
-	iEntity                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Entity"}
-	i_EntityAttributesMap                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EntityAttributesMap"}
-	i_EntityAttributesMapKeyString               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EntityAttributesMapKeyString"}
-	i_EntityAttributesMapValueString             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EntityAttributesMapValueString"}
-	i_EntityKeyAttributesMap                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EntityKeyAttributesMap"}
-	i_EntityKeyAttributesMapKeyString            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EntityKeyAttributesMapKeyString"}
-	i_EntityKeyAttributesMapValueString          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EntityKeyAttributesMapValueString"}
-	iEntityMetricData                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EntityMetricData"}
-	i_EntityMetricDataList                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EntityMetricDataList"}
-	i_ErrorMessage                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ErrorMessage"}
-	i_EvaluateLowSampleCountPercentile           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EvaluateLowSampleCountPercentile"}
-	iEvaluationCriteria                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EvaluationCriteria"}
-	i_EvaluationInterval                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EvaluationInterval"}
-	i_EvaluationPeriods                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EvaluationPeriods"}
-	iEvaluationState                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EvaluationState"}
-	iEvaluationWindow                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EvaluationWindow"}
-	i_ExceptionType                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ExceptionType"}
-	i_Expression                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Expression"}
-	i_ExtendedStatistic                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ExtendedStatistic"}
-	i_ExtendedStatistics                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ExtendedStatistics"}
-	i_FailureCode                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "FailureCode"}
-	i_FailureDescription                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "FailureDescription"}
-	i_FailureResource                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "FailureResource"}
-	i_FaultDescription                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "FaultDescription"}
-	i_GetMetricDataLabelTimezone                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricDataLabelTimezone"}
-	i_GetMetricDataMaxDatapoints                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricDataMaxDatapoints"}
-	i_HistoryData                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "HistoryData"}
-	iHistoryItemType                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "HistoryItemType"}
-	i_HistorySummary                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "HistorySummary"}
-	i_IncludeLinkedAccounts                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "IncludeLinkedAccounts"}
-	i_IncludeLinkedAccountsMetrics               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "IncludeLinkedAccountsMetrics"}
-	iInsightRule                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRule"}
-	i_InsightRuleAggregationStatistic            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleAggregationStatistic"}
-	iInsightRuleContributor                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleContributor"}
-	iInsightRuleContributorDatapoint             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleContributorDatapoint"}
-	i_InsightRuleContributorDatapoints           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleContributorDatapoints"}
-	i_InsightRuleContributorKey                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleContributorKey"}
-	i_InsightRuleContributorKeyLabel             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleContributorKeyLabel"}
-	i_InsightRuleContributorKeyLabels            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleContributorKeyLabels"}
-	i_InsightRuleContributorKeys                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleContributorKeys"}
-	i_InsightRuleContributors                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleContributors"}
-	i_InsightRuleDefinition                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleDefinition"}
-	i_InsightRuleIsManaged                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleIsManaged"}
-	i_InsightRuleMaxResults                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleMaxResults"}
-	iInsightRuleMetricDatapoint                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleMetricDatapoint"}
-	i_InsightRuleMetricDatapoints                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleMetricDatapoints"}
-	i_InsightRuleMetricList                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleMetricList"}
-	i_InsightRuleMetricName                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleMetricName"}
-	i_InsightRuleName                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleName"}
-	i_InsightRuleNames                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleNames"}
-	i_InsightRuleOnTransformedLogs               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleOnTransformedLogs"}
-	i_InsightRuleOrderBy                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleOrderBy"}
-	i_InsightRules                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRules"}
-	i_InsightRuleSchema                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleSchema"}
-	i_InsightRuleState                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleState"}
-	i_InsightRuleUnboundDouble                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleUnboundDouble"}
-	i_InsightRuleUnboundInteger                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleUnboundInteger"}
-	i_InsightRuleUnboundLong                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InsightRuleUnboundLong"}
-	iInternalServiceFault                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InternalServiceFault"}
-	iInvalidFormatFault                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InvalidFormatFault"}
-	iInvalidNextToken                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InvalidNextToken"}
-	iInvalidParameterCombinationException        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InvalidParameterCombinationException"}
-	iInvalidParameterValueException              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "InvalidParameterValueException"}
-	iKmsAccessDeniedException                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "KmsAccessDeniedException"}
-	i_KmsKeyArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "KmsKeyArn"}
-	iKmsKeyDisabledException                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "KmsKeyDisabledException"}
-	iKmsKeyNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "KmsKeyNotFoundException"}
-	iLabelOptions                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "LabelOptions"}
-	i_LastModified                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "LastModified"}
-	iLimitExceededException                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "LimitExceededException"}
-	iLimitExceededFault                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "LimitExceededFault"}
-	i_ListMetricStreamsMaxResults                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListMetricStreamsMaxResults"}
-	iLogAlarm                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "LogAlarm"}
-	i_LogAlarms                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "LogAlarms"}
-	i_LogGroupIdentifiers                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "LogGroupIdentifiers"}
-	iManagedRule                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ManagedRule"}
-	iManagedRuleDescription                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ManagedRuleDescription"}
-	i_ManagedRuleDescriptions                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ManagedRuleDescriptions"}
-	i_ManagedRules                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ManagedRules"}
-	iManagedRuleState                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ManagedRuleState"}
-	i_MaxRecords                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MaxRecords"}
-	i_MaxResults                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MaxResults"}
-	i_MaxReturnedResultsCount                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MaxReturnedResultsCount"}
-	i_Message                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Message"}
-	iMessageData                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MessageData"}
-	i_MessageDataCode                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MessageDataCode"}
-	i_MessageDataValue                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MessageDataValue"}
-	iMetric                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Metric"}
-	iMetricAlarm                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricAlarm"}
-	i_MetricAlarms                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricAlarms"}
-	iMetricCharacteristics                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricCharacteristics"}
-	i_MetricData                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricData"}
-	i_MetricDataQueries                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricDataQueries"}
-	iMetricDataQuery                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricDataQuery"}
-	i_MetricDataQueryDefinitionNextToken         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricDataQueryDefinitionNextToken"}
-	i_MetricDataQueryDefinitionSummaries         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricDataQueryDefinitionSummaries"}
-	iMetricDataQueryDefinitionSummary            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricDataQueryDefinitionSummary"}
-	iMetricDataResult                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricDataResult"}
-	i_MetricDataResultMessages                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricDataResultMessages"}
-	i_MetricDataResults                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricDataResults"}
-	iMetricDatum                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricDatum"}
-	i_MetricExpression                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricExpression"}
-	i_MetricExpressionString                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricExpressionString"}
-	i_MetricId                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricId"}
-	i_MetricLabel                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricLabel"}
-	iMetricMathAnomalyDetector                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricMathAnomalyDetector"}
-	i_MetricName                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricName"}
-	i_MetricNameList                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricNameList"}
-	i_Metrics                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Metrics"}
-	iMetricStat                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStat"}
-	i_MetricStreamEntries                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamEntries"}
-	iMetricStreamEntry                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamEntry"}
-	iMetricStreamFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamFilter"}
-	i_MetricStreamFilterMetricNames              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamFilterMetricNames"}
-	i_MetricStreamFilters                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamFilters"}
-	i_MetricStreamName                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamName"}
-	i_MetricStreamNames                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamNames"}
-	iMetricStreamOutputFormat                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamOutputFormat"}
-	i_MetricStreamState                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamState"}
-	i_MetricStreamStatistic                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamStatistic"}
-	i_MetricStreamStatisticsAdditionalStatistics = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamStatisticsAdditionalStatistics"}
-	iMetricStreamStatisticsConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamStatisticsConfiguration"}
-	i_MetricStreamStatisticsConfigurations       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamStatisticsConfigurations"}
-	i_MetricStreamStatisticsIncludeMetrics       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamStatisticsIncludeMetrics"}
-	iMetricStreamStatisticsMetric                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricStreamStatisticsMetric"}
-	i_MetricWidget                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricWidget"}
-	i_MetricWidgetImage                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MetricWidgetImage"}
-	iMissingRequiredParameterException           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MissingRequiredParameterException"}
-	i_MuteTargetAlarmNameList                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MuteTargetAlarmNameList"}
-	iMuteTargets                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MuteTargets"}
-	i_MuteType                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "MuteType"}
-	i_Name                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Name"}
-	i_Namespace                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Namespace"}
-	i_NextToken                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "NextToken"}
-	i_OnlyStartEvaluatingAfterWarmUpPeriodEnds   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "OnlyStartEvaluatingAfterWarmUpPeriodEnds"}
-	i_OTelEnrichmentMetricNameList               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "OTelEnrichmentMetricNameList"}
-	iOTelEnrichmentMetricSelector                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "OTelEnrichmentMetricSelector"}
-	i_OTelEnrichmentMetricSelectorList           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "OTelEnrichmentMetricSelectorList"}
-	iOTelEnrichmentStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "OTelEnrichmentStatus"}
-	i_OutputFormat                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "OutputFormat"}
-	i_OwningAccounts                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "OwningAccounts"}
-	iPartialFailure                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PartialFailure"}
-	i_PendingPeriod                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PendingPeriod"}
-	i_Period                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Period"}
-	i_PeriodicSpikes                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PeriodicSpikes"}
-	i_Query                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Query"}
-	i_QueryResultsToAlarm                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "QueryResultsToAlarm"}
-	i_QueryResultsToEvaluate                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "QueryResultsToEvaluate"}
-	i_QueryString                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "QueryString"}
-	iQueryType                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "QueryType"}
-	iRange                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Range"}
-	iRecentlyActive                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "RecentlyActive"}
-	i_RecoveryPeriod                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "RecoveryPeriod"}
-	i_ResourceArn                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceArn"}
-	iResourceConflict                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceConflict"}
-	i_ResourceId                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceId"}
-	i_ResourceList                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceList"}
-	iResourceMetricsConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceMetricsConfiguration"}
-	iResourceMetricSelection                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceMetricSelection"}
-	i_ResourceMetricSelectionList                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceMetricSelectionList"}
-	i_ResourceName                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceName"}
-	iResourceNotFound                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceNotFound"}
-	iResourceNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceNotFoundException"}
-	i_ResourceType                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ResourceType"}
-	i_ReturnData                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ReturnData"}
-	iRule                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Rule"}
-	iScanBy                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ScanBy"}
-	iSchedule                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Schedule"}
-	iScheduleConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ScheduleConfiguration"}
-	iScheduledQueryConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ScheduledQueryConfiguration"}
-	i_ScheduleExpression                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ScheduleExpression"}
-	iSingleMetricAnomalyDetector                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "SingleMetricAnomalyDetector"}
-	i_Size                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Size"}
-	iSlidingWindow                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "SlidingWindow"}
-	iStandardUnit                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StandardUnit"}
-	i_StartTimeOffset                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StartTimeOffset"}
-	i_Stat                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Stat"}
-	i_StateReason                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StateReason"}
-	i_StateReasonData                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StateReasonData"}
-	iStateValue                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StateValue"}
-	iStatistic                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Statistic"}
-	i_Statistics                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Statistics"}
-	iStatisticSet                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StatisticSet"}
-	iStatusCode                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StatusCode"}
-	i_StorageResolution                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StorageResolution"}
-	i_StrictEntityValidation                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StrictEntityValidation"}
-	i_String                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "String"}
-	i_SuppressorPeriod                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "SuppressorPeriod"}
-	iTag                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Tag"}
-	i_TagKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "TagKey"}
-	i_TagKeyList                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "TagKeyList"}
-	i_TagList                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "TagList"}
-	i_TagValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "TagValue"}
-	i_TemplateName                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "TemplateName"}
-	i_Threshold                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Threshold"}
-	i_Timestamp                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Timestamp"}
-	i_Timestamps                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Timestamps"}
-	i_Timezone                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Timezone"}
-	i_TreatMissingData                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "TreatMissingData"}
-	iValidationException                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ValidationException"}
-	i_ValidationExceptionMessage                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ValidationExceptionMessage"}
-	i_Values                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "Values"}
-	iWallClockWindow                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "WallClockWindow"}
-	iWarmUpConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "WarmUpConfiguration"}
-	i_WarmUpPeriodDurationInMinutes              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "WarmUpPeriodDurationInMinutes"}
-	iAssociateDatasetKmsKeyInput                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AssociateDatasetKmsKeyInput"}
-	iAssociateDatasetKmsKeyOutput                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "AssociateDatasetKmsKeyOutput"}
-	iCreateResourceMetricsConfigurationInput     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "CreateResourceMetricsConfigurationInput"}
-	iCreateResourceMetricsConfigurationOutput    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "CreateResourceMetricsConfigurationOutput"}
-	iDeleteAlarmMuteRuleInput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteAlarmMuteRuleInput"}
-	iDeleteAlarmsInput                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteAlarmsInput"}
-	iDeleteAnomalyDetectorInput                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteAnomalyDetectorInput"}
-	iDeleteAnomalyDetectorOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteAnomalyDetectorOutput"}
-	iDeleteDashboardsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteDashboardsInput"}
-	iDeleteDashboardsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteDashboardsOutput"}
-	iDeleteInsightRulesInput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteInsightRulesInput"}
-	iDeleteInsightRulesOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteInsightRulesOutput"}
-	iDeleteMetricDataQueryDefinitionInput        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteMetricDataQueryDefinitionInput"}
-	iDeleteMetricDataQueryDefinitionOutput       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteMetricDataQueryDefinitionOutput"}
-	iDeleteMetricStreamInput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteMetricStreamInput"}
-	iDeleteMetricStreamOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteMetricStreamOutput"}
-	iDeleteResourceMetricsConfigurationInput     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteResourceMetricsConfigurationInput"}
-	iDeleteResourceMetricsConfigurationOutput    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DeleteResourceMetricsConfigurationOutput"}
-	iDescribeAlarmContributorsInput              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmContributorsInput"}
-	iDescribeAlarmContributorsOutput             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmContributorsOutput"}
-	iDescribeAlarmHistoryInput                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmHistoryInput"}
-	iDescribeAlarmHistoryOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmHistoryOutput"}
-	iDescribeAlarmsForMetricInput                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmsForMetricInput"}
-	iDescribeAlarmsForMetricOutput               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmsForMetricOutput"}
-	iDescribeAlarmsInput                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmsInput"}
-	iDescribeAlarmsOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAlarmsOutput"}
-	iDescribeAnomalyDetectorsInput               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAnomalyDetectorsInput"}
-	iDescribeAnomalyDetectorsOutput              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeAnomalyDetectorsOutput"}
-	iDescribeInsightRulesInput                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeInsightRulesInput"}
-	iDescribeInsightRulesOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DescribeInsightRulesOutput"}
-	iDisableAlarmActionsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DisableAlarmActionsInput"}
-	iDisableInsightRulesInput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DisableInsightRulesInput"}
-	iDisableInsightRulesOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DisableInsightRulesOutput"}
-	iDisassociateDatasetKmsKeyInput              = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DisassociateDatasetKmsKeyInput"}
-	iDisassociateDatasetKmsKeyOutput             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "DisassociateDatasetKmsKeyOutput"}
-	iEnableAlarmActionsInput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EnableAlarmActionsInput"}
-	iEnableInsightRulesInput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EnableInsightRulesInput"}
-	iEnableInsightRulesOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "EnableInsightRulesOutput"}
-	iGetAlarmMuteRuleInput                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetAlarmMuteRuleInput"}
-	iGetAlarmMuteRuleOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetAlarmMuteRuleOutput"}
-	iGetDashboardInput                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetDashboardInput"}
-	iGetDashboardOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetDashboardOutput"}
-	iGetDatasetInput                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetDatasetInput"}
-	iGetDatasetOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetDatasetOutput"}
-	iGetInsightRuleReportInput                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetInsightRuleReportInput"}
-	iGetInsightRuleReportOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetInsightRuleReportOutput"}
-	iGetMetricDataInput                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricDataInput"}
-	iGetMetricDataOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricDataOutput"}
-	iGetMetricDataQueryDefinitionInput           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricDataQueryDefinitionInput"}
-	iGetMetricDataQueryDefinitionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricDataQueryDefinitionOutput"}
-	iGetMetricStatisticsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricStatisticsInput"}
-	iGetMetricStatisticsOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricStatisticsOutput"}
-	iGetMetricStreamInput                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricStreamInput"}
-	iGetMetricStreamOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricStreamOutput"}
-	iGetMetricWidgetImageInput                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricWidgetImageInput"}
-	iGetMetricWidgetImageOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetMetricWidgetImageOutput"}
-	iGetOTelEnrichmentInput                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetOTelEnrichmentInput"}
-	iGetOTelEnrichmentOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetOTelEnrichmentOutput"}
-	iGetResourceMetricsConfigurationInput        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetResourceMetricsConfigurationInput"}
-	iGetResourceMetricsConfigurationOutput       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "GetResourceMetricsConfigurationOutput"}
-	iListAlarmMuteRulesInput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListAlarmMuteRulesInput"}
-	iListAlarmMuteRulesOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListAlarmMuteRulesOutput"}
-	iListDashboardsInput                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListDashboardsInput"}
-	iListDashboardsOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListDashboardsOutput"}
-	iListManagedInsightRulesInput                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListManagedInsightRulesInput"}
-	iListManagedInsightRulesOutput               = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListManagedInsightRulesOutput"}
-	iListMetricDataQueryDefinitionsInput         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListMetricDataQueryDefinitionsInput"}
-	iListMetricDataQueryDefinitionsOutput        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListMetricDataQueryDefinitionsOutput"}
-	iListMetricsInput                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListMetricsInput"}
-	iListMetricsOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListMetricsOutput"}
-	iListMetricStreamsInput                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListMetricStreamsInput"}
-	iListMetricStreamsOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListMetricStreamsOutput"}
-	iListTagsForResourceInput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "ListTagsForResourceOutput"}
-	iPutAlarmMuteRuleInput                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutAlarmMuteRuleInput"}
-	iPutAnomalyDetectorInput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutAnomalyDetectorInput"}
-	iPutAnomalyDetectorOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutAnomalyDetectorOutput"}
-	iPutCompositeAlarmInput                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutCompositeAlarmInput"}
-	iPutDashboardInput                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutDashboardInput"}
-	iPutDashboardOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutDashboardOutput"}
-	iPutInsightRuleInput                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutInsightRuleInput"}
-	iPutInsightRuleOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutInsightRuleOutput"}
-	iPutLogAlarmInput                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutLogAlarmInput"}
-	iPutManagedInsightRulesInput                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutManagedInsightRulesInput"}
-	iPutManagedInsightRulesOutput                = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutManagedInsightRulesOutput"}
-	iPutMetricAlarmInput                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutMetricAlarmInput"}
-	iPutMetricDataInput                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutMetricDataInput"}
-	iPutMetricDataQueryDefinitionInput           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutMetricDataQueryDefinitionInput"}
-	iPutMetricDataQueryDefinitionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutMetricDataQueryDefinitionOutput"}
-	iPutMetricStreamInput                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutMetricStreamInput"}
-	iPutMetricStreamOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "PutMetricStreamOutput"}
-	iSetAlarmStateInput                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "SetAlarmStateInput"}
-	iStartMetricStreamsInput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StartMetricStreamsInput"}
-	iStartMetricStreamsOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StartMetricStreamsOutput"}
-	iStartOTelEnrichmentInput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StartOTelEnrichmentInput"}
-	iStartOTelEnrichmentOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StartOTelEnrichmentOutput"}
-	iStopMetricStreamsInput                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StopMetricStreamsInput"}
-	iStopMetricStreamsOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StopMetricStreamsOutput"}
-	iStopOTelEnrichmentInput                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StopOTelEnrichmentInput"}
-	iStopOTelEnrichmentOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "StopOTelEnrichmentOutput"}
-	iTagResourceInput                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "TagResourceInput"}
-	iTagResourceOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "TagResourceOutput"}
-	iUntagResourceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "UntagResourceInput"}
-	iUntagResourceOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "UntagResourceOutput"}
-	iUpdateOTelEnrichmentInput                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "UpdateOTelEnrichmentInput"}
-	iUpdateOTelEnrichmentOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "UpdateOTelEnrichmentOutput"}
-	iUpdateResourceMetricsConfigurationInput     = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "UpdateResourceMetricsConfigurationInput"}
-	iUpdateResourceMetricsConfigurationOutput    = smithy.ShapeName{Namespace: "com.amazonaws.cloudwatch", Name: "UpdateResourceMetricsConfigurationOutput"}
-	pUnit                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://monitoring.amazonaws.com/doc/2010-08-01/"}}, Other: []smithy.Trait{&smithytraits.AWSQueryCompatible{}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentModificationException",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var emI6Y,
+	ey8z1,
+	e38Tp,
+	eOFJf,
+	ecORl,
+	egf2R,
+	eDm0Q,
+	eYeva,
+	efRHI,
+	ekoDe,
+	e1y8S,
+	e7YRO,
+	eUpbn,
+	ezoY1,
+	eZSex,
+	eB82r,
+	eCsPn,
+	e1ka9,
+	eCVoF,
+	e5qHl,
+	eN31z,
+	ehgGV,
+	eVX27,
+	eHAtF,
+	exzQ3,
+	e007x,
+	evYqn,
+	evGht,
+	e5g8P,
+	eZux0,
+	elIXm,
+	eWRQ4,
+	eT5mA,
+	efz6Z,
+	egVeb,
+	eUmHe,
+	eV11s,
+	encdZ,
+	eM9Sf,
+	eqB83,
+	ebw7d,
+	emDuO,
+	eRPdM,
+	eguEq,
+	eAgGY,
+	eqwF8,
+	eaoJ8,
+	eoA99,
+	eEPmV,
+	eCMWx,
+	e148h,
+	ei4eg,
+	efBy0,
+	e1YBq,
+	ejI6Y,
+	eTF9d,
+	edZFM,
+	elM4N,
+	eV2en,
+	eiTP9,
+	eB6R6,
+	eBWH1, e5atE,
+	eVJfT,
+	eyfaG,
+	ernRh,
+	ecDKn,
+	e5zZQ, eQFTq, eY78T, edGXA,
+	e436N,
+	eeXPE,
+	e4rF5,
+	egr5k, e8Llh, eVayW, ekgAm, ewEOa,
+	euRZj, e0yDD,
+	ed1ox,
+	egCP4, eZl9H, eWoOq, eabTY, eMhXy, eMgtt, e4g2v, ew2eZ, e2atQ,
+	erxCL, eOAwn,
+	efUNn, egYAI, e4M8h, eIahH,
+	eDvBF, e4vhW,
+	edjvY, espXf,
+	eY9TT, eeBVR, e8A0t, ecOtn, eR2Eh, ePRzJ,
+	eNQ7N,
+	eDAOO,
+	e68LH, e8OEq,
+	ewLhq, eqnLh, exoUK, e0WOv,
+	eNdG6,
+	e50PI, eEyxv, eRgiq, eeuFe,
+	ejgQL,
+	eSMLh,
+	eb9bn, eICcl,
+	eu1w9, eHlrr, egcQe, ex0wd,
+	eocml, eRdM7,
+	e5dau,
+	eC4Vj, e9MLy, eleFR, efZRU, eXurq, ev3qF, eDb4A, eBVJg, eeD6v, ejF7Y, eSUlo,
+	emJ2u, eptFj, eg6og, eGKmR,
+	eBIcf, ePqQZ, eN1hs, eys1N, eSg96,
+	eS0k7, eoo5d,
+	exPtu,
+	e6Gos, e2q1X,
+	e66S5,
+	e6q24,
+	eGQ3c, e9sQ6, ev7Hj, eGtlm,
+	eiP2t, e59MM,
+	etoQ7, emw4q, ek1Aq, elh7B,
+	eoeH1, e2AUO, eziF8,
+	eRsXU, ebX8O,
+	ec9eP,
+	eZPlI,
+	ee00n,
+	e6Nht,
+	eACVB, edP0X,
+	eQ92R,
+	ebUk0, eUsJp, exnTb, ehO9Z, eNTJn, eQpkr, e8eIQ, elqoE,
+	ev7ex, eu9o1, eVm84, eAsKH, e7SBf, e2Ee1, eRvhw, eDCHo, eQJfq, ePhqB, eJrW2, eViRH, evVMC, e2Mjc, eNn5o, e4p68, eqgjz, ehAly, e8dvn, eFVNl, e8S1U,
+	errKh, erb4G,
+	eXhbY, eBycr,
+	erXRE, eNc7w,
+	eLhIg, eAD6f, e3jC5,
+	eu9Dd,
+	e4sHz, evxX8,
+	eEbHK,
+	ec0HN,
+	eBv3k, eAeRE,
+	eDaiY, eLjhF, eZxdS, eBzQB, euk4B,
+	encPJ,
+	e5BGG, ei004, eZqoq,
+	eaKsE,
+	e4OaS,
+	eG5X3, eRR7h,
+	exGOk, ePzrs,
+	egsDe, ee7r4, eCh5I,
+	eB47b, e2AiD,
+	e0C87,
+	ePFHi, eqC7s, eXjC4, esOGG, eq3q2, eZUAx, edbdl, exda9, eU4j1,
+	eDhuA, eAGem,
+	ewr23,
+	e6bd4,
+	eEmil, elPA9, eyQtN,
+	eAa4X, eIhFj,
+	eyabk,
+	eHv08,
+	efay4,
+	exq7z,
+	e6J4q,
+	eDAGq, e8SUs, eUMkd,
+	ejHGF, eqFRO, eCijF,
+	e2yHb, eHMcE,
+	ey29z,
+	e9lHz, eDVtb,
+	eFPtP,
+	e56P8,
+	erDtI,
+	eanCn, e3lDe, eO3Oy,
+	eBPIq, ehGfV, eDkQJ,
+	erKeR,
+	eznaP,
+	eWMuv, enpg5, eiKIL,
+	emFyH,
+	ePUsl,
+	e2vHP, egkXz, eKRWr,
+	eWChV, eIdXO,
+	euPT3,
+	elVpA,
+	efcVn, eRfni,
+	eZieO,
+	erRKI,
+	ei3hF, eRqoJ, e32Fr, emRfH,
+	epdea, ecctg, ePLG0,
+	eKyWX,
+	eky6H,
+	ez6Y0,
+	egOUr, eY2VC,
+	eMrN8,
+	ePsfK,
+	exLxQ,
+	eb8VO,
+	eabaT,
+	enCi8,
+	eHYWC,
+	eVmQS, enjR9, ei3Cc, eyezE, espqI, eoqAZ,
+	eXm1B,
+	eUSCt,
+	ek7RE,
+	eJ9Xs, e2DxG, e9YJJ, eHxvh, eYGQ4, ekXIb, eq990,
+	eY62C,
+	ehOFA, eCn40, e9vCM, emmVG,
+	eZcwz, eKgXG, eA8qn,
+	ehbHd, enE0V,
+	ewlDv,
+	eehtF,
+	epSpJ, eP3hb,
+	eUSnd, e3hRI,
+	eiZY5, eS9OI,
+	eEufT,
+	env5z,
+	elYA3,
+	eFB94, eGq3h, ekr7z, e6yBC, eMQon, eZKRp, eMwff, eWdeM, eXleE,
+	ekKrY, ezzqe,
+	esMFJ, eZVbB,
+	ejhco,
+	eOlUb,
+	eEYne, ejVJA,
+	eUiD1,
+	eemr0,
+	ekekm, eK4oP,
+	eIlY7,
+	eUoLk,
+	ef5H9,
+	efidm,
+	eRso6,
+	emfH0, eAe7E,
+	ehLmO, eiXb4,
+	e6Y0v, e0Rj0,
+	ekXOq, eELPa,
+	eKsSt, ebwJ7,
+	e1Ln4, edck9,
+	eNyb9,
+	eekBj, eN5k7,
+	e9ZaU, eUbnm,
+	eirBl, evxBG,
+	eL8My,
+	eeC8n, eSrIW,
+	e8Dkc, eTY9c,
+	eV9a4,
+	ezWoc, eqc03, eGKFa, e3iI1, e7K39, eW7rf, eQr0W, esYGm, eigR2, ekNFw, eI4xX, eOZ1J, eGJKj, e9z0u, e8QIz, eU8kh, euWuh, eJt2C, eKdZE, e2Sev, ewfm8, eBrBZ, en6P5, evn6Z, eadIt,
+	eeA6m, e4lrd,
+	eJo6h, eYgss,
+	erjRC, euK6O, edCmB, et6w8,
+	eBlTp, eLoGH, eQjBy, eO3Rb,
+	ecIvr, eiBYt,
+	eXzbA, eIunp,
+	elEtV, ebkKL, eKmZL,
+	eq1XI,
+	eXYwW,
+	e2tMt,
+	eJJJN,
+	em02K, eRXBQ, e4V3r,
+	e34Iz,
+	eDAUr,
+	e2AH4, e9agV, eOvrH, eMUKj,
+	eWhKS, edMpU, eCq76, e75o4, e3bi1, et2iS, eYdJR, eCl6k, e37fM, entDH, ekzb5, ewodk, ek1pn, eXdb1, eacHH, eVnRG, ePsEi, eB7NB, e0Y9F, eRWf0, emuf8, eKQEN, eiAya, efsaN, eKZyl, e7EZd, eAjG4, eFSPi, eIfBI, eOdMv, ePH5q, esFji, epKjh, eKdwu, eJ1R2,
+	eCy6c, eymmN,
+	eFyi2, esxv9,
+	elOxO, e5CR3,
+	eS1pJ, ezXdA,
+	e8chm, e1BWA, eROko, eqidf, edTUp, eGymP, epP1p, ev2eL,
+	et6pp,
+	e4zuH, eGl44,
+	eeSBt, ewtba, eHnCq, ed3r9, eKUPi,
+	eLehc, eyzBO, eV2dY, eDYQr, eCXQT, exlQL, eGUV3,
+	epJZF, eE0pE,
+	eE6Fg, el1nX,
+	ePP8U, eCwk8, eAdI4, eSIvs, eTy8p, eTX1L, eG2WN, eJdXZ, eH6ae, e5xm1,
+	ebXU7,
+	eDg37,
+	eD7wp,
+	eWLQW,
+	eh9Nt, elV2V,
+	etfSC,
+	eXOzX, eQQo3,
+	ePvNS, eV5P9,
+	ewhf3, eF6FJ, e5Mzt, eqjqk, emK7L,
+	e0AwT, eo1me,
+	eYJ5f, es7d9, eWgrR, e8gdT, etr82, eWUro, ebydu, e9r9X,
+	emNZ7, edjYC, e20Qs,
+	eKCBs, et8YU,
+	e6ZXd, eC9kH,
+	ee4Ps,
+	e0C2E, eCuwT,
+	eW6Rc, ewMwV, epReH, eNS53,
+	egXZj,
+	evo5a,
+	eKBu8, eN1Pa,
+	egrAv, ew7VD, eH5QE,
+	ehu9s, erNCN,
+	eyhJr, eACob,
+	eDqe9, eZobD, eXD3w,
+	ey1yh,
+	eRg66,
+	e3UhQ, edCIn,
+	eHSBE, eTh3e,
+	eDVdF, eXko2,
+	ehk4W,
+	eLDAO,
+	ejLFR,
+	eEW8R,
+	eoPFo,
+	e3UKm, exuAr,
+	e2FHc, ezp3h, es1Mu,
+	e9DQe, e5EL9,
+	e8q62, ew74C, etU0w,
+	emTwL,
+	eUJXn, ePQhf,
+	efmiP, ebfdL, esbB4, eMrcE, ej0cC,
+	eQFBi,
+	eDUjC,
+	e3b8m,
+	ekzCX,
+	e9huj,
+	eBR8d,
+	e83MO,
+	eVxzS, e5CvR, e6apJ, ezlWM,
+	eFH08, ewuGB, erfjg,
+	euvrp, eouHT,
+	ejKaI,
+	eL3Ec,
+	eJ8yK, esTUj,
+	eeUog,
+	enbaC, eDzJt,
+	eqw4U, eJDfO, ennD0, eSKpE, eQhlw,
+	esKF4, e0EHC,
+	eTZJJ, eHZwv,
+	eSKtp,
+	eOH0L, eQqLP,
+	evunP, ezgDS, ePVt0, eYgrR,
+	egfo9,
+	eWFjJ,
+	eBU3s, eesqJ,
+	eVaGB, egGRI, eMrwv,
+	e70CE, eL8pH, ecCS9, e6zfb,
+	eESE6, eL2XI, ebX3C, eeR9i,
+	ehErV, eTbaD, ekEDd, eOmnb, eOOvY, epTUT, e1DRD, ezJzP,
+	ePG9s,
+	eGpVl, eAolt, eUWel, e7AkM, ezzZS, eGTdX,
+	eFKzM,
+	ecCBq,
+	ekBsB, exHch, e3qxc, ephva, eQbNs, eub3j, eodxm, e5sHS, eRunK, eNqqk, ea1xb, etLO0, e1X8d, eML68, eezpK, ei04z, eOzpS, ePkb2, eVl0A, evRDD, eNuZA, erBcS, e2XcR, eupIQ, eA2O4, en98U, e1SeO, eEXhU,
+	emOdW,
+	e8IwI,
+	em5Eb,
+	eXMDN,
+	erYAK, exjc1, eM2Cl, e8DwD,
+	eRw2I, evDtA, ef2oD, eCGAG, eHO7T, e0iWu,
+	eRNE9, eiiih,
+	etYMX, eZSnP, eLsFU, e1Nd7, em1Qx,
+	enoDz, eunKT, eNv7y, eSx5M, e3W3M,
+	elLDd,
+	eBF9P,
+	eLdlk,
+	e0GzN,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	ekExS,
+	eiRvZ,
+	enIVj,
+	etfZq, eFicw,
+	eYBYL,
+	eFvzy,
+	eOfYK, eCVAt,
+	eyiO0,
+	eWvtT, e6rpK,
+	eR1WJ, efGfs,
+	eQRWE, eMkQz, eBPla,
+	eDN1h,
+	eO7nz, e6Oli, e6Dni,
+	etPRd,
+	eOTjG, eA7xe, eBkE0,
+	eA1ej, emV5x,
+	eYTlc, e07xQ,
+	e8IQq, eHlge,
+	eARNX, en705, ehZ1o, erF9o, e8H2O, emRkT, eLXRS, exxDY,
+	eIxBm,
+	e4rep, eKU3C,
+	ey73b,
+	e1RH3, ewWVl,
+	eR0Sa, eAuQv,
+	eSo1h, eMPOG,
+	eVf6q,
+	e1263, e0qtV,
+	eL1o3,
+	e5bkx, eGald,
+	eupFO,
+	eY3uN, eBfv6, earfJ,
+	eS0Zn, eThzM, erGJo,
+	eZqjZ, e36ZS, eY9Ti, elvll, eMZLE, eSokz, eY6mP, eJpGO, e7ban, e2WSK,
+	elKF5, eeLwe, em6s9,
+	e6mSv, eDagH, ey61H, ey9CD, exqZe, eaJic, ebas1, epU82,
+	eAUVY, ehc3w,
+	e2Ni9, euCLt, eveUw, egzDE, eGD71, e8eC1, eWEEY, ebfQr, eeWK9, essfa,
+	eI6DX, eQ5Oq, ea12a, eRMS7, eCe1y,
+	eJFfJ, eTsRK, ezSuy, eE40G, ejPfs, e3V2g, eoWEA, emvi5,
+	eZOj2, e4lNO, emr9O,
+	eBtKW, eQp8t, ey5IQ,
+	e1yKw, eC935, e6Kn8,
+	e0SUc, ePGWR,
+	e6YDL, eeJD9,
+	eCCKu, eJ34v,
+	eRI2x, exb9W,
+	e95aj,
+	eU7pZ, e9a1i,
+	eU9iJ, e4vh0,
+	eOXMo, etKvJ,
+	eURYA, erELO,
+	ewDhj, eYWD8, eIiBO, effKp, eXRaQ, erhsx, ep9WD, e0tc5, e9z7e, e3E65, eCygl,
+	ezI20, epWfc,
+	etFS2, eT6HG, eaRGM, e72Jm,
+	e8K1v, exAyU,
+	e87w6, eRvFz, eZzmp, eCMCh,
+	ebhlq, e215E, eriwC, eUyj8, eNLFT, evl3x, eBOp9, evWlx,
+	eFwJ3, eeeE2, eWn1h, enWij, e5LsO, eyHUA, exA6N,
+	eO0xT, eurD5, ek98h, e6AkV, emZLM, eJ7ed, ekJga, eVHMG,
+	ep6GD, eSHVv, eA2lr, ezFST,
+	esUPh, eVBPj,
+	eN4TK, e4W6L, eCeHZ, ecQdg, ezLal, eviS7, eYq6s, ehR0L,
+	eCKCZ, e0KjD, euRwA, eex0b, eYks6, ejWkJ, eOW0q, eHq73, eQ8ak, eHXF6,
+	ePMSr, eQfL8, e8QjW,
+	ePbJf, e4GMi,
+	etM0z, eUao7, eUvWA, ewNM9, eobhU, ebSO1, eaTLP, eZ2PI, eaFUi, e18UG, e01Ny, esKYH, eDf5i,
+	e0HbC, eSmmw, e1uce,
+	eYYWn, eGGWz,
+	e0uYf,
+	essxp, efacT, edGNg, eGLkD, eSFOO, efLmE, eqqqo,
+	eHVy6, emzoD,
+	e3aWM, eylp4,
+	eU2qj, e3dCI, ewSJG, eCBTE, eFL3v,
+	ejuVx, ek34C, eNFqy,
+	eKX1J, eYc68, ebXCF,
+	e2Pms, eiTUP, eik4G,
+	e5LPE, eL1nc, e4cXV, erWvY,
+	eDK7K, ea8wq, exj8C,
+	eCgrP, eiaAq, euPbT,
+	eO6iJ, eBbUD, ebIWg,
+	eTluD, eCbPF, eQ7cb, eCQiQ, eCcXn, edwsi, ewihX, eQjMY,
+	eFG6p, ePVFT, eb27C, eUUxy,
+	eop4h, eEQMj, e34lY,
+	e3yIl, e0WCU, ej0T5,
+	eICp0, eILc1,
+	e1Zyj, ei1yv,
+	eXGjV, e3RVC, eWP1O, eImTE, eWflM, eCY99, e2hX7, eU9tN,
+	eUWJT, enxZ8, elqXl, eI3Cr, eQ8Oh, e1NO0, ey9yO, eqHIn, eJoK8,
+	ejv4M, eDiOF,
+	eqEFV, eM3GG, ePjrH, eQr9T, eDcvb, esIkn, eE6yH, enEnR, ebHQR, eaCB6, exELu, eBWHV, e2NEC,
+	eQ1jY, ephKG, egaqH, en8Zz,
+	ec8HY, eHSsn,
+	eYz8w, ebgaR, eK2vj, eAY3t, ebTFK, eiZFy,
+	e3Sbx,
+	euUga, eHcnf, ePyA1, evr0B, e78NI, eKLaC, eJ1fh, e2niI, ekQAo, epp78, eqAzd, ek9G3, eSbMx, er7iD, erEcs, eicoy, ehFE6, esxVV,
+	e8hqj, e6WeC,
+	ewAnF, e2h3b,
+	eGcNV, e6gxn, eujdc, eBhJr, e8QKG, eklZ0, eekK0, eIvf5, eHDxl, ev6Ph, efi5h, efek3, eRkbO, e7YFY, eCVEA, e3ErM, eDyve, eJGkS, emDWe, e3qxq, eTyEa, eDmpU, e4hXC, eBD3r, eqehz, e22vD, eTdNY, eJ2Sj,
+	ezXzq, e9nHx, er3RV, ePvuu, eVSZe,
+	eZ52p, ebb3t, ePps3, eZnwg, eIhWP, eKojr,
+	eMEWY, env8l, eVekP, eaiyz, er4Tm, evkaz, ekK9i, eSLFW,
+	enMdH, ejCoU, ewWTt, er8eW, eQXmz, ekCW5, ennq9, eyT3R, eNc0o, epDgL,
+	ejL9H, eGcxm,
+	egcph, eP69G, eh5RG, ehHya, e5kpn,
+	eUq9S, e0d5I,
+	e59ZK,
+	eEb3U, eQwah, eUzkk, eheXH,
+	eeuu3, eBLK8, eECLq, eX3hx, e7LpS, eu20n,
+	eprcC, e0VqL,
+	eLSS2,
+	ewIeq,
+	eKHDs,
+	eC116, exoZ0, eKSNS,
+	eSplO,
+	esgWv, edsPV, e6zNB,
+	eXYR6,
+	eDYjp, eqXEb, euXMw, eFJn4,
+	eDO1Z, eKvmg, eDHXz, ebYar, eTGKL, eNe3F,
+	esltK, eveBt, er1yH,
+	ezos7, eyBWB smithy.SchemaExtensions
+
+var imI6Y = n("AssociateDatasetKmsKey")
+var iy8z1 = n("CreateResourceMetricsConfiguration")
+var i38Tp = n("DeleteAlarmMuteRule")
+var iOFJf = n("DeleteAlarms")
+var icORl = n("DeleteAnomalyDetector")
+var igf2R = n("DeleteDashboards")
+var iDm0Q = n("DeleteInsightRules")
+var iYeva = n("DeleteMetricDataQueryDefinition")
+var ifRHI = n("DeleteMetricStream")
+var ikoDe = n("DeleteResourceMetricsConfiguration")
+var i1y8S = n("DescribeAlarmContributors")
+var i7YRO = n("DescribeAlarmHistory")
+var iUpbn = n("DescribeAlarms")
+var izoY1 = n("DescribeAlarmsForMetric")
+var iZSex = n("DescribeAnomalyDetectors")
+var iB82r = n("DescribeInsightRules")
+var iCsPn = n("DisableAlarmActions")
+var i1ka9 = n("DisableInsightRules")
+var iCVoF = n("DisassociateDatasetKmsKey")
+var i5qHl = n("EnableAlarmActions")
+var iN31z = n("EnableInsightRules")
+var ihgGV = n("GetAlarmMuteRule")
+var iVX27 = n("GetDashboard")
+var iHAtF = n("GetDataset")
+var ixzQ3 = n("GetInsightRuleReport")
+var i007x = n("GetMetricData")
+var ivYqn = n("GetMetricDataQueryDefinition")
+var ivGht = n("GetMetricStatistics")
+var i5g8P = n("GetMetricStream")
+var iZux0 = n("GetMetricWidgetImage")
+var ilIXm = n("GetOTelEnrichment")
+var iWRQ4 = n("GetResourceMetricsConfiguration")
+var iT5mA = n("ListAlarmMuteRules")
+var ifz6Z = n("ListDashboards")
+var igVeb = n("ListManagedInsightRules")
+var iUmHe = n("ListMetricDataQueryDefinitions")
+var iV11s = n("ListMetrics")
+var incdZ = n("ListMetricStreams")
+var iM9Sf = n("ListTagsForResource")
+var iqB83 = n("PutAlarmMuteRule")
+var ibw7d = n("PutAnomalyDetector")
+var imDuO = n("PutCompositeAlarm")
+var iRPdM = n("PutDashboard")
+var iguEq = n("PutInsightRule")
+var iAgGY = n("PutLogAlarm")
+var iqwF8 = n("PutManagedInsightRules")
+var iaoJ8 = n("PutMetricAlarm")
+var ioA99 = n("PutMetricData")
+var iEPmV = n("PutMetricDataQueryDefinition")
+var iCMWx = n("PutMetricStream")
+var i148h = n("SetAlarmState")
+var ii4eg = n("StartMetricStreams")
+var ifBy0 = n("StartOTelEnrichment")
+var i1YBq = n("StopMetricStreams")
+var ijI6Y = n("StopOTelEnrichment")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ilM4N = n("UpdateOTelEnrichment")
+var iV2en = n("UpdateResourceMetricsConfiguration")
+var iiTP9 = n("GraniteServiceVersion20100801")
+var iB6R6 = n("AccountId")
+var iBWH1 = n("ActionConfiguration")
+var iVJfT = n("ActionLogLineCount")
+var iyfaG = n("ActionLogLineRoleArn")
+var irnRh = n("ActionPrefix")
+var icDKn = n("ActionsEnabled")
+var i5zZQ = n("ActionsSuppressedBy")
+var i436N = n("ActionsSuppressedReason")
+var ieXPE = n("AggregationExpression")
+var i4rF5 = n("AlarmArn")
+var igr5k = n("AlarmContributor")
+var iuRZj = n("AlarmContributors")
+var id1ox = n("AlarmDescription")
+var igCP4 = n("AlarmHistoryItem")
+var irxCL = n("AlarmHistoryItems")
+var ifUNn = n("AlarmMuteRuleStatus")
+var iDvBF = n("AlarmMuteRuleStatuses")
+var idjvY = n("AlarmMuteRuleSummaries")
+var iY9TT = n("AlarmMuteRuleSummary")
+var iNQ7N = n("AlarmName")
+var iDAOO = n("AlarmNamePrefix")
+var i68LH = n("AlarmNames")
+var iwLhq = n("AlarmPromQLCriteria")
+var iNdG6 = n("AlarmRule")
+var i50PI = n("AlarmTagsPropagation")
+var ijgQL = n("AlarmTagsPropagationEnabled")
+var iSMLh = n("AlarmTagsPropagationTagKey")
+var ib9bn = n("AlarmTagsPropagationTagKeys")
+var iu1w9 = n("AlarmType")
+var iocml = n("AlarmTypes")
+var i5dau = n("AmazonResourceName")
+var iC4Vj = n("AnomalyDetector")
+var imJ2u = n("AnomalyDetectorAdaptationSpeed")
+var iBIcf = n("AnomalyDetectorConfiguration")
+var iS0k7 = n("AnomalyDetectorExcludedTimeRanges")
+var ixPtu = n("AnomalyDetectorId")
+var i6Gos = n("AnomalyDetectorIds")
+var i66S5 = n("AnomalyDetectorMetricStat")
+var i6q24 = n("AnomalyDetectorMetricTimezone")
+var iGQ3c = n("AnomalyDetectorOutlierFilteringStrength")
+var iiP2t = n("AnomalyDetectors")
+var itoQ7 = n("AnomalyDetectorStateValue")
+var ioeH1 = n("AnomalyDetectorType")
+var iRsXU = n("AnomalyDetectorTypes")
+var ic9eP = n("Arn")
+var iZPlI = n("AttributeName")
+var ie00n = n("AttributeValue")
+var i6Nht = n("AwsQueryErrorMessage")
+var iACVB = n("BatchFailures")
+var iQ92R = n("Boolean")
+var ibUk0 = n("ComparisonOperator")
+var iv7ex = n("CompositeAlarm")
+var irrKh = n("CompositeAlarms")
+var iXhbY = n("ConcurrentModificationException")
+var irXRE = n("ConflictException")
+var iLhIg = n("ContributorAttributes")
+var iu9Dd = n("ContributorId")
+var i4sHz = n("Counts")
+var iEbHK = n("DashboardArn")
+var ic0HN = n("DashboardBody")
+var iBv3k = n("DashboardEntries")
+var iDaiY = n("DashboardEntry")
+var incPJ = n("DashboardErrorMessage")
+var i5BGG = n("DashboardInvalidInputError")
+var iaKsE = n("DashboardName")
+var i4OaS = n("DashboardNamePrefix")
+var iG5X3 = n("DashboardNames")
+var ixGOk = n("DashboardNotFoundError")
+var igsDe = n("DashboardValidationMessage")
+var iB47b = n("DashboardValidationMessages")
+var i0C87 = n("DataPath")
+var iPFHi = n("Datapoint")
+var iDhuA = n("Datapoints")
+var iwr23 = n("DatapointsToAlarm")
+var i6bd4 = n("DatapointValue")
+var iEmil = n("DatapointValueMap")
+var iAa4X = n("DatapointValues")
+var iyabk = n("DatasetArn")
+var iHv08 = n("DatasetId")
+var ifay4 = n("DatasetIdentifier")
+var ixq7z = n("DefinitionId")
+var i6J4q = n("DefinitionPath")
+var iDAGq = n("Dimension")
+var ijHGF = n("DimensionFilter")
+var i2yHb = n("DimensionFilters")
+var iy29z = n("DimensionName")
+var i9lHz = n("Dimensions")
+var iFPtP = n("DimensionValue")
+var i56P8 = n("Duration")
+var irDtI = n("EndTimeOffset")
+var ianCn = n("Entity")
+var iBPIq = n("EntityAttributesMap")
+var irKeR = n("EntityAttributesMapKeyString")
+var iznaP = n("EntityAttributesMapValueString")
+var iWMuv = n("EntityKeyAttributesMap")
+var imFyH = n("EntityKeyAttributesMapKeyString")
+var iPUsl = n("EntityKeyAttributesMapValueString")
+var i2vHP = n("EntityMetricData")
+var iWChV = n("EntityMetricDataList")
+var iuPT3 = n("ErrorMessage")
+var ilVpA = n("EvaluateLowSampleCountPercentile")
+var ifcVn = n("EvaluationCriteria")
+var iZieO = n("EvaluationInterval")
+var irRKI = n("EvaluationPeriods")
+var ii3hF = n("EvaluationState")
+var ipdea = n("EvaluationWindow")
+var iKyWX = n("ExceptionType")
+var iky6H = n("Expression")
+var iz6Y0 = n("ExtendedStatistic")
+var igOUr = n("ExtendedStatistics")
+var iMrN8 = n("FailureCode")
+var iPsfK = n("FailureDescription")
+var ixLxQ = n("FailureResource")
+var ib8VO = n("FaultDescription")
+var iabaT = n("GetMetricDataLabelTimezone")
+var inCi8 = n("GetMetricDataMaxDatapoints")
+var iHYWC = n("HistoryData")
+var iVmQS = n("HistoryItemType")
+var iXm1B = n("HistorySummary")
+var iUSCt = n("IncludeLinkedAccounts")
+var ik7RE = n("IncludeLinkedAccountsMetrics")
+var iJ9Xs = n("InsightRule")
+var iY62C = n("InsightRuleAggregationStatistic")
+var ihOFA = n("InsightRuleContributor")
+var iZcwz = n("InsightRuleContributorDatapoint")
+var ihbHd = n("InsightRuleContributorDatapoints")
+var iwlDv = n("InsightRuleContributorKey")
+var iehtF = n("InsightRuleContributorKeyLabel")
+var ipSpJ = n("InsightRuleContributorKeyLabels")
+var iUSnd = n("InsightRuleContributorKeys")
+var iiZY5 = n("InsightRuleContributors")
+var iEufT = n("InsightRuleDefinition")
+var inv5z = n("InsightRuleIsManaged")
+var ilYA3 = n("InsightRuleMaxResults")
+var iFB94 = n("InsightRuleMetricDatapoint")
+var ikKrY = n("InsightRuleMetricDatapoints")
+var isMFJ = n("InsightRuleMetricList")
+var ijhco = n("InsightRuleMetricName")
+var iOlUb = n("InsightRuleName")
+var iEYne = n("InsightRuleNames")
+var iUiD1 = n("InsightRuleOnTransformedLogs")
+var iemr0 = n("InsightRuleOrderBy")
+var ikekm = n("InsightRules")
+var iIlY7 = n("InsightRuleSchema")
+var iUoLk = n("InsightRuleState")
+var if5H9 = n("InsightRuleUnboundDouble")
+var ifidm = n("InsightRuleUnboundInteger")
+var iRso6 = n("InsightRuleUnboundLong")
+var imfH0 = n("InternalServiceFault")
+var ihLmO = n("InvalidFormatFault")
+var i6Y0v = n("InvalidNextToken")
+var ikXOq = n("InvalidParameterCombinationException")
+var iKsSt = n("InvalidParameterValueException")
+var i1Ln4 = n("KmsAccessDeniedException")
+var iNyb9 = n("KmsKeyArn")
+var iekBj = n("KmsKeyDisabledException")
+var i9ZaU = n("KmsKeyNotFoundException")
+var iirBl = n("LabelOptions")
+var iL8My = n("LastModified")
+var ieC8n = n("LimitExceededException")
+var i8Dkc = n("LimitExceededFault")
+var iV9a4 = n("ListMetricStreamsMaxResults")
+var izWoc = n("LogAlarm")
+var ieA6m = n("LogAlarms")
+var iJo6h = n("LogGroupIdentifiers")
+var irjRC = n("ManagedRule")
+var iBlTp = n("ManagedRuleDescription")
+var icIvr = n("ManagedRuleDescriptions")
+var iXzbA = n("ManagedRules")
+var ilEtV = n("ManagedRuleState")
+var iq1XI = n("MaxRecords")
+var iXYwW = n("MaxResults")
+var i2tMt = n("MaxReturnedResultsCount")
+var iJJJN = n("Message")
+var im02K = n("MessageData")
+var i34Iz = n("MessageDataCode")
+var iDAUr = n("MessageDataValue")
+var i2AH4 = n("Metric")
+var iWhKS = n("MetricAlarm")
+var iCy6c = n("MetricAlarms")
+var iFyi2 = n("MetricCharacteristics")
+var ilOxO = n("MetricData")
+var iS1pJ = n("MetricDataQueries")
+var i8chm = n("MetricDataQuery")
+var it6pp = n("MetricDataQueryDefinitionNextToken")
+var i4zuH = n("MetricDataQueryDefinitionSummaries")
+var ieSBt = n("MetricDataQueryDefinitionSummary")
+var iLehc = n("MetricDataResult")
+var ipJZF = n("MetricDataResultMessages")
+var iE6Fg = n("MetricDataResults")
+var iPP8U = n("MetricDatum")
+var ibXU7 = n("MetricExpression")
+var iDg37 = n("MetricExpressionString")
+var iD7wp = n("MetricId")
+var iWLQW = n("MetricLabel")
+var ih9Nt = n("MetricMathAnomalyDetector")
+var itfSC = n("MetricName")
+var iXOzX = n("MetricNameList")
+var iPvNS = n("Metrics")
+var iwhf3 = n("MetricStat")
+var i0AwT = n("MetricStreamEntries")
+var iYJ5f = n("MetricStreamEntry")
+var imNZ7 = n("MetricStreamFilter")
+var iKCBs = n("MetricStreamFilterMetricNames")
+var i6ZXd = n("MetricStreamFilters")
+var ie4Ps = n("MetricStreamName")
+var i0C2E = n("MetricStreamNames")
+var iW6Rc = n("MetricStreamOutputFormat")
+var igXZj = n("MetricStreamState")
+var ivo5a = n("MetricStreamStatistic")
+var iKBu8 = n("MetricStreamStatisticsAdditionalStatistics")
+var igrAv = n("MetricStreamStatisticsConfiguration")
+var ihu9s = n("MetricStreamStatisticsConfigurations")
+var iyhJr = n("MetricStreamStatisticsIncludeMetrics")
+var iDqe9 = n("MetricStreamStatisticsMetric")
+var iy1yh = n("MetricWidget")
+var iRg66 = n("MetricWidgetImage")
+var i3UhQ = n("MissingRequiredParameterException")
+var iHSBE = n("MuteTargetAlarmNameList")
+var iDVdF = n("MuteTargets")
+var ihk4W = n("MuteType")
+var iLDAO = n("Name")
+var ijLFR = n("Namespace")
+var iEW8R = n("NextToken")
+var ioPFo = n("OnlyStartEvaluatingAfterWarmUpPeriodEnds")
+var i3UKm = n("OTelEnrichmentMetricNameList")
+var i2FHc = n("OTelEnrichmentMetricSelector")
+var i9DQe = n("OTelEnrichmentMetricSelectorList")
+var i8q62 = n("OTelEnrichmentStatus")
+var imTwL = n("OutputFormat")
+var iUJXn = n("OwningAccounts")
+var ifmiP = n("PartialFailure")
+var iQFBi = n("PendingPeriod")
+var iDUjC = n("Period")
+var i3b8m = n("PeriodicSpikes")
+var ikzCX = n("Query")
+var i9huj = n("QueryResultsToAlarm")
+var iBR8d = n("QueryResultsToEvaluate")
+var i83MO = n("QueryString")
+var iVxzS = n("QueryType")
+var iFH08 = n("Range")
+var iuvrp = n("RecentlyActive")
+var ijKaI = n("RecoveryPeriod")
+var iL3Ec = n("ResourceArn")
+var iJ8yK = n("ResourceConflict")
+var ieUog = n("ResourceId")
+var inbaC = n("ResourceList")
+var iqw4U = n("ResourceMetricsConfiguration")
+var isKF4 = n("ResourceMetricSelection")
+var iTZJJ = n("ResourceMetricSelectionList")
+var iSKtp = n("ResourceName")
+var iOH0L = n("ResourceNotFound")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var iWFjJ = n("ReturnData")
+var iBU3s = n("Rule")
+var iVaGB = n("ScanBy")
+var i70CE = n("Schedule")
+var iESE6 = n("ScheduleConfiguration")
+var ihErV = n("ScheduledQueryConfiguration")
+var iPG9s = n("ScheduleExpression")
+var iGpVl = n("SingleMetricAnomalyDetector")
+var iFKzM = n("Size")
+var icCBq = n("SlidingWindow")
+var ikBsB = n("StandardUnit")
+var imOdW = n("StartTimeOffset")
+var i8IwI = n("Stat")
+var im5Eb = n("StateReason")
+var iXMDN = n("StateReasonData")
+var irYAK = n("StateValue")
+var iRw2I = n("Statistic")
+var iRNE9 = n("Statistics")
+var itYMX = n("StatisticSet")
+var inoDz = n("StatusCode")
+var ilLDd = n("StorageResolution")
+var iBF9P = n("StrictEntityValidation")
+var iLdlk = n("String")
+var i0GzN = n("SuppressorPeriod")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var ikExS = n("TemplateName")
+var iiRvZ = n("Threshold")
+var inIVj = n("Timestamp")
+var itfZq = n("Timestamps")
+var iYBYL = n("Timezone")
+var iFvzy = n("TreatMissingData")
+var iOfYK = n("ValidationException")
+var iyiO0 = n("ValidationExceptionMessage")
+var iWvtT = n("Values")
+var iR1WJ = n("WallClockWindow")
+var iQRWE = n("WarmUpConfiguration")
+var iDN1h = n("WarmUpPeriodDurationInMinutes")
+var iO7nz = n("AssociateDatasetKmsKeyInput")
+var itPRd = n("AssociateDatasetKmsKeyOutput")
+var iOTjG = n("CreateResourceMetricsConfigurationInput")
+var iA1ej = n("CreateResourceMetricsConfigurationOutput")
+var iYTlc = n("DeleteAlarmMuteRuleInput")
+var i8IQq = n("DeleteAlarmsInput")
+var iARNX = n("DeleteAnomalyDetectorInput")
+var iIxBm = n("DeleteAnomalyDetectorOutput")
+var i4rep = n("DeleteDashboardsInput")
+var iy73b = n("DeleteDashboardsOutput")
+var i1RH3 = n("DeleteInsightRulesInput")
+var iR0Sa = n("DeleteInsightRulesOutput")
+var iSo1h = n("DeleteMetricDataQueryDefinitionInput")
+var iVf6q = n("DeleteMetricDataQueryDefinitionOutput")
+var i1263 = n("DeleteMetricStreamInput")
+var iL1o3 = n("DeleteMetricStreamOutput")
+var i5bkx = n("DeleteResourceMetricsConfigurationInput")
+var iupFO = n("DeleteResourceMetricsConfigurationOutput")
+var iY3uN = n("DescribeAlarmContributorsInput")
+var iS0Zn = n("DescribeAlarmContributorsOutput")
+var iZqjZ = n("DescribeAlarmHistoryInput")
+var ilKF5 = n("DescribeAlarmHistoryOutput")
+var i6mSv = n("DescribeAlarmsForMetricInput")
+var iAUVY = n("DescribeAlarmsForMetricOutput")
+var i2Ni9 = n("DescribeAlarmsInput")
+var iI6DX = n("DescribeAlarmsOutput")
+var iJFfJ = n("DescribeAnomalyDetectorsInput")
+var iZOj2 = n("DescribeAnomalyDetectorsOutput")
+var iBtKW = n("DescribeInsightRulesInput")
+var i1yKw = n("DescribeInsightRulesOutput")
+var i0SUc = n("DisableAlarmActionsInput")
+var i6YDL = n("DisableInsightRulesInput")
+var iCCKu = n("DisableInsightRulesOutput")
+var iRI2x = n("DisassociateDatasetKmsKeyInput")
+var i95aj = n("DisassociateDatasetKmsKeyOutput")
+var iU7pZ = n("EnableAlarmActionsInput")
+var iU9iJ = n("EnableInsightRulesInput")
+var iOXMo = n("EnableInsightRulesOutput")
+var iURYA = n("GetAlarmMuteRuleInput")
+var iwDhj = n("GetAlarmMuteRuleOutput")
+var izI20 = n("GetDashboardInput")
+var itFS2 = n("GetDashboardOutput")
+var i8K1v = n("GetDatasetInput")
+var i87w6 = n("GetDatasetOutput")
+var ibhlq = n("GetInsightRuleReportInput")
+var iFwJ3 = n("GetInsightRuleReportOutput")
+var iO0xT = n("GetMetricDataInput")
+var ip6GD = n("GetMetricDataOutput")
+var isUPh = n("GetMetricDataQueryDefinitionInput")
+var iN4TK = n("GetMetricDataQueryDefinitionOutput")
+var iCKCZ = n("GetMetricStatisticsInput")
+var iPMSr = n("GetMetricStatisticsOutput")
+var iPbJf = n("GetMetricStreamInput")
+var itM0z = n("GetMetricStreamOutput")
+var i0HbC = n("GetMetricWidgetImageInput")
+var iYYWn = n("GetMetricWidgetImageOutput")
+var i0uYf = n("GetOTelEnrichmentInput")
+var issxp = n("GetOTelEnrichmentOutput")
+var iHVy6 = n("GetResourceMetricsConfigurationInput")
+var i3aWM = n("GetResourceMetricsConfigurationOutput")
+var iU2qj = n("ListAlarmMuteRulesInput")
+var ijuVx = n("ListAlarmMuteRulesOutput")
+var iKX1J = n("ListDashboardsInput")
+var i2Pms = n("ListDashboardsOutput")
+var i5LPE = n("ListManagedInsightRulesInput")
+var iDK7K = n("ListManagedInsightRulesOutput")
+var iCgrP = n("ListMetricDataQueryDefinitionsInput")
+var iO6iJ = n("ListMetricDataQueryDefinitionsOutput")
+var iTluD = n("ListMetricsInput")
+var iFG6p = n("ListMetricsOutput")
+var iop4h = n("ListMetricStreamsInput")
+var i3yIl = n("ListMetricStreamsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iXGjV = n("PutAlarmMuteRuleInput")
+var iUWJT = n("PutAnomalyDetectorInput")
+var ijv4M = n("PutAnomalyDetectorOutput")
+var iqEFV = n("PutCompositeAlarmInput")
+var iQ1jY = n("PutDashboardInput")
+var ic8HY = n("PutDashboardOutput")
+var iYz8w = n("PutInsightRuleInput")
+var i3Sbx = n("PutInsightRuleOutput")
+var iuUga = n("PutLogAlarmInput")
+var i8hqj = n("PutManagedInsightRulesInput")
+var iwAnF = n("PutManagedInsightRulesOutput")
+var iGcNV = n("PutMetricAlarmInput")
+var izXzq = n("PutMetricDataInput")
+var iZ52p = n("PutMetricDataQueryDefinitionInput")
+var iMEWY = n("PutMetricDataQueryDefinitionOutput")
+var inMdH = n("PutMetricStreamInput")
+var ijL9H = n("PutMetricStreamOutput")
+var igcph = n("SetAlarmStateInput")
+var iUq9S = n("StartMetricStreamsInput")
+var i59ZK = n("StartMetricStreamsOutput")
+var iEb3U = n("StartOTelEnrichmentInput")
+var ieuu3 = n("StartOTelEnrichmentOutput")
+var iprcC = n("StopMetricStreamsInput")
+var iLSS2 = n("StopMetricStreamsOutput")
+var iwIeq = n("StopOTelEnrichmentInput")
+var iKHDs = n("StopOTelEnrichmentOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iDYjp = n("UpdateOTelEnrichmentInput")
+var iDO1Z = n("UpdateOTelEnrichmentOutput")
+var isltK = n("UpdateResourceMetricsConfigurationInput")
+var izos7 = n("UpdateResourceMetricsConfigurationOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://monitoring.amazonaws.com/doc/2010-08-01/"}}, Other: []smithy.Trait{&smithytraits.AWSQueryCompatible{}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentModificationException",
 	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterInput",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterInput",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFound",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServiceError",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServiceError",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidFormat",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidFormat",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidNextToken",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidNextToken",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterCombination",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterCombination",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterValue",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterValue",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t10 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceededException",
+var t11 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceededException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceeded",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MissingParameter",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MissingParameter",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceConflict",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceConflict",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationError",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationError",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
 
-var mActionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sActionConfiguration_AlarmTagsPropagation}}
-var mActionsSuppressedBy = smithy.SchemaMembers{List: []*smithy.Schema{&sActionsSuppressedBy_WaitPeriod, &sActionsSuppressedBy_ExtensionPeriod, &sActionsSuppressedBy_Alarm}}
-var mAlarmContributor = smithy.SchemaMembers{List: []*smithy.Schema{&sAlarmContributor_ContributorId, &sAlarmContributor_ContributorAttributes, &sAlarmContributor_StateReason, &sAlarmContributor_StateTransitionedTimestamp}}
-var m_AlarmContributors = smithy.SchemaMembers{List: []*smithy.Schema{&s_AlarmContributors_member}}
-var mAlarmHistoryItem = smithy.SchemaMembers{List: []*smithy.Schema{&sAlarmHistoryItem_AlarmName, &sAlarmHistoryItem_AlarmContributorId, &sAlarmHistoryItem_AlarmType, &sAlarmHistoryItem_Timestamp, &sAlarmHistoryItem_HistoryItemType, &sAlarmHistoryItem_HistorySummary, &sAlarmHistoryItem_HistoryData, &sAlarmHistoryItem_AlarmContributorAttributes}}
-var m_AlarmHistoryItems = smithy.SchemaMembers{List: []*smithy.Schema{&s_AlarmHistoryItems_member}}
-var mAlarmMuteRuleStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAlarmMuteRuleStatus_SCHEDULED, &sAlarmMuteRuleStatus_ACTIVE, &sAlarmMuteRuleStatus_EXPIRED}}
-var m_AlarmMuteRuleStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_AlarmMuteRuleStatuses_member}}
-var m_AlarmMuteRuleSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_AlarmMuteRuleSummaries_member}}
-var mAlarmMuteRuleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAlarmMuteRuleSummary_AlarmMuteRuleArn, &sAlarmMuteRuleSummary_ExpireDate, &sAlarmMuteRuleSummary_Status, &sAlarmMuteRuleSummary_MuteType, &sAlarmMuteRuleSummary_LastUpdatedTimestamp}}
-var m_AlarmNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_AlarmNames_member}}
-var mAlarmPromQLCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sAlarmPromQLCriteria_Query, &sAlarmPromQLCriteria_PendingPeriod, &sAlarmPromQLCriteria_RecoveryPeriod}}
-var mAlarmTagsPropagation = smithy.SchemaMembers{List: []*smithy.Schema{&sAlarmTagsPropagation_Enabled, &sAlarmTagsPropagation_IncludedTagKeys, &sAlarmTagsPropagation_ExcludedTagKeys}}
-var m_AlarmTagsPropagationTagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_AlarmTagsPropagationTagKeys_member}}
-var mAlarmType = smithy.SchemaMembers{List: []*smithy.Schema{&sAlarmType_CompositeAlarm, &sAlarmType_MetricAlarm, &sAlarmType_LogAlarm}}
-var m_AlarmTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_AlarmTypes_member}}
-var mAnomalyDetector = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetector_AnomalyDetectorId, &sAnomalyDetector_Namespace, &sAnomalyDetector_MetricName, &sAnomalyDetector_Dimensions, &sAnomalyDetector_Stat, &sAnomalyDetector_Configuration, &sAnomalyDetector_StateValue, &sAnomalyDetector_MetricCharacteristics, &sAnomalyDetector_SingleMetricAnomalyDetector, &sAnomalyDetector_MetricMathAnomalyDetector}, Hash: &hAnomalyDetector}
-var mAnomalyDetectorAdaptationSpeed = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorAdaptationSpeed_FAST, &sAnomalyDetectorAdaptationSpeed_NORMAL, &sAnomalyDetectorAdaptationSpeed_SLOW}}
-var mAnomalyDetectorConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorConfiguration_ExcludedTimeRanges, &sAnomalyDetectorConfiguration_MetricTimezone, &sAnomalyDetectorConfiguration_AdaptationSpeed, &sAnomalyDetectorConfiguration_OutlierFilteringStrength}}
-var m_AnomalyDetectorExcludedTimeRanges = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnomalyDetectorExcludedTimeRanges_member}}
-var m_AnomalyDetectorIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnomalyDetectorIds_member}}
-var mAnomalyDetectorOutlierFilteringStrength = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorOutlierFilteringStrength_MINIMAL, &sAnomalyDetectorOutlierFilteringStrength_MODERATE, &sAnomalyDetectorOutlierFilteringStrength_STRICT}}
-var m_AnomalyDetectors = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnomalyDetectors_member}}
-var mAnomalyDetectorStateValue = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorStateValue_PENDING_TRAINING, &sAnomalyDetectorStateValue_TRAINED_INSUFFICIENT_DATA, &sAnomalyDetectorStateValue_TRAINED}}
-var mAnomalyDetectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorType_SINGLE_METRIC, &sAnomalyDetectorType_METRIC_MATH}}
-var m_AnomalyDetectorTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnomalyDetectorTypes_member}}
-var m_BatchFailures = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchFailures_member}}
-var mComparisonOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sComparisonOperator_GreaterThanOrEqualToThreshold, &sComparisonOperator_GreaterThanThreshold, &sComparisonOperator_LessThanThreshold, &sComparisonOperator_LessThanOrEqualToThreshold, &sComparisonOperator_LessThanLowerOrGreaterThanUpperThreshold, &sComparisonOperator_LessThanLowerThreshold, &sComparisonOperator_GreaterThanUpperThreshold}}
-var mCompositeAlarm = smithy.SchemaMembers{List: []*smithy.Schema{&sCompositeAlarm_ActionsEnabled, &sCompositeAlarm_AlarmActions, &sCompositeAlarm_AlarmArn, &sCompositeAlarm_AlarmConfigurationUpdatedTimestamp, &sCompositeAlarm_AlarmDescription, &sCompositeAlarm_AlarmName, &sCompositeAlarm_AlarmRule, &sCompositeAlarm_InsufficientDataActions, &sCompositeAlarm_OKActions, &sCompositeAlarm_StateReason, &sCompositeAlarm_StateReasonData, &sCompositeAlarm_StateUpdatedTimestamp, &sCompositeAlarm_StateValue, &sCompositeAlarm_StateTransitionedTimestamp, &sCompositeAlarm_ActionsSuppressedBy, &sCompositeAlarm_ActionsSuppressedReason, &sCompositeAlarm_ActionsSuppressor, &sCompositeAlarm_ActionsSuppressorWaitPeriod, &sCompositeAlarm_ActionsSuppressorExtensionPeriod, &sCompositeAlarm_ActionConfiguration}, Hash: &hCompositeAlarm}
-var m_CompositeAlarms = smithy.SchemaMembers{List: []*smithy.Schema{&s_CompositeAlarms_member}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_Message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var m_ContributorAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContributorAttributes_key, &s_ContributorAttributes_value}}
-var m_Counts = smithy.SchemaMembers{List: []*smithy.Schema{&s_Counts_member}}
-var m_DashboardEntries = smithy.SchemaMembers{List: []*smithy.Schema{&s_DashboardEntries_member}}
-var mDashboardEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sDashboardEntry_DashboardName, &sDashboardEntry_DashboardArn, &sDashboardEntry_LastModified, &sDashboardEntry_Size}}
-var mDashboardInvalidInputError = smithy.SchemaMembers{List: []*smithy.Schema{&sDashboardInvalidInputError_message, &sDashboardInvalidInputError_dashboardValidationMessages}}
-var m_DashboardNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_DashboardNames_member}}
-var mDashboardNotFoundError = smithy.SchemaMembers{List: []*smithy.Schema{&sDashboardNotFoundError_message}}
-var mDashboardValidationMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sDashboardValidationMessage_DataPath, &sDashboardValidationMessage_Message}}
-var m_DashboardValidationMessages = smithy.SchemaMembers{List: []*smithy.Schema{&s_DashboardValidationMessages_member}}
-var mDatapoint = smithy.SchemaMembers{List: []*smithy.Schema{&sDatapoint_Timestamp, &sDatapoint_SampleCount, &sDatapoint_Average, &sDatapoint_Sum, &sDatapoint_Minimum, &sDatapoint_Maximum, &sDatapoint_Unit, &sDatapoint_ExtendedStatistics}}
-var m_Datapoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_Datapoints_member}}
-var m_DatapointValueMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatapointValueMap_key, &s_DatapointValueMap_value}}
-var m_DatapointValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatapointValues_member}}
-var mDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sDimension_Name, &sDimension_Value}}
-var mDimensionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sDimensionFilter_Name, &sDimensionFilter_Value}}
-var m_DimensionFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_DimensionFilters_member}}
-var m_Dimensions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Dimensions_member}}
-var mEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sEntity_KeyAttributes, &sEntity_Attributes}}
-var m_EntityAttributesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityAttributesMap_key, &s_EntityAttributesMap_value}}
-var m_EntityKeyAttributesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityKeyAttributesMap_key, &s_EntityKeyAttributesMap_value}}
-var mEntityMetricData = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityMetricData_Entity, &sEntityMetricData_MetricData}}
-var m_EntityMetricDataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityMetricDataList_member}}
-var mEvaluationCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluationCriteria_PromQLCriteria}}
-var mEvaluationState = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluationState_PARTIAL_DATA, &sEvaluationState_EVALUATION_FAILURE, &sEvaluationState_EVALUATION_ERROR}}
-var mEvaluationWindow = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluationWindow_WallClockWindow, &sEvaluationWindow_SlidingWindow}}
-var m_ExtendedStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExtendedStatistics_member}}
-var mHistoryItemType = smithy.SchemaMembers{List: []*smithy.Schema{&sHistoryItemType_ConfigurationUpdate, &sHistoryItemType_StateUpdate, &sHistoryItemType_Action, &sHistoryItemType_AlarmContributorStateUpdate, &sHistoryItemType_AlarmContributorAction}}
-var mInsightRule = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightRule_Name, &sInsightRule_State, &sInsightRule_Schema, &sInsightRule_Definition, &sInsightRule_ManagedRule, &sInsightRule_ApplyOnTransformedLogs}}
-var mInsightRuleContributor = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightRuleContributor_Keys, &sInsightRuleContributor_ApproximateAggregateValue, &sInsightRuleContributor_Datapoints}}
-var mInsightRuleContributorDatapoint = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightRuleContributorDatapoint_Timestamp, &sInsightRuleContributorDatapoint_ApproximateValue}}
-var m_InsightRuleContributorDatapoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightRuleContributorDatapoints_member}}
-var m_InsightRuleContributorKeyLabels = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightRuleContributorKeyLabels_member}}
-var m_InsightRuleContributorKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightRuleContributorKeys_member}}
-var m_InsightRuleContributors = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightRuleContributors_member}}
-var mInsightRuleMetricDatapoint = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightRuleMetricDatapoint_Timestamp, &sInsightRuleMetricDatapoint_UniqueContributors, &sInsightRuleMetricDatapoint_MaxContributorValue, &sInsightRuleMetricDatapoint_SampleCount, &sInsightRuleMetricDatapoint_Average, &sInsightRuleMetricDatapoint_Sum, &sInsightRuleMetricDatapoint_Minimum, &sInsightRuleMetricDatapoint_Maximum}}
-var m_InsightRuleMetricDatapoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightRuleMetricDatapoints_member}}
-var m_InsightRuleMetricList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightRuleMetricList_member}}
-var m_InsightRuleNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightRuleNames_member}}
-var m_InsightRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightRules_member}}
-var mInternalServiceFault = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceFault_Message}}
-var mInvalidFormatFault = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidFormatFault_message}}
-var mInvalidNextToken = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextToken_message}}
-var mInvalidParameterCombinationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterCombinationException_message}}
-var mInvalidParameterValueException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterValueException_message}}
-var mKmsAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsAccessDeniedException_Message}}
-var mKmsKeyDisabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsKeyDisabledException_Message}}
-var mKmsKeyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsKeyNotFoundException_Message}}
-var mLabelOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sLabelOptions_Timezone}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mLimitExceededFault = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededFault_message}}
-var mLogAlarm = smithy.SchemaMembers{List: []*smithy.Schema{&sLogAlarm_AlarmName, &sLogAlarm_AlarmArn, &sLogAlarm_AlarmDescription, &sLogAlarm_AlarmConfigurationUpdatedTimestamp, &sLogAlarm_ActionsEnabled, &sLogAlarm_OKActions, &sLogAlarm_AlarmActions, &sLogAlarm_InsufficientDataActions, &sLogAlarm_StateValue, &sLogAlarm_StateReason, &sLogAlarm_StateReasonData, &sLogAlarm_StateUpdatedTimestamp, &sLogAlarm_ScheduledQueryConfiguration, &sLogAlarm_QueryResultsToEvaluate, &sLogAlarm_QueryResultsToAlarm, &sLogAlarm_Threshold, &sLogAlarm_ComparisonOperator, &sLogAlarm_TreatMissingData, &sLogAlarm_StateTransitionedTimestamp, &sLogAlarm_EvaluationState, &sLogAlarm_ActionLogLineCount, &sLogAlarm_ActionLogLineRoleArn, &sLogAlarm_WarmUpConfiguration, &sLogAlarm_ActionConfiguration}, Hash: &hLogAlarm}
-var m_LogAlarms = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogAlarms_member}}
-var m_LogGroupIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogGroupIdentifiers_member}}
-var mManagedRule = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedRule_TemplateName, &sManagedRule_ResourceARN, &sManagedRule_Tags}}
-var mManagedRuleDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedRuleDescription_TemplateName, &sManagedRuleDescription_ResourceARN, &sManagedRuleDescription_RuleState}}
-var m_ManagedRuleDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedRuleDescriptions_member}}
-var m_ManagedRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedRules_member}}
-var mManagedRuleState = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedRuleState_RuleName, &sManagedRuleState_State}}
-var mMessageData = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageData_Code, &sMessageData_Value}}
-var mMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sMetric_Namespace, &sMetric_MetricName, &sMetric_Dimensions}}
-var mMetricAlarm = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricAlarm_AlarmName, &sMetricAlarm_AlarmArn, &sMetricAlarm_AlarmDescription, &sMetricAlarm_AlarmConfigurationUpdatedTimestamp, &sMetricAlarm_ActionsEnabled, &sMetricAlarm_OKActions, &sMetricAlarm_AlarmActions, &sMetricAlarm_InsufficientDataActions, &sMetricAlarm_StateValue, &sMetricAlarm_StateReason, &sMetricAlarm_StateReasonData, &sMetricAlarm_StateUpdatedTimestamp, &sMetricAlarm_MetricName, &sMetricAlarm_Namespace, &sMetricAlarm_Statistic, &sMetricAlarm_ExtendedStatistic, &sMetricAlarm_Dimensions, &sMetricAlarm_Period, &sMetricAlarm_Unit, &sMetricAlarm_EvaluationPeriods, &sMetricAlarm_DatapointsToAlarm, &sMetricAlarm_Threshold, &sMetricAlarm_ComparisonOperator, &sMetricAlarm_TreatMissingData, &sMetricAlarm_EvaluateLowSampleCountPercentile, &sMetricAlarm_Metrics, &sMetricAlarm_ThresholdMetricId, &sMetricAlarm_EvaluationState, &sMetricAlarm_StateTransitionedTimestamp, &sMetricAlarm_EvaluationWindow, &sMetricAlarm_WarmUpConfiguration, &sMetricAlarm_EvaluationCriteria, &sMetricAlarm_EvaluationInterval, &sMetricAlarm_ActionConfiguration}, Hash: &hMetricAlarm}
-var m_MetricAlarms = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricAlarms_member}}
-var mMetricCharacteristics = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricCharacteristics_PeriodicSpikes}}
-var m_MetricData = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricData_member}}
-var m_MetricDataQueries = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDataQueries_member}}
-var mMetricDataQuery = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDataQuery_Id, &sMetricDataQuery_MetricStat, &sMetricDataQuery_Expression, &sMetricDataQuery_Label, &sMetricDataQuery_ReturnData, &sMetricDataQuery_Period, &sMetricDataQuery_AccountId}}
-var m_MetricDataQueryDefinitionSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDataQueryDefinitionSummaries_member}}
-var mMetricDataQueryDefinitionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDataQueryDefinitionSummary_Id, &sMetricDataQueryDefinitionSummary_Path, &sMetricDataQueryDefinitionSummary_Type, &sMetricDataQueryDefinitionSummary_UpdatedAt}}
-var mMetricDataResult = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDataResult_Id, &sMetricDataResult_Label, &sMetricDataResult_Timestamps, &sMetricDataResult_Values, &sMetricDataResult_StatusCode, &sMetricDataResult_Messages}}
-var m_MetricDataResultMessages = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDataResultMessages_member}}
-var m_MetricDataResults = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDataResults_member}}
-var mMetricDatum = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDatum_MetricName, &sMetricDatum_Dimensions, &sMetricDatum_Timestamp, &sMetricDatum_Value, &sMetricDatum_StatisticValues, &sMetricDatum_Values, &sMetricDatum_Counts, &sMetricDatum_Unit, &sMetricDatum_StorageResolution}, Hash: &hMetricDatum}
-var mMetricMathAnomalyDetector = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricMathAnomalyDetector_MetricDataQueries}}
-var m_MetricNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricNameList_member}}
-var m_Metrics = smithy.SchemaMembers{List: []*smithy.Schema{&s_Metrics_member}}
-var mMetricStat = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricStat_Metric, &sMetricStat_Period, &sMetricStat_Stat, &sMetricStat_Unit}}
-var m_MetricStreamEntries = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricStreamEntries_member}}
-var mMetricStreamEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricStreamEntry_Arn, &sMetricStreamEntry_CreationDate, &sMetricStreamEntry_LastUpdateDate, &sMetricStreamEntry_Name, &sMetricStreamEntry_FirehoseArn, &sMetricStreamEntry_State, &sMetricStreamEntry_OutputFormat}}
-var mMetricStreamFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricStreamFilter_Namespace, &sMetricStreamFilter_MetricNames}}
-var m_MetricStreamFilterMetricNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricStreamFilterMetricNames_member}}
-var m_MetricStreamFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricStreamFilters_member}}
-var m_MetricStreamNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricStreamNames_member}}
-var mMetricStreamOutputFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricStreamOutputFormat_JSON, &sMetricStreamOutputFormat_OPEN_TELEMETRY_0_7, &sMetricStreamOutputFormat_OPEN_TELEMETRY_1_0}}
-var m_MetricStreamStatisticsAdditionalStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricStreamStatisticsAdditionalStatistics_member}}
-var mMetricStreamStatisticsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricStreamStatisticsConfiguration_IncludeMetrics, &sMetricStreamStatisticsConfiguration_AdditionalStatistics}}
-var m_MetricStreamStatisticsConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricStreamStatisticsConfigurations_member}}
-var m_MetricStreamStatisticsIncludeMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricStreamStatisticsIncludeMetrics_member}}
-var mMetricStreamStatisticsMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricStreamStatisticsMetric_Namespace, &sMetricStreamStatisticsMetric_MetricName}}
-var mMissingRequiredParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sMissingRequiredParameterException_message}}
-var m_MuteTargetAlarmNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MuteTargetAlarmNameList_member}}
-var mMuteTargets = smithy.SchemaMembers{List: []*smithy.Schema{&sMuteTargets_AlarmNames}}
-var m_OTelEnrichmentMetricNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OTelEnrichmentMetricNameList_member}}
-var mOTelEnrichmentMetricSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sOTelEnrichmentMetricSelector_Namespace, &sOTelEnrichmentMetricSelector_MetricNames}}
-var m_OTelEnrichmentMetricSelectorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OTelEnrichmentMetricSelectorList_member}}
-var mOTelEnrichmentStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOTelEnrichmentStatus_RUNNING, &sOTelEnrichmentStatus_STOPPED}}
-var m_OwningAccounts = smithy.SchemaMembers{List: []*smithy.Schema{&s_OwningAccounts_member}}
-var mPartialFailure = smithy.SchemaMembers{List: []*smithy.Schema{&sPartialFailure_FailureResource, &sPartialFailure_ExceptionType, &sPartialFailure_FailureCode, &sPartialFailure_FailureDescription}}
-var mQueryType = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryType_PROMQL, &sQueryType_SQL, &sQueryType_METRIC_MATH}}
-var mRange = smithy.SchemaMembers{List: []*smithy.Schema{&sRange_StartTime, &sRange_EndTime}}
-var mRecentlyActive = smithy.SchemaMembers{List: []*smithy.Schema{&sRecentlyActive_PT3H}}
-var mResourceConflict = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceConflict_message}}
-var m_ResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceList_member}}
-var mResourceMetricsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceMetricsConfiguration_ResourceArn, &sResourceMetricsConfiguration_CreatedAt, &sResourceMetricsConfiguration_UpdatedAt, &sResourceMetricsConfiguration_MetricSelections}}
-var mResourceMetricSelection = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceMetricSelection_IncludeMetrics}}
-var m_ResourceMetricSelectionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceMetricSelectionList_member}}
-var mResourceNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFound_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_ResourceType, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_Message}}
-var mRule = smithy.SchemaMembers{List: []*smithy.Schema{&sRule_Schedule}}
-var mScanBy = smithy.SchemaMembers{List: []*smithy.Schema{&sScanBy_TIMESTAMP_DESCENDING, &sScanBy_TIMESTAMP_ASCENDING}}
-var mSchedule = smithy.SchemaMembers{List: []*smithy.Schema{&sSchedule_Expression, &sSchedule_Duration, &sSchedule_Timezone}}
-var mScheduleConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleConfiguration_ScheduleExpression, &sScheduleConfiguration_StartTimeOffset, &sScheduleConfiguration_EndTimeOffset}}
-var mScheduledQueryConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduledQueryConfiguration_QueryString, &sScheduledQueryConfiguration_LogGroupIdentifiers, &sScheduledQueryConfiguration_QueryARN, &sScheduledQueryConfiguration_ScheduledQueryRoleARN, &sScheduledQueryConfiguration_ScheduleConfiguration, &sScheduledQueryConfiguration_AggregationExpression, &sScheduledQueryConfiguration_Tags}}
-var mSingleMetricAnomalyDetector = smithy.SchemaMembers{List: []*smithy.Schema{&sSingleMetricAnomalyDetector_AccountId, &sSingleMetricAnomalyDetector_Namespace, &sSingleMetricAnomalyDetector_MetricName, &sSingleMetricAnomalyDetector_Dimensions, &sSingleMetricAnomalyDetector_Stat}}
-var mStandardUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sStandardUnit_Seconds, &sStandardUnit_Microseconds, &sStandardUnit_Milliseconds, &sStandardUnit_Bytes, &sStandardUnit_Kilobytes, &sStandardUnit_Megabytes, &sStandardUnit_Gigabytes, &sStandardUnit_Terabytes, &sStandardUnit_Bits, &sStandardUnit_Kilobits, &sStandardUnit_Megabits, &sStandardUnit_Gigabits, &sStandardUnit_Terabits, &sStandardUnit_Percent, &sStandardUnit_Count, &sStandardUnit_Bytes_Second, &sStandardUnit_Kilobytes_Second, &sStandardUnit_Megabytes_Second, &sStandardUnit_Gigabytes_Second, &sStandardUnit_Terabytes_Second, &sStandardUnit_Bits_Second, &sStandardUnit_Kilobits_Second, &sStandardUnit_Megabits_Second, &sStandardUnit_Gigabits_Second, &sStandardUnit_Terabits_Second, &sStandardUnit_Count_Second, &sStandardUnit_None}, Hash: &hStandardUnit}
-var mStateValue = smithy.SchemaMembers{List: []*smithy.Schema{&sStateValue_OK, &sStateValue_ALARM, &sStateValue_INSUFFICIENT_DATA}}
-var mStatistic = smithy.SchemaMembers{List: []*smithy.Schema{&sStatistic_SampleCount, &sStatistic_Average, &sStatistic_Sum, &sStatistic_Minimum, &sStatistic_Maximum}}
-var m_Statistics = smithy.SchemaMembers{List: []*smithy.Schema{&s_Statistics_member}}
-var mStatisticSet = smithy.SchemaMembers{List: []*smithy.Schema{&sStatisticSet_SampleCount, &sStatisticSet_Sum, &sStatisticSet_Minimum, &sStatisticSet_Maximum}}
-var mStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sStatusCode_COMPLETE, &sStatusCode_INTERNAL_ERROR, &sStatusCode_PARTIAL_DATA, &sStatusCode_FORBIDDEN}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_Timestamps = smithy.SchemaMembers{List: []*smithy.Schema{&s_Timestamps_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var m_Values = smithy.SchemaMembers{List: []*smithy.Schema{&s_Values_member}}
-var mWallClockWindow = smithy.SchemaMembers{List: []*smithy.Schema{&sWallClockWindow_Timezone}}
-var mWarmUpConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sWarmUpConfiguration_WarmUpPeriodDurationInMinutes, &sWarmUpConfiguration_OnlyStartEvaluatingAfterWarmUpPeriodEnds}}
-var mAssociateDatasetKmsKeyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateDatasetKmsKeyInput_DatasetIdentifier, &sAssociateDatasetKmsKeyInput_KmsKeyArn}}
-var mCreateResourceMetricsConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResourceMetricsConfigurationInput_ResourceArn, &sCreateResourceMetricsConfigurationInput_MetricSelections}}
-var mCreateResourceMetricsConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration}}
-var mDeleteAlarmMuteRuleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAlarmMuteRuleInput_AlarmMuteRuleName}}
-var mDeleteAlarmsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAlarmsInput_AlarmNames}}
-var mDeleteAnomalyDetectorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAnomalyDetectorInput_AnomalyDetectorId, &sDeleteAnomalyDetectorInput_Namespace, &sDeleteAnomalyDetectorInput_MetricName, &sDeleteAnomalyDetectorInput_Dimensions, &sDeleteAnomalyDetectorInput_Stat, &sDeleteAnomalyDetectorInput_SingleMetricAnomalyDetector, &sDeleteAnomalyDetectorInput_MetricMathAnomalyDetector}}
-var mDeleteDashboardsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDashboardsInput_DashboardNames}}
-var mDeleteInsightRulesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInsightRulesInput_RuleNames}}
-var mDeleteInsightRulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInsightRulesOutput_Failures}}
-var mDeleteMetricDataQueryDefinitionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMetricDataQueryDefinitionInput_Id}}
-var mDeleteMetricStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMetricStreamInput_Name}}
-var mDeleteResourceMetricsConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourceMetricsConfigurationInput_ResourceArn}}
-var mDescribeAlarmContributorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlarmContributorsInput_AlarmName, &sDescribeAlarmContributorsInput_NextToken}}
-var mDescribeAlarmContributorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlarmContributorsOutput_AlarmContributors, &sDescribeAlarmContributorsOutput_NextToken}}
-var mDescribeAlarmHistoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlarmHistoryInput_AlarmName, &sDescribeAlarmHistoryInput_AlarmContributorId, &sDescribeAlarmHistoryInput_AlarmTypes, &sDescribeAlarmHistoryInput_HistoryItemType, &sDescribeAlarmHistoryInput_StartDate, &sDescribeAlarmHistoryInput_EndDate, &sDescribeAlarmHistoryInput_MaxRecords, &sDescribeAlarmHistoryInput_NextToken, &sDescribeAlarmHistoryInput_ScanBy}, Hash: &hDescribeAlarmHistoryInput}
-var mDescribeAlarmHistoryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlarmHistoryOutput_AlarmHistoryItems, &sDescribeAlarmHistoryOutput_NextToken}}
-var mDescribeAlarmsForMetricInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlarmsForMetricInput_MetricName, &sDescribeAlarmsForMetricInput_Namespace, &sDescribeAlarmsForMetricInput_Statistic, &sDescribeAlarmsForMetricInput_ExtendedStatistic, &sDescribeAlarmsForMetricInput_Dimensions, &sDescribeAlarmsForMetricInput_Period, &sDescribeAlarmsForMetricInput_Unit}}
-var mDescribeAlarmsForMetricOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlarmsForMetricOutput_MetricAlarms}}
-var mDescribeAlarmsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlarmsInput_AlarmNames, &sDescribeAlarmsInput_AlarmNamePrefix, &sDescribeAlarmsInput_AlarmTypes, &sDescribeAlarmsInput_ChildrenOfAlarmName, &sDescribeAlarmsInput_ParentsOfAlarmName, &sDescribeAlarmsInput_StateValue, &sDescribeAlarmsInput_ActionPrefix, &sDescribeAlarmsInput_MaxRecords, &sDescribeAlarmsInput_NextToken}, Hash: &hDescribeAlarmsInput}
-var mDescribeAlarmsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlarmsOutput_CompositeAlarms, &sDescribeAlarmsOutput_MetricAlarms, &sDescribeAlarmsOutput_LogAlarms, &sDescribeAlarmsOutput_NextToken}}
-var mDescribeAnomalyDetectorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAnomalyDetectorsInput_AnomalyDetectorIds, &sDescribeAnomalyDetectorsInput_NextToken, &sDescribeAnomalyDetectorsInput_MaxResults, &sDescribeAnomalyDetectorsInput_Namespace, &sDescribeAnomalyDetectorsInput_MetricName, &sDescribeAnomalyDetectorsInput_Dimensions, &sDescribeAnomalyDetectorsInput_AnomalyDetectorTypes}}
-var mDescribeAnomalyDetectorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAnomalyDetectorsOutput_AnomalyDetectors, &sDescribeAnomalyDetectorsOutput_NextToken}}
-var mDescribeInsightRulesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInsightRulesInput_NextToken, &sDescribeInsightRulesInput_MaxResults}}
-var mDescribeInsightRulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInsightRulesOutput_NextToken, &sDescribeInsightRulesOutput_InsightRules}}
-var mDisableAlarmActionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableAlarmActionsInput_AlarmNames}}
-var mDisableInsightRulesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableInsightRulesInput_RuleNames}}
-var mDisableInsightRulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableInsightRulesOutput_Failures}}
-var mDisassociateDatasetKmsKeyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateDatasetKmsKeyInput_DatasetIdentifier}}
-var mEnableAlarmActionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableAlarmActionsInput_AlarmNames}}
-var mEnableInsightRulesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableInsightRulesInput_RuleNames}}
-var mEnableInsightRulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableInsightRulesOutput_Failures}}
-var mGetAlarmMuteRuleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAlarmMuteRuleInput_AlarmMuteRuleName}}
-var mGetAlarmMuteRuleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAlarmMuteRuleOutput_Name, &sGetAlarmMuteRuleOutput_AlarmMuteRuleArn, &sGetAlarmMuteRuleOutput_Description, &sGetAlarmMuteRuleOutput_Rule, &sGetAlarmMuteRuleOutput_MuteTargets, &sGetAlarmMuteRuleOutput_StartDate, &sGetAlarmMuteRuleOutput_ExpireDate, &sGetAlarmMuteRuleOutput_Status, &sGetAlarmMuteRuleOutput_LastUpdatedTimestamp, &sGetAlarmMuteRuleOutput_MuteType}, Hash: &hGetAlarmMuteRuleOutput}
-var mGetDashboardInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDashboardInput_DashboardName}}
-var mGetDashboardOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDashboardOutput_DashboardArn, &sGetDashboardOutput_DashboardBody, &sGetDashboardOutput_DashboardName}}
-var mGetDatasetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDatasetInput_DatasetIdentifier}}
-var mGetDatasetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDatasetOutput_DatasetId, &sGetDatasetOutput_Arn, &sGetDatasetOutput_KmsKeyArn}}
-var mGetInsightRuleReportInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInsightRuleReportInput_RuleName, &sGetInsightRuleReportInput_StartTime, &sGetInsightRuleReportInput_EndTime, &sGetInsightRuleReportInput_Period, &sGetInsightRuleReportInput_MaxContributorCount, &sGetInsightRuleReportInput_Metrics, &sGetInsightRuleReportInput_OrderBy}}
-var mGetInsightRuleReportOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInsightRuleReportOutput_KeyLabels, &sGetInsightRuleReportOutput_AggregationStatistic, &sGetInsightRuleReportOutput_AggregateValue, &sGetInsightRuleReportOutput_ApproximateUniqueCount, &sGetInsightRuleReportOutput_Contributors, &sGetInsightRuleReportOutput_MetricDatapoints}}
-var mGetMetricDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricDataInput_MetricDataQueries, &sGetMetricDataInput_StartTime, &sGetMetricDataInput_EndTime, &sGetMetricDataInput_NextToken, &sGetMetricDataInput_ScanBy, &sGetMetricDataInput_MaxDatapoints, &sGetMetricDataInput_LabelOptions}}
-var mGetMetricDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricDataOutput_MetricDataResults, &sGetMetricDataOutput_NextToken, &sGetMetricDataOutput_Messages}}
-var mGetMetricDataQueryDefinitionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricDataQueryDefinitionInput_Id}}
-var mGetMetricDataQueryDefinitionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricDataQueryDefinitionOutput_Id, &sGetMetricDataQueryDefinitionOutput_Arn, &sGetMetricDataQueryDefinitionOutput_Path, &sGetMetricDataQueryDefinitionOutput_Expression, &sGetMetricDataQueryDefinitionOutput_Type, &sGetMetricDataQueryDefinitionOutput_CreatedAt, &sGetMetricDataQueryDefinitionOutput_UpdatedAt}}
-var mGetMetricStatisticsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricStatisticsInput_Namespace, &sGetMetricStatisticsInput_MetricName, &sGetMetricStatisticsInput_Dimensions, &sGetMetricStatisticsInput_StartTime, &sGetMetricStatisticsInput_EndTime, &sGetMetricStatisticsInput_Period, &sGetMetricStatisticsInput_Statistics, &sGetMetricStatisticsInput_ExtendedStatistics, &sGetMetricStatisticsInput_Unit}, Hash: &hGetMetricStatisticsInput}
-var mGetMetricStatisticsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricStatisticsOutput_Label, &sGetMetricStatisticsOutput_Datapoints}}
-var mGetMetricStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricStreamInput_Name}}
-var mGetMetricStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricStreamOutput_Arn, &sGetMetricStreamOutput_Name, &sGetMetricStreamOutput_IncludeFilters, &sGetMetricStreamOutput_ExcludeFilters, &sGetMetricStreamOutput_FirehoseArn, &sGetMetricStreamOutput_RoleArn, &sGetMetricStreamOutput_State, &sGetMetricStreamOutput_CreationDate, &sGetMetricStreamOutput_LastUpdateDate, &sGetMetricStreamOutput_OutputFormat, &sGetMetricStreamOutput_StatisticsConfigurations, &sGetMetricStreamOutput_IncludeLinkedAccountsMetrics}, Hash: &hGetMetricStreamOutput}
-var mGetMetricWidgetImageInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricWidgetImageInput_MetricWidget, &sGetMetricWidgetImageInput_OutputFormat}}
-var mGetMetricWidgetImageOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricWidgetImageOutput_MetricWidgetImage}}
-var mGetOTelEnrichmentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOTelEnrichmentOutput_Status, &sGetOTelEnrichmentOutput_IncludeFilters, &sGetOTelEnrichmentOutput_ExcludeFilters, &sGetOTelEnrichmentOutput_CreatedAt, &sGetOTelEnrichmentOutput_UpdatedAt, &sGetOTelEnrichmentOutput_EnableTagEnrichment}}
-var mGetResourceMetricsConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceMetricsConfigurationInput_ResourceArn}}
-var mGetResourceMetricsConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceMetricsConfigurationOutput_ResourceMetricsConfiguration}}
-var mListAlarmMuteRulesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListAlarmMuteRulesInput_AlarmName, &sListAlarmMuteRulesInput_Statuses, &sListAlarmMuteRulesInput_MaxRecords, &sListAlarmMuteRulesInput_NextToken}}
-var mListAlarmMuteRulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListAlarmMuteRulesOutput_AlarmMuteRuleSummaries, &sListAlarmMuteRulesOutput_NextToken}}
-var mListDashboardsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDashboardsInput_DashboardNamePrefix, &sListDashboardsInput_NextToken}}
-var mListDashboardsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDashboardsOutput_DashboardEntries, &sListDashboardsOutput_NextToken}}
-var mListManagedInsightRulesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedInsightRulesInput_ResourceARN, &sListManagedInsightRulesInput_NextToken, &sListManagedInsightRulesInput_MaxResults}}
-var mListManagedInsightRulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedInsightRulesOutput_ManagedRules, &sListManagedInsightRulesOutput_NextToken}}
-var mListMetricDataQueryDefinitionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricDataQueryDefinitionsInput_MaxResults, &sListMetricDataQueryDefinitionsInput_NextToken}}
-var mListMetricDataQueryDefinitionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricDataQueryDefinitionsOutput_Items, &sListMetricDataQueryDefinitionsOutput_NextToken}}
-var mListMetricsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricsInput_Namespace, &sListMetricsInput_MetricName, &sListMetricsInput_Dimensions, &sListMetricsInput_NextToken, &sListMetricsInput_RecentlyActive, &sListMetricsInput_IncludeLinkedAccounts, &sListMetricsInput_OwningAccount}}
-var mListMetricsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricsOutput_Metrics, &sListMetricsOutput_NextToken, &sListMetricsOutput_OwningAccounts}}
-var mListMetricStreamsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricStreamsInput_NextToken, &sListMetricStreamsInput_MaxResults}}
-var mListMetricStreamsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricStreamsOutput_NextToken, &sListMetricStreamsOutput_Entries}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_ResourceARN}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_Tags}}
-var mPutAlarmMuteRuleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAlarmMuteRuleInput_Name, &sPutAlarmMuteRuleInput_Description, &sPutAlarmMuteRuleInput_Rule, &sPutAlarmMuteRuleInput_MuteTargets, &sPutAlarmMuteRuleInput_Tags, &sPutAlarmMuteRuleInput_StartDate, &sPutAlarmMuteRuleInput_ExpireDate}}
-var mPutAnomalyDetectorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAnomalyDetectorInput_Namespace, &sPutAnomalyDetectorInput_MetricName, &sPutAnomalyDetectorInput_Dimensions, &sPutAnomalyDetectorInput_Stat, &sPutAnomalyDetectorInput_Configuration, &sPutAnomalyDetectorInput_MetricCharacteristics, &sPutAnomalyDetectorInput_SingleMetricAnomalyDetector, &sPutAnomalyDetectorInput_MetricMathAnomalyDetector}}
-var mPutAnomalyDetectorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAnomalyDetectorOutput_AnomalyDetectorId}}
-var mPutCompositeAlarmInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutCompositeAlarmInput_ActionsEnabled, &sPutCompositeAlarmInput_AlarmActions, &sPutCompositeAlarmInput_AlarmDescription, &sPutCompositeAlarmInput_AlarmName, &sPutCompositeAlarmInput_AlarmRule, &sPutCompositeAlarmInput_InsufficientDataActions, &sPutCompositeAlarmInput_OKActions, &sPutCompositeAlarmInput_Tags, &sPutCompositeAlarmInput_ActionsSuppressor, &sPutCompositeAlarmInput_ActionsSuppressorWaitPeriod, &sPutCompositeAlarmInput_ActionsSuppressorExtensionPeriod, &sPutCompositeAlarmInput_ActionConfiguration}, Hash: &hPutCompositeAlarmInput}
-var mPutDashboardInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDashboardInput_DashboardName, &sPutDashboardInput_DashboardBody, &sPutDashboardInput_Tags}}
-var mPutDashboardOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDashboardOutput_DashboardValidationMessages}}
-var mPutInsightRuleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutInsightRuleInput_RuleName, &sPutInsightRuleInput_RuleState, &sPutInsightRuleInput_RuleDefinition, &sPutInsightRuleInput_Tags, &sPutInsightRuleInput_ApplyOnTransformedLogs}}
-var mPutLogAlarmInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLogAlarmInput_AlarmName, &sPutLogAlarmInput_AlarmDescription, &sPutLogAlarmInput_ScheduledQueryConfiguration, &sPutLogAlarmInput_ActionLogLineCount, &sPutLogAlarmInput_ActionLogLineRoleArn, &sPutLogAlarmInput_ActionsEnabled, &sPutLogAlarmInput_OKActions, &sPutLogAlarmInput_AlarmActions, &sPutLogAlarmInput_InsufficientDataActions, &sPutLogAlarmInput_QueryResultsToEvaluate, &sPutLogAlarmInput_QueryResultsToAlarm, &sPutLogAlarmInput_Threshold, &sPutLogAlarmInput_ComparisonOperator, &sPutLogAlarmInput_TreatMissingData, &sPutLogAlarmInput_Tags, &sPutLogAlarmInput_WarmUpConfiguration, &sPutLogAlarmInput_ActionConfiguration}, Hash: &hPutLogAlarmInput}
-var mPutManagedInsightRulesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutManagedInsightRulesInput_ManagedRules}}
-var mPutManagedInsightRulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutManagedInsightRulesOutput_Failures}}
-var mPutMetricAlarmInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetricAlarmInput_AlarmName, &sPutMetricAlarmInput_AlarmDescription, &sPutMetricAlarmInput_ActionsEnabled, &sPutMetricAlarmInput_OKActions, &sPutMetricAlarmInput_AlarmActions, &sPutMetricAlarmInput_InsufficientDataActions, &sPutMetricAlarmInput_MetricName, &sPutMetricAlarmInput_Namespace, &sPutMetricAlarmInput_Statistic, &sPutMetricAlarmInput_ExtendedStatistic, &sPutMetricAlarmInput_Dimensions, &sPutMetricAlarmInput_Period, &sPutMetricAlarmInput_Unit, &sPutMetricAlarmInput_EvaluationPeriods, &sPutMetricAlarmInput_DatapointsToAlarm, &sPutMetricAlarmInput_Threshold, &sPutMetricAlarmInput_ComparisonOperator, &sPutMetricAlarmInput_TreatMissingData, &sPutMetricAlarmInput_EvaluateLowSampleCountPercentile, &sPutMetricAlarmInput_Metrics, &sPutMetricAlarmInput_Tags, &sPutMetricAlarmInput_ThresholdMetricId, &sPutMetricAlarmInput_EvaluationWindow, &sPutMetricAlarmInput_WarmUpConfiguration, &sPutMetricAlarmInput_EvaluationCriteria, &sPutMetricAlarmInput_EvaluationInterval, &sPutMetricAlarmInput_ActionConfiguration}, Hash: &hPutMetricAlarmInput}
-var mPutMetricDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetricDataInput_Namespace, &sPutMetricDataInput_MetricData, &sPutMetricDataInput_EntityMetricData, &sPutMetricDataInput_StrictEntityValidation}}
-var mPutMetricDataQueryDefinitionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetricDataQueryDefinitionInput_Id, &sPutMetricDataQueryDefinitionInput_Path, &sPutMetricDataQueryDefinitionInput_Expression, &sPutMetricDataQueryDefinitionInput_Type, &sPutMetricDataQueryDefinitionInput_Tags}}
-var mPutMetricDataQueryDefinitionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetricDataQueryDefinitionOutput_Id, &sPutMetricDataQueryDefinitionOutput_Arn, &sPutMetricDataQueryDefinitionOutput_Path, &sPutMetricDataQueryDefinitionOutput_Expression, &sPutMetricDataQueryDefinitionOutput_Type, &sPutMetricDataQueryDefinitionOutput_CreatedAt, &sPutMetricDataQueryDefinitionOutput_UpdatedAt}}
-var mPutMetricStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetricStreamInput_Name, &sPutMetricStreamInput_IncludeFilters, &sPutMetricStreamInput_ExcludeFilters, &sPutMetricStreamInput_FirehoseArn, &sPutMetricStreamInput_RoleArn, &sPutMetricStreamInput_OutputFormat, &sPutMetricStreamInput_Tags, &sPutMetricStreamInput_StatisticsConfigurations, &sPutMetricStreamInput_IncludeLinkedAccountsMetrics}, Hash: &hPutMetricStreamInput}
-var mPutMetricStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetricStreamOutput_Arn}}
-var mSetAlarmStateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetAlarmStateInput_AlarmName, &sSetAlarmStateInput_StateValue, &sSetAlarmStateInput_StateReason, &sSetAlarmStateInput_StateReasonData}}
-var mStartMetricStreamsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMetricStreamsInput_Names}}
-var mStartOTelEnrichmentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartOTelEnrichmentInput_IncludeFilters, &sStartOTelEnrichmentInput_ExcludeFilters, &sStartOTelEnrichmentInput_EnableTagEnrichment}}
-var mStartOTelEnrichmentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartOTelEnrichmentOutput_IncludeFilters, &sStartOTelEnrichmentOutput_ExcludeFilters, &sStartOTelEnrichmentOutput_CreatedAt, &sStartOTelEnrichmentOutput_UpdatedAt, &sStartOTelEnrichmentOutput_EnableTagEnrichment}}
-var mStopMetricStreamsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopMetricStreamsInput_Names}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_ResourceARN, &sTagResourceInput_Tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_ResourceARN, &sUntagResourceInput_TagKeys}}
-var mUpdateOTelEnrichmentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateOTelEnrichmentInput_IncludeFilters, &sUpdateOTelEnrichmentInput_ExcludeFilters, &sUpdateOTelEnrichmentInput_EnableTagEnrichment}}
-var mUpdateOTelEnrichmentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateOTelEnrichmentOutput_IncludeFilters, &sUpdateOTelEnrichmentOutput_ExcludeFilters, &sUpdateOTelEnrichmentOutput_CreatedAt, &sUpdateOTelEnrichmentOutput_UpdatedAt, &sUpdateOTelEnrichmentOutput_EnableTagEnrichment}}
-var mUpdateResourceMetricsConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResourceMetricsConfigurationInput_ResourceArn, &sUpdateResourceMetricsConfigurationInput_MetricSelections}}
-var mUpdateResourceMetricsConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration}}
+var mBWH1 = l(&s5atE)
+var m5zZQ = l(&sQFTq, &sY78T, &sdGXA)
+var mgr5k = l(&s8Llh, &sVayW, &skgAm, &swEOa)
+var muRZj = l(&s0yDD)
+var mgCP4 = l(&sZl9H, &sWoOq, &sabTY, &sMhXy, &sMgtt, &s4g2v, &sw2eZ, &s2atQ)
+var mrxCL = l(&sOAwn)
+var mfUNn = l(&sgYAI, &s4M8h, &sIahH)
+var mDvBF = l(&s4vhW)
+var mdjvY = l(&sspXf)
+var mY9TT = l(&seBVR, &s8A0t, &scOtn, &sR2Eh, &sPRzJ)
+var m68LH = l(&s8OEq)
+var mwLhq = l(&sqnLh, &sxoUK, &s0WOv)
+var m50PI = l(&sEyxv, &sRgiq, &seuFe)
+var mb9bn = l(&sICcl)
+var mu1w9 = l(&sHlrr, &sgcQe, &sx0wd)
+var mocml = l(&sRdM7)
+var mC4Vj = lh(&hC4Vj, &s9MLy, &sleFR, &sfZRU, &sXurq, &sv3qF, &sDb4A, &sBVJg, &seD6v, &sjF7Y, &sSUlo)
+var mmJ2u = l(&sptFj, &sg6og, &sGKmR)
+var mBIcf = l(&sPqQZ, &sN1hs, &sys1N, &sSg96)
+var mS0k7 = l(&soo5d)
+var m6Gos = l(&s2q1X)
+var mGQ3c = l(&s9sQ6, &sv7Hj, &sGtlm)
+var miP2t = l(&s59MM)
+var mtoQ7 = l(&smw4q, &sk1Aq, &slh7B)
+var moeH1 = l(&s2AUO, &sziF8)
+var mRsXU = l(&sbX8O)
+var mACVB = l(&sdP0X)
+var mbUk0 = l(&sUsJp, &sxnTb, &shO9Z, &sNTJn, &sQpkr, &s8eIQ, &slqoE)
+var mv7ex = lh(&hv7ex, &su9o1, &sVm84, &sAsKH, &s7SBf, &s2Ee1, &sRvhw, &sDCHo, &sQJfq, &sPhqB, &sJrW2, &sViRH, &svVMC, &s2Mjc, &sNn5o, &s4p68, &sqgjz, &shAly, &s8dvn, &sFVNl, &s8S1U)
+var mrrKh = l(&srb4G)
+var mXhbY = l(&sBycr)
+var mrXRE = l(&sNc7w)
+var mLhIg = l(&sAD6f, &s3jC5)
+var m4sHz = l(&svxX8)
+var mBv3k = l(&sAeRE)
+var mDaiY = l(&sLjhF, &sZxdS, &sBzQB, &suk4B)
+var m5BGG = l(&si004, &sZqoq)
+var mG5X3 = l(&sRR7h)
+var mxGOk = l(&sPzrs)
+var mgsDe = l(&se7r4, &sCh5I)
+var mB47b = l(&s2AiD)
+var mPFHi = l(&sqC7s, &sXjC4, &ssOGG, &sq3q2, &sZUAx, &sdbdl, &sxda9, &sU4j1)
+var mDhuA = l(&sAGem)
+var mEmil = l(&slPA9, &syQtN)
+var mAa4X = l(&sIhFj)
+var mDAGq = l(&s8SUs, &sUMkd)
+var mjHGF = l(&sqFRO, &sCijF)
+var m2yHb = l(&sHMcE)
+var m9lHz = l(&sDVtb)
+var manCn = l(&s3lDe, &sO3Oy)
+var mBPIq = l(&shGfV, &sDkQJ)
+var mWMuv = l(&snpg5, &siKIL)
+var m2vHP = l(&sgkXz, &sKRWr)
+var mWChV = l(&sIdXO)
+var mfcVn = l(&sRfni)
+var mi3hF = l(&sRqoJ, &s32Fr, &smRfH)
+var mpdea = l(&scctg, &sPLG0)
+var mgOUr = l(&sY2VC)
+var mVmQS = l(&snjR9, &si3Cc, &syezE, &sspqI, &soqAZ)
+var mJ9Xs = l(&s2DxG, &s9YJJ, &sHxvh, &sYGQ4, &skXIb, &sq990)
+var mhOFA = l(&sCn40, &s9vCM, &smmVG)
+var mZcwz = l(&sKgXG, &sA8qn)
+var mhbHd = l(&snE0V)
+var mpSpJ = l(&sP3hb)
+var mUSnd = l(&s3hRI)
+var miZY5 = l(&sS9OI)
+var mFB94 = l(&sGq3h, &skr7z, &s6yBC, &sMQon, &sZKRp, &sMwff, &sWdeM, &sXleE)
+var mkKrY = l(&szzqe)
+var msMFJ = l(&sZVbB)
+var mEYne = l(&sjVJA)
+var mkekm = l(&sK4oP)
+var mmfH0 = l(&sAe7E)
+var mhLmO = l(&siXb4)
+var m6Y0v = l(&s0Rj0)
+var mkXOq = l(&sELPa)
+var mKsSt = l(&sbwJ7)
+var m1Ln4 = l(&sdck9)
+var mekBj = l(&sN5k7)
+var m9ZaU = l(&sUbnm)
+var mirBl = l(&svxBG)
+var meC8n = l(&sSrIW)
+var m8Dkc = l(&sTY9c)
+var mzWoc = lh(&hzWoc, &sqc03, &sGKFa, &s3iI1, &s7K39, &sW7rf, &sQr0W, &ssYGm, &sigR2, &skNFw, &sI4xX, &sOZ1J, &sGJKj, &s9z0u, &s8QIz, &sU8kh, &suWuh, &sJt2C, &sKdZE, &s2Sev, &swfm8, &sBrBZ, &sn6P5, &svn6Z, &sadIt)
+var meA6m = l(&s4lrd)
+var mJo6h = l(&sYgss)
+var mrjRC = l(&suK6O, &sdCmB, &st6w8)
+var mBlTp = l(&sLoGH, &sQjBy, &sO3Rb)
+var mcIvr = l(&siBYt)
+var mXzbA = l(&sIunp)
+var mlEtV = l(&sbkKL, &sKmZL)
+var mm02K = l(&sRXBQ, &s4V3r)
+var m2AH4 = l(&s9agV, &sOvrH, &sMUKj)
+var mWhKS = lh(&hWhKS, &sdMpU, &sCq76, &s75o4, &s3bi1, &st2iS, &sYdJR, &sCl6k, &s37fM, &sntDH, &skzb5, &swodk, &sk1pn, &sXdb1, &sacHH, &sVnRG, &sPsEi, &sB7NB, &s0Y9F, &sRWf0, &smuf8, &sKQEN, &siAya, &sfsaN, &sKZyl, &s7EZd, &sAjG4, &sFSPi, &sIfBI, &sOdMv, &sPH5q, &ssFji, &spKjh, &sKdwu, &sJ1R2)
+var mCy6c = l(&symmN)
+var mFyi2 = l(&ssxv9)
+var mlOxO = l(&s5CR3)
+var mS1pJ = l(&szXdA)
+var m8chm = l(&s1BWA, &sROko, &sqidf, &sdTUp, &sGymP, &spP1p, &sv2eL)
+var m4zuH = l(&sGl44)
+var meSBt = l(&swtba, &sHnCq, &sd3r9, &sKUPi)
+var mLehc = l(&syzBO, &sV2dY, &sDYQr, &sCXQT, &sxlQL, &sGUV3)
+var mpJZF = l(&sE0pE)
+var mE6Fg = l(&sl1nX)
+var mPP8U = lh(&hPP8U, &sCwk8, &sAdI4, &sSIvs, &sTy8p, &sTX1L, &sG2WN, &sJdXZ, &sH6ae, &s5xm1)
+var mh9Nt = l(&slV2V)
+var mXOzX = l(&sQQo3)
+var mPvNS = l(&sV5P9)
+var mwhf3 = l(&sF6FJ, &s5Mzt, &sqjqk, &smK7L)
+var m0AwT = l(&so1me)
+var mYJ5f = l(&ss7d9, &sWgrR, &s8gdT, &str82, &sWUro, &sbydu, &s9r9X)
+var mmNZ7 = l(&sdjYC, &s20Qs)
+var mKCBs = l(&st8YU)
+var m6ZXd = l(&sC9kH)
+var m0C2E = l(&sCuwT)
+var mW6Rc = l(&swMwV, &spReH, &sNS53)
+var mKBu8 = l(&sN1Pa)
+var mgrAv = l(&sw7VD, &sH5QE)
+var mhu9s = l(&srNCN)
+var myhJr = l(&sACob)
+var mDqe9 = l(&sZobD, &sXD3w)
+var m3UhQ = l(&sdCIn)
+var mHSBE = l(&sTh3e)
+var mDVdF = l(&sXko2)
+var m3UKm = l(&sxuAr)
+var m2FHc = l(&szp3h, &ss1Mu)
+var m9DQe = l(&s5EL9)
+var m8q62 = l(&sw74C, &stU0w)
+var mUJXn = l(&sPQhf)
+var mfmiP = l(&sbfdL, &ssbB4, &sMrcE, &sj0cC)
+var mVxzS = l(&s5CvR, &s6apJ, &szlWM)
+var mFH08 = l(&swuGB, &srfjg)
+var muvrp = l(&souHT)
+var mJ8yK = l(&ssTUj)
+var mnbaC = l(&sDzJt)
+var mqw4U = l(&sJDfO, &snnD0, &sSKpE, &sQhlw)
+var msKF4 = l(&s0EHC)
+var mTZJJ = l(&sHZwv)
+var mOH0L = l(&sQqLP)
+var mvunP = l(&szgDS, &sPVt0, &sYgrR)
+var mBU3s = l(&sesqJ)
+var mVaGB = l(&sgGRI, &sMrwv)
+var m70CE = l(&sL8pH, &scCS9, &s6zfb)
+var mESE6 = l(&sL2XI, &sbX3C, &seR9i)
+var mhErV = l(&sTbaD, &skEDd, &sOmnb, &sOOvY, &spTUT, &s1DRD, &szJzP)
+var mGpVl = l(&sAolt, &sUWel, &s7AkM, &szzZS, &sGTdX)
+var mkBsB = lh(&hkBsB, &sxHch, &s3qxc, &sphva, &sQbNs, &sub3j, &sodxm, &s5sHS, &sRunK, &sNqqk, &sa1xb, &stLO0, &s1X8d, &sML68, &sezpK, &si04z, &sOzpS, &sPkb2, &sVl0A, &svRDD, &sNuZA, &srBcS, &s2XcR, &supIQ, &sA2O4, &sn98U, &s1SeO, &sEXhU)
+var mrYAK = l(&sxjc1, &sM2Cl, &s8DwD)
+var mRw2I = l(&svDtA, &sf2oD, &sCGAG, &sHO7T, &s0iWu)
+var mRNE9 = l(&siiih)
+var mtYMX = l(&sZSnP, &sLsFU, &s1Nd7, &sm1Qx)
+var mnoDz = l(&sunKT, &sNv7y, &sSx5M, &s3W3M)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mtfZq = l(&sFicw)
+var mOfYK = l(&sCVAt)
+var mWvtT = l(&s6rpK)
+var mR1WJ = l(&sfGfs)
+var mQRWE = l(&sMkQz, &sBPla)
+var mO7nz = l(&s6Oli, &s6Dni)
+var mOTjG = l(&sA7xe, &sBkE0)
+var mA1ej = l(&smV5x)
+var mYTlc = l(&s07xQ)
+var m8IQq = l(&sHlge)
+var mARNX = l(&sn705, &shZ1o, &srF9o, &s8H2O, &smRkT, &sLXRS, &sxxDY)
+var m4rep = l(&sKU3C)
+var m1RH3 = l(&swWVl)
+var mR0Sa = l(&sAuQv)
+var mSo1h = l(&sMPOG)
+var m1263 = l(&s0qtV)
+var m5bkx = l(&sGald)
+var mY3uN = l(&sBfv6, &sarfJ)
+var mS0Zn = l(&sThzM, &srGJo)
+var mZqjZ = lh(&hZqjZ, &s36ZS, &sY9Ti, &slvll, &sMZLE, &sSokz, &sY6mP, &sJpGO, &s7ban, &s2WSK)
+var mlKF5 = l(&seLwe, &sm6s9)
+var m6mSv = l(&sDagH, &sy61H, &sy9CD, &sxqZe, &saJic, &sbas1, &spU82)
+var mAUVY = l(&shc3w)
+var m2Ni9 = lh(&h2Ni9, &suCLt, &sveUw, &sgzDE, &sGD71, &s8eC1, &sWEEY, &sbfQr, &seWK9, &sssfa)
+var mI6DX = l(&sQ5Oq, &sa12a, &sRMS7, &sCe1y)
+var mJFfJ = l(&sTsRK, &szSuy, &sE40G, &sjPfs, &s3V2g, &soWEA, &smvi5)
+var mZOj2 = l(&s4lNO, &smr9O)
+var mBtKW = l(&sQp8t, &sy5IQ)
+var m1yKw = l(&sC935, &s6Kn8)
+var m0SUc = l(&sPGWR)
+var m6YDL = l(&seJD9)
+var mCCKu = l(&sJ34v)
+var mRI2x = l(&sxb9W)
+var mU7pZ = l(&s9a1i)
+var mU9iJ = l(&s4vh0)
+var mOXMo = l(&stKvJ)
+var mURYA = l(&srELO)
+var mwDhj = lh(&hwDhj, &sYWD8, &sIiBO, &sffKp, &sXRaQ, &srhsx, &sp9WD, &s0tc5, &s9z7e, &s3E65, &sCygl)
+var mzI20 = l(&spWfc)
+var mtFS2 = l(&sT6HG, &saRGM, &s72Jm)
+var m8K1v = l(&sxAyU)
+var m87w6 = l(&sRvFz, &sZzmp, &sCMCh)
+var mbhlq = l(&s215E, &sriwC, &sUyj8, &sNLFT, &svl3x, &sBOp9, &svWlx)
+var mFwJ3 = l(&seeE2, &sWn1h, &snWij, &s5LsO, &syHUA, &sxA6N)
+var mO0xT = l(&surD5, &sk98h, &s6AkV, &smZLM, &sJ7ed, &skJga, &sVHMG)
+var mp6GD = l(&sSHVv, &sA2lr, &szFST)
+var msUPh = l(&sVBPj)
+var mN4TK = l(&s4W6L, &sCeHZ, &scQdg, &szLal, &sviS7, &sYq6s, &shR0L)
+var mCKCZ = lh(&hCKCZ, &s0KjD, &suRwA, &sex0b, &sYks6, &sjWkJ, &sOW0q, &sHq73, &sQ8ak, &sHXF6)
+var mPMSr = l(&sQfL8, &s8QjW)
+var mPbJf = l(&s4GMi)
+var mtM0z = lh(&htM0z, &sUao7, &sUvWA, &swNM9, &sobhU, &sbSO1, &saTLP, &sZ2PI, &saFUi, &s18UG, &s01Ny, &ssKYH, &sDf5i)
+var m0HbC = l(&sSmmw, &s1uce)
+var mYYWn = l(&sGGWz)
+var mssxp = l(&sfacT, &sdGNg, &sGLkD, &sSFOO, &sfLmE, &sqqqo)
+var mHVy6 = l(&smzoD)
+var m3aWM = l(&sylp4)
+var mU2qj = l(&s3dCI, &swSJG, &sCBTE, &sFL3v)
+var mjuVx = l(&sk34C, &sNFqy)
+var mKX1J = l(&sYc68, &sbXCF)
+var m2Pms = l(&siTUP, &sik4G)
+var m5LPE = l(&sL1nc, &s4cXV, &srWvY)
+var mDK7K = l(&sa8wq, &sxj8C)
+var mCgrP = l(&siaAq, &suPbT)
+var mO6iJ = l(&sBbUD, &sbIWg)
+var mTluD = l(&sCbPF, &sQ7cb, &sCQiQ, &sCcXn, &sdwsi, &swihX, &sQjMY)
+var mFG6p = l(&sPVFT, &sb27C, &sUUxy)
+var mop4h = l(&sEQMj, &s34lY)
+var m3yIl = l(&s0WCU, &sj0T5)
+var mICp0 = l(&sILc1)
+var m1Zyj = l(&si1yv)
+var mXGjV = l(&s3RVC, &sWP1O, &sImTE, &sWflM, &sCY99, &s2hX7, &sU9tN)
+var mUWJT = l(&snxZ8, &slqXl, &sI3Cr, &sQ8Oh, &s1NO0, &sy9yO, &sqHIn, &sJoK8)
+var mjv4M = l(&sDiOF)
+var mqEFV = lh(&hqEFV, &sM3GG, &sPjrH, &sQr9T, &sDcvb, &ssIkn, &sE6yH, &snEnR, &sbHQR, &saCB6, &sxELu, &sBWHV, &s2NEC)
+var mQ1jY = l(&sphKG, &sgaqH, &sn8Zz)
+var mc8HY = l(&sHSsn)
+var mYz8w = l(&sbgaR, &sK2vj, &sAY3t, &sbTFK, &siZFy)
+var muUga = lh(&huUga, &sHcnf, &sPyA1, &svr0B, &s78NI, &sKLaC, &sJ1fh, &s2niI, &skQAo, &spp78, &sqAzd, &sk9G3, &sSbMx, &sr7iD, &srEcs, &sicoy, &shFE6, &ssxVV)
+var m8hqj = l(&s6WeC)
+var mwAnF = l(&s2h3b)
+var mGcNV = lh(&hGcNV, &s6gxn, &sujdc, &sBhJr, &s8QKG, &sklZ0, &sekK0, &sIvf5, &sHDxl, &sv6Ph, &sfi5h, &sfek3, &sRkbO, &s7YFY, &sCVEA, &s3ErM, &sDyve, &sJGkS, &smDWe, &s3qxq, &sTyEa, &sDmpU, &s4hXC, &sBD3r, &sqehz, &s22vD, &sTdNY, &sJ2Sj)
+var mzXzq = l(&s9nHx, &sr3RV, &sPvuu, &sVSZe)
+var mZ52p = l(&sbb3t, &sPps3, &sZnwg, &sIhWP, &sKojr)
+var mMEWY = l(&snv8l, &sVekP, &saiyz, &sr4Tm, &svkaz, &skK9i, &sSLFW)
+var mnMdH = lh(&hnMdH, &sjCoU, &swWTt, &sr8eW, &sQXmz, &skCW5, &snnq9, &syT3R, &sNc0o, &spDgL)
+var mjL9H = l(&sGcxm)
+var mgcph = l(&sP69G, &sh5RG, &shHya, &s5kpn)
+var mUq9S = l(&s0d5I)
+var mEb3U = l(&sQwah, &sUzkk, &sheXH)
+var meuu3 = l(&sBLK8, &sECLq, &sX3hx, &s7LpS, &su20n)
+var mprcC = l(&s0VqL)
+var mC116 = l(&sxoZ0, &sKSNS)
+var msgWv = l(&sdsPV, &s6zNB)
+var mDYjp = l(&sqXEb, &suXMw, &sFJn4)
+var mDO1Z = l(&sKvmg, &sDHXz, &sbYar, &sTGKL, &sNe3F)
+var msltK = l(&sveBt, &sr1yH)
+var mzos7 = l(&syBWB)
 
-var hAnomalyDetector = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hC4Vj = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	10, 8, 4, 0, 0, 0, 6, 5, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 7,
 	0, 0, 0, 9, 0, 0, 0, 0,
 }}
-var hCompositeAlarm = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hv7ex = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 0, 14, 1, 5, 20, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 6, 0, 17, 0, 0, 0, 18, 0,
 	0, 0, 0, 0, 0, 7, 0, 0, 11, 0, 0, 0, 0, 3, 2, 0, 0, 0, 0, 0, 0, 16, 0, 0,
 	4, 12, 0, 10, 13, 0, 19, 0, 0, 15, 0, 0, 0, 0, 0, 9,
 }}
-var hLogAlarm = smithy.MemberHash{Seed: 39, Slots: []uint16{
+var hzWoc = smithy.MemberHash{Seed: 39, Slots: []uint16{
 	0, 0, 15, 0, 0, 0, 0, 9, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 8, 14, 16, 0, 0, 10,
 	0, 0, 0, 0, 11, 0, 1, 2, 0, 0, 0, 0, 23, 0, 0, 0, 0, 24, 0, 0, 21, 0, 7, 0,
 	13, 12, 6, 0, 17, 5, 4, 3, 18, 0, 0, 22, 0, 20, 0, 0,
 }}
-var hMetricAlarm = smithy.MemberHash{Seed: 26, Slots: []uint16{
+var hWhKS = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	0, 0, 0, 22, 0, 0, 0, 0, 0, 19, 0, 0, 7, 0, 17, 0, 0, 0, 0, 2, 0, 0, 0, 33,
 	5, 4, 0, 0, 8, 0, 0, 0, 0, 25, 0, 0, 0, 14, 23, 0, 6, 0, 0, 0, 0, 0, 0, 0,
 	0, 20, 21, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 16, 0, 0, 18, 0,
@@ -2020,2984 +1280,2984 @@ var hMetricAlarm = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	0, 27, 11, 0, 0, 0, 0, 15, 34, 0, 0, 31, 0, 0, 0, 0, 12, 0, 1, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 28, 0, 0, 0,
 }}
-var hMetricDatum = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hPP8U = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 6, 7, 0, 0, 0, 1, 0, 4, 0, 5, 0, 0, 0, 0, 0, 0, 0, 9,
 	3, 0, 2, 0, 0, 8, 0, 0,
 }}
-var hStandardUnit = smithy.MemberHash{Seed: 1970, Slots: []uint16{
+var hkBsB = smithy.MemberHash{Seed: 1970, Slots: []uint16{
 	0, 5, 9, 0, 0, 12, 19, 25, 0, 0, 0, 22, 0, 0, 0, 0, 13, 0, 0, 0, 18, 0, 0, 1,
 	4, 0, 0, 0, 8, 0, 0, 16, 0, 0, 26, 0, 0, 0, 0, 23, 0, 0, 10, 0, 3, 27, 20, 21,
 	0, 11, 24, 14, 0, 0, 0, 7, 0, 6, 2, 0, 17, 15, 0, 0,
 }}
-var hDescribeAlarmHistoryInput = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hZqjZ = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 3, 0, 0, 1, 0, 2, 0, 4, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 9, 5, 8, 7, 0, 0,
 }}
-var hDescribeAlarmsInput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h2Ni9 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 5, 0, 0, 4, 0, 0, 0, 0, 7, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 8,
 	0, 0, 6, 0, 9, 2, 0, 0,
 }}
-var hGetAlarmMuteRuleOutput = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hwDhj = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 1, 0, 0, 5, 0, 0, 2, 0, 4, 8, 0, 0, 7, 0, 0, 0, 0, 3, 6,
 	0, 10, 9, 0, 0, 0, 0, 0,
 }}
-var hGetMetricStatisticsInput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hCKCZ = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 2, 8, 7, 4, 0, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0,
 	3, 0, 0, 0, 9, 0, 0, 0,
 }}
-var hGetMetricStreamOutput = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var htM0z = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	6, 3, 2, 10, 0, 4, 0, 0, 0, 0, 8, 0, 0, 0, 9, 0, 0, 11, 7, 0, 5, 0, 1, 12,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hPutCompositeAlarmInput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hqEFV = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	11, 0, 1, 0, 12, 0, 0, 0, 0, 0, 6, 0, 7, 0, 3, 0, 8, 0, 5, 0, 0, 0, 4, 0,
 	0, 2, 0, 0, 0, 9, 10, 0,
 }}
-var hPutLogAlarmInput = smithy.MemberHash{Seed: 22, Slots: []uint16{
+var huUga = smithy.MemberHash{Seed: 22, Slots: []uint16{
 	3, 0, 10, 0, 0, 0, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0,
 	0, 0, 0, 2, 12, 0, 7, 0, 13, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 11, 17, 0,
 	9, 8, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 5, 0, 0, 4,
 }}
-var hPutMetricAlarmInput = smithy.MemberHash{Seed: 39, Slots: []uint16{
+var hGcNV = smithy.MemberHash{Seed: 39, Slots: []uint16{
 	0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 8, 0, 6, 20, 16, 0, 0, 0,
 	0, 25, 0, 0, 26, 0, 1, 15, 9, 23, 0, 0, 24, 0, 0, 11, 0, 27, 0, 0, 12, 0, 5, 0,
 	0, 7, 4, 0, 17, 3, 22, 2, 18, 0, 0, 0, 0, 10, 14, 19,
 }}
-var hPutMetricStreamInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hnMdH = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	4, 7, 0, 1, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 5, 6, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 8, 0, 0, 0, 9,
 }}
 
-var sAssociateDatasetKmsKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDatasetKmsKey, Type: smithy.ShapeTypeOperation, Ext: &eAssociateDatasetKmsKey})
-var sCreateResourceMetricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceMetricsConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eCreateResourceMetricsConfiguration})
-var sDeleteAlarmMuteRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAlarmMuteRule, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAlarmMuteRule})
-var sDeleteAlarms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAlarms, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAlarms})
-var sDeleteAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAnomalyDetector, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAnomalyDetector})
-var sDeleteDashboards = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDashboards, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDashboards})
-var sDeleteInsightRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInsightRules, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInsightRules})
-var sDeleteMetricDataQueryDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricDataQueryDefinition, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMetricDataQueryDefinition})
-var sDeleteMetricStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricStream, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMetricStream})
-var sDeleteResourceMetricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceMetricsConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourceMetricsConfiguration})
-var sDescribeAlarmContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmContributors, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAlarmContributors})
-var sDescribeAlarmHistory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmHistory, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAlarmHistory})
-var sDescribeAlarms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarms, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAlarms})
-var sDescribeAlarmsForMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmsForMetric, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAlarmsForMetric})
-var sDescribeAnomalyDetectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnomalyDetectors, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAnomalyDetectors})
-var sDescribeInsightRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInsightRules, Type: smithy.ShapeTypeOperation, Ext: &eDescribeInsightRules})
-var sDisableAlarmActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableAlarmActions, Type: smithy.ShapeTypeOperation, Ext: &eDisableAlarmActions})
-var sDisableInsightRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableInsightRules, Type: smithy.ShapeTypeOperation, Ext: &eDisableInsightRules})
-var sDisassociateDatasetKmsKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDatasetKmsKey, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateDatasetKmsKey})
-var sEnableAlarmActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableAlarmActions, Type: smithy.ShapeTypeOperation, Ext: &eEnableAlarmActions})
-var sEnableInsightRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableInsightRules, Type: smithy.ShapeTypeOperation, Ext: &eEnableInsightRules})
-var sGetAlarmMuteRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAlarmMuteRule, Type: smithy.ShapeTypeOperation, Ext: &eGetAlarmMuteRule})
-var sGetDashboard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDashboard, Type: smithy.ShapeTypeOperation, Ext: &eGetDashboard})
-var sGetDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataset, Type: smithy.ShapeTypeOperation, Ext: &eGetDataset})
-var sGetInsightRuleReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInsightRuleReport, Type: smithy.ShapeTypeOperation, Ext: &eGetInsightRuleReport})
-var sGetMetricData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricData, Type: smithy.ShapeTypeOperation, Ext: &eGetMetricData})
-var sGetMetricDataQueryDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricDataQueryDefinition, Type: smithy.ShapeTypeOperation, Ext: &eGetMetricDataQueryDefinition})
-var sGetMetricStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricStatistics, Type: smithy.ShapeTypeOperation, Ext: &eGetMetricStatistics})
-var sGetMetricStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricStream, Type: smithy.ShapeTypeOperation, Ext: &eGetMetricStream})
-var sGetMetricWidgetImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricWidgetImage, Type: smithy.ShapeTypeOperation, Ext: &eGetMetricWidgetImage})
-var sGetOTelEnrichment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOTelEnrichment, Type: smithy.ShapeTypeOperation, Ext: &eGetOTelEnrichment})
-var sGetResourceMetricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceMetricsConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eGetResourceMetricsConfiguration})
-var sListAlarmMuteRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAlarmMuteRules, Type: smithy.ShapeTypeOperation, Ext: &eListAlarmMuteRules})
-var sListDashboards = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDashboards, Type: smithy.ShapeTypeOperation, Ext: &eListDashboards})
-var sListManagedInsightRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedInsightRules, Type: smithy.ShapeTypeOperation, Ext: &eListManagedInsightRules})
-var sListMetricDataQueryDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricDataQueryDefinitions, Type: smithy.ShapeTypeOperation, Ext: &eListMetricDataQueryDefinitions})
-var sListMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetrics, Type: smithy.ShapeTypeOperation, Ext: &eListMetrics})
-var sListMetricStreams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricStreams, Type: smithy.ShapeTypeOperation, Ext: &eListMetricStreams})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutAlarmMuteRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAlarmMuteRule, Type: smithy.ShapeTypeOperation, Ext: &ePutAlarmMuteRule})
-var sPutAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAnomalyDetector, Type: smithy.ShapeTypeOperation, Ext: &ePutAnomalyDetector})
-var sPutCompositeAlarm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCompositeAlarm, Type: smithy.ShapeTypeOperation, Ext: &ePutCompositeAlarm})
-var sPutDashboard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDashboard, Type: smithy.ShapeTypeOperation, Ext: &ePutDashboard})
-var sPutInsightRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInsightRule, Type: smithy.ShapeTypeOperation, Ext: &ePutInsightRule})
-var sPutLogAlarm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLogAlarm, Type: smithy.ShapeTypeOperation, Ext: &ePutLogAlarm})
-var sPutManagedInsightRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutManagedInsightRules, Type: smithy.ShapeTypeOperation, Ext: &ePutManagedInsightRules})
-var sPutMetricAlarm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricAlarm, Type: smithy.ShapeTypeOperation, Ext: &ePutMetricAlarm})
-var sPutMetricData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricData, Type: smithy.ShapeTypeOperation, Ext: &ePutMetricData})
-var sPutMetricDataQueryDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricDataQueryDefinition, Type: smithy.ShapeTypeOperation, Ext: &ePutMetricDataQueryDefinition})
-var sPutMetricStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricStream, Type: smithy.ShapeTypeOperation, Ext: &ePutMetricStream})
-var sSetAlarmState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetAlarmState, Type: smithy.ShapeTypeOperation, Ext: &eSetAlarmState})
-var sStartMetricStreams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMetricStreams, Type: smithy.ShapeTypeOperation, Ext: &eStartMetricStreams})
-var sStartOTelEnrichment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartOTelEnrichment, Type: smithy.ShapeTypeOperation, Ext: &eStartOTelEnrichment})
-var sStopMetricStreams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopMetricStreams, Type: smithy.ShapeTypeOperation, Ext: &eStopMetricStreams})
-var sStopOTelEnrichment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopOTelEnrichment, Type: smithy.ShapeTypeOperation, Ext: &eStopOTelEnrichment})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateOTelEnrichment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOTelEnrichment, Type: smithy.ShapeTypeOperation, Ext: &eUpdateOTelEnrichment})
-var sUpdateResourceMetricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceMetricsConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eUpdateResourceMetricsConfiguration})
-var s_GraniteServiceVersion20100801 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GraniteServiceVersion20100801, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_GraniteServiceVersion20100801})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var sActionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionConfiguration, Members: &mActionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eActionConfiguration})
-var sActionConfiguration_AlarmTagsPropagation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmTagsPropagation", ID: &iAlarmTagsPropagation, Members: &mAlarmTagsPropagation, Type: smithy.ShapeTypeStructure, Ext: &eActionConfiguration_AlarmTagsPropagation})
-var s_ActionLogLineCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionLogLineCount, Type: smithy.ShapeTypeInteger, Ext: &e_ActionLogLineCount})
-var s_ActionLogLineRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionLogLineRoleArn, Type: smithy.ShapeTypeString, Ext: &e_ActionLogLineRoleArn})
-var s_ActionPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionPrefix, Type: smithy.ShapeTypeString, Ext: &e_ActionPrefix})
-var s_ActionsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionsEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_ActionsEnabled})
-var sActionsSuppressedBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionsSuppressedBy, Members: &mActionsSuppressedBy, Type: smithy.ShapeTypeEnum, Ext: &eActionsSuppressedBy})
-var sActionsSuppressedBy_WaitPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitPeriod", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionsSuppressedBy_WaitPeriod})
-var sActionsSuppressedBy_ExtensionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtensionPeriod", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionsSuppressedBy_ExtensionPeriod})
-var sActionsSuppressedBy_Alarm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alarm", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionsSuppressedBy_Alarm})
-var s_ActionsSuppressedReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionsSuppressedReason, Type: smithy.ShapeTypeString, Ext: &e_ActionsSuppressedReason})
-var s_AggregationExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AggregationExpression, Type: smithy.ShapeTypeString, Ext: &e_AggregationExpression})
-var s_AlarmArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmArn, Type: smithy.ShapeTypeString, Ext: &e_AlarmArn})
-var sAlarmContributor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlarmContributor, Members: &mAlarmContributor, Type: smithy.ShapeTypeStructure, Ext: &eAlarmContributor})
-var sAlarmContributor_ContributorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContributorId", ID: &i_ContributorId, Type: smithy.ShapeTypeString, Ext: &eAlarmContributor_ContributorId})
-var sAlarmContributor_ContributorAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContributorAttributes", ID: &i_ContributorAttributes, Members: &m_ContributorAttributes, Type: smithy.ShapeTypeMap, Ext: &eAlarmContributor_ContributorAttributes})
-var sAlarmContributor_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_StateReason, Type: smithy.ShapeTypeString, Ext: &eAlarmContributor_StateReason})
-var sAlarmContributor_StateTransitionedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateTransitionedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAlarmContributor_StateTransitionedTimestamp})
-var s_AlarmContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmContributors, Members: &m_AlarmContributors, Type: smithy.ShapeTypeList, Ext: &e_AlarmContributors})
-var s_AlarmContributors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAlarmContributor, Members: &mAlarmContributor, Type: smithy.ShapeTypeStructure, Ext: &e_AlarmContributors_member})
-var s_AlarmDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmDescription, Type: smithy.ShapeTypeString, Ext: &e_AlarmDescription})
-var sAlarmHistoryItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlarmHistoryItem, Members: &mAlarmHistoryItem, Type: smithy.ShapeTypeStructure, Ext: &eAlarmHistoryItem})
-var sAlarmHistoryItem_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &eAlarmHistoryItem_AlarmName})
-var sAlarmHistoryItem_AlarmContributorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmContributorId", ID: &i_ContributorId, Type: smithy.ShapeTypeString, Ext: &eAlarmHistoryItem_AlarmContributorId})
-var sAlarmHistoryItem_AlarmType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmType", ID: &iAlarmType, Members: &mAlarmType, Type: smithy.ShapeTypeEnum, Ext: &eAlarmHistoryItem_AlarmType})
-var sAlarmHistoryItem_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAlarmHistoryItem_Timestamp})
-var sAlarmHistoryItem_HistoryItemType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HistoryItemType", ID: &iHistoryItemType, Members: &mHistoryItemType, Type: smithy.ShapeTypeEnum, Ext: &eAlarmHistoryItem_HistoryItemType})
-var sAlarmHistoryItem_HistorySummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HistorySummary", ID: &i_HistorySummary, Type: smithy.ShapeTypeString, Ext: &eAlarmHistoryItem_HistorySummary})
-var sAlarmHistoryItem_HistoryData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HistoryData", ID: &i_HistoryData, Type: smithy.ShapeTypeString, Ext: &eAlarmHistoryItem_HistoryData})
-var sAlarmHistoryItem_AlarmContributorAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmContributorAttributes", ID: &i_ContributorAttributes, Members: &m_ContributorAttributes, Type: smithy.ShapeTypeMap, Ext: &eAlarmHistoryItem_AlarmContributorAttributes})
-var s_AlarmHistoryItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmHistoryItems, Members: &m_AlarmHistoryItems, Type: smithy.ShapeTypeList, Ext: &e_AlarmHistoryItems})
-var s_AlarmHistoryItems_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAlarmHistoryItem, Members: &mAlarmHistoryItem, Type: smithy.ShapeTypeStructure, Ext: &e_AlarmHistoryItems_member})
-var sAlarmMuteRuleStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlarmMuteRuleStatus, Members: &mAlarmMuteRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eAlarmMuteRuleStatus})
-var sAlarmMuteRuleStatus_SCHEDULED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCHEDULED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlarmMuteRuleStatus_SCHEDULED})
-var sAlarmMuteRuleStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlarmMuteRuleStatus_ACTIVE})
-var sAlarmMuteRuleStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlarmMuteRuleStatus_EXPIRED})
-var s_AlarmMuteRuleStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmMuteRuleStatuses, Members: &m_AlarmMuteRuleStatuses, Type: smithy.ShapeTypeList, Ext: &e_AlarmMuteRuleStatuses})
-var s_AlarmMuteRuleStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAlarmMuteRuleStatus, Members: &mAlarmMuteRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &e_AlarmMuteRuleStatuses_member})
-var s_AlarmMuteRuleSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmMuteRuleSummaries, Members: &m_AlarmMuteRuleSummaries, Type: smithy.ShapeTypeList, Ext: &e_AlarmMuteRuleSummaries})
-var s_AlarmMuteRuleSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAlarmMuteRuleSummary, Members: &mAlarmMuteRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AlarmMuteRuleSummaries_member})
-var sAlarmMuteRuleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlarmMuteRuleSummary, Members: &mAlarmMuteRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &eAlarmMuteRuleSummary})
-var sAlarmMuteRuleSummary_AlarmMuteRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmMuteRuleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAlarmMuteRuleSummary_AlarmMuteRuleArn})
-var sAlarmMuteRuleSummary_ExpireDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpireDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAlarmMuteRuleSummary_ExpireDate})
-var sAlarmMuteRuleSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAlarmMuteRuleStatus, Members: &mAlarmMuteRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eAlarmMuteRuleSummary_Status})
-var sAlarmMuteRuleSummary_MuteType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MuteType", ID: &i_MuteType, Type: smithy.ShapeTypeString, Ext: &eAlarmMuteRuleSummary_MuteType})
-var sAlarmMuteRuleSummary_LastUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAlarmMuteRuleSummary_LastUpdatedTimestamp})
-var s_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &e_AlarmName})
-var s_AlarmNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmNamePrefix, Type: smithy.ShapeTypeString, Ext: &e_AlarmNamePrefix})
-var s_AlarmNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmNames, Members: &m_AlarmNames, Type: smithy.ShapeTypeList, Ext: &e_AlarmNames})
-var s_AlarmNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &e_AlarmNames_member})
-var sAlarmPromQLCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlarmPromQLCriteria, Members: &mAlarmPromQLCriteria, Type: smithy.ShapeTypeStructure, Ext: &eAlarmPromQLCriteria})
-var sAlarmPromQLCriteria_Query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Query", ID: &i_Query, Type: smithy.ShapeTypeString, Ext: &eAlarmPromQLCriteria_Query})
-var sAlarmPromQLCriteria_PendingPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingPeriod", ID: &i_PendingPeriod, Type: smithy.ShapeTypeInteger, Ext: &eAlarmPromQLCriteria_PendingPeriod})
-var sAlarmPromQLCriteria_RecoveryPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryPeriod", ID: &i_RecoveryPeriod, Type: smithy.ShapeTypeInteger, Ext: &eAlarmPromQLCriteria_RecoveryPeriod})
-var s_AlarmRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmRule, Type: smithy.ShapeTypeString, Ext: &e_AlarmRule})
-var sAlarmTagsPropagation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlarmTagsPropagation, Members: &mAlarmTagsPropagation, Type: smithy.ShapeTypeStructure, Ext: &eAlarmTagsPropagation})
-var sAlarmTagsPropagation_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_AlarmTagsPropagationEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eAlarmTagsPropagation_Enabled})
-var sAlarmTagsPropagation_IncludedTagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludedTagKeys", ID: &i_AlarmTagsPropagationTagKeys, Members: &m_AlarmTagsPropagationTagKeys, Type: smithy.ShapeTypeList, Ext: &eAlarmTagsPropagation_IncludedTagKeys})
-var sAlarmTagsPropagation_ExcludedTagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludedTagKeys", ID: &i_AlarmTagsPropagationTagKeys, Members: &m_AlarmTagsPropagationTagKeys, Type: smithy.ShapeTypeList, Ext: &eAlarmTagsPropagation_ExcludedTagKeys})
-var s_AlarmTagsPropagationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmTagsPropagationEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_AlarmTagsPropagationEnabled})
-var s_AlarmTagsPropagationTagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmTagsPropagationTagKey, Type: smithy.ShapeTypeString, Ext: &e_AlarmTagsPropagationTagKey})
-var s_AlarmTagsPropagationTagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmTagsPropagationTagKeys, Members: &m_AlarmTagsPropagationTagKeys, Type: smithy.ShapeTypeList, Ext: &e_AlarmTagsPropagationTagKeys})
-var s_AlarmTagsPropagationTagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AlarmTagsPropagationTagKey, Type: smithy.ShapeTypeString, Ext: &e_AlarmTagsPropagationTagKeys_member})
-var sAlarmType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlarmType, Members: &mAlarmType, Type: smithy.ShapeTypeEnum, Ext: &eAlarmType})
-var sAlarmType_CompositeAlarm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompositeAlarm", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlarmType_CompositeAlarm})
-var sAlarmType_MetricAlarm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricAlarm", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlarmType_MetricAlarm})
-var sAlarmType_LogAlarm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogAlarm", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlarmType_LogAlarm})
-var s_AlarmTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlarmTypes, Members: &m_AlarmTypes, Type: smithy.ShapeTypeList, Ext: &e_AlarmTypes})
-var s_AlarmTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAlarmType, Members: &mAlarmType, Type: smithy.ShapeTypeEnum, Ext: &e_AlarmTypes_member})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var sAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetector, Members: &mAnomalyDetector, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetector})
-var sAnomalyDetector_AnomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyDetectorId", ID: &i_AnomalyDetectorId, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetector_AnomalyDetectorId})
-var sAnomalyDetector_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetector_Namespace})
-var sAnomalyDetector_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetector_MetricName})
-var sAnomalyDetector_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eAnomalyDetector_Dimensions})
-var sAnomalyDetector_Stat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stat", ID: &i_AnomalyDetectorMetricStat, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetector_Stat})
-var sAnomalyDetector_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iAnomalyDetectorConfiguration, Members: &mAnomalyDetectorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetector_Configuration})
-var sAnomalyDetector_StateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateValue", ID: &iAnomalyDetectorStateValue, Members: &mAnomalyDetectorStateValue, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyDetector_StateValue})
-var sAnomalyDetector_MetricCharacteristics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricCharacteristics", ID: &iMetricCharacteristics, Members: &mMetricCharacteristics, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetector_MetricCharacteristics})
-var sAnomalyDetector_SingleMetricAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SingleMetricAnomalyDetector", ID: &iSingleMetricAnomalyDetector, Members: &mSingleMetricAnomalyDetector, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetector_SingleMetricAnomalyDetector})
-var sAnomalyDetector_MetricMathAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricMathAnomalyDetector", ID: &iMetricMathAnomalyDetector, Members: &mMetricMathAnomalyDetector, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetector_MetricMathAnomalyDetector})
-var sAnomalyDetectorAdaptationSpeed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorAdaptationSpeed, Members: &mAnomalyDetectorAdaptationSpeed, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyDetectorAdaptationSpeed})
-var sAnomalyDetectorAdaptationSpeed_FAST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorAdaptationSpeed_FAST})
-var sAnomalyDetectorAdaptationSpeed_NORMAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NORMAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorAdaptationSpeed_NORMAL})
-var sAnomalyDetectorAdaptationSpeed_SLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorAdaptationSpeed_SLOW})
-var sAnomalyDetectorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorConfiguration, Members: &mAnomalyDetectorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorConfiguration})
-var sAnomalyDetectorConfiguration_ExcludedTimeRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludedTimeRanges", ID: &i_AnomalyDetectorExcludedTimeRanges, Members: &m_AnomalyDetectorExcludedTimeRanges, Type: smithy.ShapeTypeList, Ext: &eAnomalyDetectorConfiguration_ExcludedTimeRanges})
-var sAnomalyDetectorConfiguration_MetricTimezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricTimezone", ID: &i_AnomalyDetectorMetricTimezone, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetectorConfiguration_MetricTimezone})
-var sAnomalyDetectorConfiguration_AdaptationSpeed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdaptationSpeed", ID: &iAnomalyDetectorAdaptationSpeed, Members: &mAnomalyDetectorAdaptationSpeed, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyDetectorConfiguration_AdaptationSpeed})
-var sAnomalyDetectorConfiguration_OutlierFilteringStrength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutlierFilteringStrength", ID: &iAnomalyDetectorOutlierFilteringStrength, Members: &mAnomalyDetectorOutlierFilteringStrength, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyDetectorConfiguration_OutlierFilteringStrength})
-var s_AnomalyDetectorExcludedTimeRanges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorExcludedTimeRanges, Members: &m_AnomalyDetectorExcludedTimeRanges, Type: smithy.ShapeTypeList, Ext: &e_AnomalyDetectorExcludedTimeRanges})
-var s_AnomalyDetectorExcludedTimeRanges_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRange, Members: &mRange, Type: smithy.ShapeTypeStructure, Ext: &e_AnomalyDetectorExcludedTimeRanges_member})
-var s_AnomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorId, Type: smithy.ShapeTypeString, Ext: &e_AnomalyDetectorId})
-var s_AnomalyDetectorIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorIds, Members: &m_AnomalyDetectorIds, Type: smithy.ShapeTypeList, Ext: &e_AnomalyDetectorIds})
-var s_AnomalyDetectorIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AnomalyDetectorId, Type: smithy.ShapeTypeString, Ext: &e_AnomalyDetectorIds_member})
-var s_AnomalyDetectorMetricStat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorMetricStat, Type: smithy.ShapeTypeString, Ext: &e_AnomalyDetectorMetricStat})
-var s_AnomalyDetectorMetricTimezone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorMetricTimezone, Type: smithy.ShapeTypeString, Ext: &e_AnomalyDetectorMetricTimezone})
-var sAnomalyDetectorOutlierFilteringStrength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorOutlierFilteringStrength, Members: &mAnomalyDetectorOutlierFilteringStrength, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyDetectorOutlierFilteringStrength})
-var sAnomalyDetectorOutlierFilteringStrength_MINIMAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MINIMAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorOutlierFilteringStrength_MINIMAL})
-var sAnomalyDetectorOutlierFilteringStrength_MODERATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODERATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorOutlierFilteringStrength_MODERATE})
-var sAnomalyDetectorOutlierFilteringStrength_STRICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorOutlierFilteringStrength_STRICT})
-var s_AnomalyDetectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectors, Members: &m_AnomalyDetectors, Type: smithy.ShapeTypeList, Ext: &e_AnomalyDetectors})
-var s_AnomalyDetectors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAnomalyDetector, Members: &mAnomalyDetector, Type: smithy.ShapeTypeStructure, Ext: &e_AnomalyDetectors_member})
-var sAnomalyDetectorStateValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorStateValue, Members: &mAnomalyDetectorStateValue, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyDetectorStateValue})
-var sAnomalyDetectorStateValue_PENDING_TRAINING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_TRAINING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStateValue_PENDING_TRAINING})
-var sAnomalyDetectorStateValue_TRAINED_INSUFFICIENT_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRAINED_INSUFFICIENT_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStateValue_TRAINED_INSUFFICIENT_DATA})
-var sAnomalyDetectorStateValue_TRAINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRAINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStateValue_TRAINED})
-var sAnomalyDetectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorType, Members: &mAnomalyDetectorType, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyDetectorType})
-var sAnomalyDetectorType_SINGLE_METRIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_METRIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorType_SINGLE_METRIC})
-var sAnomalyDetectorType_METRIC_MATH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "METRIC_MATH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorType_METRIC_MATH})
-var s_AnomalyDetectorTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorTypes, Members: &m_AnomalyDetectorTypes, Type: smithy.ShapeTypeList, Ext: &e_AnomalyDetectorTypes})
-var s_AnomalyDetectorTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAnomalyDetectorType, Members: &mAnomalyDetectorType, Type: smithy.ShapeTypeEnum, Ext: &e_AnomalyDetectorTypes_member})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_AttributeName})
-var s_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_AttributeValue})
-var s_AwsQueryErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsQueryErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_AwsQueryErrorMessage})
-var s_BatchFailures = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchFailures, Members: &m_BatchFailures, Type: smithy.ShapeTypeList, Ext: &e_BatchFailures})
-var s_BatchFailures_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPartialFailure, Members: &mPartialFailure, Type: smithy.ShapeTypeStructure, Ext: &e_BatchFailures_member})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eComparisonOperator})
-var sComparisonOperator_GreaterThanOrEqualToThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GreaterThanOrEqualToThreshold", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_GreaterThanOrEqualToThreshold})
-var sComparisonOperator_GreaterThanThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GreaterThanThreshold", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_GreaterThanThreshold})
-var sComparisonOperator_LessThanThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LessThanThreshold", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_LessThanThreshold})
-var sComparisonOperator_LessThanOrEqualToThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LessThanOrEqualToThreshold", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_LessThanOrEqualToThreshold})
-var sComparisonOperator_LessThanLowerOrGreaterThanUpperThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LessThanLowerOrGreaterThanUpperThreshold", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_LessThanLowerOrGreaterThanUpperThreshold})
-var sComparisonOperator_LessThanLowerThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LessThanLowerThreshold", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_LessThanLowerThreshold})
-var sComparisonOperator_GreaterThanUpperThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GreaterThanUpperThreshold", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_GreaterThanUpperThreshold})
-var sCompositeAlarm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompositeAlarm, Members: &mCompositeAlarm, Type: smithy.ShapeTypeStructure, Ext: &eCompositeAlarm})
-var sCompositeAlarm_ActionsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsEnabled", ID: &i_ActionsEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eCompositeAlarm_ActionsEnabled})
-var sCompositeAlarm_AlarmActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eCompositeAlarm_AlarmActions})
-var sCompositeAlarm_AlarmArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmArn", ID: &i_AlarmArn, Type: smithy.ShapeTypeString, Ext: &eCompositeAlarm_AlarmArn})
-var sCompositeAlarm_AlarmConfigurationUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmConfigurationUpdatedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCompositeAlarm_AlarmConfigurationUpdatedTimestamp})
-var sCompositeAlarm_AlarmDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmDescription", ID: &i_AlarmDescription, Type: smithy.ShapeTypeString, Ext: &eCompositeAlarm_AlarmDescription})
-var sCompositeAlarm_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &eCompositeAlarm_AlarmName})
-var sCompositeAlarm_AlarmRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmRule", ID: &i_AlarmRule, Type: smithy.ShapeTypeString, Ext: &eCompositeAlarm_AlarmRule})
-var sCompositeAlarm_InsufficientDataActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsufficientDataActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eCompositeAlarm_InsufficientDataActions})
-var sCompositeAlarm_OKActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OKActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eCompositeAlarm_OKActions})
-var sCompositeAlarm_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_StateReason, Type: smithy.ShapeTypeString, Ext: &eCompositeAlarm_StateReason})
-var sCompositeAlarm_StateReasonData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReasonData", ID: &i_StateReasonData, Type: smithy.ShapeTypeString, Ext: &eCompositeAlarm_StateReasonData})
-var sCompositeAlarm_StateUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateUpdatedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCompositeAlarm_StateUpdatedTimestamp})
-var sCompositeAlarm_StateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateValue", ID: &iStateValue, Members: &mStateValue, Type: smithy.ShapeTypeEnum, Ext: &eCompositeAlarm_StateValue})
-var sCompositeAlarm_StateTransitionedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateTransitionedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCompositeAlarm_StateTransitionedTimestamp})
-var sCompositeAlarm_ActionsSuppressedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsSuppressedBy", ID: &iActionsSuppressedBy, Members: &mActionsSuppressedBy, Type: smithy.ShapeTypeEnum, Ext: &eCompositeAlarm_ActionsSuppressedBy})
-var sCompositeAlarm_ActionsSuppressedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsSuppressedReason", ID: &i_ActionsSuppressedReason, Type: smithy.ShapeTypeString, Ext: &eCompositeAlarm_ActionsSuppressedReason})
-var sCompositeAlarm_ActionsSuppressor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsSuppressor", ID: &i_AlarmArn, Type: smithy.ShapeTypeString, Ext: &eCompositeAlarm_ActionsSuppressor})
-var sCompositeAlarm_ActionsSuppressorWaitPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsSuppressorWaitPeriod", ID: &i_SuppressorPeriod, Type: smithy.ShapeTypeInteger, Ext: &eCompositeAlarm_ActionsSuppressorWaitPeriod})
-var sCompositeAlarm_ActionsSuppressorExtensionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsSuppressorExtensionPeriod", ID: &i_SuppressorPeriod, Type: smithy.ShapeTypeInteger, Ext: &eCompositeAlarm_ActionsSuppressorExtensionPeriod})
-var sCompositeAlarm_ActionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionConfiguration", ID: &iActionConfiguration, Members: &mActionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCompositeAlarm_ActionConfiguration})
-var s_CompositeAlarms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CompositeAlarms, Members: &m_CompositeAlarms, Type: smithy.ShapeTypeList, Ext: &e_CompositeAlarms})
-var s_CompositeAlarms_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCompositeAlarm, Members: &mCompositeAlarm, Type: smithy.ShapeTypeStructure, Ext: &e_CompositeAlarms_member})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FaultDescription, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_Message})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_ContributorAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContributorAttributes, Members: &m_ContributorAttributes, Type: smithy.ShapeTypeMap, Ext: &e_ContributorAttributes})
-var s_ContributorAttributes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_ContributorAttributes_key})
-var s_ContributorAttributes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_ContributorAttributes_value})
-var s_ContributorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContributorId, Type: smithy.ShapeTypeString, Ext: &e_ContributorId})
-var s_Counts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Counts, Members: &m_Counts, Type: smithy.ShapeTypeList, Ext: &e_Counts})
-var s_Counts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &e_Counts_member})
-var s_DashboardArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &e_DashboardArn})
-var s_DashboardBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardBody, Type: smithy.ShapeTypeString, Ext: &e_DashboardBody})
-var s_DashboardEntries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardEntries, Members: &m_DashboardEntries, Type: smithy.ShapeTypeList, Ext: &e_DashboardEntries})
-var s_DashboardEntries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDashboardEntry, Members: &mDashboardEntry, Type: smithy.ShapeTypeStructure, Ext: &e_DashboardEntries_member})
-var sDashboardEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashboardEntry, Members: &mDashboardEntry, Type: smithy.ShapeTypeStructure, Ext: &eDashboardEntry})
-var sDashboardEntry_DashboardName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardName", ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &eDashboardEntry_DashboardName})
-var sDashboardEntry_DashboardArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardArn", ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &eDashboardEntry_DashboardArn})
-var sDashboardEntry_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_LastModified, Type: smithy.ShapeTypeTimestamp, Ext: &eDashboardEntry_LastModified})
-var sDashboardEntry_Size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Size", ID: &i_Size, Type: smithy.ShapeTypeLong, Ext: &eDashboardEntry_Size})
-var s_DashboardErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_DashboardErrorMessage})
-var sDashboardInvalidInputError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashboardInvalidInputError, Members: &mDashboardInvalidInputError, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eDashboardInvalidInputError})
-var sDashboardInvalidInputError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_DashboardErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDashboardInvalidInputError_message})
-var sDashboardInvalidInputError_dashboardValidationMessages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dashboardValidationMessages", ID: &i_DashboardValidationMessages, Members: &m_DashboardValidationMessages, Type: smithy.ShapeTypeList, Ext: &eDashboardInvalidInputError_dashboardValidationMessages})
-var s_DashboardName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &e_DashboardName})
-var s_DashboardNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardNamePrefix, Type: smithy.ShapeTypeString, Ext: &e_DashboardNamePrefix})
-var s_DashboardNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardNames, Members: &m_DashboardNames, Type: smithy.ShapeTypeList, Ext: &e_DashboardNames})
-var s_DashboardNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &e_DashboardNames_member})
-var sDashboardNotFoundError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashboardNotFoundError, Members: &mDashboardNotFoundError, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eDashboardNotFoundError})
-var sDashboardNotFoundError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_DashboardErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDashboardNotFoundError_message})
-var sDashboardValidationMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashboardValidationMessage, Members: &mDashboardValidationMessage, Type: smithy.ShapeTypeStructure, Ext: &eDashboardValidationMessage})
-var sDashboardValidationMessage_DataPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataPath", ID: &i_DataPath, Type: smithy.ShapeTypeString, Ext: &eDashboardValidationMessage_DataPath})
-var sDashboardValidationMessage_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eDashboardValidationMessage_Message})
-var s_DashboardValidationMessages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardValidationMessages, Members: &m_DashboardValidationMessages, Type: smithy.ShapeTypeList, Ext: &e_DashboardValidationMessages})
-var s_DashboardValidationMessages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDashboardValidationMessage, Members: &mDashboardValidationMessage, Type: smithy.ShapeTypeStructure, Ext: &e_DashboardValidationMessages_member})
-var s_DataPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataPath, Type: smithy.ShapeTypeString, Ext: &e_DataPath})
-var sDatapoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatapoint, Members: &mDatapoint, Type: smithy.ShapeTypeStructure, Ext: &eDatapoint})
-var sDatapoint_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatapoint_Timestamp})
-var sDatapoint_SampleCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleCount", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &eDatapoint_SampleCount})
-var sDatapoint_Average = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Average", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &eDatapoint_Average})
-var sDatapoint_Sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sum", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &eDatapoint_Sum})
-var sDatapoint_Minimum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Minimum", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &eDatapoint_Minimum})
-var sDatapoint_Maximum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Maximum", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &eDatapoint_Maximum})
-var sDatapoint_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &eDatapoint_Unit})
-var sDatapoint_ExtendedStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedStatistics", ID: &i_DatapointValueMap, Members: &m_DatapointValueMap, Type: smithy.ShapeTypeMap, Ext: &eDatapoint_ExtendedStatistics})
-var s_Datapoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Datapoints, Members: &m_Datapoints, Type: smithy.ShapeTypeList, Ext: &e_Datapoints})
-var s_Datapoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatapoint, Members: &mDatapoint, Type: smithy.ShapeTypeStructure, Ext: &e_Datapoints_member})
-var s_DatapointsToAlarm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatapointsToAlarm, Type: smithy.ShapeTypeInteger, Ext: &e_DatapointsToAlarm})
-var s_DatapointValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &e_DatapointValue})
-var s_DatapointValueMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatapointValueMap, Members: &m_DatapointValueMap, Type: smithy.ShapeTypeMap, Ext: &e_DatapointValueMap})
-var s_DatapointValueMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ExtendedStatistic, Type: smithy.ShapeTypeString, Ext: &e_DatapointValueMap_key})
-var s_DatapointValueMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &e_DatapointValueMap_value})
-var s_DatapointValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatapointValues, Members: &m_DatapointValues, Type: smithy.ShapeTypeList, Ext: &e_DatapointValues})
-var s_DatapointValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &e_DatapointValues_member})
-var s_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &e_DatasetArn})
-var s_DatasetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetId, Type: smithy.ShapeTypeString, Ext: &e_DatasetId})
-var s_DatasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &e_DatasetIdentifier})
-var s_DefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefinitionId, Type: smithy.ShapeTypeString, Ext: &e_DefinitionId})
-var s_DefinitionPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefinitionPath, Type: smithy.ShapeTypeString, Ext: &e_DefinitionPath})
-var sDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeStructure, Ext: &eDimension})
-var sDimension_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DimensionName, Type: smithy.ShapeTypeString, Ext: &eDimension_Name})
-var sDimension_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_DimensionValue, Type: smithy.ShapeTypeString, Ext: &eDimension_Value})
-var sDimensionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDimensionFilter, Members: &mDimensionFilter, Type: smithy.ShapeTypeStructure, Ext: &eDimensionFilter})
-var sDimensionFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DimensionName, Type: smithy.ShapeTypeString, Ext: &eDimensionFilter_Name})
-var sDimensionFilter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_DimensionValue, Type: smithy.ShapeTypeString, Ext: &eDimensionFilter_Value})
-var s_DimensionFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionFilters, Members: &m_DimensionFilters, Type: smithy.ShapeTypeList, Ext: &e_DimensionFilters})
-var s_DimensionFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDimensionFilter, Members: &mDimensionFilter, Type: smithy.ShapeTypeStructure, Ext: &e_DimensionFilters_member})
-var s_DimensionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionName, Type: smithy.ShapeTypeString, Ext: &e_DimensionName})
-var s_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &e_Dimensions})
-var s_Dimensions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeStructure, Ext: &e_Dimensions_member})
-var s_DimensionValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionValue, Type: smithy.ShapeTypeString, Ext: &e_DimensionValue})
-var s_Duration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Duration, Type: smithy.ShapeTypeString, Ext: &e_Duration})
-var s_EndTimeOffset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndTimeOffset, Type: smithy.ShapeTypeLong, Ext: &e_EndTimeOffset})
-var sEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntity, Members: &mEntity, Type: smithy.ShapeTypeStructure, Ext: &eEntity})
-var sEntity_KeyAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAttributes", ID: &i_EntityKeyAttributesMap, Members: &m_EntityKeyAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eEntity_KeyAttributes})
-var sEntity_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_EntityAttributesMap, Members: &m_EntityAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eEntity_Attributes})
-var s_EntityAttributesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityAttributesMap, Members: &m_EntityAttributesMap, Type: smithy.ShapeTypeMap, Ext: &e_EntityAttributesMap})
-var s_EntityAttributesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EntityAttributesMapKeyString, Type: smithy.ShapeTypeString, Ext: &e_EntityAttributesMap_key})
-var s_EntityAttributesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EntityAttributesMapValueString, Type: smithy.ShapeTypeString, Ext: &e_EntityAttributesMap_value})
-var s_EntityAttributesMapKeyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityAttributesMapKeyString, Type: smithy.ShapeTypeString, Ext: &e_EntityAttributesMapKeyString})
-var s_EntityAttributesMapValueString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityAttributesMapValueString, Type: smithy.ShapeTypeString, Ext: &e_EntityAttributesMapValueString})
-var s_EntityKeyAttributesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityKeyAttributesMap, Members: &m_EntityKeyAttributesMap, Type: smithy.ShapeTypeMap, Ext: &e_EntityKeyAttributesMap})
-var s_EntityKeyAttributesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EntityKeyAttributesMapKeyString, Type: smithy.ShapeTypeString, Ext: &e_EntityKeyAttributesMap_key})
-var s_EntityKeyAttributesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EntityKeyAttributesMapValueString, Type: smithy.ShapeTypeString, Ext: &e_EntityKeyAttributesMap_value})
-var s_EntityKeyAttributesMapKeyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityKeyAttributesMapKeyString, Type: smithy.ShapeTypeString, Ext: &e_EntityKeyAttributesMapKeyString})
-var s_EntityKeyAttributesMapValueString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityKeyAttributesMapValueString, Type: smithy.ShapeTypeString, Ext: &e_EntityKeyAttributesMapValueString})
-var sEntityMetricData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityMetricData, Members: &mEntityMetricData, Type: smithy.ShapeTypeStructure, Ext: &eEntityMetricData})
-var sEntityMetricData_Entity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entity", ID: &iEntity, Members: &mEntity, Type: smithy.ShapeTypeStructure, Ext: &eEntityMetricData_Entity})
-var sEntityMetricData_MetricData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricData", ID: &i_MetricData, Members: &m_MetricData, Type: smithy.ShapeTypeList, Ext: &eEntityMetricData_MetricData})
-var s_EntityMetricDataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityMetricDataList, Members: &m_EntityMetricDataList, Type: smithy.ShapeTypeList, Ext: &e_EntityMetricDataList})
-var s_EntityMetricDataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntityMetricData, Members: &mEntityMetricData, Type: smithy.ShapeTypeStructure, Ext: &e_EntityMetricDataList_member})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_EvaluateLowSampleCountPercentile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EvaluateLowSampleCountPercentile, Type: smithy.ShapeTypeString, Ext: &e_EvaluateLowSampleCountPercentile})
-var sEvaluationCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluationCriteria, Members: &mEvaluationCriteria, Type: smithy.ShapeTypeUnion, Ext: &eEvaluationCriteria})
-var sEvaluationCriteria_PromQLCriteria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PromQLCriteria", ID: &iAlarmPromQLCriteria, Members: &mAlarmPromQLCriteria, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationCriteria_PromQLCriteria})
-var s_EvaluationInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EvaluationInterval, Type: smithy.ShapeTypeInteger, Ext: &e_EvaluationInterval})
-var s_EvaluationPeriods = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EvaluationPeriods, Type: smithy.ShapeTypeInteger, Ext: &e_EvaluationPeriods})
-var sEvaluationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluationState, Members: &mEvaluationState, Type: smithy.ShapeTypeEnum, Ext: &eEvaluationState})
-var sEvaluationState_PARTIAL_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTIAL_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationState_PARTIAL_DATA})
-var sEvaluationState_EVALUATION_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVALUATION_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationState_EVALUATION_FAILURE})
-var sEvaluationState_EVALUATION_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVALUATION_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationState_EVALUATION_ERROR})
-var sEvaluationWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluationWindow, Members: &mEvaluationWindow, Type: smithy.ShapeTypeUnion, Ext: &eEvaluationWindow})
-var sEvaluationWindow_WallClockWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WallClockWindow", ID: &iWallClockWindow, Members: &mWallClockWindow, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationWindow_WallClockWindow})
-var sEvaluationWindow_SlidingWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlidingWindow", ID: &iSlidingWindow, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationWindow_SlidingWindow})
-var s_ExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionType, Type: smithy.ShapeTypeString, Ext: &e_ExceptionType})
-var s_Expression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Expression, Type: smithy.ShapeTypeString, Ext: &e_Expression})
-var s_ExtendedStatistic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtendedStatistic, Type: smithy.ShapeTypeString, Ext: &e_ExtendedStatistic})
-var s_ExtendedStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtendedStatistics, Members: &m_ExtendedStatistics, Type: smithy.ShapeTypeList, Ext: &e_ExtendedStatistics})
-var s_ExtendedStatistics_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ExtendedStatistic, Type: smithy.ShapeTypeString, Ext: &e_ExtendedStatistics_member})
-var s_FailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureCode, Type: smithy.ShapeTypeString, Ext: &e_FailureCode})
-var s_FailureDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureDescription, Type: smithy.ShapeTypeString, Ext: &e_FailureDescription})
-var s_FailureResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureResource, Type: smithy.ShapeTypeString, Ext: &e_FailureResource})
-var s_FaultDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FaultDescription, Type: smithy.ShapeTypeString, Ext: &e_FaultDescription})
-var s_GetMetricDataLabelTimezone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetMetricDataLabelTimezone, Type: smithy.ShapeTypeString, Ext: &e_GetMetricDataLabelTimezone})
-var s_GetMetricDataMaxDatapoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetMetricDataMaxDatapoints, Type: smithy.ShapeTypeInteger, Ext: &e_GetMetricDataMaxDatapoints})
-var s_HistoryData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HistoryData, Type: smithy.ShapeTypeString, Ext: &e_HistoryData})
-var sHistoryItemType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHistoryItemType, Members: &mHistoryItemType, Type: smithy.ShapeTypeEnum, Ext: &eHistoryItemType})
-var sHistoryItemType_ConfigurationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationUpdate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHistoryItemType_ConfigurationUpdate})
-var sHistoryItemType_StateUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateUpdate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHistoryItemType_StateUpdate})
-var sHistoryItemType_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHistoryItemType_Action})
-var sHistoryItemType_AlarmContributorStateUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmContributorStateUpdate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHistoryItemType_AlarmContributorStateUpdate})
-var sHistoryItemType_AlarmContributorAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmContributorAction", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHistoryItemType_AlarmContributorAction})
-var s_HistorySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HistorySummary, Type: smithy.ShapeTypeString, Ext: &e_HistorySummary})
-var s_IncludeLinkedAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncludeLinkedAccounts, Type: smithy.ShapeTypeBoolean, Ext: &e_IncludeLinkedAccounts})
-var s_IncludeLinkedAccountsMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncludeLinkedAccountsMetrics, Type: smithy.ShapeTypeBoolean, Ext: &e_IncludeLinkedAccountsMetrics})
-var sInsightRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightRule, Members: &mInsightRule, Type: smithy.ShapeTypeStructure, Ext: &eInsightRule})
-var sInsightRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_InsightRuleName, Type: smithy.ShapeTypeString, Ext: &eInsightRule_Name})
-var sInsightRule_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_InsightRuleState, Type: smithy.ShapeTypeString, Ext: &eInsightRule_State})
-var sInsightRule_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_InsightRuleSchema, Type: smithy.ShapeTypeString, Ext: &eInsightRule_Schema})
-var sInsightRule_Definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Definition", ID: &i_InsightRuleDefinition, Type: smithy.ShapeTypeString, Ext: &eInsightRule_Definition})
-var sInsightRule_ManagedRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedRule", ID: &i_InsightRuleIsManaged, Type: smithy.ShapeTypeBoolean, Ext: &eInsightRule_ManagedRule})
-var sInsightRule_ApplyOnTransformedLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplyOnTransformedLogs", ID: &i_InsightRuleOnTransformedLogs, Type: smithy.ShapeTypeBoolean, Ext: &eInsightRule_ApplyOnTransformedLogs})
-var s_InsightRuleAggregationStatistic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleAggregationStatistic, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleAggregationStatistic})
-var sInsightRuleContributor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightRuleContributor, Members: &mInsightRuleContributor, Type: smithy.ShapeTypeStructure, Ext: &eInsightRuleContributor})
-var sInsightRuleContributor_Keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keys", ID: &i_InsightRuleContributorKeys, Members: &m_InsightRuleContributorKeys, Type: smithy.ShapeTypeList, Ext: &eInsightRuleContributor_Keys})
-var sInsightRuleContributor_ApproximateAggregateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApproximateAggregateValue", ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &eInsightRuleContributor_ApproximateAggregateValue})
-var sInsightRuleContributor_Datapoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Datapoints", ID: &i_InsightRuleContributorDatapoints, Members: &m_InsightRuleContributorDatapoints, Type: smithy.ShapeTypeList, Ext: &eInsightRuleContributor_Datapoints})
-var sInsightRuleContributorDatapoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightRuleContributorDatapoint, Members: &mInsightRuleContributorDatapoint, Type: smithy.ShapeTypeStructure, Ext: &eInsightRuleContributorDatapoint})
-var sInsightRuleContributorDatapoint_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInsightRuleContributorDatapoint_Timestamp})
-var sInsightRuleContributorDatapoint_ApproximateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApproximateValue", ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &eInsightRuleContributorDatapoint_ApproximateValue})
-var s_InsightRuleContributorDatapoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleContributorDatapoints, Members: &m_InsightRuleContributorDatapoints, Type: smithy.ShapeTypeList, Ext: &e_InsightRuleContributorDatapoints})
-var s_InsightRuleContributorDatapoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInsightRuleContributorDatapoint, Members: &mInsightRuleContributorDatapoint, Type: smithy.ShapeTypeStructure, Ext: &e_InsightRuleContributorDatapoints_member})
-var s_InsightRuleContributorKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleContributorKey, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleContributorKey})
-var s_InsightRuleContributorKeyLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleContributorKeyLabel, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleContributorKeyLabel})
-var s_InsightRuleContributorKeyLabels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleContributorKeyLabels, Members: &m_InsightRuleContributorKeyLabels, Type: smithy.ShapeTypeList, Ext: &e_InsightRuleContributorKeyLabels})
-var s_InsightRuleContributorKeyLabels_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_InsightRuleContributorKeyLabel, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleContributorKeyLabels_member})
-var s_InsightRuleContributorKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleContributorKeys, Members: &m_InsightRuleContributorKeys, Type: smithy.ShapeTypeList, Ext: &e_InsightRuleContributorKeys})
-var s_InsightRuleContributorKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_InsightRuleContributorKey, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleContributorKeys_member})
-var s_InsightRuleContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleContributors, Members: &m_InsightRuleContributors, Type: smithy.ShapeTypeList, Ext: &e_InsightRuleContributors})
-var s_InsightRuleContributors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInsightRuleContributor, Members: &mInsightRuleContributor, Type: smithy.ShapeTypeStructure, Ext: &e_InsightRuleContributors_member})
-var s_InsightRuleDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleDefinition, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleDefinition})
-var s_InsightRuleIsManaged = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleIsManaged, Type: smithy.ShapeTypeBoolean, Ext: &e_InsightRuleIsManaged})
-var s_InsightRuleMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_InsightRuleMaxResults})
-var sInsightRuleMetricDatapoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightRuleMetricDatapoint, Members: &mInsightRuleMetricDatapoint, Type: smithy.ShapeTypeStructure, Ext: &eInsightRuleMetricDatapoint})
-var sInsightRuleMetricDatapoint_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInsightRuleMetricDatapoint_Timestamp})
-var sInsightRuleMetricDatapoint_UniqueContributors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UniqueContributors", ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &eInsightRuleMetricDatapoint_UniqueContributors})
-var sInsightRuleMetricDatapoint_MaxContributorValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxContributorValue", ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &eInsightRuleMetricDatapoint_MaxContributorValue})
-var sInsightRuleMetricDatapoint_SampleCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleCount", ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &eInsightRuleMetricDatapoint_SampleCount})
-var sInsightRuleMetricDatapoint_Average = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Average", ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &eInsightRuleMetricDatapoint_Average})
-var sInsightRuleMetricDatapoint_Sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sum", ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &eInsightRuleMetricDatapoint_Sum})
-var sInsightRuleMetricDatapoint_Minimum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Minimum", ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &eInsightRuleMetricDatapoint_Minimum})
-var sInsightRuleMetricDatapoint_Maximum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Maximum", ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &eInsightRuleMetricDatapoint_Maximum})
-var s_InsightRuleMetricDatapoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleMetricDatapoints, Members: &m_InsightRuleMetricDatapoints, Type: smithy.ShapeTypeList, Ext: &e_InsightRuleMetricDatapoints})
-var s_InsightRuleMetricDatapoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInsightRuleMetricDatapoint, Members: &mInsightRuleMetricDatapoint, Type: smithy.ShapeTypeStructure, Ext: &e_InsightRuleMetricDatapoints_member})
-var s_InsightRuleMetricList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleMetricList, Members: &m_InsightRuleMetricList, Type: smithy.ShapeTypeList, Ext: &e_InsightRuleMetricList})
-var s_InsightRuleMetricList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_InsightRuleMetricName, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleMetricList_member})
-var s_InsightRuleMetricName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleMetricName, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleMetricName})
-var s_InsightRuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleName, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleName})
-var s_InsightRuleNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleNames, Members: &m_InsightRuleNames, Type: smithy.ShapeTypeList, Ext: &e_InsightRuleNames})
-var s_InsightRuleNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_InsightRuleName, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleNames_member})
-var s_InsightRuleOnTransformedLogs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleOnTransformedLogs, Type: smithy.ShapeTypeBoolean, Ext: &e_InsightRuleOnTransformedLogs})
-var s_InsightRuleOrderBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleOrderBy, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleOrderBy})
-var s_InsightRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRules, Members: &m_InsightRules, Type: smithy.ShapeTypeList, Ext: &e_InsightRules})
-var s_InsightRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInsightRule, Members: &mInsightRule, Type: smithy.ShapeTypeStructure, Ext: &e_InsightRules_member})
-var s_InsightRuleSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleSchema, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleSchema})
-var s_InsightRuleState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleState, Type: smithy.ShapeTypeString, Ext: &e_InsightRuleState})
-var s_InsightRuleUnboundDouble = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &e_InsightRuleUnboundDouble})
-var s_InsightRuleUnboundInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleUnboundInteger, Type: smithy.ShapeTypeInteger, Ext: &e_InsightRuleUnboundInteger})
-var s_InsightRuleUnboundLong = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightRuleUnboundLong, Type: smithy.ShapeTypeLong, Ext: &e_InsightRuleUnboundLong})
-var sInternalServiceFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceFault, Members: &mInternalServiceFault, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceFault})
-var sInternalServiceFault_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FaultDescription, Type: smithy.ShapeTypeString, Ext: &eInternalServiceFault_Message})
-var sInvalidFormatFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidFormatFault, Members: &mInvalidFormatFault, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eInvalidFormatFault})
-var sInvalidFormatFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidFormatFault_message})
-var sInvalidNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextToken, Members: &mInvalidNextToken, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextToken})
-var sInvalidNextToken_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidNextToken_message})
-var sInvalidParameterCombinationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterCombinationException, Members: &mInvalidParameterCombinationException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterCombinationException})
-var sInvalidParameterCombinationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AwsQueryErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterCombinationException_message})
-var sInvalidParameterValueException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterValueException, Members: &mInvalidParameterValueException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterValueException})
-var sInvalidParameterValueException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AwsQueryErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_message})
-var sKmsAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsAccessDeniedException, Members: &mKmsAccessDeniedException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eKmsAccessDeniedException})
-var sKmsAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKmsAccessDeniedException_Message})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var sKmsKeyDisabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsKeyDisabledException, Members: &mKmsKeyDisabledException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyDisabledException})
-var sKmsKeyDisabledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKmsKeyDisabledException_Message})
-var sKmsKeyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsKeyNotFoundException, Members: &mKmsKeyNotFoundException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyNotFoundException})
-var sKmsKeyNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKmsKeyNotFoundException_Message})
-var sLabelOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLabelOptions, Members: &mLabelOptions, Type: smithy.ShapeTypeStructure, Ext: &eLabelOptions})
-var sLabelOptions_Timezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timezone", ID: &i_GetMetricDataLabelTimezone, Type: smithy.ShapeTypeString, Ext: &eLabelOptions_Timezone})
-var s_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastModified, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastModified})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FaultDescription, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var sLimitExceededFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededFault, Members: &mLimitExceededFault, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededFault})
-var sLimitExceededFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededFault_message})
-var s_ListMetricStreamsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListMetricStreamsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListMetricStreamsMaxResults})
-var sLogAlarm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogAlarm, Members: &mLogAlarm, Type: smithy.ShapeTypeStructure, Ext: &eLogAlarm})
-var sLogAlarm_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &eLogAlarm_AlarmName})
-var sLogAlarm_AlarmArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmArn", ID: &i_AlarmArn, Type: smithy.ShapeTypeString, Ext: &eLogAlarm_AlarmArn})
-var sLogAlarm_AlarmDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmDescription", ID: &i_AlarmDescription, Type: smithy.ShapeTypeString, Ext: &eLogAlarm_AlarmDescription})
-var sLogAlarm_AlarmConfigurationUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmConfigurationUpdatedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLogAlarm_AlarmConfigurationUpdatedTimestamp})
-var sLogAlarm_ActionsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsEnabled", ID: &i_ActionsEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eLogAlarm_ActionsEnabled})
-var sLogAlarm_OKActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OKActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eLogAlarm_OKActions})
-var sLogAlarm_AlarmActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eLogAlarm_AlarmActions})
-var sLogAlarm_InsufficientDataActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsufficientDataActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eLogAlarm_InsufficientDataActions})
-var sLogAlarm_StateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateValue", ID: &iStateValue, Members: &mStateValue, Type: smithy.ShapeTypeEnum, Ext: &eLogAlarm_StateValue})
-var sLogAlarm_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_StateReason, Type: smithy.ShapeTypeString, Ext: &eLogAlarm_StateReason})
-var sLogAlarm_StateReasonData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReasonData", ID: &i_StateReasonData, Type: smithy.ShapeTypeString, Ext: &eLogAlarm_StateReasonData})
-var sLogAlarm_StateUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateUpdatedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLogAlarm_StateUpdatedTimestamp})
-var sLogAlarm_ScheduledQueryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledQueryConfiguration", ID: &iScheduledQueryConfiguration, Members: &mScheduledQueryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLogAlarm_ScheduledQueryConfiguration})
-var sLogAlarm_QueryResultsToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryResultsToEvaluate", ID: &i_QueryResultsToEvaluate, Type: smithy.ShapeTypeInteger, Ext: &eLogAlarm_QueryResultsToEvaluate})
-var sLogAlarm_QueryResultsToAlarm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryResultsToAlarm", ID: &i_QueryResultsToAlarm, Type: smithy.ShapeTypeInteger, Ext: &eLogAlarm_QueryResultsToAlarm})
-var sLogAlarm_Threshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Threshold", ID: &i_Threshold, Type: smithy.ShapeTypeDouble, Ext: &eLogAlarm_Threshold})
-var sLogAlarm_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonOperator", ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eLogAlarm_ComparisonOperator})
-var sLogAlarm_TreatMissingData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TreatMissingData", ID: &i_TreatMissingData, Type: smithy.ShapeTypeString, Ext: &eLogAlarm_TreatMissingData})
-var sLogAlarm_StateTransitionedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateTransitionedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLogAlarm_StateTransitionedTimestamp})
-var sLogAlarm_EvaluationState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationState", ID: &iEvaluationState, Members: &mEvaluationState, Type: smithy.ShapeTypeEnum, Ext: &eLogAlarm_EvaluationState})
-var sLogAlarm_ActionLogLineCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionLogLineCount", ID: &i_ActionLogLineCount, Type: smithy.ShapeTypeInteger, Ext: &eLogAlarm_ActionLogLineCount})
-var sLogAlarm_ActionLogLineRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionLogLineRoleArn", ID: &i_ActionLogLineRoleArn, Type: smithy.ShapeTypeString, Ext: &eLogAlarm_ActionLogLineRoleArn})
-var sLogAlarm_WarmUpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WarmUpConfiguration", ID: &iWarmUpConfiguration, Members: &mWarmUpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLogAlarm_WarmUpConfiguration})
-var sLogAlarm_ActionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionConfiguration", ID: &iActionConfiguration, Members: &mActionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLogAlarm_ActionConfiguration})
-var s_LogAlarms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogAlarms, Members: &m_LogAlarms, Type: smithy.ShapeTypeList, Ext: &e_LogAlarms})
-var s_LogAlarms_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLogAlarm, Members: &mLogAlarm, Type: smithy.ShapeTypeStructure, Ext: &e_LogAlarms_member})
-var s_LogGroupIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupIdentifiers, Members: &m_LogGroupIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_LogGroupIdentifiers})
-var s_LogGroupIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_LogGroupIdentifiers_member})
-var sManagedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedRule, Members: &mManagedRule, Type: smithy.ShapeTypeStructure, Ext: &eManagedRule})
-var sManagedRule_TemplateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TemplateName", ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &eManagedRule_TemplateName})
-var sManagedRule_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eManagedRule_ResourceARN})
-var sManagedRule_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eManagedRule_Tags})
-var sManagedRuleDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedRuleDescription, Members: &mManagedRuleDescription, Type: smithy.ShapeTypeStructure, Ext: &eManagedRuleDescription})
-var sManagedRuleDescription_TemplateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TemplateName", ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &eManagedRuleDescription_TemplateName})
-var sManagedRuleDescription_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eManagedRuleDescription_ResourceARN})
-var sManagedRuleDescription_RuleState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleState", ID: &iManagedRuleState, Members: &mManagedRuleState, Type: smithy.ShapeTypeStructure, Ext: &eManagedRuleDescription_RuleState})
-var s_ManagedRuleDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedRuleDescriptions, Members: &m_ManagedRuleDescriptions, Type: smithy.ShapeTypeList, Ext: &e_ManagedRuleDescriptions})
-var s_ManagedRuleDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedRuleDescription, Members: &mManagedRuleDescription, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedRuleDescriptions_member})
-var s_ManagedRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedRules, Members: &m_ManagedRules, Type: smithy.ShapeTypeList, Ext: &e_ManagedRules})
-var s_ManagedRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedRule, Members: &mManagedRule, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedRules_member})
-var sManagedRuleState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedRuleState, Members: &mManagedRuleState, Type: smithy.ShapeTypeStructure, Ext: &eManagedRuleState})
-var sManagedRuleState_RuleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleName", ID: &i_InsightRuleName, Type: smithy.ShapeTypeString, Ext: &eManagedRuleState_RuleName})
-var sManagedRuleState_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_InsightRuleState, Type: smithy.ShapeTypeString, Ext: &eManagedRuleState_State})
-var s_MaxRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxRecords, Type: smithy.ShapeTypeInteger, Ext: &e_MaxRecords})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MaxReturnedResultsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxReturnedResultsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxReturnedResultsCount})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var sMessageData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageData, Members: &mMessageData, Type: smithy.ShapeTypeStructure, Ext: &eMessageData})
-var sMessageData_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_MessageDataCode, Type: smithy.ShapeTypeString, Ext: &eMessageData_Code})
-var sMessageData_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_MessageDataValue, Type: smithy.ShapeTypeString, Ext: &eMessageData_Value})
-var s_MessageDataCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageDataCode, Type: smithy.ShapeTypeString, Ext: &e_MessageDataCode})
-var s_MessageDataValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageDataValue, Type: smithy.ShapeTypeString, Ext: &e_MessageDataValue})
-var sMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetric, Members: &mMetric, Type: smithy.ShapeTypeStructure, Ext: &eMetric})
-var sMetric_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eMetric_Namespace})
-var sMetric_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eMetric_MetricName})
-var sMetric_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eMetric_Dimensions})
-var sMetricAlarm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricAlarm, Members: &mMetricAlarm, Type: smithy.ShapeTypeStructure, Ext: &eMetricAlarm})
-var sMetricAlarm_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_AlarmName})
-var sMetricAlarm_AlarmArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmArn", ID: &i_AlarmArn, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_AlarmArn})
-var sMetricAlarm_AlarmDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmDescription", ID: &i_AlarmDescription, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_AlarmDescription})
-var sMetricAlarm_AlarmConfigurationUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmConfigurationUpdatedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricAlarm_AlarmConfigurationUpdatedTimestamp})
-var sMetricAlarm_ActionsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsEnabled", ID: &i_ActionsEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eMetricAlarm_ActionsEnabled})
-var sMetricAlarm_OKActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OKActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eMetricAlarm_OKActions})
-var sMetricAlarm_AlarmActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eMetricAlarm_AlarmActions})
-var sMetricAlarm_InsufficientDataActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsufficientDataActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eMetricAlarm_InsufficientDataActions})
-var sMetricAlarm_StateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateValue", ID: &iStateValue, Members: &mStateValue, Type: smithy.ShapeTypeEnum, Ext: &eMetricAlarm_StateValue})
-var sMetricAlarm_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_StateReason, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_StateReason})
-var sMetricAlarm_StateReasonData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReasonData", ID: &i_StateReasonData, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_StateReasonData})
-var sMetricAlarm_StateUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateUpdatedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricAlarm_StateUpdatedTimestamp})
-var sMetricAlarm_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_MetricName})
-var sMetricAlarm_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_Namespace})
-var sMetricAlarm_Statistic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistic", ID: &iStatistic, Members: &mStatistic, Type: smithy.ShapeTypeEnum, Ext: &eMetricAlarm_Statistic})
-var sMetricAlarm_ExtendedStatistic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedStatistic", ID: &i_ExtendedStatistic, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_ExtendedStatistic})
-var sMetricAlarm_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eMetricAlarm_Dimensions})
-var sMetricAlarm_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &i_Period, Type: smithy.ShapeTypeInteger, Ext: &eMetricAlarm_Period})
-var sMetricAlarm_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &eMetricAlarm_Unit})
-var sMetricAlarm_EvaluationPeriods = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationPeriods", ID: &i_EvaluationPeriods, Type: smithy.ShapeTypeInteger, Ext: &eMetricAlarm_EvaluationPeriods})
-var sMetricAlarm_DatapointsToAlarm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatapointsToAlarm", ID: &i_DatapointsToAlarm, Type: smithy.ShapeTypeInteger, Ext: &eMetricAlarm_DatapointsToAlarm})
-var sMetricAlarm_Threshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Threshold", ID: &i_Threshold, Type: smithy.ShapeTypeDouble, Ext: &eMetricAlarm_Threshold})
-var sMetricAlarm_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonOperator", ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eMetricAlarm_ComparisonOperator})
-var sMetricAlarm_TreatMissingData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TreatMissingData", ID: &i_TreatMissingData, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_TreatMissingData})
-var sMetricAlarm_EvaluateLowSampleCountPercentile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluateLowSampleCountPercentile", ID: &i_EvaluateLowSampleCountPercentile, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_EvaluateLowSampleCountPercentile})
-var sMetricAlarm_Metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metrics", ID: &i_MetricDataQueries, Members: &m_MetricDataQueries, Type: smithy.ShapeTypeList, Ext: &eMetricAlarm_Metrics})
-var sMetricAlarm_ThresholdMetricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThresholdMetricId", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &eMetricAlarm_ThresholdMetricId})
-var sMetricAlarm_EvaluationState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationState", ID: &iEvaluationState, Members: &mEvaluationState, Type: smithy.ShapeTypeEnum, Ext: &eMetricAlarm_EvaluationState})
-var sMetricAlarm_StateTransitionedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateTransitionedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricAlarm_StateTransitionedTimestamp})
-var sMetricAlarm_EvaluationWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationWindow", ID: &iEvaluationWindow, Members: &mEvaluationWindow, Type: smithy.ShapeTypeUnion, Ext: &eMetricAlarm_EvaluationWindow})
-var sMetricAlarm_WarmUpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WarmUpConfiguration", ID: &iWarmUpConfiguration, Members: &mWarmUpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMetricAlarm_WarmUpConfiguration})
-var sMetricAlarm_EvaluationCriteria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationCriteria", ID: &iEvaluationCriteria, Members: &mEvaluationCriteria, Type: smithy.ShapeTypeUnion, Ext: &eMetricAlarm_EvaluationCriteria})
-var sMetricAlarm_EvaluationInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationInterval", ID: &i_EvaluationInterval, Type: smithy.ShapeTypeInteger, Ext: &eMetricAlarm_EvaluationInterval})
-var sMetricAlarm_ActionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionConfiguration", ID: &iActionConfiguration, Members: &mActionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMetricAlarm_ActionConfiguration})
-var s_MetricAlarms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricAlarms, Members: &m_MetricAlarms, Type: smithy.ShapeTypeList, Ext: &e_MetricAlarms})
-var s_MetricAlarms_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricAlarm, Members: &mMetricAlarm, Type: smithy.ShapeTypeStructure, Ext: &e_MetricAlarms_member})
-var sMetricCharacteristics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricCharacteristics, Members: &mMetricCharacteristics, Type: smithy.ShapeTypeStructure, Ext: &eMetricCharacteristics})
-var sMetricCharacteristics_PeriodicSpikes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PeriodicSpikes", ID: &i_PeriodicSpikes, Type: smithy.ShapeTypeBoolean, Ext: &eMetricCharacteristics_PeriodicSpikes})
-var s_MetricData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricData, Members: &m_MetricData, Type: smithy.ShapeTypeList, Ext: &e_MetricData})
-var s_MetricData_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDatum, Members: &mMetricDatum, Type: smithy.ShapeTypeStructure, Ext: &e_MetricData_member})
-var s_MetricDataQueries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDataQueries, Members: &m_MetricDataQueries, Type: smithy.ShapeTypeList, Ext: &e_MetricDataQueries})
-var s_MetricDataQueries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDataQuery, Members: &mMetricDataQuery, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDataQueries_member})
-var sMetricDataQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDataQuery, Members: &mMetricDataQuery, Type: smithy.ShapeTypeStructure, Ext: &eMetricDataQuery})
-var sMetricDataQuery_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &eMetricDataQuery_Id})
-var sMetricDataQuery_MetricStat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricStat", ID: &iMetricStat, Members: &mMetricStat, Type: smithy.ShapeTypeStructure, Ext: &eMetricDataQuery_MetricStat})
-var sMetricDataQuery_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_MetricExpression, Type: smithy.ShapeTypeString, Ext: &eMetricDataQuery_Expression})
-var sMetricDataQuery_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_MetricLabel, Type: smithy.ShapeTypeString, Ext: &eMetricDataQuery_Label})
-var sMetricDataQuery_ReturnData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnData", ID: &i_ReturnData, Type: smithy.ShapeTypeBoolean, Ext: &eMetricDataQuery_ReturnData})
-var sMetricDataQuery_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &i_Period, Type: smithy.ShapeTypeInteger, Ext: &eMetricDataQuery_Period})
-var sMetricDataQuery_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eMetricDataQuery_AccountId})
-var s_MetricDataQueryDefinitionNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDataQueryDefinitionNextToken, Type: smithy.ShapeTypeString, Ext: &e_MetricDataQueryDefinitionNextToken})
-var s_MetricDataQueryDefinitionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDataQueryDefinitionSummaries, Members: &m_MetricDataQueryDefinitionSummaries, Type: smithy.ShapeTypeList, Ext: &e_MetricDataQueryDefinitionSummaries})
-var s_MetricDataQueryDefinitionSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDataQueryDefinitionSummary, Members: &mMetricDataQueryDefinitionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDataQueryDefinitionSummaries_member})
-var sMetricDataQueryDefinitionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDataQueryDefinitionSummary, Members: &mMetricDataQueryDefinitionSummary, Type: smithy.ShapeTypeStructure, Ext: &eMetricDataQueryDefinitionSummary})
-var sMetricDataQueryDefinitionSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_DefinitionId, Type: smithy.ShapeTypeString, Ext: &eMetricDataQueryDefinitionSummary_Id})
-var sMetricDataQueryDefinitionSummary_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_DefinitionPath, Type: smithy.ShapeTypeString, Ext: &eMetricDataQueryDefinitionSummary_Path})
-var sMetricDataQueryDefinitionSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iQueryType, Members: &mQueryType, Type: smithy.ShapeTypeEnum, Ext: &eMetricDataQueryDefinitionSummary_Type})
-var sMetricDataQueryDefinitionSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricDataQueryDefinitionSummary_UpdatedAt})
-var sMetricDataResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDataResult, Members: &mMetricDataResult, Type: smithy.ShapeTypeStructure, Ext: &eMetricDataResult})
-var sMetricDataResult_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &eMetricDataResult_Id})
-var sMetricDataResult_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_MetricLabel, Type: smithy.ShapeTypeString, Ext: &eMetricDataResult_Label})
-var sMetricDataResult_Timestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamps", ID: &i_Timestamps, Members: &m_Timestamps, Type: smithy.ShapeTypeList, Ext: &eMetricDataResult_Timestamps})
-var sMetricDataResult_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_DatapointValues, Members: &m_DatapointValues, Type: smithy.ShapeTypeList, Ext: &eMetricDataResult_Values})
-var sMetricDataResult_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iStatusCode, Members: &mStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eMetricDataResult_StatusCode})
-var sMetricDataResult_Messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Messages", ID: &i_MetricDataResultMessages, Members: &m_MetricDataResultMessages, Type: smithy.ShapeTypeList, Ext: &eMetricDataResult_Messages})
-var s_MetricDataResultMessages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDataResultMessages, Members: &m_MetricDataResultMessages, Type: smithy.ShapeTypeList, Ext: &e_MetricDataResultMessages})
-var s_MetricDataResultMessages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMessageData, Members: &mMessageData, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDataResultMessages_member})
-var s_MetricDataResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDataResults, Members: &m_MetricDataResults, Type: smithy.ShapeTypeList, Ext: &e_MetricDataResults})
-var s_MetricDataResults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDataResult, Members: &mMetricDataResult, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDataResults_member})
-var sMetricDatum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDatum, Members: &mMetricDatum, Type: smithy.ShapeTypeStructure, Ext: &eMetricDatum})
-var sMetricDatum_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eMetricDatum_MetricName})
-var sMetricDatum_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eMetricDatum_Dimensions})
-var sMetricDatum_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricDatum_Timestamp})
-var sMetricDatum_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &eMetricDatum_Value})
-var sMetricDatum_StatisticValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatisticValues", ID: &iStatisticSet, Members: &mStatisticSet, Type: smithy.ShapeTypeStructure, Ext: &eMetricDatum_StatisticValues})
-var sMetricDatum_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_Values, Members: &m_Values, Type: smithy.ShapeTypeList, Ext: &eMetricDatum_Values})
-var sMetricDatum_Counts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Counts", ID: &i_Counts, Members: &m_Counts, Type: smithy.ShapeTypeList, Ext: &eMetricDatum_Counts})
-var sMetricDatum_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &eMetricDatum_Unit})
-var sMetricDatum_StorageResolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageResolution", ID: &i_StorageResolution, Type: smithy.ShapeTypeInteger, Ext: &eMetricDatum_StorageResolution})
-var s_MetricExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricExpression, Type: smithy.ShapeTypeString, Ext: &e_MetricExpression})
-var s_MetricExpressionString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricExpressionString, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &e_MetricExpressionString})
-var s_MetricId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &e_MetricId})
-var s_MetricLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricLabel, Type: smithy.ShapeTypeString, Ext: &e_MetricLabel})
-var sMetricMathAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricMathAnomalyDetector, Members: &mMetricMathAnomalyDetector, Type: smithy.ShapeTypeStructure, Ext: &eMetricMathAnomalyDetector})
-var sMetricMathAnomalyDetector_MetricDataQueries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDataQueries", ID: &i_MetricDataQueries, Members: &m_MetricDataQueries, Type: smithy.ShapeTypeList, Ext: &eMetricMathAnomalyDetector_MetricDataQueries})
-var s_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_MetricName})
-var s_MetricNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricNameList, Members: &m_MetricNameList, Type: smithy.ShapeTypeList, Ext: &e_MetricNameList})
-var s_MetricNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_MetricNameList_member})
-var s_Metrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Metrics, Members: &m_Metrics, Type: smithy.ShapeTypeList, Ext: &e_Metrics})
-var s_Metrics_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetric, Members: &mMetric, Type: smithy.ShapeTypeStructure, Ext: &e_Metrics_member})
-var sMetricStat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricStat, Members: &mMetricStat, Type: smithy.ShapeTypeStructure, Ext: &eMetricStat})
-var sMetricStat_Metric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metric", ID: &iMetric, Members: &mMetric, Type: smithy.ShapeTypeStructure, Ext: &eMetricStat_Metric})
-var sMetricStat_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &i_Period, Type: smithy.ShapeTypeInteger, Ext: &eMetricStat_Period})
-var sMetricStat_Stat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stat", ID: &i_Stat, Type: smithy.ShapeTypeString, Ext: &eMetricStat_Stat})
-var sMetricStat_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &eMetricStat_Unit})
-var s_MetricStreamEntries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricStreamEntries, Members: &m_MetricStreamEntries, Type: smithy.ShapeTypeList, Ext: &e_MetricStreamEntries})
-var s_MetricStreamEntries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricStreamEntry, Members: &mMetricStreamEntry, Type: smithy.ShapeTypeStructure, Ext: &e_MetricStreamEntries_member})
-var sMetricStreamEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricStreamEntry, Members: &mMetricStreamEntry, Type: smithy.ShapeTypeStructure, Ext: &eMetricStreamEntry})
-var sMetricStreamEntry_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eMetricStreamEntry_Arn})
-var sMetricStreamEntry_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricStreamEntry_CreationDate})
-var sMetricStreamEntry_LastUpdateDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricStreamEntry_LastUpdateDate})
-var sMetricStreamEntry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MetricStreamName, Type: smithy.ShapeTypeString, Ext: &eMetricStreamEntry_Name})
-var sMetricStreamEntry_FirehoseArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirehoseArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eMetricStreamEntry_FirehoseArn})
-var sMetricStreamEntry_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_MetricStreamState, Type: smithy.ShapeTypeString, Ext: &eMetricStreamEntry_State})
-var sMetricStreamEntry_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormat", ID: &iMetricStreamOutputFormat, Members: &mMetricStreamOutputFormat, Type: smithy.ShapeTypeEnum, Ext: &eMetricStreamEntry_OutputFormat})
-var sMetricStreamFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricStreamFilter, Members: &mMetricStreamFilter, Type: smithy.ShapeTypeStructure, Ext: &eMetricStreamFilter})
-var sMetricStreamFilter_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eMetricStreamFilter_Namespace})
-var sMetricStreamFilter_MetricNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricNames", ID: &i_MetricStreamFilterMetricNames, Members: &m_MetricStreamFilterMetricNames, Type: smithy.ShapeTypeList, Ext: &eMetricStreamFilter_MetricNames})
-var s_MetricStreamFilterMetricNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricStreamFilterMetricNames, Members: &m_MetricStreamFilterMetricNames, Type: smithy.ShapeTypeList, Ext: &e_MetricStreamFilterMetricNames})
-var s_MetricStreamFilterMetricNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_MetricStreamFilterMetricNames_member})
-var s_MetricStreamFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricStreamFilters, Members: &m_MetricStreamFilters, Type: smithy.ShapeTypeList, Ext: &e_MetricStreamFilters})
-var s_MetricStreamFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricStreamFilter, Members: &mMetricStreamFilter, Type: smithy.ShapeTypeStructure, Ext: &e_MetricStreamFilters_member})
-var s_MetricStreamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricStreamName, Type: smithy.ShapeTypeString, Ext: &e_MetricStreamName})
-var s_MetricStreamNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricStreamNames, Members: &m_MetricStreamNames, Type: smithy.ShapeTypeList, Ext: &e_MetricStreamNames})
-var s_MetricStreamNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MetricStreamName, Type: smithy.ShapeTypeString, Ext: &e_MetricStreamNames_member})
-var sMetricStreamOutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricStreamOutputFormat, Members: &mMetricStreamOutputFormat, Type: smithy.ShapeTypeEnum, Ext: &eMetricStreamOutputFormat})
-var sMetricStreamOutputFormat_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricStreamOutputFormat_JSON})
-var sMetricStreamOutputFormat_OPEN_TELEMETRY_0_7 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN_TELEMETRY_0_7", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricStreamOutputFormat_OPEN_TELEMETRY_0_7})
-var sMetricStreamOutputFormat_OPEN_TELEMETRY_1_0 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN_TELEMETRY_1_0", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricStreamOutputFormat_OPEN_TELEMETRY_1_0})
-var s_MetricStreamState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricStreamState, Type: smithy.ShapeTypeString, Ext: &e_MetricStreamState})
-var s_MetricStreamStatistic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricStreamStatistic, Type: smithy.ShapeTypeString, Ext: &e_MetricStreamStatistic})
-var s_MetricStreamStatisticsAdditionalStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricStreamStatisticsAdditionalStatistics, Members: &m_MetricStreamStatisticsAdditionalStatistics, Type: smithy.ShapeTypeList, Ext: &e_MetricStreamStatisticsAdditionalStatistics})
-var s_MetricStreamStatisticsAdditionalStatistics_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MetricStreamStatistic, Type: smithy.ShapeTypeString, Ext: &e_MetricStreamStatisticsAdditionalStatistics_member})
-var sMetricStreamStatisticsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricStreamStatisticsConfiguration, Members: &mMetricStreamStatisticsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMetricStreamStatisticsConfiguration})
-var sMetricStreamStatisticsConfiguration_IncludeMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeMetrics", ID: &i_MetricStreamStatisticsIncludeMetrics, Members: &m_MetricStreamStatisticsIncludeMetrics, Type: smithy.ShapeTypeList, Ext: &eMetricStreamStatisticsConfiguration_IncludeMetrics})
-var sMetricStreamStatisticsConfiguration_AdditionalStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalStatistics", ID: &i_MetricStreamStatisticsAdditionalStatistics, Members: &m_MetricStreamStatisticsAdditionalStatistics, Type: smithy.ShapeTypeList, Ext: &eMetricStreamStatisticsConfiguration_AdditionalStatistics})
-var s_MetricStreamStatisticsConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricStreamStatisticsConfigurations, Members: &m_MetricStreamStatisticsConfigurations, Type: smithy.ShapeTypeList, Ext: &e_MetricStreamStatisticsConfigurations})
-var s_MetricStreamStatisticsConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricStreamStatisticsConfiguration, Members: &mMetricStreamStatisticsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_MetricStreamStatisticsConfigurations_member})
-var s_MetricStreamStatisticsIncludeMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricStreamStatisticsIncludeMetrics, Members: &m_MetricStreamStatisticsIncludeMetrics, Type: smithy.ShapeTypeList, Ext: &e_MetricStreamStatisticsIncludeMetrics})
-var s_MetricStreamStatisticsIncludeMetrics_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricStreamStatisticsMetric, Members: &mMetricStreamStatisticsMetric, Type: smithy.ShapeTypeStructure, Ext: &e_MetricStreamStatisticsIncludeMetrics_member})
-var sMetricStreamStatisticsMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricStreamStatisticsMetric, Members: &mMetricStreamStatisticsMetric, Type: smithy.ShapeTypeStructure, Ext: &eMetricStreamStatisticsMetric})
-var sMetricStreamStatisticsMetric_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eMetricStreamStatisticsMetric_Namespace})
-var sMetricStreamStatisticsMetric_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eMetricStreamStatisticsMetric_MetricName})
-var s_MetricWidget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricWidget, Type: smithy.ShapeTypeString, Ext: &e_MetricWidget})
-var s_MetricWidgetImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricWidgetImage, Type: smithy.ShapeTypeBlob, Ext: &e_MetricWidgetImage})
-var sMissingRequiredParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMissingRequiredParameterException, Members: &mMissingRequiredParameterException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eMissingRequiredParameterException})
-var sMissingRequiredParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AwsQueryErrorMessage, Type: smithy.ShapeTypeString, Ext: &eMissingRequiredParameterException_message})
-var s_MuteTargetAlarmNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MuteTargetAlarmNameList, Members: &m_MuteTargetAlarmNameList, Type: smithy.ShapeTypeList, Ext: &e_MuteTargetAlarmNameList})
-var s_MuteTargetAlarmNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_MuteTargetAlarmNameList_member})
-var sMuteTargets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMuteTargets, Members: &mMuteTargets, Type: smithy.ShapeTypeStructure, Ext: &eMuteTargets})
-var sMuteTargets_AlarmNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmNames", ID: &i_MuteTargetAlarmNameList, Members: &m_MuteTargetAlarmNameList, Type: smithy.ShapeTypeList, Ext: &eMuteTargets_AlarmNames})
-var s_MuteType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MuteType, Type: smithy.ShapeTypeString, Ext: &e_MuteType})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &e_Namespace})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_OnlyStartEvaluatingAfterWarmUpPeriodEnds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OnlyStartEvaluatingAfterWarmUpPeriodEnds, Type: smithy.ShapeTypeBoolean, Ext: &e_OnlyStartEvaluatingAfterWarmUpPeriodEnds})
-var s_OTelEnrichmentMetricNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OTelEnrichmentMetricNameList, Members: &m_OTelEnrichmentMetricNameList, Type: smithy.ShapeTypeList, Ext: &e_OTelEnrichmentMetricNameList})
-var s_OTelEnrichmentMetricNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_OTelEnrichmentMetricNameList_member})
-var sOTelEnrichmentMetricSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOTelEnrichmentMetricSelector, Members: &mOTelEnrichmentMetricSelector, Type: smithy.ShapeTypeStructure, Ext: &eOTelEnrichmentMetricSelector})
-var sOTelEnrichmentMetricSelector_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eOTelEnrichmentMetricSelector_Namespace})
-var sOTelEnrichmentMetricSelector_MetricNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricNames", ID: &i_OTelEnrichmentMetricNameList, Members: &m_OTelEnrichmentMetricNameList, Type: smithy.ShapeTypeList, Ext: &eOTelEnrichmentMetricSelector_MetricNames})
-var s_OTelEnrichmentMetricSelectorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &e_OTelEnrichmentMetricSelectorList})
-var s_OTelEnrichmentMetricSelectorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOTelEnrichmentMetricSelector, Members: &mOTelEnrichmentMetricSelector, Type: smithy.ShapeTypeStructure, Ext: &e_OTelEnrichmentMetricSelectorList_member})
-var sOTelEnrichmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOTelEnrichmentStatus, Members: &mOTelEnrichmentStatus, Type: smithy.ShapeTypeEnum, Ext: &eOTelEnrichmentStatus})
-var sOTelEnrichmentStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOTelEnrichmentStatus_RUNNING})
-var sOTelEnrichmentStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOTelEnrichmentStatus_STOPPED})
-var s_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputFormat, Type: smithy.ShapeTypeString, Ext: &e_OutputFormat})
-var s_OwningAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OwningAccounts, Members: &m_OwningAccounts, Type: smithy.ShapeTypeList, Ext: &e_OwningAccounts})
-var s_OwningAccounts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_OwningAccounts_member})
-var sPartialFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartialFailure, Members: &mPartialFailure, Type: smithy.ShapeTypeStructure, Ext: &ePartialFailure})
-var sPartialFailure_FailureResource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureResource", ID: &i_FailureResource, Type: smithy.ShapeTypeString, Ext: &ePartialFailure_FailureResource})
-var sPartialFailure_ExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExceptionType", ID: &i_ExceptionType, Type: smithy.ShapeTypeString, Ext: &ePartialFailure_ExceptionType})
-var sPartialFailure_FailureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureCode", ID: &i_FailureCode, Type: smithy.ShapeTypeString, Ext: &ePartialFailure_FailureCode})
-var sPartialFailure_FailureDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureDescription", ID: &i_FailureDescription, Type: smithy.ShapeTypeString, Ext: &ePartialFailure_FailureDescription})
-var s_PendingPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PendingPeriod, Type: smithy.ShapeTypeInteger, Ext: &e_PendingPeriod})
-var s_Period = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Period, Type: smithy.ShapeTypeInteger, Ext: &e_Period})
-var s_PeriodicSpikes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PeriodicSpikes, Type: smithy.ShapeTypeBoolean, Ext: &e_PeriodicSpikes})
-var s_Query = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Query, Type: smithy.ShapeTypeString, Ext: &e_Query})
-var s_QueryResultsToAlarm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryResultsToAlarm, Type: smithy.ShapeTypeInteger, Ext: &e_QueryResultsToAlarm})
-var s_QueryResultsToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryResultsToEvaluate, Type: smithy.ShapeTypeInteger, Ext: &e_QueryResultsToEvaluate})
-var s_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &e_QueryString})
-var sQueryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryType, Members: &mQueryType, Type: smithy.ShapeTypeEnum, Ext: &eQueryType})
-var sQueryType_PROMQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROMQL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryType_PROMQL})
-var sQueryType_SQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryType_SQL})
-var sQueryType_METRIC_MATH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "METRIC_MATH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryType_METRIC_MATH})
-var sRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRange, Members: &mRange, Type: smithy.ShapeTypeStructure, Ext: &eRange})
-var sRange_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRange_StartTime})
-var sRange_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRange_EndTime})
-var sRecentlyActive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecentlyActive, Members: &mRecentlyActive, Type: smithy.ShapeTypeEnum, Ext: &eRecentlyActive})
-var sRecentlyActive_PT3H = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT3H", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecentlyActive_PT3H})
-var s_RecoveryPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPeriod, Type: smithy.ShapeTypeInteger, Ext: &e_RecoveryPeriod})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceConflict = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceConflict, Members: &mResourceConflict, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eResourceConflict})
-var sResourceConflict_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceConflict_message})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var s_ResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &e_ResourceList})
-var s_ResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceList_member})
-var sResourceMetricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceMetricsConfiguration, Members: &mResourceMetricsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResourceMetricsConfiguration})
-var sResourceMetricsConfiguration_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eResourceMetricsConfiguration_ResourceArn})
-var sResourceMetricsConfiguration_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceMetricsConfiguration_CreatedAt})
-var sResourceMetricsConfiguration_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceMetricsConfiguration_UpdatedAt})
-var sResourceMetricsConfiguration_MetricSelections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricSelections", ID: &i_ResourceMetricSelectionList, Members: &m_ResourceMetricSelectionList, Type: smithy.ShapeTypeList, Ext: &eResourceMetricsConfiguration_MetricSelections})
-var sResourceMetricSelection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceMetricSelection, Members: &mResourceMetricSelection, Type: smithy.ShapeTypeStructure, Ext: &eResourceMetricSelection})
-var sResourceMetricSelection_IncludeMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeMetrics", ID: &i_MetricNameList, Members: &m_MetricNameList, Type: smithy.ShapeTypeList, Ext: &eResourceMetricSelection_IncludeMetrics})
-var s_ResourceMetricSelectionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceMetricSelectionList, Members: &m_ResourceMetricSelectionList, Type: smithy.ShapeTypeList, Ext: &e_ResourceMetricSelectionList})
-var s_ResourceMetricSelectionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceMetricSelection, Members: &mResourceMetricSelection, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceMetricSelectionList_member})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sResourceNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFound, Members: &mResourceNotFound, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFound})
-var sResourceNotFound_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFound_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FaultDescription, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var s_ReturnData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReturnData, Type: smithy.ShapeTypeBoolean, Ext: &e_ReturnData})
-var sRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &eRule})
-var sRule_Schedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schedule", ID: &iSchedule, Members: &mSchedule, Type: smithy.ShapeTypeStructure, Ext: &eRule_Schedule})
-var sScanBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanBy, Members: &mScanBy, Type: smithy.ShapeTypeEnum, Ext: &eScanBy})
-var sScanBy_TIMESTAMP_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMESTAMP_DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanBy_TIMESTAMP_DESCENDING})
-var sScanBy_TIMESTAMP_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMESTAMP_ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanBy_TIMESTAMP_ASCENDING})
-var sSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchedule, Members: &mSchedule, Type: smithy.ShapeTypeStructure, Ext: &eSchedule})
-var sSchedule_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_Expression, Type: smithy.ShapeTypeString, Ext: &eSchedule_Expression})
-var sSchedule_Duration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Duration", ID: &i_Duration, Type: smithy.ShapeTypeString, Ext: &eSchedule_Duration})
-var sSchedule_Timezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timezone", ID: &i_Timezone, Type: smithy.ShapeTypeString, Ext: &eSchedule_Timezone})
-var sScheduleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleConfiguration, Members: &mScheduleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eScheduleConfiguration})
-var sScheduleConfiguration_ScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleExpression", ID: &i_ScheduleExpression, Type: smithy.ShapeTypeString, Ext: &eScheduleConfiguration_ScheduleExpression})
-var sScheduleConfiguration_StartTimeOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimeOffset", ID: &i_StartTimeOffset, Type: smithy.ShapeTypeLong, Ext: &eScheduleConfiguration_StartTimeOffset})
-var sScheduleConfiguration_EndTimeOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTimeOffset", ID: &i_EndTimeOffset, Type: smithy.ShapeTypeLong, Ext: &eScheduleConfiguration_EndTimeOffset})
-var sScheduledQueryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduledQueryConfiguration, Members: &mScheduledQueryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eScheduledQueryConfiguration})
-var sScheduledQueryConfiguration_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryString", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &eScheduledQueryConfiguration_QueryString})
-var sScheduledQueryConfiguration_LogGroupIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupIdentifiers", ID: &i_LogGroupIdentifiers, Members: &m_LogGroupIdentifiers, Type: smithy.ShapeTypeList, Ext: &eScheduledQueryConfiguration_LogGroupIdentifiers})
-var sScheduledQueryConfiguration_QueryARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eScheduledQueryConfiguration_QueryARN})
-var sScheduledQueryConfiguration_ScheduledQueryRoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledQueryRoleARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eScheduledQueryConfiguration_ScheduledQueryRoleARN})
-var sScheduledQueryConfiguration_ScheduleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleConfiguration", ID: &iScheduleConfiguration, Members: &mScheduleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eScheduledQueryConfiguration_ScheduleConfiguration})
-var sScheduledQueryConfiguration_AggregationExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AggregationExpression", ID: &i_AggregationExpression, Type: smithy.ShapeTypeString, Ext: &eScheduledQueryConfiguration_AggregationExpression})
-var sScheduledQueryConfiguration_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eScheduledQueryConfiguration_Tags})
-var s_ScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleExpression, Type: smithy.ShapeTypeString, Ext: &e_ScheduleExpression})
-var sSingleMetricAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSingleMetricAnomalyDetector, Members: &mSingleMetricAnomalyDetector, Type: smithy.ShapeTypeStructure, Ext: &eSingleMetricAnomalyDetector})
-var sSingleMetricAnomalyDetector_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eSingleMetricAnomalyDetector_AccountId})
-var sSingleMetricAnomalyDetector_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eSingleMetricAnomalyDetector_Namespace})
-var sSingleMetricAnomalyDetector_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eSingleMetricAnomalyDetector_MetricName})
-var sSingleMetricAnomalyDetector_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eSingleMetricAnomalyDetector_Dimensions})
-var sSingleMetricAnomalyDetector_Stat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stat", ID: &i_AnomalyDetectorMetricStat, Type: smithy.ShapeTypeString, Ext: &eSingleMetricAnomalyDetector_Stat})
-var s_Size = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Size, Type: smithy.ShapeTypeLong, Ext: &e_Size})
-var sSlidingWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlidingWindow, Type: smithy.ShapeTypeStructure, Ext: &eSlidingWindow})
-var sStandardUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &eStandardUnit})
-var sStandardUnit_Seconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Seconds", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Seconds})
-var sStandardUnit_Microseconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Microseconds", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Microseconds})
-var sStandardUnit_Milliseconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Milliseconds", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Milliseconds})
-var sStandardUnit_Bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bytes", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Bytes})
-var sStandardUnit_Kilobytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kilobytes", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Kilobytes})
-var sStandardUnit_Megabytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Megabytes", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Megabytes})
-var sStandardUnit_Gigabytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gigabytes", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Gigabytes})
-var sStandardUnit_Terabytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Terabytes", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Terabytes})
-var sStandardUnit_Bits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bits", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Bits})
-var sStandardUnit_Kilobits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kilobits", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Kilobits})
-var sStandardUnit_Megabits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Megabits", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Megabits})
-var sStandardUnit_Gigabits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gigabits", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Gigabits})
-var sStandardUnit_Terabits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Terabits", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Terabits})
-var sStandardUnit_Percent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Percent", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Percent})
-var sStandardUnit_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Count})
-var sStandardUnit_Bytes_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bytes_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Bytes_Second})
-var sStandardUnit_Kilobytes_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kilobytes_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Kilobytes_Second})
-var sStandardUnit_Megabytes_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Megabytes_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Megabytes_Second})
-var sStandardUnit_Gigabytes_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gigabytes_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Gigabytes_Second})
-var sStandardUnit_Terabytes_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Terabytes_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Terabytes_Second})
-var sStandardUnit_Bits_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bits_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Bits_Second})
-var sStandardUnit_Kilobits_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Kilobits_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Kilobits_Second})
-var sStandardUnit_Megabits_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Megabits_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Megabits_Second})
-var sStandardUnit_Gigabits_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gigabits_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Gigabits_Second})
-var sStandardUnit_Terabits_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Terabits_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Terabits_Second})
-var sStandardUnit_Count_Second = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count_Second", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_Count_Second})
-var sStandardUnit_None = smithy.NewStaticSchema(smithy.StaticSchema{Member: "None", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_None})
-var s_StartTimeOffset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartTimeOffset, Type: smithy.ShapeTypeLong, Ext: &e_StartTimeOffset})
-var s_Stat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Stat, Type: smithy.ShapeTypeString, Ext: &e_Stat})
-var s_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StateReason, Type: smithy.ShapeTypeString, Ext: &e_StateReason})
-var s_StateReasonData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StateReasonData, Type: smithy.ShapeTypeString, Ext: &e_StateReasonData})
-var sStateValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStateValue, Members: &mStateValue, Type: smithy.ShapeTypeEnum, Ext: &eStateValue})
-var sStateValue_OK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStateValue_OK})
-var sStateValue_ALARM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALARM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStateValue_ALARM})
-var sStateValue_INSUFFICIENT_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStateValue_INSUFFICIENT_DATA})
-var sStatistic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatistic, Members: &mStatistic, Type: smithy.ShapeTypeEnum, Ext: &eStatistic})
-var sStatistic_SampleCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleCount", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatistic_SampleCount})
-var sStatistic_Average = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Average", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatistic_Average})
-var sStatistic_Sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sum", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatistic_Sum})
-var sStatistic_Minimum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Minimum", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatistic_Minimum})
-var sStatistic_Maximum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Maximum", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatistic_Maximum})
-var s_Statistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Statistics, Members: &m_Statistics, Type: smithy.ShapeTypeList, Ext: &e_Statistics})
-var s_Statistics_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStatistic, Members: &mStatistic, Type: smithy.ShapeTypeEnum, Ext: &e_Statistics_member})
-var sStatisticSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatisticSet, Members: &mStatisticSet, Type: smithy.ShapeTypeStructure, Ext: &eStatisticSet})
-var sStatisticSet_SampleCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleCount", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_SampleCount})
-var sStatisticSet_Sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sum", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_Sum})
-var sStatisticSet_Minimum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Minimum", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_Minimum})
-var sStatisticSet_Maximum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Maximum", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_Maximum})
-var sStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatusCode, Members: &mStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eStatusCode})
-var sStatusCode_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_COMPLETE})
-var sStatusCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_INTERNAL_ERROR})
-var sStatusCode_PARTIAL_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTIAL_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_PARTIAL_DATA})
-var sStatusCode_FORBIDDEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORBIDDEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_FORBIDDEN})
-var s_StorageResolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StorageResolution, Type: smithy.ShapeTypeInteger, Ext: &e_StorageResolution})
-var s_StrictEntityValidation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StrictEntityValidation, Type: smithy.ShapeTypeBoolean, Ext: &e_StrictEntityValidation})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_SuppressorPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuppressorPeriod, Type: smithy.ShapeTypeInteger, Ext: &e_SuppressorPeriod})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TemplateName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &e_TemplateName})
-var s_Threshold = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Threshold, Type: smithy.ShapeTypeDouble, Ext: &e_Threshold})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_Timestamps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamps, Members: &m_Timestamps, Type: smithy.ShapeTypeList, Ext: &e_Timestamps})
-var s_Timestamps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamps_member})
-var s_Timezone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timezone, Type: smithy.ShapeTypeString, Ext: &e_Timezone})
-var s_TreatMissingData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TreatMissingData, Type: smithy.ShapeTypeString, Ext: &e_TreatMissingData})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ValidationExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_ValidationExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionMessage})
-var s_Values = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Values, Members: &m_Values, Type: smithy.ShapeTypeList, Ext: &e_Values})
-var s_Values_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DatapointValue, Type: smithy.ShapeTypeDouble, Ext: &e_Values_member})
-var sWallClockWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWallClockWindow, Members: &mWallClockWindow, Type: smithy.ShapeTypeStructure, Ext: &eWallClockWindow})
-var sWallClockWindow_Timezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timezone", ID: &i_Timezone, Type: smithy.ShapeTypeString, Ext: &eWallClockWindow_Timezone})
-var sWarmUpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWarmUpConfiguration, Members: &mWarmUpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWarmUpConfiguration})
-var sWarmUpConfiguration_WarmUpPeriodDurationInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WarmUpPeriodDurationInMinutes", ID: &i_WarmUpPeriodDurationInMinutes, Type: smithy.ShapeTypeInteger, Ext: &eWarmUpConfiguration_WarmUpPeriodDurationInMinutes})
-var sWarmUpConfiguration_OnlyStartEvaluatingAfterWarmUpPeriodEnds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OnlyStartEvaluatingAfterWarmUpPeriodEnds", ID: &i_OnlyStartEvaluatingAfterWarmUpPeriodEnds, Type: smithy.ShapeTypeBoolean, Ext: &eWarmUpConfiguration_OnlyStartEvaluatingAfterWarmUpPeriodEnds})
-var s_WarmUpPeriodDurationInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WarmUpPeriodDurationInMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_WarmUpPeriodDurationInMinutes})
-var sAssociateDatasetKmsKeyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDatasetKmsKeyInput, Members: &mAssociateDatasetKmsKeyInput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDatasetKmsKeyInput})
-var sAssociateDatasetKmsKeyInput_DatasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetIdentifier", ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eAssociateDatasetKmsKeyInput_DatasetIdentifier})
-var sAssociateDatasetKmsKeyInput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eAssociateDatasetKmsKeyInput_KmsKeyArn})
-var sAssociateDatasetKmsKeyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDatasetKmsKeyOutput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDatasetKmsKeyOutput})
-var sCreateResourceMetricsConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceMetricsConfigurationInput, Members: &mCreateResourceMetricsConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateResourceMetricsConfigurationInput})
-var sCreateResourceMetricsConfigurationInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateResourceMetricsConfigurationInput_ResourceArn})
-var sCreateResourceMetricsConfigurationInput_MetricSelections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricSelections", ID: &i_ResourceMetricSelectionList, Members: &m_ResourceMetricSelectionList, Type: smithy.ShapeTypeList, Ext: &eCreateResourceMetricsConfigurationInput_MetricSelections})
-var sCreateResourceMetricsConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceMetricsConfigurationOutput, Members: &mCreateResourceMetricsConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateResourceMetricsConfigurationOutput})
-var sCreateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceMetricsConfiguration", ID: &iResourceMetricsConfiguration, Members: &mResourceMetricsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration})
-var sDeleteAlarmMuteRuleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAlarmMuteRuleInput, Members: &mDeleteAlarmMuteRuleInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAlarmMuteRuleInput})
-var sDeleteAlarmMuteRuleInput_AlarmMuteRuleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmMuteRuleName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDeleteAlarmMuteRuleInput_AlarmMuteRuleName})
-var sDeleteAlarmsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAlarmsInput, Members: &mDeleteAlarmsInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAlarmsInput})
-var sDeleteAlarmsInput_AlarmNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmNames", ID: &i_AlarmNames, Members: &m_AlarmNames, Type: smithy.ShapeTypeList, Ext: &eDeleteAlarmsInput_AlarmNames})
-var sDeleteAnomalyDetectorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAnomalyDetectorInput, Members: &mDeleteAnomalyDetectorInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAnomalyDetectorInput})
-var sDeleteAnomalyDetectorInput_AnomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyDetectorId", ID: &i_AnomalyDetectorId, Type: smithy.ShapeTypeString, Ext: &eDeleteAnomalyDetectorInput_AnomalyDetectorId})
-var sDeleteAnomalyDetectorInput_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eDeleteAnomalyDetectorInput_Namespace})
-var sDeleteAnomalyDetectorInput_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eDeleteAnomalyDetectorInput_MetricName})
-var sDeleteAnomalyDetectorInput_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eDeleteAnomalyDetectorInput_Dimensions})
-var sDeleteAnomalyDetectorInput_Stat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stat", ID: &i_AnomalyDetectorMetricStat, Type: smithy.ShapeTypeString, Ext: &eDeleteAnomalyDetectorInput_Stat})
-var sDeleteAnomalyDetectorInput_SingleMetricAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SingleMetricAnomalyDetector", ID: &iSingleMetricAnomalyDetector, Members: &mSingleMetricAnomalyDetector, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAnomalyDetectorInput_SingleMetricAnomalyDetector})
-var sDeleteAnomalyDetectorInput_MetricMathAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricMathAnomalyDetector", ID: &iMetricMathAnomalyDetector, Members: &mMetricMathAnomalyDetector, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAnomalyDetectorInput_MetricMathAnomalyDetector})
-var sDeleteAnomalyDetectorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAnomalyDetectorOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAnomalyDetectorOutput})
-var sDeleteDashboardsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDashboardsInput, Members: &mDeleteDashboardsInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDashboardsInput})
-var sDeleteDashboardsInput_DashboardNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardNames", ID: &i_DashboardNames, Members: &m_DashboardNames, Type: smithy.ShapeTypeList, Ext: &eDeleteDashboardsInput_DashboardNames})
-var sDeleteDashboardsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDashboardsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDashboardsOutput})
-var sDeleteInsightRulesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInsightRulesInput, Members: &mDeleteInsightRulesInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInsightRulesInput})
-var sDeleteInsightRulesInput_RuleNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleNames", ID: &i_InsightRuleNames, Members: &m_InsightRuleNames, Type: smithy.ShapeTypeList, Ext: &eDeleteInsightRulesInput_RuleNames})
-var sDeleteInsightRulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInsightRulesOutput, Members: &mDeleteInsightRulesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInsightRulesOutput})
-var sDeleteInsightRulesOutput_Failures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failures", ID: &i_BatchFailures, Members: &m_BatchFailures, Type: smithy.ShapeTypeList, Ext: &eDeleteInsightRulesOutput_Failures})
-var sDeleteMetricDataQueryDefinitionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricDataQueryDefinitionInput, Members: &mDeleteMetricDataQueryDefinitionInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMetricDataQueryDefinitionInput})
-var sDeleteMetricDataQueryDefinitionInput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_DefinitionId, Type: smithy.ShapeTypeString, Ext: &eDeleteMetricDataQueryDefinitionInput_Id})
-var sDeleteMetricDataQueryDefinitionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricDataQueryDefinitionOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMetricDataQueryDefinitionOutput})
-var sDeleteMetricStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricStreamInput, Members: &mDeleteMetricStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMetricStreamInput})
-var sDeleteMetricStreamInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MetricStreamName, Type: smithy.ShapeTypeString, Ext: &eDeleteMetricStreamInput_Name})
-var sDeleteMetricStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMetricStreamOutput})
-var sDeleteResourceMetricsConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceMetricsConfigurationInput, Members: &mDeleteResourceMetricsConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourceMetricsConfigurationInput})
-var sDeleteResourceMetricsConfigurationInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteResourceMetricsConfigurationInput_ResourceArn})
-var sDeleteResourceMetricsConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceMetricsConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourceMetricsConfigurationOutput})
-var sDescribeAlarmContributorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmContributorsInput, Members: &mDescribeAlarmContributorsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlarmContributorsInput})
-var sDescribeAlarmContributorsInput_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmContributorsInput_AlarmName})
-var sDescribeAlarmContributorsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmContributorsInput_NextToken})
-var sDescribeAlarmContributorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmContributorsOutput, Members: &mDescribeAlarmContributorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlarmContributorsOutput})
-var sDescribeAlarmContributorsOutput_AlarmContributors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmContributors", ID: &i_AlarmContributors, Members: &m_AlarmContributors, Type: smithy.ShapeTypeList, Ext: &eDescribeAlarmContributorsOutput_AlarmContributors})
-var sDescribeAlarmContributorsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmContributorsOutput_NextToken})
-var sDescribeAlarmHistoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmHistoryInput, Members: &mDescribeAlarmHistoryInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlarmHistoryInput})
-var sDescribeAlarmHistoryInput_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmHistoryInput_AlarmName})
-var sDescribeAlarmHistoryInput_AlarmContributorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmContributorId", ID: &i_ContributorId, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmHistoryInput_AlarmContributorId})
-var sDescribeAlarmHistoryInput_AlarmTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmTypes", ID: &i_AlarmTypes, Members: &m_AlarmTypes, Type: smithy.ShapeTypeList, Ext: &eDescribeAlarmHistoryInput_AlarmTypes})
-var sDescribeAlarmHistoryInput_HistoryItemType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HistoryItemType", ID: &iHistoryItemType, Members: &mHistoryItemType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeAlarmHistoryInput_HistoryItemType})
-var sDescribeAlarmHistoryInput_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeAlarmHistoryInput_StartDate})
-var sDescribeAlarmHistoryInput_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeAlarmHistoryInput_EndDate})
-var sDescribeAlarmHistoryInput_MaxRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxRecords", ID: &i_MaxRecords, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAlarmHistoryInput_MaxRecords})
-var sDescribeAlarmHistoryInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmHistoryInput_NextToken})
-var sDescribeAlarmHistoryInput_ScanBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScanBy", ID: &iScanBy, Members: &mScanBy, Type: smithy.ShapeTypeEnum, Ext: &eDescribeAlarmHistoryInput_ScanBy})
-var sDescribeAlarmHistoryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmHistoryOutput, Members: &mDescribeAlarmHistoryOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlarmHistoryOutput})
-var sDescribeAlarmHistoryOutput_AlarmHistoryItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmHistoryItems", ID: &i_AlarmHistoryItems, Members: &m_AlarmHistoryItems, Type: smithy.ShapeTypeList, Ext: &eDescribeAlarmHistoryOutput_AlarmHistoryItems})
-var sDescribeAlarmHistoryOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmHistoryOutput_NextToken})
-var sDescribeAlarmsForMetricInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmsForMetricInput, Members: &mDescribeAlarmsForMetricInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlarmsForMetricInput})
-var sDescribeAlarmsForMetricInput_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmsForMetricInput_MetricName})
-var sDescribeAlarmsForMetricInput_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmsForMetricInput_Namespace})
-var sDescribeAlarmsForMetricInput_Statistic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistic", ID: &iStatistic, Members: &mStatistic, Type: smithy.ShapeTypeEnum, Ext: &eDescribeAlarmsForMetricInput_Statistic})
-var sDescribeAlarmsForMetricInput_ExtendedStatistic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedStatistic", ID: &i_ExtendedStatistic, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmsForMetricInput_ExtendedStatistic})
-var sDescribeAlarmsForMetricInput_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eDescribeAlarmsForMetricInput_Dimensions})
-var sDescribeAlarmsForMetricInput_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &i_Period, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAlarmsForMetricInput_Period})
-var sDescribeAlarmsForMetricInput_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &eDescribeAlarmsForMetricInput_Unit})
-var sDescribeAlarmsForMetricOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmsForMetricOutput, Members: &mDescribeAlarmsForMetricOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlarmsForMetricOutput})
-var sDescribeAlarmsForMetricOutput_MetricAlarms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricAlarms", ID: &i_MetricAlarms, Members: &m_MetricAlarms, Type: smithy.ShapeTypeList, Ext: &eDescribeAlarmsForMetricOutput_MetricAlarms})
-var sDescribeAlarmsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmsInput, Members: &mDescribeAlarmsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlarmsInput})
-var sDescribeAlarmsInput_AlarmNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmNames", ID: &i_AlarmNames, Members: &m_AlarmNames, Type: smithy.ShapeTypeList, Ext: &eDescribeAlarmsInput_AlarmNames})
-var sDescribeAlarmsInput_AlarmNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmNamePrefix", ID: &i_AlarmNamePrefix, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmsInput_AlarmNamePrefix})
-var sDescribeAlarmsInput_AlarmTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmTypes", ID: &i_AlarmTypes, Members: &m_AlarmTypes, Type: smithy.ShapeTypeList, Ext: &eDescribeAlarmsInput_AlarmTypes})
-var sDescribeAlarmsInput_ChildrenOfAlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildrenOfAlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmsInput_ChildrenOfAlarmName})
-var sDescribeAlarmsInput_ParentsOfAlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentsOfAlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmsInput_ParentsOfAlarmName})
-var sDescribeAlarmsInput_StateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateValue", ID: &iStateValue, Members: &mStateValue, Type: smithy.ShapeTypeEnum, Ext: &eDescribeAlarmsInput_StateValue})
-var sDescribeAlarmsInput_ActionPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionPrefix", ID: &i_ActionPrefix, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmsInput_ActionPrefix})
-var sDescribeAlarmsInput_MaxRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxRecords", ID: &i_MaxRecords, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAlarmsInput_MaxRecords})
-var sDescribeAlarmsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmsInput_NextToken})
-var sDescribeAlarmsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlarmsOutput, Members: &mDescribeAlarmsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlarmsOutput})
-var sDescribeAlarmsOutput_CompositeAlarms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompositeAlarms", ID: &i_CompositeAlarms, Members: &m_CompositeAlarms, Type: smithy.ShapeTypeList, Ext: &eDescribeAlarmsOutput_CompositeAlarms})
-var sDescribeAlarmsOutput_MetricAlarms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricAlarms", ID: &i_MetricAlarms, Members: &m_MetricAlarms, Type: smithy.ShapeTypeList, Ext: &eDescribeAlarmsOutput_MetricAlarms})
-var sDescribeAlarmsOutput_LogAlarms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogAlarms", ID: &i_LogAlarms, Members: &m_LogAlarms, Type: smithy.ShapeTypeList, Ext: &eDescribeAlarmsOutput_LogAlarms})
-var sDescribeAlarmsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAlarmsOutput_NextToken})
-var sDescribeAnomalyDetectorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnomalyDetectorsInput, Members: &mDescribeAnomalyDetectorsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnomalyDetectorsInput})
-var sDescribeAnomalyDetectorsInput_AnomalyDetectorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyDetectorIds", ID: &i_AnomalyDetectorIds, Members: &m_AnomalyDetectorIds, Type: smithy.ShapeTypeList, Ext: &eDescribeAnomalyDetectorsInput_AnomalyDetectorIds})
-var sDescribeAnomalyDetectorsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAnomalyDetectorsInput_NextToken})
-var sDescribeAnomalyDetectorsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxReturnedResultsCount, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAnomalyDetectorsInput_MaxResults})
-var sDescribeAnomalyDetectorsInput_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eDescribeAnomalyDetectorsInput_Namespace})
-var sDescribeAnomalyDetectorsInput_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eDescribeAnomalyDetectorsInput_MetricName})
-var sDescribeAnomalyDetectorsInput_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eDescribeAnomalyDetectorsInput_Dimensions})
-var sDescribeAnomalyDetectorsInput_AnomalyDetectorTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyDetectorTypes", ID: &i_AnomalyDetectorTypes, Members: &m_AnomalyDetectorTypes, Type: smithy.ShapeTypeList, Ext: &eDescribeAnomalyDetectorsInput_AnomalyDetectorTypes})
-var sDescribeAnomalyDetectorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnomalyDetectorsOutput, Members: &mDescribeAnomalyDetectorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnomalyDetectorsOutput})
-var sDescribeAnomalyDetectorsOutput_AnomalyDetectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyDetectors", ID: &i_AnomalyDetectors, Members: &m_AnomalyDetectors, Type: smithy.ShapeTypeList, Ext: &eDescribeAnomalyDetectorsOutput_AnomalyDetectors})
-var sDescribeAnomalyDetectorsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAnomalyDetectorsOutput_NextToken})
-var sDescribeInsightRulesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInsightRulesInput, Members: &mDescribeInsightRulesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInsightRulesInput})
-var sDescribeInsightRulesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeInsightRulesInput_NextToken})
-var sDescribeInsightRulesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_InsightRuleMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeInsightRulesInput_MaxResults})
-var sDescribeInsightRulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInsightRulesOutput, Members: &mDescribeInsightRulesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInsightRulesOutput})
-var sDescribeInsightRulesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeInsightRulesOutput_NextToken})
-var sDescribeInsightRulesOutput_InsightRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightRules", ID: &i_InsightRules, Members: &m_InsightRules, Type: smithy.ShapeTypeList, Ext: &eDescribeInsightRulesOutput_InsightRules})
-var sDisableAlarmActionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableAlarmActionsInput, Members: &mDisableAlarmActionsInput, Type: smithy.ShapeTypeStructure, Ext: &eDisableAlarmActionsInput})
-var sDisableAlarmActionsInput_AlarmNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmNames", ID: &i_AlarmNames, Members: &m_AlarmNames, Type: smithy.ShapeTypeList, Ext: &eDisableAlarmActionsInput_AlarmNames})
-var sDisableInsightRulesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableInsightRulesInput, Members: &mDisableInsightRulesInput, Type: smithy.ShapeTypeStructure, Ext: &eDisableInsightRulesInput})
-var sDisableInsightRulesInput_RuleNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleNames", ID: &i_InsightRuleNames, Members: &m_InsightRuleNames, Type: smithy.ShapeTypeList, Ext: &eDisableInsightRulesInput_RuleNames})
-var sDisableInsightRulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableInsightRulesOutput, Members: &mDisableInsightRulesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDisableInsightRulesOutput})
-var sDisableInsightRulesOutput_Failures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failures", ID: &i_BatchFailures, Members: &m_BatchFailures, Type: smithy.ShapeTypeList, Ext: &eDisableInsightRulesOutput_Failures})
-var sDisassociateDatasetKmsKeyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDatasetKmsKeyInput, Members: &mDisassociateDatasetKmsKeyInput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateDatasetKmsKeyInput})
-var sDisassociateDatasetKmsKeyInput_DatasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetIdentifier", ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisassociateDatasetKmsKeyInput_DatasetIdentifier})
-var sDisassociateDatasetKmsKeyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDatasetKmsKeyOutput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateDatasetKmsKeyOutput})
-var sEnableAlarmActionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableAlarmActionsInput, Members: &mEnableAlarmActionsInput, Type: smithy.ShapeTypeStructure, Ext: &eEnableAlarmActionsInput})
-var sEnableAlarmActionsInput_AlarmNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmNames", ID: &i_AlarmNames, Members: &m_AlarmNames, Type: smithy.ShapeTypeList, Ext: &eEnableAlarmActionsInput_AlarmNames})
-var sEnableInsightRulesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableInsightRulesInput, Members: &mEnableInsightRulesInput, Type: smithy.ShapeTypeStructure, Ext: &eEnableInsightRulesInput})
-var sEnableInsightRulesInput_RuleNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleNames", ID: &i_InsightRuleNames, Members: &m_InsightRuleNames, Type: smithy.ShapeTypeList, Ext: &eEnableInsightRulesInput_RuleNames})
-var sEnableInsightRulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableInsightRulesOutput, Members: &mEnableInsightRulesOutput, Type: smithy.ShapeTypeStructure, Ext: &eEnableInsightRulesOutput})
-var sEnableInsightRulesOutput_Failures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failures", ID: &i_BatchFailures, Members: &m_BatchFailures, Type: smithy.ShapeTypeList, Ext: &eEnableInsightRulesOutput_Failures})
-var sGetAlarmMuteRuleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAlarmMuteRuleInput, Members: &mGetAlarmMuteRuleInput, Type: smithy.ShapeTypeStructure, Ext: &eGetAlarmMuteRuleInput})
-var sGetAlarmMuteRuleInput_AlarmMuteRuleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmMuteRuleName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGetAlarmMuteRuleInput_AlarmMuteRuleName})
-var sGetAlarmMuteRuleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAlarmMuteRuleOutput, Members: &mGetAlarmMuteRuleOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetAlarmMuteRuleOutput})
-var sGetAlarmMuteRuleOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGetAlarmMuteRuleOutput_Name})
-var sGetAlarmMuteRuleOutput_AlarmMuteRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmMuteRuleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetAlarmMuteRuleOutput_AlarmMuteRuleArn})
-var sGetAlarmMuteRuleOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AlarmDescription, Type: smithy.ShapeTypeString, Ext: &eGetAlarmMuteRuleOutput_Description})
-var sGetAlarmMuteRuleOutput_Rule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rule", ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &eGetAlarmMuteRuleOutput_Rule})
-var sGetAlarmMuteRuleOutput_MuteTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MuteTargets", ID: &iMuteTargets, Members: &mMuteTargets, Type: smithy.ShapeTypeStructure, Ext: &eGetAlarmMuteRuleOutput_MuteTargets})
-var sGetAlarmMuteRuleOutput_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAlarmMuteRuleOutput_StartDate})
-var sGetAlarmMuteRuleOutput_ExpireDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpireDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAlarmMuteRuleOutput_ExpireDate})
-var sGetAlarmMuteRuleOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAlarmMuteRuleStatus, Members: &mAlarmMuteRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetAlarmMuteRuleOutput_Status})
-var sGetAlarmMuteRuleOutput_LastUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAlarmMuteRuleOutput_LastUpdatedTimestamp})
-var sGetAlarmMuteRuleOutput_MuteType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MuteType", ID: &i_MuteType, Type: smithy.ShapeTypeString, Ext: &eGetAlarmMuteRuleOutput_MuteType})
-var sGetDashboardInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDashboardInput, Members: &mGetDashboardInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDashboardInput})
-var sGetDashboardInput_DashboardName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardName", ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &eGetDashboardInput_DashboardName})
-var sGetDashboardOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDashboardOutput, Members: &mGetDashboardOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDashboardOutput})
-var sGetDashboardOutput_DashboardArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardArn", ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &eGetDashboardOutput_DashboardArn})
-var sGetDashboardOutput_DashboardBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardBody", ID: &i_DashboardBody, Type: smithy.ShapeTypeString, Ext: &eGetDashboardOutput_DashboardBody})
-var sGetDashboardOutput_DashboardName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardName", ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &eGetDashboardOutput_DashboardName})
-var sGetDatasetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDatasetInput, Members: &mGetDatasetInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDatasetInput})
-var sGetDatasetInput_DatasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetIdentifier", ID: &i_DatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetDatasetInput_DatasetIdentifier})
-var sGetDatasetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDatasetOutput, Members: &mGetDatasetOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDatasetOutput})
-var sGetDatasetOutput_DatasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetId", ID: &i_DatasetId, Type: smithy.ShapeTypeString, Ext: &eGetDatasetOutput_DatasetId})
-var sGetDatasetOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eGetDatasetOutput_Arn})
-var sGetDatasetOutput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetDatasetOutput_KmsKeyArn})
-var sGetInsightRuleReportInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInsightRuleReportInput, Members: &mGetInsightRuleReportInput, Type: smithy.ShapeTypeStructure, Ext: &eGetInsightRuleReportInput})
-var sGetInsightRuleReportInput_RuleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleName", ID: &i_InsightRuleName, Type: smithy.ShapeTypeString, Ext: &eGetInsightRuleReportInput_RuleName})
-var sGetInsightRuleReportInput_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetInsightRuleReportInput_StartTime})
-var sGetInsightRuleReportInput_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetInsightRuleReportInput_EndTime})
-var sGetInsightRuleReportInput_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &i_Period, Type: smithy.ShapeTypeInteger, Ext: &eGetInsightRuleReportInput_Period})
-var sGetInsightRuleReportInput_MaxContributorCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxContributorCount", ID: &i_InsightRuleUnboundInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetInsightRuleReportInput_MaxContributorCount})
-var sGetInsightRuleReportInput_Metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metrics", ID: &i_InsightRuleMetricList, Members: &m_InsightRuleMetricList, Type: smithy.ShapeTypeList, Ext: &eGetInsightRuleReportInput_Metrics})
-var sGetInsightRuleReportInput_OrderBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrderBy", ID: &i_InsightRuleOrderBy, Type: smithy.ShapeTypeString, Ext: &eGetInsightRuleReportInput_OrderBy})
-var sGetInsightRuleReportOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInsightRuleReportOutput, Members: &mGetInsightRuleReportOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetInsightRuleReportOutput})
-var sGetInsightRuleReportOutput_KeyLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyLabels", ID: &i_InsightRuleContributorKeyLabels, Members: &m_InsightRuleContributorKeyLabels, Type: smithy.ShapeTypeList, Ext: &eGetInsightRuleReportOutput_KeyLabels})
-var sGetInsightRuleReportOutput_AggregationStatistic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AggregationStatistic", ID: &i_InsightRuleAggregationStatistic, Type: smithy.ShapeTypeString, Ext: &eGetInsightRuleReportOutput_AggregationStatistic})
-var sGetInsightRuleReportOutput_AggregateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AggregateValue", ID: &i_InsightRuleUnboundDouble, Type: smithy.ShapeTypeDouble, Ext: &eGetInsightRuleReportOutput_AggregateValue})
-var sGetInsightRuleReportOutput_ApproximateUniqueCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApproximateUniqueCount", ID: &i_InsightRuleUnboundLong, Type: smithy.ShapeTypeLong, Ext: &eGetInsightRuleReportOutput_ApproximateUniqueCount})
-var sGetInsightRuleReportOutput_Contributors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contributors", ID: &i_InsightRuleContributors, Members: &m_InsightRuleContributors, Type: smithy.ShapeTypeList, Ext: &eGetInsightRuleReportOutput_Contributors})
-var sGetInsightRuleReportOutput_MetricDatapoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDatapoints", ID: &i_InsightRuleMetricDatapoints, Members: &m_InsightRuleMetricDatapoints, Type: smithy.ShapeTypeList, Ext: &eGetInsightRuleReportOutput_MetricDatapoints})
-var sGetMetricDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricDataInput, Members: &mGetMetricDataInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricDataInput})
-var sGetMetricDataInput_MetricDataQueries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDataQueries", ID: &i_MetricDataQueries, Members: &m_MetricDataQueries, Type: smithy.ShapeTypeList, Ext: &eGetMetricDataInput_MetricDataQueries})
-var sGetMetricDataInput_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricDataInput_StartTime})
-var sGetMetricDataInput_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricDataInput_EndTime})
-var sGetMetricDataInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetMetricDataInput_NextToken})
-var sGetMetricDataInput_ScanBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScanBy", ID: &iScanBy, Members: &mScanBy, Type: smithy.ShapeTypeEnum, Ext: &eGetMetricDataInput_ScanBy})
-var sGetMetricDataInput_MaxDatapoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxDatapoints", ID: &i_GetMetricDataMaxDatapoints, Type: smithy.ShapeTypeInteger, Ext: &eGetMetricDataInput_MaxDatapoints})
-var sGetMetricDataInput_LabelOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelOptions", ID: &iLabelOptions, Members: &mLabelOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricDataInput_LabelOptions})
-var sGetMetricDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricDataOutput, Members: &mGetMetricDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricDataOutput})
-var sGetMetricDataOutput_MetricDataResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDataResults", ID: &i_MetricDataResults, Members: &m_MetricDataResults, Type: smithy.ShapeTypeList, Ext: &eGetMetricDataOutput_MetricDataResults})
-var sGetMetricDataOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetMetricDataOutput_NextToken})
-var sGetMetricDataOutput_Messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Messages", ID: &i_MetricDataResultMessages, Members: &m_MetricDataResultMessages, Type: smithy.ShapeTypeList, Ext: &eGetMetricDataOutput_Messages})
-var sGetMetricDataQueryDefinitionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricDataQueryDefinitionInput, Members: &mGetMetricDataQueryDefinitionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricDataQueryDefinitionInput})
-var sGetMetricDataQueryDefinitionInput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_DefinitionId, Type: smithy.ShapeTypeString, Ext: &eGetMetricDataQueryDefinitionInput_Id})
-var sGetMetricDataQueryDefinitionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricDataQueryDefinitionOutput, Members: &mGetMetricDataQueryDefinitionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricDataQueryDefinitionOutput})
-var sGetMetricDataQueryDefinitionOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_DefinitionId, Type: smithy.ShapeTypeString, Ext: &eGetMetricDataQueryDefinitionOutput_Id})
-var sGetMetricDataQueryDefinitionOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eGetMetricDataQueryDefinitionOutput_Arn})
-var sGetMetricDataQueryDefinitionOutput_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_DefinitionPath, Type: smithy.ShapeTypeString, Ext: &eGetMetricDataQueryDefinitionOutput_Path})
-var sGetMetricDataQueryDefinitionOutput_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_MetricExpressionString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetMetricDataQueryDefinitionOutput_Expression})
-var sGetMetricDataQueryDefinitionOutput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iQueryType, Members: &mQueryType, Type: smithy.ShapeTypeEnum, Ext: &eGetMetricDataQueryDefinitionOutput_Type})
-var sGetMetricDataQueryDefinitionOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricDataQueryDefinitionOutput_CreatedAt})
-var sGetMetricDataQueryDefinitionOutput_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricDataQueryDefinitionOutput_UpdatedAt})
-var sGetMetricStatisticsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricStatisticsInput, Members: &mGetMetricStatisticsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricStatisticsInput})
-var sGetMetricStatisticsInput_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eGetMetricStatisticsInput_Namespace})
-var sGetMetricStatisticsInput_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eGetMetricStatisticsInput_MetricName})
-var sGetMetricStatisticsInput_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eGetMetricStatisticsInput_Dimensions})
-var sGetMetricStatisticsInput_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricStatisticsInput_StartTime})
-var sGetMetricStatisticsInput_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricStatisticsInput_EndTime})
-var sGetMetricStatisticsInput_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &i_Period, Type: smithy.ShapeTypeInteger, Ext: &eGetMetricStatisticsInput_Period})
-var sGetMetricStatisticsInput_Statistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistics", ID: &i_Statistics, Members: &m_Statistics, Type: smithy.ShapeTypeList, Ext: &eGetMetricStatisticsInput_Statistics})
-var sGetMetricStatisticsInput_ExtendedStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedStatistics", ID: &i_ExtendedStatistics, Members: &m_ExtendedStatistics, Type: smithy.ShapeTypeList, Ext: &eGetMetricStatisticsInput_ExtendedStatistics})
-var sGetMetricStatisticsInput_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &eGetMetricStatisticsInput_Unit})
-var sGetMetricStatisticsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricStatisticsOutput, Members: &mGetMetricStatisticsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricStatisticsOutput})
-var sGetMetricStatisticsOutput_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_MetricLabel, Type: smithy.ShapeTypeString, Ext: &eGetMetricStatisticsOutput_Label})
-var sGetMetricStatisticsOutput_Datapoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Datapoints", ID: &i_Datapoints, Members: &m_Datapoints, Type: smithy.ShapeTypeList, Ext: &eGetMetricStatisticsOutput_Datapoints})
-var sGetMetricStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricStreamInput, Members: &mGetMetricStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricStreamInput})
-var sGetMetricStreamInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MetricStreamName, Type: smithy.ShapeTypeString, Ext: &eGetMetricStreamInput_Name})
-var sGetMetricStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricStreamOutput, Members: &mGetMetricStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricStreamOutput})
-var sGetMetricStreamOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eGetMetricStreamOutput_Arn})
-var sGetMetricStreamOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MetricStreamName, Type: smithy.ShapeTypeString, Ext: &eGetMetricStreamOutput_Name})
-var sGetMetricStreamOutput_IncludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeFilters", ID: &i_MetricStreamFilters, Members: &m_MetricStreamFilters, Type: smithy.ShapeTypeList, Ext: &eGetMetricStreamOutput_IncludeFilters})
-var sGetMetricStreamOutput_ExcludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeFilters", ID: &i_MetricStreamFilters, Members: &m_MetricStreamFilters, Type: smithy.ShapeTypeList, Ext: &eGetMetricStreamOutput_ExcludeFilters})
-var sGetMetricStreamOutput_FirehoseArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirehoseArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eGetMetricStreamOutput_FirehoseArn})
-var sGetMetricStreamOutput_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eGetMetricStreamOutput_RoleArn})
-var sGetMetricStreamOutput_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_MetricStreamState, Type: smithy.ShapeTypeString, Ext: &eGetMetricStreamOutput_State})
-var sGetMetricStreamOutput_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricStreamOutput_CreationDate})
-var sGetMetricStreamOutput_LastUpdateDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricStreamOutput_LastUpdateDate})
-var sGetMetricStreamOutput_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormat", ID: &iMetricStreamOutputFormat, Members: &mMetricStreamOutputFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetMetricStreamOutput_OutputFormat})
-var sGetMetricStreamOutput_StatisticsConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatisticsConfigurations", ID: &i_MetricStreamStatisticsConfigurations, Members: &m_MetricStreamStatisticsConfigurations, Type: smithy.ShapeTypeList, Ext: &eGetMetricStreamOutput_StatisticsConfigurations})
-var sGetMetricStreamOutput_IncludeLinkedAccountsMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeLinkedAccountsMetrics", ID: &i_IncludeLinkedAccountsMetrics, Type: smithy.ShapeTypeBoolean, Ext: &eGetMetricStreamOutput_IncludeLinkedAccountsMetrics})
-var sGetMetricWidgetImageInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricWidgetImageInput, Members: &mGetMetricWidgetImageInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricWidgetImageInput})
-var sGetMetricWidgetImageInput_MetricWidget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricWidget", ID: &i_MetricWidget, Type: smithy.ShapeTypeString, Ext: &eGetMetricWidgetImageInput_MetricWidget})
-var sGetMetricWidgetImageInput_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormat", ID: &i_OutputFormat, Type: smithy.ShapeTypeString, Ext: &eGetMetricWidgetImageInput_OutputFormat})
-var sGetMetricWidgetImageOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricWidgetImageOutput, Members: &mGetMetricWidgetImageOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricWidgetImageOutput})
-var sGetMetricWidgetImageOutput_MetricWidgetImage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricWidgetImage", ID: &i_MetricWidgetImage, Type: smithy.ShapeTypeBlob, Ext: &eGetMetricWidgetImageOutput_MetricWidgetImage})
-var sGetOTelEnrichmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOTelEnrichmentInput, Type: smithy.ShapeTypeStructure, Ext: &eGetOTelEnrichmentInput})
-var sGetOTelEnrichmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOTelEnrichmentOutput, Members: &mGetOTelEnrichmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetOTelEnrichmentOutput})
-var sGetOTelEnrichmentOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOTelEnrichmentStatus, Members: &mOTelEnrichmentStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetOTelEnrichmentOutput_Status})
-var sGetOTelEnrichmentOutput_IncludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeFilters", ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &eGetOTelEnrichmentOutput_IncludeFilters})
-var sGetOTelEnrichmentOutput_ExcludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeFilters", ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &eGetOTelEnrichmentOutput_ExcludeFilters})
-var sGetOTelEnrichmentOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOTelEnrichmentOutput_CreatedAt})
-var sGetOTelEnrichmentOutput_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOTelEnrichmentOutput_UpdatedAt})
-var sGetOTelEnrichmentOutput_EnableTagEnrichment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableTagEnrichment", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetOTelEnrichmentOutput_EnableTagEnrichment})
-var sGetResourceMetricsConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceMetricsConfigurationInput, Members: &mGetResourceMetricsConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceMetricsConfigurationInput})
-var sGetResourceMetricsConfigurationInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetResourceMetricsConfigurationInput_ResourceArn})
-var sGetResourceMetricsConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceMetricsConfigurationOutput, Members: &mGetResourceMetricsConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceMetricsConfigurationOutput})
-var sGetResourceMetricsConfigurationOutput_ResourceMetricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceMetricsConfiguration", ID: &iResourceMetricsConfiguration, Members: &mResourceMetricsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceMetricsConfigurationOutput_ResourceMetricsConfiguration})
-var sListAlarmMuteRulesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAlarmMuteRulesInput, Members: &mListAlarmMuteRulesInput, Type: smithy.ShapeTypeStructure, Ext: &eListAlarmMuteRulesInput})
-var sListAlarmMuteRulesInput_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eListAlarmMuteRulesInput_AlarmName})
-var sListAlarmMuteRulesInput_Statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statuses", ID: &i_AlarmMuteRuleStatuses, Members: &m_AlarmMuteRuleStatuses, Type: smithy.ShapeTypeList, Ext: &eListAlarmMuteRulesInput_Statuses})
-var sListAlarmMuteRulesInput_MaxRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxRecords", ID: &i_MaxRecords, Type: smithy.ShapeTypeInteger, Ext: &eListAlarmMuteRulesInput_MaxRecords})
-var sListAlarmMuteRulesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAlarmMuteRulesInput_NextToken})
-var sListAlarmMuteRulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAlarmMuteRulesOutput, Members: &mListAlarmMuteRulesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListAlarmMuteRulesOutput})
-var sListAlarmMuteRulesOutput_AlarmMuteRuleSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmMuteRuleSummaries", ID: &i_AlarmMuteRuleSummaries, Members: &m_AlarmMuteRuleSummaries, Type: smithy.ShapeTypeList, Ext: &eListAlarmMuteRulesOutput_AlarmMuteRuleSummaries})
-var sListAlarmMuteRulesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAlarmMuteRulesOutput_NextToken})
-var sListDashboardsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDashboardsInput, Members: &mListDashboardsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDashboardsInput})
-var sListDashboardsInput_DashboardNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardNamePrefix", ID: &i_DashboardNamePrefix, Type: smithy.ShapeTypeString, Ext: &eListDashboardsInput_DashboardNamePrefix})
-var sListDashboardsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDashboardsInput_NextToken})
-var sListDashboardsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDashboardsOutput, Members: &mListDashboardsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDashboardsOutput})
-var sListDashboardsOutput_DashboardEntries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardEntries", ID: &i_DashboardEntries, Members: &m_DashboardEntries, Type: smithy.ShapeTypeList, Ext: &eListDashboardsOutput_DashboardEntries})
-var sListDashboardsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDashboardsOutput_NextToken})
-var sListManagedInsightRulesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedInsightRulesInput, Members: &mListManagedInsightRulesInput, Type: smithy.ShapeTypeStructure, Ext: &eListManagedInsightRulesInput})
-var sListManagedInsightRulesInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListManagedInsightRulesInput_ResourceARN})
-var sListManagedInsightRulesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedInsightRulesInput_NextToken})
-var sListManagedInsightRulesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_InsightRuleMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListManagedInsightRulesInput_MaxResults})
-var sListManagedInsightRulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedInsightRulesOutput, Members: &mListManagedInsightRulesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListManagedInsightRulesOutput})
-var sListManagedInsightRulesOutput_ManagedRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedRules", ID: &i_ManagedRuleDescriptions, Members: &m_ManagedRuleDescriptions, Type: smithy.ShapeTypeList, Ext: &eListManagedInsightRulesOutput_ManagedRules})
-var sListManagedInsightRulesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedInsightRulesOutput_NextToken})
-var sListMetricDataQueryDefinitionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricDataQueryDefinitionsInput, Members: &mListMetricDataQueryDefinitionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMetricDataQueryDefinitionsInput})
-var sListMetricDataQueryDefinitionsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMetricDataQueryDefinitionsInput_MaxResults})
-var sListMetricDataQueryDefinitionsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_MetricDataQueryDefinitionNextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricDataQueryDefinitionsInput_NextToken})
-var sListMetricDataQueryDefinitionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricDataQueryDefinitionsOutput, Members: &mListMetricDataQueryDefinitionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMetricDataQueryDefinitionsOutput})
-var sListMetricDataQueryDefinitionsOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_MetricDataQueryDefinitionSummaries, Members: &m_MetricDataQueryDefinitionSummaries, Type: smithy.ShapeTypeList, Ext: &eListMetricDataQueryDefinitionsOutput_Items})
-var sListMetricDataQueryDefinitionsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_MetricDataQueryDefinitionNextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricDataQueryDefinitionsOutput_NextToken})
-var sListMetricsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricsInput, Members: &mListMetricsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMetricsInput})
-var sListMetricsInput_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eListMetricsInput_Namespace})
-var sListMetricsInput_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eListMetricsInput_MetricName})
-var sListMetricsInput_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_DimensionFilters, Members: &m_DimensionFilters, Type: smithy.ShapeTypeList, Ext: &eListMetricsInput_Dimensions})
-var sListMetricsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricsInput_NextToken})
-var sListMetricsInput_RecentlyActive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecentlyActive", ID: &iRecentlyActive, Members: &mRecentlyActive, Type: smithy.ShapeTypeEnum, Ext: &eListMetricsInput_RecentlyActive})
-var sListMetricsInput_IncludeLinkedAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeLinkedAccounts", ID: &i_IncludeLinkedAccounts, Type: smithy.ShapeTypeBoolean, Ext: &eListMetricsInput_IncludeLinkedAccounts})
-var sListMetricsInput_OwningAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwningAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eListMetricsInput_OwningAccount})
-var sListMetricsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricsOutput, Members: &mListMetricsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMetricsOutput})
-var sListMetricsOutput_Metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metrics", ID: &i_Metrics, Members: &m_Metrics, Type: smithy.ShapeTypeList, Ext: &eListMetricsOutput_Metrics})
-var sListMetricsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricsOutput_NextToken})
-var sListMetricsOutput_OwningAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwningAccounts", ID: &i_OwningAccounts, Members: &m_OwningAccounts, Type: smithy.ShapeTypeList, Ext: &eListMetricsOutput_OwningAccounts})
-var sListMetricStreamsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricStreamsInput, Members: &mListMetricStreamsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMetricStreamsInput})
-var sListMetricStreamsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricStreamsInput_NextToken})
-var sListMetricStreamsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListMetricStreamsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMetricStreamsInput_MaxResults})
-var sListMetricStreamsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricStreamsOutput, Members: &mListMetricStreamsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMetricStreamsOutput})
-var sListMetricStreamsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricStreamsOutput_NextToken})
-var sListMetricStreamsOutput_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_MetricStreamEntries, Members: &m_MetricStreamEntries, Type: smithy.ShapeTypeList, Ext: &eListMetricStreamsOutput_Entries})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_ResourceARN})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_Tags})
-var sPutAlarmMuteRuleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAlarmMuteRuleInput, Members: &mPutAlarmMuteRuleInput, Type: smithy.ShapeTypeStructure, Ext: &ePutAlarmMuteRuleInput})
-var sPutAlarmMuteRuleInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &ePutAlarmMuteRuleInput_Name})
-var sPutAlarmMuteRuleInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AlarmDescription, Type: smithy.ShapeTypeString, Ext: &ePutAlarmMuteRuleInput_Description})
-var sPutAlarmMuteRuleInput_Rule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rule", ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &ePutAlarmMuteRuleInput_Rule})
-var sPutAlarmMuteRuleInput_MuteTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MuteTargets", ID: &iMuteTargets, Members: &mMuteTargets, Type: smithy.ShapeTypeStructure, Ext: &ePutAlarmMuteRuleInput_MuteTargets})
-var sPutAlarmMuteRuleInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutAlarmMuteRuleInput_Tags})
-var sPutAlarmMuteRuleInput_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutAlarmMuteRuleInput_StartDate})
-var sPutAlarmMuteRuleInput_ExpireDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpireDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutAlarmMuteRuleInput_ExpireDate})
-var sPutAnomalyDetectorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAnomalyDetectorInput, Members: &mPutAnomalyDetectorInput, Type: smithy.ShapeTypeStructure, Ext: &ePutAnomalyDetectorInput})
-var sPutAnomalyDetectorInput_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &ePutAnomalyDetectorInput_Namespace})
-var sPutAnomalyDetectorInput_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &ePutAnomalyDetectorInput_MetricName})
-var sPutAnomalyDetectorInput_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &ePutAnomalyDetectorInput_Dimensions})
-var sPutAnomalyDetectorInput_Stat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stat", ID: &i_AnomalyDetectorMetricStat, Type: smithy.ShapeTypeString, Ext: &ePutAnomalyDetectorInput_Stat})
-var sPutAnomalyDetectorInput_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iAnomalyDetectorConfiguration, Members: &mAnomalyDetectorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutAnomalyDetectorInput_Configuration})
-var sPutAnomalyDetectorInput_MetricCharacteristics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricCharacteristics", ID: &iMetricCharacteristics, Members: &mMetricCharacteristics, Type: smithy.ShapeTypeStructure, Ext: &ePutAnomalyDetectorInput_MetricCharacteristics})
-var sPutAnomalyDetectorInput_SingleMetricAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SingleMetricAnomalyDetector", ID: &iSingleMetricAnomalyDetector, Members: &mSingleMetricAnomalyDetector, Type: smithy.ShapeTypeStructure, Ext: &ePutAnomalyDetectorInput_SingleMetricAnomalyDetector})
-var sPutAnomalyDetectorInput_MetricMathAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricMathAnomalyDetector", ID: &iMetricMathAnomalyDetector, Members: &mMetricMathAnomalyDetector, Type: smithy.ShapeTypeStructure, Ext: &ePutAnomalyDetectorInput_MetricMathAnomalyDetector})
-var sPutAnomalyDetectorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAnomalyDetectorOutput, Members: &mPutAnomalyDetectorOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutAnomalyDetectorOutput})
-var sPutAnomalyDetectorOutput_AnomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyDetectorId", ID: &i_AnomalyDetectorId, Type: smithy.ShapeTypeString, Ext: &ePutAnomalyDetectorOutput_AnomalyDetectorId})
-var sPutCompositeAlarmInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCompositeAlarmInput, Members: &mPutCompositeAlarmInput, Type: smithy.ShapeTypeStructure, Ext: &ePutCompositeAlarmInput})
-var sPutCompositeAlarmInput_ActionsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsEnabled", ID: &i_ActionsEnabled, Type: smithy.ShapeTypeBoolean, Ext: &ePutCompositeAlarmInput_ActionsEnabled})
-var sPutCompositeAlarmInput_AlarmActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &ePutCompositeAlarmInput_AlarmActions})
-var sPutCompositeAlarmInput_AlarmDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmDescription", ID: &i_AlarmDescription, Type: smithy.ShapeTypeString, Ext: &ePutCompositeAlarmInput_AlarmDescription})
-var sPutCompositeAlarmInput_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &ePutCompositeAlarmInput_AlarmName})
-var sPutCompositeAlarmInput_AlarmRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmRule", ID: &i_AlarmRule, Type: smithy.ShapeTypeString, Ext: &ePutCompositeAlarmInput_AlarmRule})
-var sPutCompositeAlarmInput_InsufficientDataActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsufficientDataActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &ePutCompositeAlarmInput_InsufficientDataActions})
-var sPutCompositeAlarmInput_OKActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OKActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &ePutCompositeAlarmInput_OKActions})
-var sPutCompositeAlarmInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutCompositeAlarmInput_Tags})
-var sPutCompositeAlarmInput_ActionsSuppressor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsSuppressor", ID: &i_AlarmArn, Type: smithy.ShapeTypeString, Ext: &ePutCompositeAlarmInput_ActionsSuppressor})
-var sPutCompositeAlarmInput_ActionsSuppressorWaitPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsSuppressorWaitPeriod", ID: &i_SuppressorPeriod, Type: smithy.ShapeTypeInteger, Ext: &ePutCompositeAlarmInput_ActionsSuppressorWaitPeriod})
-var sPutCompositeAlarmInput_ActionsSuppressorExtensionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsSuppressorExtensionPeriod", ID: &i_SuppressorPeriod, Type: smithy.ShapeTypeInteger, Ext: &ePutCompositeAlarmInput_ActionsSuppressorExtensionPeriod})
-var sPutCompositeAlarmInput_ActionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionConfiguration", ID: &iActionConfiguration, Members: &mActionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutCompositeAlarmInput_ActionConfiguration})
-var sPutDashboardInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDashboardInput, Members: &mPutDashboardInput, Type: smithy.ShapeTypeStructure, Ext: &ePutDashboardInput})
-var sPutDashboardInput_DashboardName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardName", ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &ePutDashboardInput_DashboardName})
-var sPutDashboardInput_DashboardBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardBody", ID: &i_DashboardBody, Type: smithy.ShapeTypeString, Ext: &ePutDashboardInput_DashboardBody})
-var sPutDashboardInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutDashboardInput_Tags})
-var sPutDashboardOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDashboardOutput, Members: &mPutDashboardOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutDashboardOutput})
-var sPutDashboardOutput_DashboardValidationMessages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardValidationMessages", ID: &i_DashboardValidationMessages, Members: &m_DashboardValidationMessages, Type: smithy.ShapeTypeList, Ext: &ePutDashboardOutput_DashboardValidationMessages})
-var sPutInsightRuleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInsightRuleInput, Members: &mPutInsightRuleInput, Type: smithy.ShapeTypeStructure, Ext: &ePutInsightRuleInput})
-var sPutInsightRuleInput_RuleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleName", ID: &i_InsightRuleName, Type: smithy.ShapeTypeString, Ext: &ePutInsightRuleInput_RuleName})
-var sPutInsightRuleInput_RuleState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleState", ID: &i_InsightRuleState, Type: smithy.ShapeTypeString, Ext: &ePutInsightRuleInput_RuleState})
-var sPutInsightRuleInput_RuleDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleDefinition", ID: &i_InsightRuleDefinition, Type: smithy.ShapeTypeString, Ext: &ePutInsightRuleInput_RuleDefinition})
-var sPutInsightRuleInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutInsightRuleInput_Tags})
-var sPutInsightRuleInput_ApplyOnTransformedLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplyOnTransformedLogs", ID: &i_InsightRuleOnTransformedLogs, Type: smithy.ShapeTypeBoolean, Ext: &ePutInsightRuleInput_ApplyOnTransformedLogs})
-var sPutInsightRuleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInsightRuleOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutInsightRuleOutput})
-var sPutLogAlarmInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLogAlarmInput, Members: &mPutLogAlarmInput, Type: smithy.ShapeTypeStructure, Ext: &ePutLogAlarmInput})
-var sPutLogAlarmInput_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &ePutLogAlarmInput_AlarmName})
-var sPutLogAlarmInput_AlarmDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmDescription", ID: &i_AlarmDescription, Type: smithy.ShapeTypeString, Ext: &ePutLogAlarmInput_AlarmDescription})
-var sPutLogAlarmInput_ScheduledQueryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledQueryConfiguration", ID: &iScheduledQueryConfiguration, Members: &mScheduledQueryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutLogAlarmInput_ScheduledQueryConfiguration})
-var sPutLogAlarmInput_ActionLogLineCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionLogLineCount", ID: &i_ActionLogLineCount, Type: smithy.ShapeTypeInteger, Ext: &ePutLogAlarmInput_ActionLogLineCount})
-var sPutLogAlarmInput_ActionLogLineRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionLogLineRoleArn", ID: &i_ActionLogLineRoleArn, Type: smithy.ShapeTypeString, Ext: &ePutLogAlarmInput_ActionLogLineRoleArn})
-var sPutLogAlarmInput_ActionsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsEnabled", ID: &i_ActionsEnabled, Type: smithy.ShapeTypeBoolean, Ext: &ePutLogAlarmInput_ActionsEnabled})
-var sPutLogAlarmInput_OKActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OKActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &ePutLogAlarmInput_OKActions})
-var sPutLogAlarmInput_AlarmActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &ePutLogAlarmInput_AlarmActions})
-var sPutLogAlarmInput_InsufficientDataActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsufficientDataActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &ePutLogAlarmInput_InsufficientDataActions})
-var sPutLogAlarmInput_QueryResultsToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryResultsToEvaluate", ID: &i_QueryResultsToEvaluate, Type: smithy.ShapeTypeInteger, Ext: &ePutLogAlarmInput_QueryResultsToEvaluate})
-var sPutLogAlarmInput_QueryResultsToAlarm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryResultsToAlarm", ID: &i_QueryResultsToAlarm, Type: smithy.ShapeTypeInteger, Ext: &ePutLogAlarmInput_QueryResultsToAlarm})
-var sPutLogAlarmInput_Threshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Threshold", ID: &i_Threshold, Type: smithy.ShapeTypeDouble, Ext: &ePutLogAlarmInput_Threshold})
-var sPutLogAlarmInput_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonOperator", ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &ePutLogAlarmInput_ComparisonOperator})
-var sPutLogAlarmInput_TreatMissingData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TreatMissingData", ID: &i_TreatMissingData, Type: smithy.ShapeTypeString, Ext: &ePutLogAlarmInput_TreatMissingData})
-var sPutLogAlarmInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutLogAlarmInput_Tags})
-var sPutLogAlarmInput_WarmUpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WarmUpConfiguration", ID: &iWarmUpConfiguration, Members: &mWarmUpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutLogAlarmInput_WarmUpConfiguration})
-var sPutLogAlarmInput_ActionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionConfiguration", ID: &iActionConfiguration, Members: &mActionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutLogAlarmInput_ActionConfiguration})
-var sPutManagedInsightRulesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutManagedInsightRulesInput, Members: &mPutManagedInsightRulesInput, Type: smithy.ShapeTypeStructure, Ext: &ePutManagedInsightRulesInput})
-var sPutManagedInsightRulesInput_ManagedRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedRules", ID: &i_ManagedRules, Members: &m_ManagedRules, Type: smithy.ShapeTypeList, Ext: &ePutManagedInsightRulesInput_ManagedRules})
-var sPutManagedInsightRulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutManagedInsightRulesOutput, Members: &mPutManagedInsightRulesOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutManagedInsightRulesOutput})
-var sPutManagedInsightRulesOutput_Failures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failures", ID: &i_BatchFailures, Members: &m_BatchFailures, Type: smithy.ShapeTypeList, Ext: &ePutManagedInsightRulesOutput_Failures})
-var sPutMetricAlarmInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricAlarmInput, Members: &mPutMetricAlarmInput, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricAlarmInput})
-var sPutMetricAlarmInput_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &ePutMetricAlarmInput_AlarmName})
-var sPutMetricAlarmInput_AlarmDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmDescription", ID: &i_AlarmDescription, Type: smithy.ShapeTypeString, Ext: &ePutMetricAlarmInput_AlarmDescription})
-var sPutMetricAlarmInput_ActionsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsEnabled", ID: &i_ActionsEnabled, Type: smithy.ShapeTypeBoolean, Ext: &ePutMetricAlarmInput_ActionsEnabled})
-var sPutMetricAlarmInput_OKActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OKActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &ePutMetricAlarmInput_OKActions})
-var sPutMetricAlarmInput_AlarmActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &ePutMetricAlarmInput_AlarmActions})
-var sPutMetricAlarmInput_InsufficientDataActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsufficientDataActions", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &ePutMetricAlarmInput_InsufficientDataActions})
-var sPutMetricAlarmInput_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &ePutMetricAlarmInput_MetricName})
-var sPutMetricAlarmInput_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &ePutMetricAlarmInput_Namespace})
-var sPutMetricAlarmInput_Statistic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistic", ID: &iStatistic, Members: &mStatistic, Type: smithy.ShapeTypeEnum, Ext: &ePutMetricAlarmInput_Statistic})
-var sPutMetricAlarmInput_ExtendedStatistic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedStatistic", ID: &i_ExtendedStatistic, Type: smithy.ShapeTypeString, Ext: &ePutMetricAlarmInput_ExtendedStatistic})
-var sPutMetricAlarmInput_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &ePutMetricAlarmInput_Dimensions})
-var sPutMetricAlarmInput_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &i_Period, Type: smithy.ShapeTypeInteger, Ext: &ePutMetricAlarmInput_Period})
-var sPutMetricAlarmInput_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &ePutMetricAlarmInput_Unit})
-var sPutMetricAlarmInput_EvaluationPeriods = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationPeriods", ID: &i_EvaluationPeriods, Type: smithy.ShapeTypeInteger, Ext: &ePutMetricAlarmInput_EvaluationPeriods})
-var sPutMetricAlarmInput_DatapointsToAlarm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatapointsToAlarm", ID: &i_DatapointsToAlarm, Type: smithy.ShapeTypeInteger, Ext: &ePutMetricAlarmInput_DatapointsToAlarm})
-var sPutMetricAlarmInput_Threshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Threshold", ID: &i_Threshold, Type: smithy.ShapeTypeDouble, Ext: &ePutMetricAlarmInput_Threshold})
-var sPutMetricAlarmInput_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonOperator", ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &ePutMetricAlarmInput_ComparisonOperator})
-var sPutMetricAlarmInput_TreatMissingData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TreatMissingData", ID: &i_TreatMissingData, Type: smithy.ShapeTypeString, Ext: &ePutMetricAlarmInput_TreatMissingData})
-var sPutMetricAlarmInput_EvaluateLowSampleCountPercentile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluateLowSampleCountPercentile", ID: &i_EvaluateLowSampleCountPercentile, Type: smithy.ShapeTypeString, Ext: &ePutMetricAlarmInput_EvaluateLowSampleCountPercentile})
-var sPutMetricAlarmInput_Metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metrics", ID: &i_MetricDataQueries, Members: &m_MetricDataQueries, Type: smithy.ShapeTypeList, Ext: &ePutMetricAlarmInput_Metrics})
-var sPutMetricAlarmInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutMetricAlarmInput_Tags})
-var sPutMetricAlarmInput_ThresholdMetricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThresholdMetricId", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &ePutMetricAlarmInput_ThresholdMetricId})
-var sPutMetricAlarmInput_EvaluationWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationWindow", ID: &iEvaluationWindow, Members: &mEvaluationWindow, Type: smithy.ShapeTypeUnion, Ext: &ePutMetricAlarmInput_EvaluationWindow})
-var sPutMetricAlarmInput_WarmUpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WarmUpConfiguration", ID: &iWarmUpConfiguration, Members: &mWarmUpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricAlarmInput_WarmUpConfiguration})
-var sPutMetricAlarmInput_EvaluationCriteria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationCriteria", ID: &iEvaluationCriteria, Members: &mEvaluationCriteria, Type: smithy.ShapeTypeUnion, Ext: &ePutMetricAlarmInput_EvaluationCriteria})
-var sPutMetricAlarmInput_EvaluationInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationInterval", ID: &i_EvaluationInterval, Type: smithy.ShapeTypeInteger, Ext: &ePutMetricAlarmInput_EvaluationInterval})
-var sPutMetricAlarmInput_ActionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionConfiguration", ID: &iActionConfiguration, Members: &mActionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricAlarmInput_ActionConfiguration})
-var sPutMetricDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricDataInput, Members: &mPutMetricDataInput, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricDataInput})
-var sPutMetricDataInput_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &ePutMetricDataInput_Namespace})
-var sPutMetricDataInput_MetricData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricData", ID: &i_MetricData, Members: &m_MetricData, Type: smithy.ShapeTypeList, Ext: &ePutMetricDataInput_MetricData})
-var sPutMetricDataInput_EntityMetricData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityMetricData", ID: &i_EntityMetricDataList, Members: &m_EntityMetricDataList, Type: smithy.ShapeTypeList, Ext: &ePutMetricDataInput_EntityMetricData})
-var sPutMetricDataInput_StrictEntityValidation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StrictEntityValidation", ID: &i_StrictEntityValidation, Type: smithy.ShapeTypeBoolean, Ext: &ePutMetricDataInput_StrictEntityValidation})
-var sPutMetricDataQueryDefinitionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricDataQueryDefinitionInput, Members: &mPutMetricDataQueryDefinitionInput, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricDataQueryDefinitionInput})
-var sPutMetricDataQueryDefinitionInput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_DefinitionId, Type: smithy.ShapeTypeString, Ext: &ePutMetricDataQueryDefinitionInput_Id})
-var sPutMetricDataQueryDefinitionInput_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_DefinitionPath, Type: smithy.ShapeTypeString, Ext: &ePutMetricDataQueryDefinitionInput_Path})
-var sPutMetricDataQueryDefinitionInput_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_MetricExpressionString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &ePutMetricDataQueryDefinitionInput_Expression})
-var sPutMetricDataQueryDefinitionInput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iQueryType, Members: &mQueryType, Type: smithy.ShapeTypeEnum, Ext: &ePutMetricDataQueryDefinitionInput_Type})
-var sPutMetricDataQueryDefinitionInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutMetricDataQueryDefinitionInput_Tags})
-var sPutMetricDataQueryDefinitionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricDataQueryDefinitionOutput, Members: &mPutMetricDataQueryDefinitionOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricDataQueryDefinitionOutput})
-var sPutMetricDataQueryDefinitionOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_DefinitionId, Type: smithy.ShapeTypeString, Ext: &ePutMetricDataQueryDefinitionOutput_Id})
-var sPutMetricDataQueryDefinitionOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &ePutMetricDataQueryDefinitionOutput_Arn})
-var sPutMetricDataQueryDefinitionOutput_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_DefinitionPath, Type: smithy.ShapeTypeString, Ext: &ePutMetricDataQueryDefinitionOutput_Path})
-var sPutMetricDataQueryDefinitionOutput_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_MetricExpressionString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &ePutMetricDataQueryDefinitionOutput_Expression})
-var sPutMetricDataQueryDefinitionOutput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iQueryType, Members: &mQueryType, Type: smithy.ShapeTypeEnum, Ext: &ePutMetricDataQueryDefinitionOutput_Type})
-var sPutMetricDataQueryDefinitionOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutMetricDataQueryDefinitionOutput_CreatedAt})
-var sPutMetricDataQueryDefinitionOutput_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutMetricDataQueryDefinitionOutput_UpdatedAt})
-var sPutMetricStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricStreamInput, Members: &mPutMetricStreamInput, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricStreamInput})
-var sPutMetricStreamInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MetricStreamName, Type: smithy.ShapeTypeString, Ext: &ePutMetricStreamInput_Name})
-var sPutMetricStreamInput_IncludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeFilters", ID: &i_MetricStreamFilters, Members: &m_MetricStreamFilters, Type: smithy.ShapeTypeList, Ext: &ePutMetricStreamInput_IncludeFilters})
-var sPutMetricStreamInput_ExcludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeFilters", ID: &i_MetricStreamFilters, Members: &m_MetricStreamFilters, Type: smithy.ShapeTypeList, Ext: &ePutMetricStreamInput_ExcludeFilters})
-var sPutMetricStreamInput_FirehoseArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirehoseArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &ePutMetricStreamInput_FirehoseArn})
-var sPutMetricStreamInput_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &ePutMetricStreamInput_RoleArn})
-var sPutMetricStreamInput_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormat", ID: &iMetricStreamOutputFormat, Members: &mMetricStreamOutputFormat, Type: smithy.ShapeTypeEnum, Ext: &ePutMetricStreamInput_OutputFormat})
-var sPutMetricStreamInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutMetricStreamInput_Tags})
-var sPutMetricStreamInput_StatisticsConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatisticsConfigurations", ID: &i_MetricStreamStatisticsConfigurations, Members: &m_MetricStreamStatisticsConfigurations, Type: smithy.ShapeTypeList, Ext: &ePutMetricStreamInput_StatisticsConfigurations})
-var sPutMetricStreamInput_IncludeLinkedAccountsMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeLinkedAccountsMetrics", ID: &i_IncludeLinkedAccountsMetrics, Type: smithy.ShapeTypeBoolean, Ext: &ePutMetricStreamInput_IncludeLinkedAccountsMetrics})
-var sPutMetricStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricStreamOutput, Members: &mPutMetricStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricStreamOutput})
-var sPutMetricStreamOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &ePutMetricStreamOutput_Arn})
-var sSetAlarmStateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetAlarmStateInput, Members: &mSetAlarmStateInput, Type: smithy.ShapeTypeStructure, Ext: &eSetAlarmStateInput})
-var sSetAlarmStateInput_AlarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlarmName", ID: &i_AlarmName, Type: smithy.ShapeTypeString, Ext: &eSetAlarmStateInput_AlarmName})
-var sSetAlarmStateInput_StateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateValue", ID: &iStateValue, Members: &mStateValue, Type: smithy.ShapeTypeEnum, Ext: &eSetAlarmStateInput_StateValue})
-var sSetAlarmStateInput_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_StateReason, Type: smithy.ShapeTypeString, Ext: &eSetAlarmStateInput_StateReason})
-var sSetAlarmStateInput_StateReasonData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReasonData", ID: &i_StateReasonData, Type: smithy.ShapeTypeString, Ext: &eSetAlarmStateInput_StateReasonData})
-var sStartMetricStreamsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMetricStreamsInput, Members: &mStartMetricStreamsInput, Type: smithy.ShapeTypeStructure, Ext: &eStartMetricStreamsInput})
-var sStartMetricStreamsInput_Names = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Names", ID: &i_MetricStreamNames, Members: &m_MetricStreamNames, Type: smithy.ShapeTypeList, Ext: &eStartMetricStreamsInput_Names})
-var sStartMetricStreamsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMetricStreamsOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartMetricStreamsOutput})
-var sStartOTelEnrichmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartOTelEnrichmentInput, Members: &mStartOTelEnrichmentInput, Type: smithy.ShapeTypeStructure, Ext: &eStartOTelEnrichmentInput})
-var sStartOTelEnrichmentInput_IncludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeFilters", ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &eStartOTelEnrichmentInput_IncludeFilters})
-var sStartOTelEnrichmentInput_ExcludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeFilters", ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &eStartOTelEnrichmentInput_ExcludeFilters})
-var sStartOTelEnrichmentInput_EnableTagEnrichment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableTagEnrichment", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartOTelEnrichmentInput_EnableTagEnrichment})
-var sStartOTelEnrichmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartOTelEnrichmentOutput, Members: &mStartOTelEnrichmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartOTelEnrichmentOutput})
-var sStartOTelEnrichmentOutput_IncludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeFilters", ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &eStartOTelEnrichmentOutput_IncludeFilters})
-var sStartOTelEnrichmentOutput_ExcludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeFilters", ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &eStartOTelEnrichmentOutput_ExcludeFilters})
-var sStartOTelEnrichmentOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartOTelEnrichmentOutput_CreatedAt})
-var sStartOTelEnrichmentOutput_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartOTelEnrichmentOutput_UpdatedAt})
-var sStartOTelEnrichmentOutput_EnableTagEnrichment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableTagEnrichment", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartOTelEnrichmentOutput_EnableTagEnrichment})
-var sStopMetricStreamsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopMetricStreamsInput, Members: &mStopMetricStreamsInput, Type: smithy.ShapeTypeStructure, Ext: &eStopMetricStreamsInput})
-var sStopMetricStreamsInput_Names = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Names", ID: &i_MetricStreamNames, Members: &m_MetricStreamNames, Type: smithy.ShapeTypeList, Ext: &eStopMetricStreamsInput_Names})
-var sStopMetricStreamsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopMetricStreamsOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopMetricStreamsOutput})
-var sStopOTelEnrichmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopOTelEnrichmentInput, Type: smithy.ShapeTypeStructure, Ext: &eStopOTelEnrichmentInput})
-var sStopOTelEnrichmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopOTelEnrichmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopOTelEnrichmentOutput})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_ResourceARN})
-var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_Tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_ResourceARN})
-var sUntagResourceInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_TagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateOTelEnrichmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOTelEnrichmentInput, Members: &mUpdateOTelEnrichmentInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOTelEnrichmentInput})
-var sUpdateOTelEnrichmentInput_IncludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeFilters", ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &eUpdateOTelEnrichmentInput_IncludeFilters})
-var sUpdateOTelEnrichmentInput_ExcludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeFilters", ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &eUpdateOTelEnrichmentInput_ExcludeFilters})
-var sUpdateOTelEnrichmentInput_EnableTagEnrichment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableTagEnrichment", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateOTelEnrichmentInput_EnableTagEnrichment})
-var sUpdateOTelEnrichmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOTelEnrichmentOutput, Members: &mUpdateOTelEnrichmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOTelEnrichmentOutput})
-var sUpdateOTelEnrichmentOutput_IncludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeFilters", ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &eUpdateOTelEnrichmentOutput_IncludeFilters})
-var sUpdateOTelEnrichmentOutput_ExcludeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeFilters", ID: &i_OTelEnrichmentMetricSelectorList, Members: &m_OTelEnrichmentMetricSelectorList, Type: smithy.ShapeTypeList, Ext: &eUpdateOTelEnrichmentOutput_ExcludeFilters})
-var sUpdateOTelEnrichmentOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateOTelEnrichmentOutput_CreatedAt})
-var sUpdateOTelEnrichmentOutput_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateOTelEnrichmentOutput_UpdatedAt})
-var sUpdateOTelEnrichmentOutput_EnableTagEnrichment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableTagEnrichment", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateOTelEnrichmentOutput_EnableTagEnrichment})
-var sUpdateResourceMetricsConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceMetricsConfigurationInput, Members: &mUpdateResourceMetricsConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceMetricsConfigurationInput})
-var sUpdateResourceMetricsConfigurationInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceMetricsConfigurationInput_ResourceArn})
-var sUpdateResourceMetricsConfigurationInput_MetricSelections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricSelections", ID: &i_ResourceMetricSelectionList, Members: &m_ResourceMetricSelectionList, Type: smithy.ShapeTypeList, Ext: &eUpdateResourceMetricsConfigurationInput_MetricSelections})
-var sUpdateResourceMetricsConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceMetricsConfigurationOutput, Members: &mUpdateResourceMetricsConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceMetricsConfigurationOutput})
-var sUpdateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceMetricsConfiguration", ID: &iResourceMetricsConfiguration, Members: &mResourceMetricsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration})
-
-var AssociateDatasetKmsKey = &sAssociateDatasetKmsKey
-
-var CreateResourceMetricsConfiguration = &sCreateResourceMetricsConfiguration
-
-var DeleteAlarmMuteRule = &sDeleteAlarmMuteRule
-
-var DeleteAlarms = &sDeleteAlarms
-
-var DeleteAnomalyDetector = &sDeleteAnomalyDetector
-
-var DeleteDashboards = &sDeleteDashboards
-
-var DeleteInsightRules = &sDeleteInsightRules
-
-var DeleteMetricDataQueryDefinition = &sDeleteMetricDataQueryDefinition
-
-var DeleteMetricStream = &sDeleteMetricStream
-
-var DeleteResourceMetricsConfiguration = &sDeleteResourceMetricsConfiguration
-
-var DescribeAlarmContributors = &sDescribeAlarmContributors
-
-var DescribeAlarmHistory = &sDescribeAlarmHistory
-
-var DescribeAlarms = &sDescribeAlarms
-
-var DescribeAlarmsForMetric = &sDescribeAlarmsForMetric
-
-var DescribeAnomalyDetectors = &sDescribeAnomalyDetectors
-
-var DescribeInsightRules = &sDescribeInsightRules
-
-var DisableAlarmActions = &sDisableAlarmActions
-
-var DisableInsightRules = &sDisableInsightRules
-
-var DisassociateDatasetKmsKey = &sDisassociateDatasetKmsKey
-
-var EnableAlarmActions = &sEnableAlarmActions
-
-var EnableInsightRules = &sEnableInsightRules
-
-var GetAlarmMuteRule = &sGetAlarmMuteRule
-
-var GetDashboard = &sGetDashboard
-
-var GetDataset = &sGetDataset
-
-var GetInsightRuleReport = &sGetInsightRuleReport
-
-var GetMetricData = &sGetMetricData
-
-var GetMetricDataQueryDefinition = &sGetMetricDataQueryDefinition
-
-var GetMetricStatistics = &sGetMetricStatistics
-
-var GetMetricStream = &sGetMetricStream
-
-var GetMetricWidgetImage = &sGetMetricWidgetImage
-
-var GetOTelEnrichment = &sGetOTelEnrichment
-
-var GetResourceMetricsConfiguration = &sGetResourceMetricsConfiguration
-
-var ListAlarmMuteRules = &sListAlarmMuteRules
-
-var ListDashboards = &sListDashboards
-
-var ListManagedInsightRules = &sListManagedInsightRules
-
-var ListMetricDataQueryDefinitions = &sListMetricDataQueryDefinitions
-
-var ListMetrics = &sListMetrics
-
-var ListMetricStreams = &sListMetricStreams
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutAlarmMuteRule = &sPutAlarmMuteRule
-
-var PutAnomalyDetector = &sPutAnomalyDetector
-
-var PutCompositeAlarm = &sPutCompositeAlarm
-
-var PutDashboard = &sPutDashboard
-
-var PutInsightRule = &sPutInsightRule
-
-var PutLogAlarm = &sPutLogAlarm
-
-var PutManagedInsightRules = &sPutManagedInsightRules
-
-var PutMetricAlarm = &sPutMetricAlarm
-
-var PutMetricData = &sPutMetricData
-
-var PutMetricDataQueryDefinition = &sPutMetricDataQueryDefinition
-
-var PutMetricStream = &sPutMetricStream
-
-var SetAlarmState = &sSetAlarmState
-
-var StartMetricStreams = &sStartMetricStreams
-
-var StartOTelEnrichment = &sStartOTelEnrichment
-
-var StopMetricStreams = &sStopMetricStreams
-
-var StopOTelEnrichment = &sStopOTelEnrichment
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateOTelEnrichment = &sUpdateOTelEnrichment
-
-var UpdateResourceMetricsConfiguration = &sUpdateResourceMetricsConfiguration
-
-var _GraniteServiceVersion20100801 = &s_GraniteServiceVersion20100801
-
-var _AccountId = &s_AccountId
-
-var ActionConfiguration = &sActionConfiguration
-var ActionConfiguration_AlarmTagsPropagation = &sActionConfiguration_AlarmTagsPropagation
-
-var _ActionLogLineCount = &s_ActionLogLineCount
-
-var _ActionLogLineRoleArn = &s_ActionLogLineRoleArn
-
-var _ActionPrefix = &s_ActionPrefix
-
-var _ActionsEnabled = &s_ActionsEnabled
-
-var ActionsSuppressedBy = &sActionsSuppressedBy
-var ActionsSuppressedBy_WaitPeriod = &sActionsSuppressedBy_WaitPeriod
-var ActionsSuppressedBy_ExtensionPeriod = &sActionsSuppressedBy_ExtensionPeriod
-var ActionsSuppressedBy_Alarm = &sActionsSuppressedBy_Alarm
-
-var _ActionsSuppressedReason = &s_ActionsSuppressedReason
-
-var _AggregationExpression = &s_AggregationExpression
-
-var _AlarmArn = &s_AlarmArn
-
-var AlarmContributor = &sAlarmContributor
-var AlarmContributor_ContributorId = &sAlarmContributor_ContributorId
-var AlarmContributor_ContributorAttributes = &sAlarmContributor_ContributorAttributes
-var AlarmContributor_StateReason = &sAlarmContributor_StateReason
-var AlarmContributor_StateTransitionedTimestamp = &sAlarmContributor_StateTransitionedTimestamp
-
-var _AlarmContributors = &s_AlarmContributors
-var _AlarmContributors_member = &s_AlarmContributors_member
-
-var _AlarmDescription = &s_AlarmDescription
-
-var AlarmHistoryItem = &sAlarmHistoryItem
-var AlarmHistoryItem_AlarmName = &sAlarmHistoryItem_AlarmName
-var AlarmHistoryItem_AlarmContributorId = &sAlarmHistoryItem_AlarmContributorId
-var AlarmHistoryItem_AlarmType = &sAlarmHistoryItem_AlarmType
-var AlarmHistoryItem_Timestamp = &sAlarmHistoryItem_Timestamp
-var AlarmHistoryItem_HistoryItemType = &sAlarmHistoryItem_HistoryItemType
-var AlarmHistoryItem_HistorySummary = &sAlarmHistoryItem_HistorySummary
-var AlarmHistoryItem_HistoryData = &sAlarmHistoryItem_HistoryData
-var AlarmHistoryItem_AlarmContributorAttributes = &sAlarmHistoryItem_AlarmContributorAttributes
-
-var _AlarmHistoryItems = &s_AlarmHistoryItems
-var _AlarmHistoryItems_member = &s_AlarmHistoryItems_member
-
-var AlarmMuteRuleStatus = &sAlarmMuteRuleStatus
-var AlarmMuteRuleStatus_SCHEDULED = &sAlarmMuteRuleStatus_SCHEDULED
-var AlarmMuteRuleStatus_ACTIVE = &sAlarmMuteRuleStatus_ACTIVE
-var AlarmMuteRuleStatus_EXPIRED = &sAlarmMuteRuleStatus_EXPIRED
-
-var _AlarmMuteRuleStatuses = &s_AlarmMuteRuleStatuses
-var _AlarmMuteRuleStatuses_member = &s_AlarmMuteRuleStatuses_member
-
-var _AlarmMuteRuleSummaries = &s_AlarmMuteRuleSummaries
-var _AlarmMuteRuleSummaries_member = &s_AlarmMuteRuleSummaries_member
-
-var AlarmMuteRuleSummary = &sAlarmMuteRuleSummary
-var AlarmMuteRuleSummary_AlarmMuteRuleArn = &sAlarmMuteRuleSummary_AlarmMuteRuleArn
-var AlarmMuteRuleSummary_ExpireDate = &sAlarmMuteRuleSummary_ExpireDate
-var AlarmMuteRuleSummary_Status = &sAlarmMuteRuleSummary_Status
-var AlarmMuteRuleSummary_MuteType = &sAlarmMuteRuleSummary_MuteType
-var AlarmMuteRuleSummary_LastUpdatedTimestamp = &sAlarmMuteRuleSummary_LastUpdatedTimestamp
-
-var _AlarmName = &s_AlarmName
-
-var _AlarmNamePrefix = &s_AlarmNamePrefix
-
-var _AlarmNames = &s_AlarmNames
-var _AlarmNames_member = &s_AlarmNames_member
-
-var AlarmPromQLCriteria = &sAlarmPromQLCriteria
-var AlarmPromQLCriteria_Query = &sAlarmPromQLCriteria_Query
-var AlarmPromQLCriteria_PendingPeriod = &sAlarmPromQLCriteria_PendingPeriod
-var AlarmPromQLCriteria_RecoveryPeriod = &sAlarmPromQLCriteria_RecoveryPeriod
-
-var _AlarmRule = &s_AlarmRule
-
-var AlarmTagsPropagation = &sAlarmTagsPropagation
-var AlarmTagsPropagation_Enabled = &sAlarmTagsPropagation_Enabled
-var AlarmTagsPropagation_IncludedTagKeys = &sAlarmTagsPropagation_IncludedTagKeys
-var AlarmTagsPropagation_ExcludedTagKeys = &sAlarmTagsPropagation_ExcludedTagKeys
-
-var _AlarmTagsPropagationEnabled = &s_AlarmTagsPropagationEnabled
-
-var _AlarmTagsPropagationTagKey = &s_AlarmTagsPropagationTagKey
-
-var _AlarmTagsPropagationTagKeys = &s_AlarmTagsPropagationTagKeys
-var _AlarmTagsPropagationTagKeys_member = &s_AlarmTagsPropagationTagKeys_member
-
-var AlarmType = &sAlarmType
-var AlarmType_CompositeAlarm = &sAlarmType_CompositeAlarm
-var AlarmType_MetricAlarm = &sAlarmType_MetricAlarm
-var AlarmType_LogAlarm = &sAlarmType_LogAlarm
-
-var _AlarmTypes = &s_AlarmTypes
-var _AlarmTypes_member = &s_AlarmTypes_member
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var AnomalyDetector = &sAnomalyDetector
-var AnomalyDetector_AnomalyDetectorId = &sAnomalyDetector_AnomalyDetectorId
-var AnomalyDetector_Namespace = &sAnomalyDetector_Namespace
-var AnomalyDetector_MetricName = &sAnomalyDetector_MetricName
-var AnomalyDetector_Dimensions = &sAnomalyDetector_Dimensions
-var AnomalyDetector_Stat = &sAnomalyDetector_Stat
-var AnomalyDetector_Configuration = &sAnomalyDetector_Configuration
-var AnomalyDetector_StateValue = &sAnomalyDetector_StateValue
-var AnomalyDetector_MetricCharacteristics = &sAnomalyDetector_MetricCharacteristics
-var AnomalyDetector_SingleMetricAnomalyDetector = &sAnomalyDetector_SingleMetricAnomalyDetector
-var AnomalyDetector_MetricMathAnomalyDetector = &sAnomalyDetector_MetricMathAnomalyDetector
-
-var AnomalyDetectorAdaptationSpeed = &sAnomalyDetectorAdaptationSpeed
-var AnomalyDetectorAdaptationSpeed_FAST = &sAnomalyDetectorAdaptationSpeed_FAST
-var AnomalyDetectorAdaptationSpeed_NORMAL = &sAnomalyDetectorAdaptationSpeed_NORMAL
-var AnomalyDetectorAdaptationSpeed_SLOW = &sAnomalyDetectorAdaptationSpeed_SLOW
-
-var AnomalyDetectorConfiguration = &sAnomalyDetectorConfiguration
-var AnomalyDetectorConfiguration_ExcludedTimeRanges = &sAnomalyDetectorConfiguration_ExcludedTimeRanges
-var AnomalyDetectorConfiguration_MetricTimezone = &sAnomalyDetectorConfiguration_MetricTimezone
-var AnomalyDetectorConfiguration_AdaptationSpeed = &sAnomalyDetectorConfiguration_AdaptationSpeed
-var AnomalyDetectorConfiguration_OutlierFilteringStrength = &sAnomalyDetectorConfiguration_OutlierFilteringStrength
-
-var _AnomalyDetectorExcludedTimeRanges = &s_AnomalyDetectorExcludedTimeRanges
-var _AnomalyDetectorExcludedTimeRanges_member = &s_AnomalyDetectorExcludedTimeRanges_member
-
-var _AnomalyDetectorId = &s_AnomalyDetectorId
-
-var _AnomalyDetectorIds = &s_AnomalyDetectorIds
-var _AnomalyDetectorIds_member = &s_AnomalyDetectorIds_member
-
-var _AnomalyDetectorMetricStat = &s_AnomalyDetectorMetricStat
-
-var _AnomalyDetectorMetricTimezone = &s_AnomalyDetectorMetricTimezone
-
-var AnomalyDetectorOutlierFilteringStrength = &sAnomalyDetectorOutlierFilteringStrength
-var AnomalyDetectorOutlierFilteringStrength_MINIMAL = &sAnomalyDetectorOutlierFilteringStrength_MINIMAL
-var AnomalyDetectorOutlierFilteringStrength_MODERATE = &sAnomalyDetectorOutlierFilteringStrength_MODERATE
-var AnomalyDetectorOutlierFilteringStrength_STRICT = &sAnomalyDetectorOutlierFilteringStrength_STRICT
-
-var _AnomalyDetectors = &s_AnomalyDetectors
-var _AnomalyDetectors_member = &s_AnomalyDetectors_member
-
-var AnomalyDetectorStateValue = &sAnomalyDetectorStateValue
-var AnomalyDetectorStateValue_PENDING_TRAINING = &sAnomalyDetectorStateValue_PENDING_TRAINING
-var AnomalyDetectorStateValue_TRAINED_INSUFFICIENT_DATA = &sAnomalyDetectorStateValue_TRAINED_INSUFFICIENT_DATA
-var AnomalyDetectorStateValue_TRAINED = &sAnomalyDetectorStateValue_TRAINED
-
-var AnomalyDetectorType = &sAnomalyDetectorType
-var AnomalyDetectorType_SINGLE_METRIC = &sAnomalyDetectorType_SINGLE_METRIC
-var AnomalyDetectorType_METRIC_MATH = &sAnomalyDetectorType_METRIC_MATH
-
-var _AnomalyDetectorTypes = &s_AnomalyDetectorTypes
-var _AnomalyDetectorTypes_member = &s_AnomalyDetectorTypes_member
-
-var _Arn = &s_Arn
-
-var _AttributeName = &s_AttributeName
-
-var _AttributeValue = &s_AttributeValue
-
-var _AwsQueryErrorMessage = &s_AwsQueryErrorMessage
-
-var _BatchFailures = &s_BatchFailures
-var _BatchFailures_member = &s_BatchFailures_member
-
-var _Boolean = &s_Boolean
-
-var ComparisonOperator = &sComparisonOperator
-var ComparisonOperator_GreaterThanOrEqualToThreshold = &sComparisonOperator_GreaterThanOrEqualToThreshold
-var ComparisonOperator_GreaterThanThreshold = &sComparisonOperator_GreaterThanThreshold
-var ComparisonOperator_LessThanThreshold = &sComparisonOperator_LessThanThreshold
-var ComparisonOperator_LessThanOrEqualToThreshold = &sComparisonOperator_LessThanOrEqualToThreshold
-var ComparisonOperator_LessThanLowerOrGreaterThanUpperThreshold = &sComparisonOperator_LessThanLowerOrGreaterThanUpperThreshold
-var ComparisonOperator_LessThanLowerThreshold = &sComparisonOperator_LessThanLowerThreshold
-var ComparisonOperator_GreaterThanUpperThreshold = &sComparisonOperator_GreaterThanUpperThreshold
-
-var CompositeAlarm = &sCompositeAlarm
-var CompositeAlarm_ActionsEnabled = &sCompositeAlarm_ActionsEnabled
-var CompositeAlarm_AlarmActions = &sCompositeAlarm_AlarmActions
-var CompositeAlarm_AlarmArn = &sCompositeAlarm_AlarmArn
-var CompositeAlarm_AlarmConfigurationUpdatedTimestamp = &sCompositeAlarm_AlarmConfigurationUpdatedTimestamp
-var CompositeAlarm_AlarmDescription = &sCompositeAlarm_AlarmDescription
-var CompositeAlarm_AlarmName = &sCompositeAlarm_AlarmName
-var CompositeAlarm_AlarmRule = &sCompositeAlarm_AlarmRule
-var CompositeAlarm_InsufficientDataActions = &sCompositeAlarm_InsufficientDataActions
-var CompositeAlarm_OKActions = &sCompositeAlarm_OKActions
-var CompositeAlarm_StateReason = &sCompositeAlarm_StateReason
-var CompositeAlarm_StateReasonData = &sCompositeAlarm_StateReasonData
-var CompositeAlarm_StateUpdatedTimestamp = &sCompositeAlarm_StateUpdatedTimestamp
-var CompositeAlarm_StateValue = &sCompositeAlarm_StateValue
-var CompositeAlarm_StateTransitionedTimestamp = &sCompositeAlarm_StateTransitionedTimestamp
-var CompositeAlarm_ActionsSuppressedBy = &sCompositeAlarm_ActionsSuppressedBy
-var CompositeAlarm_ActionsSuppressedReason = &sCompositeAlarm_ActionsSuppressedReason
-var CompositeAlarm_ActionsSuppressor = &sCompositeAlarm_ActionsSuppressor
-var CompositeAlarm_ActionsSuppressorWaitPeriod = &sCompositeAlarm_ActionsSuppressorWaitPeriod
-var CompositeAlarm_ActionsSuppressorExtensionPeriod = &sCompositeAlarm_ActionsSuppressorExtensionPeriod
-var CompositeAlarm_ActionConfiguration = &sCompositeAlarm_ActionConfiguration
-
-var _CompositeAlarms = &s_CompositeAlarms
-var _CompositeAlarms_member = &s_CompositeAlarms_member
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_Message = &sConcurrentModificationException_Message
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _ContributorAttributes = &s_ContributorAttributes
-var _ContributorAttributes_key = &s_ContributorAttributes_key
-var _ContributorAttributes_value = &s_ContributorAttributes_value
-
-var _ContributorId = &s_ContributorId
-
-var _Counts = &s_Counts
-var _Counts_member = &s_Counts_member
-
-var _DashboardArn = &s_DashboardArn
-
-var _DashboardBody = &s_DashboardBody
-
-var _DashboardEntries = &s_DashboardEntries
-var _DashboardEntries_member = &s_DashboardEntries_member
-
-var DashboardEntry = &sDashboardEntry
-var DashboardEntry_DashboardName = &sDashboardEntry_DashboardName
-var DashboardEntry_DashboardArn = &sDashboardEntry_DashboardArn
-var DashboardEntry_LastModified = &sDashboardEntry_LastModified
-var DashboardEntry_Size = &sDashboardEntry_Size
-
-var _DashboardErrorMessage = &s_DashboardErrorMessage
-
-var DashboardInvalidInputError = &sDashboardInvalidInputError
-var DashboardInvalidInputError_message = &sDashboardInvalidInputError_message
-var DashboardInvalidInputError_dashboardValidationMessages = &sDashboardInvalidInputError_dashboardValidationMessages
-
-var _DashboardName = &s_DashboardName
-
-var _DashboardNamePrefix = &s_DashboardNamePrefix
-
-var _DashboardNames = &s_DashboardNames
-var _DashboardNames_member = &s_DashboardNames_member
-
-var DashboardNotFoundError = &sDashboardNotFoundError
-var DashboardNotFoundError_message = &sDashboardNotFoundError_message
-
-var DashboardValidationMessage = &sDashboardValidationMessage
-var DashboardValidationMessage_DataPath = &sDashboardValidationMessage_DataPath
-var DashboardValidationMessage_Message = &sDashboardValidationMessage_Message
-
-var _DashboardValidationMessages = &s_DashboardValidationMessages
-var _DashboardValidationMessages_member = &s_DashboardValidationMessages_member
-
-var _DataPath = &s_DataPath
-
-var Datapoint = &sDatapoint
-var Datapoint_Timestamp = &sDatapoint_Timestamp
-var Datapoint_SampleCount = &sDatapoint_SampleCount
-var Datapoint_Average = &sDatapoint_Average
-var Datapoint_Sum = &sDatapoint_Sum
-var Datapoint_Minimum = &sDatapoint_Minimum
-var Datapoint_Maximum = &sDatapoint_Maximum
-var Datapoint_Unit = &sDatapoint_Unit
-var Datapoint_ExtendedStatistics = &sDatapoint_ExtendedStatistics
-
-var _Datapoints = &s_Datapoints
-var _Datapoints_member = &s_Datapoints_member
-
-var _DatapointsToAlarm = &s_DatapointsToAlarm
-
-var _DatapointValue = &s_DatapointValue
-
-var _DatapointValueMap = &s_DatapointValueMap
-var _DatapointValueMap_key = &s_DatapointValueMap_key
-var _DatapointValueMap_value = &s_DatapointValueMap_value
-
-var _DatapointValues = &s_DatapointValues
-var _DatapointValues_member = &s_DatapointValues_member
-
-var _DatasetArn = &s_DatasetArn
-
-var _DatasetId = &s_DatasetId
-
-var _DatasetIdentifier = &s_DatasetIdentifier
-
-var _DefinitionId = &s_DefinitionId
-
-var _DefinitionPath = &s_DefinitionPath
-
-var Dimension = &sDimension
-var Dimension_Name = &sDimension_Name
-var Dimension_Value = &sDimension_Value
-
-var DimensionFilter = &sDimensionFilter
-var DimensionFilter_Name = &sDimensionFilter_Name
-var DimensionFilter_Value = &sDimensionFilter_Value
-
-var _DimensionFilters = &s_DimensionFilters
-var _DimensionFilters_member = &s_DimensionFilters_member
-
-var _DimensionName = &s_DimensionName
-
-var _Dimensions = &s_Dimensions
-var _Dimensions_member = &s_Dimensions_member
-
-var _DimensionValue = &s_DimensionValue
-
-var _Duration = &s_Duration
-
-var _EndTimeOffset = &s_EndTimeOffset
-
-var Entity = &sEntity
-var Entity_KeyAttributes = &sEntity_KeyAttributes
-var Entity_Attributes = &sEntity_Attributes
-
-var _EntityAttributesMap = &s_EntityAttributesMap
-var _EntityAttributesMap_key = &s_EntityAttributesMap_key
-var _EntityAttributesMap_value = &s_EntityAttributesMap_value
-
-var _EntityAttributesMapKeyString = &s_EntityAttributesMapKeyString
-
-var _EntityAttributesMapValueString = &s_EntityAttributesMapValueString
-
-var _EntityKeyAttributesMap = &s_EntityKeyAttributesMap
-var _EntityKeyAttributesMap_key = &s_EntityKeyAttributesMap_key
-var _EntityKeyAttributesMap_value = &s_EntityKeyAttributesMap_value
-
-var _EntityKeyAttributesMapKeyString = &s_EntityKeyAttributesMapKeyString
-
-var _EntityKeyAttributesMapValueString = &s_EntityKeyAttributesMapValueString
-
-var EntityMetricData = &sEntityMetricData
-var EntityMetricData_Entity = &sEntityMetricData_Entity
-var EntityMetricData_MetricData = &sEntityMetricData_MetricData
-
-var _EntityMetricDataList = &s_EntityMetricDataList
-var _EntityMetricDataList_member = &s_EntityMetricDataList_member
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _EvaluateLowSampleCountPercentile = &s_EvaluateLowSampleCountPercentile
-
-var EvaluationCriteria = &sEvaluationCriteria
-var EvaluationCriteria_PromQLCriteria = &sEvaluationCriteria_PromQLCriteria
-
-var _EvaluationInterval = &s_EvaluationInterval
-
-var _EvaluationPeriods = &s_EvaluationPeriods
-
-var EvaluationState = &sEvaluationState
-var EvaluationState_PARTIAL_DATA = &sEvaluationState_PARTIAL_DATA
-var EvaluationState_EVALUATION_FAILURE = &sEvaluationState_EVALUATION_FAILURE
-var EvaluationState_EVALUATION_ERROR = &sEvaluationState_EVALUATION_ERROR
-
-var EvaluationWindow = &sEvaluationWindow
-var EvaluationWindow_WallClockWindow = &sEvaluationWindow_WallClockWindow
-var EvaluationWindow_SlidingWindow = &sEvaluationWindow_SlidingWindow
-
-var _ExceptionType = &s_ExceptionType
-
-var _Expression = &s_Expression
-
-var _ExtendedStatistic = &s_ExtendedStatistic
-
-var _ExtendedStatistics = &s_ExtendedStatistics
-var _ExtendedStatistics_member = &s_ExtendedStatistics_member
-
-var _FailureCode = &s_FailureCode
-
-var _FailureDescription = &s_FailureDescription
-
-var _FailureResource = &s_FailureResource
-
-var _FaultDescription = &s_FaultDescription
-
-var _GetMetricDataLabelTimezone = &s_GetMetricDataLabelTimezone
-
-var _GetMetricDataMaxDatapoints = &s_GetMetricDataMaxDatapoints
-
-var _HistoryData = &s_HistoryData
-
-var HistoryItemType = &sHistoryItemType
-var HistoryItemType_ConfigurationUpdate = &sHistoryItemType_ConfigurationUpdate
-var HistoryItemType_StateUpdate = &sHistoryItemType_StateUpdate
-var HistoryItemType_Action = &sHistoryItemType_Action
-var HistoryItemType_AlarmContributorStateUpdate = &sHistoryItemType_AlarmContributorStateUpdate
-var HistoryItemType_AlarmContributorAction = &sHistoryItemType_AlarmContributorAction
-
-var _HistorySummary = &s_HistorySummary
-
-var _IncludeLinkedAccounts = &s_IncludeLinkedAccounts
-
-var _IncludeLinkedAccountsMetrics = &s_IncludeLinkedAccountsMetrics
-
-var InsightRule = &sInsightRule
-var InsightRule_Name = &sInsightRule_Name
-var InsightRule_State = &sInsightRule_State
-var InsightRule_Schema = &sInsightRule_Schema
-var InsightRule_Definition = &sInsightRule_Definition
-var InsightRule_ManagedRule = &sInsightRule_ManagedRule
-var InsightRule_ApplyOnTransformedLogs = &sInsightRule_ApplyOnTransformedLogs
-
-var _InsightRuleAggregationStatistic = &s_InsightRuleAggregationStatistic
-
-var InsightRuleContributor = &sInsightRuleContributor
-var InsightRuleContributor_Keys = &sInsightRuleContributor_Keys
-var InsightRuleContributor_ApproximateAggregateValue = &sInsightRuleContributor_ApproximateAggregateValue
-var InsightRuleContributor_Datapoints = &sInsightRuleContributor_Datapoints
-
-var InsightRuleContributorDatapoint = &sInsightRuleContributorDatapoint
-var InsightRuleContributorDatapoint_Timestamp = &sInsightRuleContributorDatapoint_Timestamp
-var InsightRuleContributorDatapoint_ApproximateValue = &sInsightRuleContributorDatapoint_ApproximateValue
-
-var _InsightRuleContributorDatapoints = &s_InsightRuleContributorDatapoints
-var _InsightRuleContributorDatapoints_member = &s_InsightRuleContributorDatapoints_member
-
-var _InsightRuleContributorKey = &s_InsightRuleContributorKey
-
-var _InsightRuleContributorKeyLabel = &s_InsightRuleContributorKeyLabel
-
-var _InsightRuleContributorKeyLabels = &s_InsightRuleContributorKeyLabels
-var _InsightRuleContributorKeyLabels_member = &s_InsightRuleContributorKeyLabels_member
-
-var _InsightRuleContributorKeys = &s_InsightRuleContributorKeys
-var _InsightRuleContributorKeys_member = &s_InsightRuleContributorKeys_member
-
-var _InsightRuleContributors = &s_InsightRuleContributors
-var _InsightRuleContributors_member = &s_InsightRuleContributors_member
-
-var _InsightRuleDefinition = &s_InsightRuleDefinition
-
-var _InsightRuleIsManaged = &s_InsightRuleIsManaged
-
-var _InsightRuleMaxResults = &s_InsightRuleMaxResults
-
-var InsightRuleMetricDatapoint = &sInsightRuleMetricDatapoint
-var InsightRuleMetricDatapoint_Timestamp = &sInsightRuleMetricDatapoint_Timestamp
-var InsightRuleMetricDatapoint_UniqueContributors = &sInsightRuleMetricDatapoint_UniqueContributors
-var InsightRuleMetricDatapoint_MaxContributorValue = &sInsightRuleMetricDatapoint_MaxContributorValue
-var InsightRuleMetricDatapoint_SampleCount = &sInsightRuleMetricDatapoint_SampleCount
-var InsightRuleMetricDatapoint_Average = &sInsightRuleMetricDatapoint_Average
-var InsightRuleMetricDatapoint_Sum = &sInsightRuleMetricDatapoint_Sum
-var InsightRuleMetricDatapoint_Minimum = &sInsightRuleMetricDatapoint_Minimum
-var InsightRuleMetricDatapoint_Maximum = &sInsightRuleMetricDatapoint_Maximum
-
-var _InsightRuleMetricDatapoints = &s_InsightRuleMetricDatapoints
-var _InsightRuleMetricDatapoints_member = &s_InsightRuleMetricDatapoints_member
-
-var _InsightRuleMetricList = &s_InsightRuleMetricList
-var _InsightRuleMetricList_member = &s_InsightRuleMetricList_member
-
-var _InsightRuleMetricName = &s_InsightRuleMetricName
-
-var _InsightRuleName = &s_InsightRuleName
-
-var _InsightRuleNames = &s_InsightRuleNames
-var _InsightRuleNames_member = &s_InsightRuleNames_member
-
-var _InsightRuleOnTransformedLogs = &s_InsightRuleOnTransformedLogs
-
-var _InsightRuleOrderBy = &s_InsightRuleOrderBy
-
-var _InsightRules = &s_InsightRules
-var _InsightRules_member = &s_InsightRules_member
-
-var _InsightRuleSchema = &s_InsightRuleSchema
-
-var _InsightRuleState = &s_InsightRuleState
-
-var _InsightRuleUnboundDouble = &s_InsightRuleUnboundDouble
-
-var _InsightRuleUnboundInteger = &s_InsightRuleUnboundInteger
-
-var _InsightRuleUnboundLong = &s_InsightRuleUnboundLong
-
-var InternalServiceFault = &sInternalServiceFault
-var InternalServiceFault_Message = &sInternalServiceFault_Message
-
-var InvalidFormatFault = &sInvalidFormatFault
-var InvalidFormatFault_message = &sInvalidFormatFault_message
-
-var InvalidNextToken = &sInvalidNextToken
-var InvalidNextToken_message = &sInvalidNextToken_message
-
-var InvalidParameterCombinationException = &sInvalidParameterCombinationException
-var InvalidParameterCombinationException_message = &sInvalidParameterCombinationException_message
-
-var InvalidParameterValueException = &sInvalidParameterValueException
-var InvalidParameterValueException_message = &sInvalidParameterValueException_message
-
-var KmsAccessDeniedException = &sKmsAccessDeniedException
-var KmsAccessDeniedException_Message = &sKmsAccessDeniedException_Message
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var KmsKeyDisabledException = &sKmsKeyDisabledException
-var KmsKeyDisabledException_Message = &sKmsKeyDisabledException_Message
-
-var KmsKeyNotFoundException = &sKmsKeyNotFoundException
-var KmsKeyNotFoundException_Message = &sKmsKeyNotFoundException_Message
-
-var LabelOptions = &sLabelOptions
-var LabelOptions_Timezone = &sLabelOptions_Timezone
-
-var _LastModified = &s_LastModified
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var LimitExceededFault = &sLimitExceededFault
-var LimitExceededFault_message = &sLimitExceededFault_message
-
-var _ListMetricStreamsMaxResults = &s_ListMetricStreamsMaxResults
-
-var LogAlarm = &sLogAlarm
-var LogAlarm_AlarmName = &sLogAlarm_AlarmName
-var LogAlarm_AlarmArn = &sLogAlarm_AlarmArn
-var LogAlarm_AlarmDescription = &sLogAlarm_AlarmDescription
-var LogAlarm_AlarmConfigurationUpdatedTimestamp = &sLogAlarm_AlarmConfigurationUpdatedTimestamp
-var LogAlarm_ActionsEnabled = &sLogAlarm_ActionsEnabled
-var LogAlarm_OKActions = &sLogAlarm_OKActions
-var LogAlarm_AlarmActions = &sLogAlarm_AlarmActions
-var LogAlarm_InsufficientDataActions = &sLogAlarm_InsufficientDataActions
-var LogAlarm_StateValue = &sLogAlarm_StateValue
-var LogAlarm_StateReason = &sLogAlarm_StateReason
-var LogAlarm_StateReasonData = &sLogAlarm_StateReasonData
-var LogAlarm_StateUpdatedTimestamp = &sLogAlarm_StateUpdatedTimestamp
-var LogAlarm_ScheduledQueryConfiguration = &sLogAlarm_ScheduledQueryConfiguration
-var LogAlarm_QueryResultsToEvaluate = &sLogAlarm_QueryResultsToEvaluate
-var LogAlarm_QueryResultsToAlarm = &sLogAlarm_QueryResultsToAlarm
-var LogAlarm_Threshold = &sLogAlarm_Threshold
-var LogAlarm_ComparisonOperator = &sLogAlarm_ComparisonOperator
-var LogAlarm_TreatMissingData = &sLogAlarm_TreatMissingData
-var LogAlarm_StateTransitionedTimestamp = &sLogAlarm_StateTransitionedTimestamp
-var LogAlarm_EvaluationState = &sLogAlarm_EvaluationState
-var LogAlarm_ActionLogLineCount = &sLogAlarm_ActionLogLineCount
-var LogAlarm_ActionLogLineRoleArn = &sLogAlarm_ActionLogLineRoleArn
-var LogAlarm_WarmUpConfiguration = &sLogAlarm_WarmUpConfiguration
-var LogAlarm_ActionConfiguration = &sLogAlarm_ActionConfiguration
-
-var _LogAlarms = &s_LogAlarms
-var _LogAlarms_member = &s_LogAlarms_member
-
-var _LogGroupIdentifiers = &s_LogGroupIdentifiers
-var _LogGroupIdentifiers_member = &s_LogGroupIdentifiers_member
-
-var ManagedRule = &sManagedRule
-var ManagedRule_TemplateName = &sManagedRule_TemplateName
-var ManagedRule_ResourceARN = &sManagedRule_ResourceARN
-var ManagedRule_Tags = &sManagedRule_Tags
-
-var ManagedRuleDescription = &sManagedRuleDescription
-var ManagedRuleDescription_TemplateName = &sManagedRuleDescription_TemplateName
-var ManagedRuleDescription_ResourceARN = &sManagedRuleDescription_ResourceARN
-var ManagedRuleDescription_RuleState = &sManagedRuleDescription_RuleState
-
-var _ManagedRuleDescriptions = &s_ManagedRuleDescriptions
-var _ManagedRuleDescriptions_member = &s_ManagedRuleDescriptions_member
-
-var _ManagedRules = &s_ManagedRules
-var _ManagedRules_member = &s_ManagedRules_member
-
-var ManagedRuleState = &sManagedRuleState
-var ManagedRuleState_RuleName = &sManagedRuleState_RuleName
-var ManagedRuleState_State = &sManagedRuleState_State
-
-var _MaxRecords = &s_MaxRecords
-
-var _MaxResults = &s_MaxResults
-
-var _MaxReturnedResultsCount = &s_MaxReturnedResultsCount
-
-var _Message = &s_Message
-
-var MessageData = &sMessageData
-var MessageData_Code = &sMessageData_Code
-var MessageData_Value = &sMessageData_Value
-
-var _MessageDataCode = &s_MessageDataCode
-
-var _MessageDataValue = &s_MessageDataValue
-
-var Metric = &sMetric
-var Metric_Namespace = &sMetric_Namespace
-var Metric_MetricName = &sMetric_MetricName
-var Metric_Dimensions = &sMetric_Dimensions
-
-var MetricAlarm = &sMetricAlarm
-var MetricAlarm_AlarmName = &sMetricAlarm_AlarmName
-var MetricAlarm_AlarmArn = &sMetricAlarm_AlarmArn
-var MetricAlarm_AlarmDescription = &sMetricAlarm_AlarmDescription
-var MetricAlarm_AlarmConfigurationUpdatedTimestamp = &sMetricAlarm_AlarmConfigurationUpdatedTimestamp
-var MetricAlarm_ActionsEnabled = &sMetricAlarm_ActionsEnabled
-var MetricAlarm_OKActions = &sMetricAlarm_OKActions
-var MetricAlarm_AlarmActions = &sMetricAlarm_AlarmActions
-var MetricAlarm_InsufficientDataActions = &sMetricAlarm_InsufficientDataActions
-var MetricAlarm_StateValue = &sMetricAlarm_StateValue
-var MetricAlarm_StateReason = &sMetricAlarm_StateReason
-var MetricAlarm_StateReasonData = &sMetricAlarm_StateReasonData
-var MetricAlarm_StateUpdatedTimestamp = &sMetricAlarm_StateUpdatedTimestamp
-var MetricAlarm_MetricName = &sMetricAlarm_MetricName
-var MetricAlarm_Namespace = &sMetricAlarm_Namespace
-var MetricAlarm_Statistic = &sMetricAlarm_Statistic
-var MetricAlarm_ExtendedStatistic = &sMetricAlarm_ExtendedStatistic
-var MetricAlarm_Dimensions = &sMetricAlarm_Dimensions
-var MetricAlarm_Period = &sMetricAlarm_Period
-var MetricAlarm_Unit = &sMetricAlarm_Unit
-var MetricAlarm_EvaluationPeriods = &sMetricAlarm_EvaluationPeriods
-var MetricAlarm_DatapointsToAlarm = &sMetricAlarm_DatapointsToAlarm
-var MetricAlarm_Threshold = &sMetricAlarm_Threshold
-var MetricAlarm_ComparisonOperator = &sMetricAlarm_ComparisonOperator
-var MetricAlarm_TreatMissingData = &sMetricAlarm_TreatMissingData
-var MetricAlarm_EvaluateLowSampleCountPercentile = &sMetricAlarm_EvaluateLowSampleCountPercentile
-var MetricAlarm_Metrics = &sMetricAlarm_Metrics
-var MetricAlarm_ThresholdMetricId = &sMetricAlarm_ThresholdMetricId
-var MetricAlarm_EvaluationState = &sMetricAlarm_EvaluationState
-var MetricAlarm_StateTransitionedTimestamp = &sMetricAlarm_StateTransitionedTimestamp
-var MetricAlarm_EvaluationWindow = &sMetricAlarm_EvaluationWindow
-var MetricAlarm_WarmUpConfiguration = &sMetricAlarm_WarmUpConfiguration
-var MetricAlarm_EvaluationCriteria = &sMetricAlarm_EvaluationCriteria
-var MetricAlarm_EvaluationInterval = &sMetricAlarm_EvaluationInterval
-var MetricAlarm_ActionConfiguration = &sMetricAlarm_ActionConfiguration
-
-var _MetricAlarms = &s_MetricAlarms
-var _MetricAlarms_member = &s_MetricAlarms_member
-
-var MetricCharacteristics = &sMetricCharacteristics
-var MetricCharacteristics_PeriodicSpikes = &sMetricCharacteristics_PeriodicSpikes
-
-var _MetricData = &s_MetricData
-var _MetricData_member = &s_MetricData_member
-
-var _MetricDataQueries = &s_MetricDataQueries
-var _MetricDataQueries_member = &s_MetricDataQueries_member
-
-var MetricDataQuery = &sMetricDataQuery
-var MetricDataQuery_Id = &sMetricDataQuery_Id
-var MetricDataQuery_MetricStat = &sMetricDataQuery_MetricStat
-var MetricDataQuery_Expression = &sMetricDataQuery_Expression
-var MetricDataQuery_Label = &sMetricDataQuery_Label
-var MetricDataQuery_ReturnData = &sMetricDataQuery_ReturnData
-var MetricDataQuery_Period = &sMetricDataQuery_Period
-var MetricDataQuery_AccountId = &sMetricDataQuery_AccountId
-
-var _MetricDataQueryDefinitionNextToken = &s_MetricDataQueryDefinitionNextToken
-
-var _MetricDataQueryDefinitionSummaries = &s_MetricDataQueryDefinitionSummaries
-var _MetricDataQueryDefinitionSummaries_member = &s_MetricDataQueryDefinitionSummaries_member
-
-var MetricDataQueryDefinitionSummary = &sMetricDataQueryDefinitionSummary
-var MetricDataQueryDefinitionSummary_Id = &sMetricDataQueryDefinitionSummary_Id
-var MetricDataQueryDefinitionSummary_Path = &sMetricDataQueryDefinitionSummary_Path
-var MetricDataQueryDefinitionSummary_Type = &sMetricDataQueryDefinitionSummary_Type
-var MetricDataQueryDefinitionSummary_UpdatedAt = &sMetricDataQueryDefinitionSummary_UpdatedAt
-
-var MetricDataResult = &sMetricDataResult
-var MetricDataResult_Id = &sMetricDataResult_Id
-var MetricDataResult_Label = &sMetricDataResult_Label
-var MetricDataResult_Timestamps = &sMetricDataResult_Timestamps
-var MetricDataResult_Values = &sMetricDataResult_Values
-var MetricDataResult_StatusCode = &sMetricDataResult_StatusCode
-var MetricDataResult_Messages = &sMetricDataResult_Messages
-
-var _MetricDataResultMessages = &s_MetricDataResultMessages
-var _MetricDataResultMessages_member = &s_MetricDataResultMessages_member
-
-var _MetricDataResults = &s_MetricDataResults
-var _MetricDataResults_member = &s_MetricDataResults_member
-
-var MetricDatum = &sMetricDatum
-var MetricDatum_MetricName = &sMetricDatum_MetricName
-var MetricDatum_Dimensions = &sMetricDatum_Dimensions
-var MetricDatum_Timestamp = &sMetricDatum_Timestamp
-var MetricDatum_Value = &sMetricDatum_Value
-var MetricDatum_StatisticValues = &sMetricDatum_StatisticValues
-var MetricDatum_Values = &sMetricDatum_Values
-var MetricDatum_Counts = &sMetricDatum_Counts
-var MetricDatum_Unit = &sMetricDatum_Unit
-var MetricDatum_StorageResolution = &sMetricDatum_StorageResolution
-
-var _MetricExpression = &s_MetricExpression
-
-var _MetricExpressionString = &s_MetricExpressionString
-
-var _MetricId = &s_MetricId
-
-var _MetricLabel = &s_MetricLabel
-
-var MetricMathAnomalyDetector = &sMetricMathAnomalyDetector
-var MetricMathAnomalyDetector_MetricDataQueries = &sMetricMathAnomalyDetector_MetricDataQueries
-
-var _MetricName = &s_MetricName
-
-var _MetricNameList = &s_MetricNameList
-var _MetricNameList_member = &s_MetricNameList_member
-
-var _Metrics = &s_Metrics
-var _Metrics_member = &s_Metrics_member
-
-var MetricStat = &sMetricStat
-var MetricStat_Metric = &sMetricStat_Metric
-var MetricStat_Period = &sMetricStat_Period
-var MetricStat_Stat = &sMetricStat_Stat
-var MetricStat_Unit = &sMetricStat_Unit
-
-var _MetricStreamEntries = &s_MetricStreamEntries
-var _MetricStreamEntries_member = &s_MetricStreamEntries_member
-
-var MetricStreamEntry = &sMetricStreamEntry
-var MetricStreamEntry_Arn = &sMetricStreamEntry_Arn
-var MetricStreamEntry_CreationDate = &sMetricStreamEntry_CreationDate
-var MetricStreamEntry_LastUpdateDate = &sMetricStreamEntry_LastUpdateDate
-var MetricStreamEntry_Name = &sMetricStreamEntry_Name
-var MetricStreamEntry_FirehoseArn = &sMetricStreamEntry_FirehoseArn
-var MetricStreamEntry_State = &sMetricStreamEntry_State
-var MetricStreamEntry_OutputFormat = &sMetricStreamEntry_OutputFormat
-
-var MetricStreamFilter = &sMetricStreamFilter
-var MetricStreamFilter_Namespace = &sMetricStreamFilter_Namespace
-var MetricStreamFilter_MetricNames = &sMetricStreamFilter_MetricNames
-
-var _MetricStreamFilterMetricNames = &s_MetricStreamFilterMetricNames
-var _MetricStreamFilterMetricNames_member = &s_MetricStreamFilterMetricNames_member
-
-var _MetricStreamFilters = &s_MetricStreamFilters
-var _MetricStreamFilters_member = &s_MetricStreamFilters_member
-
-var _MetricStreamName = &s_MetricStreamName
-
-var _MetricStreamNames = &s_MetricStreamNames
-var _MetricStreamNames_member = &s_MetricStreamNames_member
-
-var MetricStreamOutputFormat = &sMetricStreamOutputFormat
-var MetricStreamOutputFormat_JSON = &sMetricStreamOutputFormat_JSON
-var MetricStreamOutputFormat_OPEN_TELEMETRY_0_7 = &sMetricStreamOutputFormat_OPEN_TELEMETRY_0_7
-var MetricStreamOutputFormat_OPEN_TELEMETRY_1_0 = &sMetricStreamOutputFormat_OPEN_TELEMETRY_1_0
-
-var _MetricStreamState = &s_MetricStreamState
-
-var _MetricStreamStatistic = &s_MetricStreamStatistic
-
-var _MetricStreamStatisticsAdditionalStatistics = &s_MetricStreamStatisticsAdditionalStatistics
-var _MetricStreamStatisticsAdditionalStatistics_member = &s_MetricStreamStatisticsAdditionalStatistics_member
-
-var MetricStreamStatisticsConfiguration = &sMetricStreamStatisticsConfiguration
-var MetricStreamStatisticsConfiguration_IncludeMetrics = &sMetricStreamStatisticsConfiguration_IncludeMetrics
-var MetricStreamStatisticsConfiguration_AdditionalStatistics = &sMetricStreamStatisticsConfiguration_AdditionalStatistics
-
-var _MetricStreamStatisticsConfigurations = &s_MetricStreamStatisticsConfigurations
-var _MetricStreamStatisticsConfigurations_member = &s_MetricStreamStatisticsConfigurations_member
-
-var _MetricStreamStatisticsIncludeMetrics = &s_MetricStreamStatisticsIncludeMetrics
-var _MetricStreamStatisticsIncludeMetrics_member = &s_MetricStreamStatisticsIncludeMetrics_member
-
-var MetricStreamStatisticsMetric = &sMetricStreamStatisticsMetric
-var MetricStreamStatisticsMetric_Namespace = &sMetricStreamStatisticsMetric_Namespace
-var MetricStreamStatisticsMetric_MetricName = &sMetricStreamStatisticsMetric_MetricName
-
-var _MetricWidget = &s_MetricWidget
-
-var _MetricWidgetImage = &s_MetricWidgetImage
-
-var MissingRequiredParameterException = &sMissingRequiredParameterException
-var MissingRequiredParameterException_message = &sMissingRequiredParameterException_message
-
-var _MuteTargetAlarmNameList = &s_MuteTargetAlarmNameList
-var _MuteTargetAlarmNameList_member = &s_MuteTargetAlarmNameList_member
-
-var MuteTargets = &sMuteTargets
-var MuteTargets_AlarmNames = &sMuteTargets_AlarmNames
-
-var _MuteType = &s_MuteType
-
-var _Name = &s_Name
-
-var _Namespace = &s_Namespace
-
-var _NextToken = &s_NextToken
-
-var _OnlyStartEvaluatingAfterWarmUpPeriodEnds = &s_OnlyStartEvaluatingAfterWarmUpPeriodEnds
-
-var _OTelEnrichmentMetricNameList = &s_OTelEnrichmentMetricNameList
-var _OTelEnrichmentMetricNameList_member = &s_OTelEnrichmentMetricNameList_member
-
-var OTelEnrichmentMetricSelector = &sOTelEnrichmentMetricSelector
-var OTelEnrichmentMetricSelector_Namespace = &sOTelEnrichmentMetricSelector_Namespace
-var OTelEnrichmentMetricSelector_MetricNames = &sOTelEnrichmentMetricSelector_MetricNames
-
-var _OTelEnrichmentMetricSelectorList = &s_OTelEnrichmentMetricSelectorList
-var _OTelEnrichmentMetricSelectorList_member = &s_OTelEnrichmentMetricSelectorList_member
-
-var OTelEnrichmentStatus = &sOTelEnrichmentStatus
-var OTelEnrichmentStatus_RUNNING = &sOTelEnrichmentStatus_RUNNING
-var OTelEnrichmentStatus_STOPPED = &sOTelEnrichmentStatus_STOPPED
-
-var _OutputFormat = &s_OutputFormat
-
-var _OwningAccounts = &s_OwningAccounts
-var _OwningAccounts_member = &s_OwningAccounts_member
-
-var PartialFailure = &sPartialFailure
-var PartialFailure_FailureResource = &sPartialFailure_FailureResource
-var PartialFailure_ExceptionType = &sPartialFailure_ExceptionType
-var PartialFailure_FailureCode = &sPartialFailure_FailureCode
-var PartialFailure_FailureDescription = &sPartialFailure_FailureDescription
-
-var _PendingPeriod = &s_PendingPeriod
-
-var _Period = &s_Period
-
-var _PeriodicSpikes = &s_PeriodicSpikes
-
-var _Query = &s_Query
-
-var _QueryResultsToAlarm = &s_QueryResultsToAlarm
-
-var _QueryResultsToEvaluate = &s_QueryResultsToEvaluate
-
-var _QueryString = &s_QueryString
-
-var QueryType = &sQueryType
-var QueryType_PROMQL = &sQueryType_PROMQL
-var QueryType_SQL = &sQueryType_SQL
-var QueryType_METRIC_MATH = &sQueryType_METRIC_MATH
-
-var Range = &sRange
-var Range_StartTime = &sRange_StartTime
-var Range_EndTime = &sRange_EndTime
-
-var RecentlyActive = &sRecentlyActive
-var RecentlyActive_PT3H = &sRecentlyActive_PT3H
-
-var _RecoveryPeriod = &s_RecoveryPeriod
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceConflict = &sResourceConflict
-var ResourceConflict_message = &sResourceConflict_message
-
-var _ResourceId = &s_ResourceId
-
-var _ResourceList = &s_ResourceList
-var _ResourceList_member = &s_ResourceList_member
-
-var ResourceMetricsConfiguration = &sResourceMetricsConfiguration
-var ResourceMetricsConfiguration_ResourceArn = &sResourceMetricsConfiguration_ResourceArn
-var ResourceMetricsConfiguration_CreatedAt = &sResourceMetricsConfiguration_CreatedAt
-var ResourceMetricsConfiguration_UpdatedAt = &sResourceMetricsConfiguration_UpdatedAt
-var ResourceMetricsConfiguration_MetricSelections = &sResourceMetricsConfiguration_MetricSelections
-
-var ResourceMetricSelection = &sResourceMetricSelection
-var ResourceMetricSelection_IncludeMetrics = &sResourceMetricSelection_IncludeMetrics
-
-var _ResourceMetricSelectionList = &s_ResourceMetricSelectionList
-var _ResourceMetricSelectionList_member = &s_ResourceMetricSelectionList_member
-
-var _ResourceName = &s_ResourceName
-
-var ResourceNotFound = &sResourceNotFound
-var ResourceNotFound_message = &sResourceNotFound_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _ResourceType = &s_ResourceType
-
-var _ReturnData = &s_ReturnData
-
-var Rule = &sRule
-var Rule_Schedule = &sRule_Schedule
-
-var ScanBy = &sScanBy
-var ScanBy_TIMESTAMP_DESCENDING = &sScanBy_TIMESTAMP_DESCENDING
-var ScanBy_TIMESTAMP_ASCENDING = &sScanBy_TIMESTAMP_ASCENDING
-
-var Schedule = &sSchedule
-var Schedule_Expression = &sSchedule_Expression
-var Schedule_Duration = &sSchedule_Duration
-var Schedule_Timezone = &sSchedule_Timezone
-
-var ScheduleConfiguration = &sScheduleConfiguration
-var ScheduleConfiguration_ScheduleExpression = &sScheduleConfiguration_ScheduleExpression
-var ScheduleConfiguration_StartTimeOffset = &sScheduleConfiguration_StartTimeOffset
-var ScheduleConfiguration_EndTimeOffset = &sScheduleConfiguration_EndTimeOffset
-
-var ScheduledQueryConfiguration = &sScheduledQueryConfiguration
-var ScheduledQueryConfiguration_QueryString = &sScheduledQueryConfiguration_QueryString
-var ScheduledQueryConfiguration_LogGroupIdentifiers = &sScheduledQueryConfiguration_LogGroupIdentifiers
-var ScheduledQueryConfiguration_QueryARN = &sScheduledQueryConfiguration_QueryARN
-var ScheduledQueryConfiguration_ScheduledQueryRoleARN = &sScheduledQueryConfiguration_ScheduledQueryRoleARN
-var ScheduledQueryConfiguration_ScheduleConfiguration = &sScheduledQueryConfiguration_ScheduleConfiguration
-var ScheduledQueryConfiguration_AggregationExpression = &sScheduledQueryConfiguration_AggregationExpression
-var ScheduledQueryConfiguration_Tags = &sScheduledQueryConfiguration_Tags
-
-var _ScheduleExpression = &s_ScheduleExpression
-
-var SingleMetricAnomalyDetector = &sSingleMetricAnomalyDetector
-var SingleMetricAnomalyDetector_AccountId = &sSingleMetricAnomalyDetector_AccountId
-var SingleMetricAnomalyDetector_Namespace = &sSingleMetricAnomalyDetector_Namespace
-var SingleMetricAnomalyDetector_MetricName = &sSingleMetricAnomalyDetector_MetricName
-var SingleMetricAnomalyDetector_Dimensions = &sSingleMetricAnomalyDetector_Dimensions
-var SingleMetricAnomalyDetector_Stat = &sSingleMetricAnomalyDetector_Stat
-
-var _Size = &s_Size
-
-var SlidingWindow = &sSlidingWindow
-
-var StandardUnit = &sStandardUnit
-var StandardUnit_Seconds = &sStandardUnit_Seconds
-var StandardUnit_Microseconds = &sStandardUnit_Microseconds
-var StandardUnit_Milliseconds = &sStandardUnit_Milliseconds
-var StandardUnit_Bytes = &sStandardUnit_Bytes
-var StandardUnit_Kilobytes = &sStandardUnit_Kilobytes
-var StandardUnit_Megabytes = &sStandardUnit_Megabytes
-var StandardUnit_Gigabytes = &sStandardUnit_Gigabytes
-var StandardUnit_Terabytes = &sStandardUnit_Terabytes
-var StandardUnit_Bits = &sStandardUnit_Bits
-var StandardUnit_Kilobits = &sStandardUnit_Kilobits
-var StandardUnit_Megabits = &sStandardUnit_Megabits
-var StandardUnit_Gigabits = &sStandardUnit_Gigabits
-var StandardUnit_Terabits = &sStandardUnit_Terabits
-var StandardUnit_Percent = &sStandardUnit_Percent
-var StandardUnit_Count = &sStandardUnit_Count
-var StandardUnit_Bytes_Second = &sStandardUnit_Bytes_Second
-var StandardUnit_Kilobytes_Second = &sStandardUnit_Kilobytes_Second
-var StandardUnit_Megabytes_Second = &sStandardUnit_Megabytes_Second
-var StandardUnit_Gigabytes_Second = &sStandardUnit_Gigabytes_Second
-var StandardUnit_Terabytes_Second = &sStandardUnit_Terabytes_Second
-var StandardUnit_Bits_Second = &sStandardUnit_Bits_Second
-var StandardUnit_Kilobits_Second = &sStandardUnit_Kilobits_Second
-var StandardUnit_Megabits_Second = &sStandardUnit_Megabits_Second
-var StandardUnit_Gigabits_Second = &sStandardUnit_Gigabits_Second
-var StandardUnit_Terabits_Second = &sStandardUnit_Terabits_Second
-var StandardUnit_Count_Second = &sStandardUnit_Count_Second
-var StandardUnit_None = &sStandardUnit_None
-
-var _StartTimeOffset = &s_StartTimeOffset
-
-var _Stat = &s_Stat
-
-var _StateReason = &s_StateReason
-
-var _StateReasonData = &s_StateReasonData
-
-var StateValue = &sStateValue
-var StateValue_OK = &sStateValue_OK
-var StateValue_ALARM = &sStateValue_ALARM
-var StateValue_INSUFFICIENT_DATA = &sStateValue_INSUFFICIENT_DATA
-
-var Statistic = &sStatistic
-var Statistic_SampleCount = &sStatistic_SampleCount
-var Statistic_Average = &sStatistic_Average
-var Statistic_Sum = &sStatistic_Sum
-var Statistic_Minimum = &sStatistic_Minimum
-var Statistic_Maximum = &sStatistic_Maximum
-
-var _Statistics = &s_Statistics
-var _Statistics_member = &s_Statistics_member
-
-var StatisticSet = &sStatisticSet
-var StatisticSet_SampleCount = &sStatisticSet_SampleCount
-var StatisticSet_Sum = &sStatisticSet_Sum
-var StatisticSet_Minimum = &sStatisticSet_Minimum
-var StatisticSet_Maximum = &sStatisticSet_Maximum
-
-var StatusCode = &sStatusCode
-var StatusCode_COMPLETE = &sStatusCode_COMPLETE
-var StatusCode_INTERNAL_ERROR = &sStatusCode_INTERNAL_ERROR
-var StatusCode_PARTIAL_DATA = &sStatusCode_PARTIAL_DATA
-var StatusCode_FORBIDDEN = &sStatusCode_FORBIDDEN
-
-var _StorageResolution = &s_StorageResolution
-
-var _StrictEntityValidation = &s_StrictEntityValidation
-
-var _String = &s_String
-
-var _SuppressorPeriod = &s_SuppressorPeriod
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _TemplateName = &s_TemplateName
-
-var _Threshold = &s_Threshold
-
-var _Timestamp = &s_Timestamp
-
-var _Timestamps = &s_Timestamps
-var _Timestamps_member = &s_Timestamps_member
-
-var _Timezone = &s_Timezone
-
-var _TreatMissingData = &s_TreatMissingData
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _ValidationExceptionMessage = &s_ValidationExceptionMessage
-
-var _Values = &s_Values
-var _Values_member = &s_Values_member
-
-var WallClockWindow = &sWallClockWindow
-var WallClockWindow_Timezone = &sWallClockWindow_Timezone
-
-var WarmUpConfiguration = &sWarmUpConfiguration
-var WarmUpConfiguration_WarmUpPeriodDurationInMinutes = &sWarmUpConfiguration_WarmUpPeriodDurationInMinutes
-var WarmUpConfiguration_OnlyStartEvaluatingAfterWarmUpPeriodEnds = &sWarmUpConfiguration_OnlyStartEvaluatingAfterWarmUpPeriodEnds
-
-var _WarmUpPeriodDurationInMinutes = &s_WarmUpPeriodDurationInMinutes
-
-var AssociateDatasetKmsKeyInput = &sAssociateDatasetKmsKeyInput
-var AssociateDatasetKmsKeyInput_DatasetIdentifier = &sAssociateDatasetKmsKeyInput_DatasetIdentifier
-var AssociateDatasetKmsKeyInput_KmsKeyArn = &sAssociateDatasetKmsKeyInput_KmsKeyArn
-
-var AssociateDatasetKmsKeyOutput = &sAssociateDatasetKmsKeyOutput
-
-var CreateResourceMetricsConfigurationInput = &sCreateResourceMetricsConfigurationInput
-var CreateResourceMetricsConfigurationInput_ResourceArn = &sCreateResourceMetricsConfigurationInput_ResourceArn
-var CreateResourceMetricsConfigurationInput_MetricSelections = &sCreateResourceMetricsConfigurationInput_MetricSelections
-
-var CreateResourceMetricsConfigurationOutput = &sCreateResourceMetricsConfigurationOutput
-var CreateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration = &sCreateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration
-
-var DeleteAlarmMuteRuleInput = &sDeleteAlarmMuteRuleInput
-var DeleteAlarmMuteRuleInput_AlarmMuteRuleName = &sDeleteAlarmMuteRuleInput_AlarmMuteRuleName
-
-var DeleteAlarmsInput = &sDeleteAlarmsInput
-var DeleteAlarmsInput_AlarmNames = &sDeleteAlarmsInput_AlarmNames
-
-var DeleteAnomalyDetectorInput = &sDeleteAnomalyDetectorInput
-var DeleteAnomalyDetectorInput_AnomalyDetectorId = &sDeleteAnomalyDetectorInput_AnomalyDetectorId
-var DeleteAnomalyDetectorInput_Namespace = &sDeleteAnomalyDetectorInput_Namespace
-var DeleteAnomalyDetectorInput_MetricName = &sDeleteAnomalyDetectorInput_MetricName
-var DeleteAnomalyDetectorInput_Dimensions = &sDeleteAnomalyDetectorInput_Dimensions
-var DeleteAnomalyDetectorInput_Stat = &sDeleteAnomalyDetectorInput_Stat
-var DeleteAnomalyDetectorInput_SingleMetricAnomalyDetector = &sDeleteAnomalyDetectorInput_SingleMetricAnomalyDetector
-var DeleteAnomalyDetectorInput_MetricMathAnomalyDetector = &sDeleteAnomalyDetectorInput_MetricMathAnomalyDetector
-
-var DeleteAnomalyDetectorOutput = &sDeleteAnomalyDetectorOutput
-
-var DeleteDashboardsInput = &sDeleteDashboardsInput
-var DeleteDashboardsInput_DashboardNames = &sDeleteDashboardsInput_DashboardNames
-
-var DeleteDashboardsOutput = &sDeleteDashboardsOutput
-
-var DeleteInsightRulesInput = &sDeleteInsightRulesInput
-var DeleteInsightRulesInput_RuleNames = &sDeleteInsightRulesInput_RuleNames
-
-var DeleteInsightRulesOutput = &sDeleteInsightRulesOutput
-var DeleteInsightRulesOutput_Failures = &sDeleteInsightRulesOutput_Failures
-
-var DeleteMetricDataQueryDefinitionInput = &sDeleteMetricDataQueryDefinitionInput
-var DeleteMetricDataQueryDefinitionInput_Id = &sDeleteMetricDataQueryDefinitionInput_Id
-
-var DeleteMetricDataQueryDefinitionOutput = &sDeleteMetricDataQueryDefinitionOutput
-
-var DeleteMetricStreamInput = &sDeleteMetricStreamInput
-var DeleteMetricStreamInput_Name = &sDeleteMetricStreamInput_Name
-
-var DeleteMetricStreamOutput = &sDeleteMetricStreamOutput
-
-var DeleteResourceMetricsConfigurationInput = &sDeleteResourceMetricsConfigurationInput
-var DeleteResourceMetricsConfigurationInput_ResourceArn = &sDeleteResourceMetricsConfigurationInput_ResourceArn
-
-var DeleteResourceMetricsConfigurationOutput = &sDeleteResourceMetricsConfigurationOutput
-
-var DescribeAlarmContributorsInput = &sDescribeAlarmContributorsInput
-var DescribeAlarmContributorsInput_AlarmName = &sDescribeAlarmContributorsInput_AlarmName
-var DescribeAlarmContributorsInput_NextToken = &sDescribeAlarmContributorsInput_NextToken
-
-var DescribeAlarmContributorsOutput = &sDescribeAlarmContributorsOutput
-var DescribeAlarmContributorsOutput_AlarmContributors = &sDescribeAlarmContributorsOutput_AlarmContributors
-var DescribeAlarmContributorsOutput_NextToken = &sDescribeAlarmContributorsOutput_NextToken
-
-var DescribeAlarmHistoryInput = &sDescribeAlarmHistoryInput
-var DescribeAlarmHistoryInput_AlarmName = &sDescribeAlarmHistoryInput_AlarmName
-var DescribeAlarmHistoryInput_AlarmContributorId = &sDescribeAlarmHistoryInput_AlarmContributorId
-var DescribeAlarmHistoryInput_AlarmTypes = &sDescribeAlarmHistoryInput_AlarmTypes
-var DescribeAlarmHistoryInput_HistoryItemType = &sDescribeAlarmHistoryInput_HistoryItemType
-var DescribeAlarmHistoryInput_StartDate = &sDescribeAlarmHistoryInput_StartDate
-var DescribeAlarmHistoryInput_EndDate = &sDescribeAlarmHistoryInput_EndDate
-var DescribeAlarmHistoryInput_MaxRecords = &sDescribeAlarmHistoryInput_MaxRecords
-var DescribeAlarmHistoryInput_NextToken = &sDescribeAlarmHistoryInput_NextToken
-var DescribeAlarmHistoryInput_ScanBy = &sDescribeAlarmHistoryInput_ScanBy
-
-var DescribeAlarmHistoryOutput = &sDescribeAlarmHistoryOutput
-var DescribeAlarmHistoryOutput_AlarmHistoryItems = &sDescribeAlarmHistoryOutput_AlarmHistoryItems
-var DescribeAlarmHistoryOutput_NextToken = &sDescribeAlarmHistoryOutput_NextToken
-
-var DescribeAlarmsForMetricInput = &sDescribeAlarmsForMetricInput
-var DescribeAlarmsForMetricInput_MetricName = &sDescribeAlarmsForMetricInput_MetricName
-var DescribeAlarmsForMetricInput_Namespace = &sDescribeAlarmsForMetricInput_Namespace
-var DescribeAlarmsForMetricInput_Statistic = &sDescribeAlarmsForMetricInput_Statistic
-var DescribeAlarmsForMetricInput_ExtendedStatistic = &sDescribeAlarmsForMetricInput_ExtendedStatistic
-var DescribeAlarmsForMetricInput_Dimensions = &sDescribeAlarmsForMetricInput_Dimensions
-var DescribeAlarmsForMetricInput_Period = &sDescribeAlarmsForMetricInput_Period
-var DescribeAlarmsForMetricInput_Unit = &sDescribeAlarmsForMetricInput_Unit
-
-var DescribeAlarmsForMetricOutput = &sDescribeAlarmsForMetricOutput
-var DescribeAlarmsForMetricOutput_MetricAlarms = &sDescribeAlarmsForMetricOutput_MetricAlarms
-
-var DescribeAlarmsInput = &sDescribeAlarmsInput
-var DescribeAlarmsInput_AlarmNames = &sDescribeAlarmsInput_AlarmNames
-var DescribeAlarmsInput_AlarmNamePrefix = &sDescribeAlarmsInput_AlarmNamePrefix
-var DescribeAlarmsInput_AlarmTypes = &sDescribeAlarmsInput_AlarmTypes
-var DescribeAlarmsInput_ChildrenOfAlarmName = &sDescribeAlarmsInput_ChildrenOfAlarmName
-var DescribeAlarmsInput_ParentsOfAlarmName = &sDescribeAlarmsInput_ParentsOfAlarmName
-var DescribeAlarmsInput_StateValue = &sDescribeAlarmsInput_StateValue
-var DescribeAlarmsInput_ActionPrefix = &sDescribeAlarmsInput_ActionPrefix
-var DescribeAlarmsInput_MaxRecords = &sDescribeAlarmsInput_MaxRecords
-var DescribeAlarmsInput_NextToken = &sDescribeAlarmsInput_NextToken
-
-var DescribeAlarmsOutput = &sDescribeAlarmsOutput
-var DescribeAlarmsOutput_CompositeAlarms = &sDescribeAlarmsOutput_CompositeAlarms
-var DescribeAlarmsOutput_MetricAlarms = &sDescribeAlarmsOutput_MetricAlarms
-var DescribeAlarmsOutput_LogAlarms = &sDescribeAlarmsOutput_LogAlarms
-var DescribeAlarmsOutput_NextToken = &sDescribeAlarmsOutput_NextToken
-
-var DescribeAnomalyDetectorsInput = &sDescribeAnomalyDetectorsInput
-var DescribeAnomalyDetectorsInput_AnomalyDetectorIds = &sDescribeAnomalyDetectorsInput_AnomalyDetectorIds
-var DescribeAnomalyDetectorsInput_NextToken = &sDescribeAnomalyDetectorsInput_NextToken
-var DescribeAnomalyDetectorsInput_MaxResults = &sDescribeAnomalyDetectorsInput_MaxResults
-var DescribeAnomalyDetectorsInput_Namespace = &sDescribeAnomalyDetectorsInput_Namespace
-var DescribeAnomalyDetectorsInput_MetricName = &sDescribeAnomalyDetectorsInput_MetricName
-var DescribeAnomalyDetectorsInput_Dimensions = &sDescribeAnomalyDetectorsInput_Dimensions
-var DescribeAnomalyDetectorsInput_AnomalyDetectorTypes = &sDescribeAnomalyDetectorsInput_AnomalyDetectorTypes
-
-var DescribeAnomalyDetectorsOutput = &sDescribeAnomalyDetectorsOutput
-var DescribeAnomalyDetectorsOutput_AnomalyDetectors = &sDescribeAnomalyDetectorsOutput_AnomalyDetectors
-var DescribeAnomalyDetectorsOutput_NextToken = &sDescribeAnomalyDetectorsOutput_NextToken
-
-var DescribeInsightRulesInput = &sDescribeInsightRulesInput
-var DescribeInsightRulesInput_NextToken = &sDescribeInsightRulesInput_NextToken
-var DescribeInsightRulesInput_MaxResults = &sDescribeInsightRulesInput_MaxResults
-
-var DescribeInsightRulesOutput = &sDescribeInsightRulesOutput
-var DescribeInsightRulesOutput_NextToken = &sDescribeInsightRulesOutput_NextToken
-var DescribeInsightRulesOutput_InsightRules = &sDescribeInsightRulesOutput_InsightRules
-
-var DisableAlarmActionsInput = &sDisableAlarmActionsInput
-var DisableAlarmActionsInput_AlarmNames = &sDisableAlarmActionsInput_AlarmNames
-
-var DisableInsightRulesInput = &sDisableInsightRulesInput
-var DisableInsightRulesInput_RuleNames = &sDisableInsightRulesInput_RuleNames
-
-var DisableInsightRulesOutput = &sDisableInsightRulesOutput
-var DisableInsightRulesOutput_Failures = &sDisableInsightRulesOutput_Failures
-
-var DisassociateDatasetKmsKeyInput = &sDisassociateDatasetKmsKeyInput
-var DisassociateDatasetKmsKeyInput_DatasetIdentifier = &sDisassociateDatasetKmsKeyInput_DatasetIdentifier
-
-var DisassociateDatasetKmsKeyOutput = &sDisassociateDatasetKmsKeyOutput
-
-var EnableAlarmActionsInput = &sEnableAlarmActionsInput
-var EnableAlarmActionsInput_AlarmNames = &sEnableAlarmActionsInput_AlarmNames
-
-var EnableInsightRulesInput = &sEnableInsightRulesInput
-var EnableInsightRulesInput_RuleNames = &sEnableInsightRulesInput_RuleNames
-
-var EnableInsightRulesOutput = &sEnableInsightRulesOutput
-var EnableInsightRulesOutput_Failures = &sEnableInsightRulesOutput_Failures
-
-var GetAlarmMuteRuleInput = &sGetAlarmMuteRuleInput
-var GetAlarmMuteRuleInput_AlarmMuteRuleName = &sGetAlarmMuteRuleInput_AlarmMuteRuleName
-
-var GetAlarmMuteRuleOutput = &sGetAlarmMuteRuleOutput
-var GetAlarmMuteRuleOutput_Name = &sGetAlarmMuteRuleOutput_Name
-var GetAlarmMuteRuleOutput_AlarmMuteRuleArn = &sGetAlarmMuteRuleOutput_AlarmMuteRuleArn
-var GetAlarmMuteRuleOutput_Description = &sGetAlarmMuteRuleOutput_Description
-var GetAlarmMuteRuleOutput_Rule = &sGetAlarmMuteRuleOutput_Rule
-var GetAlarmMuteRuleOutput_MuteTargets = &sGetAlarmMuteRuleOutput_MuteTargets
-var GetAlarmMuteRuleOutput_StartDate = &sGetAlarmMuteRuleOutput_StartDate
-var GetAlarmMuteRuleOutput_ExpireDate = &sGetAlarmMuteRuleOutput_ExpireDate
-var GetAlarmMuteRuleOutput_Status = &sGetAlarmMuteRuleOutput_Status
-var GetAlarmMuteRuleOutput_LastUpdatedTimestamp = &sGetAlarmMuteRuleOutput_LastUpdatedTimestamp
-var GetAlarmMuteRuleOutput_MuteType = &sGetAlarmMuteRuleOutput_MuteType
-
-var GetDashboardInput = &sGetDashboardInput
-var GetDashboardInput_DashboardName = &sGetDashboardInput_DashboardName
-
-var GetDashboardOutput = &sGetDashboardOutput
-var GetDashboardOutput_DashboardArn = &sGetDashboardOutput_DashboardArn
-var GetDashboardOutput_DashboardBody = &sGetDashboardOutput_DashboardBody
-var GetDashboardOutput_DashboardName = &sGetDashboardOutput_DashboardName
-
-var GetDatasetInput = &sGetDatasetInput
-var GetDatasetInput_DatasetIdentifier = &sGetDatasetInput_DatasetIdentifier
-
-var GetDatasetOutput = &sGetDatasetOutput
-var GetDatasetOutput_DatasetId = &sGetDatasetOutput_DatasetId
-var GetDatasetOutput_Arn = &sGetDatasetOutput_Arn
-var GetDatasetOutput_KmsKeyArn = &sGetDatasetOutput_KmsKeyArn
-
-var GetInsightRuleReportInput = &sGetInsightRuleReportInput
-var GetInsightRuleReportInput_RuleName = &sGetInsightRuleReportInput_RuleName
-var GetInsightRuleReportInput_StartTime = &sGetInsightRuleReportInput_StartTime
-var GetInsightRuleReportInput_EndTime = &sGetInsightRuleReportInput_EndTime
-var GetInsightRuleReportInput_Period = &sGetInsightRuleReportInput_Period
-var GetInsightRuleReportInput_MaxContributorCount = &sGetInsightRuleReportInput_MaxContributorCount
-var GetInsightRuleReportInput_Metrics = &sGetInsightRuleReportInput_Metrics
-var GetInsightRuleReportInput_OrderBy = &sGetInsightRuleReportInput_OrderBy
-
-var GetInsightRuleReportOutput = &sGetInsightRuleReportOutput
-var GetInsightRuleReportOutput_KeyLabels = &sGetInsightRuleReportOutput_KeyLabels
-var GetInsightRuleReportOutput_AggregationStatistic = &sGetInsightRuleReportOutput_AggregationStatistic
-var GetInsightRuleReportOutput_AggregateValue = &sGetInsightRuleReportOutput_AggregateValue
-var GetInsightRuleReportOutput_ApproximateUniqueCount = &sGetInsightRuleReportOutput_ApproximateUniqueCount
-var GetInsightRuleReportOutput_Contributors = &sGetInsightRuleReportOutput_Contributors
-var GetInsightRuleReportOutput_MetricDatapoints = &sGetInsightRuleReportOutput_MetricDatapoints
-
-var GetMetricDataInput = &sGetMetricDataInput
-var GetMetricDataInput_MetricDataQueries = &sGetMetricDataInput_MetricDataQueries
-var GetMetricDataInput_StartTime = &sGetMetricDataInput_StartTime
-var GetMetricDataInput_EndTime = &sGetMetricDataInput_EndTime
-var GetMetricDataInput_NextToken = &sGetMetricDataInput_NextToken
-var GetMetricDataInput_ScanBy = &sGetMetricDataInput_ScanBy
-var GetMetricDataInput_MaxDatapoints = &sGetMetricDataInput_MaxDatapoints
-var GetMetricDataInput_LabelOptions = &sGetMetricDataInput_LabelOptions
-
-var GetMetricDataOutput = &sGetMetricDataOutput
-var GetMetricDataOutput_MetricDataResults = &sGetMetricDataOutput_MetricDataResults
-var GetMetricDataOutput_NextToken = &sGetMetricDataOutput_NextToken
-var GetMetricDataOutput_Messages = &sGetMetricDataOutput_Messages
-
-var GetMetricDataQueryDefinitionInput = &sGetMetricDataQueryDefinitionInput
-var GetMetricDataQueryDefinitionInput_Id = &sGetMetricDataQueryDefinitionInput_Id
-
-var GetMetricDataQueryDefinitionOutput = &sGetMetricDataQueryDefinitionOutput
-var GetMetricDataQueryDefinitionOutput_Id = &sGetMetricDataQueryDefinitionOutput_Id
-var GetMetricDataQueryDefinitionOutput_Arn = &sGetMetricDataQueryDefinitionOutput_Arn
-var GetMetricDataQueryDefinitionOutput_Path = &sGetMetricDataQueryDefinitionOutput_Path
-var GetMetricDataQueryDefinitionOutput_Expression = &sGetMetricDataQueryDefinitionOutput_Expression
-var GetMetricDataQueryDefinitionOutput_Type = &sGetMetricDataQueryDefinitionOutput_Type
-var GetMetricDataQueryDefinitionOutput_CreatedAt = &sGetMetricDataQueryDefinitionOutput_CreatedAt
-var GetMetricDataQueryDefinitionOutput_UpdatedAt = &sGetMetricDataQueryDefinitionOutput_UpdatedAt
-
-var GetMetricStatisticsInput = &sGetMetricStatisticsInput
-var GetMetricStatisticsInput_Namespace = &sGetMetricStatisticsInput_Namespace
-var GetMetricStatisticsInput_MetricName = &sGetMetricStatisticsInput_MetricName
-var GetMetricStatisticsInput_Dimensions = &sGetMetricStatisticsInput_Dimensions
-var GetMetricStatisticsInput_StartTime = &sGetMetricStatisticsInput_StartTime
-var GetMetricStatisticsInput_EndTime = &sGetMetricStatisticsInput_EndTime
-var GetMetricStatisticsInput_Period = &sGetMetricStatisticsInput_Period
-var GetMetricStatisticsInput_Statistics = &sGetMetricStatisticsInput_Statistics
-var GetMetricStatisticsInput_ExtendedStatistics = &sGetMetricStatisticsInput_ExtendedStatistics
-var GetMetricStatisticsInput_Unit = &sGetMetricStatisticsInput_Unit
-
-var GetMetricStatisticsOutput = &sGetMetricStatisticsOutput
-var GetMetricStatisticsOutput_Label = &sGetMetricStatisticsOutput_Label
-var GetMetricStatisticsOutput_Datapoints = &sGetMetricStatisticsOutput_Datapoints
-
-var GetMetricStreamInput = &sGetMetricStreamInput
-var GetMetricStreamInput_Name = &sGetMetricStreamInput_Name
-
-var GetMetricStreamOutput = &sGetMetricStreamOutput
-var GetMetricStreamOutput_Arn = &sGetMetricStreamOutput_Arn
-var GetMetricStreamOutput_Name = &sGetMetricStreamOutput_Name
-var GetMetricStreamOutput_IncludeFilters = &sGetMetricStreamOutput_IncludeFilters
-var GetMetricStreamOutput_ExcludeFilters = &sGetMetricStreamOutput_ExcludeFilters
-var GetMetricStreamOutput_FirehoseArn = &sGetMetricStreamOutput_FirehoseArn
-var GetMetricStreamOutput_RoleArn = &sGetMetricStreamOutput_RoleArn
-var GetMetricStreamOutput_State = &sGetMetricStreamOutput_State
-var GetMetricStreamOutput_CreationDate = &sGetMetricStreamOutput_CreationDate
-var GetMetricStreamOutput_LastUpdateDate = &sGetMetricStreamOutput_LastUpdateDate
-var GetMetricStreamOutput_OutputFormat = &sGetMetricStreamOutput_OutputFormat
-var GetMetricStreamOutput_StatisticsConfigurations = &sGetMetricStreamOutput_StatisticsConfigurations
-var GetMetricStreamOutput_IncludeLinkedAccountsMetrics = &sGetMetricStreamOutput_IncludeLinkedAccountsMetrics
-
-var GetMetricWidgetImageInput = &sGetMetricWidgetImageInput
-var GetMetricWidgetImageInput_MetricWidget = &sGetMetricWidgetImageInput_MetricWidget
-var GetMetricWidgetImageInput_OutputFormat = &sGetMetricWidgetImageInput_OutputFormat
-
-var GetMetricWidgetImageOutput = &sGetMetricWidgetImageOutput
-var GetMetricWidgetImageOutput_MetricWidgetImage = &sGetMetricWidgetImageOutput_MetricWidgetImage
-
-var GetOTelEnrichmentInput = &sGetOTelEnrichmentInput
-
-var GetOTelEnrichmentOutput = &sGetOTelEnrichmentOutput
-var GetOTelEnrichmentOutput_Status = &sGetOTelEnrichmentOutput_Status
-var GetOTelEnrichmentOutput_IncludeFilters = &sGetOTelEnrichmentOutput_IncludeFilters
-var GetOTelEnrichmentOutput_ExcludeFilters = &sGetOTelEnrichmentOutput_ExcludeFilters
-var GetOTelEnrichmentOutput_CreatedAt = &sGetOTelEnrichmentOutput_CreatedAt
-var GetOTelEnrichmentOutput_UpdatedAt = &sGetOTelEnrichmentOutput_UpdatedAt
-var GetOTelEnrichmentOutput_EnableTagEnrichment = &sGetOTelEnrichmentOutput_EnableTagEnrichment
-
-var GetResourceMetricsConfigurationInput = &sGetResourceMetricsConfigurationInput
-var GetResourceMetricsConfigurationInput_ResourceArn = &sGetResourceMetricsConfigurationInput_ResourceArn
-
-var GetResourceMetricsConfigurationOutput = &sGetResourceMetricsConfigurationOutput
-var GetResourceMetricsConfigurationOutput_ResourceMetricsConfiguration = &sGetResourceMetricsConfigurationOutput_ResourceMetricsConfiguration
-
-var ListAlarmMuteRulesInput = &sListAlarmMuteRulesInput
-var ListAlarmMuteRulesInput_AlarmName = &sListAlarmMuteRulesInput_AlarmName
-var ListAlarmMuteRulesInput_Statuses = &sListAlarmMuteRulesInput_Statuses
-var ListAlarmMuteRulesInput_MaxRecords = &sListAlarmMuteRulesInput_MaxRecords
-var ListAlarmMuteRulesInput_NextToken = &sListAlarmMuteRulesInput_NextToken
-
-var ListAlarmMuteRulesOutput = &sListAlarmMuteRulesOutput
-var ListAlarmMuteRulesOutput_AlarmMuteRuleSummaries = &sListAlarmMuteRulesOutput_AlarmMuteRuleSummaries
-var ListAlarmMuteRulesOutput_NextToken = &sListAlarmMuteRulesOutput_NextToken
-
-var ListDashboardsInput = &sListDashboardsInput
-var ListDashboardsInput_DashboardNamePrefix = &sListDashboardsInput_DashboardNamePrefix
-var ListDashboardsInput_NextToken = &sListDashboardsInput_NextToken
-
-var ListDashboardsOutput = &sListDashboardsOutput
-var ListDashboardsOutput_DashboardEntries = &sListDashboardsOutput_DashboardEntries
-var ListDashboardsOutput_NextToken = &sListDashboardsOutput_NextToken
-
-var ListManagedInsightRulesInput = &sListManagedInsightRulesInput
-var ListManagedInsightRulesInput_ResourceARN = &sListManagedInsightRulesInput_ResourceARN
-var ListManagedInsightRulesInput_NextToken = &sListManagedInsightRulesInput_NextToken
-var ListManagedInsightRulesInput_MaxResults = &sListManagedInsightRulesInput_MaxResults
-
-var ListManagedInsightRulesOutput = &sListManagedInsightRulesOutput
-var ListManagedInsightRulesOutput_ManagedRules = &sListManagedInsightRulesOutput_ManagedRules
-var ListManagedInsightRulesOutput_NextToken = &sListManagedInsightRulesOutput_NextToken
-
-var ListMetricDataQueryDefinitionsInput = &sListMetricDataQueryDefinitionsInput
-var ListMetricDataQueryDefinitionsInput_MaxResults = &sListMetricDataQueryDefinitionsInput_MaxResults
-var ListMetricDataQueryDefinitionsInput_NextToken = &sListMetricDataQueryDefinitionsInput_NextToken
-
-var ListMetricDataQueryDefinitionsOutput = &sListMetricDataQueryDefinitionsOutput
-var ListMetricDataQueryDefinitionsOutput_Items = &sListMetricDataQueryDefinitionsOutput_Items
-var ListMetricDataQueryDefinitionsOutput_NextToken = &sListMetricDataQueryDefinitionsOutput_NextToken
-
-var ListMetricsInput = &sListMetricsInput
-var ListMetricsInput_Namespace = &sListMetricsInput_Namespace
-var ListMetricsInput_MetricName = &sListMetricsInput_MetricName
-var ListMetricsInput_Dimensions = &sListMetricsInput_Dimensions
-var ListMetricsInput_NextToken = &sListMetricsInput_NextToken
-var ListMetricsInput_RecentlyActive = &sListMetricsInput_RecentlyActive
-var ListMetricsInput_IncludeLinkedAccounts = &sListMetricsInput_IncludeLinkedAccounts
-var ListMetricsInput_OwningAccount = &sListMetricsInput_OwningAccount
-
-var ListMetricsOutput = &sListMetricsOutput
-var ListMetricsOutput_Metrics = &sListMetricsOutput_Metrics
-var ListMetricsOutput_NextToken = &sListMetricsOutput_NextToken
-var ListMetricsOutput_OwningAccounts = &sListMetricsOutput_OwningAccounts
-
-var ListMetricStreamsInput = &sListMetricStreamsInput
-var ListMetricStreamsInput_NextToken = &sListMetricStreamsInput_NextToken
-var ListMetricStreamsInput_MaxResults = &sListMetricStreamsInput_MaxResults
-
-var ListMetricStreamsOutput = &sListMetricStreamsOutput
-var ListMetricStreamsOutput_NextToken = &sListMetricStreamsOutput_NextToken
-var ListMetricStreamsOutput_Entries = &sListMetricStreamsOutput_Entries
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_ResourceARN = &sListTagsForResourceInput_ResourceARN
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-
-var PutAlarmMuteRuleInput = &sPutAlarmMuteRuleInput
-var PutAlarmMuteRuleInput_Name = &sPutAlarmMuteRuleInput_Name
-var PutAlarmMuteRuleInput_Description = &sPutAlarmMuteRuleInput_Description
-var PutAlarmMuteRuleInput_Rule = &sPutAlarmMuteRuleInput_Rule
-var PutAlarmMuteRuleInput_MuteTargets = &sPutAlarmMuteRuleInput_MuteTargets
-var PutAlarmMuteRuleInput_Tags = &sPutAlarmMuteRuleInput_Tags
-var PutAlarmMuteRuleInput_StartDate = &sPutAlarmMuteRuleInput_StartDate
-var PutAlarmMuteRuleInput_ExpireDate = &sPutAlarmMuteRuleInput_ExpireDate
-
-var PutAnomalyDetectorInput = &sPutAnomalyDetectorInput
-var PutAnomalyDetectorInput_Namespace = &sPutAnomalyDetectorInput_Namespace
-var PutAnomalyDetectorInput_MetricName = &sPutAnomalyDetectorInput_MetricName
-var PutAnomalyDetectorInput_Dimensions = &sPutAnomalyDetectorInput_Dimensions
-var PutAnomalyDetectorInput_Stat = &sPutAnomalyDetectorInput_Stat
-var PutAnomalyDetectorInput_Configuration = &sPutAnomalyDetectorInput_Configuration
-var PutAnomalyDetectorInput_MetricCharacteristics = &sPutAnomalyDetectorInput_MetricCharacteristics
-var PutAnomalyDetectorInput_SingleMetricAnomalyDetector = &sPutAnomalyDetectorInput_SingleMetricAnomalyDetector
-var PutAnomalyDetectorInput_MetricMathAnomalyDetector = &sPutAnomalyDetectorInput_MetricMathAnomalyDetector
-
-var PutAnomalyDetectorOutput = &sPutAnomalyDetectorOutput
-var PutAnomalyDetectorOutput_AnomalyDetectorId = &sPutAnomalyDetectorOutput_AnomalyDetectorId
-
-var PutCompositeAlarmInput = &sPutCompositeAlarmInput
-var PutCompositeAlarmInput_ActionsEnabled = &sPutCompositeAlarmInput_ActionsEnabled
-var PutCompositeAlarmInput_AlarmActions = &sPutCompositeAlarmInput_AlarmActions
-var PutCompositeAlarmInput_AlarmDescription = &sPutCompositeAlarmInput_AlarmDescription
-var PutCompositeAlarmInput_AlarmName = &sPutCompositeAlarmInput_AlarmName
-var PutCompositeAlarmInput_AlarmRule = &sPutCompositeAlarmInput_AlarmRule
-var PutCompositeAlarmInput_InsufficientDataActions = &sPutCompositeAlarmInput_InsufficientDataActions
-var PutCompositeAlarmInput_OKActions = &sPutCompositeAlarmInput_OKActions
-var PutCompositeAlarmInput_Tags = &sPutCompositeAlarmInput_Tags
-var PutCompositeAlarmInput_ActionsSuppressor = &sPutCompositeAlarmInput_ActionsSuppressor
-var PutCompositeAlarmInput_ActionsSuppressorWaitPeriod = &sPutCompositeAlarmInput_ActionsSuppressorWaitPeriod
-var PutCompositeAlarmInput_ActionsSuppressorExtensionPeriod = &sPutCompositeAlarmInput_ActionsSuppressorExtensionPeriod
-var PutCompositeAlarmInput_ActionConfiguration = &sPutCompositeAlarmInput_ActionConfiguration
-
-var PutDashboardInput = &sPutDashboardInput
-var PutDashboardInput_DashboardName = &sPutDashboardInput_DashboardName
-var PutDashboardInput_DashboardBody = &sPutDashboardInput_DashboardBody
-var PutDashboardInput_Tags = &sPutDashboardInput_Tags
-
-var PutDashboardOutput = &sPutDashboardOutput
-var PutDashboardOutput_DashboardValidationMessages = &sPutDashboardOutput_DashboardValidationMessages
-
-var PutInsightRuleInput = &sPutInsightRuleInput
-var PutInsightRuleInput_RuleName = &sPutInsightRuleInput_RuleName
-var PutInsightRuleInput_RuleState = &sPutInsightRuleInput_RuleState
-var PutInsightRuleInput_RuleDefinition = &sPutInsightRuleInput_RuleDefinition
-var PutInsightRuleInput_Tags = &sPutInsightRuleInput_Tags
-var PutInsightRuleInput_ApplyOnTransformedLogs = &sPutInsightRuleInput_ApplyOnTransformedLogs
-
-var PutInsightRuleOutput = &sPutInsightRuleOutput
-
-var PutLogAlarmInput = &sPutLogAlarmInput
-var PutLogAlarmInput_AlarmName = &sPutLogAlarmInput_AlarmName
-var PutLogAlarmInput_AlarmDescription = &sPutLogAlarmInput_AlarmDescription
-var PutLogAlarmInput_ScheduledQueryConfiguration = &sPutLogAlarmInput_ScheduledQueryConfiguration
-var PutLogAlarmInput_ActionLogLineCount = &sPutLogAlarmInput_ActionLogLineCount
-var PutLogAlarmInput_ActionLogLineRoleArn = &sPutLogAlarmInput_ActionLogLineRoleArn
-var PutLogAlarmInput_ActionsEnabled = &sPutLogAlarmInput_ActionsEnabled
-var PutLogAlarmInput_OKActions = &sPutLogAlarmInput_OKActions
-var PutLogAlarmInput_AlarmActions = &sPutLogAlarmInput_AlarmActions
-var PutLogAlarmInput_InsufficientDataActions = &sPutLogAlarmInput_InsufficientDataActions
-var PutLogAlarmInput_QueryResultsToEvaluate = &sPutLogAlarmInput_QueryResultsToEvaluate
-var PutLogAlarmInput_QueryResultsToAlarm = &sPutLogAlarmInput_QueryResultsToAlarm
-var PutLogAlarmInput_Threshold = &sPutLogAlarmInput_Threshold
-var PutLogAlarmInput_ComparisonOperator = &sPutLogAlarmInput_ComparisonOperator
-var PutLogAlarmInput_TreatMissingData = &sPutLogAlarmInput_TreatMissingData
-var PutLogAlarmInput_Tags = &sPutLogAlarmInput_Tags
-var PutLogAlarmInput_WarmUpConfiguration = &sPutLogAlarmInput_WarmUpConfiguration
-var PutLogAlarmInput_ActionConfiguration = &sPutLogAlarmInput_ActionConfiguration
-
-var PutManagedInsightRulesInput = &sPutManagedInsightRulesInput
-var PutManagedInsightRulesInput_ManagedRules = &sPutManagedInsightRulesInput_ManagedRules
-
-var PutManagedInsightRulesOutput = &sPutManagedInsightRulesOutput
-var PutManagedInsightRulesOutput_Failures = &sPutManagedInsightRulesOutput_Failures
-
-var PutMetricAlarmInput = &sPutMetricAlarmInput
-var PutMetricAlarmInput_AlarmName = &sPutMetricAlarmInput_AlarmName
-var PutMetricAlarmInput_AlarmDescription = &sPutMetricAlarmInput_AlarmDescription
-var PutMetricAlarmInput_ActionsEnabled = &sPutMetricAlarmInput_ActionsEnabled
-var PutMetricAlarmInput_OKActions = &sPutMetricAlarmInput_OKActions
-var PutMetricAlarmInput_AlarmActions = &sPutMetricAlarmInput_AlarmActions
-var PutMetricAlarmInput_InsufficientDataActions = &sPutMetricAlarmInput_InsufficientDataActions
-var PutMetricAlarmInput_MetricName = &sPutMetricAlarmInput_MetricName
-var PutMetricAlarmInput_Namespace = &sPutMetricAlarmInput_Namespace
-var PutMetricAlarmInput_Statistic = &sPutMetricAlarmInput_Statistic
-var PutMetricAlarmInput_ExtendedStatistic = &sPutMetricAlarmInput_ExtendedStatistic
-var PutMetricAlarmInput_Dimensions = &sPutMetricAlarmInput_Dimensions
-var PutMetricAlarmInput_Period = &sPutMetricAlarmInput_Period
-var PutMetricAlarmInput_Unit = &sPutMetricAlarmInput_Unit
-var PutMetricAlarmInput_EvaluationPeriods = &sPutMetricAlarmInput_EvaluationPeriods
-var PutMetricAlarmInput_DatapointsToAlarm = &sPutMetricAlarmInput_DatapointsToAlarm
-var PutMetricAlarmInput_Threshold = &sPutMetricAlarmInput_Threshold
-var PutMetricAlarmInput_ComparisonOperator = &sPutMetricAlarmInput_ComparisonOperator
-var PutMetricAlarmInput_TreatMissingData = &sPutMetricAlarmInput_TreatMissingData
-var PutMetricAlarmInput_EvaluateLowSampleCountPercentile = &sPutMetricAlarmInput_EvaluateLowSampleCountPercentile
-var PutMetricAlarmInput_Metrics = &sPutMetricAlarmInput_Metrics
-var PutMetricAlarmInput_Tags = &sPutMetricAlarmInput_Tags
-var PutMetricAlarmInput_ThresholdMetricId = &sPutMetricAlarmInput_ThresholdMetricId
-var PutMetricAlarmInput_EvaluationWindow = &sPutMetricAlarmInput_EvaluationWindow
-var PutMetricAlarmInput_WarmUpConfiguration = &sPutMetricAlarmInput_WarmUpConfiguration
-var PutMetricAlarmInput_EvaluationCriteria = &sPutMetricAlarmInput_EvaluationCriteria
-var PutMetricAlarmInput_EvaluationInterval = &sPutMetricAlarmInput_EvaluationInterval
-var PutMetricAlarmInput_ActionConfiguration = &sPutMetricAlarmInput_ActionConfiguration
-
-var PutMetricDataInput = &sPutMetricDataInput
-var PutMetricDataInput_Namespace = &sPutMetricDataInput_Namespace
-var PutMetricDataInput_MetricData = &sPutMetricDataInput_MetricData
-var PutMetricDataInput_EntityMetricData = &sPutMetricDataInput_EntityMetricData
-var PutMetricDataInput_StrictEntityValidation = &sPutMetricDataInput_StrictEntityValidation
-
-var PutMetricDataQueryDefinitionInput = &sPutMetricDataQueryDefinitionInput
-var PutMetricDataQueryDefinitionInput_Id = &sPutMetricDataQueryDefinitionInput_Id
-var PutMetricDataQueryDefinitionInput_Path = &sPutMetricDataQueryDefinitionInput_Path
-var PutMetricDataQueryDefinitionInput_Expression = &sPutMetricDataQueryDefinitionInput_Expression
-var PutMetricDataQueryDefinitionInput_Type = &sPutMetricDataQueryDefinitionInput_Type
-var PutMetricDataQueryDefinitionInput_Tags = &sPutMetricDataQueryDefinitionInput_Tags
-
-var PutMetricDataQueryDefinitionOutput = &sPutMetricDataQueryDefinitionOutput
-var PutMetricDataQueryDefinitionOutput_Id = &sPutMetricDataQueryDefinitionOutput_Id
-var PutMetricDataQueryDefinitionOutput_Arn = &sPutMetricDataQueryDefinitionOutput_Arn
-var PutMetricDataQueryDefinitionOutput_Path = &sPutMetricDataQueryDefinitionOutput_Path
-var PutMetricDataQueryDefinitionOutput_Expression = &sPutMetricDataQueryDefinitionOutput_Expression
-var PutMetricDataQueryDefinitionOutput_Type = &sPutMetricDataQueryDefinitionOutput_Type
-var PutMetricDataQueryDefinitionOutput_CreatedAt = &sPutMetricDataQueryDefinitionOutput_CreatedAt
-var PutMetricDataQueryDefinitionOutput_UpdatedAt = &sPutMetricDataQueryDefinitionOutput_UpdatedAt
-
-var PutMetricStreamInput = &sPutMetricStreamInput
-var PutMetricStreamInput_Name = &sPutMetricStreamInput_Name
-var PutMetricStreamInput_IncludeFilters = &sPutMetricStreamInput_IncludeFilters
-var PutMetricStreamInput_ExcludeFilters = &sPutMetricStreamInput_ExcludeFilters
-var PutMetricStreamInput_FirehoseArn = &sPutMetricStreamInput_FirehoseArn
-var PutMetricStreamInput_RoleArn = &sPutMetricStreamInput_RoleArn
-var PutMetricStreamInput_OutputFormat = &sPutMetricStreamInput_OutputFormat
-var PutMetricStreamInput_Tags = &sPutMetricStreamInput_Tags
-var PutMetricStreamInput_StatisticsConfigurations = &sPutMetricStreamInput_StatisticsConfigurations
-var PutMetricStreamInput_IncludeLinkedAccountsMetrics = &sPutMetricStreamInput_IncludeLinkedAccountsMetrics
-
-var PutMetricStreamOutput = &sPutMetricStreamOutput
-var PutMetricStreamOutput_Arn = &sPutMetricStreamOutput_Arn
-
-var SetAlarmStateInput = &sSetAlarmStateInput
-var SetAlarmStateInput_AlarmName = &sSetAlarmStateInput_AlarmName
-var SetAlarmStateInput_StateValue = &sSetAlarmStateInput_StateValue
-var SetAlarmStateInput_StateReason = &sSetAlarmStateInput_StateReason
-var SetAlarmStateInput_StateReasonData = &sSetAlarmStateInput_StateReasonData
-
-var StartMetricStreamsInput = &sStartMetricStreamsInput
-var StartMetricStreamsInput_Names = &sStartMetricStreamsInput_Names
-
-var StartMetricStreamsOutput = &sStartMetricStreamsOutput
-
-var StartOTelEnrichmentInput = &sStartOTelEnrichmentInput
-var StartOTelEnrichmentInput_IncludeFilters = &sStartOTelEnrichmentInput_IncludeFilters
-var StartOTelEnrichmentInput_ExcludeFilters = &sStartOTelEnrichmentInput_ExcludeFilters
-var StartOTelEnrichmentInput_EnableTagEnrichment = &sStartOTelEnrichmentInput_EnableTagEnrichment
-
-var StartOTelEnrichmentOutput = &sStartOTelEnrichmentOutput
-var StartOTelEnrichmentOutput_IncludeFilters = &sStartOTelEnrichmentOutput_IncludeFilters
-var StartOTelEnrichmentOutput_ExcludeFilters = &sStartOTelEnrichmentOutput_ExcludeFilters
-var StartOTelEnrichmentOutput_CreatedAt = &sStartOTelEnrichmentOutput_CreatedAt
-var StartOTelEnrichmentOutput_UpdatedAt = &sStartOTelEnrichmentOutput_UpdatedAt
-var StartOTelEnrichmentOutput_EnableTagEnrichment = &sStartOTelEnrichmentOutput_EnableTagEnrichment
-
-var StopMetricStreamsInput = &sStopMetricStreamsInput
-var StopMetricStreamsInput_Names = &sStopMetricStreamsInput_Names
-
-var StopMetricStreamsOutput = &sStopMetricStreamsOutput
-
-var StopOTelEnrichmentInput = &sStopOTelEnrichmentInput
-
-var StopOTelEnrichmentOutput = &sStopOTelEnrichmentOutput
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_ResourceARN = &sTagResourceInput_ResourceARN
-var TagResourceInput_Tags = &sTagResourceInput_Tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_ResourceARN = &sUntagResourceInput_ResourceARN
-var UntagResourceInput_TagKeys = &sUntagResourceInput_TagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateOTelEnrichmentInput = &sUpdateOTelEnrichmentInput
-var UpdateOTelEnrichmentInput_IncludeFilters = &sUpdateOTelEnrichmentInput_IncludeFilters
-var UpdateOTelEnrichmentInput_ExcludeFilters = &sUpdateOTelEnrichmentInput_ExcludeFilters
-var UpdateOTelEnrichmentInput_EnableTagEnrichment = &sUpdateOTelEnrichmentInput_EnableTagEnrichment
-
-var UpdateOTelEnrichmentOutput = &sUpdateOTelEnrichmentOutput
-var UpdateOTelEnrichmentOutput_IncludeFilters = &sUpdateOTelEnrichmentOutput_IncludeFilters
-var UpdateOTelEnrichmentOutput_ExcludeFilters = &sUpdateOTelEnrichmentOutput_ExcludeFilters
-var UpdateOTelEnrichmentOutput_CreatedAt = &sUpdateOTelEnrichmentOutput_CreatedAt
-var UpdateOTelEnrichmentOutput_UpdatedAt = &sUpdateOTelEnrichmentOutput_UpdatedAt
-var UpdateOTelEnrichmentOutput_EnableTagEnrichment = &sUpdateOTelEnrichmentOutput_EnableTagEnrichment
-
-var UpdateResourceMetricsConfigurationInput = &sUpdateResourceMetricsConfigurationInput
-var UpdateResourceMetricsConfigurationInput_ResourceArn = &sUpdateResourceMetricsConfigurationInput_ResourceArn
-var UpdateResourceMetricsConfigurationInput_MetricSelections = &sUpdateResourceMetricsConfigurationInput_MetricSelections
-
-var UpdateResourceMetricsConfigurationOutput = &sUpdateResourceMetricsConfigurationOutput
-var UpdateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration = &sUpdateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration
-
-var GraniteServiceVersion20100801 = &smithy.ServiceSchema{Schema: &s_GraniteServiceVersion20100801, Version: "2010-08-01"}
+var smI6Y = s(&imI6Y, nil, nil, kO, &emI6Y)
+var sy8z1 = s(&iy8z1, nil, nil, kO, &ey8z1)
+var s38Tp = s(&i38Tp, nil, nil, kO, &e38Tp)
+var sOFJf = s(&iOFJf, nil, nil, kO, &eOFJf)
+var scORl = s(&icORl, nil, nil, kO, &ecORl)
+var sgf2R = s(&igf2R, nil, nil, kO, &egf2R)
+var sDm0Q = s(&iDm0Q, nil, nil, kO, &eDm0Q)
+var sYeva = s(&iYeva, nil, nil, kO, &eYeva)
+var sfRHI = s(&ifRHI, nil, nil, kO, &efRHI)
+var skoDe = s(&ikoDe, nil, nil, kO, &ekoDe)
+var s1y8S = s(&i1y8S, nil, nil, kO, &e1y8S)
+var s7YRO = s(&i7YRO, nil, nil, kO, &e7YRO)
+var sUpbn = s(&iUpbn, nil, nil, kO, &eUpbn)
+var szoY1 = s(&izoY1, nil, nil, kO, &ezoY1)
+var sZSex = s(&iZSex, nil, nil, kO, &eZSex)
+var sB82r = s(&iB82r, nil, nil, kO, &eB82r)
+var sCsPn = s(&iCsPn, nil, nil, kO, &eCsPn)
+var s1ka9 = s(&i1ka9, nil, nil, kO, &e1ka9)
+var sCVoF = s(&iCVoF, nil, nil, kO, &eCVoF)
+var s5qHl = s(&i5qHl, nil, nil, kO, &e5qHl)
+var sN31z = s(&iN31z, nil, nil, kO, &eN31z)
+var shgGV = s(&ihgGV, nil, nil, kO, &ehgGV)
+var sVX27 = s(&iVX27, nil, nil, kO, &eVX27)
+var sHAtF = s(&iHAtF, nil, nil, kO, &eHAtF)
+var sxzQ3 = s(&ixzQ3, nil, nil, kO, &exzQ3)
+var s007x = s(&i007x, nil, nil, kO, &e007x)
+var svYqn = s(&ivYqn, nil, nil, kO, &evYqn)
+var svGht = s(&ivGht, nil, nil, kO, &evGht)
+var s5g8P = s(&i5g8P, nil, nil, kO, &e5g8P)
+var sZux0 = s(&iZux0, nil, nil, kO, &eZux0)
+var slIXm = s(&ilIXm, nil, nil, kO, &elIXm)
+var sWRQ4 = s(&iWRQ4, nil, nil, kO, &eWRQ4)
+var sT5mA = s(&iT5mA, nil, nil, kO, &eT5mA)
+var sfz6Z = s(&ifz6Z, nil, nil, kO, &efz6Z)
+var sgVeb = s(&igVeb, nil, nil, kO, &egVeb)
+var sUmHe = s(&iUmHe, nil, nil, kO, &eUmHe)
+var sV11s = s(&iV11s, nil, nil, kO, &eV11s)
+var sncdZ = s(&incdZ, nil, nil, kO, &encdZ)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sqB83 = s(&iqB83, nil, nil, kO, &eqB83)
+var sbw7d = s(&ibw7d, nil, nil, kO, &ebw7d)
+var smDuO = s(&imDuO, nil, nil, kO, &emDuO)
+var sRPdM = s(&iRPdM, nil, nil, kO, &eRPdM)
+var sguEq = s(&iguEq, nil, nil, kO, &eguEq)
+var sAgGY = s(&iAgGY, nil, nil, kO, &eAgGY)
+var sqwF8 = s(&iqwF8, nil, nil, kO, &eqwF8)
+var saoJ8 = s(&iaoJ8, nil, nil, kO, &eaoJ8)
+var soA99 = s(&ioA99, nil, nil, kO, &eoA99)
+var sEPmV = s(&iEPmV, nil, nil, kO, &eEPmV)
+var sCMWx = s(&iCMWx, nil, nil, kO, &eCMWx)
+var s148h = s(&i148h, nil, nil, kO, &e148h)
+var si4eg = s(&ii4eg, nil, nil, kO, &ei4eg)
+var sfBy0 = s(&ifBy0, nil, nil, kO, &efBy0)
+var s1YBq = s(&i1YBq, nil, nil, kO, &e1YBq)
+var sjI6Y = s(&ijI6Y, nil, nil, kO, &ejI6Y)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var slM4N = s(&ilM4N, nil, nil, kO, &elM4N)
+var sV2en = s(&iV2en, nil, nil, kO, &eV2en)
+var siTP9 = s(&iiTP9, nil, &t1, kV, &eiTP9)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sBWH1 = s(&iBWH1, &mBWH1, nil, kT, &eBWH1)
+var s5atE = f("AlarmTagsPropagation", &i50PI, &m50PI, nil, kT, &e5atE)
+var sVJfT = s(&iVJfT, nil, nil, ki, &eVJfT)
+var syfaG = s(&iyfaG, nil, nil, ks, &eyfaG)
+var srnRh = s(&irnRh, nil, nil, ks, &ernRh)
+var scDKn = s(&icDKn, nil, nil, kz, &ecDKn)
+var s5zZQ = s(&i5zZQ, &m5zZQ, nil, ke, &e5zZQ)
+var sQFTq = f("WaitPeriod", &pUnit, nil, nil, kT, &eQFTq)
+var sY78T = f("ExtensionPeriod", &pUnit, nil, nil, kT, &eY78T)
+var sdGXA = f("Alarm", &pUnit, nil, nil, kT, &edGXA)
+var s436N = s(&i436N, nil, nil, ks, &e436N)
+var seXPE = s(&ieXPE, nil, nil, ks, &eeXPE)
+var s4rF5 = s(&i4rF5, nil, nil, ks, &e4rF5)
+var sgr5k = s(&igr5k, &mgr5k, nil, kT, &egr5k)
+var s8Llh = f("ContributorId", &iu9Dd, nil, nil, ks, &e8Llh)
+var sVayW = f("ContributorAttributes", &iLhIg, &mLhIg, nil, kM, &eVayW)
+var skgAm = f("StateReason", &im5Eb, nil, nil, ks, &ekgAm)
+var swEOa = f("StateTransitionedTimestamp", &inIVj, nil, nil, kt, &ewEOa)
+var suRZj = s(&iuRZj, &muRZj, nil, kL, &euRZj)
+var s0yDD = f("member", &igr5k, &mgr5k, nil, kT, &e0yDD)
+var sd1ox = s(&id1ox, nil, nil, ks, &ed1ox)
+var sgCP4 = s(&igCP4, &mgCP4, nil, kT, &egCP4)
+var sZl9H = f("AlarmName", &iNQ7N, nil, nil, ks, &eZl9H)
+var sWoOq = f("AlarmContributorId", &iu9Dd, nil, nil, ks, &eWoOq)
+var sabTY = f("AlarmType", &iu1w9, &mu1w9, nil, ke, &eabTY)
+var sMhXy = f("Timestamp", &inIVj, nil, nil, kt, &eMhXy)
+var sMgtt = f("HistoryItemType", &iVmQS, &mVmQS, nil, ke, &eMgtt)
+var s4g2v = f("HistorySummary", &iXm1B, nil, nil, ks, &e4g2v)
+var sw2eZ = f("HistoryData", &iHYWC, nil, nil, ks, &ew2eZ)
+var s2atQ = f("AlarmContributorAttributes", &iLhIg, &mLhIg, nil, kM, &e2atQ)
+var srxCL = s(&irxCL, &mrxCL, nil, kL, &erxCL)
+var sOAwn = f("member", &igCP4, &mgCP4, nil, kT, &eOAwn)
+var sfUNn = s(&ifUNn, &mfUNn, nil, ke, &efUNn)
+var sgYAI = f("SCHEDULED", &pUnit, nil, nil, kT, &egYAI)
+var s4M8h = f("ACTIVE", &pUnit, nil, nil, kT, &e4M8h)
+var sIahH = f("EXPIRED", &pUnit, nil, nil, kT, &eIahH)
+var sDvBF = s(&iDvBF, &mDvBF, nil, kL, &eDvBF)
+var s4vhW = f("member", &ifUNn, &mfUNn, nil, ke, &e4vhW)
+var sdjvY = s(&idjvY, &mdjvY, nil, kL, &edjvY)
+var sspXf = f("member", &iY9TT, &mY9TT, nil, kT, &espXf)
+var sY9TT = s(&iY9TT, &mY9TT, nil, kT, &eY9TT)
+var seBVR = f("AlarmMuteRuleArn", &ic9eP, nil, nil, ks, &eeBVR)
+var s8A0t = f("ExpireDate", &inIVj, nil, nil, kt, &e8A0t)
+var scOtn = f("Status", &ifUNn, &mfUNn, nil, ke, &ecOtn)
+var sR2Eh = f("MuteType", &ihk4W, nil, nil, ks, &eR2Eh)
+var sPRzJ = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &ePRzJ)
+var sNQ7N = s(&iNQ7N, nil, nil, ks, &eNQ7N)
+var sDAOO = s(&iDAOO, nil, nil, ks, &eDAOO)
+var s68LH = s(&i68LH, &m68LH, nil, kL, &e68LH)
+var s8OEq = f("member", &iNQ7N, nil, nil, ks, &e8OEq)
+var swLhq = s(&iwLhq, &mwLhq, nil, kT, &ewLhq)
+var sqnLh = f("Query", &ikzCX, nil, nil, ks, &eqnLh)
+var sxoUK = f("PendingPeriod", &iQFBi, nil, nil, ki, &exoUK)
+var s0WOv = f("RecoveryPeriod", &ijKaI, nil, nil, ki, &e0WOv)
+var sNdG6 = s(&iNdG6, nil, nil, ks, &eNdG6)
+var s50PI = s(&i50PI, &m50PI, nil, kT, &e50PI)
+var sEyxv = f("Enabled", &ijgQL, nil, nil, kz, &eEyxv)
+var sRgiq = f("IncludedTagKeys", &ib9bn, &mb9bn, nil, kL, &eRgiq)
+var seuFe = f("ExcludedTagKeys", &ib9bn, &mb9bn, nil, kL, &eeuFe)
+var sjgQL = s(&ijgQL, nil, nil, kz, &ejgQL)
+var sSMLh = s(&iSMLh, nil, nil, ks, &eSMLh)
+var sb9bn = s(&ib9bn, &mb9bn, nil, kL, &eb9bn)
+var sICcl = f("member", &iSMLh, nil, nil, ks, &eICcl)
+var su1w9 = s(&iu1w9, &mu1w9, nil, ke, &eu1w9)
+var sHlrr = f("CompositeAlarm", &pUnit, nil, nil, kT, &eHlrr)
+var sgcQe = f("MetricAlarm", &pUnit, nil, nil, kT, &egcQe)
+var sx0wd = f("LogAlarm", &pUnit, nil, nil, kT, &ex0wd)
+var socml = s(&iocml, &mocml, nil, kL, &eocml)
+var sRdM7 = f("member", &iu1w9, &mu1w9, nil, ke, &eRdM7)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sC4Vj = s(&iC4Vj, &mC4Vj, nil, kT, &eC4Vj)
+var s9MLy = f("AnomalyDetectorId", &ixPtu, nil, nil, ks, &e9MLy)
+var sleFR = f("Namespace", &ijLFR, nil, nil, ks, &eleFR)
+var sfZRU = f("MetricName", &itfSC, nil, nil, ks, &efZRU)
+var sXurq = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eXurq)
+var sv3qF = f("Stat", &i66S5, nil, nil, ks, &ev3qF)
+var sDb4A = f("Configuration", &iBIcf, &mBIcf, nil, kT, &eDb4A)
+var sBVJg = f("StateValue", &itoQ7, &mtoQ7, nil, ke, &eBVJg)
+var seD6v = f("MetricCharacteristics", &iFyi2, &mFyi2, nil, kT, &eeD6v)
+var sjF7Y = f("SingleMetricAnomalyDetector", &iGpVl, &mGpVl, nil, kT, &ejF7Y)
+var sSUlo = f("MetricMathAnomalyDetector", &ih9Nt, &mh9Nt, nil, kT, &eSUlo)
+var smJ2u = s(&imJ2u, &mmJ2u, nil, ke, &emJ2u)
+var sptFj = f("FAST", &pUnit, nil, nil, kT, &eptFj)
+var sg6og = f("NORMAL", &pUnit, nil, nil, kT, &eg6og)
+var sGKmR = f("SLOW", &pUnit, nil, nil, kT, &eGKmR)
+var sBIcf = s(&iBIcf, &mBIcf, nil, kT, &eBIcf)
+var sPqQZ = f("ExcludedTimeRanges", &iS0k7, &mS0k7, nil, kL, &ePqQZ)
+var sN1hs = f("MetricTimezone", &i6q24, nil, nil, ks, &eN1hs)
+var sys1N = f("AdaptationSpeed", &imJ2u, &mmJ2u, nil, ke, &eys1N)
+var sSg96 = f("OutlierFilteringStrength", &iGQ3c, &mGQ3c, nil, ke, &eSg96)
+var sS0k7 = s(&iS0k7, &mS0k7, nil, kL, &eS0k7)
+var soo5d = f("member", &iFH08, &mFH08, nil, kT, &eoo5d)
+var sxPtu = s(&ixPtu, nil, nil, ks, &exPtu)
+var s6Gos = s(&i6Gos, &m6Gos, nil, kL, &e6Gos)
+var s2q1X = f("member", &ixPtu, nil, nil, ks, &e2q1X)
+var s66S5 = s(&i66S5, nil, nil, ks, &e66S5)
+var s6q24 = s(&i6q24, nil, nil, ks, &e6q24)
+var sGQ3c = s(&iGQ3c, &mGQ3c, nil, ke, &eGQ3c)
+var s9sQ6 = f("MINIMAL", &pUnit, nil, nil, kT, &e9sQ6)
+var sv7Hj = f("MODERATE", &pUnit, nil, nil, kT, &ev7Hj)
+var sGtlm = f("STRICT", &pUnit, nil, nil, kT, &eGtlm)
+var siP2t = s(&iiP2t, &miP2t, nil, kL, &eiP2t)
+var s59MM = f("member", &iC4Vj, &mC4Vj, nil, kT, &e59MM)
+var stoQ7 = s(&itoQ7, &mtoQ7, nil, ke, &etoQ7)
+var smw4q = f("PENDING_TRAINING", &pUnit, nil, nil, kT, &emw4q)
+var sk1Aq = f("TRAINED_INSUFFICIENT_DATA", &pUnit, nil, nil, kT, &ek1Aq)
+var slh7B = f("TRAINED", &pUnit, nil, nil, kT, &elh7B)
+var soeH1 = s(&ioeH1, &moeH1, nil, ke, &eoeH1)
+var s2AUO = f("SINGLE_METRIC", &pUnit, nil, nil, kT, &e2AUO)
+var sziF8 = f("METRIC_MATH", &pUnit, nil, nil, kT, &eziF8)
+var sRsXU = s(&iRsXU, &mRsXU, nil, kL, &eRsXU)
+var sbX8O = f("member", &ioeH1, &moeH1, nil, ke, &ebX8O)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sZPlI = s(&iZPlI, nil, nil, ks, &eZPlI)
+var se00n = s(&ie00n, nil, nil, ks, &ee00n)
+var s6Nht = s(&i6Nht, nil, nil, ks, &e6Nht)
+var sACVB = s(&iACVB, &mACVB, nil, kL, &eACVB)
+var sdP0X = f("member", &ifmiP, &mfmiP, nil, kT, &edP0X)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sbUk0 = s(&ibUk0, &mbUk0, nil, ke, &ebUk0)
+var sUsJp = f("GreaterThanOrEqualToThreshold", &pUnit, nil, nil, kT, &eUsJp)
+var sxnTb = f("GreaterThanThreshold", &pUnit, nil, nil, kT, &exnTb)
+var shO9Z = f("LessThanThreshold", &pUnit, nil, nil, kT, &ehO9Z)
+var sNTJn = f("LessThanOrEqualToThreshold", &pUnit, nil, nil, kT, &eNTJn)
+var sQpkr = f("LessThanLowerOrGreaterThanUpperThreshold", &pUnit, nil, nil, kT, &eQpkr)
+var s8eIQ = f("LessThanLowerThreshold", &pUnit, nil, nil, kT, &e8eIQ)
+var slqoE = f("GreaterThanUpperThreshold", &pUnit, nil, nil, kT, &elqoE)
+var sv7ex = s(&iv7ex, &mv7ex, nil, kT, &ev7ex)
+var su9o1 = f("ActionsEnabled", &icDKn, nil, nil, kz, &eu9o1)
+var sVm84 = f("AlarmActions", &inbaC, &mnbaC, nil, kL, &eVm84)
+var sAsKH = f("AlarmArn", &i4rF5, nil, nil, ks, &eAsKH)
+var s7SBf = f("AlarmConfigurationUpdatedTimestamp", &inIVj, nil, nil, kt, &e7SBf)
+var s2Ee1 = f("AlarmDescription", &id1ox, nil, nil, ks, &e2Ee1)
+var sRvhw = f("AlarmName", &iNQ7N, nil, nil, ks, &eRvhw)
+var sDCHo = f("AlarmRule", &iNdG6, nil, nil, ks, &eDCHo)
+var sQJfq = f("InsufficientDataActions", &inbaC, &mnbaC, nil, kL, &eQJfq)
+var sPhqB = f("OKActions", &inbaC, &mnbaC, nil, kL, &ePhqB)
+var sJrW2 = f("StateReason", &im5Eb, nil, nil, ks, &eJrW2)
+var sViRH = f("StateReasonData", &iXMDN, nil, nil, ks, &eViRH)
+var svVMC = f("StateUpdatedTimestamp", &inIVj, nil, nil, kt, &evVMC)
+var s2Mjc = f("StateValue", &irYAK, &mrYAK, nil, ke, &e2Mjc)
+var sNn5o = f("StateTransitionedTimestamp", &inIVj, nil, nil, kt, &eNn5o)
+var s4p68 = f("ActionsSuppressedBy", &i5zZQ, &m5zZQ, nil, ke, &e4p68)
+var sqgjz = f("ActionsSuppressedReason", &i436N, nil, nil, ks, &eqgjz)
+var shAly = f("ActionsSuppressor", &i4rF5, nil, nil, ks, &ehAly)
+var s8dvn = f("ActionsSuppressorWaitPeriod", &i0GzN, nil, nil, ki, &e8dvn)
+var sFVNl = f("ActionsSuppressorExtensionPeriod", &i0GzN, nil, nil, ki, &eFVNl)
+var s8S1U = f("ActionConfiguration", &iBWH1, &mBWH1, nil, kT, &e8S1U)
+var srrKh = s(&irrKh, &mrrKh, nil, kL, &errKh)
+var srb4G = f("member", &iv7ex, &mv7ex, nil, kT, &erb4G)
+var sXhbY = s(&iXhbY, &mXhbY, &t2, kT, &eXhbY)
+var sBycr = f("Message", &ib8VO, nil, nil, ks, &eBycr)
+var srXRE = s(&irXRE, &mrXRE, &t3, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sLhIg = s(&iLhIg, &mLhIg, nil, kM, &eLhIg)
+var sAD6f = f("key", &iZPlI, nil, nil, ks, &eAD6f)
+var s3jC5 = f("value", &ie00n, nil, nil, ks, &e3jC5)
+var su9Dd = s(&iu9Dd, nil, nil, ks, &eu9Dd)
+var s4sHz = s(&i4sHz, &m4sHz, nil, kL, &e4sHz)
+var svxX8 = f("member", &i6bd4, nil, nil, kx, &evxX8)
+var sEbHK = s(&iEbHK, nil, nil, ks, &eEbHK)
+var sc0HN = s(&ic0HN, nil, nil, ks, &ec0HN)
+var sBv3k = s(&iBv3k, &mBv3k, nil, kL, &eBv3k)
+var sAeRE = f("member", &iDaiY, &mDaiY, nil, kT, &eAeRE)
+var sDaiY = s(&iDaiY, &mDaiY, nil, kT, &eDaiY)
+var sLjhF = f("DashboardName", &iaKsE, nil, nil, ks, &eLjhF)
+var sZxdS = f("DashboardArn", &iEbHK, nil, nil, ks, &eZxdS)
+var sBzQB = f("LastModified", &iL8My, nil, nil, kt, &eBzQB)
+var suk4B = f("Size", &iFKzM, nil, nil, kl, &euk4B)
+var sncPJ = s(&incPJ, nil, nil, ks, &encPJ)
+var s5BGG = s(&i5BGG, &m5BGG, &t4, kT, &e5BGG)
+var si004 = f("message", &incPJ, nil, nil, ks, &ei004)
+var sZqoq = f("dashboardValidationMessages", &iB47b, &mB47b, nil, kL, &eZqoq)
+var saKsE = s(&iaKsE, nil, nil, ks, &eaKsE)
+var s4OaS = s(&i4OaS, nil, nil, ks, &e4OaS)
+var sG5X3 = s(&iG5X3, &mG5X3, nil, kL, &eG5X3)
+var sRR7h = f("member", &iaKsE, nil, nil, ks, &eRR7h)
+var sxGOk = s(&ixGOk, &mxGOk, &t5, kT, &exGOk)
+var sPzrs = f("message", &incPJ, nil, nil, ks, &ePzrs)
+var sgsDe = s(&igsDe, &mgsDe, nil, kT, &egsDe)
+var se7r4 = f("DataPath", &i0C87, nil, nil, ks, &ee7r4)
+var sCh5I = f("Message", &iJJJN, nil, nil, ks, &eCh5I)
+var sB47b = s(&iB47b, &mB47b, nil, kL, &eB47b)
+var s2AiD = f("member", &igsDe, &mgsDe, nil, kT, &e2AiD)
+var s0C87 = s(&i0C87, nil, nil, ks, &e0C87)
+var sPFHi = s(&iPFHi, &mPFHi, nil, kT, &ePFHi)
+var sqC7s = f("Timestamp", &inIVj, nil, nil, kt, &eqC7s)
+var sXjC4 = f("SampleCount", &i6bd4, nil, nil, kx, &eXjC4)
+var ssOGG = f("Average", &i6bd4, nil, nil, kx, &esOGG)
+var sq3q2 = f("Sum", &i6bd4, nil, nil, kx, &eq3q2)
+var sZUAx = f("Minimum", &i6bd4, nil, nil, kx, &eZUAx)
+var sdbdl = f("Maximum", &i6bd4, nil, nil, kx, &edbdl)
+var sxda9 = f("Unit", &ikBsB, &mkBsB, nil, ke, &exda9)
+var sU4j1 = f("ExtendedStatistics", &iEmil, &mEmil, nil, kM, &eU4j1)
+var sDhuA = s(&iDhuA, &mDhuA, nil, kL, &eDhuA)
+var sAGem = f("member", &iPFHi, &mPFHi, nil, kT, &eAGem)
+var swr23 = s(&iwr23, nil, nil, ki, &ewr23)
+var s6bd4 = s(&i6bd4, nil, nil, kx, &e6bd4)
+var sEmil = s(&iEmil, &mEmil, nil, kM, &eEmil)
+var slPA9 = f("key", &iz6Y0, nil, nil, ks, &elPA9)
+var syQtN = f("value", &i6bd4, nil, nil, kx, &eyQtN)
+var sAa4X = s(&iAa4X, &mAa4X, nil, kL, &eAa4X)
+var sIhFj = f("member", &i6bd4, nil, nil, kx, &eIhFj)
+var syabk = s(&iyabk, nil, nil, ks, &eyabk)
+var sHv08 = s(&iHv08, nil, nil, ks, &eHv08)
+var sfay4 = s(&ifay4, nil, nil, ks, &efay4)
+var sxq7z = s(&ixq7z, nil, nil, ks, &exq7z)
+var s6J4q = s(&i6J4q, nil, nil, ks, &e6J4q)
+var sDAGq = s(&iDAGq, &mDAGq, nil, kT, &eDAGq)
+var s8SUs = f("Name", &iy29z, nil, nil, ks, &e8SUs)
+var sUMkd = f("Value", &iFPtP, nil, nil, ks, &eUMkd)
+var sjHGF = s(&ijHGF, &mjHGF, nil, kT, &ejHGF)
+var sqFRO = f("Name", &iy29z, nil, nil, ks, &eqFRO)
+var sCijF = f("Value", &iFPtP, nil, nil, ks, &eCijF)
+var s2yHb = s(&i2yHb, &m2yHb, nil, kL, &e2yHb)
+var sHMcE = f("member", &ijHGF, &mjHGF, nil, kT, &eHMcE)
+var sy29z = s(&iy29z, nil, nil, ks, &ey29z)
+var s9lHz = s(&i9lHz, &m9lHz, nil, kL, &e9lHz)
+var sDVtb = f("member", &iDAGq, &mDAGq, nil, kT, &eDVtb)
+var sFPtP = s(&iFPtP, nil, nil, ks, &eFPtP)
+var s56P8 = s(&i56P8, nil, nil, ks, &e56P8)
+var srDtI = s(&irDtI, nil, nil, kl, &erDtI)
+var sanCn = s(&ianCn, &manCn, nil, kT, &eanCn)
+var s3lDe = f("KeyAttributes", &iWMuv, &mWMuv, nil, kM, &e3lDe)
+var sO3Oy = f("Attributes", &iBPIq, &mBPIq, nil, kM, &eO3Oy)
+var sBPIq = s(&iBPIq, &mBPIq, nil, kM, &eBPIq)
+var shGfV = f("key", &irKeR, nil, nil, ks, &ehGfV)
+var sDkQJ = f("value", &iznaP, nil, nil, ks, &eDkQJ)
+var srKeR = s(&irKeR, nil, nil, ks, &erKeR)
+var sznaP = s(&iznaP, nil, nil, ks, &eznaP)
+var sWMuv = s(&iWMuv, &mWMuv, nil, kM, &eWMuv)
+var snpg5 = f("key", &imFyH, nil, nil, ks, &enpg5)
+var siKIL = f("value", &iPUsl, nil, nil, ks, &eiKIL)
+var smFyH = s(&imFyH, nil, nil, ks, &emFyH)
+var sPUsl = s(&iPUsl, nil, nil, ks, &ePUsl)
+var s2vHP = s(&i2vHP, &m2vHP, nil, kT, &e2vHP)
+var sgkXz = f("Entity", &ianCn, &manCn, nil, kT, &egkXz)
+var sKRWr = f("MetricData", &ilOxO, &mlOxO, nil, kL, &eKRWr)
+var sWChV = s(&iWChV, &mWChV, nil, kL, &eWChV)
+var sIdXO = f("member", &i2vHP, &m2vHP, nil, kT, &eIdXO)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var slVpA = s(&ilVpA, nil, nil, ks, &elVpA)
+var sfcVn = s(&ifcVn, &mfcVn, nil, kU, &efcVn)
+var sRfni = f("PromQLCriteria", &iwLhq, &mwLhq, nil, kT, &eRfni)
+var sZieO = s(&iZieO, nil, nil, ki, &eZieO)
+var srRKI = s(&irRKI, nil, nil, ki, &erRKI)
+var si3hF = s(&ii3hF, &mi3hF, nil, ke, &ei3hF)
+var sRqoJ = f("PARTIAL_DATA", &pUnit, nil, nil, kT, &eRqoJ)
+var s32Fr = f("EVALUATION_FAILURE", &pUnit, nil, nil, kT, &e32Fr)
+var smRfH = f("EVALUATION_ERROR", &pUnit, nil, nil, kT, &emRfH)
+var spdea = s(&ipdea, &mpdea, nil, kU, &epdea)
+var scctg = f("WallClockWindow", &iR1WJ, &mR1WJ, nil, kT, &ecctg)
+var sPLG0 = f("SlidingWindow", &icCBq, nil, nil, kT, &ePLG0)
+var sKyWX = s(&iKyWX, nil, nil, ks, &eKyWX)
+var sky6H = s(&iky6H, nil, nil, ks, &eky6H)
+var sz6Y0 = s(&iz6Y0, nil, nil, ks, &ez6Y0)
+var sgOUr = s(&igOUr, &mgOUr, nil, kL, &egOUr)
+var sY2VC = f("member", &iz6Y0, nil, nil, ks, &eY2VC)
+var sMrN8 = s(&iMrN8, nil, nil, ks, &eMrN8)
+var sPsfK = s(&iPsfK, nil, nil, ks, &ePsfK)
+var sxLxQ = s(&ixLxQ, nil, nil, ks, &exLxQ)
+var sb8VO = s(&ib8VO, nil, nil, ks, &eb8VO)
+var sabaT = s(&iabaT, nil, nil, ks, &eabaT)
+var snCi8 = s(&inCi8, nil, nil, ki, &enCi8)
+var sHYWC = s(&iHYWC, nil, nil, ks, &eHYWC)
+var sVmQS = s(&iVmQS, &mVmQS, nil, ke, &eVmQS)
+var snjR9 = f("ConfigurationUpdate", &pUnit, nil, nil, kT, &enjR9)
+var si3Cc = f("StateUpdate", &pUnit, nil, nil, kT, &ei3Cc)
+var syezE = f("Action", &pUnit, nil, nil, kT, &eyezE)
+var sspqI = f("AlarmContributorStateUpdate", &pUnit, nil, nil, kT, &espqI)
+var soqAZ = f("AlarmContributorAction", &pUnit, nil, nil, kT, &eoqAZ)
+var sXm1B = s(&iXm1B, nil, nil, ks, &eXm1B)
+var sUSCt = s(&iUSCt, nil, nil, kz, &eUSCt)
+var sk7RE = s(&ik7RE, nil, nil, kz, &ek7RE)
+var sJ9Xs = s(&iJ9Xs, &mJ9Xs, nil, kT, &eJ9Xs)
+var s2DxG = f("Name", &iOlUb, nil, nil, ks, &e2DxG)
+var s9YJJ = f("State", &iUoLk, nil, nil, ks, &e9YJJ)
+var sHxvh = f("Schema", &iIlY7, nil, nil, ks, &eHxvh)
+var sYGQ4 = f("Definition", &iEufT, nil, nil, ks, &eYGQ4)
+var skXIb = f("ManagedRule", &inv5z, nil, nil, kz, &ekXIb)
+var sq990 = f("ApplyOnTransformedLogs", &iUiD1, nil, nil, kz, &eq990)
+var sY62C = s(&iY62C, nil, nil, ks, &eY62C)
+var shOFA = s(&ihOFA, &mhOFA, nil, kT, &ehOFA)
+var sCn40 = f("Keys", &iUSnd, &mUSnd, nil, kL, &eCn40)
+var s9vCM = f("ApproximateAggregateValue", &if5H9, nil, nil, kx, &e9vCM)
+var smmVG = f("Datapoints", &ihbHd, &mhbHd, nil, kL, &emmVG)
+var sZcwz = s(&iZcwz, &mZcwz, nil, kT, &eZcwz)
+var sKgXG = f("Timestamp", &inIVj, nil, nil, kt, &eKgXG)
+var sA8qn = f("ApproximateValue", &if5H9, nil, nil, kx, &eA8qn)
+var shbHd = s(&ihbHd, &mhbHd, nil, kL, &ehbHd)
+var snE0V = f("member", &iZcwz, &mZcwz, nil, kT, &enE0V)
+var swlDv = s(&iwlDv, nil, nil, ks, &ewlDv)
+var sehtF = s(&iehtF, nil, nil, ks, &eehtF)
+var spSpJ = s(&ipSpJ, &mpSpJ, nil, kL, &epSpJ)
+var sP3hb = f("member", &iehtF, nil, nil, ks, &eP3hb)
+var sUSnd = s(&iUSnd, &mUSnd, nil, kL, &eUSnd)
+var s3hRI = f("member", &iwlDv, nil, nil, ks, &e3hRI)
+var siZY5 = s(&iiZY5, &miZY5, nil, kL, &eiZY5)
+var sS9OI = f("member", &ihOFA, &mhOFA, nil, kT, &eS9OI)
+var sEufT = s(&iEufT, nil, nil, ks, &eEufT)
+var snv5z = s(&inv5z, nil, nil, kz, &env5z)
+var slYA3 = s(&ilYA3, nil, nil, ki, &elYA3)
+var sFB94 = s(&iFB94, &mFB94, nil, kT, &eFB94)
+var sGq3h = f("Timestamp", &inIVj, nil, nil, kt, &eGq3h)
+var skr7z = f("UniqueContributors", &if5H9, nil, nil, kx, &ekr7z)
+var s6yBC = f("MaxContributorValue", &if5H9, nil, nil, kx, &e6yBC)
+var sMQon = f("SampleCount", &if5H9, nil, nil, kx, &eMQon)
+var sZKRp = f("Average", &if5H9, nil, nil, kx, &eZKRp)
+var sMwff = f("Sum", &if5H9, nil, nil, kx, &eMwff)
+var sWdeM = f("Minimum", &if5H9, nil, nil, kx, &eWdeM)
+var sXleE = f("Maximum", &if5H9, nil, nil, kx, &eXleE)
+var skKrY = s(&ikKrY, &mkKrY, nil, kL, &ekKrY)
+var szzqe = f("member", &iFB94, &mFB94, nil, kT, &ezzqe)
+var ssMFJ = s(&isMFJ, &msMFJ, nil, kL, &esMFJ)
+var sZVbB = f("member", &ijhco, nil, nil, ks, &eZVbB)
+var sjhco = s(&ijhco, nil, nil, ks, &ejhco)
+var sOlUb = s(&iOlUb, nil, nil, ks, &eOlUb)
+var sEYne = s(&iEYne, &mEYne, nil, kL, &eEYne)
+var sjVJA = f("member", &iOlUb, nil, nil, ks, &ejVJA)
+var sUiD1 = s(&iUiD1, nil, nil, kz, &eUiD1)
+var semr0 = s(&iemr0, nil, nil, ks, &eemr0)
+var skekm = s(&ikekm, &mkekm, nil, kL, &ekekm)
+var sK4oP = f("member", &iJ9Xs, &mJ9Xs, nil, kT, &eK4oP)
+var sIlY7 = s(&iIlY7, nil, nil, ks, &eIlY7)
+var sUoLk = s(&iUoLk, nil, nil, ks, &eUoLk)
+var sf5H9 = s(&if5H9, nil, nil, kx, &ef5H9)
+var sfidm = s(&ifidm, nil, nil, ki, &efidm)
+var sRso6 = s(&iRso6, nil, nil, kl, &eRso6)
+var smfH0 = s(&imfH0, &mmfH0, &t6, kT, &emfH0)
+var sAe7E = f("Message", &ib8VO, nil, nil, ks, &eAe7E)
+var shLmO = s(&ihLmO, &mhLmO, &t7, kT, &ehLmO)
+var siXb4 = f("message", &iuPT3, nil, nil, ks, &eiXb4)
+var s6Y0v = s(&i6Y0v, &m6Y0v, &t8, kT, &e6Y0v)
+var s0Rj0 = f("message", &iuPT3, nil, nil, ks, &e0Rj0)
+var skXOq = s(&ikXOq, &mkXOq, &t9, kT, &ekXOq)
+var sELPa = f("message", &i6Nht, nil, nil, ks, &eELPa)
+var sKsSt = s(&iKsSt, &mKsSt, &t10, kT, &eKsSt)
+var sbwJ7 = f("message", &i6Nht, nil, nil, ks, &ebwJ7)
+var s1Ln4 = s(&i1Ln4, &m1Ln4, &t11, kT, &e1Ln4)
+var sdck9 = f("Message", &iLdlk, nil, nil, ks, &edck9)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sekBj = s(&iekBj, &mekBj, &t11, kT, &eekBj)
+var sN5k7 = f("Message", &iLdlk, nil, nil, ks, &eN5k7)
+var s9ZaU = s(&i9ZaU, &m9ZaU, &t11, kT, &e9ZaU)
+var sUbnm = f("Message", &iLdlk, nil, nil, ks, &eUbnm)
+var sirBl = s(&iirBl, &mirBl, nil, kT, &eirBl)
+var svxBG = f("Timezone", &iabaT, nil, nil, ks, &evxBG)
+var sL8My = s(&iL8My, nil, nil, kt, &eL8My)
+var seC8n = s(&ieC8n, &meC8n, &t12, kT, &eeC8n)
+var sSrIW = f("Message", &ib8VO, nil, nil, ks, &eSrIW)
+var s8Dkc = s(&i8Dkc, &m8Dkc, &t13, kT, &e8Dkc)
+var sTY9c = f("message", &iuPT3, nil, nil, ks, &eTY9c)
+var sV9a4 = s(&iV9a4, nil, nil, ki, &eV9a4)
+var szWoc = s(&izWoc, &mzWoc, nil, kT, &ezWoc)
+var sqc03 = f("AlarmName", &iNQ7N, nil, nil, ks, &eqc03)
+var sGKFa = f("AlarmArn", &i4rF5, nil, nil, ks, &eGKFa)
+var s3iI1 = f("AlarmDescription", &id1ox, nil, nil, ks, &e3iI1)
+var s7K39 = f("AlarmConfigurationUpdatedTimestamp", &inIVj, nil, nil, kt, &e7K39)
+var sW7rf = f("ActionsEnabled", &icDKn, nil, nil, kz, &eW7rf)
+var sQr0W = f("OKActions", &inbaC, &mnbaC, nil, kL, &eQr0W)
+var ssYGm = f("AlarmActions", &inbaC, &mnbaC, nil, kL, &esYGm)
+var sigR2 = f("InsufficientDataActions", &inbaC, &mnbaC, nil, kL, &eigR2)
+var skNFw = f("StateValue", &irYAK, &mrYAK, nil, ke, &ekNFw)
+var sI4xX = f("StateReason", &im5Eb, nil, nil, ks, &eI4xX)
+var sOZ1J = f("StateReasonData", &iXMDN, nil, nil, ks, &eOZ1J)
+var sGJKj = f("StateUpdatedTimestamp", &inIVj, nil, nil, kt, &eGJKj)
+var s9z0u = f("ScheduledQueryConfiguration", &ihErV, &mhErV, nil, kT, &e9z0u)
+var s8QIz = f("QueryResultsToEvaluate", &iBR8d, nil, nil, ki, &e8QIz)
+var sU8kh = f("QueryResultsToAlarm", &i9huj, nil, nil, ki, &eU8kh)
+var suWuh = f("Threshold", &iiRvZ, nil, nil, kx, &euWuh)
+var sJt2C = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &eJt2C)
+var sKdZE = f("TreatMissingData", &iFvzy, nil, nil, ks, &eKdZE)
+var s2Sev = f("StateTransitionedTimestamp", &inIVj, nil, nil, kt, &e2Sev)
+var swfm8 = f("EvaluationState", &ii3hF, &mi3hF, nil, ke, &ewfm8)
+var sBrBZ = f("ActionLogLineCount", &iVJfT, nil, nil, ki, &eBrBZ)
+var sn6P5 = f("ActionLogLineRoleArn", &iyfaG, nil, nil, ks, &en6P5)
+var svn6Z = f("WarmUpConfiguration", &iQRWE, &mQRWE, nil, kT, &evn6Z)
+var sadIt = f("ActionConfiguration", &iBWH1, &mBWH1, nil, kT, &eadIt)
+var seA6m = s(&ieA6m, &meA6m, nil, kL, &eeA6m)
+var s4lrd = f("member", &izWoc, &mzWoc, nil, kT, &e4lrd)
+var sJo6h = s(&iJo6h, &mJo6h, nil, kL, &eJo6h)
+var sYgss = f("member", &i5dau, nil, nil, ks, &eYgss)
+var srjRC = s(&irjRC, &mrjRC, nil, kT, &erjRC)
+var suK6O = f("TemplateName", &ikExS, nil, nil, ks, &euK6O)
+var sdCmB = f("ResourceARN", &i5dau, nil, nil, ks, &edCmB)
+var st6w8 = f("Tags", &ivT8A, &mvT8A, nil, kL, &et6w8)
+var sBlTp = s(&iBlTp, &mBlTp, nil, kT, &eBlTp)
+var sLoGH = f("TemplateName", &ikExS, nil, nil, ks, &eLoGH)
+var sQjBy = f("ResourceARN", &i5dau, nil, nil, ks, &eQjBy)
+var sO3Rb = f("RuleState", &ilEtV, &mlEtV, nil, kT, &eO3Rb)
+var scIvr = s(&icIvr, &mcIvr, nil, kL, &ecIvr)
+var siBYt = f("member", &iBlTp, &mBlTp, nil, kT, &eiBYt)
+var sXzbA = s(&iXzbA, &mXzbA, nil, kL, &eXzbA)
+var sIunp = f("member", &irjRC, &mrjRC, nil, kT, &eIunp)
+var slEtV = s(&ilEtV, &mlEtV, nil, kT, &elEtV)
+var sbkKL = f("RuleName", &iOlUb, nil, nil, ks, &ebkKL)
+var sKmZL = f("State", &iUoLk, nil, nil, ks, &eKmZL)
+var sq1XI = s(&iq1XI, nil, nil, ki, &eq1XI)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s2tMt = s(&i2tMt, nil, nil, ki, &e2tMt)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sm02K = s(&im02K, &mm02K, nil, kT, &em02K)
+var sRXBQ = f("Code", &i34Iz, nil, nil, ks, &eRXBQ)
+var s4V3r = f("Value", &iDAUr, nil, nil, ks, &e4V3r)
+var s34Iz = s(&i34Iz, nil, nil, ks, &e34Iz)
+var sDAUr = s(&iDAUr, nil, nil, ks, &eDAUr)
+var s2AH4 = s(&i2AH4, &m2AH4, nil, kT, &e2AH4)
+var s9agV = f("Namespace", &ijLFR, nil, nil, ks, &e9agV)
+var sOvrH = f("MetricName", &itfSC, nil, nil, ks, &eOvrH)
+var sMUKj = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eMUKj)
+var sWhKS = s(&iWhKS, &mWhKS, nil, kT, &eWhKS)
+var sdMpU = f("AlarmName", &iNQ7N, nil, nil, ks, &edMpU)
+var sCq76 = f("AlarmArn", &i4rF5, nil, nil, ks, &eCq76)
+var s75o4 = f("AlarmDescription", &id1ox, nil, nil, ks, &e75o4)
+var s3bi1 = f("AlarmConfigurationUpdatedTimestamp", &inIVj, nil, nil, kt, &e3bi1)
+var st2iS = f("ActionsEnabled", &icDKn, nil, nil, kz, &et2iS)
+var sYdJR = f("OKActions", &inbaC, &mnbaC, nil, kL, &eYdJR)
+var sCl6k = f("AlarmActions", &inbaC, &mnbaC, nil, kL, &eCl6k)
+var s37fM = f("InsufficientDataActions", &inbaC, &mnbaC, nil, kL, &e37fM)
+var sntDH = f("StateValue", &irYAK, &mrYAK, nil, ke, &entDH)
+var skzb5 = f("StateReason", &im5Eb, nil, nil, ks, &ekzb5)
+var swodk = f("StateReasonData", &iXMDN, nil, nil, ks, &ewodk)
+var sk1pn = f("StateUpdatedTimestamp", &inIVj, nil, nil, kt, &ek1pn)
+var sXdb1 = f("MetricName", &itfSC, nil, nil, ks, &eXdb1)
+var sacHH = f("Namespace", &ijLFR, nil, nil, ks, &eacHH)
+var sVnRG = f("Statistic", &iRw2I, &mRw2I, nil, ke, &eVnRG)
+var sPsEi = f("ExtendedStatistic", &iz6Y0, nil, nil, ks, &ePsEi)
+var sB7NB = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eB7NB)
+var s0Y9F = f("Period", &iDUjC, nil, nil, ki, &e0Y9F)
+var sRWf0 = f("Unit", &ikBsB, &mkBsB, nil, ke, &eRWf0)
+var smuf8 = f("EvaluationPeriods", &irRKI, nil, nil, ki, &emuf8)
+var sKQEN = f("DatapointsToAlarm", &iwr23, nil, nil, ki, &eKQEN)
+var siAya = f("Threshold", &iiRvZ, nil, nil, kx, &eiAya)
+var sfsaN = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &efsaN)
+var sKZyl = f("TreatMissingData", &iFvzy, nil, nil, ks, &eKZyl)
+var s7EZd = f("EvaluateLowSampleCountPercentile", &ilVpA, nil, nil, ks, &e7EZd)
+var sAjG4 = f("Metrics", &iS1pJ, &mS1pJ, nil, kL, &eAjG4)
+var sFSPi = f("ThresholdMetricId", &iD7wp, nil, nil, ks, &eFSPi)
+var sIfBI = f("EvaluationState", &ii3hF, &mi3hF, nil, ke, &eIfBI)
+var sOdMv = f("StateTransitionedTimestamp", &inIVj, nil, nil, kt, &eOdMv)
+var sPH5q = f("EvaluationWindow", &ipdea, &mpdea, nil, kU, &ePH5q)
+var ssFji = f("WarmUpConfiguration", &iQRWE, &mQRWE, nil, kT, &esFji)
+var spKjh = f("EvaluationCriteria", &ifcVn, &mfcVn, nil, kU, &epKjh)
+var sKdwu = f("EvaluationInterval", &iZieO, nil, nil, ki, &eKdwu)
+var sJ1R2 = f("ActionConfiguration", &iBWH1, &mBWH1, nil, kT, &eJ1R2)
+var sCy6c = s(&iCy6c, &mCy6c, nil, kL, &eCy6c)
+var symmN = f("member", &iWhKS, &mWhKS, nil, kT, &eymmN)
+var sFyi2 = s(&iFyi2, &mFyi2, nil, kT, &eFyi2)
+var ssxv9 = f("PeriodicSpikes", &i3b8m, nil, nil, kz, &esxv9)
+var slOxO = s(&ilOxO, &mlOxO, nil, kL, &elOxO)
+var s5CR3 = f("member", &iPP8U, &mPP8U, nil, kT, &e5CR3)
+var sS1pJ = s(&iS1pJ, &mS1pJ, nil, kL, &eS1pJ)
+var szXdA = f("member", &i8chm, &m8chm, nil, kT, &ezXdA)
+var s8chm = s(&i8chm, &m8chm, nil, kT, &e8chm)
+var s1BWA = f("Id", &iD7wp, nil, nil, ks, &e1BWA)
+var sROko = f("MetricStat", &iwhf3, &mwhf3, nil, kT, &eROko)
+var sqidf = f("Expression", &ibXU7, nil, nil, ks, &eqidf)
+var sdTUp = f("Label", &iWLQW, nil, nil, ks, &edTUp)
+var sGymP = f("ReturnData", &iWFjJ, nil, nil, kz, &eGymP)
+var spP1p = f("Period", &iDUjC, nil, nil, ki, &epP1p)
+var sv2eL = f("AccountId", &iB6R6, nil, nil, ks, &ev2eL)
+var st6pp = s(&it6pp, nil, nil, ks, &et6pp)
+var s4zuH = s(&i4zuH, &m4zuH, nil, kL, &e4zuH)
+var sGl44 = f("member", &ieSBt, &meSBt, nil, kT, &eGl44)
+var seSBt = s(&ieSBt, &meSBt, nil, kT, &eeSBt)
+var swtba = f("Id", &ixq7z, nil, nil, ks, &ewtba)
+var sHnCq = f("Path", &i6J4q, nil, nil, ks, &eHnCq)
+var sd3r9 = f("Type", &iVxzS, &mVxzS, nil, ke, &ed3r9)
+var sKUPi = f("UpdatedAt", &inIVj, nil, nil, kt, &eKUPi)
+var sLehc = s(&iLehc, &mLehc, nil, kT, &eLehc)
+var syzBO = f("Id", &iD7wp, nil, nil, ks, &eyzBO)
+var sV2dY = f("Label", &iWLQW, nil, nil, ks, &eV2dY)
+var sDYQr = f("Timestamps", &itfZq, &mtfZq, nil, kL, &eDYQr)
+var sCXQT = f("Values", &iAa4X, &mAa4X, nil, kL, &eCXQT)
+var sxlQL = f("StatusCode", &inoDz, &mnoDz, nil, ke, &exlQL)
+var sGUV3 = f("Messages", &ipJZF, &mpJZF, nil, kL, &eGUV3)
+var spJZF = s(&ipJZF, &mpJZF, nil, kL, &epJZF)
+var sE0pE = f("member", &im02K, &mm02K, nil, kT, &eE0pE)
+var sE6Fg = s(&iE6Fg, &mE6Fg, nil, kL, &eE6Fg)
+var sl1nX = f("member", &iLehc, &mLehc, nil, kT, &el1nX)
+var sPP8U = s(&iPP8U, &mPP8U, nil, kT, &ePP8U)
+var sCwk8 = f("MetricName", &itfSC, nil, nil, ks, &eCwk8)
+var sAdI4 = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eAdI4)
+var sSIvs = f("Timestamp", &inIVj, nil, nil, kt, &eSIvs)
+var sTy8p = f("Value", &i6bd4, nil, nil, kx, &eTy8p)
+var sTX1L = f("StatisticValues", &itYMX, &mtYMX, nil, kT, &eTX1L)
+var sG2WN = f("Values", &iWvtT, &mWvtT, nil, kL, &eG2WN)
+var sJdXZ = f("Counts", &i4sHz, &m4sHz, nil, kL, &eJdXZ)
+var sH6ae = f("Unit", &ikBsB, &mkBsB, nil, ke, &eH6ae)
+var s5xm1 = f("StorageResolution", &ilLDd, nil, nil, ki, &e5xm1)
+var sbXU7 = s(&ibXU7, nil, nil, ks, &ebXU7)
+var sDg37 = s(&iDg37, nil, &t14, ks, &eDg37)
+var sD7wp = s(&iD7wp, nil, nil, ks, &eD7wp)
+var sWLQW = s(&iWLQW, nil, nil, ks, &eWLQW)
+var sh9Nt = s(&ih9Nt, &mh9Nt, nil, kT, &eh9Nt)
+var slV2V = f("MetricDataQueries", &iS1pJ, &mS1pJ, nil, kL, &elV2V)
+var stfSC = s(&itfSC, nil, nil, ks, &etfSC)
+var sXOzX = s(&iXOzX, &mXOzX, nil, kL, &eXOzX)
+var sQQo3 = f("member", &itfSC, nil, nil, ks, &eQQo3)
+var sPvNS = s(&iPvNS, &mPvNS, nil, kL, &ePvNS)
+var sV5P9 = f("member", &i2AH4, &m2AH4, nil, kT, &eV5P9)
+var swhf3 = s(&iwhf3, &mwhf3, nil, kT, &ewhf3)
+var sF6FJ = f("Metric", &i2AH4, &m2AH4, nil, kT, &eF6FJ)
+var s5Mzt = f("Period", &iDUjC, nil, nil, ki, &e5Mzt)
+var sqjqk = f("Stat", &i8IwI, nil, nil, ks, &eqjqk)
+var smK7L = f("Unit", &ikBsB, &mkBsB, nil, ke, &emK7L)
+var s0AwT = s(&i0AwT, &m0AwT, nil, kL, &e0AwT)
+var so1me = f("member", &iYJ5f, &mYJ5f, nil, kT, &eo1me)
+var sYJ5f = s(&iYJ5f, &mYJ5f, nil, kT, &eYJ5f)
+var ss7d9 = f("Arn", &i5dau, nil, nil, ks, &es7d9)
+var sWgrR = f("CreationDate", &inIVj, nil, nil, kt, &eWgrR)
+var s8gdT = f("LastUpdateDate", &inIVj, nil, nil, kt, &e8gdT)
+var str82 = f("Name", &ie4Ps, nil, nil, ks, &etr82)
+var sWUro = f("FirehoseArn", &i5dau, nil, nil, ks, &eWUro)
+var sbydu = f("State", &igXZj, nil, nil, ks, &ebydu)
+var s9r9X = f("OutputFormat", &iW6Rc, &mW6Rc, nil, ke, &e9r9X)
+var smNZ7 = s(&imNZ7, &mmNZ7, nil, kT, &emNZ7)
+var sdjYC = f("Namespace", &ijLFR, nil, nil, ks, &edjYC)
+var s20Qs = f("MetricNames", &iKCBs, &mKCBs, nil, kL, &e20Qs)
+var sKCBs = s(&iKCBs, &mKCBs, nil, kL, &eKCBs)
+var st8YU = f("member", &itfSC, nil, nil, ks, &et8YU)
+var s6ZXd = s(&i6ZXd, &m6ZXd, nil, kL, &e6ZXd)
+var sC9kH = f("member", &imNZ7, &mmNZ7, nil, kT, &eC9kH)
+var se4Ps = s(&ie4Ps, nil, nil, ks, &ee4Ps)
+var s0C2E = s(&i0C2E, &m0C2E, nil, kL, &e0C2E)
+var sCuwT = f("member", &ie4Ps, nil, nil, ks, &eCuwT)
+var sW6Rc = s(&iW6Rc, &mW6Rc, nil, ke, &eW6Rc)
+var swMwV = f("JSON", &pUnit, nil, nil, kT, &ewMwV)
+var spReH = f("OPEN_TELEMETRY_0_7", &pUnit, nil, nil, kT, &epReH)
+var sNS53 = f("OPEN_TELEMETRY_1_0", &pUnit, nil, nil, kT, &eNS53)
+var sgXZj = s(&igXZj, nil, nil, ks, &egXZj)
+var svo5a = s(&ivo5a, nil, nil, ks, &evo5a)
+var sKBu8 = s(&iKBu8, &mKBu8, nil, kL, &eKBu8)
+var sN1Pa = f("member", &ivo5a, nil, nil, ks, &eN1Pa)
+var sgrAv = s(&igrAv, &mgrAv, nil, kT, &egrAv)
+var sw7VD = f("IncludeMetrics", &iyhJr, &myhJr, nil, kL, &ew7VD)
+var sH5QE = f("AdditionalStatistics", &iKBu8, &mKBu8, nil, kL, &eH5QE)
+var shu9s = s(&ihu9s, &mhu9s, nil, kL, &ehu9s)
+var srNCN = f("member", &igrAv, &mgrAv, nil, kT, &erNCN)
+var syhJr = s(&iyhJr, &myhJr, nil, kL, &eyhJr)
+var sACob = f("member", &iDqe9, &mDqe9, nil, kT, &eACob)
+var sDqe9 = s(&iDqe9, &mDqe9, nil, kT, &eDqe9)
+var sZobD = f("Namespace", &ijLFR, nil, nil, ks, &eZobD)
+var sXD3w = f("MetricName", &itfSC, nil, nil, ks, &eXD3w)
+var sy1yh = s(&iy1yh, nil, nil, ks, &ey1yh)
+var sRg66 = s(&iRg66, nil, nil, kb, &eRg66)
+var s3UhQ = s(&i3UhQ, &m3UhQ, &t15, kT, &e3UhQ)
+var sdCIn = f("message", &i6Nht, nil, nil, ks, &edCIn)
+var sHSBE = s(&iHSBE, &mHSBE, nil, kL, &eHSBE)
+var sTh3e = f("member", &iLDAO, nil, nil, ks, &eTh3e)
+var sDVdF = s(&iDVdF, &mDVdF, nil, kT, &eDVdF)
+var sXko2 = f("AlarmNames", &iHSBE, &mHSBE, nil, kL, &eXko2)
+var shk4W = s(&ihk4W, nil, nil, ks, &ehk4W)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sjLFR = s(&ijLFR, nil, nil, ks, &ejLFR)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var soPFo = s(&ioPFo, nil, nil, kz, &eoPFo)
+var s3UKm = s(&i3UKm, &m3UKm, nil, kL, &e3UKm)
+var sxuAr = f("member", &itfSC, nil, nil, ks, &exuAr)
+var s2FHc = s(&i2FHc, &m2FHc, nil, kT, &e2FHc)
+var szp3h = f("Namespace", &ijLFR, nil, nil, ks, &ezp3h)
+var ss1Mu = f("MetricNames", &i3UKm, &m3UKm, nil, kL, &es1Mu)
+var s9DQe = s(&i9DQe, &m9DQe, nil, kL, &e9DQe)
+var s5EL9 = f("member", &i2FHc, &m2FHc, nil, kT, &e5EL9)
+var s8q62 = s(&i8q62, &m8q62, nil, ke, &e8q62)
+var sw74C = f("RUNNING", &pUnit, nil, nil, kT, &ew74C)
+var stU0w = f("STOPPED", &pUnit, nil, nil, kT, &etU0w)
+var smTwL = s(&imTwL, nil, nil, ks, &emTwL)
+var sUJXn = s(&iUJXn, &mUJXn, nil, kL, &eUJXn)
+var sPQhf = f("member", &iB6R6, nil, nil, ks, &ePQhf)
+var sfmiP = s(&ifmiP, &mfmiP, nil, kT, &efmiP)
+var sbfdL = f("FailureResource", &ixLxQ, nil, nil, ks, &ebfdL)
+var ssbB4 = f("ExceptionType", &iKyWX, nil, nil, ks, &esbB4)
+var sMrcE = f("FailureCode", &iMrN8, nil, nil, ks, &eMrcE)
+var sj0cC = f("FailureDescription", &iPsfK, nil, nil, ks, &ej0cC)
+var sQFBi = s(&iQFBi, nil, nil, ki, &eQFBi)
+var sDUjC = s(&iDUjC, nil, nil, ki, &eDUjC)
+var s3b8m = s(&i3b8m, nil, nil, kz, &e3b8m)
+var skzCX = s(&ikzCX, nil, nil, ks, &ekzCX)
+var s9huj = s(&i9huj, nil, nil, ki, &e9huj)
+var sBR8d = s(&iBR8d, nil, nil, ki, &eBR8d)
+var s83MO = s(&i83MO, nil, nil, ks, &e83MO)
+var sVxzS = s(&iVxzS, &mVxzS, nil, ke, &eVxzS)
+var s5CvR = f("PROMQL", &pUnit, nil, nil, kT, &e5CvR)
+var s6apJ = f("SQL", &pUnit, nil, nil, kT, &e6apJ)
+var szlWM = f("METRIC_MATH", &pUnit, nil, nil, kT, &ezlWM)
+var sFH08 = s(&iFH08, &mFH08, nil, kT, &eFH08)
+var swuGB = f("StartTime", &inIVj, nil, nil, kt, &ewuGB)
+var srfjg = f("EndTime", &inIVj, nil, nil, kt, &erfjg)
+var suvrp = s(&iuvrp, &muvrp, nil, ke, &euvrp)
+var souHT = f("PT3H", &pUnit, nil, nil, kT, &eouHT)
+var sjKaI = s(&ijKaI, nil, nil, ki, &ejKaI)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sJ8yK = s(&iJ8yK, &mJ8yK, &t16, kT, &eJ8yK)
+var ssTUj = f("message", &iuPT3, nil, nil, ks, &esTUj)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var snbaC = s(&inbaC, &mnbaC, nil, kL, &enbaC)
+var sDzJt = f("member", &iSKtp, nil, nil, ks, &eDzJt)
+var sqw4U = s(&iqw4U, &mqw4U, nil, kT, &eqw4U)
+var sJDfO = f("ResourceArn", &iL3Ec, nil, nil, ks, &eJDfO)
+var snnD0 = f("CreatedAt", &inIVj, nil, nil, kt, &ennD0)
+var sSKpE = f("UpdatedAt", &inIVj, nil, nil, kt, &eSKpE)
+var sQhlw = f("MetricSelections", &iTZJJ, &mTZJJ, nil, kL, &eQhlw)
+var ssKF4 = s(&isKF4, &msKF4, nil, kT, &esKF4)
+var s0EHC = f("IncludeMetrics", &iXOzX, &mXOzX, nil, kL, &e0EHC)
+var sTZJJ = s(&iTZJJ, &mTZJJ, nil, kL, &eTZJJ)
+var sHZwv = f("member", &isKF4, &msKF4, nil, kT, &eHZwv)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var sOH0L = s(&iOH0L, &mOH0L, &t5, kT, &eOH0L)
+var sQqLP = f("message", &iuPT3, nil, nil, ks, &eQqLP)
+var svunP = s(&ivunP, &mvunP, &t17, kT, &evunP)
+var szgDS = f("ResourceType", &igfo9, nil, nil, ks, &ezgDS)
+var sPVt0 = f("ResourceId", &ieUog, nil, nil, ks, &ePVt0)
+var sYgrR = f("Message", &ib8VO, nil, nil, ks, &eYgrR)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sWFjJ = s(&iWFjJ, nil, nil, kz, &eWFjJ)
+var sBU3s = s(&iBU3s, &mBU3s, nil, kT, &eBU3s)
+var sesqJ = f("Schedule", &i70CE, &m70CE, nil, kT, &eesqJ)
+var sVaGB = s(&iVaGB, &mVaGB, nil, ke, &eVaGB)
+var sgGRI = f("TIMESTAMP_DESCENDING", &pUnit, nil, nil, kT, &egGRI)
+var sMrwv = f("TIMESTAMP_ASCENDING", &pUnit, nil, nil, kT, &eMrwv)
+var s70CE = s(&i70CE, &m70CE, nil, kT, &e70CE)
+var sL8pH = f("Expression", &iky6H, nil, nil, ks, &eL8pH)
+var scCS9 = f("Duration", &i56P8, nil, nil, ks, &ecCS9)
+var s6zfb = f("Timezone", &iYBYL, nil, nil, ks, &e6zfb)
+var sESE6 = s(&iESE6, &mESE6, nil, kT, &eESE6)
+var sL2XI = f("ScheduleExpression", &iPG9s, nil, nil, ks, &eL2XI)
+var sbX3C = f("StartTimeOffset", &imOdW, nil, nil, kl, &ebX3C)
+var seR9i = f("EndTimeOffset", &irDtI, nil, nil, kl, &eeR9i)
+var shErV = s(&ihErV, &mhErV, nil, kT, &ehErV)
+var sTbaD = f("QueryString", &i83MO, nil, nil, ks, &eTbaD)
+var skEDd = f("LogGroupIdentifiers", &iJo6h, &mJo6h, nil, kL, &ekEDd)
+var sOmnb = f("QueryARN", &i5dau, nil, nil, ks, &eOmnb)
+var sOOvY = f("ScheduledQueryRoleARN", &i5dau, nil, nil, ks, &eOOvY)
+var spTUT = f("ScheduleConfiguration", &iESE6, &mESE6, nil, kT, &epTUT)
+var s1DRD = f("AggregationExpression", &ieXPE, nil, nil, ks, &e1DRD)
+var szJzP = f("Tags", &ivT8A, &mvT8A, nil, kL, &ezJzP)
+var sPG9s = s(&iPG9s, nil, nil, ks, &ePG9s)
+var sGpVl = s(&iGpVl, &mGpVl, nil, kT, &eGpVl)
+var sAolt = f("AccountId", &iB6R6, nil, nil, ks, &eAolt)
+var sUWel = f("Namespace", &ijLFR, nil, nil, ks, &eUWel)
+var s7AkM = f("MetricName", &itfSC, nil, nil, ks, &e7AkM)
+var szzZS = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &ezzZS)
+var sGTdX = f("Stat", &i66S5, nil, nil, ks, &eGTdX)
+var sFKzM = s(&iFKzM, nil, nil, kl, &eFKzM)
+var scCBq = s(&icCBq, nil, nil, kT, &ecCBq)
+var skBsB = s(&ikBsB, &mkBsB, nil, ke, &ekBsB)
+var sxHch = f("Seconds", &pUnit, nil, nil, kT, &exHch)
+var s3qxc = f("Microseconds", &pUnit, nil, nil, kT, &e3qxc)
+var sphva = f("Milliseconds", &pUnit, nil, nil, kT, &ephva)
+var sQbNs = f("Bytes", &pUnit, nil, nil, kT, &eQbNs)
+var sub3j = f("Kilobytes", &pUnit, nil, nil, kT, &eub3j)
+var sodxm = f("Megabytes", &pUnit, nil, nil, kT, &eodxm)
+var s5sHS = f("Gigabytes", &pUnit, nil, nil, kT, &e5sHS)
+var sRunK = f("Terabytes", &pUnit, nil, nil, kT, &eRunK)
+var sNqqk = f("Bits", &pUnit, nil, nil, kT, &eNqqk)
+var sa1xb = f("Kilobits", &pUnit, nil, nil, kT, &ea1xb)
+var stLO0 = f("Megabits", &pUnit, nil, nil, kT, &etLO0)
+var s1X8d = f("Gigabits", &pUnit, nil, nil, kT, &e1X8d)
+var sML68 = f("Terabits", &pUnit, nil, nil, kT, &eML68)
+var sezpK = f("Percent", &pUnit, nil, nil, kT, &eezpK)
+var si04z = f("Count", &pUnit, nil, nil, kT, &ei04z)
+var sOzpS = f("Bytes_Second", &pUnit, nil, nil, kT, &eOzpS)
+var sPkb2 = f("Kilobytes_Second", &pUnit, nil, nil, kT, &ePkb2)
+var sVl0A = f("Megabytes_Second", &pUnit, nil, nil, kT, &eVl0A)
+var svRDD = f("Gigabytes_Second", &pUnit, nil, nil, kT, &evRDD)
+var sNuZA = f("Terabytes_Second", &pUnit, nil, nil, kT, &eNuZA)
+var srBcS = f("Bits_Second", &pUnit, nil, nil, kT, &erBcS)
+var s2XcR = f("Kilobits_Second", &pUnit, nil, nil, kT, &e2XcR)
+var supIQ = f("Megabits_Second", &pUnit, nil, nil, kT, &eupIQ)
+var sA2O4 = f("Gigabits_Second", &pUnit, nil, nil, kT, &eA2O4)
+var sn98U = f("Terabits_Second", &pUnit, nil, nil, kT, &en98U)
+var s1SeO = f("Count_Second", &pUnit, nil, nil, kT, &e1SeO)
+var sEXhU = f("None", &pUnit, nil, nil, kT, &eEXhU)
+var smOdW = s(&imOdW, nil, nil, kl, &emOdW)
+var s8IwI = s(&i8IwI, nil, nil, ks, &e8IwI)
+var sm5Eb = s(&im5Eb, nil, nil, ks, &em5Eb)
+var sXMDN = s(&iXMDN, nil, nil, ks, &eXMDN)
+var srYAK = s(&irYAK, &mrYAK, nil, ke, &erYAK)
+var sxjc1 = f("OK", &pUnit, nil, nil, kT, &exjc1)
+var sM2Cl = f("ALARM", &pUnit, nil, nil, kT, &eM2Cl)
+var s8DwD = f("INSUFFICIENT_DATA", &pUnit, nil, nil, kT, &e8DwD)
+var sRw2I = s(&iRw2I, &mRw2I, nil, ke, &eRw2I)
+var svDtA = f("SampleCount", &pUnit, nil, nil, kT, &evDtA)
+var sf2oD = f("Average", &pUnit, nil, nil, kT, &ef2oD)
+var sCGAG = f("Sum", &pUnit, nil, nil, kT, &eCGAG)
+var sHO7T = f("Minimum", &pUnit, nil, nil, kT, &eHO7T)
+var s0iWu = f("Maximum", &pUnit, nil, nil, kT, &e0iWu)
+var sRNE9 = s(&iRNE9, &mRNE9, nil, kL, &eRNE9)
+var siiih = f("member", &iRw2I, &mRw2I, nil, ke, &eiiih)
+var stYMX = s(&itYMX, &mtYMX, nil, kT, &etYMX)
+var sZSnP = f("SampleCount", &i6bd4, nil, nil, kx, &eZSnP)
+var sLsFU = f("Sum", &i6bd4, nil, nil, kx, &eLsFU)
+var s1Nd7 = f("Minimum", &i6bd4, nil, nil, kx, &e1Nd7)
+var sm1Qx = f("Maximum", &i6bd4, nil, nil, kx, &em1Qx)
+var snoDz = s(&inoDz, &mnoDz, nil, ke, &enoDz)
+var sunKT = f("COMPLETE", &pUnit, nil, nil, kT, &eunKT)
+var sNv7y = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eNv7y)
+var sSx5M = f("PARTIAL_DATA", &pUnit, nil, nil, kT, &eSx5M)
+var s3W3M = f("FORBIDDEN", &pUnit, nil, nil, kT, &e3W3M)
+var slLDd = s(&ilLDd, nil, nil, ki, &elLDd)
+var sBF9P = s(&iBF9P, nil, nil, kz, &eBF9P)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s0GzN = s(&i0GzN, nil, nil, ki, &e0GzN)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var skExS = s(&ikExS, nil, nil, ks, &ekExS)
+var siRvZ = s(&iiRvZ, nil, nil, kx, &eiRvZ)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var stfZq = s(&itfZq, &mtfZq, nil, kL, &etfZq)
+var sFicw = f("member", &inIVj, nil, nil, kt, &eFicw)
+var sYBYL = s(&iYBYL, nil, nil, ks, &eYBYL)
+var sFvzy = s(&iFvzy, nil, nil, ks, &eFvzy)
+var sOfYK = s(&iOfYK, &mOfYK, &t18, kT, &eOfYK)
+var sCVAt = f("message", &iyiO0, nil, nil, ks, &eCVAt)
+var syiO0 = s(&iyiO0, nil, nil, ks, &eyiO0)
+var sWvtT = s(&iWvtT, &mWvtT, nil, kL, &eWvtT)
+var s6rpK = f("member", &i6bd4, nil, nil, kx, &e6rpK)
+var sR1WJ = s(&iR1WJ, &mR1WJ, nil, kT, &eR1WJ)
+var sfGfs = f("Timezone", &iYBYL, nil, nil, ks, &efGfs)
+var sQRWE = s(&iQRWE, &mQRWE, nil, kT, &eQRWE)
+var sMkQz = f("WarmUpPeriodDurationInMinutes", &iDN1h, nil, nil, ki, &eMkQz)
+var sBPla = f("OnlyStartEvaluatingAfterWarmUpPeriodEnds", &ioPFo, nil, nil, kz, &eBPla)
+var sDN1h = s(&iDN1h, nil, nil, ki, &eDN1h)
+var sO7nz = s(&iO7nz, &mO7nz, nil, kT, &eO7nz)
+var s6Oli = f("DatasetIdentifier", &ifay4, nil, nil, ks, &e6Oli)
+var s6Dni = f("KmsKeyArn", &iNyb9, nil, nil, ks, &e6Dni)
+var stPRd = s(&itPRd, nil, nil, kT, &etPRd)
+var sOTjG = s(&iOTjG, &mOTjG, nil, kT, &eOTjG)
+var sA7xe = f("ResourceArn", &iL3Ec, nil, nil, ks, &eA7xe)
+var sBkE0 = f("MetricSelections", &iTZJJ, &mTZJJ, nil, kL, &eBkE0)
+var sA1ej = s(&iA1ej, &mA1ej, nil, kT, &eA1ej)
+var smV5x = f("ResourceMetricsConfiguration", &iqw4U, &mqw4U, nil, kT, &emV5x)
+var sYTlc = s(&iYTlc, &mYTlc, nil, kT, &eYTlc)
+var s07xQ = f("AlarmMuteRuleName", &iLDAO, nil, nil, ks, &e07xQ)
+var s8IQq = s(&i8IQq, &m8IQq, nil, kT, &e8IQq)
+var sHlge = f("AlarmNames", &i68LH, &m68LH, nil, kL, &eHlge)
+var sARNX = s(&iARNX, &mARNX, nil, kT, &eARNX)
+var sn705 = f("AnomalyDetectorId", &ixPtu, nil, nil, ks, &en705)
+var shZ1o = f("Namespace", &ijLFR, nil, nil, ks, &ehZ1o)
+var srF9o = f("MetricName", &itfSC, nil, nil, ks, &erF9o)
+var s8H2O = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &e8H2O)
+var smRkT = f("Stat", &i66S5, nil, nil, ks, &emRkT)
+var sLXRS = f("SingleMetricAnomalyDetector", &iGpVl, &mGpVl, nil, kT, &eLXRS)
+var sxxDY = f("MetricMathAnomalyDetector", &ih9Nt, &mh9Nt, nil, kT, &exxDY)
+var sIxBm = s(&iIxBm, nil, nil, kT, &eIxBm)
+var s4rep = s(&i4rep, &m4rep, nil, kT, &e4rep)
+var sKU3C = f("DashboardNames", &iG5X3, &mG5X3, nil, kL, &eKU3C)
+var sy73b = s(&iy73b, nil, nil, kT, &ey73b)
+var s1RH3 = s(&i1RH3, &m1RH3, nil, kT, &e1RH3)
+var swWVl = f("RuleNames", &iEYne, &mEYne, nil, kL, &ewWVl)
+var sR0Sa = s(&iR0Sa, &mR0Sa, nil, kT, &eR0Sa)
+var sAuQv = f("Failures", &iACVB, &mACVB, nil, kL, &eAuQv)
+var sSo1h = s(&iSo1h, &mSo1h, nil, kT, &eSo1h)
+var sMPOG = f("Id", &ixq7z, nil, nil, ks, &eMPOG)
+var sVf6q = s(&iVf6q, nil, nil, kT, &eVf6q)
+var s1263 = s(&i1263, &m1263, nil, kT, &e1263)
+var s0qtV = f("Name", &ie4Ps, nil, nil, ks, &e0qtV)
+var sL1o3 = s(&iL1o3, nil, nil, kT, &eL1o3)
+var s5bkx = s(&i5bkx, &m5bkx, nil, kT, &e5bkx)
+var sGald = f("ResourceArn", &iL3Ec, nil, nil, ks, &eGald)
+var supFO = s(&iupFO, nil, nil, kT, &eupFO)
+var sY3uN = s(&iY3uN, &mY3uN, nil, kT, &eY3uN)
+var sBfv6 = f("AlarmName", &iNQ7N, nil, nil, ks, &eBfv6)
+var sarfJ = f("NextToken", &iEW8R, nil, nil, ks, &earfJ)
+var sS0Zn = s(&iS0Zn, &mS0Zn, nil, kT, &eS0Zn)
+var sThzM = f("AlarmContributors", &iuRZj, &muRZj, nil, kL, &eThzM)
+var srGJo = f("NextToken", &iEW8R, nil, nil, ks, &erGJo)
+var sZqjZ = s(&iZqjZ, &mZqjZ, nil, kT, &eZqjZ)
+var s36ZS = f("AlarmName", &iNQ7N, nil, nil, ks, &e36ZS)
+var sY9Ti = f("AlarmContributorId", &iu9Dd, nil, nil, ks, &eY9Ti)
+var slvll = f("AlarmTypes", &iocml, &mocml, nil, kL, &elvll)
+var sMZLE = f("HistoryItemType", &iVmQS, &mVmQS, nil, ke, &eMZLE)
+var sSokz = f("StartDate", &inIVj, nil, nil, kt, &eSokz)
+var sY6mP = f("EndDate", &inIVj, nil, nil, kt, &eY6mP)
+var sJpGO = f("MaxRecords", &iq1XI, nil, nil, ki, &eJpGO)
+var s7ban = f("NextToken", &iEW8R, nil, nil, ks, &e7ban)
+var s2WSK = f("ScanBy", &iVaGB, &mVaGB, nil, ke, &e2WSK)
+var slKF5 = s(&ilKF5, &mlKF5, nil, kT, &elKF5)
+var seLwe = f("AlarmHistoryItems", &irxCL, &mrxCL, nil, kL, &eeLwe)
+var sm6s9 = f("NextToken", &iEW8R, nil, nil, ks, &em6s9)
+var s6mSv = s(&i6mSv, &m6mSv, nil, kT, &e6mSv)
+var sDagH = f("MetricName", &itfSC, nil, nil, ks, &eDagH)
+var sy61H = f("Namespace", &ijLFR, nil, nil, ks, &ey61H)
+var sy9CD = f("Statistic", &iRw2I, &mRw2I, nil, ke, &ey9CD)
+var sxqZe = f("ExtendedStatistic", &iz6Y0, nil, nil, ks, &exqZe)
+var saJic = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eaJic)
+var sbas1 = f("Period", &iDUjC, nil, nil, ki, &ebas1)
+var spU82 = f("Unit", &ikBsB, &mkBsB, nil, ke, &epU82)
+var sAUVY = s(&iAUVY, &mAUVY, nil, kT, &eAUVY)
+var shc3w = f("MetricAlarms", &iCy6c, &mCy6c, nil, kL, &ehc3w)
+var s2Ni9 = s(&i2Ni9, &m2Ni9, nil, kT, &e2Ni9)
+var suCLt = f("AlarmNames", &i68LH, &m68LH, nil, kL, &euCLt)
+var sveUw = f("AlarmNamePrefix", &iDAOO, nil, nil, ks, &eveUw)
+var sgzDE = f("AlarmTypes", &iocml, &mocml, nil, kL, &egzDE)
+var sGD71 = f("ChildrenOfAlarmName", &iNQ7N, nil, nil, ks, &eGD71)
+var s8eC1 = f("ParentsOfAlarmName", &iNQ7N, nil, nil, ks, &e8eC1)
+var sWEEY = f("StateValue", &irYAK, &mrYAK, nil, ke, &eWEEY)
+var sbfQr = f("ActionPrefix", &irnRh, nil, nil, ks, &ebfQr)
+var seWK9 = f("MaxRecords", &iq1XI, nil, nil, ki, &eeWK9)
+var sssfa = f("NextToken", &iEW8R, nil, nil, ks, &essfa)
+var sI6DX = s(&iI6DX, &mI6DX, nil, kT, &eI6DX)
+var sQ5Oq = f("CompositeAlarms", &irrKh, &mrrKh, nil, kL, &eQ5Oq)
+var sa12a = f("MetricAlarms", &iCy6c, &mCy6c, nil, kL, &ea12a)
+var sRMS7 = f("LogAlarms", &ieA6m, &meA6m, nil, kL, &eRMS7)
+var sCe1y = f("NextToken", &iEW8R, nil, nil, ks, &eCe1y)
+var sJFfJ = s(&iJFfJ, &mJFfJ, nil, kT, &eJFfJ)
+var sTsRK = f("AnomalyDetectorIds", &i6Gos, &m6Gos, nil, kL, &eTsRK)
+var szSuy = f("NextToken", &iEW8R, nil, nil, ks, &ezSuy)
+var sE40G = f("MaxResults", &i2tMt, nil, nil, ki, &eE40G)
+var sjPfs = f("Namespace", &ijLFR, nil, nil, ks, &ejPfs)
+var s3V2g = f("MetricName", &itfSC, nil, nil, ks, &e3V2g)
+var soWEA = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eoWEA)
+var smvi5 = f("AnomalyDetectorTypes", &iRsXU, &mRsXU, nil, kL, &emvi5)
+var sZOj2 = s(&iZOj2, &mZOj2, nil, kT, &eZOj2)
+var s4lNO = f("AnomalyDetectors", &iiP2t, &miP2t, nil, kL, &e4lNO)
+var smr9O = f("NextToken", &iEW8R, nil, nil, ks, &emr9O)
+var sBtKW = s(&iBtKW, &mBtKW, nil, kT, &eBtKW)
+var sQp8t = f("NextToken", &iEW8R, nil, nil, ks, &eQp8t)
+var sy5IQ = f("MaxResults", &ilYA3, nil, nil, ki, &ey5IQ)
+var s1yKw = s(&i1yKw, &m1yKw, nil, kT, &e1yKw)
+var sC935 = f("NextToken", &iEW8R, nil, nil, ks, &eC935)
+var s6Kn8 = f("InsightRules", &ikekm, &mkekm, nil, kL, &e6Kn8)
+var s0SUc = s(&i0SUc, &m0SUc, nil, kT, &e0SUc)
+var sPGWR = f("AlarmNames", &i68LH, &m68LH, nil, kL, &ePGWR)
+var s6YDL = s(&i6YDL, &m6YDL, nil, kT, &e6YDL)
+var seJD9 = f("RuleNames", &iEYne, &mEYne, nil, kL, &eeJD9)
+var sCCKu = s(&iCCKu, &mCCKu, nil, kT, &eCCKu)
+var sJ34v = f("Failures", &iACVB, &mACVB, nil, kL, &eJ34v)
+var sRI2x = s(&iRI2x, &mRI2x, nil, kT, &eRI2x)
+var sxb9W = f("DatasetIdentifier", &ifay4, nil, nil, ks, &exb9W)
+var s95aj = s(&i95aj, nil, nil, kT, &e95aj)
+var sU7pZ = s(&iU7pZ, &mU7pZ, nil, kT, &eU7pZ)
+var s9a1i = f("AlarmNames", &i68LH, &m68LH, nil, kL, &e9a1i)
+var sU9iJ = s(&iU9iJ, &mU9iJ, nil, kT, &eU9iJ)
+var s4vh0 = f("RuleNames", &iEYne, &mEYne, nil, kL, &e4vh0)
+var sOXMo = s(&iOXMo, &mOXMo, nil, kT, &eOXMo)
+var stKvJ = f("Failures", &iACVB, &mACVB, nil, kL, &etKvJ)
+var sURYA = s(&iURYA, &mURYA, nil, kT, &eURYA)
+var srELO = f("AlarmMuteRuleName", &iLDAO, nil, nil, ks, &erELO)
+var swDhj = s(&iwDhj, &mwDhj, nil, kT, &ewDhj)
+var sYWD8 = f("Name", &iLDAO, nil, nil, ks, &eYWD8)
+var sIiBO = f("AlarmMuteRuleArn", &ic9eP, nil, nil, ks, &eIiBO)
+var sffKp = f("Description", &id1ox, nil, nil, ks, &effKp)
+var sXRaQ = f("Rule", &iBU3s, &mBU3s, nil, kT, &eXRaQ)
+var srhsx = f("MuteTargets", &iDVdF, &mDVdF, nil, kT, &erhsx)
+var sp9WD = f("StartDate", &inIVj, nil, nil, kt, &ep9WD)
+var s0tc5 = f("ExpireDate", &inIVj, nil, nil, kt, &e0tc5)
+var s9z7e = f("Status", &ifUNn, &mfUNn, nil, ke, &e9z7e)
+var s3E65 = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &e3E65)
+var sCygl = f("MuteType", &ihk4W, nil, nil, ks, &eCygl)
+var szI20 = s(&izI20, &mzI20, nil, kT, &ezI20)
+var spWfc = f("DashboardName", &iaKsE, nil, nil, ks, &epWfc)
+var stFS2 = s(&itFS2, &mtFS2, nil, kT, &etFS2)
+var sT6HG = f("DashboardArn", &iEbHK, nil, nil, ks, &eT6HG)
+var saRGM = f("DashboardBody", &ic0HN, nil, nil, ks, &eaRGM)
+var s72Jm = f("DashboardName", &iaKsE, nil, nil, ks, &e72Jm)
+var s8K1v = s(&i8K1v, &m8K1v, nil, kT, &e8K1v)
+var sxAyU = f("DatasetIdentifier", &ifay4, nil, nil, ks, &exAyU)
+var s87w6 = s(&i87w6, &m87w6, nil, kT, &e87w6)
+var sRvFz = f("DatasetId", &iHv08, nil, nil, ks, &eRvFz)
+var sZzmp = f("Arn", &iyabk, nil, nil, ks, &eZzmp)
+var sCMCh = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eCMCh)
+var sbhlq = s(&ibhlq, &mbhlq, nil, kT, &ebhlq)
+var s215E = f("RuleName", &iOlUb, nil, nil, ks, &e215E)
+var sriwC = f("StartTime", &inIVj, nil, nil, kt, &eriwC)
+var sUyj8 = f("EndTime", &inIVj, nil, nil, kt, &eUyj8)
+var sNLFT = f("Period", &iDUjC, nil, nil, ki, &eNLFT)
+var svl3x = f("MaxContributorCount", &ifidm, nil, nil, ki, &evl3x)
+var sBOp9 = f("Metrics", &isMFJ, &msMFJ, nil, kL, &eBOp9)
+var svWlx = f("OrderBy", &iemr0, nil, nil, ks, &evWlx)
+var sFwJ3 = s(&iFwJ3, &mFwJ3, nil, kT, &eFwJ3)
+var seeE2 = f("KeyLabels", &ipSpJ, &mpSpJ, nil, kL, &eeeE2)
+var sWn1h = f("AggregationStatistic", &iY62C, nil, nil, ks, &eWn1h)
+var snWij = f("AggregateValue", &if5H9, nil, nil, kx, &enWij)
+var s5LsO = f("ApproximateUniqueCount", &iRso6, nil, nil, kl, &e5LsO)
+var syHUA = f("Contributors", &iiZY5, &miZY5, nil, kL, &eyHUA)
+var sxA6N = f("MetricDatapoints", &ikKrY, &mkKrY, nil, kL, &exA6N)
+var sO0xT = s(&iO0xT, &mO0xT, nil, kT, &eO0xT)
+var surD5 = f("MetricDataQueries", &iS1pJ, &mS1pJ, nil, kL, &eurD5)
+var sk98h = f("StartTime", &inIVj, nil, nil, kt, &ek98h)
+var s6AkV = f("EndTime", &inIVj, nil, nil, kt, &e6AkV)
+var smZLM = f("NextToken", &iEW8R, nil, nil, ks, &emZLM)
+var sJ7ed = f("ScanBy", &iVaGB, &mVaGB, nil, ke, &eJ7ed)
+var skJga = f("MaxDatapoints", &inCi8, nil, nil, ki, &ekJga)
+var sVHMG = f("LabelOptions", &iirBl, &mirBl, nil, kT, &eVHMG)
+var sp6GD = s(&ip6GD, &mp6GD, nil, kT, &ep6GD)
+var sSHVv = f("MetricDataResults", &iE6Fg, &mE6Fg, nil, kL, &eSHVv)
+var sA2lr = f("NextToken", &iEW8R, nil, nil, ks, &eA2lr)
+var szFST = f("Messages", &ipJZF, &mpJZF, nil, kL, &ezFST)
+var ssUPh = s(&isUPh, &msUPh, nil, kT, &esUPh)
+var sVBPj = f("Id", &ixq7z, nil, nil, ks, &eVBPj)
+var sN4TK = s(&iN4TK, &mN4TK, nil, kT, &eN4TK)
+var s4W6L = f("Id", &ixq7z, nil, nil, ks, &e4W6L)
+var sCeHZ = f("Arn", &i5dau, nil, nil, ks, &eCeHZ)
+var scQdg = f("Path", &i6J4q, nil, nil, ks, &ecQdg)
+var szLal = f("Expression", &iDg37, nil, &t19, ks, &ezLal)
+var sviS7 = f("Type", &iVxzS, &mVxzS, nil, ke, &eviS7)
+var sYq6s = f("CreatedAt", &inIVj, nil, nil, kt, &eYq6s)
+var shR0L = f("UpdatedAt", &inIVj, nil, nil, kt, &ehR0L)
+var sCKCZ = s(&iCKCZ, &mCKCZ, nil, kT, &eCKCZ)
+var s0KjD = f("Namespace", &ijLFR, nil, nil, ks, &e0KjD)
+var suRwA = f("MetricName", &itfSC, nil, nil, ks, &euRwA)
+var sex0b = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eex0b)
+var sYks6 = f("StartTime", &inIVj, nil, nil, kt, &eYks6)
+var sjWkJ = f("EndTime", &inIVj, nil, nil, kt, &ejWkJ)
+var sOW0q = f("Period", &iDUjC, nil, nil, ki, &eOW0q)
+var sHq73 = f("Statistics", &iRNE9, &mRNE9, nil, kL, &eHq73)
+var sQ8ak = f("ExtendedStatistics", &igOUr, &mgOUr, nil, kL, &eQ8ak)
+var sHXF6 = f("Unit", &ikBsB, &mkBsB, nil, ke, &eHXF6)
+var sPMSr = s(&iPMSr, &mPMSr, nil, kT, &ePMSr)
+var sQfL8 = f("Label", &iWLQW, nil, nil, ks, &eQfL8)
+var s8QjW = f("Datapoints", &iDhuA, &mDhuA, nil, kL, &e8QjW)
+var sPbJf = s(&iPbJf, &mPbJf, nil, kT, &ePbJf)
+var s4GMi = f("Name", &ie4Ps, nil, nil, ks, &e4GMi)
+var stM0z = s(&itM0z, &mtM0z, nil, kT, &etM0z)
+var sUao7 = f("Arn", &i5dau, nil, nil, ks, &eUao7)
+var sUvWA = f("Name", &ie4Ps, nil, nil, ks, &eUvWA)
+var swNM9 = f("IncludeFilters", &i6ZXd, &m6ZXd, nil, kL, &ewNM9)
+var sobhU = f("ExcludeFilters", &i6ZXd, &m6ZXd, nil, kL, &eobhU)
+var sbSO1 = f("FirehoseArn", &i5dau, nil, nil, ks, &ebSO1)
+var saTLP = f("RoleArn", &i5dau, nil, nil, ks, &eaTLP)
+var sZ2PI = f("State", &igXZj, nil, nil, ks, &eZ2PI)
+var saFUi = f("CreationDate", &inIVj, nil, nil, kt, &eaFUi)
+var s18UG = f("LastUpdateDate", &inIVj, nil, nil, kt, &e18UG)
+var s01Ny = f("OutputFormat", &iW6Rc, &mW6Rc, nil, ke, &e01Ny)
+var ssKYH = f("StatisticsConfigurations", &ihu9s, &mhu9s, nil, kL, &esKYH)
+var sDf5i = f("IncludeLinkedAccountsMetrics", &ik7RE, nil, nil, kz, &eDf5i)
+var s0HbC = s(&i0HbC, &m0HbC, nil, kT, &e0HbC)
+var sSmmw = f("MetricWidget", &iy1yh, nil, nil, ks, &eSmmw)
+var s1uce = f("OutputFormat", &imTwL, nil, nil, ks, &e1uce)
+var sYYWn = s(&iYYWn, &mYYWn, nil, kT, &eYYWn)
+var sGGWz = f("MetricWidgetImage", &iRg66, nil, nil, kb, &eGGWz)
+var s0uYf = s(&i0uYf, nil, nil, kT, &e0uYf)
+var sssxp = s(&issxp, &mssxp, nil, kT, &essxp)
+var sfacT = f("Status", &i8q62, &m8q62, nil, ke, &efacT)
+var sdGNg = f("IncludeFilters", &i9DQe, &m9DQe, nil, kL, &edGNg)
+var sGLkD = f("ExcludeFilters", &i9DQe, &m9DQe, nil, kL, &eGLkD)
+var sSFOO = f("CreatedAt", &inIVj, nil, nil, kt, &eSFOO)
+var sfLmE = f("UpdatedAt", &inIVj, nil, nil, kt, &efLmE)
+var sqqqo = f("EnableTagEnrichment", &iQ92R, nil, nil, kz, &eqqqo)
+var sHVy6 = s(&iHVy6, &mHVy6, nil, kT, &eHVy6)
+var smzoD = f("ResourceArn", &iL3Ec, nil, nil, ks, &emzoD)
+var s3aWM = s(&i3aWM, &m3aWM, nil, kT, &e3aWM)
+var sylp4 = f("ResourceMetricsConfiguration", &iqw4U, &mqw4U, nil, kT, &eylp4)
+var sU2qj = s(&iU2qj, &mU2qj, nil, kT, &eU2qj)
+var s3dCI = f("AlarmName", &iLDAO, nil, nil, ks, &e3dCI)
+var swSJG = f("Statuses", &iDvBF, &mDvBF, nil, kL, &ewSJG)
+var sCBTE = f("MaxRecords", &iq1XI, nil, nil, ki, &eCBTE)
+var sFL3v = f("NextToken", &iEW8R, nil, nil, ks, &eFL3v)
+var sjuVx = s(&ijuVx, &mjuVx, nil, kT, &ejuVx)
+var sk34C = f("AlarmMuteRuleSummaries", &idjvY, &mdjvY, nil, kL, &ek34C)
+var sNFqy = f("NextToken", &iEW8R, nil, nil, ks, &eNFqy)
+var sKX1J = s(&iKX1J, &mKX1J, nil, kT, &eKX1J)
+var sYc68 = f("DashboardNamePrefix", &i4OaS, nil, nil, ks, &eYc68)
+var sbXCF = f("NextToken", &iEW8R, nil, nil, ks, &ebXCF)
+var s2Pms = s(&i2Pms, &m2Pms, nil, kT, &e2Pms)
+var siTUP = f("DashboardEntries", &iBv3k, &mBv3k, nil, kL, &eiTUP)
+var sik4G = f("NextToken", &iEW8R, nil, nil, ks, &eik4G)
+var s5LPE = s(&i5LPE, &m5LPE, nil, kT, &e5LPE)
+var sL1nc = f("ResourceARN", &i5dau, nil, nil, ks, &eL1nc)
+var s4cXV = f("NextToken", &iEW8R, nil, nil, ks, &e4cXV)
+var srWvY = f("MaxResults", &ilYA3, nil, nil, ki, &erWvY)
+var sDK7K = s(&iDK7K, &mDK7K, nil, kT, &eDK7K)
+var sa8wq = f("ManagedRules", &icIvr, &mcIvr, nil, kL, &ea8wq)
+var sxj8C = f("NextToken", &iEW8R, nil, nil, ks, &exj8C)
+var sCgrP = s(&iCgrP, &mCgrP, nil, kT, &eCgrP)
+var siaAq = f("MaxResults", &iXYwW, nil, nil, ki, &eiaAq)
+var suPbT = f("NextToken", &it6pp, nil, nil, ks, &euPbT)
+var sO6iJ = s(&iO6iJ, &mO6iJ, nil, kT, &eO6iJ)
+var sBbUD = f("Items", &i4zuH, &m4zuH, nil, kL, &eBbUD)
+var sbIWg = f("NextToken", &it6pp, nil, nil, ks, &ebIWg)
+var sTluD = s(&iTluD, &mTluD, nil, kT, &eTluD)
+var sCbPF = f("Namespace", &ijLFR, nil, nil, ks, &eCbPF)
+var sQ7cb = f("MetricName", &itfSC, nil, nil, ks, &eQ7cb)
+var sCQiQ = f("Dimensions", &i2yHb, &m2yHb, nil, kL, &eCQiQ)
+var sCcXn = f("NextToken", &iEW8R, nil, nil, ks, &eCcXn)
+var sdwsi = f("RecentlyActive", &iuvrp, &muvrp, nil, ke, &edwsi)
+var swihX = f("IncludeLinkedAccounts", &iUSCt, nil, nil, kz, &ewihX)
+var sQjMY = f("OwningAccount", &iB6R6, nil, nil, ks, &eQjMY)
+var sFG6p = s(&iFG6p, &mFG6p, nil, kT, &eFG6p)
+var sPVFT = f("Metrics", &iPvNS, &mPvNS, nil, kL, &ePVFT)
+var sb27C = f("NextToken", &iEW8R, nil, nil, ks, &eb27C)
+var sUUxy = f("OwningAccounts", &iUJXn, &mUJXn, nil, kL, &eUUxy)
+var sop4h = s(&iop4h, &mop4h, nil, kT, &eop4h)
+var sEQMj = f("NextToken", &iEW8R, nil, nil, ks, &eEQMj)
+var s34lY = f("MaxResults", &iV9a4, nil, nil, ki, &e34lY)
+var s3yIl = s(&i3yIl, &m3yIl, nil, kT, &e3yIl)
+var s0WCU = f("NextToken", &iEW8R, nil, nil, ks, &e0WCU)
+var sj0T5 = f("Entries", &i0AwT, &m0AwT, nil, kL, &ej0T5)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sILc1 = f("ResourceARN", &i5dau, nil, nil, ks, &eILc1)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &ivT8A, &mvT8A, nil, kL, &ei1yv)
+var sXGjV = s(&iXGjV, &mXGjV, nil, kT, &eXGjV)
+var s3RVC = f("Name", &iLDAO, nil, nil, ks, &e3RVC)
+var sWP1O = f("Description", &id1ox, nil, nil, ks, &eWP1O)
+var sImTE = f("Rule", &iBU3s, &mBU3s, nil, kT, &eImTE)
+var sWflM = f("MuteTargets", &iDVdF, &mDVdF, nil, kT, &eWflM)
+var sCY99 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eCY99)
+var s2hX7 = f("StartDate", &inIVj, nil, nil, kt, &e2hX7)
+var sU9tN = f("ExpireDate", &inIVj, nil, nil, kt, &eU9tN)
+var sUWJT = s(&iUWJT, &mUWJT, nil, kT, &eUWJT)
+var snxZ8 = f("Namespace", &ijLFR, nil, nil, ks, &enxZ8)
+var slqXl = f("MetricName", &itfSC, nil, nil, ks, &elqXl)
+var sI3Cr = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eI3Cr)
+var sQ8Oh = f("Stat", &i66S5, nil, nil, ks, &eQ8Oh)
+var s1NO0 = f("Configuration", &iBIcf, &mBIcf, nil, kT, &e1NO0)
+var sy9yO = f("MetricCharacteristics", &iFyi2, &mFyi2, nil, kT, &ey9yO)
+var sqHIn = f("SingleMetricAnomalyDetector", &iGpVl, &mGpVl, nil, kT, &eqHIn)
+var sJoK8 = f("MetricMathAnomalyDetector", &ih9Nt, &mh9Nt, nil, kT, &eJoK8)
+var sjv4M = s(&ijv4M, &mjv4M, nil, kT, &ejv4M)
+var sDiOF = f("AnomalyDetectorId", &ixPtu, nil, nil, ks, &eDiOF)
+var sqEFV = s(&iqEFV, &mqEFV, nil, kT, &eqEFV)
+var sM3GG = f("ActionsEnabled", &icDKn, nil, nil, kz, &eM3GG)
+var sPjrH = f("AlarmActions", &inbaC, &mnbaC, nil, kL, &ePjrH)
+var sQr9T = f("AlarmDescription", &id1ox, nil, nil, ks, &eQr9T)
+var sDcvb = f("AlarmName", &iNQ7N, nil, nil, ks, &eDcvb)
+var ssIkn = f("AlarmRule", &iNdG6, nil, nil, ks, &esIkn)
+var sE6yH = f("InsufficientDataActions", &inbaC, &mnbaC, nil, kL, &eE6yH)
+var snEnR = f("OKActions", &inbaC, &mnbaC, nil, kL, &enEnR)
+var sbHQR = f("Tags", &ivT8A, &mvT8A, nil, kL, &ebHQR)
+var saCB6 = f("ActionsSuppressor", &i4rF5, nil, nil, ks, &eaCB6)
+var sxELu = f("ActionsSuppressorWaitPeriod", &i0GzN, nil, nil, ki, &exELu)
+var sBWHV = f("ActionsSuppressorExtensionPeriod", &i0GzN, nil, nil, ki, &eBWHV)
+var s2NEC = f("ActionConfiguration", &iBWH1, &mBWH1, nil, kT, &e2NEC)
+var sQ1jY = s(&iQ1jY, &mQ1jY, nil, kT, &eQ1jY)
+var sphKG = f("DashboardName", &iaKsE, nil, nil, ks, &ephKG)
+var sgaqH = f("DashboardBody", &ic0HN, nil, nil, ks, &egaqH)
+var sn8Zz = f("Tags", &ivT8A, &mvT8A, nil, kL, &en8Zz)
+var sc8HY = s(&ic8HY, &mc8HY, nil, kT, &ec8HY)
+var sHSsn = f("DashboardValidationMessages", &iB47b, &mB47b, nil, kL, &eHSsn)
+var sYz8w = s(&iYz8w, &mYz8w, nil, kT, &eYz8w)
+var sbgaR = f("RuleName", &iOlUb, nil, nil, ks, &ebgaR)
+var sK2vj = f("RuleState", &iUoLk, nil, nil, ks, &eK2vj)
+var sAY3t = f("RuleDefinition", &iEufT, nil, nil, ks, &eAY3t)
+var sbTFK = f("Tags", &ivT8A, &mvT8A, nil, kL, &ebTFK)
+var siZFy = f("ApplyOnTransformedLogs", &iUiD1, nil, nil, kz, &eiZFy)
+var s3Sbx = s(&i3Sbx, nil, nil, kT, &e3Sbx)
+var suUga = s(&iuUga, &muUga, nil, kT, &euUga)
+var sHcnf = f("AlarmName", &iNQ7N, nil, nil, ks, &eHcnf)
+var sPyA1 = f("AlarmDescription", &id1ox, nil, nil, ks, &ePyA1)
+var svr0B = f("ScheduledQueryConfiguration", &ihErV, &mhErV, nil, kT, &evr0B)
+var s78NI = f("ActionLogLineCount", &iVJfT, nil, nil, ki, &e78NI)
+var sKLaC = f("ActionLogLineRoleArn", &iyfaG, nil, nil, ks, &eKLaC)
+var sJ1fh = f("ActionsEnabled", &icDKn, nil, nil, kz, &eJ1fh)
+var s2niI = f("OKActions", &inbaC, &mnbaC, nil, kL, &e2niI)
+var skQAo = f("AlarmActions", &inbaC, &mnbaC, nil, kL, &ekQAo)
+var spp78 = f("InsufficientDataActions", &inbaC, &mnbaC, nil, kL, &epp78)
+var sqAzd = f("QueryResultsToEvaluate", &iBR8d, nil, nil, ki, &eqAzd)
+var sk9G3 = f("QueryResultsToAlarm", &i9huj, nil, nil, ki, &ek9G3)
+var sSbMx = f("Threshold", &iiRvZ, nil, nil, kx, &eSbMx)
+var sr7iD = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &er7iD)
+var srEcs = f("TreatMissingData", &iFvzy, nil, nil, ks, &erEcs)
+var sicoy = f("Tags", &ivT8A, &mvT8A, nil, kL, &eicoy)
+var shFE6 = f("WarmUpConfiguration", &iQRWE, &mQRWE, nil, kT, &ehFE6)
+var ssxVV = f("ActionConfiguration", &iBWH1, &mBWH1, nil, kT, &esxVV)
+var s8hqj = s(&i8hqj, &m8hqj, nil, kT, &e8hqj)
+var s6WeC = f("ManagedRules", &iXzbA, &mXzbA, nil, kL, &e6WeC)
+var swAnF = s(&iwAnF, &mwAnF, nil, kT, &ewAnF)
+var s2h3b = f("Failures", &iACVB, &mACVB, nil, kL, &e2h3b)
+var sGcNV = s(&iGcNV, &mGcNV, nil, kT, &eGcNV)
+var s6gxn = f("AlarmName", &iNQ7N, nil, nil, ks, &e6gxn)
+var sujdc = f("AlarmDescription", &id1ox, nil, nil, ks, &eujdc)
+var sBhJr = f("ActionsEnabled", &icDKn, nil, nil, kz, &eBhJr)
+var s8QKG = f("OKActions", &inbaC, &mnbaC, nil, kL, &e8QKG)
+var sklZ0 = f("AlarmActions", &inbaC, &mnbaC, nil, kL, &eklZ0)
+var sekK0 = f("InsufficientDataActions", &inbaC, &mnbaC, nil, kL, &eekK0)
+var sIvf5 = f("MetricName", &itfSC, nil, nil, ks, &eIvf5)
+var sHDxl = f("Namespace", &ijLFR, nil, nil, ks, &eHDxl)
+var sv6Ph = f("Statistic", &iRw2I, &mRw2I, nil, ke, &ev6Ph)
+var sfi5h = f("ExtendedStatistic", &iz6Y0, nil, nil, ks, &efi5h)
+var sfek3 = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &efek3)
+var sRkbO = f("Period", &iDUjC, nil, nil, ki, &eRkbO)
+var s7YFY = f("Unit", &ikBsB, &mkBsB, nil, ke, &e7YFY)
+var sCVEA = f("EvaluationPeriods", &irRKI, nil, nil, ki, &eCVEA)
+var s3ErM = f("DatapointsToAlarm", &iwr23, nil, nil, ki, &e3ErM)
+var sDyve = f("Threshold", &iiRvZ, nil, nil, kx, &eDyve)
+var sJGkS = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &eJGkS)
+var smDWe = f("TreatMissingData", &iFvzy, nil, nil, ks, &emDWe)
+var s3qxq = f("EvaluateLowSampleCountPercentile", &ilVpA, nil, nil, ks, &e3qxq)
+var sTyEa = f("Metrics", &iS1pJ, &mS1pJ, nil, kL, &eTyEa)
+var sDmpU = f("Tags", &ivT8A, &mvT8A, nil, kL, &eDmpU)
+var s4hXC = f("ThresholdMetricId", &iD7wp, nil, nil, ks, &e4hXC)
+var sBD3r = f("EvaluationWindow", &ipdea, &mpdea, nil, kU, &eBD3r)
+var sqehz = f("WarmUpConfiguration", &iQRWE, &mQRWE, nil, kT, &eqehz)
+var s22vD = f("EvaluationCriteria", &ifcVn, &mfcVn, nil, kU, &e22vD)
+var sTdNY = f("EvaluationInterval", &iZieO, nil, nil, ki, &eTdNY)
+var sJ2Sj = f("ActionConfiguration", &iBWH1, &mBWH1, nil, kT, &eJ2Sj)
+var szXzq = s(&izXzq, &mzXzq, nil, kT, &ezXzq)
+var s9nHx = f("Namespace", &ijLFR, nil, nil, ks, &e9nHx)
+var sr3RV = f("MetricData", &ilOxO, &mlOxO, nil, kL, &er3RV)
+var sPvuu = f("EntityMetricData", &iWChV, &mWChV, nil, kL, &ePvuu)
+var sVSZe = f("StrictEntityValidation", &iBF9P, nil, nil, kz, &eVSZe)
+var sZ52p = s(&iZ52p, &mZ52p, nil, kT, &eZ52p)
+var sbb3t = f("Id", &ixq7z, nil, nil, ks, &ebb3t)
+var sPps3 = f("Path", &i6J4q, nil, nil, ks, &ePps3)
+var sZnwg = f("Expression", &iDg37, nil, &t19, ks, &eZnwg)
+var sIhWP = f("Type", &iVxzS, &mVxzS, nil, ke, &eIhWP)
+var sKojr = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKojr)
+var sMEWY = s(&iMEWY, &mMEWY, nil, kT, &eMEWY)
+var snv8l = f("Id", &ixq7z, nil, nil, ks, &env8l)
+var sVekP = f("Arn", &i5dau, nil, nil, ks, &eVekP)
+var saiyz = f("Path", &i6J4q, nil, nil, ks, &eaiyz)
+var sr4Tm = f("Expression", &iDg37, nil, &t19, ks, &er4Tm)
+var svkaz = f("Type", &iVxzS, &mVxzS, nil, ke, &evkaz)
+var skK9i = f("CreatedAt", &inIVj, nil, nil, kt, &ekK9i)
+var sSLFW = f("UpdatedAt", &inIVj, nil, nil, kt, &eSLFW)
+var snMdH = s(&inMdH, &mnMdH, nil, kT, &enMdH)
+var sjCoU = f("Name", &ie4Ps, nil, nil, ks, &ejCoU)
+var swWTt = f("IncludeFilters", &i6ZXd, &m6ZXd, nil, kL, &ewWTt)
+var sr8eW = f("ExcludeFilters", &i6ZXd, &m6ZXd, nil, kL, &er8eW)
+var sQXmz = f("FirehoseArn", &i5dau, nil, nil, ks, &eQXmz)
+var skCW5 = f("RoleArn", &i5dau, nil, nil, ks, &ekCW5)
+var snnq9 = f("OutputFormat", &iW6Rc, &mW6Rc, nil, ke, &ennq9)
+var syT3R = f("Tags", &ivT8A, &mvT8A, nil, kL, &eyT3R)
+var sNc0o = f("StatisticsConfigurations", &ihu9s, &mhu9s, nil, kL, &eNc0o)
+var spDgL = f("IncludeLinkedAccountsMetrics", &ik7RE, nil, nil, kz, &epDgL)
+var sjL9H = s(&ijL9H, &mjL9H, nil, kT, &ejL9H)
+var sGcxm = f("Arn", &i5dau, nil, nil, ks, &eGcxm)
+var sgcph = s(&igcph, &mgcph, nil, kT, &egcph)
+var sP69G = f("AlarmName", &iNQ7N, nil, nil, ks, &eP69G)
+var sh5RG = f("StateValue", &irYAK, &mrYAK, nil, ke, &eh5RG)
+var shHya = f("StateReason", &im5Eb, nil, nil, ks, &ehHya)
+var s5kpn = f("StateReasonData", &iXMDN, nil, nil, ks, &e5kpn)
+var sUq9S = s(&iUq9S, &mUq9S, nil, kT, &eUq9S)
+var s0d5I = f("Names", &i0C2E, &m0C2E, nil, kL, &e0d5I)
+var s59ZK = s(&i59ZK, nil, nil, kT, &e59ZK)
+var sEb3U = s(&iEb3U, &mEb3U, nil, kT, &eEb3U)
+var sQwah = f("IncludeFilters", &i9DQe, &m9DQe, nil, kL, &eQwah)
+var sUzkk = f("ExcludeFilters", &i9DQe, &m9DQe, nil, kL, &eUzkk)
+var sheXH = f("EnableTagEnrichment", &iQ92R, nil, nil, kz, &eheXH)
+var seuu3 = s(&ieuu3, &meuu3, nil, kT, &eeuu3)
+var sBLK8 = f("IncludeFilters", &i9DQe, &m9DQe, nil, kL, &eBLK8)
+var sECLq = f("ExcludeFilters", &i9DQe, &m9DQe, nil, kL, &eECLq)
+var sX3hx = f("CreatedAt", &inIVj, nil, nil, kt, &eX3hx)
+var s7LpS = f("UpdatedAt", &inIVj, nil, nil, kt, &e7LpS)
+var su20n = f("EnableTagEnrichment", &iQ92R, nil, nil, kz, &eu20n)
+var sprcC = s(&iprcC, &mprcC, nil, kT, &eprcC)
+var s0VqL = f("Names", &i0C2E, &m0C2E, nil, kL, &e0VqL)
+var sLSS2 = s(&iLSS2, nil, nil, kT, &eLSS2)
+var swIeq = s(&iwIeq, nil, nil, kT, &ewIeq)
+var sKHDs = s(&iKHDs, nil, nil, kT, &eKHDs)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var sxoZ0 = f("ResourceARN", &i5dau, nil, nil, ks, &exoZ0)
+var sKSNS = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sdsPV = f("ResourceARN", &i5dau, nil, nil, ks, &edsPV)
+var s6zNB = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sDYjp = s(&iDYjp, &mDYjp, nil, kT, &eDYjp)
+var sqXEb = f("IncludeFilters", &i9DQe, &m9DQe, nil, kL, &eqXEb)
+var suXMw = f("ExcludeFilters", &i9DQe, &m9DQe, nil, kL, &euXMw)
+var sFJn4 = f("EnableTagEnrichment", &iQ92R, nil, nil, kz, &eFJn4)
+var sDO1Z = s(&iDO1Z, &mDO1Z, nil, kT, &eDO1Z)
+var sKvmg = f("IncludeFilters", &i9DQe, &m9DQe, nil, kL, &eKvmg)
+var sDHXz = f("ExcludeFilters", &i9DQe, &m9DQe, nil, kL, &eDHXz)
+var sbYar = f("CreatedAt", &inIVj, nil, nil, kt, &ebYar)
+var sTGKL = f("UpdatedAt", &inIVj, nil, nil, kt, &eTGKL)
+var sNe3F = f("EnableTagEnrichment", &iQ92R, nil, nil, kz, &eNe3F)
+var ssltK = s(&isltK, &msltK, nil, kT, &esltK)
+var sveBt = f("ResourceArn", &iL3Ec, nil, nil, ks, &eveBt)
+var sr1yH = f("MetricSelections", &iTZJJ, &mTZJJ, nil, kL, &er1yH)
+var szos7 = s(&izos7, &mzos7, nil, kT, &ezos7)
+var syBWB = f("ResourceMetricsConfiguration", &iqw4U, &mqw4U, nil, kT, &eyBWB)
+
+var AssociateDatasetKmsKey = &smI6Y
+
+var CreateResourceMetricsConfiguration = &sy8z1
+
+var DeleteAlarmMuteRule = &s38Tp
+
+var DeleteAlarms = &sOFJf
+
+var DeleteAnomalyDetector = &scORl
+
+var DeleteDashboards = &sgf2R
+
+var DeleteInsightRules = &sDm0Q
+
+var DeleteMetricDataQueryDefinition = &sYeva
+
+var DeleteMetricStream = &sfRHI
+
+var DeleteResourceMetricsConfiguration = &skoDe
+
+var DescribeAlarmContributors = &s1y8S
+
+var DescribeAlarmHistory = &s7YRO
+
+var DescribeAlarms = &sUpbn
+
+var DescribeAlarmsForMetric = &szoY1
+
+var DescribeAnomalyDetectors = &sZSex
+
+var DescribeInsightRules = &sB82r
+
+var DisableAlarmActions = &sCsPn
+
+var DisableInsightRules = &s1ka9
+
+var DisassociateDatasetKmsKey = &sCVoF
+
+var EnableAlarmActions = &s5qHl
+
+var EnableInsightRules = &sN31z
+
+var GetAlarmMuteRule = &shgGV
+
+var GetDashboard = &sVX27
+
+var GetDataset = &sHAtF
+
+var GetInsightRuleReport = &sxzQ3
+
+var GetMetricData = &s007x
+
+var GetMetricDataQueryDefinition = &svYqn
+
+var GetMetricStatistics = &svGht
+
+var GetMetricStream = &s5g8P
+
+var GetMetricWidgetImage = &sZux0
+
+var GetOTelEnrichment = &slIXm
+
+var GetResourceMetricsConfiguration = &sWRQ4
+
+var ListAlarmMuteRules = &sT5mA
+
+var ListDashboards = &sfz6Z
+
+var ListManagedInsightRules = &sgVeb
+
+var ListMetricDataQueryDefinitions = &sUmHe
+
+var ListMetrics = &sV11s
+
+var ListMetricStreams = &sncdZ
+
+var ListTagsForResource = &sM9Sf
+
+var PutAlarmMuteRule = &sqB83
+
+var PutAnomalyDetector = &sbw7d
+
+var PutCompositeAlarm = &smDuO
+
+var PutDashboard = &sRPdM
+
+var PutInsightRule = &sguEq
+
+var PutLogAlarm = &sAgGY
+
+var PutManagedInsightRules = &sqwF8
+
+var PutMetricAlarm = &saoJ8
+
+var PutMetricData = &soA99
+
+var PutMetricDataQueryDefinition = &sEPmV
+
+var PutMetricStream = &sCMWx
+
+var SetAlarmState = &s148h
+
+var StartMetricStreams = &si4eg
+
+var StartOTelEnrichment = &sfBy0
+
+var StopMetricStreams = &s1YBq
+
+var StopOTelEnrichment = &sjI6Y
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateOTelEnrichment = &slM4N
+
+var UpdateResourceMetricsConfiguration = &sV2en
+
+var _GraniteServiceVersion20100801 = &siTP9
+
+var _AccountId = &sB6R6
+
+var ActionConfiguration = &sBWH1
+var ActionConfiguration_AlarmTagsPropagation = &s5atE
+
+var _ActionLogLineCount = &sVJfT
+
+var _ActionLogLineRoleArn = &syfaG
+
+var _ActionPrefix = &srnRh
+
+var _ActionsEnabled = &scDKn
+
+var ActionsSuppressedBy = &s5zZQ
+var ActionsSuppressedBy_WaitPeriod = &sQFTq
+var ActionsSuppressedBy_ExtensionPeriod = &sY78T
+var ActionsSuppressedBy_Alarm = &sdGXA
+
+var _ActionsSuppressedReason = &s436N
+
+var _AggregationExpression = &seXPE
+
+var _AlarmArn = &s4rF5
+
+var AlarmContributor = &sgr5k
+var AlarmContributor_ContributorId = &s8Llh
+var AlarmContributor_ContributorAttributes = &sVayW
+var AlarmContributor_StateReason = &skgAm
+var AlarmContributor_StateTransitionedTimestamp = &swEOa
+
+var _AlarmContributors = &suRZj
+var _AlarmContributors_member = &s0yDD
+
+var _AlarmDescription = &sd1ox
+
+var AlarmHistoryItem = &sgCP4
+var AlarmHistoryItem_AlarmName = &sZl9H
+var AlarmHistoryItem_AlarmContributorId = &sWoOq
+var AlarmHistoryItem_AlarmType = &sabTY
+var AlarmHistoryItem_Timestamp = &sMhXy
+var AlarmHistoryItem_HistoryItemType = &sMgtt
+var AlarmHistoryItem_HistorySummary = &s4g2v
+var AlarmHistoryItem_HistoryData = &sw2eZ
+var AlarmHistoryItem_AlarmContributorAttributes = &s2atQ
+
+var _AlarmHistoryItems = &srxCL
+var _AlarmHistoryItems_member = &sOAwn
+
+var AlarmMuteRuleStatus = &sfUNn
+var AlarmMuteRuleStatus_SCHEDULED = &sgYAI
+var AlarmMuteRuleStatus_ACTIVE = &s4M8h
+var AlarmMuteRuleStatus_EXPIRED = &sIahH
+
+var _AlarmMuteRuleStatuses = &sDvBF
+var _AlarmMuteRuleStatuses_member = &s4vhW
+
+var _AlarmMuteRuleSummaries = &sdjvY
+var _AlarmMuteRuleSummaries_member = &sspXf
+
+var AlarmMuteRuleSummary = &sY9TT
+var AlarmMuteRuleSummary_AlarmMuteRuleArn = &seBVR
+var AlarmMuteRuleSummary_ExpireDate = &s8A0t
+var AlarmMuteRuleSummary_Status = &scOtn
+var AlarmMuteRuleSummary_MuteType = &sR2Eh
+var AlarmMuteRuleSummary_LastUpdatedTimestamp = &sPRzJ
+
+var _AlarmName = &sNQ7N
+
+var _AlarmNamePrefix = &sDAOO
+
+var _AlarmNames = &s68LH
+var _AlarmNames_member = &s8OEq
+
+var AlarmPromQLCriteria = &swLhq
+var AlarmPromQLCriteria_Query = &sqnLh
+var AlarmPromQLCriteria_PendingPeriod = &sxoUK
+var AlarmPromQLCriteria_RecoveryPeriod = &s0WOv
+
+var _AlarmRule = &sNdG6
+
+var AlarmTagsPropagation = &s50PI
+var AlarmTagsPropagation_Enabled = &sEyxv
+var AlarmTagsPropagation_IncludedTagKeys = &sRgiq
+var AlarmTagsPropagation_ExcludedTagKeys = &seuFe
+
+var _AlarmTagsPropagationEnabled = &sjgQL
+
+var _AlarmTagsPropagationTagKey = &sSMLh
+
+var _AlarmTagsPropagationTagKeys = &sb9bn
+var _AlarmTagsPropagationTagKeys_member = &sICcl
+
+var AlarmType = &su1w9
+var AlarmType_CompositeAlarm = &sHlrr
+var AlarmType_MetricAlarm = &sgcQe
+var AlarmType_LogAlarm = &sx0wd
+
+var _AlarmTypes = &socml
+var _AlarmTypes_member = &sRdM7
+
+var _AmazonResourceName = &s5dau
+
+var AnomalyDetector = &sC4Vj
+var AnomalyDetector_AnomalyDetectorId = &s9MLy
+var AnomalyDetector_Namespace = &sleFR
+var AnomalyDetector_MetricName = &sfZRU
+var AnomalyDetector_Dimensions = &sXurq
+var AnomalyDetector_Stat = &sv3qF
+var AnomalyDetector_Configuration = &sDb4A
+var AnomalyDetector_StateValue = &sBVJg
+var AnomalyDetector_MetricCharacteristics = &seD6v
+var AnomalyDetector_SingleMetricAnomalyDetector = &sjF7Y
+var AnomalyDetector_MetricMathAnomalyDetector = &sSUlo
+
+var AnomalyDetectorAdaptationSpeed = &smJ2u
+var AnomalyDetectorAdaptationSpeed_FAST = &sptFj
+var AnomalyDetectorAdaptationSpeed_NORMAL = &sg6og
+var AnomalyDetectorAdaptationSpeed_SLOW = &sGKmR
+
+var AnomalyDetectorConfiguration = &sBIcf
+var AnomalyDetectorConfiguration_ExcludedTimeRanges = &sPqQZ
+var AnomalyDetectorConfiguration_MetricTimezone = &sN1hs
+var AnomalyDetectorConfiguration_AdaptationSpeed = &sys1N
+var AnomalyDetectorConfiguration_OutlierFilteringStrength = &sSg96
+
+var _AnomalyDetectorExcludedTimeRanges = &sS0k7
+var _AnomalyDetectorExcludedTimeRanges_member = &soo5d
+
+var _AnomalyDetectorId = &sxPtu
+
+var _AnomalyDetectorIds = &s6Gos
+var _AnomalyDetectorIds_member = &s2q1X
+
+var _AnomalyDetectorMetricStat = &s66S5
+
+var _AnomalyDetectorMetricTimezone = &s6q24
+
+var AnomalyDetectorOutlierFilteringStrength = &sGQ3c
+var AnomalyDetectorOutlierFilteringStrength_MINIMAL = &s9sQ6
+var AnomalyDetectorOutlierFilteringStrength_MODERATE = &sv7Hj
+var AnomalyDetectorOutlierFilteringStrength_STRICT = &sGtlm
+
+var _AnomalyDetectors = &siP2t
+var _AnomalyDetectors_member = &s59MM
+
+var AnomalyDetectorStateValue = &stoQ7
+var AnomalyDetectorStateValue_PENDING_TRAINING = &smw4q
+var AnomalyDetectorStateValue_TRAINED_INSUFFICIENT_DATA = &sk1Aq
+var AnomalyDetectorStateValue_TRAINED = &slh7B
+
+var AnomalyDetectorType = &soeH1
+var AnomalyDetectorType_SINGLE_METRIC = &s2AUO
+var AnomalyDetectorType_METRIC_MATH = &sziF8
+
+var _AnomalyDetectorTypes = &sRsXU
+var _AnomalyDetectorTypes_member = &sbX8O
+
+var _Arn = &sc9eP
+
+var _AttributeName = &sZPlI
+
+var _AttributeValue = &se00n
+
+var _AwsQueryErrorMessage = &s6Nht
+
+var _BatchFailures = &sACVB
+var _BatchFailures_member = &sdP0X
+
+var _Boolean = &sQ92R
+
+var ComparisonOperator = &sbUk0
+var ComparisonOperator_GreaterThanOrEqualToThreshold = &sUsJp
+var ComparisonOperator_GreaterThanThreshold = &sxnTb
+var ComparisonOperator_LessThanThreshold = &shO9Z
+var ComparisonOperator_LessThanOrEqualToThreshold = &sNTJn
+var ComparisonOperator_LessThanLowerOrGreaterThanUpperThreshold = &sQpkr
+var ComparisonOperator_LessThanLowerThreshold = &s8eIQ
+var ComparisonOperator_GreaterThanUpperThreshold = &slqoE
+
+var CompositeAlarm = &sv7ex
+var CompositeAlarm_ActionsEnabled = &su9o1
+var CompositeAlarm_AlarmActions = &sVm84
+var CompositeAlarm_AlarmArn = &sAsKH
+var CompositeAlarm_AlarmConfigurationUpdatedTimestamp = &s7SBf
+var CompositeAlarm_AlarmDescription = &s2Ee1
+var CompositeAlarm_AlarmName = &sRvhw
+var CompositeAlarm_AlarmRule = &sDCHo
+var CompositeAlarm_InsufficientDataActions = &sQJfq
+var CompositeAlarm_OKActions = &sPhqB
+var CompositeAlarm_StateReason = &sJrW2
+var CompositeAlarm_StateReasonData = &sViRH
+var CompositeAlarm_StateUpdatedTimestamp = &svVMC
+var CompositeAlarm_StateValue = &s2Mjc
+var CompositeAlarm_StateTransitionedTimestamp = &sNn5o
+var CompositeAlarm_ActionsSuppressedBy = &s4p68
+var CompositeAlarm_ActionsSuppressedReason = &sqgjz
+var CompositeAlarm_ActionsSuppressor = &shAly
+var CompositeAlarm_ActionsSuppressorWaitPeriod = &s8dvn
+var CompositeAlarm_ActionsSuppressorExtensionPeriod = &sFVNl
+var CompositeAlarm_ActionConfiguration = &s8S1U
+
+var _CompositeAlarms = &srrKh
+var _CompositeAlarms_member = &srb4G
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _ContributorAttributes = &sLhIg
+var _ContributorAttributes_key = &sAD6f
+var _ContributorAttributes_value = &s3jC5
+
+var _ContributorId = &su9Dd
+
+var _Counts = &s4sHz
+var _Counts_member = &svxX8
+
+var _DashboardArn = &sEbHK
+
+var _DashboardBody = &sc0HN
+
+var _DashboardEntries = &sBv3k
+var _DashboardEntries_member = &sAeRE
+
+var DashboardEntry = &sDaiY
+var DashboardEntry_DashboardName = &sLjhF
+var DashboardEntry_DashboardArn = &sZxdS
+var DashboardEntry_LastModified = &sBzQB
+var DashboardEntry_Size = &suk4B
+
+var _DashboardErrorMessage = &sncPJ
+
+var DashboardInvalidInputError = &s5BGG
+var DashboardInvalidInputError_message = &si004
+var DashboardInvalidInputError_dashboardValidationMessages = &sZqoq
+
+var _DashboardName = &saKsE
+
+var _DashboardNamePrefix = &s4OaS
+
+var _DashboardNames = &sG5X3
+var _DashboardNames_member = &sRR7h
+
+var DashboardNotFoundError = &sxGOk
+var DashboardNotFoundError_message = &sPzrs
+
+var DashboardValidationMessage = &sgsDe
+var DashboardValidationMessage_DataPath = &se7r4
+var DashboardValidationMessage_Message = &sCh5I
+
+var _DashboardValidationMessages = &sB47b
+var _DashboardValidationMessages_member = &s2AiD
+
+var _DataPath = &s0C87
+
+var Datapoint = &sPFHi
+var Datapoint_Timestamp = &sqC7s
+var Datapoint_SampleCount = &sXjC4
+var Datapoint_Average = &ssOGG
+var Datapoint_Sum = &sq3q2
+var Datapoint_Minimum = &sZUAx
+var Datapoint_Maximum = &sdbdl
+var Datapoint_Unit = &sxda9
+var Datapoint_ExtendedStatistics = &sU4j1
+
+var _Datapoints = &sDhuA
+var _Datapoints_member = &sAGem
+
+var _DatapointsToAlarm = &swr23
+
+var _DatapointValue = &s6bd4
+
+var _DatapointValueMap = &sEmil
+var _DatapointValueMap_key = &slPA9
+var _DatapointValueMap_value = &syQtN
+
+var _DatapointValues = &sAa4X
+var _DatapointValues_member = &sIhFj
+
+var _DatasetArn = &syabk
+
+var _DatasetId = &sHv08
+
+var _DatasetIdentifier = &sfay4
+
+var _DefinitionId = &sxq7z
+
+var _DefinitionPath = &s6J4q
+
+var Dimension = &sDAGq
+var Dimension_Name = &s8SUs
+var Dimension_Value = &sUMkd
+
+var DimensionFilter = &sjHGF
+var DimensionFilter_Name = &sqFRO
+var DimensionFilter_Value = &sCijF
+
+var _DimensionFilters = &s2yHb
+var _DimensionFilters_member = &sHMcE
+
+var _DimensionName = &sy29z
+
+var _Dimensions = &s9lHz
+var _Dimensions_member = &sDVtb
+
+var _DimensionValue = &sFPtP
+
+var _Duration = &s56P8
+
+var _EndTimeOffset = &srDtI
+
+var Entity = &sanCn
+var Entity_KeyAttributes = &s3lDe
+var Entity_Attributes = &sO3Oy
+
+var _EntityAttributesMap = &sBPIq
+var _EntityAttributesMap_key = &shGfV
+var _EntityAttributesMap_value = &sDkQJ
+
+var _EntityAttributesMapKeyString = &srKeR
+
+var _EntityAttributesMapValueString = &sznaP
+
+var _EntityKeyAttributesMap = &sWMuv
+var _EntityKeyAttributesMap_key = &snpg5
+var _EntityKeyAttributesMap_value = &siKIL
+
+var _EntityKeyAttributesMapKeyString = &smFyH
+
+var _EntityKeyAttributesMapValueString = &sPUsl
+
+var EntityMetricData = &s2vHP
+var EntityMetricData_Entity = &sgkXz
+var EntityMetricData_MetricData = &sKRWr
+
+var _EntityMetricDataList = &sWChV
+var _EntityMetricDataList_member = &sIdXO
+
+var _ErrorMessage = &suPT3
+
+var _EvaluateLowSampleCountPercentile = &slVpA
+
+var EvaluationCriteria = &sfcVn
+var EvaluationCriteria_PromQLCriteria = &sRfni
+
+var _EvaluationInterval = &sZieO
+
+var _EvaluationPeriods = &srRKI
+
+var EvaluationState = &si3hF
+var EvaluationState_PARTIAL_DATA = &sRqoJ
+var EvaluationState_EVALUATION_FAILURE = &s32Fr
+var EvaluationState_EVALUATION_ERROR = &smRfH
+
+var EvaluationWindow = &spdea
+var EvaluationWindow_WallClockWindow = &scctg
+var EvaluationWindow_SlidingWindow = &sPLG0
+
+var _ExceptionType = &sKyWX
+
+var _Expression = &sky6H
+
+var _ExtendedStatistic = &sz6Y0
+
+var _ExtendedStatistics = &sgOUr
+var _ExtendedStatistics_member = &sY2VC
+
+var _FailureCode = &sMrN8
+
+var _FailureDescription = &sPsfK
+
+var _FailureResource = &sxLxQ
+
+var _FaultDescription = &sb8VO
+
+var _GetMetricDataLabelTimezone = &sabaT
+
+var _GetMetricDataMaxDatapoints = &snCi8
+
+var _HistoryData = &sHYWC
+
+var HistoryItemType = &sVmQS
+var HistoryItemType_ConfigurationUpdate = &snjR9
+var HistoryItemType_StateUpdate = &si3Cc
+var HistoryItemType_Action = &syezE
+var HistoryItemType_AlarmContributorStateUpdate = &sspqI
+var HistoryItemType_AlarmContributorAction = &soqAZ
+
+var _HistorySummary = &sXm1B
+
+var _IncludeLinkedAccounts = &sUSCt
+
+var _IncludeLinkedAccountsMetrics = &sk7RE
+
+var InsightRule = &sJ9Xs
+var InsightRule_Name = &s2DxG
+var InsightRule_State = &s9YJJ
+var InsightRule_Schema = &sHxvh
+var InsightRule_Definition = &sYGQ4
+var InsightRule_ManagedRule = &skXIb
+var InsightRule_ApplyOnTransformedLogs = &sq990
+
+var _InsightRuleAggregationStatistic = &sY62C
+
+var InsightRuleContributor = &shOFA
+var InsightRuleContributor_Keys = &sCn40
+var InsightRuleContributor_ApproximateAggregateValue = &s9vCM
+var InsightRuleContributor_Datapoints = &smmVG
+
+var InsightRuleContributorDatapoint = &sZcwz
+var InsightRuleContributorDatapoint_Timestamp = &sKgXG
+var InsightRuleContributorDatapoint_ApproximateValue = &sA8qn
+
+var _InsightRuleContributorDatapoints = &shbHd
+var _InsightRuleContributorDatapoints_member = &snE0V
+
+var _InsightRuleContributorKey = &swlDv
+
+var _InsightRuleContributorKeyLabel = &sehtF
+
+var _InsightRuleContributorKeyLabels = &spSpJ
+var _InsightRuleContributorKeyLabels_member = &sP3hb
+
+var _InsightRuleContributorKeys = &sUSnd
+var _InsightRuleContributorKeys_member = &s3hRI
+
+var _InsightRuleContributors = &siZY5
+var _InsightRuleContributors_member = &sS9OI
+
+var _InsightRuleDefinition = &sEufT
+
+var _InsightRuleIsManaged = &snv5z
+
+var _InsightRuleMaxResults = &slYA3
+
+var InsightRuleMetricDatapoint = &sFB94
+var InsightRuleMetricDatapoint_Timestamp = &sGq3h
+var InsightRuleMetricDatapoint_UniqueContributors = &skr7z
+var InsightRuleMetricDatapoint_MaxContributorValue = &s6yBC
+var InsightRuleMetricDatapoint_SampleCount = &sMQon
+var InsightRuleMetricDatapoint_Average = &sZKRp
+var InsightRuleMetricDatapoint_Sum = &sMwff
+var InsightRuleMetricDatapoint_Minimum = &sWdeM
+var InsightRuleMetricDatapoint_Maximum = &sXleE
+
+var _InsightRuleMetricDatapoints = &skKrY
+var _InsightRuleMetricDatapoints_member = &szzqe
+
+var _InsightRuleMetricList = &ssMFJ
+var _InsightRuleMetricList_member = &sZVbB
+
+var _InsightRuleMetricName = &sjhco
+
+var _InsightRuleName = &sOlUb
+
+var _InsightRuleNames = &sEYne
+var _InsightRuleNames_member = &sjVJA
+
+var _InsightRuleOnTransformedLogs = &sUiD1
+
+var _InsightRuleOrderBy = &semr0
+
+var _InsightRules = &skekm
+var _InsightRules_member = &sK4oP
+
+var _InsightRuleSchema = &sIlY7
+
+var _InsightRuleState = &sUoLk
+
+var _InsightRuleUnboundDouble = &sf5H9
+
+var _InsightRuleUnboundInteger = &sfidm
+
+var _InsightRuleUnboundLong = &sRso6
+
+var InternalServiceFault = &smfH0
+var InternalServiceFault_Message = &sAe7E
+
+var InvalidFormatFault = &shLmO
+var InvalidFormatFault_message = &siXb4
+
+var InvalidNextToken = &s6Y0v
+var InvalidNextToken_message = &s0Rj0
+
+var InvalidParameterCombinationException = &skXOq
+var InvalidParameterCombinationException_message = &sELPa
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_message = &sbwJ7
+
+var KmsAccessDeniedException = &s1Ln4
+var KmsAccessDeniedException_Message = &sdck9
+
+var _KmsKeyArn = &sNyb9
+
+var KmsKeyDisabledException = &sekBj
+var KmsKeyDisabledException_Message = &sN5k7
+
+var KmsKeyNotFoundException = &s9ZaU
+var KmsKeyNotFoundException_Message = &sUbnm
+
+var LabelOptions = &sirBl
+var LabelOptions_Timezone = &svxBG
+
+var _LastModified = &sL8My
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var LimitExceededFault = &s8Dkc
+var LimitExceededFault_message = &sTY9c
+
+var _ListMetricStreamsMaxResults = &sV9a4
+
+var LogAlarm = &szWoc
+var LogAlarm_AlarmName = &sqc03
+var LogAlarm_AlarmArn = &sGKFa
+var LogAlarm_AlarmDescription = &s3iI1
+var LogAlarm_AlarmConfigurationUpdatedTimestamp = &s7K39
+var LogAlarm_ActionsEnabled = &sW7rf
+var LogAlarm_OKActions = &sQr0W
+var LogAlarm_AlarmActions = &ssYGm
+var LogAlarm_InsufficientDataActions = &sigR2
+var LogAlarm_StateValue = &skNFw
+var LogAlarm_StateReason = &sI4xX
+var LogAlarm_StateReasonData = &sOZ1J
+var LogAlarm_StateUpdatedTimestamp = &sGJKj
+var LogAlarm_ScheduledQueryConfiguration = &s9z0u
+var LogAlarm_QueryResultsToEvaluate = &s8QIz
+var LogAlarm_QueryResultsToAlarm = &sU8kh
+var LogAlarm_Threshold = &suWuh
+var LogAlarm_ComparisonOperator = &sJt2C
+var LogAlarm_TreatMissingData = &sKdZE
+var LogAlarm_StateTransitionedTimestamp = &s2Sev
+var LogAlarm_EvaluationState = &swfm8
+var LogAlarm_ActionLogLineCount = &sBrBZ
+var LogAlarm_ActionLogLineRoleArn = &sn6P5
+var LogAlarm_WarmUpConfiguration = &svn6Z
+var LogAlarm_ActionConfiguration = &sadIt
+
+var _LogAlarms = &seA6m
+var _LogAlarms_member = &s4lrd
+
+var _LogGroupIdentifiers = &sJo6h
+var _LogGroupIdentifiers_member = &sYgss
+
+var ManagedRule = &srjRC
+var ManagedRule_TemplateName = &suK6O
+var ManagedRule_ResourceARN = &sdCmB
+var ManagedRule_Tags = &st6w8
+
+var ManagedRuleDescription = &sBlTp
+var ManagedRuleDescription_TemplateName = &sLoGH
+var ManagedRuleDescription_ResourceARN = &sQjBy
+var ManagedRuleDescription_RuleState = &sO3Rb
+
+var _ManagedRuleDescriptions = &scIvr
+var _ManagedRuleDescriptions_member = &siBYt
+
+var _ManagedRules = &sXzbA
+var _ManagedRules_member = &sIunp
+
+var ManagedRuleState = &slEtV
+var ManagedRuleState_RuleName = &sbkKL
+var ManagedRuleState_State = &sKmZL
+
+var _MaxRecords = &sq1XI
+
+var _MaxResults = &sXYwW
+
+var _MaxReturnedResultsCount = &s2tMt
+
+var _Message = &sJJJN
+
+var MessageData = &sm02K
+var MessageData_Code = &sRXBQ
+var MessageData_Value = &s4V3r
+
+var _MessageDataCode = &s34Iz
+
+var _MessageDataValue = &sDAUr
+
+var Metric = &s2AH4
+var Metric_Namespace = &s9agV
+var Metric_MetricName = &sOvrH
+var Metric_Dimensions = &sMUKj
+
+var MetricAlarm = &sWhKS
+var MetricAlarm_AlarmName = &sdMpU
+var MetricAlarm_AlarmArn = &sCq76
+var MetricAlarm_AlarmDescription = &s75o4
+var MetricAlarm_AlarmConfigurationUpdatedTimestamp = &s3bi1
+var MetricAlarm_ActionsEnabled = &st2iS
+var MetricAlarm_OKActions = &sYdJR
+var MetricAlarm_AlarmActions = &sCl6k
+var MetricAlarm_InsufficientDataActions = &s37fM
+var MetricAlarm_StateValue = &sntDH
+var MetricAlarm_StateReason = &skzb5
+var MetricAlarm_StateReasonData = &swodk
+var MetricAlarm_StateUpdatedTimestamp = &sk1pn
+var MetricAlarm_MetricName = &sXdb1
+var MetricAlarm_Namespace = &sacHH
+var MetricAlarm_Statistic = &sVnRG
+var MetricAlarm_ExtendedStatistic = &sPsEi
+var MetricAlarm_Dimensions = &sB7NB
+var MetricAlarm_Period = &s0Y9F
+var MetricAlarm_Unit = &sRWf0
+var MetricAlarm_EvaluationPeriods = &smuf8
+var MetricAlarm_DatapointsToAlarm = &sKQEN
+var MetricAlarm_Threshold = &siAya
+var MetricAlarm_ComparisonOperator = &sfsaN
+var MetricAlarm_TreatMissingData = &sKZyl
+var MetricAlarm_EvaluateLowSampleCountPercentile = &s7EZd
+var MetricAlarm_Metrics = &sAjG4
+var MetricAlarm_ThresholdMetricId = &sFSPi
+var MetricAlarm_EvaluationState = &sIfBI
+var MetricAlarm_StateTransitionedTimestamp = &sOdMv
+var MetricAlarm_EvaluationWindow = &sPH5q
+var MetricAlarm_WarmUpConfiguration = &ssFji
+var MetricAlarm_EvaluationCriteria = &spKjh
+var MetricAlarm_EvaluationInterval = &sKdwu
+var MetricAlarm_ActionConfiguration = &sJ1R2
+
+var _MetricAlarms = &sCy6c
+var _MetricAlarms_member = &symmN
+
+var MetricCharacteristics = &sFyi2
+var MetricCharacteristics_PeriodicSpikes = &ssxv9
+
+var _MetricData = &slOxO
+var _MetricData_member = &s5CR3
+
+var _MetricDataQueries = &sS1pJ
+var _MetricDataQueries_member = &szXdA
+
+var MetricDataQuery = &s8chm
+var MetricDataQuery_Id = &s1BWA
+var MetricDataQuery_MetricStat = &sROko
+var MetricDataQuery_Expression = &sqidf
+var MetricDataQuery_Label = &sdTUp
+var MetricDataQuery_ReturnData = &sGymP
+var MetricDataQuery_Period = &spP1p
+var MetricDataQuery_AccountId = &sv2eL
+
+var _MetricDataQueryDefinitionNextToken = &st6pp
+
+var _MetricDataQueryDefinitionSummaries = &s4zuH
+var _MetricDataQueryDefinitionSummaries_member = &sGl44
+
+var MetricDataQueryDefinitionSummary = &seSBt
+var MetricDataQueryDefinitionSummary_Id = &swtba
+var MetricDataQueryDefinitionSummary_Path = &sHnCq
+var MetricDataQueryDefinitionSummary_Type = &sd3r9
+var MetricDataQueryDefinitionSummary_UpdatedAt = &sKUPi
+
+var MetricDataResult = &sLehc
+var MetricDataResult_Id = &syzBO
+var MetricDataResult_Label = &sV2dY
+var MetricDataResult_Timestamps = &sDYQr
+var MetricDataResult_Values = &sCXQT
+var MetricDataResult_StatusCode = &sxlQL
+var MetricDataResult_Messages = &sGUV3
+
+var _MetricDataResultMessages = &spJZF
+var _MetricDataResultMessages_member = &sE0pE
+
+var _MetricDataResults = &sE6Fg
+var _MetricDataResults_member = &sl1nX
+
+var MetricDatum = &sPP8U
+var MetricDatum_MetricName = &sCwk8
+var MetricDatum_Dimensions = &sAdI4
+var MetricDatum_Timestamp = &sSIvs
+var MetricDatum_Value = &sTy8p
+var MetricDatum_StatisticValues = &sTX1L
+var MetricDatum_Values = &sG2WN
+var MetricDatum_Counts = &sJdXZ
+var MetricDatum_Unit = &sH6ae
+var MetricDatum_StorageResolution = &s5xm1
+
+var _MetricExpression = &sbXU7
+
+var _MetricExpressionString = &sDg37
+
+var _MetricId = &sD7wp
+
+var _MetricLabel = &sWLQW
+
+var MetricMathAnomalyDetector = &sh9Nt
+var MetricMathAnomalyDetector_MetricDataQueries = &slV2V
+
+var _MetricName = &stfSC
+
+var _MetricNameList = &sXOzX
+var _MetricNameList_member = &sQQo3
+
+var _Metrics = &sPvNS
+var _Metrics_member = &sV5P9
+
+var MetricStat = &swhf3
+var MetricStat_Metric = &sF6FJ
+var MetricStat_Period = &s5Mzt
+var MetricStat_Stat = &sqjqk
+var MetricStat_Unit = &smK7L
+
+var _MetricStreamEntries = &s0AwT
+var _MetricStreamEntries_member = &so1me
+
+var MetricStreamEntry = &sYJ5f
+var MetricStreamEntry_Arn = &ss7d9
+var MetricStreamEntry_CreationDate = &sWgrR
+var MetricStreamEntry_LastUpdateDate = &s8gdT
+var MetricStreamEntry_Name = &str82
+var MetricStreamEntry_FirehoseArn = &sWUro
+var MetricStreamEntry_State = &sbydu
+var MetricStreamEntry_OutputFormat = &s9r9X
+
+var MetricStreamFilter = &smNZ7
+var MetricStreamFilter_Namespace = &sdjYC
+var MetricStreamFilter_MetricNames = &s20Qs
+
+var _MetricStreamFilterMetricNames = &sKCBs
+var _MetricStreamFilterMetricNames_member = &st8YU
+
+var _MetricStreamFilters = &s6ZXd
+var _MetricStreamFilters_member = &sC9kH
+
+var _MetricStreamName = &se4Ps
+
+var _MetricStreamNames = &s0C2E
+var _MetricStreamNames_member = &sCuwT
+
+var MetricStreamOutputFormat = &sW6Rc
+var MetricStreamOutputFormat_JSON = &swMwV
+var MetricStreamOutputFormat_OPEN_TELEMETRY_0_7 = &spReH
+var MetricStreamOutputFormat_OPEN_TELEMETRY_1_0 = &sNS53
+
+var _MetricStreamState = &sgXZj
+
+var _MetricStreamStatistic = &svo5a
+
+var _MetricStreamStatisticsAdditionalStatistics = &sKBu8
+var _MetricStreamStatisticsAdditionalStatistics_member = &sN1Pa
+
+var MetricStreamStatisticsConfiguration = &sgrAv
+var MetricStreamStatisticsConfiguration_IncludeMetrics = &sw7VD
+var MetricStreamStatisticsConfiguration_AdditionalStatistics = &sH5QE
+
+var _MetricStreamStatisticsConfigurations = &shu9s
+var _MetricStreamStatisticsConfigurations_member = &srNCN
+
+var _MetricStreamStatisticsIncludeMetrics = &syhJr
+var _MetricStreamStatisticsIncludeMetrics_member = &sACob
+
+var MetricStreamStatisticsMetric = &sDqe9
+var MetricStreamStatisticsMetric_Namespace = &sZobD
+var MetricStreamStatisticsMetric_MetricName = &sXD3w
+
+var _MetricWidget = &sy1yh
+
+var _MetricWidgetImage = &sRg66
+
+var MissingRequiredParameterException = &s3UhQ
+var MissingRequiredParameterException_message = &sdCIn
+
+var _MuteTargetAlarmNameList = &sHSBE
+var _MuteTargetAlarmNameList_member = &sTh3e
+
+var MuteTargets = &sDVdF
+var MuteTargets_AlarmNames = &sXko2
+
+var _MuteType = &shk4W
+
+var _Name = &sLDAO
+
+var _Namespace = &sjLFR
+
+var _NextToken = &sEW8R
+
+var _OnlyStartEvaluatingAfterWarmUpPeriodEnds = &soPFo
+
+var _OTelEnrichmentMetricNameList = &s3UKm
+var _OTelEnrichmentMetricNameList_member = &sxuAr
+
+var OTelEnrichmentMetricSelector = &s2FHc
+var OTelEnrichmentMetricSelector_Namespace = &szp3h
+var OTelEnrichmentMetricSelector_MetricNames = &ss1Mu
+
+var _OTelEnrichmentMetricSelectorList = &s9DQe
+var _OTelEnrichmentMetricSelectorList_member = &s5EL9
+
+var OTelEnrichmentStatus = &s8q62
+var OTelEnrichmentStatus_RUNNING = &sw74C
+var OTelEnrichmentStatus_STOPPED = &stU0w
+
+var _OutputFormat = &smTwL
+
+var _OwningAccounts = &sUJXn
+var _OwningAccounts_member = &sPQhf
+
+var PartialFailure = &sfmiP
+var PartialFailure_FailureResource = &sbfdL
+var PartialFailure_ExceptionType = &ssbB4
+var PartialFailure_FailureCode = &sMrcE
+var PartialFailure_FailureDescription = &sj0cC
+
+var _PendingPeriod = &sQFBi
+
+var _Period = &sDUjC
+
+var _PeriodicSpikes = &s3b8m
+
+var _Query = &skzCX
+
+var _QueryResultsToAlarm = &s9huj
+
+var _QueryResultsToEvaluate = &sBR8d
+
+var _QueryString = &s83MO
+
+var QueryType = &sVxzS
+var QueryType_PROMQL = &s5CvR
+var QueryType_SQL = &s6apJ
+var QueryType_METRIC_MATH = &szlWM
+
+var Range = &sFH08
+var Range_StartTime = &swuGB
+var Range_EndTime = &srfjg
+
+var RecentlyActive = &suvrp
+var RecentlyActive_PT3H = &souHT
+
+var _RecoveryPeriod = &sjKaI
+
+var _ResourceArn = &sL3Ec
+
+var ResourceConflict = &sJ8yK
+var ResourceConflict_message = &ssTUj
+
+var _ResourceId = &seUog
+
+var _ResourceList = &snbaC
+var _ResourceList_member = &sDzJt
+
+var ResourceMetricsConfiguration = &sqw4U
+var ResourceMetricsConfiguration_ResourceArn = &sJDfO
+var ResourceMetricsConfiguration_CreatedAt = &snnD0
+var ResourceMetricsConfiguration_UpdatedAt = &sSKpE
+var ResourceMetricsConfiguration_MetricSelections = &sQhlw
+
+var ResourceMetricSelection = &ssKF4
+var ResourceMetricSelection_IncludeMetrics = &s0EHC
+
+var _ResourceMetricSelectionList = &sTZJJ
+var _ResourceMetricSelectionList_member = &sHZwv
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFound = &sOH0L
+var ResourceNotFound_message = &sQqLP
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_ResourceType = &szgDS
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ResourceType = &sgfo9
+
+var _ReturnData = &sWFjJ
+
+var Rule = &sBU3s
+var Rule_Schedule = &sesqJ
+
+var ScanBy = &sVaGB
+var ScanBy_TIMESTAMP_DESCENDING = &sgGRI
+var ScanBy_TIMESTAMP_ASCENDING = &sMrwv
+
+var Schedule = &s70CE
+var Schedule_Expression = &sL8pH
+var Schedule_Duration = &scCS9
+var Schedule_Timezone = &s6zfb
+
+var ScheduleConfiguration = &sESE6
+var ScheduleConfiguration_ScheduleExpression = &sL2XI
+var ScheduleConfiguration_StartTimeOffset = &sbX3C
+var ScheduleConfiguration_EndTimeOffset = &seR9i
+
+var ScheduledQueryConfiguration = &shErV
+var ScheduledQueryConfiguration_QueryString = &sTbaD
+var ScheduledQueryConfiguration_LogGroupIdentifiers = &skEDd
+var ScheduledQueryConfiguration_QueryARN = &sOmnb
+var ScheduledQueryConfiguration_ScheduledQueryRoleARN = &sOOvY
+var ScheduledQueryConfiguration_ScheduleConfiguration = &spTUT
+var ScheduledQueryConfiguration_AggregationExpression = &s1DRD
+var ScheduledQueryConfiguration_Tags = &szJzP
+
+var _ScheduleExpression = &sPG9s
+
+var SingleMetricAnomalyDetector = &sGpVl
+var SingleMetricAnomalyDetector_AccountId = &sAolt
+var SingleMetricAnomalyDetector_Namespace = &sUWel
+var SingleMetricAnomalyDetector_MetricName = &s7AkM
+var SingleMetricAnomalyDetector_Dimensions = &szzZS
+var SingleMetricAnomalyDetector_Stat = &sGTdX
+
+var _Size = &sFKzM
+
+var SlidingWindow = &scCBq
+
+var StandardUnit = &skBsB
+var StandardUnit_Seconds = &sxHch
+var StandardUnit_Microseconds = &s3qxc
+var StandardUnit_Milliseconds = &sphva
+var StandardUnit_Bytes = &sQbNs
+var StandardUnit_Kilobytes = &sub3j
+var StandardUnit_Megabytes = &sodxm
+var StandardUnit_Gigabytes = &s5sHS
+var StandardUnit_Terabytes = &sRunK
+var StandardUnit_Bits = &sNqqk
+var StandardUnit_Kilobits = &sa1xb
+var StandardUnit_Megabits = &stLO0
+var StandardUnit_Gigabits = &s1X8d
+var StandardUnit_Terabits = &sML68
+var StandardUnit_Percent = &sezpK
+var StandardUnit_Count = &si04z
+var StandardUnit_Bytes_Second = &sOzpS
+var StandardUnit_Kilobytes_Second = &sPkb2
+var StandardUnit_Megabytes_Second = &sVl0A
+var StandardUnit_Gigabytes_Second = &svRDD
+var StandardUnit_Terabytes_Second = &sNuZA
+var StandardUnit_Bits_Second = &srBcS
+var StandardUnit_Kilobits_Second = &s2XcR
+var StandardUnit_Megabits_Second = &supIQ
+var StandardUnit_Gigabits_Second = &sA2O4
+var StandardUnit_Terabits_Second = &sn98U
+var StandardUnit_Count_Second = &s1SeO
+var StandardUnit_None = &sEXhU
+
+var _StartTimeOffset = &smOdW
+
+var _Stat = &s8IwI
+
+var _StateReason = &sm5Eb
+
+var _StateReasonData = &sXMDN
+
+var StateValue = &srYAK
+var StateValue_OK = &sxjc1
+var StateValue_ALARM = &sM2Cl
+var StateValue_INSUFFICIENT_DATA = &s8DwD
+
+var Statistic = &sRw2I
+var Statistic_SampleCount = &svDtA
+var Statistic_Average = &sf2oD
+var Statistic_Sum = &sCGAG
+var Statistic_Minimum = &sHO7T
+var Statistic_Maximum = &s0iWu
+
+var _Statistics = &sRNE9
+var _Statistics_member = &siiih
+
+var StatisticSet = &stYMX
+var StatisticSet_SampleCount = &sZSnP
+var StatisticSet_Sum = &sLsFU
+var StatisticSet_Minimum = &s1Nd7
+var StatisticSet_Maximum = &sm1Qx
+
+var StatusCode = &snoDz
+var StatusCode_COMPLETE = &sunKT
+var StatusCode_INTERNAL_ERROR = &sNv7y
+var StatusCode_PARTIAL_DATA = &sSx5M
+var StatusCode_FORBIDDEN = &s3W3M
+
+var _StorageResolution = &slLDd
+
+var _StrictEntityValidation = &sBF9P
+
+var _String = &sLdlk
+
+var _SuppressorPeriod = &s0GzN
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TemplateName = &skExS
+
+var _Threshold = &siRvZ
+
+var _Timestamp = &snIVj
+
+var _Timestamps = &stfZq
+var _Timestamps_member = &sFicw
+
+var _Timezone = &sYBYL
+
+var _TreatMissingData = &sFvzy
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _ValidationExceptionMessage = &syiO0
+
+var _Values = &sWvtT
+var _Values_member = &s6rpK
+
+var WallClockWindow = &sR1WJ
+var WallClockWindow_Timezone = &sfGfs
+
+var WarmUpConfiguration = &sQRWE
+var WarmUpConfiguration_WarmUpPeriodDurationInMinutes = &sMkQz
+var WarmUpConfiguration_OnlyStartEvaluatingAfterWarmUpPeriodEnds = &sBPla
+
+var _WarmUpPeriodDurationInMinutes = &sDN1h
+
+var AssociateDatasetKmsKeyInput = &sO7nz
+var AssociateDatasetKmsKeyInput_DatasetIdentifier = &s6Oli
+var AssociateDatasetKmsKeyInput_KmsKeyArn = &s6Dni
+
+var AssociateDatasetKmsKeyOutput = &stPRd
+
+var CreateResourceMetricsConfigurationInput = &sOTjG
+var CreateResourceMetricsConfigurationInput_ResourceArn = &sA7xe
+var CreateResourceMetricsConfigurationInput_MetricSelections = &sBkE0
+
+var CreateResourceMetricsConfigurationOutput = &sA1ej
+var CreateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration = &smV5x
+
+var DeleteAlarmMuteRuleInput = &sYTlc
+var DeleteAlarmMuteRuleInput_AlarmMuteRuleName = &s07xQ
+
+var DeleteAlarmsInput = &s8IQq
+var DeleteAlarmsInput_AlarmNames = &sHlge
+
+var DeleteAnomalyDetectorInput = &sARNX
+var DeleteAnomalyDetectorInput_AnomalyDetectorId = &sn705
+var DeleteAnomalyDetectorInput_Namespace = &shZ1o
+var DeleteAnomalyDetectorInput_MetricName = &srF9o
+var DeleteAnomalyDetectorInput_Dimensions = &s8H2O
+var DeleteAnomalyDetectorInput_Stat = &smRkT
+var DeleteAnomalyDetectorInput_SingleMetricAnomalyDetector = &sLXRS
+var DeleteAnomalyDetectorInput_MetricMathAnomalyDetector = &sxxDY
+
+var DeleteAnomalyDetectorOutput = &sIxBm
+
+var DeleteDashboardsInput = &s4rep
+var DeleteDashboardsInput_DashboardNames = &sKU3C
+
+var DeleteDashboardsOutput = &sy73b
+
+var DeleteInsightRulesInput = &s1RH3
+var DeleteInsightRulesInput_RuleNames = &swWVl
+
+var DeleteInsightRulesOutput = &sR0Sa
+var DeleteInsightRulesOutput_Failures = &sAuQv
+
+var DeleteMetricDataQueryDefinitionInput = &sSo1h
+var DeleteMetricDataQueryDefinitionInput_Id = &sMPOG
+
+var DeleteMetricDataQueryDefinitionOutput = &sVf6q
+
+var DeleteMetricStreamInput = &s1263
+var DeleteMetricStreamInput_Name = &s0qtV
+
+var DeleteMetricStreamOutput = &sL1o3
+
+var DeleteResourceMetricsConfigurationInput = &s5bkx
+var DeleteResourceMetricsConfigurationInput_ResourceArn = &sGald
+
+var DeleteResourceMetricsConfigurationOutput = &supFO
+
+var DescribeAlarmContributorsInput = &sY3uN
+var DescribeAlarmContributorsInput_AlarmName = &sBfv6
+var DescribeAlarmContributorsInput_NextToken = &sarfJ
+
+var DescribeAlarmContributorsOutput = &sS0Zn
+var DescribeAlarmContributorsOutput_AlarmContributors = &sThzM
+var DescribeAlarmContributorsOutput_NextToken = &srGJo
+
+var DescribeAlarmHistoryInput = &sZqjZ
+var DescribeAlarmHistoryInput_AlarmName = &s36ZS
+var DescribeAlarmHistoryInput_AlarmContributorId = &sY9Ti
+var DescribeAlarmHistoryInput_AlarmTypes = &slvll
+var DescribeAlarmHistoryInput_HistoryItemType = &sMZLE
+var DescribeAlarmHistoryInput_StartDate = &sSokz
+var DescribeAlarmHistoryInput_EndDate = &sY6mP
+var DescribeAlarmHistoryInput_MaxRecords = &sJpGO
+var DescribeAlarmHistoryInput_NextToken = &s7ban
+var DescribeAlarmHistoryInput_ScanBy = &s2WSK
+
+var DescribeAlarmHistoryOutput = &slKF5
+var DescribeAlarmHistoryOutput_AlarmHistoryItems = &seLwe
+var DescribeAlarmHistoryOutput_NextToken = &sm6s9
+
+var DescribeAlarmsForMetricInput = &s6mSv
+var DescribeAlarmsForMetricInput_MetricName = &sDagH
+var DescribeAlarmsForMetricInput_Namespace = &sy61H
+var DescribeAlarmsForMetricInput_Statistic = &sy9CD
+var DescribeAlarmsForMetricInput_ExtendedStatistic = &sxqZe
+var DescribeAlarmsForMetricInput_Dimensions = &saJic
+var DescribeAlarmsForMetricInput_Period = &sbas1
+var DescribeAlarmsForMetricInput_Unit = &spU82
+
+var DescribeAlarmsForMetricOutput = &sAUVY
+var DescribeAlarmsForMetricOutput_MetricAlarms = &shc3w
+
+var DescribeAlarmsInput = &s2Ni9
+var DescribeAlarmsInput_AlarmNames = &suCLt
+var DescribeAlarmsInput_AlarmNamePrefix = &sveUw
+var DescribeAlarmsInput_AlarmTypes = &sgzDE
+var DescribeAlarmsInput_ChildrenOfAlarmName = &sGD71
+var DescribeAlarmsInput_ParentsOfAlarmName = &s8eC1
+var DescribeAlarmsInput_StateValue = &sWEEY
+var DescribeAlarmsInput_ActionPrefix = &sbfQr
+var DescribeAlarmsInput_MaxRecords = &seWK9
+var DescribeAlarmsInput_NextToken = &sssfa
+
+var DescribeAlarmsOutput = &sI6DX
+var DescribeAlarmsOutput_CompositeAlarms = &sQ5Oq
+var DescribeAlarmsOutput_MetricAlarms = &sa12a
+var DescribeAlarmsOutput_LogAlarms = &sRMS7
+var DescribeAlarmsOutput_NextToken = &sCe1y
+
+var DescribeAnomalyDetectorsInput = &sJFfJ
+var DescribeAnomalyDetectorsInput_AnomalyDetectorIds = &sTsRK
+var DescribeAnomalyDetectorsInput_NextToken = &szSuy
+var DescribeAnomalyDetectorsInput_MaxResults = &sE40G
+var DescribeAnomalyDetectorsInput_Namespace = &sjPfs
+var DescribeAnomalyDetectorsInput_MetricName = &s3V2g
+var DescribeAnomalyDetectorsInput_Dimensions = &soWEA
+var DescribeAnomalyDetectorsInput_AnomalyDetectorTypes = &smvi5
+
+var DescribeAnomalyDetectorsOutput = &sZOj2
+var DescribeAnomalyDetectorsOutput_AnomalyDetectors = &s4lNO
+var DescribeAnomalyDetectorsOutput_NextToken = &smr9O
+
+var DescribeInsightRulesInput = &sBtKW
+var DescribeInsightRulesInput_NextToken = &sQp8t
+var DescribeInsightRulesInput_MaxResults = &sy5IQ
+
+var DescribeInsightRulesOutput = &s1yKw
+var DescribeInsightRulesOutput_NextToken = &sC935
+var DescribeInsightRulesOutput_InsightRules = &s6Kn8
+
+var DisableAlarmActionsInput = &s0SUc
+var DisableAlarmActionsInput_AlarmNames = &sPGWR
+
+var DisableInsightRulesInput = &s6YDL
+var DisableInsightRulesInput_RuleNames = &seJD9
+
+var DisableInsightRulesOutput = &sCCKu
+var DisableInsightRulesOutput_Failures = &sJ34v
+
+var DisassociateDatasetKmsKeyInput = &sRI2x
+var DisassociateDatasetKmsKeyInput_DatasetIdentifier = &sxb9W
+
+var DisassociateDatasetKmsKeyOutput = &s95aj
+
+var EnableAlarmActionsInput = &sU7pZ
+var EnableAlarmActionsInput_AlarmNames = &s9a1i
+
+var EnableInsightRulesInput = &sU9iJ
+var EnableInsightRulesInput_RuleNames = &s4vh0
+
+var EnableInsightRulesOutput = &sOXMo
+var EnableInsightRulesOutput_Failures = &stKvJ
+
+var GetAlarmMuteRuleInput = &sURYA
+var GetAlarmMuteRuleInput_AlarmMuteRuleName = &srELO
+
+var GetAlarmMuteRuleOutput = &swDhj
+var GetAlarmMuteRuleOutput_Name = &sYWD8
+var GetAlarmMuteRuleOutput_AlarmMuteRuleArn = &sIiBO
+var GetAlarmMuteRuleOutput_Description = &sffKp
+var GetAlarmMuteRuleOutput_Rule = &sXRaQ
+var GetAlarmMuteRuleOutput_MuteTargets = &srhsx
+var GetAlarmMuteRuleOutput_StartDate = &sp9WD
+var GetAlarmMuteRuleOutput_ExpireDate = &s0tc5
+var GetAlarmMuteRuleOutput_Status = &s9z7e
+var GetAlarmMuteRuleOutput_LastUpdatedTimestamp = &s3E65
+var GetAlarmMuteRuleOutput_MuteType = &sCygl
+
+var GetDashboardInput = &szI20
+var GetDashboardInput_DashboardName = &spWfc
+
+var GetDashboardOutput = &stFS2
+var GetDashboardOutput_DashboardArn = &sT6HG
+var GetDashboardOutput_DashboardBody = &saRGM
+var GetDashboardOutput_DashboardName = &s72Jm
+
+var GetDatasetInput = &s8K1v
+var GetDatasetInput_DatasetIdentifier = &sxAyU
+
+var GetDatasetOutput = &s87w6
+var GetDatasetOutput_DatasetId = &sRvFz
+var GetDatasetOutput_Arn = &sZzmp
+var GetDatasetOutput_KmsKeyArn = &sCMCh
+
+var GetInsightRuleReportInput = &sbhlq
+var GetInsightRuleReportInput_RuleName = &s215E
+var GetInsightRuleReportInput_StartTime = &sriwC
+var GetInsightRuleReportInput_EndTime = &sUyj8
+var GetInsightRuleReportInput_Period = &sNLFT
+var GetInsightRuleReportInput_MaxContributorCount = &svl3x
+var GetInsightRuleReportInput_Metrics = &sBOp9
+var GetInsightRuleReportInput_OrderBy = &svWlx
+
+var GetInsightRuleReportOutput = &sFwJ3
+var GetInsightRuleReportOutput_KeyLabels = &seeE2
+var GetInsightRuleReportOutput_AggregationStatistic = &sWn1h
+var GetInsightRuleReportOutput_AggregateValue = &snWij
+var GetInsightRuleReportOutput_ApproximateUniqueCount = &s5LsO
+var GetInsightRuleReportOutput_Contributors = &syHUA
+var GetInsightRuleReportOutput_MetricDatapoints = &sxA6N
+
+var GetMetricDataInput = &sO0xT
+var GetMetricDataInput_MetricDataQueries = &surD5
+var GetMetricDataInput_StartTime = &sk98h
+var GetMetricDataInput_EndTime = &s6AkV
+var GetMetricDataInput_NextToken = &smZLM
+var GetMetricDataInput_ScanBy = &sJ7ed
+var GetMetricDataInput_MaxDatapoints = &skJga
+var GetMetricDataInput_LabelOptions = &sVHMG
+
+var GetMetricDataOutput = &sp6GD
+var GetMetricDataOutput_MetricDataResults = &sSHVv
+var GetMetricDataOutput_NextToken = &sA2lr
+var GetMetricDataOutput_Messages = &szFST
+
+var GetMetricDataQueryDefinitionInput = &ssUPh
+var GetMetricDataQueryDefinitionInput_Id = &sVBPj
+
+var GetMetricDataQueryDefinitionOutput = &sN4TK
+var GetMetricDataQueryDefinitionOutput_Id = &s4W6L
+var GetMetricDataQueryDefinitionOutput_Arn = &sCeHZ
+var GetMetricDataQueryDefinitionOutput_Path = &scQdg
+var GetMetricDataQueryDefinitionOutput_Expression = &szLal
+var GetMetricDataQueryDefinitionOutput_Type = &sviS7
+var GetMetricDataQueryDefinitionOutput_CreatedAt = &sYq6s
+var GetMetricDataQueryDefinitionOutput_UpdatedAt = &shR0L
+
+var GetMetricStatisticsInput = &sCKCZ
+var GetMetricStatisticsInput_Namespace = &s0KjD
+var GetMetricStatisticsInput_MetricName = &suRwA
+var GetMetricStatisticsInput_Dimensions = &sex0b
+var GetMetricStatisticsInput_StartTime = &sYks6
+var GetMetricStatisticsInput_EndTime = &sjWkJ
+var GetMetricStatisticsInput_Period = &sOW0q
+var GetMetricStatisticsInput_Statistics = &sHq73
+var GetMetricStatisticsInput_ExtendedStatistics = &sQ8ak
+var GetMetricStatisticsInput_Unit = &sHXF6
+
+var GetMetricStatisticsOutput = &sPMSr
+var GetMetricStatisticsOutput_Label = &sQfL8
+var GetMetricStatisticsOutput_Datapoints = &s8QjW
+
+var GetMetricStreamInput = &sPbJf
+var GetMetricStreamInput_Name = &s4GMi
+
+var GetMetricStreamOutput = &stM0z
+var GetMetricStreamOutput_Arn = &sUao7
+var GetMetricStreamOutput_Name = &sUvWA
+var GetMetricStreamOutput_IncludeFilters = &swNM9
+var GetMetricStreamOutput_ExcludeFilters = &sobhU
+var GetMetricStreamOutput_FirehoseArn = &sbSO1
+var GetMetricStreamOutput_RoleArn = &saTLP
+var GetMetricStreamOutput_State = &sZ2PI
+var GetMetricStreamOutput_CreationDate = &saFUi
+var GetMetricStreamOutput_LastUpdateDate = &s18UG
+var GetMetricStreamOutput_OutputFormat = &s01Ny
+var GetMetricStreamOutput_StatisticsConfigurations = &ssKYH
+var GetMetricStreamOutput_IncludeLinkedAccountsMetrics = &sDf5i
+
+var GetMetricWidgetImageInput = &s0HbC
+var GetMetricWidgetImageInput_MetricWidget = &sSmmw
+var GetMetricWidgetImageInput_OutputFormat = &s1uce
+
+var GetMetricWidgetImageOutput = &sYYWn
+var GetMetricWidgetImageOutput_MetricWidgetImage = &sGGWz
+
+var GetOTelEnrichmentInput = &s0uYf
+
+var GetOTelEnrichmentOutput = &sssxp
+var GetOTelEnrichmentOutput_Status = &sfacT
+var GetOTelEnrichmentOutput_IncludeFilters = &sdGNg
+var GetOTelEnrichmentOutput_ExcludeFilters = &sGLkD
+var GetOTelEnrichmentOutput_CreatedAt = &sSFOO
+var GetOTelEnrichmentOutput_UpdatedAt = &sfLmE
+var GetOTelEnrichmentOutput_EnableTagEnrichment = &sqqqo
+
+var GetResourceMetricsConfigurationInput = &sHVy6
+var GetResourceMetricsConfigurationInput_ResourceArn = &smzoD
+
+var GetResourceMetricsConfigurationOutput = &s3aWM
+var GetResourceMetricsConfigurationOutput_ResourceMetricsConfiguration = &sylp4
+
+var ListAlarmMuteRulesInput = &sU2qj
+var ListAlarmMuteRulesInput_AlarmName = &s3dCI
+var ListAlarmMuteRulesInput_Statuses = &swSJG
+var ListAlarmMuteRulesInput_MaxRecords = &sCBTE
+var ListAlarmMuteRulesInput_NextToken = &sFL3v
+
+var ListAlarmMuteRulesOutput = &sjuVx
+var ListAlarmMuteRulesOutput_AlarmMuteRuleSummaries = &sk34C
+var ListAlarmMuteRulesOutput_NextToken = &sNFqy
+
+var ListDashboardsInput = &sKX1J
+var ListDashboardsInput_DashboardNamePrefix = &sYc68
+var ListDashboardsInput_NextToken = &sbXCF
+
+var ListDashboardsOutput = &s2Pms
+var ListDashboardsOutput_DashboardEntries = &siTUP
+var ListDashboardsOutput_NextToken = &sik4G
+
+var ListManagedInsightRulesInput = &s5LPE
+var ListManagedInsightRulesInput_ResourceARN = &sL1nc
+var ListManagedInsightRulesInput_NextToken = &s4cXV
+var ListManagedInsightRulesInput_MaxResults = &srWvY
+
+var ListManagedInsightRulesOutput = &sDK7K
+var ListManagedInsightRulesOutput_ManagedRules = &sa8wq
+var ListManagedInsightRulesOutput_NextToken = &sxj8C
+
+var ListMetricDataQueryDefinitionsInput = &sCgrP
+var ListMetricDataQueryDefinitionsInput_MaxResults = &siaAq
+var ListMetricDataQueryDefinitionsInput_NextToken = &suPbT
+
+var ListMetricDataQueryDefinitionsOutput = &sO6iJ
+var ListMetricDataQueryDefinitionsOutput_Items = &sBbUD
+var ListMetricDataQueryDefinitionsOutput_NextToken = &sbIWg
+
+var ListMetricsInput = &sTluD
+var ListMetricsInput_Namespace = &sCbPF
+var ListMetricsInput_MetricName = &sQ7cb
+var ListMetricsInput_Dimensions = &sCQiQ
+var ListMetricsInput_NextToken = &sCcXn
+var ListMetricsInput_RecentlyActive = &sdwsi
+var ListMetricsInput_IncludeLinkedAccounts = &swihX
+var ListMetricsInput_OwningAccount = &sQjMY
+
+var ListMetricsOutput = &sFG6p
+var ListMetricsOutput_Metrics = &sPVFT
+var ListMetricsOutput_NextToken = &sb27C
+var ListMetricsOutput_OwningAccounts = &sUUxy
+
+var ListMetricStreamsInput = &sop4h
+var ListMetricStreamsInput_NextToken = &sEQMj
+var ListMetricStreamsInput_MaxResults = &s34lY
+
+var ListMetricStreamsOutput = &s3yIl
+var ListMetricStreamsOutput_NextToken = &s0WCU
+var ListMetricStreamsOutput_Entries = &sj0T5
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceARN = &sILc1
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var PutAlarmMuteRuleInput = &sXGjV
+var PutAlarmMuteRuleInput_Name = &s3RVC
+var PutAlarmMuteRuleInput_Description = &sWP1O
+var PutAlarmMuteRuleInput_Rule = &sImTE
+var PutAlarmMuteRuleInput_MuteTargets = &sWflM
+var PutAlarmMuteRuleInput_Tags = &sCY99
+var PutAlarmMuteRuleInput_StartDate = &s2hX7
+var PutAlarmMuteRuleInput_ExpireDate = &sU9tN
+
+var PutAnomalyDetectorInput = &sUWJT
+var PutAnomalyDetectorInput_Namespace = &snxZ8
+var PutAnomalyDetectorInput_MetricName = &slqXl
+var PutAnomalyDetectorInput_Dimensions = &sI3Cr
+var PutAnomalyDetectorInput_Stat = &sQ8Oh
+var PutAnomalyDetectorInput_Configuration = &s1NO0
+var PutAnomalyDetectorInput_MetricCharacteristics = &sy9yO
+var PutAnomalyDetectorInput_SingleMetricAnomalyDetector = &sqHIn
+var PutAnomalyDetectorInput_MetricMathAnomalyDetector = &sJoK8
+
+var PutAnomalyDetectorOutput = &sjv4M
+var PutAnomalyDetectorOutput_AnomalyDetectorId = &sDiOF
+
+var PutCompositeAlarmInput = &sqEFV
+var PutCompositeAlarmInput_ActionsEnabled = &sM3GG
+var PutCompositeAlarmInput_AlarmActions = &sPjrH
+var PutCompositeAlarmInput_AlarmDescription = &sQr9T
+var PutCompositeAlarmInput_AlarmName = &sDcvb
+var PutCompositeAlarmInput_AlarmRule = &ssIkn
+var PutCompositeAlarmInput_InsufficientDataActions = &sE6yH
+var PutCompositeAlarmInput_OKActions = &snEnR
+var PutCompositeAlarmInput_Tags = &sbHQR
+var PutCompositeAlarmInput_ActionsSuppressor = &saCB6
+var PutCompositeAlarmInput_ActionsSuppressorWaitPeriod = &sxELu
+var PutCompositeAlarmInput_ActionsSuppressorExtensionPeriod = &sBWHV
+var PutCompositeAlarmInput_ActionConfiguration = &s2NEC
+
+var PutDashboardInput = &sQ1jY
+var PutDashboardInput_DashboardName = &sphKG
+var PutDashboardInput_DashboardBody = &sgaqH
+var PutDashboardInput_Tags = &sn8Zz
+
+var PutDashboardOutput = &sc8HY
+var PutDashboardOutput_DashboardValidationMessages = &sHSsn
+
+var PutInsightRuleInput = &sYz8w
+var PutInsightRuleInput_RuleName = &sbgaR
+var PutInsightRuleInput_RuleState = &sK2vj
+var PutInsightRuleInput_RuleDefinition = &sAY3t
+var PutInsightRuleInput_Tags = &sbTFK
+var PutInsightRuleInput_ApplyOnTransformedLogs = &siZFy
+
+var PutInsightRuleOutput = &s3Sbx
+
+var PutLogAlarmInput = &suUga
+var PutLogAlarmInput_AlarmName = &sHcnf
+var PutLogAlarmInput_AlarmDescription = &sPyA1
+var PutLogAlarmInput_ScheduledQueryConfiguration = &svr0B
+var PutLogAlarmInput_ActionLogLineCount = &s78NI
+var PutLogAlarmInput_ActionLogLineRoleArn = &sKLaC
+var PutLogAlarmInput_ActionsEnabled = &sJ1fh
+var PutLogAlarmInput_OKActions = &s2niI
+var PutLogAlarmInput_AlarmActions = &skQAo
+var PutLogAlarmInput_InsufficientDataActions = &spp78
+var PutLogAlarmInput_QueryResultsToEvaluate = &sqAzd
+var PutLogAlarmInput_QueryResultsToAlarm = &sk9G3
+var PutLogAlarmInput_Threshold = &sSbMx
+var PutLogAlarmInput_ComparisonOperator = &sr7iD
+var PutLogAlarmInput_TreatMissingData = &srEcs
+var PutLogAlarmInput_Tags = &sicoy
+var PutLogAlarmInput_WarmUpConfiguration = &shFE6
+var PutLogAlarmInput_ActionConfiguration = &ssxVV
+
+var PutManagedInsightRulesInput = &s8hqj
+var PutManagedInsightRulesInput_ManagedRules = &s6WeC
+
+var PutManagedInsightRulesOutput = &swAnF
+var PutManagedInsightRulesOutput_Failures = &s2h3b
+
+var PutMetricAlarmInput = &sGcNV
+var PutMetricAlarmInput_AlarmName = &s6gxn
+var PutMetricAlarmInput_AlarmDescription = &sujdc
+var PutMetricAlarmInput_ActionsEnabled = &sBhJr
+var PutMetricAlarmInput_OKActions = &s8QKG
+var PutMetricAlarmInput_AlarmActions = &sklZ0
+var PutMetricAlarmInput_InsufficientDataActions = &sekK0
+var PutMetricAlarmInput_MetricName = &sIvf5
+var PutMetricAlarmInput_Namespace = &sHDxl
+var PutMetricAlarmInput_Statistic = &sv6Ph
+var PutMetricAlarmInput_ExtendedStatistic = &sfi5h
+var PutMetricAlarmInput_Dimensions = &sfek3
+var PutMetricAlarmInput_Period = &sRkbO
+var PutMetricAlarmInput_Unit = &s7YFY
+var PutMetricAlarmInput_EvaluationPeriods = &sCVEA
+var PutMetricAlarmInput_DatapointsToAlarm = &s3ErM
+var PutMetricAlarmInput_Threshold = &sDyve
+var PutMetricAlarmInput_ComparisonOperator = &sJGkS
+var PutMetricAlarmInput_TreatMissingData = &smDWe
+var PutMetricAlarmInput_EvaluateLowSampleCountPercentile = &s3qxq
+var PutMetricAlarmInput_Metrics = &sTyEa
+var PutMetricAlarmInput_Tags = &sDmpU
+var PutMetricAlarmInput_ThresholdMetricId = &s4hXC
+var PutMetricAlarmInput_EvaluationWindow = &sBD3r
+var PutMetricAlarmInput_WarmUpConfiguration = &sqehz
+var PutMetricAlarmInput_EvaluationCriteria = &s22vD
+var PutMetricAlarmInput_EvaluationInterval = &sTdNY
+var PutMetricAlarmInput_ActionConfiguration = &sJ2Sj
+
+var PutMetricDataInput = &szXzq
+var PutMetricDataInput_Namespace = &s9nHx
+var PutMetricDataInput_MetricData = &sr3RV
+var PutMetricDataInput_EntityMetricData = &sPvuu
+var PutMetricDataInput_StrictEntityValidation = &sVSZe
+
+var PutMetricDataQueryDefinitionInput = &sZ52p
+var PutMetricDataQueryDefinitionInput_Id = &sbb3t
+var PutMetricDataQueryDefinitionInput_Path = &sPps3
+var PutMetricDataQueryDefinitionInput_Expression = &sZnwg
+var PutMetricDataQueryDefinitionInput_Type = &sIhWP
+var PutMetricDataQueryDefinitionInput_Tags = &sKojr
+
+var PutMetricDataQueryDefinitionOutput = &sMEWY
+var PutMetricDataQueryDefinitionOutput_Id = &snv8l
+var PutMetricDataQueryDefinitionOutput_Arn = &sVekP
+var PutMetricDataQueryDefinitionOutput_Path = &saiyz
+var PutMetricDataQueryDefinitionOutput_Expression = &sr4Tm
+var PutMetricDataQueryDefinitionOutput_Type = &svkaz
+var PutMetricDataQueryDefinitionOutput_CreatedAt = &skK9i
+var PutMetricDataQueryDefinitionOutput_UpdatedAt = &sSLFW
+
+var PutMetricStreamInput = &snMdH
+var PutMetricStreamInput_Name = &sjCoU
+var PutMetricStreamInput_IncludeFilters = &swWTt
+var PutMetricStreamInput_ExcludeFilters = &sr8eW
+var PutMetricStreamInput_FirehoseArn = &sQXmz
+var PutMetricStreamInput_RoleArn = &skCW5
+var PutMetricStreamInput_OutputFormat = &snnq9
+var PutMetricStreamInput_Tags = &syT3R
+var PutMetricStreamInput_StatisticsConfigurations = &sNc0o
+var PutMetricStreamInput_IncludeLinkedAccountsMetrics = &spDgL
+
+var PutMetricStreamOutput = &sjL9H
+var PutMetricStreamOutput_Arn = &sGcxm
+
+var SetAlarmStateInput = &sgcph
+var SetAlarmStateInput_AlarmName = &sP69G
+var SetAlarmStateInput_StateValue = &sh5RG
+var SetAlarmStateInput_StateReason = &shHya
+var SetAlarmStateInput_StateReasonData = &s5kpn
+
+var StartMetricStreamsInput = &sUq9S
+var StartMetricStreamsInput_Names = &s0d5I
+
+var StartMetricStreamsOutput = &s59ZK
+
+var StartOTelEnrichmentInput = &sEb3U
+var StartOTelEnrichmentInput_IncludeFilters = &sQwah
+var StartOTelEnrichmentInput_ExcludeFilters = &sUzkk
+var StartOTelEnrichmentInput_EnableTagEnrichment = &sheXH
+
+var StartOTelEnrichmentOutput = &seuu3
+var StartOTelEnrichmentOutput_IncludeFilters = &sBLK8
+var StartOTelEnrichmentOutput_ExcludeFilters = &sECLq
+var StartOTelEnrichmentOutput_CreatedAt = &sX3hx
+var StartOTelEnrichmentOutput_UpdatedAt = &s7LpS
+var StartOTelEnrichmentOutput_EnableTagEnrichment = &su20n
+
+var StopMetricStreamsInput = &sprcC
+var StopMetricStreamsInput_Names = &s0VqL
+
+var StopMetricStreamsOutput = &sLSS2
+
+var StopOTelEnrichmentInput = &swIeq
+
+var StopOTelEnrichmentOutput = &sKHDs
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceARN = &sxoZ0
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceARN = &sdsPV
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateOTelEnrichmentInput = &sDYjp
+var UpdateOTelEnrichmentInput_IncludeFilters = &sqXEb
+var UpdateOTelEnrichmentInput_ExcludeFilters = &suXMw
+var UpdateOTelEnrichmentInput_EnableTagEnrichment = &sFJn4
+
+var UpdateOTelEnrichmentOutput = &sDO1Z
+var UpdateOTelEnrichmentOutput_IncludeFilters = &sKvmg
+var UpdateOTelEnrichmentOutput_ExcludeFilters = &sDHXz
+var UpdateOTelEnrichmentOutput_CreatedAt = &sbYar
+var UpdateOTelEnrichmentOutput_UpdatedAt = &sTGKL
+var UpdateOTelEnrichmentOutput_EnableTagEnrichment = &sNe3F
+
+var UpdateResourceMetricsConfigurationInput = &ssltK
+var UpdateResourceMetricsConfigurationInput_ResourceArn = &sveBt
+var UpdateResourceMetricsConfigurationInput_MetricSelections = &sr1yH
+
+var UpdateResourceMetricsConfigurationOutput = &szos7
+var UpdateResourceMetricsConfigurationOutput_ResourceMetricsConfiguration = &syBWB
+
+var GraniteServiceVersion20100801 = &smithy.ServiceSchema{Schema: &siTP9, Version: "2010-08-01"}

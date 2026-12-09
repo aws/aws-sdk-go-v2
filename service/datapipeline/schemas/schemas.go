@@ -7,1059 +7,940 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eActivatePipeline                                    smithy.SchemaExtensions
-	eAddTags                                             smithy.SchemaExtensions
-	eCreatePipeline                                      smithy.SchemaExtensions
-	eDeactivatePipeline                                  smithy.SchemaExtensions
-	eDeletePipeline                                      smithy.SchemaExtensions
-	eDescribeObjects                                     smithy.SchemaExtensions
-	eDescribePipelines                                   smithy.SchemaExtensions
-	eEvaluateExpression                                  smithy.SchemaExtensions
-	eGetPipelineDefinition                               smithy.SchemaExtensions
-	eListPipelines                                       smithy.SchemaExtensions
-	ePollForTask                                         smithy.SchemaExtensions
-	ePutPipelineDefinition                               smithy.SchemaExtensions
-	eQueryObjects                                        smithy.SchemaExtensions
-	eRemoveTags                                          smithy.SchemaExtensions
-	eReportTaskProgress                                  smithy.SchemaExtensions
-	eReportTaskRunnerHeartbeat                           smithy.SchemaExtensions
-	eSetStatus                                           smithy.SchemaExtensions
-	eSetTaskStatus                                       smithy.SchemaExtensions
-	eValidatePipelineDefinition                          smithy.SchemaExtensions
-	e_DataPipeline                                       smithy.SchemaExtensions
-	e_attributeNameString                                smithy.SchemaExtensions
-	e_attributeValueString                               smithy.SchemaExtensions
-	e_boolean                                            smithy.SchemaExtensions
-	e_cancelActive                                       smithy.SchemaExtensions
-	e_errorMessage                                       smithy.SchemaExtensions
-	eField                                               smithy.SchemaExtensions
-	eField_key                                           smithy.SchemaExtensions
-	eField_stringValue                                   smithy.SchemaExtensions
-	eField_refValue                                      smithy.SchemaExtensions
-	e_fieldList                                          smithy.SchemaExtensions
-	e_fieldList_member                                   smithy.SchemaExtensions
-	e_fieldNameString                                    smithy.SchemaExtensions
-	e_fieldStringValue                                   smithy.SchemaExtensions
-	e_id                                                 smithy.SchemaExtensions
-	e_idList                                             smithy.SchemaExtensions
-	e_idList_member                                      smithy.SchemaExtensions
-	eInstanceIdentity                                    smithy.SchemaExtensions
-	eInstanceIdentity_document                           smithy.SchemaExtensions
-	eInstanceIdentity_signature                          smithy.SchemaExtensions
-	e_int                                                smithy.SchemaExtensions
-	eInternalServiceError                                smithy.SchemaExtensions
-	eInternalServiceError_message                        smithy.SchemaExtensions
-	eInvalidRequestException                             smithy.SchemaExtensions
-	eInvalidRequestException_message                     smithy.SchemaExtensions
-	e_longString                                         smithy.SchemaExtensions
-	eOperator                                            smithy.SchemaExtensions
-	eOperator_type                                       smithy.SchemaExtensions
-	eOperator_values                                     smithy.SchemaExtensions
-	eOperatorType                                        smithy.SchemaExtensions
-	eOperatorType_Equal                                  smithy.SchemaExtensions
-	eOperatorType_ReferenceEqual                         smithy.SchemaExtensions
-	eOperatorType_LessThanOrEqual                        smithy.SchemaExtensions
-	eOperatorType_GreaterThanOrEqual                     smithy.SchemaExtensions
-	eOperatorType_Between                                smithy.SchemaExtensions
-	eParameterAttribute                                  smithy.SchemaExtensions
-	eParameterAttribute_key                              smithy.SchemaExtensions
-	eParameterAttribute_stringValue                      smithy.SchemaExtensions
-	e_ParameterAttributeList                             smithy.SchemaExtensions
-	e_ParameterAttributeList_member                      smithy.SchemaExtensions
-	eParameterObject                                     smithy.SchemaExtensions
-	eParameterObject_id                                  smithy.SchemaExtensions
-	eParameterObject_attributes                          smithy.SchemaExtensions
-	e_ParameterObjectList                                smithy.SchemaExtensions
-	e_ParameterObjectList_member                         smithy.SchemaExtensions
-	eParameterValue                                      smithy.SchemaExtensions
-	eParameterValue_id                                   smithy.SchemaExtensions
-	eParameterValue_stringValue                          smithy.SchemaExtensions
-	e_ParameterValueList                                 smithy.SchemaExtensions
-	e_ParameterValueList_member                          smithy.SchemaExtensions
-	ePipelineDeletedException                            smithy.SchemaExtensions
-	ePipelineDeletedException_message                    smithy.SchemaExtensions
-	ePipelineDescription                                 smithy.SchemaExtensions
-	ePipelineDescription_pipelineId                      smithy.SchemaExtensions
-	ePipelineDescription_name                            smithy.SchemaExtensions
-	ePipelineDescription_fields                          smithy.SchemaExtensions
-	ePipelineDescription_description                     smithy.SchemaExtensions
-	ePipelineDescription_tags                            smithy.SchemaExtensions
-	e_PipelineDescriptionList                            smithy.SchemaExtensions
-	e_PipelineDescriptionList_member                     smithy.SchemaExtensions
-	ePipelineIdName                                      smithy.SchemaExtensions
-	ePipelineIdName_id                                   smithy.SchemaExtensions
-	ePipelineIdName_name                                 smithy.SchemaExtensions
-	e_pipelineList                                       smithy.SchemaExtensions
-	e_pipelineList_member                                smithy.SchemaExtensions
-	ePipelineNotFoundException                           smithy.SchemaExtensions
-	ePipelineNotFoundException_message                   smithy.SchemaExtensions
-	ePipelineObject                                      smithy.SchemaExtensions
-	ePipelineObject_id                                   smithy.SchemaExtensions
-	ePipelineObject_name                                 smithy.SchemaExtensions
-	ePipelineObject_fields                               smithy.SchemaExtensions
-	e_PipelineObjectList                                 smithy.SchemaExtensions
-	e_PipelineObjectList_member                          smithy.SchemaExtensions
-	e_PipelineObjectMap                                  smithy.SchemaExtensions
-	e_PipelineObjectMap_key                              smithy.SchemaExtensions
-	e_PipelineObjectMap_value                            smithy.SchemaExtensions
-	eQuery                                               smithy.SchemaExtensions
-	eQuery_selectors                                     smithy.SchemaExtensions
-	eSelector                                            smithy.SchemaExtensions
-	eSelector_fieldName                                  smithy.SchemaExtensions
-	eSelector_operator                                   smithy.SchemaExtensions
-	e_SelectorList                                       smithy.SchemaExtensions
-	e_SelectorList_member                                smithy.SchemaExtensions
-	e_string                                             smithy.SchemaExtensions
-	e_stringList                                         smithy.SchemaExtensions
-	e_stringList_member                                  smithy.SchemaExtensions
-	eTag                                                 smithy.SchemaExtensions
-	eTag_key                                             smithy.SchemaExtensions
-	eTag_value                                           smithy.SchemaExtensions
-	e_tagKey                                             smithy.SchemaExtensions
-	e_tagList                                            smithy.SchemaExtensions
-	e_tagList_member                                     smithy.SchemaExtensions
-	e_tagValue                                           smithy.SchemaExtensions
-	e_taskId                                             smithy.SchemaExtensions
-	eTaskNotFoundException                               smithy.SchemaExtensions
-	eTaskNotFoundException_message                       smithy.SchemaExtensions
-	eTaskObject                                          smithy.SchemaExtensions
-	eTaskObject_taskId                                   smithy.SchemaExtensions
-	eTaskObject_pipelineId                               smithy.SchemaExtensions
-	eTaskObject_attemptId                                smithy.SchemaExtensions
-	eTaskObject_objects                                  smithy.SchemaExtensions
-	eTaskStatus                                          smithy.SchemaExtensions
-	eTaskStatus_FINISHED                                 smithy.SchemaExtensions
-	eTaskStatus_FAILED                                   smithy.SchemaExtensions
-	eTaskStatus_FALSE                                    smithy.SchemaExtensions
-	e_timestamp                                          smithy.SchemaExtensions
-	eValidationError                                     smithy.SchemaExtensions
-	eValidationError_id                                  smithy.SchemaExtensions
-	eValidationError_errors                              smithy.SchemaExtensions
-	e_ValidationErrors                                   smithy.SchemaExtensions
-	e_ValidationErrors_member                            smithy.SchemaExtensions
-	e_validationMessage                                  smithy.SchemaExtensions
-	e_validationMessages                                 smithy.SchemaExtensions
-	e_validationMessages_member                          smithy.SchemaExtensions
-	eValidationWarning                                   smithy.SchemaExtensions
-	eValidationWarning_id                                smithy.SchemaExtensions
-	eValidationWarning_warnings                          smithy.SchemaExtensions
-	e_ValidationWarnings                                 smithy.SchemaExtensions
-	e_ValidationWarnings_member                          smithy.SchemaExtensions
-	eActivatePipelineInput                               smithy.SchemaExtensions
-	eActivatePipelineInput_pipelineId                    smithy.SchemaExtensions
-	eActivatePipelineInput_parameterValues               smithy.SchemaExtensions
-	eActivatePipelineInput_startTimestamp                smithy.SchemaExtensions
-	eActivatePipelineOutput                              smithy.SchemaExtensions
-	eAddTagsInput                                        smithy.SchemaExtensions
-	eAddTagsInput_pipelineId                             smithy.SchemaExtensions
-	eAddTagsInput_tags                                   smithy.SchemaExtensions
-	eAddTagsOutput                                       smithy.SchemaExtensions
-	eCreatePipelineInput                                 smithy.SchemaExtensions
-	eCreatePipelineInput_name                            smithy.SchemaExtensions
-	eCreatePipelineInput_uniqueId                        smithy.SchemaExtensions
-	eCreatePipelineInput_description                     smithy.SchemaExtensions
-	eCreatePipelineInput_tags                            smithy.SchemaExtensions
-	eCreatePipelineOutput                                smithy.SchemaExtensions
-	eCreatePipelineOutput_pipelineId                     smithy.SchemaExtensions
-	eDeactivatePipelineInput                             smithy.SchemaExtensions
-	eDeactivatePipelineInput_pipelineId                  smithy.SchemaExtensions
-	eDeactivatePipelineInput_cancelActive                smithy.SchemaExtensions
-	eDeactivatePipelineOutput                            smithy.SchemaExtensions
-	eDeletePipelineInput                                 smithy.SchemaExtensions
-	eDeletePipelineInput_pipelineId                      smithy.SchemaExtensions
-	eDescribeObjectsInput                                smithy.SchemaExtensions
-	eDescribeObjectsInput_pipelineId                     smithy.SchemaExtensions
-	eDescribeObjectsInput_objectIds                      smithy.SchemaExtensions
-	eDescribeObjectsInput_evaluateExpressions            smithy.SchemaExtensions
-	eDescribeObjectsInput_marker                         smithy.SchemaExtensions
-	eDescribeObjectsOutput                               smithy.SchemaExtensions
-	eDescribeObjectsOutput_pipelineObjects               smithy.SchemaExtensions
-	eDescribeObjectsOutput_marker                        smithy.SchemaExtensions
-	eDescribeObjectsOutput_hasMoreResults                smithy.SchemaExtensions
-	eDescribePipelinesInput                              smithy.SchemaExtensions
-	eDescribePipelinesInput_pipelineIds                  smithy.SchemaExtensions
-	eDescribePipelinesOutput                             smithy.SchemaExtensions
-	eDescribePipelinesOutput_pipelineDescriptionList     smithy.SchemaExtensions
-	eEvaluateExpressionInput                             smithy.SchemaExtensions
-	eEvaluateExpressionInput_pipelineId                  smithy.SchemaExtensions
-	eEvaluateExpressionInput_objectId                    smithy.SchemaExtensions
-	eEvaluateExpressionInput_expression                  smithy.SchemaExtensions
-	eEvaluateExpressionOutput                            smithy.SchemaExtensions
-	eEvaluateExpressionOutput_evaluatedExpression        smithy.SchemaExtensions
-	eGetPipelineDefinitionInput                          smithy.SchemaExtensions
-	eGetPipelineDefinitionInput_pipelineId               smithy.SchemaExtensions
-	eGetPipelineDefinitionInput_version                  smithy.SchemaExtensions
-	eGetPipelineDefinitionOutput                         smithy.SchemaExtensions
-	eGetPipelineDefinitionOutput_pipelineObjects         smithy.SchemaExtensions
-	eGetPipelineDefinitionOutput_parameterObjects        smithy.SchemaExtensions
-	eGetPipelineDefinitionOutput_parameterValues         smithy.SchemaExtensions
-	eListPipelinesInput                                  smithy.SchemaExtensions
-	eListPipelinesInput_marker                           smithy.SchemaExtensions
-	eListPipelinesOutput                                 smithy.SchemaExtensions
-	eListPipelinesOutput_pipelineIdList                  smithy.SchemaExtensions
-	eListPipelinesOutput_marker                          smithy.SchemaExtensions
-	eListPipelinesOutput_hasMoreResults                  smithy.SchemaExtensions
-	ePollForTaskInput                                    smithy.SchemaExtensions
-	ePollForTaskInput_workerGroup                        smithy.SchemaExtensions
-	ePollForTaskInput_hostname                           smithy.SchemaExtensions
-	ePollForTaskInput_instanceIdentity                   smithy.SchemaExtensions
-	ePollForTaskOutput                                   smithy.SchemaExtensions
-	ePollForTaskOutput_taskObject                        smithy.SchemaExtensions
-	ePutPipelineDefinitionInput                          smithy.SchemaExtensions
-	ePutPipelineDefinitionInput_pipelineId               smithy.SchemaExtensions
-	ePutPipelineDefinitionInput_pipelineObjects          smithy.SchemaExtensions
-	ePutPipelineDefinitionInput_parameterObjects         smithy.SchemaExtensions
-	ePutPipelineDefinitionInput_parameterValues          smithy.SchemaExtensions
-	ePutPipelineDefinitionOutput                         smithy.SchemaExtensions
-	ePutPipelineDefinitionOutput_validationErrors        smithy.SchemaExtensions
-	ePutPipelineDefinitionOutput_validationWarnings      smithy.SchemaExtensions
-	ePutPipelineDefinitionOutput_errored                 smithy.SchemaExtensions
-	eQueryObjectsInput                                   smithy.SchemaExtensions
-	eQueryObjectsInput_pipelineId                        smithy.SchemaExtensions
-	eQueryObjectsInput_query                             smithy.SchemaExtensions
-	eQueryObjectsInput_sphere                            smithy.SchemaExtensions
-	eQueryObjectsInput_marker                            smithy.SchemaExtensions
-	eQueryObjectsInput_limit                             smithy.SchemaExtensions
-	eQueryObjectsOutput                                  smithy.SchemaExtensions
-	eQueryObjectsOutput_ids                              smithy.SchemaExtensions
-	eQueryObjectsOutput_marker                           smithy.SchemaExtensions
-	eQueryObjectsOutput_hasMoreResults                   smithy.SchemaExtensions
-	eRemoveTagsInput                                     smithy.SchemaExtensions
-	eRemoveTagsInput_pipelineId                          smithy.SchemaExtensions
-	eRemoveTagsInput_tagKeys                             smithy.SchemaExtensions
-	eRemoveTagsOutput                                    smithy.SchemaExtensions
-	eReportTaskProgressInput                             smithy.SchemaExtensions
-	eReportTaskProgressInput_taskId                      smithy.SchemaExtensions
-	eReportTaskProgressInput_fields                      smithy.SchemaExtensions
-	eReportTaskProgressOutput                            smithy.SchemaExtensions
-	eReportTaskProgressOutput_canceled                   smithy.SchemaExtensions
-	eReportTaskRunnerHeartbeatInput                      smithy.SchemaExtensions
-	eReportTaskRunnerHeartbeatInput_taskrunnerId         smithy.SchemaExtensions
-	eReportTaskRunnerHeartbeatInput_workerGroup          smithy.SchemaExtensions
-	eReportTaskRunnerHeartbeatInput_hostname             smithy.SchemaExtensions
-	eReportTaskRunnerHeartbeatOutput                     smithy.SchemaExtensions
-	eReportTaskRunnerHeartbeatOutput_terminate           smithy.SchemaExtensions
-	eSetStatusInput                                      smithy.SchemaExtensions
-	eSetStatusInput_pipelineId                           smithy.SchemaExtensions
-	eSetStatusInput_objectIds                            smithy.SchemaExtensions
-	eSetStatusInput_status                               smithy.SchemaExtensions
-	eSetTaskStatusInput                                  smithy.SchemaExtensions
-	eSetTaskStatusInput_taskId                           smithy.SchemaExtensions
-	eSetTaskStatusInput_taskStatus                       smithy.SchemaExtensions
-	eSetTaskStatusInput_errorId                          smithy.SchemaExtensions
-	eSetTaskStatusInput_errorMessage                     smithy.SchemaExtensions
-	eSetTaskStatusInput_errorStackTrace                  smithy.SchemaExtensions
-	eSetTaskStatusOutput                                 smithy.SchemaExtensions
-	eValidatePipelineDefinitionInput                     smithy.SchemaExtensions
-	eValidatePipelineDefinitionInput_pipelineId          smithy.SchemaExtensions
-	eValidatePipelineDefinitionInput_pipelineObjects     smithy.SchemaExtensions
-	eValidatePipelineDefinitionInput_parameterObjects    smithy.SchemaExtensions
-	eValidatePipelineDefinitionInput_parameterValues     smithy.SchemaExtensions
-	eValidatePipelineDefinitionOutput                    smithy.SchemaExtensions
-	eValidatePipelineDefinitionOutput_validationErrors   smithy.SchemaExtensions
-	eValidatePipelineDefinitionOutput_validationWarnings smithy.SchemaExtensions
-	eValidatePipelineDefinitionOutput_errored            smithy.SchemaExtensions
+const ns = "com.amazonaws.datapipeline"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iActivatePipeline                 = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ActivatePipeline"}
-	iAddTags                          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "AddTags"}
-	iCreatePipeline                   = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "CreatePipeline"}
-	iDeactivatePipeline               = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DeactivatePipeline"}
-	iDeletePipeline                   = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DeletePipeline"}
-	iDescribeObjects                  = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DescribeObjects"}
-	iDescribePipelines                = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DescribePipelines"}
-	iEvaluateExpression               = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "EvaluateExpression"}
-	iGetPipelineDefinition            = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "GetPipelineDefinition"}
-	iListPipelines                    = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ListPipelines"}
-	iPollForTask                      = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PollForTask"}
-	iPutPipelineDefinition            = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PutPipelineDefinition"}
-	iQueryObjects                     = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "QueryObjects"}
-	iRemoveTags                       = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "RemoveTags"}
-	iReportTaskProgress               = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ReportTaskProgress"}
-	iReportTaskRunnerHeartbeat        = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ReportTaskRunnerHeartbeat"}
-	iSetStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "SetStatus"}
-	iSetTaskStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "SetTaskStatus"}
-	iValidatePipelineDefinition       = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ValidatePipelineDefinition"}
-	i_DataPipeline                    = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DataPipeline"}
-	i_attributeNameString             = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "attributeNameString"}
-	i_attributeValueString            = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "attributeValueString"}
-	i_boolean                         = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "boolean"}
-	i_cancelActive                    = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "cancelActive"}
-	i_errorMessage                    = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "errorMessage"}
-	iField                            = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "Field"}
-	i_fieldList                       = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "fieldList"}
-	i_fieldNameString                 = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "fieldNameString"}
-	i_fieldStringValue                = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "fieldStringValue"}
-	i_id                              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "id"}
-	i_idList                          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "idList"}
-	iInstanceIdentity                 = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "InstanceIdentity"}
-	i_int                             = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "int"}
-	iInternalServiceError             = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "InternalServiceError"}
-	iInvalidRequestException          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "InvalidRequestException"}
-	i_longString                      = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "longString"}
-	iOperator                         = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "Operator"}
-	iOperatorType                     = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "OperatorType"}
-	iParameterAttribute               = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ParameterAttribute"}
-	i_ParameterAttributeList          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ParameterAttributeList"}
-	iParameterObject                  = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ParameterObject"}
-	i_ParameterObjectList             = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ParameterObjectList"}
-	iParameterValue                   = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ParameterValue"}
-	i_ParameterValueList              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ParameterValueList"}
-	iPipelineDeletedException         = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PipelineDeletedException"}
-	iPipelineDescription              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PipelineDescription"}
-	i_PipelineDescriptionList         = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PipelineDescriptionList"}
-	iPipelineIdName                   = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PipelineIdName"}
-	i_pipelineList                    = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "pipelineList"}
-	iPipelineNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PipelineNotFoundException"}
-	iPipelineObject                   = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PipelineObject"}
-	i_PipelineObjectList              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PipelineObjectList"}
-	i_PipelineObjectMap               = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PipelineObjectMap"}
-	iQuery                            = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "Query"}
-	iSelector                         = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "Selector"}
-	i_SelectorList                    = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "SelectorList"}
-	i_string                          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "string"}
-	i_stringList                      = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "stringList"}
-	iTag                              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "Tag"}
-	i_tagKey                          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "tagKey"}
-	i_tagList                         = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "tagList"}
-	i_tagValue                        = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "tagValue"}
-	i_taskId                          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "taskId"}
-	iTaskNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "TaskNotFoundException"}
-	iTaskObject                       = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "TaskObject"}
-	iTaskStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "TaskStatus"}
-	i_timestamp                       = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "timestamp"}
-	iValidationError                  = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ValidationError"}
-	i_ValidationErrors                = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ValidationErrors"}
-	i_validationMessage               = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "validationMessage"}
-	i_validationMessages              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "validationMessages"}
-	iValidationWarning                = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ValidationWarning"}
-	i_ValidationWarnings              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ValidationWarnings"}
-	iActivatePipelineInput            = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ActivatePipelineInput"}
-	iActivatePipelineOutput           = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ActivatePipelineOutput"}
-	iAddTagsInput                     = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "AddTagsInput"}
-	iAddTagsOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "AddTagsOutput"}
-	iCreatePipelineInput              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "CreatePipelineInput"}
-	iCreatePipelineOutput             = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "CreatePipelineOutput"}
-	iDeactivatePipelineInput          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DeactivatePipelineInput"}
-	iDeactivatePipelineOutput         = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DeactivatePipelineOutput"}
-	iDeletePipelineInput              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DeletePipelineInput"}
-	iDescribeObjectsInput             = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DescribeObjectsInput"}
-	iDescribeObjectsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DescribeObjectsOutput"}
-	iDescribePipelinesInput           = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DescribePipelinesInput"}
-	iDescribePipelinesOutput          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "DescribePipelinesOutput"}
-	iEvaluateExpressionInput          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "EvaluateExpressionInput"}
-	iEvaluateExpressionOutput         = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "EvaluateExpressionOutput"}
-	iGetPipelineDefinitionInput       = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "GetPipelineDefinitionInput"}
-	iGetPipelineDefinitionOutput      = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "GetPipelineDefinitionOutput"}
-	iListPipelinesInput               = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ListPipelinesInput"}
-	iListPipelinesOutput              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ListPipelinesOutput"}
-	iPollForTaskInput                 = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PollForTaskInput"}
-	iPollForTaskOutput                = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PollForTaskOutput"}
-	iPutPipelineDefinitionInput       = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PutPipelineDefinitionInput"}
-	iPutPipelineDefinitionOutput      = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "PutPipelineDefinitionOutput"}
-	iQueryObjectsInput                = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "QueryObjectsInput"}
-	iQueryObjectsOutput               = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "QueryObjectsOutput"}
-	iRemoveTagsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "RemoveTagsInput"}
-	iRemoveTagsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "RemoveTagsOutput"}
-	iReportTaskProgressInput          = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ReportTaskProgressInput"}
-	iReportTaskProgressOutput         = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ReportTaskProgressOutput"}
-	iReportTaskRunnerHeartbeatInput   = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ReportTaskRunnerHeartbeatInput"}
-	iReportTaskRunnerHeartbeatOutput  = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ReportTaskRunnerHeartbeatOutput"}
-	iSetStatusInput                   = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "SetStatusInput"}
-	iSetTaskStatusInput               = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "SetTaskStatusInput"}
-	iSetTaskStatusOutput              = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "SetTaskStatusOutput"}
-	iValidatePipelineDefinitionInput  = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ValidatePipelineDefinitionInput"}
-	iValidatePipelineDefinitionOutput = smithy.ShapeName{Namespace: "com.amazonaws.datapipeline", Name: "ValidatePipelineDefinitionOutput"}
-	pUnit                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
-
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://datapipeline.amazonaws.com/doc/2012-10-29/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-
-var mField = smithy.SchemaMembers{List: []*smithy.Schema{&sField_key, &sField_stringValue, &sField_refValue}}
-var m_fieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_fieldList_member}}
-var m_idList = smithy.SchemaMembers{List: []*smithy.Schema{&s_idList_member}}
-var mInstanceIdentity = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceIdentity_document, &sInstanceIdentity_signature}}
-var mInternalServiceError = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceError_message}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_message}}
-var mOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sOperator_type, &sOperator_values}}
-var mOperatorType = smithy.SchemaMembers{List: []*smithy.Schema{&sOperatorType_Equal, &sOperatorType_ReferenceEqual, &sOperatorType_LessThanOrEqual, &sOperatorType_GreaterThanOrEqual, &sOperatorType_Between}}
-var mParameterAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterAttribute_key, &sParameterAttribute_stringValue}}
-var m_ParameterAttributeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParameterAttributeList_member}}
-var mParameterObject = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterObject_id, &sParameterObject_attributes}}
-var m_ParameterObjectList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParameterObjectList_member}}
-var mParameterValue = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterValue_id, &sParameterValue_stringValue}}
-var m_ParameterValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParameterValueList_member}}
-var mPipelineDeletedException = smithy.SchemaMembers{List: []*smithy.Schema{&sPipelineDeletedException_message}}
-var mPipelineDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sPipelineDescription_pipelineId, &sPipelineDescription_name, &sPipelineDescription_fields, &sPipelineDescription_description, &sPipelineDescription_tags}}
-var m_PipelineDescriptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PipelineDescriptionList_member}}
-var mPipelineIdName = smithy.SchemaMembers{List: []*smithy.Schema{&sPipelineIdName_id, &sPipelineIdName_name}}
-var m_pipelineList = smithy.SchemaMembers{List: []*smithy.Schema{&s_pipelineList_member}}
-var mPipelineNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sPipelineNotFoundException_message}}
-var mPipelineObject = smithy.SchemaMembers{List: []*smithy.Schema{&sPipelineObject_id, &sPipelineObject_name, &sPipelineObject_fields}}
-var m_PipelineObjectList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PipelineObjectList_member}}
-var m_PipelineObjectMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_PipelineObjectMap_key, &s_PipelineObjectMap_value}}
-var mQuery = smithy.SchemaMembers{List: []*smithy.Schema{&sQuery_selectors}}
-var mSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sSelector_fieldName, &sSelector_operator}}
-var m_SelectorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SelectorList_member}}
-var m_stringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_stringList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_tagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_tagList_member}}
-var mTaskNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskNotFoundException_message}}
-var mTaskObject = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskObject_taskId, &sTaskObject_pipelineId, &sTaskObject_attemptId, &sTaskObject_objects}}
-var mTaskStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskStatus_FINISHED, &sTaskStatus_FAILED, &sTaskStatus_FALSE}}
-var mValidationError = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationError_id, &sValidationError_errors}}
-var m_ValidationErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationErrors_member}}
-var m_validationMessages = smithy.SchemaMembers{List: []*smithy.Schema{&s_validationMessages_member}}
-var mValidationWarning = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationWarning_id, &sValidationWarning_warnings}}
-var m_ValidationWarnings = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationWarnings_member}}
-var mActivatePipelineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sActivatePipelineInput_pipelineId, &sActivatePipelineInput_parameterValues, &sActivatePipelineInput_startTimestamp}}
-var mAddTagsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddTagsInput_pipelineId, &sAddTagsInput_tags}}
-var mCreatePipelineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePipelineInput_name, &sCreatePipelineInput_uniqueId, &sCreatePipelineInput_description, &sCreatePipelineInput_tags}}
-var mCreatePipelineOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePipelineOutput_pipelineId}}
-var mDeactivatePipelineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeactivatePipelineInput_pipelineId, &sDeactivatePipelineInput_cancelActive}}
-var mDeletePipelineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePipelineInput_pipelineId}}
-var mDescribeObjectsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeObjectsInput_pipelineId, &sDescribeObjectsInput_objectIds, &sDescribeObjectsInput_evaluateExpressions, &sDescribeObjectsInput_marker}}
-var mDescribeObjectsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeObjectsOutput_pipelineObjects, &sDescribeObjectsOutput_marker, &sDescribeObjectsOutput_hasMoreResults}}
-var mDescribePipelinesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePipelinesInput_pipelineIds}}
-var mDescribePipelinesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePipelinesOutput_pipelineDescriptionList}}
-var mEvaluateExpressionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluateExpressionInput_pipelineId, &sEvaluateExpressionInput_objectId, &sEvaluateExpressionInput_expression}}
-var mEvaluateExpressionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluateExpressionOutput_evaluatedExpression}}
-var mGetPipelineDefinitionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPipelineDefinitionInput_pipelineId, &sGetPipelineDefinitionInput_version}}
-var mGetPipelineDefinitionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPipelineDefinitionOutput_pipelineObjects, &sGetPipelineDefinitionOutput_parameterObjects, &sGetPipelineDefinitionOutput_parameterValues}}
-var mListPipelinesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPipelinesInput_marker}}
-var mListPipelinesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPipelinesOutput_pipelineIdList, &sListPipelinesOutput_marker, &sListPipelinesOutput_hasMoreResults}}
-var mPollForTaskInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPollForTaskInput_workerGroup, &sPollForTaskInput_hostname, &sPollForTaskInput_instanceIdentity}}
-var mPollForTaskOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPollForTaskOutput_taskObject}}
-var mPutPipelineDefinitionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutPipelineDefinitionInput_pipelineId, &sPutPipelineDefinitionInput_pipelineObjects, &sPutPipelineDefinitionInput_parameterObjects, &sPutPipelineDefinitionInput_parameterValues}}
-var mPutPipelineDefinitionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutPipelineDefinitionOutput_validationErrors, &sPutPipelineDefinitionOutput_validationWarnings, &sPutPipelineDefinitionOutput_errored}}
-var mQueryObjectsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryObjectsInput_pipelineId, &sQueryObjectsInput_query, &sQueryObjectsInput_sphere, &sQueryObjectsInput_marker, &sQueryObjectsInput_limit}}
-var mQueryObjectsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryObjectsOutput_ids, &sQueryObjectsOutput_marker, &sQueryObjectsOutput_hasMoreResults}}
-var mRemoveTagsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveTagsInput_pipelineId, &sRemoveTagsInput_tagKeys}}
-var mReportTaskProgressInput = smithy.SchemaMembers{List: []*smithy.Schema{&sReportTaskProgressInput_taskId, &sReportTaskProgressInput_fields}}
-var mReportTaskProgressOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sReportTaskProgressOutput_canceled}}
-var mReportTaskRunnerHeartbeatInput = smithy.SchemaMembers{List: []*smithy.Schema{&sReportTaskRunnerHeartbeatInput_taskrunnerId, &sReportTaskRunnerHeartbeatInput_workerGroup, &sReportTaskRunnerHeartbeatInput_hostname}}
-var mReportTaskRunnerHeartbeatOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sReportTaskRunnerHeartbeatOutput_terminate}}
-var mSetStatusInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetStatusInput_pipelineId, &sSetStatusInput_objectIds, &sSetStatusInput_status}}
-var mSetTaskStatusInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetTaskStatusInput_taskId, &sSetTaskStatusInput_taskStatus, &sSetTaskStatusInput_errorId, &sSetTaskStatusInput_errorMessage, &sSetTaskStatusInput_errorStackTrace}}
-var mValidatePipelineDefinitionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sValidatePipelineDefinitionInput_pipelineId, &sValidatePipelineDefinitionInput_pipelineObjects, &sValidatePipelineDefinitionInput_parameterObjects, &sValidatePipelineDefinitionInput_parameterValues}}
-var mValidatePipelineDefinitionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sValidatePipelineDefinitionOutput_validationErrors, &sValidatePipelineDefinitionOutput_validationWarnings, &sValidatePipelineDefinitionOutput_errored}}
-
-var sActivatePipeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivatePipeline, Type: smithy.ShapeTypeOperation, Ext: &eActivatePipeline})
-var sAddTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTags, Type: smithy.ShapeTypeOperation, Ext: &eAddTags})
-var sCreatePipeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePipeline, Type: smithy.ShapeTypeOperation, Ext: &eCreatePipeline})
-var sDeactivatePipeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivatePipeline, Type: smithy.ShapeTypeOperation, Ext: &eDeactivatePipeline})
-var sDeletePipeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePipeline, Type: smithy.ShapeTypeOperation, Ext: &eDeletePipeline})
-var sDescribeObjects = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeObjects, Type: smithy.ShapeTypeOperation, Ext: &eDescribeObjects})
-var sDescribePipelines = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePipelines, Type: smithy.ShapeTypeOperation, Ext: &eDescribePipelines})
-var sEvaluateExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluateExpression, Type: smithy.ShapeTypeOperation, Ext: &eEvaluateExpression})
-var sGetPipelineDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPipelineDefinition, Type: smithy.ShapeTypeOperation, Ext: &eGetPipelineDefinition})
-var sListPipelines = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPipelines, Type: smithy.ShapeTypeOperation, Ext: &eListPipelines})
-var sPollForTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPollForTask, Type: smithy.ShapeTypeOperation, Ext: &ePollForTask})
-var sPutPipelineDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPipelineDefinition, Type: smithy.ShapeTypeOperation, Ext: &ePutPipelineDefinition})
-var sQueryObjects = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryObjects, Type: smithy.ShapeTypeOperation, Ext: &eQueryObjects})
-var sRemoveTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTags, Type: smithy.ShapeTypeOperation, Ext: &eRemoveTags})
-var sReportTaskProgress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportTaskProgress, Type: smithy.ShapeTypeOperation, Ext: &eReportTaskProgress})
-var sReportTaskRunnerHeartbeat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportTaskRunnerHeartbeat, Type: smithy.ShapeTypeOperation, Ext: &eReportTaskRunnerHeartbeat})
-var sSetStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetStatus, Type: smithy.ShapeTypeOperation, Ext: &eSetStatus})
-var sSetTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetTaskStatus, Type: smithy.ShapeTypeOperation, Ext: &eSetTaskStatus})
-var sValidatePipelineDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidatePipelineDefinition, Type: smithy.ShapeTypeOperation, Ext: &eValidatePipelineDefinition})
-var s_DataPipeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataPipeline, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_DataPipeline})
-var s_attributeNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_attributeNameString, Type: smithy.ShapeTypeString, Ext: &e_attributeNameString})
-var s_attributeValueString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_attributeValueString, Type: smithy.ShapeTypeString, Ext: &e_attributeValueString})
-var s_boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_boolean})
-var s_cancelActive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_cancelActive, Type: smithy.ShapeTypeBoolean, Ext: &e_cancelActive})
-var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
-var sField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iField, Members: &mField, Type: smithy.ShapeTypeStructure, Ext: &eField})
-var sField_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_fieldNameString, Type: smithy.ShapeTypeString, Ext: &eField_key})
-var sField_stringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringValue", ID: &i_fieldStringValue, Type: smithy.ShapeTypeString, Ext: &eField_stringValue})
-var sField_refValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "refValue", ID: &i_fieldNameString, Type: smithy.ShapeTypeString, Ext: &eField_refValue})
-var s_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_fieldList, Members: &m_fieldList, Type: smithy.ShapeTypeList, Ext: &e_fieldList})
-var s_fieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iField, Members: &mField, Type: smithy.ShapeTypeStructure, Ext: &e_fieldList_member})
-var s_fieldNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_fieldNameString, Type: smithy.ShapeTypeString, Ext: &e_fieldNameString})
-var s_fieldStringValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_fieldStringValue, Type: smithy.ShapeTypeString, Ext: &e_fieldStringValue})
-var s_id = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_id, Type: smithy.ShapeTypeString, Ext: &e_id})
-var s_idList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_idList, Members: &m_idList, Type: smithy.ShapeTypeList, Ext: &e_idList})
-var s_idList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &e_idList_member})
-var sInstanceIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceIdentity, Members: &mInstanceIdentity, Type: smithy.ShapeTypeStructure, Ext: &eInstanceIdentity})
-var sInstanceIdentity_document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "document", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInstanceIdentity_document})
-var sInstanceIdentity_signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signature", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInstanceIdentity_signature})
-var s_int = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_int, Type: smithy.ShapeTypeInteger, Ext: &e_int})
-var sInternalServiceError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceError, Members: &mInternalServiceError, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceError})
-var sInternalServiceError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceError_message})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_message})
-var s_longString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_longString, Type: smithy.ShapeTypeString, Ext: &e_longString})
-var sOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeStructure, Ext: &eOperator})
-var sOperator_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iOperatorType, Members: &mOperatorType, Type: smithy.ShapeTypeEnum, Ext: &eOperator_type})
-var sOperator_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_stringList, Members: &m_stringList, Type: smithy.ShapeTypeList, Ext: &eOperator_values})
-var sOperatorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperatorType, Members: &mOperatorType, Type: smithy.ShapeTypeEnum, Ext: &eOperatorType})
-var sOperatorType_Equal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Equal", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperatorType_Equal})
-var sOperatorType_ReferenceEqual = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReferenceEqual", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperatorType_ReferenceEqual})
-var sOperatorType_LessThanOrEqual = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LessThanOrEqual", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperatorType_LessThanOrEqual})
-var sOperatorType_GreaterThanOrEqual = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GreaterThanOrEqual", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperatorType_GreaterThanOrEqual})
-var sOperatorType_Between = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Between", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperatorType_Between})
-var sParameterAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterAttribute, Members: &mParameterAttribute, Type: smithy.ShapeTypeStructure, Ext: &eParameterAttribute})
-var sParameterAttribute_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_attributeNameString, Type: smithy.ShapeTypeString, Ext: &eParameterAttribute_key})
-var sParameterAttribute_stringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringValue", ID: &i_attributeValueString, Type: smithy.ShapeTypeString, Ext: &eParameterAttribute_stringValue})
-var s_ParameterAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterAttributeList, Members: &m_ParameterAttributeList, Type: smithy.ShapeTypeList, Ext: &e_ParameterAttributeList})
-var s_ParameterAttributeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParameterAttribute, Members: &mParameterAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_ParameterAttributeList_member})
-var sParameterObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterObject, Members: &mParameterObject, Type: smithy.ShapeTypeStructure, Ext: &eParameterObject})
-var sParameterObject_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_fieldNameString, Type: smithy.ShapeTypeString, Ext: &eParameterObject_id})
-var sParameterObject_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_ParameterAttributeList, Members: &m_ParameterAttributeList, Type: smithy.ShapeTypeList, Ext: &eParameterObject_attributes})
-var s_ParameterObjectList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterObjectList, Members: &m_ParameterObjectList, Type: smithy.ShapeTypeList, Ext: &e_ParameterObjectList})
-var s_ParameterObjectList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParameterObject, Members: &mParameterObject, Type: smithy.ShapeTypeStructure, Ext: &e_ParameterObjectList_member})
-var sParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterValue, Members: &mParameterValue, Type: smithy.ShapeTypeStructure, Ext: &eParameterValue})
-var sParameterValue_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_fieldNameString, Type: smithy.ShapeTypeString, Ext: &eParameterValue_id})
-var sParameterValue_stringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringValue", ID: &i_fieldStringValue, Type: smithy.ShapeTypeString, Ext: &eParameterValue_stringValue})
-var s_ParameterValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterValueList, Members: &m_ParameterValueList, Type: smithy.ShapeTypeList, Ext: &e_ParameterValueList})
-var s_ParameterValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParameterValue, Members: &mParameterValue, Type: smithy.ShapeTypeStructure, Ext: &e_ParameterValueList_member})
-var sPipelineDeletedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPipelineDeletedException, Members: &mPipelineDeletedException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &ePipelineDeletedException})
-var sPipelineDeletedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &ePipelineDeletedException_message})
-var sPipelineDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPipelineDescription, Members: &mPipelineDescription, Type: smithy.ShapeTypeStructure, Ext: &ePipelineDescription})
-var sPipelineDescription_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &ePipelineDescription_pipelineId})
-var sPipelineDescription_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &ePipelineDescription_name})
-var sPipelineDescription_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_fieldList, Members: &m_fieldList, Type: smithy.ShapeTypeList, Ext: &ePipelineDescription_fields})
-var sPipelineDescription_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &ePipelineDescription_description})
-var sPipelineDescription_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_tagList, Members: &m_tagList, Type: smithy.ShapeTypeList, Ext: &ePipelineDescription_tags})
-var s_PipelineDescriptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PipelineDescriptionList, Members: &m_PipelineDescriptionList, Type: smithy.ShapeTypeList, Ext: &e_PipelineDescriptionList})
-var s_PipelineDescriptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPipelineDescription, Members: &mPipelineDescription, Type: smithy.ShapeTypeStructure, Ext: &e_PipelineDescriptionList_member})
-var sPipelineIdName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPipelineIdName, Members: &mPipelineIdName, Type: smithy.ShapeTypeStructure, Ext: &ePipelineIdName})
-var sPipelineIdName_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &ePipelineIdName_id})
-var sPipelineIdName_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &ePipelineIdName_name})
-var s_pipelineList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_pipelineList, Members: &m_pipelineList, Type: smithy.ShapeTypeList, Ext: &e_pipelineList})
-var s_pipelineList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPipelineIdName, Members: &mPipelineIdName, Type: smithy.ShapeTypeStructure, Ext: &e_pipelineList_member})
-var sPipelineNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPipelineNotFoundException, Members: &mPipelineNotFoundException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &ePipelineNotFoundException})
-var sPipelineNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &ePipelineNotFoundException_message})
-var sPipelineObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPipelineObject, Members: &mPipelineObject, Type: smithy.ShapeTypeStructure, Ext: &ePipelineObject})
-var sPipelineObject_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &ePipelineObject_id})
-var sPipelineObject_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &ePipelineObject_name})
-var sPipelineObject_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_fieldList, Members: &m_fieldList, Type: smithy.ShapeTypeList, Ext: &ePipelineObject_fields})
-var s_PipelineObjectList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PipelineObjectList, Members: &m_PipelineObjectList, Type: smithy.ShapeTypeList, Ext: &e_PipelineObjectList})
-var s_PipelineObjectList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPipelineObject, Members: &mPipelineObject, Type: smithy.ShapeTypeStructure, Ext: &e_PipelineObjectList_member})
-var s_PipelineObjectMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PipelineObjectMap, Members: &m_PipelineObjectMap, Type: smithy.ShapeTypeMap, Ext: &e_PipelineObjectMap})
-var s_PipelineObjectMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &e_PipelineObjectMap_key})
-var s_PipelineObjectMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iPipelineObject, Members: &mPipelineObject, Type: smithy.ShapeTypeStructure, Ext: &e_PipelineObjectMap_value})
-var sQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQuery, Members: &mQuery, Type: smithy.ShapeTypeStructure, Ext: &eQuery})
-var sQuery_selectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "selectors", ID: &i_SelectorList, Members: &m_SelectorList, Type: smithy.ShapeTypeList, Ext: &eQuery_selectors})
-var sSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSelector, Members: &mSelector, Type: smithy.ShapeTypeStructure, Ext: &eSelector})
-var sSelector_fieldName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldName", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eSelector_fieldName})
-var sSelector_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeStructure, Ext: &eSelector_operator})
-var s_SelectorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SelectorList, Members: &m_SelectorList, Type: smithy.ShapeTypeList, Ext: &e_SelectorList})
-var s_SelectorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSelector, Members: &mSelector, Type: smithy.ShapeTypeStructure, Ext: &e_SelectorList_member})
-var s_string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_string})
-var s_stringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_stringList, Members: &m_stringList, Type: smithy.ShapeTypeList, Ext: &e_stringList})
-var s_stringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_stringList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_tagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_tagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_tagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_tagKey, Type: smithy.ShapeTypeString, Ext: &e_tagKey})
-var s_tagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_tagList, Members: &m_tagList, Type: smithy.ShapeTypeList, Ext: &e_tagList})
-var s_tagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_tagList_member})
-var s_tagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_tagValue, Type: smithy.ShapeTypeString, Ext: &e_tagValue})
-var s_taskId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_taskId, Type: smithy.ShapeTypeString, Ext: &e_taskId})
-var sTaskNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskNotFoundException, Members: &mTaskNotFoundException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eTaskNotFoundException})
-var sTaskNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eTaskNotFoundException_message})
-var sTaskObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskObject, Members: &mTaskObject, Type: smithy.ShapeTypeStructure, Ext: &eTaskObject})
-var sTaskObject_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_taskId, Type: smithy.ShapeTypeString, Ext: &eTaskObject_taskId})
-var sTaskObject_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eTaskObject_pipelineId})
-var sTaskObject_attemptId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attemptId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eTaskObject_attemptId})
-var sTaskObject_objects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "objects", ID: &i_PipelineObjectMap, Members: &m_PipelineObjectMap, Type: smithy.ShapeTypeMap, Ext: &eTaskObject_objects})
-var sTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskStatus, Members: &mTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaskStatus})
-var sTaskStatus_FINISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FINISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_FINISHED})
-var sTaskStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_FAILED})
-var sTaskStatus_FALSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FALSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaskStatus_FALSE})
-var s_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_timestamp})
-var sValidationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationError, Members: &mValidationError, Type: smithy.ShapeTypeStructure, Ext: &eValidationError})
-var sValidationError_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eValidationError_id})
-var sValidationError_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_validationMessages, Members: &m_validationMessages, Type: smithy.ShapeTypeList, Ext: &eValidationError_errors})
-var s_ValidationErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationErrors, Members: &m_ValidationErrors, Type: smithy.ShapeTypeList, Ext: &e_ValidationErrors})
-var s_ValidationErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationError, Members: &mValidationError, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationErrors_member})
-var s_validationMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_validationMessage, Type: smithy.ShapeTypeString, Ext: &e_validationMessage})
-var s_validationMessages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_validationMessages, Members: &m_validationMessages, Type: smithy.ShapeTypeList, Ext: &e_validationMessages})
-var s_validationMessages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_validationMessage, Type: smithy.ShapeTypeString, Ext: &e_validationMessages_member})
-var sValidationWarning = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationWarning, Members: &mValidationWarning, Type: smithy.ShapeTypeStructure, Ext: &eValidationWarning})
-var sValidationWarning_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eValidationWarning_id})
-var sValidationWarning_warnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "warnings", ID: &i_validationMessages, Members: &m_validationMessages, Type: smithy.ShapeTypeList, Ext: &eValidationWarning_warnings})
-var s_ValidationWarnings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationWarnings, Members: &m_ValidationWarnings, Type: smithy.ShapeTypeList, Ext: &e_ValidationWarnings})
-var s_ValidationWarnings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationWarning, Members: &mValidationWarning, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationWarnings_member})
-var sActivatePipelineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivatePipelineInput, Members: &mActivatePipelineInput, Type: smithy.ShapeTypeStructure, Ext: &eActivatePipelineInput})
-var sActivatePipelineInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eActivatePipelineInput_pipelineId})
-var sActivatePipelineInput_parameterValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterValues", ID: &i_ParameterValueList, Members: &m_ParameterValueList, Type: smithy.ShapeTypeList, Ext: &eActivatePipelineInput_parameterValues})
-var sActivatePipelineInput_startTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTimestamp", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eActivatePipelineInput_startTimestamp})
-var sActivatePipelineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivatePipelineOutput, Type: smithy.ShapeTypeStructure, Ext: &eActivatePipelineOutput})
-var sAddTagsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsInput, Members: &mAddTagsInput, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsInput})
-var sAddTagsInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eAddTagsInput_pipelineId})
-var sAddTagsInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_tagList, Members: &m_tagList, Type: smithy.ShapeTypeList, Ext: &eAddTagsInput_tags})
-var sAddTagsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsOutput, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsOutput})
-var sCreatePipelineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePipelineInput, Members: &mCreatePipelineInput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePipelineInput})
-var sCreatePipelineInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eCreatePipelineInput_name})
-var sCreatePipelineInput_uniqueId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uniqueId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eCreatePipelineInput_uniqueId})
-var sCreatePipelineInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCreatePipelineInput_description})
-var sCreatePipelineInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_tagList, Members: &m_tagList, Type: smithy.ShapeTypeList, Ext: &eCreatePipelineInput_tags})
-var sCreatePipelineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePipelineOutput, Members: &mCreatePipelineOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePipelineOutput})
-var sCreatePipelineOutput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eCreatePipelineOutput_pipelineId})
-var sDeactivatePipelineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivatePipelineInput, Members: &mDeactivatePipelineInput, Type: smithy.ShapeTypeStructure, Ext: &eDeactivatePipelineInput})
-var sDeactivatePipelineInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eDeactivatePipelineInput_pipelineId})
-var sDeactivatePipelineInput_cancelActive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancelActive", ID: &i_cancelActive, Type: smithy.ShapeTypeBoolean, Ext: &eDeactivatePipelineInput_cancelActive})
-var sDeactivatePipelineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivatePipelineOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeactivatePipelineOutput})
-var sDeletePipelineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePipelineInput, Members: &mDeletePipelineInput, Type: smithy.ShapeTypeStructure, Ext: &eDeletePipelineInput})
-var sDeletePipelineInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eDeletePipelineInput_pipelineId})
-var sDescribeObjectsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeObjectsInput, Members: &mDescribeObjectsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeObjectsInput})
-var sDescribeObjectsInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eDescribeObjectsInput_pipelineId})
-var sDescribeObjectsInput_objectIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "objectIds", ID: &i_idList, Members: &m_idList, Type: smithy.ShapeTypeList, Ext: &eDescribeObjectsInput_objectIds})
-var sDescribeObjectsInput_evaluateExpressions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluateExpressions", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeObjectsInput_evaluateExpressions})
-var sDescribeObjectsInput_marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDescribeObjectsInput_marker})
-var sDescribeObjectsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeObjectsOutput, Members: &mDescribeObjectsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeObjectsOutput})
-var sDescribeObjectsOutput_pipelineObjects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineObjects", ID: &i_PipelineObjectList, Members: &m_PipelineObjectList, Type: smithy.ShapeTypeList, Ext: &eDescribeObjectsOutput_pipelineObjects})
-var sDescribeObjectsOutput_marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDescribeObjectsOutput_marker})
-var sDescribeObjectsOutput_hasMoreResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasMoreResults", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeObjectsOutput_hasMoreResults})
-var sDescribePipelinesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePipelinesInput, Members: &mDescribePipelinesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribePipelinesInput})
-var sDescribePipelinesInput_pipelineIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineIds", ID: &i_idList, Members: &m_idList, Type: smithy.ShapeTypeList, Ext: &eDescribePipelinesInput_pipelineIds})
-var sDescribePipelinesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePipelinesOutput, Members: &mDescribePipelinesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribePipelinesOutput})
-var sDescribePipelinesOutput_pipelineDescriptionList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineDescriptionList", ID: &i_PipelineDescriptionList, Members: &m_PipelineDescriptionList, Type: smithy.ShapeTypeList, Ext: &eDescribePipelinesOutput_pipelineDescriptionList})
-var sEvaluateExpressionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluateExpressionInput, Members: &mEvaluateExpressionInput, Type: smithy.ShapeTypeStructure, Ext: &eEvaluateExpressionInput})
-var sEvaluateExpressionInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eEvaluateExpressionInput_pipelineId})
-var sEvaluateExpressionInput_objectId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "objectId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eEvaluateExpressionInput_objectId})
-var sEvaluateExpressionInput_expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expression", ID: &i_longString, Type: smithy.ShapeTypeString, Ext: &eEvaluateExpressionInput_expression})
-var sEvaluateExpressionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluateExpressionOutput, Members: &mEvaluateExpressionOutput, Type: smithy.ShapeTypeStructure, Ext: &eEvaluateExpressionOutput})
-var sEvaluateExpressionOutput_evaluatedExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluatedExpression", ID: &i_longString, Type: smithy.ShapeTypeString, Ext: &eEvaluateExpressionOutput_evaluatedExpression})
-var sGetPipelineDefinitionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPipelineDefinitionInput, Members: &mGetPipelineDefinitionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetPipelineDefinitionInput})
-var sGetPipelineDefinitionInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eGetPipelineDefinitionInput_pipelineId})
-var sGetPipelineDefinitionInput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGetPipelineDefinitionInput_version})
-var sGetPipelineDefinitionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPipelineDefinitionOutput, Members: &mGetPipelineDefinitionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetPipelineDefinitionOutput})
-var sGetPipelineDefinitionOutput_pipelineObjects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineObjects", ID: &i_PipelineObjectList, Members: &m_PipelineObjectList, Type: smithy.ShapeTypeList, Ext: &eGetPipelineDefinitionOutput_pipelineObjects})
-var sGetPipelineDefinitionOutput_parameterObjects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterObjects", ID: &i_ParameterObjectList, Members: &m_ParameterObjectList, Type: smithy.ShapeTypeList, Ext: &eGetPipelineDefinitionOutput_parameterObjects})
-var sGetPipelineDefinitionOutput_parameterValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterValues", ID: &i_ParameterValueList, Members: &m_ParameterValueList, Type: smithy.ShapeTypeList, Ext: &eGetPipelineDefinitionOutput_parameterValues})
-var sListPipelinesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPipelinesInput, Members: &mListPipelinesInput, Type: smithy.ShapeTypeStructure, Ext: &eListPipelinesInput})
-var sListPipelinesInput_marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eListPipelinesInput_marker})
-var sListPipelinesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPipelinesOutput, Members: &mListPipelinesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListPipelinesOutput})
-var sListPipelinesOutput_pipelineIdList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineIdList", ID: &i_pipelineList, Members: &m_pipelineList, Type: smithy.ShapeTypeList, Ext: &eListPipelinesOutput_pipelineIdList})
-var sListPipelinesOutput_marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eListPipelinesOutput_marker})
-var sListPipelinesOutput_hasMoreResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasMoreResults", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eListPipelinesOutput_hasMoreResults})
-var sPollForTaskInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPollForTaskInput, Members: &mPollForTaskInput, Type: smithy.ShapeTypeStructure, Ext: &ePollForTaskInput})
-var sPollForTaskInput_workerGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workerGroup", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &ePollForTaskInput_workerGroup})
-var sPollForTaskInput_hostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hostname", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &ePollForTaskInput_hostname})
-var sPollForTaskInput_instanceIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceIdentity", ID: &iInstanceIdentity, Members: &mInstanceIdentity, Type: smithy.ShapeTypeStructure, Ext: &ePollForTaskInput_instanceIdentity})
-var sPollForTaskOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPollForTaskOutput, Members: &mPollForTaskOutput, Type: smithy.ShapeTypeStructure, Ext: &ePollForTaskOutput})
-var sPollForTaskOutput_taskObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskObject", ID: &iTaskObject, Members: &mTaskObject, Type: smithy.ShapeTypeStructure, Ext: &ePollForTaskOutput_taskObject})
-var sPutPipelineDefinitionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPipelineDefinitionInput, Members: &mPutPipelineDefinitionInput, Type: smithy.ShapeTypeStructure, Ext: &ePutPipelineDefinitionInput})
-var sPutPipelineDefinitionInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &ePutPipelineDefinitionInput_pipelineId})
-var sPutPipelineDefinitionInput_pipelineObjects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineObjects", ID: &i_PipelineObjectList, Members: &m_PipelineObjectList, Type: smithy.ShapeTypeList, Ext: &ePutPipelineDefinitionInput_pipelineObjects})
-var sPutPipelineDefinitionInput_parameterObjects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterObjects", ID: &i_ParameterObjectList, Members: &m_ParameterObjectList, Type: smithy.ShapeTypeList, Ext: &ePutPipelineDefinitionInput_parameterObjects})
-var sPutPipelineDefinitionInput_parameterValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterValues", ID: &i_ParameterValueList, Members: &m_ParameterValueList, Type: smithy.ShapeTypeList, Ext: &ePutPipelineDefinitionInput_parameterValues})
-var sPutPipelineDefinitionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPipelineDefinitionOutput, Members: &mPutPipelineDefinitionOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutPipelineDefinitionOutput})
-var sPutPipelineDefinitionOutput_validationErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationErrors", ID: &i_ValidationErrors, Members: &m_ValidationErrors, Type: smithy.ShapeTypeList, Ext: &ePutPipelineDefinitionOutput_validationErrors})
-var sPutPipelineDefinitionOutput_validationWarnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationWarnings", ID: &i_ValidationWarnings, Members: &m_ValidationWarnings, Type: smithy.ShapeTypeList, Ext: &ePutPipelineDefinitionOutput_validationWarnings})
-var sPutPipelineDefinitionOutput_errored = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errored", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutPipelineDefinitionOutput_errored})
-var sQueryObjectsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryObjectsInput, Members: &mQueryObjectsInput, Type: smithy.ShapeTypeStructure, Ext: &eQueryObjectsInput})
-var sQueryObjectsInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eQueryObjectsInput_pipelineId})
-var sQueryObjectsInput_query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "query", ID: &iQuery, Members: &mQuery, Type: smithy.ShapeTypeStructure, Ext: &eQueryObjectsInput_query})
-var sQueryObjectsInput_sphere = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sphere", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eQueryObjectsInput_sphere})
-var sQueryObjectsInput_marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eQueryObjectsInput_marker})
-var sQueryObjectsInput_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &i_int, Type: smithy.ShapeTypeInteger, Ext: &eQueryObjectsInput_limit})
-var sQueryObjectsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryObjectsOutput, Members: &mQueryObjectsOutput, Type: smithy.ShapeTypeStructure, Ext: &eQueryObjectsOutput})
-var sQueryObjectsOutput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_idList, Members: &m_idList, Type: smithy.ShapeTypeList, Ext: &eQueryObjectsOutput_ids})
-var sQueryObjectsOutput_marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eQueryObjectsOutput_marker})
-var sQueryObjectsOutput_hasMoreResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasMoreResults", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eQueryObjectsOutput_hasMoreResults})
-var sRemoveTagsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsInput, Members: &mRemoveTagsInput, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsInput})
-var sRemoveTagsInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eRemoveTagsInput_pipelineId})
-var sRemoveTagsInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_stringList, Members: &m_stringList, Type: smithy.ShapeTypeList, Ext: &eRemoveTagsInput_tagKeys})
-var sRemoveTagsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsOutput, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsOutput})
-var sReportTaskProgressInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportTaskProgressInput, Members: &mReportTaskProgressInput, Type: smithy.ShapeTypeStructure, Ext: &eReportTaskProgressInput})
-var sReportTaskProgressInput_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_taskId, Type: smithy.ShapeTypeString, Ext: &eReportTaskProgressInput_taskId})
-var sReportTaskProgressInput_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_fieldList, Members: &m_fieldList, Type: smithy.ShapeTypeList, Ext: &eReportTaskProgressInput_fields})
-var sReportTaskProgressOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportTaskProgressOutput, Members: &mReportTaskProgressOutput, Type: smithy.ShapeTypeStructure, Ext: &eReportTaskProgressOutput})
-var sReportTaskProgressOutput_canceled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canceled", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eReportTaskProgressOutput_canceled})
-var sReportTaskRunnerHeartbeatInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportTaskRunnerHeartbeatInput, Members: &mReportTaskRunnerHeartbeatInput, Type: smithy.ShapeTypeStructure, Ext: &eReportTaskRunnerHeartbeatInput})
-var sReportTaskRunnerHeartbeatInput_taskrunnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskrunnerId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eReportTaskRunnerHeartbeatInput_taskrunnerId})
-var sReportTaskRunnerHeartbeatInput_workerGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workerGroup", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eReportTaskRunnerHeartbeatInput_workerGroup})
-var sReportTaskRunnerHeartbeatInput_hostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hostname", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eReportTaskRunnerHeartbeatInput_hostname})
-var sReportTaskRunnerHeartbeatOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportTaskRunnerHeartbeatOutput, Members: &mReportTaskRunnerHeartbeatOutput, Type: smithy.ShapeTypeStructure, Ext: &eReportTaskRunnerHeartbeatOutput})
-var sReportTaskRunnerHeartbeatOutput_terminate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "terminate", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eReportTaskRunnerHeartbeatOutput_terminate})
-var sSetStatusInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetStatusInput, Members: &mSetStatusInput, Type: smithy.ShapeTypeStructure, Ext: &eSetStatusInput})
-var sSetStatusInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eSetStatusInput_pipelineId})
-var sSetStatusInput_objectIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "objectIds", ID: &i_idList, Members: &m_idList, Type: smithy.ShapeTypeList, Ext: &eSetStatusInput_objectIds})
-var sSetStatusInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eSetStatusInput_status})
-var sSetTaskStatusInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetTaskStatusInput, Members: &mSetTaskStatusInput, Type: smithy.ShapeTypeStructure, Ext: &eSetTaskStatusInput})
-var sSetTaskStatusInput_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_taskId, Type: smithy.ShapeTypeString, Ext: &eSetTaskStatusInput_taskId})
-var sSetTaskStatusInput_taskStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskStatus", ID: &iTaskStatus, Members: &mTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eSetTaskStatusInput_taskStatus})
-var sSetTaskStatusInput_errorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eSetTaskStatusInput_errorId})
-var sSetTaskStatusInput_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eSetTaskStatusInput_errorMessage})
-var sSetTaskStatusInput_errorStackTrace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorStackTrace", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eSetTaskStatusInput_errorStackTrace})
-var sSetTaskStatusOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetTaskStatusOutput, Type: smithy.ShapeTypeStructure, Ext: &eSetTaskStatusOutput})
-var sValidatePipelineDefinitionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidatePipelineDefinitionInput, Members: &mValidatePipelineDefinitionInput, Type: smithy.ShapeTypeStructure, Ext: &eValidatePipelineDefinitionInput})
-var sValidatePipelineDefinitionInput_pipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineId", ID: &i_id, Type: smithy.ShapeTypeString, Ext: &eValidatePipelineDefinitionInput_pipelineId})
-var sValidatePipelineDefinitionInput_pipelineObjects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineObjects", ID: &i_PipelineObjectList, Members: &m_PipelineObjectList, Type: smithy.ShapeTypeList, Ext: &eValidatePipelineDefinitionInput_pipelineObjects})
-var sValidatePipelineDefinitionInput_parameterObjects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterObjects", ID: &i_ParameterObjectList, Members: &m_ParameterObjectList, Type: smithy.ShapeTypeList, Ext: &eValidatePipelineDefinitionInput_parameterObjects})
-var sValidatePipelineDefinitionInput_parameterValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterValues", ID: &i_ParameterValueList, Members: &m_ParameterValueList, Type: smithy.ShapeTypeList, Ext: &eValidatePipelineDefinitionInput_parameterValues})
-var sValidatePipelineDefinitionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidatePipelineDefinitionOutput, Members: &mValidatePipelineDefinitionOutput, Type: smithy.ShapeTypeStructure, Ext: &eValidatePipelineDefinitionOutput})
-var sValidatePipelineDefinitionOutput_validationErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationErrors", ID: &i_ValidationErrors, Members: &m_ValidationErrors, Type: smithy.ShapeTypeList, Ext: &eValidatePipelineDefinitionOutput_validationErrors})
-var sValidatePipelineDefinitionOutput_validationWarnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationWarnings", ID: &i_ValidationWarnings, Members: &m_ValidationWarnings, Type: smithy.ShapeTypeList, Ext: &eValidatePipelineDefinitionOutput_validationWarnings})
-var sValidatePipelineDefinitionOutput_errored = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errored", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eValidatePipelineDefinitionOutput_errored})
-
-var ActivatePipeline = &sActivatePipeline
-
-var AddTags = &sAddTags
-
-var CreatePipeline = &sCreatePipeline
-
-var DeactivatePipeline = &sDeactivatePipeline
-
-var DeletePipeline = &sDeletePipeline
-
-var DescribeObjects = &sDescribeObjects
-
-var DescribePipelines = &sDescribePipelines
-
-var EvaluateExpression = &sEvaluateExpression
-
-var GetPipelineDefinition = &sGetPipelineDefinition
-
-var ListPipelines = &sListPipelines
-
-var PollForTask = &sPollForTask
-
-var PutPipelineDefinition = &sPutPipelineDefinition
-
-var QueryObjects = &sQueryObjects
-
-var RemoveTags = &sRemoveTags
-
-var ReportTaskProgress = &sReportTaskProgress
-
-var ReportTaskRunnerHeartbeat = &sReportTaskRunnerHeartbeat
-
-var SetStatus = &sSetStatus
-
-var SetTaskStatus = &sSetTaskStatus
-
-var ValidatePipelineDefinition = &sValidatePipelineDefinition
-
-var _DataPipeline = &s_DataPipeline
-
-var _attributeNameString = &s_attributeNameString
-
-var _attributeValueString = &s_attributeValueString
-
-var _boolean = &s_boolean
-
-var _cancelActive = &s_cancelActive
-
-var _errorMessage = &s_errorMessage
-
-var Field = &sField
-var Field_key = &sField_key
-var Field_stringValue = &sField_stringValue
-var Field_refValue = &sField_refValue
-
-var _fieldList = &s_fieldList
-var _fieldList_member = &s_fieldList_member
-
-var _fieldNameString = &s_fieldNameString
-
-var _fieldStringValue = &s_fieldStringValue
-
-var _id = &s_id
-
-var _idList = &s_idList
-var _idList_member = &s_idList_member
-
-var InstanceIdentity = &sInstanceIdentity
-var InstanceIdentity_document = &sInstanceIdentity_document
-var InstanceIdentity_signature = &sInstanceIdentity_signature
-
-var _int = &s_int
-
-var InternalServiceError = &sInternalServiceError
-var InternalServiceError_message = &sInternalServiceError_message
-
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_message = &sInvalidRequestException_message
-
-var _longString = &s_longString
-
-var Operator = &sOperator
-var Operator_type = &sOperator_type
-var Operator_values = &sOperator_values
-
-var OperatorType = &sOperatorType
-var OperatorType_Equal = &sOperatorType_Equal
-var OperatorType_ReferenceEqual = &sOperatorType_ReferenceEqual
-var OperatorType_LessThanOrEqual = &sOperatorType_LessThanOrEqual
-var OperatorType_GreaterThanOrEqual = &sOperatorType_GreaterThanOrEqual
-var OperatorType_Between = &sOperatorType_Between
-
-var ParameterAttribute = &sParameterAttribute
-var ParameterAttribute_key = &sParameterAttribute_key
-var ParameterAttribute_stringValue = &sParameterAttribute_stringValue
-
-var _ParameterAttributeList = &s_ParameterAttributeList
-var _ParameterAttributeList_member = &s_ParameterAttributeList_member
-
-var ParameterObject = &sParameterObject
-var ParameterObject_id = &sParameterObject_id
-var ParameterObject_attributes = &sParameterObject_attributes
-
-var _ParameterObjectList = &s_ParameterObjectList
-var _ParameterObjectList_member = &s_ParameterObjectList_member
-
-var ParameterValue = &sParameterValue
-var ParameterValue_id = &sParameterValue_id
-var ParameterValue_stringValue = &sParameterValue_stringValue
-
-var _ParameterValueList = &s_ParameterValueList
-var _ParameterValueList_member = &s_ParameterValueList_member
-
-var PipelineDeletedException = &sPipelineDeletedException
-var PipelineDeletedException_message = &sPipelineDeletedException_message
-
-var PipelineDescription = &sPipelineDescription
-var PipelineDescription_pipelineId = &sPipelineDescription_pipelineId
-var PipelineDescription_name = &sPipelineDescription_name
-var PipelineDescription_fields = &sPipelineDescription_fields
-var PipelineDescription_description = &sPipelineDescription_description
-var PipelineDescription_tags = &sPipelineDescription_tags
-
-var _PipelineDescriptionList = &s_PipelineDescriptionList
-var _PipelineDescriptionList_member = &s_PipelineDescriptionList_member
-
-var PipelineIdName = &sPipelineIdName
-var PipelineIdName_id = &sPipelineIdName_id
-var PipelineIdName_name = &sPipelineIdName_name
-
-var _pipelineList = &s_pipelineList
-var _pipelineList_member = &s_pipelineList_member
-
-var PipelineNotFoundException = &sPipelineNotFoundException
-var PipelineNotFoundException_message = &sPipelineNotFoundException_message
-
-var PipelineObject = &sPipelineObject
-var PipelineObject_id = &sPipelineObject_id
-var PipelineObject_name = &sPipelineObject_name
-var PipelineObject_fields = &sPipelineObject_fields
-
-var _PipelineObjectList = &s_PipelineObjectList
-var _PipelineObjectList_member = &s_PipelineObjectList_member
-
-var _PipelineObjectMap = &s_PipelineObjectMap
-var _PipelineObjectMap_key = &s_PipelineObjectMap_key
-var _PipelineObjectMap_value = &s_PipelineObjectMap_value
-
-var Query = &sQuery
-var Query_selectors = &sQuery_selectors
-
-var Selector = &sSelector
-var Selector_fieldName = &sSelector_fieldName
-var Selector_operator = &sSelector_operator
-
-var _SelectorList = &s_SelectorList
-var _SelectorList_member = &s_SelectorList_member
-
-var _string = &s_string
-
-var _stringList = &s_stringList
-var _stringList_member = &s_stringList_member
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _tagKey = &s_tagKey
-
-var _tagList = &s_tagList
-var _tagList_member = &s_tagList_member
-
-var _tagValue = &s_tagValue
-
-var _taskId = &s_taskId
-
-var TaskNotFoundException = &sTaskNotFoundException
-var TaskNotFoundException_message = &sTaskNotFoundException_message
-
-var TaskObject = &sTaskObject
-var TaskObject_taskId = &sTaskObject_taskId
-var TaskObject_pipelineId = &sTaskObject_pipelineId
-var TaskObject_attemptId = &sTaskObject_attemptId
-var TaskObject_objects = &sTaskObject_objects
-
-var TaskStatus = &sTaskStatus
-var TaskStatus_FINISHED = &sTaskStatus_FINISHED
-var TaskStatus_FAILED = &sTaskStatus_FAILED
-var TaskStatus_FALSE = &sTaskStatus_FALSE
-
-var _timestamp = &s_timestamp
-
-var ValidationError = &sValidationError
-var ValidationError_id = &sValidationError_id
-var ValidationError_errors = &sValidationError_errors
-
-var _ValidationErrors = &s_ValidationErrors
-var _ValidationErrors_member = &s_ValidationErrors_member
-
-var _validationMessage = &s_validationMessage
-
-var _validationMessages = &s_validationMessages
-var _validationMessages_member = &s_validationMessages_member
-
-var ValidationWarning = &sValidationWarning
-var ValidationWarning_id = &sValidationWarning_id
-var ValidationWarning_warnings = &sValidationWarning_warnings
-
-var _ValidationWarnings = &s_ValidationWarnings
-var _ValidationWarnings_member = &s_ValidationWarnings_member
-
-var ActivatePipelineInput = &sActivatePipelineInput
-var ActivatePipelineInput_pipelineId = &sActivatePipelineInput_pipelineId
-var ActivatePipelineInput_parameterValues = &sActivatePipelineInput_parameterValues
-var ActivatePipelineInput_startTimestamp = &sActivatePipelineInput_startTimestamp
-
-var ActivatePipelineOutput = &sActivatePipelineOutput
-
-var AddTagsInput = &sAddTagsInput
-var AddTagsInput_pipelineId = &sAddTagsInput_pipelineId
-var AddTagsInput_tags = &sAddTagsInput_tags
-
-var AddTagsOutput = &sAddTagsOutput
-
-var CreatePipelineInput = &sCreatePipelineInput
-var CreatePipelineInput_name = &sCreatePipelineInput_name
-var CreatePipelineInput_uniqueId = &sCreatePipelineInput_uniqueId
-var CreatePipelineInput_description = &sCreatePipelineInput_description
-var CreatePipelineInput_tags = &sCreatePipelineInput_tags
-
-var CreatePipelineOutput = &sCreatePipelineOutput
-var CreatePipelineOutput_pipelineId = &sCreatePipelineOutput_pipelineId
-
-var DeactivatePipelineInput = &sDeactivatePipelineInput
-var DeactivatePipelineInput_pipelineId = &sDeactivatePipelineInput_pipelineId
-var DeactivatePipelineInput_cancelActive = &sDeactivatePipelineInput_cancelActive
-
-var DeactivatePipelineOutput = &sDeactivatePipelineOutput
-
-var DeletePipelineInput = &sDeletePipelineInput
-var DeletePipelineInput_pipelineId = &sDeletePipelineInput_pipelineId
-
-var DescribeObjectsInput = &sDescribeObjectsInput
-var DescribeObjectsInput_pipelineId = &sDescribeObjectsInput_pipelineId
-var DescribeObjectsInput_objectIds = &sDescribeObjectsInput_objectIds
-var DescribeObjectsInput_evaluateExpressions = &sDescribeObjectsInput_evaluateExpressions
-var DescribeObjectsInput_marker = &sDescribeObjectsInput_marker
-
-var DescribeObjectsOutput = &sDescribeObjectsOutput
-var DescribeObjectsOutput_pipelineObjects = &sDescribeObjectsOutput_pipelineObjects
-var DescribeObjectsOutput_marker = &sDescribeObjectsOutput_marker
-var DescribeObjectsOutput_hasMoreResults = &sDescribeObjectsOutput_hasMoreResults
-
-var DescribePipelinesInput = &sDescribePipelinesInput
-var DescribePipelinesInput_pipelineIds = &sDescribePipelinesInput_pipelineIds
-
-var DescribePipelinesOutput = &sDescribePipelinesOutput
-var DescribePipelinesOutput_pipelineDescriptionList = &sDescribePipelinesOutput_pipelineDescriptionList
-
-var EvaluateExpressionInput = &sEvaluateExpressionInput
-var EvaluateExpressionInput_pipelineId = &sEvaluateExpressionInput_pipelineId
-var EvaluateExpressionInput_objectId = &sEvaluateExpressionInput_objectId
-var EvaluateExpressionInput_expression = &sEvaluateExpressionInput_expression
-
-var EvaluateExpressionOutput = &sEvaluateExpressionOutput
-var EvaluateExpressionOutput_evaluatedExpression = &sEvaluateExpressionOutput_evaluatedExpression
-
-var GetPipelineDefinitionInput = &sGetPipelineDefinitionInput
-var GetPipelineDefinitionInput_pipelineId = &sGetPipelineDefinitionInput_pipelineId
-var GetPipelineDefinitionInput_version = &sGetPipelineDefinitionInput_version
-
-var GetPipelineDefinitionOutput = &sGetPipelineDefinitionOutput
-var GetPipelineDefinitionOutput_pipelineObjects = &sGetPipelineDefinitionOutput_pipelineObjects
-var GetPipelineDefinitionOutput_parameterObjects = &sGetPipelineDefinitionOutput_parameterObjects
-var GetPipelineDefinitionOutput_parameterValues = &sGetPipelineDefinitionOutput_parameterValues
-
-var ListPipelinesInput = &sListPipelinesInput
-var ListPipelinesInput_marker = &sListPipelinesInput_marker
-
-var ListPipelinesOutput = &sListPipelinesOutput
-var ListPipelinesOutput_pipelineIdList = &sListPipelinesOutput_pipelineIdList
-var ListPipelinesOutput_marker = &sListPipelinesOutput_marker
-var ListPipelinesOutput_hasMoreResults = &sListPipelinesOutput_hasMoreResults
-
-var PollForTaskInput = &sPollForTaskInput
-var PollForTaskInput_workerGroup = &sPollForTaskInput_workerGroup
-var PollForTaskInput_hostname = &sPollForTaskInput_hostname
-var PollForTaskInput_instanceIdentity = &sPollForTaskInput_instanceIdentity
-
-var PollForTaskOutput = &sPollForTaskOutput
-var PollForTaskOutput_taskObject = &sPollForTaskOutput_taskObject
-
-var PutPipelineDefinitionInput = &sPutPipelineDefinitionInput
-var PutPipelineDefinitionInput_pipelineId = &sPutPipelineDefinitionInput_pipelineId
-var PutPipelineDefinitionInput_pipelineObjects = &sPutPipelineDefinitionInput_pipelineObjects
-var PutPipelineDefinitionInput_parameterObjects = &sPutPipelineDefinitionInput_parameterObjects
-var PutPipelineDefinitionInput_parameterValues = &sPutPipelineDefinitionInput_parameterValues
-
-var PutPipelineDefinitionOutput = &sPutPipelineDefinitionOutput
-var PutPipelineDefinitionOutput_validationErrors = &sPutPipelineDefinitionOutput_validationErrors
-var PutPipelineDefinitionOutput_validationWarnings = &sPutPipelineDefinitionOutput_validationWarnings
-var PutPipelineDefinitionOutput_errored = &sPutPipelineDefinitionOutput_errored
-
-var QueryObjectsInput = &sQueryObjectsInput
-var QueryObjectsInput_pipelineId = &sQueryObjectsInput_pipelineId
-var QueryObjectsInput_query = &sQueryObjectsInput_query
-var QueryObjectsInput_sphere = &sQueryObjectsInput_sphere
-var QueryObjectsInput_marker = &sQueryObjectsInput_marker
-var QueryObjectsInput_limit = &sQueryObjectsInput_limit
-
-var QueryObjectsOutput = &sQueryObjectsOutput
-var QueryObjectsOutput_ids = &sQueryObjectsOutput_ids
-var QueryObjectsOutput_marker = &sQueryObjectsOutput_marker
-var QueryObjectsOutput_hasMoreResults = &sQueryObjectsOutput_hasMoreResults
-
-var RemoveTagsInput = &sRemoveTagsInput
-var RemoveTagsInput_pipelineId = &sRemoveTagsInput_pipelineId
-var RemoveTagsInput_tagKeys = &sRemoveTagsInput_tagKeys
-
-var RemoveTagsOutput = &sRemoveTagsOutput
-
-var ReportTaskProgressInput = &sReportTaskProgressInput
-var ReportTaskProgressInput_taskId = &sReportTaskProgressInput_taskId
-var ReportTaskProgressInput_fields = &sReportTaskProgressInput_fields
-
-var ReportTaskProgressOutput = &sReportTaskProgressOutput
-var ReportTaskProgressOutput_canceled = &sReportTaskProgressOutput_canceled
-
-var ReportTaskRunnerHeartbeatInput = &sReportTaskRunnerHeartbeatInput
-var ReportTaskRunnerHeartbeatInput_taskrunnerId = &sReportTaskRunnerHeartbeatInput_taskrunnerId
-var ReportTaskRunnerHeartbeatInput_workerGroup = &sReportTaskRunnerHeartbeatInput_workerGroup
-var ReportTaskRunnerHeartbeatInput_hostname = &sReportTaskRunnerHeartbeatInput_hostname
-
-var ReportTaskRunnerHeartbeatOutput = &sReportTaskRunnerHeartbeatOutput
-var ReportTaskRunnerHeartbeatOutput_terminate = &sReportTaskRunnerHeartbeatOutput_terminate
-
-var SetStatusInput = &sSetStatusInput
-var SetStatusInput_pipelineId = &sSetStatusInput_pipelineId
-var SetStatusInput_objectIds = &sSetStatusInput_objectIds
-var SetStatusInput_status = &sSetStatusInput_status
-
-var SetTaskStatusInput = &sSetTaskStatusInput
-var SetTaskStatusInput_taskId = &sSetTaskStatusInput_taskId
-var SetTaskStatusInput_taskStatus = &sSetTaskStatusInput_taskStatus
-var SetTaskStatusInput_errorId = &sSetTaskStatusInput_errorId
-var SetTaskStatusInput_errorMessage = &sSetTaskStatusInput_errorMessage
-var SetTaskStatusInput_errorStackTrace = &sSetTaskStatusInput_errorStackTrace
-
-var SetTaskStatusOutput = &sSetTaskStatusOutput
-
-var ValidatePipelineDefinitionInput = &sValidatePipelineDefinitionInput
-var ValidatePipelineDefinitionInput_pipelineId = &sValidatePipelineDefinitionInput_pipelineId
-var ValidatePipelineDefinitionInput_pipelineObjects = &sValidatePipelineDefinitionInput_pipelineObjects
-var ValidatePipelineDefinitionInput_parameterObjects = &sValidatePipelineDefinitionInput_parameterObjects
-var ValidatePipelineDefinitionInput_parameterValues = &sValidatePipelineDefinitionInput_parameterValues
-
-var ValidatePipelineDefinitionOutput = &sValidatePipelineDefinitionOutput
-var ValidatePipelineDefinitionOutput_validationErrors = &sValidatePipelineDefinitionOutput_validationErrors
-var ValidatePipelineDefinitionOutput_validationWarnings = &sValidatePipelineDefinitionOutput_validationWarnings
-var ValidatePipelineDefinitionOutput_errored = &sValidatePipelineDefinitionOutput_errored
-
-var DataPipeline = &smithy.ServiceSchema{Schema: &s_DataPipeline, Version: "2012-10-29"}
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eKew0,
+	eJ5jq,
+	eGjwf,
+	eNfit,
+	ensuX,
+	ea5Eb,
+	eORGz,
+	eIEag,
+	eI3tU,
+	eNnQx,
+	ew7D8,
+	e9trI,
+	e5LSF,
+	eFwM0,
+	e3EWi,
+	eLsVi,
+	eADI3,
+	eTNOM,
+	erF2B,
+	ewe6A,
+	eJYpf,
+	echAM,
+	er1Gn,
+	eL7i4,
+	elIeI,
+	eJTOD, eg31N, eL6Mi, ec845,
+	ecJM3, e9UEW,
+	e4PD3,
+	eyGNr,
+	e5iNU,
+	es1Ba, eTJWG,
+	eLrNm, eW0M7, eVhEE,
+	ejzRY,
+	eZjCX, eDnXX,
+	eZR0K, eqwdQ,
+	eUM5T,
+	eTQcV, ePhab, eszLf,
+	eABMa, en2th, eZEvS, es7dy, ea2Ft, eZ9oz,
+	eU3gv, eACwx, e8yYI,
+	eXlSW, eAx69,
+	e4mbi, exALO, eF4gv,
+	eQwkt, eY3ea,
+	ePpLi, eaz13, erQpT,
+	ei7vb, e8yKM,
+	eIPmI, eHqmE,
+	efPvq, e21sy, e7qEY, ejbQ0, eGxNG, ef2Ah,
+	eZqiS, emlrS,
+	epWko, eEHSB, eB1Xh,
+	enoXH, e5L4m,
+	eOTIK, eQHGz,
+	egyES, eAuD3, e1RUi, eMtc2,
+	eRAxX, e0Phz,
+	eMlQJ, e9LIt, eFRYQ,
+	eQimr, exYnb,
+	epdmy, eg6pW, eQmWX,
+	eM3E2, ellut,
+	e3cUl,
+	epFSO, edH3A,
+	e40B7, e0SLl, eLq6I,
+	ej4TH,
+	e0lGB, e2mkg,
+	eqYzj,
+	eka78,
+	e8t0R, eN6Af,
+	eVhgV, eX3rI, eT3Wl, eCuUg, efoCW,
+	eBzcd, eANFL, eZneK, eJmcV,
+	eZrIO,
+	erU8g, emo6z, e68fg,
+	eFaBU, eR6T5,
+	eZXk3,
+	eCilO, eov7y,
+	exi8C, e3XQm, eORjz,
+	eYA1v, elq7X,
+	e46Gu, eKuGN, elIq3, e5gYn,
+	e8kKH,
+	eoJaL, eASPR, e3GZ3,
+	eH4Ro,
+	esv1B, ePAvH, e8Dqk, eTiPt, enFAu,
+	ey50H, e9SMN,
+	eSCHU, el1ad, e8cky,
+	eRzGK,
+	evyRD, eSC2U,
+	ef7HW, egQSW, eZS0l, ekuS2, e7UeX,
+	eksdm, edIig, eImyR, ecrXv,
+	eySJ2, eeOKN,
+	eOyuP, e5IDp,
+	esZsY, eyx9t, eeEtS, e2nnO,
+	elZpT, eu1pR,
+	eUcRx, ezM9N, eZ37m,
+	eG9hZ, eb7r4, eHVPR, eqj48,
+	eoqAa, eg9m6,
+	eilBg, enem4, eMGYX, eDRNL,
+	eEken, e84pC, eOePG, eLmu1,
+	emtpM, eR0q3,
+	exLI7, esmDh, e4LNJ, eNGCI, e07XC,
+	eNcCy, eAGEO, edbh6, e0sw8,
+	eaFUx, e6nMv, eCQo6, e3gNJ, emeQH, emOXx,
+	e6mwB, eJG6j, ewOcM, e71He,
+	eN8Ok, ewUXs, eAXir,
+	eYDWz,
+	ecyxt, egIR9, eVYY3,
+	eLrcU, eQu4w,
+	eUIL2, eSFQi, elc9f, emZjI,
+	eFIBw, elhAd,
+	en3DR, e8u53, eaqaK, erRxr,
+	e5VWb, e7bUc, e6rpB, eosY2, egmIT, erxOi,
+	ev9XJ,
+	ePxIs, ebmAQ, eGF2z, eaixM, e5TZ9,
+	etZJl, eelKt, eyMhr, eYX9V smithy.SchemaExtensions
+
+var iKew0 = n("ActivatePipeline")
+var iJ5jq = n("AddTags")
+var iGjwf = n("CreatePipeline")
+var iNfit = n("DeactivatePipeline")
+var insuX = n("DeletePipeline")
+var ia5Eb = n("DescribeObjects")
+var iORGz = n("DescribePipelines")
+var iIEag = n("EvaluateExpression")
+var iI3tU = n("GetPipelineDefinition")
+var iNnQx = n("ListPipelines")
+var iw7D8 = n("PollForTask")
+var i9trI = n("PutPipelineDefinition")
+var i5LSF = n("QueryObjects")
+var iFwM0 = n("RemoveTags")
+var i3EWi = n("ReportTaskProgress")
+var iLsVi = n("ReportTaskRunnerHeartbeat")
+var iADI3 = n("SetStatus")
+var iTNOM = n("SetTaskStatus")
+var irF2B = n("ValidatePipelineDefinition")
+var iwe6A = n("DataPipeline")
+var iJYpf = n("attributeNameString")
+var ichAM = n("attributeValueString")
+var ir1Gn = n("boolean")
+var iL7i4 = n("cancelActive")
+var ilIeI = n("errorMessage")
+var iJTOD = n("Field")
+var icJM3 = n("fieldList")
+var i4PD3 = n("fieldNameString")
+var iyGNr = n("fieldStringValue")
+var i5iNU = n("id")
+var is1Ba = n("idList")
+var iLrNm = n("InstanceIdentity")
+var ijzRY = n("int")
+var iZjCX = n("InternalServiceError")
+var iZR0K = n("InvalidRequestException")
+var iUM5T = n("longString")
+var iTQcV = n("Operator")
+var iABMa = n("OperatorType")
+var iU3gv = n("ParameterAttribute")
+var iXlSW = n("ParameterAttributeList")
+var i4mbi = n("ParameterObject")
+var iQwkt = n("ParameterObjectList")
+var iPpLi = n("ParameterValue")
+var ii7vb = n("ParameterValueList")
+var iIPmI = n("PipelineDeletedException")
+var ifPvq = n("PipelineDescription")
+var iZqiS = n("PipelineDescriptionList")
+var ipWko = n("PipelineIdName")
+var inoXH = n("pipelineList")
+var iOTIK = n("PipelineNotFoundException")
+var igyES = n("PipelineObject")
+var iRAxX = n("PipelineObjectList")
+var iMlQJ = n("PipelineObjectMap")
+var iQimr = n("Query")
+var ipdmy = n("Selector")
+var iM3E2 = n("SelectorList")
+var i3cUl = n("string")
+var ipFSO = n("stringList")
+var i40B7 = n("Tag")
+var ij4TH = n("tagKey")
+var i0lGB = n("tagList")
+var iqYzj = n("tagValue")
+var ika78 = n("taskId")
+var i8t0R = n("TaskNotFoundException")
+var iVhgV = n("TaskObject")
+var iBzcd = n("TaskStatus")
+var iZrIO = n("timestamp")
+var irU8g = n("ValidationError")
+var iFaBU = n("ValidationErrors")
+var iZXk3 = n("validationMessage")
+var iCilO = n("validationMessages")
+var ixi8C = n("ValidationWarning")
+var iYA1v = n("ValidationWarnings")
+var i46Gu = n("ActivatePipelineInput")
+var i8kKH = n("ActivatePipelineOutput")
+var ioJaL = n("AddTagsInput")
+var iH4Ro = n("AddTagsOutput")
+var isv1B = n("CreatePipelineInput")
+var iy50H = n("CreatePipelineOutput")
+var iSCHU = n("DeactivatePipelineInput")
+var iRzGK = n("DeactivatePipelineOutput")
+var ivyRD = n("DeletePipelineInput")
+var if7HW = n("DescribeObjectsInput")
+var iksdm = n("DescribeObjectsOutput")
+var iySJ2 = n("DescribePipelinesInput")
+var iOyuP = n("DescribePipelinesOutput")
+var isZsY = n("EvaluateExpressionInput")
+var ilZpT = n("EvaluateExpressionOutput")
+var iUcRx = n("GetPipelineDefinitionInput")
+var iG9hZ = n("GetPipelineDefinitionOutput")
+var ioqAa = n("ListPipelinesInput")
+var iilBg = n("ListPipelinesOutput")
+var iEken = n("PollForTaskInput")
+var imtpM = n("PollForTaskOutput")
+var ixLI7 = n("PutPipelineDefinitionInput")
+var iNcCy = n("PutPipelineDefinitionOutput")
+var iaFUx = n("QueryObjectsInput")
+var i6mwB = n("QueryObjectsOutput")
+var iN8Ok = n("RemoveTagsInput")
+var iYDWz = n("RemoveTagsOutput")
+var icyxt = n("ReportTaskProgressInput")
+var iLrcU = n("ReportTaskProgressOutput")
+var iUIL2 = n("ReportTaskRunnerHeartbeatInput")
+var iFIBw = n("ReportTaskRunnerHeartbeatOutput")
+var in3DR = n("SetStatusInput")
+var i5VWb = n("SetTaskStatusInput")
+var iv9XJ = n("SetTaskStatusOutput")
+var iPxIs = n("ValidatePipelineDefinitionInput")
+var itZJl = n("ValidatePipelineDefinitionOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://datapipeline.amazonaws.com/doc/2012-10-29/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+
+var mJTOD = l(&sg31N, &sL6Mi, &sc845)
+var mcJM3 = l(&s9UEW)
+var ms1Ba = l(&sTJWG)
+var mLrNm = l(&sW0M7, &sVhEE)
+var mZjCX = l(&sDnXX)
+var mZR0K = l(&sqwdQ)
+var mTQcV = l(&sPhab, &sszLf)
+var mABMa = l(&sn2th, &sZEvS, &ss7dy, &sa2Ft, &sZ9oz)
+var mU3gv = l(&sACwx, &s8yYI)
+var mXlSW = l(&sAx69)
+var m4mbi = l(&sxALO, &sF4gv)
+var mQwkt = l(&sY3ea)
+var mPpLi = l(&saz13, &srQpT)
+var mi7vb = l(&s8yKM)
+var mIPmI = l(&sHqmE)
+var mfPvq = l(&s21sy, &s7qEY, &sjbQ0, &sGxNG, &sf2Ah)
+var mZqiS = l(&smlrS)
+var mpWko = l(&sEHSB, &sB1Xh)
+var mnoXH = l(&s5L4m)
+var mOTIK = l(&sQHGz)
+var mgyES = l(&sAuD3, &s1RUi, &sMtc2)
+var mRAxX = l(&s0Phz)
+var mMlQJ = l(&s9LIt, &sFRYQ)
+var mQimr = l(&sxYnb)
+var mpdmy = l(&sg6pW, &sQmWX)
+var mM3E2 = l(&sllut)
+var mpFSO = l(&sdH3A)
+var m40B7 = l(&s0SLl, &sLq6I)
+var m0lGB = l(&s2mkg)
+var m8t0R = l(&sN6Af)
+var mVhgV = l(&sX3rI, &sT3Wl, &sCuUg, &sfoCW)
+var mBzcd = l(&sANFL, &sZneK, &sJmcV)
+var mrU8g = l(&smo6z, &s68fg)
+var mFaBU = l(&sR6T5)
+var mCilO = l(&sov7y)
+var mxi8C = l(&s3XQm, &sORjz)
+var mYA1v = l(&slq7X)
+var m46Gu = l(&sKuGN, &slIq3, &s5gYn)
+var moJaL = l(&sASPR, &s3GZ3)
+var msv1B = l(&sPAvH, &s8Dqk, &sTiPt, &snFAu)
+var my50H = l(&s9SMN)
+var mSCHU = l(&sl1ad, &s8cky)
+var mvyRD = l(&sSC2U)
+var mf7HW = l(&sgQSW, &sZS0l, &skuS2, &s7UeX)
+var mksdm = l(&sdIig, &sImyR, &scrXv)
+var mySJ2 = l(&seOKN)
+var mOyuP = l(&s5IDp)
+var msZsY = l(&syx9t, &seEtS, &s2nnO)
+var mlZpT = l(&su1pR)
+var mUcRx = l(&szM9N, &sZ37m)
+var mG9hZ = l(&sb7r4, &sHVPR, &sqj48)
+var moqAa = l(&sg9m6)
+var milBg = l(&snem4, &sMGYX, &sDRNL)
+var mEken = l(&s84pC, &sOePG, &sLmu1)
+var mmtpM = l(&sR0q3)
+var mxLI7 = l(&ssmDh, &s4LNJ, &sNGCI, &s07XC)
+var mNcCy = l(&sAGEO, &sdbh6, &s0sw8)
+var maFUx = l(&s6nMv, &sCQo6, &s3gNJ, &smeQH, &smOXx)
+var m6mwB = l(&sJG6j, &swOcM, &s71He)
+var mN8Ok = l(&swUXs, &sAXir)
+var mcyxt = l(&sgIR9, &sVYY3)
+var mLrcU = l(&sQu4w)
+var mUIL2 = l(&sSFQi, &slc9f, &smZjI)
+var mFIBw = l(&slhAd)
+var mn3DR = l(&s8u53, &saqaK, &srRxr)
+var m5VWb = l(&s7bUc, &s6rpB, &sosY2, &sgmIT, &srxOi)
+var mPxIs = l(&sbmAQ, &sGF2z, &saixM, &s5TZ9)
+var mtZJl = l(&selKt, &syMhr, &sYX9V)
+
+var sKew0 = s(&iKew0, nil, nil, kO, &eKew0)
+var sJ5jq = s(&iJ5jq, nil, nil, kO, &eJ5jq)
+var sGjwf = s(&iGjwf, nil, nil, kO, &eGjwf)
+var sNfit = s(&iNfit, nil, nil, kO, &eNfit)
+var snsuX = s(&insuX, nil, nil, kO, &ensuX)
+var sa5Eb = s(&ia5Eb, nil, nil, kO, &ea5Eb)
+var sORGz = s(&iORGz, nil, nil, kO, &eORGz)
+var sIEag = s(&iIEag, nil, nil, kO, &eIEag)
+var sI3tU = s(&iI3tU, nil, nil, kO, &eI3tU)
+var sNnQx = s(&iNnQx, nil, nil, kO, &eNnQx)
+var sw7D8 = s(&iw7D8, nil, nil, kO, &ew7D8)
+var s9trI = s(&i9trI, nil, nil, kO, &e9trI)
+var s5LSF = s(&i5LSF, nil, nil, kO, &e5LSF)
+var sFwM0 = s(&iFwM0, nil, nil, kO, &eFwM0)
+var s3EWi = s(&i3EWi, nil, nil, kO, &e3EWi)
+var sLsVi = s(&iLsVi, nil, nil, kO, &eLsVi)
+var sADI3 = s(&iADI3, nil, nil, kO, &eADI3)
+var sTNOM = s(&iTNOM, nil, nil, kO, &eTNOM)
+var srF2B = s(&irF2B, nil, nil, kO, &erF2B)
+var swe6A = s(&iwe6A, nil, &t1, kV, &ewe6A)
+var sJYpf = s(&iJYpf, nil, nil, ks, &eJYpf)
+var schAM = s(&ichAM, nil, nil, ks, &echAM)
+var sr1Gn = s(&ir1Gn, nil, nil, kz, &er1Gn)
+var sL7i4 = s(&iL7i4, nil, nil, kz, &eL7i4)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var sJTOD = s(&iJTOD, &mJTOD, nil, kT, &eJTOD)
+var sg31N = f("key", &i4PD3, nil, nil, ks, &eg31N)
+var sL6Mi = f("stringValue", &iyGNr, nil, nil, ks, &eL6Mi)
+var sc845 = f("refValue", &i4PD3, nil, nil, ks, &ec845)
+var scJM3 = s(&icJM3, &mcJM3, nil, kL, &ecJM3)
+var s9UEW = f("member", &iJTOD, &mJTOD, nil, kT, &e9UEW)
+var s4PD3 = s(&i4PD3, nil, nil, ks, &e4PD3)
+var syGNr = s(&iyGNr, nil, nil, ks, &eyGNr)
+var s5iNU = s(&i5iNU, nil, nil, ks, &e5iNU)
+var ss1Ba = s(&is1Ba, &ms1Ba, nil, kL, &es1Ba)
+var sTJWG = f("member", &i5iNU, nil, nil, ks, &eTJWG)
+var sLrNm = s(&iLrNm, &mLrNm, nil, kT, &eLrNm)
+var sW0M7 = f("document", &i3cUl, nil, nil, ks, &eW0M7)
+var sVhEE = f("signature", &i3cUl, nil, nil, ks, &eVhEE)
+var sjzRY = s(&ijzRY, nil, nil, ki, &ejzRY)
+var sZjCX = s(&iZjCX, &mZjCX, &t2, kT, &eZjCX)
+var sDnXX = f("message", &ilIeI, nil, nil, ks, &eDnXX)
+var sZR0K = s(&iZR0K, &mZR0K, &t3, kT, &eZR0K)
+var sqwdQ = f("message", &ilIeI, nil, nil, ks, &eqwdQ)
+var sUM5T = s(&iUM5T, nil, nil, ks, &eUM5T)
+var sTQcV = s(&iTQcV, &mTQcV, nil, kT, &eTQcV)
+var sPhab = f("type", &iABMa, &mABMa, nil, ke, &ePhab)
+var sszLf = f("values", &ipFSO, &mpFSO, nil, kL, &eszLf)
+var sABMa = s(&iABMa, &mABMa, nil, ke, &eABMa)
+var sn2th = f("Equal", &pUnit, nil, nil, kT, &en2th)
+var sZEvS = f("ReferenceEqual", &pUnit, nil, nil, kT, &eZEvS)
+var ss7dy = f("LessThanOrEqual", &pUnit, nil, nil, kT, &es7dy)
+var sa2Ft = f("GreaterThanOrEqual", &pUnit, nil, nil, kT, &ea2Ft)
+var sZ9oz = f("Between", &pUnit, nil, nil, kT, &eZ9oz)
+var sU3gv = s(&iU3gv, &mU3gv, nil, kT, &eU3gv)
+var sACwx = f("key", &iJYpf, nil, nil, ks, &eACwx)
+var s8yYI = f("stringValue", &ichAM, nil, nil, ks, &e8yYI)
+var sXlSW = s(&iXlSW, &mXlSW, nil, kL, &eXlSW)
+var sAx69 = f("member", &iU3gv, &mU3gv, nil, kT, &eAx69)
+var s4mbi = s(&i4mbi, &m4mbi, nil, kT, &e4mbi)
+var sxALO = f("id", &i4PD3, nil, nil, ks, &exALO)
+var sF4gv = f("attributes", &iXlSW, &mXlSW, nil, kL, &eF4gv)
+var sQwkt = s(&iQwkt, &mQwkt, nil, kL, &eQwkt)
+var sY3ea = f("member", &i4mbi, &m4mbi, nil, kT, &eY3ea)
+var sPpLi = s(&iPpLi, &mPpLi, nil, kT, &ePpLi)
+var saz13 = f("id", &i4PD3, nil, nil, ks, &eaz13)
+var srQpT = f("stringValue", &iyGNr, nil, nil, ks, &erQpT)
+var si7vb = s(&ii7vb, &mi7vb, nil, kL, &ei7vb)
+var s8yKM = f("member", &iPpLi, &mPpLi, nil, kT, &e8yKM)
+var sIPmI = s(&iIPmI, &mIPmI, &t3, kT, &eIPmI)
+var sHqmE = f("message", &ilIeI, nil, nil, ks, &eHqmE)
+var sfPvq = s(&ifPvq, &mfPvq, nil, kT, &efPvq)
+var s21sy = f("pipelineId", &i5iNU, nil, nil, ks, &e21sy)
+var s7qEY = f("name", &i5iNU, nil, nil, ks, &e7qEY)
+var sjbQ0 = f("fields", &icJM3, &mcJM3, nil, kL, &ejbQ0)
+var sGxNG = f("description", &i3cUl, nil, nil, ks, &eGxNG)
+var sf2Ah = f("tags", &i0lGB, &m0lGB, nil, kL, &ef2Ah)
+var sZqiS = s(&iZqiS, &mZqiS, nil, kL, &eZqiS)
+var smlrS = f("member", &ifPvq, &mfPvq, nil, kT, &emlrS)
+var spWko = s(&ipWko, &mpWko, nil, kT, &epWko)
+var sEHSB = f("id", &i5iNU, nil, nil, ks, &eEHSB)
+var sB1Xh = f("name", &i5iNU, nil, nil, ks, &eB1Xh)
+var snoXH = s(&inoXH, &mnoXH, nil, kL, &enoXH)
+var s5L4m = f("member", &ipWko, &mpWko, nil, kT, &e5L4m)
+var sOTIK = s(&iOTIK, &mOTIK, &t3, kT, &eOTIK)
+var sQHGz = f("message", &ilIeI, nil, nil, ks, &eQHGz)
+var sgyES = s(&igyES, &mgyES, nil, kT, &egyES)
+var sAuD3 = f("id", &i5iNU, nil, nil, ks, &eAuD3)
+var s1RUi = f("name", &i5iNU, nil, nil, ks, &e1RUi)
+var sMtc2 = f("fields", &icJM3, &mcJM3, nil, kL, &eMtc2)
+var sRAxX = s(&iRAxX, &mRAxX, nil, kL, &eRAxX)
+var s0Phz = f("member", &igyES, &mgyES, nil, kT, &e0Phz)
+var sMlQJ = s(&iMlQJ, &mMlQJ, nil, kM, &eMlQJ)
+var s9LIt = f("key", &i5iNU, nil, nil, ks, &e9LIt)
+var sFRYQ = f("value", &igyES, &mgyES, nil, kT, &eFRYQ)
+var sQimr = s(&iQimr, &mQimr, nil, kT, &eQimr)
+var sxYnb = f("selectors", &iM3E2, &mM3E2, nil, kL, &exYnb)
+var spdmy = s(&ipdmy, &mpdmy, nil, kT, &epdmy)
+var sg6pW = f("fieldName", &i3cUl, nil, nil, ks, &eg6pW)
+var sQmWX = f("operator", &iTQcV, &mTQcV, nil, kT, &eQmWX)
+var sM3E2 = s(&iM3E2, &mM3E2, nil, kL, &eM3E2)
+var sllut = f("member", &ipdmy, &mpdmy, nil, kT, &ellut)
+var s3cUl = s(&i3cUl, nil, nil, ks, &e3cUl)
+var spFSO = s(&ipFSO, &mpFSO, nil, kL, &epFSO)
+var sdH3A = f("member", &i3cUl, nil, nil, ks, &edH3A)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &ij4TH, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iqYzj, nil, nil, ks, &eLq6I)
+var sj4TH = s(&ij4TH, nil, nil, ks, &ej4TH)
+var s0lGB = s(&i0lGB, &m0lGB, nil, kL, &e0lGB)
+var s2mkg = f("member", &i40B7, &m40B7, nil, kT, &e2mkg)
+var sqYzj = s(&iqYzj, nil, nil, ks, &eqYzj)
+var ska78 = s(&ika78, nil, nil, ks, &eka78)
+var s8t0R = s(&i8t0R, &m8t0R, &t3, kT, &e8t0R)
+var sN6Af = f("message", &ilIeI, nil, nil, ks, &eN6Af)
+var sVhgV = s(&iVhgV, &mVhgV, nil, kT, &eVhgV)
+var sX3rI = f("taskId", &ika78, nil, nil, ks, &eX3rI)
+var sT3Wl = f("pipelineId", &i5iNU, nil, nil, ks, &eT3Wl)
+var sCuUg = f("attemptId", &i5iNU, nil, nil, ks, &eCuUg)
+var sfoCW = f("objects", &iMlQJ, &mMlQJ, nil, kM, &efoCW)
+var sBzcd = s(&iBzcd, &mBzcd, nil, ke, &eBzcd)
+var sANFL = f("FINISHED", &pUnit, nil, nil, kT, &eANFL)
+var sZneK = f("FAILED", &pUnit, nil, nil, kT, &eZneK)
+var sJmcV = f("FALSE", &pUnit, nil, nil, kT, &eJmcV)
+var sZrIO = s(&iZrIO, nil, nil, kt, &eZrIO)
+var srU8g = s(&irU8g, &mrU8g, nil, kT, &erU8g)
+var smo6z = f("id", &i5iNU, nil, nil, ks, &emo6z)
+var s68fg = f("errors", &iCilO, &mCilO, nil, kL, &e68fg)
+var sFaBU = s(&iFaBU, &mFaBU, nil, kL, &eFaBU)
+var sR6T5 = f("member", &irU8g, &mrU8g, nil, kT, &eR6T5)
+var sZXk3 = s(&iZXk3, nil, nil, ks, &eZXk3)
+var sCilO = s(&iCilO, &mCilO, nil, kL, &eCilO)
+var sov7y = f("member", &iZXk3, nil, nil, ks, &eov7y)
+var sxi8C = s(&ixi8C, &mxi8C, nil, kT, &exi8C)
+var s3XQm = f("id", &i5iNU, nil, nil, ks, &e3XQm)
+var sORjz = f("warnings", &iCilO, &mCilO, nil, kL, &eORjz)
+var sYA1v = s(&iYA1v, &mYA1v, nil, kL, &eYA1v)
+var slq7X = f("member", &ixi8C, &mxi8C, nil, kT, &elq7X)
+var s46Gu = s(&i46Gu, &m46Gu, nil, kT, &e46Gu)
+var sKuGN = f("pipelineId", &i5iNU, nil, nil, ks, &eKuGN)
+var slIq3 = f("parameterValues", &ii7vb, &mi7vb, nil, kL, &elIq3)
+var s5gYn = f("startTimestamp", &iZrIO, nil, nil, kt, &e5gYn)
+var s8kKH = s(&i8kKH, nil, nil, kT, &e8kKH)
+var soJaL = s(&ioJaL, &moJaL, nil, kT, &eoJaL)
+var sASPR = f("pipelineId", &i5iNU, nil, nil, ks, &eASPR)
+var s3GZ3 = f("tags", &i0lGB, &m0lGB, nil, kL, &e3GZ3)
+var sH4Ro = s(&iH4Ro, nil, nil, kT, &eH4Ro)
+var ssv1B = s(&isv1B, &msv1B, nil, kT, &esv1B)
+var sPAvH = f("name", &i5iNU, nil, nil, ks, &ePAvH)
+var s8Dqk = f("uniqueId", &i5iNU, nil, nil, ks, &e8Dqk)
+var sTiPt = f("description", &i3cUl, nil, nil, ks, &eTiPt)
+var snFAu = f("tags", &i0lGB, &m0lGB, nil, kL, &enFAu)
+var sy50H = s(&iy50H, &my50H, nil, kT, &ey50H)
+var s9SMN = f("pipelineId", &i5iNU, nil, nil, ks, &e9SMN)
+var sSCHU = s(&iSCHU, &mSCHU, nil, kT, &eSCHU)
+var sl1ad = f("pipelineId", &i5iNU, nil, nil, ks, &el1ad)
+var s8cky = f("cancelActive", &iL7i4, nil, nil, kz, &e8cky)
+var sRzGK = s(&iRzGK, nil, nil, kT, &eRzGK)
+var svyRD = s(&ivyRD, &mvyRD, nil, kT, &evyRD)
+var sSC2U = f("pipelineId", &i5iNU, nil, nil, ks, &eSC2U)
+var sf7HW = s(&if7HW, &mf7HW, nil, kT, &ef7HW)
+var sgQSW = f("pipelineId", &i5iNU, nil, nil, ks, &egQSW)
+var sZS0l = f("objectIds", &is1Ba, &ms1Ba, nil, kL, &eZS0l)
+var skuS2 = f("evaluateExpressions", &ir1Gn, nil, nil, kz, &ekuS2)
+var s7UeX = f("marker", &i3cUl, nil, nil, ks, &e7UeX)
+var sksdm = s(&iksdm, &mksdm, nil, kT, &eksdm)
+var sdIig = f("pipelineObjects", &iRAxX, &mRAxX, nil, kL, &edIig)
+var sImyR = f("marker", &i3cUl, nil, nil, ks, &eImyR)
+var scrXv = f("hasMoreResults", &ir1Gn, nil, nil, kz, &ecrXv)
+var sySJ2 = s(&iySJ2, &mySJ2, nil, kT, &eySJ2)
+var seOKN = f("pipelineIds", &is1Ba, &ms1Ba, nil, kL, &eeOKN)
+var sOyuP = s(&iOyuP, &mOyuP, nil, kT, &eOyuP)
+var s5IDp = f("pipelineDescriptionList", &iZqiS, &mZqiS, nil, kL, &e5IDp)
+var ssZsY = s(&isZsY, &msZsY, nil, kT, &esZsY)
+var syx9t = f("pipelineId", &i5iNU, nil, nil, ks, &eyx9t)
+var seEtS = f("objectId", &i5iNU, nil, nil, ks, &eeEtS)
+var s2nnO = f("expression", &iUM5T, nil, nil, ks, &e2nnO)
+var slZpT = s(&ilZpT, &mlZpT, nil, kT, &elZpT)
+var su1pR = f("evaluatedExpression", &iUM5T, nil, nil, ks, &eu1pR)
+var sUcRx = s(&iUcRx, &mUcRx, nil, kT, &eUcRx)
+var szM9N = f("pipelineId", &i5iNU, nil, nil, ks, &ezM9N)
+var sZ37m = f("version", &i3cUl, nil, nil, ks, &eZ37m)
+var sG9hZ = s(&iG9hZ, &mG9hZ, nil, kT, &eG9hZ)
+var sb7r4 = f("pipelineObjects", &iRAxX, &mRAxX, nil, kL, &eb7r4)
+var sHVPR = f("parameterObjects", &iQwkt, &mQwkt, nil, kL, &eHVPR)
+var sqj48 = f("parameterValues", &ii7vb, &mi7vb, nil, kL, &eqj48)
+var soqAa = s(&ioqAa, &moqAa, nil, kT, &eoqAa)
+var sg9m6 = f("marker", &i3cUl, nil, nil, ks, &eg9m6)
+var silBg = s(&iilBg, &milBg, nil, kT, &eilBg)
+var snem4 = f("pipelineIdList", &inoXH, &mnoXH, nil, kL, &enem4)
+var sMGYX = f("marker", &i3cUl, nil, nil, ks, &eMGYX)
+var sDRNL = f("hasMoreResults", &ir1Gn, nil, nil, kz, &eDRNL)
+var sEken = s(&iEken, &mEken, nil, kT, &eEken)
+var s84pC = f("workerGroup", &i3cUl, nil, nil, ks, &e84pC)
+var sOePG = f("hostname", &i5iNU, nil, nil, ks, &eOePG)
+var sLmu1 = f("instanceIdentity", &iLrNm, &mLrNm, nil, kT, &eLmu1)
+var smtpM = s(&imtpM, &mmtpM, nil, kT, &emtpM)
+var sR0q3 = f("taskObject", &iVhgV, &mVhgV, nil, kT, &eR0q3)
+var sxLI7 = s(&ixLI7, &mxLI7, nil, kT, &exLI7)
+var ssmDh = f("pipelineId", &i5iNU, nil, nil, ks, &esmDh)
+var s4LNJ = f("pipelineObjects", &iRAxX, &mRAxX, nil, kL, &e4LNJ)
+var sNGCI = f("parameterObjects", &iQwkt, &mQwkt, nil, kL, &eNGCI)
+var s07XC = f("parameterValues", &ii7vb, &mi7vb, nil, kL, &e07XC)
+var sNcCy = s(&iNcCy, &mNcCy, nil, kT, &eNcCy)
+var sAGEO = f("validationErrors", &iFaBU, &mFaBU, nil, kL, &eAGEO)
+var sdbh6 = f("validationWarnings", &iYA1v, &mYA1v, nil, kL, &edbh6)
+var s0sw8 = f("errored", &ir1Gn, nil, nil, kz, &e0sw8)
+var saFUx = s(&iaFUx, &maFUx, nil, kT, &eaFUx)
+var s6nMv = f("pipelineId", &i5iNU, nil, nil, ks, &e6nMv)
+var sCQo6 = f("query", &iQimr, &mQimr, nil, kT, &eCQo6)
+var s3gNJ = f("sphere", &i3cUl, nil, nil, ks, &e3gNJ)
+var smeQH = f("marker", &i3cUl, nil, nil, ks, &emeQH)
+var smOXx = f("limit", &ijzRY, nil, nil, ki, &emOXx)
+var s6mwB = s(&i6mwB, &m6mwB, nil, kT, &e6mwB)
+var sJG6j = f("ids", &is1Ba, &ms1Ba, nil, kL, &eJG6j)
+var swOcM = f("marker", &i3cUl, nil, nil, ks, &ewOcM)
+var s71He = f("hasMoreResults", &ir1Gn, nil, nil, kz, &e71He)
+var sN8Ok = s(&iN8Ok, &mN8Ok, nil, kT, &eN8Ok)
+var swUXs = f("pipelineId", &i5iNU, nil, nil, ks, &ewUXs)
+var sAXir = f("tagKeys", &ipFSO, &mpFSO, nil, kL, &eAXir)
+var sYDWz = s(&iYDWz, nil, nil, kT, &eYDWz)
+var scyxt = s(&icyxt, &mcyxt, nil, kT, &ecyxt)
+var sgIR9 = f("taskId", &ika78, nil, nil, ks, &egIR9)
+var sVYY3 = f("fields", &icJM3, &mcJM3, nil, kL, &eVYY3)
+var sLrcU = s(&iLrcU, &mLrcU, nil, kT, &eLrcU)
+var sQu4w = f("canceled", &ir1Gn, nil, nil, kz, &eQu4w)
+var sUIL2 = s(&iUIL2, &mUIL2, nil, kT, &eUIL2)
+var sSFQi = f("taskrunnerId", &i5iNU, nil, nil, ks, &eSFQi)
+var slc9f = f("workerGroup", &i3cUl, nil, nil, ks, &elc9f)
+var smZjI = f("hostname", &i5iNU, nil, nil, ks, &emZjI)
+var sFIBw = s(&iFIBw, &mFIBw, nil, kT, &eFIBw)
+var slhAd = f("terminate", &ir1Gn, nil, nil, kz, &elhAd)
+var sn3DR = s(&in3DR, &mn3DR, nil, kT, &en3DR)
+var s8u53 = f("pipelineId", &i5iNU, nil, nil, ks, &e8u53)
+var saqaK = f("objectIds", &is1Ba, &ms1Ba, nil, kL, &eaqaK)
+var srRxr = f("status", &i3cUl, nil, nil, ks, &erRxr)
+var s5VWb = s(&i5VWb, &m5VWb, nil, kT, &e5VWb)
+var s7bUc = f("taskId", &ika78, nil, nil, ks, &e7bUc)
+var s6rpB = f("taskStatus", &iBzcd, &mBzcd, nil, ke, &e6rpB)
+var sosY2 = f("errorId", &i3cUl, nil, nil, ks, &eosY2)
+var sgmIT = f("errorMessage", &ilIeI, nil, nil, ks, &egmIT)
+var srxOi = f("errorStackTrace", &i3cUl, nil, nil, ks, &erxOi)
+var sv9XJ = s(&iv9XJ, nil, nil, kT, &ev9XJ)
+var sPxIs = s(&iPxIs, &mPxIs, nil, kT, &ePxIs)
+var sbmAQ = f("pipelineId", &i5iNU, nil, nil, ks, &ebmAQ)
+var sGF2z = f("pipelineObjects", &iRAxX, &mRAxX, nil, kL, &eGF2z)
+var saixM = f("parameterObjects", &iQwkt, &mQwkt, nil, kL, &eaixM)
+var s5TZ9 = f("parameterValues", &ii7vb, &mi7vb, nil, kL, &e5TZ9)
+var stZJl = s(&itZJl, &mtZJl, nil, kT, &etZJl)
+var selKt = f("validationErrors", &iFaBU, &mFaBU, nil, kL, &eelKt)
+var syMhr = f("validationWarnings", &iYA1v, &mYA1v, nil, kL, &eyMhr)
+var sYX9V = f("errored", &ir1Gn, nil, nil, kz, &eYX9V)
+
+var ActivatePipeline = &sKew0
+
+var AddTags = &sJ5jq
+
+var CreatePipeline = &sGjwf
+
+var DeactivatePipeline = &sNfit
+
+var DeletePipeline = &snsuX
+
+var DescribeObjects = &sa5Eb
+
+var DescribePipelines = &sORGz
+
+var EvaluateExpression = &sIEag
+
+var GetPipelineDefinition = &sI3tU
+
+var ListPipelines = &sNnQx
+
+var PollForTask = &sw7D8
+
+var PutPipelineDefinition = &s9trI
+
+var QueryObjects = &s5LSF
+
+var RemoveTags = &sFwM0
+
+var ReportTaskProgress = &s3EWi
+
+var ReportTaskRunnerHeartbeat = &sLsVi
+
+var SetStatus = &sADI3
+
+var SetTaskStatus = &sTNOM
+
+var ValidatePipelineDefinition = &srF2B
+
+var _DataPipeline = &swe6A
+
+var _attributeNameString = &sJYpf
+
+var _attributeValueString = &schAM
+
+var _boolean = &sr1Gn
+
+var _cancelActive = &sL7i4
+
+var _errorMessage = &slIeI
+
+var Field = &sJTOD
+var Field_key = &sg31N
+var Field_stringValue = &sL6Mi
+var Field_refValue = &sc845
+
+var _fieldList = &scJM3
+var _fieldList_member = &s9UEW
+
+var _fieldNameString = &s4PD3
+
+var _fieldStringValue = &syGNr
+
+var _id = &s5iNU
+
+var _idList = &ss1Ba
+var _idList_member = &sTJWG
+
+var InstanceIdentity = &sLrNm
+var InstanceIdentity_document = &sW0M7
+var InstanceIdentity_signature = &sVhEE
+
+var _int = &sjzRY
+
+var InternalServiceError = &sZjCX
+var InternalServiceError_message = &sDnXX
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_message = &sqwdQ
+
+var _longString = &sUM5T
+
+var Operator = &sTQcV
+var Operator_type = &sPhab
+var Operator_values = &sszLf
+
+var OperatorType = &sABMa
+var OperatorType_Equal = &sn2th
+var OperatorType_ReferenceEqual = &sZEvS
+var OperatorType_LessThanOrEqual = &ss7dy
+var OperatorType_GreaterThanOrEqual = &sa2Ft
+var OperatorType_Between = &sZ9oz
+
+var ParameterAttribute = &sU3gv
+var ParameterAttribute_key = &sACwx
+var ParameterAttribute_stringValue = &s8yYI
+
+var _ParameterAttributeList = &sXlSW
+var _ParameterAttributeList_member = &sAx69
+
+var ParameterObject = &s4mbi
+var ParameterObject_id = &sxALO
+var ParameterObject_attributes = &sF4gv
+
+var _ParameterObjectList = &sQwkt
+var _ParameterObjectList_member = &sY3ea
+
+var ParameterValue = &sPpLi
+var ParameterValue_id = &saz13
+var ParameterValue_stringValue = &srQpT
+
+var _ParameterValueList = &si7vb
+var _ParameterValueList_member = &s8yKM
+
+var PipelineDeletedException = &sIPmI
+var PipelineDeletedException_message = &sHqmE
+
+var PipelineDescription = &sfPvq
+var PipelineDescription_pipelineId = &s21sy
+var PipelineDescription_name = &s7qEY
+var PipelineDescription_fields = &sjbQ0
+var PipelineDescription_description = &sGxNG
+var PipelineDescription_tags = &sf2Ah
+
+var _PipelineDescriptionList = &sZqiS
+var _PipelineDescriptionList_member = &smlrS
+
+var PipelineIdName = &spWko
+var PipelineIdName_id = &sEHSB
+var PipelineIdName_name = &sB1Xh
+
+var _pipelineList = &snoXH
+var _pipelineList_member = &s5L4m
+
+var PipelineNotFoundException = &sOTIK
+var PipelineNotFoundException_message = &sQHGz
+
+var PipelineObject = &sgyES
+var PipelineObject_id = &sAuD3
+var PipelineObject_name = &s1RUi
+var PipelineObject_fields = &sMtc2
+
+var _PipelineObjectList = &sRAxX
+var _PipelineObjectList_member = &s0Phz
+
+var _PipelineObjectMap = &sMlQJ
+var _PipelineObjectMap_key = &s9LIt
+var _PipelineObjectMap_value = &sFRYQ
+
+var Query = &sQimr
+var Query_selectors = &sxYnb
+
+var Selector = &spdmy
+var Selector_fieldName = &sg6pW
+var Selector_operator = &sQmWX
+
+var _SelectorList = &sM3E2
+var _SelectorList_member = &sllut
+
+var _string = &s3cUl
+
+var _stringList = &spFSO
+var _stringList_member = &sdH3A
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _tagKey = &sj4TH
+
+var _tagList = &s0lGB
+var _tagList_member = &s2mkg
+
+var _tagValue = &sqYzj
+
+var _taskId = &ska78
+
+var TaskNotFoundException = &s8t0R
+var TaskNotFoundException_message = &sN6Af
+
+var TaskObject = &sVhgV
+var TaskObject_taskId = &sX3rI
+var TaskObject_pipelineId = &sT3Wl
+var TaskObject_attemptId = &sCuUg
+var TaskObject_objects = &sfoCW
+
+var TaskStatus = &sBzcd
+var TaskStatus_FINISHED = &sANFL
+var TaskStatus_FAILED = &sZneK
+var TaskStatus_FALSE = &sJmcV
+
+var _timestamp = &sZrIO
+
+var ValidationError = &srU8g
+var ValidationError_id = &smo6z
+var ValidationError_errors = &s68fg
+
+var _ValidationErrors = &sFaBU
+var _ValidationErrors_member = &sR6T5
+
+var _validationMessage = &sZXk3
+
+var _validationMessages = &sCilO
+var _validationMessages_member = &sov7y
+
+var ValidationWarning = &sxi8C
+var ValidationWarning_id = &s3XQm
+var ValidationWarning_warnings = &sORjz
+
+var _ValidationWarnings = &sYA1v
+var _ValidationWarnings_member = &slq7X
+
+var ActivatePipelineInput = &s46Gu
+var ActivatePipelineInput_pipelineId = &sKuGN
+var ActivatePipelineInput_parameterValues = &slIq3
+var ActivatePipelineInput_startTimestamp = &s5gYn
+
+var ActivatePipelineOutput = &s8kKH
+
+var AddTagsInput = &soJaL
+var AddTagsInput_pipelineId = &sASPR
+var AddTagsInput_tags = &s3GZ3
+
+var AddTagsOutput = &sH4Ro
+
+var CreatePipelineInput = &ssv1B
+var CreatePipelineInput_name = &sPAvH
+var CreatePipelineInput_uniqueId = &s8Dqk
+var CreatePipelineInput_description = &sTiPt
+var CreatePipelineInput_tags = &snFAu
+
+var CreatePipelineOutput = &sy50H
+var CreatePipelineOutput_pipelineId = &s9SMN
+
+var DeactivatePipelineInput = &sSCHU
+var DeactivatePipelineInput_pipelineId = &sl1ad
+var DeactivatePipelineInput_cancelActive = &s8cky
+
+var DeactivatePipelineOutput = &sRzGK
+
+var DeletePipelineInput = &svyRD
+var DeletePipelineInput_pipelineId = &sSC2U
+
+var DescribeObjectsInput = &sf7HW
+var DescribeObjectsInput_pipelineId = &sgQSW
+var DescribeObjectsInput_objectIds = &sZS0l
+var DescribeObjectsInput_evaluateExpressions = &skuS2
+var DescribeObjectsInput_marker = &s7UeX
+
+var DescribeObjectsOutput = &sksdm
+var DescribeObjectsOutput_pipelineObjects = &sdIig
+var DescribeObjectsOutput_marker = &sImyR
+var DescribeObjectsOutput_hasMoreResults = &scrXv
+
+var DescribePipelinesInput = &sySJ2
+var DescribePipelinesInput_pipelineIds = &seOKN
+
+var DescribePipelinesOutput = &sOyuP
+var DescribePipelinesOutput_pipelineDescriptionList = &s5IDp
+
+var EvaluateExpressionInput = &ssZsY
+var EvaluateExpressionInput_pipelineId = &syx9t
+var EvaluateExpressionInput_objectId = &seEtS
+var EvaluateExpressionInput_expression = &s2nnO
+
+var EvaluateExpressionOutput = &slZpT
+var EvaluateExpressionOutput_evaluatedExpression = &su1pR
+
+var GetPipelineDefinitionInput = &sUcRx
+var GetPipelineDefinitionInput_pipelineId = &szM9N
+var GetPipelineDefinitionInput_version = &sZ37m
+
+var GetPipelineDefinitionOutput = &sG9hZ
+var GetPipelineDefinitionOutput_pipelineObjects = &sb7r4
+var GetPipelineDefinitionOutput_parameterObjects = &sHVPR
+var GetPipelineDefinitionOutput_parameterValues = &sqj48
+
+var ListPipelinesInput = &soqAa
+var ListPipelinesInput_marker = &sg9m6
+
+var ListPipelinesOutput = &silBg
+var ListPipelinesOutput_pipelineIdList = &snem4
+var ListPipelinesOutput_marker = &sMGYX
+var ListPipelinesOutput_hasMoreResults = &sDRNL
+
+var PollForTaskInput = &sEken
+var PollForTaskInput_workerGroup = &s84pC
+var PollForTaskInput_hostname = &sOePG
+var PollForTaskInput_instanceIdentity = &sLmu1
+
+var PollForTaskOutput = &smtpM
+var PollForTaskOutput_taskObject = &sR0q3
+
+var PutPipelineDefinitionInput = &sxLI7
+var PutPipelineDefinitionInput_pipelineId = &ssmDh
+var PutPipelineDefinitionInput_pipelineObjects = &s4LNJ
+var PutPipelineDefinitionInput_parameterObjects = &sNGCI
+var PutPipelineDefinitionInput_parameterValues = &s07XC
+
+var PutPipelineDefinitionOutput = &sNcCy
+var PutPipelineDefinitionOutput_validationErrors = &sAGEO
+var PutPipelineDefinitionOutput_validationWarnings = &sdbh6
+var PutPipelineDefinitionOutput_errored = &s0sw8
+
+var QueryObjectsInput = &saFUx
+var QueryObjectsInput_pipelineId = &s6nMv
+var QueryObjectsInput_query = &sCQo6
+var QueryObjectsInput_sphere = &s3gNJ
+var QueryObjectsInput_marker = &smeQH
+var QueryObjectsInput_limit = &smOXx
+
+var QueryObjectsOutput = &s6mwB
+var QueryObjectsOutput_ids = &sJG6j
+var QueryObjectsOutput_marker = &swOcM
+var QueryObjectsOutput_hasMoreResults = &s71He
+
+var RemoveTagsInput = &sN8Ok
+var RemoveTagsInput_pipelineId = &swUXs
+var RemoveTagsInput_tagKeys = &sAXir
+
+var RemoveTagsOutput = &sYDWz
+
+var ReportTaskProgressInput = &scyxt
+var ReportTaskProgressInput_taskId = &sgIR9
+var ReportTaskProgressInput_fields = &sVYY3
+
+var ReportTaskProgressOutput = &sLrcU
+var ReportTaskProgressOutput_canceled = &sQu4w
+
+var ReportTaskRunnerHeartbeatInput = &sUIL2
+var ReportTaskRunnerHeartbeatInput_taskrunnerId = &sSFQi
+var ReportTaskRunnerHeartbeatInput_workerGroup = &slc9f
+var ReportTaskRunnerHeartbeatInput_hostname = &smZjI
+
+var ReportTaskRunnerHeartbeatOutput = &sFIBw
+var ReportTaskRunnerHeartbeatOutput_terminate = &slhAd
+
+var SetStatusInput = &sn3DR
+var SetStatusInput_pipelineId = &s8u53
+var SetStatusInput_objectIds = &saqaK
+var SetStatusInput_status = &srRxr
+
+var SetTaskStatusInput = &s5VWb
+var SetTaskStatusInput_taskId = &s7bUc
+var SetTaskStatusInput_taskStatus = &s6rpB
+var SetTaskStatusInput_errorId = &sosY2
+var SetTaskStatusInput_errorMessage = &sgmIT
+var SetTaskStatusInput_errorStackTrace = &srxOi
+
+var SetTaskStatusOutput = &sv9XJ
+
+var ValidatePipelineDefinitionInput = &sPxIs
+var ValidatePipelineDefinitionInput_pipelineId = &sbmAQ
+var ValidatePipelineDefinitionInput_pipelineObjects = &sGF2z
+var ValidatePipelineDefinitionInput_parameterObjects = &saixM
+var ValidatePipelineDefinitionInput_parameterValues = &s5TZ9
+
+var ValidatePipelineDefinitionOutput = &stZJl
+var ValidatePipelineDefinitionOutput_validationErrors = &selKt
+var ValidatePipelineDefinitionOutput_validationWarnings = &syMhr
+var ValidatePipelineDefinitionOutput_errored = &sYX9V
+
+var DataPipeline = &smithy.ServiceSchema{Schema: &swe6A, Version: "2012-10-29"}

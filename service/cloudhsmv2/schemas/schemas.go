@@ -7,1185 +7,1043 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCopyBackupToRegion                             smithy.SchemaExtensions
-	eCreateCluster                                  smithy.SchemaExtensions
-	eCreateHsm                                      smithy.SchemaExtensions
-	eDeleteBackup                                   smithy.SchemaExtensions
-	eDeleteCluster                                  smithy.SchemaExtensions
-	eDeleteHsm                                      smithy.SchemaExtensions
-	eDeleteResourcePolicy                           smithy.SchemaExtensions
-	eDescribeBackups                                smithy.SchemaExtensions
-	eDescribeClusters                               smithy.SchemaExtensions
-	eGetResourcePolicy                              smithy.SchemaExtensions
-	eInitializeCluster                              smithy.SchemaExtensions
-	eListTags                                       smithy.SchemaExtensions
-	eModifyBackupAttributes                         smithy.SchemaExtensions
-	eModifyCluster                                  smithy.SchemaExtensions
-	ePutResourcePolicy                              smithy.SchemaExtensions
-	eRestoreBackup                                  smithy.SchemaExtensions
-	eTagResource                                    smithy.SchemaExtensions
-	eUntagResource                                  smithy.SchemaExtensions
-	e_BaldrApiService                               smithy.SchemaExtensions
-	eBackup                                         smithy.SchemaExtensions
-	eBackup_BackupId                                smithy.SchemaExtensions
-	eBackup_BackupArn                               smithy.SchemaExtensions
-	eBackup_BackupState                             smithy.SchemaExtensions
-	eBackup_ClusterId                               smithy.SchemaExtensions
-	eBackup_CreateTimestamp                         smithy.SchemaExtensions
-	eBackup_CopyTimestamp                           smithy.SchemaExtensions
-	eBackup_NeverExpires                            smithy.SchemaExtensions
-	eBackup_SourceRegion                            smithy.SchemaExtensions
-	eBackup_SourceBackup                            smithy.SchemaExtensions
-	eBackup_SourceCluster                           smithy.SchemaExtensions
-	eBackup_DeleteTimestamp                         smithy.SchemaExtensions
-	eBackup_TagList                                 smithy.SchemaExtensions
-	eBackup_HsmType                                 smithy.SchemaExtensions
-	eBackup_Mode                                    smithy.SchemaExtensions
-	e_BackupArn                                     smithy.SchemaExtensions
-	e_BackupId                                      smithy.SchemaExtensions
-	eBackupPolicy                                   smithy.SchemaExtensions
-	eBackupPolicy_DEFAULT                           smithy.SchemaExtensions
-	eBackupRetentionPolicy                          smithy.SchemaExtensions
-	eBackupRetentionPolicy_Type                     smithy.SchemaExtensions
-	eBackupRetentionPolicy_Value                    smithy.SchemaExtensions
-	eBackupRetentionType                            smithy.SchemaExtensions
-	eBackupRetentionType_DAYS                       smithy.SchemaExtensions
-	e_BackupRetentionValue                          smithy.SchemaExtensions
-	e_Backups                                       smithy.SchemaExtensions
-	e_Backups_member                                smithy.SchemaExtensions
-	e_BackupsMaxSize                                smithy.SchemaExtensions
-	eBackupState                                    smithy.SchemaExtensions
-	eBackupState_CREATE_IN_PROGRESS                 smithy.SchemaExtensions
-	eBackupState_READY                              smithy.SchemaExtensions
-	eBackupState_DELETED                            smithy.SchemaExtensions
-	eBackupState_PENDING_DELETION                   smithy.SchemaExtensions
-	e_Boolean                                       smithy.SchemaExtensions
-	e_Cert                                          smithy.SchemaExtensions
-	eCertificates                                   smithy.SchemaExtensions
-	eCertificates_ClusterCsr                        smithy.SchemaExtensions
-	eCertificates_HsmCertificate                    smithy.SchemaExtensions
-	eCertificates_AwsHardwareCertificate            smithy.SchemaExtensions
-	eCertificates_ManufacturerHardwareCertificate   smithy.SchemaExtensions
-	eCertificates_ClusterCertificate                smithy.SchemaExtensions
-	eCloudHsmAccessDeniedException                  smithy.SchemaExtensions
-	eCloudHsmAccessDeniedException_Message          smithy.SchemaExtensions
-	e_CloudHsmArn                                   smithy.SchemaExtensions
-	eCloudHsmInternalFailureException               smithy.SchemaExtensions
-	eCloudHsmInternalFailureException_Message       smithy.SchemaExtensions
-	eCloudHsmInvalidRequestException                smithy.SchemaExtensions
-	eCloudHsmInvalidRequestException_Message        smithy.SchemaExtensions
-	eCloudHsmResourceLimitExceededException         smithy.SchemaExtensions
-	eCloudHsmResourceLimitExceededException_Message smithy.SchemaExtensions
-	eCloudHsmResourceNotFoundException              smithy.SchemaExtensions
-	eCloudHsmResourceNotFoundException_Message      smithy.SchemaExtensions
-	eCloudHsmServiceException                       smithy.SchemaExtensions
-	eCloudHsmServiceException_Message               smithy.SchemaExtensions
-	eCloudHsmTagException                           smithy.SchemaExtensions
-	eCloudHsmTagException_Message                   smithy.SchemaExtensions
-	eCluster                                        smithy.SchemaExtensions
-	eCluster_BackupPolicy                           smithy.SchemaExtensions
-	eCluster_BackupRetentionPolicy                  smithy.SchemaExtensions
-	eCluster_ClusterId                              smithy.SchemaExtensions
-	eCluster_CreateTimestamp                        smithy.SchemaExtensions
-	eCluster_Hsms                                   smithy.SchemaExtensions
-	eCluster_HsmType                                smithy.SchemaExtensions
-	eCluster_HsmTypeRollbackExpiration              smithy.SchemaExtensions
-	eCluster_PreCoPassword                          smithy.SchemaExtensions
-	eCluster_SecurityGroup                          smithy.SchemaExtensions
-	eCluster_SourceBackupId                         smithy.SchemaExtensions
-	eCluster_State                                  smithy.SchemaExtensions
-	eCluster_StateMessage                           smithy.SchemaExtensions
-	eCluster_SubnetMapping                          smithy.SchemaExtensions
-	eCluster_VpcId                                  smithy.SchemaExtensions
-	eCluster_NetworkType                            smithy.SchemaExtensions
-	eCluster_Certificates                           smithy.SchemaExtensions
-	eCluster_TagList                                smithy.SchemaExtensions
-	eCluster_Mode                                   smithy.SchemaExtensions
-	e_ClusterId                                     smithy.SchemaExtensions
-	eClusterMode                                    smithy.SchemaExtensions
-	eClusterMode_FIPS                               smithy.SchemaExtensions
-	eClusterMode_NON_FIPS                           smithy.SchemaExtensions
-	e_Clusters                                      smithy.SchemaExtensions
-	e_Clusters_member                               smithy.SchemaExtensions
-	e_ClustersMaxSize                               smithy.SchemaExtensions
-	eClusterState                                   smithy.SchemaExtensions
-	eClusterState_CREATE_IN_PROGRESS                smithy.SchemaExtensions
-	eClusterState_UNINITIALIZED                     smithy.SchemaExtensions
-	eClusterState_INITIALIZE_IN_PROGRESS            smithy.SchemaExtensions
-	eClusterState_INITIALIZED                       smithy.SchemaExtensions
-	eClusterState_ACTIVE                            smithy.SchemaExtensions
-	eClusterState_UPDATE_IN_PROGRESS                smithy.SchemaExtensions
-	eClusterState_MODIFY_IN_PROGRESS                smithy.SchemaExtensions
-	eClusterState_ROLLBACK_IN_PROGRESS              smithy.SchemaExtensions
-	eClusterState_PENDING_ROLLBACK                  smithy.SchemaExtensions
-	eClusterState_DELETE_IN_PROGRESS                smithy.SchemaExtensions
-	eClusterState_DELETED                           smithy.SchemaExtensions
-	eClusterState_DEGRADED                          smithy.SchemaExtensions
-	eDestinationBackup                              smithy.SchemaExtensions
-	eDestinationBackup_CreateTimestamp              smithy.SchemaExtensions
-	eDestinationBackup_SourceRegion                 smithy.SchemaExtensions
-	eDestinationBackup_SourceBackup                 smithy.SchemaExtensions
-	eDestinationBackup_SourceCluster                smithy.SchemaExtensions
-	e_EniId                                         smithy.SchemaExtensions
-	e_errorMessage                                  smithy.SchemaExtensions
-	e_ExternalAz                                    smithy.SchemaExtensions
-	e_ExternalSubnetMapping                         smithy.SchemaExtensions
-	e_ExternalSubnetMapping_key                     smithy.SchemaExtensions
-	e_ExternalSubnetMapping_value                   smithy.SchemaExtensions
-	e_Field                                         smithy.SchemaExtensions
-	e_Filters                                       smithy.SchemaExtensions
-	e_Filters_key                                   smithy.SchemaExtensions
-	e_Filters_value                                 smithy.SchemaExtensions
-	eHsm                                            smithy.SchemaExtensions
-	eHsm_AvailabilityZone                           smithy.SchemaExtensions
-	eHsm_ClusterId                                  smithy.SchemaExtensions
-	eHsm_SubnetId                                   smithy.SchemaExtensions
-	eHsm_EniId                                      smithy.SchemaExtensions
-	eHsm_EniIp                                      smithy.SchemaExtensions
-	eHsm_EniIpV6                                    smithy.SchemaExtensions
-	eHsm_HsmId                                      smithy.SchemaExtensions
-	eHsm_HsmType                                    smithy.SchemaExtensions
-	eHsm_State                                      smithy.SchemaExtensions
-	eHsm_StateMessage                               smithy.SchemaExtensions
-	e_HsmId                                         smithy.SchemaExtensions
-	e_Hsms                                          smithy.SchemaExtensions
-	e_Hsms_member                                   smithy.SchemaExtensions
-	eHsmState                                       smithy.SchemaExtensions
-	eHsmState_CREATE_IN_PROGRESS                    smithy.SchemaExtensions
-	eHsmState_ACTIVE                                smithy.SchemaExtensions
-	eHsmState_DEGRADED                              smithy.SchemaExtensions
-	eHsmState_DELETE_IN_PROGRESS                    smithy.SchemaExtensions
-	eHsmState_DELETED                               smithy.SchemaExtensions
-	e_HsmType                                       smithy.SchemaExtensions
-	e_IpAddress                                     smithy.SchemaExtensions
-	e_IpV6Address                                   smithy.SchemaExtensions
-	e_MaxSize                                       smithy.SchemaExtensions
-	eNetworkType                                    smithy.SchemaExtensions
-	eNetworkType_IPV4                               smithy.SchemaExtensions
-	eNetworkType_DUALSTACK                          smithy.SchemaExtensions
-	e_NextToken                                     smithy.SchemaExtensions
-	e_PreCoPassword                                 smithy.SchemaExtensions
-	e_Region                                        smithy.SchemaExtensions
-	e_ResourceId                                    smithy.SchemaExtensions
-	e_ResourcePolicy                                smithy.SchemaExtensions
-	e_SecurityGroup                                 smithy.SchemaExtensions
-	e_StateMessage                                  smithy.SchemaExtensions
-	e_String                                        smithy.SchemaExtensions
-	e_Strings                                       smithy.SchemaExtensions
-	e_Strings_member                                smithy.SchemaExtensions
-	e_SubnetId                                      smithy.SchemaExtensions
-	e_SubnetIds                                     smithy.SchemaExtensions
-	e_SubnetIds_member                              smithy.SchemaExtensions
-	eTag                                            smithy.SchemaExtensions
-	eTag_Key                                        smithy.SchemaExtensions
-	eTag_Value                                      smithy.SchemaExtensions
-	e_TagKey                                        smithy.SchemaExtensions
-	e_TagKeyList                                    smithy.SchemaExtensions
-	e_TagKeyList_member                             smithy.SchemaExtensions
-	e_TagList                                       smithy.SchemaExtensions
-	e_TagList_member                                smithy.SchemaExtensions
-	e_TagValue                                      smithy.SchemaExtensions
-	e_Timestamp                                     smithy.SchemaExtensions
-	e_VpcId                                         smithy.SchemaExtensions
-	eCopyBackupToRegionRequest                      smithy.SchemaExtensions
-	eCopyBackupToRegionRequest_DestinationRegion    smithy.SchemaExtensions
-	eCopyBackupToRegionRequest_BackupId             smithy.SchemaExtensions
-	eCopyBackupToRegionRequest_TagList              smithy.SchemaExtensions
-	eCopyBackupToRegionResponse                     smithy.SchemaExtensions
-	eCopyBackupToRegionResponse_DestinationBackup   smithy.SchemaExtensions
-	eCreateClusterRequest                           smithy.SchemaExtensions
-	eCreateClusterRequest_BackupRetentionPolicy     smithy.SchemaExtensions
-	eCreateClusterRequest_HsmType                   smithy.SchemaExtensions
-	eCreateClusterRequest_SourceBackupId            smithy.SchemaExtensions
-	eCreateClusterRequest_SubnetIds                 smithy.SchemaExtensions
-	eCreateClusterRequest_NetworkType               smithy.SchemaExtensions
-	eCreateClusterRequest_TagList                   smithy.SchemaExtensions
-	eCreateClusterRequest_Mode                      smithy.SchemaExtensions
-	eCreateClusterResponse                          smithy.SchemaExtensions
-	eCreateClusterResponse_Cluster                  smithy.SchemaExtensions
-	eCreateHsmRequest                               smithy.SchemaExtensions
-	eCreateHsmRequest_ClusterId                     smithy.SchemaExtensions
-	eCreateHsmRequest_AvailabilityZone              smithy.SchemaExtensions
-	eCreateHsmRequest_IpAddress                     smithy.SchemaExtensions
-	eCreateHsmResponse                              smithy.SchemaExtensions
-	eCreateHsmResponse_Hsm                          smithy.SchemaExtensions
-	eDeleteBackupRequest                            smithy.SchemaExtensions
-	eDeleteBackupRequest_BackupId                   smithy.SchemaExtensions
-	eDeleteBackupResponse                           smithy.SchemaExtensions
-	eDeleteBackupResponse_Backup                    smithy.SchemaExtensions
-	eDeleteClusterRequest                           smithy.SchemaExtensions
-	eDeleteClusterRequest_ClusterId                 smithy.SchemaExtensions
-	eDeleteClusterResponse                          smithy.SchemaExtensions
-	eDeleteClusterResponse_Cluster                  smithy.SchemaExtensions
-	eDeleteHsmRequest                               smithy.SchemaExtensions
-	eDeleteHsmRequest_ClusterId                     smithy.SchemaExtensions
-	eDeleteHsmRequest_HsmId                         smithy.SchemaExtensions
-	eDeleteHsmRequest_EniId                         smithy.SchemaExtensions
-	eDeleteHsmRequest_EniIp                         smithy.SchemaExtensions
-	eDeleteHsmResponse                              smithy.SchemaExtensions
-	eDeleteHsmResponse_HsmId                        smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest                    smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_ResourceArn        smithy.SchemaExtensions
-	eDeleteResourcePolicyResponse                   smithy.SchemaExtensions
-	eDeleteResourcePolicyResponse_ResourceArn       smithy.SchemaExtensions
-	eDeleteResourcePolicyResponse_Policy            smithy.SchemaExtensions
-	eDescribeBackupsRequest                         smithy.SchemaExtensions
-	eDescribeBackupsRequest_NextToken               smithy.SchemaExtensions
-	eDescribeBackupsRequest_MaxResults              smithy.SchemaExtensions
-	eDescribeBackupsRequest_Filters                 smithy.SchemaExtensions
-	eDescribeBackupsRequest_Shared                  smithy.SchemaExtensions
-	eDescribeBackupsRequest_SortAscending           smithy.SchemaExtensions
-	eDescribeBackupsResponse                        smithy.SchemaExtensions
-	eDescribeBackupsResponse_Backups                smithy.SchemaExtensions
-	eDescribeBackupsResponse_NextToken              smithy.SchemaExtensions
-	eDescribeClustersRequest                        smithy.SchemaExtensions
-	eDescribeClustersRequest_Filters                smithy.SchemaExtensions
-	eDescribeClustersRequest_NextToken              smithy.SchemaExtensions
-	eDescribeClustersRequest_MaxResults             smithy.SchemaExtensions
-	eDescribeClustersResponse                       smithy.SchemaExtensions
-	eDescribeClustersResponse_Clusters              smithy.SchemaExtensions
-	eDescribeClustersResponse_NextToken             smithy.SchemaExtensions
-	eGetResourcePolicyRequest                       smithy.SchemaExtensions
-	eGetResourcePolicyRequest_ResourceArn           smithy.SchemaExtensions
-	eGetResourcePolicyResponse                      smithy.SchemaExtensions
-	eGetResourcePolicyResponse_Policy               smithy.SchemaExtensions
-	eInitializeClusterRequest                       smithy.SchemaExtensions
-	eInitializeClusterRequest_ClusterId             smithy.SchemaExtensions
-	eInitializeClusterRequest_SignedCert            smithy.SchemaExtensions
-	eInitializeClusterRequest_TrustAnchor           smithy.SchemaExtensions
-	eInitializeClusterResponse                      smithy.SchemaExtensions
-	eInitializeClusterResponse_State                smithy.SchemaExtensions
-	eInitializeClusterResponse_StateMessage         smithy.SchemaExtensions
-	eListTagsRequest                                smithy.SchemaExtensions
-	eListTagsRequest_ResourceId                     smithy.SchemaExtensions
-	eListTagsRequest_NextToken                      smithy.SchemaExtensions
-	eListTagsRequest_MaxResults                     smithy.SchemaExtensions
-	eListTagsResponse                               smithy.SchemaExtensions
-	eListTagsResponse_TagList                       smithy.SchemaExtensions
-	eListTagsResponse_NextToken                     smithy.SchemaExtensions
-	eModifyBackupAttributesRequest                  smithy.SchemaExtensions
-	eModifyBackupAttributesRequest_BackupId         smithy.SchemaExtensions
-	eModifyBackupAttributesRequest_NeverExpires     smithy.SchemaExtensions
-	eModifyBackupAttributesResponse                 smithy.SchemaExtensions
-	eModifyBackupAttributesResponse_Backup          smithy.SchemaExtensions
-	eModifyClusterRequest                           smithy.SchemaExtensions
-	eModifyClusterRequest_HsmType                   smithy.SchemaExtensions
-	eModifyClusterRequest_BackupRetentionPolicy     smithy.SchemaExtensions
-	eModifyClusterRequest_ClusterId                 smithy.SchemaExtensions
-	eModifyClusterResponse                          smithy.SchemaExtensions
-	eModifyClusterResponse_Cluster                  smithy.SchemaExtensions
-	ePutResourcePolicyRequest                       smithy.SchemaExtensions
-	ePutResourcePolicyRequest_ResourceArn           smithy.SchemaExtensions
-	ePutResourcePolicyRequest_Policy                smithy.SchemaExtensions
-	ePutResourcePolicyResponse                      smithy.SchemaExtensions
-	ePutResourcePolicyResponse_ResourceArn          smithy.SchemaExtensions
-	ePutResourcePolicyResponse_Policy               smithy.SchemaExtensions
-	eRestoreBackupRequest                           smithy.SchemaExtensions
-	eRestoreBackupRequest_BackupId                  smithy.SchemaExtensions
-	eRestoreBackupResponse                          smithy.SchemaExtensions
-	eRestoreBackupResponse_Backup                   smithy.SchemaExtensions
-	eTagResourceRequest                             smithy.SchemaExtensions
-	eTagResourceRequest_ResourceId                  smithy.SchemaExtensions
-	eTagResourceRequest_TagList                     smithy.SchemaExtensions
-	eTagResourceResponse                            smithy.SchemaExtensions
-	eUntagResourceRequest                           smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceId                smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeyList                smithy.SchemaExtensions
-	eUntagResourceResponse                          smithy.SchemaExtensions
+const ns = "com.amazonaws.cloudhsmv2"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCopyBackupToRegion                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CopyBackupToRegion"}
-	iCreateCluster                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CreateCluster"}
-	iCreateHsm                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CreateHsm"}
-	iDeleteBackup                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteBackup"}
-	iDeleteCluster                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteCluster"}
-	iDeleteHsm                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteHsm"}
-	iDeleteResourcePolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteResourcePolicy"}
-	iDescribeBackups                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DescribeBackups"}
-	iDescribeClusters                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DescribeClusters"}
-	iGetResourcePolicy                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "GetResourcePolicy"}
-	iInitializeCluster                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "InitializeCluster"}
-	iListTags                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ListTags"}
-	iModifyBackupAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ModifyBackupAttributes"}
-	iModifyCluster                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ModifyCluster"}
-	iPutResourcePolicy                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "PutResourcePolicy"}
-	iRestoreBackup                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "RestoreBackup"}
-	iTagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "TagResource"}
-	iUntagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "UntagResource"}
-	i_BaldrApiService                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "BaldrApiService"}
-	iBackup                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Backup"}
-	i_BackupArn                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "BackupArn"}
-	i_BackupId                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "BackupId"}
-	iBackupPolicy                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "BackupPolicy"}
-	iBackupRetentionPolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "BackupRetentionPolicy"}
-	iBackupRetentionType                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "BackupRetentionType"}
-	i_BackupRetentionValue                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "BackupRetentionValue"}
-	i_Backups                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Backups"}
-	i_BackupsMaxSize                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "BackupsMaxSize"}
-	iBackupState                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "BackupState"}
-	i_Boolean                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Boolean"}
-	i_Cert                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Cert"}
-	iCertificates                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Certificates"}
-	iCloudHsmAccessDeniedException          = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CloudHsmAccessDeniedException"}
-	i_CloudHsmArn                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CloudHsmArn"}
-	iCloudHsmInternalFailureException       = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CloudHsmInternalFailureException"}
-	iCloudHsmInvalidRequestException        = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CloudHsmInvalidRequestException"}
-	iCloudHsmResourceLimitExceededException = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CloudHsmResourceLimitExceededException"}
-	iCloudHsmResourceNotFoundException      = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CloudHsmResourceNotFoundException"}
-	iCloudHsmServiceException               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CloudHsmServiceException"}
-	iCloudHsmTagException                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CloudHsmTagException"}
-	iCluster                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Cluster"}
-	i_ClusterId                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ClusterId"}
-	iClusterMode                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ClusterMode"}
-	i_Clusters                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Clusters"}
-	i_ClustersMaxSize                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ClustersMaxSize"}
-	iClusterState                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ClusterState"}
-	iDestinationBackup                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DestinationBackup"}
-	i_EniId                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "EniId"}
-	i_errorMessage                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "errorMessage"}
-	i_ExternalAz                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ExternalAz"}
-	i_ExternalSubnetMapping                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ExternalSubnetMapping"}
-	i_Field                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Field"}
-	i_Filters                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Filters"}
-	iHsm                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Hsm"}
-	i_HsmId                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "HsmId"}
-	i_Hsms                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Hsms"}
-	iHsmState                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "HsmState"}
-	i_HsmType                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "HsmType"}
-	i_IpAddress                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "IpAddress"}
-	i_IpV6Address                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "IpV6Address"}
-	i_MaxSize                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "MaxSize"}
-	iNetworkType                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "NetworkType"}
-	i_NextToken                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "NextToken"}
-	i_PreCoPassword                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "PreCoPassword"}
-	i_Region                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Region"}
-	i_ResourceId                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ResourceId"}
-	i_ResourcePolicy                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ResourcePolicy"}
-	i_SecurityGroup                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "SecurityGroup"}
-	i_StateMessage                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "StateMessage"}
-	i_String                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "String"}
-	i_Strings                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Strings"}
-	i_SubnetId                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "SubnetId"}
-	i_SubnetIds                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "SubnetIds"}
-	iTag                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Tag"}
-	i_TagKey                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "TagKey"}
-	i_TagKeyList                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "TagKeyList"}
-	i_TagList                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "TagList"}
-	i_TagValue                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "TagValue"}
-	i_Timestamp                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "Timestamp"}
-	i_VpcId                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "VpcId"}
-	iCopyBackupToRegionRequest              = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CopyBackupToRegionRequest"}
-	iCopyBackupToRegionResponse             = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CopyBackupToRegionResponse"}
-	iCreateClusterRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CreateClusterRequest"}
-	iCreateClusterResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CreateClusterResponse"}
-	iCreateHsmRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CreateHsmRequest"}
-	iCreateHsmResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "CreateHsmResponse"}
-	iDeleteBackupRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteBackupRequest"}
-	iDeleteBackupResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteBackupResponse"}
-	iDeleteClusterRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteClusterRequest"}
-	iDeleteClusterResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteClusterResponse"}
-	iDeleteHsmRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteHsmRequest"}
-	iDeleteHsmResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteHsmResponse"}
-	iDeleteResourcePolicyRequest            = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteResourcePolicyRequest"}
-	iDeleteResourcePolicyResponse           = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DeleteResourcePolicyResponse"}
-	iDescribeBackupsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DescribeBackupsRequest"}
-	iDescribeBackupsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DescribeBackupsResponse"}
-	iDescribeClustersRequest                = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DescribeClustersRequest"}
-	iDescribeClustersResponse               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "DescribeClustersResponse"}
-	iGetResourcePolicyRequest               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "GetResourcePolicyRequest"}
-	iGetResourcePolicyResponse              = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "GetResourcePolicyResponse"}
-	iInitializeClusterRequest               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "InitializeClusterRequest"}
-	iInitializeClusterResponse              = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "InitializeClusterResponse"}
-	iListTagsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ListTagsRequest"}
-	iListTagsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ListTagsResponse"}
-	iModifyBackupAttributesRequest          = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ModifyBackupAttributesRequest"}
-	iModifyBackupAttributesResponse         = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ModifyBackupAttributesResponse"}
-	iModifyClusterRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ModifyClusterRequest"}
-	iModifyClusterResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "ModifyClusterResponse"}
-	iPutResourcePolicyRequest               = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "PutResourcePolicyRequest"}
-	iPutResourcePolicyResponse              = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "PutResourcePolicyResponse"}
-	iRestoreBackupRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "RestoreBackupRequest"}
-	iRestoreBackupResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "RestoreBackupResponse"}
-	iTagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "TagResourceRequest"}
-	iTagResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "TagResourceResponse"}
-	iUntagResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudhsmv2", Name: "UntagResourceResponse"}
-	pUnit                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mBackup = smithy.SchemaMembers{List: []*smithy.Schema{&sBackup_BackupId, &sBackup_BackupArn, &sBackup_BackupState, &sBackup_ClusterId, &sBackup_CreateTimestamp, &sBackup_CopyTimestamp, &sBackup_NeverExpires, &sBackup_SourceRegion, &sBackup_SourceBackup, &sBackup_SourceCluster, &sBackup_DeleteTimestamp, &sBackup_TagList, &sBackup_HsmType, &sBackup_Mode}, Hash: &hBackup}
-var mBackupPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sBackupPolicy_DEFAULT}}
-var mBackupRetentionPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sBackupRetentionPolicy_Type, &sBackupRetentionPolicy_Value}}
-var mBackupRetentionType = smithy.SchemaMembers{List: []*smithy.Schema{&sBackupRetentionType_DAYS}}
-var m_Backups = smithy.SchemaMembers{List: []*smithy.Schema{&s_Backups_member}}
-var mBackupState = smithy.SchemaMembers{List: []*smithy.Schema{&sBackupState_CREATE_IN_PROGRESS, &sBackupState_READY, &sBackupState_DELETED, &sBackupState_PENDING_DELETION}}
-var mCertificates = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificates_ClusterCsr, &sCertificates_HsmCertificate, &sCertificates_AwsHardwareCertificate, &sCertificates_ManufacturerHardwareCertificate, &sCertificates_ClusterCertificate}}
-var mCloudHsmAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmAccessDeniedException_Message}}
-var mCloudHsmInternalFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmInternalFailureException_Message}}
-var mCloudHsmInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmInvalidRequestException_Message}}
-var mCloudHsmResourceLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmResourceLimitExceededException_Message}}
-var mCloudHsmResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmResourceNotFoundException_Message}}
-var mCloudHsmServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmServiceException_Message}}
-var mCloudHsmTagException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmTagException_Message}}
-var mCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sCluster_BackupPolicy, &sCluster_BackupRetentionPolicy, &sCluster_ClusterId, &sCluster_CreateTimestamp, &sCluster_Hsms, &sCluster_HsmType, &sCluster_HsmTypeRollbackExpiration, &sCluster_PreCoPassword, &sCluster_SecurityGroup, &sCluster_SourceBackupId, &sCluster_State, &sCluster_StateMessage, &sCluster_SubnetMapping, &sCluster_VpcId, &sCluster_NetworkType, &sCluster_Certificates, &sCluster_TagList, &sCluster_Mode}, Hash: &hCluster}
-var mClusterMode = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterMode_FIPS, &sClusterMode_NON_FIPS}}
-var m_Clusters = smithy.SchemaMembers{List: []*smithy.Schema{&s_Clusters_member}}
-var mClusterState = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterState_CREATE_IN_PROGRESS, &sClusterState_UNINITIALIZED, &sClusterState_INITIALIZE_IN_PROGRESS, &sClusterState_INITIALIZED, &sClusterState_ACTIVE, &sClusterState_UPDATE_IN_PROGRESS, &sClusterState_MODIFY_IN_PROGRESS, &sClusterState_ROLLBACK_IN_PROGRESS, &sClusterState_PENDING_ROLLBACK, &sClusterState_DELETE_IN_PROGRESS, &sClusterState_DELETED, &sClusterState_DEGRADED}, Hash: &hClusterState}
-var mDestinationBackup = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationBackup_CreateTimestamp, &sDestinationBackup_SourceRegion, &sDestinationBackup_SourceBackup, &sDestinationBackup_SourceCluster}}
-var m_ExternalSubnetMapping = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExternalSubnetMapping_key, &s_ExternalSubnetMapping_value}}
-var m_Filters = smithy.SchemaMembers{List: []*smithy.Schema{&s_Filters_key, &s_Filters_value}}
-var mHsm = smithy.SchemaMembers{List: []*smithy.Schema{&sHsm_AvailabilityZone, &sHsm_ClusterId, &sHsm_SubnetId, &sHsm_EniId, &sHsm_EniIp, &sHsm_EniIpV6, &sHsm_HsmId, &sHsm_HsmType, &sHsm_State, &sHsm_StateMessage}, Hash: &hHsm}
-var m_Hsms = smithy.SchemaMembers{List: []*smithy.Schema{&s_Hsms_member}}
-var mHsmState = smithy.SchemaMembers{List: []*smithy.Schema{&sHsmState_CREATE_IN_PROGRESS, &sHsmState_ACTIVE, &sHsmState_DEGRADED, &sHsmState_DELETE_IN_PROGRESS, &sHsmState_DELETED}}
-var mNetworkType = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkType_IPV4, &sNetworkType_DUALSTACK}}
-var m_Strings = smithy.SchemaMembers{List: []*smithy.Schema{&s_Strings_member}}
-var m_SubnetIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetIds_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mCopyBackupToRegionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyBackupToRegionRequest_DestinationRegion, &sCopyBackupToRegionRequest_BackupId, &sCopyBackupToRegionRequest_TagList}}
-var mCopyBackupToRegionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyBackupToRegionResponse_DestinationBackup}}
-var mCreateClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterRequest_BackupRetentionPolicy, &sCreateClusterRequest_HsmType, &sCreateClusterRequest_SourceBackupId, &sCreateClusterRequest_SubnetIds, &sCreateClusterRequest_NetworkType, &sCreateClusterRequest_TagList, &sCreateClusterRequest_Mode}}
-var mCreateClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterResponse_Cluster}}
-var mCreateHsmRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHsmRequest_ClusterId, &sCreateHsmRequest_AvailabilityZone, &sCreateHsmRequest_IpAddress}}
-var mCreateHsmResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHsmResponse_Hsm}}
-var mDeleteBackupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackupRequest_BackupId}}
-var mDeleteBackupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackupResponse_Backup}}
-var mDeleteClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteClusterRequest_ClusterId}}
-var mDeleteClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteClusterResponse_Cluster}}
-var mDeleteHsmRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteHsmRequest_ClusterId, &sDeleteHsmRequest_HsmId, &sDeleteHsmRequest_EniId, &sDeleteHsmRequest_EniIp}}
-var mDeleteHsmResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteHsmResponse_HsmId}}
-var mDeleteResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyRequest_ResourceArn}}
-var mDeleteResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyResponse_ResourceArn, &sDeleteResourcePolicyResponse_Policy}}
-var mDescribeBackupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBackupsRequest_NextToken, &sDescribeBackupsRequest_MaxResults, &sDescribeBackupsRequest_Filters, &sDescribeBackupsRequest_Shared, &sDescribeBackupsRequest_SortAscending}}
-var mDescribeBackupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBackupsResponse_Backups, &sDescribeBackupsResponse_NextToken}}
-var mDescribeClustersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeClustersRequest_Filters, &sDescribeClustersRequest_NextToken, &sDescribeClustersRequest_MaxResults}}
-var mDescribeClustersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeClustersResponse_Clusters, &sDescribeClustersResponse_NextToken}}
-var mGetResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyRequest_ResourceArn}}
-var mGetResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyResponse_Policy}}
-var mInitializeClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInitializeClusterRequest_ClusterId, &sInitializeClusterRequest_SignedCert, &sInitializeClusterRequest_TrustAnchor}}
-var mInitializeClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInitializeClusterResponse_State, &sInitializeClusterResponse_StateMessage}}
-var mListTagsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsRequest_ResourceId, &sListTagsRequest_NextToken, &sListTagsRequest_MaxResults}}
-var mListTagsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsResponse_TagList, &sListTagsResponse_NextToken}}
-var mModifyBackupAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sModifyBackupAttributesRequest_BackupId, &sModifyBackupAttributesRequest_NeverExpires}}
-var mModifyBackupAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sModifyBackupAttributesResponse_Backup}}
-var mModifyClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sModifyClusterRequest_HsmType, &sModifyClusterRequest_BackupRetentionPolicy, &sModifyClusterRequest_ClusterId}}
-var mModifyClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sModifyClusterResponse_Cluster}}
-var mPutResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyRequest_ResourceArn, &sPutResourcePolicyRequest_Policy}}
-var mPutResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyResponse_ResourceArn, &sPutResourcePolicyResponse_Policy}}
-var mRestoreBackupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreBackupRequest_BackupId}}
-var mRestoreBackupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreBackupResponse_Backup}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceId, &sTagResourceRequest_TagList}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceId, &sUntagResourceRequest_TagKeyList}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hBackup = smithy.MemberHash{Seed: 13, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eCBpj,
+	ey86I,
+	erDym,
+	eHH2Q,
+	ei9AT,
+	ewQGR,
+	e3kzo,
+	eiHJd,
+	e6Wg3,
+	ebnaL,
+	eMCjm,
+	eBNHD,
+	eslfR,
+	ecagD,
+	eoTjO,
+	evhl0,
+	eTF9d,
+	edZFM,
+	edAiq,
+	eEO0q, euFDO, eVcwq, exevE, e1iSD, enQzQ, eUpHE, euLis, eavnc, e43Fv, eIiw4, eKKT1, ejubp, eVWnm, eyTkY,
+	eoKht,
+	evY7e,
+	eMJKN, edtVS,
+	eWbEl, eEGRJ, evRGu,
+	eZJM0, eCr3J,
+	e9Sxs,
+	ePyyt, ev6UN,
+	euo1e,
+	evsTG, esaGc, eeYn9, ekiZH, eOHna,
+	eQ92R,
+	exCed,
+	emReo, etiBu, ekUzK, eWM3d, enyND, e706n,
+	e0b6y, eCLvj,
+	edWgZ,
+	empKN, eeIvQ,
+	e5vt7, ej8bQ,
+	eKApK, eMUoh,
+	exS9Z, eXVUG,
+	eTus0, eI5HW,
+	eVSFG, eNFz1,
+	eHpqn, eIQuo, e0QaG, emlpi, exAhz, en3O8, ebNjg, e8Ctv, eV8lG, e5ItG, eP1ys, eis3t, e6azd, edN4x, eZh9v, euBEj, eHtzV, eYldN, eTbEX,
+	eccpY,
+	eXWBX, e4XAb, eBcaT,
+	ei2AQ, emeQ4,
+	eJjhV,
+	eWbHt, ePGm5, eBChX, eMrgP, eRSVX, eOtzD, ea9sb, eaxcr, e55mO, ek1tO, ehdky, ehHj9, enZhZ,
+	e1SWK, eKdHx, eVs6Y, eU4MQ, evgz9,
+	efqyZ,
+	elIeI,
+	eJ5KC,
+	e533K, ed8Ve, e6pnZ,
+	esZkD,
+	e0Bz0, ejD5R, efnyj,
+	evyHh, eFNHV, eW184, eXX3m, ecBSw, eExgN, eJZAK, e5dtR, ext6O, em40H, eEIeK,
+	e3t7N,
+	e9cq5, eajXa,
+	eBu6P, evEwh, e5feV, e4ZoC, eJ89Y, eWrM4,
+	e5FVT,
+	eo9yo,
+	e9sxI,
+	efJyu,
+	eK960, eZAI1, eSSKW,
+	eEW8R,
+	eNlfG,
+	esvEb,
+	eeUog,
+	eWtiW,
+	eGvya,
+	eFt4W,
+	eLdlk,
+	e8pZJ, esfqu,
+	epeDF,
+	eOzZV, evkqu,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	enIVj,
+	ebhaQ,
+	eEUwc, eRTvx, eA8cW, erE44,
+	exfRI, eKJzS,
+	eHT4F, e8s7A, eCa6F, eATPN, eF8mX, eswlK, eVKSJ, eIXMn,
+	eMhX0, eu8Tx,
+	eL5At, ewBmG, equ5r, eNlpj,
+	ejqYW, eptAP,
+	edvVC, eS8fl,
+	eyegu, embnX,
+	eDwKL, emZob,
+	e7C1S, eosCg,
+	eMobN, eJjqe, ePFrY, eT4tR, eAuIU,
+	eqCIz, eH6xk,
+	egsIJ, ehmXI,
+	egnOp, ePHZF, e1XLX,
+	eNFZA, eSRLY, es5FC, eQR77, edvBD, eJFc7,
+	eEEYZ, e4Juh, eDeMA,
+	eKC20, eYskU, eogUT, e3uWY,
+	eNHhX, e4wRI, esAHU,
+	eibBv, escNp,
+	ePhhM, etb1S,
+	eGbT4, espPc, eQFWd, el8oH,
+	eaTkl, eLJFn, eOsso,
+	epODk, eJz8j, efXaP, ed9rB,
+	exbUj, eDfDY, eRFbF,
+	ebuaC, ewSAl, eB4kY,
+	eSZRJ, eYkS3,
+	ezu6U, ePQRg, evZDP, ezhyJ,
+	e6g7i, ev8bW,
+	ehSGw, eInC0, eIJpK,
+	eV188, eI1am, eQUBY,
+	eWQz5, ehFeU,
+	eG6Kb, ewZRI,
+	eHpCO, ewjoR, eBpIR,
+	euaLD,
+	eHL0K, eOLQg, eugkW,
+	eR4oi smithy.SchemaExtensions
+
+var iCBpj = n("CopyBackupToRegion")
+var iy86I = n("CreateCluster")
+var irDym = n("CreateHsm")
+var iHH2Q = n("DeleteBackup")
+var ii9AT = n("DeleteCluster")
+var iwQGR = n("DeleteHsm")
+var i3kzo = n("DeleteResourcePolicy")
+var iiHJd = n("DescribeBackups")
+var i6Wg3 = n("DescribeClusters")
+var ibnaL = n("GetResourcePolicy")
+var iMCjm = n("InitializeCluster")
+var iBNHD = n("ListTags")
+var islfR = n("ModifyBackupAttributes")
+var icagD = n("ModifyCluster")
+var ioTjO = n("PutResourcePolicy")
+var ivhl0 = n("RestoreBackup")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var idAiq = n("BaldrApiService")
+var iEO0q = n("Backup")
+var ioKht = n("BackupArn")
+var ivY7e = n("BackupId")
+var iMJKN = n("BackupPolicy")
+var iWbEl = n("BackupRetentionPolicy")
+var iZJM0 = n("BackupRetentionType")
+var i9Sxs = n("BackupRetentionValue")
+var iPyyt = n("Backups")
+var iuo1e = n("BackupsMaxSize")
+var ivsTG = n("BackupState")
+var iQ92R = n("Boolean")
+var ixCed = n("Cert")
+var imReo = n("Certificates")
+var i0b6y = n("CloudHsmAccessDeniedException")
+var idWgZ = n("CloudHsmArn")
+var impKN = n("CloudHsmInternalFailureException")
+var i5vt7 = n("CloudHsmInvalidRequestException")
+var iKApK = n("CloudHsmResourceLimitExceededException")
+var ixS9Z = n("CloudHsmResourceNotFoundException")
+var iTus0 = n("CloudHsmServiceException")
+var iVSFG = n("CloudHsmTagException")
+var iHpqn = n("Cluster")
+var iccpY = n("ClusterId")
+var iXWBX = n("ClusterMode")
+var ii2AQ = n("Clusters")
+var iJjhV = n("ClustersMaxSize")
+var iWbHt = n("ClusterState")
+var i1SWK = n("DestinationBackup")
+var ifqyZ = n("EniId")
+var ilIeI = n("errorMessage")
+var iJ5KC = n("ExternalAz")
+var i533K = n("ExternalSubnetMapping")
+var isZkD = n("Field")
+var i0Bz0 = n("Filters")
+var ivyHh = n("Hsm")
+var i3t7N = n("HsmId")
+var i9cq5 = n("Hsms")
+var iBu6P = n("HsmState")
+var i5FVT = n("HsmType")
+var io9yo = n("IpAddress")
+var i9sxI = n("IpV6Address")
+var ifJyu = n("MaxSize")
+var iK960 = n("NetworkType")
+var iEW8R = n("NextToken")
+var iNlfG = n("PreCoPassword")
+var isvEb = n("Region")
+var ieUog = n("ResourceId")
+var iWtiW = n("ResourcePolicy")
+var iGvya = n("SecurityGroup")
+var iFt4W = n("StateMessage")
+var iLdlk = n("String")
+var i8pZJ = n("Strings")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var inIVj = n("Timestamp")
+var ibhaQ = n("VpcId")
+var iEUwc = n("CopyBackupToRegionRequest")
+var ixfRI = n("CopyBackupToRegionResponse")
+var iHT4F = n("CreateClusterRequest")
+var iMhX0 = n("CreateClusterResponse")
+var iL5At = n("CreateHsmRequest")
+var ijqYW = n("CreateHsmResponse")
+var idvVC = n("DeleteBackupRequest")
+var iyegu = n("DeleteBackupResponse")
+var iDwKL = n("DeleteClusterRequest")
+var i7C1S = n("DeleteClusterResponse")
+var iMobN = n("DeleteHsmRequest")
+var iqCIz = n("DeleteHsmResponse")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var ignOp = n("DeleteResourcePolicyResponse")
+var iNFZA = n("DescribeBackupsRequest")
+var iEEYZ = n("DescribeBackupsResponse")
+var iKC20 = n("DescribeClustersRequest")
+var iNHhX = n("DescribeClustersResponse")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var iGbT4 = n("InitializeClusterRequest")
+var iaTkl = n("InitializeClusterResponse")
+var ipODk = n("ListTagsRequest")
+var ixbUj = n("ListTagsResponse")
+var ibuaC = n("ModifyBackupAttributesRequest")
+var iSZRJ = n("ModifyBackupAttributesResponse")
+var izu6U = n("ModifyClusterRequest")
+var i6g7i = n("ModifyClusterResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var iWQz5 = n("RestoreBackupRequest")
+var iG6Kb = n("RestoreBackupResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mEO0q = lh(&hEO0q, &suFDO, &sVcwq, &sxevE, &s1iSD, &snQzQ, &sUpHE, &suLis, &savnc, &s43Fv, &sIiw4, &sKKT1, &sjubp, &sVWnm, &syTkY)
+var mMJKN = l(&sdtVS)
+var mWbEl = l(&sEGRJ, &svRGu)
+var mZJM0 = l(&sCr3J)
+var mPyyt = l(&sv6UN)
+var mvsTG = l(&ssaGc, &seYn9, &skiZH, &sOHna)
+var mmReo = l(&stiBu, &skUzK, &sWM3d, &snyND, &s706n)
+var m0b6y = l(&sCLvj)
+var mmpKN = l(&seIvQ)
+var m5vt7 = l(&sj8bQ)
+var mKApK = l(&sMUoh)
+var mxS9Z = l(&sXVUG)
+var mTus0 = l(&sI5HW)
+var mVSFG = l(&sNFz1)
+var mHpqn = lh(&hHpqn, &sIQuo, &s0QaG, &smlpi, &sxAhz, &sn3O8, &sbNjg, &s8Ctv, &sV8lG, &s5ItG, &sP1ys, &sis3t, &s6azd, &sdN4x, &sZh9v, &suBEj, &sHtzV, &sYldN, &sTbEX)
+var mXWBX = l(&s4XAb, &sBcaT)
+var mi2AQ = l(&smeQ4)
+var mWbHt = lh(&hWbHt, &sPGm5, &sBChX, &sMrgP, &sRSVX, &sOtzD, &sa9sb, &saxcr, &s55mO, &sk1tO, &shdky, &shHj9, &snZhZ)
+var m1SWK = l(&sKdHx, &sVs6Y, &sU4MQ, &svgz9)
+var m533K = l(&sd8Ve, &s6pnZ)
+var m0Bz0 = l(&sjD5R, &sfnyj)
+var mvyHh = lh(&hvyHh, &sFNHV, &sW184, &sXX3m, &scBSw, &sExgN, &sJZAK, &s5dtR, &sxt6O, &sm40H, &sEIeK)
+var m9cq5 = l(&sajXa)
+var mBu6P = l(&svEwh, &s5feV, &s4ZoC, &sJ89Y, &sWrM4)
+var mK960 = l(&sZAI1, &sSSKW)
+var m8pZJ = l(&ssfqu)
+var mOzZV = l(&svkqu)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mEUwc = l(&sRTvx, &sA8cW, &srE44)
+var mxfRI = l(&sKJzS)
+var mHT4F = l(&s8s7A, &sCa6F, &sATPN, &sF8mX, &sswlK, &sVKSJ, &sIXMn)
+var mMhX0 = l(&su8Tx)
+var mL5At = l(&swBmG, &squ5r, &sNlpj)
+var mjqYW = l(&sptAP)
+var mdvVC = l(&sS8fl)
+var myegu = l(&smbnX)
+var mDwKL = l(&smZob)
+var m7C1S = l(&sosCg)
+var mMobN = l(&sJjqe, &sPFrY, &sT4tR, &sAuIU)
+var mqCIz = l(&sH6xk)
+var mgsIJ = l(&shmXI)
+var mgnOp = l(&sPHZF, &s1XLX)
+var mNFZA = l(&sSRLY, &ss5FC, &sQR77, &sdvBD, &sJFc7)
+var mEEYZ = l(&s4Juh, &sDeMA)
+var mKC20 = l(&sYskU, &sogUT, &s3uWY)
+var mNHhX = l(&s4wRI, &ssAHU)
+var mibBv = l(&sscNp)
+var mPhhM = l(&stb1S)
+var mGbT4 = l(&sspPc, &sQFWd, &sl8oH)
+var maTkl = l(&sLJFn, &sOsso)
+var mpODk = l(&sJz8j, &sfXaP, &sd9rB)
+var mxbUj = l(&sDfDY, &sRFbF)
+var mbuaC = l(&swSAl, &sB4kY)
+var mSZRJ = l(&sYkS3)
+var mzu6U = l(&sPQRg, &svZDP, &szhyJ)
+var m6g7i = l(&sv8bW)
+var mhSGw = l(&sInC0, &sIJpK)
+var mV188 = l(&sI1am, &sQUBY)
+var mWQz5 = l(&shFeU)
+var mG6Kb = l(&swZRI)
+var mHpCO = l(&swjoR, &sBpIR)
+var mHL0K = l(&sOLQg, &sugkW)
+
+var hEO0q = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 6, 0, 0, 0, 0, 0, 12, 0, 7, 0, 8, 14, 0, 5, 0, 0, 4, 0, 0, 10, 13, 11, 0,
 	0, 2, 1, 0, 3, 0, 9, 0,
 }}
-var hCluster = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hHpqn = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	3, 0, 0, 0, 0, 0, 0, 0, 12, 0, 1, 0, 0, 0, 0, 0, 14, 0, 15, 6, 0, 0, 0, 0,
 	0, 0, 0, 13, 0, 0, 11, 10, 0, 0, 0, 4, 0, 0, 0, 2, 9, 0, 16, 0, 5, 0, 0, 7,
 	0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 8, 18, 0, 0, 0,
 }}
-var hClusterState = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hWbHt = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 3, 6, 0, 0, 0, 1, 0, 0, 0, 0, 0, 12, 11, 0, 5, 0, 0, 8, 9, 10, 7, 2,
 	4, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hHsm = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hvyHh = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 0, 0, 7, 5, 4, 0, 0, 0, 0, 9, 8, 0, 1, 0, 0, 3, 0, 2, 0, 0, 0,
 	6, 0, 0, 10, 0, 0, 0, 0,
 }}
 
-var sCopyBackupToRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyBackupToRegion, Type: smithy.ShapeTypeOperation, Ext: &eCopyBackupToRegion})
-var sCreateCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCluster, Type: smithy.ShapeTypeOperation, Ext: &eCreateCluster})
-var sCreateHsm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHsm, Type: smithy.ShapeTypeOperation, Ext: &eCreateHsm})
-var sDeleteBackup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBackup})
-var sDeleteCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCluster, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCluster})
-var sDeleteHsm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHsm, Type: smithy.ShapeTypeOperation, Ext: &eDeleteHsm})
-var sDeleteResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourcePolicy})
-var sDescribeBackups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBackups, Type: smithy.ShapeTypeOperation, Ext: &eDescribeBackups})
-var sDescribeClusters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClusters, Type: smithy.ShapeTypeOperation, Ext: &eDescribeClusters})
-var sGetResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetResourcePolicy})
-var sInitializeCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitializeCluster, Type: smithy.ShapeTypeOperation, Ext: &eInitializeCluster})
-var sListTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTags, Type: smithy.ShapeTypeOperation, Ext: &eListTags})
-var sModifyBackupAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyBackupAttributes, Type: smithy.ShapeTypeOperation, Ext: &eModifyBackupAttributes})
-var sModifyCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyCluster, Type: smithy.ShapeTypeOperation, Ext: &eModifyCluster})
-var sPutResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutResourcePolicy})
-var sRestoreBackup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreBackup, Type: smithy.ShapeTypeOperation, Ext: &eRestoreBackup})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_BaldrApiService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BaldrApiService, Type: smithy.ShapeTypeService, Ext: &e_BaldrApiService})
-var sBackup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackup, Members: &mBackup, Type: smithy.ShapeTypeStructure, Ext: &eBackup})
-var sBackup_BackupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupId", ID: &i_BackupId, Type: smithy.ShapeTypeString, Ext: &eBackup_BackupId})
-var sBackup_BackupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupArn", ID: &i_BackupArn, Type: smithy.ShapeTypeString, Ext: &eBackup_BackupArn})
-var sBackup_BackupState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupState", ID: &iBackupState, Members: &mBackupState, Type: smithy.ShapeTypeEnum, Ext: &eBackup_BackupState})
-var sBackup_ClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterId", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eBackup_ClusterId})
-var sBackup_CreateTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBackup_CreateTimestamp})
-var sBackup_CopyTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBackup_CopyTimestamp})
-var sBackup_NeverExpires = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NeverExpires", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eBackup_NeverExpires})
-var sBackup_SourceRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eBackup_SourceRegion})
-var sBackup_SourceBackup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceBackup", ID: &i_BackupId, Type: smithy.ShapeTypeString, Ext: &eBackup_SourceBackup})
-var sBackup_SourceCluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceCluster", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eBackup_SourceCluster})
-var sBackup_DeleteTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBackup_DeleteTimestamp})
-var sBackup_TagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eBackup_TagList})
-var sBackup_HsmType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HsmType", ID: &i_HsmType, Type: smithy.ShapeTypeString, Ext: &eBackup_HsmType})
-var sBackup_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &iClusterMode, Members: &mClusterMode, Type: smithy.ShapeTypeEnum, Ext: &eBackup_Mode})
-var s_BackupArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackupArn, Type: smithy.ShapeTypeString, Ext: &e_BackupArn})
-var s_BackupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackupId, Type: smithy.ShapeTypeString, Ext: &e_BackupId})
-var sBackupPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackupPolicy, Members: &mBackupPolicy, Type: smithy.ShapeTypeEnum, Ext: &eBackupPolicy})
-var sBackupPolicy_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBackupPolicy_DEFAULT})
-var sBackupRetentionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackupRetentionPolicy, Members: &mBackupRetentionPolicy, Type: smithy.ShapeTypeStructure, Ext: &eBackupRetentionPolicy})
-var sBackupRetentionPolicy_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iBackupRetentionType, Members: &mBackupRetentionType, Type: smithy.ShapeTypeEnum, Ext: &eBackupRetentionPolicy_Type})
-var sBackupRetentionPolicy_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_BackupRetentionValue, Type: smithy.ShapeTypeString, Ext: &eBackupRetentionPolicy_Value})
-var sBackupRetentionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackupRetentionType, Members: &mBackupRetentionType, Type: smithy.ShapeTypeEnum, Ext: &eBackupRetentionType})
-var sBackupRetentionType_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBackupRetentionType_DAYS})
-var s_BackupRetentionValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackupRetentionValue, Type: smithy.ShapeTypeString, Ext: &e_BackupRetentionValue})
-var s_Backups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Backups, Members: &m_Backups, Type: smithy.ShapeTypeList, Ext: &e_Backups})
-var s_Backups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBackup, Members: &mBackup, Type: smithy.ShapeTypeStructure, Ext: &e_Backups_member})
-var s_BackupsMaxSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackupsMaxSize, Type: smithy.ShapeTypeInteger, Ext: &e_BackupsMaxSize})
-var sBackupState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackupState, Members: &mBackupState, Type: smithy.ShapeTypeEnum, Ext: &eBackupState})
-var sBackupState_CREATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBackupState_CREATE_IN_PROGRESS})
-var sBackupState_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBackupState_READY})
-var sBackupState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBackupState_DELETED})
-var sBackupState_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBackupState_PENDING_DELETION})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_Cert = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Cert, Type: smithy.ShapeTypeString, Ext: &e_Cert})
-var sCertificates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificates, Members: &mCertificates, Type: smithy.ShapeTypeStructure, Ext: &eCertificates})
-var sCertificates_ClusterCsr = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterCsr", ID: &i_Cert, Type: smithy.ShapeTypeString, Ext: &eCertificates_ClusterCsr})
-var sCertificates_HsmCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HsmCertificate", ID: &i_Cert, Type: smithy.ShapeTypeString, Ext: &eCertificates_HsmCertificate})
-var sCertificates_AwsHardwareCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsHardwareCertificate", ID: &i_Cert, Type: smithy.ShapeTypeString, Ext: &eCertificates_AwsHardwareCertificate})
-var sCertificates_ManufacturerHardwareCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManufacturerHardwareCertificate", ID: &i_Cert, Type: smithy.ShapeTypeString, Ext: &eCertificates_ManufacturerHardwareCertificate})
-var sCertificates_ClusterCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterCertificate", ID: &i_Cert, Type: smithy.ShapeTypeString, Ext: &eCertificates_ClusterCertificate})
-var sCloudHsmAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmAccessDeniedException, Members: &mCloudHsmAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmAccessDeniedException})
-var sCloudHsmAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudHsmAccessDeniedException_Message})
-var s_CloudHsmArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudHsmArn, Type: smithy.ShapeTypeString, Ext: &e_CloudHsmArn})
-var sCloudHsmInternalFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmInternalFailureException, Members: &mCloudHsmInternalFailureException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmInternalFailureException})
-var sCloudHsmInternalFailureException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudHsmInternalFailureException_Message})
-var sCloudHsmInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmInvalidRequestException, Members: &mCloudHsmInvalidRequestException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmInvalidRequestException})
-var sCloudHsmInvalidRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudHsmInvalidRequestException_Message})
-var sCloudHsmResourceLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmResourceLimitExceededException, Members: &mCloudHsmResourceLimitExceededException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmResourceLimitExceededException})
-var sCloudHsmResourceLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudHsmResourceLimitExceededException_Message})
-var sCloudHsmResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmResourceNotFoundException, Members: &mCloudHsmResourceNotFoundException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmResourceNotFoundException})
-var sCloudHsmResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudHsmResourceNotFoundException_Message})
-var sCloudHsmServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmServiceException, Members: &mCloudHsmServiceException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmServiceException})
-var sCloudHsmServiceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudHsmServiceException_Message})
-var sCloudHsmTagException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmTagException, Members: &mCloudHsmTagException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmTagException})
-var sCloudHsmTagException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudHsmTagException_Message})
-var sCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eCluster})
-var sCluster_BackupPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupPolicy", ID: &iBackupPolicy, Members: &mBackupPolicy, Type: smithy.ShapeTypeEnum, Ext: &eCluster_BackupPolicy})
-var sCluster_BackupRetentionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupRetentionPolicy", ID: &iBackupRetentionPolicy, Members: &mBackupRetentionPolicy, Type: smithy.ShapeTypeStructure, Ext: &eCluster_BackupRetentionPolicy})
-var sCluster_ClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterId", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eCluster_ClusterId})
-var sCluster_CreateTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCluster_CreateTimestamp})
-var sCluster_Hsms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hsms", ID: &i_Hsms, Members: &m_Hsms, Type: smithy.ShapeTypeList, Ext: &eCluster_Hsms})
-var sCluster_HsmType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HsmType", ID: &i_HsmType, Type: smithy.ShapeTypeString, Ext: &eCluster_HsmType})
-var sCluster_HsmTypeRollbackExpiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HsmTypeRollbackExpiration", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCluster_HsmTypeRollbackExpiration})
-var sCluster_PreCoPassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreCoPassword", ID: &i_PreCoPassword, Type: smithy.ShapeTypeString, Ext: &eCluster_PreCoPassword})
-var sCluster_SecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroup", ID: &i_SecurityGroup, Type: smithy.ShapeTypeString, Ext: &eCluster_SecurityGroup})
-var sCluster_SourceBackupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceBackupId", ID: &i_BackupId, Type: smithy.ShapeTypeString, Ext: &eCluster_SourceBackupId})
-var sCluster_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iClusterState, Members: &mClusterState, Type: smithy.ShapeTypeEnum, Ext: &eCluster_State})
-var sCluster_StateMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateMessage", ID: &i_StateMessage, Type: smithy.ShapeTypeString, Ext: &eCluster_StateMessage})
-var sCluster_SubnetMapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetMapping", ID: &i_ExternalSubnetMapping, Members: &m_ExternalSubnetMapping, Type: smithy.ShapeTypeMap, Ext: &eCluster_SubnetMapping})
-var sCluster_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eCluster_VpcId})
-var sCluster_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCluster_NetworkType})
-var sCluster_Certificates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Certificates", ID: &iCertificates, Members: &mCertificates, Type: smithy.ShapeTypeStructure, Ext: &eCluster_Certificates})
-var sCluster_TagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCluster_TagList})
-var sCluster_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &iClusterMode, Members: &mClusterMode, Type: smithy.ShapeTypeEnum, Ext: &eCluster_Mode})
-var s_ClusterId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &e_ClusterId})
-var sClusterMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterMode, Members: &mClusterMode, Type: smithy.ShapeTypeEnum, Ext: &eClusterMode})
-var sClusterMode_FIPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterMode_FIPS})
-var sClusterMode_NON_FIPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_FIPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterMode_NON_FIPS})
-var s_Clusters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Clusters, Members: &m_Clusters, Type: smithy.ShapeTypeList, Ext: &e_Clusters})
-var s_Clusters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &e_Clusters_member})
-var s_ClustersMaxSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClustersMaxSize, Type: smithy.ShapeTypeInteger, Ext: &e_ClustersMaxSize})
-var sClusterState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterState, Members: &mClusterState, Type: smithy.ShapeTypeEnum, Ext: &eClusterState})
-var sClusterState_CREATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_CREATE_IN_PROGRESS})
-var sClusterState_UNINITIALIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNINITIALIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_UNINITIALIZED})
-var sClusterState_INITIALIZE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIALIZE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_INITIALIZE_IN_PROGRESS})
-var sClusterState_INITIALIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIALIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_INITIALIZED})
-var sClusterState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_ACTIVE})
-var sClusterState_UPDATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_UPDATE_IN_PROGRESS})
-var sClusterState_MODIFY_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODIFY_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_MODIFY_IN_PROGRESS})
-var sClusterState_ROLLBACK_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROLLBACK_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_ROLLBACK_IN_PROGRESS})
-var sClusterState_PENDING_ROLLBACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ROLLBACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_PENDING_ROLLBACK})
-var sClusterState_DELETE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_DELETE_IN_PROGRESS})
-var sClusterState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_DELETED})
-var sClusterState_DEGRADED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEGRADED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterState_DEGRADED})
-var sDestinationBackup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationBackup, Members: &mDestinationBackup, Type: smithy.ShapeTypeStructure, Ext: &eDestinationBackup})
-var sDestinationBackup_CreateTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDestinationBackup_CreateTimestamp})
-var sDestinationBackup_SourceRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eDestinationBackup_SourceRegion})
-var sDestinationBackup_SourceBackup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceBackup", ID: &i_BackupId, Type: smithy.ShapeTypeString, Ext: &eDestinationBackup_SourceBackup})
-var sDestinationBackup_SourceCluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceCluster", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eDestinationBackup_SourceCluster})
-var s_EniId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EniId, Type: smithy.ShapeTypeString, Ext: &e_EniId})
-var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
-var s_ExternalAz = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExternalAz, Type: smithy.ShapeTypeString, Ext: &e_ExternalAz})
-var s_ExternalSubnetMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExternalSubnetMapping, Members: &m_ExternalSubnetMapping, Type: smithy.ShapeTypeMap, Ext: &e_ExternalSubnetMapping})
-var s_ExternalSubnetMapping_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ExternalAz, Type: smithy.ShapeTypeString, Ext: &e_ExternalSubnetMapping_key})
-var s_ExternalSubnetMapping_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_ExternalSubnetMapping_value})
-var s_Field = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Field, Type: smithy.ShapeTypeString, Ext: &e_Field})
-var s_Filters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeMap, Ext: &e_Filters})
-var s_Filters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_Field, Type: smithy.ShapeTypeString, Ext: &e_Filters_key})
-var s_Filters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_Strings, Members: &m_Strings, Type: smithy.ShapeTypeList, Ext: &e_Filters_value})
-var sHsm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHsm, Members: &mHsm, Type: smithy.ShapeTypeStructure, Ext: &eHsm})
-var sHsm_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZone", ID: &i_ExternalAz, Type: smithy.ShapeTypeString, Ext: &eHsm_AvailabilityZone})
-var sHsm_ClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterId", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eHsm_ClusterId})
-var sHsm_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eHsm_SubnetId})
-var sHsm_EniId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EniId", ID: &i_EniId, Type: smithy.ShapeTypeString, Ext: &eHsm_EniId})
-var sHsm_EniIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EniIp", ID: &i_IpAddress, Type: smithy.ShapeTypeString, Ext: &eHsm_EniIp})
-var sHsm_EniIpV6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EniIpV6", ID: &i_IpV6Address, Type: smithy.ShapeTypeString, Ext: &eHsm_EniIpV6})
-var sHsm_HsmId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HsmId", ID: &i_HsmId, Type: smithy.ShapeTypeString, Ext: &eHsm_HsmId})
-var sHsm_HsmType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HsmType", ID: &i_HsmType, Type: smithy.ShapeTypeString, Ext: &eHsm_HsmType})
-var sHsm_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iHsmState, Members: &mHsmState, Type: smithy.ShapeTypeEnum, Ext: &eHsm_State})
-var sHsm_StateMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHsm_StateMessage})
-var s_HsmId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HsmId, Type: smithy.ShapeTypeString, Ext: &e_HsmId})
-var s_Hsms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Hsms, Members: &m_Hsms, Type: smithy.ShapeTypeList, Ext: &e_Hsms})
-var s_Hsms_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHsm, Members: &mHsm, Type: smithy.ShapeTypeStructure, Ext: &e_Hsms_member})
-var sHsmState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHsmState, Members: &mHsmState, Type: smithy.ShapeTypeEnum, Ext: &eHsmState})
-var sHsmState_CREATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHsmState_CREATE_IN_PROGRESS})
-var sHsmState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHsmState_ACTIVE})
-var sHsmState_DEGRADED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEGRADED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHsmState_DEGRADED})
-var sHsmState_DELETE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHsmState_DELETE_IN_PROGRESS})
-var sHsmState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHsmState_DELETED})
-var s_HsmType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HsmType, Type: smithy.ShapeTypeString, Ext: &e_HsmType})
-var s_IpAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpAddress, Type: smithy.ShapeTypeString, Ext: &e_IpAddress})
-var s_IpV6Address = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpV6Address, Type: smithy.ShapeTypeString, Ext: &e_IpV6Address})
-var s_MaxSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxSize, Type: smithy.ShapeTypeInteger, Ext: &e_MaxSize})
-var sNetworkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkType})
-var sNetworkType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_IPV4})
-var sNetworkType_DUALSTACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUALSTACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_DUALSTACK})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_PreCoPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PreCoPassword, Type: smithy.ShapeTypeString, Ext: &e_PreCoPassword})
-var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var s_ResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &e_ResourcePolicy})
-var s_SecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroup, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroup})
-var s_StateMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StateMessage, Type: smithy.ShapeTypeString, Ext: &e_StateMessage})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_Strings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Strings, Members: &m_Strings, Type: smithy.ShapeTypeList, Ext: &e_Strings})
-var s_Strings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_Strings_member})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var s_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &e_SubnetIds})
-var s_SubnetIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetIds_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
-var sCopyBackupToRegionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyBackupToRegionRequest, Members: &mCopyBackupToRegionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCopyBackupToRegionRequest})
-var sCopyBackupToRegionRequest_DestinationRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eCopyBackupToRegionRequest_DestinationRegion})
-var sCopyBackupToRegionRequest_BackupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupId", ID: &i_BackupId, Type: smithy.ShapeTypeString, Ext: &eCopyBackupToRegionRequest_BackupId})
-var sCopyBackupToRegionRequest_TagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCopyBackupToRegionRequest_TagList})
-var sCopyBackupToRegionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyBackupToRegionResponse, Members: &mCopyBackupToRegionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCopyBackupToRegionResponse})
-var sCopyBackupToRegionResponse_DestinationBackup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationBackup", ID: &iDestinationBackup, Members: &mDestinationBackup, Type: smithy.ShapeTypeStructure, Ext: &eCopyBackupToRegionResponse_DestinationBackup})
-var sCreateClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterRequest, Members: &mCreateClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterRequest})
-var sCreateClusterRequest_BackupRetentionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupRetentionPolicy", ID: &iBackupRetentionPolicy, Members: &mBackupRetentionPolicy, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterRequest_BackupRetentionPolicy})
-var sCreateClusterRequest_HsmType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HsmType", ID: &i_HsmType, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_HsmType})
-var sCreateClusterRequest_SourceBackupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceBackupId", ID: &i_BackupArn, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_SourceBackupId})
-var sCreateClusterRequest_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eCreateClusterRequest_SubnetIds})
-var sCreateClusterRequest_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCreateClusterRequest_NetworkType})
-var sCreateClusterRequest_TagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateClusterRequest_TagList})
-var sCreateClusterRequest_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &iClusterMode, Members: &mClusterMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateClusterRequest_Mode})
-var sCreateClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterResponse, Members: &mCreateClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterResponse})
-var sCreateClusterResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterResponse_Cluster})
-var sCreateHsmRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHsmRequest, Members: &mCreateHsmRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateHsmRequest})
-var sCreateHsmRequest_ClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterId", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eCreateHsmRequest_ClusterId})
-var sCreateHsmRequest_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZone", ID: &i_ExternalAz, Type: smithy.ShapeTypeString, Ext: &eCreateHsmRequest_AvailabilityZone})
-var sCreateHsmRequest_IpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpAddress", ID: &i_IpAddress, Type: smithy.ShapeTypeString, Ext: &eCreateHsmRequest_IpAddress})
-var sCreateHsmResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHsmResponse, Members: &mCreateHsmResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateHsmResponse})
-var sCreateHsmResponse_Hsm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hsm", ID: &iHsm, Members: &mHsm, Type: smithy.ShapeTypeStructure, Ext: &eCreateHsmResponse_Hsm})
-var sDeleteBackupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackupRequest, Members: &mDeleteBackupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackupRequest})
-var sDeleteBackupRequest_BackupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupId", ID: &i_BackupId, Type: smithy.ShapeTypeString, Ext: &eDeleteBackupRequest_BackupId})
-var sDeleteBackupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackupResponse, Members: &mDeleteBackupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackupResponse})
-var sDeleteBackupResponse_Backup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Backup", ID: &iBackup, Members: &mBackup, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackupResponse_Backup})
-var sDeleteClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterRequest, Members: &mDeleteClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterRequest})
-var sDeleteClusterRequest_ClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterId", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eDeleteClusterRequest_ClusterId})
-var sDeleteClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterResponse, Members: &mDeleteClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterResponse})
-var sDeleteClusterResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterResponse_Cluster})
-var sDeleteHsmRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHsmRequest, Members: &mDeleteHsmRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteHsmRequest})
-var sDeleteHsmRequest_ClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterId", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eDeleteHsmRequest_ClusterId})
-var sDeleteHsmRequest_HsmId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HsmId", ID: &i_HsmId, Type: smithy.ShapeTypeString, Ext: &eDeleteHsmRequest_HsmId})
-var sDeleteHsmRequest_EniId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EniId", ID: &i_EniId, Type: smithy.ShapeTypeString, Ext: &eDeleteHsmRequest_EniId})
-var sDeleteHsmRequest_EniIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EniIp", ID: &i_IpAddress, Type: smithy.ShapeTypeString, Ext: &eDeleteHsmRequest_EniIp})
-var sDeleteHsmResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHsmResponse, Members: &mDeleteHsmResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteHsmResponse})
-var sDeleteHsmResponse_HsmId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HsmId", ID: &i_HsmId, Type: smithy.ShapeTypeString, Ext: &eDeleteHsmResponse_HsmId})
-var sDeleteResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyRequest, Members: &mDeleteResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyRequest})
-var sDeleteResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_CloudHsmArn, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_ResourceArn})
-var sDeleteResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyResponse, Members: &mDeleteResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyResponse})
-var sDeleteResourcePolicyResponse_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_CloudHsmArn, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyResponse_ResourceArn})
-var sDeleteResourcePolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyResponse_Policy})
-var sDescribeBackupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBackupsRequest, Members: &mDescribeBackupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBackupsRequest})
-var sDescribeBackupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeBackupsRequest_NextToken})
-var sDescribeBackupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_BackupsMaxSize, Type: smithy.ShapeTypeInteger, Ext: &eDescribeBackupsRequest_MaxResults})
-var sDescribeBackupsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeMap, Ext: &eDescribeBackupsRequest_Filters})
-var sDescribeBackupsRequest_Shared = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Shared", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeBackupsRequest_Shared})
-var sDescribeBackupsRequest_SortAscending = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortAscending", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeBackupsRequest_SortAscending})
-var sDescribeBackupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBackupsResponse, Members: &mDescribeBackupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBackupsResponse})
-var sDescribeBackupsResponse_Backups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Backups", ID: &i_Backups, Members: &m_Backups, Type: smithy.ShapeTypeList, Ext: &eDescribeBackupsResponse_Backups})
-var sDescribeBackupsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeBackupsResponse_NextToken})
-var sDescribeClustersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClustersRequest, Members: &mDescribeClustersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeClustersRequest})
-var sDescribeClustersRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeMap, Ext: &eDescribeClustersRequest_Filters})
-var sDescribeClustersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeClustersRequest_NextToken})
-var sDescribeClustersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ClustersMaxSize, Type: smithy.ShapeTypeInteger, Ext: &eDescribeClustersRequest_MaxResults})
-var sDescribeClustersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClustersResponse, Members: &mDescribeClustersResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeClustersResponse})
-var sDescribeClustersResponse_Clusters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Clusters", ID: &i_Clusters, Members: &m_Clusters, Type: smithy.ShapeTypeList, Ext: &eDescribeClustersResponse_Clusters})
-var sDescribeClustersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeClustersResponse_NextToken})
-var sGetResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyRequest, Members: &mGetResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyRequest})
-var sGetResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_CloudHsmArn, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyRequest_ResourceArn})
-var sGetResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyResponse, Members: &mGetResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyResponse})
-var sGetResourcePolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_Policy})
-var sInitializeClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitializeClusterRequest, Members: &mInitializeClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eInitializeClusterRequest})
-var sInitializeClusterRequest_ClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterId", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eInitializeClusterRequest_ClusterId})
-var sInitializeClusterRequest_SignedCert = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignedCert", ID: &i_Cert, Type: smithy.ShapeTypeString, Ext: &eInitializeClusterRequest_SignedCert})
-var sInitializeClusterRequest_TrustAnchor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustAnchor", ID: &i_Cert, Type: smithy.ShapeTypeString, Ext: &eInitializeClusterRequest_TrustAnchor})
-var sInitializeClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitializeClusterResponse, Members: &mInitializeClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eInitializeClusterResponse})
-var sInitializeClusterResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iClusterState, Members: &mClusterState, Type: smithy.ShapeTypeEnum, Ext: &eInitializeClusterResponse_State})
-var sInitializeClusterResponse_StateMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateMessage", ID: &i_StateMessage, Type: smithy.ShapeTypeString, Ext: &eInitializeClusterResponse_StateMessage})
-var sListTagsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsRequest, Members: &mListTagsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsRequest})
-var sListTagsRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eListTagsRequest_ResourceId})
-var sListTagsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsRequest_NextToken})
-var sListTagsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxSize, Type: smithy.ShapeTypeInteger, Ext: &eListTagsRequest_MaxResults})
-var sListTagsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsResponse, Members: &mListTagsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsResponse})
-var sListTagsResponse_TagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsResponse_TagList})
-var sListTagsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsResponse_NextToken})
-var sModifyBackupAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyBackupAttributesRequest, Members: &mModifyBackupAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eModifyBackupAttributesRequest})
-var sModifyBackupAttributesRequest_BackupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupId", ID: &i_BackupId, Type: smithy.ShapeTypeString, Ext: &eModifyBackupAttributesRequest_BackupId})
-var sModifyBackupAttributesRequest_NeverExpires = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NeverExpires", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eModifyBackupAttributesRequest_NeverExpires})
-var sModifyBackupAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyBackupAttributesResponse, Members: &mModifyBackupAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eModifyBackupAttributesResponse})
-var sModifyBackupAttributesResponse_Backup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Backup", ID: &iBackup, Members: &mBackup, Type: smithy.ShapeTypeStructure, Ext: &eModifyBackupAttributesResponse_Backup})
-var sModifyClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyClusterRequest, Members: &mModifyClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eModifyClusterRequest})
-var sModifyClusterRequest_HsmType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HsmType", ID: &i_HsmType, Type: smithy.ShapeTypeString, Ext: &eModifyClusterRequest_HsmType})
-var sModifyClusterRequest_BackupRetentionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupRetentionPolicy", ID: &iBackupRetentionPolicy, Members: &mBackupRetentionPolicy, Type: smithy.ShapeTypeStructure, Ext: &eModifyClusterRequest_BackupRetentionPolicy})
-var sModifyClusterRequest_ClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterId", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eModifyClusterRequest_ClusterId})
-var sModifyClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyClusterResponse, Members: &mModifyClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eModifyClusterResponse})
-var sModifyClusterResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eModifyClusterResponse_Cluster})
-var sPutResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyRequest, Members: &mPutResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyRequest})
-var sPutResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_CloudHsmArn, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_ResourceArn})
-var sPutResourcePolicyRequest_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_Policy})
-var sPutResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyResponse, Members: &mPutResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyResponse})
-var sPutResourcePolicyResponse_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_CloudHsmArn, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_ResourceArn})
-var sPutResourcePolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_Policy})
-var sRestoreBackupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreBackupRequest, Members: &mRestoreBackupRequest, Type: smithy.ShapeTypeStructure, Ext: &eRestoreBackupRequest})
-var sRestoreBackupRequest_BackupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupId", ID: &i_BackupId, Type: smithy.ShapeTypeString, Ext: &eRestoreBackupRequest_BackupId})
-var sRestoreBackupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreBackupResponse, Members: &mRestoreBackupResponse, Type: smithy.ShapeTypeStructure, Ext: &eRestoreBackupResponse})
-var sRestoreBackupResponse_Backup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Backup", ID: &iBackup, Members: &mBackup, Type: smithy.ShapeTypeStructure, Ext: &eRestoreBackupResponse_Backup})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceId})
-var sTagResourceRequest_TagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_TagList})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceId})
-var sUntagResourceRequest_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeyList", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeyList})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-
-var CopyBackupToRegion = &sCopyBackupToRegion
-
-var CreateCluster = &sCreateCluster
-
-var CreateHsm = &sCreateHsm
-
-var DeleteBackup = &sDeleteBackup
-
-var DeleteCluster = &sDeleteCluster
-
-var DeleteHsm = &sDeleteHsm
-
-var DeleteResourcePolicy = &sDeleteResourcePolicy
-
-var DescribeBackups = &sDescribeBackups
-
-var DescribeClusters = &sDescribeClusters
-
-var GetResourcePolicy = &sGetResourcePolicy
-
-var InitializeCluster = &sInitializeCluster
-
-var ListTags = &sListTags
-
-var ModifyBackupAttributes = &sModifyBackupAttributes
-
-var ModifyCluster = &sModifyCluster
-
-var PutResourcePolicy = &sPutResourcePolicy
-
-var RestoreBackup = &sRestoreBackup
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _BaldrApiService = &s_BaldrApiService
-
-var Backup = &sBackup
-var Backup_BackupId = &sBackup_BackupId
-var Backup_BackupArn = &sBackup_BackupArn
-var Backup_BackupState = &sBackup_BackupState
-var Backup_ClusterId = &sBackup_ClusterId
-var Backup_CreateTimestamp = &sBackup_CreateTimestamp
-var Backup_CopyTimestamp = &sBackup_CopyTimestamp
-var Backup_NeverExpires = &sBackup_NeverExpires
-var Backup_SourceRegion = &sBackup_SourceRegion
-var Backup_SourceBackup = &sBackup_SourceBackup
-var Backup_SourceCluster = &sBackup_SourceCluster
-var Backup_DeleteTimestamp = &sBackup_DeleteTimestamp
-var Backup_TagList = &sBackup_TagList
-var Backup_HsmType = &sBackup_HsmType
-var Backup_Mode = &sBackup_Mode
-
-var _BackupArn = &s_BackupArn
-
-var _BackupId = &s_BackupId
-
-var BackupPolicy = &sBackupPolicy
-var BackupPolicy_DEFAULT = &sBackupPolicy_DEFAULT
-
-var BackupRetentionPolicy = &sBackupRetentionPolicy
-var BackupRetentionPolicy_Type = &sBackupRetentionPolicy_Type
-var BackupRetentionPolicy_Value = &sBackupRetentionPolicy_Value
-
-var BackupRetentionType = &sBackupRetentionType
-var BackupRetentionType_DAYS = &sBackupRetentionType_DAYS
-
-var _BackupRetentionValue = &s_BackupRetentionValue
-
-var _Backups = &s_Backups
-var _Backups_member = &s_Backups_member
-
-var _BackupsMaxSize = &s_BackupsMaxSize
-
-var BackupState = &sBackupState
-var BackupState_CREATE_IN_PROGRESS = &sBackupState_CREATE_IN_PROGRESS
-var BackupState_READY = &sBackupState_READY
-var BackupState_DELETED = &sBackupState_DELETED
-var BackupState_PENDING_DELETION = &sBackupState_PENDING_DELETION
-
-var _Boolean = &s_Boolean
-
-var _Cert = &s_Cert
-
-var Certificates = &sCertificates
-var Certificates_ClusterCsr = &sCertificates_ClusterCsr
-var Certificates_HsmCertificate = &sCertificates_HsmCertificate
-var Certificates_AwsHardwareCertificate = &sCertificates_AwsHardwareCertificate
-var Certificates_ManufacturerHardwareCertificate = &sCertificates_ManufacturerHardwareCertificate
-var Certificates_ClusterCertificate = &sCertificates_ClusterCertificate
-
-var CloudHsmAccessDeniedException = &sCloudHsmAccessDeniedException
-var CloudHsmAccessDeniedException_Message = &sCloudHsmAccessDeniedException_Message
-
-var _CloudHsmArn = &s_CloudHsmArn
-
-var CloudHsmInternalFailureException = &sCloudHsmInternalFailureException
-var CloudHsmInternalFailureException_Message = &sCloudHsmInternalFailureException_Message
-
-var CloudHsmInvalidRequestException = &sCloudHsmInvalidRequestException
-var CloudHsmInvalidRequestException_Message = &sCloudHsmInvalidRequestException_Message
-
-var CloudHsmResourceLimitExceededException = &sCloudHsmResourceLimitExceededException
-var CloudHsmResourceLimitExceededException_Message = &sCloudHsmResourceLimitExceededException_Message
-
-var CloudHsmResourceNotFoundException = &sCloudHsmResourceNotFoundException
-var CloudHsmResourceNotFoundException_Message = &sCloudHsmResourceNotFoundException_Message
-
-var CloudHsmServiceException = &sCloudHsmServiceException
-var CloudHsmServiceException_Message = &sCloudHsmServiceException_Message
-
-var CloudHsmTagException = &sCloudHsmTagException
-var CloudHsmTagException_Message = &sCloudHsmTagException_Message
-
-var Cluster = &sCluster
-var Cluster_BackupPolicy = &sCluster_BackupPolicy
-var Cluster_BackupRetentionPolicy = &sCluster_BackupRetentionPolicy
-var Cluster_ClusterId = &sCluster_ClusterId
-var Cluster_CreateTimestamp = &sCluster_CreateTimestamp
-var Cluster_Hsms = &sCluster_Hsms
-var Cluster_HsmType = &sCluster_HsmType
-var Cluster_HsmTypeRollbackExpiration = &sCluster_HsmTypeRollbackExpiration
-var Cluster_PreCoPassword = &sCluster_PreCoPassword
-var Cluster_SecurityGroup = &sCluster_SecurityGroup
-var Cluster_SourceBackupId = &sCluster_SourceBackupId
-var Cluster_State = &sCluster_State
-var Cluster_StateMessage = &sCluster_StateMessage
-var Cluster_SubnetMapping = &sCluster_SubnetMapping
-var Cluster_VpcId = &sCluster_VpcId
-var Cluster_NetworkType = &sCluster_NetworkType
-var Cluster_Certificates = &sCluster_Certificates
-var Cluster_TagList = &sCluster_TagList
-var Cluster_Mode = &sCluster_Mode
-
-var _ClusterId = &s_ClusterId
-
-var ClusterMode = &sClusterMode
-var ClusterMode_FIPS = &sClusterMode_FIPS
-var ClusterMode_NON_FIPS = &sClusterMode_NON_FIPS
-
-var _Clusters = &s_Clusters
-var _Clusters_member = &s_Clusters_member
-
-var _ClustersMaxSize = &s_ClustersMaxSize
-
-var ClusterState = &sClusterState
-var ClusterState_CREATE_IN_PROGRESS = &sClusterState_CREATE_IN_PROGRESS
-var ClusterState_UNINITIALIZED = &sClusterState_UNINITIALIZED
-var ClusterState_INITIALIZE_IN_PROGRESS = &sClusterState_INITIALIZE_IN_PROGRESS
-var ClusterState_INITIALIZED = &sClusterState_INITIALIZED
-var ClusterState_ACTIVE = &sClusterState_ACTIVE
-var ClusterState_UPDATE_IN_PROGRESS = &sClusterState_UPDATE_IN_PROGRESS
-var ClusterState_MODIFY_IN_PROGRESS = &sClusterState_MODIFY_IN_PROGRESS
-var ClusterState_ROLLBACK_IN_PROGRESS = &sClusterState_ROLLBACK_IN_PROGRESS
-var ClusterState_PENDING_ROLLBACK = &sClusterState_PENDING_ROLLBACK
-var ClusterState_DELETE_IN_PROGRESS = &sClusterState_DELETE_IN_PROGRESS
-var ClusterState_DELETED = &sClusterState_DELETED
-var ClusterState_DEGRADED = &sClusterState_DEGRADED
-
-var DestinationBackup = &sDestinationBackup
-var DestinationBackup_CreateTimestamp = &sDestinationBackup_CreateTimestamp
-var DestinationBackup_SourceRegion = &sDestinationBackup_SourceRegion
-var DestinationBackup_SourceBackup = &sDestinationBackup_SourceBackup
-var DestinationBackup_SourceCluster = &sDestinationBackup_SourceCluster
-
-var _EniId = &s_EniId
-
-var _errorMessage = &s_errorMessage
-
-var _ExternalAz = &s_ExternalAz
-
-var _ExternalSubnetMapping = &s_ExternalSubnetMapping
-var _ExternalSubnetMapping_key = &s_ExternalSubnetMapping_key
-var _ExternalSubnetMapping_value = &s_ExternalSubnetMapping_value
-
-var _Field = &s_Field
-
-var _Filters = &s_Filters
-var _Filters_key = &s_Filters_key
-var _Filters_value = &s_Filters_value
-
-var Hsm = &sHsm
-var Hsm_AvailabilityZone = &sHsm_AvailabilityZone
-var Hsm_ClusterId = &sHsm_ClusterId
-var Hsm_SubnetId = &sHsm_SubnetId
-var Hsm_EniId = &sHsm_EniId
-var Hsm_EniIp = &sHsm_EniIp
-var Hsm_EniIpV6 = &sHsm_EniIpV6
-var Hsm_HsmId = &sHsm_HsmId
-var Hsm_HsmType = &sHsm_HsmType
-var Hsm_State = &sHsm_State
-var Hsm_StateMessage = &sHsm_StateMessage
-
-var _HsmId = &s_HsmId
-
-var _Hsms = &s_Hsms
-var _Hsms_member = &s_Hsms_member
-
-var HsmState = &sHsmState
-var HsmState_CREATE_IN_PROGRESS = &sHsmState_CREATE_IN_PROGRESS
-var HsmState_ACTIVE = &sHsmState_ACTIVE
-var HsmState_DEGRADED = &sHsmState_DEGRADED
-var HsmState_DELETE_IN_PROGRESS = &sHsmState_DELETE_IN_PROGRESS
-var HsmState_DELETED = &sHsmState_DELETED
-
-var _HsmType = &s_HsmType
-
-var _IpAddress = &s_IpAddress
-
-var _IpV6Address = &s_IpV6Address
-
-var _MaxSize = &s_MaxSize
-
-var NetworkType = &sNetworkType
-var NetworkType_IPV4 = &sNetworkType_IPV4
-var NetworkType_DUALSTACK = &sNetworkType_DUALSTACK
-
-var _NextToken = &s_NextToken
-
-var _PreCoPassword = &s_PreCoPassword
-
-var _Region = &s_Region
-
-var _ResourceId = &s_ResourceId
-
-var _ResourcePolicy = &s_ResourcePolicy
-
-var _SecurityGroup = &s_SecurityGroup
-
-var _StateMessage = &s_StateMessage
-
-var _String = &s_String
-
-var _Strings = &s_Strings
-var _Strings_member = &s_Strings_member
-
-var _SubnetId = &s_SubnetId
-
-var _SubnetIds = &s_SubnetIds
-var _SubnetIds_member = &s_SubnetIds_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _Timestamp = &s_Timestamp
-
-var _VpcId = &s_VpcId
-
-var CopyBackupToRegionRequest = &sCopyBackupToRegionRequest
-var CopyBackupToRegionRequest_DestinationRegion = &sCopyBackupToRegionRequest_DestinationRegion
-var CopyBackupToRegionRequest_BackupId = &sCopyBackupToRegionRequest_BackupId
-var CopyBackupToRegionRequest_TagList = &sCopyBackupToRegionRequest_TagList
-
-var CopyBackupToRegionResponse = &sCopyBackupToRegionResponse
-var CopyBackupToRegionResponse_DestinationBackup = &sCopyBackupToRegionResponse_DestinationBackup
-
-var CreateClusterRequest = &sCreateClusterRequest
-var CreateClusterRequest_BackupRetentionPolicy = &sCreateClusterRequest_BackupRetentionPolicy
-var CreateClusterRequest_HsmType = &sCreateClusterRequest_HsmType
-var CreateClusterRequest_SourceBackupId = &sCreateClusterRequest_SourceBackupId
-var CreateClusterRequest_SubnetIds = &sCreateClusterRequest_SubnetIds
-var CreateClusterRequest_NetworkType = &sCreateClusterRequest_NetworkType
-var CreateClusterRequest_TagList = &sCreateClusterRequest_TagList
-var CreateClusterRequest_Mode = &sCreateClusterRequest_Mode
-
-var CreateClusterResponse = &sCreateClusterResponse
-var CreateClusterResponse_Cluster = &sCreateClusterResponse_Cluster
-
-var CreateHsmRequest = &sCreateHsmRequest
-var CreateHsmRequest_ClusterId = &sCreateHsmRequest_ClusterId
-var CreateHsmRequest_AvailabilityZone = &sCreateHsmRequest_AvailabilityZone
-var CreateHsmRequest_IpAddress = &sCreateHsmRequest_IpAddress
-
-var CreateHsmResponse = &sCreateHsmResponse
-var CreateHsmResponse_Hsm = &sCreateHsmResponse_Hsm
-
-var DeleteBackupRequest = &sDeleteBackupRequest
-var DeleteBackupRequest_BackupId = &sDeleteBackupRequest_BackupId
-
-var DeleteBackupResponse = &sDeleteBackupResponse
-var DeleteBackupResponse_Backup = &sDeleteBackupResponse_Backup
-
-var DeleteClusterRequest = &sDeleteClusterRequest
-var DeleteClusterRequest_ClusterId = &sDeleteClusterRequest_ClusterId
-
-var DeleteClusterResponse = &sDeleteClusterResponse
-var DeleteClusterResponse_Cluster = &sDeleteClusterResponse_Cluster
-
-var DeleteHsmRequest = &sDeleteHsmRequest
-var DeleteHsmRequest_ClusterId = &sDeleteHsmRequest_ClusterId
-var DeleteHsmRequest_HsmId = &sDeleteHsmRequest_HsmId
-var DeleteHsmRequest_EniId = &sDeleteHsmRequest_EniId
-var DeleteHsmRequest_EniIp = &sDeleteHsmRequest_EniIp
-
-var DeleteHsmResponse = &sDeleteHsmResponse
-var DeleteHsmResponse_HsmId = &sDeleteHsmResponse_HsmId
-
-var DeleteResourcePolicyRequest = &sDeleteResourcePolicyRequest
-var DeleteResourcePolicyRequest_ResourceArn = &sDeleteResourcePolicyRequest_ResourceArn
-
-var DeleteResourcePolicyResponse = &sDeleteResourcePolicyResponse
-var DeleteResourcePolicyResponse_ResourceArn = &sDeleteResourcePolicyResponse_ResourceArn
-var DeleteResourcePolicyResponse_Policy = &sDeleteResourcePolicyResponse_Policy
-
-var DescribeBackupsRequest = &sDescribeBackupsRequest
-var DescribeBackupsRequest_NextToken = &sDescribeBackupsRequest_NextToken
-var DescribeBackupsRequest_MaxResults = &sDescribeBackupsRequest_MaxResults
-var DescribeBackupsRequest_Filters = &sDescribeBackupsRequest_Filters
-var DescribeBackupsRequest_Shared = &sDescribeBackupsRequest_Shared
-var DescribeBackupsRequest_SortAscending = &sDescribeBackupsRequest_SortAscending
-
-var DescribeBackupsResponse = &sDescribeBackupsResponse
-var DescribeBackupsResponse_Backups = &sDescribeBackupsResponse_Backups
-var DescribeBackupsResponse_NextToken = &sDescribeBackupsResponse_NextToken
-
-var DescribeClustersRequest = &sDescribeClustersRequest
-var DescribeClustersRequest_Filters = &sDescribeClustersRequest_Filters
-var DescribeClustersRequest_NextToken = &sDescribeClustersRequest_NextToken
-var DescribeClustersRequest_MaxResults = &sDescribeClustersRequest_MaxResults
-
-var DescribeClustersResponse = &sDescribeClustersResponse
-var DescribeClustersResponse_Clusters = &sDescribeClustersResponse_Clusters
-var DescribeClustersResponse_NextToken = &sDescribeClustersResponse_NextToken
-
-var GetResourcePolicyRequest = &sGetResourcePolicyRequest
-var GetResourcePolicyRequest_ResourceArn = &sGetResourcePolicyRequest_ResourceArn
-
-var GetResourcePolicyResponse = &sGetResourcePolicyResponse
-var GetResourcePolicyResponse_Policy = &sGetResourcePolicyResponse_Policy
-
-var InitializeClusterRequest = &sInitializeClusterRequest
-var InitializeClusterRequest_ClusterId = &sInitializeClusterRequest_ClusterId
-var InitializeClusterRequest_SignedCert = &sInitializeClusterRequest_SignedCert
-var InitializeClusterRequest_TrustAnchor = &sInitializeClusterRequest_TrustAnchor
-
-var InitializeClusterResponse = &sInitializeClusterResponse
-var InitializeClusterResponse_State = &sInitializeClusterResponse_State
-var InitializeClusterResponse_StateMessage = &sInitializeClusterResponse_StateMessage
-
-var ListTagsRequest = &sListTagsRequest
-var ListTagsRequest_ResourceId = &sListTagsRequest_ResourceId
-var ListTagsRequest_NextToken = &sListTagsRequest_NextToken
-var ListTagsRequest_MaxResults = &sListTagsRequest_MaxResults
-
-var ListTagsResponse = &sListTagsResponse
-var ListTagsResponse_TagList = &sListTagsResponse_TagList
-var ListTagsResponse_NextToken = &sListTagsResponse_NextToken
-
-var ModifyBackupAttributesRequest = &sModifyBackupAttributesRequest
-var ModifyBackupAttributesRequest_BackupId = &sModifyBackupAttributesRequest_BackupId
-var ModifyBackupAttributesRequest_NeverExpires = &sModifyBackupAttributesRequest_NeverExpires
-
-var ModifyBackupAttributesResponse = &sModifyBackupAttributesResponse
-var ModifyBackupAttributesResponse_Backup = &sModifyBackupAttributesResponse_Backup
-
-var ModifyClusterRequest = &sModifyClusterRequest
-var ModifyClusterRequest_HsmType = &sModifyClusterRequest_HsmType
-var ModifyClusterRequest_BackupRetentionPolicy = &sModifyClusterRequest_BackupRetentionPolicy
-var ModifyClusterRequest_ClusterId = &sModifyClusterRequest_ClusterId
-
-var ModifyClusterResponse = &sModifyClusterResponse
-var ModifyClusterResponse_Cluster = &sModifyClusterResponse_Cluster
-
-var PutResourcePolicyRequest = &sPutResourcePolicyRequest
-var PutResourcePolicyRequest_ResourceArn = &sPutResourcePolicyRequest_ResourceArn
-var PutResourcePolicyRequest_Policy = &sPutResourcePolicyRequest_Policy
-
-var PutResourcePolicyResponse = &sPutResourcePolicyResponse
-var PutResourcePolicyResponse_ResourceArn = &sPutResourcePolicyResponse_ResourceArn
-var PutResourcePolicyResponse_Policy = &sPutResourcePolicyResponse_Policy
-
-var RestoreBackupRequest = &sRestoreBackupRequest
-var RestoreBackupRequest_BackupId = &sRestoreBackupRequest_BackupId
-
-var RestoreBackupResponse = &sRestoreBackupResponse
-var RestoreBackupResponse_Backup = &sRestoreBackupResponse_Backup
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceId = &sTagResourceRequest_ResourceId
-var TagResourceRequest_TagList = &sTagResourceRequest_TagList
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceId = &sUntagResourceRequest_ResourceId
-var UntagResourceRequest_TagKeyList = &sUntagResourceRequest_TagKeyList
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var BaldrApiService = &smithy.ServiceSchema{Schema: &s_BaldrApiService, Version: "2017-04-28"}
+var sCBpj = s(&iCBpj, nil, nil, kO, &eCBpj)
+var sy86I = s(&iy86I, nil, nil, kO, &ey86I)
+var srDym = s(&irDym, nil, nil, kO, &erDym)
+var sHH2Q = s(&iHH2Q, nil, nil, kO, &eHH2Q)
+var si9AT = s(&ii9AT, nil, nil, kO, &ei9AT)
+var swQGR = s(&iwQGR, nil, nil, kO, &ewQGR)
+var s3kzo = s(&i3kzo, nil, nil, kO, &e3kzo)
+var siHJd = s(&iiHJd, nil, nil, kO, &eiHJd)
+var s6Wg3 = s(&i6Wg3, nil, nil, kO, &e6Wg3)
+var sbnaL = s(&ibnaL, nil, nil, kO, &ebnaL)
+var sMCjm = s(&iMCjm, nil, nil, kO, &eMCjm)
+var sBNHD = s(&iBNHD, nil, nil, kO, &eBNHD)
+var sslfR = s(&islfR, nil, nil, kO, &eslfR)
+var scagD = s(&icagD, nil, nil, kO, &ecagD)
+var soTjO = s(&ioTjO, nil, nil, kO, &eoTjO)
+var svhl0 = s(&ivhl0, nil, nil, kO, &evhl0)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sdAiq = s(&idAiq, nil, nil, kV, &edAiq)
+var sEO0q = s(&iEO0q, &mEO0q, nil, kT, &eEO0q)
+var suFDO = f("BackupId", &ivY7e, nil, nil, ks, &euFDO)
+var sVcwq = f("BackupArn", &ioKht, nil, nil, ks, &eVcwq)
+var sxevE = f("BackupState", &ivsTG, &mvsTG, nil, ke, &exevE)
+var s1iSD = f("ClusterId", &iccpY, nil, nil, ks, &e1iSD)
+var snQzQ = f("CreateTimestamp", &inIVj, nil, nil, kt, &enQzQ)
+var sUpHE = f("CopyTimestamp", &inIVj, nil, nil, kt, &eUpHE)
+var suLis = f("NeverExpires", &iQ92R, nil, nil, kz, &euLis)
+var savnc = f("SourceRegion", &isvEb, nil, nil, ks, &eavnc)
+var s43Fv = f("SourceBackup", &ivY7e, nil, nil, ks, &e43Fv)
+var sIiw4 = f("SourceCluster", &iccpY, nil, nil, ks, &eIiw4)
+var sKKT1 = f("DeleteTimestamp", &inIVj, nil, nil, kt, &eKKT1)
+var sjubp = f("TagList", &ivT8A, &mvT8A, nil, kL, &ejubp)
+var sVWnm = f("HsmType", &i5FVT, nil, nil, ks, &eVWnm)
+var syTkY = f("Mode", &iXWBX, &mXWBX, nil, ke, &eyTkY)
+var soKht = s(&ioKht, nil, nil, ks, &eoKht)
+var svY7e = s(&ivY7e, nil, nil, ks, &evY7e)
+var sMJKN = s(&iMJKN, &mMJKN, nil, ke, &eMJKN)
+var sdtVS = f("DEFAULT", &pUnit, nil, nil, kT, &edtVS)
+var sWbEl = s(&iWbEl, &mWbEl, nil, kT, &eWbEl)
+var sEGRJ = f("Type", &iZJM0, &mZJM0, nil, ke, &eEGRJ)
+var svRGu = f("Value", &i9Sxs, nil, nil, ks, &evRGu)
+var sZJM0 = s(&iZJM0, &mZJM0, nil, ke, &eZJM0)
+var sCr3J = f("DAYS", &pUnit, nil, nil, kT, &eCr3J)
+var s9Sxs = s(&i9Sxs, nil, nil, ks, &e9Sxs)
+var sPyyt = s(&iPyyt, &mPyyt, nil, kL, &ePyyt)
+var sv6UN = f("member", &iEO0q, &mEO0q, nil, kT, &ev6UN)
+var suo1e = s(&iuo1e, nil, nil, ki, &euo1e)
+var svsTG = s(&ivsTG, &mvsTG, nil, ke, &evsTG)
+var ssaGc = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &esaGc)
+var seYn9 = f("READY", &pUnit, nil, nil, kT, &eeYn9)
+var skiZH = f("DELETED", &pUnit, nil, nil, kT, &ekiZH)
+var sOHna = f("PENDING_DELETION", &pUnit, nil, nil, kT, &eOHna)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sxCed = s(&ixCed, nil, nil, ks, &exCed)
+var smReo = s(&imReo, &mmReo, nil, kT, &emReo)
+var stiBu = f("ClusterCsr", &ixCed, nil, nil, ks, &etiBu)
+var skUzK = f("HsmCertificate", &ixCed, nil, nil, ks, &ekUzK)
+var sWM3d = f("AwsHardwareCertificate", &ixCed, nil, nil, ks, &eWM3d)
+var snyND = f("ManufacturerHardwareCertificate", &ixCed, nil, nil, ks, &enyND)
+var s706n = f("ClusterCertificate", &ixCed, nil, nil, ks, &e706n)
+var s0b6y = s(&i0b6y, &m0b6y, &t1, kT, &e0b6y)
+var sCLvj = f("Message", &ilIeI, nil, nil, ks, &eCLvj)
+var sdWgZ = s(&idWgZ, nil, nil, ks, &edWgZ)
+var smpKN = s(&impKN, &mmpKN, &t2, kT, &empKN)
+var seIvQ = f("Message", &ilIeI, nil, nil, ks, &eeIvQ)
+var s5vt7 = s(&i5vt7, &m5vt7, &t1, kT, &e5vt7)
+var sj8bQ = f("Message", &ilIeI, nil, nil, ks, &ej8bQ)
+var sKApK = s(&iKApK, &mKApK, &t1, kT, &eKApK)
+var sMUoh = f("Message", &ilIeI, nil, nil, ks, &eMUoh)
+var sxS9Z = s(&ixS9Z, &mxS9Z, &t1, kT, &exS9Z)
+var sXVUG = f("Message", &ilIeI, nil, nil, ks, &eXVUG)
+var sTus0 = s(&iTus0, &mTus0, &t1, kT, &eTus0)
+var sI5HW = f("Message", &ilIeI, nil, nil, ks, &eI5HW)
+var sVSFG = s(&iVSFG, &mVSFG, &t1, kT, &eVSFG)
+var sNFz1 = f("Message", &ilIeI, nil, nil, ks, &eNFz1)
+var sHpqn = s(&iHpqn, &mHpqn, nil, kT, &eHpqn)
+var sIQuo = f("BackupPolicy", &iMJKN, &mMJKN, nil, ke, &eIQuo)
+var s0QaG = f("BackupRetentionPolicy", &iWbEl, &mWbEl, nil, kT, &e0QaG)
+var smlpi = f("ClusterId", &iccpY, nil, nil, ks, &emlpi)
+var sxAhz = f("CreateTimestamp", &inIVj, nil, nil, kt, &exAhz)
+var sn3O8 = f("Hsms", &i9cq5, &m9cq5, nil, kL, &en3O8)
+var sbNjg = f("HsmType", &i5FVT, nil, nil, ks, &ebNjg)
+var s8Ctv = f("HsmTypeRollbackExpiration", &inIVj, nil, nil, kt, &e8Ctv)
+var sV8lG = f("PreCoPassword", &iNlfG, nil, nil, ks, &eV8lG)
+var s5ItG = f("SecurityGroup", &iGvya, nil, nil, ks, &e5ItG)
+var sP1ys = f("SourceBackupId", &ivY7e, nil, nil, ks, &eP1ys)
+var sis3t = f("State", &iWbHt, &mWbHt, nil, ke, &eis3t)
+var s6azd = f("StateMessage", &iFt4W, nil, nil, ks, &e6azd)
+var sdN4x = f("SubnetMapping", &i533K, &m533K, nil, kM, &edN4x)
+var sZh9v = f("VpcId", &ibhaQ, nil, nil, ks, &eZh9v)
+var suBEj = f("NetworkType", &iK960, &mK960, nil, ke, &euBEj)
+var sHtzV = f("Certificates", &imReo, &mmReo, nil, kT, &eHtzV)
+var sYldN = f("TagList", &ivT8A, &mvT8A, nil, kL, &eYldN)
+var sTbEX = f("Mode", &iXWBX, &mXWBX, nil, ke, &eTbEX)
+var sccpY = s(&iccpY, nil, nil, ks, &eccpY)
+var sXWBX = s(&iXWBX, &mXWBX, nil, ke, &eXWBX)
+var s4XAb = f("FIPS", &pUnit, nil, nil, kT, &e4XAb)
+var sBcaT = f("NON_FIPS", &pUnit, nil, nil, kT, &eBcaT)
+var si2AQ = s(&ii2AQ, &mi2AQ, nil, kL, &ei2AQ)
+var smeQ4 = f("member", &iHpqn, &mHpqn, nil, kT, &emeQ4)
+var sJjhV = s(&iJjhV, nil, nil, ki, &eJjhV)
+var sWbHt = s(&iWbHt, &mWbHt, nil, ke, &eWbHt)
+var sPGm5 = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &ePGm5)
+var sBChX = f("UNINITIALIZED", &pUnit, nil, nil, kT, &eBChX)
+var sMrgP = f("INITIALIZE_IN_PROGRESS", &pUnit, nil, nil, kT, &eMrgP)
+var sRSVX = f("INITIALIZED", &pUnit, nil, nil, kT, &eRSVX)
+var sOtzD = f("ACTIVE", &pUnit, nil, nil, kT, &eOtzD)
+var sa9sb = f("UPDATE_IN_PROGRESS", &pUnit, nil, nil, kT, &ea9sb)
+var saxcr = f("MODIFY_IN_PROGRESS", &pUnit, nil, nil, kT, &eaxcr)
+var s55mO = f("ROLLBACK_IN_PROGRESS", &pUnit, nil, nil, kT, &e55mO)
+var sk1tO = f("PENDING_ROLLBACK", &pUnit, nil, nil, kT, &ek1tO)
+var shdky = f("DELETE_IN_PROGRESS", &pUnit, nil, nil, kT, &ehdky)
+var shHj9 = f("DELETED", &pUnit, nil, nil, kT, &ehHj9)
+var snZhZ = f("DEGRADED", &pUnit, nil, nil, kT, &enZhZ)
+var s1SWK = s(&i1SWK, &m1SWK, nil, kT, &e1SWK)
+var sKdHx = f("CreateTimestamp", &inIVj, nil, nil, kt, &eKdHx)
+var sVs6Y = f("SourceRegion", &isvEb, nil, nil, ks, &eVs6Y)
+var sU4MQ = f("SourceBackup", &ivY7e, nil, nil, ks, &eU4MQ)
+var svgz9 = f("SourceCluster", &iccpY, nil, nil, ks, &evgz9)
+var sfqyZ = s(&ifqyZ, nil, nil, ks, &efqyZ)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var sJ5KC = s(&iJ5KC, nil, nil, ks, &eJ5KC)
+var s533K = s(&i533K, &m533K, nil, kM, &e533K)
+var sd8Ve = f("key", &iJ5KC, nil, nil, ks, &ed8Ve)
+var s6pnZ = f("value", &ipeDF, nil, nil, ks, &e6pnZ)
+var ssZkD = s(&isZkD, nil, nil, ks, &esZkD)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kM, &e0Bz0)
+var sjD5R = f("key", &isZkD, nil, nil, ks, &ejD5R)
+var sfnyj = f("value", &i8pZJ, &m8pZJ, nil, kL, &efnyj)
+var svyHh = s(&ivyHh, &mvyHh, nil, kT, &evyHh)
+var sFNHV = f("AvailabilityZone", &iJ5KC, nil, nil, ks, &eFNHV)
+var sW184 = f("ClusterId", &iccpY, nil, nil, ks, &eW184)
+var sXX3m = f("SubnetId", &ipeDF, nil, nil, ks, &eXX3m)
+var scBSw = f("EniId", &ifqyZ, nil, nil, ks, &ecBSw)
+var sExgN = f("EniIp", &io9yo, nil, nil, ks, &eExgN)
+var sJZAK = f("EniIpV6", &i9sxI, nil, nil, ks, &eJZAK)
+var s5dtR = f("HsmId", &i3t7N, nil, nil, ks, &e5dtR)
+var sxt6O = f("HsmType", &i5FVT, nil, nil, ks, &ext6O)
+var sm40H = f("State", &iBu6P, &mBu6P, nil, ke, &em40H)
+var sEIeK = f("StateMessage", &iLdlk, nil, nil, ks, &eEIeK)
+var s3t7N = s(&i3t7N, nil, nil, ks, &e3t7N)
+var s9cq5 = s(&i9cq5, &m9cq5, nil, kL, &e9cq5)
+var sajXa = f("member", &ivyHh, &mvyHh, nil, kT, &eajXa)
+var sBu6P = s(&iBu6P, &mBu6P, nil, ke, &eBu6P)
+var svEwh = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &evEwh)
+var s5feV = f("ACTIVE", &pUnit, nil, nil, kT, &e5feV)
+var s4ZoC = f("DEGRADED", &pUnit, nil, nil, kT, &e4ZoC)
+var sJ89Y = f("DELETE_IN_PROGRESS", &pUnit, nil, nil, kT, &eJ89Y)
+var sWrM4 = f("DELETED", &pUnit, nil, nil, kT, &eWrM4)
+var s5FVT = s(&i5FVT, nil, nil, ks, &e5FVT)
+var so9yo = s(&io9yo, nil, nil, ks, &eo9yo)
+var s9sxI = s(&i9sxI, nil, nil, ks, &e9sxI)
+var sfJyu = s(&ifJyu, nil, nil, ki, &efJyu)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var sZAI1 = f("IPV4", &pUnit, nil, nil, kT, &eZAI1)
+var sSSKW = f("DUALSTACK", &pUnit, nil, nil, kT, &eSSKW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sNlfG = s(&iNlfG, nil, nil, ks, &eNlfG)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var sWtiW = s(&iWtiW, nil, nil, ks, &eWtiW)
+var sGvya = s(&iGvya, nil, nil, ks, &eGvya)
+var sFt4W = s(&iFt4W, nil, nil, ks, &eFt4W)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8pZJ = s(&i8pZJ, &m8pZJ, nil, kL, &e8pZJ)
+var ssfqu = f("member", &iLdlk, nil, nil, ks, &esfqu)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sEUwc = s(&iEUwc, &mEUwc, nil, kT, &eEUwc)
+var sRTvx = f("DestinationRegion", &isvEb, nil, nil, ks, &eRTvx)
+var sA8cW = f("BackupId", &ivY7e, nil, nil, ks, &eA8cW)
+var srE44 = f("TagList", &ivT8A, &mvT8A, nil, kL, &erE44)
+var sxfRI = s(&ixfRI, &mxfRI, nil, kT, &exfRI)
+var sKJzS = f("DestinationBackup", &i1SWK, &m1SWK, nil, kT, &eKJzS)
+var sHT4F = s(&iHT4F, &mHT4F, nil, kT, &eHT4F)
+var s8s7A = f("BackupRetentionPolicy", &iWbEl, &mWbEl, nil, kT, &e8s7A)
+var sCa6F = f("HsmType", &i5FVT, nil, nil, ks, &eCa6F)
+var sATPN = f("SourceBackupId", &ioKht, nil, nil, ks, &eATPN)
+var sF8mX = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eF8mX)
+var sswlK = f("NetworkType", &iK960, &mK960, nil, ke, &eswlK)
+var sVKSJ = f("TagList", &ivT8A, &mvT8A, nil, kL, &eVKSJ)
+var sIXMn = f("Mode", &iXWBX, &mXWBX, nil, ke, &eIXMn)
+var sMhX0 = s(&iMhX0, &mMhX0, nil, kT, &eMhX0)
+var su8Tx = f("Cluster", &iHpqn, &mHpqn, nil, kT, &eu8Tx)
+var sL5At = s(&iL5At, &mL5At, nil, kT, &eL5At)
+var swBmG = f("ClusterId", &iccpY, nil, nil, ks, &ewBmG)
+var squ5r = f("AvailabilityZone", &iJ5KC, nil, nil, ks, &equ5r)
+var sNlpj = f("IpAddress", &io9yo, nil, nil, ks, &eNlpj)
+var sjqYW = s(&ijqYW, &mjqYW, nil, kT, &ejqYW)
+var sptAP = f("Hsm", &ivyHh, &mvyHh, nil, kT, &eptAP)
+var sdvVC = s(&idvVC, &mdvVC, nil, kT, &edvVC)
+var sS8fl = f("BackupId", &ivY7e, nil, nil, ks, &eS8fl)
+var syegu = s(&iyegu, &myegu, nil, kT, &eyegu)
+var smbnX = f("Backup", &iEO0q, &mEO0q, nil, kT, &embnX)
+var sDwKL = s(&iDwKL, &mDwKL, nil, kT, &eDwKL)
+var smZob = f("ClusterId", &iccpY, nil, nil, ks, &emZob)
+var s7C1S = s(&i7C1S, &m7C1S, nil, kT, &e7C1S)
+var sosCg = f("Cluster", &iHpqn, &mHpqn, nil, kT, &eosCg)
+var sMobN = s(&iMobN, &mMobN, nil, kT, &eMobN)
+var sJjqe = f("ClusterId", &iccpY, nil, nil, ks, &eJjqe)
+var sPFrY = f("HsmId", &i3t7N, nil, nil, ks, &ePFrY)
+var sT4tR = f("EniId", &ifqyZ, nil, nil, ks, &eT4tR)
+var sAuIU = f("EniIp", &io9yo, nil, nil, ks, &eAuIU)
+var sqCIz = s(&iqCIz, &mqCIz, nil, kT, &eqCIz)
+var sH6xk = f("HsmId", &i3t7N, nil, nil, ks, &eH6xk)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var shmXI = f("ResourceArn", &idWgZ, nil, nil, ks, &ehmXI)
+var sgnOp = s(&ignOp, &mgnOp, nil, kT, &egnOp)
+var sPHZF = f("ResourceArn", &idWgZ, nil, nil, ks, &ePHZF)
+var s1XLX = f("Policy", &iWtiW, nil, nil, ks, &e1XLX)
+var sNFZA = s(&iNFZA, &mNFZA, nil, kT, &eNFZA)
+var sSRLY = f("NextToken", &iEW8R, nil, nil, ks, &eSRLY)
+var ss5FC = f("MaxResults", &iuo1e, nil, nil, ki, &es5FC)
+var sQR77 = f("Filters", &i0Bz0, &m0Bz0, nil, kM, &eQR77)
+var sdvBD = f("Shared", &iQ92R, nil, nil, kz, &edvBD)
+var sJFc7 = f("SortAscending", &iQ92R, nil, nil, kz, &eJFc7)
+var sEEYZ = s(&iEEYZ, &mEEYZ, nil, kT, &eEEYZ)
+var s4Juh = f("Backups", &iPyyt, &mPyyt, nil, kL, &e4Juh)
+var sDeMA = f("NextToken", &iEW8R, nil, nil, ks, &eDeMA)
+var sKC20 = s(&iKC20, &mKC20, nil, kT, &eKC20)
+var sYskU = f("Filters", &i0Bz0, &m0Bz0, nil, kM, &eYskU)
+var sogUT = f("NextToken", &iEW8R, nil, nil, ks, &eogUT)
+var s3uWY = f("MaxResults", &iJjhV, nil, nil, ki, &e3uWY)
+var sNHhX = s(&iNHhX, &mNHhX, nil, kT, &eNHhX)
+var s4wRI = f("Clusters", &ii2AQ, &mi2AQ, nil, kL, &e4wRI)
+var ssAHU = f("NextToken", &iEW8R, nil, nil, ks, &esAHU)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sscNp = f("ResourceArn", &idWgZ, nil, nil, ks, &escNp)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var stb1S = f("Policy", &iWtiW, nil, nil, ks, &etb1S)
+var sGbT4 = s(&iGbT4, &mGbT4, nil, kT, &eGbT4)
+var sspPc = f("ClusterId", &iccpY, nil, nil, ks, &espPc)
+var sQFWd = f("SignedCert", &ixCed, nil, nil, ks, &eQFWd)
+var sl8oH = f("TrustAnchor", &ixCed, nil, nil, ks, &el8oH)
+var saTkl = s(&iaTkl, &maTkl, nil, kT, &eaTkl)
+var sLJFn = f("State", &iWbHt, &mWbHt, nil, ke, &eLJFn)
+var sOsso = f("StateMessage", &iFt4W, nil, nil, ks, &eOsso)
+var spODk = s(&ipODk, &mpODk, nil, kT, &epODk)
+var sJz8j = f("ResourceId", &ieUog, nil, nil, ks, &eJz8j)
+var sfXaP = f("NextToken", &iEW8R, nil, nil, ks, &efXaP)
+var sd9rB = f("MaxResults", &ifJyu, nil, nil, ki, &ed9rB)
+var sxbUj = s(&ixbUj, &mxbUj, nil, kT, &exbUj)
+var sDfDY = f("TagList", &ivT8A, &mvT8A, nil, kL, &eDfDY)
+var sRFbF = f("NextToken", &iEW8R, nil, nil, ks, &eRFbF)
+var sbuaC = s(&ibuaC, &mbuaC, nil, kT, &ebuaC)
+var swSAl = f("BackupId", &ivY7e, nil, nil, ks, &ewSAl)
+var sB4kY = f("NeverExpires", &iQ92R, nil, nil, kz, &eB4kY)
+var sSZRJ = s(&iSZRJ, &mSZRJ, nil, kT, &eSZRJ)
+var sYkS3 = f("Backup", &iEO0q, &mEO0q, nil, kT, &eYkS3)
+var szu6U = s(&izu6U, &mzu6U, nil, kT, &ezu6U)
+var sPQRg = f("HsmType", &i5FVT, nil, nil, ks, &ePQRg)
+var svZDP = f("BackupRetentionPolicy", &iWbEl, &mWbEl, nil, kT, &evZDP)
+var szhyJ = f("ClusterId", &iccpY, nil, nil, ks, &ezhyJ)
+var s6g7i = s(&i6g7i, &m6g7i, nil, kT, &e6g7i)
+var sv8bW = f("Cluster", &iHpqn, &mHpqn, nil, kT, &ev8bW)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sInC0 = f("ResourceArn", &idWgZ, nil, nil, ks, &eInC0)
+var sIJpK = f("Policy", &iWtiW, nil, nil, ks, &eIJpK)
+var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
+var sI1am = f("ResourceArn", &idWgZ, nil, nil, ks, &eI1am)
+var sQUBY = f("Policy", &iWtiW, nil, nil, ks, &eQUBY)
+var sWQz5 = s(&iWQz5, &mWQz5, nil, kT, &eWQz5)
+var shFeU = f("BackupId", &ivY7e, nil, nil, ks, &ehFeU)
+var sG6Kb = s(&iG6Kb, &mG6Kb, nil, kT, &eG6Kb)
+var swZRI = f("Backup", &iEO0q, &mEO0q, nil, kT, &ewZRI)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var swjoR = f("ResourceId", &ieUog, nil, nil, ks, &ewjoR)
+var sBpIR = f("TagList", &ivT8A, &mvT8A, nil, kL, &eBpIR)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sOLQg = f("ResourceId", &ieUog, nil, nil, ks, &eOLQg)
+var sugkW = f("TagKeyList", &iB7IJ, &mB7IJ, nil, kL, &eugkW)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var CopyBackupToRegion = &sCBpj
+
+var CreateCluster = &sy86I
+
+var CreateHsm = &srDym
+
+var DeleteBackup = &sHH2Q
+
+var DeleteCluster = &si9AT
+
+var DeleteHsm = &swQGR
+
+var DeleteResourcePolicy = &s3kzo
+
+var DescribeBackups = &siHJd
+
+var DescribeClusters = &s6Wg3
+
+var GetResourcePolicy = &sbnaL
+
+var InitializeCluster = &sMCjm
+
+var ListTags = &sBNHD
+
+var ModifyBackupAttributes = &sslfR
+
+var ModifyCluster = &scagD
+
+var PutResourcePolicy = &soTjO
+
+var RestoreBackup = &svhl0
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _BaldrApiService = &sdAiq
+
+var Backup = &sEO0q
+var Backup_BackupId = &suFDO
+var Backup_BackupArn = &sVcwq
+var Backup_BackupState = &sxevE
+var Backup_ClusterId = &s1iSD
+var Backup_CreateTimestamp = &snQzQ
+var Backup_CopyTimestamp = &sUpHE
+var Backup_NeverExpires = &suLis
+var Backup_SourceRegion = &savnc
+var Backup_SourceBackup = &s43Fv
+var Backup_SourceCluster = &sIiw4
+var Backup_DeleteTimestamp = &sKKT1
+var Backup_TagList = &sjubp
+var Backup_HsmType = &sVWnm
+var Backup_Mode = &syTkY
+
+var _BackupArn = &soKht
+
+var _BackupId = &svY7e
+
+var BackupPolicy = &sMJKN
+var BackupPolicy_DEFAULT = &sdtVS
+
+var BackupRetentionPolicy = &sWbEl
+var BackupRetentionPolicy_Type = &sEGRJ
+var BackupRetentionPolicy_Value = &svRGu
+
+var BackupRetentionType = &sZJM0
+var BackupRetentionType_DAYS = &sCr3J
+
+var _BackupRetentionValue = &s9Sxs
+
+var _Backups = &sPyyt
+var _Backups_member = &sv6UN
+
+var _BackupsMaxSize = &suo1e
+
+var BackupState = &svsTG
+var BackupState_CREATE_IN_PROGRESS = &ssaGc
+var BackupState_READY = &seYn9
+var BackupState_DELETED = &skiZH
+var BackupState_PENDING_DELETION = &sOHna
+
+var _Boolean = &sQ92R
+
+var _Cert = &sxCed
+
+var Certificates = &smReo
+var Certificates_ClusterCsr = &stiBu
+var Certificates_HsmCertificate = &skUzK
+var Certificates_AwsHardwareCertificate = &sWM3d
+var Certificates_ManufacturerHardwareCertificate = &snyND
+var Certificates_ClusterCertificate = &s706n
+
+var CloudHsmAccessDeniedException = &s0b6y
+var CloudHsmAccessDeniedException_Message = &sCLvj
+
+var _CloudHsmArn = &sdWgZ
+
+var CloudHsmInternalFailureException = &smpKN
+var CloudHsmInternalFailureException_Message = &seIvQ
+
+var CloudHsmInvalidRequestException = &s5vt7
+var CloudHsmInvalidRequestException_Message = &sj8bQ
+
+var CloudHsmResourceLimitExceededException = &sKApK
+var CloudHsmResourceLimitExceededException_Message = &sMUoh
+
+var CloudHsmResourceNotFoundException = &sxS9Z
+var CloudHsmResourceNotFoundException_Message = &sXVUG
+
+var CloudHsmServiceException = &sTus0
+var CloudHsmServiceException_Message = &sI5HW
+
+var CloudHsmTagException = &sVSFG
+var CloudHsmTagException_Message = &sNFz1
+
+var Cluster = &sHpqn
+var Cluster_BackupPolicy = &sIQuo
+var Cluster_BackupRetentionPolicy = &s0QaG
+var Cluster_ClusterId = &smlpi
+var Cluster_CreateTimestamp = &sxAhz
+var Cluster_Hsms = &sn3O8
+var Cluster_HsmType = &sbNjg
+var Cluster_HsmTypeRollbackExpiration = &s8Ctv
+var Cluster_PreCoPassword = &sV8lG
+var Cluster_SecurityGroup = &s5ItG
+var Cluster_SourceBackupId = &sP1ys
+var Cluster_State = &sis3t
+var Cluster_StateMessage = &s6azd
+var Cluster_SubnetMapping = &sdN4x
+var Cluster_VpcId = &sZh9v
+var Cluster_NetworkType = &suBEj
+var Cluster_Certificates = &sHtzV
+var Cluster_TagList = &sYldN
+var Cluster_Mode = &sTbEX
+
+var _ClusterId = &sccpY
+
+var ClusterMode = &sXWBX
+var ClusterMode_FIPS = &s4XAb
+var ClusterMode_NON_FIPS = &sBcaT
+
+var _Clusters = &si2AQ
+var _Clusters_member = &smeQ4
+
+var _ClustersMaxSize = &sJjhV
+
+var ClusterState = &sWbHt
+var ClusterState_CREATE_IN_PROGRESS = &sPGm5
+var ClusterState_UNINITIALIZED = &sBChX
+var ClusterState_INITIALIZE_IN_PROGRESS = &sMrgP
+var ClusterState_INITIALIZED = &sRSVX
+var ClusterState_ACTIVE = &sOtzD
+var ClusterState_UPDATE_IN_PROGRESS = &sa9sb
+var ClusterState_MODIFY_IN_PROGRESS = &saxcr
+var ClusterState_ROLLBACK_IN_PROGRESS = &s55mO
+var ClusterState_PENDING_ROLLBACK = &sk1tO
+var ClusterState_DELETE_IN_PROGRESS = &shdky
+var ClusterState_DELETED = &shHj9
+var ClusterState_DEGRADED = &snZhZ
+
+var DestinationBackup = &s1SWK
+var DestinationBackup_CreateTimestamp = &sKdHx
+var DestinationBackup_SourceRegion = &sVs6Y
+var DestinationBackup_SourceBackup = &sU4MQ
+var DestinationBackup_SourceCluster = &svgz9
+
+var _EniId = &sfqyZ
+
+var _errorMessage = &slIeI
+
+var _ExternalAz = &sJ5KC
+
+var _ExternalSubnetMapping = &s533K
+var _ExternalSubnetMapping_key = &sd8Ve
+var _ExternalSubnetMapping_value = &s6pnZ
+
+var _Field = &ssZkD
+
+var _Filters = &s0Bz0
+var _Filters_key = &sjD5R
+var _Filters_value = &sfnyj
+
+var Hsm = &svyHh
+var Hsm_AvailabilityZone = &sFNHV
+var Hsm_ClusterId = &sW184
+var Hsm_SubnetId = &sXX3m
+var Hsm_EniId = &scBSw
+var Hsm_EniIp = &sExgN
+var Hsm_EniIpV6 = &sJZAK
+var Hsm_HsmId = &s5dtR
+var Hsm_HsmType = &sxt6O
+var Hsm_State = &sm40H
+var Hsm_StateMessage = &sEIeK
+
+var _HsmId = &s3t7N
+
+var _Hsms = &s9cq5
+var _Hsms_member = &sajXa
+
+var HsmState = &sBu6P
+var HsmState_CREATE_IN_PROGRESS = &svEwh
+var HsmState_ACTIVE = &s5feV
+var HsmState_DEGRADED = &s4ZoC
+var HsmState_DELETE_IN_PROGRESS = &sJ89Y
+var HsmState_DELETED = &sWrM4
+
+var _HsmType = &s5FVT
+
+var _IpAddress = &so9yo
+
+var _IpV6Address = &s9sxI
+
+var _MaxSize = &sfJyu
+
+var NetworkType = &sK960
+var NetworkType_IPV4 = &sZAI1
+var NetworkType_DUALSTACK = &sSSKW
+
+var _NextToken = &sEW8R
+
+var _PreCoPassword = &sNlfG
+
+var _Region = &ssvEb
+
+var _ResourceId = &seUog
+
+var _ResourcePolicy = &sWtiW
+
+var _SecurityGroup = &sGvya
+
+var _StateMessage = &sFt4W
+
+var _String = &sLdlk
+
+var _Strings = &s8pZJ
+var _Strings_member = &ssfqu
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _Timestamp = &snIVj
+
+var _VpcId = &sbhaQ
+
+var CopyBackupToRegionRequest = &sEUwc
+var CopyBackupToRegionRequest_DestinationRegion = &sRTvx
+var CopyBackupToRegionRequest_BackupId = &sA8cW
+var CopyBackupToRegionRequest_TagList = &srE44
+
+var CopyBackupToRegionResponse = &sxfRI
+var CopyBackupToRegionResponse_DestinationBackup = &sKJzS
+
+var CreateClusterRequest = &sHT4F
+var CreateClusterRequest_BackupRetentionPolicy = &s8s7A
+var CreateClusterRequest_HsmType = &sCa6F
+var CreateClusterRequest_SourceBackupId = &sATPN
+var CreateClusterRequest_SubnetIds = &sF8mX
+var CreateClusterRequest_NetworkType = &sswlK
+var CreateClusterRequest_TagList = &sVKSJ
+var CreateClusterRequest_Mode = &sIXMn
+
+var CreateClusterResponse = &sMhX0
+var CreateClusterResponse_Cluster = &su8Tx
+
+var CreateHsmRequest = &sL5At
+var CreateHsmRequest_ClusterId = &swBmG
+var CreateHsmRequest_AvailabilityZone = &squ5r
+var CreateHsmRequest_IpAddress = &sNlpj
+
+var CreateHsmResponse = &sjqYW
+var CreateHsmResponse_Hsm = &sptAP
+
+var DeleteBackupRequest = &sdvVC
+var DeleteBackupRequest_BackupId = &sS8fl
+
+var DeleteBackupResponse = &syegu
+var DeleteBackupResponse_Backup = &smbnX
+
+var DeleteClusterRequest = &sDwKL
+var DeleteClusterRequest_ClusterId = &smZob
+
+var DeleteClusterResponse = &s7C1S
+var DeleteClusterResponse_Cluster = &sosCg
+
+var DeleteHsmRequest = &sMobN
+var DeleteHsmRequest_ClusterId = &sJjqe
+var DeleteHsmRequest_HsmId = &sPFrY
+var DeleteHsmRequest_EniId = &sT4tR
+var DeleteHsmRequest_EniIp = &sAuIU
+
+var DeleteHsmResponse = &sqCIz
+var DeleteHsmResponse_HsmId = &sH6xk
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_ResourceArn = &shmXI
+
+var DeleteResourcePolicyResponse = &sgnOp
+var DeleteResourcePolicyResponse_ResourceArn = &sPHZF
+var DeleteResourcePolicyResponse_Policy = &s1XLX
+
+var DescribeBackupsRequest = &sNFZA
+var DescribeBackupsRequest_NextToken = &sSRLY
+var DescribeBackupsRequest_MaxResults = &ss5FC
+var DescribeBackupsRequest_Filters = &sQR77
+var DescribeBackupsRequest_Shared = &sdvBD
+var DescribeBackupsRequest_SortAscending = &sJFc7
+
+var DescribeBackupsResponse = &sEEYZ
+var DescribeBackupsResponse_Backups = &s4Juh
+var DescribeBackupsResponse_NextToken = &sDeMA
+
+var DescribeClustersRequest = &sKC20
+var DescribeClustersRequest_Filters = &sYskU
+var DescribeClustersRequest_NextToken = &sogUT
+var DescribeClustersRequest_MaxResults = &s3uWY
+
+var DescribeClustersResponse = &sNHhX
+var DescribeClustersResponse_Clusters = &s4wRI
+var DescribeClustersResponse_NextToken = &ssAHU
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_ResourceArn = &sscNp
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_Policy = &stb1S
+
+var InitializeClusterRequest = &sGbT4
+var InitializeClusterRequest_ClusterId = &sspPc
+var InitializeClusterRequest_SignedCert = &sQFWd
+var InitializeClusterRequest_TrustAnchor = &sl8oH
+
+var InitializeClusterResponse = &saTkl
+var InitializeClusterResponse_State = &sLJFn
+var InitializeClusterResponse_StateMessage = &sOsso
+
+var ListTagsRequest = &spODk
+var ListTagsRequest_ResourceId = &sJz8j
+var ListTagsRequest_NextToken = &sfXaP
+var ListTagsRequest_MaxResults = &sd9rB
+
+var ListTagsResponse = &sxbUj
+var ListTagsResponse_TagList = &sDfDY
+var ListTagsResponse_NextToken = &sRFbF
+
+var ModifyBackupAttributesRequest = &sbuaC
+var ModifyBackupAttributesRequest_BackupId = &swSAl
+var ModifyBackupAttributesRequest_NeverExpires = &sB4kY
+
+var ModifyBackupAttributesResponse = &sSZRJ
+var ModifyBackupAttributesResponse_Backup = &sYkS3
+
+var ModifyClusterRequest = &szu6U
+var ModifyClusterRequest_HsmType = &sPQRg
+var ModifyClusterRequest_BackupRetentionPolicy = &svZDP
+var ModifyClusterRequest_ClusterId = &szhyJ
+
+var ModifyClusterResponse = &s6g7i
+var ModifyClusterResponse_Cluster = &sv8bW
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_ResourceArn = &sInC0
+var PutResourcePolicyRequest_Policy = &sIJpK
+
+var PutResourcePolicyResponse = &sV188
+var PutResourcePolicyResponse_ResourceArn = &sI1am
+var PutResourcePolicyResponse_Policy = &sQUBY
+
+var RestoreBackupRequest = &sWQz5
+var RestoreBackupRequest_BackupId = &shFeU
+
+var RestoreBackupResponse = &sG6Kb
+var RestoreBackupResponse_Backup = &swZRI
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceId = &swjoR
+var TagResourceRequest_TagList = &sBpIR
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceId = &sOLQg
+var UntagResourceRequest_TagKeyList = &sugkW
+
+var UntagResourceResponse = &sR4oi
+
+var BaldrApiService = &smithy.ServiceSchema{Schema: &sdAiq, Version: "2017-04-28"}

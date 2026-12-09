@@ -7,272 +7,250 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGenerateDataSet                                                smithy.SchemaExtensions
-	eStartSupportDataExport                                         smithy.SchemaExtensions
-	e_MarketplaceCommerceAnalytics20150701                          smithy.SchemaExtensions
-	e_CustomerDefinedValues                                         smithy.SchemaExtensions
-	e_CustomerDefinedValues_key                                     smithy.SchemaExtensions
-	e_CustomerDefinedValues_value                                   smithy.SchemaExtensions
-	e_DataSetPublicationDate                                        smithy.SchemaExtensions
-	e_DataSetRequestId                                              smithy.SchemaExtensions
-	eDataSetType                                                    smithy.SchemaExtensions
-	eDataSetType_CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS   smithy.SchemaExtensions
-	eDataSetType_CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS           smithy.SchemaExtensions
-	eDataSetType_DAILY_BUSINESS_USAGE_BY_INSTANCE_TYPE              smithy.SchemaExtensions
-	eDataSetType_DAILY_BUSINESS_FEES                                smithy.SchemaExtensions
-	eDataSetType_DAILY_BUSINESS_FREE_TRIAL_CONVERSIONS              smithy.SchemaExtensions
-	eDataSetType_DAILY_BUSINESS_NEW_INSTANCES                       smithy.SchemaExtensions
-	eDataSetType_DAILY_BUSINESS_NEW_PRODUCT_SUBSCRIBERS             smithy.SchemaExtensions
-	eDataSetType_DAILY_BUSINESS_CANCELED_PRODUCT_SUBSCRIBERS        smithy.SchemaExtensions
-	eDataSetType_MONTHLY_REVENUE_BILLING_AND_REVENUE_DATA           smithy.SchemaExtensions
-	eDataSetType_MONTHLY_REVENUE_ANNUAL_SUBSCRIPTIONS               smithy.SchemaExtensions
-	eDataSetType_MONTHLY_REVENUE_FIELD_DEMONSTRATION_USAGE          smithy.SchemaExtensions
-	eDataSetType_MONTHLY_REVENUE_FLEXIBLE_PAYMENT_SCHEDULE          smithy.SchemaExtensions
-	eDataSetType_DISBURSED_AMOUNT_BY_PRODUCT                        smithy.SchemaExtensions
-	eDataSetType_DISBURSED_AMOUNT_BY_PRODUCT_WITH_UNCOLLECTED_FUNDS smithy.SchemaExtensions
-	eDataSetType_DISBURSED_AMOUNT_BY_INSTANCE_HOURS                 smithy.SchemaExtensions
-	eDataSetType_DISBURSED_AMOUNT_BY_CUSTOMER_GEO                   smithy.SchemaExtensions
-	eDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_UNCOLLECTED_FUNDS       smithy.SchemaExtensions
-	eDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_DISBURSED_FUNDS         smithy.SchemaExtensions
-	eDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_PAST_DUE_FUNDS          smithy.SchemaExtensions
-	eDataSetType_DISBURSED_AMOUNT_BY_UNCOLLECTED_FUNDS_BREAKDOWN    smithy.SchemaExtensions
-	eDataSetType_CUSTOMER_PROFILE_BY_INDUSTRY                       smithy.SchemaExtensions
-	eDataSetType_CUSTOMER_PROFILE_BY_REVENUE                        smithy.SchemaExtensions
-	eDataSetType_CUSTOMER_PROFILE_BY_GEOGRAPHY                      smithy.SchemaExtensions
-	eDataSetType_SALES_COMPENSATION_BILLED_REVENUE                  smithy.SchemaExtensions
-	eDataSetType_US_SALES_AND_USE_TAX_RECORDS                       smithy.SchemaExtensions
-	e_DestinationS3BucketName                                       smithy.SchemaExtensions
-	e_DestinationS3Prefix                                           smithy.SchemaExtensions
-	e_ExceptionMessage                                              smithy.SchemaExtensions
-	e_FromDate                                                      smithy.SchemaExtensions
-	eMarketplaceCommerceAnalyticsException                          smithy.SchemaExtensions
-	eMarketplaceCommerceAnalyticsException_message                  smithy.SchemaExtensions
-	e_OptionalKey                                                   smithy.SchemaExtensions
-	e_OptionalValue                                                 smithy.SchemaExtensions
-	e_RoleNameArn                                                   smithy.SchemaExtensions
-	e_SnsTopicArn                                                   smithy.SchemaExtensions
-	eSupportDataSetType                                             smithy.SchemaExtensions
-	eSupportDataSetType_customer_support_contacts_data              smithy.SchemaExtensions
-	eSupportDataSetType_test_customer_support_contacts_data         smithy.SchemaExtensions
-	eGenerateDataSetRequest                                         smithy.SchemaExtensions
-	eGenerateDataSetRequest_dataSetType                             smithy.SchemaExtensions
-	eGenerateDataSetRequest_dataSetPublicationDate                  smithy.SchemaExtensions
-	eGenerateDataSetRequest_roleNameArn                             smithy.SchemaExtensions
-	eGenerateDataSetRequest_destinationS3BucketName                 smithy.SchemaExtensions
-	eGenerateDataSetRequest_destinationS3Prefix                     smithy.SchemaExtensions
-	eGenerateDataSetRequest_snsTopicArn                             smithy.SchemaExtensions
-	eGenerateDataSetRequest_customerDefinedValues                   smithy.SchemaExtensions
-	eGenerateDataSetResult                                          smithy.SchemaExtensions
-	eGenerateDataSetResult_dataSetRequestId                         smithy.SchemaExtensions
-	eStartSupportDataExportRequest                                  smithy.SchemaExtensions
-	eStartSupportDataExportRequest_dataSetType                      smithy.SchemaExtensions
-	eStartSupportDataExportRequest_fromDate                         smithy.SchemaExtensions
-	eStartSupportDataExportRequest_roleNameArn                      smithy.SchemaExtensions
-	eStartSupportDataExportRequest_destinationS3BucketName          smithy.SchemaExtensions
-	eStartSupportDataExportRequest_destinationS3Prefix              smithy.SchemaExtensions
-	eStartSupportDataExportRequest_snsTopicArn                      smithy.SchemaExtensions
-	eStartSupportDataExportRequest_customerDefinedValues            smithy.SchemaExtensions
-	eStartSupportDataExportResult                                   smithy.SchemaExtensions
-	eStartSupportDataExportResult_dataSetRequestId                  smithy.SchemaExtensions
+const ns = "com.amazonaws.marketplacecommerceanalytics"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iGenerateDataSet                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "GenerateDataSet"}
-	iStartSupportDataExport                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "StartSupportDataExport"}
-	i_MarketplaceCommerceAnalytics20150701 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "MarketplaceCommerceAnalytics20150701"}
-	i_CustomerDefinedValues                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "CustomerDefinedValues"}
-	i_DataSetPublicationDate               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "DataSetPublicationDate"}
-	i_DataSetRequestId                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "DataSetRequestId"}
-	iDataSetType                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "DataSetType"}
-	i_DestinationS3BucketName              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "DestinationS3BucketName"}
-	i_DestinationS3Prefix                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "DestinationS3Prefix"}
-	i_ExceptionMessage                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "ExceptionMessage"}
-	i_FromDate                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "FromDate"}
-	iMarketplaceCommerceAnalyticsException = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "MarketplaceCommerceAnalyticsException"}
-	i_OptionalKey                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "OptionalKey"}
-	i_OptionalValue                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "OptionalValue"}
-	i_RoleNameArn                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "RoleNameArn"}
-	i_SnsTopicArn                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "SnsTopicArn"}
-	iSupportDataSetType                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "SupportDataSetType"}
-	iGenerateDataSetRequest                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "GenerateDataSetRequest"}
-	iGenerateDataSetResult                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "GenerateDataSetResult"}
-	iStartSupportDataExportRequest         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "StartSupportDataExportRequest"}
-	iStartSupportDataExportResult          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacecommerceanalytics", Name: "StartSupportDataExportResult"}
-	pUnit                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var m_CustomerDefinedValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomerDefinedValues_key, &s_CustomerDefinedValues_value}}
-var mDataSetType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetType_CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS, &sDataSetType_CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS, &sDataSetType_DAILY_BUSINESS_USAGE_BY_INSTANCE_TYPE, &sDataSetType_DAILY_BUSINESS_FEES, &sDataSetType_DAILY_BUSINESS_FREE_TRIAL_CONVERSIONS, &sDataSetType_DAILY_BUSINESS_NEW_INSTANCES, &sDataSetType_DAILY_BUSINESS_NEW_PRODUCT_SUBSCRIBERS, &sDataSetType_DAILY_BUSINESS_CANCELED_PRODUCT_SUBSCRIBERS, &sDataSetType_MONTHLY_REVENUE_BILLING_AND_REVENUE_DATA, &sDataSetType_MONTHLY_REVENUE_ANNUAL_SUBSCRIPTIONS, &sDataSetType_MONTHLY_REVENUE_FIELD_DEMONSTRATION_USAGE, &sDataSetType_MONTHLY_REVENUE_FLEXIBLE_PAYMENT_SCHEDULE, &sDataSetType_DISBURSED_AMOUNT_BY_PRODUCT, &sDataSetType_DISBURSED_AMOUNT_BY_PRODUCT_WITH_UNCOLLECTED_FUNDS, &sDataSetType_DISBURSED_AMOUNT_BY_INSTANCE_HOURS, &sDataSetType_DISBURSED_AMOUNT_BY_CUSTOMER_GEO, &sDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_UNCOLLECTED_FUNDS, &sDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_DISBURSED_FUNDS, &sDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_PAST_DUE_FUNDS, &sDataSetType_DISBURSED_AMOUNT_BY_UNCOLLECTED_FUNDS_BREAKDOWN, &sDataSetType_CUSTOMER_PROFILE_BY_INDUSTRY, &sDataSetType_CUSTOMER_PROFILE_BY_REVENUE, &sDataSetType_CUSTOMER_PROFILE_BY_GEOGRAPHY, &sDataSetType_SALES_COMPENSATION_BILLED_REVENUE, &sDataSetType_US_SALES_AND_USE_TAX_RECORDS}, Hash: &hDataSetType}
-var mMarketplaceCommerceAnalyticsException = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketplaceCommerceAnalyticsException_message}}
-var mSupportDataSetType = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportDataSetType_customer_support_contacts_data, &sSupportDataSetType_test_customer_support_contacts_data}}
-var mGenerateDataSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateDataSetRequest_dataSetType, &sGenerateDataSetRequest_dataSetPublicationDate, &sGenerateDataSetRequest_roleNameArn, &sGenerateDataSetRequest_destinationS3BucketName, &sGenerateDataSetRequest_destinationS3Prefix, &sGenerateDataSetRequest_snsTopicArn, &sGenerateDataSetRequest_customerDefinedValues}}
-var mGenerateDataSetResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateDataSetResult_dataSetRequestId}}
-var mStartSupportDataExportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSupportDataExportRequest_dataSetType, &sStartSupportDataExportRequest_fromDate, &sStartSupportDataExportRequest_roleNameArn, &sStartSupportDataExportRequest_destinationS3BucketName, &sStartSupportDataExportRequest_destinationS3Prefix, &sStartSupportDataExportRequest_snsTopicArn, &sStartSupportDataExportRequest_customerDefinedValues}}
-var mStartSupportDataExportResult = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSupportDataExportResult_dataSetRequestId}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hDataSetType = smithy.MemberHash{Seed: 93, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eVfUm,
+	en6Ff,
+	erlhU,
+	eYIuc, erLa8, elEZH,
+	elvRy,
+	eQnWe,
+	e5pkc, eQ20s, e68r5, ep1SC, ea62V, e8OsV, efYvF, ew0lH, eIH0l, eduxk, eHPVm, eDva7, eZu1Q, e9yej, eLmxf, eajxf, etRQD, eWhbC, ehrCm, ejkou, e638A, egO3y, eOZFj, eDTNO, eh2Dl, eMNfR,
+	eEWNK,
+	eBlfr,
+	e9iqi,
+	eodZc,
+	eAwBC, eI9Kl,
+	e2Fd9,
+	e3jy2,
+	edssj,
+	eCCH1,
+	e1TPs, ervkw, eq5EB,
+	eqsch, eLbVl, eIdAV, eYfPb, eJz8T, eBdYl, eWsVx, e1R5K,
+	eA9dS, eN5rm,
+	eZWiH, e9DKQ, eg3RZ, eSAUF, ej4Zd, eXBSN, emMcN, eh9Db,
+	eOysE, eYMpW smithy.SchemaExtensions
+
+var iVfUm = n("GenerateDataSet")
+var in6Ff = n("StartSupportDataExport")
+var irlhU = n("MarketplaceCommerceAnalytics20150701")
+var iYIuc = n("CustomerDefinedValues")
+var ilvRy = n("DataSetPublicationDate")
+var iQnWe = n("DataSetRequestId")
+var i5pkc = n("DataSetType")
+var iEWNK = n("DestinationS3BucketName")
+var iBlfr = n("DestinationS3Prefix")
+var i9iqi = n("ExceptionMessage")
+var iodZc = n("FromDate")
+var iAwBC = n("MarketplaceCommerceAnalyticsException")
+var i2Fd9 = n("OptionalKey")
+var i3jy2 = n("OptionalValue")
+var idssj = n("RoleNameArn")
+var iCCH1 = n("SnsTopicArn")
+var i1TPs = n("SupportDataSetType")
+var iqsch = n("GenerateDataSetRequest")
+var iA9dS = n("GenerateDataSetResult")
+var iZWiH = n("StartSupportDataExportRequest")
+var iOysE = n("StartSupportDataExportResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mYIuc = l(&srLa8, &slEZH)
+var m5pkc = lh(&h5pkc, &sQ20s, &s68r5, &sp1SC, &sa62V, &s8OsV, &sfYvF, &sw0lH, &sIH0l, &sduxk, &sHPVm, &sDva7, &sZu1Q, &s9yej, &sLmxf, &sajxf, &stRQD, &sWhbC, &shrCm, &sjkou, &s638A, &sgO3y, &sOZFj, &sDTNO, &sh2Dl, &sMNfR)
+var mAwBC = l(&sI9Kl)
+var m1TPs = l(&srvkw, &sq5EB)
+var mqsch = l(&sLbVl, &sIdAV, &sYfPb, &sJz8T, &sBdYl, &sWsVx, &s1R5K)
+var mA9dS = l(&sN5rm)
+var mZWiH = l(&s9DKQ, &sg3RZ, &sSAUF, &sj4Zd, &sXBSN, &smMcN, &sh9Db)
+var mOysE = l(&sYMpW)
+
+var h5pkc = smithy.MemberHash{Seed: 93, Slots: []uint16{
 	23, 0, 0, 1, 0, 0, 0, 0, 21, 0, 15, 0, 0, 0, 0, 0, 17, 20, 0, 0, 2, 0, 18, 16,
 	0, 0, 0, 0, 0, 8, 3, 0, 13, 11, 0, 0, 14, 6, 0, 0, 0, 25, 5, 0, 0, 0, 7, 9,
 	24, 0, 4, 19, 22, 0, 0, 10, 0, 0, 12, 0, 0, 0, 0, 0,
 }}
 
-var sGenerateDataSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataSet, Type: smithy.ShapeTypeOperation, Ext: &eGenerateDataSet})
-var sStartSupportDataExport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSupportDataExport, Type: smithy.ShapeTypeOperation, Ext: &eStartSupportDataExport})
-var s_MarketplaceCommerceAnalytics20150701 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarketplaceCommerceAnalytics20150701, Type: smithy.ShapeTypeService, Ext: &e_MarketplaceCommerceAnalytics20150701})
-var s_CustomerDefinedValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerDefinedValues, Members: &m_CustomerDefinedValues, Type: smithy.ShapeTypeMap, Ext: &e_CustomerDefinedValues})
-var s_CustomerDefinedValues_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_OptionalKey, Type: smithy.ShapeTypeString, Ext: &e_CustomerDefinedValues_key})
-var s_CustomerDefinedValues_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_OptionalValue, Type: smithy.ShapeTypeString, Ext: &e_CustomerDefinedValues_value})
-var s_DataSetPublicationDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSetPublicationDate, Type: smithy.ShapeTypeTimestamp, Ext: &e_DataSetPublicationDate})
-var s_DataSetRequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSetRequestId, Type: smithy.ShapeTypeString, Ext: &e_DataSetRequestId})
-var sDataSetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetType, Members: &mDataSetType, Type: smithy.ShapeTypeEnum, Ext: &eDataSetType})
-var sDataSetType_CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS})
-var sDataSetType_CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS})
-var sDataSetType_DAILY_BUSINESS_USAGE_BY_INSTANCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY_BUSINESS_USAGE_BY_INSTANCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DAILY_BUSINESS_USAGE_BY_INSTANCE_TYPE})
-var sDataSetType_DAILY_BUSINESS_FEES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY_BUSINESS_FEES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DAILY_BUSINESS_FEES})
-var sDataSetType_DAILY_BUSINESS_FREE_TRIAL_CONVERSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY_BUSINESS_FREE_TRIAL_CONVERSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DAILY_BUSINESS_FREE_TRIAL_CONVERSIONS})
-var sDataSetType_DAILY_BUSINESS_NEW_INSTANCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY_BUSINESS_NEW_INSTANCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DAILY_BUSINESS_NEW_INSTANCES})
-var sDataSetType_DAILY_BUSINESS_NEW_PRODUCT_SUBSCRIBERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY_BUSINESS_NEW_PRODUCT_SUBSCRIBERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DAILY_BUSINESS_NEW_PRODUCT_SUBSCRIBERS})
-var sDataSetType_DAILY_BUSINESS_CANCELED_PRODUCT_SUBSCRIBERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY_BUSINESS_CANCELED_PRODUCT_SUBSCRIBERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DAILY_BUSINESS_CANCELED_PRODUCT_SUBSCRIBERS})
-var sDataSetType_MONTHLY_REVENUE_BILLING_AND_REVENUE_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY_REVENUE_BILLING_AND_REVENUE_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_MONTHLY_REVENUE_BILLING_AND_REVENUE_DATA})
-var sDataSetType_MONTHLY_REVENUE_ANNUAL_SUBSCRIPTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY_REVENUE_ANNUAL_SUBSCRIPTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_MONTHLY_REVENUE_ANNUAL_SUBSCRIPTIONS})
-var sDataSetType_MONTHLY_REVENUE_FIELD_DEMONSTRATION_USAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY_REVENUE_FIELD_DEMONSTRATION_USAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_MONTHLY_REVENUE_FIELD_DEMONSTRATION_USAGE})
-var sDataSetType_MONTHLY_REVENUE_FLEXIBLE_PAYMENT_SCHEDULE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY_REVENUE_FLEXIBLE_PAYMENT_SCHEDULE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_MONTHLY_REVENUE_FLEXIBLE_PAYMENT_SCHEDULE})
-var sDataSetType_DISBURSED_AMOUNT_BY_PRODUCT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISBURSED_AMOUNT_BY_PRODUCT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DISBURSED_AMOUNT_BY_PRODUCT})
-var sDataSetType_DISBURSED_AMOUNT_BY_PRODUCT_WITH_UNCOLLECTED_FUNDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISBURSED_AMOUNT_BY_PRODUCT_WITH_UNCOLLECTED_FUNDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DISBURSED_AMOUNT_BY_PRODUCT_WITH_UNCOLLECTED_FUNDS})
-var sDataSetType_DISBURSED_AMOUNT_BY_INSTANCE_HOURS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISBURSED_AMOUNT_BY_INSTANCE_HOURS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DISBURSED_AMOUNT_BY_INSTANCE_HOURS})
-var sDataSetType_DISBURSED_AMOUNT_BY_CUSTOMER_GEO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISBURSED_AMOUNT_BY_CUSTOMER_GEO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DISBURSED_AMOUNT_BY_CUSTOMER_GEO})
-var sDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_UNCOLLECTED_FUNDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISBURSED_AMOUNT_BY_AGE_OF_UNCOLLECTED_FUNDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_UNCOLLECTED_FUNDS})
-var sDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_DISBURSED_FUNDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISBURSED_AMOUNT_BY_AGE_OF_DISBURSED_FUNDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_DISBURSED_FUNDS})
-var sDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_PAST_DUE_FUNDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISBURSED_AMOUNT_BY_AGE_OF_PAST_DUE_FUNDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_PAST_DUE_FUNDS})
-var sDataSetType_DISBURSED_AMOUNT_BY_UNCOLLECTED_FUNDS_BREAKDOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISBURSED_AMOUNT_BY_UNCOLLECTED_FUNDS_BREAKDOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_DISBURSED_AMOUNT_BY_UNCOLLECTED_FUNDS_BREAKDOWN})
-var sDataSetType_CUSTOMER_PROFILE_BY_INDUSTRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_PROFILE_BY_INDUSTRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_CUSTOMER_PROFILE_BY_INDUSTRY})
-var sDataSetType_CUSTOMER_PROFILE_BY_REVENUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_PROFILE_BY_REVENUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_CUSTOMER_PROFILE_BY_REVENUE})
-var sDataSetType_CUSTOMER_PROFILE_BY_GEOGRAPHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_PROFILE_BY_GEOGRAPHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_CUSTOMER_PROFILE_BY_GEOGRAPHY})
-var sDataSetType_SALES_COMPENSATION_BILLED_REVENUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SALES_COMPENSATION_BILLED_REVENUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_SALES_COMPENSATION_BILLED_REVENUE})
-var sDataSetType_US_SALES_AND_USE_TAX_RECORDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_SALES_AND_USE_TAX_RECORDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSetType_US_SALES_AND_USE_TAX_RECORDS})
-var s_DestinationS3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationS3BucketName, Type: smithy.ShapeTypeString, Ext: &e_DestinationS3BucketName})
-var s_DestinationS3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationS3Prefix, Type: smithy.ShapeTypeString, Ext: &e_DestinationS3Prefix})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var s_FromDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FromDate, Type: smithy.ShapeTypeTimestamp, Ext: &e_FromDate})
-var sMarketplaceCommerceAnalyticsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketplaceCommerceAnalyticsException, Members: &mMarketplaceCommerceAnalyticsException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eMarketplaceCommerceAnalyticsException})
-var sMarketplaceCommerceAnalyticsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eMarketplaceCommerceAnalyticsException_message})
-var s_OptionalKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OptionalKey, Type: smithy.ShapeTypeString, Ext: &e_OptionalKey})
-var s_OptionalValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OptionalValue, Type: smithy.ShapeTypeString, Ext: &e_OptionalValue})
-var s_RoleNameArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleNameArn, Type: smithy.ShapeTypeString, Ext: &e_RoleNameArn})
-var s_SnsTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnsTopicArn, Type: smithy.ShapeTypeString, Ext: &e_SnsTopicArn})
-var sSupportDataSetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportDataSetType, Members: &mSupportDataSetType, Type: smithy.ShapeTypeEnum, Ext: &eSupportDataSetType})
-var sSupportDataSetType_customer_support_contacts_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customer_support_contacts_data", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSupportDataSetType_customer_support_contacts_data})
-var sSupportDataSetType_test_customer_support_contacts_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "test_customer_support_contacts_data", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSupportDataSetType_test_customer_support_contacts_data})
-var sGenerateDataSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataSetRequest, Members: &mGenerateDataSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataSetRequest})
-var sGenerateDataSetRequest_dataSetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetType", ID: &iDataSetType, Members: &mDataSetType, Type: smithy.ShapeTypeEnum, Ext: &eGenerateDataSetRequest_dataSetType})
-var sGenerateDataSetRequest_dataSetPublicationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetPublicationDate", ID: &i_DataSetPublicationDate, Type: smithy.ShapeTypeTimestamp, Ext: &eGenerateDataSetRequest_dataSetPublicationDate})
-var sGenerateDataSetRequest_roleNameArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleNameArn", ID: &i_RoleNameArn, Type: smithy.ShapeTypeString, Ext: &eGenerateDataSetRequest_roleNameArn})
-var sGenerateDataSetRequest_destinationS3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3BucketName", ID: &i_DestinationS3BucketName, Type: smithy.ShapeTypeString, Ext: &eGenerateDataSetRequest_destinationS3BucketName})
-var sGenerateDataSetRequest_destinationS3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3Prefix", ID: &i_DestinationS3Prefix, Type: smithy.ShapeTypeString, Ext: &eGenerateDataSetRequest_destinationS3Prefix})
-var sGenerateDataSetRequest_snsTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snsTopicArn", ID: &i_SnsTopicArn, Type: smithy.ShapeTypeString, Ext: &eGenerateDataSetRequest_snsTopicArn})
-var sGenerateDataSetRequest_customerDefinedValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerDefinedValues", ID: &i_CustomerDefinedValues, Members: &m_CustomerDefinedValues, Type: smithy.ShapeTypeMap, Ext: &eGenerateDataSetRequest_customerDefinedValues})
-var sGenerateDataSetResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataSetResult, Members: &mGenerateDataSetResult, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataSetResult})
-var sGenerateDataSetResult_dataSetRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetRequestId", ID: &i_DataSetRequestId, Type: smithy.ShapeTypeString, Ext: &eGenerateDataSetResult_dataSetRequestId})
-var sStartSupportDataExportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSupportDataExportRequest, Members: &mStartSupportDataExportRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartSupportDataExportRequest})
-var sStartSupportDataExportRequest_dataSetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetType", ID: &iSupportDataSetType, Members: &mSupportDataSetType, Type: smithy.ShapeTypeEnum, Ext: &eStartSupportDataExportRequest_dataSetType})
-var sStartSupportDataExportRequest_fromDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fromDate", ID: &i_FromDate, Type: smithy.ShapeTypeTimestamp, Ext: &eStartSupportDataExportRequest_fromDate})
-var sStartSupportDataExportRequest_roleNameArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleNameArn", ID: &i_RoleNameArn, Type: smithy.ShapeTypeString, Ext: &eStartSupportDataExportRequest_roleNameArn})
-var sStartSupportDataExportRequest_destinationS3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3BucketName", ID: &i_DestinationS3BucketName, Type: smithy.ShapeTypeString, Ext: &eStartSupportDataExportRequest_destinationS3BucketName})
-var sStartSupportDataExportRequest_destinationS3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3Prefix", ID: &i_DestinationS3Prefix, Type: smithy.ShapeTypeString, Ext: &eStartSupportDataExportRequest_destinationS3Prefix})
-var sStartSupportDataExportRequest_snsTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snsTopicArn", ID: &i_SnsTopicArn, Type: smithy.ShapeTypeString, Ext: &eStartSupportDataExportRequest_snsTopicArn})
-var sStartSupportDataExportRequest_customerDefinedValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerDefinedValues", ID: &i_CustomerDefinedValues, Members: &m_CustomerDefinedValues, Type: smithy.ShapeTypeMap, Ext: &eStartSupportDataExportRequest_customerDefinedValues})
-var sStartSupportDataExportResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSupportDataExportResult, Members: &mStartSupportDataExportResult, Type: smithy.ShapeTypeStructure, Ext: &eStartSupportDataExportResult})
-var sStartSupportDataExportResult_dataSetRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetRequestId", ID: &i_DataSetRequestId, Type: smithy.ShapeTypeString, Ext: &eStartSupportDataExportResult_dataSetRequestId})
+var sVfUm = s(&iVfUm, nil, nil, kO, &eVfUm)
+var sn6Ff = s(&in6Ff, nil, nil, kO, &en6Ff)
+var srlhU = s(&irlhU, nil, nil, kV, &erlhU)
+var sYIuc = s(&iYIuc, &mYIuc, nil, kM, &eYIuc)
+var srLa8 = f("key", &i2Fd9, nil, nil, ks, &erLa8)
+var slEZH = f("value", &i3jy2, nil, nil, ks, &elEZH)
+var slvRy = s(&ilvRy, nil, nil, kt, &elvRy)
+var sQnWe = s(&iQnWe, nil, nil, ks, &eQnWe)
+var s5pkc = s(&i5pkc, &m5pkc, nil, ke, &e5pkc)
+var sQ20s = f("CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS", &pUnit, nil, nil, kT, &eQ20s)
+var s68r5 = f("CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS", &pUnit, nil, nil, kT, &e68r5)
+var sp1SC = f("DAILY_BUSINESS_USAGE_BY_INSTANCE_TYPE", &pUnit, nil, nil, kT, &ep1SC)
+var sa62V = f("DAILY_BUSINESS_FEES", &pUnit, nil, nil, kT, &ea62V)
+var s8OsV = f("DAILY_BUSINESS_FREE_TRIAL_CONVERSIONS", &pUnit, nil, nil, kT, &e8OsV)
+var sfYvF = f("DAILY_BUSINESS_NEW_INSTANCES", &pUnit, nil, nil, kT, &efYvF)
+var sw0lH = f("DAILY_BUSINESS_NEW_PRODUCT_SUBSCRIBERS", &pUnit, nil, nil, kT, &ew0lH)
+var sIH0l = f("DAILY_BUSINESS_CANCELED_PRODUCT_SUBSCRIBERS", &pUnit, nil, nil, kT, &eIH0l)
+var sduxk = f("MONTHLY_REVENUE_BILLING_AND_REVENUE_DATA", &pUnit, nil, nil, kT, &eduxk)
+var sHPVm = f("MONTHLY_REVENUE_ANNUAL_SUBSCRIPTIONS", &pUnit, nil, nil, kT, &eHPVm)
+var sDva7 = f("MONTHLY_REVENUE_FIELD_DEMONSTRATION_USAGE", &pUnit, nil, nil, kT, &eDva7)
+var sZu1Q = f("MONTHLY_REVENUE_FLEXIBLE_PAYMENT_SCHEDULE", &pUnit, nil, nil, kT, &eZu1Q)
+var s9yej = f("DISBURSED_AMOUNT_BY_PRODUCT", &pUnit, nil, nil, kT, &e9yej)
+var sLmxf = f("DISBURSED_AMOUNT_BY_PRODUCT_WITH_UNCOLLECTED_FUNDS", &pUnit, nil, nil, kT, &eLmxf)
+var sajxf = f("DISBURSED_AMOUNT_BY_INSTANCE_HOURS", &pUnit, nil, nil, kT, &eajxf)
+var stRQD = f("DISBURSED_AMOUNT_BY_CUSTOMER_GEO", &pUnit, nil, nil, kT, &etRQD)
+var sWhbC = f("DISBURSED_AMOUNT_BY_AGE_OF_UNCOLLECTED_FUNDS", &pUnit, nil, nil, kT, &eWhbC)
+var shrCm = f("DISBURSED_AMOUNT_BY_AGE_OF_DISBURSED_FUNDS", &pUnit, nil, nil, kT, &ehrCm)
+var sjkou = f("DISBURSED_AMOUNT_BY_AGE_OF_PAST_DUE_FUNDS", &pUnit, nil, nil, kT, &ejkou)
+var s638A = f("DISBURSED_AMOUNT_BY_UNCOLLECTED_FUNDS_BREAKDOWN", &pUnit, nil, nil, kT, &e638A)
+var sgO3y = f("CUSTOMER_PROFILE_BY_INDUSTRY", &pUnit, nil, nil, kT, &egO3y)
+var sOZFj = f("CUSTOMER_PROFILE_BY_REVENUE", &pUnit, nil, nil, kT, &eOZFj)
+var sDTNO = f("CUSTOMER_PROFILE_BY_GEOGRAPHY", &pUnit, nil, nil, kT, &eDTNO)
+var sh2Dl = f("SALES_COMPENSATION_BILLED_REVENUE", &pUnit, nil, nil, kT, &eh2Dl)
+var sMNfR = f("US_SALES_AND_USE_TAX_RECORDS", &pUnit, nil, nil, kT, &eMNfR)
+var sEWNK = s(&iEWNK, nil, nil, ks, &eEWNK)
+var sBlfr = s(&iBlfr, nil, nil, ks, &eBlfr)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sodZc = s(&iodZc, nil, nil, kt, &eodZc)
+var sAwBC = s(&iAwBC, &mAwBC, &t1, kT, &eAwBC)
+var sI9Kl = f("message", &i9iqi, nil, nil, ks, &eI9Kl)
+var s2Fd9 = s(&i2Fd9, nil, nil, ks, &e2Fd9)
+var s3jy2 = s(&i3jy2, nil, nil, ks, &e3jy2)
+var sdssj = s(&idssj, nil, nil, ks, &edssj)
+var sCCH1 = s(&iCCH1, nil, nil, ks, &eCCH1)
+var s1TPs = s(&i1TPs, &m1TPs, nil, ke, &e1TPs)
+var srvkw = f("customer_support_contacts_data", &pUnit, nil, nil, kT, &ervkw)
+var sq5EB = f("test_customer_support_contacts_data", &pUnit, nil, nil, kT, &eq5EB)
+var sqsch = s(&iqsch, &mqsch, nil, kT, &eqsch)
+var sLbVl = f("dataSetType", &i5pkc, &m5pkc, nil, ke, &eLbVl)
+var sIdAV = f("dataSetPublicationDate", &ilvRy, nil, nil, kt, &eIdAV)
+var sYfPb = f("roleNameArn", &idssj, nil, nil, ks, &eYfPb)
+var sJz8T = f("destinationS3BucketName", &iEWNK, nil, nil, ks, &eJz8T)
+var sBdYl = f("destinationS3Prefix", &iBlfr, nil, nil, ks, &eBdYl)
+var sWsVx = f("snsTopicArn", &iCCH1, nil, nil, ks, &eWsVx)
+var s1R5K = f("customerDefinedValues", &iYIuc, &mYIuc, nil, kM, &e1R5K)
+var sA9dS = s(&iA9dS, &mA9dS, nil, kT, &eA9dS)
+var sN5rm = f("dataSetRequestId", &iQnWe, nil, nil, ks, &eN5rm)
+var sZWiH = s(&iZWiH, &mZWiH, nil, kT, &eZWiH)
+var s9DKQ = f("dataSetType", &i1TPs, &m1TPs, nil, ke, &e9DKQ)
+var sg3RZ = f("fromDate", &iodZc, nil, nil, kt, &eg3RZ)
+var sSAUF = f("roleNameArn", &idssj, nil, nil, ks, &eSAUF)
+var sj4Zd = f("destinationS3BucketName", &iEWNK, nil, nil, ks, &ej4Zd)
+var sXBSN = f("destinationS3Prefix", &iBlfr, nil, nil, ks, &eXBSN)
+var smMcN = f("snsTopicArn", &iCCH1, nil, nil, ks, &emMcN)
+var sh9Db = f("customerDefinedValues", &iYIuc, &mYIuc, nil, kM, &eh9Db)
+var sOysE = s(&iOysE, &mOysE, nil, kT, &eOysE)
+var sYMpW = f("dataSetRequestId", &iQnWe, nil, nil, ks, &eYMpW)
 
-var GenerateDataSet = &sGenerateDataSet
+var GenerateDataSet = &sVfUm
 
-var StartSupportDataExport = &sStartSupportDataExport
+var StartSupportDataExport = &sn6Ff
 
-var _MarketplaceCommerceAnalytics20150701 = &s_MarketplaceCommerceAnalytics20150701
+var _MarketplaceCommerceAnalytics20150701 = &srlhU
 
-var _CustomerDefinedValues = &s_CustomerDefinedValues
-var _CustomerDefinedValues_key = &s_CustomerDefinedValues_key
-var _CustomerDefinedValues_value = &s_CustomerDefinedValues_value
+var _CustomerDefinedValues = &sYIuc
+var _CustomerDefinedValues_key = &srLa8
+var _CustomerDefinedValues_value = &slEZH
 
-var _DataSetPublicationDate = &s_DataSetPublicationDate
+var _DataSetPublicationDate = &slvRy
 
-var _DataSetRequestId = &s_DataSetRequestId
+var _DataSetRequestId = &sQnWe
 
-var DataSetType = &sDataSetType
-var DataSetType_CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS = &sDataSetType_CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS
-var DataSetType_CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS = &sDataSetType_CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS
-var DataSetType_DAILY_BUSINESS_USAGE_BY_INSTANCE_TYPE = &sDataSetType_DAILY_BUSINESS_USAGE_BY_INSTANCE_TYPE
-var DataSetType_DAILY_BUSINESS_FEES = &sDataSetType_DAILY_BUSINESS_FEES
-var DataSetType_DAILY_BUSINESS_FREE_TRIAL_CONVERSIONS = &sDataSetType_DAILY_BUSINESS_FREE_TRIAL_CONVERSIONS
-var DataSetType_DAILY_BUSINESS_NEW_INSTANCES = &sDataSetType_DAILY_BUSINESS_NEW_INSTANCES
-var DataSetType_DAILY_BUSINESS_NEW_PRODUCT_SUBSCRIBERS = &sDataSetType_DAILY_BUSINESS_NEW_PRODUCT_SUBSCRIBERS
-var DataSetType_DAILY_BUSINESS_CANCELED_PRODUCT_SUBSCRIBERS = &sDataSetType_DAILY_BUSINESS_CANCELED_PRODUCT_SUBSCRIBERS
-var DataSetType_MONTHLY_REVENUE_BILLING_AND_REVENUE_DATA = &sDataSetType_MONTHLY_REVENUE_BILLING_AND_REVENUE_DATA
-var DataSetType_MONTHLY_REVENUE_ANNUAL_SUBSCRIPTIONS = &sDataSetType_MONTHLY_REVENUE_ANNUAL_SUBSCRIPTIONS
-var DataSetType_MONTHLY_REVENUE_FIELD_DEMONSTRATION_USAGE = &sDataSetType_MONTHLY_REVENUE_FIELD_DEMONSTRATION_USAGE
-var DataSetType_MONTHLY_REVENUE_FLEXIBLE_PAYMENT_SCHEDULE = &sDataSetType_MONTHLY_REVENUE_FLEXIBLE_PAYMENT_SCHEDULE
-var DataSetType_DISBURSED_AMOUNT_BY_PRODUCT = &sDataSetType_DISBURSED_AMOUNT_BY_PRODUCT
-var DataSetType_DISBURSED_AMOUNT_BY_PRODUCT_WITH_UNCOLLECTED_FUNDS = &sDataSetType_DISBURSED_AMOUNT_BY_PRODUCT_WITH_UNCOLLECTED_FUNDS
-var DataSetType_DISBURSED_AMOUNT_BY_INSTANCE_HOURS = &sDataSetType_DISBURSED_AMOUNT_BY_INSTANCE_HOURS
-var DataSetType_DISBURSED_AMOUNT_BY_CUSTOMER_GEO = &sDataSetType_DISBURSED_AMOUNT_BY_CUSTOMER_GEO
-var DataSetType_DISBURSED_AMOUNT_BY_AGE_OF_UNCOLLECTED_FUNDS = &sDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_UNCOLLECTED_FUNDS
-var DataSetType_DISBURSED_AMOUNT_BY_AGE_OF_DISBURSED_FUNDS = &sDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_DISBURSED_FUNDS
-var DataSetType_DISBURSED_AMOUNT_BY_AGE_OF_PAST_DUE_FUNDS = &sDataSetType_DISBURSED_AMOUNT_BY_AGE_OF_PAST_DUE_FUNDS
-var DataSetType_DISBURSED_AMOUNT_BY_UNCOLLECTED_FUNDS_BREAKDOWN = &sDataSetType_DISBURSED_AMOUNT_BY_UNCOLLECTED_FUNDS_BREAKDOWN
-var DataSetType_CUSTOMER_PROFILE_BY_INDUSTRY = &sDataSetType_CUSTOMER_PROFILE_BY_INDUSTRY
-var DataSetType_CUSTOMER_PROFILE_BY_REVENUE = &sDataSetType_CUSTOMER_PROFILE_BY_REVENUE
-var DataSetType_CUSTOMER_PROFILE_BY_GEOGRAPHY = &sDataSetType_CUSTOMER_PROFILE_BY_GEOGRAPHY
-var DataSetType_SALES_COMPENSATION_BILLED_REVENUE = &sDataSetType_SALES_COMPENSATION_BILLED_REVENUE
-var DataSetType_US_SALES_AND_USE_TAX_RECORDS = &sDataSetType_US_SALES_AND_USE_TAX_RECORDS
+var DataSetType = &s5pkc
+var DataSetType_CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS = &sQ20s
+var DataSetType_CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS = &s68r5
+var DataSetType_DAILY_BUSINESS_USAGE_BY_INSTANCE_TYPE = &sp1SC
+var DataSetType_DAILY_BUSINESS_FEES = &sa62V
+var DataSetType_DAILY_BUSINESS_FREE_TRIAL_CONVERSIONS = &s8OsV
+var DataSetType_DAILY_BUSINESS_NEW_INSTANCES = &sfYvF
+var DataSetType_DAILY_BUSINESS_NEW_PRODUCT_SUBSCRIBERS = &sw0lH
+var DataSetType_DAILY_BUSINESS_CANCELED_PRODUCT_SUBSCRIBERS = &sIH0l
+var DataSetType_MONTHLY_REVENUE_BILLING_AND_REVENUE_DATA = &sduxk
+var DataSetType_MONTHLY_REVENUE_ANNUAL_SUBSCRIPTIONS = &sHPVm
+var DataSetType_MONTHLY_REVENUE_FIELD_DEMONSTRATION_USAGE = &sDva7
+var DataSetType_MONTHLY_REVENUE_FLEXIBLE_PAYMENT_SCHEDULE = &sZu1Q
+var DataSetType_DISBURSED_AMOUNT_BY_PRODUCT = &s9yej
+var DataSetType_DISBURSED_AMOUNT_BY_PRODUCT_WITH_UNCOLLECTED_FUNDS = &sLmxf
+var DataSetType_DISBURSED_AMOUNT_BY_INSTANCE_HOURS = &sajxf
+var DataSetType_DISBURSED_AMOUNT_BY_CUSTOMER_GEO = &stRQD
+var DataSetType_DISBURSED_AMOUNT_BY_AGE_OF_UNCOLLECTED_FUNDS = &sWhbC
+var DataSetType_DISBURSED_AMOUNT_BY_AGE_OF_DISBURSED_FUNDS = &shrCm
+var DataSetType_DISBURSED_AMOUNT_BY_AGE_OF_PAST_DUE_FUNDS = &sjkou
+var DataSetType_DISBURSED_AMOUNT_BY_UNCOLLECTED_FUNDS_BREAKDOWN = &s638A
+var DataSetType_CUSTOMER_PROFILE_BY_INDUSTRY = &sgO3y
+var DataSetType_CUSTOMER_PROFILE_BY_REVENUE = &sOZFj
+var DataSetType_CUSTOMER_PROFILE_BY_GEOGRAPHY = &sDTNO
+var DataSetType_SALES_COMPENSATION_BILLED_REVENUE = &sh2Dl
+var DataSetType_US_SALES_AND_USE_TAX_RECORDS = &sMNfR
 
-var _DestinationS3BucketName = &s_DestinationS3BucketName
+var _DestinationS3BucketName = &sEWNK
 
-var _DestinationS3Prefix = &s_DestinationS3Prefix
+var _DestinationS3Prefix = &sBlfr
 
-var _ExceptionMessage = &s_ExceptionMessage
+var _ExceptionMessage = &s9iqi
 
-var _FromDate = &s_FromDate
+var _FromDate = &sodZc
 
-var MarketplaceCommerceAnalyticsException = &sMarketplaceCommerceAnalyticsException
-var MarketplaceCommerceAnalyticsException_message = &sMarketplaceCommerceAnalyticsException_message
+var MarketplaceCommerceAnalyticsException = &sAwBC
+var MarketplaceCommerceAnalyticsException_message = &sI9Kl
 
-var _OptionalKey = &s_OptionalKey
+var _OptionalKey = &s2Fd9
 
-var _OptionalValue = &s_OptionalValue
+var _OptionalValue = &s3jy2
 
-var _RoleNameArn = &s_RoleNameArn
+var _RoleNameArn = &sdssj
 
-var _SnsTopicArn = &s_SnsTopicArn
+var _SnsTopicArn = &sCCH1
 
-var SupportDataSetType = &sSupportDataSetType
-var SupportDataSetType_customer_support_contacts_data = &sSupportDataSetType_customer_support_contacts_data
-var SupportDataSetType_test_customer_support_contacts_data = &sSupportDataSetType_test_customer_support_contacts_data
+var SupportDataSetType = &s1TPs
+var SupportDataSetType_customer_support_contacts_data = &srvkw
+var SupportDataSetType_test_customer_support_contacts_data = &sq5EB
 
-var GenerateDataSetRequest = &sGenerateDataSetRequest
-var GenerateDataSetRequest_dataSetType = &sGenerateDataSetRequest_dataSetType
-var GenerateDataSetRequest_dataSetPublicationDate = &sGenerateDataSetRequest_dataSetPublicationDate
-var GenerateDataSetRequest_roleNameArn = &sGenerateDataSetRequest_roleNameArn
-var GenerateDataSetRequest_destinationS3BucketName = &sGenerateDataSetRequest_destinationS3BucketName
-var GenerateDataSetRequest_destinationS3Prefix = &sGenerateDataSetRequest_destinationS3Prefix
-var GenerateDataSetRequest_snsTopicArn = &sGenerateDataSetRequest_snsTopicArn
-var GenerateDataSetRequest_customerDefinedValues = &sGenerateDataSetRequest_customerDefinedValues
+var GenerateDataSetRequest = &sqsch
+var GenerateDataSetRequest_dataSetType = &sLbVl
+var GenerateDataSetRequest_dataSetPublicationDate = &sIdAV
+var GenerateDataSetRequest_roleNameArn = &sYfPb
+var GenerateDataSetRequest_destinationS3BucketName = &sJz8T
+var GenerateDataSetRequest_destinationS3Prefix = &sBdYl
+var GenerateDataSetRequest_snsTopicArn = &sWsVx
+var GenerateDataSetRequest_customerDefinedValues = &s1R5K
 
-var GenerateDataSetResult = &sGenerateDataSetResult
-var GenerateDataSetResult_dataSetRequestId = &sGenerateDataSetResult_dataSetRequestId
+var GenerateDataSetResult = &sA9dS
+var GenerateDataSetResult_dataSetRequestId = &sN5rm
 
-var StartSupportDataExportRequest = &sStartSupportDataExportRequest
-var StartSupportDataExportRequest_dataSetType = &sStartSupportDataExportRequest_dataSetType
-var StartSupportDataExportRequest_fromDate = &sStartSupportDataExportRequest_fromDate
-var StartSupportDataExportRequest_roleNameArn = &sStartSupportDataExportRequest_roleNameArn
-var StartSupportDataExportRequest_destinationS3BucketName = &sStartSupportDataExportRequest_destinationS3BucketName
-var StartSupportDataExportRequest_destinationS3Prefix = &sStartSupportDataExportRequest_destinationS3Prefix
-var StartSupportDataExportRequest_snsTopicArn = &sStartSupportDataExportRequest_snsTopicArn
-var StartSupportDataExportRequest_customerDefinedValues = &sStartSupportDataExportRequest_customerDefinedValues
+var StartSupportDataExportRequest = &sZWiH
+var StartSupportDataExportRequest_dataSetType = &s9DKQ
+var StartSupportDataExportRequest_fromDate = &sg3RZ
+var StartSupportDataExportRequest_roleNameArn = &sSAUF
+var StartSupportDataExportRequest_destinationS3BucketName = &sj4Zd
+var StartSupportDataExportRequest_destinationS3Prefix = &sXBSN
+var StartSupportDataExportRequest_snsTopicArn = &smMcN
+var StartSupportDataExportRequest_customerDefinedValues = &sh9Db
 
-var StartSupportDataExportResult = &sStartSupportDataExportResult
-var StartSupportDataExportResult_dataSetRequestId = &sStartSupportDataExportResult_dataSetRequestId
+var StartSupportDataExportResult = &sOysE
+var StartSupportDataExportResult_dataSetRequestId = &sYMpW
 
-var MarketplaceCommerceAnalytics20150701 = &smithy.ServiceSchema{Schema: &s_MarketplaceCommerceAnalytics20150701, Version: "2015-07-01"}
+var MarketplaceCommerceAnalytics20150701 = &smithy.ServiceSchema{Schema: &srlhU, Version: "2015-07-01"}

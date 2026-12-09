@@ -7,506 +7,465 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eInvokeEndpoint                                                  smithy.SchemaExtensions
-	eInvokeEndpointAsync                                             smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStream                                smithy.SchemaExtensions
-	e_AmazonSageMakerRuntime                                         smithy.SchemaExtensions
-	e_AsyncBodyBlob                                                  smithy.SchemaExtensions
-	e_BodyBlob                                                       smithy.SchemaExtensions
-	e_CustomAttributesHeader                                         smithy.SchemaExtensions
-	e_EnableExplanationsHeader                                       smithy.SchemaExtensions
-	e_EndpointName                                                   smithy.SchemaExtensions
-	e_ErrorCode                                                      smithy.SchemaExtensions
-	e_FilenameHeader                                                 smithy.SchemaExtensions
-	e_Header                                                         smithy.SchemaExtensions
-	e_InferenceComponentHeader                                       smithy.SchemaExtensions
-	e_InferenceId                                                    smithy.SchemaExtensions
-	e_InputLocationHeader                                            smithy.SchemaExtensions
-	eInternalDependencyException                                     smithy.SchemaExtensions
-	eInternalDependencyException_Message                             smithy.SchemaExtensions
-	eInternalFailure                                                 smithy.SchemaExtensions
-	eInternalFailure_Message                                         smithy.SchemaExtensions
-	eInternalStreamFailure                                           smithy.SchemaExtensions
-	eInternalStreamFailure_Message                                   smithy.SchemaExtensions
-	e_InvocationTimeoutSecondsHeader                                 smithy.SchemaExtensions
-	e_LogStreamArn                                                   smithy.SchemaExtensions
-	e_Message                                                        smithy.SchemaExtensions
-	eModelError                                                      smithy.SchemaExtensions
-	eModelError_Message                                              smithy.SchemaExtensions
-	eModelError_OriginalStatusCode                                   smithy.SchemaExtensions
-	eModelError_OriginalMessage                                      smithy.SchemaExtensions
-	eModelError_LogStreamArn                                         smithy.SchemaExtensions
-	eModelNotReadyException                                          smithy.SchemaExtensions
-	eModelNotReadyException_Message                                  smithy.SchemaExtensions
-	eModelStreamError                                                smithy.SchemaExtensions
-	eModelStreamError_Message                                        smithy.SchemaExtensions
-	eModelStreamError_ErrorCode                                      smithy.SchemaExtensions
-	e_NewSessionResponseHeader                                       smithy.SchemaExtensions
-	e_PartBlob                                                       smithy.SchemaExtensions
-	ePayloadPart                                                     smithy.SchemaExtensions
-	ePayloadPart_Bytes                                               smithy.SchemaExtensions
-	e_PrefixAwareIdHeader                                            smithy.SchemaExtensions
-	e_RequestTTLSecondsHeader                                        smithy.SchemaExtensions
-	eResponseStream                                                  smithy.SchemaExtensions
-	eResponseStream_PayloadPart                                      smithy.SchemaExtensions
-	eResponseStream_ModelStreamError                                 smithy.SchemaExtensions
-	eResponseStream_InternalStreamFailure                            smithy.SchemaExtensions
-	e_S3OutputPathExtensionHeader                                    smithy.SchemaExtensions
-	eServiceUnavailable                                              smithy.SchemaExtensions
-	eServiceUnavailable_Message                                      smithy.SchemaExtensions
-	e_SessionIdHeader                                                smithy.SchemaExtensions
-	e_SessionIdOrNewSessionConstantHeader                            smithy.SchemaExtensions
-	e_StatusCode                                                     smithy.SchemaExtensions
-	e_TargetContainerHostnameHeader                                  smithy.SchemaExtensions
-	e_TargetModelHeader                                              smithy.SchemaExtensions
-	e_TargetVariantHeader                                            smithy.SchemaExtensions
-	eValidationError                                                 smithy.SchemaExtensions
-	eValidationError_Message                                         smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput                                        smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_EndpointName                           smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_ContentType                            smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_Accept                                 smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_CustomAttributes                       smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_InferenceId                            smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_InputLocation                          smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_S3OutputPathExtension                  smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_Filename                               smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_RequestTTLSeconds                      smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_InvocationTimeoutSeconds               smithy.SchemaExtensions
-	eInvokeEndpointAsyncInput_Body                                   smithy.SchemaExtensions
-	eInvokeEndpointAsyncOutput                                       smithy.SchemaExtensions
-	eInvokeEndpointAsyncOutput_InferenceId                           smithy.SchemaExtensions
-	eInvokeEndpointAsyncOutput_OutputLocation                        smithy.SchemaExtensions
-	eInvokeEndpointAsyncOutput_FailureLocation                       smithy.SchemaExtensions
-	eInvokeEndpointInput                                             smithy.SchemaExtensions
-	eInvokeEndpointInput_EndpointName                                smithy.SchemaExtensions
-	eInvokeEndpointInput_Body                                        smithy.SchemaExtensions
-	eInvokeEndpointInput_ContentType                                 smithy.SchemaExtensions
-	eInvokeEndpointInput_Accept                                      smithy.SchemaExtensions
-	eInvokeEndpointInput_CustomAttributes                            smithy.SchemaExtensions
-	eInvokeEndpointInput_TargetModel                                 smithy.SchemaExtensions
-	eInvokeEndpointInput_TargetVariant                               smithy.SchemaExtensions
-	eInvokeEndpointInput_TargetContainerHostname                     smithy.SchemaExtensions
-	eInvokeEndpointInput_InferenceId                                 smithy.SchemaExtensions
-	eInvokeEndpointInput_EnableExplanations                          smithy.SchemaExtensions
-	eInvokeEndpointInput_InferenceComponentName                      smithy.SchemaExtensions
-	eInvokeEndpointInput_SessionId                                   smithy.SchemaExtensions
-	eInvokeEndpointInput_PrefixAwareId                               smithy.SchemaExtensions
-	eInvokeEndpointOutput                                            smithy.SchemaExtensions
-	eInvokeEndpointOutput_Body                                       smithy.SchemaExtensions
-	eInvokeEndpointOutput_ContentType                                smithy.SchemaExtensions
-	eInvokeEndpointOutput_InvokedProductionVariant                   smithy.SchemaExtensions
-	eInvokeEndpointOutput_CustomAttributes                           smithy.SchemaExtensions
-	eInvokeEndpointOutput_NewSessionId                               smithy.SchemaExtensions
-	eInvokeEndpointOutput_ClosedSessionId                            smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput                           smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_EndpointName              smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_Body                      smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_ContentType               smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_Accept                    smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_CustomAttributes          smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_TargetVariant             smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_TargetContainerHostname   smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_InferenceId               smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_InferenceComponentName    smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_SessionId                 smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamInput_PrefixAwareId             smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamOutput                          smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamOutput_Body                     smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamOutput_ContentType              smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamOutput_InvokedProductionVariant smithy.SchemaExtensions
-	eInvokeEndpointWithResponseStreamOutput_CustomAttributes         smithy.SchemaExtensions
+const ns = "com.amazonaws.sagemakerruntime"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	ki = smithy.ShapeTypeInteger
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iInvokeEndpoint                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InvokeEndpoint"}
-	iInvokeEndpointAsync                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InvokeEndpointAsync"}
-	iInvokeEndpointWithResponseStream       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InvokeEndpointWithResponseStream"}
-	i_AmazonSageMakerRuntime                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "AmazonSageMakerRuntime"}
-	i_AsyncBodyBlob                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "AsyncBodyBlob"}
-	i_BodyBlob                              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "BodyBlob"}
-	i_CustomAttributesHeader                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "CustomAttributesHeader"}
-	i_EnableExplanationsHeader              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "EnableExplanationsHeader"}
-	i_EndpointName                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "EndpointName"}
-	i_ErrorCode                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "ErrorCode"}
-	i_FilenameHeader                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "FilenameHeader"}
-	i_Header                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "Header"}
-	i_InferenceComponentHeader              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InferenceComponentHeader"}
-	i_InferenceId                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InferenceId"}
-	i_InputLocationHeader                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InputLocationHeader"}
-	iInternalDependencyException            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InternalDependencyException"}
-	iInternalFailure                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InternalFailure"}
-	iInternalStreamFailure                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InternalStreamFailure"}
-	i_InvocationTimeoutSecondsHeader        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InvocationTimeoutSecondsHeader"}
-	i_LogStreamArn                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "LogStreamArn"}
-	i_Message                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "Message"}
-	iModelError                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "ModelError"}
-	iModelNotReadyException                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "ModelNotReadyException"}
-	iModelStreamError                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "ModelStreamError"}
-	i_NewSessionResponseHeader              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "NewSessionResponseHeader"}
-	i_PartBlob                              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "PartBlob"}
-	iPayloadPart                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "PayloadPart"}
-	i_PrefixAwareIdHeader                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "PrefixAwareIdHeader"}
-	i_RequestTTLSecondsHeader               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "RequestTTLSecondsHeader"}
-	iResponseStream                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "ResponseStream"}
-	i_S3OutputPathExtensionHeader           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "S3OutputPathExtensionHeader"}
-	iServiceUnavailable                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "ServiceUnavailable"}
-	i_SessionIdHeader                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "SessionIdHeader"}
-	i_SessionIdOrNewSessionConstantHeader   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "SessionIdOrNewSessionConstantHeader"}
-	i_StatusCode                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "StatusCode"}
-	i_TargetContainerHostnameHeader         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "TargetContainerHostnameHeader"}
-	i_TargetModelHeader                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "TargetModelHeader"}
-	i_TargetVariantHeader                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "TargetVariantHeader"}
-	iValidationError                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "ValidationError"}
-	iInvokeEndpointAsyncInput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InvokeEndpointAsyncInput"}
-	iInvokeEndpointAsyncOutput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InvokeEndpointAsyncOutput"}
-	iInvokeEndpointInput                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InvokeEndpointInput"}
-	iInvokeEndpointOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InvokeEndpointOutput"}
-	iInvokeEndpointWithResponseStreamInput  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InvokeEndpointWithResponseStreamInput"}
-	iInvokeEndpointWithResponseStreamOutput = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerruntime", Name: "InvokeEndpointWithResponseStreamOutput"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var emBLo,
+	eXklN,
+	efjXV,
+	egDW8,
+	e2Kxj,
+	eHBPk,
+	eET2h,
+	e4TkB,
+	e4cgJ,
+	ew8IN,
+	eRkTI,
+	el7Fy,
+	eaKI8,
+	eQYJ5,
+	eqQ1w,
+	elqos, eKWK7,
+	ePqvG, e7mbJ,
+	eWSEX, erTlt,
+	epyjf,
+	eVqi5,
+	eJJJN,
+	e9oUz, eOXbC, e20tK, eB4IW, eiVNG,
+	eyYwB, eADcw,
+	eVaKw, eFglz, eE9go,
+	ep5DX,
+	eiYSz,
+	ewhad, ea4Rf,
+	es6YD,
+	ebxaR,
+	eD1uL, ezd37, e8BfV, eXGm1,
+	eWvm8,
+	eiYo5, et3RC,
+	e0xG3,
+	eRMj9,
+	eQ7cK,
+	eSbx1,
+	egwM2,
+	eI8Kn,
+	erU8g, eB0uI,
+	ep9hb, enizU, eminj, e9ZN8, eABrF, ezUb7, enhdQ, epxU6, eGBdB, edcC3, eJnkn, emsfW,
+	eeemh, eUMC9, eq8lD, e7jzA,
+	e5pvc, elUK5, eoaFP, eDqtQ, eg8Ki, espup, eusCY, em1tf, ewC3l, ehCZh, e2hqg, emdCI, eiPf7, eKBut,
+	emtPV, e3qYF, ecGmQ, eKrDW, e5JDi, eX7Bj, evXlx,
+	eigy5, ei17W, eeptV, eKPZ4, eqwHX, eZjsW, evS36, ezGcQ, eRuGq, efGSK, e7GWS, e51ia,
+	epIqs, emkTx, eYVfu, e2Hov, eNYid smithy.SchemaExtensions
+
+var imBLo = n("InvokeEndpoint")
+var iXklN = n("InvokeEndpointAsync")
+var ifjXV = n("InvokeEndpointWithResponseStream")
+var igDW8 = n("AmazonSageMakerRuntime")
+var i2Kxj = n("AsyncBodyBlob")
+var iHBPk = n("BodyBlob")
+var iET2h = n("CustomAttributesHeader")
+var i4TkB = n("EnableExplanationsHeader")
+var i4cgJ = n("EndpointName")
+var iw8IN = n("ErrorCode")
+var iRkTI = n("FilenameHeader")
+var il7Fy = n("Header")
+var iaKI8 = n("InferenceComponentHeader")
+var iQYJ5 = n("InferenceId")
+var iqQ1w = n("InputLocationHeader")
+var ilqos = n("InternalDependencyException")
+var iPqvG = n("InternalFailure")
+var iWSEX = n("InternalStreamFailure")
+var ipyjf = n("InvocationTimeoutSecondsHeader")
+var iVqi5 = n("LogStreamArn")
+var iJJJN = n("Message")
+var i9oUz = n("ModelError")
+var iyYwB = n("ModelNotReadyException")
+var iVaKw = n("ModelStreamError")
+var ip5DX = n("NewSessionResponseHeader")
+var iiYSz = n("PartBlob")
+var iwhad = n("PayloadPart")
+var is6YD = n("PrefixAwareIdHeader")
+var ibxaR = n("RequestTTLSecondsHeader")
+var iD1uL = n("ResponseStream")
+var iWvm8 = n("S3OutputPathExtensionHeader")
+var iiYo5 = n("ServiceUnavailable")
+var i0xG3 = n("SessionIdHeader")
+var iRMj9 = n("SessionIdOrNewSessionConstantHeader")
+var iQ7cK = n("StatusCode")
+var iSbx1 = n("TargetContainerHostnameHeader")
+var igwM2 = n("TargetModelHeader")
+var iI8Kn = n("TargetVariantHeader")
+var irU8g = n("ValidationError")
+var ip9hb = n("InvokeEndpointAsyncInput")
+var ieemh = n("InvokeEndpointAsyncOutput")
+var i5pvc = n("InvokeEndpointInput")
+var imtPV = n("InvokeEndpointOutput")
+var iigy5 = n("InvokeEndpointWithResponseStreamInput")
+var ipIqs = n("InvokeEndpointWithResponseStreamOutput")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/endpoints/{EndpointName}/invocations",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/endpoints/{EndpointName}/async-invocations",
 	Code: 202}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/endpoints/{EndpointName}/invocations-response-stream",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 530}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ModelNotReadyException",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 530}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ModelNotReadyException",
 	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t9 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.EventPayload{}}, DirectMask: 0x100000}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Content-Type"}}, DirectMask: 0x80}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Accept"}}, DirectMask: 0x80}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Custom-Attributes"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Inference-Id"}}, DirectMask: 0x80}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-InputLocation"}}, DirectMask: 0x80}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-S3OutputPathExtension"}}, DirectMask: 0x80}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Filename"}}, DirectMask: 0x80}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-RequestTTLSeconds"}}, DirectMask: 0x80}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-InvocationTimeoutSeconds"}}, DirectMask: 0x80}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-OutputLocation"}}, DirectMask: 0x80}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-FailureLocation"}}, DirectMask: 0x80}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept"}}, DirectMask: 0x80}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Target-Model"}}, DirectMask: 0x80}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Target-Variant"}}, DirectMask: 0x80}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Target-Container-Hostname"}}, DirectMask: 0x80}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Enable-Explanations"}}, DirectMask: 0x80}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Inference-Component"}}, DirectMask: 0x80}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Session-Id"}}, DirectMask: 0x80}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Prefix-Aware-Id"}}, DirectMask: 0x80}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-Amzn-Invoked-Production-Variant"}}, DirectMask: 0x80}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-New-Session-Id"}}, DirectMask: 0x80}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Closed-Session-Id"}}, DirectMask: 0x80}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t10 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.EventPayload{}}, DirectMask: 0x100000}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Content-Type"}}, DirectMask: 0x80}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Accept"}}, DirectMask: 0x80}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Custom-Attributes"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Inference-Id"}}, DirectMask: 0x80}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-InputLocation"}}, DirectMask: 0x80}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-S3OutputPathExtension"}}, DirectMask: 0x80}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Filename"}}, DirectMask: 0x80}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-RequestTTLSeconds"}}, DirectMask: 0x80}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-InvocationTimeoutSeconds"}}, DirectMask: 0x80}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-OutputLocation"}}, DirectMask: 0x80}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-FailureLocation"}}, DirectMask: 0x80}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept"}}, DirectMask: 0x80}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Target-Model"}}, DirectMask: 0x80}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Target-Variant"}}, DirectMask: 0x80}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Target-Container-Hostname"}}, DirectMask: 0x80}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Enable-Explanations"}}, DirectMask: 0x80}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Inference-Component"}}, DirectMask: 0x80}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Session-Id"}}, DirectMask: 0x80}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Prefix-Aware-Id"}}, DirectMask: 0x80}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-Amzn-Invoked-Production-Variant"}}, DirectMask: 0x80}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-New-Session-Id"}}, DirectMask: 0x80}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Closed-Session-Id"}}, DirectMask: 0x80}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
 
-var mInternalDependencyException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalDependencyException_Message}}
-var mInternalFailure = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalFailure_Message}}
-var mInternalStreamFailure = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalStreamFailure_Message}}
-var mModelError = smithy.SchemaMembers{List: []*smithy.Schema{&sModelError_Message, &sModelError_OriginalStatusCode, &sModelError_OriginalMessage, &sModelError_LogStreamArn}}
-var mModelNotReadyException = smithy.SchemaMembers{List: []*smithy.Schema{&sModelNotReadyException_Message}}
-var mModelStreamError = smithy.SchemaMembers{List: []*smithy.Schema{&sModelStreamError_Message, &sModelStreamError_ErrorCode}}
-var mPayloadPart = smithy.SchemaMembers{List: []*smithy.Schema{&sPayloadPart_Bytes}}
-var mResponseStream = smithy.SchemaMembers{List: []*smithy.Schema{&sResponseStream_PayloadPart, &sResponseStream_ModelStreamError, &sResponseStream_InternalStreamFailure}}
-var mServiceUnavailable = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailable_Message}}
-var mValidationError = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationError_Message}}
-var mInvokeEndpointAsyncInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeEndpointAsyncInput_EndpointName, &sInvokeEndpointAsyncInput_ContentType, &sInvokeEndpointAsyncInput_Accept, &sInvokeEndpointAsyncInput_CustomAttributes, &sInvokeEndpointAsyncInput_InferenceId, &sInvokeEndpointAsyncInput_InputLocation, &sInvokeEndpointAsyncInput_S3OutputPathExtension, &sInvokeEndpointAsyncInput_Filename, &sInvokeEndpointAsyncInput_RequestTTLSeconds, &sInvokeEndpointAsyncInput_InvocationTimeoutSeconds, &sInvokeEndpointAsyncInput_Body}, Hash: &hInvokeEndpointAsyncInput}
-var mInvokeEndpointAsyncOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeEndpointAsyncOutput_InferenceId, &sInvokeEndpointAsyncOutput_OutputLocation, &sInvokeEndpointAsyncOutput_FailureLocation}}
-var mInvokeEndpointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeEndpointInput_EndpointName, &sInvokeEndpointInput_Body, &sInvokeEndpointInput_ContentType, &sInvokeEndpointInput_Accept, &sInvokeEndpointInput_CustomAttributes, &sInvokeEndpointInput_TargetModel, &sInvokeEndpointInput_TargetVariant, &sInvokeEndpointInput_TargetContainerHostname, &sInvokeEndpointInput_InferenceId, &sInvokeEndpointInput_EnableExplanations, &sInvokeEndpointInput_InferenceComponentName, &sInvokeEndpointInput_SessionId, &sInvokeEndpointInput_PrefixAwareId}, Hash: &hInvokeEndpointInput}
-var mInvokeEndpointOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeEndpointOutput_Body, &sInvokeEndpointOutput_ContentType, &sInvokeEndpointOutput_InvokedProductionVariant, &sInvokeEndpointOutput_CustomAttributes, &sInvokeEndpointOutput_NewSessionId, &sInvokeEndpointOutput_ClosedSessionId}}
-var mInvokeEndpointWithResponseStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeEndpointWithResponseStreamInput_EndpointName, &sInvokeEndpointWithResponseStreamInput_Body, &sInvokeEndpointWithResponseStreamInput_ContentType, &sInvokeEndpointWithResponseStreamInput_Accept, &sInvokeEndpointWithResponseStreamInput_CustomAttributes, &sInvokeEndpointWithResponseStreamInput_TargetVariant, &sInvokeEndpointWithResponseStreamInput_TargetContainerHostname, &sInvokeEndpointWithResponseStreamInput_InferenceId, &sInvokeEndpointWithResponseStreamInput_InferenceComponentName, &sInvokeEndpointWithResponseStreamInput_SessionId, &sInvokeEndpointWithResponseStreamInput_PrefixAwareId}, Hash: &hInvokeEndpointWithResponseStreamInput}
-var mInvokeEndpointWithResponseStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeEndpointWithResponseStreamOutput_Body, &sInvokeEndpointWithResponseStreamOutput_ContentType, &sInvokeEndpointWithResponseStreamOutput_InvokedProductionVariant, &sInvokeEndpointWithResponseStreamOutput_CustomAttributes}}
+var mlqos = l(&sKWK7)
+var mPqvG = l(&s7mbJ)
+var mWSEX = l(&srTlt)
+var m9oUz = l(&sOXbC, &s20tK, &sB4IW, &siVNG)
+var myYwB = l(&sADcw)
+var mVaKw = l(&sFglz, &sE9go)
+var mwhad = l(&sa4Rf)
+var mD1uL = l(&szd37, &s8BfV, &sXGm1)
+var miYo5 = l(&st3RC)
+var mrU8g = l(&sB0uI)
+var mp9hb = lh(&hp9hb, &snizU, &sminj, &s9ZN8, &sABrF, &szUb7, &snhdQ, &spxU6, &sGBdB, &sdcC3, &sJnkn, &smsfW)
+var meemh = l(&sUMC9, &sq8lD, &s7jzA)
+var m5pvc = lh(&h5pvc, &slUK5, &soaFP, &sDqtQ, &sg8Ki, &sspup, &susCY, &sm1tf, &swC3l, &shCZh, &s2hqg, &smdCI, &siPf7, &sKBut)
+var mmtPV = l(&s3qYF, &scGmQ, &sKrDW, &s5JDi, &sX7Bj, &svXlx)
+var migy5 = lh(&higy5, &si17W, &septV, &sKPZ4, &sqwHX, &sZjsW, &svS36, &szGcQ, &sRuGq, &sfGSK, &s7GWS, &s51ia)
+var mpIqs = l(&smkTx, &sYVfu, &s2Hov, &sNYid)
 
-var hInvokeEndpointAsyncInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hp9hb = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	10, 6, 8, 7, 0, 0, 0, 0, 0, 0, 0, 9, 4, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5,
 	11, 0, 0, 2, 0, 3, 0, 0,
 }}
-var hInvokeEndpointInput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h5pvc = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 8, 13, 1, 10, 0, 7, 0, 6, 0, 4, 0, 2, 0, 11, 0, 0, 5, 0, 0, 0, 0, 3, 0,
 	0, 0, 0, 12, 0, 0, 9, 0,
 }}
-var hInvokeEndpointWithResponseStreamInput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var higy5 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 7, 11, 1, 0, 0, 6, 0, 0, 0, 4, 0, 2, 0, 9, 0, 0, 5, 0, 0, 0, 0, 3, 0,
 	0, 0, 0, 10, 0, 0, 8, 0,
 }}
 
-var sInvokeEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeEndpoint, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eInvokeEndpoint})
-var sInvokeEndpointAsync = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeEndpointAsync, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eInvokeEndpointAsync})
-var sInvokeEndpointWithResponseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeEndpointWithResponseStream, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eInvokeEndpointWithResponseStream})
-var s_AmazonSageMakerRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonSageMakerRuntime, Type: smithy.ShapeTypeService, Ext: &e_AmazonSageMakerRuntime})
-var s_AsyncBodyBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AsyncBodyBlob, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_AsyncBodyBlob})
-var s_BodyBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BodyBlob, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_BodyBlob})
-var s_CustomAttributesHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomAttributesHeader, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &e_CustomAttributesHeader})
-var s_EnableExplanationsHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableExplanationsHeader, Type: smithy.ShapeTypeString, Ext: &e_EnableExplanationsHeader})
-var s_EndpointName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointName, Type: smithy.ShapeTypeString, Ext: &e_EndpointName})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_FilenameHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilenameHeader, Type: smithy.ShapeTypeString, Ext: &e_FilenameHeader})
-var s_Header = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Header, Type: smithy.ShapeTypeString, Ext: &e_Header})
-var s_InferenceComponentHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceComponentHeader, Type: smithy.ShapeTypeString, Ext: &e_InferenceComponentHeader})
-var s_InferenceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceId, Type: smithy.ShapeTypeString, Ext: &e_InferenceId})
-var s_InputLocationHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InputLocationHeader, Type: smithy.ShapeTypeString, Ext: &e_InputLocationHeader})
-var sInternalDependencyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalDependencyException, Members: &mInternalDependencyException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInternalDependencyException})
-var sInternalDependencyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eInternalDependencyException_Message})
-var sInternalFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalFailure, Members: &mInternalFailure, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInternalFailure})
-var sInternalFailure_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eInternalFailure_Message})
-var sInternalStreamFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalStreamFailure, Members: &mInternalStreamFailure, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eInternalStreamFailure})
-var sInternalStreamFailure_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eInternalStreamFailure_Message})
-var s_InvocationTimeoutSecondsHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InvocationTimeoutSecondsHeader, Type: smithy.ShapeTypeInteger, Ext: &e_InvocationTimeoutSecondsHeader})
-var s_LogStreamArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogStreamArn, Type: smithy.ShapeTypeString, Ext: &e_LogStreamArn})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var sModelError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelError, Members: &mModelError, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eModelError})
-var sModelError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eModelError_Message})
-var sModelError_OriginalStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginalStatusCode", ID: &i_StatusCode, Type: smithy.ShapeTypeInteger, Ext: &eModelError_OriginalStatusCode})
-var sModelError_OriginalMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginalMessage", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eModelError_OriginalMessage})
-var sModelError_LogStreamArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogStreamArn", ID: &i_LogStreamArn, Type: smithy.ShapeTypeString, Ext: &eModelError_LogStreamArn})
-var sModelNotReadyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelNotReadyException, Members: &mModelNotReadyException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eModelNotReadyException})
-var sModelNotReadyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eModelNotReadyException_Message})
-var sModelStreamError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelStreamError, Members: &mModelStreamError, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eModelStreamError})
-var sModelStreamError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eModelStreamError_Message})
-var sModelStreamError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eModelStreamError_ErrorCode})
-var s_NewSessionResponseHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NewSessionResponseHeader, Type: smithy.ShapeTypeString, Ext: &e_NewSessionResponseHeader})
-var s_PartBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartBlob, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_PartBlob})
-var sPayloadPart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPayloadPart, Members: &mPayloadPart, Type: smithy.ShapeTypeStructure, Ext: &ePayloadPart})
-var sPayloadPart_Bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bytes", ID: &i_PartBlob, Traits: &t10, Type: smithy.ShapeTypeBlob, Ext: &ePayloadPart_Bytes})
-var s_PrefixAwareIdHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrefixAwareIdHeader, Type: smithy.ShapeTypeString, Ext: &e_PrefixAwareIdHeader})
-var s_RequestTTLSecondsHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestTTLSecondsHeader, Type: smithy.ShapeTypeInteger, Ext: &e_RequestTTLSecondsHeader})
-var sResponseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponseStream, Members: &mResponseStream, Traits: &t11, Type: smithy.ShapeTypeUnion, Ext: &eResponseStream})
-var sResponseStream_PayloadPart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PayloadPart", ID: &iPayloadPart, Members: &mPayloadPart, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_PayloadPart})
-var sResponseStream_ModelStreamError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelStreamError", ID: &iModelStreamError, Members: &mModelStreamError, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_ModelStreamError})
-var sResponseStream_InternalStreamFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternalStreamFailure", ID: &iInternalStreamFailure, Members: &mInternalStreamFailure, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_InternalStreamFailure})
-var s_S3OutputPathExtensionHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3OutputPathExtensionHeader, Type: smithy.ShapeTypeString, Ext: &e_S3OutputPathExtensionHeader})
-var sServiceUnavailable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailable, Members: &mServiceUnavailable, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailable})
-var sServiceUnavailable_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailable_Message})
-var s_SessionIdHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionIdHeader, Type: smithy.ShapeTypeString, Ext: &e_SessionIdHeader})
-var s_SessionIdOrNewSessionConstantHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionIdOrNewSessionConstantHeader, Type: smithy.ShapeTypeString, Ext: &e_SessionIdOrNewSessionConstantHeader})
-var s_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusCode, Type: smithy.ShapeTypeInteger, Ext: &e_StatusCode})
-var s_TargetContainerHostnameHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetContainerHostnameHeader, Type: smithy.ShapeTypeString, Ext: &e_TargetContainerHostnameHeader})
-var s_TargetModelHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetModelHeader, Type: smithy.ShapeTypeString, Ext: &e_TargetModelHeader})
-var s_TargetVariantHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetVariantHeader, Type: smithy.ShapeTypeString, Ext: &e_TargetVariantHeader})
-var sValidationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationError, Members: &mValidationError, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eValidationError})
-var sValidationError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eValidationError_Message})
-var sInvokeEndpointAsyncInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeEndpointAsyncInput, Members: &mInvokeEndpointAsyncInput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeEndpointAsyncInput})
-var sInvokeEndpointAsyncInput_EndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointName", ID: &i_EndpointName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncInput_EndpointName})
-var sInvokeEndpointAsyncInput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_Header, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncInput_ContentType})
-var sInvokeEndpointAsyncInput_Accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accept", ID: &i_Header, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncInput_Accept})
-var sInvokeEndpointAsyncInput_CustomAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAttributes", ID: &i_CustomAttributesHeader, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncInput_CustomAttributes})
-var sInvokeEndpointAsyncInput_InferenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceId", ID: &i_InferenceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncInput_InferenceId})
-var sInvokeEndpointAsyncInput_InputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputLocation", ID: &i_InputLocationHeader, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncInput_InputLocation})
-var sInvokeEndpointAsyncInput_S3OutputPathExtension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3OutputPathExtension", ID: &i_S3OutputPathExtensionHeader, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncInput_S3OutputPathExtension})
-var sInvokeEndpointAsyncInput_Filename = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filename", ID: &i_FilenameHeader, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncInput_Filename})
-var sInvokeEndpointAsyncInput_RequestTTLSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestTTLSeconds", ID: &i_RequestTTLSecondsHeader, Traits: &t22, Type: smithy.ShapeTypeInteger, Ext: &eInvokeEndpointAsyncInput_RequestTTLSeconds})
-var sInvokeEndpointAsyncInput_InvocationTimeoutSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvocationTimeoutSeconds", ID: &i_InvocationTimeoutSecondsHeader, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eInvokeEndpointAsyncInput_InvocationTimeoutSeconds})
-var sInvokeEndpointAsyncInput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_AsyncBodyBlob, Traits: &t24, Type: smithy.ShapeTypeBlob, Ext: &eInvokeEndpointAsyncInput_Body})
-var sInvokeEndpointAsyncOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeEndpointAsyncOutput, Members: &mInvokeEndpointAsyncOutput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeEndpointAsyncOutput})
-var sInvokeEndpointAsyncOutput_InferenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceId", ID: &i_Header, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncOutput_InferenceId})
-var sInvokeEndpointAsyncOutput_OutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLocation", ID: &i_Header, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncOutput_OutputLocation})
-var sInvokeEndpointAsyncOutput_FailureLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureLocation", ID: &i_Header, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointAsyncOutput_FailureLocation})
-var sInvokeEndpointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeEndpointInput, Members: &mInvokeEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeEndpointInput})
-var sInvokeEndpointInput_EndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointName", ID: &i_EndpointName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_EndpointName})
-var sInvokeEndpointInput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_BodyBlob, Traits: &t24, Type: smithy.ShapeTypeBlob, Ext: &eInvokeEndpointInput_Body})
-var sInvokeEndpointInput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_Header, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_ContentType})
-var sInvokeEndpointInput_Accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accept", ID: &i_Header, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_Accept})
-var sInvokeEndpointInput_CustomAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAttributes", ID: &i_CustomAttributesHeader, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_CustomAttributes})
-var sInvokeEndpointInput_TargetModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetModel", ID: &i_TargetModelHeader, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_TargetModel})
-var sInvokeEndpointInput_TargetVariant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetVariant", ID: &i_TargetVariantHeader, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_TargetVariant})
-var sInvokeEndpointInput_TargetContainerHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetContainerHostname", ID: &i_TargetContainerHostnameHeader, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_TargetContainerHostname})
-var sInvokeEndpointInput_InferenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceId", ID: &i_InferenceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_InferenceId})
-var sInvokeEndpointInput_EnableExplanations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableExplanations", ID: &i_EnableExplanationsHeader, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_EnableExplanations})
-var sInvokeEndpointInput_InferenceComponentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceComponentName", ID: &i_InferenceComponentHeader, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_InferenceComponentName})
-var sInvokeEndpointInput_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionIdOrNewSessionConstantHeader, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_SessionId})
-var sInvokeEndpointInput_PrefixAwareId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrefixAwareId", ID: &i_PrefixAwareIdHeader, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointInput_PrefixAwareId})
-var sInvokeEndpointOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeEndpointOutput, Members: &mInvokeEndpointOutput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeEndpointOutput})
-var sInvokeEndpointOutput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_BodyBlob, Traits: &t24, Type: smithy.ShapeTypeBlob, Ext: &eInvokeEndpointOutput_Body})
-var sInvokeEndpointOutput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_Header, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointOutput_ContentType})
-var sInvokeEndpointOutput_InvokedProductionVariant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvokedProductionVariant", ID: &i_Header, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointOutput_InvokedProductionVariant})
-var sInvokeEndpointOutput_CustomAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAttributes", ID: &i_CustomAttributesHeader, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointOutput_CustomAttributes})
-var sInvokeEndpointOutput_NewSessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewSessionId", ID: &i_NewSessionResponseHeader, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointOutput_NewSessionId})
-var sInvokeEndpointOutput_ClosedSessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClosedSessionId", ID: &i_SessionIdHeader, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointOutput_ClosedSessionId})
-var sInvokeEndpointWithResponseStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeEndpointWithResponseStreamInput, Members: &mInvokeEndpointWithResponseStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeEndpointWithResponseStreamInput})
-var sInvokeEndpointWithResponseStreamInput_EndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointName", ID: &i_EndpointName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamInput_EndpointName})
-var sInvokeEndpointWithResponseStreamInput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_BodyBlob, Traits: &t24, Type: smithy.ShapeTypeBlob, Ext: &eInvokeEndpointWithResponseStreamInput_Body})
-var sInvokeEndpointWithResponseStreamInput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_Header, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamInput_ContentType})
-var sInvokeEndpointWithResponseStreamInput_Accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accept", ID: &i_Header, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamInput_Accept})
-var sInvokeEndpointWithResponseStreamInput_CustomAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAttributes", ID: &i_CustomAttributesHeader, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamInput_CustomAttributes})
-var sInvokeEndpointWithResponseStreamInput_TargetVariant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetVariant", ID: &i_TargetVariantHeader, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamInput_TargetVariant})
-var sInvokeEndpointWithResponseStreamInput_TargetContainerHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetContainerHostname", ID: &i_TargetContainerHostnameHeader, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamInput_TargetContainerHostname})
-var sInvokeEndpointWithResponseStreamInput_InferenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceId", ID: &i_InferenceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamInput_InferenceId})
-var sInvokeEndpointWithResponseStreamInput_InferenceComponentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceComponentName", ID: &i_InferenceComponentHeader, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamInput_InferenceComponentName})
-var sInvokeEndpointWithResponseStreamInput_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionIdHeader, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamInput_SessionId})
-var sInvokeEndpointWithResponseStreamInput_PrefixAwareId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrefixAwareId", ID: &i_PrefixAwareIdHeader, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamInput_PrefixAwareId})
-var sInvokeEndpointWithResponseStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeEndpointWithResponseStreamOutput, Members: &mInvokeEndpointWithResponseStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeEndpointWithResponseStreamOutput})
-var sInvokeEndpointWithResponseStreamOutput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &iResponseStream, Members: &mResponseStream, Traits: &t39, Type: smithy.ShapeTypeUnion, Ext: &eInvokeEndpointWithResponseStreamOutput_Body})
-var sInvokeEndpointWithResponseStreamOutput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_Header, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamOutput_ContentType})
-var sInvokeEndpointWithResponseStreamOutput_InvokedProductionVariant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvokedProductionVariant", ID: &i_Header, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamOutput_InvokedProductionVariant})
-var sInvokeEndpointWithResponseStreamOutput_CustomAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAttributes", ID: &i_CustomAttributesHeader, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eInvokeEndpointWithResponseStreamOutput_CustomAttributes})
+var smBLo = s(&imBLo, nil, &t1, kO, &emBLo)
+var sXklN = s(&iXklN, nil, &t2, kO, &eXklN)
+var sfjXV = s(&ifjXV, nil, &t3, kO, &efjXV)
+var sgDW8 = s(&igDW8, nil, nil, kV, &egDW8)
+var s2Kxj = s(&i2Kxj, nil, &t4, kb, &e2Kxj)
+var sHBPk = s(&iHBPk, nil, &t4, kb, &eHBPk)
+var sET2h = s(&iET2h, nil, &t4, ks, &eET2h)
+var s4TkB = s(&i4TkB, nil, nil, ks, &e4TkB)
+var s4cgJ = s(&i4cgJ, nil, nil, ks, &e4cgJ)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var sRkTI = s(&iRkTI, nil, nil, ks, &eRkTI)
+var sl7Fy = s(&il7Fy, nil, nil, ks, &el7Fy)
+var saKI8 = s(&iaKI8, nil, nil, ks, &eaKI8)
+var sQYJ5 = s(&iQYJ5, nil, nil, ks, &eQYJ5)
+var sqQ1w = s(&iqQ1w, nil, nil, ks, &eqQ1w)
+var slqos = s(&ilqos, &mlqos, &t5, kT, &elqos)
+var sKWK7 = f("Message", &iJJJN, nil, nil, ks, &eKWK7)
+var sPqvG = s(&iPqvG, &mPqvG, &t6, kT, &ePqvG)
+var s7mbJ = f("Message", &iJJJN, nil, nil, ks, &e7mbJ)
+var sWSEX = s(&iWSEX, &mWSEX, &t7, kT, &eWSEX)
+var srTlt = f("Message", &iJJJN, nil, nil, ks, &erTlt)
+var spyjf = s(&ipyjf, nil, nil, ki, &epyjf)
+var sVqi5 = s(&iVqi5, nil, nil, ks, &eVqi5)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var s9oUz = s(&i9oUz, &m9oUz, &t8, kT, &e9oUz)
+var sOXbC = f("Message", &iJJJN, nil, nil, ks, &eOXbC)
+var s20tK = f("OriginalStatusCode", &iQ7cK, nil, nil, ki, &e20tK)
+var sB4IW = f("OriginalMessage", &iJJJN, nil, nil, ks, &eB4IW)
+var siVNG = f("LogStreamArn", &iVqi5, nil, nil, ks, &eiVNG)
+var syYwB = s(&iyYwB, &myYwB, &t9, kT, &eyYwB)
+var sADcw = f("Message", &iJJJN, nil, nil, ks, &eADcw)
+var sVaKw = s(&iVaKw, &mVaKw, &t10, kT, &eVaKw)
+var sFglz = f("Message", &iJJJN, nil, nil, ks, &eFglz)
+var sE9go = f("ErrorCode", &iw8IN, nil, nil, ks, &eE9go)
+var sp5DX = s(&ip5DX, nil, nil, ks, &ep5DX)
+var siYSz = s(&iiYSz, nil, &t4, kb, &eiYSz)
+var swhad = s(&iwhad, &mwhad, nil, kT, &ewhad)
+var sa4Rf = f("Bytes", &iiYSz, nil, &t11, kb, &ea4Rf)
+var ss6YD = s(&is6YD, nil, nil, ks, &es6YD)
+var sbxaR = s(&ibxaR, nil, nil, ki, &ebxaR)
+var sD1uL = s(&iD1uL, &mD1uL, &t12, kU, &eD1uL)
+var szd37 = f("PayloadPart", &iwhad, &mwhad, nil, kT, &ezd37)
+var s8BfV = f("ModelStreamError", &iVaKw, &mVaKw, &t10, kT, &e8BfV)
+var sXGm1 = f("InternalStreamFailure", &iWSEX, &mWSEX, &t7, kT, &eXGm1)
+var sWvm8 = s(&iWvm8, nil, nil, ks, &eWvm8)
+var siYo5 = s(&iiYo5, &miYo5, &t13, kT, &eiYo5)
+var st3RC = f("Message", &iJJJN, nil, nil, ks, &et3RC)
+var s0xG3 = s(&i0xG3, nil, nil, ks, &e0xG3)
+var sRMj9 = s(&iRMj9, nil, nil, ks, &eRMj9)
+var sQ7cK = s(&iQ7cK, nil, nil, ki, &eQ7cK)
+var sSbx1 = s(&iSbx1, nil, nil, ks, &eSbx1)
+var sgwM2 = s(&igwM2, nil, nil, ks, &egwM2)
+var sI8Kn = s(&iI8Kn, nil, nil, ks, &eI8Kn)
+var srU8g = s(&irU8g, &mrU8g, &t14, kT, &erU8g)
+var sB0uI = f("Message", &iJJJN, nil, nil, ks, &eB0uI)
+var sp9hb = s(&ip9hb, &mp9hb, nil, kT, &ep9hb)
+var snizU = f("EndpointName", &i4cgJ, nil, &t15, ks, &enizU)
+var sminj = f("ContentType", &il7Fy, nil, &t16, ks, &eminj)
+var s9ZN8 = f("Accept", &il7Fy, nil, &t17, ks, &e9ZN8)
+var sABrF = f("CustomAttributes", &iET2h, nil, &t18, ks, &eABrF)
+var szUb7 = f("InferenceId", &iQYJ5, nil, &t19, ks, &ezUb7)
+var snhdQ = f("InputLocation", &iqQ1w, nil, &t20, ks, &enhdQ)
+var spxU6 = f("S3OutputPathExtension", &iWvm8, nil, &t21, ks, &epxU6)
+var sGBdB = f("Filename", &iRkTI, nil, &t22, ks, &eGBdB)
+var sdcC3 = f("RequestTTLSeconds", &ibxaR, nil, &t23, ki, &edcC3)
+var sJnkn = f("InvocationTimeoutSeconds", &ipyjf, nil, &t24, ki, &eJnkn)
+var smsfW = f("Body", &i2Kxj, nil, &t25, kb, &emsfW)
+var seemh = s(&ieemh, &meemh, nil, kT, &eeemh)
+var sUMC9 = f("InferenceId", &il7Fy, nil, nil, ks, &eUMC9)
+var sq8lD = f("OutputLocation", &il7Fy, nil, &t26, ks, &eq8lD)
+var s7jzA = f("FailureLocation", &il7Fy, nil, &t27, ks, &e7jzA)
+var s5pvc = s(&i5pvc, &m5pvc, nil, kT, &e5pvc)
+var slUK5 = f("EndpointName", &i4cgJ, nil, &t15, ks, &elUK5)
+var soaFP = f("Body", &iHBPk, nil, &t25, kb, &eoaFP)
+var sDqtQ = f("ContentType", &il7Fy, nil, &t28, ks, &eDqtQ)
+var sg8Ki = f("Accept", &il7Fy, nil, &t29, ks, &eg8Ki)
+var sspup = f("CustomAttributes", &iET2h, nil, &t18, ks, &espup)
+var susCY = f("TargetModel", &igwM2, nil, &t30, ks, &eusCY)
+var sm1tf = f("TargetVariant", &iI8Kn, nil, &t31, ks, &em1tf)
+var swC3l = f("TargetContainerHostname", &iSbx1, nil, &t32, ks, &ewC3l)
+var shCZh = f("InferenceId", &iQYJ5, nil, &t19, ks, &ehCZh)
+var s2hqg = f("EnableExplanations", &i4TkB, nil, &t33, ks, &e2hqg)
+var smdCI = f("InferenceComponentName", &iaKI8, nil, &t34, ks, &emdCI)
+var siPf7 = f("SessionId", &iRMj9, nil, &t35, ks, &eiPf7)
+var sKBut = f("PrefixAwareId", &is6YD, nil, &t36, ks, &eKBut)
+var smtPV = s(&imtPV, &mmtPV, nil, kT, &emtPV)
+var s3qYF = f("Body", &iHBPk, nil, &t25, kb, &e3qYF)
+var scGmQ = f("ContentType", &il7Fy, nil, &t28, ks, &ecGmQ)
+var sKrDW = f("InvokedProductionVariant", &il7Fy, nil, &t37, ks, &eKrDW)
+var s5JDi = f("CustomAttributes", &iET2h, nil, &t18, ks, &e5JDi)
+var sX7Bj = f("NewSessionId", &ip5DX, nil, &t38, ks, &eX7Bj)
+var svXlx = f("ClosedSessionId", &i0xG3, nil, &t39, ks, &evXlx)
+var sigy5 = s(&iigy5, &migy5, nil, kT, &eigy5)
+var si17W = f("EndpointName", &i4cgJ, nil, &t15, ks, &ei17W)
+var septV = f("Body", &iHBPk, nil, &t25, kb, &eeptV)
+var sKPZ4 = f("ContentType", &il7Fy, nil, &t28, ks, &eKPZ4)
+var sqwHX = f("Accept", &il7Fy, nil, &t17, ks, &eqwHX)
+var sZjsW = f("CustomAttributes", &iET2h, nil, &t18, ks, &eZjsW)
+var svS36 = f("TargetVariant", &iI8Kn, nil, &t31, ks, &evS36)
+var szGcQ = f("TargetContainerHostname", &iSbx1, nil, &t32, ks, &ezGcQ)
+var sRuGq = f("InferenceId", &iQYJ5, nil, &t19, ks, &eRuGq)
+var sfGSK = f("InferenceComponentName", &iaKI8, nil, &t34, ks, &efGSK)
+var s7GWS = f("SessionId", &i0xG3, nil, &t35, ks, &e7GWS)
+var s51ia = f("PrefixAwareId", &is6YD, nil, &t36, ks, &e51ia)
+var spIqs = s(&ipIqs, &mpIqs, nil, kT, &epIqs)
+var smkTx = f("Body", &iD1uL, &mD1uL, &t40, kU, &emkTx)
+var sYVfu = f("ContentType", &il7Fy, nil, &t16, ks, &eYVfu)
+var s2Hov = f("InvokedProductionVariant", &il7Fy, nil, &t37, ks, &e2Hov)
+var sNYid = f("CustomAttributes", &iET2h, nil, &t18, ks, &eNYid)
 
-var InvokeEndpoint = &sInvokeEndpoint
+var InvokeEndpoint = &smBLo
 
-var InvokeEndpointAsync = &sInvokeEndpointAsync
+var InvokeEndpointAsync = &sXklN
 
-var InvokeEndpointWithResponseStream = &sInvokeEndpointWithResponseStream
+var InvokeEndpointWithResponseStream = &sfjXV
 
-var _AmazonSageMakerRuntime = &s_AmazonSageMakerRuntime
+var _AmazonSageMakerRuntime = &sgDW8
 
-var _AsyncBodyBlob = &s_AsyncBodyBlob
+var _AsyncBodyBlob = &s2Kxj
 
-var _BodyBlob = &s_BodyBlob
+var _BodyBlob = &sHBPk
 
-var _CustomAttributesHeader = &s_CustomAttributesHeader
+var _CustomAttributesHeader = &sET2h
 
-var _EnableExplanationsHeader = &s_EnableExplanationsHeader
+var _EnableExplanationsHeader = &s4TkB
 
-var _EndpointName = &s_EndpointName
+var _EndpointName = &s4cgJ
 
-var _ErrorCode = &s_ErrorCode
+var _ErrorCode = &sw8IN
 
-var _FilenameHeader = &s_FilenameHeader
+var _FilenameHeader = &sRkTI
 
-var _Header = &s_Header
+var _Header = &sl7Fy
 
-var _InferenceComponentHeader = &s_InferenceComponentHeader
+var _InferenceComponentHeader = &saKI8
 
-var _InferenceId = &s_InferenceId
+var _InferenceId = &sQYJ5
 
-var _InputLocationHeader = &s_InputLocationHeader
+var _InputLocationHeader = &sqQ1w
 
-var InternalDependencyException = &sInternalDependencyException
-var InternalDependencyException_Message = &sInternalDependencyException_Message
+var InternalDependencyException = &slqos
+var InternalDependencyException_Message = &sKWK7
 
-var InternalFailure = &sInternalFailure
-var InternalFailure_Message = &sInternalFailure_Message
+var InternalFailure = &sPqvG
+var InternalFailure_Message = &s7mbJ
 
-var InternalStreamFailure = &sInternalStreamFailure
-var InternalStreamFailure_Message = &sInternalStreamFailure_Message
+var InternalStreamFailure = &sWSEX
+var InternalStreamFailure_Message = &srTlt
 
-var _InvocationTimeoutSecondsHeader = &s_InvocationTimeoutSecondsHeader
+var _InvocationTimeoutSecondsHeader = &spyjf
 
-var _LogStreamArn = &s_LogStreamArn
+var _LogStreamArn = &sVqi5
 
-var _Message = &s_Message
+var _Message = &sJJJN
 
-var ModelError = &sModelError
-var ModelError_Message = &sModelError_Message
-var ModelError_OriginalStatusCode = &sModelError_OriginalStatusCode
-var ModelError_OriginalMessage = &sModelError_OriginalMessage
-var ModelError_LogStreamArn = &sModelError_LogStreamArn
+var ModelError = &s9oUz
+var ModelError_Message = &sOXbC
+var ModelError_OriginalStatusCode = &s20tK
+var ModelError_OriginalMessage = &sB4IW
+var ModelError_LogStreamArn = &siVNG
 
-var ModelNotReadyException = &sModelNotReadyException
-var ModelNotReadyException_Message = &sModelNotReadyException_Message
+var ModelNotReadyException = &syYwB
+var ModelNotReadyException_Message = &sADcw
 
-var ModelStreamError = &sModelStreamError
-var ModelStreamError_Message = &sModelStreamError_Message
-var ModelStreamError_ErrorCode = &sModelStreamError_ErrorCode
+var ModelStreamError = &sVaKw
+var ModelStreamError_Message = &sFglz
+var ModelStreamError_ErrorCode = &sE9go
 
-var _NewSessionResponseHeader = &s_NewSessionResponseHeader
+var _NewSessionResponseHeader = &sp5DX
 
-var _PartBlob = &s_PartBlob
+var _PartBlob = &siYSz
 
-var PayloadPart = &sPayloadPart
-var PayloadPart_Bytes = &sPayloadPart_Bytes
+var PayloadPart = &swhad
+var PayloadPart_Bytes = &sa4Rf
 
-var _PrefixAwareIdHeader = &s_PrefixAwareIdHeader
+var _PrefixAwareIdHeader = &ss6YD
 
-var _RequestTTLSecondsHeader = &s_RequestTTLSecondsHeader
+var _RequestTTLSecondsHeader = &sbxaR
 
-var ResponseStream = &sResponseStream
-var ResponseStream_PayloadPart = &sResponseStream_PayloadPart
-var ResponseStream_ModelStreamError = &sResponseStream_ModelStreamError
-var ResponseStream_InternalStreamFailure = &sResponseStream_InternalStreamFailure
+var ResponseStream = &sD1uL
+var ResponseStream_PayloadPart = &szd37
+var ResponseStream_ModelStreamError = &s8BfV
+var ResponseStream_InternalStreamFailure = &sXGm1
 
-var _S3OutputPathExtensionHeader = &s_S3OutputPathExtensionHeader
+var _S3OutputPathExtensionHeader = &sWvm8
 
-var ServiceUnavailable = &sServiceUnavailable
-var ServiceUnavailable_Message = &sServiceUnavailable_Message
+var ServiceUnavailable = &siYo5
+var ServiceUnavailable_Message = &st3RC
 
-var _SessionIdHeader = &s_SessionIdHeader
+var _SessionIdHeader = &s0xG3
 
-var _SessionIdOrNewSessionConstantHeader = &s_SessionIdOrNewSessionConstantHeader
+var _SessionIdOrNewSessionConstantHeader = &sRMj9
 
-var _StatusCode = &s_StatusCode
+var _StatusCode = &sQ7cK
 
-var _TargetContainerHostnameHeader = &s_TargetContainerHostnameHeader
+var _TargetContainerHostnameHeader = &sSbx1
 
-var _TargetModelHeader = &s_TargetModelHeader
+var _TargetModelHeader = &sgwM2
 
-var _TargetVariantHeader = &s_TargetVariantHeader
+var _TargetVariantHeader = &sI8Kn
 
-var ValidationError = &sValidationError
-var ValidationError_Message = &sValidationError_Message
+var ValidationError = &srU8g
+var ValidationError_Message = &sB0uI
 
-var InvokeEndpointAsyncInput = &sInvokeEndpointAsyncInput
-var InvokeEndpointAsyncInput_EndpointName = &sInvokeEndpointAsyncInput_EndpointName
-var InvokeEndpointAsyncInput_ContentType = &sInvokeEndpointAsyncInput_ContentType
-var InvokeEndpointAsyncInput_Accept = &sInvokeEndpointAsyncInput_Accept
-var InvokeEndpointAsyncInput_CustomAttributes = &sInvokeEndpointAsyncInput_CustomAttributes
-var InvokeEndpointAsyncInput_InferenceId = &sInvokeEndpointAsyncInput_InferenceId
-var InvokeEndpointAsyncInput_InputLocation = &sInvokeEndpointAsyncInput_InputLocation
-var InvokeEndpointAsyncInput_S3OutputPathExtension = &sInvokeEndpointAsyncInput_S3OutputPathExtension
-var InvokeEndpointAsyncInput_Filename = &sInvokeEndpointAsyncInput_Filename
-var InvokeEndpointAsyncInput_RequestTTLSeconds = &sInvokeEndpointAsyncInput_RequestTTLSeconds
-var InvokeEndpointAsyncInput_InvocationTimeoutSeconds = &sInvokeEndpointAsyncInput_InvocationTimeoutSeconds
-var InvokeEndpointAsyncInput_Body = &sInvokeEndpointAsyncInput_Body
+var InvokeEndpointAsyncInput = &sp9hb
+var InvokeEndpointAsyncInput_EndpointName = &snizU
+var InvokeEndpointAsyncInput_ContentType = &sminj
+var InvokeEndpointAsyncInput_Accept = &s9ZN8
+var InvokeEndpointAsyncInput_CustomAttributes = &sABrF
+var InvokeEndpointAsyncInput_InferenceId = &szUb7
+var InvokeEndpointAsyncInput_InputLocation = &snhdQ
+var InvokeEndpointAsyncInput_S3OutputPathExtension = &spxU6
+var InvokeEndpointAsyncInput_Filename = &sGBdB
+var InvokeEndpointAsyncInput_RequestTTLSeconds = &sdcC3
+var InvokeEndpointAsyncInput_InvocationTimeoutSeconds = &sJnkn
+var InvokeEndpointAsyncInput_Body = &smsfW
 
-var InvokeEndpointAsyncOutput = &sInvokeEndpointAsyncOutput
-var InvokeEndpointAsyncOutput_InferenceId = &sInvokeEndpointAsyncOutput_InferenceId
-var InvokeEndpointAsyncOutput_OutputLocation = &sInvokeEndpointAsyncOutput_OutputLocation
-var InvokeEndpointAsyncOutput_FailureLocation = &sInvokeEndpointAsyncOutput_FailureLocation
+var InvokeEndpointAsyncOutput = &seemh
+var InvokeEndpointAsyncOutput_InferenceId = &sUMC9
+var InvokeEndpointAsyncOutput_OutputLocation = &sq8lD
+var InvokeEndpointAsyncOutput_FailureLocation = &s7jzA
 
-var InvokeEndpointInput = &sInvokeEndpointInput
-var InvokeEndpointInput_EndpointName = &sInvokeEndpointInput_EndpointName
-var InvokeEndpointInput_Body = &sInvokeEndpointInput_Body
-var InvokeEndpointInput_ContentType = &sInvokeEndpointInput_ContentType
-var InvokeEndpointInput_Accept = &sInvokeEndpointInput_Accept
-var InvokeEndpointInput_CustomAttributes = &sInvokeEndpointInput_CustomAttributes
-var InvokeEndpointInput_TargetModel = &sInvokeEndpointInput_TargetModel
-var InvokeEndpointInput_TargetVariant = &sInvokeEndpointInput_TargetVariant
-var InvokeEndpointInput_TargetContainerHostname = &sInvokeEndpointInput_TargetContainerHostname
-var InvokeEndpointInput_InferenceId = &sInvokeEndpointInput_InferenceId
-var InvokeEndpointInput_EnableExplanations = &sInvokeEndpointInput_EnableExplanations
-var InvokeEndpointInput_InferenceComponentName = &sInvokeEndpointInput_InferenceComponentName
-var InvokeEndpointInput_SessionId = &sInvokeEndpointInput_SessionId
-var InvokeEndpointInput_PrefixAwareId = &sInvokeEndpointInput_PrefixAwareId
+var InvokeEndpointInput = &s5pvc
+var InvokeEndpointInput_EndpointName = &slUK5
+var InvokeEndpointInput_Body = &soaFP
+var InvokeEndpointInput_ContentType = &sDqtQ
+var InvokeEndpointInput_Accept = &sg8Ki
+var InvokeEndpointInput_CustomAttributes = &sspup
+var InvokeEndpointInput_TargetModel = &susCY
+var InvokeEndpointInput_TargetVariant = &sm1tf
+var InvokeEndpointInput_TargetContainerHostname = &swC3l
+var InvokeEndpointInput_InferenceId = &shCZh
+var InvokeEndpointInput_EnableExplanations = &s2hqg
+var InvokeEndpointInput_InferenceComponentName = &smdCI
+var InvokeEndpointInput_SessionId = &siPf7
+var InvokeEndpointInput_PrefixAwareId = &sKBut
 
-var InvokeEndpointOutput = &sInvokeEndpointOutput
-var InvokeEndpointOutput_Body = &sInvokeEndpointOutput_Body
-var InvokeEndpointOutput_ContentType = &sInvokeEndpointOutput_ContentType
-var InvokeEndpointOutput_InvokedProductionVariant = &sInvokeEndpointOutput_InvokedProductionVariant
-var InvokeEndpointOutput_CustomAttributes = &sInvokeEndpointOutput_CustomAttributes
-var InvokeEndpointOutput_NewSessionId = &sInvokeEndpointOutput_NewSessionId
-var InvokeEndpointOutput_ClosedSessionId = &sInvokeEndpointOutput_ClosedSessionId
+var InvokeEndpointOutput = &smtPV
+var InvokeEndpointOutput_Body = &s3qYF
+var InvokeEndpointOutput_ContentType = &scGmQ
+var InvokeEndpointOutput_InvokedProductionVariant = &sKrDW
+var InvokeEndpointOutput_CustomAttributes = &s5JDi
+var InvokeEndpointOutput_NewSessionId = &sX7Bj
+var InvokeEndpointOutput_ClosedSessionId = &svXlx
 
-var InvokeEndpointWithResponseStreamInput = &sInvokeEndpointWithResponseStreamInput
-var InvokeEndpointWithResponseStreamInput_EndpointName = &sInvokeEndpointWithResponseStreamInput_EndpointName
-var InvokeEndpointWithResponseStreamInput_Body = &sInvokeEndpointWithResponseStreamInput_Body
-var InvokeEndpointWithResponseStreamInput_ContentType = &sInvokeEndpointWithResponseStreamInput_ContentType
-var InvokeEndpointWithResponseStreamInput_Accept = &sInvokeEndpointWithResponseStreamInput_Accept
-var InvokeEndpointWithResponseStreamInput_CustomAttributes = &sInvokeEndpointWithResponseStreamInput_CustomAttributes
-var InvokeEndpointWithResponseStreamInput_TargetVariant = &sInvokeEndpointWithResponseStreamInput_TargetVariant
-var InvokeEndpointWithResponseStreamInput_TargetContainerHostname = &sInvokeEndpointWithResponseStreamInput_TargetContainerHostname
-var InvokeEndpointWithResponseStreamInput_InferenceId = &sInvokeEndpointWithResponseStreamInput_InferenceId
-var InvokeEndpointWithResponseStreamInput_InferenceComponentName = &sInvokeEndpointWithResponseStreamInput_InferenceComponentName
-var InvokeEndpointWithResponseStreamInput_SessionId = &sInvokeEndpointWithResponseStreamInput_SessionId
-var InvokeEndpointWithResponseStreamInput_PrefixAwareId = &sInvokeEndpointWithResponseStreamInput_PrefixAwareId
+var InvokeEndpointWithResponseStreamInput = &sigy5
+var InvokeEndpointWithResponseStreamInput_EndpointName = &si17W
+var InvokeEndpointWithResponseStreamInput_Body = &septV
+var InvokeEndpointWithResponseStreamInput_ContentType = &sKPZ4
+var InvokeEndpointWithResponseStreamInput_Accept = &sqwHX
+var InvokeEndpointWithResponseStreamInput_CustomAttributes = &sZjsW
+var InvokeEndpointWithResponseStreamInput_TargetVariant = &svS36
+var InvokeEndpointWithResponseStreamInput_TargetContainerHostname = &szGcQ
+var InvokeEndpointWithResponseStreamInput_InferenceId = &sRuGq
+var InvokeEndpointWithResponseStreamInput_InferenceComponentName = &sfGSK
+var InvokeEndpointWithResponseStreamInput_SessionId = &s7GWS
+var InvokeEndpointWithResponseStreamInput_PrefixAwareId = &s51ia
 
-var InvokeEndpointWithResponseStreamOutput = &sInvokeEndpointWithResponseStreamOutput
-var InvokeEndpointWithResponseStreamOutput_Body = &sInvokeEndpointWithResponseStreamOutput_Body
-var InvokeEndpointWithResponseStreamOutput_ContentType = &sInvokeEndpointWithResponseStreamOutput_ContentType
-var InvokeEndpointWithResponseStreamOutput_InvokedProductionVariant = &sInvokeEndpointWithResponseStreamOutput_InvokedProductionVariant
-var InvokeEndpointWithResponseStreamOutput_CustomAttributes = &sInvokeEndpointWithResponseStreamOutput_CustomAttributes
+var InvokeEndpointWithResponseStreamOutput = &spIqs
+var InvokeEndpointWithResponseStreamOutput_Body = &smkTx
+var InvokeEndpointWithResponseStreamOutput_ContentType = &sYVfu
+var InvokeEndpointWithResponseStreamOutput_InvokedProductionVariant = &s2Hov
+var InvokeEndpointWithResponseStreamOutput_CustomAttributes = &sNYid
 
-var AmazonSageMakerRuntime = &smithy.ServiceSchema{Schema: &s_AmazonSageMakerRuntime, Version: "2017-05-13"}
+var AmazonSageMakerRuntime = &smithy.ServiceSchema{Schema: &sgDW8, Version: "2017-05-13"}

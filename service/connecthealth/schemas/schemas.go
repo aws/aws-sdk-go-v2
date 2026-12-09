@@ -7,2656 +7,2253 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eActivateSubscription                                                         smithy.SchemaExtensions
-	eCreateDataset                                                                smithy.SchemaExtensions
-	eCreateDomain                                                                 smithy.SchemaExtensions
-	eCreateSubscription                                                           smithy.SchemaExtensions
-	eDeactivateSubscription                                                       smithy.SchemaExtensions
-	eDeleteDataset                                                                smithy.SchemaExtensions
-	eDeleteDomain                                                                 smithy.SchemaExtensions
-	eGetDataset                                                                   smithy.SchemaExtensions
-	eGetDomain                                                                    smithy.SchemaExtensions
-	eGetMedicalCodingJob                                                          smithy.SchemaExtensions
-	eGetMedicalScribeListeningSession                                             smithy.SchemaExtensions
-	eGetPatientInsightsJob                                                        smithy.SchemaExtensions
-	eGetSubscription                                                              smithy.SchemaExtensions
-	eListDatasets                                                                 smithy.SchemaExtensions
-	eListDomains                                                                  smithy.SchemaExtensions
-	eListSubscriptions                                                            smithy.SchemaExtensions
-	eListTagsForResource                                                          smithy.SchemaExtensions
-	eStartMedicalCodingJob                                                        smithy.SchemaExtensions
-	eStartMedicalScribeListeningSession                                           smithy.SchemaExtensions
-	eStartPatientInsightsJob                                                      smithy.SchemaExtensions
-	eSubmitFeedback                                                               smithy.SchemaExtensions
-	eTagResource                                                                  smithy.SchemaExtensions
-	eUntagResource                                                                smithy.SchemaExtensions
-	e_ConnectHealth                                                               smithy.SchemaExtensions
-	eAccessDeniedException                                                        smithy.SchemaExtensions
-	eAccessDeniedException_message                                                smithy.SchemaExtensions
-	eArtifactDetails                                                              smithy.SchemaExtensions
-	eArtifactDetails_outputLocation                                               smithy.SchemaExtensions
-	eArtifactDetails_status                                                       smithy.SchemaExtensions
-	eArtifactDetails_failureReason                                                smithy.SchemaExtensions
-	e_ArtifactSourceId                                                            smithy.SchemaExtensions
-	e_AudioChunk                                                                  smithy.SchemaExtensions
-	e_AudioOffset                                                                 smithy.SchemaExtensions
-	e_BoundedSafeString                                                           smithy.SchemaExtensions
-	eChecklist                                                                    smithy.SchemaExtensions
-	eChecklist_checklistId                                                        smithy.SchemaExtensions
-	eChecklist_items                                                              smithy.SchemaExtensions
-	e_ChecklistId                                                                 smithy.SchemaExtensions
-	eChecklistItem                                                                smithy.SchemaExtensions
-	eChecklistItem_itemKey                                                        smithy.SchemaExtensions
-	eChecklistItem_status                                                         smithy.SchemaExtensions
-	e_ChecklistItemKey                                                            smithy.SchemaExtensions
-	e_ChecklistItemList                                                           smithy.SchemaExtensions
-	e_ChecklistItemList_member                                                    smithy.SchemaExtensions
-	eChecklistItemStatus                                                          smithy.SchemaExtensions
-	eChecklistItemStatus_DISCUSSED                                                smithy.SchemaExtensions
-	eChecklistItemStatus_PARTIALLY_DISCUSSED                                      smithy.SchemaExtensions
-	eChecklistItemStatus_NOT_DISCUSSED                                            smithy.SchemaExtensions
-	e_ChecklistList                                                               smithy.SchemaExtensions
-	e_ChecklistList_member                                                        smithy.SchemaExtensions
-	eClinicalNoteGenerationResult                                                 smithy.SchemaExtensions
-	eClinicalNoteGenerationResult_noteResult                                      smithy.SchemaExtensions
-	eClinicalNoteGenerationResult_transcriptResult                                smithy.SchemaExtensions
-	eClinicalNoteGenerationResult_afterVisitSummaryResult                         smithy.SchemaExtensions
-	eClinicalNoteGenerationSettings                                               smithy.SchemaExtensions
-	eClinicalNoteGenerationSettings_noteTemplateSettings                          smithy.SchemaExtensions
-	eClinicalNoteGenerationSettingsResponse                                       smithy.SchemaExtensions
-	eClinicalNoteGenerationSettingsResponse_noteTemplateSettings                  smithy.SchemaExtensions
-	eConflictException                                                            smithy.SchemaExtensions
-	eConflictException_message                                                    smithy.SchemaExtensions
-	eCreateWebAppConfiguration                                                    smithy.SchemaExtensions
-	eCreateWebAppConfiguration_ehrRole                                            smithy.SchemaExtensions
-	eCreateWebAppConfiguration_idcInstanceId                                      smithy.SchemaExtensions
-	eCreateWebAppConfiguration_idcRegion                                          smithy.SchemaExtensions
-	eCustomTemplate                                                               smithy.SchemaExtensions
-	eCustomTemplate_templateType                                                  smithy.SchemaExtensions
-	eCustomTemplate_templateInstructions                                          smithy.SchemaExtensions
-	eCustomTemplateBase                                                           smithy.SchemaExtensions
-	eCustomTemplateBase_HISTORY_AND_PHYSICAL                                      smithy.SchemaExtensions
-	eCustomTemplateBase_GIRPP                                                     smithy.SchemaExtensions
-	eCustomTemplateBase_DAP                                                       smithy.SchemaExtensions
-	eCustomTemplateBase_SIRP                                                      smithy.SchemaExtensions
-	eCustomTemplateBase_BIRP                                                      smithy.SchemaExtensions
-	eCustomTemplateBase_BEHAVIORAL_SOAP                                           smithy.SchemaExtensions
-	eCustomTemplateResponse                                                       smithy.SchemaExtensions
-	eCustomTemplateResponse_templateType                                          smithy.SchemaExtensions
-	e_DatasetArn                                                                  smithy.SchemaExtensions
-	eDatasetArtifacts                                                             smithy.SchemaExtensions
-	eDatasetArtifacts_medicalCoding                                               smithy.SchemaExtensions
-	eDatasetConfig                                                                smithy.SchemaExtensions
-	eDatasetConfig_medicalCoding                                                  smithy.SchemaExtensions
-	e_DatasetId                                                                   smithy.SchemaExtensions
-	eDatasetStatus                                                                smithy.SchemaExtensions
-	eDatasetStatus_CREATING                                                       smithy.SchemaExtensions
-	eDatasetStatus_ACTIVE                                                         smithy.SchemaExtensions
-	eDatasetStatus_CREATE_FAILED                                                  smithy.SchemaExtensions
-	eDatasetStatus_DELETING                                                       smithy.SchemaExtensions
-	eDatasetStatus_DELETE_FAILED                                                  smithy.SchemaExtensions
-	eDatasetStatus_DELETED                                                        smithy.SchemaExtensions
-	eDatasetSummary                                                               smithy.SchemaExtensions
-	eDatasetSummary_arn                                                           smithy.SchemaExtensions
-	eDatasetSummary_datasetId                                                     smithy.SchemaExtensions
-	eDatasetSummary_name                                                          smithy.SchemaExtensions
-	eDatasetSummary_type                                                          smithy.SchemaExtensions
-	eDatasetSummary_status                                                        smithy.SchemaExtensions
-	eDatasetSummary_statusDetails                                                 smithy.SchemaExtensions
-	eDatasetSummary_createdAt                                                     smithy.SchemaExtensions
-	eDatasetSummary_updatedAt                                                     smithy.SchemaExtensions
-	e_DatasetSummaryList                                                          smithy.SchemaExtensions
-	e_DatasetSummaryList_member                                                   smithy.SchemaExtensions
-	eDatasetType                                                                  smithy.SchemaExtensions
-	eDatasetType_MEDICAL_CODING                                                   smithy.SchemaExtensions
-	e_DomainArn                                                                   smithy.SchemaExtensions
-	e_DomainId                                                                    smithy.SchemaExtensions
-	e_DomainName                                                                  smithy.SchemaExtensions
-	eDomainStatus                                                                 smithy.SchemaExtensions
-	eDomainStatus_ACTIVE                                                          smithy.SchemaExtensions
-	eDomainStatus_DELETING                                                        smithy.SchemaExtensions
-	eDomainStatus_DELETED                                                         smithy.SchemaExtensions
-	eDomainSummary                                                                smithy.SchemaExtensions
-	eDomainSummary_domainId                                                       smithy.SchemaExtensions
-	eDomainSummary_arn                                                            smithy.SchemaExtensions
-	eDomainSummary_name                                                           smithy.SchemaExtensions
-	eDomainSummary_status                                                         smithy.SchemaExtensions
-	eDomainSummary_createdAt                                                      smithy.SchemaExtensions
-	e_DomainSummaryList                                                           smithy.SchemaExtensions
-	e_DomainSummaryList_member                                                    smithy.SchemaExtensions
-	eEncounterContext                                                             smithy.SchemaExtensions
-	eEncounterContext_unstructuredContext                                         smithy.SchemaExtensions
-	eEncounterContext_medicalCodingContext                                        smithy.SchemaExtensions
-	eEncounterType                                                                smithy.SchemaExtensions
-	eEncounterType_TELEHEALTH                                                     smithy.SchemaExtensions
-	eEncounterType_IN_PERSON                                                      smithy.SchemaExtensions
-	eEncryptionContext                                                            smithy.SchemaExtensions
-	eEncryptionContext_encryptionType                                             smithy.SchemaExtensions
-	eEncryptionContext_kmsKeyArn                                                  smithy.SchemaExtensions
-	eEncryptionType                                                               smithy.SchemaExtensions
-	eEncryptionType_AWS_OWNED_KEY                                                 smithy.SchemaExtensions
-	eEncryptionType_CUSTOMER_MANAGED_KEY                                          smithy.SchemaExtensions
-	e_ErrorMessage                                                                smithy.SchemaExtensions
-	eFeedbackArtifactType                                                         smithy.SchemaExtensions
-	eFeedbackArtifactType_CLINICAL_DOC                                            smithy.SchemaExtensions
-	eFeedbackArtifactType_MEDICAL_CODES                                           smithy.SchemaExtensions
-	e_FeedbackComments                                                            smithy.SchemaExtensions
-	eFHIRServer                                                                   smithy.SchemaExtensions
-	eFHIRServer_fhirEndpoint                                                      smithy.SchemaExtensions
-	eFHIRServer_oauthToken                                                        smithy.SchemaExtensions
-	e_IdempotencyToken                                                            smithy.SchemaExtensions
-	eInputDataConfig                                                              smithy.SchemaExtensions
-	eInputDataConfig_fhirServer                                                   smithy.SchemaExtensions
-	eInputDataConfig_s3Sources                                                    smithy.SchemaExtensions
-	eInsightsContext                                                              smithy.SchemaExtensions
-	eInsightsContext_insightsType                                                 smithy.SchemaExtensions
-	eInsightsOutput                                                               smithy.SchemaExtensions
-	eInsightsOutput_uri                                                           smithy.SchemaExtensions
-	eInsightsType                                                                 smithy.SchemaExtensions
-	eInsightsType_PRE_VISIT                                                       smithy.SchemaExtensions
-	eInternalServerException                                                      smithy.SchemaExtensions
-	eInternalServerException_message                                              smithy.SchemaExtensions
-	e_JobArn                                                                      smithy.SchemaExtensions
-	e_JobId                                                                       smithy.SchemaExtensions
-	eJobStatus                                                                    smithy.SchemaExtensions
-	eJobStatus_SUBMITTED                                                          smithy.SchemaExtensions
-	eJobStatus_IN_PROGRESS                                                        smithy.SchemaExtensions
-	eJobStatus_FAILED                                                             smithy.SchemaExtensions
-	eJobStatus_SUCCEEDED                                                          smithy.SchemaExtensions
-	e_KmsKeyArn                                                                   smithy.SchemaExtensions
-	eManagedNoteTemplate                                                          smithy.SchemaExtensions
-	eManagedNoteTemplate_HISTORY_AND_PHYSICAL                                     smithy.SchemaExtensions
-	eManagedNoteTemplate_GIRPP                                                    smithy.SchemaExtensions
-	eManagedNoteTemplate_DAP                                                      smithy.SchemaExtensions
-	eManagedNoteTemplate_SIRP                                                     smithy.SchemaExtensions
-	eManagedNoteTemplate_BIRP                                                     smithy.SchemaExtensions
-	eManagedNoteTemplate_BEHAVIORAL_SOAP                                          smithy.SchemaExtensions
-	eManagedNoteTemplate_PHYSICAL_SOAP                                            smithy.SchemaExtensions
-	eManagedTemplate                                                              smithy.SchemaExtensions
-	eManagedTemplate_templateType                                                 smithy.SchemaExtensions
-	eManagedTemplateResponse                                                      smithy.SchemaExtensions
-	eManagedTemplateResponse_templateType                                         smithy.SchemaExtensions
-	eMedicalCodeGenerationResult                                                  smithy.SchemaExtensions
-	eMedicalCodeGenerationResult_medicalCodesResult                               smithy.SchemaExtensions
-	eMedicalCodeGenerationResult_jobId                                            smithy.SchemaExtensions
-	eMedicalCodeGenerationSettings                                                smithy.SchemaExtensions
-	eMedicalCodeGenerationSettings_enabled                                        smithy.SchemaExtensions
-	eMedicalCodeGenerationSettingsResponse                                        smithy.SchemaExtensions
-	eMedicalCodeGenerationSettingsResponse_enabled                                smithy.SchemaExtensions
-	eMedicalCodesEncounterContext                                                 smithy.SchemaExtensions
-	eMedicalCodesEncounterContext_encounterType                                   smithy.SchemaExtensions
-	eMedicalCodesEncounterContext_encounterReason                                 smithy.SchemaExtensions
-	eMedicalCodesEncounterContext_afterHours                                      smithy.SchemaExtensions
-	eMedicalCodesEncounterContext_encounterDate                                   smithy.SchemaExtensions
-	eMedicalCodesEncounterContext_encounterDurationMinutes                        smithy.SchemaExtensions
-	eMedicalCodesPatientContext                                                   smithy.SchemaExtensions
-	eMedicalCodesPatientContext_sex                                               smithy.SchemaExtensions
-	eMedicalCodesPatientContext_status                                            smithy.SchemaExtensions
-	eMedicalCodesPatientContext_dateOfBirth                                       smithy.SchemaExtensions
-	eMedicalCodesPatientContext_insurance                                         smithy.SchemaExtensions
-	eMedicalCodingContext                                                         smithy.SchemaExtensions
-	eMedicalCodingContext_sex                                                     smithy.SchemaExtensions
-	eMedicalCodingContext_status                                                  smithy.SchemaExtensions
-	eMedicalCodingContext_dateOfBirth                                             smithy.SchemaExtensions
-	eMedicalCodingContext_encounterType                                           smithy.SchemaExtensions
-	eMedicalCodingContext_encounterReason                                         smithy.SchemaExtensions
-	eMedicalCodingContext_afterHours                                              smithy.SchemaExtensions
-	eMedicalCodingContext_encounterDate                                           smithy.SchemaExtensions
-	eMedicalCodingDatasetArtifacts                                                smithy.SchemaExtensions
-	eMedicalCodingDatasetArtifacts_evaluationS3Uri                                smithy.SchemaExtensions
-	eMedicalCodingDatasetConfig                                                   smithy.SchemaExtensions
-	eMedicalCodingDatasetConfig_s3InputPath                                       smithy.SchemaExtensions
-	eMedicalCodingDatasetConfig_s3OutputPath                                      smithy.SchemaExtensions
-	e_MedicalCodingJobArn                                                         smithy.SchemaExtensions
-	eMedicalCodingOutput                                                          smithy.SchemaExtensions
-	eMedicalCodingOutput_uri                                                      smithy.SchemaExtensions
-	eMedicalCodingOutputDataConfig                                                smithy.SchemaExtensions
-	eMedicalCodingOutputDataConfig_s3OutputPath                                   smithy.SchemaExtensions
-	eMedicalScribeAudioEvent                                                      smithy.SchemaExtensions
-	eMedicalScribeAudioEvent_audioChunk                                           smithy.SchemaExtensions
-	eMedicalScribeBinaryAudioEvent                                                smithy.SchemaExtensions
-	eMedicalScribeBinaryAudioEvent_audioChunk                                     smithy.SchemaExtensions
-	eMedicalScribeChannelDefinition                                               smithy.SchemaExtensions
-	eMedicalScribeChannelDefinition_channelId                                     smithy.SchemaExtensions
-	eMedicalScribeChannelDefinition_participantRole                               smithy.SchemaExtensions
-	e_MedicalScribeChannelDefinitions                                             smithy.SchemaExtensions
-	e_MedicalScribeChannelDefinitions_member                                      smithy.SchemaExtensions
-	e_MedicalScribeChannelId                                                      smithy.SchemaExtensions
-	eMedicalScribeChecklistEvent                                                  smithy.SchemaExtensions
-	eMedicalScribeChecklistEvent_snapshotVersion                                  smithy.SchemaExtensions
-	eMedicalScribeChecklistEvent_checklists                                       smithy.SchemaExtensions
-	eMedicalScribeConfigurationEvent                                              smithy.SchemaExtensions
-	eMedicalScribeConfigurationEvent_postStreamActionSettings                     smithy.SchemaExtensions
-	eMedicalScribeConfigurationEvent_channelDefinitions                           smithy.SchemaExtensions
-	eMedicalScribeConfigurationEvent_encounterContext                             smithy.SchemaExtensions
-	eMedicalScribeInputStream                                                     smithy.SchemaExtensions
-	eMedicalScribeInputStream_audioEvent                                          smithy.SchemaExtensions
-	eMedicalScribeInputStream_binaryAudioEvent                                    smithy.SchemaExtensions
-	eMedicalScribeInputStream_sessionControlEvent                                 smithy.SchemaExtensions
-	eMedicalScribeInputStream_configurationEvent                                  smithy.SchemaExtensions
-	eMedicalScribeLanguageCode                                                    smithy.SchemaExtensions
-	eMedicalScribeLanguageCode_EN_US                                              smithy.SchemaExtensions
-	eMedicalScribeLanguageCode_MULTI                                              smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails                                         smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_sessionId                               smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_domainId                                smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_subscriptionId                          smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_languageCode                            smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_mediaSampleRateHertz                    smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_mediaEncoding                           smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_channelDefinitions                      smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_postStreamActionSettings                smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_postStreamActionResult                  smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_encounterContextProvided                smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_medicalCodingContextProvided            smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_streamStatus                            smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_streamCreationTime                      smithy.SchemaExtensions
-	eMedicalScribeListeningSessionDetails_streamEndTime                           smithy.SchemaExtensions
-	eMedicalScribeMediaEncoding                                                   smithy.SchemaExtensions
-	eMedicalScribeMediaEncoding_PCM                                               smithy.SchemaExtensions
-	eMedicalScribeMediaEncoding_FLAC                                              smithy.SchemaExtensions
-	e_MedicalScribeMediaSampleRateHertz                                           smithy.SchemaExtensions
-	eMedicalScribeOutputStream                                                    smithy.SchemaExtensions
-	eMedicalScribeOutputStream_transcriptEvent                                    smithy.SchemaExtensions
-	eMedicalScribeOutputStream_internalFailureException                           smithy.SchemaExtensions
-	eMedicalScribeOutputStream_validationException                                smithy.SchemaExtensions
-	eMedicalScribeOutputStream_periodontalChartEvent                              smithy.SchemaExtensions
-	eMedicalScribeOutputStream_checklistEvent                                     smithy.SchemaExtensions
-	eMedicalScribeParticipantRole                                                 smithy.SchemaExtensions
-	eMedicalScribeParticipantRole_PATIENT                                         smithy.SchemaExtensions
-	eMedicalScribeParticipantRole_CLINICIAN                                       smithy.SchemaExtensions
-	eMedicalScribePeriodontalChartEvent                                           smithy.SchemaExtensions
-	eMedicalScribePeriodontalChartEvent_snapshotVersion                           smithy.SchemaExtensions
-	eMedicalScribePeriodontalChartEvent_teeth                                     smithy.SchemaExtensions
-	eMedicalScribePeriodontalChartEvent_reviewItems                               smithy.SchemaExtensions
-	eMedicalScribePostStreamActionSettings                                        smithy.SchemaExtensions
-	eMedicalScribePostStreamActionSettings_outputS3Uri                            smithy.SchemaExtensions
-	eMedicalScribePostStreamActionSettings_clinicalNoteGenerationSettings         smithy.SchemaExtensions
-	eMedicalScribePostStreamActionSettings_medicalCodeGenerationSettings          smithy.SchemaExtensions
-	eMedicalScribePostStreamActionSettingsResponse                                smithy.SchemaExtensions
-	eMedicalScribePostStreamActionSettingsResponse_outputS3Uri                    smithy.SchemaExtensions
-	eMedicalScribePostStreamActionSettingsResponse_clinicalNoteGenerationSettings smithy.SchemaExtensions
-	eMedicalScribePostStreamActionSettingsResponse_medicalCodeGenerationSettings  smithy.SchemaExtensions
-	eMedicalScribePostStreamActionsResult                                         smithy.SchemaExtensions
-	eMedicalScribePostStreamActionsResult_clinicalNoteGenerationResult            smithy.SchemaExtensions
-	eMedicalScribePostStreamActionsResult_medicalCodeGenerationResult             smithy.SchemaExtensions
-	eMedicalScribeSessionControlEvent                                             smithy.SchemaExtensions
-	eMedicalScribeSessionControlEvent_type                                        smithy.SchemaExtensions
-	eMedicalScribeSessionControlEventType                                         smithy.SchemaExtensions
-	eMedicalScribeSessionControlEventType_END_OF_SESSION                          smithy.SchemaExtensions
-	eMedicalScribeStreamStatus                                                    smithy.SchemaExtensions
-	eMedicalScribeStreamStatus_IN_PROGRESS                                        smithy.SchemaExtensions
-	eMedicalScribeStreamStatus_PAUSED                                             smithy.SchemaExtensions
-	eMedicalScribeStreamStatus_FAILED                                             smithy.SchemaExtensions
-	eMedicalScribeStreamStatus_COMPLETED                                          smithy.SchemaExtensions
-	eMedicalScribeTranscriptEvent                                                 smithy.SchemaExtensions
-	eMedicalScribeTranscriptEvent_transcriptSegment                               smithy.SchemaExtensions
-	eMedicalScribeTranscriptSegment                                               smithy.SchemaExtensions
-	eMedicalScribeTranscriptSegment_segmentId                                     smithy.SchemaExtensions
-	eMedicalScribeTranscriptSegment_audioBeginOffset                              smithy.SchemaExtensions
-	eMedicalScribeTranscriptSegment_audioEndOffset                                smithy.SchemaExtensions
-	eMedicalScribeTranscriptSegment_isPartial                                     smithy.SchemaExtensions
-	eMedicalScribeTranscriptSegment_channelId                                     smithy.SchemaExtensions
-	eMedicalScribeTranscriptSegment_content                                       smithy.SchemaExtensions
-	e_NonEmptyString                                                              smithy.SchemaExtensions
-	e_NonNullBoolean                                                              smithy.SchemaExtensions
-	eNoteTemplateSettings                                                         smithy.SchemaExtensions
-	eNoteTemplateSettings_managedTemplate                                         smithy.SchemaExtensions
-	eNoteTemplateSettings_customTemplate                                          smithy.SchemaExtensions
-	eNoteTemplateSettingsResponse                                                 smithy.SchemaExtensions
-	eNoteTemplateSettingsResponse_managedTemplate                                 smithy.SchemaExtensions
-	eNoteTemplateSettingsResponse_customTemplate                                  smithy.SchemaExtensions
-	eOutputDataConfig                                                             smithy.SchemaExtensions
-	eOutputDataConfig_s3OutputPath                                                smithy.SchemaExtensions
-	ePatientInsightsEncounterContext                                              smithy.SchemaExtensions
-	ePatientInsightsEncounterContext_encounterReason                              smithy.SchemaExtensions
-	ePatientInsightsPatientContext                                                smithy.SchemaExtensions
-	ePatientInsightsPatientContext_patientId                                      smithy.SchemaExtensions
-	ePatientInsightsPatientContext_dateOfBirth                                    smithy.SchemaExtensions
-	ePatientInsightsPatientContext_pronouns                                       smithy.SchemaExtensions
-	ePatientStatus                                                                smithy.SchemaExtensions
-	ePatientStatus_NEW                                                            smithy.SchemaExtensions
-	ePatientStatus_ESTABLISHED                                                    smithy.SchemaExtensions
-	e_PeriodontalGrade                                                            smithy.SchemaExtensions
-	e_PeriodontalProbingDepthMillimeters                                          smithy.SchemaExtensions
-	e_PeriodontalRecessionMillimeters                                             smithy.SchemaExtensions
-	ePeriodontalReview                                                            smithy.SchemaExtensions
-	ePeriodontalReview_reason                                                     smithy.SchemaExtensions
-	ePeriodontalReview_toothNumber                                                smithy.SchemaExtensions
-	ePeriodontalReview_sites                                                      smithy.SchemaExtensions
-	e_PeriodontalReviewList                                                       smithy.SchemaExtensions
-	e_PeriodontalReviewList_member                                                smithy.SchemaExtensions
-	ePeriodontalReviewReason                                                      smithy.SchemaExtensions
-	ePeriodontalReviewReason_SITE_NOT_CHARTED                                     smithy.SchemaExtensions
-	ePeriodontalReviewReason_VALUE_NOT_CHARTED                                    smithy.SchemaExtensions
-	ePeriodontalReviewReason_READING_COUNT_MISMATCH                               smithy.SchemaExtensions
-	ePeriodontalReviewReason_LINE_UNCLEAR                                         smithy.SchemaExtensions
-	ePeriodontalReviewReason_TOOTH_UNCLEAR                                        smithy.SchemaExtensions
-	ePeriodontalReviewReason_MISSING_TOOTH_CONFLICT                               smithy.SchemaExtensions
-	ePeriodontalReviewReason_MEASUREMENT_NOT_CHARTED                              smithy.SchemaExtensions
-	ePeriodontalReviewReason_SESSION_ISSUE                                        smithy.SchemaExtensions
-	ePeriodontalSite                                                              smithy.SchemaExtensions
-	ePeriodontalSite_site                                                         smithy.SchemaExtensions
-	ePeriodontalSite_probingDepth                                                 smithy.SchemaExtensions
-	ePeriodontalSite_recession                                                    smithy.SchemaExtensions
-	ePeriodontalSite_bleeding                                                     smithy.SchemaExtensions
-	ePeriodontalSite_suppuration                                                  smithy.SchemaExtensions
-	e_PeriodontalSiteList                                                         smithy.SchemaExtensions
-	e_PeriodontalSiteList_member                                                  smithy.SchemaExtensions
-	ePeriodontalSiteName                                                          smithy.SchemaExtensions
-	ePeriodontalSiteName_DISTOBUCCAL                                              smithy.SchemaExtensions
-	ePeriodontalSiteName_BUCCAL                                                   smithy.SchemaExtensions
-	ePeriodontalSiteName_MESIOBUCCAL                                              smithy.SchemaExtensions
-	ePeriodontalSiteName_DISTOLINGUAL                                             smithy.SchemaExtensions
-	ePeriodontalSiteName_LINGUAL                                                  smithy.SchemaExtensions
-	ePeriodontalSiteName_MESIOLINGUAL                                             smithy.SchemaExtensions
-	e_PeriodontalSiteNameList                                                     smithy.SchemaExtensions
-	e_PeriodontalSiteNameList_member                                              smithy.SchemaExtensions
-	ePeriodontalTooth                                                             smithy.SchemaExtensions
-	ePeriodontalTooth_toothNumber                                                 smithy.SchemaExtensions
-	ePeriodontalTooth_missing                                                     smithy.SchemaExtensions
-	ePeriodontalTooth_mobility                                                    smithy.SchemaExtensions
-	ePeriodontalTooth_furcation                                                   smithy.SchemaExtensions
-	ePeriodontalTooth_sites                                                       smithy.SchemaExtensions
-	e_PeriodontalToothList                                                        smithy.SchemaExtensions
-	e_PeriodontalToothList_member                                                 smithy.SchemaExtensions
-	e_PeriodontalToothNumber                                                      smithy.SchemaExtensions
-	ePostStreamArtifactGenerationStatus                                           smithy.SchemaExtensions
-	ePostStreamArtifactGenerationStatus_IN_PROGRESS                               smithy.SchemaExtensions
-	ePostStreamArtifactGenerationStatus_FAILED                                    smithy.SchemaExtensions
-	ePostStreamArtifactGenerationStatus_COMPLETED                                 smithy.SchemaExtensions
-	ePostStreamArtifactGenerationStatus_PENDING                                   smithy.SchemaExtensions
-	ePostStreamArtifactGenerationStatus_SKIPPED                                   smithy.SchemaExtensions
-	ePronouns                                                                     smithy.SchemaExtensions
-	ePronouns_HE_HIM                                                              smithy.SchemaExtensions
-	ePronouns_SHE_HER                                                             smithy.SchemaExtensions
-	ePronouns_THEY_THEM                                                           smithy.SchemaExtensions
-	eProviderRole                                                                 smithy.SchemaExtensions
-	eProviderRole_CLINICIAN                                                       smithy.SchemaExtensions
-	e_RequestId                                                                   smithy.SchemaExtensions
-	eResourceNotFoundException                                                    smithy.SchemaExtensions
-	eResourceNotFoundException_message                                            smithy.SchemaExtensions
-	eS3Source                                                                     smithy.SchemaExtensions
-	eS3Source_uri                                                                 smithy.SchemaExtensions
-	e_S3Sources                                                                   smithy.SchemaExtensions
-	e_S3Sources_member                                                            smithy.SchemaExtensions
-	e_S3Uri                                                                       smithy.SchemaExtensions
-	e_ScribeSessionId                                                             smithy.SchemaExtensions
-	e_SensitiveIsoDateString                                                      smithy.SchemaExtensions
-	e_SensitiveMarkdownString                                                     smithy.SchemaExtensions
-	e_SensitiveNonEmptyString                                                     smithy.SchemaExtensions
-	e_SensitiveNonNegativeInteger                                                 smithy.SchemaExtensions
-	e_SensitiveSectionHeaderString                                                smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                        smithy.SchemaExtensions
-	eSex                                                                          smithy.SchemaExtensions
-	eSex_MALE                                                                     smithy.SchemaExtensions
-	eSex_FEMALE                                                                   smithy.SchemaExtensions
-	eSex_NON_BINARY                                                               smithy.SchemaExtensions
-	eSex_UNKNOWN                                                                  smithy.SchemaExtensions
-	eSpecialty                                                                    smithy.SchemaExtensions
-	eSpecialty_PRIMARY_CARE                                                       smithy.SchemaExtensions
-	e_SubscriptionArn                                                             smithy.SchemaExtensions
-	eSubscriptionDescription                                                      smithy.SchemaExtensions
-	eSubscriptionDescription_domainId                                             smithy.SchemaExtensions
-	eSubscriptionDescription_subscriptionId                                       smithy.SchemaExtensions
-	eSubscriptionDescription_arn                                                  smithy.SchemaExtensions
-	eSubscriptionDescription_status                                               smithy.SchemaExtensions
-	eSubscriptionDescription_createdAt                                            smithy.SchemaExtensions
-	eSubscriptionDescription_lastUpdatedAt                                        smithy.SchemaExtensions
-	eSubscriptionDescription_activatedAt                                          smithy.SchemaExtensions
-	eSubscriptionDescription_deactivatedAt                                        smithy.SchemaExtensions
-	e_SubscriptionId                                                              smithy.SchemaExtensions
-	e_SubscriptionList                                                            smithy.SchemaExtensions
-	e_SubscriptionList_member                                                     smithy.SchemaExtensions
-	eSubscriptionStatus                                                           smithy.SchemaExtensions
-	eSubscriptionStatus_ACTIVE                                                    smithy.SchemaExtensions
-	eSubscriptionStatus_INACTIVE                                                  smithy.SchemaExtensions
-	eSubscriptionStatus_DELETED                                                   smithy.SchemaExtensions
-	e_TagKey                                                                      smithy.SchemaExtensions
-	e_TagKeyList                                                                  smithy.SchemaExtensions
-	e_TagKeyList_member                                                           smithy.SchemaExtensions
-	e_TagMap                                                                      smithy.SchemaExtensions
-	e_TagMap_key                                                                  smithy.SchemaExtensions
-	e_TagMap_value                                                                smithy.SchemaExtensions
-	e_TagValue                                                                    smithy.SchemaExtensions
-	e_TemplateInstructions                                                        smithy.SchemaExtensions
-	e_TemplateInstructions_member                                                 smithy.SchemaExtensions
-	eTemplateSectionInstruction                                                   smithy.SchemaExtensions
-	eTemplateSectionInstruction_sectionHeader                                     smithy.SchemaExtensions
-	eTemplateSectionInstruction_sectionInstruction                                smithy.SchemaExtensions
-	eThrottlingException                                                          smithy.SchemaExtensions
-	eThrottlingException_message                                                  smithy.SchemaExtensions
-	e_Uri                                                                         smithy.SchemaExtensions
-	eUserContext                                                                  smithy.SchemaExtensions
-	eUserContext_role                                                             smithy.SchemaExtensions
-	eUserContext_userId                                                           smithy.SchemaExtensions
-	eUserContext_specialty                                                        smithy.SchemaExtensions
-	eValidationException                                                          smithy.SchemaExtensions
-	eValidationException_message                                                  smithy.SchemaExtensions
-	eWebAppConfiguration                                                          smithy.SchemaExtensions
-	eWebAppConfiguration_ehrRole                                                  smithy.SchemaExtensions
-	eWebAppConfiguration_idcApplicationId                                         smithy.SchemaExtensions
-	eWebAppConfiguration_idcRegion                                                smithy.SchemaExtensions
-	e_WebAppUrl                                                                   smithy.SchemaExtensions
-	eActivateSubscriptionInput                                                    smithy.SchemaExtensions
-	eActivateSubscriptionInput_domainId                                           smithy.SchemaExtensions
-	eActivateSubscriptionInput_subscriptionId                                     smithy.SchemaExtensions
-	eActivateSubscriptionOutput                                                   smithy.SchemaExtensions
-	eActivateSubscriptionOutput_subscription                                      smithy.SchemaExtensions
-	eCreateDatasetInput                                                           smithy.SchemaExtensions
-	eCreateDatasetInput_domainId                                                  smithy.SchemaExtensions
-	eCreateDatasetInput_name                                                      smithy.SchemaExtensions
-	eCreateDatasetInput_config                                                    smithy.SchemaExtensions
-	eCreateDatasetInput_clientToken                                               smithy.SchemaExtensions
-	eCreateDatasetOutput                                                          smithy.SchemaExtensions
-	eCreateDatasetOutput_arn                                                      smithy.SchemaExtensions
-	eCreateDatasetOutput_datasetId                                                smithy.SchemaExtensions
-	eCreateDatasetOutput_type                                                     smithy.SchemaExtensions
-	eCreateDatasetOutput_status                                                   smithy.SchemaExtensions
-	eCreateDatasetOutput_createdAt                                                smithy.SchemaExtensions
-	eCreateDomainInput                                                            smithy.SchemaExtensions
-	eCreateDomainInput_name                                                       smithy.SchemaExtensions
-	eCreateDomainInput_kmsKeyArn                                                  smithy.SchemaExtensions
-	eCreateDomainInput_webAppSetupConfiguration                                   smithy.SchemaExtensions
-	eCreateDomainInput_tags                                                       smithy.SchemaExtensions
-	eCreateDomainOutput                                                           smithy.SchemaExtensions
-	eCreateDomainOutput_domainId                                                  smithy.SchemaExtensions
-	eCreateDomainOutput_arn                                                       smithy.SchemaExtensions
-	eCreateDomainOutput_name                                                      smithy.SchemaExtensions
-	eCreateDomainOutput_kmsKeyArn                                                 smithy.SchemaExtensions
-	eCreateDomainOutput_encryptionContext                                         smithy.SchemaExtensions
-	eCreateDomainOutput_status                                                    smithy.SchemaExtensions
-	eCreateDomainOutput_webAppUrl                                                 smithy.SchemaExtensions
-	eCreateDomainOutput_webAppConfiguration                                       smithy.SchemaExtensions
-	eCreateDomainOutput_createdAt                                                 smithy.SchemaExtensions
-	eCreateSubscriptionInput                                                      smithy.SchemaExtensions
-	eCreateSubscriptionInput_domainId                                             smithy.SchemaExtensions
-	eCreateSubscriptionOutput                                                     smithy.SchemaExtensions
-	eCreateSubscriptionOutput_domainId                                            smithy.SchemaExtensions
-	eCreateSubscriptionOutput_subscriptionId                                      smithy.SchemaExtensions
-	eCreateSubscriptionOutput_arn                                                 smithy.SchemaExtensions
-	eCreateSubscriptionOutput_status                                              smithy.SchemaExtensions
-	eCreateSubscriptionOutput_createdAt                                           smithy.SchemaExtensions
-	eCreateSubscriptionOutput_lastUpdatedAt                                       smithy.SchemaExtensions
-	eCreateSubscriptionOutput_activatedAt                                         smithy.SchemaExtensions
-	eCreateSubscriptionOutput_deactivatedAt                                       smithy.SchemaExtensions
-	eDeactivateSubscriptionInput                                                  smithy.SchemaExtensions
-	eDeactivateSubscriptionInput_domainId                                         smithy.SchemaExtensions
-	eDeactivateSubscriptionInput_subscriptionId                                   smithy.SchemaExtensions
-	eDeactivateSubscriptionOutput                                                 smithy.SchemaExtensions
-	eDeactivateSubscriptionOutput_subscription                                    smithy.SchemaExtensions
-	eDeleteDatasetInput                                                           smithy.SchemaExtensions
-	eDeleteDatasetInput_domainId                                                  smithy.SchemaExtensions
-	eDeleteDatasetInput_datasetId                                                 smithy.SchemaExtensions
-	eDeleteDatasetOutput                                                          smithy.SchemaExtensions
-	eDeleteDatasetOutput_arn                                                      smithy.SchemaExtensions
-	eDeleteDatasetOutput_datasetId                                                smithy.SchemaExtensions
-	eDeleteDatasetOutput_status                                                   smithy.SchemaExtensions
-	eDeleteDomainInput                                                            smithy.SchemaExtensions
-	eDeleteDomainInput_domainId                                                   smithy.SchemaExtensions
-	eDeleteDomainOutput                                                           smithy.SchemaExtensions
-	eDeleteDomainOutput_domainId                                                  smithy.SchemaExtensions
-	eDeleteDomainOutput_arn                                                       smithy.SchemaExtensions
-	eDeleteDomainOutput_status                                                    smithy.SchemaExtensions
-	eGetDatasetInput                                                              smithy.SchemaExtensions
-	eGetDatasetInput_domainId                                                     smithy.SchemaExtensions
-	eGetDatasetInput_datasetId                                                    smithy.SchemaExtensions
-	eGetDatasetOutput                                                             smithy.SchemaExtensions
-	eGetDatasetOutput_arn                                                         smithy.SchemaExtensions
-	eGetDatasetOutput_datasetId                                                   smithy.SchemaExtensions
-	eGetDatasetOutput_name                                                        smithy.SchemaExtensions
-	eGetDatasetOutput_type                                                        smithy.SchemaExtensions
-	eGetDatasetOutput_config                                                      smithy.SchemaExtensions
-	eGetDatasetOutput_status                                                      smithy.SchemaExtensions
-	eGetDatasetOutput_statusDetails                                               smithy.SchemaExtensions
-	eGetDatasetOutput_artifacts                                                   smithy.SchemaExtensions
-	eGetDatasetOutput_createdAt                                                   smithy.SchemaExtensions
-	eGetDatasetOutput_updatedAt                                                   smithy.SchemaExtensions
-	eGetDomainInput                                                               smithy.SchemaExtensions
-	eGetDomainInput_domainId                                                      smithy.SchemaExtensions
-	eGetDomainOutput                                                              smithy.SchemaExtensions
-	eGetDomainOutput_domainId                                                     smithy.SchemaExtensions
-	eGetDomainOutput_arn                                                          smithy.SchemaExtensions
-	eGetDomainOutput_name                                                         smithy.SchemaExtensions
-	eGetDomainOutput_kmsKeyArn                                                    smithy.SchemaExtensions
-	eGetDomainOutput_encryptionContext                                            smithy.SchemaExtensions
-	eGetDomainOutput_status                                                       smithy.SchemaExtensions
-	eGetDomainOutput_webAppUrl                                                    smithy.SchemaExtensions
-	eGetDomainOutput_webAppConfiguration                                          smithy.SchemaExtensions
-	eGetDomainOutput_createdAt                                                    smithy.SchemaExtensions
-	eGetDomainOutput_tags                                                         smithy.SchemaExtensions
-	eGetMedicalCodingJobRequest                                                   smithy.SchemaExtensions
-	eGetMedicalCodingJobRequest_domainId                                          smithy.SchemaExtensions
-	eGetMedicalCodingJobRequest_jobId                                             smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse                                                  smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_jobId                                            smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_jobArn                                           smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_jobStatus                                        smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_creationTime                                     smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_updatedTime                                      smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_text                                             smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_patientContext                                   smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_encounterContext                                 smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_outputDataConfig                                 smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_datasetId                                        smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_medicalCodingOutput                              smithy.SchemaExtensions
-	eGetMedicalCodingJobResponse_statusDetails                                    smithy.SchemaExtensions
-	eGetMedicalScribeListeningSessionInput                                        smithy.SchemaExtensions
-	eGetMedicalScribeListeningSessionInput_sessionId                              smithy.SchemaExtensions
-	eGetMedicalScribeListeningSessionInput_domainId                               smithy.SchemaExtensions
-	eGetMedicalScribeListeningSessionInput_subscriptionId                         smithy.SchemaExtensions
-	eGetMedicalScribeListeningSessionOutput                                       smithy.SchemaExtensions
-	eGetMedicalScribeListeningSessionOutput_medicalScribeListeningSessionDetails  smithy.SchemaExtensions
-	eGetPatientInsightsJobRequest                                                 smithy.SchemaExtensions
-	eGetPatientInsightsJobRequest_domainId                                        smithy.SchemaExtensions
-	eGetPatientInsightsJobRequest_jobId                                           smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse                                                smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_jobId                                          smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_jobArn                                         smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_jobStatus                                      smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_creationTime                                   smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_updatedTime                                    smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_insightsOutput                                 smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_statusDetails                                  smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_patientContext                                 smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_insightsContext                                smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_encounterContext                               smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_userContext                                    smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_inputDataConfig                                smithy.SchemaExtensions
-	eGetPatientInsightsJobResponse_outputDataConfig                               smithy.SchemaExtensions
-	eGetSubscriptionInput                                                         smithy.SchemaExtensions
-	eGetSubscriptionInput_domainId                                                smithy.SchemaExtensions
-	eGetSubscriptionInput_subscriptionId                                          smithy.SchemaExtensions
-	eGetSubscriptionOutput                                                        smithy.SchemaExtensions
-	eGetSubscriptionOutput_subscription                                           smithy.SchemaExtensions
-	eListDatasetsInput                                                            smithy.SchemaExtensions
-	eListDatasetsInput_domainId                                                   smithy.SchemaExtensions
-	eListDatasetsInput_type                                                       smithy.SchemaExtensions
-	eListDatasetsInput_nextToken                                                  smithy.SchemaExtensions
-	eListDatasetsInput_maxResults                                                 smithy.SchemaExtensions
-	eListDatasetsOutput                                                           smithy.SchemaExtensions
-	eListDatasetsOutput_items                                                     smithy.SchemaExtensions
-	eListDatasetsOutput_nextToken                                                 smithy.SchemaExtensions
-	eListDomainsInput                                                             smithy.SchemaExtensions
-	eListDomainsInput_status                                                      smithy.SchemaExtensions
-	eListDomainsInput_maxResults                                                  smithy.SchemaExtensions
-	eListDomainsInput_nextToken                                                   smithy.SchemaExtensions
-	eListDomainsOutput                                                            smithy.SchemaExtensions
-	eListDomainsOutput_domains                                                    smithy.SchemaExtensions
-	eListDomainsOutput_nextToken                                                  smithy.SchemaExtensions
-	eListSubscriptionsInput                                                       smithy.SchemaExtensions
-	eListSubscriptionsInput_domainId                                              smithy.SchemaExtensions
-	eListSubscriptionsInput_maxResults                                            smithy.SchemaExtensions
-	eListSubscriptionsInput_nextToken                                             smithy.SchemaExtensions
-	eListSubscriptionsOutput                                                      smithy.SchemaExtensions
-	eListSubscriptionsOutput_subscriptions                                        smithy.SchemaExtensions
-	eListSubscriptionsOutput_nextToken                                            smithy.SchemaExtensions
-	eListTagsForResourceInput                                                     smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                                         smithy.SchemaExtensions
-	eListTagsForResourceOutput                                                    smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                                               smithy.SchemaExtensions
-	eStartMedicalCodingJobRequest                                                 smithy.SchemaExtensions
-	eStartMedicalCodingJobRequest_domainId                                        smithy.SchemaExtensions
-	eStartMedicalCodingJobRequest_text                                            smithy.SchemaExtensions
-	eStartMedicalCodingJobRequest_patientContext                                  smithy.SchemaExtensions
-	eStartMedicalCodingJobRequest_encounterContext                                smithy.SchemaExtensions
-	eStartMedicalCodingJobRequest_outputDataConfig                                smithy.SchemaExtensions
-	eStartMedicalCodingJobRequest_datasetId                                       smithy.SchemaExtensions
-	eStartMedicalCodingJobRequest_clientToken                                     smithy.SchemaExtensions
-	eStartMedicalCodingJobResponse                                                smithy.SchemaExtensions
-	eStartMedicalCodingJobResponse_jobArn                                         smithy.SchemaExtensions
-	eStartMedicalCodingJobResponse_jobId                                          smithy.SchemaExtensions
-	eStartMedicalCodingJobResponse_creationTime                                   smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionInput                                      smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionInput_sessionId                            smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionInput_domainId                             smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionInput_subscriptionId                       smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionInput_languageCode                         smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionInput_mediaSampleRateHertz                 smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionInput_mediaEncoding                        smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionInput_inputStream                          smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionOutput                                     smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionOutput_sessionId                           smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionOutput_domainId                            smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionOutput_subscriptionId                      smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionOutput_requestId                           smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionOutput_languageCode                        smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionOutput_mediaSampleRateHertz                smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionOutput_mediaEncoding                       smithy.SchemaExtensions
-	eStartMedicalScribeListeningSessionOutput_responseStream                      smithy.SchemaExtensions
-	eStartPatientInsightsJobRequest                                               smithy.SchemaExtensions
-	eStartPatientInsightsJobRequest_domainId                                      smithy.SchemaExtensions
-	eStartPatientInsightsJobRequest_patientContext                                smithy.SchemaExtensions
-	eStartPatientInsightsJobRequest_insightsContext                               smithy.SchemaExtensions
-	eStartPatientInsightsJobRequest_encounterContext                              smithy.SchemaExtensions
-	eStartPatientInsightsJobRequest_userContext                                   smithy.SchemaExtensions
-	eStartPatientInsightsJobRequest_inputDataConfig                               smithy.SchemaExtensions
-	eStartPatientInsightsJobRequest_outputDataConfig                              smithy.SchemaExtensions
-	eStartPatientInsightsJobRequest_clientToken                                   smithy.SchemaExtensions
-	eStartPatientInsightsJobResponse                                              smithy.SchemaExtensions
-	eStartPatientInsightsJobResponse_jobArn                                       smithy.SchemaExtensions
-	eStartPatientInsightsJobResponse_jobId                                        smithy.SchemaExtensions
-	eStartPatientInsightsJobResponse_creationTime                                 smithy.SchemaExtensions
-	eSubmitFeedbackRequest                                                        smithy.SchemaExtensions
-	eSubmitFeedbackRequest_domainId                                               smithy.SchemaExtensions
-	eSubmitFeedbackRequest_artifactSourceId                                       smithy.SchemaExtensions
-	eSubmitFeedbackRequest_subscriptionId                                         smithy.SchemaExtensions
-	eSubmitFeedbackRequest_artifactType                                           smithy.SchemaExtensions
-	eSubmitFeedbackRequest_signedArtifactS3Uri                                    smithy.SchemaExtensions
-	eSubmitFeedbackRequest_generatedArtifactS3Uri                                 smithy.SchemaExtensions
-	eSubmitFeedbackRequest_comments                                               smithy.SchemaExtensions
-	eSubmitFeedbackRequest_clientToken                                            smithy.SchemaExtensions
-	eSubmitFeedbackResponse                                                       smithy.SchemaExtensions
-	eTagResourceInput                                                             smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                                                 smithy.SchemaExtensions
-	eTagResourceInput_tags                                                        smithy.SchemaExtensions
-	eUntagResourceInput                                                           smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                                               smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                                                   smithy.SchemaExtensions
+const ns = "com.amazonaws.connecthealth"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iActivateSubscription                          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ActivateSubscription"}
-	iCreateDataset                                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CreateDataset"}
-	iCreateDomain                                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CreateDomain"}
-	iCreateSubscription                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CreateSubscription"}
-	iDeactivateSubscription                        = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DeactivateSubscription"}
-	iDeleteDataset                                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DeleteDataset"}
-	iDeleteDomain                                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DeleteDomain"}
-	iGetDataset                                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetDataset"}
-	iGetDomain                                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetDomain"}
-	iGetMedicalCodingJob                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetMedicalCodingJob"}
-	iGetMedicalScribeListeningSession              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetMedicalScribeListeningSession"}
-	iGetPatientInsightsJob                         = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetPatientInsightsJob"}
-	iGetSubscription                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetSubscription"}
-	iListDatasets                                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListDatasets"}
-	iListDomains                                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListDomains"}
-	iListSubscriptions                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListSubscriptions"}
-	iListTagsForResource                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListTagsForResource"}
-	iStartMedicalCodingJob                         = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "StartMedicalCodingJob"}
-	iStartMedicalScribeListeningSession            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "StartMedicalScribeListeningSession"}
-	iStartPatientInsightsJob                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "StartPatientInsightsJob"}
-	iSubmitFeedback                                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SubmitFeedback"}
-	iTagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "TagResource"}
-	iUntagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "UntagResource"}
-	i_ConnectHealth                                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ConnectHealth"}
-	iAccessDeniedException                         = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "AccessDeniedException"}
-	iArtifactDetails                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ArtifactDetails"}
-	i_ArtifactSourceId                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ArtifactSourceId"}
-	i_AudioChunk                                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "AudioChunk"}
-	i_AudioOffset                                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "AudioOffset"}
-	i_BoundedSafeString                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "BoundedSafeString"}
-	iChecklist                                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "Checklist"}
-	i_ChecklistId                                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ChecklistId"}
-	iChecklistItem                                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ChecklistItem"}
-	i_ChecklistItemKey                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ChecklistItemKey"}
-	i_ChecklistItemList                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ChecklistItemList"}
-	iChecklistItemStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ChecklistItemStatus"}
-	i_ChecklistList                                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ChecklistList"}
-	iClinicalNoteGenerationResult                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ClinicalNoteGenerationResult"}
-	iClinicalNoteGenerationSettings                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ClinicalNoteGenerationSettings"}
-	iClinicalNoteGenerationSettingsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ClinicalNoteGenerationSettingsResponse"}
-	iConflictException                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ConflictException"}
-	iCreateWebAppConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CreateWebAppConfiguration"}
-	iCustomTemplate                                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CustomTemplate"}
-	iCustomTemplateBase                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CustomTemplateBase"}
-	iCustomTemplateResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CustomTemplateResponse"}
-	i_DatasetArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DatasetArn"}
-	iDatasetArtifacts                              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DatasetArtifacts"}
-	iDatasetConfig                                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DatasetConfig"}
-	i_DatasetId                                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DatasetId"}
-	iDatasetStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DatasetStatus"}
-	iDatasetSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DatasetSummary"}
-	i_DatasetSummaryList                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DatasetSummaryList"}
-	iDatasetType                                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DatasetType"}
-	i_DomainArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DomainArn"}
-	i_DomainId                                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DomainId"}
-	i_DomainName                                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DomainName"}
-	iDomainStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DomainStatus"}
-	iDomainSummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DomainSummary"}
-	i_DomainSummaryList                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DomainSummaryList"}
-	iEncounterContext                              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "EncounterContext"}
-	iEncounterType                                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "EncounterType"}
-	iEncryptionContext                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "EncryptionContext"}
-	iEncryptionType                                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "EncryptionType"}
-	i_ErrorMessage                                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ErrorMessage"}
-	iFeedbackArtifactType                          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "FeedbackArtifactType"}
-	i_FeedbackComments                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "FeedbackComments"}
-	iFHIRServer                                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "FHIRServer"}
-	i_IdempotencyToken                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "IdempotencyToken"}
-	iInputDataConfig                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "InputDataConfig"}
-	iInsightsContext                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "InsightsContext"}
-	iInsightsOutput                                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "InsightsOutput"}
-	iInsightsType                                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "InsightsType"}
-	iInternalServerException                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "InternalServerException"}
-	i_JobArn                                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "JobArn"}
-	i_JobId                                        = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "JobId"}
-	iJobStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "JobStatus"}
-	i_KmsKeyArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "KmsKeyArn"}
-	iManagedNoteTemplate                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ManagedNoteTemplate"}
-	iManagedTemplate                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ManagedTemplate"}
-	iManagedTemplateResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ManagedTemplateResponse"}
-	iMedicalCodeGenerationResult                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodeGenerationResult"}
-	iMedicalCodeGenerationSettings                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodeGenerationSettings"}
-	iMedicalCodeGenerationSettingsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodeGenerationSettingsResponse"}
-	iMedicalCodesEncounterContext                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodesEncounterContext"}
-	iMedicalCodesPatientContext                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodesPatientContext"}
-	iMedicalCodingContext                          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodingContext"}
-	iMedicalCodingDatasetArtifacts                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodingDatasetArtifacts"}
-	iMedicalCodingDatasetConfig                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodingDatasetConfig"}
-	i_MedicalCodingJobArn                          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodingJobArn"}
-	iMedicalCodingOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodingOutput"}
-	iMedicalCodingOutputDataConfig                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalCodingOutputDataConfig"}
-	iMedicalScribeAudioEvent                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeAudioEvent"}
-	iMedicalScribeBinaryAudioEvent                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeBinaryAudioEvent"}
-	iMedicalScribeChannelDefinition                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeChannelDefinition"}
-	i_MedicalScribeChannelDefinitions              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeChannelDefinitions"}
-	i_MedicalScribeChannelId                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeChannelId"}
-	iMedicalScribeChecklistEvent                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeChecklistEvent"}
-	iMedicalScribeConfigurationEvent               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeConfigurationEvent"}
-	iMedicalScribeInputStream                      = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeInputStream"}
-	iMedicalScribeLanguageCode                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeLanguageCode"}
-	iMedicalScribeListeningSessionDetails          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeListeningSessionDetails"}
-	iMedicalScribeMediaEncoding                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeMediaEncoding"}
-	i_MedicalScribeMediaSampleRateHertz            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeMediaSampleRateHertz"}
-	iMedicalScribeOutputStream                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeOutputStream"}
-	iMedicalScribeParticipantRole                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeParticipantRole"}
-	iMedicalScribePeriodontalChartEvent            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribePeriodontalChartEvent"}
-	iMedicalScribePostStreamActionSettings         = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribePostStreamActionSettings"}
-	iMedicalScribePostStreamActionSettingsResponse = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribePostStreamActionSettingsResponse"}
-	iMedicalScribePostStreamActionsResult          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribePostStreamActionsResult"}
-	iMedicalScribeSessionControlEvent              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeSessionControlEvent"}
-	iMedicalScribeSessionControlEventType          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeSessionControlEventType"}
-	iMedicalScribeStreamStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeStreamStatus"}
-	iMedicalScribeTranscriptEvent                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeTranscriptEvent"}
-	iMedicalScribeTranscriptSegment                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "MedicalScribeTranscriptSegment"}
-	i_NonEmptyString                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "NonEmptyString"}
-	i_NonNullBoolean                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "NonNullBoolean"}
-	iNoteTemplateSettings                          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "NoteTemplateSettings"}
-	iNoteTemplateSettingsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "NoteTemplateSettingsResponse"}
-	iOutputDataConfig                              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "OutputDataConfig"}
-	iPatientInsightsEncounterContext               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PatientInsightsEncounterContext"}
-	iPatientInsightsPatientContext                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PatientInsightsPatientContext"}
-	iPatientStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PatientStatus"}
-	i_PeriodontalGrade                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalGrade"}
-	i_PeriodontalProbingDepthMillimeters           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalProbingDepthMillimeters"}
-	i_PeriodontalRecessionMillimeters              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalRecessionMillimeters"}
-	iPeriodontalReview                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalReview"}
-	i_PeriodontalReviewList                        = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalReviewList"}
-	iPeriodontalReviewReason                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalReviewReason"}
-	iPeriodontalSite                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalSite"}
-	i_PeriodontalSiteList                          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalSiteList"}
-	iPeriodontalSiteName                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalSiteName"}
-	i_PeriodontalSiteNameList                      = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalSiteNameList"}
-	iPeriodontalTooth                              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalTooth"}
-	i_PeriodontalToothList                         = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalToothList"}
-	i_PeriodontalToothNumber                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PeriodontalToothNumber"}
-	iPostStreamArtifactGenerationStatus            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "PostStreamArtifactGenerationStatus"}
-	iPronouns                                      = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "Pronouns"}
-	iProviderRole                                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ProviderRole"}
-	i_RequestId                                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "RequestId"}
-	iResourceNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ResourceNotFoundException"}
-	iS3Source                                      = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "S3Source"}
-	i_S3Sources                                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "S3Sources"}
-	i_S3Uri                                        = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "S3Uri"}
-	i_ScribeSessionId                              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ScribeSessionId"}
-	i_SensitiveIsoDateString                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SensitiveIsoDateString"}
-	i_SensitiveMarkdownString                      = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SensitiveMarkdownString"}
-	i_SensitiveNonEmptyString                      = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SensitiveNonEmptyString"}
-	i_SensitiveNonNegativeInteger                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SensitiveNonNegativeInteger"}
-	i_SensitiveSectionHeaderString                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SensitiveSectionHeaderString"}
-	iServiceQuotaExceededException                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ServiceQuotaExceededException"}
-	iSex                                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "Sex"}
-	iSpecialty                                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "Specialty"}
-	i_SubscriptionArn                              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SubscriptionArn"}
-	iSubscriptionDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SubscriptionDescription"}
-	i_SubscriptionId                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SubscriptionId"}
-	i_SubscriptionList                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SubscriptionList"}
-	iSubscriptionStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SubscriptionStatus"}
-	i_TagKey                                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "TagKey"}
-	i_TagKeyList                                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "TagKeyList"}
-	i_TagMap                                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "TagMap"}
-	i_TagValue                                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "TagValue"}
-	i_TemplateInstructions                         = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "TemplateInstructions"}
-	iTemplateSectionInstruction                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "TemplateSectionInstruction"}
-	iThrottlingException                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ThrottlingException"}
-	i_Uri                                          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "Uri"}
-	iUserContext                                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "UserContext"}
-	iValidationException                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ValidationException"}
-	iWebAppConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "WebAppConfiguration"}
-	i_WebAppUrl                                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "WebAppUrl"}
-	iActivateSubscriptionInput                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ActivateSubscriptionInput"}
-	iActivateSubscriptionOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ActivateSubscriptionOutput"}
-	iCreateDatasetInput                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CreateDatasetInput"}
-	iCreateDatasetOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CreateDatasetOutput"}
-	iCreateDomainInput                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CreateDomainInput"}
-	iCreateDomainOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CreateDomainOutput"}
-	iCreateSubscriptionInput                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CreateSubscriptionInput"}
-	iCreateSubscriptionOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "CreateSubscriptionOutput"}
-	iDeactivateSubscriptionInput                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DeactivateSubscriptionInput"}
-	iDeactivateSubscriptionOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DeactivateSubscriptionOutput"}
-	iDeleteDatasetInput                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DeleteDatasetInput"}
-	iDeleteDatasetOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DeleteDatasetOutput"}
-	iDeleteDomainInput                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DeleteDomainInput"}
-	iDeleteDomainOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "DeleteDomainOutput"}
-	iGetDatasetInput                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetDatasetInput"}
-	iGetDatasetOutput                              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetDatasetOutput"}
-	iGetDomainInput                                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetDomainInput"}
-	iGetDomainOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetDomainOutput"}
-	iGetMedicalCodingJobRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetMedicalCodingJobRequest"}
-	iGetMedicalCodingJobResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetMedicalCodingJobResponse"}
-	iGetMedicalScribeListeningSessionInput         = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetMedicalScribeListeningSessionInput"}
-	iGetMedicalScribeListeningSessionOutput        = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetMedicalScribeListeningSessionOutput"}
-	iGetPatientInsightsJobRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetPatientInsightsJobRequest"}
-	iGetPatientInsightsJobResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetPatientInsightsJobResponse"}
-	iGetSubscriptionInput                          = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetSubscriptionInput"}
-	iGetSubscriptionOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "GetSubscriptionOutput"}
-	iListDatasetsInput                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListDatasetsInput"}
-	iListDatasetsOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListDatasetsOutput"}
-	iListDomainsInput                              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListDomainsInput"}
-	iListDomainsOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListDomainsOutput"}
-	iListSubscriptionsInput                        = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListSubscriptionsInput"}
-	iListSubscriptionsOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListSubscriptionsOutput"}
-	iListTagsForResourceInput                      = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "ListTagsForResourceOutput"}
-	iStartMedicalCodingJobRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "StartMedicalCodingJobRequest"}
-	iStartMedicalCodingJobResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "StartMedicalCodingJobResponse"}
-	iStartMedicalScribeListeningSessionInput       = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "StartMedicalScribeListeningSessionInput"}
-	iStartMedicalScribeListeningSessionOutput      = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "StartMedicalScribeListeningSessionOutput"}
-	iStartPatientInsightsJobRequest                = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "StartPatientInsightsJobRequest"}
-	iStartPatientInsightsJobResponse               = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "StartPatientInsightsJobResponse"}
-	iSubmitFeedbackRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SubmitFeedbackRequest"}
-	iSubmitFeedbackResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "SubmitFeedbackResponse"}
-	iTagResourceInput                              = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "TagResourceInput"}
-	iUntagResourceInput                            = smithy.ShapeName{Namespace: "com.amazonaws.connecthealth", Name: "UntagResourceInput"}
-	pString                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pLong                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pInteger                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e6LLv,
+	eFAbL,
+	etkBq,
+	eD0Fn,
+	eZd1Z,
+	ewXFO,
+	eaace,
+	eHAtF,
+	ekn90,
+	e6yZT,
+	emjH9,
+	eNPLT,
+	emk8c,
+	eVarM,
+	eHD0o,
+	eY03y,
+	eM9Sf,
+	e8hfF,
+	e15uG,
+	ezdnm,
+	er72N,
+	eTF9d,
+	edZFM,
+	e5K8e,
+	erhKV, eeVOu,
+	eoKX1, eB1HF, etC3i, eb9Lc,
+	e0Pg6,
+	eNcvf,
+	eAHqj,
+	eAeTA,
+	eUMXD, eBZuk, eHd8u,
+	eyMgg,
+	esAuO, eKISf, eIhYL,
+	elBoK,
+	ewnyW, eNZO3,
+	eY6N9, e7gac, evqi0, eUaQE,
+	e0g2L, edMSw,
+	e0BVD, e0R8A, eYIfN, ejLzL,
+	ejcVN, eb5G4,
+	eHgdr, eeSjL,
+	erXRE, eXdI4,
+	ersiA, eumv1, eNxON, eZZTa,
+	eTS8t, ejAV2, eQqbG,
+	eON6Z, ejSN1, eKTXS, e1lLQ, emics, e21oG, ewfiD,
+	eeBKT, eOY94,
+	eyabk,
+	elG1J, erXJS,
+	eXOiF, erTMB,
+	eHv08,
+	eTdsX, eMwUp, efXa3, eJRJz, ed0Wj, eVRGj, estOj,
+	e5Xbx, e1P4j, ek7rU, eMxcX, e8jxK, ebeFl, es359, eQk6p, ecPL3,
+	emsRr, ey5tL,
+	ezaRl, euiom,
+	e6NtM,
+	e3z67,
+	evlIr,
+	e1DPe, eFWyJ, ewrqY, eNm8v,
+	ez8lN, eXGBK, eI0bE, eaHuf, epaDb, enC1E,
+	evdM4, eHBL2,
+	eCXBh, exRm4, eh95k,
+	eXkhR, eRByu, eIIcW,
+	eqmJe, efijs, eaE9X,
+	eg8Uk, ezaDO, e0tZj,
+	euPT3,
+	ePKIV, ejH89, eCGPD,
+	eqUrr,
+	e0fLH, e2ywd, eq30s,
+	eeXvk,
+	eb6mr, eISAe, eSnvf,
+	eO8r9, eKODY,
+	ealsI, eM5ln,
+	eGl5y, eDzIw,
+	ew1MU, eFXmQ,
+	eEBX0,
+	e00Ac,
+	euDlJ, euHLS, ezV1b, eVHJ7, eDqPS,
+	eNyb9,
+	ezSPa, ecyMk, eBCiO, eH9Sw, euBG4, ekBGQ, epxOJ, eUgQc,
+	esnB9, e25jN,
+	ep4JD, e9kbq,
+	e5egw, evJVp, eXEfg,
+	eJf25, eovyA,
+	eLKo7, ecw9K,
+	exApS, eSPO3, eLYpj, ehHQJ, e4Mh5, eHUD0,
+	eSPTs, eGIyr, e30iK, eUkNA, e5V7y,
+	ee8xd, eZqsc, eP49T, e4pUh, eUZZ6, eI53N, eGQqu, eew4f,
+	e8O86, e1dCd,
+	eRqjS, eY0b9, ebMFV,
+	eKEoK,
+	eQIDP, eEXqM,
+	e1wuZ, eWhJ6,
+	eXISZ, e28XM,
+	ePIhV, eSlk5,
+	eayN8, e3Lrm, elgfn,
+	erMhG, ewZqd,
+	ek4N5,
+	eupFU, eairv, eHW2o,
+	elgyX, eElPb, eZZ1x, evIU1,
+	eX1YM, e50U9, exuTD, eiB4r, exiWV,
+	eLns2, eNQiN, eiSpL,
+	eoyzm, etKKa, eF1vs, ehPwr, equd0, emsMX, eg9Pz, eVbpD, eFwjB, eLskh, eX7kA, eeTG4, ekmwO, ejVCu, ehBum,
+	ebXtO, eXOpe, e9kCj,
+	ebrEC,
+	eHOjw, eKH2c, eSE5z, exGqv, ei0ak, epwOe,
+	eRxKX, e73Y7, eLSe7,
+	ecxFa, e7csO, eZHqq, e9g6p,
+	eTx9m, eCtxX, efDxE, e9hm9,
+	eEMLQ, eQRQl, euhdZ, eMFF7,
+	eJNyt, e1KNp, eUgFS,
+	e1Zc6, eCJGU,
+	e8DnB, eUVOX,
+	eQb7Q, ePGE4, eWV4w, eyVMV, epe1e,
+	eTO87, eA8Wn,
+	esPzn, elXAQ, ee8a9, eqTVm, erYHh, ezJbj, eKGDg,
+	e5PaG,
+	eifau,
+	e6Bpi, eVTga, eDJJl,
+	eqTi4, eyYyY, ergUk,
+	esBLF, eRlow,
+	eEY4s, eW49P,
+	epePN, e5NfD, eeWJa, eD3eg,
+	epgPQ, e7qKW, ebuBa,
+	ezwva,
+	eQIig,
+	eguhW,
+	e4wyX, eqcv4, e7oJQ, eozcE,
+	e7zPa, etDLr,
+	eTeWu, eMxRk, ealUB, eVdKQ, edzUd, e6eKQ, eTl4J, eb7HG, esgzd,
+	eP6ay, erE5A, e3Qh0, et7Q6, eeCEQ, ehB2w,
+	eOOVw, efEin,
+	eogOF, eVvy4, eeejb, erwgR, e5ioL, e6Ko8, eNK3X,
+	e1Jhv, eW9o5,
+	ePlz9, eydnG, e02Gd, eGCz1, epP6P, emKPI,
+	eqjCU, eaCpE,
+	eZWLH,
+	e6Q55, eyP6i, exBkg, et7FB, eOMAv, e1Zm2,
+	eLXEs, eaesD, eCago, eFqbp,
+	eYrnD, ez08n,
+	eq0Uy,
+	evunP, ezfzD,
+	eToTZ, euIcM,
+	eK47H, eUhj1,
+	eo8vO,
+	er5yQ,
+	eawg1,
+	ejOCT,
+	e2oqC,
+	eiW46,
+	e8TZi,
+	e0a0b, eqpX5,
+	etzmi, eJM5w, eUCau, edq5N, eHdz6,
+	eJrZy, eY2mV,
+	eFgIc,
+	epZol, evhHO, etpvt, ePd4w, eUkBr, emo8r, eC7ip, eErSf, eQ0PD,
+	exs3k,
+	egwLe, eNGcs,
+	e0gBh, eZD3L, eEb8r, erVSq,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eY7OE, eqwFh,
+	eLzuW, eGfvS, eb76y,
+	eOkKV, eJb8b,
+	e2NH3,
+	e85r6, eOR00, eaBYg, eJbYi,
+	eOfYK, eCVAt,
+	eVAmG, eYrec, eqQCb, eS2yX,
+	eDKDj,
+	eHIrE, eXJqD, eNr5n,
+	enDEo, eeuC9,
+	etBqa, eTEHw, eHNTU, eHp20, eoYJz,
+	euohy, eFUR4, e6Uc7, eeDyJ, eJl06, ezAsN,
+	emIgO, exIZG, e5i8J, edtKc, ej396,
+	eOC6Z, eOXUt, egdZb, eiDSQ, eyOSf, eLmal, eQP44, e6Gxt, eG83L, e2Z0M,
+	e4fPe, eS4h9,
+	ea6uL, eYu6E, eqmX7, egiig, eAez9, esblY, eMnZk, eE9No, eCULU,
+	eLqhr, eWfYl, ezjHg,
+	eJ0vP, eZKsO,
+	ei8hW, eGPbf, eFUhy,
+	eha8P, eD6Rk, e2AZl, e8Vmk,
+	e7eWG, emcvZ,
+	edKfW, eAVd5, eKiFA, eX1QR,
+	e8K1v, eKcuw, eqTjp,
+	e87w6, eaMg8, eow7y, elrZA, edbYJ, ehew3, eS0iS, eY2zy, er7sC, eLhxy, ev2NF,
+	ewhsG, eAusu,
+	ea9lg, eS0uQ, ekqtJ, eQJwK, ejGu1, eZA4i, ej45y, eEagS, eUvFy, eGrEJ, eHh6K,
+	eGHPb, eY2ff, eRifm,
+	eqxZA, eoTIV, e2yQu, ebTD6, ezeya, eERuA, eHCqT, eyA6a, ezyvT, eMKuU, eq9PL, eV0ZU, ezSj9,
+	e2Bfp, eZPdR, eyf3i, ecAoX,
+	eK1v9, eHEtz,
+	eBgdR, e1HT0, e8v3y,
+	egtbt, eQfZA, erU2f, eSvYQ, eDe8U, ekMx5, eGpqd, e5q9U, evszP, e79jI, e0tj1, ePcs2, eeX5L, eoAdC,
+	eSKxc, eojbL, e4Vwx,
+	ej8av, etQt2,
+	eWj2g, eAyQZ, eMGSI, eGTG4, eIIwX,
+	ejvxV, eWGjw, ePSHw,
+	eD0Yz, eD3M6, ec3cB, eol3C,
+	eFetr, ea9HI, ermcF,
+	eUwPq, ef5FP, eSEgv, eADBE,
+	ebSWO, egIRi, ehNu7,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	e4RTX, ef4fL, eklUH, erSy7, erzgT, eh9CG, eTBde, eUBJU,
+	e570l, eM3hT, epmJV, eni7l,
+	ePAGT, e9pAY, eSJIN, eSqdn, epB6f, eb13S, e7QYl, e7ux0,
+	eYCGQ, eoDTS, etwiP, eLm7y, eFgMk, ewibc, eHNeG, e1Kn7, e73uZ,
+	ez3Mx, eBEWu, eAQn3, eKHX8, e0cLQ, e4mOg, elbJG, e6kAT, ejV38,
+	eTYi6, eCzjw, e9IOe, eNCuO,
+	e9WMO, erzHL, eAldG, e1lfX, ewT2N, eCz53, eYkgr, eHPYT, ekhfB,
+	e8Xm2,
+	eC116, esAPj, eYvO8,
+	esgWv, era5Z, etH3x smithy.SchemaExtensions
+
+var i6LLv = n("ActivateSubscription")
+var iFAbL = n("CreateDataset")
+var itkBq = n("CreateDomain")
+var iD0Fn = n("CreateSubscription")
+var iZd1Z = n("DeactivateSubscription")
+var iwXFO = n("DeleteDataset")
+var iaace = n("DeleteDomain")
+var iHAtF = n("GetDataset")
+var ikn90 = n("GetDomain")
+var i6yZT = n("GetMedicalCodingJob")
+var imjH9 = n("GetMedicalScribeListeningSession")
+var iNPLT = n("GetPatientInsightsJob")
+var imk8c = n("GetSubscription")
+var iVarM = n("ListDatasets")
+var iHD0o = n("ListDomains")
+var iY03y = n("ListSubscriptions")
+var iM9Sf = n("ListTagsForResource")
+var i8hfF = n("StartMedicalCodingJob")
+var i15uG = n("StartMedicalScribeListeningSession")
+var izdnm = n("StartPatientInsightsJob")
+var ir72N = n("SubmitFeedback")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i5K8e = n("ConnectHealth")
+var irhKV = n("AccessDeniedException")
+var ioKX1 = n("ArtifactDetails")
+var i0Pg6 = n("ArtifactSourceId")
+var iNcvf = n("AudioChunk")
+var iAHqj = n("AudioOffset")
+var iAeTA = n("BoundedSafeString")
+var iUMXD = n("Checklist")
+var iyMgg = n("ChecklistId")
+var isAuO = n("ChecklistItem")
+var ilBoK = n("ChecklistItemKey")
+var iwnyW = n("ChecklistItemList")
+var iY6N9 = n("ChecklistItemStatus")
+var i0g2L = n("ChecklistList")
+var i0BVD = n("ClinicalNoteGenerationResult")
+var ijcVN = n("ClinicalNoteGenerationSettings")
+var iHgdr = n("ClinicalNoteGenerationSettingsResponse")
+var irXRE = n("ConflictException")
+var irsiA = n("CreateWebAppConfiguration")
+var iTS8t = n("CustomTemplate")
+var iON6Z = n("CustomTemplateBase")
+var ieBKT = n("CustomTemplateResponse")
+var iyabk = n("DatasetArn")
+var ilG1J = n("DatasetArtifacts")
+var iXOiF = n("DatasetConfig")
+var iHv08 = n("DatasetId")
+var iTdsX = n("DatasetStatus")
+var i5Xbx = n("DatasetSummary")
+var imsRr = n("DatasetSummaryList")
+var izaRl = n("DatasetType")
+var i6NtM = n("DomainArn")
+var i3z67 = n("DomainId")
+var ivlIr = n("DomainName")
+var i1DPe = n("DomainStatus")
+var iz8lN = n("DomainSummary")
+var ivdM4 = n("DomainSummaryList")
+var iCXBh = n("EncounterContext")
+var iXkhR = n("EncounterType")
+var iqmJe = n("EncryptionContext")
+var ig8Uk = n("EncryptionType")
+var iuPT3 = n("ErrorMessage")
+var iPKIV = n("FeedbackArtifactType")
+var iqUrr = n("FeedbackComments")
+var i0fLH = n("FHIRServer")
+var ieXvk = n("IdempotencyToken")
+var ib6mr = n("InputDataConfig")
+var iO8r9 = n("InsightsContext")
+var ialsI = n("InsightsOutput")
+var iGl5y = n("InsightsType")
+var iw1MU = n("InternalServerException")
+var iEBX0 = n("JobArn")
+var i00Ac = n("JobId")
+var iuDlJ = n("JobStatus")
+var iNyb9 = n("KmsKeyArn")
+var izSPa = n("ManagedNoteTemplate")
+var isnB9 = n("ManagedTemplate")
+var ip4JD = n("ManagedTemplateResponse")
+var i5egw = n("MedicalCodeGenerationResult")
+var iJf25 = n("MedicalCodeGenerationSettings")
+var iLKo7 = n("MedicalCodeGenerationSettingsResponse")
+var ixApS = n("MedicalCodesEncounterContext")
+var iSPTs = n("MedicalCodesPatientContext")
+var ie8xd = n("MedicalCodingContext")
+var i8O86 = n("MedicalCodingDatasetArtifacts")
+var iRqjS = n("MedicalCodingDatasetConfig")
+var iKEoK = n("MedicalCodingJobArn")
+var iQIDP = n("MedicalCodingOutput")
+var i1wuZ = n("MedicalCodingOutputDataConfig")
+var iXISZ = n("MedicalScribeAudioEvent")
+var iPIhV = n("MedicalScribeBinaryAudioEvent")
+var iayN8 = n("MedicalScribeChannelDefinition")
+var irMhG = n("MedicalScribeChannelDefinitions")
+var ik4N5 = n("MedicalScribeChannelId")
+var iupFU = n("MedicalScribeChecklistEvent")
+var ilgyX = n("MedicalScribeConfigurationEvent")
+var iX1YM = n("MedicalScribeInputStream")
+var iLns2 = n("MedicalScribeLanguageCode")
+var ioyzm = n("MedicalScribeListeningSessionDetails")
+var ibXtO = n("MedicalScribeMediaEncoding")
+var ibrEC = n("MedicalScribeMediaSampleRateHertz")
+var iHOjw = n("MedicalScribeOutputStream")
+var iRxKX = n("MedicalScribeParticipantRole")
+var icxFa = n("MedicalScribePeriodontalChartEvent")
+var iTx9m = n("MedicalScribePostStreamActionSettings")
+var iEMLQ = n("MedicalScribePostStreamActionSettingsResponse")
+var iJNyt = n("MedicalScribePostStreamActionsResult")
+var i1Zc6 = n("MedicalScribeSessionControlEvent")
+var i8DnB = n("MedicalScribeSessionControlEventType")
+var iQb7Q = n("MedicalScribeStreamStatus")
+var iTO87 = n("MedicalScribeTranscriptEvent")
+var isPzn = n("MedicalScribeTranscriptSegment")
+var i5PaG = n("NonEmptyString")
+var iifau = n("NonNullBoolean")
+var i6Bpi = n("NoteTemplateSettings")
+var iqTi4 = n("NoteTemplateSettingsResponse")
+var isBLF = n("OutputDataConfig")
+var iEY4s = n("PatientInsightsEncounterContext")
+var ipePN = n("PatientInsightsPatientContext")
+var ipgPQ = n("PatientStatus")
+var izwva = n("PeriodontalGrade")
+var iQIig = n("PeriodontalProbingDepthMillimeters")
+var iguhW = n("PeriodontalRecessionMillimeters")
+var i4wyX = n("PeriodontalReview")
+var i7zPa = n("PeriodontalReviewList")
+var iTeWu = n("PeriodontalReviewReason")
+var iP6ay = n("PeriodontalSite")
+var iOOVw = n("PeriodontalSiteList")
+var iogOF = n("PeriodontalSiteName")
+var i1Jhv = n("PeriodontalSiteNameList")
+var iPlz9 = n("PeriodontalTooth")
+var iqjCU = n("PeriodontalToothList")
+var iZWLH = n("PeriodontalToothNumber")
+var i6Q55 = n("PostStreamArtifactGenerationStatus")
+var iLXEs = n("Pronouns")
+var iYrnD = n("ProviderRole")
+var iq0Uy = n("RequestId")
+var ivunP = n("ResourceNotFoundException")
+var iToTZ = n("S3Source")
+var iK47H = n("S3Sources")
+var io8vO = n("S3Uri")
+var ir5yQ = n("ScribeSessionId")
+var iawg1 = n("SensitiveIsoDateString")
+var ijOCT = n("SensitiveMarkdownString")
+var i2oqC = n("SensitiveNonEmptyString")
+var iiW46 = n("SensitiveNonNegativeInteger")
+var i8TZi = n("SensitiveSectionHeaderString")
+var i0a0b = n("ServiceQuotaExceededException")
+var itzmi = n("Sex")
+var iJrZy = n("Specialty")
+var iFgIc = n("SubscriptionArn")
+var ipZol = n("SubscriptionDescription")
+var ixs3k = n("SubscriptionId")
+var igwLe = n("SubscriptionList")
+var i0gBh = n("SubscriptionStatus")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iY7OE = n("TemplateInstructions")
+var iLzuW = n("TemplateSectionInstruction")
+var iOkKV = n("ThrottlingException")
+var i2NH3 = n("Uri")
+var i85r6 = n("UserContext")
+var iOfYK = n("ValidationException")
+var iVAmG = n("WebAppConfiguration")
+var iDKDj = n("WebAppUrl")
+var iHIrE = n("ActivateSubscriptionInput")
+var inDEo = n("ActivateSubscriptionOutput")
+var itBqa = n("CreateDatasetInput")
+var iuohy = n("CreateDatasetOutput")
+var imIgO = n("CreateDomainInput")
+var iOC6Z = n("CreateDomainOutput")
+var i4fPe = n("CreateSubscriptionInput")
+var ia6uL = n("CreateSubscriptionOutput")
+var iLqhr = n("DeactivateSubscriptionInput")
+var iJ0vP = n("DeactivateSubscriptionOutput")
+var ii8hW = n("DeleteDatasetInput")
+var iha8P = n("DeleteDatasetOutput")
+var i7eWG = n("DeleteDomainInput")
+var idKfW = n("DeleteDomainOutput")
+var i8K1v = n("GetDatasetInput")
+var i87w6 = n("GetDatasetOutput")
+var iwhsG = n("GetDomainInput")
+var ia9lg = n("GetDomainOutput")
+var iGHPb = n("GetMedicalCodingJobRequest")
+var iqxZA = n("GetMedicalCodingJobResponse")
+var i2Bfp = n("GetMedicalScribeListeningSessionInput")
+var iK1v9 = n("GetMedicalScribeListeningSessionOutput")
+var iBgdR = n("GetPatientInsightsJobRequest")
+var igtbt = n("GetPatientInsightsJobResponse")
+var iSKxc = n("GetSubscriptionInput")
+var ij8av = n("GetSubscriptionOutput")
+var iWj2g = n("ListDatasetsInput")
+var ijvxV = n("ListDatasetsOutput")
+var iD0Yz = n("ListDomainsInput")
+var iFetr = n("ListDomainsOutput")
+var iUwPq = n("ListSubscriptionsInput")
+var ibSWO = n("ListSubscriptionsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var i4RTX = n("StartMedicalCodingJobRequest")
+var i570l = n("StartMedicalCodingJobResponse")
+var iPAGT = n("StartMedicalScribeListeningSessionInput")
+var iYCGQ = n("StartMedicalScribeListeningSessionOutput")
+var iz3Mx = n("StartPatientInsightsJobRequest")
+var iTYi6 = n("StartPatientInsightsJobResponse")
+var i9WMO = n("SubmitFeedbackRequest")
+var i8Xm2 = n("SubmitFeedbackResponse")
+var iC116 = n("TagResourceInput")
+var isgWv = n("UntagResourceInput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+var pLong = p("Long")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/domains/{domainId}/subscriptions/{subscriptionId}/activate",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/datasets",
-	Code: 201}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domain",
+	URI:  "/domains/{domainId}/datasets",
 	Code: 201}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/subscriptions",
+	URI:  "/domain",
 	Code: 201}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/subscriptions",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/domains/{domainId}/subscriptions/{subscriptionId}/deactivate",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/domains/{domainId}/datasets/{datasetId}",
 	Code: 202}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/domain/{domainId}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/domains/{domainId}/datasets/{datasetId}",
 	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/domain/{domainId}",
+	URI:  "/domains/{domainId}/datasets/{datasetId}",
 	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/domain/{domainId}/medical-coding-job/{jobId}",
+	URI:  "/domain/{domainId}",
 	Code: 200}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/medical-scribe-stream/domain/{domainId}/subscription/{subscriptionId}/session/{sessionId}",
+	URI:  "/domain/{domainId}/medical-coding-job/{jobId}",
 	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/domain/{domainId}/patient-insights-job/{jobId}",
+	URI:  "/medical-scribe-stream/domain/{domainId}/subscription/{subscriptionId}/session/{sessionId}",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/domains/{domainId}/subscriptions/{subscriptionId}",
+	URI:  "/domain/{domainId}/patient-insights-job/{jobId}",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/domains/{domainId}/datasets",
+	URI:  "/domains/{domainId}/subscriptions/{subscriptionId}",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/domain",
+	URI:  "/domains/{domainId}/datasets",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/domains/{domainId}/subscriptions",
+	URI:  "/domain",
 	Code: 200}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
+	URI:  "/domains/{domainId}/subscriptions",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domain/{domainId}/medical-coding-job",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/medical-scribe-stream/",
+	URI:  "/domain/{domainId}/medical-coding-job",
 	Code: 200}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domain/{domainId}/patient-insights-job",
+	URI:  "/medical-scribe-stream/",
 	Code: 200}}, DirectMask: 0x2}
 var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domain/{domainId}/patient-insights-job",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/domain/{domainId}/feedback",
 	Code: 202}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.EventPayload{}}, DirectMask: 0x100000}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-session-id"}}, DirectMask: 0x80}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-domain-id"}}, DirectMask: 0x80}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-subscription-id"}}, DirectMask: 0x80}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-language-code"}}, DirectMask: 0x80}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-sample-rate"}}, DirectMask: 0x80}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-media-encoding"}}, DirectMask: 0x80}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-request-id"}}, DirectMask: 0x80}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.EventPayload{}}, DirectMask: 0x100000}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-session-id"}}, DirectMask: 0x80}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-domain-id"}}, DirectMask: 0x80}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-subscription-id"}}, DirectMask: 0x80}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-language-code"}}, DirectMask: 0x80}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-sample-rate"}}, DirectMask: 0x80}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-medscribe-media-encoding"}}, DirectMask: 0x80}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-request-id"}}, DirectMask: 0x80}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mArtifactDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sArtifactDetails_outputLocation, &sArtifactDetails_status, &sArtifactDetails_failureReason}}
-var mChecklist = smithy.SchemaMembers{List: []*smithy.Schema{&sChecklist_checklistId, &sChecklist_items}}
-var mChecklistItem = smithy.SchemaMembers{List: []*smithy.Schema{&sChecklistItem_itemKey, &sChecklistItem_status}}
-var m_ChecklistItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChecklistItemList_member}}
-var mChecklistItemStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sChecklistItemStatus_DISCUSSED, &sChecklistItemStatus_PARTIALLY_DISCUSSED, &sChecklistItemStatus_NOT_DISCUSSED}}
-var m_ChecklistList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChecklistList_member}}
-var mClinicalNoteGenerationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sClinicalNoteGenerationResult_noteResult, &sClinicalNoteGenerationResult_transcriptResult, &sClinicalNoteGenerationResult_afterVisitSummaryResult}}
-var mClinicalNoteGenerationSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sClinicalNoteGenerationSettings_noteTemplateSettings}}
-var mClinicalNoteGenerationSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sClinicalNoteGenerationSettingsResponse_noteTemplateSettings}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mCreateWebAppConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebAppConfiguration_ehrRole, &sCreateWebAppConfiguration_idcInstanceId, &sCreateWebAppConfiguration_idcRegion}}
-var mCustomTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomTemplate_templateType, &sCustomTemplate_templateInstructions}}
-var mCustomTemplateBase = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomTemplateBase_HISTORY_AND_PHYSICAL, &sCustomTemplateBase_GIRPP, &sCustomTemplateBase_DAP, &sCustomTemplateBase_SIRP, &sCustomTemplateBase_BIRP, &sCustomTemplateBase_BEHAVIORAL_SOAP}}
-var mCustomTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomTemplateResponse_templateType}}
-var mDatasetArtifacts = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetArtifacts_medicalCoding}}
-var mDatasetConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetConfig_medicalCoding}}
-var mDatasetStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetStatus_CREATING, &sDatasetStatus_ACTIVE, &sDatasetStatus_CREATE_FAILED, &sDatasetStatus_DELETING, &sDatasetStatus_DELETE_FAILED, &sDatasetStatus_DELETED}}
-var mDatasetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetSummary_arn, &sDatasetSummary_datasetId, &sDatasetSummary_name, &sDatasetSummary_type, &sDatasetSummary_status, &sDatasetSummary_statusDetails, &sDatasetSummary_createdAt, &sDatasetSummary_updatedAt}}
-var m_DatasetSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatasetSummaryList_member}}
-var mDatasetType = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetType_MEDICAL_CODING}}
-var mDomainStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainStatus_ACTIVE, &sDomainStatus_DELETING, &sDomainStatus_DELETED}}
-var mDomainSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainSummary_domainId, &sDomainSummary_arn, &sDomainSummary_name, &sDomainSummary_status, &sDomainSummary_createdAt}}
-var m_DomainSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainSummaryList_member}}
-var mEncounterContext = smithy.SchemaMembers{List: []*smithy.Schema{&sEncounterContext_unstructuredContext, &sEncounterContext_medicalCodingContext}}
-var mEncounterType = smithy.SchemaMembers{List: []*smithy.Schema{&sEncounterType_TELEHEALTH, &sEncounterType_IN_PERSON}}
-var mEncryptionContext = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionContext_encryptionType, &sEncryptionContext_kmsKeyArn}}
-var mEncryptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionType_AWS_OWNED_KEY, &sEncryptionType_CUSTOMER_MANAGED_KEY}}
-var mFeedbackArtifactType = smithy.SchemaMembers{List: []*smithy.Schema{&sFeedbackArtifactType_CLINICAL_DOC, &sFeedbackArtifactType_MEDICAL_CODES}}
-var mFHIRServer = smithy.SchemaMembers{List: []*smithy.Schema{&sFHIRServer_fhirEndpoint, &sFHIRServer_oauthToken}}
-var mInputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sInputDataConfig_fhirServer, &sInputDataConfig_s3Sources}}
-var mInsightsContext = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightsContext_insightsType}}
-var mInsightsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightsOutput_uri}}
-var mInsightsType = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightsType_PRE_VISIT}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStatus_SUBMITTED, &sJobStatus_IN_PROGRESS, &sJobStatus_FAILED, &sJobStatus_SUCCEEDED}}
-var mManagedNoteTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedNoteTemplate_HISTORY_AND_PHYSICAL, &sManagedNoteTemplate_GIRPP, &sManagedNoteTemplate_DAP, &sManagedNoteTemplate_SIRP, &sManagedNoteTemplate_BIRP, &sManagedNoteTemplate_BEHAVIORAL_SOAP, &sManagedNoteTemplate_PHYSICAL_SOAP}}
-var mManagedTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedTemplate_templateType}}
-var mManagedTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedTemplateResponse_templateType}}
-var mMedicalCodeGenerationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalCodeGenerationResult_medicalCodesResult, &sMedicalCodeGenerationResult_jobId}}
-var mMedicalCodeGenerationSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalCodeGenerationSettings_enabled}}
-var mMedicalCodeGenerationSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalCodeGenerationSettingsResponse_enabled}}
-var mMedicalCodesEncounterContext = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalCodesEncounterContext_encounterType, &sMedicalCodesEncounterContext_encounterReason, &sMedicalCodesEncounterContext_afterHours, &sMedicalCodesEncounterContext_encounterDate, &sMedicalCodesEncounterContext_encounterDurationMinutes}}
-var mMedicalCodesPatientContext = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalCodesPatientContext_sex, &sMedicalCodesPatientContext_status, &sMedicalCodesPatientContext_dateOfBirth, &sMedicalCodesPatientContext_insurance}}
-var mMedicalCodingContext = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalCodingContext_sex, &sMedicalCodingContext_status, &sMedicalCodingContext_dateOfBirth, &sMedicalCodingContext_encounterType, &sMedicalCodingContext_encounterReason, &sMedicalCodingContext_afterHours, &sMedicalCodingContext_encounterDate}}
-var mMedicalCodingDatasetArtifacts = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalCodingDatasetArtifacts_evaluationS3Uri}}
-var mMedicalCodingDatasetConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalCodingDatasetConfig_s3InputPath, &sMedicalCodingDatasetConfig_s3OutputPath}}
-var mMedicalCodingOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalCodingOutput_uri}}
-var mMedicalCodingOutputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalCodingOutputDataConfig_s3OutputPath}}
-var mMedicalScribeAudioEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeAudioEvent_audioChunk}}
-var mMedicalScribeBinaryAudioEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeBinaryAudioEvent_audioChunk}}
-var mMedicalScribeChannelDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeChannelDefinition_channelId, &sMedicalScribeChannelDefinition_participantRole}}
-var m_MedicalScribeChannelDefinitions = smithy.SchemaMembers{List: []*smithy.Schema{&s_MedicalScribeChannelDefinitions_member}}
-var mMedicalScribeChecklistEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeChecklistEvent_snapshotVersion, &sMedicalScribeChecklistEvent_checklists}}
-var mMedicalScribeConfigurationEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeConfigurationEvent_postStreamActionSettings, &sMedicalScribeConfigurationEvent_channelDefinitions, &sMedicalScribeConfigurationEvent_encounterContext}}
-var mMedicalScribeInputStream = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeInputStream_audioEvent, &sMedicalScribeInputStream_binaryAudioEvent, &sMedicalScribeInputStream_sessionControlEvent, &sMedicalScribeInputStream_configurationEvent}}
-var mMedicalScribeLanguageCode = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeLanguageCode_EN_US, &sMedicalScribeLanguageCode_MULTI}}
-var mMedicalScribeListeningSessionDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeListeningSessionDetails_sessionId, &sMedicalScribeListeningSessionDetails_domainId, &sMedicalScribeListeningSessionDetails_subscriptionId, &sMedicalScribeListeningSessionDetails_languageCode, &sMedicalScribeListeningSessionDetails_mediaSampleRateHertz, &sMedicalScribeListeningSessionDetails_mediaEncoding, &sMedicalScribeListeningSessionDetails_channelDefinitions, &sMedicalScribeListeningSessionDetails_postStreamActionSettings, &sMedicalScribeListeningSessionDetails_postStreamActionResult, &sMedicalScribeListeningSessionDetails_encounterContextProvided, &sMedicalScribeListeningSessionDetails_medicalCodingContextProvided, &sMedicalScribeListeningSessionDetails_streamStatus, &sMedicalScribeListeningSessionDetails_streamCreationTime, &sMedicalScribeListeningSessionDetails_streamEndTime}, Hash: &hMedicalScribeListeningSessionDetails}
-var mMedicalScribeMediaEncoding = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeMediaEncoding_PCM, &sMedicalScribeMediaEncoding_FLAC}}
-var mMedicalScribeOutputStream = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeOutputStream_transcriptEvent, &sMedicalScribeOutputStream_internalFailureException, &sMedicalScribeOutputStream_validationException, &sMedicalScribeOutputStream_periodontalChartEvent, &sMedicalScribeOutputStream_checklistEvent}}
-var mMedicalScribeParticipantRole = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeParticipantRole_PATIENT, &sMedicalScribeParticipantRole_CLINICIAN}}
-var mMedicalScribePeriodontalChartEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribePeriodontalChartEvent_snapshotVersion, &sMedicalScribePeriodontalChartEvent_teeth, &sMedicalScribePeriodontalChartEvent_reviewItems}}
-var mMedicalScribePostStreamActionSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribePostStreamActionSettings_outputS3Uri, &sMedicalScribePostStreamActionSettings_clinicalNoteGenerationSettings, &sMedicalScribePostStreamActionSettings_medicalCodeGenerationSettings}}
-var mMedicalScribePostStreamActionSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribePostStreamActionSettingsResponse_outputS3Uri, &sMedicalScribePostStreamActionSettingsResponse_clinicalNoteGenerationSettings, &sMedicalScribePostStreamActionSettingsResponse_medicalCodeGenerationSettings}}
-var mMedicalScribePostStreamActionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribePostStreamActionsResult_clinicalNoteGenerationResult, &sMedicalScribePostStreamActionsResult_medicalCodeGenerationResult}}
-var mMedicalScribeSessionControlEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeSessionControlEvent_type}}
-var mMedicalScribeSessionControlEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeSessionControlEventType_END_OF_SESSION}}
-var mMedicalScribeStreamStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeStreamStatus_IN_PROGRESS, &sMedicalScribeStreamStatus_PAUSED, &sMedicalScribeStreamStatus_FAILED, &sMedicalScribeStreamStatus_COMPLETED}}
-var mMedicalScribeTranscriptEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeTranscriptEvent_transcriptSegment}}
-var mMedicalScribeTranscriptSegment = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeTranscriptSegment_segmentId, &sMedicalScribeTranscriptSegment_audioBeginOffset, &sMedicalScribeTranscriptSegment_audioEndOffset, &sMedicalScribeTranscriptSegment_isPartial, &sMedicalScribeTranscriptSegment_channelId, &sMedicalScribeTranscriptSegment_content}}
-var mNoteTemplateSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sNoteTemplateSettings_managedTemplate, &sNoteTemplateSettings_customTemplate}}
-var mNoteTemplateSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sNoteTemplateSettingsResponse_managedTemplate, &sNoteTemplateSettingsResponse_customTemplate}}
-var mOutputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputDataConfig_s3OutputPath}}
-var mPatientInsightsEncounterContext = smithy.SchemaMembers{List: []*smithy.Schema{&sPatientInsightsEncounterContext_encounterReason}}
-var mPatientInsightsPatientContext = smithy.SchemaMembers{List: []*smithy.Schema{&sPatientInsightsPatientContext_patientId, &sPatientInsightsPatientContext_dateOfBirth, &sPatientInsightsPatientContext_pronouns}}
-var mPatientStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPatientStatus_NEW, &sPatientStatus_ESTABLISHED}}
-var mPeriodontalReview = smithy.SchemaMembers{List: []*smithy.Schema{&sPeriodontalReview_reason, &sPeriodontalReview_toothNumber, &sPeriodontalReview_sites}}
-var m_PeriodontalReviewList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PeriodontalReviewList_member}}
-var mPeriodontalReviewReason = smithy.SchemaMembers{List: []*smithy.Schema{&sPeriodontalReviewReason_SITE_NOT_CHARTED, &sPeriodontalReviewReason_VALUE_NOT_CHARTED, &sPeriodontalReviewReason_READING_COUNT_MISMATCH, &sPeriodontalReviewReason_LINE_UNCLEAR, &sPeriodontalReviewReason_TOOTH_UNCLEAR, &sPeriodontalReviewReason_MISSING_TOOTH_CONFLICT, &sPeriodontalReviewReason_MEASUREMENT_NOT_CHARTED, &sPeriodontalReviewReason_SESSION_ISSUE}}
-var mPeriodontalSite = smithy.SchemaMembers{List: []*smithy.Schema{&sPeriodontalSite_site, &sPeriodontalSite_probingDepth, &sPeriodontalSite_recession, &sPeriodontalSite_bleeding, &sPeriodontalSite_suppuration}}
-var m_PeriodontalSiteList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PeriodontalSiteList_member}}
-var mPeriodontalSiteName = smithy.SchemaMembers{List: []*smithy.Schema{&sPeriodontalSiteName_DISTOBUCCAL, &sPeriodontalSiteName_BUCCAL, &sPeriodontalSiteName_MESIOBUCCAL, &sPeriodontalSiteName_DISTOLINGUAL, &sPeriodontalSiteName_LINGUAL, &sPeriodontalSiteName_MESIOLINGUAL}}
-var m_PeriodontalSiteNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PeriodontalSiteNameList_member}}
-var mPeriodontalTooth = smithy.SchemaMembers{List: []*smithy.Schema{&sPeriodontalTooth_toothNumber, &sPeriodontalTooth_missing, &sPeriodontalTooth_mobility, &sPeriodontalTooth_furcation, &sPeriodontalTooth_sites}}
-var m_PeriodontalToothList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PeriodontalToothList_member}}
-var mPostStreamArtifactGenerationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPostStreamArtifactGenerationStatus_IN_PROGRESS, &sPostStreamArtifactGenerationStatus_FAILED, &sPostStreamArtifactGenerationStatus_COMPLETED, &sPostStreamArtifactGenerationStatus_PENDING, &sPostStreamArtifactGenerationStatus_SKIPPED}}
-var mPronouns = smithy.SchemaMembers{List: []*smithy.Schema{&sPronouns_HE_HIM, &sPronouns_SHE_HER, &sPronouns_THEY_THEM}}
-var mProviderRole = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderRole_CLINICIAN}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mS3Source = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Source_uri}}
-var m_S3Sources = smithy.SchemaMembers{List: []*smithy.Schema{&s_S3Sources_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mSex = smithy.SchemaMembers{List: []*smithy.Schema{&sSex_MALE, &sSex_FEMALE, &sSex_NON_BINARY, &sSex_UNKNOWN}}
-var mSpecialty = smithy.SchemaMembers{List: []*smithy.Schema{&sSpecialty_PRIMARY_CARE}}
-var mSubscriptionDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionDescription_domainId, &sSubscriptionDescription_subscriptionId, &sSubscriptionDescription_arn, &sSubscriptionDescription_status, &sSubscriptionDescription_createdAt, &sSubscriptionDescription_lastUpdatedAt, &sSubscriptionDescription_activatedAt, &sSubscriptionDescription_deactivatedAt}}
-var m_SubscriptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionList_member}}
-var mSubscriptionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionStatus_ACTIVE, &sSubscriptionStatus_INACTIVE, &sSubscriptionStatus_DELETED}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var m_TemplateInstructions = smithy.SchemaMembers{List: []*smithy.Schema{&s_TemplateInstructions_member}}
-var mTemplateSectionInstruction = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateSectionInstruction_sectionHeader, &sTemplateSectionInstruction_sectionInstruction}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUserContext = smithy.SchemaMembers{List: []*smithy.Schema{&sUserContext_role, &sUserContext_userId, &sUserContext_specialty}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mWebAppConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sWebAppConfiguration_ehrRole, &sWebAppConfiguration_idcApplicationId, &sWebAppConfiguration_idcRegion}}
-var mActivateSubscriptionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sActivateSubscriptionInput_domainId, &sActivateSubscriptionInput_subscriptionId}}
-var mActivateSubscriptionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sActivateSubscriptionOutput_subscription}}
-var mCreateDatasetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetInput_domainId, &sCreateDatasetInput_name, &sCreateDatasetInput_config, &sCreateDatasetInput_clientToken}}
-var mCreateDatasetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetOutput_arn, &sCreateDatasetOutput_datasetId, &sCreateDatasetOutput_type, &sCreateDatasetOutput_status, &sCreateDatasetOutput_createdAt}}
-var mCreateDomainInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDomainInput_name, &sCreateDomainInput_kmsKeyArn, &sCreateDomainInput_webAppSetupConfiguration, &sCreateDomainInput_tags}}
-var mCreateDomainOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDomainOutput_domainId, &sCreateDomainOutput_arn, &sCreateDomainOutput_name, &sCreateDomainOutput_kmsKeyArn, &sCreateDomainOutput_encryptionContext, &sCreateDomainOutput_status, &sCreateDomainOutput_webAppUrl, &sCreateDomainOutput_webAppConfiguration, &sCreateDomainOutput_createdAt}, Hash: &hCreateDomainOutput}
-var mCreateSubscriptionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSubscriptionInput_domainId}}
-var mCreateSubscriptionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSubscriptionOutput_domainId, &sCreateSubscriptionOutput_subscriptionId, &sCreateSubscriptionOutput_arn, &sCreateSubscriptionOutput_status, &sCreateSubscriptionOutput_createdAt, &sCreateSubscriptionOutput_lastUpdatedAt, &sCreateSubscriptionOutput_activatedAt, &sCreateSubscriptionOutput_deactivatedAt}}
-var mDeactivateSubscriptionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeactivateSubscriptionInput_domainId, &sDeactivateSubscriptionInput_subscriptionId}}
-var mDeactivateSubscriptionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeactivateSubscriptionOutput_subscription}}
-var mDeleteDatasetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDatasetInput_domainId, &sDeleteDatasetInput_datasetId}}
-var mDeleteDatasetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDatasetOutput_arn, &sDeleteDatasetOutput_datasetId, &sDeleteDatasetOutput_status}}
-var mDeleteDomainInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainInput_domainId}}
-var mDeleteDomainOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainOutput_domainId, &sDeleteDomainOutput_arn, &sDeleteDomainOutput_status}}
-var mGetDatasetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDatasetInput_domainId, &sGetDatasetInput_datasetId}}
-var mGetDatasetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDatasetOutput_arn, &sGetDatasetOutput_datasetId, &sGetDatasetOutput_name, &sGetDatasetOutput_type, &sGetDatasetOutput_config, &sGetDatasetOutput_status, &sGetDatasetOutput_statusDetails, &sGetDatasetOutput_artifacts, &sGetDatasetOutput_createdAt, &sGetDatasetOutput_updatedAt}, Hash: &hGetDatasetOutput}
-var mGetDomainInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainInput_domainId}}
-var mGetDomainOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainOutput_domainId, &sGetDomainOutput_arn, &sGetDomainOutput_name, &sGetDomainOutput_kmsKeyArn, &sGetDomainOutput_encryptionContext, &sGetDomainOutput_status, &sGetDomainOutput_webAppUrl, &sGetDomainOutput_webAppConfiguration, &sGetDomainOutput_createdAt, &sGetDomainOutput_tags}, Hash: &hGetDomainOutput}
-var mGetMedicalCodingJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMedicalCodingJobRequest_domainId, &sGetMedicalCodingJobRequest_jobId}}
-var mGetMedicalCodingJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMedicalCodingJobResponse_jobId, &sGetMedicalCodingJobResponse_jobArn, &sGetMedicalCodingJobResponse_jobStatus, &sGetMedicalCodingJobResponse_creationTime, &sGetMedicalCodingJobResponse_updatedTime, &sGetMedicalCodingJobResponse_text, &sGetMedicalCodingJobResponse_patientContext, &sGetMedicalCodingJobResponse_encounterContext, &sGetMedicalCodingJobResponse_outputDataConfig, &sGetMedicalCodingJobResponse_datasetId, &sGetMedicalCodingJobResponse_medicalCodingOutput, &sGetMedicalCodingJobResponse_statusDetails}, Hash: &hGetMedicalCodingJobResponse}
-var mGetMedicalScribeListeningSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMedicalScribeListeningSessionInput_sessionId, &sGetMedicalScribeListeningSessionInput_domainId, &sGetMedicalScribeListeningSessionInput_subscriptionId}}
-var mGetMedicalScribeListeningSessionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMedicalScribeListeningSessionOutput_medicalScribeListeningSessionDetails}}
-var mGetPatientInsightsJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPatientInsightsJobRequest_domainId, &sGetPatientInsightsJobRequest_jobId}}
-var mGetPatientInsightsJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPatientInsightsJobResponse_jobId, &sGetPatientInsightsJobResponse_jobArn, &sGetPatientInsightsJobResponse_jobStatus, &sGetPatientInsightsJobResponse_creationTime, &sGetPatientInsightsJobResponse_updatedTime, &sGetPatientInsightsJobResponse_insightsOutput, &sGetPatientInsightsJobResponse_statusDetails, &sGetPatientInsightsJobResponse_patientContext, &sGetPatientInsightsJobResponse_insightsContext, &sGetPatientInsightsJobResponse_encounterContext, &sGetPatientInsightsJobResponse_userContext, &sGetPatientInsightsJobResponse_inputDataConfig, &sGetPatientInsightsJobResponse_outputDataConfig}, Hash: &hGetPatientInsightsJobResponse}
-var mGetSubscriptionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriptionInput_domainId, &sGetSubscriptionInput_subscriptionId}}
-var mGetSubscriptionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriptionOutput_subscription}}
-var mListDatasetsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetsInput_domainId, &sListDatasetsInput_type, &sListDatasetsInput_nextToken, &sListDatasetsInput_maxResults}}
-var mListDatasetsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetsOutput_items, &sListDatasetsOutput_nextToken}}
-var mListDomainsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainsInput_status, &sListDomainsInput_maxResults, &sListDomainsInput_nextToken}}
-var mListDomainsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainsOutput_domains, &sListDomainsOutput_nextToken}}
-var mListSubscriptionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscriptionsInput_domainId, &sListSubscriptionsInput_maxResults, &sListSubscriptionsInput_nextToken}}
-var mListSubscriptionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscriptionsOutput_subscriptions, &sListSubscriptionsOutput_nextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mStartMedicalCodingJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMedicalCodingJobRequest_domainId, &sStartMedicalCodingJobRequest_text, &sStartMedicalCodingJobRequest_patientContext, &sStartMedicalCodingJobRequest_encounterContext, &sStartMedicalCodingJobRequest_outputDataConfig, &sStartMedicalCodingJobRequest_datasetId, &sStartMedicalCodingJobRequest_clientToken}}
-var mStartMedicalCodingJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMedicalCodingJobResponse_jobArn, &sStartMedicalCodingJobResponse_jobId, &sStartMedicalCodingJobResponse_creationTime}}
-var mStartMedicalScribeListeningSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMedicalScribeListeningSessionInput_sessionId, &sStartMedicalScribeListeningSessionInput_domainId, &sStartMedicalScribeListeningSessionInput_subscriptionId, &sStartMedicalScribeListeningSessionInput_languageCode, &sStartMedicalScribeListeningSessionInput_mediaSampleRateHertz, &sStartMedicalScribeListeningSessionInput_mediaEncoding, &sStartMedicalScribeListeningSessionInput_inputStream}}
-var mStartMedicalScribeListeningSessionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMedicalScribeListeningSessionOutput_sessionId, &sStartMedicalScribeListeningSessionOutput_domainId, &sStartMedicalScribeListeningSessionOutput_subscriptionId, &sStartMedicalScribeListeningSessionOutput_requestId, &sStartMedicalScribeListeningSessionOutput_languageCode, &sStartMedicalScribeListeningSessionOutput_mediaSampleRateHertz, &sStartMedicalScribeListeningSessionOutput_mediaEncoding, &sStartMedicalScribeListeningSessionOutput_responseStream}}
-var mStartPatientInsightsJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartPatientInsightsJobRequest_domainId, &sStartPatientInsightsJobRequest_patientContext, &sStartPatientInsightsJobRequest_insightsContext, &sStartPatientInsightsJobRequest_encounterContext, &sStartPatientInsightsJobRequest_userContext, &sStartPatientInsightsJobRequest_inputDataConfig, &sStartPatientInsightsJobRequest_outputDataConfig, &sStartPatientInsightsJobRequest_clientToken}}
-var mStartPatientInsightsJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartPatientInsightsJobResponse_jobArn, &sStartPatientInsightsJobResponse_jobId, &sStartPatientInsightsJobResponse_creationTime}}
-var mSubmitFeedbackRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSubmitFeedbackRequest_domainId, &sSubmitFeedbackRequest_artifactSourceId, &sSubmitFeedbackRequest_subscriptionId, &sSubmitFeedbackRequest_artifactType, &sSubmitFeedbackRequest_signedArtifactS3Uri, &sSubmitFeedbackRequest_generatedArtifactS3Uri, &sSubmitFeedbackRequest_comments, &sSubmitFeedbackRequest_clientToken}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
+var mrhKV = l(&seVOu)
+var moKX1 = l(&sB1HF, &stC3i, &sb9Lc)
+var mUMXD = l(&sBZuk, &sHd8u)
+var msAuO = l(&sKISf, &sIhYL)
+var mwnyW = l(&sNZO3)
+var mY6N9 = l(&s7gac, &svqi0, &sUaQE)
+var m0g2L = l(&sdMSw)
+var m0BVD = l(&s0R8A, &sYIfN, &sjLzL)
+var mjcVN = l(&sb5G4)
+var mHgdr = l(&seSjL)
+var mrXRE = l(&sXdI4)
+var mrsiA = l(&sumv1, &sNxON, &sZZTa)
+var mTS8t = l(&sjAV2, &sQqbG)
+var mON6Z = l(&sjSN1, &sKTXS, &s1lLQ, &smics, &s21oG, &swfiD)
+var meBKT = l(&sOY94)
+var mlG1J = l(&srXJS)
+var mXOiF = l(&srTMB)
+var mTdsX = l(&sMwUp, &sfXa3, &sJRJz, &sd0Wj, &sVRGj, &sstOj)
+var m5Xbx = l(&s1P4j, &sk7rU, &sMxcX, &s8jxK, &sbeFl, &ss359, &sQk6p, &scPL3)
+var mmsRr = l(&sy5tL)
+var mzaRl = l(&suiom)
+var m1DPe = l(&sFWyJ, &swrqY, &sNm8v)
+var mz8lN = l(&sXGBK, &sI0bE, &saHuf, &spaDb, &snC1E)
+var mvdM4 = l(&sHBL2)
+var mCXBh = l(&sxRm4, &sh95k)
+var mXkhR = l(&sRByu, &sIIcW)
+var mqmJe = l(&sfijs, &saE9X)
+var mg8Uk = l(&szaDO, &s0tZj)
+var mPKIV = l(&sjH89, &sCGPD)
+var m0fLH = l(&s2ywd, &sq30s)
+var mb6mr = l(&sISAe, &sSnvf)
+var mO8r9 = l(&sKODY)
+var malsI = l(&sM5ln)
+var mGl5y = l(&sDzIw)
+var mw1MU = l(&sFXmQ)
+var muDlJ = l(&suHLS, &szV1b, &sVHJ7, &sDqPS)
+var mzSPa = l(&scyMk, &sBCiO, &sH9Sw, &suBG4, &skBGQ, &spxOJ, &sUgQc)
+var msnB9 = l(&s25jN)
+var mp4JD = l(&s9kbq)
+var m5egw = l(&svJVp, &sXEfg)
+var mJf25 = l(&sovyA)
+var mLKo7 = l(&scw9K)
+var mxApS = l(&sSPO3, &sLYpj, &shHQJ, &s4Mh5, &sHUD0)
+var mSPTs = l(&sGIyr, &s30iK, &sUkNA, &s5V7y)
+var me8xd = l(&sZqsc, &sP49T, &s4pUh, &sUZZ6, &sI53N, &sGQqu, &sew4f)
+var m8O86 = l(&s1dCd)
+var mRqjS = l(&sY0b9, &sbMFV)
+var mQIDP = l(&sEXqM)
+var m1wuZ = l(&sWhJ6)
+var mXISZ = l(&s28XM)
+var mPIhV = l(&sSlk5)
+var mayN8 = l(&s3Lrm, &slgfn)
+var mrMhG = l(&swZqd)
+var mupFU = l(&sairv, &sHW2o)
+var mlgyX = l(&sElPb, &sZZ1x, &svIU1)
+var mX1YM = l(&s50U9, &sxuTD, &siB4r, &sxiWV)
+var mLns2 = l(&sNQiN, &siSpL)
+var moyzm = lh(&hoyzm, &stKKa, &sF1vs, &shPwr, &squd0, &smsMX, &sg9Pz, &sVbpD, &sFwjB, &sLskh, &sX7kA, &seTG4, &skmwO, &sjVCu, &shBum)
+var mbXtO = l(&sXOpe, &s9kCj)
+var mHOjw = l(&sKH2c, &sSE5z, &sxGqv, &si0ak, &spwOe)
+var mRxKX = l(&s73Y7, &sLSe7)
+var mcxFa = l(&s7csO, &sZHqq, &s9g6p)
+var mTx9m = l(&sCtxX, &sfDxE, &s9hm9)
+var mEMLQ = l(&sQRQl, &suhdZ, &sMFF7)
+var mJNyt = l(&s1KNp, &sUgFS)
+var m1Zc6 = l(&sCJGU)
+var m8DnB = l(&sUVOX)
+var mQb7Q = l(&sPGE4, &sWV4w, &syVMV, &spe1e)
+var mTO87 = l(&sA8Wn)
+var msPzn = l(&slXAQ, &se8a9, &sqTVm, &srYHh, &szJbj, &sKGDg)
+var m6Bpi = l(&sVTga, &sDJJl)
+var mqTi4 = l(&syYyY, &srgUk)
+var msBLF = l(&sRlow)
+var mEY4s = l(&sW49P)
+var mpePN = l(&s5NfD, &seWJa, &sD3eg)
+var mpgPQ = l(&s7qKW, &sbuBa)
+var m4wyX = l(&sqcv4, &s7oJQ, &sozcE)
+var m7zPa = l(&stDLr)
+var mTeWu = l(&sMxRk, &salUB, &sVdKQ, &sdzUd, &s6eKQ, &sTl4J, &sb7HG, &ssgzd)
+var mP6ay = l(&srE5A, &s3Qh0, &st7Q6, &seCEQ, &shB2w)
+var mOOVw = l(&sfEin)
+var mogOF = l(&sVvy4, &seejb, &srwgR, &s5ioL, &s6Ko8, &sNK3X)
+var m1Jhv = l(&sW9o5)
+var mPlz9 = l(&sydnG, &s02Gd, &sGCz1, &spP6P, &smKPI)
+var mqjCU = l(&saCpE)
+var m6Q55 = l(&syP6i, &sxBkg, &st7FB, &sOMAv, &s1Zm2)
+var mLXEs = l(&saesD, &sCago, &sFqbp)
+var mYrnD = l(&sz08n)
+var mvunP = l(&szfzD)
+var mToTZ = l(&suIcM)
+var mK47H = l(&sUhj1)
+var m0a0b = l(&sqpX5)
+var mtzmi = l(&sJM5w, &sUCau, &sdq5N, &sHdz6)
+var mJrZy = l(&sY2mV)
+var mpZol = l(&svhHO, &stpvt, &sPd4w, &sUkBr, &smo8r, &sC7ip, &sErSf, &sQ0PD)
+var mgwLe = l(&sNGcs)
+var m0gBh = l(&sZD3L, &sEb8r, &srVSq)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mY7OE = l(&sqwFh)
+var mLzuW = l(&sGfvS, &sb76y)
+var mOkKV = l(&sJb8b)
+var m85r6 = l(&sOR00, &saBYg, &sJbYi)
+var mOfYK = l(&sCVAt)
+var mVAmG = l(&sYrec, &sqQCb, &sS2yX)
+var mHIrE = l(&sXJqD, &sNr5n)
+var mnDEo = l(&seuC9)
+var mtBqa = l(&sTEHw, &sHNTU, &sHp20, &soYJz)
+var muohy = l(&sFUR4, &s6Uc7, &seDyJ, &sJl06, &szAsN)
+var mmIgO = l(&sxIZG, &s5i8J, &sdtKc, &sj396)
+var mOC6Z = lh(&hOC6Z, &sOXUt, &sgdZb, &siDSQ, &syOSf, &sLmal, &sQP44, &s6Gxt, &sG83L, &s2Z0M)
+var m4fPe = l(&sS4h9)
+var ma6uL = l(&sYu6E, &sqmX7, &sgiig, &sAez9, &ssblY, &sMnZk, &sE9No, &sCULU)
+var mLqhr = l(&sWfYl, &szjHg)
+var mJ0vP = l(&sZKsO)
+var mi8hW = l(&sGPbf, &sFUhy)
+var mha8P = l(&sD6Rk, &s2AZl, &s8Vmk)
+var m7eWG = l(&smcvZ)
+var mdKfW = l(&sAVd5, &sKiFA, &sX1QR)
+var m8K1v = l(&sKcuw, &sqTjp)
+var m87w6 = lh(&h87w6, &saMg8, &sow7y, &slrZA, &sdbYJ, &shew3, &sS0iS, &sY2zy, &sr7sC, &sLhxy, &sv2NF)
+var mwhsG = l(&sAusu)
+var ma9lg = lh(&ha9lg, &sS0uQ, &skqtJ, &sQJwK, &sjGu1, &sZA4i, &sj45y, &sEagS, &sUvFy, &sGrEJ, &sHh6K)
+var mGHPb = l(&sY2ff, &sRifm)
+var mqxZA = lh(&hqxZA, &soTIV, &s2yQu, &sbTD6, &szeya, &sERuA, &sHCqT, &syA6a, &szyvT, &sMKuU, &sq9PL, &sV0ZU, &szSj9)
+var m2Bfp = l(&sZPdR, &syf3i, &scAoX)
+var mK1v9 = l(&sHEtz)
+var mBgdR = l(&s1HT0, &s8v3y)
+var mgtbt = lh(&hgtbt, &sQfZA, &srU2f, &sSvYQ, &sDe8U, &skMx5, &sGpqd, &s5q9U, &svszP, &s79jI, &s0tj1, &sPcs2, &seX5L, &soAdC)
+var mSKxc = l(&sojbL, &s4Vwx)
+var mj8av = l(&stQt2)
+var mWj2g = l(&sAyQZ, &sMGSI, &sGTG4, &sIIwX)
+var mjvxV = l(&sWGjw, &sPSHw)
+var mD0Yz = l(&sD3M6, &sc3cB, &sol3C)
+var mFetr = l(&sa9HI, &srmcF)
+var mUwPq = l(&sf5FP, &sSEgv, &sADBE)
+var mbSWO = l(&sgIRi, &shNu7)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var m4RTX = l(&sf4fL, &sklUH, &srSy7, &srzgT, &sh9CG, &sTBde, &sUBJU)
+var m570l = l(&sM3hT, &spmJV, &sni7l)
+var mPAGT = l(&s9pAY, &sSJIN, &sSqdn, &spB6f, &sb13S, &s7QYl, &s7ux0)
+var mYCGQ = l(&soDTS, &stwiP, &sLm7y, &sFgMk, &swibc, &sHNeG, &s1Kn7, &s73uZ)
+var mz3Mx = l(&sBEWu, &sAQn3, &sKHX8, &s0cLQ, &s4mOg, &slbJG, &s6kAT, &sjV38)
+var mTYi6 = l(&sCzjw, &s9IOe, &sNCuO)
+var m9WMO = l(&srzHL, &sAldG, &s1lfX, &swT2N, &sCz53, &sYkgr, &sHPYT, &skhfB)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
 
-var hMedicalScribeListeningSessionDetails = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hoyzm = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	14, 3, 0, 8, 10, 7, 0, 0, 0, 12, 0, 0, 9, 11, 13, 0, 0, 0, 0, 0, 2, 0, 0, 5,
 	1, 0, 6, 0, 0, 4, 0, 0,
 }}
-var hCreateDomainOutput = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hOC6Z = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 8, 1, 0, 5, 0, 7, 0, 4, 0, 3, 9, 0, 0, 2, 0, 6, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hGetDatasetOutput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h87w6 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 3, 0, 0, 10, 0, 0, 1, 5, 6, 0, 0, 0, 9, 0, 4, 0, 0, 0, 0, 0, 7, 0, 0,
 	8, 0, 0, 0, 0, 0, 2, 0,
 }}
-var hGetDomainOutput = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var ha9lg = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 8, 1, 0, 5, 0, 7, 0, 4, 0, 3, 9, 0, 0, 2, 0, 6, 0, 0, 0, 0, 0, 10,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hGetMedicalCodingJobResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hqxZA = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 11, 12, 4, 0, 10, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 5, 1, 9, 0, 0,
 	0, 0, 7, 8, 2, 0, 3, 0,
 }}
-var hGetPatientInsightsJobResponse = smithy.MemberHash{Seed: 65, Slots: []uint16{
+var hgtbt = smithy.MemberHash{Seed: 65, Slots: []uint16{
 	6, 0, 0, 13, 0, 0, 5, 0, 3, 0, 0, 0, 12, 0, 0, 9, 0, 0, 0, 8, 1, 0, 0, 0,
 	4, 11, 10, 0, 2, 0, 7, 0,
 }}
 
-var sActivateSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateSubscription, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eActivateSubscription})
-var sCreateDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataset, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataset})
-var sCreateDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomain, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateDomain})
-var sCreateSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscription, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateSubscription})
-var sDeactivateSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateSubscription, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeactivateSubscription})
-var sDeleteDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataset, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataset})
-var sDeleteDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomain, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDomain})
-var sGetDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataset, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetDataset})
-var sGetDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomain, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetDomain})
-var sGetMedicalCodingJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalCodingJob, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetMedicalCodingJob})
-var sGetMedicalScribeListeningSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalScribeListeningSession, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetMedicalScribeListeningSession})
-var sGetPatientInsightsJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPatientInsightsJob, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetPatientInsightsJob})
-var sGetSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscription, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetSubscription})
-var sListDatasets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasets, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListDatasets})
-var sListDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomains, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListDomains})
-var sListSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptions, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListSubscriptions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartMedicalCodingJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalCodingJob, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eStartMedicalCodingJob})
-var sStartMedicalScribeListeningSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalScribeListeningSession, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eStartMedicalScribeListeningSession})
-var sStartPatientInsightsJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPatientInsightsJob, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eStartPatientInsightsJob})
-var sSubmitFeedback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmitFeedback, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eSubmitFeedback})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_ConnectHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectHealth, Type: smithy.ShapeTypeService, Ext: &e_ConnectHealth})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sArtifactDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArtifactDetails, Members: &mArtifactDetails, Type: smithy.ShapeTypeStructure, Ext: &eArtifactDetails})
-var sArtifactDetails_outputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputLocation", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eArtifactDetails_outputLocation})
-var sArtifactDetails_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPostStreamArtifactGenerationStatus, Members: &mPostStreamArtifactGenerationStatus, Type: smithy.ShapeTypeEnum, Ext: &eArtifactDetails_status})
-var sArtifactDetails_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eArtifactDetails_failureReason})
-var s_ArtifactSourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArtifactSourceId, Type: smithy.ShapeTypeString, Ext: &e_ArtifactSourceId})
-var s_AudioChunk = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AudioChunk, Type: smithy.ShapeTypeBlob, Ext: &e_AudioChunk})
-var s_AudioOffset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AudioOffset, Type: smithy.ShapeTypeDouble, Ext: &e_AudioOffset})
-var s_BoundedSafeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoundedSafeString, Type: smithy.ShapeTypeString, Ext: &e_BoundedSafeString})
-var sChecklist = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChecklist, Members: &mChecklist, Type: smithy.ShapeTypeStructure, Ext: &eChecklist})
-var sChecklist_checklistId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checklistId", ID: &i_ChecklistId, Type: smithy.ShapeTypeString, Ext: &eChecklist_checklistId})
-var sChecklist_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ChecklistItemList, Members: &m_ChecklistItemList, Type: smithy.ShapeTypeList, Ext: &eChecklist_items})
-var s_ChecklistId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChecklistId, Type: smithy.ShapeTypeString, Ext: &e_ChecklistId})
-var sChecklistItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChecklistItem, Members: &mChecklistItem, Type: smithy.ShapeTypeStructure, Ext: &eChecklistItem})
-var sChecklistItem_itemKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "itemKey", ID: &i_ChecklistItemKey, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eChecklistItem_itemKey})
-var sChecklistItem_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iChecklistItemStatus, Members: &mChecklistItemStatus, Type: smithy.ShapeTypeEnum, Ext: &eChecklistItem_status})
-var s_ChecklistItemKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChecklistItemKey, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_ChecklistItemKey})
-var s_ChecklistItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChecklistItemList, Members: &m_ChecklistItemList, Type: smithy.ShapeTypeList, Ext: &e_ChecklistItemList})
-var s_ChecklistItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChecklistItem, Members: &mChecklistItem, Type: smithy.ShapeTypeStructure, Ext: &e_ChecklistItemList_member})
-var sChecklistItemStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChecklistItemStatus, Members: &mChecklistItemStatus, Type: smithy.ShapeTypeEnum, Ext: &eChecklistItemStatus})
-var sChecklistItemStatus_DISCUSSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISCUSSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecklistItemStatus_DISCUSSED})
-var sChecklistItemStatus_PARTIALLY_DISCUSSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTIALLY_DISCUSSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecklistItemStatus_PARTIALLY_DISCUSSED})
-var sChecklistItemStatus_NOT_DISCUSSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_DISCUSSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecklistItemStatus_NOT_DISCUSSED})
-var s_ChecklistList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChecklistList, Members: &m_ChecklistList, Type: smithy.ShapeTypeList, Ext: &e_ChecklistList})
-var s_ChecklistList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChecklist, Members: &mChecklist, Type: smithy.ShapeTypeStructure, Ext: &e_ChecklistList_member})
-var sClinicalNoteGenerationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClinicalNoteGenerationResult, Members: &mClinicalNoteGenerationResult, Type: smithy.ShapeTypeStructure, Ext: &eClinicalNoteGenerationResult})
-var sClinicalNoteGenerationResult_noteResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noteResult", ID: &iArtifactDetails, Members: &mArtifactDetails, Type: smithy.ShapeTypeStructure, Ext: &eClinicalNoteGenerationResult_noteResult})
-var sClinicalNoteGenerationResult_transcriptResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transcriptResult", ID: &iArtifactDetails, Members: &mArtifactDetails, Type: smithy.ShapeTypeStructure, Ext: &eClinicalNoteGenerationResult_transcriptResult})
-var sClinicalNoteGenerationResult_afterVisitSummaryResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "afterVisitSummaryResult", ID: &iArtifactDetails, Members: &mArtifactDetails, Type: smithy.ShapeTypeStructure, Ext: &eClinicalNoteGenerationResult_afterVisitSummaryResult})
-var sClinicalNoteGenerationSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClinicalNoteGenerationSettings, Members: &mClinicalNoteGenerationSettings, Type: smithy.ShapeTypeStructure, Ext: &eClinicalNoteGenerationSettings})
-var sClinicalNoteGenerationSettings_noteTemplateSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noteTemplateSettings", ID: &iNoteTemplateSettings, Members: &mNoteTemplateSettings, Type: smithy.ShapeTypeUnion, Ext: &eClinicalNoteGenerationSettings_noteTemplateSettings})
-var sClinicalNoteGenerationSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClinicalNoteGenerationSettingsResponse, Members: &mClinicalNoteGenerationSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eClinicalNoteGenerationSettingsResponse})
-var sClinicalNoteGenerationSettingsResponse_noteTemplateSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noteTemplateSettings", ID: &iNoteTemplateSettingsResponse, Members: &mNoteTemplateSettingsResponse, Type: smithy.ShapeTypeUnion, Ext: &eClinicalNoteGenerationSettingsResponse_noteTemplateSettings})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sCreateWebAppConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebAppConfiguration, Members: &mCreateWebAppConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebAppConfiguration})
-var sCreateWebAppConfiguration_ehrRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ehrRole", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWebAppConfiguration_ehrRole})
-var sCreateWebAppConfiguration_idcInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idcInstanceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWebAppConfiguration_idcInstanceId})
-var sCreateWebAppConfiguration_idcRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idcRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWebAppConfiguration_idcRegion})
-var sCustomTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomTemplate, Members: &mCustomTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCustomTemplate})
-var sCustomTemplate_templateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateType", ID: &iCustomTemplateBase, Members: &mCustomTemplateBase, Type: smithy.ShapeTypeEnum, Ext: &eCustomTemplate_templateType})
-var sCustomTemplate_templateInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateInstructions", ID: &i_TemplateInstructions, Members: &m_TemplateInstructions, Type: smithy.ShapeTypeList, Ext: &eCustomTemplate_templateInstructions})
-var sCustomTemplateBase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomTemplateBase, Members: &mCustomTemplateBase, Type: smithy.ShapeTypeEnum, Ext: &eCustomTemplateBase})
-var sCustomTemplateBase_HISTORY_AND_PHYSICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HISTORY_AND_PHYSICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomTemplateBase_HISTORY_AND_PHYSICAL})
-var sCustomTemplateBase_GIRPP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIRPP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomTemplateBase_GIRPP})
-var sCustomTemplateBase_DAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomTemplateBase_DAP})
-var sCustomTemplateBase_SIRP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIRP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomTemplateBase_SIRP})
-var sCustomTemplateBase_BIRP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIRP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomTemplateBase_BIRP})
-var sCustomTemplateBase_BEHAVIORAL_SOAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEHAVIORAL_SOAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomTemplateBase_BEHAVIORAL_SOAP})
-var sCustomTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomTemplateResponse, Members: &mCustomTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eCustomTemplateResponse})
-var sCustomTemplateResponse_templateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateType", ID: &iCustomTemplateBase, Members: &mCustomTemplateBase, Type: smithy.ShapeTypeEnum, Ext: &eCustomTemplateResponse_templateType})
-var s_DatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &e_DatasetArn})
-var sDatasetArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetArtifacts, Members: &mDatasetArtifacts, Type: smithy.ShapeTypeUnion, Ext: &eDatasetArtifacts})
-var sDatasetArtifacts_medicalCoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "medicalCoding", ID: &iMedicalCodingDatasetArtifacts, Members: &mMedicalCodingDatasetArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eDatasetArtifacts_medicalCoding})
-var sDatasetConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetConfig, Members: &mDatasetConfig, Type: smithy.ShapeTypeUnion, Ext: &eDatasetConfig})
-var sDatasetConfig_medicalCoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "medicalCoding", ID: &iMedicalCodingDatasetConfig, Members: &mMedicalCodingDatasetConfig, Type: smithy.ShapeTypeStructure, Ext: &eDatasetConfig_medicalCoding})
-var s_DatasetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetId, Type: smithy.ShapeTypeString, Ext: &e_DatasetId})
-var sDatasetStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetStatus, Members: &mDatasetStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatasetStatus})
-var sDatasetStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetStatus_CREATING})
-var sDatasetStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetStatus_ACTIVE})
-var sDatasetStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetStatus_CREATE_FAILED})
-var sDatasetStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetStatus_DELETING})
-var sDatasetStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetStatus_DELETE_FAILED})
-var sDatasetStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetStatus_DELETED})
-var sDatasetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetSummary, Members: &mDatasetSummary, Type: smithy.ShapeTypeStructure, Ext: &eDatasetSummary})
-var sDatasetSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eDatasetSummary_arn})
-var sDatasetSummary_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_DatasetId, Type: smithy.ShapeTypeString, Ext: &eDatasetSummary_datasetId})
-var sDatasetSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BoundedSafeString, Type: smithy.ShapeTypeString, Ext: &eDatasetSummary_name})
-var sDatasetSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDatasetType, Members: &mDatasetType, Type: smithy.ShapeTypeEnum, Ext: &eDatasetSummary_type})
-var sDatasetSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDatasetStatus, Members: &mDatasetStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatasetSummary_status})
-var sDatasetSummary_statusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusDetails", ID: &i_BoundedSafeString, Type: smithy.ShapeTypeString, Ext: &eDatasetSummary_statusDetails})
-var sDatasetSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetSummary_createdAt})
-var sDatasetSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetSummary_updatedAt})
-var s_DatasetSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetSummaryList, Members: &m_DatasetSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DatasetSummaryList})
-var s_DatasetSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatasetSummary, Members: &mDatasetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DatasetSummaryList_member})
-var sDatasetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetType, Members: &mDatasetType, Type: smithy.ShapeTypeEnum, Ext: &eDatasetType})
-var sDatasetType_MEDICAL_CODING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDICAL_CODING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatasetType_MEDICAL_CODING})
-var s_DomainArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainArn, Type: smithy.ShapeTypeString, Ext: &e_DomainArn})
-var s_DomainId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainId, Type: smithy.ShapeTypeString, Ext: &e_DomainId})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var sDomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainStatus})
-var sDomainStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_ACTIVE})
-var sDomainStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_DELETING})
-var sDomainStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_DELETED})
-var sDomainSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainSummary, Members: &mDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &eDomainSummary})
-var sDomainSummary_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_domainId})
-var sDomainSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DomainArn, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_arn})
-var sDomainSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_name})
-var sDomainSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainSummary_status})
-var sDomainSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainSummary_createdAt})
-var s_DomainSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainSummaryList, Members: &m_DomainSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DomainSummaryList})
-var s_DomainSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainSummary, Members: &mDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DomainSummaryList_member})
-var sEncounterContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncounterContext, Members: &mEncounterContext, Type: smithy.ShapeTypeStructure, Ext: &eEncounterContext})
-var sEncounterContext_unstructuredContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unstructuredContext", ID: &i_SensitiveMarkdownString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eEncounterContext_unstructuredContext})
-var sEncounterContext_medicalCodingContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "medicalCodingContext", ID: &iMedicalCodingContext, Members: &mMedicalCodingContext, Type: smithy.ShapeTypeStructure, Ext: &eEncounterContext_medicalCodingContext})
-var sEncounterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncounterType, Members: &mEncounterType, Type: smithy.ShapeTypeEnum, Ext: &eEncounterType})
-var sEncounterType_TELEHEALTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TELEHEALTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncounterType_TELEHEALTH})
-var sEncounterType_IN_PERSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PERSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncounterType_IN_PERSON})
-var sEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionContext, Members: &mEncryptionContext, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionContext})
-var sEncryptionContext_encryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionContext_encryptionType})
-var sEncryptionContext_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eEncryptionContext_kmsKeyArn})
-var sEncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionType})
-var sEncryptionType_AWS_OWNED_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_OWNED_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_AWS_OWNED_KEY})
-var sEncryptionType_CUSTOMER_MANAGED_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_MANAGED_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_CUSTOMER_MANAGED_KEY})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sFeedbackArtifactType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFeedbackArtifactType, Members: &mFeedbackArtifactType, Type: smithy.ShapeTypeEnum, Ext: &eFeedbackArtifactType})
-var sFeedbackArtifactType_CLINICAL_DOC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLINICAL_DOC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeedbackArtifactType_CLINICAL_DOC})
-var sFeedbackArtifactType_MEDICAL_CODES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDICAL_CODES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeedbackArtifactType_MEDICAL_CODES})
-var s_FeedbackComments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FeedbackComments, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_FeedbackComments})
-var sFHIRServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFHIRServer, Members: &mFHIRServer, Type: smithy.ShapeTypeStructure, Ext: &eFHIRServer})
-var sFHIRServer_fhirEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fhirEndpoint", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eFHIRServer_fhirEndpoint})
-var sFHIRServer_oauthToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthToken", ID: &i_SensitiveNonEmptyString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eFHIRServer_oauthToken})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var sInputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eInputDataConfig})
-var sInputDataConfig_fhirServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fhirServer", ID: &iFHIRServer, Members: &mFHIRServer, Type: smithy.ShapeTypeStructure, Ext: &eInputDataConfig_fhirServer})
-var sInputDataConfig_s3Sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Sources", ID: &i_S3Sources, Members: &m_S3Sources, Type: smithy.ShapeTypeList, Ext: &eInputDataConfig_s3Sources})
-var sInsightsContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightsContext, Members: &mInsightsContext, Type: smithy.ShapeTypeStructure, Ext: &eInsightsContext})
-var sInsightsContext_insightsType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insightsType", ID: &iInsightsType, Members: &mInsightsType, Type: smithy.ShapeTypeEnum, Ext: &eInsightsContext_insightsType})
-var sInsightsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightsOutput, Members: &mInsightsOutput, Type: smithy.ShapeTypeStructure, Ext: &eInsightsOutput})
-var sInsightsOutput_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eInsightsOutput_uri})
-var sInsightsType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightsType, Members: &mInsightsType, Type: smithy.ShapeTypeEnum, Ext: &eInsightsType})
-var sInsightsType_PRE_VISIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRE_VISIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightsType_PRE_VISIT})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &e_JobArn})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var sJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobStatus})
-var sJobStatus_SUBMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_SUBMITTED})
-var sJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_IN_PROGRESS})
-var sJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_FAILED})
-var sJobStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_SUCCEEDED})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var sManagedNoteTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedNoteTemplate, Members: &mManagedNoteTemplate, Type: smithy.ShapeTypeEnum, Ext: &eManagedNoteTemplate})
-var sManagedNoteTemplate_HISTORY_AND_PHYSICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HISTORY_AND_PHYSICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedNoteTemplate_HISTORY_AND_PHYSICAL})
-var sManagedNoteTemplate_GIRPP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIRPP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedNoteTemplate_GIRPP})
-var sManagedNoteTemplate_DAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedNoteTemplate_DAP})
-var sManagedNoteTemplate_SIRP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIRP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedNoteTemplate_SIRP})
-var sManagedNoteTemplate_BIRP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIRP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedNoteTemplate_BIRP})
-var sManagedNoteTemplate_BEHAVIORAL_SOAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEHAVIORAL_SOAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedNoteTemplate_BEHAVIORAL_SOAP})
-var sManagedNoteTemplate_PHYSICAL_SOAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHYSICAL_SOAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedNoteTemplate_PHYSICAL_SOAP})
-var sManagedTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedTemplate, Members: &mManagedTemplate, Type: smithy.ShapeTypeStructure, Ext: &eManagedTemplate})
-var sManagedTemplate_templateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateType", ID: &iManagedNoteTemplate, Members: &mManagedNoteTemplate, Type: smithy.ShapeTypeEnum, Ext: &eManagedTemplate_templateType})
-var sManagedTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedTemplateResponse, Members: &mManagedTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eManagedTemplateResponse})
-var sManagedTemplateResponse_templateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateType", ID: &iManagedNoteTemplate, Members: &mManagedNoteTemplate, Type: smithy.ShapeTypeEnum, Ext: &eManagedTemplateResponse_templateType})
-var sMedicalCodeGenerationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalCodeGenerationResult, Members: &mMedicalCodeGenerationResult, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodeGenerationResult})
-var sMedicalCodeGenerationResult_medicalCodesResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "medicalCodesResult", ID: &iArtifactDetails, Members: &mArtifactDetails, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodeGenerationResult_medicalCodesResult})
-var sMedicalCodeGenerationResult_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eMedicalCodeGenerationResult_jobId})
-var sMedicalCodeGenerationSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalCodeGenerationSettings, Members: &mMedicalCodeGenerationSettings, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodeGenerationSettings})
-var sMedicalCodeGenerationSettings_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalCodeGenerationSettings_enabled})
-var sMedicalCodeGenerationSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalCodeGenerationSettingsResponse, Members: &mMedicalCodeGenerationSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodeGenerationSettingsResponse})
-var sMedicalCodeGenerationSettingsResponse_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &i_NonNullBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalCodeGenerationSettingsResponse_enabled})
-var sMedicalCodesEncounterContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalCodesEncounterContext, Members: &mMedicalCodesEncounterContext, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodesEncounterContext})
-var sMedicalCodesEncounterContext_encounterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterType", ID: &iEncounterType, Members: &mEncounterType, Type: smithy.ShapeTypeEnum, Ext: &eMedicalCodesEncounterContext_encounterType})
-var sMedicalCodesEncounterContext_encounterReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterReason", ID: &i_SensitiveNonEmptyString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eMedicalCodesEncounterContext_encounterReason})
-var sMedicalCodesEncounterContext_afterHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "afterHours", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalCodesEncounterContext_afterHours})
-var sMedicalCodesEncounterContext_encounterDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterDate", ID: &i_SensitiveIsoDateString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eMedicalCodesEncounterContext_encounterDate})
-var sMedicalCodesEncounterContext_encounterDurationMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterDurationMinutes", ID: &i_SensitiveNonNegativeInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eMedicalCodesEncounterContext_encounterDurationMinutes})
-var sMedicalCodesPatientContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalCodesPatientContext, Members: &mMedicalCodesPatientContext, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodesPatientContext})
-var sMedicalCodesPatientContext_sex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sex", ID: &iSex, Members: &mSex, Traits: &t24, Type: smithy.ShapeTypeEnum, Ext: &eMedicalCodesPatientContext_sex})
-var sMedicalCodesPatientContext_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPatientStatus, Members: &mPatientStatus, Traits: &t24, Type: smithy.ShapeTypeEnum, Ext: &eMedicalCodesPatientContext_status})
-var sMedicalCodesPatientContext_dateOfBirth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dateOfBirth", ID: &i_SensitiveIsoDateString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eMedicalCodesPatientContext_dateOfBirth})
-var sMedicalCodesPatientContext_insurance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insurance", ID: &i_SensitiveNonEmptyString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eMedicalCodesPatientContext_insurance})
-var sMedicalCodingContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalCodingContext, Members: &mMedicalCodingContext, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodingContext})
-var sMedicalCodingContext_sex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sex", ID: &iSex, Members: &mSex, Traits: &t24, Type: smithy.ShapeTypeEnum, Ext: &eMedicalCodingContext_sex})
-var sMedicalCodingContext_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPatientStatus, Members: &mPatientStatus, Traits: &t24, Type: smithy.ShapeTypeEnum, Ext: &eMedicalCodingContext_status})
-var sMedicalCodingContext_dateOfBirth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dateOfBirth", ID: &i_SensitiveIsoDateString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eMedicalCodingContext_dateOfBirth})
-var sMedicalCodingContext_encounterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterType", ID: &iEncounterType, Members: &mEncounterType, Type: smithy.ShapeTypeEnum, Ext: &eMedicalCodingContext_encounterType})
-var sMedicalCodingContext_encounterReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterReason", ID: &i_SensitiveNonEmptyString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eMedicalCodingContext_encounterReason})
-var sMedicalCodingContext_afterHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "afterHours", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalCodingContext_afterHours})
-var sMedicalCodingContext_encounterDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterDate", ID: &i_SensitiveIsoDateString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eMedicalCodingContext_encounterDate})
-var sMedicalCodingDatasetArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalCodingDatasetArtifacts, Members: &mMedicalCodingDatasetArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodingDatasetArtifacts})
-var sMedicalCodingDatasetArtifacts_evaluationS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluationS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eMedicalCodingDatasetArtifacts_evaluationS3Uri})
-var sMedicalCodingDatasetConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalCodingDatasetConfig, Members: &mMedicalCodingDatasetConfig, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodingDatasetConfig})
-var sMedicalCodingDatasetConfig_s3InputPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3InputPath", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eMedicalCodingDatasetConfig_s3InputPath})
-var sMedicalCodingDatasetConfig_s3OutputPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3OutputPath", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eMedicalCodingDatasetConfig_s3OutputPath})
-var s_MedicalCodingJobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MedicalCodingJobArn, Type: smithy.ShapeTypeString, Ext: &e_MedicalCodingJobArn})
-var sMedicalCodingOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalCodingOutput, Members: &mMedicalCodingOutput, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodingOutput})
-var sMedicalCodingOutput_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eMedicalCodingOutput_uri})
-var sMedicalCodingOutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalCodingOutputDataConfig, Members: &mMedicalCodingOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eMedicalCodingOutputDataConfig})
-var sMedicalCodingOutputDataConfig_s3OutputPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3OutputPath", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eMedicalCodingOutputDataConfig_s3OutputPath})
-var sMedicalScribeAudioEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeAudioEvent, Members: &mMedicalScribeAudioEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeAudioEvent})
-var sMedicalScribeAudioEvent_audioChunk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audioChunk", ID: &i_AudioChunk, Type: smithy.ShapeTypeBlob, Ext: &eMedicalScribeAudioEvent_audioChunk})
-var sMedicalScribeBinaryAudioEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeBinaryAudioEvent, Members: &mMedicalScribeBinaryAudioEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeBinaryAudioEvent})
-var sMedicalScribeBinaryAudioEvent_audioChunk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audioChunk", ID: &i_AudioChunk, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &eMedicalScribeBinaryAudioEvent_audioChunk})
-var sMedicalScribeChannelDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeChannelDefinition, Members: &mMedicalScribeChannelDefinition, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeChannelDefinition})
-var sMedicalScribeChannelDefinition_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_MedicalScribeChannelId, Type: smithy.ShapeTypeInteger, Ext: &eMedicalScribeChannelDefinition_channelId})
-var sMedicalScribeChannelDefinition_participantRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "participantRole", ID: &iMedicalScribeParticipantRole, Members: &mMedicalScribeParticipantRole, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeChannelDefinition_participantRole})
-var s_MedicalScribeChannelDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MedicalScribeChannelDefinitions, Members: &m_MedicalScribeChannelDefinitions, Type: smithy.ShapeTypeList, Ext: &e_MedicalScribeChannelDefinitions})
-var s_MedicalScribeChannelDefinitions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMedicalScribeChannelDefinition, Members: &mMedicalScribeChannelDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_MedicalScribeChannelDefinitions_member})
-var s_MedicalScribeChannelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MedicalScribeChannelId, Type: smithy.ShapeTypeInteger, Ext: &e_MedicalScribeChannelId})
-var sMedicalScribeChecklistEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeChecklistEvent, Members: &mMedicalScribeChecklistEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeChecklistEvent})
-var sMedicalScribeChecklistEvent_snapshotVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotVersion", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eMedicalScribeChecklistEvent_snapshotVersion})
-var sMedicalScribeChecklistEvent_checklists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checklists", ID: &i_ChecklistList, Members: &m_ChecklistList, Type: smithy.ShapeTypeList, Ext: &eMedicalScribeChecklistEvent_checklists})
-var sMedicalScribeConfigurationEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeConfigurationEvent, Members: &mMedicalScribeConfigurationEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeConfigurationEvent})
-var sMedicalScribeConfigurationEvent_postStreamActionSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postStreamActionSettings", ID: &iMedicalScribePostStreamActionSettings, Members: &mMedicalScribePostStreamActionSettings, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeConfigurationEvent_postStreamActionSettings})
-var sMedicalScribeConfigurationEvent_channelDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelDefinitions", ID: &i_MedicalScribeChannelDefinitions, Members: &m_MedicalScribeChannelDefinitions, Type: smithy.ShapeTypeList, Ext: &eMedicalScribeConfigurationEvent_channelDefinitions})
-var sMedicalScribeConfigurationEvent_encounterContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterContext", ID: &iEncounterContext, Members: &mEncounterContext, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeConfigurationEvent_encounterContext})
-var sMedicalScribeInputStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeInputStream, Members: &mMedicalScribeInputStream, Traits: &t29, Type: smithy.ShapeTypeUnion, Ext: &eMedicalScribeInputStream})
-var sMedicalScribeInputStream_audioEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audioEvent", ID: &iMedicalScribeAudioEvent, Members: &mMedicalScribeAudioEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeInputStream_audioEvent})
-var sMedicalScribeInputStream_binaryAudioEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "binaryAudioEvent", ID: &iMedicalScribeBinaryAudioEvent, Members: &mMedicalScribeBinaryAudioEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeInputStream_binaryAudioEvent})
-var sMedicalScribeInputStream_sessionControlEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionControlEvent", ID: &iMedicalScribeSessionControlEvent, Members: &mMedicalScribeSessionControlEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeInputStream_sessionControlEvent})
-var sMedicalScribeInputStream_configurationEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationEvent", ID: &iMedicalScribeConfigurationEvent, Members: &mMedicalScribeConfigurationEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeInputStream_configurationEvent})
-var sMedicalScribeLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeLanguageCode, Members: &mMedicalScribeLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeLanguageCode})
-var sMedicalScribeLanguageCode_EN_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeLanguageCode_EN_US})
-var sMedicalScribeLanguageCode_MULTI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeLanguageCode_MULTI})
-var sMedicalScribeListeningSessionDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeListeningSessionDetails, Members: &mMedicalScribeListeningSessionDetails, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeListeningSessionDetails})
-var sMedicalScribeListeningSessionDetails_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_ScribeSessionId, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeListeningSessionDetails_sessionId})
-var sMedicalScribeListeningSessionDetails_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeListeningSessionDetails_domainId})
-var sMedicalScribeListeningSessionDetails_subscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionId", ID: &i_SubscriptionId, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeListeningSessionDetails_subscriptionId})
-var sMedicalScribeListeningSessionDetails_languageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "languageCode", ID: &iMedicalScribeLanguageCode, Members: &mMedicalScribeLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeListeningSessionDetails_languageCode})
-var sMedicalScribeListeningSessionDetails_mediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaSampleRateHertz", ID: &i_MedicalScribeMediaSampleRateHertz, Type: smithy.ShapeTypeInteger, Ext: &eMedicalScribeListeningSessionDetails_mediaSampleRateHertz})
-var sMedicalScribeListeningSessionDetails_mediaEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaEncoding", ID: &iMedicalScribeMediaEncoding, Members: &mMedicalScribeMediaEncoding, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeListeningSessionDetails_mediaEncoding})
-var sMedicalScribeListeningSessionDetails_channelDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelDefinitions", ID: &i_MedicalScribeChannelDefinitions, Members: &m_MedicalScribeChannelDefinitions, Type: smithy.ShapeTypeList, Ext: &eMedicalScribeListeningSessionDetails_channelDefinitions})
-var sMedicalScribeListeningSessionDetails_postStreamActionSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postStreamActionSettings", ID: &iMedicalScribePostStreamActionSettingsResponse, Members: &mMedicalScribePostStreamActionSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeListeningSessionDetails_postStreamActionSettings})
-var sMedicalScribeListeningSessionDetails_postStreamActionResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postStreamActionResult", ID: &iMedicalScribePostStreamActionsResult, Members: &mMedicalScribePostStreamActionsResult, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeListeningSessionDetails_postStreamActionResult})
-var sMedicalScribeListeningSessionDetails_encounterContextProvided = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterContextProvided", ID: &i_NonNullBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalScribeListeningSessionDetails_encounterContextProvided})
-var sMedicalScribeListeningSessionDetails_medicalCodingContextProvided = smithy.NewStaticSchema(smithy.StaticSchema{Member: "medicalCodingContextProvided", ID: &i_NonNullBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalScribeListeningSessionDetails_medicalCodingContextProvided})
-var sMedicalScribeListeningSessionDetails_streamStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamStatus", ID: &iMedicalScribeStreamStatus, Members: &mMedicalScribeStreamStatus, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeListeningSessionDetails_streamStatus})
-var sMedicalScribeListeningSessionDetails_streamCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamCreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalScribeListeningSessionDetails_streamCreationTime})
-var sMedicalScribeListeningSessionDetails_streamEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamEndTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalScribeListeningSessionDetails_streamEndTime})
-var sMedicalScribeMediaEncoding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeMediaEncoding, Members: &mMedicalScribeMediaEncoding, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeMediaEncoding})
-var sMedicalScribeMediaEncoding_PCM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeMediaEncoding_PCM})
-var sMedicalScribeMediaEncoding_FLAC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLAC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeMediaEncoding_FLAC})
-var s_MedicalScribeMediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MedicalScribeMediaSampleRateHertz, Type: smithy.ShapeTypeInteger, Ext: &e_MedicalScribeMediaSampleRateHertz})
-var sMedicalScribeOutputStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeOutputStream, Members: &mMedicalScribeOutputStream, Traits: &t29, Type: smithy.ShapeTypeUnion, Ext: &eMedicalScribeOutputStream})
-var sMedicalScribeOutputStream_transcriptEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transcriptEvent", ID: &iMedicalScribeTranscriptEvent, Members: &mMedicalScribeTranscriptEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeOutputStream_transcriptEvent})
-var sMedicalScribeOutputStream_internalFailureException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internalFailureException", ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeOutputStream_internalFailureException})
-var sMedicalScribeOutputStream_validationException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationException", ID: &iValidationException, Members: &mValidationException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeOutputStream_validationException})
-var sMedicalScribeOutputStream_periodontalChartEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "periodontalChartEvent", ID: &iMedicalScribePeriodontalChartEvent, Members: &mMedicalScribePeriodontalChartEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeOutputStream_periodontalChartEvent})
-var sMedicalScribeOutputStream_checklistEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checklistEvent", ID: &iMedicalScribeChecklistEvent, Members: &mMedicalScribeChecklistEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeOutputStream_checklistEvent})
-var sMedicalScribeParticipantRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeParticipantRole, Members: &mMedicalScribeParticipantRole, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeParticipantRole})
-var sMedicalScribeParticipantRole_PATIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PATIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeParticipantRole_PATIENT})
-var sMedicalScribeParticipantRole_CLINICIAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLINICIAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeParticipantRole_CLINICIAN})
-var sMedicalScribePeriodontalChartEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribePeriodontalChartEvent, Members: &mMedicalScribePeriodontalChartEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePeriodontalChartEvent})
-var sMedicalScribePeriodontalChartEvent_snapshotVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotVersion", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eMedicalScribePeriodontalChartEvent_snapshotVersion})
-var sMedicalScribePeriodontalChartEvent_teeth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teeth", ID: &i_PeriodontalToothList, Members: &m_PeriodontalToothList, Type: smithy.ShapeTypeList, Ext: &eMedicalScribePeriodontalChartEvent_teeth})
-var sMedicalScribePeriodontalChartEvent_reviewItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reviewItems", ID: &i_PeriodontalReviewList, Members: &m_PeriodontalReviewList, Type: smithy.ShapeTypeList, Ext: &eMedicalScribePeriodontalChartEvent_reviewItems})
-var sMedicalScribePostStreamActionSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribePostStreamActionSettings, Members: &mMedicalScribePostStreamActionSettings, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePostStreamActionSettings})
-var sMedicalScribePostStreamActionSettings_outputS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eMedicalScribePostStreamActionSettings_outputS3Uri})
-var sMedicalScribePostStreamActionSettings_clinicalNoteGenerationSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clinicalNoteGenerationSettings", ID: &iClinicalNoteGenerationSettings, Members: &mClinicalNoteGenerationSettings, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePostStreamActionSettings_clinicalNoteGenerationSettings})
-var sMedicalScribePostStreamActionSettings_medicalCodeGenerationSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "medicalCodeGenerationSettings", ID: &iMedicalCodeGenerationSettings, Members: &mMedicalCodeGenerationSettings, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePostStreamActionSettings_medicalCodeGenerationSettings})
-var sMedicalScribePostStreamActionSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribePostStreamActionSettingsResponse, Members: &mMedicalScribePostStreamActionSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePostStreamActionSettingsResponse})
-var sMedicalScribePostStreamActionSettingsResponse_outputS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eMedicalScribePostStreamActionSettingsResponse_outputS3Uri})
-var sMedicalScribePostStreamActionSettingsResponse_clinicalNoteGenerationSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clinicalNoteGenerationSettings", ID: &iClinicalNoteGenerationSettingsResponse, Members: &mClinicalNoteGenerationSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePostStreamActionSettingsResponse_clinicalNoteGenerationSettings})
-var sMedicalScribePostStreamActionSettingsResponse_medicalCodeGenerationSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "medicalCodeGenerationSettings", ID: &iMedicalCodeGenerationSettingsResponse, Members: &mMedicalCodeGenerationSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePostStreamActionSettingsResponse_medicalCodeGenerationSettings})
-var sMedicalScribePostStreamActionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribePostStreamActionsResult, Members: &mMedicalScribePostStreamActionsResult, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePostStreamActionsResult})
-var sMedicalScribePostStreamActionsResult_clinicalNoteGenerationResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clinicalNoteGenerationResult", ID: &iClinicalNoteGenerationResult, Members: &mClinicalNoteGenerationResult, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePostStreamActionsResult_clinicalNoteGenerationResult})
-var sMedicalScribePostStreamActionsResult_medicalCodeGenerationResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "medicalCodeGenerationResult", ID: &iMedicalCodeGenerationResult, Members: &mMedicalCodeGenerationResult, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePostStreamActionsResult_medicalCodeGenerationResult})
-var sMedicalScribeSessionControlEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeSessionControlEvent, Members: &mMedicalScribeSessionControlEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeSessionControlEvent})
-var sMedicalScribeSessionControlEvent_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iMedicalScribeSessionControlEventType, Members: &mMedicalScribeSessionControlEventType, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeSessionControlEvent_type})
-var sMedicalScribeSessionControlEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeSessionControlEventType, Members: &mMedicalScribeSessionControlEventType, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeSessionControlEventType})
-var sMedicalScribeSessionControlEventType_END_OF_SESSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END_OF_SESSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeSessionControlEventType_END_OF_SESSION})
-var sMedicalScribeStreamStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeStreamStatus, Members: &mMedicalScribeStreamStatus, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeStreamStatus})
-var sMedicalScribeStreamStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeStreamStatus_IN_PROGRESS})
-var sMedicalScribeStreamStatus_PAUSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAUSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeStreamStatus_PAUSED})
-var sMedicalScribeStreamStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeStreamStatus_FAILED})
-var sMedicalScribeStreamStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeStreamStatus_COMPLETED})
-var sMedicalScribeTranscriptEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeTranscriptEvent, Members: &mMedicalScribeTranscriptEvent, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeTranscriptEvent})
-var sMedicalScribeTranscriptEvent_transcriptSegment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transcriptSegment", ID: &iMedicalScribeTranscriptSegment, Members: &mMedicalScribeTranscriptSegment, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeTranscriptEvent_transcriptSegment})
-var sMedicalScribeTranscriptSegment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeTranscriptSegment, Members: &mMedicalScribeTranscriptSegment, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeTranscriptSegment})
-var sMedicalScribeTranscriptSegment_segmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "segmentId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeTranscriptSegment_segmentId})
-var sMedicalScribeTranscriptSegment_audioBeginOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audioBeginOffset", ID: &i_AudioOffset, Type: smithy.ShapeTypeDouble, Ext: &eMedicalScribeTranscriptSegment_audioBeginOffset})
-var sMedicalScribeTranscriptSegment_audioEndOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audioEndOffset", ID: &i_AudioOffset, Type: smithy.ShapeTypeDouble, Ext: &eMedicalScribeTranscriptSegment_audioEndOffset})
-var sMedicalScribeTranscriptSegment_isPartial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPartial", ID: &i_NonNullBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalScribeTranscriptSegment_isPartial})
-var sMedicalScribeTranscriptSegment_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeTranscriptSegment_channelId})
-var sMedicalScribeTranscriptSegment_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeTranscriptSegment_content})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var s_NonNullBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonNullBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_NonNullBoolean})
-var sNoteTemplateSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoteTemplateSettings, Members: &mNoteTemplateSettings, Type: smithy.ShapeTypeUnion, Ext: &eNoteTemplateSettings})
-var sNoteTemplateSettings_managedTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedTemplate", ID: &iManagedTemplate, Members: &mManagedTemplate, Type: smithy.ShapeTypeStructure, Ext: &eNoteTemplateSettings_managedTemplate})
-var sNoteTemplateSettings_customTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customTemplate", ID: &iCustomTemplate, Members: &mCustomTemplate, Type: smithy.ShapeTypeStructure, Ext: &eNoteTemplateSettings_customTemplate})
-var sNoteTemplateSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoteTemplateSettingsResponse, Members: &mNoteTemplateSettingsResponse, Type: smithy.ShapeTypeUnion, Ext: &eNoteTemplateSettingsResponse})
-var sNoteTemplateSettingsResponse_managedTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedTemplate", ID: &iManagedTemplateResponse, Members: &mManagedTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eNoteTemplateSettingsResponse_managedTemplate})
-var sNoteTemplateSettingsResponse_customTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customTemplate", ID: &iCustomTemplateResponse, Members: &mCustomTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eNoteTemplateSettingsResponse_customTemplate})
-var sOutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eOutputDataConfig})
-var sOutputDataConfig_s3OutputPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3OutputPath", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eOutputDataConfig_s3OutputPath})
-var sPatientInsightsEncounterContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPatientInsightsEncounterContext, Members: &mPatientInsightsEncounterContext, Type: smithy.ShapeTypeStructure, Ext: &ePatientInsightsEncounterContext})
-var sPatientInsightsEncounterContext_encounterReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterReason", ID: &i_SensitiveNonEmptyString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &ePatientInsightsEncounterContext_encounterReason})
-var sPatientInsightsPatientContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPatientInsightsPatientContext, Members: &mPatientInsightsPatientContext, Type: smithy.ShapeTypeStructure, Ext: &ePatientInsightsPatientContext})
-var sPatientInsightsPatientContext_patientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "patientId", ID: &i_SensitiveNonEmptyString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &ePatientInsightsPatientContext_patientId})
-var sPatientInsightsPatientContext_dateOfBirth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dateOfBirth", ID: &i_SensitiveIsoDateString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &ePatientInsightsPatientContext_dateOfBirth})
-var sPatientInsightsPatientContext_pronouns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pronouns", ID: &iPronouns, Members: &mPronouns, Traits: &t24, Type: smithy.ShapeTypeEnum, Ext: &ePatientInsightsPatientContext_pronouns})
-var sPatientStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPatientStatus, Members: &mPatientStatus, Traits: &t25, Type: smithy.ShapeTypeEnum, Ext: &ePatientStatus})
-var sPatientStatus_NEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePatientStatus_NEW})
-var sPatientStatus_ESTABLISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ESTABLISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePatientStatus_ESTABLISHED})
-var s_PeriodontalGrade = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PeriodontalGrade, Type: smithy.ShapeTypeInteger, Ext: &e_PeriodontalGrade})
-var s_PeriodontalProbingDepthMillimeters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PeriodontalProbingDepthMillimeters, Type: smithy.ShapeTypeInteger, Ext: &e_PeriodontalProbingDepthMillimeters})
-var s_PeriodontalRecessionMillimeters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PeriodontalRecessionMillimeters, Type: smithy.ShapeTypeInteger, Ext: &e_PeriodontalRecessionMillimeters})
-var sPeriodontalReview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPeriodontalReview, Members: &mPeriodontalReview, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalReview})
-var sPeriodontalReview_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iPeriodontalReviewReason, Members: &mPeriodontalReviewReason, Type: smithy.ShapeTypeEnum, Ext: &ePeriodontalReview_reason})
-var sPeriodontalReview_toothNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toothNumber", ID: &i_PeriodontalToothNumber, Type: smithy.ShapeTypeInteger, Ext: &ePeriodontalReview_toothNumber})
-var sPeriodontalReview_sites = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sites", ID: &i_PeriodontalSiteNameList, Members: &m_PeriodontalSiteNameList, Type: smithy.ShapeTypeList, Ext: &ePeriodontalReview_sites})
-var s_PeriodontalReviewList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PeriodontalReviewList, Members: &m_PeriodontalReviewList, Type: smithy.ShapeTypeList, Ext: &e_PeriodontalReviewList})
-var s_PeriodontalReviewList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPeriodontalReview, Members: &mPeriodontalReview, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &e_PeriodontalReviewList_member})
-var sPeriodontalReviewReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPeriodontalReviewReason, Members: &mPeriodontalReviewReason, Type: smithy.ShapeTypeEnum, Ext: &ePeriodontalReviewReason})
-var sPeriodontalReviewReason_SITE_NOT_CHARTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SITE_NOT_CHARTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalReviewReason_SITE_NOT_CHARTED})
-var sPeriodontalReviewReason_VALUE_NOT_CHARTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALUE_NOT_CHARTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalReviewReason_VALUE_NOT_CHARTED})
-var sPeriodontalReviewReason_READING_COUNT_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READING_COUNT_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalReviewReason_READING_COUNT_MISMATCH})
-var sPeriodontalReviewReason_LINE_UNCLEAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINE_UNCLEAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalReviewReason_LINE_UNCLEAR})
-var sPeriodontalReviewReason_TOOTH_UNCLEAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOOTH_UNCLEAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalReviewReason_TOOTH_UNCLEAR})
-var sPeriodontalReviewReason_MISSING_TOOTH_CONFLICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_TOOTH_CONFLICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalReviewReason_MISSING_TOOTH_CONFLICT})
-var sPeriodontalReviewReason_MEASUREMENT_NOT_CHARTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEASUREMENT_NOT_CHARTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalReviewReason_MEASUREMENT_NOT_CHARTED})
-var sPeriodontalReviewReason_SESSION_ISSUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SESSION_ISSUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalReviewReason_SESSION_ISSUE})
-var sPeriodontalSite = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPeriodontalSite, Members: &mPeriodontalSite, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalSite})
-var sPeriodontalSite_site = smithy.NewStaticSchema(smithy.StaticSchema{Member: "site", ID: &iPeriodontalSiteName, Members: &mPeriodontalSiteName, Type: smithy.ShapeTypeEnum, Ext: &ePeriodontalSite_site})
-var sPeriodontalSite_probingDepth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probingDepth", ID: &i_PeriodontalProbingDepthMillimeters, Type: smithy.ShapeTypeInteger, Ext: &ePeriodontalSite_probingDepth})
-var sPeriodontalSite_recession = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recession", ID: &i_PeriodontalRecessionMillimeters, Type: smithy.ShapeTypeInteger, Ext: &ePeriodontalSite_recession})
-var sPeriodontalSite_bleeding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bleeding", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePeriodontalSite_bleeding})
-var sPeriodontalSite_suppuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suppuration", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePeriodontalSite_suppuration})
-var s_PeriodontalSiteList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PeriodontalSiteList, Members: &m_PeriodontalSiteList, Type: smithy.ShapeTypeList, Ext: &e_PeriodontalSiteList})
-var s_PeriodontalSiteList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPeriodontalSite, Members: &mPeriodontalSite, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &e_PeriodontalSiteList_member})
-var sPeriodontalSiteName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPeriodontalSiteName, Members: &mPeriodontalSiteName, Type: smithy.ShapeTypeEnum, Ext: &ePeriodontalSiteName})
-var sPeriodontalSiteName_DISTOBUCCAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTOBUCCAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalSiteName_DISTOBUCCAL})
-var sPeriodontalSiteName_BUCCAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUCCAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalSiteName_BUCCAL})
-var sPeriodontalSiteName_MESIOBUCCAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MESIOBUCCAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalSiteName_MESIOBUCCAL})
-var sPeriodontalSiteName_DISTOLINGUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTOLINGUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalSiteName_DISTOLINGUAL})
-var sPeriodontalSiteName_LINGUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINGUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalSiteName_LINGUAL})
-var sPeriodontalSiteName_MESIOLINGUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MESIOLINGUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalSiteName_MESIOLINGUAL})
-var s_PeriodontalSiteNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PeriodontalSiteNameList, Members: &m_PeriodontalSiteNameList, Type: smithy.ShapeTypeList, Ext: &e_PeriodontalSiteNameList})
-var s_PeriodontalSiteNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPeriodontalSiteName, Members: &mPeriodontalSiteName, Type: smithy.ShapeTypeEnum, Ext: &e_PeriodontalSiteNameList_member})
-var sPeriodontalTooth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPeriodontalTooth, Members: &mPeriodontalTooth, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &ePeriodontalTooth})
-var sPeriodontalTooth_toothNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toothNumber", ID: &i_PeriodontalToothNumber, Type: smithy.ShapeTypeInteger, Ext: &ePeriodontalTooth_toothNumber})
-var sPeriodontalTooth_missing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "missing", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePeriodontalTooth_missing})
-var sPeriodontalTooth_mobility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mobility", ID: &i_PeriodontalGrade, Type: smithy.ShapeTypeInteger, Ext: &ePeriodontalTooth_mobility})
-var sPeriodontalTooth_furcation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "furcation", ID: &i_PeriodontalGrade, Type: smithy.ShapeTypeInteger, Ext: &ePeriodontalTooth_furcation})
-var sPeriodontalTooth_sites = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sites", ID: &i_PeriodontalSiteList, Members: &m_PeriodontalSiteList, Type: smithy.ShapeTypeList, Ext: &ePeriodontalTooth_sites})
-var s_PeriodontalToothList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PeriodontalToothList, Members: &m_PeriodontalToothList, Type: smithy.ShapeTypeList, Ext: &e_PeriodontalToothList})
-var s_PeriodontalToothList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPeriodontalTooth, Members: &mPeriodontalTooth, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &e_PeriodontalToothList_member})
-var s_PeriodontalToothNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PeriodontalToothNumber, Type: smithy.ShapeTypeInteger, Ext: &e_PeriodontalToothNumber})
-var sPostStreamArtifactGenerationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostStreamArtifactGenerationStatus, Members: &mPostStreamArtifactGenerationStatus, Type: smithy.ShapeTypeEnum, Ext: &ePostStreamArtifactGenerationStatus})
-var sPostStreamArtifactGenerationStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostStreamArtifactGenerationStatus_IN_PROGRESS})
-var sPostStreamArtifactGenerationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostStreamArtifactGenerationStatus_FAILED})
-var sPostStreamArtifactGenerationStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostStreamArtifactGenerationStatus_COMPLETED})
-var sPostStreamArtifactGenerationStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostStreamArtifactGenerationStatus_PENDING})
-var sPostStreamArtifactGenerationStatus_SKIPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SKIPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostStreamArtifactGenerationStatus_SKIPPED})
-var sPronouns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPronouns, Members: &mPronouns, Traits: &t25, Type: smithy.ShapeTypeEnum, Ext: &ePronouns})
-var sPronouns_HE_HIM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HE_HIM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePronouns_HE_HIM})
-var sPronouns_SHE_HER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHE_HER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePronouns_SHE_HER})
-var sPronouns_THEY_THEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THEY_THEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePronouns_THEY_THEM})
-var sProviderRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderRole, Members: &mProviderRole, Type: smithy.ShapeTypeEnum, Ext: &eProviderRole})
-var sProviderRole_CLINICIAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLINICIAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderRole_CLINICIAN})
-var s_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &e_RequestId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sS3Source = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Source, Members: &mS3Source, Type: smithy.ShapeTypeStructure, Ext: &eS3Source})
-var sS3Source_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eS3Source_uri})
-var s_S3Sources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Sources, Members: &m_S3Sources, Type: smithy.ShapeTypeList, Ext: &e_S3Sources})
-var s_S3Sources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iS3Source, Members: &mS3Source, Type: smithy.ShapeTypeStructure, Ext: &e_S3Sources_member})
-var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
-var s_ScribeSessionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScribeSessionId, Type: smithy.ShapeTypeString, Ext: &e_ScribeSessionId})
-var s_SensitiveIsoDateString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveIsoDateString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_SensitiveIsoDateString})
-var s_SensitiveMarkdownString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveMarkdownString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_SensitiveMarkdownString})
-var s_SensitiveNonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveNonEmptyString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_SensitiveNonEmptyString})
-var s_SensitiveNonNegativeInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveNonNegativeInteger, Traits: &t25, Type: smithy.ShapeTypeInteger, Ext: &e_SensitiveNonNegativeInteger})
-var s_SensitiveSectionHeaderString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveSectionHeaderString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_SensitiveSectionHeaderString})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sSex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSex, Members: &mSex, Traits: &t25, Type: smithy.ShapeTypeEnum, Ext: &eSex})
-var sSex_MALE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MALE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSex_MALE})
-var sSex_FEMALE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FEMALE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSex_FEMALE})
-var sSex_NON_BINARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_BINARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSex_NON_BINARY})
-var sSex_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSex_UNKNOWN})
-var sSpecialty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpecialty, Members: &mSpecialty, Type: smithy.ShapeTypeEnum, Ext: &eSpecialty})
-var sSpecialty_PRIMARY_CARE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIMARY_CARE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpecialty_PRIMARY_CARE})
-var s_SubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionArn, Type: smithy.ShapeTypeString, Ext: &e_SubscriptionArn})
-var sSubscriptionDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionDescription, Members: &mSubscriptionDescription, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionDescription})
-var sSubscriptionDescription_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Type: smithy.ShapeTypeString, Ext: &eSubscriptionDescription_domainId})
-var sSubscriptionDescription_subscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionId", ID: &i_SubscriptionId, Type: smithy.ShapeTypeString, Ext: &eSubscriptionDescription_subscriptionId})
-var sSubscriptionDescription_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_SubscriptionArn, Type: smithy.ShapeTypeString, Ext: &eSubscriptionDescription_arn})
-var sSubscriptionDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSubscriptionStatus, Members: &mSubscriptionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSubscriptionDescription_status})
-var sSubscriptionDescription_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscriptionDescription_createdAt})
-var sSubscriptionDescription_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscriptionDescription_lastUpdatedAt})
-var sSubscriptionDescription_activatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscriptionDescription_activatedAt})
-var sSubscriptionDescription_deactivatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deactivatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscriptionDescription_deactivatedAt})
-var s_SubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionId, Type: smithy.ShapeTypeString, Ext: &e_SubscriptionId})
-var s_SubscriptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionList, Members: &m_SubscriptionList, Type: smithy.ShapeTypeList, Ext: &e_SubscriptionList})
-var s_SubscriptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubscriptionDescription, Members: &mSubscriptionDescription, Type: smithy.ShapeTypeStructure, Ext: &e_SubscriptionList_member})
-var sSubscriptionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionStatus, Members: &mSubscriptionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSubscriptionStatus})
-var sSubscriptionStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionStatus_ACTIVE})
-var sSubscriptionStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionStatus_INACTIVE})
-var sSubscriptionStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionStatus_DELETED})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TemplateInstructions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateInstructions, Members: &m_TemplateInstructions, Type: smithy.ShapeTypeList, Ext: &e_TemplateInstructions})
-var s_TemplateInstructions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTemplateSectionInstruction, Members: &mTemplateSectionInstruction, Type: smithy.ShapeTypeStructure, Ext: &e_TemplateInstructions_member})
-var sTemplateSectionInstruction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateSectionInstruction, Members: &mTemplateSectionInstruction, Type: smithy.ShapeTypeStructure, Ext: &eTemplateSectionInstruction})
-var sTemplateSectionInstruction_sectionHeader = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sectionHeader", ID: &i_SensitiveSectionHeaderString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eTemplateSectionInstruction_sectionHeader})
-var sTemplateSectionInstruction_sectionInstruction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sectionInstruction", ID: &i_SensitiveMarkdownString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eTemplateSectionInstruction_sectionInstruction})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &e_Uri})
-var sUserContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserContext, Members: &mUserContext, Type: smithy.ShapeTypeStructure, Ext: &eUserContext})
-var sUserContext_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &iProviderRole, Members: &mProviderRole, Type: smithy.ShapeTypeEnum, Ext: &eUserContext_role})
-var sUserContext_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_SensitiveNonEmptyString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eUserContext_userId})
-var sUserContext_specialty = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specialty", ID: &iSpecialty, Members: &mSpecialty, Type: smithy.ShapeTypeEnum, Ext: &eUserContext_specialty})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sWebAppConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebAppConfiguration, Members: &mWebAppConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWebAppConfiguration})
-var sWebAppConfiguration_ehrRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ehrRole", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWebAppConfiguration_ehrRole})
-var sWebAppConfiguration_idcApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idcApplicationId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWebAppConfiguration_idcApplicationId})
-var sWebAppConfiguration_idcRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idcRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWebAppConfiguration_idcRegion})
-var s_WebAppUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebAppUrl, Type: smithy.ShapeTypeString, Ext: &e_WebAppUrl})
-var sActivateSubscriptionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateSubscriptionInput, Members: &mActivateSubscriptionInput, Type: smithy.ShapeTypeStructure, Ext: &eActivateSubscriptionInput})
-var sActivateSubscriptionInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eActivateSubscriptionInput_domainId})
-var sActivateSubscriptionInput_subscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionId", ID: &i_SubscriptionId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eActivateSubscriptionInput_subscriptionId})
-var sActivateSubscriptionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateSubscriptionOutput, Members: &mActivateSubscriptionOutput, Type: smithy.ShapeTypeStructure, Ext: &eActivateSubscriptionOutput})
-var sActivateSubscriptionOutput_subscription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscription", ID: &iSubscriptionDescription, Members: &mSubscriptionDescription, Type: smithy.ShapeTypeStructure, Ext: &eActivateSubscriptionOutput_subscription})
-var sCreateDatasetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetInput, Members: &mCreateDatasetInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetInput})
-var sCreateDatasetInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetInput_domainId})
-var sCreateDatasetInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BoundedSafeString, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetInput_name})
-var sCreateDatasetInput_config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "config", ID: &iDatasetConfig, Members: &mDatasetConfig, Type: smithy.ShapeTypeUnion, Ext: &eCreateDatasetInput_config})
-var sCreateDatasetInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetInput_clientToken})
-var sCreateDatasetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetOutput, Members: &mCreateDatasetOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetOutput})
-var sCreateDatasetOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetOutput_arn})
-var sCreateDatasetOutput_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_DatasetId, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetOutput_datasetId})
-var sCreateDatasetOutput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDatasetType, Members: &mDatasetType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDatasetOutput_type})
-var sCreateDatasetOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDatasetStatus, Members: &mDatasetStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateDatasetOutput_status})
-var sCreateDatasetOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDatasetOutput_createdAt})
-var sCreateDomainInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomainInput, Members: &mCreateDomainInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainInput})
-var sCreateDomainInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateDomainInput_name})
-var sCreateDomainInput_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateDomainInput_kmsKeyArn})
-var sCreateDomainInput_webAppSetupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webAppSetupConfiguration", ID: &iCreateWebAppConfiguration, Members: &mCreateWebAppConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainInput_webAppSetupConfiguration})
-var sCreateDomainInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDomainInput_tags})
-var sCreateDomainOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomainOutput, Members: &mCreateDomainOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainOutput})
-var sCreateDomainOutput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Type: smithy.ShapeTypeString, Ext: &eCreateDomainOutput_domainId})
-var sCreateDomainOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DomainArn, Type: smithy.ShapeTypeString, Ext: &eCreateDomainOutput_arn})
-var sCreateDomainOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateDomainOutput_name})
-var sCreateDomainOutput_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateDomainOutput_kmsKeyArn})
-var sCreateDomainOutput_encryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionContext", ID: &iEncryptionContext, Members: &mEncryptionContext, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainOutput_encryptionContext})
-var sCreateDomainOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateDomainOutput_status})
-var sCreateDomainOutput_webAppUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webAppUrl", ID: &i_WebAppUrl, Type: smithy.ShapeTypeString, Ext: &eCreateDomainOutput_webAppUrl})
-var sCreateDomainOutput_webAppConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webAppConfiguration", ID: &iWebAppConfiguration, Members: &mWebAppConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainOutput_webAppConfiguration})
-var sCreateDomainOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDomainOutput_createdAt})
-var sCreateSubscriptionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriptionInput, Members: &mCreateSubscriptionInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriptionInput})
-var sCreateSubscriptionInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriptionInput_domainId})
-var sCreateSubscriptionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriptionOutput, Members: &mCreateSubscriptionOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriptionOutput})
-var sCreateSubscriptionOutput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriptionOutput_domainId})
-var sCreateSubscriptionOutput_subscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionId", ID: &i_SubscriptionId, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriptionOutput_subscriptionId})
-var sCreateSubscriptionOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_SubscriptionArn, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriptionOutput_arn})
-var sCreateSubscriptionOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSubscriptionStatus, Members: &mSubscriptionStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateSubscriptionOutput_status})
-var sCreateSubscriptionOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSubscriptionOutput_createdAt})
-var sCreateSubscriptionOutput_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSubscriptionOutput_lastUpdatedAt})
-var sCreateSubscriptionOutput_activatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSubscriptionOutput_activatedAt})
-var sCreateSubscriptionOutput_deactivatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deactivatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSubscriptionOutput_deactivatedAt})
-var sDeactivateSubscriptionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateSubscriptionInput, Members: &mDeactivateSubscriptionInput, Type: smithy.ShapeTypeStructure, Ext: &eDeactivateSubscriptionInput})
-var sDeactivateSubscriptionInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeactivateSubscriptionInput_domainId})
-var sDeactivateSubscriptionInput_subscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionId", ID: &i_SubscriptionId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeactivateSubscriptionInput_subscriptionId})
-var sDeactivateSubscriptionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateSubscriptionOutput, Members: &mDeactivateSubscriptionOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeactivateSubscriptionOutput})
-var sDeactivateSubscriptionOutput_subscription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscription", ID: &iSubscriptionDescription, Members: &mSubscriptionDescription, Type: smithy.ShapeTypeStructure, Ext: &eDeactivateSubscriptionOutput_subscription})
-var sDeleteDatasetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatasetInput, Members: &mDeleteDatasetInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDatasetInput})
-var sDeleteDatasetInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteDatasetInput_domainId})
-var sDeleteDatasetInput_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_DatasetId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteDatasetInput_datasetId})
-var sDeleteDatasetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatasetOutput, Members: &mDeleteDatasetOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDatasetOutput})
-var sDeleteDatasetOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eDeleteDatasetOutput_arn})
-var sDeleteDatasetOutput_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_DatasetId, Type: smithy.ShapeTypeString, Ext: &eDeleteDatasetOutput_datasetId})
-var sDeleteDatasetOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDatasetStatus, Members: &mDatasetStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDatasetOutput_status})
-var sDeleteDomainInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainInput, Members: &mDeleteDomainInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainInput})
-var sDeleteDomainInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainInput_domainId})
-var sDeleteDomainOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainOutput, Members: &mDeleteDomainOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainOutput})
-var sDeleteDomainOutput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainOutput_domainId})
-var sDeleteDomainOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DomainArn, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainOutput_arn})
-var sDeleteDomainOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDomainOutput_status})
-var sGetDatasetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDatasetInput, Members: &mGetDatasetInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDatasetInput})
-var sGetDatasetInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetDatasetInput_domainId})
-var sGetDatasetInput_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_DatasetId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetDatasetInput_datasetId})
-var sGetDatasetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDatasetOutput, Members: &mGetDatasetOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDatasetOutput})
-var sGetDatasetOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DatasetArn, Type: smithy.ShapeTypeString, Ext: &eGetDatasetOutput_arn})
-var sGetDatasetOutput_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_DatasetId, Type: smithy.ShapeTypeString, Ext: &eGetDatasetOutput_datasetId})
-var sGetDatasetOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BoundedSafeString, Type: smithy.ShapeTypeString, Ext: &eGetDatasetOutput_name})
-var sGetDatasetOutput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDatasetType, Members: &mDatasetType, Type: smithy.ShapeTypeEnum, Ext: &eGetDatasetOutput_type})
-var sGetDatasetOutput_config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "config", ID: &iDatasetConfig, Members: &mDatasetConfig, Type: smithy.ShapeTypeUnion, Ext: &eGetDatasetOutput_config})
-var sGetDatasetOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDatasetStatus, Members: &mDatasetStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDatasetOutput_status})
-var sGetDatasetOutput_statusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusDetails", ID: &i_BoundedSafeString, Type: smithy.ShapeTypeString, Ext: &eGetDatasetOutput_statusDetails})
-var sGetDatasetOutput_artifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifacts", ID: &iDatasetArtifacts, Members: &mDatasetArtifacts, Type: smithy.ShapeTypeUnion, Ext: &eGetDatasetOutput_artifacts})
-var sGetDatasetOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDatasetOutput_createdAt})
-var sGetDatasetOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDatasetOutput_updatedAt})
-var sGetDomainInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainInput, Members: &mGetDomainInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainInput})
-var sGetDomainInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetDomainInput_domainId})
-var sGetDomainOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainOutput, Members: &mGetDomainOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainOutput})
-var sGetDomainOutput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Type: smithy.ShapeTypeString, Ext: &eGetDomainOutput_domainId})
-var sGetDomainOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DomainArn, Type: smithy.ShapeTypeString, Ext: &eGetDomainOutput_arn})
-var sGetDomainOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetDomainOutput_name})
-var sGetDomainOutput_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetDomainOutput_kmsKeyArn})
-var sGetDomainOutput_encryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionContext", ID: &iEncryptionContext, Members: &mEncryptionContext, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainOutput_encryptionContext})
-var sGetDomainOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDomainOutput_status})
-var sGetDomainOutput_webAppUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webAppUrl", ID: &i_WebAppUrl, Type: smithy.ShapeTypeString, Ext: &eGetDomainOutput_webAppUrl})
-var sGetDomainOutput_webAppConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webAppConfiguration", ID: &iWebAppConfiguration, Members: &mWebAppConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainOutput_webAppConfiguration})
-var sGetDomainOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDomainOutput_createdAt})
-var sGetDomainOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetDomainOutput_tags})
-var sGetMedicalCodingJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalCodingJobRequest, Members: &mGetMedicalCodingJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalCodingJobRequest})
-var sGetMedicalCodingJobRequest_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetMedicalCodingJobRequest_domainId})
-var sGetMedicalCodingJobRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetMedicalCodingJobRequest_jobId})
-var sGetMedicalCodingJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalCodingJobResponse, Members: &mGetMedicalCodingJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalCodingJobResponse})
-var sGetMedicalCodingJobResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetMedicalCodingJobResponse_jobId})
-var sGetMedicalCodingJobResponse_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_MedicalCodingJobArn, Type: smithy.ShapeTypeString, Ext: &eGetMedicalCodingJobResponse_jobArn})
-var sGetMedicalCodingJobResponse_jobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetMedicalCodingJobResponse_jobStatus})
-var sGetMedicalCodingJobResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Traits: &t37, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMedicalCodingJobResponse_creationTime})
-var sGetMedicalCodingJobResponse_updatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedTime", ID: &pTimestamp, Traits: &t37, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMedicalCodingJobResponse_updatedTime})
-var sGetMedicalCodingJobResponse_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_SensitiveNonEmptyString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eGetMedicalCodingJobResponse_text})
-var sGetMedicalCodingJobResponse_patientContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "patientContext", ID: &iMedicalCodesPatientContext, Members: &mMedicalCodesPatientContext, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalCodingJobResponse_patientContext})
-var sGetMedicalCodingJobResponse_encounterContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterContext", ID: &iMedicalCodesEncounterContext, Members: &mMedicalCodesEncounterContext, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalCodingJobResponse_encounterContext})
-var sGetMedicalCodingJobResponse_outputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputDataConfig", ID: &iMedicalCodingOutputDataConfig, Members: &mMedicalCodingOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalCodingJobResponse_outputDataConfig})
-var sGetMedicalCodingJobResponse_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_DatasetId, Type: smithy.ShapeTypeString, Ext: &eGetMedicalCodingJobResponse_datasetId})
-var sGetMedicalCodingJobResponse_medicalCodingOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "medicalCodingOutput", ID: &iMedicalCodingOutput, Members: &mMedicalCodingOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalCodingJobResponse_medicalCodingOutput})
-var sGetMedicalCodingJobResponse_statusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusDetails", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetMedicalCodingJobResponse_statusDetails})
-var sGetMedicalScribeListeningSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalScribeListeningSessionInput, Members: &mGetMedicalScribeListeningSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalScribeListeningSessionInput})
-var sGetMedicalScribeListeningSessionInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_ScribeSessionId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetMedicalScribeListeningSessionInput_sessionId})
-var sGetMedicalScribeListeningSessionInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetMedicalScribeListeningSessionInput_domainId})
-var sGetMedicalScribeListeningSessionInput_subscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionId", ID: &i_SubscriptionId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetMedicalScribeListeningSessionInput_subscriptionId})
-var sGetMedicalScribeListeningSessionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalScribeListeningSessionOutput, Members: &mGetMedicalScribeListeningSessionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalScribeListeningSessionOutput})
-var sGetMedicalScribeListeningSessionOutput_medicalScribeListeningSessionDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "medicalScribeListeningSessionDetails", ID: &iMedicalScribeListeningSessionDetails, Members: &mMedicalScribeListeningSessionDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalScribeListeningSessionOutput_medicalScribeListeningSessionDetails})
-var sGetPatientInsightsJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPatientInsightsJobRequest, Members: &mGetPatientInsightsJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPatientInsightsJobRequest})
-var sGetPatientInsightsJobRequest_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetPatientInsightsJobRequest_domainId})
-var sGetPatientInsightsJobRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetPatientInsightsJobRequest_jobId})
-var sGetPatientInsightsJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPatientInsightsJobResponse, Members: &mGetPatientInsightsJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPatientInsightsJobResponse})
-var sGetPatientInsightsJobResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetPatientInsightsJobResponse_jobId})
-var sGetPatientInsightsJobResponse_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eGetPatientInsightsJobResponse_jobArn})
-var sGetPatientInsightsJobResponse_jobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetPatientInsightsJobResponse_jobStatus})
-var sGetPatientInsightsJobResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Traits: &t37, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPatientInsightsJobResponse_creationTime})
-var sGetPatientInsightsJobResponse_updatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedTime", ID: &pTimestamp, Traits: &t37, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPatientInsightsJobResponse_updatedTime})
-var sGetPatientInsightsJobResponse_insightsOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insightsOutput", ID: &iInsightsOutput, Members: &mInsightsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetPatientInsightsJobResponse_insightsOutput})
-var sGetPatientInsightsJobResponse_statusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusDetails", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetPatientInsightsJobResponse_statusDetails})
-var sGetPatientInsightsJobResponse_patientContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "patientContext", ID: &iPatientInsightsPatientContext, Members: &mPatientInsightsPatientContext, Type: smithy.ShapeTypeStructure, Ext: &eGetPatientInsightsJobResponse_patientContext})
-var sGetPatientInsightsJobResponse_insightsContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insightsContext", ID: &iInsightsContext, Members: &mInsightsContext, Type: smithy.ShapeTypeStructure, Ext: &eGetPatientInsightsJobResponse_insightsContext})
-var sGetPatientInsightsJobResponse_encounterContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterContext", ID: &iPatientInsightsEncounterContext, Members: &mPatientInsightsEncounterContext, Type: smithy.ShapeTypeStructure, Ext: &eGetPatientInsightsJobResponse_encounterContext})
-var sGetPatientInsightsJobResponse_userContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userContext", ID: &iUserContext, Members: &mUserContext, Type: smithy.ShapeTypeStructure, Ext: &eGetPatientInsightsJobResponse_userContext})
-var sGetPatientInsightsJobResponse_inputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputDataConfig", ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetPatientInsightsJobResponse_inputDataConfig})
-var sGetPatientInsightsJobResponse_outputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputDataConfig", ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetPatientInsightsJobResponse_outputDataConfig})
-var sGetSubscriptionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionInput, Members: &mGetSubscriptionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionInput})
-var sGetSubscriptionInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetSubscriptionInput_domainId})
-var sGetSubscriptionInput_subscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionId", ID: &i_SubscriptionId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetSubscriptionInput_subscriptionId})
-var sGetSubscriptionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionOutput, Members: &mGetSubscriptionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionOutput})
-var sGetSubscriptionOutput_subscription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscription", ID: &iSubscriptionDescription, Members: &mSubscriptionDescription, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionOutput_subscription})
-var sListDatasetsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetsInput, Members: &mListDatasetsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetsInput})
-var sListDatasetsInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListDatasetsInput_domainId})
-var sListDatasetsInput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDatasetType, Members: &mDatasetType, Traits: &t38, Type: smithy.ShapeTypeEnum, Ext: &eListDatasetsInput_type})
-var sListDatasetsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListDatasetsInput_nextToken})
-var sListDatasetsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t40, Type: smithy.ShapeTypeInteger, Ext: &eListDatasetsInput_maxResults})
-var sListDatasetsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetsOutput, Members: &mListDatasetsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetsOutput})
-var sListDatasetsOutput_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_DatasetSummaryList, Members: &m_DatasetSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDatasetsOutput_items})
-var sListDatasetsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListDatasetsOutput_nextToken})
-var sListDomainsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainsInput, Members: &mListDomainsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsInput})
-var sListDomainsInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDomainStatus, Members: &mDomainStatus, Traits: &t41, Type: smithy.ShapeTypeEnum, Ext: &eListDomainsInput_status})
-var sListDomainsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t40, Type: smithy.ShapeTypeInteger, Ext: &eListDomainsInput_maxResults})
-var sListDomainsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListDomainsInput_nextToken})
-var sListDomainsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainsOutput, Members: &mListDomainsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsOutput})
-var sListDomainsOutput_domains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domains", ID: &i_DomainSummaryList, Members: &m_DomainSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDomainsOutput_domains})
-var sListDomainsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListDomainsOutput_nextToken})
-var sListSubscriptionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsInput, Members: &mListSubscriptionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSubscriptionsInput})
-var sListSubscriptionsInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsInput_domainId})
-var sListSubscriptionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t40, Type: smithy.ShapeTypeInteger, Ext: &eListSubscriptionsInput_maxResults})
-var sListSubscriptionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsInput_nextToken})
-var sListSubscriptionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsOutput, Members: &mListSubscriptionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSubscriptionsOutput})
-var sListSubscriptionsOutput_subscriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptions", ID: &i_SubscriptionList, Members: &m_SubscriptionList, Type: smithy.ShapeTypeList, Ext: &eListSubscriptionsOutput_subscriptions})
-var sListSubscriptionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsOutput_nextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_tags})
-var sStartMedicalCodingJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalCodingJobRequest, Members: &mStartMedicalCodingJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalCodingJobRequest})
-var sStartMedicalCodingJobRequest_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eStartMedicalCodingJobRequest_domainId})
-var sStartMedicalCodingJobRequest_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_SensitiveNonEmptyString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eStartMedicalCodingJobRequest_text})
-var sStartMedicalCodingJobRequest_patientContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "patientContext", ID: &iMedicalCodesPatientContext, Members: &mMedicalCodesPatientContext, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalCodingJobRequest_patientContext})
-var sStartMedicalCodingJobRequest_encounterContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterContext", ID: &iMedicalCodesEncounterContext, Members: &mMedicalCodesEncounterContext, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalCodingJobRequest_encounterContext})
-var sStartMedicalCodingJobRequest_outputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputDataConfig", ID: &iMedicalCodingOutputDataConfig, Members: &mMedicalCodingOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalCodingJobRequest_outputDataConfig})
-var sStartMedicalCodingJobRequest_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_DatasetId, Type: smithy.ShapeTypeString, Ext: &eStartMedicalCodingJobRequest_datasetId})
-var sStartMedicalCodingJobRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartMedicalCodingJobRequest_clientToken})
-var sStartMedicalCodingJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalCodingJobResponse, Members: &mStartMedicalCodingJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalCodingJobResponse})
-var sStartMedicalCodingJobResponse_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_MedicalCodingJobArn, Type: smithy.ShapeTypeString, Ext: &eStartMedicalCodingJobResponse_jobArn})
-var sStartMedicalCodingJobResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartMedicalCodingJobResponse_jobId})
-var sStartMedicalCodingJobResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Traits: &t37, Type: smithy.ShapeTypeTimestamp, Ext: &eStartMedicalCodingJobResponse_creationTime})
-var sStartMedicalScribeListeningSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalScribeListeningSessionInput, Members: &mStartMedicalScribeListeningSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalScribeListeningSessionInput})
-var sStartMedicalScribeListeningSessionInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_ScribeSessionId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeListeningSessionInput_sessionId})
-var sStartMedicalScribeListeningSessionInput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeListeningSessionInput_domainId})
-var sStartMedicalScribeListeningSessionInput_subscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionId", ID: &i_SubscriptionId, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeListeningSessionInput_subscriptionId})
-var sStartMedicalScribeListeningSessionInput_languageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "languageCode", ID: &iMedicalScribeLanguageCode, Members: &mMedicalScribeLanguageCode, Traits: &t45, Type: smithy.ShapeTypeEnum, Ext: &eStartMedicalScribeListeningSessionInput_languageCode})
-var sStartMedicalScribeListeningSessionInput_mediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaSampleRateHertz", ID: &i_MedicalScribeMediaSampleRateHertz, Traits: &t46, Type: smithy.ShapeTypeInteger, Ext: &eStartMedicalScribeListeningSessionInput_mediaSampleRateHertz})
-var sStartMedicalScribeListeningSessionInput_mediaEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaEncoding", ID: &iMedicalScribeMediaEncoding, Members: &mMedicalScribeMediaEncoding, Traits: &t47, Type: smithy.ShapeTypeEnum, Ext: &eStartMedicalScribeListeningSessionInput_mediaEncoding})
-var sStartMedicalScribeListeningSessionInput_inputStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputStream", ID: &iMedicalScribeInputStream, Members: &mMedicalScribeInputStream, Traits: &t48, Type: smithy.ShapeTypeUnion, Ext: &eStartMedicalScribeListeningSessionInput_inputStream})
-var sStartMedicalScribeListeningSessionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalScribeListeningSessionOutput, Members: &mStartMedicalScribeListeningSessionOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalScribeListeningSessionOutput})
-var sStartMedicalScribeListeningSessionOutput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_ScribeSessionId, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeListeningSessionOutput_sessionId})
-var sStartMedicalScribeListeningSessionOutput_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeListeningSessionOutput_domainId})
-var sStartMedicalScribeListeningSessionOutput_subscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionId", ID: &i_SubscriptionId, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeListeningSessionOutput_subscriptionId})
-var sStartMedicalScribeListeningSessionOutput_requestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestId", ID: &i_RequestId, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeListeningSessionOutput_requestId})
-var sStartMedicalScribeListeningSessionOutput_languageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "languageCode", ID: &iMedicalScribeLanguageCode, Members: &mMedicalScribeLanguageCode, Traits: &t45, Type: smithy.ShapeTypeEnum, Ext: &eStartMedicalScribeListeningSessionOutput_languageCode})
-var sStartMedicalScribeListeningSessionOutput_mediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaSampleRateHertz", ID: &i_MedicalScribeMediaSampleRateHertz, Traits: &t46, Type: smithy.ShapeTypeInteger, Ext: &eStartMedicalScribeListeningSessionOutput_mediaSampleRateHertz})
-var sStartMedicalScribeListeningSessionOutput_mediaEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaEncoding", ID: &iMedicalScribeMediaEncoding, Members: &mMedicalScribeMediaEncoding, Traits: &t47, Type: smithy.ShapeTypeEnum, Ext: &eStartMedicalScribeListeningSessionOutput_mediaEncoding})
-var sStartMedicalScribeListeningSessionOutput_responseStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responseStream", ID: &iMedicalScribeOutputStream, Members: &mMedicalScribeOutputStream, Traits: &t48, Type: smithy.ShapeTypeUnion, Ext: &eStartMedicalScribeListeningSessionOutput_responseStream})
-var sStartPatientInsightsJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPatientInsightsJobRequest, Members: &mStartPatientInsightsJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartPatientInsightsJobRequest})
-var sStartPatientInsightsJobRequest_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eStartPatientInsightsJobRequest_domainId})
-var sStartPatientInsightsJobRequest_patientContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "patientContext", ID: &iPatientInsightsPatientContext, Members: &mPatientInsightsPatientContext, Type: smithy.ShapeTypeStructure, Ext: &eStartPatientInsightsJobRequest_patientContext})
-var sStartPatientInsightsJobRequest_insightsContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insightsContext", ID: &iInsightsContext, Members: &mInsightsContext, Type: smithy.ShapeTypeStructure, Ext: &eStartPatientInsightsJobRequest_insightsContext})
-var sStartPatientInsightsJobRequest_encounterContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encounterContext", ID: &iPatientInsightsEncounterContext, Members: &mPatientInsightsEncounterContext, Type: smithy.ShapeTypeStructure, Ext: &eStartPatientInsightsJobRequest_encounterContext})
-var sStartPatientInsightsJobRequest_userContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userContext", ID: &iUserContext, Members: &mUserContext, Type: smithy.ShapeTypeStructure, Ext: &eStartPatientInsightsJobRequest_userContext})
-var sStartPatientInsightsJobRequest_inputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputDataConfig", ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartPatientInsightsJobRequest_inputDataConfig})
-var sStartPatientInsightsJobRequest_outputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputDataConfig", ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartPatientInsightsJobRequest_outputDataConfig})
-var sStartPatientInsightsJobRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartPatientInsightsJobRequest_clientToken})
-var sStartPatientInsightsJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPatientInsightsJobResponse, Members: &mStartPatientInsightsJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartPatientInsightsJobResponse})
-var sStartPatientInsightsJobResponse_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eStartPatientInsightsJobResponse_jobArn})
-var sStartPatientInsightsJobResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartPatientInsightsJobResponse_jobId})
-var sStartPatientInsightsJobResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Traits: &t37, Type: smithy.ShapeTypeTimestamp, Ext: &eStartPatientInsightsJobResponse_creationTime})
-var sSubmitFeedbackRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmitFeedbackRequest, Members: &mSubmitFeedbackRequest, Type: smithy.ShapeTypeStructure, Ext: &eSubmitFeedbackRequest})
-var sSubmitFeedbackRequest_domainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainId", ID: &i_DomainId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eSubmitFeedbackRequest_domainId})
-var sSubmitFeedbackRequest_artifactSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactSourceId", ID: &i_ArtifactSourceId, Type: smithy.ShapeTypeString, Ext: &eSubmitFeedbackRequest_artifactSourceId})
-var sSubmitFeedbackRequest_subscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionId", ID: &i_SubscriptionId, Type: smithy.ShapeTypeString, Ext: &eSubmitFeedbackRequest_subscriptionId})
-var sSubmitFeedbackRequest_artifactType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactType", ID: &iFeedbackArtifactType, Members: &mFeedbackArtifactType, Type: smithy.ShapeTypeEnum, Ext: &eSubmitFeedbackRequest_artifactType})
-var sSubmitFeedbackRequest_signedArtifactS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signedArtifactS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eSubmitFeedbackRequest_signedArtifactS3Uri})
-var sSubmitFeedbackRequest_generatedArtifactS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generatedArtifactS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eSubmitFeedbackRequest_generatedArtifactS3Uri})
-var sSubmitFeedbackRequest_comments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comments", ID: &i_FeedbackComments, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eSubmitFeedbackRequest_comments})
-var sSubmitFeedbackRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eSubmitFeedbackRequest_clientToken})
-var sSubmitFeedbackResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmitFeedbackResponse, Type: smithy.ShapeTypeStructure, Ext: &eSubmitFeedbackResponse})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_tags})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t50, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-
-var ActivateSubscription = &sActivateSubscription
-
-var CreateDataset = &sCreateDataset
-
-var CreateDomain = &sCreateDomain
-
-var CreateSubscription = &sCreateSubscription
-
-var DeactivateSubscription = &sDeactivateSubscription
-
-var DeleteDataset = &sDeleteDataset
-
-var DeleteDomain = &sDeleteDomain
-
-var GetDataset = &sGetDataset
-
-var GetDomain = &sGetDomain
-
-var GetMedicalCodingJob = &sGetMedicalCodingJob
-
-var GetMedicalScribeListeningSession = &sGetMedicalScribeListeningSession
-
-var GetPatientInsightsJob = &sGetPatientInsightsJob
-
-var GetSubscription = &sGetSubscription
-
-var ListDatasets = &sListDatasets
-
-var ListDomains = &sListDomains
-
-var ListSubscriptions = &sListSubscriptions
-
-var ListTagsForResource = &sListTagsForResource
-
-var StartMedicalCodingJob = &sStartMedicalCodingJob
-
-var StartMedicalScribeListeningSession = &sStartMedicalScribeListeningSession
-
-var StartPatientInsightsJob = &sStartPatientInsightsJob
-
-var SubmitFeedback = &sSubmitFeedback
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _ConnectHealth = &s_ConnectHealth
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var ArtifactDetails = &sArtifactDetails
-var ArtifactDetails_outputLocation = &sArtifactDetails_outputLocation
-var ArtifactDetails_status = &sArtifactDetails_status
-var ArtifactDetails_failureReason = &sArtifactDetails_failureReason
-
-var _ArtifactSourceId = &s_ArtifactSourceId
-
-var _AudioChunk = &s_AudioChunk
-
-var _AudioOffset = &s_AudioOffset
-
-var _BoundedSafeString = &s_BoundedSafeString
-
-var Checklist = &sChecklist
-var Checklist_checklistId = &sChecklist_checklistId
-var Checklist_items = &sChecklist_items
-
-var _ChecklistId = &s_ChecklistId
-
-var ChecklistItem = &sChecklistItem
-var ChecklistItem_itemKey = &sChecklistItem_itemKey
-var ChecklistItem_status = &sChecklistItem_status
-
-var _ChecklistItemKey = &s_ChecklistItemKey
-
-var _ChecklistItemList = &s_ChecklistItemList
-var _ChecklistItemList_member = &s_ChecklistItemList_member
-
-var ChecklistItemStatus = &sChecklistItemStatus
-var ChecklistItemStatus_DISCUSSED = &sChecklistItemStatus_DISCUSSED
-var ChecklistItemStatus_PARTIALLY_DISCUSSED = &sChecklistItemStatus_PARTIALLY_DISCUSSED
-var ChecklistItemStatus_NOT_DISCUSSED = &sChecklistItemStatus_NOT_DISCUSSED
-
-var _ChecklistList = &s_ChecklistList
-var _ChecklistList_member = &s_ChecklistList_member
-
-var ClinicalNoteGenerationResult = &sClinicalNoteGenerationResult
-var ClinicalNoteGenerationResult_noteResult = &sClinicalNoteGenerationResult_noteResult
-var ClinicalNoteGenerationResult_transcriptResult = &sClinicalNoteGenerationResult_transcriptResult
-var ClinicalNoteGenerationResult_afterVisitSummaryResult = &sClinicalNoteGenerationResult_afterVisitSummaryResult
-
-var ClinicalNoteGenerationSettings = &sClinicalNoteGenerationSettings
-var ClinicalNoteGenerationSettings_noteTemplateSettings = &sClinicalNoteGenerationSettings_noteTemplateSettings
-
-var ClinicalNoteGenerationSettingsResponse = &sClinicalNoteGenerationSettingsResponse
-var ClinicalNoteGenerationSettingsResponse_noteTemplateSettings = &sClinicalNoteGenerationSettingsResponse_noteTemplateSettings
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var CreateWebAppConfiguration = &sCreateWebAppConfiguration
-var CreateWebAppConfiguration_ehrRole = &sCreateWebAppConfiguration_ehrRole
-var CreateWebAppConfiguration_idcInstanceId = &sCreateWebAppConfiguration_idcInstanceId
-var CreateWebAppConfiguration_idcRegion = &sCreateWebAppConfiguration_idcRegion
-
-var CustomTemplate = &sCustomTemplate
-var CustomTemplate_templateType = &sCustomTemplate_templateType
-var CustomTemplate_templateInstructions = &sCustomTemplate_templateInstructions
-
-var CustomTemplateBase = &sCustomTemplateBase
-var CustomTemplateBase_HISTORY_AND_PHYSICAL = &sCustomTemplateBase_HISTORY_AND_PHYSICAL
-var CustomTemplateBase_GIRPP = &sCustomTemplateBase_GIRPP
-var CustomTemplateBase_DAP = &sCustomTemplateBase_DAP
-var CustomTemplateBase_SIRP = &sCustomTemplateBase_SIRP
-var CustomTemplateBase_BIRP = &sCustomTemplateBase_BIRP
-var CustomTemplateBase_BEHAVIORAL_SOAP = &sCustomTemplateBase_BEHAVIORAL_SOAP
-
-var CustomTemplateResponse = &sCustomTemplateResponse
-var CustomTemplateResponse_templateType = &sCustomTemplateResponse_templateType
-
-var _DatasetArn = &s_DatasetArn
-
-var DatasetArtifacts = &sDatasetArtifacts
-var DatasetArtifacts_medicalCoding = &sDatasetArtifacts_medicalCoding
-
-var DatasetConfig = &sDatasetConfig
-var DatasetConfig_medicalCoding = &sDatasetConfig_medicalCoding
-
-var _DatasetId = &s_DatasetId
-
-var DatasetStatus = &sDatasetStatus
-var DatasetStatus_CREATING = &sDatasetStatus_CREATING
-var DatasetStatus_ACTIVE = &sDatasetStatus_ACTIVE
-var DatasetStatus_CREATE_FAILED = &sDatasetStatus_CREATE_FAILED
-var DatasetStatus_DELETING = &sDatasetStatus_DELETING
-var DatasetStatus_DELETE_FAILED = &sDatasetStatus_DELETE_FAILED
-var DatasetStatus_DELETED = &sDatasetStatus_DELETED
-
-var DatasetSummary = &sDatasetSummary
-var DatasetSummary_arn = &sDatasetSummary_arn
-var DatasetSummary_datasetId = &sDatasetSummary_datasetId
-var DatasetSummary_name = &sDatasetSummary_name
-var DatasetSummary_type = &sDatasetSummary_type
-var DatasetSummary_status = &sDatasetSummary_status
-var DatasetSummary_statusDetails = &sDatasetSummary_statusDetails
-var DatasetSummary_createdAt = &sDatasetSummary_createdAt
-var DatasetSummary_updatedAt = &sDatasetSummary_updatedAt
-
-var _DatasetSummaryList = &s_DatasetSummaryList
-var _DatasetSummaryList_member = &s_DatasetSummaryList_member
-
-var DatasetType = &sDatasetType
-var DatasetType_MEDICAL_CODING = &sDatasetType_MEDICAL_CODING
-
-var _DomainArn = &s_DomainArn
-
-var _DomainId = &s_DomainId
-
-var _DomainName = &s_DomainName
-
-var DomainStatus = &sDomainStatus
-var DomainStatus_ACTIVE = &sDomainStatus_ACTIVE
-var DomainStatus_DELETING = &sDomainStatus_DELETING
-var DomainStatus_DELETED = &sDomainStatus_DELETED
-
-var DomainSummary = &sDomainSummary
-var DomainSummary_domainId = &sDomainSummary_domainId
-var DomainSummary_arn = &sDomainSummary_arn
-var DomainSummary_name = &sDomainSummary_name
-var DomainSummary_status = &sDomainSummary_status
-var DomainSummary_createdAt = &sDomainSummary_createdAt
-
-var _DomainSummaryList = &s_DomainSummaryList
-var _DomainSummaryList_member = &s_DomainSummaryList_member
-
-var EncounterContext = &sEncounterContext
-var EncounterContext_unstructuredContext = &sEncounterContext_unstructuredContext
-var EncounterContext_medicalCodingContext = &sEncounterContext_medicalCodingContext
-
-var EncounterType = &sEncounterType
-var EncounterType_TELEHEALTH = &sEncounterType_TELEHEALTH
-var EncounterType_IN_PERSON = &sEncounterType_IN_PERSON
-
-var EncryptionContext = &sEncryptionContext
-var EncryptionContext_encryptionType = &sEncryptionContext_encryptionType
-var EncryptionContext_kmsKeyArn = &sEncryptionContext_kmsKeyArn
-
-var EncryptionType = &sEncryptionType
-var EncryptionType_AWS_OWNED_KEY = &sEncryptionType_AWS_OWNED_KEY
-var EncryptionType_CUSTOMER_MANAGED_KEY = &sEncryptionType_CUSTOMER_MANAGED_KEY
-
-var _ErrorMessage = &s_ErrorMessage
-
-var FeedbackArtifactType = &sFeedbackArtifactType
-var FeedbackArtifactType_CLINICAL_DOC = &sFeedbackArtifactType_CLINICAL_DOC
-var FeedbackArtifactType_MEDICAL_CODES = &sFeedbackArtifactType_MEDICAL_CODES
-
-var _FeedbackComments = &s_FeedbackComments
-
-var FHIRServer = &sFHIRServer
-var FHIRServer_fhirEndpoint = &sFHIRServer_fhirEndpoint
-var FHIRServer_oauthToken = &sFHIRServer_oauthToken
-
-var _IdempotencyToken = &s_IdempotencyToken
-
-var InputDataConfig = &sInputDataConfig
-var InputDataConfig_fhirServer = &sInputDataConfig_fhirServer
-var InputDataConfig_s3Sources = &sInputDataConfig_s3Sources
-
-var InsightsContext = &sInsightsContext
-var InsightsContext_insightsType = &sInsightsContext_insightsType
-
-var InsightsOutput = &sInsightsOutput
-var InsightsOutput_uri = &sInsightsOutput_uri
-
-var InsightsType = &sInsightsType
-var InsightsType_PRE_VISIT = &sInsightsType_PRE_VISIT
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _JobArn = &s_JobArn
-
-var _JobId = &s_JobId
-
-var JobStatus = &sJobStatus
-var JobStatus_SUBMITTED = &sJobStatus_SUBMITTED
-var JobStatus_IN_PROGRESS = &sJobStatus_IN_PROGRESS
-var JobStatus_FAILED = &sJobStatus_FAILED
-var JobStatus_SUCCEEDED = &sJobStatus_SUCCEEDED
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var ManagedNoteTemplate = &sManagedNoteTemplate
-var ManagedNoteTemplate_HISTORY_AND_PHYSICAL = &sManagedNoteTemplate_HISTORY_AND_PHYSICAL
-var ManagedNoteTemplate_GIRPP = &sManagedNoteTemplate_GIRPP
-var ManagedNoteTemplate_DAP = &sManagedNoteTemplate_DAP
-var ManagedNoteTemplate_SIRP = &sManagedNoteTemplate_SIRP
-var ManagedNoteTemplate_BIRP = &sManagedNoteTemplate_BIRP
-var ManagedNoteTemplate_BEHAVIORAL_SOAP = &sManagedNoteTemplate_BEHAVIORAL_SOAP
-var ManagedNoteTemplate_PHYSICAL_SOAP = &sManagedNoteTemplate_PHYSICAL_SOAP
-
-var ManagedTemplate = &sManagedTemplate
-var ManagedTemplate_templateType = &sManagedTemplate_templateType
-
-var ManagedTemplateResponse = &sManagedTemplateResponse
-var ManagedTemplateResponse_templateType = &sManagedTemplateResponse_templateType
-
-var MedicalCodeGenerationResult = &sMedicalCodeGenerationResult
-var MedicalCodeGenerationResult_medicalCodesResult = &sMedicalCodeGenerationResult_medicalCodesResult
-var MedicalCodeGenerationResult_jobId = &sMedicalCodeGenerationResult_jobId
-
-var MedicalCodeGenerationSettings = &sMedicalCodeGenerationSettings
-var MedicalCodeGenerationSettings_enabled = &sMedicalCodeGenerationSettings_enabled
-
-var MedicalCodeGenerationSettingsResponse = &sMedicalCodeGenerationSettingsResponse
-var MedicalCodeGenerationSettingsResponse_enabled = &sMedicalCodeGenerationSettingsResponse_enabled
-
-var MedicalCodesEncounterContext = &sMedicalCodesEncounterContext
-var MedicalCodesEncounterContext_encounterType = &sMedicalCodesEncounterContext_encounterType
-var MedicalCodesEncounterContext_encounterReason = &sMedicalCodesEncounterContext_encounterReason
-var MedicalCodesEncounterContext_afterHours = &sMedicalCodesEncounterContext_afterHours
-var MedicalCodesEncounterContext_encounterDate = &sMedicalCodesEncounterContext_encounterDate
-var MedicalCodesEncounterContext_encounterDurationMinutes = &sMedicalCodesEncounterContext_encounterDurationMinutes
-
-var MedicalCodesPatientContext = &sMedicalCodesPatientContext
-var MedicalCodesPatientContext_sex = &sMedicalCodesPatientContext_sex
-var MedicalCodesPatientContext_status = &sMedicalCodesPatientContext_status
-var MedicalCodesPatientContext_dateOfBirth = &sMedicalCodesPatientContext_dateOfBirth
-var MedicalCodesPatientContext_insurance = &sMedicalCodesPatientContext_insurance
-
-var MedicalCodingContext = &sMedicalCodingContext
-var MedicalCodingContext_sex = &sMedicalCodingContext_sex
-var MedicalCodingContext_status = &sMedicalCodingContext_status
-var MedicalCodingContext_dateOfBirth = &sMedicalCodingContext_dateOfBirth
-var MedicalCodingContext_encounterType = &sMedicalCodingContext_encounterType
-var MedicalCodingContext_encounterReason = &sMedicalCodingContext_encounterReason
-var MedicalCodingContext_afterHours = &sMedicalCodingContext_afterHours
-var MedicalCodingContext_encounterDate = &sMedicalCodingContext_encounterDate
-
-var MedicalCodingDatasetArtifacts = &sMedicalCodingDatasetArtifacts
-var MedicalCodingDatasetArtifacts_evaluationS3Uri = &sMedicalCodingDatasetArtifacts_evaluationS3Uri
-
-var MedicalCodingDatasetConfig = &sMedicalCodingDatasetConfig
-var MedicalCodingDatasetConfig_s3InputPath = &sMedicalCodingDatasetConfig_s3InputPath
-var MedicalCodingDatasetConfig_s3OutputPath = &sMedicalCodingDatasetConfig_s3OutputPath
-
-var _MedicalCodingJobArn = &s_MedicalCodingJobArn
-
-var MedicalCodingOutput = &sMedicalCodingOutput
-var MedicalCodingOutput_uri = &sMedicalCodingOutput_uri
-
-var MedicalCodingOutputDataConfig = &sMedicalCodingOutputDataConfig
-var MedicalCodingOutputDataConfig_s3OutputPath = &sMedicalCodingOutputDataConfig_s3OutputPath
-
-var MedicalScribeAudioEvent = &sMedicalScribeAudioEvent
-var MedicalScribeAudioEvent_audioChunk = &sMedicalScribeAudioEvent_audioChunk
-
-var MedicalScribeBinaryAudioEvent = &sMedicalScribeBinaryAudioEvent
-var MedicalScribeBinaryAudioEvent_audioChunk = &sMedicalScribeBinaryAudioEvent_audioChunk
-
-var MedicalScribeChannelDefinition = &sMedicalScribeChannelDefinition
-var MedicalScribeChannelDefinition_channelId = &sMedicalScribeChannelDefinition_channelId
-var MedicalScribeChannelDefinition_participantRole = &sMedicalScribeChannelDefinition_participantRole
-
-var _MedicalScribeChannelDefinitions = &s_MedicalScribeChannelDefinitions
-var _MedicalScribeChannelDefinitions_member = &s_MedicalScribeChannelDefinitions_member
-
-var _MedicalScribeChannelId = &s_MedicalScribeChannelId
-
-var MedicalScribeChecklistEvent = &sMedicalScribeChecklistEvent
-var MedicalScribeChecklistEvent_snapshotVersion = &sMedicalScribeChecklistEvent_snapshotVersion
-var MedicalScribeChecklistEvent_checklists = &sMedicalScribeChecklistEvent_checklists
-
-var MedicalScribeConfigurationEvent = &sMedicalScribeConfigurationEvent
-var MedicalScribeConfigurationEvent_postStreamActionSettings = &sMedicalScribeConfigurationEvent_postStreamActionSettings
-var MedicalScribeConfigurationEvent_channelDefinitions = &sMedicalScribeConfigurationEvent_channelDefinitions
-var MedicalScribeConfigurationEvent_encounterContext = &sMedicalScribeConfigurationEvent_encounterContext
-
-var MedicalScribeInputStream = &sMedicalScribeInputStream
-var MedicalScribeInputStream_audioEvent = &sMedicalScribeInputStream_audioEvent
-var MedicalScribeInputStream_binaryAudioEvent = &sMedicalScribeInputStream_binaryAudioEvent
-var MedicalScribeInputStream_sessionControlEvent = &sMedicalScribeInputStream_sessionControlEvent
-var MedicalScribeInputStream_configurationEvent = &sMedicalScribeInputStream_configurationEvent
-
-var MedicalScribeLanguageCode = &sMedicalScribeLanguageCode
-var MedicalScribeLanguageCode_EN_US = &sMedicalScribeLanguageCode_EN_US
-var MedicalScribeLanguageCode_MULTI = &sMedicalScribeLanguageCode_MULTI
-
-var MedicalScribeListeningSessionDetails = &sMedicalScribeListeningSessionDetails
-var MedicalScribeListeningSessionDetails_sessionId = &sMedicalScribeListeningSessionDetails_sessionId
-var MedicalScribeListeningSessionDetails_domainId = &sMedicalScribeListeningSessionDetails_domainId
-var MedicalScribeListeningSessionDetails_subscriptionId = &sMedicalScribeListeningSessionDetails_subscriptionId
-var MedicalScribeListeningSessionDetails_languageCode = &sMedicalScribeListeningSessionDetails_languageCode
-var MedicalScribeListeningSessionDetails_mediaSampleRateHertz = &sMedicalScribeListeningSessionDetails_mediaSampleRateHertz
-var MedicalScribeListeningSessionDetails_mediaEncoding = &sMedicalScribeListeningSessionDetails_mediaEncoding
-var MedicalScribeListeningSessionDetails_channelDefinitions = &sMedicalScribeListeningSessionDetails_channelDefinitions
-var MedicalScribeListeningSessionDetails_postStreamActionSettings = &sMedicalScribeListeningSessionDetails_postStreamActionSettings
-var MedicalScribeListeningSessionDetails_postStreamActionResult = &sMedicalScribeListeningSessionDetails_postStreamActionResult
-var MedicalScribeListeningSessionDetails_encounterContextProvided = &sMedicalScribeListeningSessionDetails_encounterContextProvided
-var MedicalScribeListeningSessionDetails_medicalCodingContextProvided = &sMedicalScribeListeningSessionDetails_medicalCodingContextProvided
-var MedicalScribeListeningSessionDetails_streamStatus = &sMedicalScribeListeningSessionDetails_streamStatus
-var MedicalScribeListeningSessionDetails_streamCreationTime = &sMedicalScribeListeningSessionDetails_streamCreationTime
-var MedicalScribeListeningSessionDetails_streamEndTime = &sMedicalScribeListeningSessionDetails_streamEndTime
-
-var MedicalScribeMediaEncoding = &sMedicalScribeMediaEncoding
-var MedicalScribeMediaEncoding_PCM = &sMedicalScribeMediaEncoding_PCM
-var MedicalScribeMediaEncoding_FLAC = &sMedicalScribeMediaEncoding_FLAC
-
-var _MedicalScribeMediaSampleRateHertz = &s_MedicalScribeMediaSampleRateHertz
-
-var MedicalScribeOutputStream = &sMedicalScribeOutputStream
-var MedicalScribeOutputStream_transcriptEvent = &sMedicalScribeOutputStream_transcriptEvent
-var MedicalScribeOutputStream_internalFailureException = &sMedicalScribeOutputStream_internalFailureException
-var MedicalScribeOutputStream_validationException = &sMedicalScribeOutputStream_validationException
-var MedicalScribeOutputStream_periodontalChartEvent = &sMedicalScribeOutputStream_periodontalChartEvent
-var MedicalScribeOutputStream_checklistEvent = &sMedicalScribeOutputStream_checklistEvent
-
-var MedicalScribeParticipantRole = &sMedicalScribeParticipantRole
-var MedicalScribeParticipantRole_PATIENT = &sMedicalScribeParticipantRole_PATIENT
-var MedicalScribeParticipantRole_CLINICIAN = &sMedicalScribeParticipantRole_CLINICIAN
-
-var MedicalScribePeriodontalChartEvent = &sMedicalScribePeriodontalChartEvent
-var MedicalScribePeriodontalChartEvent_snapshotVersion = &sMedicalScribePeriodontalChartEvent_snapshotVersion
-var MedicalScribePeriodontalChartEvent_teeth = &sMedicalScribePeriodontalChartEvent_teeth
-var MedicalScribePeriodontalChartEvent_reviewItems = &sMedicalScribePeriodontalChartEvent_reviewItems
-
-var MedicalScribePostStreamActionSettings = &sMedicalScribePostStreamActionSettings
-var MedicalScribePostStreamActionSettings_outputS3Uri = &sMedicalScribePostStreamActionSettings_outputS3Uri
-var MedicalScribePostStreamActionSettings_clinicalNoteGenerationSettings = &sMedicalScribePostStreamActionSettings_clinicalNoteGenerationSettings
-var MedicalScribePostStreamActionSettings_medicalCodeGenerationSettings = &sMedicalScribePostStreamActionSettings_medicalCodeGenerationSettings
-
-var MedicalScribePostStreamActionSettingsResponse = &sMedicalScribePostStreamActionSettingsResponse
-var MedicalScribePostStreamActionSettingsResponse_outputS3Uri = &sMedicalScribePostStreamActionSettingsResponse_outputS3Uri
-var MedicalScribePostStreamActionSettingsResponse_clinicalNoteGenerationSettings = &sMedicalScribePostStreamActionSettingsResponse_clinicalNoteGenerationSettings
-var MedicalScribePostStreamActionSettingsResponse_medicalCodeGenerationSettings = &sMedicalScribePostStreamActionSettingsResponse_medicalCodeGenerationSettings
-
-var MedicalScribePostStreamActionsResult = &sMedicalScribePostStreamActionsResult
-var MedicalScribePostStreamActionsResult_clinicalNoteGenerationResult = &sMedicalScribePostStreamActionsResult_clinicalNoteGenerationResult
-var MedicalScribePostStreamActionsResult_medicalCodeGenerationResult = &sMedicalScribePostStreamActionsResult_medicalCodeGenerationResult
-
-var MedicalScribeSessionControlEvent = &sMedicalScribeSessionControlEvent
-var MedicalScribeSessionControlEvent_type = &sMedicalScribeSessionControlEvent_type
-
-var MedicalScribeSessionControlEventType = &sMedicalScribeSessionControlEventType
-var MedicalScribeSessionControlEventType_END_OF_SESSION = &sMedicalScribeSessionControlEventType_END_OF_SESSION
-
-var MedicalScribeStreamStatus = &sMedicalScribeStreamStatus
-var MedicalScribeStreamStatus_IN_PROGRESS = &sMedicalScribeStreamStatus_IN_PROGRESS
-var MedicalScribeStreamStatus_PAUSED = &sMedicalScribeStreamStatus_PAUSED
-var MedicalScribeStreamStatus_FAILED = &sMedicalScribeStreamStatus_FAILED
-var MedicalScribeStreamStatus_COMPLETED = &sMedicalScribeStreamStatus_COMPLETED
-
-var MedicalScribeTranscriptEvent = &sMedicalScribeTranscriptEvent
-var MedicalScribeTranscriptEvent_transcriptSegment = &sMedicalScribeTranscriptEvent_transcriptSegment
-
-var MedicalScribeTranscriptSegment = &sMedicalScribeTranscriptSegment
-var MedicalScribeTranscriptSegment_segmentId = &sMedicalScribeTranscriptSegment_segmentId
-var MedicalScribeTranscriptSegment_audioBeginOffset = &sMedicalScribeTranscriptSegment_audioBeginOffset
-var MedicalScribeTranscriptSegment_audioEndOffset = &sMedicalScribeTranscriptSegment_audioEndOffset
-var MedicalScribeTranscriptSegment_isPartial = &sMedicalScribeTranscriptSegment_isPartial
-var MedicalScribeTranscriptSegment_channelId = &sMedicalScribeTranscriptSegment_channelId
-var MedicalScribeTranscriptSegment_content = &sMedicalScribeTranscriptSegment_content
-
-var _NonEmptyString = &s_NonEmptyString
-
-var _NonNullBoolean = &s_NonNullBoolean
-
-var NoteTemplateSettings = &sNoteTemplateSettings
-var NoteTemplateSettings_managedTemplate = &sNoteTemplateSettings_managedTemplate
-var NoteTemplateSettings_customTemplate = &sNoteTemplateSettings_customTemplate
-
-var NoteTemplateSettingsResponse = &sNoteTemplateSettingsResponse
-var NoteTemplateSettingsResponse_managedTemplate = &sNoteTemplateSettingsResponse_managedTemplate
-var NoteTemplateSettingsResponse_customTemplate = &sNoteTemplateSettingsResponse_customTemplate
-
-var OutputDataConfig = &sOutputDataConfig
-var OutputDataConfig_s3OutputPath = &sOutputDataConfig_s3OutputPath
-
-var PatientInsightsEncounterContext = &sPatientInsightsEncounterContext
-var PatientInsightsEncounterContext_encounterReason = &sPatientInsightsEncounterContext_encounterReason
-
-var PatientInsightsPatientContext = &sPatientInsightsPatientContext
-var PatientInsightsPatientContext_patientId = &sPatientInsightsPatientContext_patientId
-var PatientInsightsPatientContext_dateOfBirth = &sPatientInsightsPatientContext_dateOfBirth
-var PatientInsightsPatientContext_pronouns = &sPatientInsightsPatientContext_pronouns
-
-var PatientStatus = &sPatientStatus
-var PatientStatus_NEW = &sPatientStatus_NEW
-var PatientStatus_ESTABLISHED = &sPatientStatus_ESTABLISHED
-
-var _PeriodontalGrade = &s_PeriodontalGrade
-
-var _PeriodontalProbingDepthMillimeters = &s_PeriodontalProbingDepthMillimeters
-
-var _PeriodontalRecessionMillimeters = &s_PeriodontalRecessionMillimeters
-
-var PeriodontalReview = &sPeriodontalReview
-var PeriodontalReview_reason = &sPeriodontalReview_reason
-var PeriodontalReview_toothNumber = &sPeriodontalReview_toothNumber
-var PeriodontalReview_sites = &sPeriodontalReview_sites
-
-var _PeriodontalReviewList = &s_PeriodontalReviewList
-var _PeriodontalReviewList_member = &s_PeriodontalReviewList_member
-
-var PeriodontalReviewReason = &sPeriodontalReviewReason
-var PeriodontalReviewReason_SITE_NOT_CHARTED = &sPeriodontalReviewReason_SITE_NOT_CHARTED
-var PeriodontalReviewReason_VALUE_NOT_CHARTED = &sPeriodontalReviewReason_VALUE_NOT_CHARTED
-var PeriodontalReviewReason_READING_COUNT_MISMATCH = &sPeriodontalReviewReason_READING_COUNT_MISMATCH
-var PeriodontalReviewReason_LINE_UNCLEAR = &sPeriodontalReviewReason_LINE_UNCLEAR
-var PeriodontalReviewReason_TOOTH_UNCLEAR = &sPeriodontalReviewReason_TOOTH_UNCLEAR
-var PeriodontalReviewReason_MISSING_TOOTH_CONFLICT = &sPeriodontalReviewReason_MISSING_TOOTH_CONFLICT
-var PeriodontalReviewReason_MEASUREMENT_NOT_CHARTED = &sPeriodontalReviewReason_MEASUREMENT_NOT_CHARTED
-var PeriodontalReviewReason_SESSION_ISSUE = &sPeriodontalReviewReason_SESSION_ISSUE
-
-var PeriodontalSite = &sPeriodontalSite
-var PeriodontalSite_site = &sPeriodontalSite_site
-var PeriodontalSite_probingDepth = &sPeriodontalSite_probingDepth
-var PeriodontalSite_recession = &sPeriodontalSite_recession
-var PeriodontalSite_bleeding = &sPeriodontalSite_bleeding
-var PeriodontalSite_suppuration = &sPeriodontalSite_suppuration
-
-var _PeriodontalSiteList = &s_PeriodontalSiteList
-var _PeriodontalSiteList_member = &s_PeriodontalSiteList_member
-
-var PeriodontalSiteName = &sPeriodontalSiteName
-var PeriodontalSiteName_DISTOBUCCAL = &sPeriodontalSiteName_DISTOBUCCAL
-var PeriodontalSiteName_BUCCAL = &sPeriodontalSiteName_BUCCAL
-var PeriodontalSiteName_MESIOBUCCAL = &sPeriodontalSiteName_MESIOBUCCAL
-var PeriodontalSiteName_DISTOLINGUAL = &sPeriodontalSiteName_DISTOLINGUAL
-var PeriodontalSiteName_LINGUAL = &sPeriodontalSiteName_LINGUAL
-var PeriodontalSiteName_MESIOLINGUAL = &sPeriodontalSiteName_MESIOLINGUAL
-
-var _PeriodontalSiteNameList = &s_PeriodontalSiteNameList
-var _PeriodontalSiteNameList_member = &s_PeriodontalSiteNameList_member
-
-var PeriodontalTooth = &sPeriodontalTooth
-var PeriodontalTooth_toothNumber = &sPeriodontalTooth_toothNumber
-var PeriodontalTooth_missing = &sPeriodontalTooth_missing
-var PeriodontalTooth_mobility = &sPeriodontalTooth_mobility
-var PeriodontalTooth_furcation = &sPeriodontalTooth_furcation
-var PeriodontalTooth_sites = &sPeriodontalTooth_sites
-
-var _PeriodontalToothList = &s_PeriodontalToothList
-var _PeriodontalToothList_member = &s_PeriodontalToothList_member
-
-var _PeriodontalToothNumber = &s_PeriodontalToothNumber
-
-var PostStreamArtifactGenerationStatus = &sPostStreamArtifactGenerationStatus
-var PostStreamArtifactGenerationStatus_IN_PROGRESS = &sPostStreamArtifactGenerationStatus_IN_PROGRESS
-var PostStreamArtifactGenerationStatus_FAILED = &sPostStreamArtifactGenerationStatus_FAILED
-var PostStreamArtifactGenerationStatus_COMPLETED = &sPostStreamArtifactGenerationStatus_COMPLETED
-var PostStreamArtifactGenerationStatus_PENDING = &sPostStreamArtifactGenerationStatus_PENDING
-var PostStreamArtifactGenerationStatus_SKIPPED = &sPostStreamArtifactGenerationStatus_SKIPPED
-
-var Pronouns = &sPronouns
-var Pronouns_HE_HIM = &sPronouns_HE_HIM
-var Pronouns_SHE_HER = &sPronouns_SHE_HER
-var Pronouns_THEY_THEM = &sPronouns_THEY_THEM
-
-var ProviderRole = &sProviderRole
-var ProviderRole_CLINICIAN = &sProviderRole_CLINICIAN
-
-var _RequestId = &s_RequestId
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var S3Source = &sS3Source
-var S3Source_uri = &sS3Source_uri
-
-var _S3Sources = &s_S3Sources
-var _S3Sources_member = &s_S3Sources_member
-
-var _S3Uri = &s_S3Uri
-
-var _ScribeSessionId = &s_ScribeSessionId
-
-var _SensitiveIsoDateString = &s_SensitiveIsoDateString
-
-var _SensitiveMarkdownString = &s_SensitiveMarkdownString
-
-var _SensitiveNonEmptyString = &s_SensitiveNonEmptyString
-
-var _SensitiveNonNegativeInteger = &s_SensitiveNonNegativeInteger
-
-var _SensitiveSectionHeaderString = &s_SensitiveSectionHeaderString
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var Sex = &sSex
-var Sex_MALE = &sSex_MALE
-var Sex_FEMALE = &sSex_FEMALE
-var Sex_NON_BINARY = &sSex_NON_BINARY
-var Sex_UNKNOWN = &sSex_UNKNOWN
-
-var Specialty = &sSpecialty
-var Specialty_PRIMARY_CARE = &sSpecialty_PRIMARY_CARE
-
-var _SubscriptionArn = &s_SubscriptionArn
-
-var SubscriptionDescription = &sSubscriptionDescription
-var SubscriptionDescription_domainId = &sSubscriptionDescription_domainId
-var SubscriptionDescription_subscriptionId = &sSubscriptionDescription_subscriptionId
-var SubscriptionDescription_arn = &sSubscriptionDescription_arn
-var SubscriptionDescription_status = &sSubscriptionDescription_status
-var SubscriptionDescription_createdAt = &sSubscriptionDescription_createdAt
-var SubscriptionDescription_lastUpdatedAt = &sSubscriptionDescription_lastUpdatedAt
-var SubscriptionDescription_activatedAt = &sSubscriptionDescription_activatedAt
-var SubscriptionDescription_deactivatedAt = &sSubscriptionDescription_deactivatedAt
-
-var _SubscriptionId = &s_SubscriptionId
-
-var _SubscriptionList = &s_SubscriptionList
-var _SubscriptionList_member = &s_SubscriptionList_member
-
-var SubscriptionStatus = &sSubscriptionStatus
-var SubscriptionStatus_ACTIVE = &sSubscriptionStatus_ACTIVE
-var SubscriptionStatus_INACTIVE = &sSubscriptionStatus_INACTIVE
-var SubscriptionStatus_DELETED = &sSubscriptionStatus_DELETED
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var _TemplateInstructions = &s_TemplateInstructions
-var _TemplateInstructions_member = &s_TemplateInstructions_member
-
-var TemplateSectionInstruction = &sTemplateSectionInstruction
-var TemplateSectionInstruction_sectionHeader = &sTemplateSectionInstruction_sectionHeader
-var TemplateSectionInstruction_sectionInstruction = &sTemplateSectionInstruction_sectionInstruction
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var _Uri = &s_Uri
-
-var UserContext = &sUserContext
-var UserContext_role = &sUserContext_role
-var UserContext_userId = &sUserContext_userId
-var UserContext_specialty = &sUserContext_specialty
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var WebAppConfiguration = &sWebAppConfiguration
-var WebAppConfiguration_ehrRole = &sWebAppConfiguration_ehrRole
-var WebAppConfiguration_idcApplicationId = &sWebAppConfiguration_idcApplicationId
-var WebAppConfiguration_idcRegion = &sWebAppConfiguration_idcRegion
-
-var _WebAppUrl = &s_WebAppUrl
-
-var ActivateSubscriptionInput = &sActivateSubscriptionInput
-var ActivateSubscriptionInput_domainId = &sActivateSubscriptionInput_domainId
-var ActivateSubscriptionInput_subscriptionId = &sActivateSubscriptionInput_subscriptionId
-
-var ActivateSubscriptionOutput = &sActivateSubscriptionOutput
-var ActivateSubscriptionOutput_subscription = &sActivateSubscriptionOutput_subscription
-
-var CreateDatasetInput = &sCreateDatasetInput
-var CreateDatasetInput_domainId = &sCreateDatasetInput_domainId
-var CreateDatasetInput_name = &sCreateDatasetInput_name
-var CreateDatasetInput_config = &sCreateDatasetInput_config
-var CreateDatasetInput_clientToken = &sCreateDatasetInput_clientToken
-
-var CreateDatasetOutput = &sCreateDatasetOutput
-var CreateDatasetOutput_arn = &sCreateDatasetOutput_arn
-var CreateDatasetOutput_datasetId = &sCreateDatasetOutput_datasetId
-var CreateDatasetOutput_type = &sCreateDatasetOutput_type
-var CreateDatasetOutput_status = &sCreateDatasetOutput_status
-var CreateDatasetOutput_createdAt = &sCreateDatasetOutput_createdAt
-
-var CreateDomainInput = &sCreateDomainInput
-var CreateDomainInput_name = &sCreateDomainInput_name
-var CreateDomainInput_kmsKeyArn = &sCreateDomainInput_kmsKeyArn
-var CreateDomainInput_webAppSetupConfiguration = &sCreateDomainInput_webAppSetupConfiguration
-var CreateDomainInput_tags = &sCreateDomainInput_tags
-
-var CreateDomainOutput = &sCreateDomainOutput
-var CreateDomainOutput_domainId = &sCreateDomainOutput_domainId
-var CreateDomainOutput_arn = &sCreateDomainOutput_arn
-var CreateDomainOutput_name = &sCreateDomainOutput_name
-var CreateDomainOutput_kmsKeyArn = &sCreateDomainOutput_kmsKeyArn
-var CreateDomainOutput_encryptionContext = &sCreateDomainOutput_encryptionContext
-var CreateDomainOutput_status = &sCreateDomainOutput_status
-var CreateDomainOutput_webAppUrl = &sCreateDomainOutput_webAppUrl
-var CreateDomainOutput_webAppConfiguration = &sCreateDomainOutput_webAppConfiguration
-var CreateDomainOutput_createdAt = &sCreateDomainOutput_createdAt
-
-var CreateSubscriptionInput = &sCreateSubscriptionInput
-var CreateSubscriptionInput_domainId = &sCreateSubscriptionInput_domainId
-
-var CreateSubscriptionOutput = &sCreateSubscriptionOutput
-var CreateSubscriptionOutput_domainId = &sCreateSubscriptionOutput_domainId
-var CreateSubscriptionOutput_subscriptionId = &sCreateSubscriptionOutput_subscriptionId
-var CreateSubscriptionOutput_arn = &sCreateSubscriptionOutput_arn
-var CreateSubscriptionOutput_status = &sCreateSubscriptionOutput_status
-var CreateSubscriptionOutput_createdAt = &sCreateSubscriptionOutput_createdAt
-var CreateSubscriptionOutput_lastUpdatedAt = &sCreateSubscriptionOutput_lastUpdatedAt
-var CreateSubscriptionOutput_activatedAt = &sCreateSubscriptionOutput_activatedAt
-var CreateSubscriptionOutput_deactivatedAt = &sCreateSubscriptionOutput_deactivatedAt
-
-var DeactivateSubscriptionInput = &sDeactivateSubscriptionInput
-var DeactivateSubscriptionInput_domainId = &sDeactivateSubscriptionInput_domainId
-var DeactivateSubscriptionInput_subscriptionId = &sDeactivateSubscriptionInput_subscriptionId
-
-var DeactivateSubscriptionOutput = &sDeactivateSubscriptionOutput
-var DeactivateSubscriptionOutput_subscription = &sDeactivateSubscriptionOutput_subscription
-
-var DeleteDatasetInput = &sDeleteDatasetInput
-var DeleteDatasetInput_domainId = &sDeleteDatasetInput_domainId
-var DeleteDatasetInput_datasetId = &sDeleteDatasetInput_datasetId
-
-var DeleteDatasetOutput = &sDeleteDatasetOutput
-var DeleteDatasetOutput_arn = &sDeleteDatasetOutput_arn
-var DeleteDatasetOutput_datasetId = &sDeleteDatasetOutput_datasetId
-var DeleteDatasetOutput_status = &sDeleteDatasetOutput_status
-
-var DeleteDomainInput = &sDeleteDomainInput
-var DeleteDomainInput_domainId = &sDeleteDomainInput_domainId
-
-var DeleteDomainOutput = &sDeleteDomainOutput
-var DeleteDomainOutput_domainId = &sDeleteDomainOutput_domainId
-var DeleteDomainOutput_arn = &sDeleteDomainOutput_arn
-var DeleteDomainOutput_status = &sDeleteDomainOutput_status
-
-var GetDatasetInput = &sGetDatasetInput
-var GetDatasetInput_domainId = &sGetDatasetInput_domainId
-var GetDatasetInput_datasetId = &sGetDatasetInput_datasetId
-
-var GetDatasetOutput = &sGetDatasetOutput
-var GetDatasetOutput_arn = &sGetDatasetOutput_arn
-var GetDatasetOutput_datasetId = &sGetDatasetOutput_datasetId
-var GetDatasetOutput_name = &sGetDatasetOutput_name
-var GetDatasetOutput_type = &sGetDatasetOutput_type
-var GetDatasetOutput_config = &sGetDatasetOutput_config
-var GetDatasetOutput_status = &sGetDatasetOutput_status
-var GetDatasetOutput_statusDetails = &sGetDatasetOutput_statusDetails
-var GetDatasetOutput_artifacts = &sGetDatasetOutput_artifacts
-var GetDatasetOutput_createdAt = &sGetDatasetOutput_createdAt
-var GetDatasetOutput_updatedAt = &sGetDatasetOutput_updatedAt
-
-var GetDomainInput = &sGetDomainInput
-var GetDomainInput_domainId = &sGetDomainInput_domainId
-
-var GetDomainOutput = &sGetDomainOutput
-var GetDomainOutput_domainId = &sGetDomainOutput_domainId
-var GetDomainOutput_arn = &sGetDomainOutput_arn
-var GetDomainOutput_name = &sGetDomainOutput_name
-var GetDomainOutput_kmsKeyArn = &sGetDomainOutput_kmsKeyArn
-var GetDomainOutput_encryptionContext = &sGetDomainOutput_encryptionContext
-var GetDomainOutput_status = &sGetDomainOutput_status
-var GetDomainOutput_webAppUrl = &sGetDomainOutput_webAppUrl
-var GetDomainOutput_webAppConfiguration = &sGetDomainOutput_webAppConfiguration
-var GetDomainOutput_createdAt = &sGetDomainOutput_createdAt
-var GetDomainOutput_tags = &sGetDomainOutput_tags
-
-var GetMedicalCodingJobRequest = &sGetMedicalCodingJobRequest
-var GetMedicalCodingJobRequest_domainId = &sGetMedicalCodingJobRequest_domainId
-var GetMedicalCodingJobRequest_jobId = &sGetMedicalCodingJobRequest_jobId
-
-var GetMedicalCodingJobResponse = &sGetMedicalCodingJobResponse
-var GetMedicalCodingJobResponse_jobId = &sGetMedicalCodingJobResponse_jobId
-var GetMedicalCodingJobResponse_jobArn = &sGetMedicalCodingJobResponse_jobArn
-var GetMedicalCodingJobResponse_jobStatus = &sGetMedicalCodingJobResponse_jobStatus
-var GetMedicalCodingJobResponse_creationTime = &sGetMedicalCodingJobResponse_creationTime
-var GetMedicalCodingJobResponse_updatedTime = &sGetMedicalCodingJobResponse_updatedTime
-var GetMedicalCodingJobResponse_text = &sGetMedicalCodingJobResponse_text
-var GetMedicalCodingJobResponse_patientContext = &sGetMedicalCodingJobResponse_patientContext
-var GetMedicalCodingJobResponse_encounterContext = &sGetMedicalCodingJobResponse_encounterContext
-var GetMedicalCodingJobResponse_outputDataConfig = &sGetMedicalCodingJobResponse_outputDataConfig
-var GetMedicalCodingJobResponse_datasetId = &sGetMedicalCodingJobResponse_datasetId
-var GetMedicalCodingJobResponse_medicalCodingOutput = &sGetMedicalCodingJobResponse_medicalCodingOutput
-var GetMedicalCodingJobResponse_statusDetails = &sGetMedicalCodingJobResponse_statusDetails
-
-var GetMedicalScribeListeningSessionInput = &sGetMedicalScribeListeningSessionInput
-var GetMedicalScribeListeningSessionInput_sessionId = &sGetMedicalScribeListeningSessionInput_sessionId
-var GetMedicalScribeListeningSessionInput_domainId = &sGetMedicalScribeListeningSessionInput_domainId
-var GetMedicalScribeListeningSessionInput_subscriptionId = &sGetMedicalScribeListeningSessionInput_subscriptionId
-
-var GetMedicalScribeListeningSessionOutput = &sGetMedicalScribeListeningSessionOutput
-var GetMedicalScribeListeningSessionOutput_medicalScribeListeningSessionDetails = &sGetMedicalScribeListeningSessionOutput_medicalScribeListeningSessionDetails
-
-var GetPatientInsightsJobRequest = &sGetPatientInsightsJobRequest
-var GetPatientInsightsJobRequest_domainId = &sGetPatientInsightsJobRequest_domainId
-var GetPatientInsightsJobRequest_jobId = &sGetPatientInsightsJobRequest_jobId
-
-var GetPatientInsightsJobResponse = &sGetPatientInsightsJobResponse
-var GetPatientInsightsJobResponse_jobId = &sGetPatientInsightsJobResponse_jobId
-var GetPatientInsightsJobResponse_jobArn = &sGetPatientInsightsJobResponse_jobArn
-var GetPatientInsightsJobResponse_jobStatus = &sGetPatientInsightsJobResponse_jobStatus
-var GetPatientInsightsJobResponse_creationTime = &sGetPatientInsightsJobResponse_creationTime
-var GetPatientInsightsJobResponse_updatedTime = &sGetPatientInsightsJobResponse_updatedTime
-var GetPatientInsightsJobResponse_insightsOutput = &sGetPatientInsightsJobResponse_insightsOutput
-var GetPatientInsightsJobResponse_statusDetails = &sGetPatientInsightsJobResponse_statusDetails
-var GetPatientInsightsJobResponse_patientContext = &sGetPatientInsightsJobResponse_patientContext
-var GetPatientInsightsJobResponse_insightsContext = &sGetPatientInsightsJobResponse_insightsContext
-var GetPatientInsightsJobResponse_encounterContext = &sGetPatientInsightsJobResponse_encounterContext
-var GetPatientInsightsJobResponse_userContext = &sGetPatientInsightsJobResponse_userContext
-var GetPatientInsightsJobResponse_inputDataConfig = &sGetPatientInsightsJobResponse_inputDataConfig
-var GetPatientInsightsJobResponse_outputDataConfig = &sGetPatientInsightsJobResponse_outputDataConfig
-
-var GetSubscriptionInput = &sGetSubscriptionInput
-var GetSubscriptionInput_domainId = &sGetSubscriptionInput_domainId
-var GetSubscriptionInput_subscriptionId = &sGetSubscriptionInput_subscriptionId
-
-var GetSubscriptionOutput = &sGetSubscriptionOutput
-var GetSubscriptionOutput_subscription = &sGetSubscriptionOutput_subscription
-
-var ListDatasetsInput = &sListDatasetsInput
-var ListDatasetsInput_domainId = &sListDatasetsInput_domainId
-var ListDatasetsInput_type = &sListDatasetsInput_type
-var ListDatasetsInput_nextToken = &sListDatasetsInput_nextToken
-var ListDatasetsInput_maxResults = &sListDatasetsInput_maxResults
-
-var ListDatasetsOutput = &sListDatasetsOutput
-var ListDatasetsOutput_items = &sListDatasetsOutput_items
-var ListDatasetsOutput_nextToken = &sListDatasetsOutput_nextToken
-
-var ListDomainsInput = &sListDomainsInput
-var ListDomainsInput_status = &sListDomainsInput_status
-var ListDomainsInput_maxResults = &sListDomainsInput_maxResults
-var ListDomainsInput_nextToken = &sListDomainsInput_nextToken
-
-var ListDomainsOutput = &sListDomainsOutput
-var ListDomainsOutput_domains = &sListDomainsOutput_domains
-var ListDomainsOutput_nextToken = &sListDomainsOutput_nextToken
-
-var ListSubscriptionsInput = &sListSubscriptionsInput
-var ListSubscriptionsInput_domainId = &sListSubscriptionsInput_domainId
-var ListSubscriptionsInput_maxResults = &sListSubscriptionsInput_maxResults
-var ListSubscriptionsInput_nextToken = &sListSubscriptionsInput_nextToken
-
-var ListSubscriptionsOutput = &sListSubscriptionsOutput
-var ListSubscriptionsOutput_subscriptions = &sListSubscriptionsOutput_subscriptions
-var ListSubscriptionsOutput_nextToken = &sListSubscriptionsOutput_nextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var StartMedicalCodingJobRequest = &sStartMedicalCodingJobRequest
-var StartMedicalCodingJobRequest_domainId = &sStartMedicalCodingJobRequest_domainId
-var StartMedicalCodingJobRequest_text = &sStartMedicalCodingJobRequest_text
-var StartMedicalCodingJobRequest_patientContext = &sStartMedicalCodingJobRequest_patientContext
-var StartMedicalCodingJobRequest_encounterContext = &sStartMedicalCodingJobRequest_encounterContext
-var StartMedicalCodingJobRequest_outputDataConfig = &sStartMedicalCodingJobRequest_outputDataConfig
-var StartMedicalCodingJobRequest_datasetId = &sStartMedicalCodingJobRequest_datasetId
-var StartMedicalCodingJobRequest_clientToken = &sStartMedicalCodingJobRequest_clientToken
-
-var StartMedicalCodingJobResponse = &sStartMedicalCodingJobResponse
-var StartMedicalCodingJobResponse_jobArn = &sStartMedicalCodingJobResponse_jobArn
-var StartMedicalCodingJobResponse_jobId = &sStartMedicalCodingJobResponse_jobId
-var StartMedicalCodingJobResponse_creationTime = &sStartMedicalCodingJobResponse_creationTime
-
-var StartMedicalScribeListeningSessionInput = &sStartMedicalScribeListeningSessionInput
-var StartMedicalScribeListeningSessionInput_sessionId = &sStartMedicalScribeListeningSessionInput_sessionId
-var StartMedicalScribeListeningSessionInput_domainId = &sStartMedicalScribeListeningSessionInput_domainId
-var StartMedicalScribeListeningSessionInput_subscriptionId = &sStartMedicalScribeListeningSessionInput_subscriptionId
-var StartMedicalScribeListeningSessionInput_languageCode = &sStartMedicalScribeListeningSessionInput_languageCode
-var StartMedicalScribeListeningSessionInput_mediaSampleRateHertz = &sStartMedicalScribeListeningSessionInput_mediaSampleRateHertz
-var StartMedicalScribeListeningSessionInput_mediaEncoding = &sStartMedicalScribeListeningSessionInput_mediaEncoding
-var StartMedicalScribeListeningSessionInput_inputStream = &sStartMedicalScribeListeningSessionInput_inputStream
-
-var StartMedicalScribeListeningSessionOutput = &sStartMedicalScribeListeningSessionOutput
-var StartMedicalScribeListeningSessionOutput_sessionId = &sStartMedicalScribeListeningSessionOutput_sessionId
-var StartMedicalScribeListeningSessionOutput_domainId = &sStartMedicalScribeListeningSessionOutput_domainId
-var StartMedicalScribeListeningSessionOutput_subscriptionId = &sStartMedicalScribeListeningSessionOutput_subscriptionId
-var StartMedicalScribeListeningSessionOutput_requestId = &sStartMedicalScribeListeningSessionOutput_requestId
-var StartMedicalScribeListeningSessionOutput_languageCode = &sStartMedicalScribeListeningSessionOutput_languageCode
-var StartMedicalScribeListeningSessionOutput_mediaSampleRateHertz = &sStartMedicalScribeListeningSessionOutput_mediaSampleRateHertz
-var StartMedicalScribeListeningSessionOutput_mediaEncoding = &sStartMedicalScribeListeningSessionOutput_mediaEncoding
-var StartMedicalScribeListeningSessionOutput_responseStream = &sStartMedicalScribeListeningSessionOutput_responseStream
-
-var StartPatientInsightsJobRequest = &sStartPatientInsightsJobRequest
-var StartPatientInsightsJobRequest_domainId = &sStartPatientInsightsJobRequest_domainId
-var StartPatientInsightsJobRequest_patientContext = &sStartPatientInsightsJobRequest_patientContext
-var StartPatientInsightsJobRequest_insightsContext = &sStartPatientInsightsJobRequest_insightsContext
-var StartPatientInsightsJobRequest_encounterContext = &sStartPatientInsightsJobRequest_encounterContext
-var StartPatientInsightsJobRequest_userContext = &sStartPatientInsightsJobRequest_userContext
-var StartPatientInsightsJobRequest_inputDataConfig = &sStartPatientInsightsJobRequest_inputDataConfig
-var StartPatientInsightsJobRequest_outputDataConfig = &sStartPatientInsightsJobRequest_outputDataConfig
-var StartPatientInsightsJobRequest_clientToken = &sStartPatientInsightsJobRequest_clientToken
-
-var StartPatientInsightsJobResponse = &sStartPatientInsightsJobResponse
-var StartPatientInsightsJobResponse_jobArn = &sStartPatientInsightsJobResponse_jobArn
-var StartPatientInsightsJobResponse_jobId = &sStartPatientInsightsJobResponse_jobId
-var StartPatientInsightsJobResponse_creationTime = &sStartPatientInsightsJobResponse_creationTime
-
-var SubmitFeedbackRequest = &sSubmitFeedbackRequest
-var SubmitFeedbackRequest_domainId = &sSubmitFeedbackRequest_domainId
-var SubmitFeedbackRequest_artifactSourceId = &sSubmitFeedbackRequest_artifactSourceId
-var SubmitFeedbackRequest_subscriptionId = &sSubmitFeedbackRequest_subscriptionId
-var SubmitFeedbackRequest_artifactType = &sSubmitFeedbackRequest_artifactType
-var SubmitFeedbackRequest_signedArtifactS3Uri = &sSubmitFeedbackRequest_signedArtifactS3Uri
-var SubmitFeedbackRequest_generatedArtifactS3Uri = &sSubmitFeedbackRequest_generatedArtifactS3Uri
-var SubmitFeedbackRequest_comments = &sSubmitFeedbackRequest_comments
-var SubmitFeedbackRequest_clientToken = &sSubmitFeedbackRequest_clientToken
-
-var SubmitFeedbackResponse = &sSubmitFeedbackResponse
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var ConnectHealth = &smithy.ServiceSchema{Schema: &s_ConnectHealth, Version: "2025-01-29"}
+var s6LLv = s(&i6LLv, nil, &t1, kO, &e6LLv)
+var sFAbL = s(&iFAbL, nil, &t2, kO, &eFAbL)
+var stkBq = s(&itkBq, nil, &t3, kO, &etkBq)
+var sD0Fn = s(&iD0Fn, nil, &t4, kO, &eD0Fn)
+var sZd1Z = s(&iZd1Z, nil, &t5, kO, &eZd1Z)
+var swXFO = s(&iwXFO, nil, &t6, kO, &ewXFO)
+var saace = s(&iaace, nil, &t7, kO, &eaace)
+var sHAtF = s(&iHAtF, nil, &t8, kO, &eHAtF)
+var skn90 = s(&ikn90, nil, &t9, kO, &ekn90)
+var s6yZT = s(&i6yZT, nil, &t10, kO, &e6yZT)
+var smjH9 = s(&imjH9, nil, &t11, kO, &emjH9)
+var sNPLT = s(&iNPLT, nil, &t12, kO, &eNPLT)
+var smk8c = s(&imk8c, nil, &t13, kO, &emk8c)
+var sVarM = s(&iVarM, nil, &t14, kO, &eVarM)
+var sHD0o = s(&iHD0o, nil, &t15, kO, &eHD0o)
+var sY03y = s(&iY03y, nil, &t16, kO, &eY03y)
+var sM9Sf = s(&iM9Sf, nil, &t17, kO, &eM9Sf)
+var s8hfF = s(&i8hfF, nil, &t18, kO, &e8hfF)
+var s15uG = s(&i15uG, nil, &t19, kO, &e15uG)
+var szdnm = s(&izdnm, nil, &t20, kO, &ezdnm)
+var sr72N = s(&ir72N, nil, &t21, kO, &er72N)
+var sTF9d = s(&iTF9d, nil, &t22, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t23, kO, &edZFM)
+var s5K8e = s(&i5K8e, nil, nil, kV, &e5K8e)
+var srhKV = s(&irhKV, &mrhKV, &t24, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var soKX1 = s(&ioKX1, &moKX1, nil, kT, &eoKX1)
+var sB1HF = f("outputLocation", &i2NH3, nil, nil, ks, &eB1HF)
+var stC3i = f("status", &i6Q55, &m6Q55, nil, ke, &etC3i)
+var sb9Lc = f("failureReason", &iuPT3, nil, nil, ks, &eb9Lc)
+var s0Pg6 = s(&i0Pg6, nil, nil, ks, &e0Pg6)
+var sNcvf = s(&iNcvf, nil, nil, kb, &eNcvf)
+var sAHqj = s(&iAHqj, nil, nil, kx, &eAHqj)
+var sAeTA = s(&iAeTA, nil, nil, ks, &eAeTA)
+var sUMXD = s(&iUMXD, &mUMXD, nil, kT, &eUMXD)
+var sBZuk = f("checklistId", &iyMgg, nil, nil, ks, &eBZuk)
+var sHd8u = f("items", &iwnyW, &mwnyW, nil, kL, &eHd8u)
+var syMgg = s(&iyMgg, nil, nil, ks, &eyMgg)
+var ssAuO = s(&isAuO, &msAuO, nil, kT, &esAuO)
+var sKISf = f("itemKey", &ilBoK, nil, &t25, ks, &eKISf)
+var sIhYL = f("status", &iY6N9, &mY6N9, nil, ke, &eIhYL)
+var slBoK = s(&ilBoK, nil, &t26, ks, &elBoK)
+var swnyW = s(&iwnyW, &mwnyW, nil, kL, &ewnyW)
+var sNZO3 = f("member", &isAuO, &msAuO, nil, kT, &eNZO3)
+var sY6N9 = s(&iY6N9, &mY6N9, nil, ke, &eY6N9)
+var s7gac = f("DISCUSSED", &pUnit, nil, nil, kT, &e7gac)
+var svqi0 = f("PARTIALLY_DISCUSSED", &pUnit, nil, nil, kT, &evqi0)
+var sUaQE = f("NOT_DISCUSSED", &pUnit, nil, nil, kT, &eUaQE)
+var s0g2L = s(&i0g2L, &m0g2L, nil, kL, &e0g2L)
+var sdMSw = f("member", &iUMXD, &mUMXD, nil, kT, &edMSw)
+var s0BVD = s(&i0BVD, &m0BVD, nil, kT, &e0BVD)
+var s0R8A = f("noteResult", &ioKX1, &moKX1, nil, kT, &e0R8A)
+var sYIfN = f("transcriptResult", &ioKX1, &moKX1, nil, kT, &eYIfN)
+var sjLzL = f("afterVisitSummaryResult", &ioKX1, &moKX1, nil, kT, &ejLzL)
+var sjcVN = s(&ijcVN, &mjcVN, nil, kT, &ejcVN)
+var sb5G4 = f("noteTemplateSettings", &i6Bpi, &m6Bpi, nil, kU, &eb5G4)
+var sHgdr = s(&iHgdr, &mHgdr, nil, kT, &eHgdr)
+var seSjL = f("noteTemplateSettings", &iqTi4, &mqTi4, nil, kU, &eeSjL)
+var srXRE = s(&irXRE, &mrXRE, &t27, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var srsiA = s(&irsiA, &mrsiA, nil, kT, &ersiA)
+var sumv1 = f("ehrRole", &pString, nil, nil, ks, &eumv1)
+var sNxON = f("idcInstanceId", &pString, nil, nil, ks, &eNxON)
+var sZZTa = f("idcRegion", &pString, nil, nil, ks, &eZZTa)
+var sTS8t = s(&iTS8t, &mTS8t, nil, kT, &eTS8t)
+var sjAV2 = f("templateType", &iON6Z, &mON6Z, nil, ke, &ejAV2)
+var sQqbG = f("templateInstructions", &iY7OE, &mY7OE, nil, kL, &eQqbG)
+var sON6Z = s(&iON6Z, &mON6Z, nil, ke, &eON6Z)
+var sjSN1 = f("HISTORY_AND_PHYSICAL", &pUnit, nil, nil, kT, &ejSN1)
+var sKTXS = f("GIRPP", &pUnit, nil, nil, kT, &eKTXS)
+var s1lLQ = f("DAP", &pUnit, nil, nil, kT, &e1lLQ)
+var smics = f("SIRP", &pUnit, nil, nil, kT, &emics)
+var s21oG = f("BIRP", &pUnit, nil, nil, kT, &e21oG)
+var swfiD = f("BEHAVIORAL_SOAP", &pUnit, nil, nil, kT, &ewfiD)
+var seBKT = s(&ieBKT, &meBKT, nil, kT, &eeBKT)
+var sOY94 = f("templateType", &iON6Z, &mON6Z, nil, ke, &eOY94)
+var syabk = s(&iyabk, nil, nil, ks, &eyabk)
+var slG1J = s(&ilG1J, &mlG1J, nil, kU, &elG1J)
+var srXJS = f("medicalCoding", &i8O86, &m8O86, nil, kT, &erXJS)
+var sXOiF = s(&iXOiF, &mXOiF, nil, kU, &eXOiF)
+var srTMB = f("medicalCoding", &iRqjS, &mRqjS, nil, kT, &erTMB)
+var sHv08 = s(&iHv08, nil, nil, ks, &eHv08)
+var sTdsX = s(&iTdsX, &mTdsX, nil, ke, &eTdsX)
+var sMwUp = f("CREATING", &pUnit, nil, nil, kT, &eMwUp)
+var sfXa3 = f("ACTIVE", &pUnit, nil, nil, kT, &efXa3)
+var sJRJz = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eJRJz)
+var sd0Wj = f("DELETING", &pUnit, nil, nil, kT, &ed0Wj)
+var sVRGj = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eVRGj)
+var sstOj = f("DELETED", &pUnit, nil, nil, kT, &estOj)
+var s5Xbx = s(&i5Xbx, &m5Xbx, nil, kT, &e5Xbx)
+var s1P4j = f("arn", &iyabk, nil, nil, ks, &e1P4j)
+var sk7rU = f("datasetId", &iHv08, nil, nil, ks, &ek7rU)
+var sMxcX = f("name", &iAeTA, nil, nil, ks, &eMxcX)
+var s8jxK = f("type", &izaRl, &mzaRl, nil, ke, &e8jxK)
+var sbeFl = f("status", &iTdsX, &mTdsX, nil, ke, &ebeFl)
+var ss359 = f("statusDetails", &iAeTA, nil, nil, ks, &es359)
+var sQk6p = f("createdAt", &pTimestamp, nil, nil, kt, &eQk6p)
+var scPL3 = f("updatedAt", &pTimestamp, nil, nil, kt, &ecPL3)
+var smsRr = s(&imsRr, &mmsRr, nil, kL, &emsRr)
+var sy5tL = f("member", &i5Xbx, &m5Xbx, nil, kT, &ey5tL)
+var szaRl = s(&izaRl, &mzaRl, nil, ke, &ezaRl)
+var suiom = f("MEDICAL_CODING", &pUnit, nil, nil, kT, &euiom)
+var s6NtM = s(&i6NtM, nil, nil, ks, &e6NtM)
+var s3z67 = s(&i3z67, nil, nil, ks, &e3z67)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var s1DPe = s(&i1DPe, &m1DPe, nil, ke, &e1DPe)
+var sFWyJ = f("ACTIVE", &pUnit, nil, nil, kT, &eFWyJ)
+var swrqY = f("DELETING", &pUnit, nil, nil, kT, &ewrqY)
+var sNm8v = f("DELETED", &pUnit, nil, nil, kT, &eNm8v)
+var sz8lN = s(&iz8lN, &mz8lN, nil, kT, &ez8lN)
+var sXGBK = f("domainId", &i3z67, nil, nil, ks, &eXGBK)
+var sI0bE = f("arn", &i6NtM, nil, nil, ks, &eI0bE)
+var saHuf = f("name", &ivlIr, nil, nil, ks, &eaHuf)
+var spaDb = f("status", &i1DPe, &m1DPe, nil, ke, &epaDb)
+var snC1E = f("createdAt", &pTimestamp, nil, nil, kt, &enC1E)
+var svdM4 = s(&ivdM4, &mvdM4, nil, kL, &evdM4)
+var sHBL2 = f("member", &iz8lN, &mz8lN, nil, kT, &eHBL2)
+var sCXBh = s(&iCXBh, &mCXBh, nil, kT, &eCXBh)
+var sxRm4 = f("unstructuredContext", &ijOCT, nil, &t25, ks, &exRm4)
+var sh95k = f("medicalCodingContext", &ie8xd, &me8xd, nil, kT, &eh95k)
+var sXkhR = s(&iXkhR, &mXkhR, nil, ke, &eXkhR)
+var sRByu = f("TELEHEALTH", &pUnit, nil, nil, kT, &eRByu)
+var sIIcW = f("IN_PERSON", &pUnit, nil, nil, kT, &eIIcW)
+var sqmJe = s(&iqmJe, &mqmJe, nil, kT, &eqmJe)
+var sfijs = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &efijs)
+var saE9X = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eaE9X)
+var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
+var szaDO = f("AWS_OWNED_KEY", &pUnit, nil, nil, kT, &ezaDO)
+var s0tZj = f("CUSTOMER_MANAGED_KEY", &pUnit, nil, nil, kT, &e0tZj)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sPKIV = s(&iPKIV, &mPKIV, nil, ke, &ePKIV)
+var sjH89 = f("CLINICAL_DOC", &pUnit, nil, nil, kT, &ejH89)
+var sCGPD = f("MEDICAL_CODES", &pUnit, nil, nil, kT, &eCGPD)
+var sqUrr = s(&iqUrr, nil, &t26, ks, &eqUrr)
+var s0fLH = s(&i0fLH, &m0fLH, nil, kT, &e0fLH)
+var s2ywd = f("fhirEndpoint", &i5PaG, nil, nil, ks, &e2ywd)
+var sq30s = f("oauthToken", &i2oqC, nil, &t25, ks, &eq30s)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sb6mr = s(&ib6mr, &mb6mr, nil, kT, &eb6mr)
+var sISAe = f("fhirServer", &i0fLH, &m0fLH, nil, kT, &eISAe)
+var sSnvf = f("s3Sources", &iK47H, &mK47H, nil, kL, &eSnvf)
+var sO8r9 = s(&iO8r9, &mO8r9, nil, kT, &eO8r9)
+var sKODY = f("insightsType", &iGl5y, &mGl5y, nil, ke, &eKODY)
+var salsI = s(&ialsI, &malsI, nil, kT, &ealsI)
+var sM5ln = f("uri", &io8vO, nil, nil, ks, &eM5ln)
+var sGl5y = s(&iGl5y, &mGl5y, nil, ke, &eGl5y)
+var sDzIw = f("PRE_VISIT", &pUnit, nil, nil, kT, &eDzIw)
+var sw1MU = s(&iw1MU, &mw1MU, &t28, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sEBX0 = s(&iEBX0, nil, nil, ks, &eEBX0)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var suHLS = f("SUBMITTED", &pUnit, nil, nil, kT, &euHLS)
+var szV1b = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ezV1b)
+var sVHJ7 = f("FAILED", &pUnit, nil, nil, kT, &eVHJ7)
+var sDqPS = f("SUCCEEDED", &pUnit, nil, nil, kT, &eDqPS)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var szSPa = s(&izSPa, &mzSPa, nil, ke, &ezSPa)
+var scyMk = f("HISTORY_AND_PHYSICAL", &pUnit, nil, nil, kT, &ecyMk)
+var sBCiO = f("GIRPP", &pUnit, nil, nil, kT, &eBCiO)
+var sH9Sw = f("DAP", &pUnit, nil, nil, kT, &eH9Sw)
+var suBG4 = f("SIRP", &pUnit, nil, nil, kT, &euBG4)
+var skBGQ = f("BIRP", &pUnit, nil, nil, kT, &ekBGQ)
+var spxOJ = f("BEHAVIORAL_SOAP", &pUnit, nil, nil, kT, &epxOJ)
+var sUgQc = f("PHYSICAL_SOAP", &pUnit, nil, nil, kT, &eUgQc)
+var ssnB9 = s(&isnB9, &msnB9, nil, kT, &esnB9)
+var s25jN = f("templateType", &izSPa, &mzSPa, nil, ke, &e25jN)
+var sp4JD = s(&ip4JD, &mp4JD, nil, kT, &ep4JD)
+var s9kbq = f("templateType", &izSPa, &mzSPa, nil, ke, &e9kbq)
+var s5egw = s(&i5egw, &m5egw, nil, kT, &e5egw)
+var svJVp = f("medicalCodesResult", &ioKX1, &moKX1, nil, kT, &evJVp)
+var sXEfg = f("jobId", &i00Ac, nil, nil, ks, &eXEfg)
+var sJf25 = s(&iJf25, &mJf25, nil, kT, &eJf25)
+var sovyA = f("enabled", &pBoolean, nil, nil, kz, &eovyA)
+var sLKo7 = s(&iLKo7, &mLKo7, nil, kT, &eLKo7)
+var scw9K = f("enabled", &iifau, nil, nil, kz, &ecw9K)
+var sxApS = s(&ixApS, &mxApS, nil, kT, &exApS)
+var sSPO3 = f("encounterType", &iXkhR, &mXkhR, nil, ke, &eSPO3)
+var sLYpj = f("encounterReason", &i2oqC, nil, &t25, ks, &eLYpj)
+var shHQJ = f("afterHours", &pBoolean, nil, nil, kz, &ehHQJ)
+var s4Mh5 = f("encounterDate", &iawg1, nil, &t25, ks, &e4Mh5)
+var sHUD0 = f("encounterDurationMinutes", &iiW46, nil, &t25, ki, &eHUD0)
+var sSPTs = s(&iSPTs, &mSPTs, nil, kT, &eSPTs)
+var sGIyr = f("sex", &itzmi, &mtzmi, &t25, ke, &eGIyr)
+var s30iK = f("status", &ipgPQ, &mpgPQ, &t25, ke, &e30iK)
+var sUkNA = f("dateOfBirth", &iawg1, nil, &t25, ks, &eUkNA)
+var s5V7y = f("insurance", &i2oqC, nil, &t25, ks, &e5V7y)
+var se8xd = s(&ie8xd, &me8xd, nil, kT, &ee8xd)
+var sZqsc = f("sex", &itzmi, &mtzmi, &t25, ke, &eZqsc)
+var sP49T = f("status", &ipgPQ, &mpgPQ, &t25, ke, &eP49T)
+var s4pUh = f("dateOfBirth", &iawg1, nil, &t25, ks, &e4pUh)
+var sUZZ6 = f("encounterType", &iXkhR, &mXkhR, nil, ke, &eUZZ6)
+var sI53N = f("encounterReason", &i2oqC, nil, &t25, ks, &eI53N)
+var sGQqu = f("afterHours", &pBoolean, nil, nil, kz, &eGQqu)
+var sew4f = f("encounterDate", &iawg1, nil, &t25, ks, &eew4f)
+var s8O86 = s(&i8O86, &m8O86, nil, kT, &e8O86)
+var s1dCd = f("evaluationS3Uri", &io8vO, nil, nil, ks, &e1dCd)
+var sRqjS = s(&iRqjS, &mRqjS, nil, kT, &eRqjS)
+var sY0b9 = f("s3InputPath", &io8vO, nil, nil, ks, &eY0b9)
+var sbMFV = f("s3OutputPath", &io8vO, nil, nil, ks, &ebMFV)
+var sKEoK = s(&iKEoK, nil, nil, ks, &eKEoK)
+var sQIDP = s(&iQIDP, &mQIDP, nil, kT, &eQIDP)
+var sEXqM = f("uri", &io8vO, nil, nil, ks, &eEXqM)
+var s1wuZ = s(&i1wuZ, &m1wuZ, nil, kT, &e1wuZ)
+var sWhJ6 = f("s3OutputPath", &io8vO, nil, nil, ks, &eWhJ6)
+var sXISZ = s(&iXISZ, &mXISZ, nil, kT, &eXISZ)
+var s28XM = f("audioChunk", &iNcvf, nil, nil, kb, &e28XM)
+var sPIhV = s(&iPIhV, &mPIhV, nil, kT, &ePIhV)
+var sSlk5 = f("audioChunk", &iNcvf, nil, &t29, kb, &eSlk5)
+var sayN8 = s(&iayN8, &mayN8, nil, kT, &eayN8)
+var s3Lrm = f("channelId", &ik4N5, nil, nil, ki, &e3Lrm)
+var slgfn = f("participantRole", &iRxKX, &mRxKX, nil, ke, &elgfn)
+var srMhG = s(&irMhG, &mrMhG, nil, kL, &erMhG)
+var swZqd = f("member", &iayN8, &mayN8, nil, kT, &ewZqd)
+var sk4N5 = s(&ik4N5, nil, nil, ki, &ek4N5)
+var supFU = s(&iupFU, &mupFU, nil, kT, &eupFU)
+var sairv = f("snapshotVersion", &pLong, nil, nil, kl, &eairv)
+var sHW2o = f("checklists", &i0g2L, &m0g2L, nil, kL, &eHW2o)
+var slgyX = s(&ilgyX, &mlgyX, nil, kT, &elgyX)
+var sElPb = f("postStreamActionSettings", &iTx9m, &mTx9m, nil, kT, &eElPb)
+var sZZ1x = f("channelDefinitions", &irMhG, &mrMhG, nil, kL, &eZZ1x)
+var svIU1 = f("encounterContext", &iCXBh, &mCXBh, nil, kT, &evIU1)
+var sX1YM = s(&iX1YM, &mX1YM, &t30, kU, &eX1YM)
+var s50U9 = f("audioEvent", &iXISZ, &mXISZ, nil, kT, &e50U9)
+var sxuTD = f("binaryAudioEvent", &iPIhV, &mPIhV, nil, kT, &exuTD)
+var siB4r = f("sessionControlEvent", &i1Zc6, &m1Zc6, nil, kT, &eiB4r)
+var sxiWV = f("configurationEvent", &ilgyX, &mlgyX, nil, kT, &exiWV)
+var sLns2 = s(&iLns2, &mLns2, nil, ke, &eLns2)
+var sNQiN = f("EN_US", &pUnit, nil, nil, kT, &eNQiN)
+var siSpL = f("MULTI", &pUnit, nil, nil, kT, &eiSpL)
+var soyzm = s(&ioyzm, &moyzm, nil, kT, &eoyzm)
+var stKKa = f("sessionId", &ir5yQ, nil, nil, ks, &etKKa)
+var sF1vs = f("domainId", &i3z67, nil, nil, ks, &eF1vs)
+var shPwr = f("subscriptionId", &ixs3k, nil, nil, ks, &ehPwr)
+var squd0 = f("languageCode", &iLns2, &mLns2, nil, ke, &equd0)
+var smsMX = f("mediaSampleRateHertz", &ibrEC, nil, nil, ki, &emsMX)
+var sg9Pz = f("mediaEncoding", &ibXtO, &mbXtO, nil, ke, &eg9Pz)
+var sVbpD = f("channelDefinitions", &irMhG, &mrMhG, nil, kL, &eVbpD)
+var sFwjB = f("postStreamActionSettings", &iEMLQ, &mEMLQ, nil, kT, &eFwjB)
+var sLskh = f("postStreamActionResult", &iJNyt, &mJNyt, nil, kT, &eLskh)
+var sX7kA = f("encounterContextProvided", &iifau, nil, nil, kz, &eX7kA)
+var seTG4 = f("medicalCodingContextProvided", &iifau, nil, nil, kz, &eeTG4)
+var skmwO = f("streamStatus", &iQb7Q, &mQb7Q, nil, ke, &ekmwO)
+var sjVCu = f("streamCreationTime", &pTimestamp, nil, nil, kt, &ejVCu)
+var shBum = f("streamEndTime", &pTimestamp, nil, nil, kt, &ehBum)
+var sbXtO = s(&ibXtO, &mbXtO, nil, ke, &ebXtO)
+var sXOpe = f("PCM", &pUnit, nil, nil, kT, &eXOpe)
+var s9kCj = f("FLAC", &pUnit, nil, nil, kT, &e9kCj)
+var sbrEC = s(&ibrEC, nil, nil, ki, &ebrEC)
+var sHOjw = s(&iHOjw, &mHOjw, &t30, kU, &eHOjw)
+var sKH2c = f("transcriptEvent", &iTO87, &mTO87, nil, kT, &eKH2c)
+var sSE5z = f("internalFailureException", &iw1MU, &mw1MU, &t31, kT, &eSE5z)
+var sxGqv = f("validationException", &iOfYK, &mOfYK, &t32, kT, &exGqv)
+var si0ak = f("periodontalChartEvent", &icxFa, &mcxFa, nil, kT, &ei0ak)
+var spwOe = f("checklistEvent", &iupFU, &mupFU, nil, kT, &epwOe)
+var sRxKX = s(&iRxKX, &mRxKX, nil, ke, &eRxKX)
+var s73Y7 = f("PATIENT", &pUnit, nil, nil, kT, &e73Y7)
+var sLSe7 = f("CLINICIAN", &pUnit, nil, nil, kT, &eLSe7)
+var scxFa = s(&icxFa, &mcxFa, nil, kT, &ecxFa)
+var s7csO = f("snapshotVersion", &pLong, nil, nil, kl, &e7csO)
+var sZHqq = f("teeth", &iqjCU, &mqjCU, nil, kL, &eZHqq)
+var s9g6p = f("reviewItems", &i7zPa, &m7zPa, nil, kL, &e9g6p)
+var sTx9m = s(&iTx9m, &mTx9m, nil, kT, &eTx9m)
+var sCtxX = f("outputS3Uri", &io8vO, nil, nil, ks, &eCtxX)
+var sfDxE = f("clinicalNoteGenerationSettings", &ijcVN, &mjcVN, nil, kT, &efDxE)
+var s9hm9 = f("medicalCodeGenerationSettings", &iJf25, &mJf25, nil, kT, &e9hm9)
+var sEMLQ = s(&iEMLQ, &mEMLQ, nil, kT, &eEMLQ)
+var sQRQl = f("outputS3Uri", &io8vO, nil, nil, ks, &eQRQl)
+var suhdZ = f("clinicalNoteGenerationSettings", &iHgdr, &mHgdr, nil, kT, &euhdZ)
+var sMFF7 = f("medicalCodeGenerationSettings", &iLKo7, &mLKo7, nil, kT, &eMFF7)
+var sJNyt = s(&iJNyt, &mJNyt, nil, kT, &eJNyt)
+var s1KNp = f("clinicalNoteGenerationResult", &i0BVD, &m0BVD, nil, kT, &e1KNp)
+var sUgFS = f("medicalCodeGenerationResult", &i5egw, &m5egw, nil, kT, &eUgFS)
+var s1Zc6 = s(&i1Zc6, &m1Zc6, nil, kT, &e1Zc6)
+var sCJGU = f("type", &i8DnB, &m8DnB, nil, ke, &eCJGU)
+var s8DnB = s(&i8DnB, &m8DnB, nil, ke, &e8DnB)
+var sUVOX = f("END_OF_SESSION", &pUnit, nil, nil, kT, &eUVOX)
+var sQb7Q = s(&iQb7Q, &mQb7Q, nil, ke, &eQb7Q)
+var sPGE4 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ePGE4)
+var sWV4w = f("PAUSED", &pUnit, nil, nil, kT, &eWV4w)
+var syVMV = f("FAILED", &pUnit, nil, nil, kT, &eyVMV)
+var spe1e = f("COMPLETED", &pUnit, nil, nil, kT, &epe1e)
+var sTO87 = s(&iTO87, &mTO87, nil, kT, &eTO87)
+var sA8Wn = f("transcriptSegment", &isPzn, &msPzn, nil, kT, &eA8Wn)
+var ssPzn = s(&isPzn, &msPzn, nil, kT, &esPzn)
+var slXAQ = f("segmentId", &pString, nil, nil, ks, &elXAQ)
+var se8a9 = f("audioBeginOffset", &iAHqj, nil, nil, kx, &ee8a9)
+var sqTVm = f("audioEndOffset", &iAHqj, nil, nil, kx, &eqTVm)
+var srYHh = f("isPartial", &iifau, nil, nil, kz, &erYHh)
+var szJbj = f("channelId", &pString, nil, nil, ks, &ezJbj)
+var sKGDg = f("content", &pString, nil, nil, ks, &eKGDg)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var sifau = s(&iifau, nil, nil, kz, &eifau)
+var s6Bpi = s(&i6Bpi, &m6Bpi, nil, kU, &e6Bpi)
+var sVTga = f("managedTemplate", &isnB9, &msnB9, nil, kT, &eVTga)
+var sDJJl = f("customTemplate", &iTS8t, &mTS8t, nil, kT, &eDJJl)
+var sqTi4 = s(&iqTi4, &mqTi4, nil, kU, &eqTi4)
+var syYyY = f("managedTemplate", &ip4JD, &mp4JD, nil, kT, &eyYyY)
+var srgUk = f("customTemplate", &ieBKT, &meBKT, nil, kT, &ergUk)
+var ssBLF = s(&isBLF, &msBLF, nil, kT, &esBLF)
+var sRlow = f("s3OutputPath", &io8vO, nil, nil, ks, &eRlow)
+var sEY4s = s(&iEY4s, &mEY4s, nil, kT, &eEY4s)
+var sW49P = f("encounterReason", &i2oqC, nil, &t25, ks, &eW49P)
+var spePN = s(&ipePN, &mpePN, nil, kT, &epePN)
+var s5NfD = f("patientId", &i2oqC, nil, &t25, ks, &e5NfD)
+var seWJa = f("dateOfBirth", &iawg1, nil, &t25, ks, &eeWJa)
+var sD3eg = f("pronouns", &iLXEs, &mLXEs, &t25, ke, &eD3eg)
+var spgPQ = s(&ipgPQ, &mpgPQ, &t26, ke, &epgPQ)
+var s7qKW = f("NEW", &pUnit, nil, nil, kT, &e7qKW)
+var sbuBa = f("ESTABLISHED", &pUnit, nil, nil, kT, &ebuBa)
+var szwva = s(&izwva, nil, nil, ki, &ezwva)
+var sQIig = s(&iQIig, nil, nil, ki, &eQIig)
+var sguhW = s(&iguhW, nil, nil, ki, &eguhW)
+var s4wyX = s(&i4wyX, &m4wyX, &t26, kT, &e4wyX)
+var sqcv4 = f("reason", &iTeWu, &mTeWu, nil, ke, &eqcv4)
+var s7oJQ = f("toothNumber", &iZWLH, nil, nil, ki, &e7oJQ)
+var sozcE = f("sites", &i1Jhv, &m1Jhv, nil, kL, &eozcE)
+var s7zPa = s(&i7zPa, &m7zPa, nil, kL, &e7zPa)
+var stDLr = f("member", &i4wyX, &m4wyX, &t25, kT, &etDLr)
+var sTeWu = s(&iTeWu, &mTeWu, nil, ke, &eTeWu)
+var sMxRk = f("SITE_NOT_CHARTED", &pUnit, nil, nil, kT, &eMxRk)
+var salUB = f("VALUE_NOT_CHARTED", &pUnit, nil, nil, kT, &ealUB)
+var sVdKQ = f("READING_COUNT_MISMATCH", &pUnit, nil, nil, kT, &eVdKQ)
+var sdzUd = f("LINE_UNCLEAR", &pUnit, nil, nil, kT, &edzUd)
+var s6eKQ = f("TOOTH_UNCLEAR", &pUnit, nil, nil, kT, &e6eKQ)
+var sTl4J = f("MISSING_TOOTH_CONFLICT", &pUnit, nil, nil, kT, &eTl4J)
+var sb7HG = f("MEASUREMENT_NOT_CHARTED", &pUnit, nil, nil, kT, &eb7HG)
+var ssgzd = f("SESSION_ISSUE", &pUnit, nil, nil, kT, &esgzd)
+var sP6ay = s(&iP6ay, &mP6ay, &t26, kT, &eP6ay)
+var srE5A = f("site", &iogOF, &mogOF, nil, ke, &erE5A)
+var s3Qh0 = f("probingDepth", &iQIig, nil, nil, ki, &e3Qh0)
+var st7Q6 = f("recession", &iguhW, nil, nil, ki, &et7Q6)
+var seCEQ = f("bleeding", &pBoolean, nil, nil, kz, &eeCEQ)
+var shB2w = f("suppuration", &pBoolean, nil, nil, kz, &ehB2w)
+var sOOVw = s(&iOOVw, &mOOVw, nil, kL, &eOOVw)
+var sfEin = f("member", &iP6ay, &mP6ay, &t25, kT, &efEin)
+var sogOF = s(&iogOF, &mogOF, nil, ke, &eogOF)
+var sVvy4 = f("DISTOBUCCAL", &pUnit, nil, nil, kT, &eVvy4)
+var seejb = f("BUCCAL", &pUnit, nil, nil, kT, &eeejb)
+var srwgR = f("MESIOBUCCAL", &pUnit, nil, nil, kT, &erwgR)
+var s5ioL = f("DISTOLINGUAL", &pUnit, nil, nil, kT, &e5ioL)
+var s6Ko8 = f("LINGUAL", &pUnit, nil, nil, kT, &e6Ko8)
+var sNK3X = f("MESIOLINGUAL", &pUnit, nil, nil, kT, &eNK3X)
+var s1Jhv = s(&i1Jhv, &m1Jhv, nil, kL, &e1Jhv)
+var sW9o5 = f("member", &iogOF, &mogOF, nil, ke, &eW9o5)
+var sPlz9 = s(&iPlz9, &mPlz9, &t26, kT, &ePlz9)
+var sydnG = f("toothNumber", &iZWLH, nil, nil, ki, &eydnG)
+var s02Gd = f("missing", &pBoolean, nil, nil, kz, &e02Gd)
+var sGCz1 = f("mobility", &izwva, nil, nil, ki, &eGCz1)
+var spP6P = f("furcation", &izwva, nil, nil, ki, &epP6P)
+var smKPI = f("sites", &iOOVw, &mOOVw, nil, kL, &emKPI)
+var sqjCU = s(&iqjCU, &mqjCU, nil, kL, &eqjCU)
+var saCpE = f("member", &iPlz9, &mPlz9, &t25, kT, &eaCpE)
+var sZWLH = s(&iZWLH, nil, nil, ki, &eZWLH)
+var s6Q55 = s(&i6Q55, &m6Q55, nil, ke, &e6Q55)
+var syP6i = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eyP6i)
+var sxBkg = f("FAILED", &pUnit, nil, nil, kT, &exBkg)
+var st7FB = f("COMPLETED", &pUnit, nil, nil, kT, &et7FB)
+var sOMAv = f("PENDING", &pUnit, nil, nil, kT, &eOMAv)
+var s1Zm2 = f("SKIPPED", &pUnit, nil, nil, kT, &e1Zm2)
+var sLXEs = s(&iLXEs, &mLXEs, &t26, ke, &eLXEs)
+var saesD = f("HE_HIM", &pUnit, nil, nil, kT, &eaesD)
+var sCago = f("SHE_HER", &pUnit, nil, nil, kT, &eCago)
+var sFqbp = f("THEY_THEM", &pUnit, nil, nil, kT, &eFqbp)
+var sYrnD = s(&iYrnD, &mYrnD, nil, ke, &eYrnD)
+var sz08n = f("CLINICIAN", &pUnit, nil, nil, kT, &ez08n)
+var sq0Uy = s(&iq0Uy, nil, nil, ks, &eq0Uy)
+var svunP = s(&ivunP, &mvunP, &t33, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sToTZ = s(&iToTZ, &mToTZ, nil, kT, &eToTZ)
+var suIcM = f("uri", &io8vO, nil, nil, ks, &euIcM)
+var sK47H = s(&iK47H, &mK47H, nil, kL, &eK47H)
+var sUhj1 = f("member", &iToTZ, &mToTZ, nil, kT, &eUhj1)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var sr5yQ = s(&ir5yQ, nil, nil, ks, &er5yQ)
+var sawg1 = s(&iawg1, nil, &t26, ks, &eawg1)
+var sjOCT = s(&ijOCT, nil, &t26, ks, &ejOCT)
+var s2oqC = s(&i2oqC, nil, &t26, ks, &e2oqC)
+var siW46 = s(&iiW46, nil, &t26, ki, &eiW46)
+var s8TZi = s(&i8TZi, nil, &t26, ks, &e8TZi)
+var s0a0b = s(&i0a0b, &m0a0b, &t34, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var stzmi = s(&itzmi, &mtzmi, &t26, ke, &etzmi)
+var sJM5w = f("MALE", &pUnit, nil, nil, kT, &eJM5w)
+var sUCau = f("FEMALE", &pUnit, nil, nil, kT, &eUCau)
+var sdq5N = f("NON_BINARY", &pUnit, nil, nil, kT, &edq5N)
+var sHdz6 = f("UNKNOWN", &pUnit, nil, nil, kT, &eHdz6)
+var sJrZy = s(&iJrZy, &mJrZy, nil, ke, &eJrZy)
+var sY2mV = f("PRIMARY_CARE", &pUnit, nil, nil, kT, &eY2mV)
+var sFgIc = s(&iFgIc, nil, nil, ks, &eFgIc)
+var spZol = s(&ipZol, &mpZol, nil, kT, &epZol)
+var svhHO = f("domainId", &i3z67, nil, nil, ks, &evhHO)
+var stpvt = f("subscriptionId", &ixs3k, nil, nil, ks, &etpvt)
+var sPd4w = f("arn", &iFgIc, nil, nil, ks, &ePd4w)
+var sUkBr = f("status", &i0gBh, &m0gBh, nil, ke, &eUkBr)
+var smo8r = f("createdAt", &pTimestamp, nil, nil, kt, &emo8r)
+var sC7ip = f("lastUpdatedAt", &pTimestamp, nil, nil, kt, &eC7ip)
+var sErSf = f("activatedAt", &pTimestamp, nil, nil, kt, &eErSf)
+var sQ0PD = f("deactivatedAt", &pTimestamp, nil, nil, kt, &eQ0PD)
+var sxs3k = s(&ixs3k, nil, nil, ks, &exs3k)
+var sgwLe = s(&igwLe, &mgwLe, nil, kL, &egwLe)
+var sNGcs = f("member", &ipZol, &mpZol, nil, kT, &eNGcs)
+var s0gBh = s(&i0gBh, &m0gBh, nil, ke, &e0gBh)
+var sZD3L = f("ACTIVE", &pUnit, nil, nil, kT, &eZD3L)
+var sEb8r = f("INACTIVE", &pUnit, nil, nil, kT, &eEb8r)
+var srVSq = f("DELETED", &pUnit, nil, nil, kT, &erVSq)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sY7OE = s(&iY7OE, &mY7OE, nil, kL, &eY7OE)
+var sqwFh = f("member", &iLzuW, &mLzuW, nil, kT, &eqwFh)
+var sLzuW = s(&iLzuW, &mLzuW, nil, kT, &eLzuW)
+var sGfvS = f("sectionHeader", &i8TZi, nil, &t25, ks, &eGfvS)
+var sb76y = f("sectionInstruction", &ijOCT, nil, &t25, ks, &eb76y)
+var sOkKV = s(&iOkKV, &mOkKV, &t35, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s2NH3 = s(&i2NH3, nil, nil, ks, &e2NH3)
+var s85r6 = s(&i85r6, &m85r6, nil, kT, &e85r6)
+var sOR00 = f("role", &iYrnD, &mYrnD, nil, ke, &eOR00)
+var saBYg = f("userId", &i2oqC, nil, &t25, ks, &eaBYg)
+var sJbYi = f("specialty", &iJrZy, &mJrZy, nil, ke, &eJbYi)
+var sOfYK = s(&iOfYK, &mOfYK, &t36, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sVAmG = s(&iVAmG, &mVAmG, nil, kT, &eVAmG)
+var sYrec = f("ehrRole", &pString, nil, nil, ks, &eYrec)
+var sqQCb = f("idcApplicationId", &pString, nil, nil, ks, &eqQCb)
+var sS2yX = f("idcRegion", &pString, nil, nil, ks, &eS2yX)
+var sDKDj = s(&iDKDj, nil, nil, ks, &eDKDj)
+var sHIrE = s(&iHIrE, &mHIrE, nil, kT, &eHIrE)
+var sXJqD = f("domainId", &i3z67, nil, &t37, ks, &eXJqD)
+var sNr5n = f("subscriptionId", &ixs3k, nil, &t37, ks, &eNr5n)
+var snDEo = s(&inDEo, &mnDEo, nil, kT, &enDEo)
+var seuC9 = f("subscription", &ipZol, &mpZol, nil, kT, &eeuC9)
+var stBqa = s(&itBqa, &mtBqa, nil, kT, &etBqa)
+var sTEHw = f("domainId", &i3z67, nil, &t37, ks, &eTEHw)
+var sHNTU = f("name", &iAeTA, nil, nil, ks, &eHNTU)
+var sHp20 = f("config", &iXOiF, &mXOiF, nil, kU, &eHp20)
+var soYJz = f("clientToken", &pString, nil, nil, ks, &eoYJz)
+var suohy = s(&iuohy, &muohy, nil, kT, &euohy)
+var sFUR4 = f("arn", &iyabk, nil, nil, ks, &eFUR4)
+var s6Uc7 = f("datasetId", &iHv08, nil, nil, ks, &e6Uc7)
+var seDyJ = f("type", &izaRl, &mzaRl, nil, ke, &eeDyJ)
+var sJl06 = f("status", &iTdsX, &mTdsX, nil, ke, &eJl06)
+var szAsN = f("createdAt", &pTimestamp, nil, nil, kt, &ezAsN)
+var smIgO = s(&imIgO, &mmIgO, nil, kT, &emIgO)
+var sxIZG = f("name", &ivlIr, nil, nil, ks, &exIZG)
+var s5i8J = f("kmsKeyArn", &iNyb9, nil, nil, ks, &e5i8J)
+var sdtKc = f("webAppSetupConfiguration", &irsiA, &mrsiA, nil, kT, &edtKc)
+var sj396 = f("tags", &i3suJ, &m3suJ, nil, kM, &ej396)
+var sOC6Z = s(&iOC6Z, &mOC6Z, nil, kT, &eOC6Z)
+var sOXUt = f("domainId", &i3z67, nil, nil, ks, &eOXUt)
+var sgdZb = f("arn", &i6NtM, nil, nil, ks, &egdZb)
+var siDSQ = f("name", &ivlIr, nil, nil, ks, &eiDSQ)
+var syOSf = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eyOSf)
+var sLmal = f("encryptionContext", &iqmJe, &mqmJe, nil, kT, &eLmal)
+var sQP44 = f("status", &i1DPe, &m1DPe, nil, ke, &eQP44)
+var s6Gxt = f("webAppUrl", &iDKDj, nil, nil, ks, &e6Gxt)
+var sG83L = f("webAppConfiguration", &iVAmG, &mVAmG, nil, kT, &eG83L)
+var s2Z0M = f("createdAt", &pTimestamp, nil, nil, kt, &e2Z0M)
+var s4fPe = s(&i4fPe, &m4fPe, nil, kT, &e4fPe)
+var sS4h9 = f("domainId", &i3z67, nil, &t37, ks, &eS4h9)
+var sa6uL = s(&ia6uL, &ma6uL, nil, kT, &ea6uL)
+var sYu6E = f("domainId", &i3z67, nil, nil, ks, &eYu6E)
+var sqmX7 = f("subscriptionId", &ixs3k, nil, nil, ks, &eqmX7)
+var sgiig = f("arn", &iFgIc, nil, nil, ks, &egiig)
+var sAez9 = f("status", &i0gBh, &m0gBh, nil, ke, &eAez9)
+var ssblY = f("createdAt", &pTimestamp, nil, nil, kt, &esblY)
+var sMnZk = f("lastUpdatedAt", &pTimestamp, nil, nil, kt, &eMnZk)
+var sE9No = f("activatedAt", &pTimestamp, nil, nil, kt, &eE9No)
+var sCULU = f("deactivatedAt", &pTimestamp, nil, nil, kt, &eCULU)
+var sLqhr = s(&iLqhr, &mLqhr, nil, kT, &eLqhr)
+var sWfYl = f("domainId", &i3z67, nil, &t37, ks, &eWfYl)
+var szjHg = f("subscriptionId", &ixs3k, nil, &t37, ks, &ezjHg)
+var sJ0vP = s(&iJ0vP, &mJ0vP, nil, kT, &eJ0vP)
+var sZKsO = f("subscription", &ipZol, &mpZol, nil, kT, &eZKsO)
+var si8hW = s(&ii8hW, &mi8hW, nil, kT, &ei8hW)
+var sGPbf = f("domainId", &i3z67, nil, &t37, ks, &eGPbf)
+var sFUhy = f("datasetId", &iHv08, nil, &t37, ks, &eFUhy)
+var sha8P = s(&iha8P, &mha8P, nil, kT, &eha8P)
+var sD6Rk = f("arn", &iyabk, nil, nil, ks, &eD6Rk)
+var s2AZl = f("datasetId", &iHv08, nil, nil, ks, &e2AZl)
+var s8Vmk = f("status", &iTdsX, &mTdsX, nil, ke, &e8Vmk)
+var s7eWG = s(&i7eWG, &m7eWG, nil, kT, &e7eWG)
+var smcvZ = f("domainId", &i3z67, nil, &t37, ks, &emcvZ)
+var sdKfW = s(&idKfW, &mdKfW, nil, kT, &edKfW)
+var sAVd5 = f("domainId", &i3z67, nil, nil, ks, &eAVd5)
+var sKiFA = f("arn", &i6NtM, nil, nil, ks, &eKiFA)
+var sX1QR = f("status", &i1DPe, &m1DPe, nil, ke, &eX1QR)
+var s8K1v = s(&i8K1v, &m8K1v, nil, kT, &e8K1v)
+var sKcuw = f("domainId", &i3z67, nil, &t37, ks, &eKcuw)
+var sqTjp = f("datasetId", &iHv08, nil, &t37, ks, &eqTjp)
+var s87w6 = s(&i87w6, &m87w6, nil, kT, &e87w6)
+var saMg8 = f("arn", &iyabk, nil, nil, ks, &eaMg8)
+var sow7y = f("datasetId", &iHv08, nil, nil, ks, &eow7y)
+var slrZA = f("name", &iAeTA, nil, nil, ks, &elrZA)
+var sdbYJ = f("type", &izaRl, &mzaRl, nil, ke, &edbYJ)
+var shew3 = f("config", &iXOiF, &mXOiF, nil, kU, &ehew3)
+var sS0iS = f("status", &iTdsX, &mTdsX, nil, ke, &eS0iS)
+var sY2zy = f("statusDetails", &iAeTA, nil, nil, ks, &eY2zy)
+var sr7sC = f("artifacts", &ilG1J, &mlG1J, nil, kU, &er7sC)
+var sLhxy = f("createdAt", &pTimestamp, nil, nil, kt, &eLhxy)
+var sv2NF = f("updatedAt", &pTimestamp, nil, nil, kt, &ev2NF)
+var swhsG = s(&iwhsG, &mwhsG, nil, kT, &ewhsG)
+var sAusu = f("domainId", &i3z67, nil, &t37, ks, &eAusu)
+var sa9lg = s(&ia9lg, &ma9lg, nil, kT, &ea9lg)
+var sS0uQ = f("domainId", &i3z67, nil, nil, ks, &eS0uQ)
+var skqtJ = f("arn", &i6NtM, nil, nil, ks, &ekqtJ)
+var sQJwK = f("name", &ivlIr, nil, nil, ks, &eQJwK)
+var sjGu1 = f("kmsKeyArn", &iNyb9, nil, nil, ks, &ejGu1)
+var sZA4i = f("encryptionContext", &iqmJe, &mqmJe, nil, kT, &eZA4i)
+var sj45y = f("status", &i1DPe, &m1DPe, nil, ke, &ej45y)
+var sEagS = f("webAppUrl", &iDKDj, nil, nil, ks, &eEagS)
+var sUvFy = f("webAppConfiguration", &iVAmG, &mVAmG, nil, kT, &eUvFy)
+var sGrEJ = f("createdAt", &pTimestamp, nil, nil, kt, &eGrEJ)
+var sHh6K = f("tags", &i3suJ, &m3suJ, nil, kM, &eHh6K)
+var sGHPb = s(&iGHPb, &mGHPb, nil, kT, &eGHPb)
+var sY2ff = f("domainId", &i3z67, nil, &t37, ks, &eY2ff)
+var sRifm = f("jobId", &i00Ac, nil, &t37, ks, &eRifm)
+var sqxZA = s(&iqxZA, &mqxZA, nil, kT, &eqxZA)
+var soTIV = f("jobId", &i00Ac, nil, nil, ks, &eoTIV)
+var s2yQu = f("jobArn", &iKEoK, nil, nil, ks, &e2yQu)
+var sbTD6 = f("jobStatus", &iuDlJ, &muDlJ, nil, ke, &ebTD6)
+var szeya = f("creationTime", &pTimestamp, nil, &t38, kt, &ezeya)
+var sERuA = f("updatedTime", &pTimestamp, nil, &t38, kt, &eERuA)
+var sHCqT = f("text", &i2oqC, nil, &t25, ks, &eHCqT)
+var syA6a = f("patientContext", &iSPTs, &mSPTs, nil, kT, &eyA6a)
+var szyvT = f("encounterContext", &ixApS, &mxApS, nil, kT, &ezyvT)
+var sMKuU = f("outputDataConfig", &i1wuZ, &m1wuZ, nil, kT, &eMKuU)
+var sq9PL = f("datasetId", &iHv08, nil, nil, ks, &eq9PL)
+var sV0ZU = f("medicalCodingOutput", &iQIDP, &mQIDP, nil, kT, &eV0ZU)
+var szSj9 = f("statusDetails", &i5PaG, nil, nil, ks, &ezSj9)
+var s2Bfp = s(&i2Bfp, &m2Bfp, nil, kT, &e2Bfp)
+var sZPdR = f("sessionId", &ir5yQ, nil, &t37, ks, &eZPdR)
+var syf3i = f("domainId", &i3z67, nil, &t37, ks, &eyf3i)
+var scAoX = f("subscriptionId", &ixs3k, nil, &t37, ks, &ecAoX)
+var sK1v9 = s(&iK1v9, &mK1v9, nil, kT, &eK1v9)
+var sHEtz = f("medicalScribeListeningSessionDetails", &ioyzm, &moyzm, nil, kT, &eHEtz)
+var sBgdR = s(&iBgdR, &mBgdR, nil, kT, &eBgdR)
+var s1HT0 = f("domainId", &i3z67, nil, &t37, ks, &e1HT0)
+var s8v3y = f("jobId", &i00Ac, nil, &t37, ks, &e8v3y)
+var sgtbt = s(&igtbt, &mgtbt, nil, kT, &egtbt)
+var sQfZA = f("jobId", &i00Ac, nil, nil, ks, &eQfZA)
+var srU2f = f("jobArn", &iEBX0, nil, nil, ks, &erU2f)
+var sSvYQ = f("jobStatus", &iuDlJ, &muDlJ, nil, ke, &eSvYQ)
+var sDe8U = f("creationTime", &pTimestamp, nil, &t38, kt, &eDe8U)
+var skMx5 = f("updatedTime", &pTimestamp, nil, &t38, kt, &ekMx5)
+var sGpqd = f("insightsOutput", &ialsI, &malsI, nil, kT, &eGpqd)
+var s5q9U = f("statusDetails", &i5PaG, nil, nil, ks, &e5q9U)
+var svszP = f("patientContext", &ipePN, &mpePN, nil, kT, &evszP)
+var s79jI = f("insightsContext", &iO8r9, &mO8r9, nil, kT, &e79jI)
+var s0tj1 = f("encounterContext", &iEY4s, &mEY4s, nil, kT, &e0tj1)
+var sPcs2 = f("userContext", &i85r6, &m85r6, nil, kT, &ePcs2)
+var seX5L = f("inputDataConfig", &ib6mr, &mb6mr, nil, kT, &eeX5L)
+var soAdC = f("outputDataConfig", &isBLF, &msBLF, nil, kT, &eoAdC)
+var sSKxc = s(&iSKxc, &mSKxc, nil, kT, &eSKxc)
+var sojbL = f("domainId", &i3z67, nil, &t37, ks, &eojbL)
+var s4Vwx = f("subscriptionId", &ixs3k, nil, &t37, ks, &e4Vwx)
+var sj8av = s(&ij8av, &mj8av, nil, kT, &ej8av)
+var stQt2 = f("subscription", &ipZol, &mpZol, nil, kT, &etQt2)
+var sWj2g = s(&iWj2g, &mWj2g, nil, kT, &eWj2g)
+var sAyQZ = f("domainId", &i3z67, nil, &t37, ks, &eAyQZ)
+var sMGSI = f("type", &izaRl, &mzaRl, &t39, ke, &eMGSI)
+var sGTG4 = f("nextToken", &pString, nil, &t40, ks, &eGTG4)
+var sIIwX = f("maxResults", &pInteger, nil, &t41, ki, &eIIwX)
+var sjvxV = s(&ijvxV, &mjvxV, nil, kT, &ejvxV)
+var sWGjw = f("items", &imsRr, &mmsRr, nil, kL, &eWGjw)
+var sPSHw = f("nextToken", &pString, nil, nil, ks, &ePSHw)
+var sD0Yz = s(&iD0Yz, &mD0Yz, nil, kT, &eD0Yz)
+var sD3M6 = f("status", &i1DPe, &m1DPe, &t42, ke, &eD3M6)
+var sc3cB = f("maxResults", &pInteger, nil, &t41, ki, &ec3cB)
+var sol3C = f("nextToken", &pString, nil, &t40, ks, &eol3C)
+var sFetr = s(&iFetr, &mFetr, nil, kT, &eFetr)
+var sa9HI = f("domains", &ivdM4, &mvdM4, nil, kL, &ea9HI)
+var srmcF = f("nextToken", &pString, nil, nil, ks, &ermcF)
+var sUwPq = s(&iUwPq, &mUwPq, nil, kT, &eUwPq)
+var sf5FP = f("domainId", &i3z67, nil, &t37, ks, &ef5FP)
+var sSEgv = f("maxResults", &pInteger, nil, &t41, ki, &eSEgv)
+var sADBE = f("nextToken", &pString, nil, &t40, ks, &eADBE)
+var sbSWO = s(&ibSWO, &mbSWO, nil, kT, &ebSWO)
+var sgIRi = f("subscriptions", &igwLe, &mgwLe, nil, kL, &egIRi)
+var shNu7 = f("nextToken", &pString, nil, nil, ks, &ehNu7)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &pString, nil, &t37, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var s4RTX = s(&i4RTX, &m4RTX, nil, kT, &e4RTX)
+var sf4fL = f("domainId", &i3z67, nil, &t37, ks, &ef4fL)
+var sklUH = f("text", &i2oqC, nil, &t25, ks, &eklUH)
+var srSy7 = f("patientContext", &iSPTs, &mSPTs, nil, kT, &erSy7)
+var srzgT = f("encounterContext", &ixApS, &mxApS, nil, kT, &erzgT)
+var sh9CG = f("outputDataConfig", &i1wuZ, &m1wuZ, nil, kT, &eh9CG)
+var sTBde = f("datasetId", &iHv08, nil, nil, ks, &eTBde)
+var sUBJU = f("clientToken", &i5PaG, nil, nil, ks, &eUBJU)
+var s570l = s(&i570l, &m570l, nil, kT, &e570l)
+var sM3hT = f("jobArn", &iKEoK, nil, nil, ks, &eM3hT)
+var spmJV = f("jobId", &i00Ac, nil, nil, ks, &epmJV)
+var sni7l = f("creationTime", &pTimestamp, nil, &t38, kt, &eni7l)
+var sPAGT = s(&iPAGT, &mPAGT, nil, kT, &ePAGT)
+var s9pAY = f("sessionId", &ir5yQ, nil, &t43, ks, &e9pAY)
+var sSJIN = f("domainId", &i3z67, nil, &t44, ks, &eSJIN)
+var sSqdn = f("subscriptionId", &ixs3k, nil, &t45, ks, &eSqdn)
+var spB6f = f("languageCode", &iLns2, &mLns2, &t46, ke, &epB6f)
+var sb13S = f("mediaSampleRateHertz", &ibrEC, nil, &t47, ki, &eb13S)
+var s7QYl = f("mediaEncoding", &ibXtO, &mbXtO, &t48, ke, &e7QYl)
+var s7ux0 = f("inputStream", &iX1YM, &mX1YM, &t49, kU, &e7ux0)
+var sYCGQ = s(&iYCGQ, &mYCGQ, nil, kT, &eYCGQ)
+var soDTS = f("sessionId", &ir5yQ, nil, &t43, ks, &eoDTS)
+var stwiP = f("domainId", &i3z67, nil, &t44, ks, &etwiP)
+var sLm7y = f("subscriptionId", &ixs3k, nil, &t45, ks, &eLm7y)
+var sFgMk = f("requestId", &iq0Uy, nil, &t50, ks, &eFgMk)
+var swibc = f("languageCode", &iLns2, &mLns2, &t46, ke, &ewibc)
+var sHNeG = f("mediaSampleRateHertz", &ibrEC, nil, &t47, ki, &eHNeG)
+var s1Kn7 = f("mediaEncoding", &ibXtO, &mbXtO, &t48, ke, &e1Kn7)
+var s73uZ = f("responseStream", &iHOjw, &mHOjw, &t49, kU, &e73uZ)
+var sz3Mx = s(&iz3Mx, &mz3Mx, nil, kT, &ez3Mx)
+var sBEWu = f("domainId", &i3z67, nil, &t37, ks, &eBEWu)
+var sAQn3 = f("patientContext", &ipePN, &mpePN, nil, kT, &eAQn3)
+var sKHX8 = f("insightsContext", &iO8r9, &mO8r9, nil, kT, &eKHX8)
+var s0cLQ = f("encounterContext", &iEY4s, &mEY4s, nil, kT, &e0cLQ)
+var s4mOg = f("userContext", &i85r6, &m85r6, nil, kT, &e4mOg)
+var slbJG = f("inputDataConfig", &ib6mr, &mb6mr, nil, kT, &elbJG)
+var s6kAT = f("outputDataConfig", &isBLF, &msBLF, nil, kT, &e6kAT)
+var sjV38 = f("clientToken", &i5PaG, nil, nil, ks, &ejV38)
+var sTYi6 = s(&iTYi6, &mTYi6, nil, kT, &eTYi6)
+var sCzjw = f("jobArn", &iEBX0, nil, nil, ks, &eCzjw)
+var s9IOe = f("jobId", &i00Ac, nil, nil, ks, &e9IOe)
+var sNCuO = f("creationTime", &pTimestamp, nil, &t38, kt, &eNCuO)
+var s9WMO = s(&i9WMO, &m9WMO, nil, kT, &e9WMO)
+var srzHL = f("domainId", &i3z67, nil, &t37, ks, &erzHL)
+var sAldG = f("artifactSourceId", &i0Pg6, nil, nil, ks, &eAldG)
+var s1lfX = f("subscriptionId", &ixs3k, nil, nil, ks, &e1lfX)
+var swT2N = f("artifactType", &iPKIV, &mPKIV, nil, ke, &ewT2N)
+var sCz53 = f("signedArtifactS3Uri", &io8vO, nil, nil, ks, &eCz53)
+var sYkgr = f("generatedArtifactS3Uri", &io8vO, nil, nil, ks, &eYkgr)
+var sHPYT = f("comments", &iqUrr, nil, &t25, ks, &eHPYT)
+var skhfB = f("clientToken", &ieXvk, nil, nil, ks, &ekhfB)
+var s8Xm2 = s(&i8Xm2, nil, nil, kT, &e8Xm2)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &pString, nil, &t37, ks, &esAPj)
+var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &pString, nil, &t37, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t51, kL, &etH3x)
+
+var ActivateSubscription = &s6LLv
+
+var CreateDataset = &sFAbL
+
+var CreateDomain = &stkBq
+
+var CreateSubscription = &sD0Fn
+
+var DeactivateSubscription = &sZd1Z
+
+var DeleteDataset = &swXFO
+
+var DeleteDomain = &saace
+
+var GetDataset = &sHAtF
+
+var GetDomain = &skn90
+
+var GetMedicalCodingJob = &s6yZT
+
+var GetMedicalScribeListeningSession = &smjH9
+
+var GetPatientInsightsJob = &sNPLT
+
+var GetSubscription = &smk8c
+
+var ListDatasets = &sVarM
+
+var ListDomains = &sHD0o
+
+var ListSubscriptions = &sY03y
+
+var ListTagsForResource = &sM9Sf
+
+var StartMedicalCodingJob = &s8hfF
+
+var StartMedicalScribeListeningSession = &s15uG
+
+var StartPatientInsightsJob = &szdnm
+
+var SubmitFeedback = &sr72N
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _ConnectHealth = &s5K8e
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var ArtifactDetails = &soKX1
+var ArtifactDetails_outputLocation = &sB1HF
+var ArtifactDetails_status = &stC3i
+var ArtifactDetails_failureReason = &sb9Lc
+
+var _ArtifactSourceId = &s0Pg6
+
+var _AudioChunk = &sNcvf
+
+var _AudioOffset = &sAHqj
+
+var _BoundedSafeString = &sAeTA
+
+var Checklist = &sUMXD
+var Checklist_checklistId = &sBZuk
+var Checklist_items = &sHd8u
+
+var _ChecklistId = &syMgg
+
+var ChecklistItem = &ssAuO
+var ChecklistItem_itemKey = &sKISf
+var ChecklistItem_status = &sIhYL
+
+var _ChecklistItemKey = &slBoK
+
+var _ChecklistItemList = &swnyW
+var _ChecklistItemList_member = &sNZO3
+
+var ChecklistItemStatus = &sY6N9
+var ChecklistItemStatus_DISCUSSED = &s7gac
+var ChecklistItemStatus_PARTIALLY_DISCUSSED = &svqi0
+var ChecklistItemStatus_NOT_DISCUSSED = &sUaQE
+
+var _ChecklistList = &s0g2L
+var _ChecklistList_member = &sdMSw
+
+var ClinicalNoteGenerationResult = &s0BVD
+var ClinicalNoteGenerationResult_noteResult = &s0R8A
+var ClinicalNoteGenerationResult_transcriptResult = &sYIfN
+var ClinicalNoteGenerationResult_afterVisitSummaryResult = &sjLzL
+
+var ClinicalNoteGenerationSettings = &sjcVN
+var ClinicalNoteGenerationSettings_noteTemplateSettings = &sb5G4
+
+var ClinicalNoteGenerationSettingsResponse = &sHgdr
+var ClinicalNoteGenerationSettingsResponse_noteTemplateSettings = &seSjL
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var CreateWebAppConfiguration = &srsiA
+var CreateWebAppConfiguration_ehrRole = &sumv1
+var CreateWebAppConfiguration_idcInstanceId = &sNxON
+var CreateWebAppConfiguration_idcRegion = &sZZTa
+
+var CustomTemplate = &sTS8t
+var CustomTemplate_templateType = &sjAV2
+var CustomTemplate_templateInstructions = &sQqbG
+
+var CustomTemplateBase = &sON6Z
+var CustomTemplateBase_HISTORY_AND_PHYSICAL = &sjSN1
+var CustomTemplateBase_GIRPP = &sKTXS
+var CustomTemplateBase_DAP = &s1lLQ
+var CustomTemplateBase_SIRP = &smics
+var CustomTemplateBase_BIRP = &s21oG
+var CustomTemplateBase_BEHAVIORAL_SOAP = &swfiD
+
+var CustomTemplateResponse = &seBKT
+var CustomTemplateResponse_templateType = &sOY94
+
+var _DatasetArn = &syabk
+
+var DatasetArtifacts = &slG1J
+var DatasetArtifacts_medicalCoding = &srXJS
+
+var DatasetConfig = &sXOiF
+var DatasetConfig_medicalCoding = &srTMB
+
+var _DatasetId = &sHv08
+
+var DatasetStatus = &sTdsX
+var DatasetStatus_CREATING = &sMwUp
+var DatasetStatus_ACTIVE = &sfXa3
+var DatasetStatus_CREATE_FAILED = &sJRJz
+var DatasetStatus_DELETING = &sd0Wj
+var DatasetStatus_DELETE_FAILED = &sVRGj
+var DatasetStatus_DELETED = &sstOj
+
+var DatasetSummary = &s5Xbx
+var DatasetSummary_arn = &s1P4j
+var DatasetSummary_datasetId = &sk7rU
+var DatasetSummary_name = &sMxcX
+var DatasetSummary_type = &s8jxK
+var DatasetSummary_status = &sbeFl
+var DatasetSummary_statusDetails = &ss359
+var DatasetSummary_createdAt = &sQk6p
+var DatasetSummary_updatedAt = &scPL3
+
+var _DatasetSummaryList = &smsRr
+var _DatasetSummaryList_member = &sy5tL
+
+var DatasetType = &szaRl
+var DatasetType_MEDICAL_CODING = &suiom
+
+var _DomainArn = &s6NtM
+
+var _DomainId = &s3z67
+
+var _DomainName = &svlIr
+
+var DomainStatus = &s1DPe
+var DomainStatus_ACTIVE = &sFWyJ
+var DomainStatus_DELETING = &swrqY
+var DomainStatus_DELETED = &sNm8v
+
+var DomainSummary = &sz8lN
+var DomainSummary_domainId = &sXGBK
+var DomainSummary_arn = &sI0bE
+var DomainSummary_name = &saHuf
+var DomainSummary_status = &spaDb
+var DomainSummary_createdAt = &snC1E
+
+var _DomainSummaryList = &svdM4
+var _DomainSummaryList_member = &sHBL2
+
+var EncounterContext = &sCXBh
+var EncounterContext_unstructuredContext = &sxRm4
+var EncounterContext_medicalCodingContext = &sh95k
+
+var EncounterType = &sXkhR
+var EncounterType_TELEHEALTH = &sRByu
+var EncounterType_IN_PERSON = &sIIcW
+
+var EncryptionContext = &sqmJe
+var EncryptionContext_encryptionType = &sfijs
+var EncryptionContext_kmsKeyArn = &saE9X
+
+var EncryptionType = &sg8Uk
+var EncryptionType_AWS_OWNED_KEY = &szaDO
+var EncryptionType_CUSTOMER_MANAGED_KEY = &s0tZj
+
+var _ErrorMessage = &suPT3
+
+var FeedbackArtifactType = &sPKIV
+var FeedbackArtifactType_CLINICAL_DOC = &sjH89
+var FeedbackArtifactType_MEDICAL_CODES = &sCGPD
+
+var _FeedbackComments = &sqUrr
+
+var FHIRServer = &s0fLH
+var FHIRServer_fhirEndpoint = &s2ywd
+var FHIRServer_oauthToken = &sq30s
+
+var _IdempotencyToken = &seXvk
+
+var InputDataConfig = &sb6mr
+var InputDataConfig_fhirServer = &sISAe
+var InputDataConfig_s3Sources = &sSnvf
+
+var InsightsContext = &sO8r9
+var InsightsContext_insightsType = &sKODY
+
+var InsightsOutput = &salsI
+var InsightsOutput_uri = &sM5ln
+
+var InsightsType = &sGl5y
+var InsightsType_PRE_VISIT = &sDzIw
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _JobArn = &sEBX0
+
+var _JobId = &s00Ac
+
+var JobStatus = &suDlJ
+var JobStatus_SUBMITTED = &suHLS
+var JobStatus_IN_PROGRESS = &szV1b
+var JobStatus_FAILED = &sVHJ7
+var JobStatus_SUCCEEDED = &sDqPS
+
+var _KmsKeyArn = &sNyb9
+
+var ManagedNoteTemplate = &szSPa
+var ManagedNoteTemplate_HISTORY_AND_PHYSICAL = &scyMk
+var ManagedNoteTemplate_GIRPP = &sBCiO
+var ManagedNoteTemplate_DAP = &sH9Sw
+var ManagedNoteTemplate_SIRP = &suBG4
+var ManagedNoteTemplate_BIRP = &skBGQ
+var ManagedNoteTemplate_BEHAVIORAL_SOAP = &spxOJ
+var ManagedNoteTemplate_PHYSICAL_SOAP = &sUgQc
+
+var ManagedTemplate = &ssnB9
+var ManagedTemplate_templateType = &s25jN
+
+var ManagedTemplateResponse = &sp4JD
+var ManagedTemplateResponse_templateType = &s9kbq
+
+var MedicalCodeGenerationResult = &s5egw
+var MedicalCodeGenerationResult_medicalCodesResult = &svJVp
+var MedicalCodeGenerationResult_jobId = &sXEfg
+
+var MedicalCodeGenerationSettings = &sJf25
+var MedicalCodeGenerationSettings_enabled = &sovyA
+
+var MedicalCodeGenerationSettingsResponse = &sLKo7
+var MedicalCodeGenerationSettingsResponse_enabled = &scw9K
+
+var MedicalCodesEncounterContext = &sxApS
+var MedicalCodesEncounterContext_encounterType = &sSPO3
+var MedicalCodesEncounterContext_encounterReason = &sLYpj
+var MedicalCodesEncounterContext_afterHours = &shHQJ
+var MedicalCodesEncounterContext_encounterDate = &s4Mh5
+var MedicalCodesEncounterContext_encounterDurationMinutes = &sHUD0
+
+var MedicalCodesPatientContext = &sSPTs
+var MedicalCodesPatientContext_sex = &sGIyr
+var MedicalCodesPatientContext_status = &s30iK
+var MedicalCodesPatientContext_dateOfBirth = &sUkNA
+var MedicalCodesPatientContext_insurance = &s5V7y
+
+var MedicalCodingContext = &se8xd
+var MedicalCodingContext_sex = &sZqsc
+var MedicalCodingContext_status = &sP49T
+var MedicalCodingContext_dateOfBirth = &s4pUh
+var MedicalCodingContext_encounterType = &sUZZ6
+var MedicalCodingContext_encounterReason = &sI53N
+var MedicalCodingContext_afterHours = &sGQqu
+var MedicalCodingContext_encounterDate = &sew4f
+
+var MedicalCodingDatasetArtifacts = &s8O86
+var MedicalCodingDatasetArtifacts_evaluationS3Uri = &s1dCd
+
+var MedicalCodingDatasetConfig = &sRqjS
+var MedicalCodingDatasetConfig_s3InputPath = &sY0b9
+var MedicalCodingDatasetConfig_s3OutputPath = &sbMFV
+
+var _MedicalCodingJobArn = &sKEoK
+
+var MedicalCodingOutput = &sQIDP
+var MedicalCodingOutput_uri = &sEXqM
+
+var MedicalCodingOutputDataConfig = &s1wuZ
+var MedicalCodingOutputDataConfig_s3OutputPath = &sWhJ6
+
+var MedicalScribeAudioEvent = &sXISZ
+var MedicalScribeAudioEvent_audioChunk = &s28XM
+
+var MedicalScribeBinaryAudioEvent = &sPIhV
+var MedicalScribeBinaryAudioEvent_audioChunk = &sSlk5
+
+var MedicalScribeChannelDefinition = &sayN8
+var MedicalScribeChannelDefinition_channelId = &s3Lrm
+var MedicalScribeChannelDefinition_participantRole = &slgfn
+
+var _MedicalScribeChannelDefinitions = &srMhG
+var _MedicalScribeChannelDefinitions_member = &swZqd
+
+var _MedicalScribeChannelId = &sk4N5
+
+var MedicalScribeChecklistEvent = &supFU
+var MedicalScribeChecklistEvent_snapshotVersion = &sairv
+var MedicalScribeChecklistEvent_checklists = &sHW2o
+
+var MedicalScribeConfigurationEvent = &slgyX
+var MedicalScribeConfigurationEvent_postStreamActionSettings = &sElPb
+var MedicalScribeConfigurationEvent_channelDefinitions = &sZZ1x
+var MedicalScribeConfigurationEvent_encounterContext = &svIU1
+
+var MedicalScribeInputStream = &sX1YM
+var MedicalScribeInputStream_audioEvent = &s50U9
+var MedicalScribeInputStream_binaryAudioEvent = &sxuTD
+var MedicalScribeInputStream_sessionControlEvent = &siB4r
+var MedicalScribeInputStream_configurationEvent = &sxiWV
+
+var MedicalScribeLanguageCode = &sLns2
+var MedicalScribeLanguageCode_EN_US = &sNQiN
+var MedicalScribeLanguageCode_MULTI = &siSpL
+
+var MedicalScribeListeningSessionDetails = &soyzm
+var MedicalScribeListeningSessionDetails_sessionId = &stKKa
+var MedicalScribeListeningSessionDetails_domainId = &sF1vs
+var MedicalScribeListeningSessionDetails_subscriptionId = &shPwr
+var MedicalScribeListeningSessionDetails_languageCode = &squd0
+var MedicalScribeListeningSessionDetails_mediaSampleRateHertz = &smsMX
+var MedicalScribeListeningSessionDetails_mediaEncoding = &sg9Pz
+var MedicalScribeListeningSessionDetails_channelDefinitions = &sVbpD
+var MedicalScribeListeningSessionDetails_postStreamActionSettings = &sFwjB
+var MedicalScribeListeningSessionDetails_postStreamActionResult = &sLskh
+var MedicalScribeListeningSessionDetails_encounterContextProvided = &sX7kA
+var MedicalScribeListeningSessionDetails_medicalCodingContextProvided = &seTG4
+var MedicalScribeListeningSessionDetails_streamStatus = &skmwO
+var MedicalScribeListeningSessionDetails_streamCreationTime = &sjVCu
+var MedicalScribeListeningSessionDetails_streamEndTime = &shBum
+
+var MedicalScribeMediaEncoding = &sbXtO
+var MedicalScribeMediaEncoding_PCM = &sXOpe
+var MedicalScribeMediaEncoding_FLAC = &s9kCj
+
+var _MedicalScribeMediaSampleRateHertz = &sbrEC
+
+var MedicalScribeOutputStream = &sHOjw
+var MedicalScribeOutputStream_transcriptEvent = &sKH2c
+var MedicalScribeOutputStream_internalFailureException = &sSE5z
+var MedicalScribeOutputStream_validationException = &sxGqv
+var MedicalScribeOutputStream_periodontalChartEvent = &si0ak
+var MedicalScribeOutputStream_checklistEvent = &spwOe
+
+var MedicalScribeParticipantRole = &sRxKX
+var MedicalScribeParticipantRole_PATIENT = &s73Y7
+var MedicalScribeParticipantRole_CLINICIAN = &sLSe7
+
+var MedicalScribePeriodontalChartEvent = &scxFa
+var MedicalScribePeriodontalChartEvent_snapshotVersion = &s7csO
+var MedicalScribePeriodontalChartEvent_teeth = &sZHqq
+var MedicalScribePeriodontalChartEvent_reviewItems = &s9g6p
+
+var MedicalScribePostStreamActionSettings = &sTx9m
+var MedicalScribePostStreamActionSettings_outputS3Uri = &sCtxX
+var MedicalScribePostStreamActionSettings_clinicalNoteGenerationSettings = &sfDxE
+var MedicalScribePostStreamActionSettings_medicalCodeGenerationSettings = &s9hm9
+
+var MedicalScribePostStreamActionSettingsResponse = &sEMLQ
+var MedicalScribePostStreamActionSettingsResponse_outputS3Uri = &sQRQl
+var MedicalScribePostStreamActionSettingsResponse_clinicalNoteGenerationSettings = &suhdZ
+var MedicalScribePostStreamActionSettingsResponse_medicalCodeGenerationSettings = &sMFF7
+
+var MedicalScribePostStreamActionsResult = &sJNyt
+var MedicalScribePostStreamActionsResult_clinicalNoteGenerationResult = &s1KNp
+var MedicalScribePostStreamActionsResult_medicalCodeGenerationResult = &sUgFS
+
+var MedicalScribeSessionControlEvent = &s1Zc6
+var MedicalScribeSessionControlEvent_type = &sCJGU
+
+var MedicalScribeSessionControlEventType = &s8DnB
+var MedicalScribeSessionControlEventType_END_OF_SESSION = &sUVOX
+
+var MedicalScribeStreamStatus = &sQb7Q
+var MedicalScribeStreamStatus_IN_PROGRESS = &sPGE4
+var MedicalScribeStreamStatus_PAUSED = &sWV4w
+var MedicalScribeStreamStatus_FAILED = &syVMV
+var MedicalScribeStreamStatus_COMPLETED = &spe1e
+
+var MedicalScribeTranscriptEvent = &sTO87
+var MedicalScribeTranscriptEvent_transcriptSegment = &sA8Wn
+
+var MedicalScribeTranscriptSegment = &ssPzn
+var MedicalScribeTranscriptSegment_segmentId = &slXAQ
+var MedicalScribeTranscriptSegment_audioBeginOffset = &se8a9
+var MedicalScribeTranscriptSegment_audioEndOffset = &sqTVm
+var MedicalScribeTranscriptSegment_isPartial = &srYHh
+var MedicalScribeTranscriptSegment_channelId = &szJbj
+var MedicalScribeTranscriptSegment_content = &sKGDg
+
+var _NonEmptyString = &s5PaG
+
+var _NonNullBoolean = &sifau
+
+var NoteTemplateSettings = &s6Bpi
+var NoteTemplateSettings_managedTemplate = &sVTga
+var NoteTemplateSettings_customTemplate = &sDJJl
+
+var NoteTemplateSettingsResponse = &sqTi4
+var NoteTemplateSettingsResponse_managedTemplate = &syYyY
+var NoteTemplateSettingsResponse_customTemplate = &srgUk
+
+var OutputDataConfig = &ssBLF
+var OutputDataConfig_s3OutputPath = &sRlow
+
+var PatientInsightsEncounterContext = &sEY4s
+var PatientInsightsEncounterContext_encounterReason = &sW49P
+
+var PatientInsightsPatientContext = &spePN
+var PatientInsightsPatientContext_patientId = &s5NfD
+var PatientInsightsPatientContext_dateOfBirth = &seWJa
+var PatientInsightsPatientContext_pronouns = &sD3eg
+
+var PatientStatus = &spgPQ
+var PatientStatus_NEW = &s7qKW
+var PatientStatus_ESTABLISHED = &sbuBa
+
+var _PeriodontalGrade = &szwva
+
+var _PeriodontalProbingDepthMillimeters = &sQIig
+
+var _PeriodontalRecessionMillimeters = &sguhW
+
+var PeriodontalReview = &s4wyX
+var PeriodontalReview_reason = &sqcv4
+var PeriodontalReview_toothNumber = &s7oJQ
+var PeriodontalReview_sites = &sozcE
+
+var _PeriodontalReviewList = &s7zPa
+var _PeriodontalReviewList_member = &stDLr
+
+var PeriodontalReviewReason = &sTeWu
+var PeriodontalReviewReason_SITE_NOT_CHARTED = &sMxRk
+var PeriodontalReviewReason_VALUE_NOT_CHARTED = &salUB
+var PeriodontalReviewReason_READING_COUNT_MISMATCH = &sVdKQ
+var PeriodontalReviewReason_LINE_UNCLEAR = &sdzUd
+var PeriodontalReviewReason_TOOTH_UNCLEAR = &s6eKQ
+var PeriodontalReviewReason_MISSING_TOOTH_CONFLICT = &sTl4J
+var PeriodontalReviewReason_MEASUREMENT_NOT_CHARTED = &sb7HG
+var PeriodontalReviewReason_SESSION_ISSUE = &ssgzd
+
+var PeriodontalSite = &sP6ay
+var PeriodontalSite_site = &srE5A
+var PeriodontalSite_probingDepth = &s3Qh0
+var PeriodontalSite_recession = &st7Q6
+var PeriodontalSite_bleeding = &seCEQ
+var PeriodontalSite_suppuration = &shB2w
+
+var _PeriodontalSiteList = &sOOVw
+var _PeriodontalSiteList_member = &sfEin
+
+var PeriodontalSiteName = &sogOF
+var PeriodontalSiteName_DISTOBUCCAL = &sVvy4
+var PeriodontalSiteName_BUCCAL = &seejb
+var PeriodontalSiteName_MESIOBUCCAL = &srwgR
+var PeriodontalSiteName_DISTOLINGUAL = &s5ioL
+var PeriodontalSiteName_LINGUAL = &s6Ko8
+var PeriodontalSiteName_MESIOLINGUAL = &sNK3X
+
+var _PeriodontalSiteNameList = &s1Jhv
+var _PeriodontalSiteNameList_member = &sW9o5
+
+var PeriodontalTooth = &sPlz9
+var PeriodontalTooth_toothNumber = &sydnG
+var PeriodontalTooth_missing = &s02Gd
+var PeriodontalTooth_mobility = &sGCz1
+var PeriodontalTooth_furcation = &spP6P
+var PeriodontalTooth_sites = &smKPI
+
+var _PeriodontalToothList = &sqjCU
+var _PeriodontalToothList_member = &saCpE
+
+var _PeriodontalToothNumber = &sZWLH
+
+var PostStreamArtifactGenerationStatus = &s6Q55
+var PostStreamArtifactGenerationStatus_IN_PROGRESS = &syP6i
+var PostStreamArtifactGenerationStatus_FAILED = &sxBkg
+var PostStreamArtifactGenerationStatus_COMPLETED = &st7FB
+var PostStreamArtifactGenerationStatus_PENDING = &sOMAv
+var PostStreamArtifactGenerationStatus_SKIPPED = &s1Zm2
+
+var Pronouns = &sLXEs
+var Pronouns_HE_HIM = &saesD
+var Pronouns_SHE_HER = &sCago
+var Pronouns_THEY_THEM = &sFqbp
+
+var ProviderRole = &sYrnD
+var ProviderRole_CLINICIAN = &sz08n
+
+var _RequestId = &sq0Uy
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var S3Source = &sToTZ
+var S3Source_uri = &suIcM
+
+var _S3Sources = &sK47H
+var _S3Sources_member = &sUhj1
+
+var _S3Uri = &so8vO
+
+var _ScribeSessionId = &sr5yQ
+
+var _SensitiveIsoDateString = &sawg1
+
+var _SensitiveMarkdownString = &sjOCT
+
+var _SensitiveNonEmptyString = &s2oqC
+
+var _SensitiveNonNegativeInteger = &siW46
+
+var _SensitiveSectionHeaderString = &s8TZi
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var Sex = &stzmi
+var Sex_MALE = &sJM5w
+var Sex_FEMALE = &sUCau
+var Sex_NON_BINARY = &sdq5N
+var Sex_UNKNOWN = &sHdz6
+
+var Specialty = &sJrZy
+var Specialty_PRIMARY_CARE = &sY2mV
+
+var _SubscriptionArn = &sFgIc
+
+var SubscriptionDescription = &spZol
+var SubscriptionDescription_domainId = &svhHO
+var SubscriptionDescription_subscriptionId = &stpvt
+var SubscriptionDescription_arn = &sPd4w
+var SubscriptionDescription_status = &sUkBr
+var SubscriptionDescription_createdAt = &smo8r
+var SubscriptionDescription_lastUpdatedAt = &sC7ip
+var SubscriptionDescription_activatedAt = &sErSf
+var SubscriptionDescription_deactivatedAt = &sQ0PD
+
+var _SubscriptionId = &sxs3k
+
+var _SubscriptionList = &sgwLe
+var _SubscriptionList_member = &sNGcs
+
+var SubscriptionStatus = &s0gBh
+var SubscriptionStatus_ACTIVE = &sZD3L
+var SubscriptionStatus_INACTIVE = &sEb8r
+var SubscriptionStatus_DELETED = &srVSq
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _TemplateInstructions = &sY7OE
+var _TemplateInstructions_member = &sqwFh
+
+var TemplateSectionInstruction = &sLzuW
+var TemplateSectionInstruction_sectionHeader = &sGfvS
+var TemplateSectionInstruction_sectionInstruction = &sb76y
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Uri = &s2NH3
+
+var UserContext = &s85r6
+var UserContext_role = &sOR00
+var UserContext_userId = &saBYg
+var UserContext_specialty = &sJbYi
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var WebAppConfiguration = &sVAmG
+var WebAppConfiguration_ehrRole = &sYrec
+var WebAppConfiguration_idcApplicationId = &sqQCb
+var WebAppConfiguration_idcRegion = &sS2yX
+
+var _WebAppUrl = &sDKDj
+
+var ActivateSubscriptionInput = &sHIrE
+var ActivateSubscriptionInput_domainId = &sXJqD
+var ActivateSubscriptionInput_subscriptionId = &sNr5n
+
+var ActivateSubscriptionOutput = &snDEo
+var ActivateSubscriptionOutput_subscription = &seuC9
+
+var CreateDatasetInput = &stBqa
+var CreateDatasetInput_domainId = &sTEHw
+var CreateDatasetInput_name = &sHNTU
+var CreateDatasetInput_config = &sHp20
+var CreateDatasetInput_clientToken = &soYJz
+
+var CreateDatasetOutput = &suohy
+var CreateDatasetOutput_arn = &sFUR4
+var CreateDatasetOutput_datasetId = &s6Uc7
+var CreateDatasetOutput_type = &seDyJ
+var CreateDatasetOutput_status = &sJl06
+var CreateDatasetOutput_createdAt = &szAsN
+
+var CreateDomainInput = &smIgO
+var CreateDomainInput_name = &sxIZG
+var CreateDomainInput_kmsKeyArn = &s5i8J
+var CreateDomainInput_webAppSetupConfiguration = &sdtKc
+var CreateDomainInput_tags = &sj396
+
+var CreateDomainOutput = &sOC6Z
+var CreateDomainOutput_domainId = &sOXUt
+var CreateDomainOutput_arn = &sgdZb
+var CreateDomainOutput_name = &siDSQ
+var CreateDomainOutput_kmsKeyArn = &syOSf
+var CreateDomainOutput_encryptionContext = &sLmal
+var CreateDomainOutput_status = &sQP44
+var CreateDomainOutput_webAppUrl = &s6Gxt
+var CreateDomainOutput_webAppConfiguration = &sG83L
+var CreateDomainOutput_createdAt = &s2Z0M
+
+var CreateSubscriptionInput = &s4fPe
+var CreateSubscriptionInput_domainId = &sS4h9
+
+var CreateSubscriptionOutput = &sa6uL
+var CreateSubscriptionOutput_domainId = &sYu6E
+var CreateSubscriptionOutput_subscriptionId = &sqmX7
+var CreateSubscriptionOutput_arn = &sgiig
+var CreateSubscriptionOutput_status = &sAez9
+var CreateSubscriptionOutput_createdAt = &ssblY
+var CreateSubscriptionOutput_lastUpdatedAt = &sMnZk
+var CreateSubscriptionOutput_activatedAt = &sE9No
+var CreateSubscriptionOutput_deactivatedAt = &sCULU
+
+var DeactivateSubscriptionInput = &sLqhr
+var DeactivateSubscriptionInput_domainId = &sWfYl
+var DeactivateSubscriptionInput_subscriptionId = &szjHg
+
+var DeactivateSubscriptionOutput = &sJ0vP
+var DeactivateSubscriptionOutput_subscription = &sZKsO
+
+var DeleteDatasetInput = &si8hW
+var DeleteDatasetInput_domainId = &sGPbf
+var DeleteDatasetInput_datasetId = &sFUhy
+
+var DeleteDatasetOutput = &sha8P
+var DeleteDatasetOutput_arn = &sD6Rk
+var DeleteDatasetOutput_datasetId = &s2AZl
+var DeleteDatasetOutput_status = &s8Vmk
+
+var DeleteDomainInput = &s7eWG
+var DeleteDomainInput_domainId = &smcvZ
+
+var DeleteDomainOutput = &sdKfW
+var DeleteDomainOutput_domainId = &sAVd5
+var DeleteDomainOutput_arn = &sKiFA
+var DeleteDomainOutput_status = &sX1QR
+
+var GetDatasetInput = &s8K1v
+var GetDatasetInput_domainId = &sKcuw
+var GetDatasetInput_datasetId = &sqTjp
+
+var GetDatasetOutput = &s87w6
+var GetDatasetOutput_arn = &saMg8
+var GetDatasetOutput_datasetId = &sow7y
+var GetDatasetOutput_name = &slrZA
+var GetDatasetOutput_type = &sdbYJ
+var GetDatasetOutput_config = &shew3
+var GetDatasetOutput_status = &sS0iS
+var GetDatasetOutput_statusDetails = &sY2zy
+var GetDatasetOutput_artifacts = &sr7sC
+var GetDatasetOutput_createdAt = &sLhxy
+var GetDatasetOutput_updatedAt = &sv2NF
+
+var GetDomainInput = &swhsG
+var GetDomainInput_domainId = &sAusu
+
+var GetDomainOutput = &sa9lg
+var GetDomainOutput_domainId = &sS0uQ
+var GetDomainOutput_arn = &skqtJ
+var GetDomainOutput_name = &sQJwK
+var GetDomainOutput_kmsKeyArn = &sjGu1
+var GetDomainOutput_encryptionContext = &sZA4i
+var GetDomainOutput_status = &sj45y
+var GetDomainOutput_webAppUrl = &sEagS
+var GetDomainOutput_webAppConfiguration = &sUvFy
+var GetDomainOutput_createdAt = &sGrEJ
+var GetDomainOutput_tags = &sHh6K
+
+var GetMedicalCodingJobRequest = &sGHPb
+var GetMedicalCodingJobRequest_domainId = &sY2ff
+var GetMedicalCodingJobRequest_jobId = &sRifm
+
+var GetMedicalCodingJobResponse = &sqxZA
+var GetMedicalCodingJobResponse_jobId = &soTIV
+var GetMedicalCodingJobResponse_jobArn = &s2yQu
+var GetMedicalCodingJobResponse_jobStatus = &sbTD6
+var GetMedicalCodingJobResponse_creationTime = &szeya
+var GetMedicalCodingJobResponse_updatedTime = &sERuA
+var GetMedicalCodingJobResponse_text = &sHCqT
+var GetMedicalCodingJobResponse_patientContext = &syA6a
+var GetMedicalCodingJobResponse_encounterContext = &szyvT
+var GetMedicalCodingJobResponse_outputDataConfig = &sMKuU
+var GetMedicalCodingJobResponse_datasetId = &sq9PL
+var GetMedicalCodingJobResponse_medicalCodingOutput = &sV0ZU
+var GetMedicalCodingJobResponse_statusDetails = &szSj9
+
+var GetMedicalScribeListeningSessionInput = &s2Bfp
+var GetMedicalScribeListeningSessionInput_sessionId = &sZPdR
+var GetMedicalScribeListeningSessionInput_domainId = &syf3i
+var GetMedicalScribeListeningSessionInput_subscriptionId = &scAoX
+
+var GetMedicalScribeListeningSessionOutput = &sK1v9
+var GetMedicalScribeListeningSessionOutput_medicalScribeListeningSessionDetails = &sHEtz
+
+var GetPatientInsightsJobRequest = &sBgdR
+var GetPatientInsightsJobRequest_domainId = &s1HT0
+var GetPatientInsightsJobRequest_jobId = &s8v3y
+
+var GetPatientInsightsJobResponse = &sgtbt
+var GetPatientInsightsJobResponse_jobId = &sQfZA
+var GetPatientInsightsJobResponse_jobArn = &srU2f
+var GetPatientInsightsJobResponse_jobStatus = &sSvYQ
+var GetPatientInsightsJobResponse_creationTime = &sDe8U
+var GetPatientInsightsJobResponse_updatedTime = &skMx5
+var GetPatientInsightsJobResponse_insightsOutput = &sGpqd
+var GetPatientInsightsJobResponse_statusDetails = &s5q9U
+var GetPatientInsightsJobResponse_patientContext = &svszP
+var GetPatientInsightsJobResponse_insightsContext = &s79jI
+var GetPatientInsightsJobResponse_encounterContext = &s0tj1
+var GetPatientInsightsJobResponse_userContext = &sPcs2
+var GetPatientInsightsJobResponse_inputDataConfig = &seX5L
+var GetPatientInsightsJobResponse_outputDataConfig = &soAdC
+
+var GetSubscriptionInput = &sSKxc
+var GetSubscriptionInput_domainId = &sojbL
+var GetSubscriptionInput_subscriptionId = &s4Vwx
+
+var GetSubscriptionOutput = &sj8av
+var GetSubscriptionOutput_subscription = &stQt2
+
+var ListDatasetsInput = &sWj2g
+var ListDatasetsInput_domainId = &sAyQZ
+var ListDatasetsInput_type = &sMGSI
+var ListDatasetsInput_nextToken = &sGTG4
+var ListDatasetsInput_maxResults = &sIIwX
+
+var ListDatasetsOutput = &sjvxV
+var ListDatasetsOutput_items = &sWGjw
+var ListDatasetsOutput_nextToken = &sPSHw
+
+var ListDomainsInput = &sD0Yz
+var ListDomainsInput_status = &sD3M6
+var ListDomainsInput_maxResults = &sc3cB
+var ListDomainsInput_nextToken = &sol3C
+
+var ListDomainsOutput = &sFetr
+var ListDomainsOutput_domains = &sa9HI
+var ListDomainsOutput_nextToken = &srmcF
+
+var ListSubscriptionsInput = &sUwPq
+var ListSubscriptionsInput_domainId = &sf5FP
+var ListSubscriptionsInput_maxResults = &sSEgv
+var ListSubscriptionsInput_nextToken = &sADBE
+
+var ListSubscriptionsOutput = &sbSWO
+var ListSubscriptionsOutput_subscriptions = &sgIRi
+var ListSubscriptionsOutput_nextToken = &shNu7
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var StartMedicalCodingJobRequest = &s4RTX
+var StartMedicalCodingJobRequest_domainId = &sf4fL
+var StartMedicalCodingJobRequest_text = &sklUH
+var StartMedicalCodingJobRequest_patientContext = &srSy7
+var StartMedicalCodingJobRequest_encounterContext = &srzgT
+var StartMedicalCodingJobRequest_outputDataConfig = &sh9CG
+var StartMedicalCodingJobRequest_datasetId = &sTBde
+var StartMedicalCodingJobRequest_clientToken = &sUBJU
+
+var StartMedicalCodingJobResponse = &s570l
+var StartMedicalCodingJobResponse_jobArn = &sM3hT
+var StartMedicalCodingJobResponse_jobId = &spmJV
+var StartMedicalCodingJobResponse_creationTime = &sni7l
+
+var StartMedicalScribeListeningSessionInput = &sPAGT
+var StartMedicalScribeListeningSessionInput_sessionId = &s9pAY
+var StartMedicalScribeListeningSessionInput_domainId = &sSJIN
+var StartMedicalScribeListeningSessionInput_subscriptionId = &sSqdn
+var StartMedicalScribeListeningSessionInput_languageCode = &spB6f
+var StartMedicalScribeListeningSessionInput_mediaSampleRateHertz = &sb13S
+var StartMedicalScribeListeningSessionInput_mediaEncoding = &s7QYl
+var StartMedicalScribeListeningSessionInput_inputStream = &s7ux0
+
+var StartMedicalScribeListeningSessionOutput = &sYCGQ
+var StartMedicalScribeListeningSessionOutput_sessionId = &soDTS
+var StartMedicalScribeListeningSessionOutput_domainId = &stwiP
+var StartMedicalScribeListeningSessionOutput_subscriptionId = &sLm7y
+var StartMedicalScribeListeningSessionOutput_requestId = &sFgMk
+var StartMedicalScribeListeningSessionOutput_languageCode = &swibc
+var StartMedicalScribeListeningSessionOutput_mediaSampleRateHertz = &sHNeG
+var StartMedicalScribeListeningSessionOutput_mediaEncoding = &s1Kn7
+var StartMedicalScribeListeningSessionOutput_responseStream = &s73uZ
+
+var StartPatientInsightsJobRequest = &sz3Mx
+var StartPatientInsightsJobRequest_domainId = &sBEWu
+var StartPatientInsightsJobRequest_patientContext = &sAQn3
+var StartPatientInsightsJobRequest_insightsContext = &sKHX8
+var StartPatientInsightsJobRequest_encounterContext = &s0cLQ
+var StartPatientInsightsJobRequest_userContext = &s4mOg
+var StartPatientInsightsJobRequest_inputDataConfig = &slbJG
+var StartPatientInsightsJobRequest_outputDataConfig = &s6kAT
+var StartPatientInsightsJobRequest_clientToken = &sjV38
+
+var StartPatientInsightsJobResponse = &sTYi6
+var StartPatientInsightsJobResponse_jobArn = &sCzjw
+var StartPatientInsightsJobResponse_jobId = &s9IOe
+var StartPatientInsightsJobResponse_creationTime = &sNCuO
+
+var SubmitFeedbackRequest = &s9WMO
+var SubmitFeedbackRequest_domainId = &srzHL
+var SubmitFeedbackRequest_artifactSourceId = &sAldG
+var SubmitFeedbackRequest_subscriptionId = &s1lfX
+var SubmitFeedbackRequest_artifactType = &swT2N
+var SubmitFeedbackRequest_signedArtifactS3Uri = &sCz53
+var SubmitFeedbackRequest_generatedArtifactS3Uri = &sYkgr
+var SubmitFeedbackRequest_comments = &sHPYT
+var SubmitFeedbackRequest_clientToken = &skhfB
+
+var SubmitFeedbackResponse = &s8Xm2
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var ConnectHealth = &smithy.ServiceSchema{Schema: &s5K8e, Version: "2025-01-29"}

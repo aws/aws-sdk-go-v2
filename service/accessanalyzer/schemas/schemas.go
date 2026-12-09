@@ -7,3919 +7,3369 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eApplyArchiveRule                                             smithy.SchemaExtensions
-	eCancelPolicyGeneration                                       smithy.SchemaExtensions
-	eCheckAccessNotGranted                                        smithy.SchemaExtensions
-	eCheckNoNewAccess                                             smithy.SchemaExtensions
-	eCheckNoPublicAccess                                          smithy.SchemaExtensions
-	eCreateAccessPreview                                          smithy.SchemaExtensions
-	eCreateAnalyzer                                               smithy.SchemaExtensions
-	eCreateArchiveRule                                            smithy.SchemaExtensions
-	eCreateServiceLinkedAnalyzer                                  smithy.SchemaExtensions
-	eDeleteAnalyzer                                               smithy.SchemaExtensions
-	eDeleteArchiveRule                                            smithy.SchemaExtensions
-	eDeleteServiceLinkedAnalyzer                                  smithy.SchemaExtensions
-	eGenerateFindingRecommendation                                smithy.SchemaExtensions
-	eGetAccessPreview                                             smithy.SchemaExtensions
-	eGetAnalyzedResource                                          smithy.SchemaExtensions
-	eGetAnalyzer                                                  smithy.SchemaExtensions
-	eGetArchiveRule                                               smithy.SchemaExtensions
-	eGetFinding                                                   smithy.SchemaExtensions
-	eGetFindingRecommendation                                     smithy.SchemaExtensions
-	eGetFindingsStatistics                                        smithy.SchemaExtensions
-	eGetFindingV2                                                 smithy.SchemaExtensions
-	eGetGeneratedPolicy                                           smithy.SchemaExtensions
-	eListAccessPreviewFindings                                    smithy.SchemaExtensions
-	eListAccessPreviews                                           smithy.SchemaExtensions
-	eListAnalyzedResources                                        smithy.SchemaExtensions
-	eListAnalyzers                                                smithy.SchemaExtensions
-	eListArchiveRules                                             smithy.SchemaExtensions
-	eListFindings                                                 smithy.SchemaExtensions
-	eListFindingsV2                                               smithy.SchemaExtensions
-	eListPolicyGenerations                                        smithy.SchemaExtensions
-	eListTagsForResource                                          smithy.SchemaExtensions
-	eStartPolicyGeneration                                        smithy.SchemaExtensions
-	eStartResourceScan                                            smithy.SchemaExtensions
-	eTagResource                                                  smithy.SchemaExtensions
-	eUntagResource                                                smithy.SchemaExtensions
-	eUpdateAnalyzer                                               smithy.SchemaExtensions
-	eUpdateArchiveRule                                            smithy.SchemaExtensions
-	eUpdateFindings                                               smithy.SchemaExtensions
-	eValidatePolicy                                               smithy.SchemaExtensions
-	e_AccessAnalyzer                                              smithy.SchemaExtensions
-	eAccess                                                       smithy.SchemaExtensions
-	eAccess_actions                                               smithy.SchemaExtensions
-	eAccess_resources                                             smithy.SchemaExtensions
-	e_AccessCheckPolicyDocument                                   smithy.SchemaExtensions
-	e_AccessCheckPolicyType                                       smithy.SchemaExtensions
-	e_AccessCheckResourceType                                     smithy.SchemaExtensions
-	eAccessDeniedException                                        smithy.SchemaExtensions
-	eAccessDeniedException_message                                smithy.SchemaExtensions
-	e_AccessList                                                  smithy.SchemaExtensions
-	e_AccessList_member                                           smithy.SchemaExtensions
-	e_AccessPointArn                                              smithy.SchemaExtensions
-	e_AccessPointPolicy                                           smithy.SchemaExtensions
-	eAccessPreview                                                smithy.SchemaExtensions
-	eAccessPreview_id                                             smithy.SchemaExtensions
-	eAccessPreview_analyzerArn                                    smithy.SchemaExtensions
-	eAccessPreview_configurations                                 smithy.SchemaExtensions
-	eAccessPreview_createdAt                                      smithy.SchemaExtensions
-	eAccessPreview_status                                         smithy.SchemaExtensions
-	eAccessPreview_statusReason                                   smithy.SchemaExtensions
-	eAccessPreviewFinding                                         smithy.SchemaExtensions
-	eAccessPreviewFinding_id                                      smithy.SchemaExtensions
-	eAccessPreviewFinding_existingFindingId                       smithy.SchemaExtensions
-	eAccessPreviewFinding_existingFindingStatus                   smithy.SchemaExtensions
-	eAccessPreviewFinding_principal                               smithy.SchemaExtensions
-	eAccessPreviewFinding_action                                  smithy.SchemaExtensions
-	eAccessPreviewFinding_condition                               smithy.SchemaExtensions
-	eAccessPreviewFinding_resource                                smithy.SchemaExtensions
-	eAccessPreviewFinding_isPublic                                smithy.SchemaExtensions
-	eAccessPreviewFinding_resourceType                            smithy.SchemaExtensions
-	eAccessPreviewFinding_createdAt                               smithy.SchemaExtensions
-	eAccessPreviewFinding_changeType                              smithy.SchemaExtensions
-	eAccessPreviewFinding_status                                  smithy.SchemaExtensions
-	eAccessPreviewFinding_resourceOwnerAccount                    smithy.SchemaExtensions
-	eAccessPreviewFinding_error                                   smithy.SchemaExtensions
-	eAccessPreviewFinding_sources                                 smithy.SchemaExtensions
-	eAccessPreviewFinding_resourceControlPolicyRestriction        smithy.SchemaExtensions
-	e_AccessPreviewFindingId                                      smithy.SchemaExtensions
-	e_AccessPreviewFindingsList                                   smithy.SchemaExtensions
-	e_AccessPreviewFindingsList_member                            smithy.SchemaExtensions
-	e_AccessPreviewId                                             smithy.SchemaExtensions
-	e_AccessPreviewsList                                          smithy.SchemaExtensions
-	e_AccessPreviewsList_member                                   smithy.SchemaExtensions
-	e_AccessPreviewStatus                                         smithy.SchemaExtensions
-	eAccessPreviewStatusReason                                    smithy.SchemaExtensions
-	eAccessPreviewStatusReason_code                               smithy.SchemaExtensions
-	e_AccessPreviewStatusReasonCode                               smithy.SchemaExtensions
-	eAccessPreviewSummary                                         smithy.SchemaExtensions
-	eAccessPreviewSummary_id                                      smithy.SchemaExtensions
-	eAccessPreviewSummary_analyzerArn                             smithy.SchemaExtensions
-	eAccessPreviewSummary_createdAt                               smithy.SchemaExtensions
-	eAccessPreviewSummary_status                                  smithy.SchemaExtensions
-	eAccessPreviewSummary_statusReason                            smithy.SchemaExtensions
-	e_AccountAggregations                                         smithy.SchemaExtensions
-	e_AccountAggregations_member                                  smithy.SchemaExtensions
-	e_AccountIdsList                                              smithy.SchemaExtensions
-	e_AccountIdsList_member                                       smithy.SchemaExtensions
-	e_AclCanonicalId                                              smithy.SchemaExtensions
-	eAclGrantee                                                   smithy.SchemaExtensions
-	eAclGrantee_id                                                smithy.SchemaExtensions
-	eAclGrantee_uri                                               smithy.SchemaExtensions
-	e_AclPermission                                               smithy.SchemaExtensions
-	e_AclUri                                                      smithy.SchemaExtensions
-	e_Action                                                      smithy.SchemaExtensions
-	e_ActionList                                                  smithy.SchemaExtensions
-	e_ActionList_member                                           smithy.SchemaExtensions
-	e_ActionsList                                                 smithy.SchemaExtensions
-	e_ActionsList_member                                          smithy.SchemaExtensions
-	eAnalysisRule                                                 smithy.SchemaExtensions
-	eAnalysisRule_exclusions                                      smithy.SchemaExtensions
-	eAnalysisRuleCriteria                                         smithy.SchemaExtensions
-	eAnalysisRuleCriteria_accountIds                              smithy.SchemaExtensions
-	eAnalysisRuleCriteria_resourceTags                            smithy.SchemaExtensions
-	e_AnalysisRuleCriteriaList                                    smithy.SchemaExtensions
-	e_AnalysisRuleCriteriaList_member                             smithy.SchemaExtensions
-	eAnalyzedResource                                             smithy.SchemaExtensions
-	eAnalyzedResource_resourceArn                                 smithy.SchemaExtensions
-	eAnalyzedResource_resourceType                                smithy.SchemaExtensions
-	eAnalyzedResource_createdAt                                   smithy.SchemaExtensions
-	eAnalyzedResource_analyzedAt                                  smithy.SchemaExtensions
-	eAnalyzedResource_updatedAt                                   smithy.SchemaExtensions
-	eAnalyzedResource_isPublic                                    smithy.SchemaExtensions
-	eAnalyzedResource_actions                                     smithy.SchemaExtensions
-	eAnalyzedResource_sharedVia                                   smithy.SchemaExtensions
-	eAnalyzedResource_status                                      smithy.SchemaExtensions
-	eAnalyzedResource_resourceOwnerAccount                        smithy.SchemaExtensions
-	eAnalyzedResource_error                                       smithy.SchemaExtensions
-	e_AnalyzedResourcesList                                       smithy.SchemaExtensions
-	e_AnalyzedResourcesList_member                                smithy.SchemaExtensions
-	eAnalyzedResourceSummary                                      smithy.SchemaExtensions
-	eAnalyzedResourceSummary_resourceArn                          smithy.SchemaExtensions
-	eAnalyzedResourceSummary_resourceOwnerAccount                 smithy.SchemaExtensions
-	eAnalyzedResourceSummary_resourceType                         smithy.SchemaExtensions
-	e_AnalyzerArn                                                 smithy.SchemaExtensions
-	eAnalyzerConfiguration                                        smithy.SchemaExtensions
-	eAnalyzerConfiguration_unusedAccess                           smithy.SchemaExtensions
-	eAnalyzerConfiguration_internalAccess                         smithy.SchemaExtensions
-	e_AnalyzerName                                                smithy.SchemaExtensions
-	e_AnalyzersList                                               smithy.SchemaExtensions
-	e_AnalyzersList_member                                        smithy.SchemaExtensions
-	e_AnalyzerStatus                                              smithy.SchemaExtensions
-	eAnalyzerSummary                                              smithy.SchemaExtensions
-	eAnalyzerSummary_arn                                          smithy.SchemaExtensions
-	eAnalyzerSummary_name                                         smithy.SchemaExtensions
-	eAnalyzerSummary_type                                         smithy.SchemaExtensions
-	eAnalyzerSummary_createdAt                                    smithy.SchemaExtensions
-	eAnalyzerSummary_lastResourceAnalyzed                         smithy.SchemaExtensions
-	eAnalyzerSummary_lastResourceAnalyzedAt                       smithy.SchemaExtensions
-	eAnalyzerSummary_tags                                         smithy.SchemaExtensions
-	eAnalyzerSummary_status                                       smithy.SchemaExtensions
-	eAnalyzerSummary_statusReason                                 smithy.SchemaExtensions
-	eAnalyzerSummary_configuration                                smithy.SchemaExtensions
-	eAnalyzerSummary_managedBy                                    smithy.SchemaExtensions
-	e_ArchiveRulesList                                            smithy.SchemaExtensions
-	e_ArchiveRulesList_member                                     smithy.SchemaExtensions
-	eArchiveRuleSummary                                           smithy.SchemaExtensions
-	eArchiveRuleSummary_ruleName                                  smithy.SchemaExtensions
-	eArchiveRuleSummary_filter                                    smithy.SchemaExtensions
-	eArchiveRuleSummary_createdAt                                 smithy.SchemaExtensions
-	eArchiveRuleSummary_updatedAt                                 smithy.SchemaExtensions
-	e_CheckAccessNotGrantedResult                                 smithy.SchemaExtensions
-	e_CheckNoNewAccessResult                                      smithy.SchemaExtensions
-	e_CheckNoPublicAccessResult                                   smithy.SchemaExtensions
-	e_CloudTrailArn                                               smithy.SchemaExtensions
-	eCloudTrailDetails                                            smithy.SchemaExtensions
-	eCloudTrailDetails_trails                                     smithy.SchemaExtensions
-	eCloudTrailDetails_accessRole                                 smithy.SchemaExtensions
-	eCloudTrailDetails_startTime                                  smithy.SchemaExtensions
-	eCloudTrailDetails_endTime                                    smithy.SchemaExtensions
-	eCloudTrailProperties                                         smithy.SchemaExtensions
-	eCloudTrailProperties_trailProperties                         smithy.SchemaExtensions
-	eCloudTrailProperties_startTime                               smithy.SchemaExtensions
-	eCloudTrailProperties_endTime                                 smithy.SchemaExtensions
-	e_ConditionKeyMap                                             smithy.SchemaExtensions
-	e_ConditionKeyMap_key                                         smithy.SchemaExtensions
-	e_ConditionKeyMap_value                                       smithy.SchemaExtensions
-	eConfiguration                                                smithy.SchemaExtensions
-	eConfiguration_ebsSnapshot                                    smithy.SchemaExtensions
-	eConfiguration_ecrRepository                                  smithy.SchemaExtensions
-	eConfiguration_iamRole                                        smithy.SchemaExtensions
-	eConfiguration_efsFileSystem                                  smithy.SchemaExtensions
-	eConfiguration_kmsKey                                         smithy.SchemaExtensions
-	eConfiguration_rdsDbClusterSnapshot                           smithy.SchemaExtensions
-	eConfiguration_rdsDbSnapshot                                  smithy.SchemaExtensions
-	eConfiguration_secretsManagerSecret                           smithy.SchemaExtensions
-	eConfiguration_s3Bucket                                       smithy.SchemaExtensions
-	eConfiguration_snsTopic                                       smithy.SchemaExtensions
-	eConfiguration_sqsQueue                                       smithy.SchemaExtensions
-	eConfiguration_s3ExpressDirectoryBucket                       smithy.SchemaExtensions
-	eConfiguration_dynamodbStream                                 smithy.SchemaExtensions
-	eConfiguration_dynamodbTable                                  smithy.SchemaExtensions
-	e_ConfigurationsMap                                           smithy.SchemaExtensions
-	e_ConfigurationsMap_key                                       smithy.SchemaExtensions
-	e_ConfigurationsMap_value                                     smithy.SchemaExtensions
-	e_ConfigurationsMapKey                                        smithy.SchemaExtensions
-	eConflictException                                            smithy.SchemaExtensions
-	eConflictException_message                                    smithy.SchemaExtensions
-	eConflictException_resourceId                                 smithy.SchemaExtensions
-	eConflictException_resourceType                               smithy.SchemaExtensions
-	eCriterion                                                    smithy.SchemaExtensions
-	eCriterion_eq                                                 smithy.SchemaExtensions
-	eCriterion_neq                                                smithy.SchemaExtensions
-	eCriterion_contains                                           smithy.SchemaExtensions
-	eCriterion_exists                                             smithy.SchemaExtensions
-	eDynamodbStreamConfiguration                                  smithy.SchemaExtensions
-	eDynamodbStreamConfiguration_streamPolicy                     smithy.SchemaExtensions
-	e_DynamodbStreamPolicy                                        smithy.SchemaExtensions
-	eDynamodbTableConfiguration                                   smithy.SchemaExtensions
-	eDynamodbTableConfiguration_tablePolicy                       smithy.SchemaExtensions
-	e_DynamodbTablePolicy                                         smithy.SchemaExtensions
-	e_EbsGroup                                                    smithy.SchemaExtensions
-	e_EbsGroupList                                                smithy.SchemaExtensions
-	e_EbsGroupList_member                                         smithy.SchemaExtensions
-	eEbsSnapshotConfiguration                                     smithy.SchemaExtensions
-	eEbsSnapshotConfiguration_userIds                             smithy.SchemaExtensions
-	eEbsSnapshotConfiguration_groups                              smithy.SchemaExtensions
-	eEbsSnapshotConfiguration_kmsKeyId                            smithy.SchemaExtensions
-	e_EbsSnapshotDataEncryptionKeyId                              smithy.SchemaExtensions
-	e_EbsUserId                                                   smithy.SchemaExtensions
-	e_EbsUserIdList                                               smithy.SchemaExtensions
-	e_EbsUserIdList_member                                        smithy.SchemaExtensions
-	eEcrRepositoryConfiguration                                   smithy.SchemaExtensions
-	eEcrRepositoryConfiguration_repositoryPolicy                  smithy.SchemaExtensions
-	e_EcrRepositoryPolicy                                         smithy.SchemaExtensions
-	eEfsFileSystemConfiguration                                   smithy.SchemaExtensions
-	eEfsFileSystemConfiguration_fileSystemPolicy                  smithy.SchemaExtensions
-	e_EfsFileSystemPolicy                                         smithy.SchemaExtensions
-	eExternalAccessDetails                                        smithy.SchemaExtensions
-	eExternalAccessDetails_action                                 smithy.SchemaExtensions
-	eExternalAccessDetails_condition                              smithy.SchemaExtensions
-	eExternalAccessDetails_isPublic                               smithy.SchemaExtensions
-	eExternalAccessDetails_principal                              smithy.SchemaExtensions
-	eExternalAccessDetails_sources                                smithy.SchemaExtensions
-	eExternalAccessDetails_resourceControlPolicyRestriction       smithy.SchemaExtensions
-	eExternalAccessFindingsStatistics                             smithy.SchemaExtensions
-	eExternalAccessFindingsStatistics_resourceTypeStatistics      smithy.SchemaExtensions
-	eExternalAccessFindingsStatistics_totalActiveFindings         smithy.SchemaExtensions
-	eExternalAccessFindingsStatistics_totalArchivedFindings       smithy.SchemaExtensions
-	eExternalAccessFindingsStatistics_totalResolvedFindings       smithy.SchemaExtensions
-	e_FilterCriteriaMap                                           smithy.SchemaExtensions
-	e_FilterCriteriaMap_key                                       smithy.SchemaExtensions
-	e_FilterCriteriaMap_value                                     smithy.SchemaExtensions
-	eFinding                                                      smithy.SchemaExtensions
-	eFinding_id                                                   smithy.SchemaExtensions
-	eFinding_principal                                            smithy.SchemaExtensions
-	eFinding_action                                               smithy.SchemaExtensions
-	eFinding_resource                                             smithy.SchemaExtensions
-	eFinding_isPublic                                             smithy.SchemaExtensions
-	eFinding_resourceType                                         smithy.SchemaExtensions
-	eFinding_condition                                            smithy.SchemaExtensions
-	eFinding_createdAt                                            smithy.SchemaExtensions
-	eFinding_analyzedAt                                           smithy.SchemaExtensions
-	eFinding_updatedAt                                            smithy.SchemaExtensions
-	eFinding_status                                               smithy.SchemaExtensions
-	eFinding_resourceOwnerAccount                                 smithy.SchemaExtensions
-	eFinding_error                                                smithy.SchemaExtensions
-	eFinding_sources                                              smithy.SchemaExtensions
-	eFinding_resourceControlPolicyRestriction                     smithy.SchemaExtensions
-	eFindingAggregationAccountDetails                             smithy.SchemaExtensions
-	eFindingAggregationAccountDetails_account                     smithy.SchemaExtensions
-	eFindingAggregationAccountDetails_numberOfActiveFindings      smithy.SchemaExtensions
-	eFindingAggregationAccountDetails_details                     smithy.SchemaExtensions
-	e_FindingAggregationAccountDetailsMap                         smithy.SchemaExtensions
-	e_FindingAggregationAccountDetailsMap_key                     smithy.SchemaExtensions
-	e_FindingAggregationAccountDetailsMap_value                   smithy.SchemaExtensions
-	e_FindingChangeType                                           smithy.SchemaExtensions
-	eFindingDetails                                               smithy.SchemaExtensions
-	eFindingDetails_internalAccessDetails                         smithy.SchemaExtensions
-	eFindingDetails_externalAccessDetails                         smithy.SchemaExtensions
-	eFindingDetails_unusedPermissionDetails                       smithy.SchemaExtensions
-	eFindingDetails_unusedIamUserAccessKeyDetails                 smithy.SchemaExtensions
-	eFindingDetails_unusedIamRoleDetails                          smithy.SchemaExtensions
-	eFindingDetails_unusedIamUserPasswordDetails                  smithy.SchemaExtensions
-	e_FindingDetailsList                                          smithy.SchemaExtensions
-	e_FindingDetailsList_member                                   smithy.SchemaExtensions
-	e_FindingId                                                   smithy.SchemaExtensions
-	e_FindingIdList                                               smithy.SchemaExtensions
-	e_FindingIdList_member                                        smithy.SchemaExtensions
-	e_FindingsList                                                smithy.SchemaExtensions
-	e_FindingsList_member                                         smithy.SchemaExtensions
-	e_FindingsListV2                                              smithy.SchemaExtensions
-	e_FindingsListV2_member                                       smithy.SchemaExtensions
-	eFindingSource                                                smithy.SchemaExtensions
-	eFindingSource_type                                           smithy.SchemaExtensions
-	eFindingSource_detail                                         smithy.SchemaExtensions
-	eFindingSourceDetail                                          smithy.SchemaExtensions
-	eFindingSourceDetail_accessPointArn                           smithy.SchemaExtensions
-	eFindingSourceDetail_accessPointAccount                       smithy.SchemaExtensions
-	e_FindingSourceList                                           smithy.SchemaExtensions
-	e_FindingSourceList_member                                    smithy.SchemaExtensions
-	e_FindingSourceType                                           smithy.SchemaExtensions
-	eFindingsStatistics                                           smithy.SchemaExtensions
-	eFindingsStatistics_externalAccessFindingsStatistics          smithy.SchemaExtensions
-	eFindingsStatistics_internalAccessFindingsStatistics          smithy.SchemaExtensions
-	eFindingsStatistics_unusedAccessFindingsStatistics            smithy.SchemaExtensions
-	e_FindingsStatisticsList                                      smithy.SchemaExtensions
-	e_FindingsStatisticsList_member                               smithy.SchemaExtensions
-	e_FindingStatus                                               smithy.SchemaExtensions
-	e_FindingStatusUpdate                                         smithy.SchemaExtensions
-	eFindingSummary                                               smithy.SchemaExtensions
-	eFindingSummary_id                                            smithy.SchemaExtensions
-	eFindingSummary_principal                                     smithy.SchemaExtensions
-	eFindingSummary_action                                        smithy.SchemaExtensions
-	eFindingSummary_resource                                      smithy.SchemaExtensions
-	eFindingSummary_isPublic                                      smithy.SchemaExtensions
-	eFindingSummary_resourceType                                  smithy.SchemaExtensions
-	eFindingSummary_condition                                     smithy.SchemaExtensions
-	eFindingSummary_createdAt                                     smithy.SchemaExtensions
-	eFindingSummary_analyzedAt                                    smithy.SchemaExtensions
-	eFindingSummary_updatedAt                                     smithy.SchemaExtensions
-	eFindingSummary_status                                        smithy.SchemaExtensions
-	eFindingSummary_resourceOwnerAccount                          smithy.SchemaExtensions
-	eFindingSummary_error                                         smithy.SchemaExtensions
-	eFindingSummary_sources                                       smithy.SchemaExtensions
-	eFindingSummary_resourceControlPolicyRestriction              smithy.SchemaExtensions
-	eFindingSummaryV2                                             smithy.SchemaExtensions
-	eFindingSummaryV2_analyzedAt                                  smithy.SchemaExtensions
-	eFindingSummaryV2_createdAt                                   smithy.SchemaExtensions
-	eFindingSummaryV2_error                                       smithy.SchemaExtensions
-	eFindingSummaryV2_id                                          smithy.SchemaExtensions
-	eFindingSummaryV2_resource                                    smithy.SchemaExtensions
-	eFindingSummaryV2_resourceType                                smithy.SchemaExtensions
-	eFindingSummaryV2_resourceOwnerAccount                        smithy.SchemaExtensions
-	eFindingSummaryV2_status                                      smithy.SchemaExtensions
-	eFindingSummaryV2_updatedAt                                   smithy.SchemaExtensions
-	eFindingSummaryV2_findingType                                 smithy.SchemaExtensions
-	e_FindingType                                                 smithy.SchemaExtensions
-	eGeneratedPolicy                                              smithy.SchemaExtensions
-	eGeneratedPolicy_policy                                       smithy.SchemaExtensions
-	e_GeneratedPolicyList                                         smithy.SchemaExtensions
-	e_GeneratedPolicyList_member                                  smithy.SchemaExtensions
-	eGeneratedPolicyProperties                                    smithy.SchemaExtensions
-	eGeneratedPolicyProperties_isComplete                         smithy.SchemaExtensions
-	eGeneratedPolicyProperties_principalArn                       smithy.SchemaExtensions
-	eGeneratedPolicyProperties_cloudTrailProperties               smithy.SchemaExtensions
-	eGeneratedPolicyResult                                        smithy.SchemaExtensions
-	eGeneratedPolicyResult_properties                             smithy.SchemaExtensions
-	eGeneratedPolicyResult_generatedPolicies                      smithy.SchemaExtensions
-	e_GranteePrincipal                                            smithy.SchemaExtensions
-	eIamRoleConfiguration                                         smithy.SchemaExtensions
-	eIamRoleConfiguration_trustPolicy                             smithy.SchemaExtensions
-	e_IamTrustPolicy                                              smithy.SchemaExtensions
-	eInlineArchiveRule                                            smithy.SchemaExtensions
-	eInlineArchiveRule_ruleName                                   smithy.SchemaExtensions
-	eInlineArchiveRule_filter                                     smithy.SchemaExtensions
-	e_InlineArchiveRulesList                                      smithy.SchemaExtensions
-	e_InlineArchiveRulesList_member                               smithy.SchemaExtensions
-	eInternalAccessAnalysisRule                                   smithy.SchemaExtensions
-	eInternalAccessAnalysisRule_inclusions                        smithy.SchemaExtensions
-	eInternalAccessAnalysisRuleCriteria                           smithy.SchemaExtensions
-	eInternalAccessAnalysisRuleCriteria_accountIds                smithy.SchemaExtensions
-	eInternalAccessAnalysisRuleCriteria_resourceTypes             smithy.SchemaExtensions
-	eInternalAccessAnalysisRuleCriteria_resourceArns              smithy.SchemaExtensions
-	e_InternalAccessAnalysisRuleCriteriaList                      smithy.SchemaExtensions
-	e_InternalAccessAnalysisRuleCriteriaList_member               smithy.SchemaExtensions
-	eInternalAccessConfiguration                                  smithy.SchemaExtensions
-	eInternalAccessConfiguration_analysisRule                     smithy.SchemaExtensions
-	eInternalAccessDetails                                        smithy.SchemaExtensions
-	eInternalAccessDetails_action                                 smithy.SchemaExtensions
-	eInternalAccessDetails_condition                              smithy.SchemaExtensions
-	eInternalAccessDetails_principal                              smithy.SchemaExtensions
-	eInternalAccessDetails_principalOwnerAccount                  smithy.SchemaExtensions
-	eInternalAccessDetails_accessType                             smithy.SchemaExtensions
-	eInternalAccessDetails_principalType                          smithy.SchemaExtensions
-	eInternalAccessDetails_sources                                smithy.SchemaExtensions
-	eInternalAccessDetails_resourceControlPolicyRestriction       smithy.SchemaExtensions
-	eInternalAccessDetails_serviceControlPolicyRestriction        smithy.SchemaExtensions
-	eInternalAccessFindingsStatistics                             smithy.SchemaExtensions
-	eInternalAccessFindingsStatistics_resourceTypeStatistics      smithy.SchemaExtensions
-	eInternalAccessFindingsStatistics_totalActiveFindings         smithy.SchemaExtensions
-	eInternalAccessFindingsStatistics_totalArchivedFindings       smithy.SchemaExtensions
-	eInternalAccessFindingsStatistics_totalResolvedFindings       smithy.SchemaExtensions
-	eInternalAccessResourceTypeDetails                            smithy.SchemaExtensions
-	eInternalAccessResourceTypeDetails_totalActiveFindings        smithy.SchemaExtensions
-	eInternalAccessResourceTypeDetails_totalResolvedFindings      smithy.SchemaExtensions
-	eInternalAccessResourceTypeDetails_totalArchivedFindings      smithy.SchemaExtensions
-	e_InternalAccessResourceTypeStatisticsMap                     smithy.SchemaExtensions
-	e_InternalAccessResourceTypeStatisticsMap_key                 smithy.SchemaExtensions
-	e_InternalAccessResourceTypeStatisticsMap_value               smithy.SchemaExtensions
-	e_InternalAccessType                                          smithy.SchemaExtensions
-	eInternalServerException                                      smithy.SchemaExtensions
-	eInternalServerException_message                              smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                    smithy.SchemaExtensions
-	eInternetConfiguration                                        smithy.SchemaExtensions
-	eInvalidParameterException                                    smithy.SchemaExtensions
-	eInvalidParameterException_message                            smithy.SchemaExtensions
-	e_IssueCode                                                   smithy.SchemaExtensions
-	e_IssuingAccount                                              smithy.SchemaExtensions
-	eJobDetails                                                   smithy.SchemaExtensions
-	eJobDetails_jobId                                             smithy.SchemaExtensions
-	eJobDetails_status                                            smithy.SchemaExtensions
-	eJobDetails_startedOn                                         smithy.SchemaExtensions
-	eJobDetails_completedOn                                       smithy.SchemaExtensions
-	eJobDetails_jobError                                          smithy.SchemaExtensions
-	eJobError                                                     smithy.SchemaExtensions
-	eJobError_code                                                smithy.SchemaExtensions
-	eJobError_message                                             smithy.SchemaExtensions
-	e_JobErrorCode                                                smithy.SchemaExtensions
-	e_JobId                                                       smithy.SchemaExtensions
-	e_JobStatus                                                   smithy.SchemaExtensions
-	e_KmsConstraintsKey                                           smithy.SchemaExtensions
-	e_KmsConstraintsMap                                           smithy.SchemaExtensions
-	e_KmsConstraintsMap_key                                       smithy.SchemaExtensions
-	e_KmsConstraintsMap_value                                     smithy.SchemaExtensions
-	e_KmsConstraintsValue                                         smithy.SchemaExtensions
-	eKmsGrantConfiguration                                        smithy.SchemaExtensions
-	eKmsGrantConfiguration_operations                             smithy.SchemaExtensions
-	eKmsGrantConfiguration_granteePrincipal                       smithy.SchemaExtensions
-	eKmsGrantConfiguration_retiringPrincipal                      smithy.SchemaExtensions
-	eKmsGrantConfiguration_constraints                            smithy.SchemaExtensions
-	eKmsGrantConfiguration_issuingAccount                         smithy.SchemaExtensions
-	e_KmsGrantConfigurationsList                                  smithy.SchemaExtensions
-	e_KmsGrantConfigurationsList_member                           smithy.SchemaExtensions
-	eKmsGrantConstraints                                          smithy.SchemaExtensions
-	eKmsGrantConstraints_encryptionContextEquals                  smithy.SchemaExtensions
-	eKmsGrantConstraints_encryptionContextSubset                  smithy.SchemaExtensions
-	e_KmsGrantOperation                                           smithy.SchemaExtensions
-	e_KmsGrantOperationsList                                      smithy.SchemaExtensions
-	e_KmsGrantOperationsList_member                               smithy.SchemaExtensions
-	eKmsKeyConfiguration                                          smithy.SchemaExtensions
-	eKmsKeyConfiguration_keyPolicies                              smithy.SchemaExtensions
-	eKmsKeyConfiguration_grants                                   smithy.SchemaExtensions
-	e_KmsKeyPoliciesMap                                           smithy.SchemaExtensions
-	e_KmsKeyPoliciesMap_key                                       smithy.SchemaExtensions
-	e_KmsKeyPoliciesMap_value                                     smithy.SchemaExtensions
-	e_KmsKeyPolicy                                                smithy.SchemaExtensions
-	e_LearnMoreLink                                               smithy.SchemaExtensions
-	e_Locale                                                      smithy.SchemaExtensions
-	eLocation                                                     smithy.SchemaExtensions
-	eLocation_path                                                smithy.SchemaExtensions
-	eLocation_span                                                smithy.SchemaExtensions
-	e_LocationList                                                smithy.SchemaExtensions
-	e_LocationList_member                                         smithy.SchemaExtensions
-	e_Name                                                        smithy.SchemaExtensions
-	eNetworkOriginConfiguration                                   smithy.SchemaExtensions
-	eNetworkOriginConfiguration_vpcConfiguration                  smithy.SchemaExtensions
-	eNetworkOriginConfiguration_internetConfiguration             smithy.SchemaExtensions
-	e_OrderBy                                                     smithy.SchemaExtensions
-	ePathElement                                                  smithy.SchemaExtensions
-	ePathElement_index                                            smithy.SchemaExtensions
-	ePathElement_key                                              smithy.SchemaExtensions
-	ePathElement_substring                                        smithy.SchemaExtensions
-	ePathElement_value                                            smithy.SchemaExtensions
-	e_PathElementList                                             smithy.SchemaExtensions
-	e_PathElementList_member                                      smithy.SchemaExtensions
-	e_PolicyDocument                                              smithy.SchemaExtensions
-	ePolicyGeneration                                             smithy.SchemaExtensions
-	ePolicyGeneration_jobId                                       smithy.SchemaExtensions
-	ePolicyGeneration_principalArn                                smithy.SchemaExtensions
-	ePolicyGeneration_status                                      smithy.SchemaExtensions
-	ePolicyGeneration_startedOn                                   smithy.SchemaExtensions
-	ePolicyGeneration_completedOn                                 smithy.SchemaExtensions
-	ePolicyGenerationDetails                                      smithy.SchemaExtensions
-	ePolicyGenerationDetails_principalArn                         smithy.SchemaExtensions
-	e_PolicyGenerationList                                        smithy.SchemaExtensions
-	e_PolicyGenerationList_member                                 smithy.SchemaExtensions
-	e_PolicyName                                                  smithy.SchemaExtensions
-	e_PolicyType                                                  smithy.SchemaExtensions
-	ePosition                                                     smithy.SchemaExtensions
-	ePosition_line                                                smithy.SchemaExtensions
-	ePosition_column                                              smithy.SchemaExtensions
-	ePosition_offset                                              smithy.SchemaExtensions
-	e_PrincipalArn                                                smithy.SchemaExtensions
-	e_PrincipalMap                                                smithy.SchemaExtensions
-	e_PrincipalMap_key                                            smithy.SchemaExtensions
-	e_PrincipalMap_value                                          smithy.SchemaExtensions
-	e_PrincipalType                                               smithy.SchemaExtensions
-	e_RdsDbClusterSnapshotAccountId                               smithy.SchemaExtensions
-	e_RdsDbClusterSnapshotAccountIdsList                          smithy.SchemaExtensions
-	e_RdsDbClusterSnapshotAccountIdsList_member                   smithy.SchemaExtensions
-	e_RdsDbClusterSnapshotAttributeName                           smithy.SchemaExtensions
-	e_RdsDbClusterSnapshotAttributesMap                           smithy.SchemaExtensions
-	e_RdsDbClusterSnapshotAttributesMap_key                       smithy.SchemaExtensions
-	e_RdsDbClusterSnapshotAttributesMap_value                     smithy.SchemaExtensions
-	eRdsDbClusterSnapshotAttributeValue                           smithy.SchemaExtensions
-	eRdsDbClusterSnapshotAttributeValue_accountIds                smithy.SchemaExtensions
-	eRdsDbClusterSnapshotConfiguration                            smithy.SchemaExtensions
-	eRdsDbClusterSnapshotConfiguration_attributes                 smithy.SchemaExtensions
-	eRdsDbClusterSnapshotConfiguration_kmsKeyId                   smithy.SchemaExtensions
-	e_RdsDbClusterSnapshotKmsKeyId                                smithy.SchemaExtensions
-	e_RdsDbSnapshotAccountId                                      smithy.SchemaExtensions
-	e_RdsDbSnapshotAccountIdsList                                 smithy.SchemaExtensions
-	e_RdsDbSnapshotAccountIdsList_member                          smithy.SchemaExtensions
-	e_RdsDbSnapshotAttributeName                                  smithy.SchemaExtensions
-	e_RdsDbSnapshotAttributesMap                                  smithy.SchemaExtensions
-	e_RdsDbSnapshotAttributesMap_key                              smithy.SchemaExtensions
-	e_RdsDbSnapshotAttributesMap_value                            smithy.SchemaExtensions
-	eRdsDbSnapshotAttributeValue                                  smithy.SchemaExtensions
-	eRdsDbSnapshotAttributeValue_accountIds                       smithy.SchemaExtensions
-	eRdsDbSnapshotConfiguration                                   smithy.SchemaExtensions
-	eRdsDbSnapshotConfiguration_attributes                        smithy.SchemaExtensions
-	eRdsDbSnapshotConfiguration_kmsKeyId                          smithy.SchemaExtensions
-	e_RdsDbSnapshotKmsKeyId                                       smithy.SchemaExtensions
-	e_ReasonCode                                                  smithy.SchemaExtensions
-	eReasonSummary                                                smithy.SchemaExtensions
-	eReasonSummary_description                                    smithy.SchemaExtensions
-	eReasonSummary_statementIndex                                 smithy.SchemaExtensions
-	eReasonSummary_statementId                                    smithy.SchemaExtensions
-	e_ReasonSummaryList                                           smithy.SchemaExtensions
-	e_ReasonSummaryList_member                                    smithy.SchemaExtensions
-	eRecommendationError                                          smithy.SchemaExtensions
-	eRecommendationError_code                                     smithy.SchemaExtensions
-	eRecommendationError_message                                  smithy.SchemaExtensions
-	e_RecommendationType                                          smithy.SchemaExtensions
-	e_RecommendedRemediationAction                                smithy.SchemaExtensions
-	eRecommendedStep                                              smithy.SchemaExtensions
-	eRecommendedStep_unusedPermissionsRecommendedStep             smithy.SchemaExtensions
-	e_RecommendedStepList                                         smithy.SchemaExtensions
-	e_RecommendedStepList_member                                  smithy.SchemaExtensions
-	e_RegionList                                                  smithy.SchemaExtensions
-	e_RegionList_member                                           smithy.SchemaExtensions
-	e_Resource                                                    smithy.SchemaExtensions
-	e_ResourceArn                                                 smithy.SchemaExtensions
-	e_ResourceArnsList                                            smithy.SchemaExtensions
-	e_ResourceArnsList_member                                     smithy.SchemaExtensions
-	e_ResourceControlPolicyRestriction                            smithy.SchemaExtensions
-	eResourceNotFoundException                                    smithy.SchemaExtensions
-	eResourceNotFoundException_message                            smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                         smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                       smithy.SchemaExtensions
-	e_ResourcesList                                               smithy.SchemaExtensions
-	e_ResourcesList_member                                        smithy.SchemaExtensions
-	e_ResourceType                                                smithy.SchemaExtensions
-	eResourceTypeDetails                                          smithy.SchemaExtensions
-	eResourceTypeDetails_totalActivePublic                        smithy.SchemaExtensions
-	eResourceTypeDetails_totalActiveCrossAccount                  smithy.SchemaExtensions
-	eResourceTypeDetails_totalActiveErrors                        smithy.SchemaExtensions
-	e_ResourceTypeList                                            smithy.SchemaExtensions
-	e_ResourceTypeList_member                                     smithy.SchemaExtensions
-	e_ResourceTypeStatisticsMap                                   smithy.SchemaExtensions
-	e_ResourceTypeStatisticsMap_key                               smithy.SchemaExtensions
-	e_ResourceTypeStatisticsMap_value                             smithy.SchemaExtensions
-	e_RetiringPrincipal                                           smithy.SchemaExtensions
-	e_RoleArn                                                     smithy.SchemaExtensions
-	eS3AccessPointConfiguration                                   smithy.SchemaExtensions
-	eS3AccessPointConfiguration_accessPointPolicy                 smithy.SchemaExtensions
-	eS3AccessPointConfiguration_publicAccessBlock                 smithy.SchemaExtensions
-	eS3AccessPointConfiguration_networkOrigin                     smithy.SchemaExtensions
-	e_S3AccessPointConfigurationsMap                              smithy.SchemaExtensions
-	e_S3AccessPointConfigurationsMap_key                          smithy.SchemaExtensions
-	e_S3AccessPointConfigurationsMap_value                        smithy.SchemaExtensions
-	eS3BucketAclGrantConfiguration                                smithy.SchemaExtensions
-	eS3BucketAclGrantConfiguration_permission                     smithy.SchemaExtensions
-	eS3BucketAclGrantConfiguration_grantee                        smithy.SchemaExtensions
-	e_S3BucketAclGrantConfigurationsList                          smithy.SchemaExtensions
-	e_S3BucketAclGrantConfigurationsList_member                   smithy.SchemaExtensions
-	eS3BucketConfiguration                                        smithy.SchemaExtensions
-	eS3BucketConfiguration_bucketPolicy                           smithy.SchemaExtensions
-	eS3BucketConfiguration_bucketAclGrants                        smithy.SchemaExtensions
-	eS3BucketConfiguration_bucketPublicAccessBlock                smithy.SchemaExtensions
-	eS3BucketConfiguration_accessPoints                           smithy.SchemaExtensions
-	e_S3BucketPolicy                                              smithy.SchemaExtensions
-	e_S3ExpressDirectoryAccessPointArn                            smithy.SchemaExtensions
-	eS3ExpressDirectoryAccessPointConfiguration                   smithy.SchemaExtensions
-	eS3ExpressDirectoryAccessPointConfiguration_accessPointPolicy smithy.SchemaExtensions
-	eS3ExpressDirectoryAccessPointConfiguration_networkOrigin     smithy.SchemaExtensions
-	e_S3ExpressDirectoryAccessPointConfigurationsMap              smithy.SchemaExtensions
-	e_S3ExpressDirectoryAccessPointConfigurationsMap_key          smithy.SchemaExtensions
-	e_S3ExpressDirectoryAccessPointConfigurationsMap_value        smithy.SchemaExtensions
-	eS3ExpressDirectoryBucketConfiguration                        smithy.SchemaExtensions
-	eS3ExpressDirectoryBucketConfiguration_bucketPolicy           smithy.SchemaExtensions
-	eS3ExpressDirectoryBucketConfiguration_accessPoints           smithy.SchemaExtensions
-	e_S3ExpressDirectoryBucketPolicy                              smithy.SchemaExtensions
-	eS3PublicAccessBlockConfiguration                             smithy.SchemaExtensions
-	eS3PublicAccessBlockConfiguration_ignorePublicAcls            smithy.SchemaExtensions
-	eS3PublicAccessBlockConfiguration_restrictPublicBuckets       smithy.SchemaExtensions
-	eSecretsManagerSecretConfiguration                            smithy.SchemaExtensions
-	eSecretsManagerSecretConfiguration_kmsKeyId                   smithy.SchemaExtensions
-	eSecretsManagerSecretConfiguration_secretPolicy               smithy.SchemaExtensions
-	e_SecretsManagerSecretKmsId                                   smithy.SchemaExtensions
-	e_SecretsManagerSecretPolicy                                  smithy.SchemaExtensions
-	e_ServiceControlPolicyRestriction                             smithy.SchemaExtensions
-	eServiceQuotaExceededException                                smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                        smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                   smithy.SchemaExtensions
-	e_SharedViaList                                               smithy.SchemaExtensions
-	e_SharedViaList_member                                        smithy.SchemaExtensions
-	eSnsTopicConfiguration                                        smithy.SchemaExtensions
-	eSnsTopicConfiguration_topicPolicy                            smithy.SchemaExtensions
-	e_SnsTopicPolicy                                              smithy.SchemaExtensions
-	eSortCriteria                                                 smithy.SchemaExtensions
-	eSortCriteria_attributeName                                   smithy.SchemaExtensions
-	eSortCriteria_orderBy                                         smithy.SchemaExtensions
-	eSpan                                                         smithy.SchemaExtensions
-	eSpan_start                                                   smithy.SchemaExtensions
-	eSpan_end                                                     smithy.SchemaExtensions
-	eSqsQueueConfiguration                                        smithy.SchemaExtensions
-	eSqsQueueConfiguration_queuePolicy                            smithy.SchemaExtensions
-	e_SqsQueuePolicy                                              smithy.SchemaExtensions
-	e_Status                                                      smithy.SchemaExtensions
-	eStatusReason                                                 smithy.SchemaExtensions
-	eStatusReason_code                                            smithy.SchemaExtensions
-	eSubstring                                                    smithy.SchemaExtensions
-	eSubstring_start                                              smithy.SchemaExtensions
-	eSubstring_length                                             smithy.SchemaExtensions
-	e_TagKeys                                                     smithy.SchemaExtensions
-	e_TagKeys_member                                              smithy.SchemaExtensions
-	e_TagsList                                                    smithy.SchemaExtensions
-	e_TagsList_member                                             smithy.SchemaExtensions
-	e_TagsMap                                                     smithy.SchemaExtensions
-	e_TagsMap_key                                                 smithy.SchemaExtensions
-	e_TagsMap_value                                               smithy.SchemaExtensions
-	eThrottlingException                                          smithy.SchemaExtensions
-	eThrottlingException_message                                  smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                        smithy.SchemaExtensions
-	e_Timestamp                                                   smithy.SchemaExtensions
-	e_Token                                                       smithy.SchemaExtensions
-	eTrail                                                        smithy.SchemaExtensions
-	eTrail_cloudTrailArn                                          smithy.SchemaExtensions
-	eTrail_regions                                                smithy.SchemaExtensions
-	eTrail_allRegions                                             smithy.SchemaExtensions
-	e_TrailList                                                   smithy.SchemaExtensions
-	e_TrailList_member                                            smithy.SchemaExtensions
-	eTrailProperties                                              smithy.SchemaExtensions
-	eTrailProperties_cloudTrailArn                                smithy.SchemaExtensions
-	eTrailProperties_regions                                      smithy.SchemaExtensions
-	eTrailProperties_allRegions                                   smithy.SchemaExtensions
-	e_TrailPropertiesList                                         smithy.SchemaExtensions
-	e_TrailPropertiesList_member                                  smithy.SchemaExtensions
-	e_Type                                                        smithy.SchemaExtensions
-	eUnprocessableEntityException                                 smithy.SchemaExtensions
-	eUnprocessableEntityException_message                         smithy.SchemaExtensions
-	eUnusedAccessConfiguration                                    smithy.SchemaExtensions
-	eUnusedAccessConfiguration_unusedAccessAge                    smithy.SchemaExtensions
-	eUnusedAccessConfiguration_analysisRule                       smithy.SchemaExtensions
-	eUnusedAccessFindingsStatistics                               smithy.SchemaExtensions
-	eUnusedAccessFindingsStatistics_unusedAccessTypeStatistics    smithy.SchemaExtensions
-	eUnusedAccessFindingsStatistics_topAccounts                   smithy.SchemaExtensions
-	eUnusedAccessFindingsStatistics_totalActiveFindings           smithy.SchemaExtensions
-	eUnusedAccessFindingsStatistics_totalArchivedFindings         smithy.SchemaExtensions
-	eUnusedAccessFindingsStatistics_totalResolvedFindings         smithy.SchemaExtensions
-	eUnusedAccessTypeStatistics                                   smithy.SchemaExtensions
-	eUnusedAccessTypeStatistics_unusedAccessType                  smithy.SchemaExtensions
-	eUnusedAccessTypeStatistics_total                             smithy.SchemaExtensions
-	e_UnusedAccessTypeStatisticsList                              smithy.SchemaExtensions
-	e_UnusedAccessTypeStatisticsList_member                       smithy.SchemaExtensions
-	eUnusedAction                                                 smithy.SchemaExtensions
-	eUnusedAction_action                                          smithy.SchemaExtensions
-	eUnusedAction_lastAccessed                                    smithy.SchemaExtensions
-	e_UnusedActionList                                            smithy.SchemaExtensions
-	e_UnusedActionList_member                                     smithy.SchemaExtensions
-	eUnusedIamRoleDetails                                         smithy.SchemaExtensions
-	eUnusedIamRoleDetails_lastAccessed                            smithy.SchemaExtensions
-	eUnusedIamUserAccessKeyDetails                                smithy.SchemaExtensions
-	eUnusedIamUserAccessKeyDetails_accessKeyId                    smithy.SchemaExtensions
-	eUnusedIamUserAccessKeyDetails_lastAccessed                   smithy.SchemaExtensions
-	eUnusedIamUserPasswordDetails                                 smithy.SchemaExtensions
-	eUnusedIamUserPasswordDetails_lastAccessed                    smithy.SchemaExtensions
-	eUnusedPermissionDetails                                      smithy.SchemaExtensions
-	eUnusedPermissionDetails_actions                              smithy.SchemaExtensions
-	eUnusedPermissionDetails_serviceNamespace                     smithy.SchemaExtensions
-	eUnusedPermissionDetails_lastAccessed                         smithy.SchemaExtensions
-	eUnusedPermissionsRecommendedStep                             smithy.SchemaExtensions
-	eUnusedPermissionsRecommendedStep_policyUpdatedAt             smithy.SchemaExtensions
-	eUnusedPermissionsRecommendedStep_recommendedAction           smithy.SchemaExtensions
-	eUnusedPermissionsRecommendedStep_recommendedPolicy           smithy.SchemaExtensions
-	eUnusedPermissionsRecommendedStep_existingPolicyId            smithy.SchemaExtensions
-	eValidatePolicyFinding                                        smithy.SchemaExtensions
-	eValidatePolicyFinding_findingDetails                         smithy.SchemaExtensions
-	eValidatePolicyFinding_findingType                            smithy.SchemaExtensions
-	eValidatePolicyFinding_issueCode                              smithy.SchemaExtensions
-	eValidatePolicyFinding_learnMoreLink                          smithy.SchemaExtensions
-	eValidatePolicyFinding_locations                              smithy.SchemaExtensions
-	e_ValidatePolicyFindingList                                   smithy.SchemaExtensions
-	e_ValidatePolicyFindingList_member                            smithy.SchemaExtensions
-	e_ValidatePolicyFindingType                                   smithy.SchemaExtensions
-	e_ValidatePolicyResourceType                                  smithy.SchemaExtensions
-	eValidationException                                          smithy.SchemaExtensions
-	eValidationException_message                                  smithy.SchemaExtensions
-	eValidationException_reason                                   smithy.SchemaExtensions
-	eValidationException_fieldList                                smithy.SchemaExtensions
-	eValidationExceptionField                                     smithy.SchemaExtensions
-	eValidationExceptionField_name                                smithy.SchemaExtensions
-	eValidationExceptionField_message                             smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                         smithy.SchemaExtensions
-	e_ValidationExceptionReason                                   smithy.SchemaExtensions
-	e_ValueList                                                   smithy.SchemaExtensions
-	e_ValueList_member                                            smithy.SchemaExtensions
-	eVpcConfiguration                                             smithy.SchemaExtensions
-	eVpcConfiguration_vpcId                                       smithy.SchemaExtensions
-	e_VpcId                                                       smithy.SchemaExtensions
-	eApplyArchiveRuleRequest                                      smithy.SchemaExtensions
-	eApplyArchiveRuleRequest_analyzerArn                          smithy.SchemaExtensions
-	eApplyArchiveRuleRequest_ruleName                             smithy.SchemaExtensions
-	eApplyArchiveRuleRequest_clientToken                          smithy.SchemaExtensions
-	eCancelPolicyGenerationRequest                                smithy.SchemaExtensions
-	eCancelPolicyGenerationRequest_jobId                          smithy.SchemaExtensions
-	eCancelPolicyGenerationResponse                               smithy.SchemaExtensions
-	eCheckAccessNotGrantedRequest                                 smithy.SchemaExtensions
-	eCheckAccessNotGrantedRequest_policyDocument                  smithy.SchemaExtensions
-	eCheckAccessNotGrantedRequest_access                          smithy.SchemaExtensions
-	eCheckAccessNotGrantedRequest_policyType                      smithy.SchemaExtensions
-	eCheckAccessNotGrantedResponse                                smithy.SchemaExtensions
-	eCheckAccessNotGrantedResponse_result                         smithy.SchemaExtensions
-	eCheckAccessNotGrantedResponse_message                        smithy.SchemaExtensions
-	eCheckAccessNotGrantedResponse_reasons                        smithy.SchemaExtensions
-	eCheckNoNewAccessRequest                                      smithy.SchemaExtensions
-	eCheckNoNewAccessRequest_newPolicyDocument                    smithy.SchemaExtensions
-	eCheckNoNewAccessRequest_existingPolicyDocument               smithy.SchemaExtensions
-	eCheckNoNewAccessRequest_policyType                           smithy.SchemaExtensions
-	eCheckNoNewAccessResponse                                     smithy.SchemaExtensions
-	eCheckNoNewAccessResponse_result                              smithy.SchemaExtensions
-	eCheckNoNewAccessResponse_message                             smithy.SchemaExtensions
-	eCheckNoNewAccessResponse_reasons                             smithy.SchemaExtensions
-	eCheckNoPublicAccessRequest                                   smithy.SchemaExtensions
-	eCheckNoPublicAccessRequest_policyDocument                    smithy.SchemaExtensions
-	eCheckNoPublicAccessRequest_resourceType                      smithy.SchemaExtensions
-	eCheckNoPublicAccessResponse                                  smithy.SchemaExtensions
-	eCheckNoPublicAccessResponse_result                           smithy.SchemaExtensions
-	eCheckNoPublicAccessResponse_message                          smithy.SchemaExtensions
-	eCheckNoPublicAccessResponse_reasons                          smithy.SchemaExtensions
-	eCreateAccessPreviewRequest                                   smithy.SchemaExtensions
-	eCreateAccessPreviewRequest_analyzerArn                       smithy.SchemaExtensions
-	eCreateAccessPreviewRequest_configurations                    smithy.SchemaExtensions
-	eCreateAccessPreviewRequest_clientToken                       smithy.SchemaExtensions
-	eCreateAccessPreviewResponse                                  smithy.SchemaExtensions
-	eCreateAccessPreviewResponse_id                               smithy.SchemaExtensions
-	eCreateAnalyzerRequest                                        smithy.SchemaExtensions
-	eCreateAnalyzerRequest_analyzerName                           smithy.SchemaExtensions
-	eCreateAnalyzerRequest_type                                   smithy.SchemaExtensions
-	eCreateAnalyzerRequest_archiveRules                           smithy.SchemaExtensions
-	eCreateAnalyzerRequest_tags                                   smithy.SchemaExtensions
-	eCreateAnalyzerRequest_clientToken                            smithy.SchemaExtensions
-	eCreateAnalyzerRequest_configuration                          smithy.SchemaExtensions
-	eCreateAnalyzerResponse                                       smithy.SchemaExtensions
-	eCreateAnalyzerResponse_arn                                   smithy.SchemaExtensions
-	eCreateArchiveRuleRequest                                     smithy.SchemaExtensions
-	eCreateArchiveRuleRequest_analyzerName                        smithy.SchemaExtensions
-	eCreateArchiveRuleRequest_ruleName                            smithy.SchemaExtensions
-	eCreateArchiveRuleRequest_filter                              smithy.SchemaExtensions
-	eCreateArchiveRuleRequest_clientToken                         smithy.SchemaExtensions
-	eCreateServiceLinkedAnalyzerRequest                           smithy.SchemaExtensions
-	eCreateServiceLinkedAnalyzerRequest_type                      smithy.SchemaExtensions
-	eCreateServiceLinkedAnalyzerRequest_archiveRules              smithy.SchemaExtensions
-	eCreateServiceLinkedAnalyzerRequest_clientToken               smithy.SchemaExtensions
-	eCreateServiceLinkedAnalyzerRequest_configuration             smithy.SchemaExtensions
-	eCreateServiceLinkedAnalyzerResponse                          smithy.SchemaExtensions
-	eCreateServiceLinkedAnalyzerResponse_arn                      smithy.SchemaExtensions
-	eDeleteAnalyzerRequest                                        smithy.SchemaExtensions
-	eDeleteAnalyzerRequest_analyzerName                           smithy.SchemaExtensions
-	eDeleteAnalyzerRequest_clientToken                            smithy.SchemaExtensions
-	eDeleteArchiveRuleRequest                                     smithy.SchemaExtensions
-	eDeleteArchiveRuleRequest_analyzerName                        smithy.SchemaExtensions
-	eDeleteArchiveRuleRequest_ruleName                            smithy.SchemaExtensions
-	eDeleteArchiveRuleRequest_clientToken                         smithy.SchemaExtensions
-	eDeleteServiceLinkedAnalyzerRequest                           smithy.SchemaExtensions
-	eDeleteServiceLinkedAnalyzerRequest_analyzerName              smithy.SchemaExtensions
-	eDeleteServiceLinkedAnalyzerRequest_clientToken               smithy.SchemaExtensions
-	eGenerateFindingRecommendationRequest                         smithy.SchemaExtensions
-	eGenerateFindingRecommendationRequest_analyzerArn             smithy.SchemaExtensions
-	eGenerateFindingRecommendationRequest_id                      smithy.SchemaExtensions
-	eGetAccessPreviewRequest                                      smithy.SchemaExtensions
-	eGetAccessPreviewRequest_accessPreviewId                      smithy.SchemaExtensions
-	eGetAccessPreviewRequest_analyzerArn                          smithy.SchemaExtensions
-	eGetAccessPreviewResponse                                     smithy.SchemaExtensions
-	eGetAccessPreviewResponse_accessPreview                       smithy.SchemaExtensions
-	eGetAnalyzedResourceRequest                                   smithy.SchemaExtensions
-	eGetAnalyzedResourceRequest_analyzerArn                       smithy.SchemaExtensions
-	eGetAnalyzedResourceRequest_resourceArn                       smithy.SchemaExtensions
-	eGetAnalyzedResourceResponse                                  smithy.SchemaExtensions
-	eGetAnalyzedResourceResponse_resource                         smithy.SchemaExtensions
-	eGetAnalyzerRequest                                           smithy.SchemaExtensions
-	eGetAnalyzerRequest_analyzerName                              smithy.SchemaExtensions
-	eGetAnalyzerResponse                                          smithy.SchemaExtensions
-	eGetAnalyzerResponse_analyzer                                 smithy.SchemaExtensions
-	eGetArchiveRuleRequest                                        smithy.SchemaExtensions
-	eGetArchiveRuleRequest_analyzerName                           smithy.SchemaExtensions
-	eGetArchiveRuleRequest_ruleName                               smithy.SchemaExtensions
-	eGetArchiveRuleResponse                                       smithy.SchemaExtensions
-	eGetArchiveRuleResponse_archiveRule                           smithy.SchemaExtensions
-	eGetFindingRequest                                            smithy.SchemaExtensions
-	eGetFindingRequest_analyzerArn                                smithy.SchemaExtensions
-	eGetFindingRequest_id                                         smithy.SchemaExtensions
-	eGetFindingResponse                                           smithy.SchemaExtensions
-	eGetFindingResponse_finding                                   smithy.SchemaExtensions
-	eGetFindingRecommendationRequest                              smithy.SchemaExtensions
-	eGetFindingRecommendationRequest_analyzerArn                  smithy.SchemaExtensions
-	eGetFindingRecommendationRequest_id                           smithy.SchemaExtensions
-	eGetFindingRecommendationRequest_maxResults                   smithy.SchemaExtensions
-	eGetFindingRecommendationRequest_nextToken                    smithy.SchemaExtensions
-	eGetFindingRecommendationResponse                             smithy.SchemaExtensions
-	eGetFindingRecommendationResponse_startedAt                   smithy.SchemaExtensions
-	eGetFindingRecommendationResponse_completedAt                 smithy.SchemaExtensions
-	eGetFindingRecommendationResponse_nextToken                   smithy.SchemaExtensions
-	eGetFindingRecommendationResponse_error                       smithy.SchemaExtensions
-	eGetFindingRecommendationResponse_resourceArn                 smithy.SchemaExtensions
-	eGetFindingRecommendationResponse_recommendedSteps            smithy.SchemaExtensions
-	eGetFindingRecommendationResponse_recommendationType          smithy.SchemaExtensions
-	eGetFindingRecommendationResponse_status                      smithy.SchemaExtensions
-	eGetFindingsStatisticsRequest                                 smithy.SchemaExtensions
-	eGetFindingsStatisticsRequest_analyzerArn                     smithy.SchemaExtensions
-	eGetFindingsStatisticsResponse                                smithy.SchemaExtensions
-	eGetFindingsStatisticsResponse_findingsStatistics             smithy.SchemaExtensions
-	eGetFindingsStatisticsResponse_lastUpdatedAt                  smithy.SchemaExtensions
-	eGetFindingV2Request                                          smithy.SchemaExtensions
-	eGetFindingV2Request_analyzerArn                              smithy.SchemaExtensions
-	eGetFindingV2Request_id                                       smithy.SchemaExtensions
-	eGetFindingV2Request_maxResults                               smithy.SchemaExtensions
-	eGetFindingV2Request_nextToken                                smithy.SchemaExtensions
-	eGetFindingV2Response                                         smithy.SchemaExtensions
-	eGetFindingV2Response_analyzedAt                              smithy.SchemaExtensions
-	eGetFindingV2Response_createdAt                               smithy.SchemaExtensions
-	eGetFindingV2Response_error                                   smithy.SchemaExtensions
-	eGetFindingV2Response_id                                      smithy.SchemaExtensions
-	eGetFindingV2Response_nextToken                               smithy.SchemaExtensions
-	eGetFindingV2Response_resource                                smithy.SchemaExtensions
-	eGetFindingV2Response_resourceType                            smithy.SchemaExtensions
-	eGetFindingV2Response_resourceOwnerAccount                    smithy.SchemaExtensions
-	eGetFindingV2Response_status                                  smithy.SchemaExtensions
-	eGetFindingV2Response_updatedAt                               smithy.SchemaExtensions
-	eGetFindingV2Response_findingDetails                          smithy.SchemaExtensions
-	eGetFindingV2Response_findingType                             smithy.SchemaExtensions
-	eGetGeneratedPolicyRequest                                    smithy.SchemaExtensions
-	eGetGeneratedPolicyRequest_jobId                              smithy.SchemaExtensions
-	eGetGeneratedPolicyRequest_includeResourcePlaceholders        smithy.SchemaExtensions
-	eGetGeneratedPolicyRequest_includeServiceLevelTemplate        smithy.SchemaExtensions
-	eGetGeneratedPolicyResponse                                   smithy.SchemaExtensions
-	eGetGeneratedPolicyResponse_jobDetails                        smithy.SchemaExtensions
-	eGetGeneratedPolicyResponse_generatedPolicyResult             smithy.SchemaExtensions
-	eListAccessPreviewFindingsRequest                             smithy.SchemaExtensions
-	eListAccessPreviewFindingsRequest_accessPreviewId             smithy.SchemaExtensions
-	eListAccessPreviewFindingsRequest_analyzerArn                 smithy.SchemaExtensions
-	eListAccessPreviewFindingsRequest_filter                      smithy.SchemaExtensions
-	eListAccessPreviewFindingsRequest_nextToken                   smithy.SchemaExtensions
-	eListAccessPreviewFindingsRequest_maxResults                  smithy.SchemaExtensions
-	eListAccessPreviewFindingsResponse                            smithy.SchemaExtensions
-	eListAccessPreviewFindingsResponse_findings                   smithy.SchemaExtensions
-	eListAccessPreviewFindingsResponse_nextToken                  smithy.SchemaExtensions
-	eListAccessPreviewsRequest                                    smithy.SchemaExtensions
-	eListAccessPreviewsRequest_analyzerArn                        smithy.SchemaExtensions
-	eListAccessPreviewsRequest_nextToken                          smithy.SchemaExtensions
-	eListAccessPreviewsRequest_maxResults                         smithy.SchemaExtensions
-	eListAccessPreviewsResponse                                   smithy.SchemaExtensions
-	eListAccessPreviewsResponse_accessPreviews                    smithy.SchemaExtensions
-	eListAccessPreviewsResponse_nextToken                         smithy.SchemaExtensions
-	eListAnalyzedResourcesRequest                                 smithy.SchemaExtensions
-	eListAnalyzedResourcesRequest_analyzerArn                     smithy.SchemaExtensions
-	eListAnalyzedResourcesRequest_resourceType                    smithy.SchemaExtensions
-	eListAnalyzedResourcesRequest_nextToken                       smithy.SchemaExtensions
-	eListAnalyzedResourcesRequest_maxResults                      smithy.SchemaExtensions
-	eListAnalyzedResourcesResponse                                smithy.SchemaExtensions
-	eListAnalyzedResourcesResponse_analyzedResources              smithy.SchemaExtensions
-	eListAnalyzedResourcesResponse_nextToken                      smithy.SchemaExtensions
-	eListAnalyzersRequest                                         smithy.SchemaExtensions
-	eListAnalyzersRequest_nextToken                               smithy.SchemaExtensions
-	eListAnalyzersRequest_maxResults                              smithy.SchemaExtensions
-	eListAnalyzersRequest_type                                    smithy.SchemaExtensions
-	eListAnalyzersResponse                                        smithy.SchemaExtensions
-	eListAnalyzersResponse_analyzers                              smithy.SchemaExtensions
-	eListAnalyzersResponse_nextToken                              smithy.SchemaExtensions
-	eListArchiveRulesRequest                                      smithy.SchemaExtensions
-	eListArchiveRulesRequest_analyzerName                         smithy.SchemaExtensions
-	eListArchiveRulesRequest_nextToken                            smithy.SchemaExtensions
-	eListArchiveRulesRequest_maxResults                           smithy.SchemaExtensions
-	eListArchiveRulesResponse                                     smithy.SchemaExtensions
-	eListArchiveRulesResponse_archiveRules                        smithy.SchemaExtensions
-	eListArchiveRulesResponse_nextToken                           smithy.SchemaExtensions
-	eListFindingsRequest                                          smithy.SchemaExtensions
-	eListFindingsRequest_analyzerArn                              smithy.SchemaExtensions
-	eListFindingsRequest_filter                                   smithy.SchemaExtensions
-	eListFindingsRequest_sort                                     smithy.SchemaExtensions
-	eListFindingsRequest_nextToken                                smithy.SchemaExtensions
-	eListFindingsRequest_maxResults                               smithy.SchemaExtensions
-	eListFindingsResponse                                         smithy.SchemaExtensions
-	eListFindingsResponse_findings                                smithy.SchemaExtensions
-	eListFindingsResponse_nextToken                               smithy.SchemaExtensions
-	eListFindingsV2Request                                        smithy.SchemaExtensions
-	eListFindingsV2Request_analyzerArn                            smithy.SchemaExtensions
-	eListFindingsV2Request_filter                                 smithy.SchemaExtensions
-	eListFindingsV2Request_maxResults                             smithy.SchemaExtensions
-	eListFindingsV2Request_nextToken                              smithy.SchemaExtensions
-	eListFindingsV2Request_sort                                   smithy.SchemaExtensions
-	eListFindingsV2Response                                       smithy.SchemaExtensions
-	eListFindingsV2Response_findings                              smithy.SchemaExtensions
-	eListFindingsV2Response_nextToken                             smithy.SchemaExtensions
-	eListPolicyGenerationsRequest                                 smithy.SchemaExtensions
-	eListPolicyGenerationsRequest_principalArn                    smithy.SchemaExtensions
-	eListPolicyGenerationsRequest_maxResults                      smithy.SchemaExtensions
-	eListPolicyGenerationsRequest_nextToken                       smithy.SchemaExtensions
-	eListPolicyGenerationsResponse                                smithy.SchemaExtensions
-	eListPolicyGenerationsResponse_policyGenerations              smithy.SchemaExtensions
-	eListPolicyGenerationsResponse_nextToken                      smithy.SchemaExtensions
-	eListTagsForResourceRequest                                   smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                       smithy.SchemaExtensions
-	eListTagsForResourceResponse                                  smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                             smithy.SchemaExtensions
-	eStartPolicyGenerationRequest                                 smithy.SchemaExtensions
-	eStartPolicyGenerationRequest_policyGenerationDetails         smithy.SchemaExtensions
-	eStartPolicyGenerationRequest_cloudTrailDetails               smithy.SchemaExtensions
-	eStartPolicyGenerationRequest_clientToken                     smithy.SchemaExtensions
-	eStartPolicyGenerationResponse                                smithy.SchemaExtensions
-	eStartPolicyGenerationResponse_jobId                          smithy.SchemaExtensions
-	eStartResourceScanRequest                                     smithy.SchemaExtensions
-	eStartResourceScanRequest_analyzerArn                         smithy.SchemaExtensions
-	eStartResourceScanRequest_resourceArn                         smithy.SchemaExtensions
-	eStartResourceScanRequest_resourceOwnerAccount                smithy.SchemaExtensions
-	eTagResourceRequest                                           smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                               smithy.SchemaExtensions
-	eTagResourceRequest_tags                                      smithy.SchemaExtensions
-	eTagResourceResponse                                          smithy.SchemaExtensions
-	eUntagResourceRequest                                         smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                             smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                 smithy.SchemaExtensions
-	eUntagResourceResponse                                        smithy.SchemaExtensions
-	eUpdateAnalyzerRequest                                        smithy.SchemaExtensions
-	eUpdateAnalyzerRequest_analyzerName                           smithy.SchemaExtensions
-	eUpdateAnalyzerRequest_configuration                          smithy.SchemaExtensions
-	eUpdateAnalyzerResponse                                       smithy.SchemaExtensions
-	eUpdateAnalyzerResponse_configuration                         smithy.SchemaExtensions
-	eUpdateArchiveRuleRequest                                     smithy.SchemaExtensions
-	eUpdateArchiveRuleRequest_analyzerName                        smithy.SchemaExtensions
-	eUpdateArchiveRuleRequest_ruleName                            smithy.SchemaExtensions
-	eUpdateArchiveRuleRequest_filter                              smithy.SchemaExtensions
-	eUpdateArchiveRuleRequest_clientToken                         smithy.SchemaExtensions
-	eUpdateFindingsRequest                                        smithy.SchemaExtensions
-	eUpdateFindingsRequest_analyzerArn                            smithy.SchemaExtensions
-	eUpdateFindingsRequest_status                                 smithy.SchemaExtensions
-	eUpdateFindingsRequest_ids                                    smithy.SchemaExtensions
-	eUpdateFindingsRequest_resourceArn                            smithy.SchemaExtensions
-	eUpdateFindingsRequest_clientToken                            smithy.SchemaExtensions
-	eValidatePolicyRequest                                        smithy.SchemaExtensions
-	eValidatePolicyRequest_locale                                 smithy.SchemaExtensions
-	eValidatePolicyRequest_maxResults                             smithy.SchemaExtensions
-	eValidatePolicyRequest_nextToken                              smithy.SchemaExtensions
-	eValidatePolicyRequest_policyDocument                         smithy.SchemaExtensions
-	eValidatePolicyRequest_policyType                             smithy.SchemaExtensions
-	eValidatePolicyRequest_validatePolicyResourceType             smithy.SchemaExtensions
-	eValidatePolicyResponse                                       smithy.SchemaExtensions
-	eValidatePolicyResponse_findings                              smithy.SchemaExtensions
-	eValidatePolicyResponse_nextToken                             smithy.SchemaExtensions
+const ns = "com.amazonaws.accessanalyzer"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iApplyArchiveRule                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ApplyArchiveRule"}
-	iCancelPolicyGeneration                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CancelPolicyGeneration"}
-	iCheckAccessNotGranted                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckAccessNotGranted"}
-	iCheckNoNewAccess                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckNoNewAccess"}
-	iCheckNoPublicAccess                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckNoPublicAccess"}
-	iCreateAccessPreview                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateAccessPreview"}
-	iCreateAnalyzer                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateAnalyzer"}
-	iCreateArchiveRule                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateArchiveRule"}
-	iCreateServiceLinkedAnalyzer                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateServiceLinkedAnalyzer"}
-	iDeleteAnalyzer                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "DeleteAnalyzer"}
-	iDeleteArchiveRule                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "DeleteArchiveRule"}
-	iDeleteServiceLinkedAnalyzer                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "DeleteServiceLinkedAnalyzer"}
-	iGenerateFindingRecommendation                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GenerateFindingRecommendation"}
-	iGetAccessPreview                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetAccessPreview"}
-	iGetAnalyzedResource                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetAnalyzedResource"}
-	iGetAnalyzer                                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetAnalyzer"}
-	iGetArchiveRule                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetArchiveRule"}
-	iGetFinding                                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFinding"}
-	iGetFindingRecommendation                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingRecommendation"}
-	iGetFindingsStatistics                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingsStatistics"}
-	iGetFindingV2                                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingV2"}
-	iGetGeneratedPolicy                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetGeneratedPolicy"}
-	iListAccessPreviewFindings                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAccessPreviewFindings"}
-	iListAccessPreviews                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAccessPreviews"}
-	iListAnalyzedResources                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAnalyzedResources"}
-	iListAnalyzers                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAnalyzers"}
-	iListArchiveRules                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListArchiveRules"}
-	iListFindings                                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListFindings"}
-	iListFindingsV2                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListFindingsV2"}
-	iListPolicyGenerations                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListPolicyGenerations"}
-	iListTagsForResource                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListTagsForResource"}
-	iStartPolicyGeneration                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "StartPolicyGeneration"}
-	iStartResourceScan                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "StartResourceScan"}
-	iTagResource                                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "TagResource"}
-	iUntagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UntagResource"}
-	iUpdateAnalyzer                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UpdateAnalyzer"}
-	iUpdateArchiveRule                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UpdateArchiveRule"}
-	iUpdateFindings                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UpdateFindings"}
-	iValidatePolicy                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidatePolicy"}
-	i_AccessAnalyzer                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessAnalyzer"}
-	iAccess                                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Access"}
-	i_AccessCheckPolicyDocument                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessCheckPolicyDocument"}
-	i_AccessCheckPolicyType                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessCheckPolicyType"}
-	i_AccessCheckResourceType                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessCheckResourceType"}
-	iAccessDeniedException                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessDeniedException"}
-	i_AccessList                                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessList"}
-	i_AccessPointArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPointArn"}
-	i_AccessPointPolicy                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPointPolicy"}
-	iAccessPreview                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPreview"}
-	iAccessPreviewFinding                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPreviewFinding"}
-	i_AccessPreviewFindingId                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPreviewFindingId"}
-	i_AccessPreviewFindingsList                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPreviewFindingsList"}
-	i_AccessPreviewId                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPreviewId"}
-	i_AccessPreviewsList                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPreviewsList"}
-	i_AccessPreviewStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPreviewStatus"}
-	iAccessPreviewStatusReason                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPreviewStatusReason"}
-	i_AccessPreviewStatusReasonCode                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPreviewStatusReasonCode"}
-	iAccessPreviewSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccessPreviewSummary"}
-	i_AccountAggregations                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccountAggregations"}
-	i_AccountIdsList                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AccountIdsList"}
-	i_AclCanonicalId                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AclCanonicalId"}
-	iAclGrantee                                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AclGrantee"}
-	i_AclPermission                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AclPermission"}
-	i_AclUri                                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AclUri"}
-	i_Action                                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Action"}
-	i_ActionList                                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ActionList"}
-	i_ActionsList                                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ActionsList"}
-	iAnalysisRule                                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalysisRule"}
-	iAnalysisRuleCriteria                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalysisRuleCriteria"}
-	i_AnalysisRuleCriteriaList                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalysisRuleCriteriaList"}
-	iAnalyzedResource                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalyzedResource"}
-	i_AnalyzedResourcesList                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalyzedResourcesList"}
-	iAnalyzedResourceSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalyzedResourceSummary"}
-	i_AnalyzerArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalyzerArn"}
-	iAnalyzerConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalyzerConfiguration"}
-	i_AnalyzerName                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalyzerName"}
-	i_AnalyzersList                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalyzersList"}
-	i_AnalyzerStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalyzerStatus"}
-	iAnalyzerSummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "AnalyzerSummary"}
-	i_ArchiveRulesList                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ArchiveRulesList"}
-	iArchiveRuleSummary                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ArchiveRuleSummary"}
-	i_CheckAccessNotGrantedResult                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckAccessNotGrantedResult"}
-	i_CheckNoNewAccessResult                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckNoNewAccessResult"}
-	i_CheckNoPublicAccessResult                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckNoPublicAccessResult"}
-	i_CloudTrailArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CloudTrailArn"}
-	iCloudTrailDetails                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CloudTrailDetails"}
-	iCloudTrailProperties                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CloudTrailProperties"}
-	i_ConditionKeyMap                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ConditionKeyMap"}
-	iConfiguration                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Configuration"}
-	i_ConfigurationsMap                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ConfigurationsMap"}
-	i_ConfigurationsMapKey                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ConfigurationsMapKey"}
-	iConflictException                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ConflictException"}
-	iCriterion                                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Criterion"}
-	iDynamodbStreamConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "DynamodbStreamConfiguration"}
-	i_DynamodbStreamPolicy                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "DynamodbStreamPolicy"}
-	iDynamodbTableConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "DynamodbTableConfiguration"}
-	i_DynamodbTablePolicy                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "DynamodbTablePolicy"}
-	i_EbsGroup                                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "EbsGroup"}
-	i_EbsGroupList                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "EbsGroupList"}
-	iEbsSnapshotConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "EbsSnapshotConfiguration"}
-	i_EbsSnapshotDataEncryptionKeyId                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "EbsSnapshotDataEncryptionKeyId"}
-	i_EbsUserId                                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "EbsUserId"}
-	i_EbsUserIdList                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "EbsUserIdList"}
-	iEcrRepositoryConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "EcrRepositoryConfiguration"}
-	i_EcrRepositoryPolicy                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "EcrRepositoryPolicy"}
-	iEfsFileSystemConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "EfsFileSystemConfiguration"}
-	i_EfsFileSystemPolicy                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "EfsFileSystemPolicy"}
-	iExternalAccessDetails                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ExternalAccessDetails"}
-	iExternalAccessFindingsStatistics                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ExternalAccessFindingsStatistics"}
-	i_FilterCriteriaMap                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FilterCriteriaMap"}
-	iFinding                                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Finding"}
-	iFindingAggregationAccountDetails                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingAggregationAccountDetails"}
-	i_FindingAggregationAccountDetailsMap            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingAggregationAccountDetailsMap"}
-	i_FindingChangeType                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingChangeType"}
-	iFindingDetails                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingDetails"}
-	i_FindingDetailsList                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingDetailsList"}
-	i_FindingId                                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingId"}
-	i_FindingIdList                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingIdList"}
-	i_FindingsList                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingsList"}
-	i_FindingsListV2                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingsListV2"}
-	iFindingSource                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingSource"}
-	iFindingSourceDetail                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingSourceDetail"}
-	i_FindingSourceList                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingSourceList"}
-	i_FindingSourceType                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingSourceType"}
-	iFindingsStatistics                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingsStatistics"}
-	i_FindingsStatisticsList                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingsStatisticsList"}
-	i_FindingStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingStatus"}
-	i_FindingStatusUpdate                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingStatusUpdate"}
-	iFindingSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingSummary"}
-	iFindingSummaryV2                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingSummaryV2"}
-	i_FindingType                                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "FindingType"}
-	iGeneratedPolicy                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GeneratedPolicy"}
-	i_GeneratedPolicyList                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GeneratedPolicyList"}
-	iGeneratedPolicyProperties                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GeneratedPolicyProperties"}
-	iGeneratedPolicyResult                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GeneratedPolicyResult"}
-	i_GranteePrincipal                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GranteePrincipal"}
-	iIamRoleConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "IamRoleConfiguration"}
-	i_IamTrustPolicy                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "IamTrustPolicy"}
-	iInlineArchiveRule                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InlineArchiveRule"}
-	i_InlineArchiveRulesList                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InlineArchiveRulesList"}
-	iInternalAccessAnalysisRule                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternalAccessAnalysisRule"}
-	iInternalAccessAnalysisRuleCriteria              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternalAccessAnalysisRuleCriteria"}
-	i_InternalAccessAnalysisRuleCriteriaList         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternalAccessAnalysisRuleCriteriaList"}
-	iInternalAccessConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternalAccessConfiguration"}
-	iInternalAccessDetails                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternalAccessDetails"}
-	iInternalAccessFindingsStatistics                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternalAccessFindingsStatistics"}
-	iInternalAccessResourceTypeDetails               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternalAccessResourceTypeDetails"}
-	i_InternalAccessResourceTypeStatisticsMap        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternalAccessResourceTypeStatisticsMap"}
-	i_InternalAccessType                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternalAccessType"}
-	iInternalServerException                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternalServerException"}
-	iInternetConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InternetConfiguration"}
-	iInvalidParameterException                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "InvalidParameterException"}
-	i_IssueCode                                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "IssueCode"}
-	i_IssuingAccount                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "IssuingAccount"}
-	iJobDetails                                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "JobDetails"}
-	iJobError                                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "JobError"}
-	i_JobErrorCode                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "JobErrorCode"}
-	i_JobId                                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "JobId"}
-	i_JobStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "JobStatus"}
-	i_KmsConstraintsKey                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsConstraintsKey"}
-	i_KmsConstraintsMap                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsConstraintsMap"}
-	i_KmsConstraintsValue                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsConstraintsValue"}
-	iKmsGrantConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsGrantConfiguration"}
-	i_KmsGrantConfigurationsList                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsGrantConfigurationsList"}
-	iKmsGrantConstraints                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsGrantConstraints"}
-	i_KmsGrantOperation                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsGrantOperation"}
-	i_KmsGrantOperationsList                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsGrantOperationsList"}
-	iKmsKeyConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsKeyConfiguration"}
-	i_KmsKeyPoliciesMap                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsKeyPoliciesMap"}
-	i_KmsKeyPolicy                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "KmsKeyPolicy"}
-	i_LearnMoreLink                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "LearnMoreLink"}
-	i_Locale                                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Locale"}
-	iLocation                                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Location"}
-	i_LocationList                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "LocationList"}
-	i_Name                                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Name"}
-	iNetworkOriginConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "NetworkOriginConfiguration"}
-	i_OrderBy                                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "OrderBy"}
-	iPathElement                                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PathElement"}
-	i_PathElementList                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PathElementList"}
-	i_PolicyDocument                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PolicyDocument"}
-	iPolicyGeneration                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PolicyGeneration"}
-	iPolicyGenerationDetails                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PolicyGenerationDetails"}
-	i_PolicyGenerationList                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PolicyGenerationList"}
-	i_PolicyName                                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PolicyName"}
-	i_PolicyType                                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PolicyType"}
-	iPosition                                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Position"}
-	i_PrincipalArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PrincipalArn"}
-	i_PrincipalMap                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PrincipalMap"}
-	i_PrincipalType                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "PrincipalType"}
-	i_RdsDbClusterSnapshotAccountId                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbClusterSnapshotAccountId"}
-	i_RdsDbClusterSnapshotAccountIdsList             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbClusterSnapshotAccountIdsList"}
-	i_RdsDbClusterSnapshotAttributeName              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbClusterSnapshotAttributeName"}
-	i_RdsDbClusterSnapshotAttributesMap              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbClusterSnapshotAttributesMap"}
-	iRdsDbClusterSnapshotAttributeValue              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbClusterSnapshotAttributeValue"}
-	iRdsDbClusterSnapshotConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbClusterSnapshotConfiguration"}
-	i_RdsDbClusterSnapshotKmsKeyId                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbClusterSnapshotKmsKeyId"}
-	i_RdsDbSnapshotAccountId                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbSnapshotAccountId"}
-	i_RdsDbSnapshotAccountIdsList                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbSnapshotAccountIdsList"}
-	i_RdsDbSnapshotAttributeName                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbSnapshotAttributeName"}
-	i_RdsDbSnapshotAttributesMap                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbSnapshotAttributesMap"}
-	iRdsDbSnapshotAttributeValue                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbSnapshotAttributeValue"}
-	iRdsDbSnapshotConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbSnapshotConfiguration"}
-	i_RdsDbSnapshotKmsKeyId                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RdsDbSnapshotKmsKeyId"}
-	i_ReasonCode                                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ReasonCode"}
-	iReasonSummary                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ReasonSummary"}
-	i_ReasonSummaryList                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ReasonSummaryList"}
-	iRecommendationError                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RecommendationError"}
-	i_RecommendationType                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RecommendationType"}
-	i_RecommendedRemediationAction                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RecommendedRemediationAction"}
-	iRecommendedStep                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RecommendedStep"}
-	i_RecommendedStepList                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RecommendedStepList"}
-	i_RegionList                                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RegionList"}
-	i_Resource                                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Resource"}
-	i_ResourceArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ResourceArn"}
-	i_ResourceArnsList                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ResourceArnsList"}
-	i_ResourceControlPolicyRestriction               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ResourceControlPolicyRestriction"}
-	iResourceNotFoundException                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ResourceNotFoundException"}
-	i_ResourcesList                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ResourcesList"}
-	i_ResourceType                                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ResourceType"}
-	iResourceTypeDetails                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ResourceTypeDetails"}
-	i_ResourceTypeList                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ResourceTypeList"}
-	i_ResourceTypeStatisticsMap                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ResourceTypeStatisticsMap"}
-	i_RetiringPrincipal                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RetiringPrincipal"}
-	i_RoleArn                                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "RoleArn"}
-	iS3AccessPointConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3AccessPointConfiguration"}
-	i_S3AccessPointConfigurationsMap                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3AccessPointConfigurationsMap"}
-	iS3BucketAclGrantConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3BucketAclGrantConfiguration"}
-	i_S3BucketAclGrantConfigurationsList             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3BucketAclGrantConfigurationsList"}
-	iS3BucketConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3BucketConfiguration"}
-	i_S3BucketPolicy                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3BucketPolicy"}
-	i_S3ExpressDirectoryAccessPointArn               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3ExpressDirectoryAccessPointArn"}
-	iS3ExpressDirectoryAccessPointConfiguration      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3ExpressDirectoryAccessPointConfiguration"}
-	i_S3ExpressDirectoryAccessPointConfigurationsMap = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3ExpressDirectoryAccessPointConfigurationsMap"}
-	iS3ExpressDirectoryBucketConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3ExpressDirectoryBucketConfiguration"}
-	i_S3ExpressDirectoryBucketPolicy                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3ExpressDirectoryBucketPolicy"}
-	iS3PublicAccessBlockConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "S3PublicAccessBlockConfiguration"}
-	iSecretsManagerSecretConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "SecretsManagerSecretConfiguration"}
-	i_SecretsManagerSecretKmsId                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "SecretsManagerSecretKmsId"}
-	i_SecretsManagerSecretPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "SecretsManagerSecretPolicy"}
-	i_ServiceControlPolicyRestriction                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ServiceControlPolicyRestriction"}
-	iServiceQuotaExceededException                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ServiceQuotaExceededException"}
-	i_SharedViaList                                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "SharedViaList"}
-	iSnsTopicConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "SnsTopicConfiguration"}
-	i_SnsTopicPolicy                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "SnsTopicPolicy"}
-	iSortCriteria                                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "SortCriteria"}
-	iSpan                                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Span"}
-	iSqsQueueConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "SqsQueueConfiguration"}
-	i_SqsQueuePolicy                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "SqsQueuePolicy"}
-	i_Status                                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Status"}
-	iStatusReason                                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "StatusReason"}
-	iSubstring                                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Substring"}
-	i_TagKeys                                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "TagKeys"}
-	i_TagsList                                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "TagsList"}
-	i_TagsMap                                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "TagsMap"}
-	iThrottlingException                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ThrottlingException"}
-	i_Timestamp                                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Timestamp"}
-	i_Token                                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Token"}
-	iTrail                                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Trail"}
-	i_TrailList                                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "TrailList"}
-	iTrailProperties                                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "TrailProperties"}
-	i_TrailPropertiesList                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "TrailPropertiesList"}
-	i_Type                                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "Type"}
-	iUnprocessableEntityException                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnprocessableEntityException"}
-	iUnusedAccessConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedAccessConfiguration"}
-	iUnusedAccessFindingsStatistics                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedAccessFindingsStatistics"}
-	iUnusedAccessTypeStatistics                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedAccessTypeStatistics"}
-	i_UnusedAccessTypeStatisticsList                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedAccessTypeStatisticsList"}
-	iUnusedAction                                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedAction"}
-	i_UnusedActionList                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedActionList"}
-	iUnusedIamRoleDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedIamRoleDetails"}
-	iUnusedIamUserAccessKeyDetails                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedIamUserAccessKeyDetails"}
-	iUnusedIamUserPasswordDetails                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedIamUserPasswordDetails"}
-	iUnusedPermissionDetails                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedPermissionDetails"}
-	iUnusedPermissionsRecommendedStep                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UnusedPermissionsRecommendedStep"}
-	iValidatePolicyFinding                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidatePolicyFinding"}
-	i_ValidatePolicyFindingList                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidatePolicyFindingList"}
-	i_ValidatePolicyFindingType                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidatePolicyFindingType"}
-	i_ValidatePolicyResourceType                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidatePolicyResourceType"}
-	iValidationException                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidationException"}
-	iValidationExceptionField                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionReason                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidationExceptionReason"}
-	i_ValueList                                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValueList"}
-	iVpcConfiguration                                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "VpcConfiguration"}
-	i_VpcId                                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "VpcId"}
-	iApplyArchiveRuleRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ApplyArchiveRuleRequest"}
-	iCancelPolicyGenerationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CancelPolicyGenerationRequest"}
-	iCancelPolicyGenerationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CancelPolicyGenerationResponse"}
-	iCheckAccessNotGrantedRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckAccessNotGrantedRequest"}
-	iCheckAccessNotGrantedResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckAccessNotGrantedResponse"}
-	iCheckNoNewAccessRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckNoNewAccessRequest"}
-	iCheckNoNewAccessResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckNoNewAccessResponse"}
-	iCheckNoPublicAccessRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckNoPublicAccessRequest"}
-	iCheckNoPublicAccessResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CheckNoPublicAccessResponse"}
-	iCreateAccessPreviewRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateAccessPreviewRequest"}
-	iCreateAccessPreviewResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateAccessPreviewResponse"}
-	iCreateAnalyzerRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateAnalyzerRequest"}
-	iCreateAnalyzerResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateAnalyzerResponse"}
-	iCreateArchiveRuleRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateArchiveRuleRequest"}
-	iCreateServiceLinkedAnalyzerRequest              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateServiceLinkedAnalyzerRequest"}
-	iCreateServiceLinkedAnalyzerResponse             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "CreateServiceLinkedAnalyzerResponse"}
-	iDeleteAnalyzerRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "DeleteAnalyzerRequest"}
-	iDeleteArchiveRuleRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "DeleteArchiveRuleRequest"}
-	iDeleteServiceLinkedAnalyzerRequest              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "DeleteServiceLinkedAnalyzerRequest"}
-	iGenerateFindingRecommendationRequest            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GenerateFindingRecommendationRequest"}
-	iGetAccessPreviewRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetAccessPreviewRequest"}
-	iGetAccessPreviewResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetAccessPreviewResponse"}
-	iGetAnalyzedResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetAnalyzedResourceRequest"}
-	iGetAnalyzedResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetAnalyzedResourceResponse"}
-	iGetAnalyzerRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetAnalyzerRequest"}
-	iGetAnalyzerResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetAnalyzerResponse"}
-	iGetArchiveRuleRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetArchiveRuleRequest"}
-	iGetArchiveRuleResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetArchiveRuleResponse"}
-	iGetFindingRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingRequest"}
-	iGetFindingResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingResponse"}
-	iGetFindingRecommendationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingRecommendationRequest"}
-	iGetFindingRecommendationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingRecommendationResponse"}
-	iGetFindingsStatisticsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingsStatisticsRequest"}
-	iGetFindingsStatisticsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingsStatisticsResponse"}
-	iGetFindingV2Request                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingV2Request"}
-	iGetFindingV2Response                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetFindingV2Response"}
-	iGetGeneratedPolicyRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetGeneratedPolicyRequest"}
-	iGetGeneratedPolicyResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "GetGeneratedPolicyResponse"}
-	iListAccessPreviewFindingsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAccessPreviewFindingsRequest"}
-	iListAccessPreviewFindingsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAccessPreviewFindingsResponse"}
-	iListAccessPreviewsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAccessPreviewsRequest"}
-	iListAccessPreviewsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAccessPreviewsResponse"}
-	iListAnalyzedResourcesRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAnalyzedResourcesRequest"}
-	iListAnalyzedResourcesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAnalyzedResourcesResponse"}
-	iListAnalyzersRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAnalyzersRequest"}
-	iListAnalyzersResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListAnalyzersResponse"}
-	iListArchiveRulesRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListArchiveRulesRequest"}
-	iListArchiveRulesResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListArchiveRulesResponse"}
-	iListFindingsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListFindingsRequest"}
-	iListFindingsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListFindingsResponse"}
-	iListFindingsV2Request                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListFindingsV2Request"}
-	iListFindingsV2Response                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListFindingsV2Response"}
-	iListPolicyGenerationsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListPolicyGenerationsRequest"}
-	iListPolicyGenerationsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListPolicyGenerationsResponse"}
-	iListTagsForResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ListTagsForResourceResponse"}
-	iStartPolicyGenerationRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "StartPolicyGenerationRequest"}
-	iStartPolicyGenerationResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "StartPolicyGenerationResponse"}
-	iStartResourceScanRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "StartResourceScanRequest"}
-	iTagResourceRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "TagResourceRequest"}
-	iTagResourceResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "TagResourceResponse"}
-	iUntagResourceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UntagResourceResponse"}
-	iUpdateAnalyzerRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UpdateAnalyzerRequest"}
-	iUpdateAnalyzerResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UpdateAnalyzerResponse"}
-	iUpdateArchiveRuleRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UpdateArchiveRuleRequest"}
-	iUpdateFindingsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "UpdateFindingsRequest"}
-	iValidatePolicyRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidatePolicyRequest"}
-	iValidatePolicyResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.accessanalyzer", Name: "ValidatePolicyResponse"}
-	pString                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e4JQO,
+	eSUls,
+	ed1DK,
+	eDdWl,
+	eZSph,
+	eKeaD,
+	eTAJv,
+	e37k2,
+	eLMJd,
+	eUi2R,
+	eydin,
+	eNDxN,
+	ecsGt,
+	ehbfY,
+	eCTYa,
+	eRwrS,
+	eamiv,
+	enEX1,
+	ehEi4,
+	ebBQC,
+	eY6JQ,
+	eKG4y,
+	eSFO4,
+	etFB2,
+	ePpYS,
+	e7DLk,
+	eGdzT,
+	eIcfl,
+	eqeXn,
+	eCTqY,
+	eM9Sf,
+	eEIow,
+	eGyru,
+	eTF9d,
+	edZFM,
+	eOVZ8,
+	e3GMR,
+	ew8OT,
+	eLr5l,
+	eg2Ap,
+	eIXyf, e4UDS, e1FJq,
+	eUHAe,
+	eFxzP,
+	eH0ko,
+	erhKV, eeVOu,
+	e46Pt, e5hHu,
+	ehnfE,
+	eIyn2,
+	eOGLR, eMUOH, e8POd, e9Xv4, eo6Tn, epwWO, ej7JB,
+	eyeUe, euWec, eaad2, eoYzg, eaggF, eDmhH, ecWOJ, el3zt, eA3Dm, eEgLG, eVpBJ, erMO4, ejXaf, elUoK, eypYy, eQal6, ekSOI,
+	e48Zl,
+	e6Ag5, eb9dW,
+	ehebA,
+	eYfkz, eo5tl,
+	eiXt3,
+	eB5xr, edwfS,
+	eZJKL,
+	ekua0, eMEGf, eWQGq, eIWmZ, eHMB6, e99x0,
+	eRLwu, eGnTT,
+	enYic, ewx9w,
+	e2LFX,
+	eL8Iy, eOOtB, e6Gnr,
+	exjAZ,
+	eiqGJ,
+	emxr0,
+	elTWH, e3IQv,
+	em9Ez, ehDMX,
+	eI2JG, ewZEq,
+	eXGYY, exBNW, e8S5G,
+	eoyiA, eh6fg,
+	eqaIM, eBNPi, efoWB, eUZM2, e7taM, eNrGg, erznw, e6LQr, ebUMa, ehQW2, eUWKT, eUhrS,
+	eIqi7, eRBJt,
+	eLW02, eLoVy, eVq2B, e2AlT,
+	eVLpc,
+	e26hQ, eGpo2, eEGAa,
+	e77mG,
+	eUKPC, efgt7,
+	eaPZO,
+	eldy7, eLUQe, eSeDq, eVPUj, eLdcC, eI7aJ, eMpPu, eyrOf, eP2nz, e4poZ, etRqW, e3Fqa,
+	elaav, eNxDW,
+	eRqQG, eWN9d, euuv1, e8qwf, eYwh8,
+	eY9c4,
+	edUtQ,
+	eFPwQ,
+	etpkP,
+	ejdZD, e4KBn, eHiVr, eyzw1, emVAW,
+	e2BfR, eIkNc, e0k5U, ec12J,
+	eIRZO, em9kS, eyDru,
+	e50Se, eLEPC, eZvVR, ezy2R, ej8lv, eoAzO, eSbvb, erxFK, eEHL1, eDHjT, eSFdR, e8GR4, egLo8, edeNb, e8QNU,
+	e1cY7, ehMC5, eFbg8,
+	eDvpY,
+	erXRE, eXdI4, euFRI, erLQn,
+	emfqL, e94fb, ed0xL, esF5u, e46Ub,
+	eVyD0, eODAR,
+	eKmvg,
+	e720j, e3GBD,
+	ehgY6,
+	eZgk2,
+	etRRl, e291c,
+	eOsa3, eOrIC, eOcuj, eA5Qr,
+	egRYf,
+	eZkgF,
+	eXwxZ, elkX8,
+	ezkfk, epjHX,
+	eKVOW,
+	e9uq7, eCLsX,
+	etla7,
+	eclRK, eT3lc, esgEr, ecy8e, eQIpb, eTSOt, e6k3x,
+	ef1YX, ewg45, etZvj, eXgyQ, efodw,
+	eBBik, euEWP, e7qdA,
+	effV4, eurcx, eEvle, eYV7f, eCthL, eIq6c, eSCmN, eGQDH, eG4Za, e0MEm, eKX0q, ekvpb, edYDF, ek8AK, eEy78, ehMMx,
+	ejEV4, ehxOA, e4Zhx, eb2Bv,
+	eP6lV, eJ7jP, eYlup,
+	erprm,
+	e6KDa, ee37p, evWnp, eyHmJ, e7hDn, eie3z, e7Tor,
+	eZyoO, edjyK,
+	eELjV,
+	eZySW, e5V67,
+	enl8h, ey9T2,
+	eWMA9, egW5P,
+	eIKog, eQcMl, e6Pcz,
+	euT28, elUDV, epanD,
+	ejOjJ, e6pn0,
+	eVL6W,
+	ertI3, eNzqJ, eQwea, eratc,
+	eHZcO, eRt6N,
+	eCAGV,
+	eRglX,
+	emmrx, eh6Lr, enQ7k, eyrS9, eKJw0, eccTL, egt5t, eXKsY, eqrob, ejUnQ, eRL6l, esvg8, eNWHZ, e0HwI, exj4V, eYPJg,
+	eCz7j, evzc2, ectsj, e8TZp, eM6U8, e3BZB, eqFLh, eXGFN, ex8bt, e8cQD, eFOX9,
+	ertaJ,
+	eE2tB, eK6bi,
+	et7HQ, e8CO2,
+	eHjnd, eIATv, e5iCT, eXUFL,
+	eZpSb, eXNTj, ehXCx,
+	eiBTH,
+	eeZQV, eVaSe,
+	etvHO,
+	eqPEi, eTMZ8, eDEXi,
+	eUrXK, emX3S,
+	eDpvT, eVMnF,
+	eQp3W, eoI6Q, eWxnH, ey17E,
+	eNxIg, eKfFb,
+	eDoVP, eSmSe,
+	euczF, ekXT6, eS3gD, eJIIf, eXKZc, ekRHy, eyidM, e6Pzs, eNXcb, eXM5E,
+	eRTsN, ejJzc, e32fH, ed0Qx, eLvPm,
+	ebZfV, ejOMA, ejzCY, epPsz,
+	eOAa0, ebNUT, ekSvO,
+	eKckB,
+	ew1MU, eFXmQ, eYgVK,
+	eikil,
+	eYGNY, e0pch,
+	eRl9G,
+	eFEsu,
+	eGwq7, eoPre, eEj22, eXsRD, eDeho, eqUm3,
+	e8Paw, e4WWd, eHrfh,
+	eu8fd,
+	e00Ac,
+	eK2Xb,
+	ePZkw,
+	eYYyV, e3h6A, e2oCS,
+	ejDgD,
+	ehomy, eSxIP, eOJLA, eBHDc, e8y6G, ey2J1,
+	e7IPF, eWWdE,
+	exfRn, ee9dV, ezcGb,
+	eZDIo,
+	elSLo, eSAOI,
+	eWLgg, eTzzI, eRSTW,
+	eIypM, eGgZi, eX3P1,
+	eubRz,
+	e1Ykg,
+	eBcH3,
+	esUYP, euuCp, eh0ro,
+	evnSc, eOI8p,
+	eLDAO,
+	eQSf1, eA3GD, eoecU,
+	ekgj3,
+	eRlGX, eGxEL, el96n, e81bx, eS2HA,
+	elOPg, exjRW,
+	eYAeA,
+	e7NWG, eb06R, elkXS, ebHyi, eBNl5, e4Stb,
+	eKt9K, eTql8,
+	eak8j, eg6Pk,
+	e6xO3,
+	emgcs,
+	e6VY2, eIsjq, e0pH9, ePXMK,
+	eZeYj,
+	efYqW, eH2Yc, eFAPB,
+	en7Jx,
+	eBIfs,
+	e1SXr, e0RhP,
+	e96Gy,
+	eQYdR, ea790, e3stN,
+	edArH, ehGA0,
+	epo6F, ew0Dm, eyGYY,
+	ehp66,
+	ez9rS,
+	eIVbH, ev7qD,
+	erhnw,
+	eh6HZ, eqvZo, enKMI,
+	ehWCo, e9Hui,
+	esANb, ekOGL, eE7wE,
+	eUEDw,
+	eG2T0,
+	ehCBJ, eqllG, eLOak, en9au,
+	ekEbR, enVWb,
+	eKtwb, en2Pi, eERor,
+	ekAfS,
+	eWDUw,
+	epFJG, eHjF0,
+	eaf5G, eeFsz,
+	esdQy, eUvp0,
+	eyLCJ,
+	eL3Ec,
+	eCXXr, e6XoO,
+	enzNk,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eeFQd, e6pZY,
+	egfo9,
+	eJXTd, exE8O, ei0o2, eT9m4,
+	exM32, enu4E,
+	e3HwA, eIiVp, epGAS,
+	eFu5g,
+	eRsV6,
+	e4Gzj, e8xET, eBbdw, elbQ3,
+	euaU4, ePAXT, eHTwu,
+	eqFxV, evxwJ, e2l3i,
+	eYpxB, eC65Q,
+	e6Bs1, ekfwp, e2b80, e1qCQ, erbcv,
+	eWXFR,
+	eFN43,
+	eDebV, eWAOz, e9rJw,
+	eEu7V, ewyRi, edsfp,
+	eytVG, edAfp, eCqyK,
+	eeC0O,
+	eEaXb, e1Ndg, ewgey,
+	ef57U, eolKk, e8d2X,
+	emB0i,
+	ewCnh,
+	esB4w,
+	e0a0b, eqpX5, ee4zS, es6ug,
+	e5SnE, eJqot,
+	e6Mup, eAN80,
+	epvqA,
+	epJbs, e1GCS, eFaW4,
+	eBSgB, elWbV, eXksQ,
+	eFFQz, erAvP,
+	eH8Pr,
+	eMUhg,
+	e6WvQ, e462T,
+	eGQJb, eS0F5, e848Z,
+	eZ7sN, eliN7,
+	eorst, eDXoN,
+	eKRKN, eH8Qe, er0GT,
+	eOkKV, eJb8b, ezMF9,
+	enIVj,
+	eu3R1,
+	eILKi, e0elA, exVqY, e63sw,
+	enat9, eGIaR,
+	ex1BT, eZDpk, e4Y7E, eDACK,
+	eC0f6, eKsCc,
+	exmMB,
+	eiLZG, exeyk,
+	eTv8x, eGWua, efvNy,
+	eBGxI, eqHTk, eaTdO, ezGPY, eFW1W, eBWQk,
+	eUkvW, eVh0S, evUU7,
+	esnfN, e0XoC,
+	eP8VU, e6zhY, egI4K,
+	eRtjd, eBEN6,
+	evWhZ, ezztU,
+	eq4RO, ebREz, eEVpQ,
+	efxKQ, eYbj7,
+	ekVws, ePIjX, eZzQh, eGNdv,
+	eCOGj, eS1RF, ecO37, enlMX, eWCZU,
+	euGrY, eZgRC, e9Q9w, esDKM, e36lA, ed6DG,
+	eDs8J, elfsz,
+	eszen,
+	eX3fh,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eRTRn,
+	eoPJX, eyWij,
+	eMaPT, eMVMc,
+	ebhaQ,
+	ehs9A, enVNE, erq8m, eWgSl,
+	ejyjd, eziU3,
+	eNQFi,
+	egqIy, enumY, e5Ybt, eD35I,
+	eSzOP, eGDea, eaazd, eGAmT,
+	eyeep, esk9l, enEO0, e3wMC,
+	eLIBp, e61H3, eZOAw, eGxHR,
+	et8la, eND0V, e4tJp,
+	e0kj8, eFD67, eekZb, efA60,
+	eD8dT, e00hh, esC9S, ew8tN,
+	eQyw1, eNSGc,
+	eIXXX, e7081, ewynm, eES2Z, ebU5N, e4l5Y, eoELe,
+	eoQYP, eicwx,
+	e4ztq, emmNl, eiIKp, eX9Hi, exYaW,
+	eJx3u, eqHZa, eD3dl, eQh0o, eGbnL,
+	e543a, ejSRe,
+	eIdTl, evk1V, eL1D9,
+	eBOH9, ebcxg, e48IN, ebPOK,
+	eo5h8, eGQuT, eYshx,
+	eqW41, e4j0d, ezmTz,
+	em7mA, e4WS4, eODHn,
+	ehD24, ewTkt,
+	e4x2N, eSyMu, e26Rl,
+	eoJVS, exnRM,
+	eKrEj, euymh,
+	eE26D, eFSE5,
+	ev7NV, eM5sw, eyYc2,
+	ecyAQ, eua2Y,
+	enwO5, ebPyh, eLput,
+	eFNYs, e8RUc,
+	eJ6p4, e0VcU, eWAsF, ehCkB, eG96B,
+	eIile, ehdQf, eYeH8, e82yS, eSsWO, eujSP, eKoQo, eueOG, e5fEZ,
+	emnAN, eo7Xh,
+	ee41m, ed0de, evwXC,
+	epPNo, eQht8, eeyVC, eGlmw, eJkmB,
+	e6Pez, eb3n7, eBMyW, eh3BD, en4D3, eyWNq, e4kVV, eRDum, eyStM, edVQ0, eS7ms, eI8BO, e813s,
+	eysvo, eK1Q5, eMQHR, eDFuT,
+	eVLJV, ehYSN, eZLxl,
+	eRqIr, e2InS, eWvGu, eewro, eb38l, eub2Y,
+	eK7wk, erysm, el6xM,
+	eeNic, eohTf, eDTyS, eMXis,
+	eJF6D, egnvk, eH99O,
+	efy1H, evf1K, eUPSB, eavHM, eQj15,
+	eWC70, eqzRF, e9kfC,
+	ee5ju, eeVJM, eFZR7, eyq0K,
+	e3A30, e2tdD, eidOu,
+	enaJx, e4uBI, eRjJy, eRN41,
+	eqFXY, epZ0u, eYbdy,
+	eBjwR, eaI6h, ed0dq, ec1JW, eWfUR, eIQaE,
+	eNLJD, ecsB7, eSH8Q,
+	ewKtC, ehx3J, eIGiH, eTiJk, ewg9g, e29nI,
+	ev0H0, eo3LC, efY0d,
+	e67Hn, eSRDr, egwEG, eirIL,
+	eUKhV, eQ9IA, e4v2y,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eYKIQ, eoxw5, efvgW, eQF16,
+	eEvvO, etyHL,
+	erIIM, ek49E, eD1wL, ezeaL,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	er6mv, eZgoS, efvBK,
+	eOSUC, e3VKd,
+	eWf81, e1hJJ, ecP29, eELMh, ei7K2,
+	eBY6r, eg5aC, eN7FT, etBNe, e8rY8, ezyAi,
+	e0P5C, eZ8Qq, eyhpm, evA9p, e5kO6, ekxlg, eike4,
+	ehp6H, ePWYh, eSoTd smithy.SchemaExtensions
+
+var i4JQO = n("ApplyArchiveRule")
+var iSUls = n("CancelPolicyGeneration")
+var id1DK = n("CheckAccessNotGranted")
+var iDdWl = n("CheckNoNewAccess")
+var iZSph = n("CheckNoPublicAccess")
+var iKeaD = n("CreateAccessPreview")
+var iTAJv = n("CreateAnalyzer")
+var i37k2 = n("CreateArchiveRule")
+var iLMJd = n("CreateServiceLinkedAnalyzer")
+var iUi2R = n("DeleteAnalyzer")
+var iydin = n("DeleteArchiveRule")
+var iNDxN = n("DeleteServiceLinkedAnalyzer")
+var icsGt = n("GenerateFindingRecommendation")
+var ihbfY = n("GetAccessPreview")
+var iCTYa = n("GetAnalyzedResource")
+var iRwrS = n("GetAnalyzer")
+var iamiv = n("GetArchiveRule")
+var inEX1 = n("GetFinding")
+var ihEi4 = n("GetFindingRecommendation")
+var ibBQC = n("GetFindingsStatistics")
+var iY6JQ = n("GetFindingV2")
+var iKG4y = n("GetGeneratedPolicy")
+var iSFO4 = n("ListAccessPreviewFindings")
+var itFB2 = n("ListAccessPreviews")
+var iPpYS = n("ListAnalyzedResources")
+var i7DLk = n("ListAnalyzers")
+var iGdzT = n("ListArchiveRules")
+var iIcfl = n("ListFindings")
+var iqeXn = n("ListFindingsV2")
+var iCTqY = n("ListPolicyGenerations")
+var iM9Sf = n("ListTagsForResource")
+var iEIow = n("StartPolicyGeneration")
+var iGyru = n("StartResourceScan")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iOVZ8 = n("UpdateAnalyzer")
+var i3GMR = n("UpdateArchiveRule")
+var iw8OT = n("UpdateFindings")
+var iLr5l = n("ValidatePolicy")
+var ig2Ap = n("AccessAnalyzer")
+var iIXyf = n("Access")
+var iUHAe = n("AccessCheckPolicyDocument")
+var iFxzP = n("AccessCheckPolicyType")
+var iH0ko = n("AccessCheckResourceType")
+var irhKV = n("AccessDeniedException")
+var i46Pt = n("AccessList")
+var ihnfE = n("AccessPointArn")
+var iIyn2 = n("AccessPointPolicy")
+var iOGLR = n("AccessPreview")
+var iyeUe = n("AccessPreviewFinding")
+var i48Zl = n("AccessPreviewFindingId")
+var i6Ag5 = n("AccessPreviewFindingsList")
+var ihebA = n("AccessPreviewId")
+var iYfkz = n("AccessPreviewsList")
+var iiXt3 = n("AccessPreviewStatus")
+var iB5xr = n("AccessPreviewStatusReason")
+var iZJKL = n("AccessPreviewStatusReasonCode")
+var ikua0 = n("AccessPreviewSummary")
+var iRLwu = n("AccountAggregations")
+var inYic = n("AccountIdsList")
+var i2LFX = n("AclCanonicalId")
+var iL8Iy = n("AclGrantee")
+var ixjAZ = n("AclPermission")
+var iiqGJ = n("AclUri")
+var imxr0 = n("Action")
+var ilTWH = n("ActionList")
+var im9Ez = n("ActionsList")
+var iI2JG = n("AnalysisRule")
+var iXGYY = n("AnalysisRuleCriteria")
+var ioyiA = n("AnalysisRuleCriteriaList")
+var iqaIM = n("AnalyzedResource")
+var iIqi7 = n("AnalyzedResourcesList")
+var iLW02 = n("AnalyzedResourceSummary")
+var iVLpc = n("AnalyzerArn")
+var i26hQ = n("AnalyzerConfiguration")
+var i77mG = n("AnalyzerName")
+var iUKPC = n("AnalyzersList")
+var iaPZO = n("AnalyzerStatus")
+var ildy7 = n("AnalyzerSummary")
+var ilaav = n("ArchiveRulesList")
+var iRqQG = n("ArchiveRuleSummary")
+var iY9c4 = n("CheckAccessNotGrantedResult")
+var idUtQ = n("CheckNoNewAccessResult")
+var iFPwQ = n("CheckNoPublicAccessResult")
+var itpkP = n("CloudTrailArn")
+var ijdZD = n("CloudTrailDetails")
+var i2BfR = n("CloudTrailProperties")
+var iIRZO = n("ConditionKeyMap")
+var i50Se = n("Configuration")
+var i1cY7 = n("ConfigurationsMap")
+var iDvpY = n("ConfigurationsMapKey")
+var irXRE = n("ConflictException")
+var imfqL = n("Criterion")
+var iVyD0 = n("DynamodbStreamConfiguration")
+var iKmvg = n("DynamodbStreamPolicy")
+var i720j = n("DynamodbTableConfiguration")
+var ihgY6 = n("DynamodbTablePolicy")
+var iZgk2 = n("EbsGroup")
+var itRRl = n("EbsGroupList")
+var iOsa3 = n("EbsSnapshotConfiguration")
+var igRYf = n("EbsSnapshotDataEncryptionKeyId")
+var iZkgF = n("EbsUserId")
+var iXwxZ = n("EbsUserIdList")
+var izkfk = n("EcrRepositoryConfiguration")
+var iKVOW = n("EcrRepositoryPolicy")
+var i9uq7 = n("EfsFileSystemConfiguration")
+var itla7 = n("EfsFileSystemPolicy")
+var iclRK = n("ExternalAccessDetails")
+var if1YX = n("ExternalAccessFindingsStatistics")
+var iBBik = n("FilterCriteriaMap")
+var iffV4 = n("Finding")
+var ijEV4 = n("FindingAggregationAccountDetails")
+var iP6lV = n("FindingAggregationAccountDetailsMap")
+var irprm = n("FindingChangeType")
+var i6KDa = n("FindingDetails")
+var iZyoO = n("FindingDetailsList")
+var iELjV = n("FindingId")
+var iZySW = n("FindingIdList")
+var inl8h = n("FindingsList")
+var iWMA9 = n("FindingsListV2")
+var iIKog = n("FindingSource")
+var iuT28 = n("FindingSourceDetail")
+var ijOjJ = n("FindingSourceList")
+var iVL6W = n("FindingSourceType")
+var irtI3 = n("FindingsStatistics")
+var iHZcO = n("FindingsStatisticsList")
+var iCAGV = n("FindingStatus")
+var iRglX = n("FindingStatusUpdate")
+var immrx = n("FindingSummary")
+var iCz7j = n("FindingSummaryV2")
+var irtaJ = n("FindingType")
+var iE2tB = n("GeneratedPolicy")
+var it7HQ = n("GeneratedPolicyList")
+var iHjnd = n("GeneratedPolicyProperties")
+var iZpSb = n("GeneratedPolicyResult")
+var iiBTH = n("GranteePrincipal")
+var ieZQV = n("IamRoleConfiguration")
+var itvHO = n("IamTrustPolicy")
+var iqPEi = n("InlineArchiveRule")
+var iUrXK = n("InlineArchiveRulesList")
+var iDpvT = n("InternalAccessAnalysisRule")
+var iQp3W = n("InternalAccessAnalysisRuleCriteria")
+var iNxIg = n("InternalAccessAnalysisRuleCriteriaList")
+var iDoVP = n("InternalAccessConfiguration")
+var iuczF = n("InternalAccessDetails")
+var iRTsN = n("InternalAccessFindingsStatistics")
+var ibZfV = n("InternalAccessResourceTypeDetails")
+var iOAa0 = n("InternalAccessResourceTypeStatisticsMap")
+var iKckB = n("InternalAccessType")
+var iw1MU = n("InternalServerException")
+var iikil = n("InternetConfiguration")
+var iYGNY = n("InvalidParameterException")
+var iRl9G = n("IssueCode")
+var iFEsu = n("IssuingAccount")
+var iGwq7 = n("JobDetails")
+var i8Paw = n("JobError")
+var iu8fd = n("JobErrorCode")
+var i00Ac = n("JobId")
+var iK2Xb = n("JobStatus")
+var iPZkw = n("KmsConstraintsKey")
+var iYYyV = n("KmsConstraintsMap")
+var ijDgD = n("KmsConstraintsValue")
+var ihomy = n("KmsGrantConfiguration")
+var i7IPF = n("KmsGrantConfigurationsList")
+var ixfRn = n("KmsGrantConstraints")
+var iZDIo = n("KmsGrantOperation")
+var ilSLo = n("KmsGrantOperationsList")
+var iWLgg = n("KmsKeyConfiguration")
+var iIypM = n("KmsKeyPoliciesMap")
+var iubRz = n("KmsKeyPolicy")
+var i1Ykg = n("LearnMoreLink")
+var iBcH3 = n("Locale")
+var isUYP = n("Location")
+var ivnSc = n("LocationList")
+var iLDAO = n("Name")
+var iQSf1 = n("NetworkOriginConfiguration")
+var ikgj3 = n("OrderBy")
+var iRlGX = n("PathElement")
+var ilOPg = n("PathElementList")
+var iYAeA = n("PolicyDocument")
+var i7NWG = n("PolicyGeneration")
+var iKt9K = n("PolicyGenerationDetails")
+var iak8j = n("PolicyGenerationList")
+var i6xO3 = n("PolicyName")
+var imgcs = n("PolicyType")
+var i6VY2 = n("Position")
+var iZeYj = n("PrincipalArn")
+var ifYqW = n("PrincipalMap")
+var in7Jx = n("PrincipalType")
+var iBIfs = n("RdsDbClusterSnapshotAccountId")
+var i1SXr = n("RdsDbClusterSnapshotAccountIdsList")
+var i96Gy = n("RdsDbClusterSnapshotAttributeName")
+var iQYdR = n("RdsDbClusterSnapshotAttributesMap")
+var idArH = n("RdsDbClusterSnapshotAttributeValue")
+var ipo6F = n("RdsDbClusterSnapshotConfiguration")
+var ihp66 = n("RdsDbClusterSnapshotKmsKeyId")
+var iz9rS = n("RdsDbSnapshotAccountId")
+var iIVbH = n("RdsDbSnapshotAccountIdsList")
+var irhnw = n("RdsDbSnapshotAttributeName")
+var ih6HZ = n("RdsDbSnapshotAttributesMap")
+var ihWCo = n("RdsDbSnapshotAttributeValue")
+var isANb = n("RdsDbSnapshotConfiguration")
+var iUEDw = n("RdsDbSnapshotKmsKeyId")
+var iG2T0 = n("ReasonCode")
+var ihCBJ = n("ReasonSummary")
+var ikEbR = n("ReasonSummaryList")
+var iKtwb = n("RecommendationError")
+var ikAfS = n("RecommendationType")
+var iWDUw = n("RecommendedRemediationAction")
+var ipFJG = n("RecommendedStep")
+var iaf5G = n("RecommendedStepList")
+var isdQy = n("RegionList")
+var iyLCJ = n("Resource")
+var iL3Ec = n("ResourceArn")
+var iCXXr = n("ResourceArnsList")
+var inzNk = n("ResourceControlPolicyRestriction")
+var ivunP = n("ResourceNotFoundException")
+var ieFQd = n("ResourcesList")
+var igfo9 = n("ResourceType")
+var iJXTd = n("ResourceTypeDetails")
+var ixM32 = n("ResourceTypeList")
+var i3HwA = n("ResourceTypeStatisticsMap")
+var iFu5g = n("RetiringPrincipal")
+var iRsV6 = n("RoleArn")
+var i4Gzj = n("S3AccessPointConfiguration")
+var iuaU4 = n("S3AccessPointConfigurationsMap")
+var iqFxV = n("S3BucketAclGrantConfiguration")
+var iYpxB = n("S3BucketAclGrantConfigurationsList")
+var i6Bs1 = n("S3BucketConfiguration")
+var iWXFR = n("S3BucketPolicy")
+var iFN43 = n("S3ExpressDirectoryAccessPointArn")
+var iDebV = n("S3ExpressDirectoryAccessPointConfiguration")
+var iEu7V = n("S3ExpressDirectoryAccessPointConfigurationsMap")
+var iytVG = n("S3ExpressDirectoryBucketConfiguration")
+var ieC0O = n("S3ExpressDirectoryBucketPolicy")
+var iEaXb = n("S3PublicAccessBlockConfiguration")
+var if57U = n("SecretsManagerSecretConfiguration")
+var imB0i = n("SecretsManagerSecretKmsId")
+var iwCnh = n("SecretsManagerSecretPolicy")
+var isB4w = n("ServiceControlPolicyRestriction")
+var i0a0b = n("ServiceQuotaExceededException")
+var i5SnE = n("SharedViaList")
+var i6Mup = n("SnsTopicConfiguration")
+var ipvqA = n("SnsTopicPolicy")
+var ipJbs = n("SortCriteria")
+var iBSgB = n("Span")
+var iFFQz = n("SqsQueueConfiguration")
+var iH8Pr = n("SqsQueuePolicy")
+var iMUhg = n("Status")
+var i6WvQ = n("StatusReason")
+var iGQJb = n("Substring")
+var iZ7sN = n("TagKeys")
+var iorst = n("TagsList")
+var iKRKN = n("TagsMap")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iu3R1 = n("Token")
+var iILKi = n("Trail")
+var inat9 = n("TrailList")
+var ix1BT = n("TrailProperties")
+var iC0f6 = n("TrailPropertiesList")
+var ixmMB = n("Type")
+var iiLZG = n("UnprocessableEntityException")
+var iTv8x = n("UnusedAccessConfiguration")
+var iBGxI = n("UnusedAccessFindingsStatistics")
+var iUkvW = n("UnusedAccessTypeStatistics")
+var isnfN = n("UnusedAccessTypeStatisticsList")
+var iP8VU = n("UnusedAction")
+var iRtjd = n("UnusedActionList")
+var ivWhZ = n("UnusedIamRoleDetails")
+var iq4RO = n("UnusedIamUserAccessKeyDetails")
+var ifxKQ = n("UnusedIamUserPasswordDetails")
+var ikVws = n("UnusedPermissionDetails")
+var iCOGj = n("UnusedPermissionsRecommendedStep")
+var iuGrY = n("ValidatePolicyFinding")
+var iDs8J = n("ValidatePolicyFindingList")
+var iszen = n("ValidatePolicyFindingType")
+var iX3fh = n("ValidatePolicyResourceType")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var ioPJX = n("ValueList")
+var iMaPT = n("VpcConfiguration")
+var ibhaQ = n("VpcId")
+var ihs9A = n("ApplyArchiveRuleRequest")
+var ijyjd = n("CancelPolicyGenerationRequest")
+var iNQFi = n("CancelPolicyGenerationResponse")
+var igqIy = n("CheckAccessNotGrantedRequest")
+var iSzOP = n("CheckAccessNotGrantedResponse")
+var iyeep = n("CheckNoNewAccessRequest")
+var iLIBp = n("CheckNoNewAccessResponse")
+var it8la = n("CheckNoPublicAccessRequest")
+var i0kj8 = n("CheckNoPublicAccessResponse")
+var iD8dT = n("CreateAccessPreviewRequest")
+var iQyw1 = n("CreateAccessPreviewResponse")
+var iIXXX = n("CreateAnalyzerRequest")
+var ioQYP = n("CreateAnalyzerResponse")
+var i4ztq = n("CreateArchiveRuleRequest")
+var iJx3u = n("CreateServiceLinkedAnalyzerRequest")
+var i543a = n("CreateServiceLinkedAnalyzerResponse")
+var iIdTl = n("DeleteAnalyzerRequest")
+var iBOH9 = n("DeleteArchiveRuleRequest")
+var io5h8 = n("DeleteServiceLinkedAnalyzerRequest")
+var iqW41 = n("GenerateFindingRecommendationRequest")
+var im7mA = n("GetAccessPreviewRequest")
+var ihD24 = n("GetAccessPreviewResponse")
+var i4x2N = n("GetAnalyzedResourceRequest")
+var ioJVS = n("GetAnalyzedResourceResponse")
+var iKrEj = n("GetAnalyzerRequest")
+var iE26D = n("GetAnalyzerResponse")
+var iv7NV = n("GetArchiveRuleRequest")
+var icyAQ = n("GetArchiveRuleResponse")
+var inwO5 = n("GetFindingRequest")
+var iFNYs = n("GetFindingResponse")
+var iJ6p4 = n("GetFindingRecommendationRequest")
+var iIile = n("GetFindingRecommendationResponse")
+var imnAN = n("GetFindingsStatisticsRequest")
+var ie41m = n("GetFindingsStatisticsResponse")
+var ipPNo = n("GetFindingV2Request")
+var i6Pez = n("GetFindingV2Response")
+var iysvo = n("GetGeneratedPolicyRequest")
+var iVLJV = n("GetGeneratedPolicyResponse")
+var iRqIr = n("ListAccessPreviewFindingsRequest")
+var iK7wk = n("ListAccessPreviewFindingsResponse")
+var ieNic = n("ListAccessPreviewsRequest")
+var iJF6D = n("ListAccessPreviewsResponse")
+var ify1H = n("ListAnalyzedResourcesRequest")
+var iWC70 = n("ListAnalyzedResourcesResponse")
+var ie5ju = n("ListAnalyzersRequest")
+var i3A30 = n("ListAnalyzersResponse")
+var inaJx = n("ListArchiveRulesRequest")
+var iqFXY = n("ListArchiveRulesResponse")
+var iBjwR = n("ListFindingsRequest")
+var iNLJD = n("ListFindingsResponse")
+var iwKtC = n("ListFindingsV2Request")
+var iv0H0 = n("ListFindingsV2Response")
+var i67Hn = n("ListPolicyGenerationsRequest")
+var iUKhV = n("ListPolicyGenerationsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iYKIQ = n("StartPolicyGenerationRequest")
+var iEvvO = n("StartPolicyGenerationResponse")
+var irIIM = n("StartResourceScanRequest")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ir6mv = n("UpdateAnalyzerRequest")
+var iOSUC = n("UpdateAnalyzerResponse")
+var iWf81 = n("UpdateArchiveRuleRequest")
+var iBY6r = n("UpdateFindingsRequest")
+var i0P5C = n("ValidatePolicyRequest")
+var ihp6H = n("ValidatePolicyResponse")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/archive-rule",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/policy/generation/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/policy/check-access-not-granted",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/policy/check-no-new-access",
+	URI:  "/policy/check-access-not-granted",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/policy/check-no-new-access",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/policy/check-no-public-access",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/access-preview",
-	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/analyzer",
+	URI:  "/access-preview",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/analyzer/{analyzerName}/archive-rule",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/service-linked-analyzer",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/analyzer/{analyzerName}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/analyzer/{analyzerName}/archive-rule/{ruleName}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/service-linked-analyzer/{analyzerName}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/recommendation/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/access-preview/{accessPreviewId}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/analyzed-resource",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/analyzer/{analyzerName}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/analyzer/{analyzerName}/archive-rule/{ruleName}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/finding/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/recommendation/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/analyzer/findings/statistics",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/findingv2/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policy/generation/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/access-preview/{accessPreviewId}",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/access-preview",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/analyzed-resource",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/analyzer",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/analyzer/{analyzerName}/archive-rule",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/finding",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/service-linked-analyzer",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/findingv2",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policy/generation",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/policy/generation",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/resource/scan",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/analyzer/{analyzerName}",
 	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/analyzer/{analyzerName}/archive-rule/{ruleName}",
 	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/service-linked-analyzer/{analyzerName}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/recommendation/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/access-preview/{accessPreviewId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/analyzed-resource",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/analyzer/{analyzerName}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/analyzer/{analyzerName}/archive-rule/{ruleName}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/finding/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/recommendation/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/analyzer/findings/statistics",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/findingv2/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/policy/generation/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/access-preview/{accessPreviewId}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/access-preview",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/analyzed-resource",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/analyzer",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/analyzer/{analyzerName}/archive-rule",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/finding",
 	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/findingv2",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/policy/generation",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/policy/generation",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/resource/scan",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/analyzer/{analyzerName}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/analyzer/{analyzerName}/archive-rule/{ruleName}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/finding",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/policy/validation",
 	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 422}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "analyzerArn"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeResourcePlaceholders"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeServiceLevelTemplate"}}, DirectMask: 0x10}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "principalArn"}}, DirectMask: 0x10}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 422}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "analyzerArn"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeResourcePlaceholders"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeServiceLevelTemplate"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "principalArn"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccess = smithy.SchemaMembers{List: []*smithy.Schema{&sAccess_actions, &sAccess_resources}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_AccessList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessList_member}}
-var mAccessPreview = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPreview_id, &sAccessPreview_analyzerArn, &sAccessPreview_configurations, &sAccessPreview_createdAt, &sAccessPreview_status, &sAccessPreview_statusReason}}
-var mAccessPreviewFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPreviewFinding_id, &sAccessPreviewFinding_existingFindingId, &sAccessPreviewFinding_existingFindingStatus, &sAccessPreviewFinding_principal, &sAccessPreviewFinding_action, &sAccessPreviewFinding_condition, &sAccessPreviewFinding_resource, &sAccessPreviewFinding_isPublic, &sAccessPreviewFinding_resourceType, &sAccessPreviewFinding_createdAt, &sAccessPreviewFinding_changeType, &sAccessPreviewFinding_status, &sAccessPreviewFinding_resourceOwnerAccount, &sAccessPreviewFinding_error, &sAccessPreviewFinding_sources, &sAccessPreviewFinding_resourceControlPolicyRestriction}, Hash: &hAccessPreviewFinding}
-var m_AccessPreviewFindingsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessPreviewFindingsList_member}}
-var m_AccessPreviewsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessPreviewsList_member}}
-var mAccessPreviewStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPreviewStatusReason_code}}
-var mAccessPreviewSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPreviewSummary_id, &sAccessPreviewSummary_analyzerArn, &sAccessPreviewSummary_createdAt, &sAccessPreviewSummary_status, &sAccessPreviewSummary_statusReason}}
-var m_AccountAggregations = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountAggregations_member}}
-var m_AccountIdsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountIdsList_member}}
-var mAclGrantee = smithy.SchemaMembers{List: []*smithy.Schema{&sAclGrantee_id, &sAclGrantee_uri}}
-var m_ActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActionList_member}}
-var m_ActionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActionsList_member}}
-var mAnalysisRule = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalysisRule_exclusions}}
-var mAnalysisRuleCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalysisRuleCriteria_accountIds, &sAnalysisRuleCriteria_resourceTags}}
-var m_AnalysisRuleCriteriaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnalysisRuleCriteriaList_member}}
-var mAnalyzedResource = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzedResource_resourceArn, &sAnalyzedResource_resourceType, &sAnalyzedResource_createdAt, &sAnalyzedResource_analyzedAt, &sAnalyzedResource_updatedAt, &sAnalyzedResource_isPublic, &sAnalyzedResource_actions, &sAnalyzedResource_sharedVia, &sAnalyzedResource_status, &sAnalyzedResource_resourceOwnerAccount, &sAnalyzedResource_error}, Hash: &hAnalyzedResource}
-var m_AnalyzedResourcesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnalyzedResourcesList_member}}
-var mAnalyzedResourceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzedResourceSummary_resourceArn, &sAnalyzedResourceSummary_resourceOwnerAccount, &sAnalyzedResourceSummary_resourceType}}
-var mAnalyzerConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzerConfiguration_unusedAccess, &sAnalyzerConfiguration_internalAccess}}
-var m_AnalyzersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnalyzersList_member}}
-var mAnalyzerSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzerSummary_arn, &sAnalyzerSummary_name, &sAnalyzerSummary_type, &sAnalyzerSummary_createdAt, &sAnalyzerSummary_lastResourceAnalyzed, &sAnalyzerSummary_lastResourceAnalyzedAt, &sAnalyzerSummary_tags, &sAnalyzerSummary_status, &sAnalyzerSummary_statusReason, &sAnalyzerSummary_configuration, &sAnalyzerSummary_managedBy}, Hash: &hAnalyzerSummary}
-var m_ArchiveRulesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ArchiveRulesList_member}}
-var mArchiveRuleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveRuleSummary_ruleName, &sArchiveRuleSummary_filter, &sArchiveRuleSummary_createdAt, &sArchiveRuleSummary_updatedAt}}
-var mCloudTrailDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudTrailDetails_trails, &sCloudTrailDetails_accessRole, &sCloudTrailDetails_startTime, &sCloudTrailDetails_endTime}}
-var mCloudTrailProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudTrailProperties_trailProperties, &sCloudTrailProperties_startTime, &sCloudTrailProperties_endTime}}
-var m_ConditionKeyMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConditionKeyMap_key, &s_ConditionKeyMap_value}}
-var mConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sConfiguration_ebsSnapshot, &sConfiguration_ecrRepository, &sConfiguration_iamRole, &sConfiguration_efsFileSystem, &sConfiguration_kmsKey, &sConfiguration_rdsDbClusterSnapshot, &sConfiguration_rdsDbSnapshot, &sConfiguration_secretsManagerSecret, &sConfiguration_s3Bucket, &sConfiguration_snsTopic, &sConfiguration_sqsQueue, &sConfiguration_s3ExpressDirectoryBucket, &sConfiguration_dynamodbStream, &sConfiguration_dynamodbTable}, Hash: &hConfiguration}
-var m_ConfigurationsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigurationsMap_key, &s_ConfigurationsMap_value}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mCriterion = smithy.SchemaMembers{List: []*smithy.Schema{&sCriterion_eq, &sCriterion_neq, &sCriterion_contains, &sCriterion_exists}}
-var mDynamodbStreamConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDynamodbStreamConfiguration_streamPolicy}}
-var mDynamodbTableConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDynamodbTableConfiguration_tablePolicy}}
-var m_EbsGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EbsGroupList_member}}
-var mEbsSnapshotConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEbsSnapshotConfiguration_userIds, &sEbsSnapshotConfiguration_groups, &sEbsSnapshotConfiguration_kmsKeyId}}
-var m_EbsUserIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EbsUserIdList_member}}
-var mEcrRepositoryConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEcrRepositoryConfiguration_repositoryPolicy}}
-var mEfsFileSystemConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEfsFileSystemConfiguration_fileSystemPolicy}}
-var mExternalAccessDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sExternalAccessDetails_action, &sExternalAccessDetails_condition, &sExternalAccessDetails_isPublic, &sExternalAccessDetails_principal, &sExternalAccessDetails_sources, &sExternalAccessDetails_resourceControlPolicyRestriction}}
-var mExternalAccessFindingsStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sExternalAccessFindingsStatistics_resourceTypeStatistics, &sExternalAccessFindingsStatistics_totalActiveFindings, &sExternalAccessFindingsStatistics_totalArchivedFindings, &sExternalAccessFindingsStatistics_totalResolvedFindings}}
-var m_FilterCriteriaMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterCriteriaMap_key, &s_FilterCriteriaMap_value}}
-var mFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sFinding_id, &sFinding_principal, &sFinding_action, &sFinding_resource, &sFinding_isPublic, &sFinding_resourceType, &sFinding_condition, &sFinding_createdAt, &sFinding_analyzedAt, &sFinding_updatedAt, &sFinding_status, &sFinding_resourceOwnerAccount, &sFinding_error, &sFinding_sources, &sFinding_resourceControlPolicyRestriction}, Hash: &hFinding}
-var mFindingAggregationAccountDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingAggregationAccountDetails_account, &sFindingAggregationAccountDetails_numberOfActiveFindings, &sFindingAggregationAccountDetails_details}}
-var m_FindingAggregationAccountDetailsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingAggregationAccountDetailsMap_key, &s_FindingAggregationAccountDetailsMap_value}}
-var mFindingDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingDetails_internalAccessDetails, &sFindingDetails_externalAccessDetails, &sFindingDetails_unusedPermissionDetails, &sFindingDetails_unusedIamUserAccessKeyDetails, &sFindingDetails_unusedIamRoleDetails, &sFindingDetails_unusedIamUserPasswordDetails}}
-var m_FindingDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingDetailsList_member}}
-var m_FindingIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingIdList_member}}
-var m_FindingsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingsList_member}}
-var m_FindingsListV2 = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingsListV2_member}}
-var mFindingSource = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingSource_type, &sFindingSource_detail}}
-var mFindingSourceDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingSourceDetail_accessPointArn, &sFindingSourceDetail_accessPointAccount}}
-var m_FindingSourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingSourceList_member}}
-var mFindingsStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingsStatistics_externalAccessFindingsStatistics, &sFindingsStatistics_internalAccessFindingsStatistics, &sFindingsStatistics_unusedAccessFindingsStatistics}}
-var m_FindingsStatisticsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingsStatisticsList_member}}
-var mFindingSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingSummary_id, &sFindingSummary_principal, &sFindingSummary_action, &sFindingSummary_resource, &sFindingSummary_isPublic, &sFindingSummary_resourceType, &sFindingSummary_condition, &sFindingSummary_createdAt, &sFindingSummary_analyzedAt, &sFindingSummary_updatedAt, &sFindingSummary_status, &sFindingSummary_resourceOwnerAccount, &sFindingSummary_error, &sFindingSummary_sources, &sFindingSummary_resourceControlPolicyRestriction}, Hash: &hFindingSummary}
-var mFindingSummaryV2 = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingSummaryV2_analyzedAt, &sFindingSummaryV2_createdAt, &sFindingSummaryV2_error, &sFindingSummaryV2_id, &sFindingSummaryV2_resource, &sFindingSummaryV2_resourceType, &sFindingSummaryV2_resourceOwnerAccount, &sFindingSummaryV2_status, &sFindingSummaryV2_updatedAt, &sFindingSummaryV2_findingType}, Hash: &hFindingSummaryV2}
-var mGeneratedPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sGeneratedPolicy_policy}}
-var m_GeneratedPolicyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GeneratedPolicyList_member}}
-var mGeneratedPolicyProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sGeneratedPolicyProperties_isComplete, &sGeneratedPolicyProperties_principalArn, &sGeneratedPolicyProperties_cloudTrailProperties}}
-var mGeneratedPolicyResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGeneratedPolicyResult_properties, &sGeneratedPolicyResult_generatedPolicies}}
-var mIamRoleConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIamRoleConfiguration_trustPolicy}}
-var mInlineArchiveRule = smithy.SchemaMembers{List: []*smithy.Schema{&sInlineArchiveRule_ruleName, &sInlineArchiveRule_filter}}
-var m_InlineArchiveRulesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InlineArchiveRulesList_member}}
-var mInternalAccessAnalysisRule = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalAccessAnalysisRule_inclusions}}
-var mInternalAccessAnalysisRuleCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalAccessAnalysisRuleCriteria_accountIds, &sInternalAccessAnalysisRuleCriteria_resourceTypes, &sInternalAccessAnalysisRuleCriteria_resourceArns}}
-var m_InternalAccessAnalysisRuleCriteriaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InternalAccessAnalysisRuleCriteriaList_member}}
-var mInternalAccessConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalAccessConfiguration_analysisRule}}
-var mInternalAccessDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalAccessDetails_action, &sInternalAccessDetails_condition, &sInternalAccessDetails_principal, &sInternalAccessDetails_principalOwnerAccount, &sInternalAccessDetails_accessType, &sInternalAccessDetails_principalType, &sInternalAccessDetails_sources, &sInternalAccessDetails_resourceControlPolicyRestriction, &sInternalAccessDetails_serviceControlPolicyRestriction}, Hash: &hInternalAccessDetails}
-var mInternalAccessFindingsStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalAccessFindingsStatistics_resourceTypeStatistics, &sInternalAccessFindingsStatistics_totalActiveFindings, &sInternalAccessFindingsStatistics_totalArchivedFindings, &sInternalAccessFindingsStatistics_totalResolvedFindings}}
-var mInternalAccessResourceTypeDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalAccessResourceTypeDetails_totalActiveFindings, &sInternalAccessResourceTypeDetails_totalResolvedFindings, &sInternalAccessResourceTypeDetails_totalArchivedFindings}}
-var m_InternalAccessResourceTypeStatisticsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_InternalAccessResourceTypeStatisticsMap_key, &s_InternalAccessResourceTypeStatisticsMap_value}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message}}
-var mJobDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sJobDetails_jobId, &sJobDetails_status, &sJobDetails_startedOn, &sJobDetails_completedOn, &sJobDetails_jobError}}
-var mJobError = smithy.SchemaMembers{List: []*smithy.Schema{&sJobError_code, &sJobError_message}}
-var m_KmsConstraintsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_KmsConstraintsMap_key, &s_KmsConstraintsMap_value}}
-var mKmsGrantConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsGrantConfiguration_operations, &sKmsGrantConfiguration_granteePrincipal, &sKmsGrantConfiguration_retiringPrincipal, &sKmsGrantConfiguration_constraints, &sKmsGrantConfiguration_issuingAccount}}
-var m_KmsGrantConfigurationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_KmsGrantConfigurationsList_member}}
-var mKmsGrantConstraints = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsGrantConstraints_encryptionContextEquals, &sKmsGrantConstraints_encryptionContextSubset}}
-var m_KmsGrantOperationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_KmsGrantOperationsList_member}}
-var mKmsKeyConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsKeyConfiguration_keyPolicies, &sKmsKeyConfiguration_grants}}
-var m_KmsKeyPoliciesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_KmsKeyPoliciesMap_key, &s_KmsKeyPoliciesMap_value}}
-var mLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sLocation_path, &sLocation_span}}
-var m_LocationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LocationList_member}}
-var mNetworkOriginConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkOriginConfiguration_vpcConfiguration, &sNetworkOriginConfiguration_internetConfiguration}}
-var mPathElement = smithy.SchemaMembers{List: []*smithy.Schema{&sPathElement_index, &sPathElement_key, &sPathElement_substring, &sPathElement_value}}
-var m_PathElementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PathElementList_member}}
-var mPolicyGeneration = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyGeneration_jobId, &sPolicyGeneration_principalArn, &sPolicyGeneration_status, &sPolicyGeneration_startedOn, &sPolicyGeneration_completedOn}}
-var mPolicyGenerationDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyGenerationDetails_principalArn}}
-var m_PolicyGenerationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyGenerationList_member}}
-var mPosition = smithy.SchemaMembers{List: []*smithy.Schema{&sPosition_line, &sPosition_column, &sPosition_offset}}
-var m_PrincipalMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_PrincipalMap_key, &s_PrincipalMap_value}}
-var m_RdsDbClusterSnapshotAccountIdsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RdsDbClusterSnapshotAccountIdsList_member}}
-var m_RdsDbClusterSnapshotAttributesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_RdsDbClusterSnapshotAttributesMap_key, &s_RdsDbClusterSnapshotAttributesMap_value}}
-var mRdsDbClusterSnapshotAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsDbClusterSnapshotAttributeValue_accountIds}}
-var mRdsDbClusterSnapshotConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsDbClusterSnapshotConfiguration_attributes, &sRdsDbClusterSnapshotConfiguration_kmsKeyId}}
-var m_RdsDbSnapshotAccountIdsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RdsDbSnapshotAccountIdsList_member}}
-var m_RdsDbSnapshotAttributesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_RdsDbSnapshotAttributesMap_key, &s_RdsDbSnapshotAttributesMap_value}}
-var mRdsDbSnapshotAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsDbSnapshotAttributeValue_accountIds}}
-var mRdsDbSnapshotConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsDbSnapshotConfiguration_attributes, &sRdsDbSnapshotConfiguration_kmsKeyId}}
-var mReasonSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sReasonSummary_description, &sReasonSummary_statementIndex, &sReasonSummary_statementId}}
-var m_ReasonSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReasonSummaryList_member}}
-var mRecommendationError = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationError_code, &sRecommendationError_message}}
-var mRecommendedStep = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendedStep_unusedPermissionsRecommendedStep}}
-var m_RecommendedStepList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendedStepList_member}}
-var m_RegionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionList_member}}
-var m_ResourceArnsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceArnsList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var m_ResourcesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourcesList_member}}
-var mResourceTypeDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTypeDetails_totalActivePublic, &sResourceTypeDetails_totalActiveCrossAccount, &sResourceTypeDetails_totalActiveErrors}}
-var m_ResourceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTypeList_member}}
-var m_ResourceTypeStatisticsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTypeStatisticsMap_key, &s_ResourceTypeStatisticsMap_value}}
-var mS3AccessPointConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3AccessPointConfiguration_accessPointPolicy, &sS3AccessPointConfiguration_publicAccessBlock, &sS3AccessPointConfiguration_networkOrigin}}
-var m_S3AccessPointConfigurationsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_S3AccessPointConfigurationsMap_key, &s_S3AccessPointConfigurationsMap_value}}
-var mS3BucketAclGrantConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3BucketAclGrantConfiguration_permission, &sS3BucketAclGrantConfiguration_grantee}}
-var m_S3BucketAclGrantConfigurationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_S3BucketAclGrantConfigurationsList_member}}
-var mS3BucketConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3BucketConfiguration_bucketPolicy, &sS3BucketConfiguration_bucketAclGrants, &sS3BucketConfiguration_bucketPublicAccessBlock, &sS3BucketConfiguration_accessPoints}}
-var mS3ExpressDirectoryAccessPointConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ExpressDirectoryAccessPointConfiguration_accessPointPolicy, &sS3ExpressDirectoryAccessPointConfiguration_networkOrigin}}
-var m_S3ExpressDirectoryAccessPointConfigurationsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_S3ExpressDirectoryAccessPointConfigurationsMap_key, &s_S3ExpressDirectoryAccessPointConfigurationsMap_value}}
-var mS3ExpressDirectoryBucketConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ExpressDirectoryBucketConfiguration_bucketPolicy, &sS3ExpressDirectoryBucketConfiguration_accessPoints}}
-var mS3PublicAccessBlockConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3PublicAccessBlockConfiguration_ignorePublicAcls, &sS3PublicAccessBlockConfiguration_restrictPublicBuckets}}
-var mSecretsManagerSecretConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSecretsManagerSecretConfiguration_kmsKeyId, &sSecretsManagerSecretConfiguration_secretPolicy}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType}}
-var m_SharedViaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SharedViaList_member}}
-var mSnsTopicConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSnsTopicConfiguration_topicPolicy}}
-var mSortCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sSortCriteria_attributeName, &sSortCriteria_orderBy}}
-var mSpan = smithy.SchemaMembers{List: []*smithy.Schema{&sSpan_start, &sSpan_end}}
-var mSqsQueueConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSqsQueueConfiguration_queuePolicy}}
-var mStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sStatusReason_code}}
-var mSubstring = smithy.SchemaMembers{List: []*smithy.Schema{&sSubstring_start, &sSubstring_length}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsList_member}}
-var m_TagsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsMap_key, &s_TagsMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mTrail = smithy.SchemaMembers{List: []*smithy.Schema{&sTrail_cloudTrailArn, &sTrail_regions, &sTrail_allRegions}}
-var m_TrailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrailList_member}}
-var mTrailProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sTrailProperties_cloudTrailArn, &sTrailProperties_regions, &sTrailProperties_allRegions}}
-var m_TrailPropertiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrailPropertiesList_member}}
-var mUnprocessableEntityException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnprocessableEntityException_message}}
-var mUnusedAccessConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sUnusedAccessConfiguration_unusedAccessAge, &sUnusedAccessConfiguration_analysisRule}}
-var mUnusedAccessFindingsStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sUnusedAccessFindingsStatistics_unusedAccessTypeStatistics, &sUnusedAccessFindingsStatistics_topAccounts, &sUnusedAccessFindingsStatistics_totalActiveFindings, &sUnusedAccessFindingsStatistics_totalArchivedFindings, &sUnusedAccessFindingsStatistics_totalResolvedFindings}}
-var mUnusedAccessTypeStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sUnusedAccessTypeStatistics_unusedAccessType, &sUnusedAccessTypeStatistics_total}}
-var m_UnusedAccessTypeStatisticsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UnusedAccessTypeStatisticsList_member}}
-var mUnusedAction = smithy.SchemaMembers{List: []*smithy.Schema{&sUnusedAction_action, &sUnusedAction_lastAccessed}}
-var m_UnusedActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UnusedActionList_member}}
-var mUnusedIamRoleDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sUnusedIamRoleDetails_lastAccessed}}
-var mUnusedIamUserAccessKeyDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sUnusedIamUserAccessKeyDetails_accessKeyId, &sUnusedIamUserAccessKeyDetails_lastAccessed}}
-var mUnusedIamUserPasswordDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sUnusedIamUserPasswordDetails_lastAccessed}}
-var mUnusedPermissionDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sUnusedPermissionDetails_actions, &sUnusedPermissionDetails_serviceNamespace, &sUnusedPermissionDetails_lastAccessed}}
-var mUnusedPermissionsRecommendedStep = smithy.SchemaMembers{List: []*smithy.Schema{&sUnusedPermissionsRecommendedStep_policyUpdatedAt, &sUnusedPermissionsRecommendedStep_recommendedAction, &sUnusedPermissionsRecommendedStep_recommendedPolicy, &sUnusedPermissionsRecommendedStep_existingPolicyId}}
-var mValidatePolicyFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sValidatePolicyFinding_findingDetails, &sValidatePolicyFinding_findingType, &sValidatePolicyFinding_issueCode, &sValidatePolicyFinding_learnMoreLink, &sValidatePolicyFinding_locations}}
-var m_ValidatePolicyFindingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidatePolicyFindingList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var m_ValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValueList_member}}
-var mVpcConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcConfiguration_vpcId}}
-var mApplyArchiveRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sApplyArchiveRuleRequest_analyzerArn, &sApplyArchiveRuleRequest_ruleName, &sApplyArchiveRuleRequest_clientToken}}
-var mCancelPolicyGenerationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelPolicyGenerationRequest_jobId}}
-var mCheckAccessNotGrantedRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckAccessNotGrantedRequest_policyDocument, &sCheckAccessNotGrantedRequest_access, &sCheckAccessNotGrantedRequest_policyType}}
-var mCheckAccessNotGrantedResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckAccessNotGrantedResponse_result, &sCheckAccessNotGrantedResponse_message, &sCheckAccessNotGrantedResponse_reasons}}
-var mCheckNoNewAccessRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckNoNewAccessRequest_newPolicyDocument, &sCheckNoNewAccessRequest_existingPolicyDocument, &sCheckNoNewAccessRequest_policyType}}
-var mCheckNoNewAccessResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckNoNewAccessResponse_result, &sCheckNoNewAccessResponse_message, &sCheckNoNewAccessResponse_reasons}}
-var mCheckNoPublicAccessRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckNoPublicAccessRequest_policyDocument, &sCheckNoPublicAccessRequest_resourceType}}
-var mCheckNoPublicAccessResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckNoPublicAccessResponse_result, &sCheckNoPublicAccessResponse_message, &sCheckNoPublicAccessResponse_reasons}}
-var mCreateAccessPreviewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccessPreviewRequest_analyzerArn, &sCreateAccessPreviewRequest_configurations, &sCreateAccessPreviewRequest_clientToken}}
-var mCreateAccessPreviewResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccessPreviewResponse_id}}
-var mCreateAnalyzerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAnalyzerRequest_analyzerName, &sCreateAnalyzerRequest_type, &sCreateAnalyzerRequest_archiveRules, &sCreateAnalyzerRequest_tags, &sCreateAnalyzerRequest_clientToken, &sCreateAnalyzerRequest_configuration}}
-var mCreateAnalyzerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAnalyzerResponse_arn}}
-var mCreateArchiveRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateArchiveRuleRequest_analyzerName, &sCreateArchiveRuleRequest_ruleName, &sCreateArchiveRuleRequest_filter, &sCreateArchiveRuleRequest_clientToken}}
-var mCreateServiceLinkedAnalyzerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceLinkedAnalyzerRequest_type, &sCreateServiceLinkedAnalyzerRequest_archiveRules, &sCreateServiceLinkedAnalyzerRequest_clientToken, &sCreateServiceLinkedAnalyzerRequest_configuration}}
-var mCreateServiceLinkedAnalyzerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceLinkedAnalyzerResponse_arn}}
-var mDeleteAnalyzerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAnalyzerRequest_analyzerName, &sDeleteAnalyzerRequest_clientToken}}
-var mDeleteArchiveRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteArchiveRuleRequest_analyzerName, &sDeleteArchiveRuleRequest_ruleName, &sDeleteArchiveRuleRequest_clientToken}}
-var mDeleteServiceLinkedAnalyzerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceLinkedAnalyzerRequest_analyzerName, &sDeleteServiceLinkedAnalyzerRequest_clientToken}}
-var mGenerateFindingRecommendationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateFindingRecommendationRequest_analyzerArn, &sGenerateFindingRecommendationRequest_id}}
-var mGetAccessPreviewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccessPreviewRequest_accessPreviewId, &sGetAccessPreviewRequest_analyzerArn}}
-var mGetAccessPreviewResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccessPreviewResponse_accessPreview}}
-var mGetAnalyzedResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAnalyzedResourceRequest_analyzerArn, &sGetAnalyzedResourceRequest_resourceArn}}
-var mGetAnalyzedResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAnalyzedResourceResponse_resource}}
-var mGetAnalyzerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAnalyzerRequest_analyzerName}}
-var mGetAnalyzerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAnalyzerResponse_analyzer}}
-var mGetArchiveRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveRuleRequest_analyzerName, &sGetArchiveRuleRequest_ruleName}}
-var mGetArchiveRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveRuleResponse_archiveRule}}
-var mGetFindingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFindingRequest_analyzerArn, &sGetFindingRequest_id}}
-var mGetFindingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFindingResponse_finding}}
-var mGetFindingRecommendationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFindingRecommendationRequest_analyzerArn, &sGetFindingRecommendationRequest_id, &sGetFindingRecommendationRequest_maxResults, &sGetFindingRecommendationRequest_nextToken}}
-var mGetFindingRecommendationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFindingRecommendationResponse_startedAt, &sGetFindingRecommendationResponse_completedAt, &sGetFindingRecommendationResponse_nextToken, &sGetFindingRecommendationResponse_error, &sGetFindingRecommendationResponse_resourceArn, &sGetFindingRecommendationResponse_recommendedSteps, &sGetFindingRecommendationResponse_recommendationType, &sGetFindingRecommendationResponse_status}}
-var mGetFindingsStatisticsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFindingsStatisticsRequest_analyzerArn}}
-var mGetFindingsStatisticsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFindingsStatisticsResponse_findingsStatistics, &sGetFindingsStatisticsResponse_lastUpdatedAt}}
-var mGetFindingV2Request = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFindingV2Request_analyzerArn, &sGetFindingV2Request_id, &sGetFindingV2Request_maxResults, &sGetFindingV2Request_nextToken}}
-var mGetFindingV2Response = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFindingV2Response_analyzedAt, &sGetFindingV2Response_createdAt, &sGetFindingV2Response_error, &sGetFindingV2Response_id, &sGetFindingV2Response_nextToken, &sGetFindingV2Response_resource, &sGetFindingV2Response_resourceType, &sGetFindingV2Response_resourceOwnerAccount, &sGetFindingV2Response_status, &sGetFindingV2Response_updatedAt, &sGetFindingV2Response_findingDetails, &sGetFindingV2Response_findingType}, Hash: &hGetFindingV2Response}
-var mGetGeneratedPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGeneratedPolicyRequest_jobId, &sGetGeneratedPolicyRequest_includeResourcePlaceholders, &sGetGeneratedPolicyRequest_includeServiceLevelTemplate}}
-var mGetGeneratedPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGeneratedPolicyResponse_jobDetails, &sGetGeneratedPolicyResponse_generatedPolicyResult}}
-var mListAccessPreviewFindingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessPreviewFindingsRequest_accessPreviewId, &sListAccessPreviewFindingsRequest_analyzerArn, &sListAccessPreviewFindingsRequest_filter, &sListAccessPreviewFindingsRequest_nextToken, &sListAccessPreviewFindingsRequest_maxResults}}
-var mListAccessPreviewFindingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessPreviewFindingsResponse_findings, &sListAccessPreviewFindingsResponse_nextToken}}
-var mListAccessPreviewsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessPreviewsRequest_analyzerArn, &sListAccessPreviewsRequest_nextToken, &sListAccessPreviewsRequest_maxResults}}
-var mListAccessPreviewsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessPreviewsResponse_accessPreviews, &sListAccessPreviewsResponse_nextToken}}
-var mListAnalyzedResourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnalyzedResourcesRequest_analyzerArn, &sListAnalyzedResourcesRequest_resourceType, &sListAnalyzedResourcesRequest_nextToken, &sListAnalyzedResourcesRequest_maxResults}}
-var mListAnalyzedResourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnalyzedResourcesResponse_analyzedResources, &sListAnalyzedResourcesResponse_nextToken}}
-var mListAnalyzersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnalyzersRequest_nextToken, &sListAnalyzersRequest_maxResults, &sListAnalyzersRequest_type}}
-var mListAnalyzersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnalyzersResponse_analyzers, &sListAnalyzersResponse_nextToken}}
-var mListArchiveRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListArchiveRulesRequest_analyzerName, &sListArchiveRulesRequest_nextToken, &sListArchiveRulesRequest_maxResults}}
-var mListArchiveRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListArchiveRulesResponse_archiveRules, &sListArchiveRulesResponse_nextToken}}
-var mListFindingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFindingsRequest_analyzerArn, &sListFindingsRequest_filter, &sListFindingsRequest_sort, &sListFindingsRequest_nextToken, &sListFindingsRequest_maxResults}}
-var mListFindingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFindingsResponse_findings, &sListFindingsResponse_nextToken}}
-var mListFindingsV2Request = smithy.SchemaMembers{List: []*smithy.Schema{&sListFindingsV2Request_analyzerArn, &sListFindingsV2Request_filter, &sListFindingsV2Request_maxResults, &sListFindingsV2Request_nextToken, &sListFindingsV2Request_sort}}
-var mListFindingsV2Response = smithy.SchemaMembers{List: []*smithy.Schema{&sListFindingsV2Response_findings, &sListFindingsV2Response_nextToken}}
-var mListPolicyGenerationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPolicyGenerationsRequest_principalArn, &sListPolicyGenerationsRequest_maxResults, &sListPolicyGenerationsRequest_nextToken}}
-var mListPolicyGenerationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPolicyGenerationsResponse_policyGenerations, &sListPolicyGenerationsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mStartPolicyGenerationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartPolicyGenerationRequest_policyGenerationDetails, &sStartPolicyGenerationRequest_cloudTrailDetails, &sStartPolicyGenerationRequest_clientToken}}
-var mStartPolicyGenerationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartPolicyGenerationResponse_jobId}}
-var mStartResourceScanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartResourceScanRequest_analyzerArn, &sStartResourceScanRequest_resourceArn, &sStartResourceScanRequest_resourceOwnerAccount}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateAnalyzerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAnalyzerRequest_analyzerName, &sUpdateAnalyzerRequest_configuration}}
-var mUpdateAnalyzerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAnalyzerResponse_configuration}}
-var mUpdateArchiveRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateArchiveRuleRequest_analyzerName, &sUpdateArchiveRuleRequest_ruleName, &sUpdateArchiveRuleRequest_filter, &sUpdateArchiveRuleRequest_clientToken}}
-var mUpdateFindingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFindingsRequest_analyzerArn, &sUpdateFindingsRequest_status, &sUpdateFindingsRequest_ids, &sUpdateFindingsRequest_resourceArn, &sUpdateFindingsRequest_clientToken}}
-var mValidatePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sValidatePolicyRequest_locale, &sValidatePolicyRequest_maxResults, &sValidatePolicyRequest_nextToken, &sValidatePolicyRequest_policyDocument, &sValidatePolicyRequest_policyType, &sValidatePolicyRequest_validatePolicyResourceType}}
-var mValidatePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sValidatePolicyResponse_findings, &sValidatePolicyResponse_nextToken}}
+var mIXyf = l(&s4UDS, &s1FJq)
+var mrhKV = l(&seVOu)
+var m46Pt = l(&s5hHu)
+var mOGLR = l(&sMUOH, &s8POd, &s9Xv4, &so6Tn, &spwWO, &sj7JB)
+var myeUe = lh(&hyeUe, &suWec, &saad2, &soYzg, &saggF, &sDmhH, &scWOJ, &sl3zt, &sA3Dm, &sEgLG, &sVpBJ, &srMO4, &sjXaf, &slUoK, &sypYy, &sQal6, &skSOI)
+var m6Ag5 = l(&sb9dW)
+var mYfkz = l(&so5tl)
+var mB5xr = l(&sdwfS)
+var mkua0 = l(&sMEGf, &sWQGq, &sIWmZ, &sHMB6, &s99x0)
+var mRLwu = l(&sGnTT)
+var mnYic = l(&swx9w)
+var mL8Iy = l(&sOOtB, &s6Gnr)
+var mlTWH = l(&s3IQv)
+var mm9Ez = l(&shDMX)
+var mI2JG = l(&swZEq)
+var mXGYY = l(&sxBNW, &s8S5G)
+var moyiA = l(&sh6fg)
+var mqaIM = lh(&hqaIM, &sBNPi, &sfoWB, &sUZM2, &s7taM, &sNrGg, &srznw, &s6LQr, &sbUMa, &shQW2, &sUWKT, &sUhrS)
+var mIqi7 = l(&sRBJt)
+var mLW02 = l(&sLoVy, &sVq2B, &s2AlT)
+var m26hQ = l(&sGpo2, &sEGAa)
+var mUKPC = l(&sfgt7)
+var mldy7 = lh(&hldy7, &sLUQe, &sSeDq, &sVPUj, &sLdcC, &sI7aJ, &sMpPu, &syrOf, &sP2nz, &s4poZ, &stRqW, &s3Fqa)
+var mlaav = l(&sNxDW)
+var mRqQG = l(&sWN9d, &suuv1, &s8qwf, &sYwh8)
+var mjdZD = l(&s4KBn, &sHiVr, &syzw1, &smVAW)
+var m2BfR = l(&sIkNc, &s0k5U, &sc12J)
+var mIRZO = l(&sm9kS, &syDru)
+var m50Se = lh(&h50Se, &sLEPC, &sZvVR, &szy2R, &sj8lv, &soAzO, &sSbvb, &srxFK, &sEHL1, &sDHjT, &sSFdR, &s8GR4, &sgLo8, &sdeNb, &s8QNU)
+var m1cY7 = l(&shMC5, &sFbg8)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mmfqL = l(&s94fb, &sd0xL, &ssF5u, &s46Ub)
+var mVyD0 = l(&sODAR)
+var m720j = l(&s3GBD)
+var mtRRl = l(&s291c)
+var mOsa3 = l(&sOrIC, &sOcuj, &sA5Qr)
+var mXwxZ = l(&slkX8)
+var mzkfk = l(&spjHX)
+var m9uq7 = l(&sCLsX)
+var mclRK = l(&sT3lc, &ssgEr, &scy8e, &sQIpb, &sTSOt, &s6k3x)
+var mf1YX = l(&swg45, &stZvj, &sXgyQ, &sfodw)
+var mBBik = l(&suEWP, &s7qdA)
+var mffV4 = lh(&hffV4, &surcx, &sEvle, &sYV7f, &sCthL, &sIq6c, &sSCmN, &sGQDH, &sG4Za, &s0MEm, &sKX0q, &skvpb, &sdYDF, &sk8AK, &sEy78, &shMMx)
+var mjEV4 = l(&shxOA, &s4Zhx, &sb2Bv)
+var mP6lV = l(&sJ7jP, &sYlup)
+var m6KDa = l(&se37p, &svWnp, &syHmJ, &s7hDn, &sie3z, &s7Tor)
+var mZyoO = l(&sdjyK)
+var mZySW = l(&s5V67)
+var mnl8h = l(&sy9T2)
+var mWMA9 = l(&sgW5P)
+var mIKog = l(&sQcMl, &s6Pcz)
+var muT28 = l(&slUDV, &spanD)
+var mjOjJ = l(&s6pn0)
+var mrtI3 = l(&sNzqJ, &sQwea, &sratc)
+var mHZcO = l(&sRt6N)
+var mmmrx = lh(&hmmrx, &sh6Lr, &snQ7k, &syrS9, &sKJw0, &sccTL, &sgt5t, &sXKsY, &sqrob, &sjUnQ, &sRL6l, &ssvg8, &sNWHZ, &s0HwI, &sxj4V, &sYPJg)
+var mCz7j = lh(&hCz7j, &svzc2, &sctsj, &s8TZp, &sM6U8, &s3BZB, &sqFLh, &sXGFN, &sx8bt, &s8cQD, &sFOX9)
+var mE2tB = l(&sK6bi)
+var mt7HQ = l(&s8CO2)
+var mHjnd = l(&sIATv, &s5iCT, &sXUFL)
+var mZpSb = l(&sXNTj, &shXCx)
+var meZQV = l(&sVaSe)
+var mqPEi = l(&sTMZ8, &sDEXi)
+var mUrXK = l(&smX3S)
+var mDpvT = l(&sVMnF)
+var mQp3W = l(&soI6Q, &sWxnH, &sy17E)
+var mNxIg = l(&sKfFb)
+var mDoVP = l(&sSmSe)
+var muczF = lh(&huczF, &skXT6, &sS3gD, &sJIIf, &sXKZc, &skRHy, &syidM, &s6Pzs, &sNXcb, &sXM5E)
+var mRTsN = l(&sjJzc, &s32fH, &sd0Qx, &sLvPm)
+var mbZfV = l(&sjOMA, &sjzCY, &spPsz)
+var mOAa0 = l(&sbNUT, &skSvO)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mYGNY = l(&s0pch)
+var mGwq7 = l(&soPre, &sEj22, &sXsRD, &sDeho, &sqUm3)
+var m8Paw = l(&s4WWd, &sHrfh)
+var mYYyV = l(&s3h6A, &s2oCS)
+var mhomy = l(&sSxIP, &sOJLA, &sBHDc, &s8y6G, &sy2J1)
+var m7IPF = l(&sWWdE)
+var mxfRn = l(&se9dV, &szcGb)
+var mlSLo = l(&sSAOI)
+var mWLgg = l(&sTzzI, &sRSTW)
+var mIypM = l(&sGgZi, &sX3P1)
+var msUYP = l(&suuCp, &sh0ro)
+var mvnSc = l(&sOI8p)
+var mQSf1 = l(&sA3GD, &soecU)
+var mRlGX = l(&sGxEL, &sl96n, &s81bx, &sS2HA)
+var mlOPg = l(&sxjRW)
+var m7NWG = l(&sb06R, &slkXS, &sbHyi, &sBNl5, &s4Stb)
+var mKt9K = l(&sTql8)
+var mak8j = l(&sg6Pk)
+var m6VY2 = l(&sIsjq, &s0pH9, &sPXMK)
+var mfYqW = l(&sH2Yc, &sFAPB)
+var m1SXr = l(&s0RhP)
+var mQYdR = l(&sa790, &s3stN)
+var mdArH = l(&shGA0)
+var mpo6F = l(&sw0Dm, &syGYY)
+var mIVbH = l(&sv7qD)
+var mh6HZ = l(&sqvZo, &snKMI)
+var mhWCo = l(&s9Hui)
+var msANb = l(&skOGL, &sE7wE)
+var mhCBJ = l(&sqllG, &sLOak, &sn9au)
+var mkEbR = l(&snVWb)
+var mKtwb = l(&sn2Pi, &sERor)
+var mpFJG = l(&sHjF0)
+var maf5G = l(&seFsz)
+var msdQy = l(&sUvp0)
+var mCXXr = l(&s6XoO)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var meFQd = l(&s6pZY)
+var mJXTd = l(&sxE8O, &si0o2, &sT9m4)
+var mxM32 = l(&snu4E)
+var m3HwA = l(&sIiVp, &spGAS)
+var m4Gzj = l(&s8xET, &sBbdw, &slbQ3)
+var muaU4 = l(&sPAXT, &sHTwu)
+var mqFxV = l(&svxwJ, &s2l3i)
+var mYpxB = l(&sC65Q)
+var m6Bs1 = l(&skfwp, &s2b80, &s1qCQ, &srbcv)
+var mDebV = l(&sWAOz, &s9rJw)
+var mEu7V = l(&swyRi, &sdsfp)
+var mytVG = l(&sdAfp, &sCqyK)
+var mEaXb = l(&s1Ndg, &swgey)
+var mf57U = l(&solKk, &s8d2X)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug)
+var m5SnE = l(&sJqot)
+var m6Mup = l(&sAN80)
+var mpJbs = l(&s1GCS, &sFaW4)
+var mBSgB = l(&slWbV, &sXksQ)
+var mFFQz = l(&srAvP)
+var m6WvQ = l(&s462T)
+var mGQJb = l(&sS0F5, &s848Z)
+var mZ7sN = l(&sliN7)
+var morst = l(&sDXoN)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mOkKV = l(&sJb8b, &szMF9)
+var mILKi = l(&s0elA, &sxVqY, &s63sw)
+var mnat9 = l(&sGIaR)
+var mx1BT = l(&sZDpk, &s4Y7E, &sDACK)
+var mC0f6 = l(&sKsCc)
+var miLZG = l(&sxeyk)
+var mTv8x = l(&sGWua, &sfvNy)
+var mBGxI = l(&sqHTk, &saTdO, &szGPY, &sFW1W, &sBWQk)
+var mUkvW = l(&sVh0S, &svUU7)
+var msnfN = l(&s0XoC)
+var mP8VU = l(&s6zhY, &sgI4K)
+var mRtjd = l(&sBEN6)
+var mvWhZ = l(&szztU)
+var mq4RO = l(&sbREz, &sEVpQ)
+var mfxKQ = l(&sYbj7)
+var mkVws = l(&sPIjX, &sZzQh, &sGNdv)
+var mCOGj = l(&sS1RF, &scO37, &snlMX, &sWCZU)
+var muGrY = l(&sZgRC, &s9Q9w, &ssDKM, &s36lA, &sd6DG)
+var mDs8J = l(&slfsz)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var moPJX = l(&syWij)
+var mMaPT = l(&sMVMc)
+var mhs9A = l(&snVNE, &srq8m, &sWgSl)
+var mjyjd = l(&sziU3)
+var mgqIy = l(&snumY, &s5Ybt, &sD35I)
+var mSzOP = l(&sGDea, &saazd, &sGAmT)
+var myeep = l(&ssk9l, &snEO0, &s3wMC)
+var mLIBp = l(&s61H3, &sZOAw, &sGxHR)
+var mt8la = l(&sND0V, &s4tJp)
+var m0kj8 = l(&sFD67, &sekZb, &sfA60)
+var mD8dT = l(&s00hh, &ssC9S, &sw8tN)
+var mQyw1 = l(&sNSGc)
+var mIXXX = l(&s7081, &swynm, &sES2Z, &sbU5N, &s4l5Y, &soELe)
+var moQYP = l(&sicwx)
+var m4ztq = l(&smmNl, &siIKp, &sX9Hi, &sxYaW)
+var mJx3u = l(&sqHZa, &sD3dl, &sQh0o, &sGbnL)
+var m543a = l(&sjSRe)
+var mIdTl = l(&svk1V, &sL1D9)
+var mBOH9 = l(&sbcxg, &s48IN, &sbPOK)
+var mo5h8 = l(&sGQuT, &sYshx)
+var mqW41 = l(&s4j0d, &szmTz)
+var mm7mA = l(&s4WS4, &sODHn)
+var mhD24 = l(&swTkt)
+var m4x2N = l(&sSyMu, &s26Rl)
+var moJVS = l(&sxnRM)
+var mKrEj = l(&suymh)
+var mE26D = l(&sFSE5)
+var mv7NV = l(&sM5sw, &syYc2)
+var mcyAQ = l(&sua2Y)
+var mnwO5 = l(&sbPyh, &sLput)
+var mFNYs = l(&s8RUc)
+var mJ6p4 = l(&s0VcU, &sWAsF, &shCkB, &sG96B)
+var mIile = l(&shdQf, &sYeH8, &s82yS, &sSsWO, &sujSP, &sKoQo, &sueOG, &s5fEZ)
+var mmnAN = l(&so7Xh)
+var me41m = l(&sd0de, &svwXC)
+var mpPNo = l(&sQht8, &seyVC, &sGlmw, &sJkmB)
+var m6Pez = lh(&h6Pez, &sb3n7, &sBMyW, &sh3BD, &sn4D3, &syWNq, &s4kVV, &sRDum, &syStM, &sdVQ0, &sS7ms, &sI8BO, &s813s)
+var mysvo = l(&sK1Q5, &sMQHR, &sDFuT)
+var mVLJV = l(&shYSN, &sZLxl)
+var mRqIr = l(&s2InS, &sWvGu, &sewro, &sb38l, &sub2Y)
+var mK7wk = l(&srysm, &sl6xM)
+var meNic = l(&sohTf, &sDTyS, &sMXis)
+var mJF6D = l(&sgnvk, &sH99O)
+var mfy1H = l(&svf1K, &sUPSB, &savHM, &sQj15)
+var mWC70 = l(&sqzRF, &s9kfC)
+var me5ju = l(&seVJM, &sFZR7, &syq0K)
+var m3A30 = l(&s2tdD, &sidOu)
+var mnaJx = l(&s4uBI, &sRjJy, &sRN41)
+var mqFXY = l(&spZ0u, &sYbdy)
+var mBjwR = l(&saI6h, &sd0dq, &sc1JW, &sWfUR, &sIQaE)
+var mNLJD = l(&scsB7, &sSH8Q)
+var mwKtC = l(&shx3J, &sIGiH, &sTiJk, &swg9g, &s29nI)
+var mv0H0 = l(&so3LC, &sfY0d)
+var m67Hn = l(&sSRDr, &sgwEG, &sirIL)
+var mUKhV = l(&sQ9IA, &s4v2y)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mYKIQ = l(&soxw5, &sfvgW, &sQF16)
+var mEvvO = l(&styHL)
+var mrIIM = l(&sk49E, &sD1wL, &szeaL)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mr6mv = l(&sZgoS, &sfvBK)
+var mOSUC = l(&s3VKd)
+var mWf81 = l(&s1hJJ, &scP29, &sELMh, &si7K2)
+var mBY6r = l(&sg5aC, &sN7FT, &stBNe, &s8rY8, &szyAi)
+var m0P5C = l(&sZ8Qq, &syhpm, &svA9p, &s5kO6, &skxlg, &sike4)
+var mhp6H = l(&sPWYh, &sSoTd)
 
-var hAccessPreviewFinding = smithy.MemberHash{Seed: 114, Slots: []uint16{
+var hyeUe = smithy.MemberHash{Seed: 114, Slots: []uint16{
 	10, 6, 0, 5, 0, 11, 0, 0, 16, 13, 8, 3, 14, 7, 9, 0, 0, 15, 0, 2, 0, 0, 4, 0,
 	0, 0, 0, 0, 12, 1, 0, 0,
 }}
-var hAnalyzedResource = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hqaIM = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 7, 6, 0, 11, 0, 3, 0, 0, 1, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
 	4, 0, 0, 0, 0, 5, 10, 8,
 }}
-var hAnalyzerSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hldy7 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 0, 10, 4, 7, 0, 2, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 9,
 	0, 0, 3, 0, 0, 6, 0, 5,
 }}
-var hConfiguration = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var h50Se = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	0, 0, 10, 5, 0, 0, 6, 11, 1, 9, 13, 4, 8, 12, 0, 0, 0, 14, 0, 0, 0, 3, 0, 0,
 	0, 2, 0, 0, 0, 0, 7, 0,
 }}
-var hFinding = smithy.MemberHash{Seed: 113, Slots: []uint16{
+var hffV4 = smithy.MemberHash{Seed: 113, Slots: []uint16{
 	7, 0, 0, 0, 14, 0, 0, 6, 15, 0, 0, 0, 0, 0, 12, 3, 9, 0, 13, 0, 2, 8, 5, 0,
 	4, 11, 0, 10, 0, 0, 0, 1,
 }}
-var hFindingSummary = smithy.MemberHash{Seed: 113, Slots: []uint16{
+var hmmrx = smithy.MemberHash{Seed: 113, Slots: []uint16{
 	7, 0, 0, 0, 14, 0, 0, 6, 15, 0, 0, 0, 0, 0, 12, 3, 9, 0, 13, 0, 2, 8, 5, 0,
 	4, 11, 0, 10, 0, 0, 0, 1,
 }}
-var hFindingSummaryV2 = smithy.MemberHash{Seed: 16, Slots: []uint16{
+var hCz7j = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 2, 0, 0, 8, 9, 0, 0, 3, 0, 0,
 	0, 0, 0, 10, 4, 5, 1, 0,
 }}
-var hInternalAccessDetails = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var huczF = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 2, 0, 0, 4, 0, 6, 8, 0, 0, 0, 7, 1, 0, 0, 0, 0, 3, 0, 0,
 	0, 0, 0, 0, 5, 0, 0, 9,
 }}
-var hGetFindingV2Response = smithy.MemberHash{Seed: 37, Slots: []uint16{
+var h6Pez = smithy.MemberHash{Seed: 37, Slots: []uint16{
 	0, 0, 4, 5, 0, 0, 0, 0, 9, 0, 0, 6, 0, 0, 0, 8, 0, 11, 0, 0, 12, 0, 0, 3,
 	7, 0, 10, 0, 2, 0, 1, 0,
 }}
 
-var sApplyArchiveRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplyArchiveRule, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eApplyArchiveRule})
-var sCancelPolicyGeneration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelPolicyGeneration, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCancelPolicyGeneration})
-var sCheckAccessNotGranted = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckAccessNotGranted, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCheckAccessNotGranted})
-var sCheckNoNewAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckNoNewAccess, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCheckNoNewAccess})
-var sCheckNoPublicAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckNoPublicAccess, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCheckNoPublicAccess})
-var sCreateAccessPreview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPreview, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateAccessPreview})
-var sCreateAnalyzer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAnalyzer, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateAnalyzer})
-var sCreateArchiveRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateArchiveRule, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateArchiveRule})
-var sCreateServiceLinkedAnalyzer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceLinkedAnalyzer, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCreateServiceLinkedAnalyzer})
-var sDeleteAnalyzer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAnalyzer, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAnalyzer})
-var sDeleteArchiveRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteArchiveRule, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteArchiveRule})
-var sDeleteServiceLinkedAnalyzer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceLinkedAnalyzer, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteServiceLinkedAnalyzer})
-var sGenerateFindingRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateFindingRecommendation, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGenerateFindingRecommendation})
-var sGetAccessPreview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessPreview, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetAccessPreview})
-var sGetAnalyzedResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAnalyzedResource, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetAnalyzedResource})
-var sGetAnalyzer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAnalyzer, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetAnalyzer})
-var sGetArchiveRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveRule, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetArchiveRule})
-var sGetFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFinding, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetFinding})
-var sGetFindingRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingRecommendation, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetFindingRecommendation})
-var sGetFindingsStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingsStatistics, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetFindingsStatistics})
-var sGetFindingV2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingV2, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetFindingV2})
-var sGetGeneratedPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGeneratedPolicy, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetGeneratedPolicy})
-var sListAccessPreviewFindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPreviewFindings, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListAccessPreviewFindings})
-var sListAccessPreviews = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPreviews, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListAccessPreviews})
-var sListAnalyzedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnalyzedResources, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListAnalyzedResources})
-var sListAnalyzers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnalyzers, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListAnalyzers})
-var sListArchiveRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchiveRules, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListArchiveRules})
-var sListFindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFindings, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListFindings})
-var sListFindingsV2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFindingsV2, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListFindingsV2})
-var sListPolicyGenerations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyGenerations, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListPolicyGenerations})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartPolicyGeneration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPolicyGeneration, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eStartPolicyGeneration})
-var sStartResourceScan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceScan, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eStartResourceScan})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAnalyzer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAnalyzer, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAnalyzer})
-var sUpdateArchiveRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateArchiveRule, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eUpdateArchiveRule})
-var sUpdateFindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFindings, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFindings})
-var sValidatePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidatePolicy, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eValidatePolicy})
-var s_AccessAnalyzer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessAnalyzer, Type: smithy.ShapeTypeService, Ext: &e_AccessAnalyzer})
-var sAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccess, Members: &mAccess, Type: smithy.ShapeTypeStructure, Ext: &eAccess})
-var sAccess_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &eAccess_actions})
-var sAccess_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourcesList, Members: &m_ResourcesList, Type: smithy.ShapeTypeList, Ext: &eAccess_resources})
-var s_AccessCheckPolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessCheckPolicyDocument, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &e_AccessCheckPolicyDocument})
-var s_AccessCheckPolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessCheckPolicyType, Type: smithy.ShapeTypeString, Ext: &e_AccessCheckPolicyType})
-var s_AccessCheckResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessCheckResourceType, Type: smithy.ShapeTypeString, Ext: &e_AccessCheckResourceType})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccessList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessList, Members: &m_AccessList, Type: smithy.ShapeTypeList, Ext: &e_AccessList})
-var s_AccessList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccess, Members: &mAccess, Type: smithy.ShapeTypeStructure, Ext: &e_AccessList_member})
-var s_AccessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPointArn, Type: smithy.ShapeTypeString, Ext: &e_AccessPointArn})
-var s_AccessPointPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPointPolicy, Type: smithy.ShapeTypeString, Ext: &e_AccessPointPolicy})
-var sAccessPreview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPreview, Members: &mAccessPreview, Type: smithy.ShapeTypeStructure, Ext: &eAccessPreview})
-var sAccessPreview_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_AccessPreviewId, Type: smithy.ShapeTypeString, Ext: &eAccessPreview_id})
-var sAccessPreview_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eAccessPreview_analyzerArn})
-var sAccessPreview_configurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurations", ID: &i_ConfigurationsMap, Members: &m_ConfigurationsMap, Type: smithy.ShapeTypeMap, Ext: &eAccessPreview_configurations})
-var sAccessPreview_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eAccessPreview_createdAt})
-var sAccessPreview_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_AccessPreviewStatus, Type: smithy.ShapeTypeString, Ext: &eAccessPreview_status})
-var sAccessPreview_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &iAccessPreviewStatusReason, Members: &mAccessPreviewStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eAccessPreview_statusReason})
-var sAccessPreviewFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPreviewFinding, Members: &mAccessPreviewFinding, Type: smithy.ShapeTypeStructure, Ext: &eAccessPreviewFinding})
-var sAccessPreviewFinding_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_AccessPreviewFindingId, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewFinding_id})
-var sAccessPreviewFinding_existingFindingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "existingFindingId", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewFinding_existingFindingId})
-var sAccessPreviewFinding_existingFindingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "existingFindingStatus", ID: &i_FindingStatus, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewFinding_existingFindingStatus})
-var sAccessPreviewFinding_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &i_PrincipalMap, Members: &m_PrincipalMap, Type: smithy.ShapeTypeMap, Ext: &eAccessPreviewFinding_principal})
-var sAccessPreviewFinding_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_ActionList, Members: &m_ActionList, Type: smithy.ShapeTypeList, Ext: &eAccessPreviewFinding_action})
-var sAccessPreviewFinding_condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "condition", ID: &i_ConditionKeyMap, Members: &m_ConditionKeyMap, Type: smithy.ShapeTypeMap, Ext: &eAccessPreviewFinding_condition})
-var sAccessPreviewFinding_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewFinding_resource})
-var sAccessPreviewFinding_isPublic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublic", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAccessPreviewFinding_isPublic})
-var sAccessPreviewFinding_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewFinding_resourceType})
-var sAccessPreviewFinding_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eAccessPreviewFinding_createdAt})
-var sAccessPreviewFinding_changeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "changeType", ID: &i_FindingChangeType, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewFinding_changeType})
-var sAccessPreviewFinding_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_FindingStatus, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewFinding_status})
-var sAccessPreviewFinding_resourceOwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewFinding_resourceOwnerAccount})
-var sAccessPreviewFinding_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewFinding_error})
-var sAccessPreviewFinding_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_FindingSourceList, Members: &m_FindingSourceList, Type: smithy.ShapeTypeList, Ext: &eAccessPreviewFinding_sources})
-var sAccessPreviewFinding_resourceControlPolicyRestriction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceControlPolicyRestriction", ID: &i_ResourceControlPolicyRestriction, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewFinding_resourceControlPolicyRestriction})
-var s_AccessPreviewFindingId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPreviewFindingId, Type: smithy.ShapeTypeString, Ext: &e_AccessPreviewFindingId})
-var s_AccessPreviewFindingsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPreviewFindingsList, Members: &m_AccessPreviewFindingsList, Type: smithy.ShapeTypeList, Ext: &e_AccessPreviewFindingsList})
-var s_AccessPreviewFindingsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccessPreviewFinding, Members: &mAccessPreviewFinding, Type: smithy.ShapeTypeStructure, Ext: &e_AccessPreviewFindingsList_member})
-var s_AccessPreviewId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPreviewId, Type: smithy.ShapeTypeString, Ext: &e_AccessPreviewId})
-var s_AccessPreviewsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPreviewsList, Members: &m_AccessPreviewsList, Type: smithy.ShapeTypeList, Ext: &e_AccessPreviewsList})
-var s_AccessPreviewsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccessPreviewSummary, Members: &mAccessPreviewSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AccessPreviewsList_member})
-var s_AccessPreviewStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPreviewStatus, Type: smithy.ShapeTypeString, Ext: &e_AccessPreviewStatus})
-var sAccessPreviewStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPreviewStatusReason, Members: &mAccessPreviewStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eAccessPreviewStatusReason})
-var sAccessPreviewStatusReason_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_AccessPreviewStatusReasonCode, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewStatusReason_code})
-var s_AccessPreviewStatusReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPreviewStatusReasonCode, Type: smithy.ShapeTypeString, Ext: &e_AccessPreviewStatusReasonCode})
-var sAccessPreviewSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPreviewSummary, Members: &mAccessPreviewSummary, Type: smithy.ShapeTypeStructure, Ext: &eAccessPreviewSummary})
-var sAccessPreviewSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_AccessPreviewId, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewSummary_id})
-var sAccessPreviewSummary_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewSummary_analyzerArn})
-var sAccessPreviewSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eAccessPreviewSummary_createdAt})
-var sAccessPreviewSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_AccessPreviewStatus, Type: smithy.ShapeTypeString, Ext: &eAccessPreviewSummary_status})
-var sAccessPreviewSummary_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &iAccessPreviewStatusReason, Members: &mAccessPreviewStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eAccessPreviewSummary_statusReason})
-var s_AccountAggregations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAggregations, Members: &m_AccountAggregations, Type: smithy.ShapeTypeList, Ext: &e_AccountAggregations})
-var s_AccountAggregations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFindingAggregationAccountDetails, Members: &mFindingAggregationAccountDetails, Type: smithy.ShapeTypeStructure, Ext: &e_AccountAggregations_member})
-var s_AccountIdsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountIdsList, Members: &m_AccountIdsList, Type: smithy.ShapeTypeList, Ext: &e_AccountIdsList})
-var s_AccountIdsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_AccountIdsList_member})
-var s_AclCanonicalId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AclCanonicalId, Type: smithy.ShapeTypeString, Ext: &e_AclCanonicalId})
-var sAclGrantee = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAclGrantee, Members: &mAclGrantee, Type: smithy.ShapeTypeUnion, Ext: &eAclGrantee})
-var sAclGrantee_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_AclCanonicalId, Type: smithy.ShapeTypeString, Ext: &eAclGrantee_id})
-var sAclGrantee_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_AclUri, Type: smithy.ShapeTypeString, Ext: &eAclGrantee_uri})
-var s_AclPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AclPermission, Type: smithy.ShapeTypeString, Ext: &e_AclPermission})
-var s_AclUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AclUri, Type: smithy.ShapeTypeString, Ext: &e_AclUri})
-var s_Action = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Action, Type: smithy.ShapeTypeString, Ext: &e_Action})
-var s_ActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionList, Members: &m_ActionList, Type: smithy.ShapeTypeList, Ext: &e_ActionList})
-var s_ActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ActionList_member})
-var s_ActionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &e_ActionsList})
-var s_ActionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Action, Type: smithy.ShapeTypeString, Ext: &e_ActionsList_member})
-var sAnalysisRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalysisRule, Members: &mAnalysisRule, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisRule})
-var sAnalysisRule_exclusions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclusions", ID: &i_AnalysisRuleCriteriaList, Members: &m_AnalysisRuleCriteriaList, Type: smithy.ShapeTypeList, Ext: &eAnalysisRule_exclusions})
-var sAnalysisRuleCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalysisRuleCriteria, Members: &mAnalysisRuleCriteria, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisRuleCriteria})
-var sAnalysisRuleCriteria_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountIdsList, Members: &m_AccountIdsList, Type: smithy.ShapeTypeList, Ext: &eAnalysisRuleCriteria_accountIds})
-var sAnalysisRuleCriteria_resourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTags", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eAnalysisRuleCriteria_resourceTags})
-var s_AnalysisRuleCriteriaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnalysisRuleCriteriaList, Members: &m_AnalysisRuleCriteriaList, Type: smithy.ShapeTypeList, Ext: &e_AnalysisRuleCriteriaList})
-var s_AnalysisRuleCriteriaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAnalysisRuleCriteria, Members: &mAnalysisRuleCriteria, Type: smithy.ShapeTypeStructure, Ext: &e_AnalysisRuleCriteriaList_member})
-var sAnalyzedResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzedResource, Members: &mAnalyzedResource, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzedResource})
-var sAnalyzedResource_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eAnalyzedResource_resourceArn})
-var sAnalyzedResource_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eAnalyzedResource_resourceType})
-var sAnalyzedResource_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eAnalyzedResource_createdAt})
-var sAnalyzedResource_analyzedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eAnalyzedResource_analyzedAt})
-var sAnalyzedResource_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eAnalyzedResource_updatedAt})
-var sAnalyzedResource_isPublic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublic", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAnalyzedResource_isPublic})
-var sAnalyzedResource_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_ActionList, Members: &m_ActionList, Type: smithy.ShapeTypeList, Ext: &eAnalyzedResource_actions})
-var sAnalyzedResource_sharedVia = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharedVia", ID: &i_SharedViaList, Members: &m_SharedViaList, Type: smithy.ShapeTypeList, Ext: &eAnalyzedResource_sharedVia})
-var sAnalyzedResource_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_FindingStatus, Type: smithy.ShapeTypeString, Ext: &eAnalyzedResource_status})
-var sAnalyzedResource_resourceOwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAnalyzedResource_resourceOwnerAccount})
-var sAnalyzedResource_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAnalyzedResource_error})
-var s_AnalyzedResourcesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnalyzedResourcesList, Members: &m_AnalyzedResourcesList, Type: smithy.ShapeTypeList, Ext: &e_AnalyzedResourcesList})
-var s_AnalyzedResourcesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAnalyzedResourceSummary, Members: &mAnalyzedResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AnalyzedResourcesList_member})
-var sAnalyzedResourceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzedResourceSummary, Members: &mAnalyzedResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzedResourceSummary})
-var sAnalyzedResourceSummary_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eAnalyzedResourceSummary_resourceArn})
-var sAnalyzedResourceSummary_resourceOwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAnalyzedResourceSummary_resourceOwnerAccount})
-var sAnalyzedResourceSummary_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eAnalyzedResourceSummary_resourceType})
-var s_AnalyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &e_AnalyzerArn})
-var sAnalyzerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzerConfiguration, Members: &mAnalyzerConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eAnalyzerConfiguration})
-var sAnalyzerConfiguration_unusedAccess = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unusedAccess", ID: &iUnusedAccessConfiguration, Members: &mUnusedAccessConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzerConfiguration_unusedAccess})
-var sAnalyzerConfiguration_internalAccess = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internalAccess", ID: &iInternalAccessConfiguration, Members: &mInternalAccessConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzerConfiguration_internalAccess})
-var s_AnalyzerName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnalyzerName, Type: smithy.ShapeTypeString, Ext: &e_AnalyzerName})
-var s_AnalyzersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnalyzersList, Members: &m_AnalyzersList, Type: smithy.ShapeTypeList, Ext: &e_AnalyzersList})
-var s_AnalyzersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAnalyzerSummary, Members: &mAnalyzerSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AnalyzersList_member})
-var s_AnalyzerStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnalyzerStatus, Type: smithy.ShapeTypeString, Ext: &e_AnalyzerStatus})
-var sAnalyzerSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzerSummary, Members: &mAnalyzerSummary, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzerSummary})
-var sAnalyzerSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eAnalyzerSummary_arn})
-var sAnalyzerSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AnalyzerName, Type: smithy.ShapeTypeString, Ext: &eAnalyzerSummary_name})
-var sAnalyzerSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eAnalyzerSummary_type})
-var sAnalyzerSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eAnalyzerSummary_createdAt})
-var sAnalyzerSummary_lastResourceAnalyzed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastResourceAnalyzed", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAnalyzerSummary_lastResourceAnalyzed})
-var sAnalyzerSummary_lastResourceAnalyzedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastResourceAnalyzedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eAnalyzerSummary_lastResourceAnalyzedAt})
-var sAnalyzerSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eAnalyzerSummary_tags})
-var sAnalyzerSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_AnalyzerStatus, Type: smithy.ShapeTypeString, Ext: &eAnalyzerSummary_status})
-var sAnalyzerSummary_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &iStatusReason, Members: &mStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzerSummary_statusReason})
-var sAnalyzerSummary_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iAnalyzerConfiguration, Members: &mAnalyzerConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eAnalyzerSummary_configuration})
-var sAnalyzerSummary_managedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAnalyzerSummary_managedBy})
-var s_ArchiveRulesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArchiveRulesList, Members: &m_ArchiveRulesList, Type: smithy.ShapeTypeList, Ext: &e_ArchiveRulesList})
-var s_ArchiveRulesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iArchiveRuleSummary, Members: &mArchiveRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ArchiveRulesList_member})
-var sArchiveRuleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveRuleSummary, Members: &mArchiveRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &eArchiveRuleSummary})
-var sArchiveRuleSummary_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eArchiveRuleSummary_ruleName})
-var sArchiveRuleSummary_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_FilterCriteriaMap, Members: &m_FilterCriteriaMap, Type: smithy.ShapeTypeMap, Ext: &eArchiveRuleSummary_filter})
-var sArchiveRuleSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eArchiveRuleSummary_createdAt})
-var sArchiveRuleSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eArchiveRuleSummary_updatedAt})
-var s_CheckAccessNotGrantedResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CheckAccessNotGrantedResult, Type: smithy.ShapeTypeString, Ext: &e_CheckAccessNotGrantedResult})
-var s_CheckNoNewAccessResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CheckNoNewAccessResult, Type: smithy.ShapeTypeString, Ext: &e_CheckNoNewAccessResult})
-var s_CheckNoPublicAccessResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CheckNoPublicAccessResult, Type: smithy.ShapeTypeString, Ext: &e_CheckNoPublicAccessResult})
-var s_CloudTrailArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudTrailArn, Type: smithy.ShapeTypeString, Ext: &e_CloudTrailArn})
-var sCloudTrailDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudTrailDetails, Members: &mCloudTrailDetails, Type: smithy.ShapeTypeStructure, Ext: &eCloudTrailDetails})
-var sCloudTrailDetails_trails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trails", ID: &i_TrailList, Members: &m_TrailList, Type: smithy.ShapeTypeList, Ext: &eCloudTrailDetails_trails})
-var sCloudTrailDetails_accessRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessRole", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCloudTrailDetails_accessRole})
-var sCloudTrailDetails_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eCloudTrailDetails_startTime})
-var sCloudTrailDetails_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eCloudTrailDetails_endTime})
-var sCloudTrailProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudTrailProperties, Members: &mCloudTrailProperties, Type: smithy.ShapeTypeStructure, Ext: &eCloudTrailProperties})
-var sCloudTrailProperties_trailProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trailProperties", ID: &i_TrailPropertiesList, Members: &m_TrailPropertiesList, Type: smithy.ShapeTypeList, Ext: &eCloudTrailProperties_trailProperties})
-var sCloudTrailProperties_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eCloudTrailProperties_startTime})
-var sCloudTrailProperties_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eCloudTrailProperties_endTime})
-var s_ConditionKeyMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConditionKeyMap, Members: &m_ConditionKeyMap, Type: smithy.ShapeTypeMap, Ext: &e_ConditionKeyMap})
-var s_ConditionKeyMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ConditionKeyMap_key})
-var s_ConditionKeyMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ConditionKeyMap_value})
-var sConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfiguration, Members: &mConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eConfiguration})
-var sConfiguration_ebsSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsSnapshot", ID: &iEbsSnapshotConfiguration, Members: &mEbsSnapshotConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_ebsSnapshot})
-var sConfiguration_ecrRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepository", ID: &iEcrRepositoryConfiguration, Members: &mEcrRepositoryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_ecrRepository})
-var sConfiguration_iamRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamRole", ID: &iIamRoleConfiguration, Members: &mIamRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_iamRole})
-var sConfiguration_efsFileSystem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "efsFileSystem", ID: &iEfsFileSystemConfiguration, Members: &mEfsFileSystemConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_efsFileSystem})
-var sConfiguration_kmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKey", ID: &iKmsKeyConfiguration, Members: &mKmsKeyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_kmsKey})
-var sConfiguration_rdsDbClusterSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rdsDbClusterSnapshot", ID: &iRdsDbClusterSnapshotConfiguration, Members: &mRdsDbClusterSnapshotConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_rdsDbClusterSnapshot})
-var sConfiguration_rdsDbSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rdsDbSnapshot", ID: &iRdsDbSnapshotConfiguration, Members: &mRdsDbSnapshotConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_rdsDbSnapshot})
-var sConfiguration_secretsManagerSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretsManagerSecret", ID: &iSecretsManagerSecretConfiguration, Members: &mSecretsManagerSecretConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_secretsManagerSecret})
-var sConfiguration_s3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Bucket", ID: &iS3BucketConfiguration, Members: &mS3BucketConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_s3Bucket})
-var sConfiguration_snsTopic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snsTopic", ID: &iSnsTopicConfiguration, Members: &mSnsTopicConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_snsTopic})
-var sConfiguration_sqsQueue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sqsQueue", ID: &iSqsQueueConfiguration, Members: &mSqsQueueConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_sqsQueue})
-var sConfiguration_s3ExpressDirectoryBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3ExpressDirectoryBucket", ID: &iS3ExpressDirectoryBucketConfiguration, Members: &mS3ExpressDirectoryBucketConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_s3ExpressDirectoryBucket})
-var sConfiguration_dynamodbStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dynamodbStream", ID: &iDynamodbStreamConfiguration, Members: &mDynamodbStreamConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_dynamodbStream})
-var sConfiguration_dynamodbTable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dynamodbTable", ID: &iDynamodbTableConfiguration, Members: &mDynamodbTableConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration_dynamodbTable})
-var s_ConfigurationsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationsMap, Members: &m_ConfigurationsMap, Type: smithy.ShapeTypeMap, Ext: &e_ConfigurationsMap})
-var s_ConfigurationsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ConfigurationsMapKey, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationsMap_key})
-var s_ConfigurationsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iConfiguration, Members: &mConfiguration, Type: smithy.ShapeTypeUnion, Ext: &e_ConfigurationsMap_value})
-var s_ConfigurationsMapKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationsMapKey, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationsMapKey})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sCriterion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCriterion, Members: &mCriterion, Type: smithy.ShapeTypeStructure, Ext: &eCriterion})
-var sCriterion_eq = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eq", ID: &i_ValueList, Members: &m_ValueList, Type: smithy.ShapeTypeList, Ext: &eCriterion_eq})
-var sCriterion_neq = smithy.NewStaticSchema(smithy.StaticSchema{Member: "neq", ID: &i_ValueList, Members: &m_ValueList, Type: smithy.ShapeTypeList, Ext: &eCriterion_neq})
-var sCriterion_contains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contains", ID: &i_ValueList, Members: &m_ValueList, Type: smithy.ShapeTypeList, Ext: &eCriterion_contains})
-var sCriterion_exists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exists", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCriterion_exists})
-var sDynamodbStreamConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDynamodbStreamConfiguration, Members: &mDynamodbStreamConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDynamodbStreamConfiguration})
-var sDynamodbStreamConfiguration_streamPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamPolicy", ID: &i_DynamodbStreamPolicy, Type: smithy.ShapeTypeString, Ext: &eDynamodbStreamConfiguration_streamPolicy})
-var s_DynamodbStreamPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DynamodbStreamPolicy, Type: smithy.ShapeTypeString, Ext: &e_DynamodbStreamPolicy})
-var sDynamodbTableConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDynamodbTableConfiguration, Members: &mDynamodbTableConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDynamodbTableConfiguration})
-var sDynamodbTableConfiguration_tablePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tablePolicy", ID: &i_DynamodbTablePolicy, Type: smithy.ShapeTypeString, Ext: &eDynamodbTableConfiguration_tablePolicy})
-var s_DynamodbTablePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DynamodbTablePolicy, Type: smithy.ShapeTypeString, Ext: &e_DynamodbTablePolicy})
-var s_EbsGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EbsGroup, Type: smithy.ShapeTypeString, Ext: &e_EbsGroup})
-var s_EbsGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EbsGroupList, Members: &m_EbsGroupList, Type: smithy.ShapeTypeList, Ext: &e_EbsGroupList})
-var s_EbsGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EbsGroup, Type: smithy.ShapeTypeString, Ext: &e_EbsGroupList_member})
-var sEbsSnapshotConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEbsSnapshotConfiguration, Members: &mEbsSnapshotConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEbsSnapshotConfiguration})
-var sEbsSnapshotConfiguration_userIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userIds", ID: &i_EbsUserIdList, Members: &m_EbsUserIdList, Type: smithy.ShapeTypeList, Ext: &eEbsSnapshotConfiguration_userIds})
-var sEbsSnapshotConfiguration_groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groups", ID: &i_EbsGroupList, Members: &m_EbsGroupList, Type: smithy.ShapeTypeList, Ext: &eEbsSnapshotConfiguration_groups})
-var sEbsSnapshotConfiguration_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_EbsSnapshotDataEncryptionKeyId, Type: smithy.ShapeTypeString, Ext: &eEbsSnapshotConfiguration_kmsKeyId})
-var s_EbsSnapshotDataEncryptionKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EbsSnapshotDataEncryptionKeyId, Type: smithy.ShapeTypeString, Ext: &e_EbsSnapshotDataEncryptionKeyId})
-var s_EbsUserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EbsUserId, Type: smithy.ShapeTypeString, Ext: &e_EbsUserId})
-var s_EbsUserIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EbsUserIdList, Members: &m_EbsUserIdList, Type: smithy.ShapeTypeList, Ext: &e_EbsUserIdList})
-var s_EbsUserIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EbsUserId, Type: smithy.ShapeTypeString, Ext: &e_EbsUserIdList_member})
-var sEcrRepositoryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEcrRepositoryConfiguration, Members: &mEcrRepositoryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEcrRepositoryConfiguration})
-var sEcrRepositoryConfiguration_repositoryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryPolicy", ID: &i_EcrRepositoryPolicy, Type: smithy.ShapeTypeString, Ext: &eEcrRepositoryConfiguration_repositoryPolicy})
-var s_EcrRepositoryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EcrRepositoryPolicy, Type: smithy.ShapeTypeString, Ext: &e_EcrRepositoryPolicy})
-var sEfsFileSystemConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEfsFileSystemConfiguration, Members: &mEfsFileSystemConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEfsFileSystemConfiguration})
-var sEfsFileSystemConfiguration_fileSystemPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemPolicy", ID: &i_EfsFileSystemPolicy, Type: smithy.ShapeTypeString, Ext: &eEfsFileSystemConfiguration_fileSystemPolicy})
-var s_EfsFileSystemPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EfsFileSystemPolicy, Type: smithy.ShapeTypeString, Ext: &e_EfsFileSystemPolicy})
-var sExternalAccessDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExternalAccessDetails, Members: &mExternalAccessDetails, Type: smithy.ShapeTypeStructure, Ext: &eExternalAccessDetails})
-var sExternalAccessDetails_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_ActionList, Members: &m_ActionList, Type: smithy.ShapeTypeList, Ext: &eExternalAccessDetails_action})
-var sExternalAccessDetails_condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "condition", ID: &i_ConditionKeyMap, Members: &m_ConditionKeyMap, Type: smithy.ShapeTypeMap, Ext: &eExternalAccessDetails_condition})
-var sExternalAccessDetails_isPublic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublic", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eExternalAccessDetails_isPublic})
-var sExternalAccessDetails_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &i_PrincipalMap, Members: &m_PrincipalMap, Type: smithy.ShapeTypeMap, Ext: &eExternalAccessDetails_principal})
-var sExternalAccessDetails_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_FindingSourceList, Members: &m_FindingSourceList, Type: smithy.ShapeTypeList, Ext: &eExternalAccessDetails_sources})
-var sExternalAccessDetails_resourceControlPolicyRestriction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceControlPolicyRestriction", ID: &i_ResourceControlPolicyRestriction, Type: smithy.ShapeTypeString, Ext: &eExternalAccessDetails_resourceControlPolicyRestriction})
-var sExternalAccessFindingsStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExternalAccessFindingsStatistics, Members: &mExternalAccessFindingsStatistics, Type: smithy.ShapeTypeStructure, Ext: &eExternalAccessFindingsStatistics})
-var sExternalAccessFindingsStatistics_resourceTypeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTypeStatistics", ID: &i_ResourceTypeStatisticsMap, Members: &m_ResourceTypeStatisticsMap, Type: smithy.ShapeTypeMap, Ext: &eExternalAccessFindingsStatistics_resourceTypeStatistics})
-var sExternalAccessFindingsStatistics_totalActiveFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalActiveFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eExternalAccessFindingsStatistics_totalActiveFindings})
-var sExternalAccessFindingsStatistics_totalArchivedFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalArchivedFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eExternalAccessFindingsStatistics_totalArchivedFindings})
-var sExternalAccessFindingsStatistics_totalResolvedFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalResolvedFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eExternalAccessFindingsStatistics_totalResolvedFindings})
-var s_FilterCriteriaMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterCriteriaMap, Members: &m_FilterCriteriaMap, Type: smithy.ShapeTypeMap, Ext: &e_FilterCriteriaMap})
-var s_FilterCriteriaMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FilterCriteriaMap_key})
-var s_FilterCriteriaMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iCriterion, Members: &mCriterion, Type: smithy.ShapeTypeStructure, Ext: &e_FilterCriteriaMap_value})
-var sFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinding, Members: &mFinding, Type: smithy.ShapeTypeStructure, Ext: &eFinding})
-var sFinding_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &eFinding_id})
-var sFinding_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &i_PrincipalMap, Members: &m_PrincipalMap, Type: smithy.ShapeTypeMap, Ext: &eFinding_principal})
-var sFinding_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_ActionList, Members: &m_ActionList, Type: smithy.ShapeTypeList, Ext: &eFinding_action})
-var sFinding_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFinding_resource})
-var sFinding_isPublic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublic", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFinding_isPublic})
-var sFinding_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eFinding_resourceType})
-var sFinding_condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "condition", ID: &i_ConditionKeyMap, Members: &m_ConditionKeyMap, Type: smithy.ShapeTypeMap, Ext: &eFinding_condition})
-var sFinding_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eFinding_createdAt})
-var sFinding_analyzedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eFinding_analyzedAt})
-var sFinding_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eFinding_updatedAt})
-var sFinding_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_FindingStatus, Type: smithy.ShapeTypeString, Ext: &eFinding_status})
-var sFinding_resourceOwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFinding_resourceOwnerAccount})
-var sFinding_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFinding_error})
-var sFinding_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_FindingSourceList, Members: &m_FindingSourceList, Type: smithy.ShapeTypeList, Ext: &eFinding_sources})
-var sFinding_resourceControlPolicyRestriction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceControlPolicyRestriction", ID: &i_ResourceControlPolicyRestriction, Type: smithy.ShapeTypeString, Ext: &eFinding_resourceControlPolicyRestriction})
-var sFindingAggregationAccountDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingAggregationAccountDetails, Members: &mFindingAggregationAccountDetails, Type: smithy.ShapeTypeStructure, Ext: &eFindingAggregationAccountDetails})
-var sFindingAggregationAccountDetails_account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "account", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFindingAggregationAccountDetails_account})
-var sFindingAggregationAccountDetails_numberOfActiveFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfActiveFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFindingAggregationAccountDetails_numberOfActiveFindings})
-var sFindingAggregationAccountDetails_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_FindingAggregationAccountDetailsMap, Members: &m_FindingAggregationAccountDetailsMap, Type: smithy.ShapeTypeMap, Ext: &eFindingAggregationAccountDetails_details})
-var s_FindingAggregationAccountDetailsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingAggregationAccountDetailsMap, Members: &m_FindingAggregationAccountDetailsMap, Type: smithy.ShapeTypeMap, Ext: &e_FindingAggregationAccountDetailsMap})
-var s_FindingAggregationAccountDetailsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FindingAggregationAccountDetailsMap_key})
-var s_FindingAggregationAccountDetailsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &e_FindingAggregationAccountDetailsMap_value})
-var s_FindingChangeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingChangeType, Type: smithy.ShapeTypeString, Ext: &e_FindingChangeType})
-var sFindingDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingDetails, Members: &mFindingDetails, Type: smithy.ShapeTypeUnion, Ext: &eFindingDetails})
-var sFindingDetails_internalAccessDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internalAccessDetails", ID: &iInternalAccessDetails, Members: &mInternalAccessDetails, Type: smithy.ShapeTypeStructure, Ext: &eFindingDetails_internalAccessDetails})
-var sFindingDetails_externalAccessDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalAccessDetails", ID: &iExternalAccessDetails, Members: &mExternalAccessDetails, Type: smithy.ShapeTypeStructure, Ext: &eFindingDetails_externalAccessDetails})
-var sFindingDetails_unusedPermissionDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unusedPermissionDetails", ID: &iUnusedPermissionDetails, Members: &mUnusedPermissionDetails, Type: smithy.ShapeTypeStructure, Ext: &eFindingDetails_unusedPermissionDetails})
-var sFindingDetails_unusedIamUserAccessKeyDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unusedIamUserAccessKeyDetails", ID: &iUnusedIamUserAccessKeyDetails, Members: &mUnusedIamUserAccessKeyDetails, Type: smithy.ShapeTypeStructure, Ext: &eFindingDetails_unusedIamUserAccessKeyDetails})
-var sFindingDetails_unusedIamRoleDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unusedIamRoleDetails", ID: &iUnusedIamRoleDetails, Members: &mUnusedIamRoleDetails, Type: smithy.ShapeTypeStructure, Ext: &eFindingDetails_unusedIamRoleDetails})
-var sFindingDetails_unusedIamUserPasswordDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unusedIamUserPasswordDetails", ID: &iUnusedIamUserPasswordDetails, Members: &mUnusedIamUserPasswordDetails, Type: smithy.ShapeTypeStructure, Ext: &eFindingDetails_unusedIamUserPasswordDetails})
-var s_FindingDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingDetailsList, Members: &m_FindingDetailsList, Type: smithy.ShapeTypeList, Ext: &e_FindingDetailsList})
-var s_FindingDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFindingDetails, Members: &mFindingDetails, Type: smithy.ShapeTypeUnion, Ext: &e_FindingDetailsList_member})
-var s_FindingId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &e_FindingId})
-var s_FindingIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingIdList, Members: &m_FindingIdList, Type: smithy.ShapeTypeList, Ext: &e_FindingIdList})
-var s_FindingIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &e_FindingIdList_member})
-var s_FindingsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingsList, Members: &m_FindingsList, Type: smithy.ShapeTypeList, Ext: &e_FindingsList})
-var s_FindingsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFindingSummary, Members: &mFindingSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FindingsList_member})
-var s_FindingsListV2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingsListV2, Members: &m_FindingsListV2, Type: smithy.ShapeTypeList, Ext: &e_FindingsListV2})
-var s_FindingsListV2_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFindingSummaryV2, Members: &mFindingSummaryV2, Type: smithy.ShapeTypeStructure, Ext: &e_FindingsListV2_member})
-var sFindingSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingSource, Members: &mFindingSource, Type: smithy.ShapeTypeStructure, Ext: &eFindingSource})
-var sFindingSource_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_FindingSourceType, Type: smithy.ShapeTypeString, Ext: &eFindingSource_type})
-var sFindingSource_detail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detail", ID: &iFindingSourceDetail, Members: &mFindingSourceDetail, Type: smithy.ShapeTypeStructure, Ext: &eFindingSource_detail})
-var sFindingSourceDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingSourceDetail, Members: &mFindingSourceDetail, Type: smithy.ShapeTypeStructure, Ext: &eFindingSourceDetail})
-var sFindingSourceDetail_accessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFindingSourceDetail_accessPointArn})
-var sFindingSourceDetail_accessPointAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFindingSourceDetail_accessPointAccount})
-var s_FindingSourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingSourceList, Members: &m_FindingSourceList, Type: smithy.ShapeTypeList, Ext: &e_FindingSourceList})
-var s_FindingSourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFindingSource, Members: &mFindingSource, Type: smithy.ShapeTypeStructure, Ext: &e_FindingSourceList_member})
-var s_FindingSourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingSourceType, Type: smithy.ShapeTypeString, Ext: &e_FindingSourceType})
-var sFindingsStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingsStatistics, Members: &mFindingsStatistics, Type: smithy.ShapeTypeUnion, Ext: &eFindingsStatistics})
-var sFindingsStatistics_externalAccessFindingsStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalAccessFindingsStatistics", ID: &iExternalAccessFindingsStatistics, Members: &mExternalAccessFindingsStatistics, Type: smithy.ShapeTypeStructure, Ext: &eFindingsStatistics_externalAccessFindingsStatistics})
-var sFindingsStatistics_internalAccessFindingsStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internalAccessFindingsStatistics", ID: &iInternalAccessFindingsStatistics, Members: &mInternalAccessFindingsStatistics, Type: smithy.ShapeTypeStructure, Ext: &eFindingsStatistics_internalAccessFindingsStatistics})
-var sFindingsStatistics_unusedAccessFindingsStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unusedAccessFindingsStatistics", ID: &iUnusedAccessFindingsStatistics, Members: &mUnusedAccessFindingsStatistics, Type: smithy.ShapeTypeStructure, Ext: &eFindingsStatistics_unusedAccessFindingsStatistics})
-var s_FindingsStatisticsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingsStatisticsList, Members: &m_FindingsStatisticsList, Type: smithy.ShapeTypeList, Ext: &e_FindingsStatisticsList})
-var s_FindingsStatisticsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFindingsStatistics, Members: &mFindingsStatistics, Type: smithy.ShapeTypeUnion, Ext: &e_FindingsStatisticsList_member})
-var s_FindingStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingStatus, Type: smithy.ShapeTypeString, Ext: &e_FindingStatus})
-var s_FindingStatusUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingStatusUpdate, Type: smithy.ShapeTypeString, Ext: &e_FindingStatusUpdate})
-var sFindingSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingSummary, Members: &mFindingSummary, Type: smithy.ShapeTypeStructure, Ext: &eFindingSummary})
-var sFindingSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &eFindingSummary_id})
-var sFindingSummary_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &i_PrincipalMap, Members: &m_PrincipalMap, Type: smithy.ShapeTypeMap, Ext: &eFindingSummary_principal})
-var sFindingSummary_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_ActionList, Members: &m_ActionList, Type: smithy.ShapeTypeList, Ext: &eFindingSummary_action})
-var sFindingSummary_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFindingSummary_resource})
-var sFindingSummary_isPublic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublic", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFindingSummary_isPublic})
-var sFindingSummary_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eFindingSummary_resourceType})
-var sFindingSummary_condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "condition", ID: &i_ConditionKeyMap, Members: &m_ConditionKeyMap, Type: smithy.ShapeTypeMap, Ext: &eFindingSummary_condition})
-var sFindingSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eFindingSummary_createdAt})
-var sFindingSummary_analyzedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eFindingSummary_analyzedAt})
-var sFindingSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eFindingSummary_updatedAt})
-var sFindingSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_FindingStatus, Type: smithy.ShapeTypeString, Ext: &eFindingSummary_status})
-var sFindingSummary_resourceOwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFindingSummary_resourceOwnerAccount})
-var sFindingSummary_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFindingSummary_error})
-var sFindingSummary_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_FindingSourceList, Members: &m_FindingSourceList, Type: smithy.ShapeTypeList, Ext: &eFindingSummary_sources})
-var sFindingSummary_resourceControlPolicyRestriction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceControlPolicyRestriction", ID: &i_ResourceControlPolicyRestriction, Type: smithy.ShapeTypeString, Ext: &eFindingSummary_resourceControlPolicyRestriction})
-var sFindingSummaryV2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingSummaryV2, Members: &mFindingSummaryV2, Type: smithy.ShapeTypeStructure, Ext: &eFindingSummaryV2})
-var sFindingSummaryV2_analyzedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eFindingSummaryV2_analyzedAt})
-var sFindingSummaryV2_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eFindingSummaryV2_createdAt})
-var sFindingSummaryV2_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFindingSummaryV2_error})
-var sFindingSummaryV2_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &eFindingSummaryV2_id})
-var sFindingSummaryV2_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFindingSummaryV2_resource})
-var sFindingSummaryV2_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eFindingSummaryV2_resourceType})
-var sFindingSummaryV2_resourceOwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFindingSummaryV2_resourceOwnerAccount})
-var sFindingSummaryV2_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_FindingStatus, Type: smithy.ShapeTypeString, Ext: &eFindingSummaryV2_status})
-var sFindingSummaryV2_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eFindingSummaryV2_updatedAt})
-var sFindingSummaryV2_findingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingType", ID: &i_FindingType, Type: smithy.ShapeTypeString, Ext: &eFindingSummaryV2_findingType})
-var s_FindingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingType, Type: smithy.ShapeTypeString, Ext: &e_FindingType})
-var sGeneratedPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeneratedPolicy, Members: &mGeneratedPolicy, Type: smithy.ShapeTypeStructure, Ext: &eGeneratedPolicy})
-var sGeneratedPolicy_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGeneratedPolicy_policy})
-var s_GeneratedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeneratedPolicyList, Members: &m_GeneratedPolicyList, Type: smithy.ShapeTypeList, Ext: &e_GeneratedPolicyList})
-var s_GeneratedPolicyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGeneratedPolicy, Members: &mGeneratedPolicy, Type: smithy.ShapeTypeStructure, Ext: &e_GeneratedPolicyList_member})
-var sGeneratedPolicyProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeneratedPolicyProperties, Members: &mGeneratedPolicyProperties, Type: smithy.ShapeTypeStructure, Ext: &eGeneratedPolicyProperties})
-var sGeneratedPolicyProperties_isComplete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isComplete", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGeneratedPolicyProperties_isComplete})
-var sGeneratedPolicyProperties_principalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalArn", ID: &i_PrincipalArn, Type: smithy.ShapeTypeString, Ext: &eGeneratedPolicyProperties_principalArn})
-var sGeneratedPolicyProperties_cloudTrailProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudTrailProperties", ID: &iCloudTrailProperties, Members: &mCloudTrailProperties, Type: smithy.ShapeTypeStructure, Ext: &eGeneratedPolicyProperties_cloudTrailProperties})
-var sGeneratedPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeneratedPolicyResult, Members: &mGeneratedPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &eGeneratedPolicyResult})
-var sGeneratedPolicyResult_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &iGeneratedPolicyProperties, Members: &mGeneratedPolicyProperties, Type: smithy.ShapeTypeStructure, Ext: &eGeneratedPolicyResult_properties})
-var sGeneratedPolicyResult_generatedPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generatedPolicies", ID: &i_GeneratedPolicyList, Members: &m_GeneratedPolicyList, Type: smithy.ShapeTypeList, Ext: &eGeneratedPolicyResult_generatedPolicies})
-var s_GranteePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GranteePrincipal, Type: smithy.ShapeTypeString, Ext: &e_GranteePrincipal})
-var sIamRoleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIamRoleConfiguration, Members: &mIamRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIamRoleConfiguration})
-var sIamRoleConfiguration_trustPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustPolicy", ID: &i_IamTrustPolicy, Type: smithy.ShapeTypeString, Ext: &eIamRoleConfiguration_trustPolicy})
-var s_IamTrustPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamTrustPolicy, Type: smithy.ShapeTypeString, Ext: &e_IamTrustPolicy})
-var sInlineArchiveRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInlineArchiveRule, Members: &mInlineArchiveRule, Type: smithy.ShapeTypeStructure, Ext: &eInlineArchiveRule})
-var sInlineArchiveRule_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eInlineArchiveRule_ruleName})
-var sInlineArchiveRule_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_FilterCriteriaMap, Members: &m_FilterCriteriaMap, Type: smithy.ShapeTypeMap, Ext: &eInlineArchiveRule_filter})
-var s_InlineArchiveRulesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InlineArchiveRulesList, Members: &m_InlineArchiveRulesList, Type: smithy.ShapeTypeList, Ext: &e_InlineArchiveRulesList})
-var s_InlineArchiveRulesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInlineArchiveRule, Members: &mInlineArchiveRule, Type: smithy.ShapeTypeStructure, Ext: &e_InlineArchiveRulesList_member})
-var sInternalAccessAnalysisRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalAccessAnalysisRule, Members: &mInternalAccessAnalysisRule, Type: smithy.ShapeTypeStructure, Ext: &eInternalAccessAnalysisRule})
-var sInternalAccessAnalysisRule_inclusions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inclusions", ID: &i_InternalAccessAnalysisRuleCriteriaList, Members: &m_InternalAccessAnalysisRuleCriteriaList, Type: smithy.ShapeTypeList, Ext: &eInternalAccessAnalysisRule_inclusions})
-var sInternalAccessAnalysisRuleCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalAccessAnalysisRuleCriteria, Members: &mInternalAccessAnalysisRuleCriteria, Type: smithy.ShapeTypeStructure, Ext: &eInternalAccessAnalysisRuleCriteria})
-var sInternalAccessAnalysisRuleCriteria_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountIdsList, Members: &m_AccountIdsList, Type: smithy.ShapeTypeList, Ext: &eInternalAccessAnalysisRuleCriteria_accountIds})
-var sInternalAccessAnalysisRuleCriteria_resourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTypes", ID: &i_ResourceTypeList, Members: &m_ResourceTypeList, Type: smithy.ShapeTypeList, Ext: &eInternalAccessAnalysisRuleCriteria_resourceTypes})
-var sInternalAccessAnalysisRuleCriteria_resourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArns", ID: &i_ResourceArnsList, Members: &m_ResourceArnsList, Type: smithy.ShapeTypeList, Ext: &eInternalAccessAnalysisRuleCriteria_resourceArns})
-var s_InternalAccessAnalysisRuleCriteriaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternalAccessAnalysisRuleCriteriaList, Members: &m_InternalAccessAnalysisRuleCriteriaList, Type: smithy.ShapeTypeList, Ext: &e_InternalAccessAnalysisRuleCriteriaList})
-var s_InternalAccessAnalysisRuleCriteriaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInternalAccessAnalysisRuleCriteria, Members: &mInternalAccessAnalysisRuleCriteria, Type: smithy.ShapeTypeStructure, Ext: &e_InternalAccessAnalysisRuleCriteriaList_member})
-var sInternalAccessConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalAccessConfiguration, Members: &mInternalAccessConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInternalAccessConfiguration})
-var sInternalAccessConfiguration_analysisRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analysisRule", ID: &iInternalAccessAnalysisRule, Members: &mInternalAccessAnalysisRule, Type: smithy.ShapeTypeStructure, Ext: &eInternalAccessConfiguration_analysisRule})
-var sInternalAccessDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalAccessDetails, Members: &mInternalAccessDetails, Type: smithy.ShapeTypeStructure, Ext: &eInternalAccessDetails})
-var sInternalAccessDetails_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_ActionList, Members: &m_ActionList, Type: smithy.ShapeTypeList, Ext: &eInternalAccessDetails_action})
-var sInternalAccessDetails_condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "condition", ID: &i_ConditionKeyMap, Members: &m_ConditionKeyMap, Type: smithy.ShapeTypeMap, Ext: &eInternalAccessDetails_condition})
-var sInternalAccessDetails_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &i_PrincipalMap, Members: &m_PrincipalMap, Type: smithy.ShapeTypeMap, Ext: &eInternalAccessDetails_principal})
-var sInternalAccessDetails_principalOwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalOwnerAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalAccessDetails_principalOwnerAccount})
-var sInternalAccessDetails_accessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessType", ID: &i_InternalAccessType, Type: smithy.ShapeTypeString, Ext: &eInternalAccessDetails_accessType})
-var sInternalAccessDetails_principalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalType", ID: &i_PrincipalType, Type: smithy.ShapeTypeString, Ext: &eInternalAccessDetails_principalType})
-var sInternalAccessDetails_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_FindingSourceList, Members: &m_FindingSourceList, Type: smithy.ShapeTypeList, Ext: &eInternalAccessDetails_sources})
-var sInternalAccessDetails_resourceControlPolicyRestriction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceControlPolicyRestriction", ID: &i_ResourceControlPolicyRestriction, Type: smithy.ShapeTypeString, Ext: &eInternalAccessDetails_resourceControlPolicyRestriction})
-var sInternalAccessDetails_serviceControlPolicyRestriction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceControlPolicyRestriction", ID: &i_ServiceControlPolicyRestriction, Type: smithy.ShapeTypeString, Ext: &eInternalAccessDetails_serviceControlPolicyRestriction})
-var sInternalAccessFindingsStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalAccessFindingsStatistics, Members: &mInternalAccessFindingsStatistics, Type: smithy.ShapeTypeStructure, Ext: &eInternalAccessFindingsStatistics})
-var sInternalAccessFindingsStatistics_resourceTypeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTypeStatistics", ID: &i_InternalAccessResourceTypeStatisticsMap, Members: &m_InternalAccessResourceTypeStatisticsMap, Type: smithy.ShapeTypeMap, Ext: &eInternalAccessFindingsStatistics_resourceTypeStatistics})
-var sInternalAccessFindingsStatistics_totalActiveFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalActiveFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInternalAccessFindingsStatistics_totalActiveFindings})
-var sInternalAccessFindingsStatistics_totalArchivedFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalArchivedFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInternalAccessFindingsStatistics_totalArchivedFindings})
-var sInternalAccessFindingsStatistics_totalResolvedFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalResolvedFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInternalAccessFindingsStatistics_totalResolvedFindings})
-var sInternalAccessResourceTypeDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalAccessResourceTypeDetails, Members: &mInternalAccessResourceTypeDetails, Type: smithy.ShapeTypeStructure, Ext: &eInternalAccessResourceTypeDetails})
-var sInternalAccessResourceTypeDetails_totalActiveFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalActiveFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInternalAccessResourceTypeDetails_totalActiveFindings})
-var sInternalAccessResourceTypeDetails_totalResolvedFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalResolvedFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInternalAccessResourceTypeDetails_totalResolvedFindings})
-var sInternalAccessResourceTypeDetails_totalArchivedFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalArchivedFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInternalAccessResourceTypeDetails_totalArchivedFindings})
-var s_InternalAccessResourceTypeStatisticsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternalAccessResourceTypeStatisticsMap, Members: &m_InternalAccessResourceTypeStatisticsMap, Type: smithy.ShapeTypeMap, Ext: &e_InternalAccessResourceTypeStatisticsMap})
-var s_InternalAccessResourceTypeStatisticsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_InternalAccessResourceTypeStatisticsMap_key})
-var s_InternalAccessResourceTypeStatisticsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iInternalAccessResourceTypeDetails, Members: &mInternalAccessResourceTypeDetails, Type: smithy.ShapeTypeStructure, Ext: &e_InternalAccessResourceTypeStatisticsMap_value})
-var s_InternalAccessType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternalAccessType, Type: smithy.ShapeTypeString, Ext: &e_InternalAccessType})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t44, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var sInternetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInternetConfiguration})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var s_IssueCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IssueCode, Type: smithy.ShapeTypeString, Ext: &e_IssueCode})
-var s_IssuingAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IssuingAccount, Type: smithy.ShapeTypeString, Ext: &e_IssuingAccount})
-var sJobDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobDetails, Members: &mJobDetails, Type: smithy.ShapeTypeStructure, Ext: &eJobDetails})
-var sJobDetails_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eJobDetails_jobId})
-var sJobDetails_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &eJobDetails_status})
-var sJobDetails_startedOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedOn", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eJobDetails_startedOn})
-var sJobDetails_completedOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedOn", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eJobDetails_completedOn})
-var sJobDetails_jobError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobError", ID: &iJobError, Members: &mJobError, Type: smithy.ShapeTypeStructure, Ext: &eJobDetails_jobError})
-var sJobError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobError, Members: &mJobError, Type: smithy.ShapeTypeStructure, Ext: &eJobError})
-var sJobError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_JobErrorCode, Type: smithy.ShapeTypeString, Ext: &eJobError_code})
-var sJobError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobError_message})
-var s_JobErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobErrorCode, Type: smithy.ShapeTypeString, Ext: &e_JobErrorCode})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var s_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &e_JobStatus})
-var s_KmsConstraintsKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsConstraintsKey, Type: smithy.ShapeTypeString, Ext: &e_KmsConstraintsKey})
-var s_KmsConstraintsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsConstraintsMap, Members: &m_KmsConstraintsMap, Type: smithy.ShapeTypeMap, Ext: &e_KmsConstraintsMap})
-var s_KmsConstraintsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_KmsConstraintsKey, Type: smithy.ShapeTypeString, Ext: &e_KmsConstraintsMap_key})
-var s_KmsConstraintsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_KmsConstraintsValue, Type: smithy.ShapeTypeString, Ext: &e_KmsConstraintsMap_value})
-var s_KmsConstraintsValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsConstraintsValue, Type: smithy.ShapeTypeString, Ext: &e_KmsConstraintsValue})
-var sKmsGrantConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsGrantConfiguration, Members: &mKmsGrantConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eKmsGrantConfiguration})
-var sKmsGrantConfiguration_operations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operations", ID: &i_KmsGrantOperationsList, Members: &m_KmsGrantOperationsList, Type: smithy.ShapeTypeList, Ext: &eKmsGrantConfiguration_operations})
-var sKmsGrantConfiguration_granteePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "granteePrincipal", ID: &i_GranteePrincipal, Type: smithy.ShapeTypeString, Ext: &eKmsGrantConfiguration_granteePrincipal})
-var sKmsGrantConfiguration_retiringPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retiringPrincipal", ID: &i_RetiringPrincipal, Type: smithy.ShapeTypeString, Ext: &eKmsGrantConfiguration_retiringPrincipal})
-var sKmsGrantConfiguration_constraints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "constraints", ID: &iKmsGrantConstraints, Members: &mKmsGrantConstraints, Type: smithy.ShapeTypeStructure, Ext: &eKmsGrantConfiguration_constraints})
-var sKmsGrantConfiguration_issuingAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issuingAccount", ID: &i_IssuingAccount, Type: smithy.ShapeTypeString, Ext: &eKmsGrantConfiguration_issuingAccount})
-var s_KmsGrantConfigurationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsGrantConfigurationsList, Members: &m_KmsGrantConfigurationsList, Type: smithy.ShapeTypeList, Ext: &e_KmsGrantConfigurationsList})
-var s_KmsGrantConfigurationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iKmsGrantConfiguration, Members: &mKmsGrantConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_KmsGrantConfigurationsList_member})
-var sKmsGrantConstraints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsGrantConstraints, Members: &mKmsGrantConstraints, Type: smithy.ShapeTypeStructure, Ext: &eKmsGrantConstraints})
-var sKmsGrantConstraints_encryptionContextEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionContextEquals", ID: &i_KmsConstraintsMap, Members: &m_KmsConstraintsMap, Type: smithy.ShapeTypeMap, Ext: &eKmsGrantConstraints_encryptionContextEquals})
-var sKmsGrantConstraints_encryptionContextSubset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionContextSubset", ID: &i_KmsConstraintsMap, Members: &m_KmsConstraintsMap, Type: smithy.ShapeTypeMap, Ext: &eKmsGrantConstraints_encryptionContextSubset})
-var s_KmsGrantOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsGrantOperation, Type: smithy.ShapeTypeString, Ext: &e_KmsGrantOperation})
-var s_KmsGrantOperationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsGrantOperationsList, Members: &m_KmsGrantOperationsList, Type: smithy.ShapeTypeList, Ext: &e_KmsGrantOperationsList})
-var s_KmsGrantOperationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_KmsGrantOperation, Type: smithy.ShapeTypeString, Ext: &e_KmsGrantOperationsList_member})
-var sKmsKeyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsKeyConfiguration, Members: &mKmsKeyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyConfiguration})
-var sKmsKeyConfiguration_keyPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyPolicies", ID: &i_KmsKeyPoliciesMap, Members: &m_KmsKeyPoliciesMap, Type: smithy.ShapeTypeMap, Ext: &eKmsKeyConfiguration_keyPolicies})
-var sKmsKeyConfiguration_grants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grants", ID: &i_KmsGrantConfigurationsList, Members: &m_KmsGrantConfigurationsList, Type: smithy.ShapeTypeList, Ext: &eKmsKeyConfiguration_grants})
-var s_KmsKeyPoliciesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyPoliciesMap, Members: &m_KmsKeyPoliciesMap, Type: smithy.ShapeTypeMap, Ext: &e_KmsKeyPoliciesMap})
-var s_KmsKeyPoliciesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyPoliciesMap_key})
-var s_KmsKeyPoliciesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_KmsKeyPolicy, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyPoliciesMap_value})
-var s_KmsKeyPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyPolicy, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyPolicy})
-var s_LearnMoreLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LearnMoreLink, Type: smithy.ShapeTypeString, Ext: &e_LearnMoreLink})
-var s_Locale = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &e_Locale})
-var sLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocation, Members: &mLocation, Type: smithy.ShapeTypeStructure, Ext: &eLocation})
-var sLocation_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &i_PathElementList, Members: &m_PathElementList, Type: smithy.ShapeTypeList, Ext: &eLocation_path})
-var sLocation_span = smithy.NewStaticSchema(smithy.StaticSchema{Member: "span", ID: &iSpan, Members: &mSpan, Type: smithy.ShapeTypeStructure, Ext: &eLocation_span})
-var s_LocationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationList, Members: &m_LocationList, Type: smithy.ShapeTypeList, Ext: &e_LocationList})
-var s_LocationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLocation, Members: &mLocation, Type: smithy.ShapeTypeStructure, Ext: &e_LocationList_member})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var sNetworkOriginConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkOriginConfiguration, Members: &mNetworkOriginConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eNetworkOriginConfiguration})
-var sNetworkOriginConfiguration_vpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfiguration", ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkOriginConfiguration_vpcConfiguration})
-var sNetworkOriginConfiguration_internetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internetConfiguration", ID: &iInternetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkOriginConfiguration_internetConfiguration})
-var s_OrderBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrderBy, Type: smithy.ShapeTypeString, Ext: &e_OrderBy})
-var sPathElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPathElement, Members: &mPathElement, Type: smithy.ShapeTypeUnion, Ext: &ePathElement})
-var sPathElement_index = smithy.NewStaticSchema(smithy.StaticSchema{Member: "index", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePathElement_index})
-var sPathElement_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePathElement_key})
-var sPathElement_substring = smithy.NewStaticSchema(smithy.StaticSchema{Member: "substring", ID: &iSubstring, Members: &mSubstring, Type: smithy.ShapeTypeStructure, Ext: &ePathElement_substring})
-var sPathElement_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePathElement_value})
-var s_PathElementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PathElementList, Members: &m_PathElementList, Type: smithy.ShapeTypeList, Ext: &e_PathElementList})
-var s_PathElementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPathElement, Members: &mPathElement, Type: smithy.ShapeTypeUnion, Ext: &e_PathElementList_member})
-var s_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &e_PolicyDocument})
-var sPolicyGeneration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyGeneration, Members: &mPolicyGeneration, Type: smithy.ShapeTypeStructure, Ext: &ePolicyGeneration})
-var sPolicyGeneration_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &ePolicyGeneration_jobId})
-var sPolicyGeneration_principalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalArn", ID: &i_PrincipalArn, Type: smithy.ShapeTypeString, Ext: &ePolicyGeneration_principalArn})
-var sPolicyGeneration_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &ePolicyGeneration_status})
-var sPolicyGeneration_startedOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedOn", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &ePolicyGeneration_startedOn})
-var sPolicyGeneration_completedOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedOn", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &ePolicyGeneration_completedOn})
-var sPolicyGenerationDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyGenerationDetails, Members: &mPolicyGenerationDetails, Type: smithy.ShapeTypeStructure, Ext: &ePolicyGenerationDetails})
-var sPolicyGenerationDetails_principalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalArn", ID: &i_PrincipalArn, Type: smithy.ShapeTypeString, Ext: &ePolicyGenerationDetails_principalArn})
-var s_PolicyGenerationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyGenerationList, Members: &m_PolicyGenerationList, Type: smithy.ShapeTypeList, Ext: &e_PolicyGenerationList})
-var s_PolicyGenerationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyGeneration, Members: &mPolicyGeneration, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyGenerationList_member})
-var s_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &e_PolicyName})
-var s_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyType, Type: smithy.ShapeTypeString, Ext: &e_PolicyType})
-var sPosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPosition, Members: &mPosition, Type: smithy.ShapeTypeStructure, Ext: &ePosition})
-var sPosition_line = smithy.NewStaticSchema(smithy.StaticSchema{Member: "line", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePosition_line})
-var sPosition_column = smithy.NewStaticSchema(smithy.StaticSchema{Member: "column", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePosition_column})
-var sPosition_offset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offset", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePosition_offset})
-var s_PrincipalArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrincipalArn, Type: smithy.ShapeTypeString, Ext: &e_PrincipalArn})
-var s_PrincipalMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrincipalMap, Members: &m_PrincipalMap, Type: smithy.ShapeTypeMap, Ext: &e_PrincipalMap})
-var s_PrincipalMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PrincipalMap_key})
-var s_PrincipalMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PrincipalMap_value})
-var s_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrincipalType, Type: smithy.ShapeTypeString, Ext: &e_PrincipalType})
-var s_RdsDbClusterSnapshotAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDbClusterSnapshotAccountId, Type: smithy.ShapeTypeString, Ext: &e_RdsDbClusterSnapshotAccountId})
-var s_RdsDbClusterSnapshotAccountIdsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDbClusterSnapshotAccountIdsList, Members: &m_RdsDbClusterSnapshotAccountIdsList, Type: smithy.ShapeTypeList, Ext: &e_RdsDbClusterSnapshotAccountIdsList})
-var s_RdsDbClusterSnapshotAccountIdsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RdsDbClusterSnapshotAccountId, Type: smithy.ShapeTypeString, Ext: &e_RdsDbClusterSnapshotAccountIdsList_member})
-var s_RdsDbClusterSnapshotAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDbClusterSnapshotAttributeName, Type: smithy.ShapeTypeString, Ext: &e_RdsDbClusterSnapshotAttributeName})
-var s_RdsDbClusterSnapshotAttributesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDbClusterSnapshotAttributesMap, Members: &m_RdsDbClusterSnapshotAttributesMap, Type: smithy.ShapeTypeMap, Ext: &e_RdsDbClusterSnapshotAttributesMap})
-var s_RdsDbClusterSnapshotAttributesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_RdsDbClusterSnapshotAttributeName, Type: smithy.ShapeTypeString, Ext: &e_RdsDbClusterSnapshotAttributesMap_key})
-var s_RdsDbClusterSnapshotAttributesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iRdsDbClusterSnapshotAttributeValue, Members: &mRdsDbClusterSnapshotAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &e_RdsDbClusterSnapshotAttributesMap_value})
-var sRdsDbClusterSnapshotAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsDbClusterSnapshotAttributeValue, Members: &mRdsDbClusterSnapshotAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eRdsDbClusterSnapshotAttributeValue})
-var sRdsDbClusterSnapshotAttributeValue_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_RdsDbClusterSnapshotAccountIdsList, Members: &m_RdsDbClusterSnapshotAccountIdsList, Type: smithy.ShapeTypeList, Ext: &eRdsDbClusterSnapshotAttributeValue_accountIds})
-var sRdsDbClusterSnapshotConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsDbClusterSnapshotConfiguration, Members: &mRdsDbClusterSnapshotConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbClusterSnapshotConfiguration})
-var sRdsDbClusterSnapshotConfiguration_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_RdsDbClusterSnapshotAttributesMap, Members: &m_RdsDbClusterSnapshotAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eRdsDbClusterSnapshotConfiguration_attributes})
-var sRdsDbClusterSnapshotConfiguration_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_RdsDbClusterSnapshotKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eRdsDbClusterSnapshotConfiguration_kmsKeyId})
-var s_RdsDbClusterSnapshotKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDbClusterSnapshotKmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_RdsDbClusterSnapshotKmsKeyId})
-var s_RdsDbSnapshotAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDbSnapshotAccountId, Type: smithy.ShapeTypeString, Ext: &e_RdsDbSnapshotAccountId})
-var s_RdsDbSnapshotAccountIdsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDbSnapshotAccountIdsList, Members: &m_RdsDbSnapshotAccountIdsList, Type: smithy.ShapeTypeList, Ext: &e_RdsDbSnapshotAccountIdsList})
-var s_RdsDbSnapshotAccountIdsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RdsDbSnapshotAccountId, Type: smithy.ShapeTypeString, Ext: &e_RdsDbSnapshotAccountIdsList_member})
-var s_RdsDbSnapshotAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDbSnapshotAttributeName, Type: smithy.ShapeTypeString, Ext: &e_RdsDbSnapshotAttributeName})
-var s_RdsDbSnapshotAttributesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDbSnapshotAttributesMap, Members: &m_RdsDbSnapshotAttributesMap, Type: smithy.ShapeTypeMap, Ext: &e_RdsDbSnapshotAttributesMap})
-var s_RdsDbSnapshotAttributesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_RdsDbSnapshotAttributeName, Type: smithy.ShapeTypeString, Ext: &e_RdsDbSnapshotAttributesMap_key})
-var s_RdsDbSnapshotAttributesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iRdsDbSnapshotAttributeValue, Members: &mRdsDbSnapshotAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &e_RdsDbSnapshotAttributesMap_value})
-var sRdsDbSnapshotAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsDbSnapshotAttributeValue, Members: &mRdsDbSnapshotAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eRdsDbSnapshotAttributeValue})
-var sRdsDbSnapshotAttributeValue_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_RdsDbSnapshotAccountIdsList, Members: &m_RdsDbSnapshotAccountIdsList, Type: smithy.ShapeTypeList, Ext: &eRdsDbSnapshotAttributeValue_accountIds})
-var sRdsDbSnapshotConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsDbSnapshotConfiguration, Members: &mRdsDbSnapshotConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbSnapshotConfiguration})
-var sRdsDbSnapshotConfiguration_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_RdsDbSnapshotAttributesMap, Members: &m_RdsDbSnapshotAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eRdsDbSnapshotConfiguration_attributes})
-var sRdsDbSnapshotConfiguration_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_RdsDbSnapshotKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eRdsDbSnapshotConfiguration_kmsKeyId})
-var s_RdsDbSnapshotKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDbSnapshotKmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_RdsDbSnapshotKmsKeyId})
-var s_ReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReasonCode, Type: smithy.ShapeTypeString, Ext: &e_ReasonCode})
-var sReasonSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReasonSummary, Members: &mReasonSummary, Type: smithy.ShapeTypeStructure, Ext: &eReasonSummary})
-var sReasonSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReasonSummary_description})
-var sReasonSummary_statementIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statementIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eReasonSummary_statementIndex})
-var sReasonSummary_statementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statementId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReasonSummary_statementId})
-var s_ReasonSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReasonSummaryList, Members: &m_ReasonSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ReasonSummaryList})
-var s_ReasonSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReasonSummary, Members: &mReasonSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ReasonSummaryList_member})
-var sRecommendationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationError, Members: &mRecommendationError, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationError})
-var sRecommendationError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendationError_code})
-var sRecommendationError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendationError_message})
-var s_RecommendationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationType, Type: smithy.ShapeTypeString, Ext: &e_RecommendationType})
-var s_RecommendedRemediationAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendedRemediationAction, Type: smithy.ShapeTypeString, Ext: &e_RecommendedRemediationAction})
-var sRecommendedStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendedStep, Members: &mRecommendedStep, Type: smithy.ShapeTypeUnion, Ext: &eRecommendedStep})
-var sRecommendedStep_unusedPermissionsRecommendedStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unusedPermissionsRecommendedStep", ID: &iUnusedPermissionsRecommendedStep, Members: &mUnusedPermissionsRecommendedStep, Type: smithy.ShapeTypeStructure, Ext: &eRecommendedStep_unusedPermissionsRecommendedStep})
-var s_RecommendedStepList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendedStepList, Members: &m_RecommendedStepList, Type: smithy.ShapeTypeList, Ext: &e_RecommendedStepList})
-var s_RecommendedStepList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendedStep, Members: &mRecommendedStep, Type: smithy.ShapeTypeUnion, Ext: &e_RecommendedStepList_member})
-var s_RegionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &e_RegionList})
-var s_RegionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RegionList_member})
-var s_Resource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Resource, Type: smithy.ShapeTypeString, Ext: &e_Resource})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var s_ResourceArnsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArnsList, Members: &m_ResourceArnsList, Type: smithy.ShapeTypeList, Ext: &e_ResourceArnsList})
-var s_ResourceArnsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ResourceArnsList_member})
-var s_ResourceControlPolicyRestriction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceControlPolicyRestriction, Type: smithy.ShapeTypeString, Ext: &e_ResourceControlPolicyRestriction})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_ResourcesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcesList, Members: &m_ResourcesList, Type: smithy.ShapeTypeList, Ext: &e_ResourcesList})
-var s_ResourcesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Resource, Type: smithy.ShapeTypeString, Ext: &e_ResourcesList_member})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var sResourceTypeDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTypeDetails, Members: &mResourceTypeDetails, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeDetails})
-var sResourceTypeDetails_totalActivePublic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalActivePublic", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceTypeDetails_totalActivePublic})
-var sResourceTypeDetails_totalActiveCrossAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalActiveCrossAccount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceTypeDetails_totalActiveCrossAccount})
-var sResourceTypeDetails_totalActiveErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalActiveErrors", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceTypeDetails_totalActiveErrors})
-var s_ResourceTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTypeList, Members: &m_ResourceTypeList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTypeList})
-var s_ResourceTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceTypeList_member})
-var s_ResourceTypeStatisticsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTypeStatisticsMap, Members: &m_ResourceTypeStatisticsMap, Type: smithy.ShapeTypeMap, Ext: &e_ResourceTypeStatisticsMap})
-var s_ResourceTypeStatisticsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceTypeStatisticsMap_key})
-var s_ResourceTypeStatisticsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iResourceTypeDetails, Members: &mResourceTypeDetails, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceTypeStatisticsMap_value})
-var s_RetiringPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetiringPrincipal, Type: smithy.ShapeTypeString, Ext: &e_RetiringPrincipal})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sS3AccessPointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3AccessPointConfiguration, Members: &mS3AccessPointConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3AccessPointConfiguration})
-var sS3AccessPointConfiguration_accessPointPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointPolicy", ID: &i_AccessPointPolicy, Type: smithy.ShapeTypeString, Ext: &eS3AccessPointConfiguration_accessPointPolicy})
-var sS3AccessPointConfiguration_publicAccessBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publicAccessBlock", ID: &iS3PublicAccessBlockConfiguration, Members: &mS3PublicAccessBlockConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3AccessPointConfiguration_publicAccessBlock})
-var sS3AccessPointConfiguration_networkOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkOrigin", ID: &iNetworkOriginConfiguration, Members: &mNetworkOriginConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eS3AccessPointConfiguration_networkOrigin})
-var s_S3AccessPointConfigurationsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3AccessPointConfigurationsMap, Members: &m_S3AccessPointConfigurationsMap, Type: smithy.ShapeTypeMap, Ext: &e_S3AccessPointConfigurationsMap})
-var s_S3AccessPointConfigurationsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AccessPointArn, Type: smithy.ShapeTypeString, Ext: &e_S3AccessPointConfigurationsMap_key})
-var s_S3AccessPointConfigurationsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iS3AccessPointConfiguration, Members: &mS3AccessPointConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_S3AccessPointConfigurationsMap_value})
-var sS3BucketAclGrantConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3BucketAclGrantConfiguration, Members: &mS3BucketAclGrantConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketAclGrantConfiguration})
-var sS3BucketAclGrantConfiguration_permission = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permission", ID: &i_AclPermission, Type: smithy.ShapeTypeString, Ext: &eS3BucketAclGrantConfiguration_permission})
-var sS3BucketAclGrantConfiguration_grantee = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grantee", ID: &iAclGrantee, Members: &mAclGrantee, Type: smithy.ShapeTypeUnion, Ext: &eS3BucketAclGrantConfiguration_grantee})
-var s_S3BucketAclGrantConfigurationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketAclGrantConfigurationsList, Members: &m_S3BucketAclGrantConfigurationsList, Type: smithy.ShapeTypeList, Ext: &e_S3BucketAclGrantConfigurationsList})
-var s_S3BucketAclGrantConfigurationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iS3BucketAclGrantConfiguration, Members: &mS3BucketAclGrantConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_S3BucketAclGrantConfigurationsList_member})
-var sS3BucketConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3BucketConfiguration, Members: &mS3BucketConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketConfiguration})
-var sS3BucketConfiguration_bucketPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketPolicy", ID: &i_S3BucketPolicy, Type: smithy.ShapeTypeString, Ext: &eS3BucketConfiguration_bucketPolicy})
-var sS3BucketConfiguration_bucketAclGrants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketAclGrants", ID: &i_S3BucketAclGrantConfigurationsList, Members: &m_S3BucketAclGrantConfigurationsList, Type: smithy.ShapeTypeList, Ext: &eS3BucketConfiguration_bucketAclGrants})
-var sS3BucketConfiguration_bucketPublicAccessBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketPublicAccessBlock", ID: &iS3PublicAccessBlockConfiguration, Members: &mS3PublicAccessBlockConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketConfiguration_bucketPublicAccessBlock})
-var sS3BucketConfiguration_accessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPoints", ID: &i_S3AccessPointConfigurationsMap, Members: &m_S3AccessPointConfigurationsMap, Type: smithy.ShapeTypeMap, Ext: &eS3BucketConfiguration_accessPoints})
-var s_S3BucketPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketPolicy, Type: smithy.ShapeTypeString, Ext: &e_S3BucketPolicy})
-var s_S3ExpressDirectoryAccessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3ExpressDirectoryAccessPointArn, Type: smithy.ShapeTypeString, Ext: &e_S3ExpressDirectoryAccessPointArn})
-var sS3ExpressDirectoryAccessPointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3ExpressDirectoryAccessPointConfiguration, Members: &mS3ExpressDirectoryAccessPointConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3ExpressDirectoryAccessPointConfiguration})
-var sS3ExpressDirectoryAccessPointConfiguration_accessPointPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointPolicy", ID: &i_AccessPointPolicy, Type: smithy.ShapeTypeString, Ext: &eS3ExpressDirectoryAccessPointConfiguration_accessPointPolicy})
-var sS3ExpressDirectoryAccessPointConfiguration_networkOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkOrigin", ID: &iNetworkOriginConfiguration, Members: &mNetworkOriginConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eS3ExpressDirectoryAccessPointConfiguration_networkOrigin})
-var s_S3ExpressDirectoryAccessPointConfigurationsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3ExpressDirectoryAccessPointConfigurationsMap, Members: &m_S3ExpressDirectoryAccessPointConfigurationsMap, Type: smithy.ShapeTypeMap, Ext: &e_S3ExpressDirectoryAccessPointConfigurationsMap})
-var s_S3ExpressDirectoryAccessPointConfigurationsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_S3ExpressDirectoryAccessPointArn, Type: smithy.ShapeTypeString, Ext: &e_S3ExpressDirectoryAccessPointConfigurationsMap_key})
-var s_S3ExpressDirectoryAccessPointConfigurationsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iS3ExpressDirectoryAccessPointConfiguration, Members: &mS3ExpressDirectoryAccessPointConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_S3ExpressDirectoryAccessPointConfigurationsMap_value})
-var sS3ExpressDirectoryBucketConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3ExpressDirectoryBucketConfiguration, Members: &mS3ExpressDirectoryBucketConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3ExpressDirectoryBucketConfiguration})
-var sS3ExpressDirectoryBucketConfiguration_bucketPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketPolicy", ID: &i_S3ExpressDirectoryBucketPolicy, Type: smithy.ShapeTypeString, Ext: &eS3ExpressDirectoryBucketConfiguration_bucketPolicy})
-var sS3ExpressDirectoryBucketConfiguration_accessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPoints", ID: &i_S3ExpressDirectoryAccessPointConfigurationsMap, Members: &m_S3ExpressDirectoryAccessPointConfigurationsMap, Type: smithy.ShapeTypeMap, Ext: &eS3ExpressDirectoryBucketConfiguration_accessPoints})
-var s_S3ExpressDirectoryBucketPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3ExpressDirectoryBucketPolicy, Type: smithy.ShapeTypeString, Ext: &e_S3ExpressDirectoryBucketPolicy})
-var sS3PublicAccessBlockConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3PublicAccessBlockConfiguration, Members: &mS3PublicAccessBlockConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3PublicAccessBlockConfiguration})
-var sS3PublicAccessBlockConfiguration_ignorePublicAcls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ignorePublicAcls", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eS3PublicAccessBlockConfiguration_ignorePublicAcls})
-var sS3PublicAccessBlockConfiguration_restrictPublicBuckets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restrictPublicBuckets", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eS3PublicAccessBlockConfiguration_restrictPublicBuckets})
-var sSecretsManagerSecretConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecretsManagerSecretConfiguration, Members: &mSecretsManagerSecretConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSecretsManagerSecretConfiguration})
-var sSecretsManagerSecretConfiguration_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_SecretsManagerSecretKmsId, Type: smithy.ShapeTypeString, Ext: &eSecretsManagerSecretConfiguration_kmsKeyId})
-var sSecretsManagerSecretConfiguration_secretPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretPolicy", ID: &i_SecretsManagerSecretPolicy, Type: smithy.ShapeTypeString, Ext: &eSecretsManagerSecretConfiguration_secretPolicy})
-var s_SecretsManagerSecretKmsId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretsManagerSecretKmsId, Type: smithy.ShapeTypeString, Ext: &e_SecretsManagerSecretKmsId})
-var s_SecretsManagerSecretPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretsManagerSecretPolicy, Type: smithy.ShapeTypeString, Ext: &e_SecretsManagerSecretPolicy})
-var s_ServiceControlPolicyRestriction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceControlPolicyRestriction, Type: smithy.ShapeTypeString, Ext: &e_ServiceControlPolicyRestriction})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var s_SharedViaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SharedViaList, Members: &m_SharedViaList, Type: smithy.ShapeTypeList, Ext: &e_SharedViaList})
-var s_SharedViaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SharedViaList_member})
-var sSnsTopicConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnsTopicConfiguration, Members: &mSnsTopicConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnsTopicConfiguration})
-var sSnsTopicConfiguration_topicPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topicPolicy", ID: &i_SnsTopicPolicy, Type: smithy.ShapeTypeString, Ext: &eSnsTopicConfiguration_topicPolicy})
-var s_SnsTopicPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnsTopicPolicy, Type: smithy.ShapeTypeString, Ext: &e_SnsTopicPolicy})
-var sSortCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortCriteria, Members: &mSortCriteria, Type: smithy.ShapeTypeStructure, Ext: &eSortCriteria})
-var sSortCriteria_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSortCriteria_attributeName})
-var sSortCriteria_orderBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "orderBy", ID: &i_OrderBy, Type: smithy.ShapeTypeString, Ext: &eSortCriteria_orderBy})
-var sSpan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpan, Members: &mSpan, Type: smithy.ShapeTypeStructure, Ext: &eSpan})
-var sSpan_start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "start", ID: &iPosition, Members: &mPosition, Type: smithy.ShapeTypeStructure, Ext: &eSpan_start})
-var sSpan_end = smithy.NewStaticSchema(smithy.StaticSchema{Member: "end", ID: &iPosition, Members: &mPosition, Type: smithy.ShapeTypeStructure, Ext: &eSpan_end})
-var sSqsQueueConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSqsQueueConfiguration, Members: &mSqsQueueConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSqsQueueConfiguration})
-var sSqsQueueConfiguration_queuePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuePolicy", ID: &i_SqsQueuePolicy, Type: smithy.ShapeTypeString, Ext: &eSqsQueueConfiguration_queuePolicy})
-var s_SqsQueuePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqsQueuePolicy, Type: smithy.ShapeTypeString, Ext: &e_SqsQueuePolicy})
-var s_Status = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &e_Status})
-var sStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatusReason, Members: &mStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eStatusReason})
-var sStatusReason_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ReasonCode, Type: smithy.ShapeTypeString, Ext: &eStatusReason_code})
-var sSubstring = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubstring, Members: &mSubstring, Type: smithy.ShapeTypeStructure, Ext: &eSubstring})
-var sSubstring_start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "start", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSubstring_start})
-var sSubstring_length = smithy.NewStaticSchema(smithy.StaticSchema{Member: "length", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSubstring_length})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &e_TagsList})
-var s_TagsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &e_TagsList_member})
-var s_TagsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &e_TagsMap})
-var s_TagsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_key})
-var s_TagsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_value})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t44, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Traits: &t49, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var sTrail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrail, Members: &mTrail, Type: smithy.ShapeTypeStructure, Ext: &eTrail})
-var sTrail_cloudTrailArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudTrailArn", ID: &i_CloudTrailArn, Type: smithy.ShapeTypeString, Ext: &eTrail_cloudTrailArn})
-var sTrail_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eTrail_regions})
-var sTrail_allRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allRegions", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrail_allRegions})
-var s_TrailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrailList, Members: &m_TrailList, Type: smithy.ShapeTypeList, Ext: &e_TrailList})
-var s_TrailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrail, Members: &mTrail, Type: smithy.ShapeTypeStructure, Ext: &e_TrailList_member})
-var sTrailProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrailProperties, Members: &mTrailProperties, Type: smithy.ShapeTypeStructure, Ext: &eTrailProperties})
-var sTrailProperties_cloudTrailArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudTrailArn", ID: &i_CloudTrailArn, Type: smithy.ShapeTypeString, Ext: &eTrailProperties_cloudTrailArn})
-var sTrailProperties_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eTrailProperties_regions})
-var sTrailProperties_allRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allRegions", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrailProperties_allRegions})
-var s_TrailPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrailPropertiesList, Members: &m_TrailPropertiesList, Type: smithy.ShapeTypeList, Ext: &e_TrailPropertiesList})
-var s_TrailPropertiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrailProperties, Members: &mTrailProperties, Type: smithy.ShapeTypeStructure, Ext: &e_TrailPropertiesList_member})
-var s_Type = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &e_Type})
-var sUnprocessableEntityException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnprocessableEntityException, Members: &mUnprocessableEntityException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eUnprocessableEntityException})
-var sUnprocessableEntityException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnprocessableEntityException_message})
-var sUnusedAccessConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnusedAccessConfiguration, Members: &mUnusedAccessConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUnusedAccessConfiguration})
-var sUnusedAccessConfiguration_unusedAccessAge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unusedAccessAge", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUnusedAccessConfiguration_unusedAccessAge})
-var sUnusedAccessConfiguration_analysisRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analysisRule", ID: &iAnalysisRule, Members: &mAnalysisRule, Type: smithy.ShapeTypeStructure, Ext: &eUnusedAccessConfiguration_analysisRule})
-var sUnusedAccessFindingsStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnusedAccessFindingsStatistics, Members: &mUnusedAccessFindingsStatistics, Type: smithy.ShapeTypeStructure, Ext: &eUnusedAccessFindingsStatistics})
-var sUnusedAccessFindingsStatistics_unusedAccessTypeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unusedAccessTypeStatistics", ID: &i_UnusedAccessTypeStatisticsList, Members: &m_UnusedAccessTypeStatisticsList, Type: smithy.ShapeTypeList, Ext: &eUnusedAccessFindingsStatistics_unusedAccessTypeStatistics})
-var sUnusedAccessFindingsStatistics_topAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topAccounts", ID: &i_AccountAggregations, Members: &m_AccountAggregations, Type: smithy.ShapeTypeList, Ext: &eUnusedAccessFindingsStatistics_topAccounts})
-var sUnusedAccessFindingsStatistics_totalActiveFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalActiveFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUnusedAccessFindingsStatistics_totalActiveFindings})
-var sUnusedAccessFindingsStatistics_totalArchivedFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalArchivedFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUnusedAccessFindingsStatistics_totalArchivedFindings})
-var sUnusedAccessFindingsStatistics_totalResolvedFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalResolvedFindings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUnusedAccessFindingsStatistics_totalResolvedFindings})
-var sUnusedAccessTypeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnusedAccessTypeStatistics, Members: &mUnusedAccessTypeStatistics, Type: smithy.ShapeTypeStructure, Ext: &eUnusedAccessTypeStatistics})
-var sUnusedAccessTypeStatistics_unusedAccessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unusedAccessType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnusedAccessTypeStatistics_unusedAccessType})
-var sUnusedAccessTypeStatistics_total = smithy.NewStaticSchema(smithy.StaticSchema{Member: "total", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUnusedAccessTypeStatistics_total})
-var s_UnusedAccessTypeStatisticsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnusedAccessTypeStatisticsList, Members: &m_UnusedAccessTypeStatisticsList, Type: smithy.ShapeTypeList, Ext: &e_UnusedAccessTypeStatisticsList})
-var s_UnusedAccessTypeStatisticsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUnusedAccessTypeStatistics, Members: &mUnusedAccessTypeStatistics, Type: smithy.ShapeTypeStructure, Ext: &e_UnusedAccessTypeStatisticsList_member})
-var sUnusedAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnusedAction, Members: &mUnusedAction, Type: smithy.ShapeTypeStructure, Ext: &eUnusedAction})
-var sUnusedAction_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnusedAction_action})
-var sUnusedAction_lastAccessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAccessed", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eUnusedAction_lastAccessed})
-var s_UnusedActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnusedActionList, Members: &m_UnusedActionList, Type: smithy.ShapeTypeList, Ext: &e_UnusedActionList})
-var s_UnusedActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUnusedAction, Members: &mUnusedAction, Type: smithy.ShapeTypeStructure, Ext: &e_UnusedActionList_member})
-var sUnusedIamRoleDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnusedIamRoleDetails, Members: &mUnusedIamRoleDetails, Type: smithy.ShapeTypeStructure, Ext: &eUnusedIamRoleDetails})
-var sUnusedIamRoleDetails_lastAccessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAccessed", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eUnusedIamRoleDetails_lastAccessed})
-var sUnusedIamUserAccessKeyDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnusedIamUserAccessKeyDetails, Members: &mUnusedIamUserAccessKeyDetails, Type: smithy.ShapeTypeStructure, Ext: &eUnusedIamUserAccessKeyDetails})
-var sUnusedIamUserAccessKeyDetails_accessKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnusedIamUserAccessKeyDetails_accessKeyId})
-var sUnusedIamUserAccessKeyDetails_lastAccessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAccessed", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eUnusedIamUserAccessKeyDetails_lastAccessed})
-var sUnusedIamUserPasswordDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnusedIamUserPasswordDetails, Members: &mUnusedIamUserPasswordDetails, Type: smithy.ShapeTypeStructure, Ext: &eUnusedIamUserPasswordDetails})
-var sUnusedIamUserPasswordDetails_lastAccessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAccessed", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eUnusedIamUserPasswordDetails_lastAccessed})
-var sUnusedPermissionDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnusedPermissionDetails, Members: &mUnusedPermissionDetails, Type: smithy.ShapeTypeStructure, Ext: &eUnusedPermissionDetails})
-var sUnusedPermissionDetails_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_UnusedActionList, Members: &m_UnusedActionList, Type: smithy.ShapeTypeList, Ext: &eUnusedPermissionDetails_actions})
-var sUnusedPermissionDetails_serviceNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceNamespace", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnusedPermissionDetails_serviceNamespace})
-var sUnusedPermissionDetails_lastAccessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAccessed", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eUnusedPermissionDetails_lastAccessed})
-var sUnusedPermissionsRecommendedStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnusedPermissionsRecommendedStep, Members: &mUnusedPermissionsRecommendedStep, Type: smithy.ShapeTypeStructure, Ext: &eUnusedPermissionsRecommendedStep})
-var sUnusedPermissionsRecommendedStep_policyUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyUpdatedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eUnusedPermissionsRecommendedStep_policyUpdatedAt})
-var sUnusedPermissionsRecommendedStep_recommendedAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedAction", ID: &i_RecommendedRemediationAction, Type: smithy.ShapeTypeString, Ext: &eUnusedPermissionsRecommendedStep_recommendedAction})
-var sUnusedPermissionsRecommendedStep_recommendedPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedPolicy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnusedPermissionsRecommendedStep_recommendedPolicy})
-var sUnusedPermissionsRecommendedStep_existingPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "existingPolicyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnusedPermissionsRecommendedStep_existingPolicyId})
-var sValidatePolicyFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidatePolicyFinding, Members: &mValidatePolicyFinding, Type: smithy.ShapeTypeStructure, Ext: &eValidatePolicyFinding})
-var sValidatePolicyFinding_findingDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingDetails", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidatePolicyFinding_findingDetails})
-var sValidatePolicyFinding_findingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingType", ID: &i_ValidatePolicyFindingType, Type: smithy.ShapeTypeString, Ext: &eValidatePolicyFinding_findingType})
-var sValidatePolicyFinding_issueCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issueCode", ID: &i_IssueCode, Type: smithy.ShapeTypeString, Ext: &eValidatePolicyFinding_issueCode})
-var sValidatePolicyFinding_learnMoreLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "learnMoreLink", ID: &i_LearnMoreLink, Type: smithy.ShapeTypeString, Ext: &eValidatePolicyFinding_learnMoreLink})
-var sValidatePolicyFinding_locations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locations", ID: &i_LocationList, Members: &m_LocationList, Type: smithy.ShapeTypeList, Ext: &eValidatePolicyFinding_locations})
-var s_ValidatePolicyFindingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidatePolicyFindingList, Members: &m_ValidatePolicyFindingList, Type: smithy.ShapeTypeList, Ext: &e_ValidatePolicyFindingList})
-var s_ValidatePolicyFindingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidatePolicyFinding, Members: &mValidatePolicyFinding, Type: smithy.ShapeTypeStructure, Ext: &e_ValidatePolicyFindingList_member})
-var s_ValidatePolicyFindingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidatePolicyFindingType, Type: smithy.ShapeTypeString, Ext: &e_ValidatePolicyFindingType})
-var s_ValidatePolicyResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidatePolicyResourceType, Type: smithy.ShapeTypeString, Ext: &e_ValidatePolicyResourceType})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var s_ValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValueList, Members: &m_ValueList, Type: smithy.ShapeTypeList, Ext: &e_ValueList})
-var s_ValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ValueList_member})
-var sVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eVpcConfiguration})
-var sVpcConfiguration_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eVpcConfiguration_vpcId})
-var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
-var sApplyArchiveRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplyArchiveRuleRequest, Members: &mApplyArchiveRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eApplyArchiveRuleRequest})
-var sApplyArchiveRuleRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eApplyArchiveRuleRequest_analyzerArn})
-var sApplyArchiveRuleRequest_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eApplyArchiveRuleRequest_ruleName})
-var sApplyArchiveRuleRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplyArchiveRuleRequest_clientToken})
-var sCancelPolicyGenerationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelPolicyGenerationRequest, Members: &mCancelPolicyGenerationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelPolicyGenerationRequest})
-var sCancelPolicyGenerationRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eCancelPolicyGenerationRequest_jobId})
-var sCancelPolicyGenerationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelPolicyGenerationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelPolicyGenerationResponse})
-var sCheckAccessNotGrantedRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckAccessNotGrantedRequest, Members: &mCheckAccessNotGrantedRequest, Type: smithy.ShapeTypeStructure, Ext: &eCheckAccessNotGrantedRequest})
-var sCheckAccessNotGrantedRequest_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &i_AccessCheckPolicyDocument, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCheckAccessNotGrantedRequest_policyDocument})
-var sCheckAccessNotGrantedRequest_access = smithy.NewStaticSchema(smithy.StaticSchema{Member: "access", ID: &i_AccessList, Members: &m_AccessList, Type: smithy.ShapeTypeList, Ext: &eCheckAccessNotGrantedRequest_access})
-var sCheckAccessNotGrantedRequest_policyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyType", ID: &i_AccessCheckPolicyType, Type: smithy.ShapeTypeString, Ext: &eCheckAccessNotGrantedRequest_policyType})
-var sCheckAccessNotGrantedResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckAccessNotGrantedResponse, Members: &mCheckAccessNotGrantedResponse, Type: smithy.ShapeTypeStructure, Ext: &eCheckAccessNotGrantedResponse})
-var sCheckAccessNotGrantedResponse_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &i_CheckAccessNotGrantedResult, Type: smithy.ShapeTypeString, Ext: &eCheckAccessNotGrantedResponse_result})
-var sCheckAccessNotGrantedResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCheckAccessNotGrantedResponse_message})
-var sCheckAccessNotGrantedResponse_reasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasons", ID: &i_ReasonSummaryList, Members: &m_ReasonSummaryList, Type: smithy.ShapeTypeList, Ext: &eCheckAccessNotGrantedResponse_reasons})
-var sCheckNoNewAccessRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckNoNewAccessRequest, Members: &mCheckNoNewAccessRequest, Type: smithy.ShapeTypeStructure, Ext: &eCheckNoNewAccessRequest})
-var sCheckNoNewAccessRequest_newPolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newPolicyDocument", ID: &i_AccessCheckPolicyDocument, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCheckNoNewAccessRequest_newPolicyDocument})
-var sCheckNoNewAccessRequest_existingPolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "existingPolicyDocument", ID: &i_AccessCheckPolicyDocument, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCheckNoNewAccessRequest_existingPolicyDocument})
-var sCheckNoNewAccessRequest_policyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyType", ID: &i_AccessCheckPolicyType, Type: smithy.ShapeTypeString, Ext: &eCheckNoNewAccessRequest_policyType})
-var sCheckNoNewAccessResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckNoNewAccessResponse, Members: &mCheckNoNewAccessResponse, Type: smithy.ShapeTypeStructure, Ext: &eCheckNoNewAccessResponse})
-var sCheckNoNewAccessResponse_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &i_CheckNoNewAccessResult, Type: smithy.ShapeTypeString, Ext: &eCheckNoNewAccessResponse_result})
-var sCheckNoNewAccessResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCheckNoNewAccessResponse_message})
-var sCheckNoNewAccessResponse_reasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasons", ID: &i_ReasonSummaryList, Members: &m_ReasonSummaryList, Type: smithy.ShapeTypeList, Ext: &eCheckNoNewAccessResponse_reasons})
-var sCheckNoPublicAccessRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckNoPublicAccessRequest, Members: &mCheckNoPublicAccessRequest, Type: smithy.ShapeTypeStructure, Ext: &eCheckNoPublicAccessRequest})
-var sCheckNoPublicAccessRequest_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &i_AccessCheckPolicyDocument, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCheckNoPublicAccessRequest_policyDocument})
-var sCheckNoPublicAccessRequest_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_AccessCheckResourceType, Type: smithy.ShapeTypeString, Ext: &eCheckNoPublicAccessRequest_resourceType})
-var sCheckNoPublicAccessResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckNoPublicAccessResponse, Members: &mCheckNoPublicAccessResponse, Type: smithy.ShapeTypeStructure, Ext: &eCheckNoPublicAccessResponse})
-var sCheckNoPublicAccessResponse_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &i_CheckNoPublicAccessResult, Type: smithy.ShapeTypeString, Ext: &eCheckNoPublicAccessResponse_result})
-var sCheckNoPublicAccessResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCheckNoPublicAccessResponse_message})
-var sCheckNoPublicAccessResponse_reasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasons", ID: &i_ReasonSummaryList, Members: &m_ReasonSummaryList, Type: smithy.ShapeTypeList, Ext: &eCheckNoPublicAccessResponse_reasons})
-var sCreateAccessPreviewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPreviewRequest, Members: &mCreateAccessPreviewRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPreviewRequest})
-var sCreateAccessPreviewRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPreviewRequest_analyzerArn})
-var sCreateAccessPreviewRequest_configurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurations", ID: &i_ConfigurationsMap, Members: &m_ConfigurationsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateAccessPreviewRequest_configurations})
-var sCreateAccessPreviewRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPreviewRequest_clientToken})
-var sCreateAccessPreviewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPreviewResponse, Members: &mCreateAccessPreviewResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPreviewResponse})
-var sCreateAccessPreviewResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_AccessPreviewId, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPreviewResponse_id})
-var sCreateAnalyzerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAnalyzerRequest, Members: &mCreateAnalyzerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAnalyzerRequest})
-var sCreateAnalyzerRequest_analyzerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerName", ID: &i_AnalyzerName, Type: smithy.ShapeTypeString, Ext: &eCreateAnalyzerRequest_analyzerName})
-var sCreateAnalyzerRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eCreateAnalyzerRequest_type})
-var sCreateAnalyzerRequest_archiveRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "archiveRules", ID: &i_InlineArchiveRulesList, Members: &m_InlineArchiveRulesList, Type: smithy.ShapeTypeList, Ext: &eCreateAnalyzerRequest_archiveRules})
-var sCreateAnalyzerRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateAnalyzerRequest_tags})
-var sCreateAnalyzerRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateAnalyzerRequest_clientToken})
-var sCreateAnalyzerRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iAnalyzerConfiguration, Members: &mAnalyzerConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateAnalyzerRequest_configuration})
-var sCreateAnalyzerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAnalyzerResponse, Members: &mCreateAnalyzerResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAnalyzerResponse})
-var sCreateAnalyzerResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eCreateAnalyzerResponse_arn})
-var sCreateArchiveRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateArchiveRuleRequest, Members: &mCreateArchiveRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateArchiveRuleRequest})
-var sCreateArchiveRuleRequest_analyzerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerName", ID: &i_AnalyzerName, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eCreateArchiveRuleRequest_analyzerName})
-var sCreateArchiveRuleRequest_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateArchiveRuleRequest_ruleName})
-var sCreateArchiveRuleRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_FilterCriteriaMap, Members: &m_FilterCriteriaMap, Type: smithy.ShapeTypeMap, Ext: &eCreateArchiveRuleRequest_filter})
-var sCreateArchiveRuleRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateArchiveRuleRequest_clientToken})
-var sCreateServiceLinkedAnalyzerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceLinkedAnalyzerRequest, Members: &mCreateServiceLinkedAnalyzerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceLinkedAnalyzerRequest})
-var sCreateServiceLinkedAnalyzerRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eCreateServiceLinkedAnalyzerRequest_type})
-var sCreateServiceLinkedAnalyzerRequest_archiveRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "archiveRules", ID: &i_InlineArchiveRulesList, Members: &m_InlineArchiveRulesList, Type: smithy.ShapeTypeList, Ext: &eCreateServiceLinkedAnalyzerRequest_archiveRules})
-var sCreateServiceLinkedAnalyzerRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateServiceLinkedAnalyzerRequest_clientToken})
-var sCreateServiceLinkedAnalyzerRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iAnalyzerConfiguration, Members: &mAnalyzerConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateServiceLinkedAnalyzerRequest_configuration})
-var sCreateServiceLinkedAnalyzerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceLinkedAnalyzerResponse, Members: &mCreateServiceLinkedAnalyzerResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceLinkedAnalyzerResponse})
-var sCreateServiceLinkedAnalyzerResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eCreateServiceLinkedAnalyzerResponse_arn})
-var sDeleteAnalyzerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAnalyzerRequest, Members: &mDeleteAnalyzerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAnalyzerRequest})
-var sDeleteAnalyzerRequest_analyzerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerName", ID: &i_AnalyzerName, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eDeleteAnalyzerRequest_analyzerName})
-var sDeleteAnalyzerRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteAnalyzerRequest_clientToken})
-var sDeleteArchiveRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteArchiveRuleRequest, Members: &mDeleteArchiveRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteArchiveRuleRequest})
-var sDeleteArchiveRuleRequest_analyzerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerName", ID: &i_AnalyzerName, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eDeleteArchiveRuleRequest_analyzerName})
-var sDeleteArchiveRuleRequest_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_Name, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eDeleteArchiveRuleRequest_ruleName})
-var sDeleteArchiveRuleRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteArchiveRuleRequest_clientToken})
-var sDeleteServiceLinkedAnalyzerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceLinkedAnalyzerRequest, Members: &mDeleteServiceLinkedAnalyzerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceLinkedAnalyzerRequest})
-var sDeleteServiceLinkedAnalyzerRequest_analyzerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerName", ID: &i_AnalyzerName, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceLinkedAnalyzerRequest_analyzerName})
-var sDeleteServiceLinkedAnalyzerRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceLinkedAnalyzerRequest_clientToken})
-var sGenerateFindingRecommendationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateFindingRecommendationRequest, Members: &mGenerateFindingRecommendationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateFindingRecommendationRequest})
-var sGenerateFindingRecommendationRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGenerateFindingRecommendationRequest_analyzerArn})
-var sGenerateFindingRecommendationRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGenerateFindingRecommendationRequest_id})
-var sGetAccessPreviewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessPreviewRequest, Members: &mGetAccessPreviewRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessPreviewRequest})
-var sGetAccessPreviewRequest_accessPreviewId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPreviewId", ID: &i_AccessPreviewId, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetAccessPreviewRequest_accessPreviewId})
-var sGetAccessPreviewRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetAccessPreviewRequest_analyzerArn})
-var sGetAccessPreviewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessPreviewResponse, Members: &mGetAccessPreviewResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessPreviewResponse})
-var sGetAccessPreviewResponse_accessPreview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPreview", ID: &iAccessPreview, Members: &mAccessPreview, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessPreviewResponse_accessPreview})
-var sGetAnalyzedResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAnalyzedResourceRequest, Members: &mGetAnalyzedResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAnalyzedResourceRequest})
-var sGetAnalyzedResourceRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetAnalyzedResourceRequest_analyzerArn})
-var sGetAnalyzedResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetAnalyzedResourceRequest_resourceArn})
-var sGetAnalyzedResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAnalyzedResourceResponse, Members: &mGetAnalyzedResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAnalyzedResourceResponse})
-var sGetAnalyzedResourceResponse_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &iAnalyzedResource, Members: &mAnalyzedResource, Type: smithy.ShapeTypeStructure, Ext: &eGetAnalyzedResourceResponse_resource})
-var sGetAnalyzerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAnalyzerRequest, Members: &mGetAnalyzerRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAnalyzerRequest})
-var sGetAnalyzerRequest_analyzerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerName", ID: &i_AnalyzerName, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetAnalyzerRequest_analyzerName})
-var sGetAnalyzerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAnalyzerResponse, Members: &mGetAnalyzerResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAnalyzerResponse})
-var sGetAnalyzerResponse_analyzer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzer", ID: &iAnalyzerSummary, Members: &mAnalyzerSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetAnalyzerResponse_analyzer})
-var sGetArchiveRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveRuleRequest, Members: &mGetArchiveRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveRuleRequest})
-var sGetArchiveRuleRequest_analyzerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerName", ID: &i_AnalyzerName, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetArchiveRuleRequest_analyzerName})
-var sGetArchiveRuleRequest_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_Name, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetArchiveRuleRequest_ruleName})
-var sGetArchiveRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveRuleResponse, Members: &mGetArchiveRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveRuleResponse})
-var sGetArchiveRuleResponse_archiveRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "archiveRule", ID: &iArchiveRuleSummary, Members: &mArchiveRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveRuleResponse_archiveRule})
-var sGetFindingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingRequest, Members: &mGetFindingRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFindingRequest})
-var sGetFindingRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetFindingRequest_analyzerArn})
-var sGetFindingRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FindingId, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetFindingRequest_id})
-var sGetFindingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingResponse, Members: &mGetFindingResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFindingResponse})
-var sGetFindingResponse_finding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "finding", ID: &iFinding, Members: &mFinding, Type: smithy.ShapeTypeStructure, Ext: &eGetFindingResponse_finding})
-var sGetFindingRecommendationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingRecommendationRequest, Members: &mGetFindingRecommendationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFindingRecommendationRequest})
-var sGetFindingRecommendationRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetFindingRecommendationRequest_analyzerArn})
-var sGetFindingRecommendationRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetFindingRecommendationRequest_id})
-var sGetFindingRecommendationRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eGetFindingRecommendationRequest_maxResults})
-var sGetFindingRecommendationRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetFindingRecommendationRequest_nextToken})
-var sGetFindingRecommendationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingRecommendationResponse, Members: &mGetFindingRecommendationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFindingRecommendationResponse})
-var sGetFindingRecommendationResponse_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eGetFindingRecommendationResponse_startedAt})
-var sGetFindingRecommendationResponse_completedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eGetFindingRecommendationResponse_completedAt})
-var sGetFindingRecommendationResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eGetFindingRecommendationResponse_nextToken})
-var sGetFindingRecommendationResponse_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iRecommendationError, Members: &mRecommendationError, Type: smithy.ShapeTypeStructure, Ext: &eGetFindingRecommendationResponse_error})
-var sGetFindingRecommendationResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetFindingRecommendationResponse_resourceArn})
-var sGetFindingRecommendationResponse_recommendedSteps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedSteps", ID: &i_RecommendedStepList, Members: &m_RecommendedStepList, Type: smithy.ShapeTypeList, Ext: &eGetFindingRecommendationResponse_recommendedSteps})
-var sGetFindingRecommendationResponse_recommendationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationType", ID: &i_RecommendationType, Type: smithy.ShapeTypeString, Ext: &eGetFindingRecommendationResponse_recommendationType})
-var sGetFindingRecommendationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eGetFindingRecommendationResponse_status})
-var sGetFindingsStatisticsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingsStatisticsRequest, Members: &mGetFindingsStatisticsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFindingsStatisticsRequest})
-var sGetFindingsStatisticsRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eGetFindingsStatisticsRequest_analyzerArn})
-var sGetFindingsStatisticsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingsStatisticsResponse, Members: &mGetFindingsStatisticsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFindingsStatisticsResponse})
-var sGetFindingsStatisticsResponse_findingsStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingsStatistics", ID: &i_FindingsStatisticsList, Members: &m_FindingsStatisticsList, Type: smithy.ShapeTypeList, Ext: &eGetFindingsStatisticsResponse_findingsStatistics})
-var sGetFindingsStatisticsResponse_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eGetFindingsStatisticsResponse_lastUpdatedAt})
-var sGetFindingV2Request = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingV2Request, Members: &mGetFindingV2Request, Type: smithy.ShapeTypeStructure, Ext: &eGetFindingV2Request})
-var sGetFindingV2Request_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Request_analyzerArn})
-var sGetFindingV2Request_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FindingId, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Request_id})
-var sGetFindingV2Request_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eGetFindingV2Request_maxResults})
-var sGetFindingV2Request_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Request_nextToken})
-var sGetFindingV2Response = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFindingV2Response, Members: &mGetFindingV2Response, Type: smithy.ShapeTypeStructure, Ext: &eGetFindingV2Response})
-var sGetFindingV2Response_analyzedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eGetFindingV2Response_analyzedAt})
-var sGetFindingV2Response_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eGetFindingV2Response_createdAt})
-var sGetFindingV2Response_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Response_error})
-var sGetFindingV2Response_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Response_id})
-var sGetFindingV2Response_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Response_nextToken})
-var sGetFindingV2Response_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Response_resource})
-var sGetFindingV2Response_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Response_resourceType})
-var sGetFindingV2Response_resourceOwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Response_resourceOwnerAccount})
-var sGetFindingV2Response_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_FindingStatus, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Response_status})
-var sGetFindingV2Response_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &eGetFindingV2Response_updatedAt})
-var sGetFindingV2Response_findingDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingDetails", ID: &i_FindingDetailsList, Members: &m_FindingDetailsList, Type: smithy.ShapeTypeList, Ext: &eGetFindingV2Response_findingDetails})
-var sGetFindingV2Response_findingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingType", ID: &i_FindingType, Type: smithy.ShapeTypeString, Ext: &eGetFindingV2Response_findingType})
-var sGetGeneratedPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGeneratedPolicyRequest, Members: &mGetGeneratedPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetGeneratedPolicyRequest})
-var sGetGeneratedPolicyRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetGeneratedPolicyRequest_jobId})
-var sGetGeneratedPolicyRequest_includeResourcePlaceholders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeResourcePlaceholders", ID: &pBoolean, Traits: &t58, Type: smithy.ShapeTypeBoolean, Ext: &eGetGeneratedPolicyRequest_includeResourcePlaceholders})
-var sGetGeneratedPolicyRequest_includeServiceLevelTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeServiceLevelTemplate", ID: &pBoolean, Traits: &t59, Type: smithy.ShapeTypeBoolean, Ext: &eGetGeneratedPolicyRequest_includeServiceLevelTemplate})
-var sGetGeneratedPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGeneratedPolicyResponse, Members: &mGetGeneratedPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetGeneratedPolicyResponse})
-var sGetGeneratedPolicyResponse_jobDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobDetails", ID: &iJobDetails, Members: &mJobDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetGeneratedPolicyResponse_jobDetails})
-var sGetGeneratedPolicyResponse_generatedPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generatedPolicyResult", ID: &iGeneratedPolicyResult, Members: &mGeneratedPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &eGetGeneratedPolicyResponse_generatedPolicyResult})
-var sListAccessPreviewFindingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPreviewFindingsRequest, Members: &mListAccessPreviewFindingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPreviewFindingsRequest})
-var sListAccessPreviewFindingsRequest_accessPreviewId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPreviewId", ID: &i_AccessPreviewId, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eListAccessPreviewFindingsRequest_accessPreviewId})
-var sListAccessPreviewFindingsRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eListAccessPreviewFindingsRequest_analyzerArn})
-var sListAccessPreviewFindingsRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_FilterCriteriaMap, Members: &m_FilterCriteriaMap, Type: smithy.ShapeTypeMap, Ext: &eListAccessPreviewFindingsRequest_filter})
-var sListAccessPreviewFindingsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccessPreviewFindingsRequest_nextToken})
-var sListAccessPreviewFindingsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListAccessPreviewFindingsRequest_maxResults})
-var sListAccessPreviewFindingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPreviewFindingsResponse, Members: &mListAccessPreviewFindingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPreviewFindingsResponse})
-var sListAccessPreviewFindingsResponse_findings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findings", ID: &i_AccessPreviewFindingsList, Members: &m_AccessPreviewFindingsList, Type: smithy.ShapeTypeList, Ext: &eListAccessPreviewFindingsResponse_findings})
-var sListAccessPreviewFindingsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccessPreviewFindingsResponse_nextToken})
-var sListAccessPreviewsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPreviewsRequest, Members: &mListAccessPreviewsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPreviewsRequest})
-var sListAccessPreviewsRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eListAccessPreviewsRequest_analyzerArn})
-var sListAccessPreviewsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListAccessPreviewsRequest_nextToken})
-var sListAccessPreviewsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eListAccessPreviewsRequest_maxResults})
-var sListAccessPreviewsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPreviewsResponse, Members: &mListAccessPreviewsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPreviewsResponse})
-var sListAccessPreviewsResponse_accessPreviews = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPreviews", ID: &i_AccessPreviewsList, Members: &m_AccessPreviewsList, Type: smithy.ShapeTypeList, Ext: &eListAccessPreviewsResponse_accessPreviews})
-var sListAccessPreviewsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccessPreviewsResponse_nextToken})
-var sListAnalyzedResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnalyzedResourcesRequest, Members: &mListAnalyzedResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAnalyzedResourcesRequest})
-var sListAnalyzedResourcesRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eListAnalyzedResourcesRequest_analyzerArn})
-var sListAnalyzedResourcesRequest_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eListAnalyzedResourcesRequest_resourceType})
-var sListAnalyzedResourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAnalyzedResourcesRequest_nextToken})
-var sListAnalyzedResourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListAnalyzedResourcesRequest_maxResults})
-var sListAnalyzedResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnalyzedResourcesResponse, Members: &mListAnalyzedResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAnalyzedResourcesResponse})
-var sListAnalyzedResourcesResponse_analyzedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzedResources", ID: &i_AnalyzedResourcesList, Members: &m_AnalyzedResourcesList, Type: smithy.ShapeTypeList, Ext: &eListAnalyzedResourcesResponse_analyzedResources})
-var sListAnalyzedResourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAnalyzedResourcesResponse_nextToken})
-var sListAnalyzersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnalyzersRequest, Members: &mListAnalyzersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAnalyzersRequest})
-var sListAnalyzersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListAnalyzersRequest_nextToken})
-var sListAnalyzersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eListAnalyzersRequest_maxResults})
-var sListAnalyzersRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_Type, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListAnalyzersRequest_type})
-var sListAnalyzersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnalyzersResponse, Members: &mListAnalyzersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAnalyzersResponse})
-var sListAnalyzersResponse_analyzers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzers", ID: &i_AnalyzersList, Members: &m_AnalyzersList, Type: smithy.ShapeTypeList, Ext: &eListAnalyzersResponse_analyzers})
-var sListAnalyzersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAnalyzersResponse_nextToken})
-var sListArchiveRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchiveRulesRequest, Members: &mListArchiveRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListArchiveRulesRequest})
-var sListArchiveRulesRequest_analyzerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerName", ID: &i_AnalyzerName, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eListArchiveRulesRequest_analyzerName})
-var sListArchiveRulesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListArchiveRulesRequest_nextToken})
-var sListArchiveRulesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eListArchiveRulesRequest_maxResults})
-var sListArchiveRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchiveRulesResponse, Members: &mListArchiveRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListArchiveRulesResponse})
-var sListArchiveRulesResponse_archiveRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "archiveRules", ID: &i_ArchiveRulesList, Members: &m_ArchiveRulesList, Type: smithy.ShapeTypeList, Ext: &eListArchiveRulesResponse_archiveRules})
-var sListArchiveRulesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListArchiveRulesResponse_nextToken})
-var sListFindingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFindingsRequest, Members: &mListFindingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFindingsRequest})
-var sListFindingsRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eListFindingsRequest_analyzerArn})
-var sListFindingsRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_FilterCriteriaMap, Members: &m_FilterCriteriaMap, Type: smithy.ShapeTypeMap, Ext: &eListFindingsRequest_filter})
-var sListFindingsRequest_sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sort", ID: &iSortCriteria, Members: &mSortCriteria, Type: smithy.ShapeTypeStructure, Ext: &eListFindingsRequest_sort})
-var sListFindingsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListFindingsRequest_nextToken})
-var sListFindingsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListFindingsRequest_maxResults})
-var sListFindingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFindingsResponse, Members: &mListFindingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFindingsResponse})
-var sListFindingsResponse_findings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findings", ID: &i_FindingsList, Members: &m_FindingsList, Type: smithy.ShapeTypeList, Ext: &eListFindingsResponse_findings})
-var sListFindingsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListFindingsResponse_nextToken})
-var sListFindingsV2Request = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFindingsV2Request, Members: &mListFindingsV2Request, Type: smithy.ShapeTypeStructure, Ext: &eListFindingsV2Request})
-var sListFindingsV2Request_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eListFindingsV2Request_analyzerArn})
-var sListFindingsV2Request_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_FilterCriteriaMap, Members: &m_FilterCriteriaMap, Type: smithy.ShapeTypeMap, Ext: &eListFindingsV2Request_filter})
-var sListFindingsV2Request_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListFindingsV2Request_maxResults})
-var sListFindingsV2Request_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListFindingsV2Request_nextToken})
-var sListFindingsV2Request_sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sort", ID: &iSortCriteria, Members: &mSortCriteria, Type: smithy.ShapeTypeStructure, Ext: &eListFindingsV2Request_sort})
-var sListFindingsV2Response = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFindingsV2Response, Members: &mListFindingsV2Response, Type: smithy.ShapeTypeStructure, Ext: &eListFindingsV2Response})
-var sListFindingsV2Response_findings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findings", ID: &i_FindingsListV2, Members: &m_FindingsListV2, Type: smithy.ShapeTypeList, Ext: &eListFindingsV2Response_findings})
-var sListFindingsV2Response_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListFindingsV2Response_nextToken})
-var sListPolicyGenerationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyGenerationsRequest, Members: &mListPolicyGenerationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPolicyGenerationsRequest})
-var sListPolicyGenerationsRequest_principalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalArn", ID: &i_PrincipalArn, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eListPolicyGenerationsRequest_principalArn})
-var sListPolicyGenerationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eListPolicyGenerationsRequest_maxResults})
-var sListPolicyGenerationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListPolicyGenerationsRequest_nextToken})
-var sListPolicyGenerationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyGenerationsResponse, Members: &mListPolicyGenerationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPolicyGenerationsResponse})
-var sListPolicyGenerationsResponse_policyGenerations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyGenerations", ID: &i_PolicyGenerationList, Members: &m_PolicyGenerationList, Type: smithy.ShapeTypeList, Ext: &eListPolicyGenerationsResponse_policyGenerations})
-var sListPolicyGenerationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPolicyGenerationsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sStartPolicyGenerationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPolicyGenerationRequest, Members: &mStartPolicyGenerationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartPolicyGenerationRequest})
-var sStartPolicyGenerationRequest_policyGenerationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyGenerationDetails", ID: &iPolicyGenerationDetails, Members: &mPolicyGenerationDetails, Type: smithy.ShapeTypeStructure, Ext: &eStartPolicyGenerationRequest_policyGenerationDetails})
-var sStartPolicyGenerationRequest_cloudTrailDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudTrailDetails", ID: &iCloudTrailDetails, Members: &mCloudTrailDetails, Type: smithy.ShapeTypeStructure, Ext: &eStartPolicyGenerationRequest_cloudTrailDetails})
-var sStartPolicyGenerationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartPolicyGenerationRequest_clientToken})
-var sStartPolicyGenerationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPolicyGenerationResponse, Members: &mStartPolicyGenerationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartPolicyGenerationResponse})
-var sStartPolicyGenerationResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartPolicyGenerationResponse_jobId})
-var sStartResourceScanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceScanRequest, Members: &mStartResourceScanRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartResourceScanRequest})
-var sStartResourceScanRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eStartResourceScanRequest_analyzerArn})
-var sStartResourceScanRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eStartResourceScanRequest_resourceArn})
-var sStartResourceScanRequest_resourceOwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartResourceScanRequest_resourceOwnerAccount})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t62, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateAnalyzerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAnalyzerRequest, Members: &mUpdateAnalyzerRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAnalyzerRequest})
-var sUpdateAnalyzerRequest_analyzerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerName", ID: &i_AnalyzerName, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eUpdateAnalyzerRequest_analyzerName})
-var sUpdateAnalyzerRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iAnalyzerConfiguration, Members: &mAnalyzerConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateAnalyzerRequest_configuration})
-var sUpdateAnalyzerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAnalyzerResponse, Members: &mUpdateAnalyzerResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAnalyzerResponse})
-var sUpdateAnalyzerResponse_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iAnalyzerConfiguration, Members: &mAnalyzerConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateAnalyzerResponse_configuration})
-var sUpdateArchiveRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateArchiveRuleRequest, Members: &mUpdateArchiveRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateArchiveRuleRequest})
-var sUpdateArchiveRuleRequest_analyzerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerName", ID: &i_AnalyzerName, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eUpdateArchiveRuleRequest_analyzerName})
-var sUpdateArchiveRuleRequest_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_Name, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eUpdateArchiveRuleRequest_ruleName})
-var sUpdateArchiveRuleRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_FilterCriteriaMap, Members: &m_FilterCriteriaMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateArchiveRuleRequest_filter})
-var sUpdateArchiveRuleRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateArchiveRuleRequest_clientToken})
-var sUpdateFindingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFindingsRequest, Members: &mUpdateFindingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFindingsRequest})
-var sUpdateFindingsRequest_analyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analyzerArn", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eUpdateFindingsRequest_analyzerArn})
-var sUpdateFindingsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_FindingStatusUpdate, Type: smithy.ShapeTypeString, Ext: &eUpdateFindingsRequest_status})
-var sUpdateFindingsRequest_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_FindingIdList, Members: &m_FindingIdList, Type: smithy.ShapeTypeList, Ext: &eUpdateFindingsRequest_ids})
-var sUpdateFindingsRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateFindingsRequest_resourceArn})
-var sUpdateFindingsRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateFindingsRequest_clientToken})
-var sValidatePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidatePolicyRequest, Members: &mValidatePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eValidatePolicyRequest})
-var sValidatePolicyRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eValidatePolicyRequest_locale})
-var sValidatePolicyRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eValidatePolicyRequest_maxResults})
-var sValidatePolicyRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eValidatePolicyRequest_nextToken})
-var sValidatePolicyRequest_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eValidatePolicyRequest_policyDocument})
-var sValidatePolicyRequest_policyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyType", ID: &i_PolicyType, Type: smithy.ShapeTypeString, Ext: &eValidatePolicyRequest_policyType})
-var sValidatePolicyRequest_validatePolicyResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validatePolicyResourceType", ID: &i_ValidatePolicyResourceType, Type: smithy.ShapeTypeString, Ext: &eValidatePolicyRequest_validatePolicyResourceType})
-var sValidatePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidatePolicyResponse, Members: &mValidatePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eValidatePolicyResponse})
-var sValidatePolicyResponse_findings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findings", ID: &i_ValidatePolicyFindingList, Members: &m_ValidatePolicyFindingList, Type: smithy.ShapeTypeList, Ext: &eValidatePolicyResponse_findings})
-var sValidatePolicyResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eValidatePolicyResponse_nextToken})
-
-var ApplyArchiveRule = &sApplyArchiveRule
-
-var CancelPolicyGeneration = &sCancelPolicyGeneration
-
-var CheckAccessNotGranted = &sCheckAccessNotGranted
-
-var CheckNoNewAccess = &sCheckNoNewAccess
-
-var CheckNoPublicAccess = &sCheckNoPublicAccess
-
-var CreateAccessPreview = &sCreateAccessPreview
-
-var CreateAnalyzer = &sCreateAnalyzer
-
-var CreateArchiveRule = &sCreateArchiveRule
-
-var CreateServiceLinkedAnalyzer = &sCreateServiceLinkedAnalyzer
-
-var DeleteAnalyzer = &sDeleteAnalyzer
-
-var DeleteArchiveRule = &sDeleteArchiveRule
-
-var DeleteServiceLinkedAnalyzer = &sDeleteServiceLinkedAnalyzer
-
-var GenerateFindingRecommendation = &sGenerateFindingRecommendation
-
-var GetAccessPreview = &sGetAccessPreview
-
-var GetAnalyzedResource = &sGetAnalyzedResource
-
-var GetAnalyzer = &sGetAnalyzer
-
-var GetArchiveRule = &sGetArchiveRule
-
-var GetFinding = &sGetFinding
-
-var GetFindingRecommendation = &sGetFindingRecommendation
-
-var GetFindingsStatistics = &sGetFindingsStatistics
-
-var GetFindingV2 = &sGetFindingV2
-
-var GetGeneratedPolicy = &sGetGeneratedPolicy
-
-var ListAccessPreviewFindings = &sListAccessPreviewFindings
-
-var ListAccessPreviews = &sListAccessPreviews
-
-var ListAnalyzedResources = &sListAnalyzedResources
-
-var ListAnalyzers = &sListAnalyzers
-
-var ListArchiveRules = &sListArchiveRules
-
-var ListFindings = &sListFindings
-
-var ListFindingsV2 = &sListFindingsV2
-
-var ListPolicyGenerations = &sListPolicyGenerations
-
-var ListTagsForResource = &sListTagsForResource
-
-var StartPolicyGeneration = &sStartPolicyGeneration
-
-var StartResourceScan = &sStartResourceScan
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAnalyzer = &sUpdateAnalyzer
-
-var UpdateArchiveRule = &sUpdateArchiveRule
-
-var UpdateFindings = &sUpdateFindings
-
-var ValidatePolicy = &sValidatePolicy
-
-var _AccessAnalyzer = &s_AccessAnalyzer
-
-var Access = &sAccess
-var Access_actions = &sAccess_actions
-var Access_resources = &sAccess_resources
-
-var _AccessCheckPolicyDocument = &s_AccessCheckPolicyDocument
-
-var _AccessCheckPolicyType = &s_AccessCheckPolicyType
-
-var _AccessCheckResourceType = &s_AccessCheckResourceType
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AccessList = &s_AccessList
-var _AccessList_member = &s_AccessList_member
-
-var _AccessPointArn = &s_AccessPointArn
-
-var _AccessPointPolicy = &s_AccessPointPolicy
-
-var AccessPreview = &sAccessPreview
-var AccessPreview_id = &sAccessPreview_id
-var AccessPreview_analyzerArn = &sAccessPreview_analyzerArn
-var AccessPreview_configurations = &sAccessPreview_configurations
-var AccessPreview_createdAt = &sAccessPreview_createdAt
-var AccessPreview_status = &sAccessPreview_status
-var AccessPreview_statusReason = &sAccessPreview_statusReason
-
-var AccessPreviewFinding = &sAccessPreviewFinding
-var AccessPreviewFinding_id = &sAccessPreviewFinding_id
-var AccessPreviewFinding_existingFindingId = &sAccessPreviewFinding_existingFindingId
-var AccessPreviewFinding_existingFindingStatus = &sAccessPreviewFinding_existingFindingStatus
-var AccessPreviewFinding_principal = &sAccessPreviewFinding_principal
-var AccessPreviewFinding_action = &sAccessPreviewFinding_action
-var AccessPreviewFinding_condition = &sAccessPreviewFinding_condition
-var AccessPreviewFinding_resource = &sAccessPreviewFinding_resource
-var AccessPreviewFinding_isPublic = &sAccessPreviewFinding_isPublic
-var AccessPreviewFinding_resourceType = &sAccessPreviewFinding_resourceType
-var AccessPreviewFinding_createdAt = &sAccessPreviewFinding_createdAt
-var AccessPreviewFinding_changeType = &sAccessPreviewFinding_changeType
-var AccessPreviewFinding_status = &sAccessPreviewFinding_status
-var AccessPreviewFinding_resourceOwnerAccount = &sAccessPreviewFinding_resourceOwnerAccount
-var AccessPreviewFinding_error = &sAccessPreviewFinding_error
-var AccessPreviewFinding_sources = &sAccessPreviewFinding_sources
-var AccessPreviewFinding_resourceControlPolicyRestriction = &sAccessPreviewFinding_resourceControlPolicyRestriction
-
-var _AccessPreviewFindingId = &s_AccessPreviewFindingId
-
-var _AccessPreviewFindingsList = &s_AccessPreviewFindingsList
-var _AccessPreviewFindingsList_member = &s_AccessPreviewFindingsList_member
-
-var _AccessPreviewId = &s_AccessPreviewId
-
-var _AccessPreviewsList = &s_AccessPreviewsList
-var _AccessPreviewsList_member = &s_AccessPreviewsList_member
-
-var _AccessPreviewStatus = &s_AccessPreviewStatus
-
-var AccessPreviewStatusReason = &sAccessPreviewStatusReason
-var AccessPreviewStatusReason_code = &sAccessPreviewStatusReason_code
-
-var _AccessPreviewStatusReasonCode = &s_AccessPreviewStatusReasonCode
-
-var AccessPreviewSummary = &sAccessPreviewSummary
-var AccessPreviewSummary_id = &sAccessPreviewSummary_id
-var AccessPreviewSummary_analyzerArn = &sAccessPreviewSummary_analyzerArn
-var AccessPreviewSummary_createdAt = &sAccessPreviewSummary_createdAt
-var AccessPreviewSummary_status = &sAccessPreviewSummary_status
-var AccessPreviewSummary_statusReason = &sAccessPreviewSummary_statusReason
-
-var _AccountAggregations = &s_AccountAggregations
-var _AccountAggregations_member = &s_AccountAggregations_member
-
-var _AccountIdsList = &s_AccountIdsList
-var _AccountIdsList_member = &s_AccountIdsList_member
-
-var _AclCanonicalId = &s_AclCanonicalId
-
-var AclGrantee = &sAclGrantee
-var AclGrantee_id = &sAclGrantee_id
-var AclGrantee_uri = &sAclGrantee_uri
-
-var _AclPermission = &s_AclPermission
-
-var _AclUri = &s_AclUri
-
-var _Action = &s_Action
-
-var _ActionList = &s_ActionList
-var _ActionList_member = &s_ActionList_member
-
-var _ActionsList = &s_ActionsList
-var _ActionsList_member = &s_ActionsList_member
-
-var AnalysisRule = &sAnalysisRule
-var AnalysisRule_exclusions = &sAnalysisRule_exclusions
-
-var AnalysisRuleCriteria = &sAnalysisRuleCriteria
-var AnalysisRuleCriteria_accountIds = &sAnalysisRuleCriteria_accountIds
-var AnalysisRuleCriteria_resourceTags = &sAnalysisRuleCriteria_resourceTags
-
-var _AnalysisRuleCriteriaList = &s_AnalysisRuleCriteriaList
-var _AnalysisRuleCriteriaList_member = &s_AnalysisRuleCriteriaList_member
-
-var AnalyzedResource = &sAnalyzedResource
-var AnalyzedResource_resourceArn = &sAnalyzedResource_resourceArn
-var AnalyzedResource_resourceType = &sAnalyzedResource_resourceType
-var AnalyzedResource_createdAt = &sAnalyzedResource_createdAt
-var AnalyzedResource_analyzedAt = &sAnalyzedResource_analyzedAt
-var AnalyzedResource_updatedAt = &sAnalyzedResource_updatedAt
-var AnalyzedResource_isPublic = &sAnalyzedResource_isPublic
-var AnalyzedResource_actions = &sAnalyzedResource_actions
-var AnalyzedResource_sharedVia = &sAnalyzedResource_sharedVia
-var AnalyzedResource_status = &sAnalyzedResource_status
-var AnalyzedResource_resourceOwnerAccount = &sAnalyzedResource_resourceOwnerAccount
-var AnalyzedResource_error = &sAnalyzedResource_error
-
-var _AnalyzedResourcesList = &s_AnalyzedResourcesList
-var _AnalyzedResourcesList_member = &s_AnalyzedResourcesList_member
-
-var AnalyzedResourceSummary = &sAnalyzedResourceSummary
-var AnalyzedResourceSummary_resourceArn = &sAnalyzedResourceSummary_resourceArn
-var AnalyzedResourceSummary_resourceOwnerAccount = &sAnalyzedResourceSummary_resourceOwnerAccount
-var AnalyzedResourceSummary_resourceType = &sAnalyzedResourceSummary_resourceType
-
-var _AnalyzerArn = &s_AnalyzerArn
-
-var AnalyzerConfiguration = &sAnalyzerConfiguration
-var AnalyzerConfiguration_unusedAccess = &sAnalyzerConfiguration_unusedAccess
-var AnalyzerConfiguration_internalAccess = &sAnalyzerConfiguration_internalAccess
-
-var _AnalyzerName = &s_AnalyzerName
-
-var _AnalyzersList = &s_AnalyzersList
-var _AnalyzersList_member = &s_AnalyzersList_member
-
-var _AnalyzerStatus = &s_AnalyzerStatus
-
-var AnalyzerSummary = &sAnalyzerSummary
-var AnalyzerSummary_arn = &sAnalyzerSummary_arn
-var AnalyzerSummary_name = &sAnalyzerSummary_name
-var AnalyzerSummary_type = &sAnalyzerSummary_type
-var AnalyzerSummary_createdAt = &sAnalyzerSummary_createdAt
-var AnalyzerSummary_lastResourceAnalyzed = &sAnalyzerSummary_lastResourceAnalyzed
-var AnalyzerSummary_lastResourceAnalyzedAt = &sAnalyzerSummary_lastResourceAnalyzedAt
-var AnalyzerSummary_tags = &sAnalyzerSummary_tags
-var AnalyzerSummary_status = &sAnalyzerSummary_status
-var AnalyzerSummary_statusReason = &sAnalyzerSummary_statusReason
-var AnalyzerSummary_configuration = &sAnalyzerSummary_configuration
-var AnalyzerSummary_managedBy = &sAnalyzerSummary_managedBy
-
-var _ArchiveRulesList = &s_ArchiveRulesList
-var _ArchiveRulesList_member = &s_ArchiveRulesList_member
-
-var ArchiveRuleSummary = &sArchiveRuleSummary
-var ArchiveRuleSummary_ruleName = &sArchiveRuleSummary_ruleName
-var ArchiveRuleSummary_filter = &sArchiveRuleSummary_filter
-var ArchiveRuleSummary_createdAt = &sArchiveRuleSummary_createdAt
-var ArchiveRuleSummary_updatedAt = &sArchiveRuleSummary_updatedAt
-
-var _CheckAccessNotGrantedResult = &s_CheckAccessNotGrantedResult
-
-var _CheckNoNewAccessResult = &s_CheckNoNewAccessResult
-
-var _CheckNoPublicAccessResult = &s_CheckNoPublicAccessResult
-
-var _CloudTrailArn = &s_CloudTrailArn
-
-var CloudTrailDetails = &sCloudTrailDetails
-var CloudTrailDetails_trails = &sCloudTrailDetails_trails
-var CloudTrailDetails_accessRole = &sCloudTrailDetails_accessRole
-var CloudTrailDetails_startTime = &sCloudTrailDetails_startTime
-var CloudTrailDetails_endTime = &sCloudTrailDetails_endTime
-
-var CloudTrailProperties = &sCloudTrailProperties
-var CloudTrailProperties_trailProperties = &sCloudTrailProperties_trailProperties
-var CloudTrailProperties_startTime = &sCloudTrailProperties_startTime
-var CloudTrailProperties_endTime = &sCloudTrailProperties_endTime
-
-var _ConditionKeyMap = &s_ConditionKeyMap
-var _ConditionKeyMap_key = &s_ConditionKeyMap_key
-var _ConditionKeyMap_value = &s_ConditionKeyMap_value
-
-var Configuration = &sConfiguration
-var Configuration_ebsSnapshot = &sConfiguration_ebsSnapshot
-var Configuration_ecrRepository = &sConfiguration_ecrRepository
-var Configuration_iamRole = &sConfiguration_iamRole
-var Configuration_efsFileSystem = &sConfiguration_efsFileSystem
-var Configuration_kmsKey = &sConfiguration_kmsKey
-var Configuration_rdsDbClusterSnapshot = &sConfiguration_rdsDbClusterSnapshot
-var Configuration_rdsDbSnapshot = &sConfiguration_rdsDbSnapshot
-var Configuration_secretsManagerSecret = &sConfiguration_secretsManagerSecret
-var Configuration_s3Bucket = &sConfiguration_s3Bucket
-var Configuration_snsTopic = &sConfiguration_snsTopic
-var Configuration_sqsQueue = &sConfiguration_sqsQueue
-var Configuration_s3ExpressDirectoryBucket = &sConfiguration_s3ExpressDirectoryBucket
-var Configuration_dynamodbStream = &sConfiguration_dynamodbStream
-var Configuration_dynamodbTable = &sConfiguration_dynamodbTable
-
-var _ConfigurationsMap = &s_ConfigurationsMap
-var _ConfigurationsMap_key = &s_ConfigurationsMap_key
-var _ConfigurationsMap_value = &s_ConfigurationsMap_value
-
-var _ConfigurationsMapKey = &s_ConfigurationsMapKey
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var Criterion = &sCriterion
-var Criterion_eq = &sCriterion_eq
-var Criterion_neq = &sCriterion_neq
-var Criterion_contains = &sCriterion_contains
-var Criterion_exists = &sCriterion_exists
-
-var DynamodbStreamConfiguration = &sDynamodbStreamConfiguration
-var DynamodbStreamConfiguration_streamPolicy = &sDynamodbStreamConfiguration_streamPolicy
-
-var _DynamodbStreamPolicy = &s_DynamodbStreamPolicy
-
-var DynamodbTableConfiguration = &sDynamodbTableConfiguration
-var DynamodbTableConfiguration_tablePolicy = &sDynamodbTableConfiguration_tablePolicy
-
-var _DynamodbTablePolicy = &s_DynamodbTablePolicy
-
-var _EbsGroup = &s_EbsGroup
-
-var _EbsGroupList = &s_EbsGroupList
-var _EbsGroupList_member = &s_EbsGroupList_member
-
-var EbsSnapshotConfiguration = &sEbsSnapshotConfiguration
-var EbsSnapshotConfiguration_userIds = &sEbsSnapshotConfiguration_userIds
-var EbsSnapshotConfiguration_groups = &sEbsSnapshotConfiguration_groups
-var EbsSnapshotConfiguration_kmsKeyId = &sEbsSnapshotConfiguration_kmsKeyId
-
-var _EbsSnapshotDataEncryptionKeyId = &s_EbsSnapshotDataEncryptionKeyId
-
-var _EbsUserId = &s_EbsUserId
-
-var _EbsUserIdList = &s_EbsUserIdList
-var _EbsUserIdList_member = &s_EbsUserIdList_member
-
-var EcrRepositoryConfiguration = &sEcrRepositoryConfiguration
-var EcrRepositoryConfiguration_repositoryPolicy = &sEcrRepositoryConfiguration_repositoryPolicy
-
-var _EcrRepositoryPolicy = &s_EcrRepositoryPolicy
-
-var EfsFileSystemConfiguration = &sEfsFileSystemConfiguration
-var EfsFileSystemConfiguration_fileSystemPolicy = &sEfsFileSystemConfiguration_fileSystemPolicy
-
-var _EfsFileSystemPolicy = &s_EfsFileSystemPolicy
-
-var ExternalAccessDetails = &sExternalAccessDetails
-var ExternalAccessDetails_action = &sExternalAccessDetails_action
-var ExternalAccessDetails_condition = &sExternalAccessDetails_condition
-var ExternalAccessDetails_isPublic = &sExternalAccessDetails_isPublic
-var ExternalAccessDetails_principal = &sExternalAccessDetails_principal
-var ExternalAccessDetails_sources = &sExternalAccessDetails_sources
-var ExternalAccessDetails_resourceControlPolicyRestriction = &sExternalAccessDetails_resourceControlPolicyRestriction
-
-var ExternalAccessFindingsStatistics = &sExternalAccessFindingsStatistics
-var ExternalAccessFindingsStatistics_resourceTypeStatistics = &sExternalAccessFindingsStatistics_resourceTypeStatistics
-var ExternalAccessFindingsStatistics_totalActiveFindings = &sExternalAccessFindingsStatistics_totalActiveFindings
-var ExternalAccessFindingsStatistics_totalArchivedFindings = &sExternalAccessFindingsStatistics_totalArchivedFindings
-var ExternalAccessFindingsStatistics_totalResolvedFindings = &sExternalAccessFindingsStatistics_totalResolvedFindings
-
-var _FilterCriteriaMap = &s_FilterCriteriaMap
-var _FilterCriteriaMap_key = &s_FilterCriteriaMap_key
-var _FilterCriteriaMap_value = &s_FilterCriteriaMap_value
-
-var Finding = &sFinding
-var Finding_id = &sFinding_id
-var Finding_principal = &sFinding_principal
-var Finding_action = &sFinding_action
-var Finding_resource = &sFinding_resource
-var Finding_isPublic = &sFinding_isPublic
-var Finding_resourceType = &sFinding_resourceType
-var Finding_condition = &sFinding_condition
-var Finding_createdAt = &sFinding_createdAt
-var Finding_analyzedAt = &sFinding_analyzedAt
-var Finding_updatedAt = &sFinding_updatedAt
-var Finding_status = &sFinding_status
-var Finding_resourceOwnerAccount = &sFinding_resourceOwnerAccount
-var Finding_error = &sFinding_error
-var Finding_sources = &sFinding_sources
-var Finding_resourceControlPolicyRestriction = &sFinding_resourceControlPolicyRestriction
-
-var FindingAggregationAccountDetails = &sFindingAggregationAccountDetails
-var FindingAggregationAccountDetails_account = &sFindingAggregationAccountDetails_account
-var FindingAggregationAccountDetails_numberOfActiveFindings = &sFindingAggregationAccountDetails_numberOfActiveFindings
-var FindingAggregationAccountDetails_details = &sFindingAggregationAccountDetails_details
-
-var _FindingAggregationAccountDetailsMap = &s_FindingAggregationAccountDetailsMap
-var _FindingAggregationAccountDetailsMap_key = &s_FindingAggregationAccountDetailsMap_key
-var _FindingAggregationAccountDetailsMap_value = &s_FindingAggregationAccountDetailsMap_value
-
-var _FindingChangeType = &s_FindingChangeType
-
-var FindingDetails = &sFindingDetails
-var FindingDetails_internalAccessDetails = &sFindingDetails_internalAccessDetails
-var FindingDetails_externalAccessDetails = &sFindingDetails_externalAccessDetails
-var FindingDetails_unusedPermissionDetails = &sFindingDetails_unusedPermissionDetails
-var FindingDetails_unusedIamUserAccessKeyDetails = &sFindingDetails_unusedIamUserAccessKeyDetails
-var FindingDetails_unusedIamRoleDetails = &sFindingDetails_unusedIamRoleDetails
-var FindingDetails_unusedIamUserPasswordDetails = &sFindingDetails_unusedIamUserPasswordDetails
-
-var _FindingDetailsList = &s_FindingDetailsList
-var _FindingDetailsList_member = &s_FindingDetailsList_member
-
-var _FindingId = &s_FindingId
-
-var _FindingIdList = &s_FindingIdList
-var _FindingIdList_member = &s_FindingIdList_member
-
-var _FindingsList = &s_FindingsList
-var _FindingsList_member = &s_FindingsList_member
-
-var _FindingsListV2 = &s_FindingsListV2
-var _FindingsListV2_member = &s_FindingsListV2_member
-
-var FindingSource = &sFindingSource
-var FindingSource_type = &sFindingSource_type
-var FindingSource_detail = &sFindingSource_detail
-
-var FindingSourceDetail = &sFindingSourceDetail
-var FindingSourceDetail_accessPointArn = &sFindingSourceDetail_accessPointArn
-var FindingSourceDetail_accessPointAccount = &sFindingSourceDetail_accessPointAccount
-
-var _FindingSourceList = &s_FindingSourceList
-var _FindingSourceList_member = &s_FindingSourceList_member
-
-var _FindingSourceType = &s_FindingSourceType
-
-var FindingsStatistics = &sFindingsStatistics
-var FindingsStatistics_externalAccessFindingsStatistics = &sFindingsStatistics_externalAccessFindingsStatistics
-var FindingsStatistics_internalAccessFindingsStatistics = &sFindingsStatistics_internalAccessFindingsStatistics
-var FindingsStatistics_unusedAccessFindingsStatistics = &sFindingsStatistics_unusedAccessFindingsStatistics
-
-var _FindingsStatisticsList = &s_FindingsStatisticsList
-var _FindingsStatisticsList_member = &s_FindingsStatisticsList_member
-
-var _FindingStatus = &s_FindingStatus
-
-var _FindingStatusUpdate = &s_FindingStatusUpdate
-
-var FindingSummary = &sFindingSummary
-var FindingSummary_id = &sFindingSummary_id
-var FindingSummary_principal = &sFindingSummary_principal
-var FindingSummary_action = &sFindingSummary_action
-var FindingSummary_resource = &sFindingSummary_resource
-var FindingSummary_isPublic = &sFindingSummary_isPublic
-var FindingSummary_resourceType = &sFindingSummary_resourceType
-var FindingSummary_condition = &sFindingSummary_condition
-var FindingSummary_createdAt = &sFindingSummary_createdAt
-var FindingSummary_analyzedAt = &sFindingSummary_analyzedAt
-var FindingSummary_updatedAt = &sFindingSummary_updatedAt
-var FindingSummary_status = &sFindingSummary_status
-var FindingSummary_resourceOwnerAccount = &sFindingSummary_resourceOwnerAccount
-var FindingSummary_error = &sFindingSummary_error
-var FindingSummary_sources = &sFindingSummary_sources
-var FindingSummary_resourceControlPolicyRestriction = &sFindingSummary_resourceControlPolicyRestriction
-
-var FindingSummaryV2 = &sFindingSummaryV2
-var FindingSummaryV2_analyzedAt = &sFindingSummaryV2_analyzedAt
-var FindingSummaryV2_createdAt = &sFindingSummaryV2_createdAt
-var FindingSummaryV2_error = &sFindingSummaryV2_error
-var FindingSummaryV2_id = &sFindingSummaryV2_id
-var FindingSummaryV2_resource = &sFindingSummaryV2_resource
-var FindingSummaryV2_resourceType = &sFindingSummaryV2_resourceType
-var FindingSummaryV2_resourceOwnerAccount = &sFindingSummaryV2_resourceOwnerAccount
-var FindingSummaryV2_status = &sFindingSummaryV2_status
-var FindingSummaryV2_updatedAt = &sFindingSummaryV2_updatedAt
-var FindingSummaryV2_findingType = &sFindingSummaryV2_findingType
-
-var _FindingType = &s_FindingType
-
-var GeneratedPolicy = &sGeneratedPolicy
-var GeneratedPolicy_policy = &sGeneratedPolicy_policy
-
-var _GeneratedPolicyList = &s_GeneratedPolicyList
-var _GeneratedPolicyList_member = &s_GeneratedPolicyList_member
-
-var GeneratedPolicyProperties = &sGeneratedPolicyProperties
-var GeneratedPolicyProperties_isComplete = &sGeneratedPolicyProperties_isComplete
-var GeneratedPolicyProperties_principalArn = &sGeneratedPolicyProperties_principalArn
-var GeneratedPolicyProperties_cloudTrailProperties = &sGeneratedPolicyProperties_cloudTrailProperties
-
-var GeneratedPolicyResult = &sGeneratedPolicyResult
-var GeneratedPolicyResult_properties = &sGeneratedPolicyResult_properties
-var GeneratedPolicyResult_generatedPolicies = &sGeneratedPolicyResult_generatedPolicies
-
-var _GranteePrincipal = &s_GranteePrincipal
-
-var IamRoleConfiguration = &sIamRoleConfiguration
-var IamRoleConfiguration_trustPolicy = &sIamRoleConfiguration_trustPolicy
-
-var _IamTrustPolicy = &s_IamTrustPolicy
-
-var InlineArchiveRule = &sInlineArchiveRule
-var InlineArchiveRule_ruleName = &sInlineArchiveRule_ruleName
-var InlineArchiveRule_filter = &sInlineArchiveRule_filter
-
-var _InlineArchiveRulesList = &s_InlineArchiveRulesList
-var _InlineArchiveRulesList_member = &s_InlineArchiveRulesList_member
-
-var InternalAccessAnalysisRule = &sInternalAccessAnalysisRule
-var InternalAccessAnalysisRule_inclusions = &sInternalAccessAnalysisRule_inclusions
-
-var InternalAccessAnalysisRuleCriteria = &sInternalAccessAnalysisRuleCriteria
-var InternalAccessAnalysisRuleCriteria_accountIds = &sInternalAccessAnalysisRuleCriteria_accountIds
-var InternalAccessAnalysisRuleCriteria_resourceTypes = &sInternalAccessAnalysisRuleCriteria_resourceTypes
-var InternalAccessAnalysisRuleCriteria_resourceArns = &sInternalAccessAnalysisRuleCriteria_resourceArns
-
-var _InternalAccessAnalysisRuleCriteriaList = &s_InternalAccessAnalysisRuleCriteriaList
-var _InternalAccessAnalysisRuleCriteriaList_member = &s_InternalAccessAnalysisRuleCriteriaList_member
-
-var InternalAccessConfiguration = &sInternalAccessConfiguration
-var InternalAccessConfiguration_analysisRule = &sInternalAccessConfiguration_analysisRule
-
-var InternalAccessDetails = &sInternalAccessDetails
-var InternalAccessDetails_action = &sInternalAccessDetails_action
-var InternalAccessDetails_condition = &sInternalAccessDetails_condition
-var InternalAccessDetails_principal = &sInternalAccessDetails_principal
-var InternalAccessDetails_principalOwnerAccount = &sInternalAccessDetails_principalOwnerAccount
-var InternalAccessDetails_accessType = &sInternalAccessDetails_accessType
-var InternalAccessDetails_principalType = &sInternalAccessDetails_principalType
-var InternalAccessDetails_sources = &sInternalAccessDetails_sources
-var InternalAccessDetails_resourceControlPolicyRestriction = &sInternalAccessDetails_resourceControlPolicyRestriction
-var InternalAccessDetails_serviceControlPolicyRestriction = &sInternalAccessDetails_serviceControlPolicyRestriction
-
-var InternalAccessFindingsStatistics = &sInternalAccessFindingsStatistics
-var InternalAccessFindingsStatistics_resourceTypeStatistics = &sInternalAccessFindingsStatistics_resourceTypeStatistics
-var InternalAccessFindingsStatistics_totalActiveFindings = &sInternalAccessFindingsStatistics_totalActiveFindings
-var InternalAccessFindingsStatistics_totalArchivedFindings = &sInternalAccessFindingsStatistics_totalArchivedFindings
-var InternalAccessFindingsStatistics_totalResolvedFindings = &sInternalAccessFindingsStatistics_totalResolvedFindings
-
-var InternalAccessResourceTypeDetails = &sInternalAccessResourceTypeDetails
-var InternalAccessResourceTypeDetails_totalActiveFindings = &sInternalAccessResourceTypeDetails_totalActiveFindings
-var InternalAccessResourceTypeDetails_totalResolvedFindings = &sInternalAccessResourceTypeDetails_totalResolvedFindings
-var InternalAccessResourceTypeDetails_totalArchivedFindings = &sInternalAccessResourceTypeDetails_totalArchivedFindings
-
-var _InternalAccessResourceTypeStatisticsMap = &s_InternalAccessResourceTypeStatisticsMap
-var _InternalAccessResourceTypeStatisticsMap_key = &s_InternalAccessResourceTypeStatisticsMap_key
-var _InternalAccessResourceTypeStatisticsMap_value = &s_InternalAccessResourceTypeStatisticsMap_value
-
-var _InternalAccessType = &s_InternalAccessType
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var InternetConfiguration = &sInternetConfiguration
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
-
-var _IssueCode = &s_IssueCode
-
-var _IssuingAccount = &s_IssuingAccount
-
-var JobDetails = &sJobDetails
-var JobDetails_jobId = &sJobDetails_jobId
-var JobDetails_status = &sJobDetails_status
-var JobDetails_startedOn = &sJobDetails_startedOn
-var JobDetails_completedOn = &sJobDetails_completedOn
-var JobDetails_jobError = &sJobDetails_jobError
-
-var JobError = &sJobError
-var JobError_code = &sJobError_code
-var JobError_message = &sJobError_message
-
-var _JobErrorCode = &s_JobErrorCode
-
-var _JobId = &s_JobId
-
-var _JobStatus = &s_JobStatus
-
-var _KmsConstraintsKey = &s_KmsConstraintsKey
-
-var _KmsConstraintsMap = &s_KmsConstraintsMap
-var _KmsConstraintsMap_key = &s_KmsConstraintsMap_key
-var _KmsConstraintsMap_value = &s_KmsConstraintsMap_value
-
-var _KmsConstraintsValue = &s_KmsConstraintsValue
-
-var KmsGrantConfiguration = &sKmsGrantConfiguration
-var KmsGrantConfiguration_operations = &sKmsGrantConfiguration_operations
-var KmsGrantConfiguration_granteePrincipal = &sKmsGrantConfiguration_granteePrincipal
-var KmsGrantConfiguration_retiringPrincipal = &sKmsGrantConfiguration_retiringPrincipal
-var KmsGrantConfiguration_constraints = &sKmsGrantConfiguration_constraints
-var KmsGrantConfiguration_issuingAccount = &sKmsGrantConfiguration_issuingAccount
-
-var _KmsGrantConfigurationsList = &s_KmsGrantConfigurationsList
-var _KmsGrantConfigurationsList_member = &s_KmsGrantConfigurationsList_member
-
-var KmsGrantConstraints = &sKmsGrantConstraints
-var KmsGrantConstraints_encryptionContextEquals = &sKmsGrantConstraints_encryptionContextEquals
-var KmsGrantConstraints_encryptionContextSubset = &sKmsGrantConstraints_encryptionContextSubset
-
-var _KmsGrantOperation = &s_KmsGrantOperation
-
-var _KmsGrantOperationsList = &s_KmsGrantOperationsList
-var _KmsGrantOperationsList_member = &s_KmsGrantOperationsList_member
-
-var KmsKeyConfiguration = &sKmsKeyConfiguration
-var KmsKeyConfiguration_keyPolicies = &sKmsKeyConfiguration_keyPolicies
-var KmsKeyConfiguration_grants = &sKmsKeyConfiguration_grants
-
-var _KmsKeyPoliciesMap = &s_KmsKeyPoliciesMap
-var _KmsKeyPoliciesMap_key = &s_KmsKeyPoliciesMap_key
-var _KmsKeyPoliciesMap_value = &s_KmsKeyPoliciesMap_value
-
-var _KmsKeyPolicy = &s_KmsKeyPolicy
-
-var _LearnMoreLink = &s_LearnMoreLink
-
-var _Locale = &s_Locale
-
-var Location = &sLocation
-var Location_path = &sLocation_path
-var Location_span = &sLocation_span
-
-var _LocationList = &s_LocationList
-var _LocationList_member = &s_LocationList_member
-
-var _Name = &s_Name
-
-var NetworkOriginConfiguration = &sNetworkOriginConfiguration
-var NetworkOriginConfiguration_vpcConfiguration = &sNetworkOriginConfiguration_vpcConfiguration
-var NetworkOriginConfiguration_internetConfiguration = &sNetworkOriginConfiguration_internetConfiguration
-
-var _OrderBy = &s_OrderBy
-
-var PathElement = &sPathElement
-var PathElement_index = &sPathElement_index
-var PathElement_key = &sPathElement_key
-var PathElement_substring = &sPathElement_substring
-var PathElement_value = &sPathElement_value
-
-var _PathElementList = &s_PathElementList
-var _PathElementList_member = &s_PathElementList_member
-
-var _PolicyDocument = &s_PolicyDocument
-
-var PolicyGeneration = &sPolicyGeneration
-var PolicyGeneration_jobId = &sPolicyGeneration_jobId
-var PolicyGeneration_principalArn = &sPolicyGeneration_principalArn
-var PolicyGeneration_status = &sPolicyGeneration_status
-var PolicyGeneration_startedOn = &sPolicyGeneration_startedOn
-var PolicyGeneration_completedOn = &sPolicyGeneration_completedOn
-
-var PolicyGenerationDetails = &sPolicyGenerationDetails
-var PolicyGenerationDetails_principalArn = &sPolicyGenerationDetails_principalArn
-
-var _PolicyGenerationList = &s_PolicyGenerationList
-var _PolicyGenerationList_member = &s_PolicyGenerationList_member
-
-var _PolicyName = &s_PolicyName
-
-var _PolicyType = &s_PolicyType
-
-var Position = &sPosition
-var Position_line = &sPosition_line
-var Position_column = &sPosition_column
-var Position_offset = &sPosition_offset
-
-var _PrincipalArn = &s_PrincipalArn
-
-var _PrincipalMap = &s_PrincipalMap
-var _PrincipalMap_key = &s_PrincipalMap_key
-var _PrincipalMap_value = &s_PrincipalMap_value
-
-var _PrincipalType = &s_PrincipalType
-
-var _RdsDbClusterSnapshotAccountId = &s_RdsDbClusterSnapshotAccountId
-
-var _RdsDbClusterSnapshotAccountIdsList = &s_RdsDbClusterSnapshotAccountIdsList
-var _RdsDbClusterSnapshotAccountIdsList_member = &s_RdsDbClusterSnapshotAccountIdsList_member
-
-var _RdsDbClusterSnapshotAttributeName = &s_RdsDbClusterSnapshotAttributeName
-
-var _RdsDbClusterSnapshotAttributesMap = &s_RdsDbClusterSnapshotAttributesMap
-var _RdsDbClusterSnapshotAttributesMap_key = &s_RdsDbClusterSnapshotAttributesMap_key
-var _RdsDbClusterSnapshotAttributesMap_value = &s_RdsDbClusterSnapshotAttributesMap_value
-
-var RdsDbClusterSnapshotAttributeValue = &sRdsDbClusterSnapshotAttributeValue
-var RdsDbClusterSnapshotAttributeValue_accountIds = &sRdsDbClusterSnapshotAttributeValue_accountIds
-
-var RdsDbClusterSnapshotConfiguration = &sRdsDbClusterSnapshotConfiguration
-var RdsDbClusterSnapshotConfiguration_attributes = &sRdsDbClusterSnapshotConfiguration_attributes
-var RdsDbClusterSnapshotConfiguration_kmsKeyId = &sRdsDbClusterSnapshotConfiguration_kmsKeyId
-
-var _RdsDbClusterSnapshotKmsKeyId = &s_RdsDbClusterSnapshotKmsKeyId
-
-var _RdsDbSnapshotAccountId = &s_RdsDbSnapshotAccountId
-
-var _RdsDbSnapshotAccountIdsList = &s_RdsDbSnapshotAccountIdsList
-var _RdsDbSnapshotAccountIdsList_member = &s_RdsDbSnapshotAccountIdsList_member
-
-var _RdsDbSnapshotAttributeName = &s_RdsDbSnapshotAttributeName
-
-var _RdsDbSnapshotAttributesMap = &s_RdsDbSnapshotAttributesMap
-var _RdsDbSnapshotAttributesMap_key = &s_RdsDbSnapshotAttributesMap_key
-var _RdsDbSnapshotAttributesMap_value = &s_RdsDbSnapshotAttributesMap_value
-
-var RdsDbSnapshotAttributeValue = &sRdsDbSnapshotAttributeValue
-var RdsDbSnapshotAttributeValue_accountIds = &sRdsDbSnapshotAttributeValue_accountIds
-
-var RdsDbSnapshotConfiguration = &sRdsDbSnapshotConfiguration
-var RdsDbSnapshotConfiguration_attributes = &sRdsDbSnapshotConfiguration_attributes
-var RdsDbSnapshotConfiguration_kmsKeyId = &sRdsDbSnapshotConfiguration_kmsKeyId
-
-var _RdsDbSnapshotKmsKeyId = &s_RdsDbSnapshotKmsKeyId
-
-var _ReasonCode = &s_ReasonCode
-
-var ReasonSummary = &sReasonSummary
-var ReasonSummary_description = &sReasonSummary_description
-var ReasonSummary_statementIndex = &sReasonSummary_statementIndex
-var ReasonSummary_statementId = &sReasonSummary_statementId
-
-var _ReasonSummaryList = &s_ReasonSummaryList
-var _ReasonSummaryList_member = &s_ReasonSummaryList_member
-
-var RecommendationError = &sRecommendationError
-var RecommendationError_code = &sRecommendationError_code
-var RecommendationError_message = &sRecommendationError_message
-
-var _RecommendationType = &s_RecommendationType
-
-var _RecommendedRemediationAction = &s_RecommendedRemediationAction
-
-var RecommendedStep = &sRecommendedStep
-var RecommendedStep_unusedPermissionsRecommendedStep = &sRecommendedStep_unusedPermissionsRecommendedStep
-
-var _RecommendedStepList = &s_RecommendedStepList
-var _RecommendedStepList_member = &s_RecommendedStepList_member
-
-var _RegionList = &s_RegionList
-var _RegionList_member = &s_RegionList_member
-
-var _Resource = &s_Resource
-
-var _ResourceArn = &s_ResourceArn
-
-var _ResourceArnsList = &s_ResourceArnsList
-var _ResourceArnsList_member = &s_ResourceArnsList_member
-
-var _ResourceControlPolicyRestriction = &s_ResourceControlPolicyRestriction
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var _ResourcesList = &s_ResourcesList
-var _ResourcesList_member = &s_ResourcesList_member
-
-var _ResourceType = &s_ResourceType
-
-var ResourceTypeDetails = &sResourceTypeDetails
-var ResourceTypeDetails_totalActivePublic = &sResourceTypeDetails_totalActivePublic
-var ResourceTypeDetails_totalActiveCrossAccount = &sResourceTypeDetails_totalActiveCrossAccount
-var ResourceTypeDetails_totalActiveErrors = &sResourceTypeDetails_totalActiveErrors
-
-var _ResourceTypeList = &s_ResourceTypeList
-var _ResourceTypeList_member = &s_ResourceTypeList_member
-
-var _ResourceTypeStatisticsMap = &s_ResourceTypeStatisticsMap
-var _ResourceTypeStatisticsMap_key = &s_ResourceTypeStatisticsMap_key
-var _ResourceTypeStatisticsMap_value = &s_ResourceTypeStatisticsMap_value
-
-var _RetiringPrincipal = &s_RetiringPrincipal
-
-var _RoleArn = &s_RoleArn
-
-var S3AccessPointConfiguration = &sS3AccessPointConfiguration
-var S3AccessPointConfiguration_accessPointPolicy = &sS3AccessPointConfiguration_accessPointPolicy
-var S3AccessPointConfiguration_publicAccessBlock = &sS3AccessPointConfiguration_publicAccessBlock
-var S3AccessPointConfiguration_networkOrigin = &sS3AccessPointConfiguration_networkOrigin
-
-var _S3AccessPointConfigurationsMap = &s_S3AccessPointConfigurationsMap
-var _S3AccessPointConfigurationsMap_key = &s_S3AccessPointConfigurationsMap_key
-var _S3AccessPointConfigurationsMap_value = &s_S3AccessPointConfigurationsMap_value
-
-var S3BucketAclGrantConfiguration = &sS3BucketAclGrantConfiguration
-var S3BucketAclGrantConfiguration_permission = &sS3BucketAclGrantConfiguration_permission
-var S3BucketAclGrantConfiguration_grantee = &sS3BucketAclGrantConfiguration_grantee
-
-var _S3BucketAclGrantConfigurationsList = &s_S3BucketAclGrantConfigurationsList
-var _S3BucketAclGrantConfigurationsList_member = &s_S3BucketAclGrantConfigurationsList_member
-
-var S3BucketConfiguration = &sS3BucketConfiguration
-var S3BucketConfiguration_bucketPolicy = &sS3BucketConfiguration_bucketPolicy
-var S3BucketConfiguration_bucketAclGrants = &sS3BucketConfiguration_bucketAclGrants
-var S3BucketConfiguration_bucketPublicAccessBlock = &sS3BucketConfiguration_bucketPublicAccessBlock
-var S3BucketConfiguration_accessPoints = &sS3BucketConfiguration_accessPoints
-
-var _S3BucketPolicy = &s_S3BucketPolicy
-
-var _S3ExpressDirectoryAccessPointArn = &s_S3ExpressDirectoryAccessPointArn
-
-var S3ExpressDirectoryAccessPointConfiguration = &sS3ExpressDirectoryAccessPointConfiguration
-var S3ExpressDirectoryAccessPointConfiguration_accessPointPolicy = &sS3ExpressDirectoryAccessPointConfiguration_accessPointPolicy
-var S3ExpressDirectoryAccessPointConfiguration_networkOrigin = &sS3ExpressDirectoryAccessPointConfiguration_networkOrigin
-
-var _S3ExpressDirectoryAccessPointConfigurationsMap = &s_S3ExpressDirectoryAccessPointConfigurationsMap
-var _S3ExpressDirectoryAccessPointConfigurationsMap_key = &s_S3ExpressDirectoryAccessPointConfigurationsMap_key
-var _S3ExpressDirectoryAccessPointConfigurationsMap_value = &s_S3ExpressDirectoryAccessPointConfigurationsMap_value
-
-var S3ExpressDirectoryBucketConfiguration = &sS3ExpressDirectoryBucketConfiguration
-var S3ExpressDirectoryBucketConfiguration_bucketPolicy = &sS3ExpressDirectoryBucketConfiguration_bucketPolicy
-var S3ExpressDirectoryBucketConfiguration_accessPoints = &sS3ExpressDirectoryBucketConfiguration_accessPoints
-
-var _S3ExpressDirectoryBucketPolicy = &s_S3ExpressDirectoryBucketPolicy
-
-var S3PublicAccessBlockConfiguration = &sS3PublicAccessBlockConfiguration
-var S3PublicAccessBlockConfiguration_ignorePublicAcls = &sS3PublicAccessBlockConfiguration_ignorePublicAcls
-var S3PublicAccessBlockConfiguration_restrictPublicBuckets = &sS3PublicAccessBlockConfiguration_restrictPublicBuckets
-
-var SecretsManagerSecretConfiguration = &sSecretsManagerSecretConfiguration
-var SecretsManagerSecretConfiguration_kmsKeyId = &sSecretsManagerSecretConfiguration_kmsKeyId
-var SecretsManagerSecretConfiguration_secretPolicy = &sSecretsManagerSecretConfiguration_secretPolicy
-
-var _SecretsManagerSecretKmsId = &s_SecretsManagerSecretKmsId
-
-var _SecretsManagerSecretPolicy = &s_SecretsManagerSecretPolicy
-
-var _ServiceControlPolicyRestriction = &s_ServiceControlPolicyRestriction
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-
-var _SharedViaList = &s_SharedViaList
-var _SharedViaList_member = &s_SharedViaList_member
-
-var SnsTopicConfiguration = &sSnsTopicConfiguration
-var SnsTopicConfiguration_topicPolicy = &sSnsTopicConfiguration_topicPolicy
-
-var _SnsTopicPolicy = &s_SnsTopicPolicy
-
-var SortCriteria = &sSortCriteria
-var SortCriteria_attributeName = &sSortCriteria_attributeName
-var SortCriteria_orderBy = &sSortCriteria_orderBy
-
-var Span = &sSpan
-var Span_start = &sSpan_start
-var Span_end = &sSpan_end
-
-var SqsQueueConfiguration = &sSqsQueueConfiguration
-var SqsQueueConfiguration_queuePolicy = &sSqsQueueConfiguration_queuePolicy
-
-var _SqsQueuePolicy = &s_SqsQueuePolicy
-
-var _Status = &s_Status
-
-var StatusReason = &sStatusReason
-var StatusReason_code = &sStatusReason_code
-
-var Substring = &sSubstring
-var Substring_start = &sSubstring_start
-var Substring_length = &sSubstring_length
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagsList = &s_TagsList
-var _TagsList_member = &s_TagsList_member
-
-var _TagsMap = &s_TagsMap
-var _TagsMap_key = &s_TagsMap_key
-var _TagsMap_value = &s_TagsMap_value
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _Timestamp = &s_Timestamp
-
-var _Token = &s_Token
-
-var Trail = &sTrail
-var Trail_cloudTrailArn = &sTrail_cloudTrailArn
-var Trail_regions = &sTrail_regions
-var Trail_allRegions = &sTrail_allRegions
-
-var _TrailList = &s_TrailList
-var _TrailList_member = &s_TrailList_member
-
-var TrailProperties = &sTrailProperties
-var TrailProperties_cloudTrailArn = &sTrailProperties_cloudTrailArn
-var TrailProperties_regions = &sTrailProperties_regions
-var TrailProperties_allRegions = &sTrailProperties_allRegions
-
-var _TrailPropertiesList = &s_TrailPropertiesList
-var _TrailPropertiesList_member = &s_TrailPropertiesList_member
-
-var _Type = &s_Type
-
-var UnprocessableEntityException = &sUnprocessableEntityException
-var UnprocessableEntityException_message = &sUnprocessableEntityException_message
-
-var UnusedAccessConfiguration = &sUnusedAccessConfiguration
-var UnusedAccessConfiguration_unusedAccessAge = &sUnusedAccessConfiguration_unusedAccessAge
-var UnusedAccessConfiguration_analysisRule = &sUnusedAccessConfiguration_analysisRule
-
-var UnusedAccessFindingsStatistics = &sUnusedAccessFindingsStatistics
-var UnusedAccessFindingsStatistics_unusedAccessTypeStatistics = &sUnusedAccessFindingsStatistics_unusedAccessTypeStatistics
-var UnusedAccessFindingsStatistics_topAccounts = &sUnusedAccessFindingsStatistics_topAccounts
-var UnusedAccessFindingsStatistics_totalActiveFindings = &sUnusedAccessFindingsStatistics_totalActiveFindings
-var UnusedAccessFindingsStatistics_totalArchivedFindings = &sUnusedAccessFindingsStatistics_totalArchivedFindings
-var UnusedAccessFindingsStatistics_totalResolvedFindings = &sUnusedAccessFindingsStatistics_totalResolvedFindings
-
-var UnusedAccessTypeStatistics = &sUnusedAccessTypeStatistics
-var UnusedAccessTypeStatistics_unusedAccessType = &sUnusedAccessTypeStatistics_unusedAccessType
-var UnusedAccessTypeStatistics_total = &sUnusedAccessTypeStatistics_total
-
-var _UnusedAccessTypeStatisticsList = &s_UnusedAccessTypeStatisticsList
-var _UnusedAccessTypeStatisticsList_member = &s_UnusedAccessTypeStatisticsList_member
-
-var UnusedAction = &sUnusedAction
-var UnusedAction_action = &sUnusedAction_action
-var UnusedAction_lastAccessed = &sUnusedAction_lastAccessed
-
-var _UnusedActionList = &s_UnusedActionList
-var _UnusedActionList_member = &s_UnusedActionList_member
-
-var UnusedIamRoleDetails = &sUnusedIamRoleDetails
-var UnusedIamRoleDetails_lastAccessed = &sUnusedIamRoleDetails_lastAccessed
-
-var UnusedIamUserAccessKeyDetails = &sUnusedIamUserAccessKeyDetails
-var UnusedIamUserAccessKeyDetails_accessKeyId = &sUnusedIamUserAccessKeyDetails_accessKeyId
-var UnusedIamUserAccessKeyDetails_lastAccessed = &sUnusedIamUserAccessKeyDetails_lastAccessed
-
-var UnusedIamUserPasswordDetails = &sUnusedIamUserPasswordDetails
-var UnusedIamUserPasswordDetails_lastAccessed = &sUnusedIamUserPasswordDetails_lastAccessed
-
-var UnusedPermissionDetails = &sUnusedPermissionDetails
-var UnusedPermissionDetails_actions = &sUnusedPermissionDetails_actions
-var UnusedPermissionDetails_serviceNamespace = &sUnusedPermissionDetails_serviceNamespace
-var UnusedPermissionDetails_lastAccessed = &sUnusedPermissionDetails_lastAccessed
-
-var UnusedPermissionsRecommendedStep = &sUnusedPermissionsRecommendedStep
-var UnusedPermissionsRecommendedStep_policyUpdatedAt = &sUnusedPermissionsRecommendedStep_policyUpdatedAt
-var UnusedPermissionsRecommendedStep_recommendedAction = &sUnusedPermissionsRecommendedStep_recommendedAction
-var UnusedPermissionsRecommendedStep_recommendedPolicy = &sUnusedPermissionsRecommendedStep_recommendedPolicy
-var UnusedPermissionsRecommendedStep_existingPolicyId = &sUnusedPermissionsRecommendedStep_existingPolicyId
-
-var ValidatePolicyFinding = &sValidatePolicyFinding
-var ValidatePolicyFinding_findingDetails = &sValidatePolicyFinding_findingDetails
-var ValidatePolicyFinding_findingType = &sValidatePolicyFinding_findingType
-var ValidatePolicyFinding_issueCode = &sValidatePolicyFinding_issueCode
-var ValidatePolicyFinding_learnMoreLink = &sValidatePolicyFinding_learnMoreLink
-var ValidatePolicyFinding_locations = &sValidatePolicyFinding_locations
-
-var _ValidatePolicyFindingList = &s_ValidatePolicyFindingList
-var _ValidatePolicyFindingList_member = &s_ValidatePolicyFindingList_member
-
-var _ValidatePolicyFindingType = &s_ValidatePolicyFindingType
-
-var _ValidatePolicyResourceType = &s_ValidatePolicyResourceType
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var _ValueList = &s_ValueList
-var _ValueList_member = &s_ValueList_member
-
-var VpcConfiguration = &sVpcConfiguration
-var VpcConfiguration_vpcId = &sVpcConfiguration_vpcId
-
-var _VpcId = &s_VpcId
-
-var ApplyArchiveRuleRequest = &sApplyArchiveRuleRequest
-var ApplyArchiveRuleRequest_analyzerArn = &sApplyArchiveRuleRequest_analyzerArn
-var ApplyArchiveRuleRequest_ruleName = &sApplyArchiveRuleRequest_ruleName
-var ApplyArchiveRuleRequest_clientToken = &sApplyArchiveRuleRequest_clientToken
-
-var CancelPolicyGenerationRequest = &sCancelPolicyGenerationRequest
-var CancelPolicyGenerationRequest_jobId = &sCancelPolicyGenerationRequest_jobId
-
-var CancelPolicyGenerationResponse = &sCancelPolicyGenerationResponse
-
-var CheckAccessNotGrantedRequest = &sCheckAccessNotGrantedRequest
-var CheckAccessNotGrantedRequest_policyDocument = &sCheckAccessNotGrantedRequest_policyDocument
-var CheckAccessNotGrantedRequest_access = &sCheckAccessNotGrantedRequest_access
-var CheckAccessNotGrantedRequest_policyType = &sCheckAccessNotGrantedRequest_policyType
-
-var CheckAccessNotGrantedResponse = &sCheckAccessNotGrantedResponse
-var CheckAccessNotGrantedResponse_result = &sCheckAccessNotGrantedResponse_result
-var CheckAccessNotGrantedResponse_message = &sCheckAccessNotGrantedResponse_message
-var CheckAccessNotGrantedResponse_reasons = &sCheckAccessNotGrantedResponse_reasons
-
-var CheckNoNewAccessRequest = &sCheckNoNewAccessRequest
-var CheckNoNewAccessRequest_newPolicyDocument = &sCheckNoNewAccessRequest_newPolicyDocument
-var CheckNoNewAccessRequest_existingPolicyDocument = &sCheckNoNewAccessRequest_existingPolicyDocument
-var CheckNoNewAccessRequest_policyType = &sCheckNoNewAccessRequest_policyType
-
-var CheckNoNewAccessResponse = &sCheckNoNewAccessResponse
-var CheckNoNewAccessResponse_result = &sCheckNoNewAccessResponse_result
-var CheckNoNewAccessResponse_message = &sCheckNoNewAccessResponse_message
-var CheckNoNewAccessResponse_reasons = &sCheckNoNewAccessResponse_reasons
-
-var CheckNoPublicAccessRequest = &sCheckNoPublicAccessRequest
-var CheckNoPublicAccessRequest_policyDocument = &sCheckNoPublicAccessRequest_policyDocument
-var CheckNoPublicAccessRequest_resourceType = &sCheckNoPublicAccessRequest_resourceType
-
-var CheckNoPublicAccessResponse = &sCheckNoPublicAccessResponse
-var CheckNoPublicAccessResponse_result = &sCheckNoPublicAccessResponse_result
-var CheckNoPublicAccessResponse_message = &sCheckNoPublicAccessResponse_message
-var CheckNoPublicAccessResponse_reasons = &sCheckNoPublicAccessResponse_reasons
-
-var CreateAccessPreviewRequest = &sCreateAccessPreviewRequest
-var CreateAccessPreviewRequest_analyzerArn = &sCreateAccessPreviewRequest_analyzerArn
-var CreateAccessPreviewRequest_configurations = &sCreateAccessPreviewRequest_configurations
-var CreateAccessPreviewRequest_clientToken = &sCreateAccessPreviewRequest_clientToken
-
-var CreateAccessPreviewResponse = &sCreateAccessPreviewResponse
-var CreateAccessPreviewResponse_id = &sCreateAccessPreviewResponse_id
-
-var CreateAnalyzerRequest = &sCreateAnalyzerRequest
-var CreateAnalyzerRequest_analyzerName = &sCreateAnalyzerRequest_analyzerName
-var CreateAnalyzerRequest_type = &sCreateAnalyzerRequest_type
-var CreateAnalyzerRequest_archiveRules = &sCreateAnalyzerRequest_archiveRules
-var CreateAnalyzerRequest_tags = &sCreateAnalyzerRequest_tags
-var CreateAnalyzerRequest_clientToken = &sCreateAnalyzerRequest_clientToken
-var CreateAnalyzerRequest_configuration = &sCreateAnalyzerRequest_configuration
-
-var CreateAnalyzerResponse = &sCreateAnalyzerResponse
-var CreateAnalyzerResponse_arn = &sCreateAnalyzerResponse_arn
-
-var CreateArchiveRuleRequest = &sCreateArchiveRuleRequest
-var CreateArchiveRuleRequest_analyzerName = &sCreateArchiveRuleRequest_analyzerName
-var CreateArchiveRuleRequest_ruleName = &sCreateArchiveRuleRequest_ruleName
-var CreateArchiveRuleRequest_filter = &sCreateArchiveRuleRequest_filter
-var CreateArchiveRuleRequest_clientToken = &sCreateArchiveRuleRequest_clientToken
-
-var CreateServiceLinkedAnalyzerRequest = &sCreateServiceLinkedAnalyzerRequest
-var CreateServiceLinkedAnalyzerRequest_type = &sCreateServiceLinkedAnalyzerRequest_type
-var CreateServiceLinkedAnalyzerRequest_archiveRules = &sCreateServiceLinkedAnalyzerRequest_archiveRules
-var CreateServiceLinkedAnalyzerRequest_clientToken = &sCreateServiceLinkedAnalyzerRequest_clientToken
-var CreateServiceLinkedAnalyzerRequest_configuration = &sCreateServiceLinkedAnalyzerRequest_configuration
-
-var CreateServiceLinkedAnalyzerResponse = &sCreateServiceLinkedAnalyzerResponse
-var CreateServiceLinkedAnalyzerResponse_arn = &sCreateServiceLinkedAnalyzerResponse_arn
-
-var DeleteAnalyzerRequest = &sDeleteAnalyzerRequest
-var DeleteAnalyzerRequest_analyzerName = &sDeleteAnalyzerRequest_analyzerName
-var DeleteAnalyzerRequest_clientToken = &sDeleteAnalyzerRequest_clientToken
-
-var DeleteArchiveRuleRequest = &sDeleteArchiveRuleRequest
-var DeleteArchiveRuleRequest_analyzerName = &sDeleteArchiveRuleRequest_analyzerName
-var DeleteArchiveRuleRequest_ruleName = &sDeleteArchiveRuleRequest_ruleName
-var DeleteArchiveRuleRequest_clientToken = &sDeleteArchiveRuleRequest_clientToken
-
-var DeleteServiceLinkedAnalyzerRequest = &sDeleteServiceLinkedAnalyzerRequest
-var DeleteServiceLinkedAnalyzerRequest_analyzerName = &sDeleteServiceLinkedAnalyzerRequest_analyzerName
-var DeleteServiceLinkedAnalyzerRequest_clientToken = &sDeleteServiceLinkedAnalyzerRequest_clientToken
-
-var GenerateFindingRecommendationRequest = &sGenerateFindingRecommendationRequest
-var GenerateFindingRecommendationRequest_analyzerArn = &sGenerateFindingRecommendationRequest_analyzerArn
-var GenerateFindingRecommendationRequest_id = &sGenerateFindingRecommendationRequest_id
-
-var GetAccessPreviewRequest = &sGetAccessPreviewRequest
-var GetAccessPreviewRequest_accessPreviewId = &sGetAccessPreviewRequest_accessPreviewId
-var GetAccessPreviewRequest_analyzerArn = &sGetAccessPreviewRequest_analyzerArn
-
-var GetAccessPreviewResponse = &sGetAccessPreviewResponse
-var GetAccessPreviewResponse_accessPreview = &sGetAccessPreviewResponse_accessPreview
-
-var GetAnalyzedResourceRequest = &sGetAnalyzedResourceRequest
-var GetAnalyzedResourceRequest_analyzerArn = &sGetAnalyzedResourceRequest_analyzerArn
-var GetAnalyzedResourceRequest_resourceArn = &sGetAnalyzedResourceRequest_resourceArn
-
-var GetAnalyzedResourceResponse = &sGetAnalyzedResourceResponse
-var GetAnalyzedResourceResponse_resource = &sGetAnalyzedResourceResponse_resource
-
-var GetAnalyzerRequest = &sGetAnalyzerRequest
-var GetAnalyzerRequest_analyzerName = &sGetAnalyzerRequest_analyzerName
-
-var GetAnalyzerResponse = &sGetAnalyzerResponse
-var GetAnalyzerResponse_analyzer = &sGetAnalyzerResponse_analyzer
-
-var GetArchiveRuleRequest = &sGetArchiveRuleRequest
-var GetArchiveRuleRequest_analyzerName = &sGetArchiveRuleRequest_analyzerName
-var GetArchiveRuleRequest_ruleName = &sGetArchiveRuleRequest_ruleName
-
-var GetArchiveRuleResponse = &sGetArchiveRuleResponse
-var GetArchiveRuleResponse_archiveRule = &sGetArchiveRuleResponse_archiveRule
-
-var GetFindingRequest = &sGetFindingRequest
-var GetFindingRequest_analyzerArn = &sGetFindingRequest_analyzerArn
-var GetFindingRequest_id = &sGetFindingRequest_id
-
-var GetFindingResponse = &sGetFindingResponse
-var GetFindingResponse_finding = &sGetFindingResponse_finding
-
-var GetFindingRecommendationRequest = &sGetFindingRecommendationRequest
-var GetFindingRecommendationRequest_analyzerArn = &sGetFindingRecommendationRequest_analyzerArn
-var GetFindingRecommendationRequest_id = &sGetFindingRecommendationRequest_id
-var GetFindingRecommendationRequest_maxResults = &sGetFindingRecommendationRequest_maxResults
-var GetFindingRecommendationRequest_nextToken = &sGetFindingRecommendationRequest_nextToken
-
-var GetFindingRecommendationResponse = &sGetFindingRecommendationResponse
-var GetFindingRecommendationResponse_startedAt = &sGetFindingRecommendationResponse_startedAt
-var GetFindingRecommendationResponse_completedAt = &sGetFindingRecommendationResponse_completedAt
-var GetFindingRecommendationResponse_nextToken = &sGetFindingRecommendationResponse_nextToken
-var GetFindingRecommendationResponse_error = &sGetFindingRecommendationResponse_error
-var GetFindingRecommendationResponse_resourceArn = &sGetFindingRecommendationResponse_resourceArn
-var GetFindingRecommendationResponse_recommendedSteps = &sGetFindingRecommendationResponse_recommendedSteps
-var GetFindingRecommendationResponse_recommendationType = &sGetFindingRecommendationResponse_recommendationType
-var GetFindingRecommendationResponse_status = &sGetFindingRecommendationResponse_status
-
-var GetFindingsStatisticsRequest = &sGetFindingsStatisticsRequest
-var GetFindingsStatisticsRequest_analyzerArn = &sGetFindingsStatisticsRequest_analyzerArn
-
-var GetFindingsStatisticsResponse = &sGetFindingsStatisticsResponse
-var GetFindingsStatisticsResponse_findingsStatistics = &sGetFindingsStatisticsResponse_findingsStatistics
-var GetFindingsStatisticsResponse_lastUpdatedAt = &sGetFindingsStatisticsResponse_lastUpdatedAt
-
-var GetFindingV2Request = &sGetFindingV2Request
-var GetFindingV2Request_analyzerArn = &sGetFindingV2Request_analyzerArn
-var GetFindingV2Request_id = &sGetFindingV2Request_id
-var GetFindingV2Request_maxResults = &sGetFindingV2Request_maxResults
-var GetFindingV2Request_nextToken = &sGetFindingV2Request_nextToken
-
-var GetFindingV2Response = &sGetFindingV2Response
-var GetFindingV2Response_analyzedAt = &sGetFindingV2Response_analyzedAt
-var GetFindingV2Response_createdAt = &sGetFindingV2Response_createdAt
-var GetFindingV2Response_error = &sGetFindingV2Response_error
-var GetFindingV2Response_id = &sGetFindingV2Response_id
-var GetFindingV2Response_nextToken = &sGetFindingV2Response_nextToken
-var GetFindingV2Response_resource = &sGetFindingV2Response_resource
-var GetFindingV2Response_resourceType = &sGetFindingV2Response_resourceType
-var GetFindingV2Response_resourceOwnerAccount = &sGetFindingV2Response_resourceOwnerAccount
-var GetFindingV2Response_status = &sGetFindingV2Response_status
-var GetFindingV2Response_updatedAt = &sGetFindingV2Response_updatedAt
-var GetFindingV2Response_findingDetails = &sGetFindingV2Response_findingDetails
-var GetFindingV2Response_findingType = &sGetFindingV2Response_findingType
-
-var GetGeneratedPolicyRequest = &sGetGeneratedPolicyRequest
-var GetGeneratedPolicyRequest_jobId = &sGetGeneratedPolicyRequest_jobId
-var GetGeneratedPolicyRequest_includeResourcePlaceholders = &sGetGeneratedPolicyRequest_includeResourcePlaceholders
-var GetGeneratedPolicyRequest_includeServiceLevelTemplate = &sGetGeneratedPolicyRequest_includeServiceLevelTemplate
-
-var GetGeneratedPolicyResponse = &sGetGeneratedPolicyResponse
-var GetGeneratedPolicyResponse_jobDetails = &sGetGeneratedPolicyResponse_jobDetails
-var GetGeneratedPolicyResponse_generatedPolicyResult = &sGetGeneratedPolicyResponse_generatedPolicyResult
-
-var ListAccessPreviewFindingsRequest = &sListAccessPreviewFindingsRequest
-var ListAccessPreviewFindingsRequest_accessPreviewId = &sListAccessPreviewFindingsRequest_accessPreviewId
-var ListAccessPreviewFindingsRequest_analyzerArn = &sListAccessPreviewFindingsRequest_analyzerArn
-var ListAccessPreviewFindingsRequest_filter = &sListAccessPreviewFindingsRequest_filter
-var ListAccessPreviewFindingsRequest_nextToken = &sListAccessPreviewFindingsRequest_nextToken
-var ListAccessPreviewFindingsRequest_maxResults = &sListAccessPreviewFindingsRequest_maxResults
-
-var ListAccessPreviewFindingsResponse = &sListAccessPreviewFindingsResponse
-var ListAccessPreviewFindingsResponse_findings = &sListAccessPreviewFindingsResponse_findings
-var ListAccessPreviewFindingsResponse_nextToken = &sListAccessPreviewFindingsResponse_nextToken
-
-var ListAccessPreviewsRequest = &sListAccessPreviewsRequest
-var ListAccessPreviewsRequest_analyzerArn = &sListAccessPreviewsRequest_analyzerArn
-var ListAccessPreviewsRequest_nextToken = &sListAccessPreviewsRequest_nextToken
-var ListAccessPreviewsRequest_maxResults = &sListAccessPreviewsRequest_maxResults
-
-var ListAccessPreviewsResponse = &sListAccessPreviewsResponse
-var ListAccessPreviewsResponse_accessPreviews = &sListAccessPreviewsResponse_accessPreviews
-var ListAccessPreviewsResponse_nextToken = &sListAccessPreviewsResponse_nextToken
-
-var ListAnalyzedResourcesRequest = &sListAnalyzedResourcesRequest
-var ListAnalyzedResourcesRequest_analyzerArn = &sListAnalyzedResourcesRequest_analyzerArn
-var ListAnalyzedResourcesRequest_resourceType = &sListAnalyzedResourcesRequest_resourceType
-var ListAnalyzedResourcesRequest_nextToken = &sListAnalyzedResourcesRequest_nextToken
-var ListAnalyzedResourcesRequest_maxResults = &sListAnalyzedResourcesRequest_maxResults
-
-var ListAnalyzedResourcesResponse = &sListAnalyzedResourcesResponse
-var ListAnalyzedResourcesResponse_analyzedResources = &sListAnalyzedResourcesResponse_analyzedResources
-var ListAnalyzedResourcesResponse_nextToken = &sListAnalyzedResourcesResponse_nextToken
-
-var ListAnalyzersRequest = &sListAnalyzersRequest
-var ListAnalyzersRequest_nextToken = &sListAnalyzersRequest_nextToken
-var ListAnalyzersRequest_maxResults = &sListAnalyzersRequest_maxResults
-var ListAnalyzersRequest_type = &sListAnalyzersRequest_type
-
-var ListAnalyzersResponse = &sListAnalyzersResponse
-var ListAnalyzersResponse_analyzers = &sListAnalyzersResponse_analyzers
-var ListAnalyzersResponse_nextToken = &sListAnalyzersResponse_nextToken
-
-var ListArchiveRulesRequest = &sListArchiveRulesRequest
-var ListArchiveRulesRequest_analyzerName = &sListArchiveRulesRequest_analyzerName
-var ListArchiveRulesRequest_nextToken = &sListArchiveRulesRequest_nextToken
-var ListArchiveRulesRequest_maxResults = &sListArchiveRulesRequest_maxResults
-
-var ListArchiveRulesResponse = &sListArchiveRulesResponse
-var ListArchiveRulesResponse_archiveRules = &sListArchiveRulesResponse_archiveRules
-var ListArchiveRulesResponse_nextToken = &sListArchiveRulesResponse_nextToken
-
-var ListFindingsRequest = &sListFindingsRequest
-var ListFindingsRequest_analyzerArn = &sListFindingsRequest_analyzerArn
-var ListFindingsRequest_filter = &sListFindingsRequest_filter
-var ListFindingsRequest_sort = &sListFindingsRequest_sort
-var ListFindingsRequest_nextToken = &sListFindingsRequest_nextToken
-var ListFindingsRequest_maxResults = &sListFindingsRequest_maxResults
-
-var ListFindingsResponse = &sListFindingsResponse
-var ListFindingsResponse_findings = &sListFindingsResponse_findings
-var ListFindingsResponse_nextToken = &sListFindingsResponse_nextToken
-
-var ListFindingsV2Request = &sListFindingsV2Request
-var ListFindingsV2Request_analyzerArn = &sListFindingsV2Request_analyzerArn
-var ListFindingsV2Request_filter = &sListFindingsV2Request_filter
-var ListFindingsV2Request_maxResults = &sListFindingsV2Request_maxResults
-var ListFindingsV2Request_nextToken = &sListFindingsV2Request_nextToken
-var ListFindingsV2Request_sort = &sListFindingsV2Request_sort
-
-var ListFindingsV2Response = &sListFindingsV2Response
-var ListFindingsV2Response_findings = &sListFindingsV2Response_findings
-var ListFindingsV2Response_nextToken = &sListFindingsV2Response_nextToken
-
-var ListPolicyGenerationsRequest = &sListPolicyGenerationsRequest
-var ListPolicyGenerationsRequest_principalArn = &sListPolicyGenerationsRequest_principalArn
-var ListPolicyGenerationsRequest_maxResults = &sListPolicyGenerationsRequest_maxResults
-var ListPolicyGenerationsRequest_nextToken = &sListPolicyGenerationsRequest_nextToken
-
-var ListPolicyGenerationsResponse = &sListPolicyGenerationsResponse
-var ListPolicyGenerationsResponse_policyGenerations = &sListPolicyGenerationsResponse_policyGenerations
-var ListPolicyGenerationsResponse_nextToken = &sListPolicyGenerationsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var StartPolicyGenerationRequest = &sStartPolicyGenerationRequest
-var StartPolicyGenerationRequest_policyGenerationDetails = &sStartPolicyGenerationRequest_policyGenerationDetails
-var StartPolicyGenerationRequest_cloudTrailDetails = &sStartPolicyGenerationRequest_cloudTrailDetails
-var StartPolicyGenerationRequest_clientToken = &sStartPolicyGenerationRequest_clientToken
-
-var StartPolicyGenerationResponse = &sStartPolicyGenerationResponse
-var StartPolicyGenerationResponse_jobId = &sStartPolicyGenerationResponse_jobId
-
-var StartResourceScanRequest = &sStartResourceScanRequest
-var StartResourceScanRequest_analyzerArn = &sStartResourceScanRequest_analyzerArn
-var StartResourceScanRequest_resourceArn = &sStartResourceScanRequest_resourceArn
-var StartResourceScanRequest_resourceOwnerAccount = &sStartResourceScanRequest_resourceOwnerAccount
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateAnalyzerRequest = &sUpdateAnalyzerRequest
-var UpdateAnalyzerRequest_analyzerName = &sUpdateAnalyzerRequest_analyzerName
-var UpdateAnalyzerRequest_configuration = &sUpdateAnalyzerRequest_configuration
-
-var UpdateAnalyzerResponse = &sUpdateAnalyzerResponse
-var UpdateAnalyzerResponse_configuration = &sUpdateAnalyzerResponse_configuration
-
-var UpdateArchiveRuleRequest = &sUpdateArchiveRuleRequest
-var UpdateArchiveRuleRequest_analyzerName = &sUpdateArchiveRuleRequest_analyzerName
-var UpdateArchiveRuleRequest_ruleName = &sUpdateArchiveRuleRequest_ruleName
-var UpdateArchiveRuleRequest_filter = &sUpdateArchiveRuleRequest_filter
-var UpdateArchiveRuleRequest_clientToken = &sUpdateArchiveRuleRequest_clientToken
-
-var UpdateFindingsRequest = &sUpdateFindingsRequest
-var UpdateFindingsRequest_analyzerArn = &sUpdateFindingsRequest_analyzerArn
-var UpdateFindingsRequest_status = &sUpdateFindingsRequest_status
-var UpdateFindingsRequest_ids = &sUpdateFindingsRequest_ids
-var UpdateFindingsRequest_resourceArn = &sUpdateFindingsRequest_resourceArn
-var UpdateFindingsRequest_clientToken = &sUpdateFindingsRequest_clientToken
-
-var ValidatePolicyRequest = &sValidatePolicyRequest
-var ValidatePolicyRequest_locale = &sValidatePolicyRequest_locale
-var ValidatePolicyRequest_maxResults = &sValidatePolicyRequest_maxResults
-var ValidatePolicyRequest_nextToken = &sValidatePolicyRequest_nextToken
-var ValidatePolicyRequest_policyDocument = &sValidatePolicyRequest_policyDocument
-var ValidatePolicyRequest_policyType = &sValidatePolicyRequest_policyType
-var ValidatePolicyRequest_validatePolicyResourceType = &sValidatePolicyRequest_validatePolicyResourceType
-
-var ValidatePolicyResponse = &sValidatePolicyResponse
-var ValidatePolicyResponse_findings = &sValidatePolicyResponse_findings
-var ValidatePolicyResponse_nextToken = &sValidatePolicyResponse_nextToken
-
-var AccessAnalyzer = &smithy.ServiceSchema{Schema: &s_AccessAnalyzer, Version: "2019-11-01"}
+var s4JQO = s(&i4JQO, nil, &t1, kO, &e4JQO)
+var sSUls = s(&iSUls, nil, &t2, kO, &eSUls)
+var sd1DK = s(&id1DK, nil, &t3, kO, &ed1DK)
+var sDdWl = s(&iDdWl, nil, &t4, kO, &eDdWl)
+var sZSph = s(&iZSph, nil, &t5, kO, &eZSph)
+var sKeaD = s(&iKeaD, nil, &t6, kO, &eKeaD)
+var sTAJv = s(&iTAJv, nil, &t7, kO, &eTAJv)
+var s37k2 = s(&i37k2, nil, &t8, kO, &e37k2)
+var sLMJd = s(&iLMJd, nil, &t9, kO, &eLMJd)
+var sUi2R = s(&iUi2R, nil, &t10, kO, &eUi2R)
+var sydin = s(&iydin, nil, &t11, kO, &eydin)
+var sNDxN = s(&iNDxN, nil, &t12, kO, &eNDxN)
+var scsGt = s(&icsGt, nil, &t13, kO, &ecsGt)
+var shbfY = s(&ihbfY, nil, &t14, kO, &ehbfY)
+var sCTYa = s(&iCTYa, nil, &t15, kO, &eCTYa)
+var sRwrS = s(&iRwrS, nil, &t16, kO, &eRwrS)
+var samiv = s(&iamiv, nil, &t17, kO, &eamiv)
+var snEX1 = s(&inEX1, nil, &t18, kO, &enEX1)
+var shEi4 = s(&ihEi4, nil, &t19, kO, &ehEi4)
+var sbBQC = s(&ibBQC, nil, &t20, kO, &ebBQC)
+var sY6JQ = s(&iY6JQ, nil, &t21, kO, &eY6JQ)
+var sKG4y = s(&iKG4y, nil, &t22, kO, &eKG4y)
+var sSFO4 = s(&iSFO4, nil, &t23, kO, &eSFO4)
+var stFB2 = s(&itFB2, nil, &t24, kO, &etFB2)
+var sPpYS = s(&iPpYS, nil, &t25, kO, &ePpYS)
+var s7DLk = s(&i7DLk, nil, &t26, kO, &e7DLk)
+var sGdzT = s(&iGdzT, nil, &t27, kO, &eGdzT)
+var sIcfl = s(&iIcfl, nil, &t28, kO, &eIcfl)
+var sqeXn = s(&iqeXn, nil, &t29, kO, &eqeXn)
+var sCTqY = s(&iCTqY, nil, &t30, kO, &eCTqY)
+var sM9Sf = s(&iM9Sf, nil, &t31, kO, &eM9Sf)
+var sEIow = s(&iEIow, nil, &t32, kO, &eEIow)
+var sGyru = s(&iGyru, nil, &t33, kO, &eGyru)
+var sTF9d = s(&iTF9d, nil, &t34, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t35, kO, &edZFM)
+var sOVZ8 = s(&iOVZ8, nil, &t36, kO, &eOVZ8)
+var s3GMR = s(&i3GMR, nil, &t37, kO, &e3GMR)
+var sw8OT = s(&iw8OT, nil, &t38, kO, &ew8OT)
+var sLr5l = s(&iLr5l, nil, &t39, kO, &eLr5l)
+var sg2Ap = s(&ig2Ap, nil, nil, kV, &eg2Ap)
+var sIXyf = s(&iIXyf, &mIXyf, nil, kT, &eIXyf)
+var s4UDS = f("actions", &im9Ez, &mm9Ez, nil, kL, &e4UDS)
+var s1FJq = f("resources", &ieFQd, &meFQd, nil, kL, &e1FJq)
+var sUHAe = s(&iUHAe, nil, &t40, ks, &eUHAe)
+var sFxzP = s(&iFxzP, nil, nil, ks, &eFxzP)
+var sH0ko = s(&iH0ko, nil, nil, ks, &eH0ko)
+var srhKV = s(&irhKV, &mrhKV, &t41, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var s46Pt = s(&i46Pt, &m46Pt, nil, kL, &e46Pt)
+var s5hHu = f("member", &iIXyf, &mIXyf, nil, kT, &e5hHu)
+var shnfE = s(&ihnfE, nil, nil, ks, &ehnfE)
+var sIyn2 = s(&iIyn2, nil, nil, ks, &eIyn2)
+var sOGLR = s(&iOGLR, &mOGLR, nil, kT, &eOGLR)
+var sMUOH = f("id", &ihebA, nil, nil, ks, &eMUOH)
+var s8POd = f("analyzerArn", &iVLpc, nil, nil, ks, &e8POd)
+var s9Xv4 = f("configurations", &i1cY7, &m1cY7, nil, kM, &e9Xv4)
+var so6Tn = f("createdAt", &inIVj, nil, &t42, kt, &eo6Tn)
+var spwWO = f("status", &iiXt3, nil, nil, ks, &epwWO)
+var sj7JB = f("statusReason", &iB5xr, &mB5xr, nil, kT, &ej7JB)
+var syeUe = s(&iyeUe, &myeUe, nil, kT, &eyeUe)
+var suWec = f("id", &i48Zl, nil, nil, ks, &euWec)
+var saad2 = f("existingFindingId", &iELjV, nil, nil, ks, &eaad2)
+var soYzg = f("existingFindingStatus", &iCAGV, nil, nil, ks, &eoYzg)
+var saggF = f("principal", &ifYqW, &mfYqW, nil, kM, &eaggF)
+var sDmhH = f("action", &ilTWH, &mlTWH, nil, kL, &eDmhH)
+var scWOJ = f("condition", &iIRZO, &mIRZO, nil, kM, &ecWOJ)
+var sl3zt = f("resource", &pString, nil, nil, ks, &el3zt)
+var sA3Dm = f("isPublic", &pBoolean, nil, nil, kz, &eA3Dm)
+var sEgLG = f("resourceType", &igfo9, nil, nil, ks, &eEgLG)
+var sVpBJ = f("createdAt", &inIVj, nil, &t42, kt, &eVpBJ)
+var srMO4 = f("changeType", &irprm, nil, nil, ks, &erMO4)
+var sjXaf = f("status", &iCAGV, nil, nil, ks, &ejXaf)
+var slUoK = f("resourceOwnerAccount", &pString, nil, nil, ks, &elUoK)
+var sypYy = f("error", &pString, nil, nil, ks, &eypYy)
+var sQal6 = f("sources", &ijOjJ, &mjOjJ, nil, kL, &eQal6)
+var skSOI = f("resourceControlPolicyRestriction", &inzNk, nil, nil, ks, &ekSOI)
+var s48Zl = s(&i48Zl, nil, nil, ks, &e48Zl)
+var s6Ag5 = s(&i6Ag5, &m6Ag5, nil, kL, &e6Ag5)
+var sb9dW = f("member", &iyeUe, &myeUe, nil, kT, &eb9dW)
+var shebA = s(&ihebA, nil, nil, ks, &ehebA)
+var sYfkz = s(&iYfkz, &mYfkz, nil, kL, &eYfkz)
+var so5tl = f("member", &ikua0, &mkua0, nil, kT, &eo5tl)
+var siXt3 = s(&iiXt3, nil, nil, ks, &eiXt3)
+var sB5xr = s(&iB5xr, &mB5xr, nil, kT, &eB5xr)
+var sdwfS = f("code", &iZJKL, nil, nil, ks, &edwfS)
+var sZJKL = s(&iZJKL, nil, nil, ks, &eZJKL)
+var skua0 = s(&ikua0, &mkua0, nil, kT, &ekua0)
+var sMEGf = f("id", &ihebA, nil, nil, ks, &eMEGf)
+var sWQGq = f("analyzerArn", &iVLpc, nil, nil, ks, &eWQGq)
+var sIWmZ = f("createdAt", &inIVj, nil, &t42, kt, &eIWmZ)
+var sHMB6 = f("status", &iiXt3, nil, nil, ks, &eHMB6)
+var s99x0 = f("statusReason", &iB5xr, &mB5xr, nil, kT, &e99x0)
+var sRLwu = s(&iRLwu, &mRLwu, nil, kL, &eRLwu)
+var sGnTT = f("member", &ijEV4, &mjEV4, nil, kT, &eGnTT)
+var snYic = s(&inYic, &mnYic, nil, kL, &enYic)
+var swx9w = f("member", &pString, nil, nil, ks, &ewx9w)
+var s2LFX = s(&i2LFX, nil, nil, ks, &e2LFX)
+var sL8Iy = s(&iL8Iy, &mL8Iy, nil, kU, &eL8Iy)
+var sOOtB = f("id", &i2LFX, nil, nil, ks, &eOOtB)
+var s6Gnr = f("uri", &iiqGJ, nil, nil, ks, &e6Gnr)
+var sxjAZ = s(&ixjAZ, nil, nil, ks, &exjAZ)
+var siqGJ = s(&iiqGJ, nil, nil, ks, &eiqGJ)
+var smxr0 = s(&imxr0, nil, nil, ks, &emxr0)
+var slTWH = s(&ilTWH, &mlTWH, nil, kL, &elTWH)
+var s3IQv = f("member", &pString, nil, nil, ks, &e3IQv)
+var sm9Ez = s(&im9Ez, &mm9Ez, nil, kL, &em9Ez)
+var shDMX = f("member", &imxr0, nil, nil, ks, &ehDMX)
+var sI2JG = s(&iI2JG, &mI2JG, nil, kT, &eI2JG)
+var swZEq = f("exclusions", &ioyiA, &moyiA, nil, kL, &ewZEq)
+var sXGYY = s(&iXGYY, &mXGYY, nil, kT, &eXGYY)
+var sxBNW = f("accountIds", &inYic, &mnYic, nil, kL, &exBNW)
+var s8S5G = f("resourceTags", &iorst, &morst, nil, kL, &e8S5G)
+var soyiA = s(&ioyiA, &moyiA, nil, kL, &eoyiA)
+var sh6fg = f("member", &iXGYY, &mXGYY, nil, kT, &eh6fg)
+var sqaIM = s(&iqaIM, &mqaIM, nil, kT, &eqaIM)
+var sBNPi = f("resourceArn", &iL3Ec, nil, nil, ks, &eBNPi)
+var sfoWB = f("resourceType", &igfo9, nil, nil, ks, &efoWB)
+var sUZM2 = f("createdAt", &inIVj, nil, &t42, kt, &eUZM2)
+var s7taM = f("analyzedAt", &inIVj, nil, &t42, kt, &e7taM)
+var sNrGg = f("updatedAt", &inIVj, nil, &t42, kt, &eNrGg)
+var srznw = f("isPublic", &pBoolean, nil, nil, kz, &erznw)
+var s6LQr = f("actions", &ilTWH, &mlTWH, nil, kL, &e6LQr)
+var sbUMa = f("sharedVia", &i5SnE, &m5SnE, nil, kL, &ebUMa)
+var shQW2 = f("status", &iCAGV, nil, nil, ks, &ehQW2)
+var sUWKT = f("resourceOwnerAccount", &pString, nil, nil, ks, &eUWKT)
+var sUhrS = f("error", &pString, nil, nil, ks, &eUhrS)
+var sIqi7 = s(&iIqi7, &mIqi7, nil, kL, &eIqi7)
+var sRBJt = f("member", &iLW02, &mLW02, nil, kT, &eRBJt)
+var sLW02 = s(&iLW02, &mLW02, nil, kT, &eLW02)
+var sLoVy = f("resourceArn", &iL3Ec, nil, nil, ks, &eLoVy)
+var sVq2B = f("resourceOwnerAccount", &pString, nil, nil, ks, &eVq2B)
+var s2AlT = f("resourceType", &igfo9, nil, nil, ks, &e2AlT)
+var sVLpc = s(&iVLpc, nil, nil, ks, &eVLpc)
+var s26hQ = s(&i26hQ, &m26hQ, nil, kU, &e26hQ)
+var sGpo2 = f("unusedAccess", &iTv8x, &mTv8x, nil, kT, &eGpo2)
+var sEGAa = f("internalAccess", &iDoVP, &mDoVP, nil, kT, &eEGAa)
+var s77mG = s(&i77mG, nil, nil, ks, &e77mG)
+var sUKPC = s(&iUKPC, &mUKPC, nil, kL, &eUKPC)
+var sfgt7 = f("member", &ildy7, &mldy7, nil, kT, &efgt7)
+var saPZO = s(&iaPZO, nil, nil, ks, &eaPZO)
+var sldy7 = s(&ildy7, &mldy7, nil, kT, &eldy7)
+var sLUQe = f("arn", &iVLpc, nil, nil, ks, &eLUQe)
+var sSeDq = f("name", &i77mG, nil, nil, ks, &eSeDq)
+var sVPUj = f("type", &ixmMB, nil, nil, ks, &eVPUj)
+var sLdcC = f("createdAt", &inIVj, nil, &t42, kt, &eLdcC)
+var sI7aJ = f("lastResourceAnalyzed", &pString, nil, nil, ks, &eI7aJ)
+var sMpPu = f("lastResourceAnalyzedAt", &inIVj, nil, &t42, kt, &eMpPu)
+var syrOf = f("tags", &iKRKN, &mKRKN, nil, kM, &eyrOf)
+var sP2nz = f("status", &iaPZO, nil, nil, ks, &eP2nz)
+var s4poZ = f("statusReason", &i6WvQ, &m6WvQ, nil, kT, &e4poZ)
+var stRqW = f("configuration", &i26hQ, &m26hQ, nil, kU, &etRqW)
+var s3Fqa = f("managedBy", &pString, nil, nil, ks, &e3Fqa)
+var slaav = s(&ilaav, &mlaav, nil, kL, &elaav)
+var sNxDW = f("member", &iRqQG, &mRqQG, nil, kT, &eNxDW)
+var sRqQG = s(&iRqQG, &mRqQG, nil, kT, &eRqQG)
+var sWN9d = f("ruleName", &iLDAO, nil, nil, ks, &eWN9d)
+var suuv1 = f("filter", &iBBik, &mBBik, nil, kM, &euuv1)
+var s8qwf = f("createdAt", &inIVj, nil, &t42, kt, &e8qwf)
+var sYwh8 = f("updatedAt", &inIVj, nil, &t42, kt, &eYwh8)
+var sY9c4 = s(&iY9c4, nil, nil, ks, &eY9c4)
+var sdUtQ = s(&idUtQ, nil, nil, ks, &edUtQ)
+var sFPwQ = s(&iFPwQ, nil, nil, ks, &eFPwQ)
+var stpkP = s(&itpkP, nil, nil, ks, &etpkP)
+var sjdZD = s(&ijdZD, &mjdZD, nil, kT, &ejdZD)
+var s4KBn = f("trails", &inat9, &mnat9, nil, kL, &e4KBn)
+var sHiVr = f("accessRole", &iRsV6, nil, nil, ks, &eHiVr)
+var syzw1 = f("startTime", &inIVj, nil, &t42, kt, &eyzw1)
+var smVAW = f("endTime", &inIVj, nil, &t42, kt, &emVAW)
+var s2BfR = s(&i2BfR, &m2BfR, nil, kT, &e2BfR)
+var sIkNc = f("trailProperties", &iC0f6, &mC0f6, nil, kL, &eIkNc)
+var s0k5U = f("startTime", &inIVj, nil, &t42, kt, &e0k5U)
+var sc12J = f("endTime", &inIVj, nil, &t42, kt, &ec12J)
+var sIRZO = s(&iIRZO, &mIRZO, nil, kM, &eIRZO)
+var sm9kS = f("key", &pString, nil, nil, ks, &em9kS)
+var syDru = f("value", &pString, nil, nil, ks, &eyDru)
+var s50Se = s(&i50Se, &m50Se, nil, kU, &e50Se)
+var sLEPC = f("ebsSnapshot", &iOsa3, &mOsa3, nil, kT, &eLEPC)
+var sZvVR = f("ecrRepository", &izkfk, &mzkfk, nil, kT, &eZvVR)
+var szy2R = f("iamRole", &ieZQV, &meZQV, nil, kT, &ezy2R)
+var sj8lv = f("efsFileSystem", &i9uq7, &m9uq7, nil, kT, &ej8lv)
+var soAzO = f("kmsKey", &iWLgg, &mWLgg, nil, kT, &eoAzO)
+var sSbvb = f("rdsDbClusterSnapshot", &ipo6F, &mpo6F, nil, kT, &eSbvb)
+var srxFK = f("rdsDbSnapshot", &isANb, &msANb, nil, kT, &erxFK)
+var sEHL1 = f("secretsManagerSecret", &if57U, &mf57U, nil, kT, &eEHL1)
+var sDHjT = f("s3Bucket", &i6Bs1, &m6Bs1, nil, kT, &eDHjT)
+var sSFdR = f("snsTopic", &i6Mup, &m6Mup, nil, kT, &eSFdR)
+var s8GR4 = f("sqsQueue", &iFFQz, &mFFQz, nil, kT, &e8GR4)
+var sgLo8 = f("s3ExpressDirectoryBucket", &iytVG, &mytVG, nil, kT, &egLo8)
+var sdeNb = f("dynamodbStream", &iVyD0, &mVyD0, nil, kT, &edeNb)
+var s8QNU = f("dynamodbTable", &i720j, &m720j, nil, kT, &e8QNU)
+var s1cY7 = s(&i1cY7, &m1cY7, nil, kM, &e1cY7)
+var shMC5 = f("key", &iDvpY, nil, nil, ks, &ehMC5)
+var sFbg8 = f("value", &i50Se, &m50Se, nil, kU, &eFbg8)
+var sDvpY = s(&iDvpY, nil, nil, ks, &eDvpY)
+var srXRE = s(&irXRE, &mrXRE, &t43, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var smfqL = s(&imfqL, &mmfqL, nil, kT, &emfqL)
+var s94fb = f("eq", &ioPJX, &moPJX, nil, kL, &e94fb)
+var sd0xL = f("neq", &ioPJX, &moPJX, nil, kL, &ed0xL)
+var ssF5u = f("contains", &ioPJX, &moPJX, nil, kL, &esF5u)
+var s46Ub = f("exists", &pBoolean, nil, nil, kz, &e46Ub)
+var sVyD0 = s(&iVyD0, &mVyD0, nil, kT, &eVyD0)
+var sODAR = f("streamPolicy", &iKmvg, nil, nil, ks, &eODAR)
+var sKmvg = s(&iKmvg, nil, nil, ks, &eKmvg)
+var s720j = s(&i720j, &m720j, nil, kT, &e720j)
+var s3GBD = f("tablePolicy", &ihgY6, nil, nil, ks, &e3GBD)
+var shgY6 = s(&ihgY6, nil, nil, ks, &ehgY6)
+var sZgk2 = s(&iZgk2, nil, nil, ks, &eZgk2)
+var stRRl = s(&itRRl, &mtRRl, nil, kL, &etRRl)
+var s291c = f("member", &iZgk2, nil, nil, ks, &e291c)
+var sOsa3 = s(&iOsa3, &mOsa3, nil, kT, &eOsa3)
+var sOrIC = f("userIds", &iXwxZ, &mXwxZ, nil, kL, &eOrIC)
+var sOcuj = f("groups", &itRRl, &mtRRl, nil, kL, &eOcuj)
+var sA5Qr = f("kmsKeyId", &igRYf, nil, nil, ks, &eA5Qr)
+var sgRYf = s(&igRYf, nil, nil, ks, &egRYf)
+var sZkgF = s(&iZkgF, nil, nil, ks, &eZkgF)
+var sXwxZ = s(&iXwxZ, &mXwxZ, nil, kL, &eXwxZ)
+var slkX8 = f("member", &iZkgF, nil, nil, ks, &elkX8)
+var szkfk = s(&izkfk, &mzkfk, nil, kT, &ezkfk)
+var spjHX = f("repositoryPolicy", &iKVOW, nil, nil, ks, &epjHX)
+var sKVOW = s(&iKVOW, nil, nil, ks, &eKVOW)
+var s9uq7 = s(&i9uq7, &m9uq7, nil, kT, &e9uq7)
+var sCLsX = f("fileSystemPolicy", &itla7, nil, nil, ks, &eCLsX)
+var stla7 = s(&itla7, nil, nil, ks, &etla7)
+var sclRK = s(&iclRK, &mclRK, nil, kT, &eclRK)
+var sT3lc = f("action", &ilTWH, &mlTWH, nil, kL, &eT3lc)
+var ssgEr = f("condition", &iIRZO, &mIRZO, nil, kM, &esgEr)
+var scy8e = f("isPublic", &pBoolean, nil, nil, kz, &ecy8e)
+var sQIpb = f("principal", &ifYqW, &mfYqW, nil, kM, &eQIpb)
+var sTSOt = f("sources", &ijOjJ, &mjOjJ, nil, kL, &eTSOt)
+var s6k3x = f("resourceControlPolicyRestriction", &inzNk, nil, nil, ks, &e6k3x)
+var sf1YX = s(&if1YX, &mf1YX, nil, kT, &ef1YX)
+var swg45 = f("resourceTypeStatistics", &i3HwA, &m3HwA, nil, kM, &ewg45)
+var stZvj = f("totalActiveFindings", &pInteger, nil, nil, ki, &etZvj)
+var sXgyQ = f("totalArchivedFindings", &pInteger, nil, nil, ki, &eXgyQ)
+var sfodw = f("totalResolvedFindings", &pInteger, nil, nil, ki, &efodw)
+var sBBik = s(&iBBik, &mBBik, nil, kM, &eBBik)
+var suEWP = f("key", &pString, nil, nil, ks, &euEWP)
+var s7qdA = f("value", &imfqL, &mmfqL, nil, kT, &e7qdA)
+var sffV4 = s(&iffV4, &mffV4, nil, kT, &effV4)
+var surcx = f("id", &iELjV, nil, nil, ks, &eurcx)
+var sEvle = f("principal", &ifYqW, &mfYqW, nil, kM, &eEvle)
+var sYV7f = f("action", &ilTWH, &mlTWH, nil, kL, &eYV7f)
+var sCthL = f("resource", &pString, nil, nil, ks, &eCthL)
+var sIq6c = f("isPublic", &pBoolean, nil, nil, kz, &eIq6c)
+var sSCmN = f("resourceType", &igfo9, nil, nil, ks, &eSCmN)
+var sGQDH = f("condition", &iIRZO, &mIRZO, nil, kM, &eGQDH)
+var sG4Za = f("createdAt", &inIVj, nil, &t42, kt, &eG4Za)
+var s0MEm = f("analyzedAt", &inIVj, nil, &t42, kt, &e0MEm)
+var sKX0q = f("updatedAt", &inIVj, nil, &t42, kt, &eKX0q)
+var skvpb = f("status", &iCAGV, nil, nil, ks, &ekvpb)
+var sdYDF = f("resourceOwnerAccount", &pString, nil, nil, ks, &edYDF)
+var sk8AK = f("error", &pString, nil, nil, ks, &ek8AK)
+var sEy78 = f("sources", &ijOjJ, &mjOjJ, nil, kL, &eEy78)
+var shMMx = f("resourceControlPolicyRestriction", &inzNk, nil, nil, ks, &ehMMx)
+var sjEV4 = s(&ijEV4, &mjEV4, nil, kT, &ejEV4)
+var shxOA = f("account", &pString, nil, nil, ks, &ehxOA)
+var s4Zhx = f("numberOfActiveFindings", &pInteger, nil, nil, ki, &e4Zhx)
+var sb2Bv = f("details", &iP6lV, &mP6lV, nil, kM, &eb2Bv)
+var sP6lV = s(&iP6lV, &mP6lV, nil, kM, &eP6lV)
+var sJ7jP = f("key", &pString, nil, nil, ks, &eJ7jP)
+var sYlup = f("value", &pInteger, nil, nil, ki, &eYlup)
+var srprm = s(&irprm, nil, nil, ks, &erprm)
+var s6KDa = s(&i6KDa, &m6KDa, nil, kU, &e6KDa)
+var se37p = f("internalAccessDetails", &iuczF, &muczF, nil, kT, &ee37p)
+var svWnp = f("externalAccessDetails", &iclRK, &mclRK, nil, kT, &evWnp)
+var syHmJ = f("unusedPermissionDetails", &ikVws, &mkVws, nil, kT, &eyHmJ)
+var s7hDn = f("unusedIamUserAccessKeyDetails", &iq4RO, &mq4RO, nil, kT, &e7hDn)
+var sie3z = f("unusedIamRoleDetails", &ivWhZ, &mvWhZ, nil, kT, &eie3z)
+var s7Tor = f("unusedIamUserPasswordDetails", &ifxKQ, &mfxKQ, nil, kT, &e7Tor)
+var sZyoO = s(&iZyoO, &mZyoO, nil, kL, &eZyoO)
+var sdjyK = f("member", &i6KDa, &m6KDa, nil, kU, &edjyK)
+var sELjV = s(&iELjV, nil, nil, ks, &eELjV)
+var sZySW = s(&iZySW, &mZySW, nil, kL, &eZySW)
+var s5V67 = f("member", &iELjV, nil, nil, ks, &e5V67)
+var snl8h = s(&inl8h, &mnl8h, nil, kL, &enl8h)
+var sy9T2 = f("member", &immrx, &mmmrx, nil, kT, &ey9T2)
+var sWMA9 = s(&iWMA9, &mWMA9, nil, kL, &eWMA9)
+var sgW5P = f("member", &iCz7j, &mCz7j, nil, kT, &egW5P)
+var sIKog = s(&iIKog, &mIKog, nil, kT, &eIKog)
+var sQcMl = f("type", &iVL6W, nil, nil, ks, &eQcMl)
+var s6Pcz = f("detail", &iuT28, &muT28, nil, kT, &e6Pcz)
+var suT28 = s(&iuT28, &muT28, nil, kT, &euT28)
+var slUDV = f("accessPointArn", &pString, nil, nil, ks, &elUDV)
+var spanD = f("accessPointAccount", &pString, nil, nil, ks, &epanD)
+var sjOjJ = s(&ijOjJ, &mjOjJ, nil, kL, &ejOjJ)
+var s6pn0 = f("member", &iIKog, &mIKog, nil, kT, &e6pn0)
+var sVL6W = s(&iVL6W, nil, nil, ks, &eVL6W)
+var srtI3 = s(&irtI3, &mrtI3, nil, kU, &ertI3)
+var sNzqJ = f("externalAccessFindingsStatistics", &if1YX, &mf1YX, nil, kT, &eNzqJ)
+var sQwea = f("internalAccessFindingsStatistics", &iRTsN, &mRTsN, nil, kT, &eQwea)
+var sratc = f("unusedAccessFindingsStatistics", &iBGxI, &mBGxI, nil, kT, &eratc)
+var sHZcO = s(&iHZcO, &mHZcO, nil, kL, &eHZcO)
+var sRt6N = f("member", &irtI3, &mrtI3, nil, kU, &eRt6N)
+var sCAGV = s(&iCAGV, nil, nil, ks, &eCAGV)
+var sRglX = s(&iRglX, nil, nil, ks, &eRglX)
+var smmrx = s(&immrx, &mmmrx, nil, kT, &emmrx)
+var sh6Lr = f("id", &iELjV, nil, nil, ks, &eh6Lr)
+var snQ7k = f("principal", &ifYqW, &mfYqW, nil, kM, &enQ7k)
+var syrS9 = f("action", &ilTWH, &mlTWH, nil, kL, &eyrS9)
+var sKJw0 = f("resource", &pString, nil, nil, ks, &eKJw0)
+var sccTL = f("isPublic", &pBoolean, nil, nil, kz, &eccTL)
+var sgt5t = f("resourceType", &igfo9, nil, nil, ks, &egt5t)
+var sXKsY = f("condition", &iIRZO, &mIRZO, nil, kM, &eXKsY)
+var sqrob = f("createdAt", &inIVj, nil, &t42, kt, &eqrob)
+var sjUnQ = f("analyzedAt", &inIVj, nil, &t42, kt, &ejUnQ)
+var sRL6l = f("updatedAt", &inIVj, nil, &t42, kt, &eRL6l)
+var ssvg8 = f("status", &iCAGV, nil, nil, ks, &esvg8)
+var sNWHZ = f("resourceOwnerAccount", &pString, nil, nil, ks, &eNWHZ)
+var s0HwI = f("error", &pString, nil, nil, ks, &e0HwI)
+var sxj4V = f("sources", &ijOjJ, &mjOjJ, nil, kL, &exj4V)
+var sYPJg = f("resourceControlPolicyRestriction", &inzNk, nil, nil, ks, &eYPJg)
+var sCz7j = s(&iCz7j, &mCz7j, nil, kT, &eCz7j)
+var svzc2 = f("analyzedAt", &inIVj, nil, &t42, kt, &evzc2)
+var sctsj = f("createdAt", &inIVj, nil, &t42, kt, &ectsj)
+var s8TZp = f("error", &pString, nil, nil, ks, &e8TZp)
+var sM6U8 = f("id", &iELjV, nil, nil, ks, &eM6U8)
+var s3BZB = f("resource", &pString, nil, nil, ks, &e3BZB)
+var sqFLh = f("resourceType", &igfo9, nil, nil, ks, &eqFLh)
+var sXGFN = f("resourceOwnerAccount", &pString, nil, nil, ks, &eXGFN)
+var sx8bt = f("status", &iCAGV, nil, nil, ks, &ex8bt)
+var s8cQD = f("updatedAt", &inIVj, nil, &t42, kt, &e8cQD)
+var sFOX9 = f("findingType", &irtaJ, nil, nil, ks, &eFOX9)
+var srtaJ = s(&irtaJ, nil, nil, ks, &ertaJ)
+var sE2tB = s(&iE2tB, &mE2tB, nil, kT, &eE2tB)
+var sK6bi = f("policy", &pString, nil, nil, ks, &eK6bi)
+var st7HQ = s(&it7HQ, &mt7HQ, nil, kL, &et7HQ)
+var s8CO2 = f("member", &iE2tB, &mE2tB, nil, kT, &e8CO2)
+var sHjnd = s(&iHjnd, &mHjnd, nil, kT, &eHjnd)
+var sIATv = f("isComplete", &pBoolean, nil, nil, kz, &eIATv)
+var s5iCT = f("principalArn", &iZeYj, nil, nil, ks, &e5iCT)
+var sXUFL = f("cloudTrailProperties", &i2BfR, &m2BfR, nil, kT, &eXUFL)
+var sZpSb = s(&iZpSb, &mZpSb, nil, kT, &eZpSb)
+var sXNTj = f("properties", &iHjnd, &mHjnd, nil, kT, &eXNTj)
+var shXCx = f("generatedPolicies", &it7HQ, &mt7HQ, nil, kL, &ehXCx)
+var siBTH = s(&iiBTH, nil, nil, ks, &eiBTH)
+var seZQV = s(&ieZQV, &meZQV, nil, kT, &eeZQV)
+var sVaSe = f("trustPolicy", &itvHO, nil, nil, ks, &eVaSe)
+var stvHO = s(&itvHO, nil, nil, ks, &etvHO)
+var sqPEi = s(&iqPEi, &mqPEi, nil, kT, &eqPEi)
+var sTMZ8 = f("ruleName", &iLDAO, nil, nil, ks, &eTMZ8)
+var sDEXi = f("filter", &iBBik, &mBBik, nil, kM, &eDEXi)
+var sUrXK = s(&iUrXK, &mUrXK, nil, kL, &eUrXK)
+var smX3S = f("member", &iqPEi, &mqPEi, nil, kT, &emX3S)
+var sDpvT = s(&iDpvT, &mDpvT, nil, kT, &eDpvT)
+var sVMnF = f("inclusions", &iNxIg, &mNxIg, nil, kL, &eVMnF)
+var sQp3W = s(&iQp3W, &mQp3W, nil, kT, &eQp3W)
+var soI6Q = f("accountIds", &inYic, &mnYic, nil, kL, &eoI6Q)
+var sWxnH = f("resourceTypes", &ixM32, &mxM32, nil, kL, &eWxnH)
+var sy17E = f("resourceArns", &iCXXr, &mCXXr, nil, kL, &ey17E)
+var sNxIg = s(&iNxIg, &mNxIg, nil, kL, &eNxIg)
+var sKfFb = f("member", &iQp3W, &mQp3W, nil, kT, &eKfFb)
+var sDoVP = s(&iDoVP, &mDoVP, nil, kT, &eDoVP)
+var sSmSe = f("analysisRule", &iDpvT, &mDpvT, nil, kT, &eSmSe)
+var suczF = s(&iuczF, &muczF, nil, kT, &euczF)
+var skXT6 = f("action", &ilTWH, &mlTWH, nil, kL, &ekXT6)
+var sS3gD = f("condition", &iIRZO, &mIRZO, nil, kM, &eS3gD)
+var sJIIf = f("principal", &ifYqW, &mfYqW, nil, kM, &eJIIf)
+var sXKZc = f("principalOwnerAccount", &pString, nil, nil, ks, &eXKZc)
+var skRHy = f("accessType", &iKckB, nil, nil, ks, &ekRHy)
+var syidM = f("principalType", &in7Jx, nil, nil, ks, &eyidM)
+var s6Pzs = f("sources", &ijOjJ, &mjOjJ, nil, kL, &e6Pzs)
+var sNXcb = f("resourceControlPolicyRestriction", &inzNk, nil, nil, ks, &eNXcb)
+var sXM5E = f("serviceControlPolicyRestriction", &isB4w, nil, nil, ks, &eXM5E)
+var sRTsN = s(&iRTsN, &mRTsN, nil, kT, &eRTsN)
+var sjJzc = f("resourceTypeStatistics", &iOAa0, &mOAa0, nil, kM, &ejJzc)
+var s32fH = f("totalActiveFindings", &pInteger, nil, nil, ki, &e32fH)
+var sd0Qx = f("totalArchivedFindings", &pInteger, nil, nil, ki, &ed0Qx)
+var sLvPm = f("totalResolvedFindings", &pInteger, nil, nil, ki, &eLvPm)
+var sbZfV = s(&ibZfV, &mbZfV, nil, kT, &ebZfV)
+var sjOMA = f("totalActiveFindings", &pInteger, nil, nil, ki, &ejOMA)
+var sjzCY = f("totalResolvedFindings", &pInteger, nil, nil, ki, &ejzCY)
+var spPsz = f("totalArchivedFindings", &pInteger, nil, nil, ki, &epPsz)
+var sOAa0 = s(&iOAa0, &mOAa0, nil, kM, &eOAa0)
+var sbNUT = f("key", &igfo9, nil, nil, ks, &ebNUT)
+var skSvO = f("value", &ibZfV, &mbZfV, nil, kT, &ekSvO)
+var sKckB = s(&iKckB, nil, nil, ks, &eKckB)
+var sw1MU = s(&iw1MU, &mw1MU, &t44, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t45, ki, &eYgVK)
+var sikil = s(&iikil, nil, nil, kT, &eikil)
+var sYGNY = s(&iYGNY, &mYGNY, &t46, kT, &eYGNY)
+var s0pch = f("message", &pString, nil, nil, ks, &e0pch)
+var sRl9G = s(&iRl9G, nil, nil, ks, &eRl9G)
+var sFEsu = s(&iFEsu, nil, nil, ks, &eFEsu)
+var sGwq7 = s(&iGwq7, &mGwq7, nil, kT, &eGwq7)
+var soPre = f("jobId", &i00Ac, nil, nil, ks, &eoPre)
+var sEj22 = f("status", &iK2Xb, nil, nil, ks, &eEj22)
+var sXsRD = f("startedOn", &inIVj, nil, &t42, kt, &eXsRD)
+var sDeho = f("completedOn", &inIVj, nil, &t42, kt, &eDeho)
+var sqUm3 = f("jobError", &i8Paw, &m8Paw, nil, kT, &eqUm3)
+var s8Paw = s(&i8Paw, &m8Paw, nil, kT, &e8Paw)
+var s4WWd = f("code", &iu8fd, nil, nil, ks, &e4WWd)
+var sHrfh = f("message", &pString, nil, nil, ks, &eHrfh)
+var su8fd = s(&iu8fd, nil, nil, ks, &eu8fd)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sK2Xb = s(&iK2Xb, nil, nil, ks, &eK2Xb)
+var sPZkw = s(&iPZkw, nil, nil, ks, &ePZkw)
+var sYYyV = s(&iYYyV, &mYYyV, nil, kM, &eYYyV)
+var s3h6A = f("key", &iPZkw, nil, nil, ks, &e3h6A)
+var s2oCS = f("value", &ijDgD, nil, nil, ks, &e2oCS)
+var sjDgD = s(&ijDgD, nil, nil, ks, &ejDgD)
+var shomy = s(&ihomy, &mhomy, nil, kT, &ehomy)
+var sSxIP = f("operations", &ilSLo, &mlSLo, nil, kL, &eSxIP)
+var sOJLA = f("granteePrincipal", &iiBTH, nil, nil, ks, &eOJLA)
+var sBHDc = f("retiringPrincipal", &iFu5g, nil, nil, ks, &eBHDc)
+var s8y6G = f("constraints", &ixfRn, &mxfRn, nil, kT, &e8y6G)
+var sy2J1 = f("issuingAccount", &iFEsu, nil, nil, ks, &ey2J1)
+var s7IPF = s(&i7IPF, &m7IPF, nil, kL, &e7IPF)
+var sWWdE = f("member", &ihomy, &mhomy, nil, kT, &eWWdE)
+var sxfRn = s(&ixfRn, &mxfRn, nil, kT, &exfRn)
+var se9dV = f("encryptionContextEquals", &iYYyV, &mYYyV, nil, kM, &ee9dV)
+var szcGb = f("encryptionContextSubset", &iYYyV, &mYYyV, nil, kM, &ezcGb)
+var sZDIo = s(&iZDIo, nil, nil, ks, &eZDIo)
+var slSLo = s(&ilSLo, &mlSLo, nil, kL, &elSLo)
+var sSAOI = f("member", &iZDIo, nil, nil, ks, &eSAOI)
+var sWLgg = s(&iWLgg, &mWLgg, nil, kT, &eWLgg)
+var sTzzI = f("keyPolicies", &iIypM, &mIypM, nil, kM, &eTzzI)
+var sRSTW = f("grants", &i7IPF, &m7IPF, nil, kL, &eRSTW)
+var sIypM = s(&iIypM, &mIypM, nil, kM, &eIypM)
+var sGgZi = f("key", &i6xO3, nil, nil, ks, &eGgZi)
+var sX3P1 = f("value", &iubRz, nil, nil, ks, &eX3P1)
+var subRz = s(&iubRz, nil, nil, ks, &eubRz)
+var s1Ykg = s(&i1Ykg, nil, nil, ks, &e1Ykg)
+var sBcH3 = s(&iBcH3, nil, nil, ks, &eBcH3)
+var ssUYP = s(&isUYP, &msUYP, nil, kT, &esUYP)
+var suuCp = f("path", &ilOPg, &mlOPg, nil, kL, &euuCp)
+var sh0ro = f("span", &iBSgB, &mBSgB, nil, kT, &eh0ro)
+var svnSc = s(&ivnSc, &mvnSc, nil, kL, &evnSc)
+var sOI8p = f("member", &isUYP, &msUYP, nil, kT, &eOI8p)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sQSf1 = s(&iQSf1, &mQSf1, nil, kU, &eQSf1)
+var sA3GD = f("vpcConfiguration", &iMaPT, &mMaPT, nil, kT, &eA3GD)
+var soecU = f("internetConfiguration", &iikil, nil, nil, kT, &eoecU)
+var skgj3 = s(&ikgj3, nil, nil, ks, &ekgj3)
+var sRlGX = s(&iRlGX, &mRlGX, nil, kU, &eRlGX)
+var sGxEL = f("index", &pInteger, nil, nil, ki, &eGxEL)
+var sl96n = f("key", &pString, nil, nil, ks, &el96n)
+var s81bx = f("substring", &iGQJb, &mGQJb, nil, kT, &e81bx)
+var sS2HA = f("value", &pString, nil, nil, ks, &eS2HA)
+var slOPg = s(&ilOPg, &mlOPg, nil, kL, &elOPg)
+var sxjRW = f("member", &iRlGX, &mRlGX, nil, kU, &exjRW)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var s7NWG = s(&i7NWG, &m7NWG, nil, kT, &e7NWG)
+var sb06R = f("jobId", &i00Ac, nil, nil, ks, &eb06R)
+var slkXS = f("principalArn", &iZeYj, nil, nil, ks, &elkXS)
+var sbHyi = f("status", &iK2Xb, nil, nil, ks, &ebHyi)
+var sBNl5 = f("startedOn", &inIVj, nil, &t42, kt, &eBNl5)
+var s4Stb = f("completedOn", &inIVj, nil, &t42, kt, &e4Stb)
+var sKt9K = s(&iKt9K, &mKt9K, nil, kT, &eKt9K)
+var sTql8 = f("principalArn", &iZeYj, nil, nil, ks, &eTql8)
+var sak8j = s(&iak8j, &mak8j, nil, kL, &eak8j)
+var sg6Pk = f("member", &i7NWG, &m7NWG, nil, kT, &eg6Pk)
+var s6xO3 = s(&i6xO3, nil, nil, ks, &e6xO3)
+var smgcs = s(&imgcs, nil, nil, ks, &emgcs)
+var s6VY2 = s(&i6VY2, &m6VY2, nil, kT, &e6VY2)
+var sIsjq = f("line", &pInteger, nil, nil, ki, &eIsjq)
+var s0pH9 = f("column", &pInteger, nil, nil, ki, &e0pH9)
+var sPXMK = f("offset", &pInteger, nil, nil, ki, &ePXMK)
+var sZeYj = s(&iZeYj, nil, nil, ks, &eZeYj)
+var sfYqW = s(&ifYqW, &mfYqW, nil, kM, &efYqW)
+var sH2Yc = f("key", &pString, nil, nil, ks, &eH2Yc)
+var sFAPB = f("value", &pString, nil, nil, ks, &eFAPB)
+var sn7Jx = s(&in7Jx, nil, nil, ks, &en7Jx)
+var sBIfs = s(&iBIfs, nil, nil, ks, &eBIfs)
+var s1SXr = s(&i1SXr, &m1SXr, nil, kL, &e1SXr)
+var s0RhP = f("member", &iBIfs, nil, nil, ks, &e0RhP)
+var s96Gy = s(&i96Gy, nil, nil, ks, &e96Gy)
+var sQYdR = s(&iQYdR, &mQYdR, nil, kM, &eQYdR)
+var sa790 = f("key", &i96Gy, nil, nil, ks, &ea790)
+var s3stN = f("value", &idArH, &mdArH, nil, kU, &e3stN)
+var sdArH = s(&idArH, &mdArH, nil, kU, &edArH)
+var shGA0 = f("accountIds", &i1SXr, &m1SXr, nil, kL, &ehGA0)
+var spo6F = s(&ipo6F, &mpo6F, nil, kT, &epo6F)
+var sw0Dm = f("attributes", &iQYdR, &mQYdR, nil, kM, &ew0Dm)
+var syGYY = f("kmsKeyId", &ihp66, nil, nil, ks, &eyGYY)
+var shp66 = s(&ihp66, nil, nil, ks, &ehp66)
+var sz9rS = s(&iz9rS, nil, nil, ks, &ez9rS)
+var sIVbH = s(&iIVbH, &mIVbH, nil, kL, &eIVbH)
+var sv7qD = f("member", &iz9rS, nil, nil, ks, &ev7qD)
+var srhnw = s(&irhnw, nil, nil, ks, &erhnw)
+var sh6HZ = s(&ih6HZ, &mh6HZ, nil, kM, &eh6HZ)
+var sqvZo = f("key", &irhnw, nil, nil, ks, &eqvZo)
+var snKMI = f("value", &ihWCo, &mhWCo, nil, kU, &enKMI)
+var shWCo = s(&ihWCo, &mhWCo, nil, kU, &ehWCo)
+var s9Hui = f("accountIds", &iIVbH, &mIVbH, nil, kL, &e9Hui)
+var ssANb = s(&isANb, &msANb, nil, kT, &esANb)
+var skOGL = f("attributes", &ih6HZ, &mh6HZ, nil, kM, &ekOGL)
+var sE7wE = f("kmsKeyId", &iUEDw, nil, nil, ks, &eE7wE)
+var sUEDw = s(&iUEDw, nil, nil, ks, &eUEDw)
+var sG2T0 = s(&iG2T0, nil, nil, ks, &eG2T0)
+var shCBJ = s(&ihCBJ, &mhCBJ, nil, kT, &ehCBJ)
+var sqllG = f("description", &pString, nil, nil, ks, &eqllG)
+var sLOak = f("statementIndex", &pInteger, nil, nil, ki, &eLOak)
+var sn9au = f("statementId", &pString, nil, nil, ks, &en9au)
+var skEbR = s(&ikEbR, &mkEbR, nil, kL, &ekEbR)
+var snVWb = f("member", &ihCBJ, &mhCBJ, nil, kT, &enVWb)
+var sKtwb = s(&iKtwb, &mKtwb, nil, kT, &eKtwb)
+var sn2Pi = f("code", &pString, nil, nil, ks, &en2Pi)
+var sERor = f("message", &pString, nil, nil, ks, &eERor)
+var skAfS = s(&ikAfS, nil, nil, ks, &ekAfS)
+var sWDUw = s(&iWDUw, nil, nil, ks, &eWDUw)
+var spFJG = s(&ipFJG, &mpFJG, nil, kU, &epFJG)
+var sHjF0 = f("unusedPermissionsRecommendedStep", &iCOGj, &mCOGj, nil, kT, &eHjF0)
+var saf5G = s(&iaf5G, &maf5G, nil, kL, &eaf5G)
+var seFsz = f("member", &ipFJG, &mpFJG, nil, kU, &eeFsz)
+var ssdQy = s(&isdQy, &msdQy, nil, kL, &esdQy)
+var sUvp0 = f("member", &pString, nil, nil, ks, &eUvp0)
+var syLCJ = s(&iyLCJ, nil, nil, ks, &eyLCJ)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sCXXr = s(&iCXXr, &mCXXr, nil, kL, &eCXXr)
+var s6XoO = f("member", &pString, nil, nil, ks, &e6XoO)
+var snzNk = s(&inzNk, nil, nil, ks, &enzNk)
+var svunP = s(&ivunP, &mvunP, &t47, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var seFQd = s(&ieFQd, &meFQd, nil, kL, &eeFQd)
+var s6pZY = f("member", &iyLCJ, nil, nil, ks, &e6pZY)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sJXTd = s(&iJXTd, &mJXTd, nil, kT, &eJXTd)
+var sxE8O = f("totalActivePublic", &pInteger, nil, nil, ki, &exE8O)
+var si0o2 = f("totalActiveCrossAccount", &pInteger, nil, nil, ki, &ei0o2)
+var sT9m4 = f("totalActiveErrors", &pInteger, nil, nil, ki, &eT9m4)
+var sxM32 = s(&ixM32, &mxM32, nil, kL, &exM32)
+var snu4E = f("member", &igfo9, nil, nil, ks, &enu4E)
+var s3HwA = s(&i3HwA, &m3HwA, nil, kM, &e3HwA)
+var sIiVp = f("key", &igfo9, nil, nil, ks, &eIiVp)
+var spGAS = f("value", &iJXTd, &mJXTd, nil, kT, &epGAS)
+var sFu5g = s(&iFu5g, nil, nil, ks, &eFu5g)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var s4Gzj = s(&i4Gzj, &m4Gzj, nil, kT, &e4Gzj)
+var s8xET = f("accessPointPolicy", &iIyn2, nil, nil, ks, &e8xET)
+var sBbdw = f("publicAccessBlock", &iEaXb, &mEaXb, nil, kT, &eBbdw)
+var slbQ3 = f("networkOrigin", &iQSf1, &mQSf1, nil, kU, &elbQ3)
+var suaU4 = s(&iuaU4, &muaU4, nil, kM, &euaU4)
+var sPAXT = f("key", &ihnfE, nil, nil, ks, &ePAXT)
+var sHTwu = f("value", &i4Gzj, &m4Gzj, nil, kT, &eHTwu)
+var sqFxV = s(&iqFxV, &mqFxV, nil, kT, &eqFxV)
+var svxwJ = f("permission", &ixjAZ, nil, nil, ks, &evxwJ)
+var s2l3i = f("grantee", &iL8Iy, &mL8Iy, nil, kU, &e2l3i)
+var sYpxB = s(&iYpxB, &mYpxB, nil, kL, &eYpxB)
+var sC65Q = f("member", &iqFxV, &mqFxV, nil, kT, &eC65Q)
+var s6Bs1 = s(&i6Bs1, &m6Bs1, nil, kT, &e6Bs1)
+var skfwp = f("bucketPolicy", &iWXFR, nil, nil, ks, &ekfwp)
+var s2b80 = f("bucketAclGrants", &iYpxB, &mYpxB, nil, kL, &e2b80)
+var s1qCQ = f("bucketPublicAccessBlock", &iEaXb, &mEaXb, nil, kT, &e1qCQ)
+var srbcv = f("accessPoints", &iuaU4, &muaU4, nil, kM, &erbcv)
+var sWXFR = s(&iWXFR, nil, nil, ks, &eWXFR)
+var sFN43 = s(&iFN43, nil, nil, ks, &eFN43)
+var sDebV = s(&iDebV, &mDebV, nil, kT, &eDebV)
+var sWAOz = f("accessPointPolicy", &iIyn2, nil, nil, ks, &eWAOz)
+var s9rJw = f("networkOrigin", &iQSf1, &mQSf1, nil, kU, &e9rJw)
+var sEu7V = s(&iEu7V, &mEu7V, nil, kM, &eEu7V)
+var swyRi = f("key", &iFN43, nil, nil, ks, &ewyRi)
+var sdsfp = f("value", &iDebV, &mDebV, nil, kT, &edsfp)
+var sytVG = s(&iytVG, &mytVG, nil, kT, &eytVG)
+var sdAfp = f("bucketPolicy", &ieC0O, nil, nil, ks, &edAfp)
+var sCqyK = f("accessPoints", &iEu7V, &mEu7V, nil, kM, &eCqyK)
+var seC0O = s(&ieC0O, nil, nil, ks, &eeC0O)
+var sEaXb = s(&iEaXb, &mEaXb, nil, kT, &eEaXb)
+var s1Ndg = f("ignorePublicAcls", &pBoolean, nil, nil, kz, &e1Ndg)
+var swgey = f("restrictPublicBuckets", &pBoolean, nil, nil, kz, &ewgey)
+var sf57U = s(&if57U, &mf57U, nil, kT, &ef57U)
+var solKk = f("kmsKeyId", &imB0i, nil, nil, ks, &eolKk)
+var s8d2X = f("secretPolicy", &iwCnh, nil, nil, ks, &e8d2X)
+var smB0i = s(&imB0i, nil, nil, ks, &emB0i)
+var swCnh = s(&iwCnh, nil, nil, ks, &ewCnh)
+var ssB4w = s(&isB4w, nil, nil, ks, &esB4w)
+var s0a0b = s(&i0a0b, &m0a0b, &t48, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var s5SnE = s(&i5SnE, &m5SnE, nil, kL, &e5SnE)
+var sJqot = f("member", &pString, nil, nil, ks, &eJqot)
+var s6Mup = s(&i6Mup, &m6Mup, nil, kT, &e6Mup)
+var sAN80 = f("topicPolicy", &ipvqA, nil, nil, ks, &eAN80)
+var spvqA = s(&ipvqA, nil, nil, ks, &epvqA)
+var spJbs = s(&ipJbs, &mpJbs, nil, kT, &epJbs)
+var s1GCS = f("attributeName", &pString, nil, nil, ks, &e1GCS)
+var sFaW4 = f("orderBy", &ikgj3, nil, nil, ks, &eFaW4)
+var sBSgB = s(&iBSgB, &mBSgB, nil, kT, &eBSgB)
+var slWbV = f("start", &i6VY2, &m6VY2, nil, kT, &elWbV)
+var sXksQ = f("end", &i6VY2, &m6VY2, nil, kT, &eXksQ)
+var sFFQz = s(&iFFQz, &mFFQz, nil, kT, &eFFQz)
+var srAvP = f("queuePolicy", &iH8Pr, nil, nil, ks, &erAvP)
+var sH8Pr = s(&iH8Pr, nil, nil, ks, &eH8Pr)
+var sMUhg = s(&iMUhg, nil, nil, ks, &eMUhg)
+var s6WvQ = s(&i6WvQ, &m6WvQ, nil, kT, &e6WvQ)
+var s462T = f("code", &iG2T0, nil, nil, ks, &e462T)
+var sGQJb = s(&iGQJb, &mGQJb, nil, kT, &eGQJb)
+var sS0F5 = f("start", &pInteger, nil, nil, ki, &eS0F5)
+var s848Z = f("length", &pInteger, nil, nil, ki, &e848Z)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &pString, nil, nil, ks, &eliN7)
+var sorst = s(&iorst, &morst, nil, kL, &eorst)
+var sDXoN = f("member", &iKRKN, &mKRKN, nil, kM, &eDXoN)
+var sKRKN = s(&iKRKN, &mKRKN, nil, kM, &eKRKN)
+var sH8Qe = f("key", &pString, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &pString, nil, nil, ks, &er0GT)
+var sOkKV = s(&iOkKV, &mOkKV, &t49, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t45, ki, &ezMF9)
+var snIVj = s(&inIVj, nil, &t50, kt, &enIVj)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sILKi = s(&iILKi, &mILKi, nil, kT, &eILKi)
+var s0elA = f("cloudTrailArn", &itpkP, nil, nil, ks, &e0elA)
+var sxVqY = f("regions", &isdQy, &msdQy, nil, kL, &exVqY)
+var s63sw = f("allRegions", &pBoolean, nil, nil, kz, &e63sw)
+var snat9 = s(&inat9, &mnat9, nil, kL, &enat9)
+var sGIaR = f("member", &iILKi, &mILKi, nil, kT, &eGIaR)
+var sx1BT = s(&ix1BT, &mx1BT, nil, kT, &ex1BT)
+var sZDpk = f("cloudTrailArn", &itpkP, nil, nil, ks, &eZDpk)
+var s4Y7E = f("regions", &isdQy, &msdQy, nil, kL, &e4Y7E)
+var sDACK = f("allRegions", &pBoolean, nil, nil, kz, &eDACK)
+var sC0f6 = s(&iC0f6, &mC0f6, nil, kL, &eC0f6)
+var sKsCc = f("member", &ix1BT, &mx1BT, nil, kT, &eKsCc)
+var sxmMB = s(&ixmMB, nil, nil, ks, &exmMB)
+var siLZG = s(&iiLZG, &miLZG, &t51, kT, &eiLZG)
+var sxeyk = f("message", &pString, nil, nil, ks, &exeyk)
+var sTv8x = s(&iTv8x, &mTv8x, nil, kT, &eTv8x)
+var sGWua = f("unusedAccessAge", &pInteger, nil, nil, ki, &eGWua)
+var sfvNy = f("analysisRule", &iI2JG, &mI2JG, nil, kT, &efvNy)
+var sBGxI = s(&iBGxI, &mBGxI, nil, kT, &eBGxI)
+var sqHTk = f("unusedAccessTypeStatistics", &isnfN, &msnfN, nil, kL, &eqHTk)
+var saTdO = f("topAccounts", &iRLwu, &mRLwu, nil, kL, &eaTdO)
+var szGPY = f("totalActiveFindings", &pInteger, nil, nil, ki, &ezGPY)
+var sFW1W = f("totalArchivedFindings", &pInteger, nil, nil, ki, &eFW1W)
+var sBWQk = f("totalResolvedFindings", &pInteger, nil, nil, ki, &eBWQk)
+var sUkvW = s(&iUkvW, &mUkvW, nil, kT, &eUkvW)
+var sVh0S = f("unusedAccessType", &pString, nil, nil, ks, &eVh0S)
+var svUU7 = f("total", &pInteger, nil, nil, ki, &evUU7)
+var ssnfN = s(&isnfN, &msnfN, nil, kL, &esnfN)
+var s0XoC = f("member", &iUkvW, &mUkvW, nil, kT, &e0XoC)
+var sP8VU = s(&iP8VU, &mP8VU, nil, kT, &eP8VU)
+var s6zhY = f("action", &pString, nil, nil, ks, &e6zhY)
+var sgI4K = f("lastAccessed", &inIVj, nil, &t42, kt, &egI4K)
+var sRtjd = s(&iRtjd, &mRtjd, nil, kL, &eRtjd)
+var sBEN6 = f("member", &iP8VU, &mP8VU, nil, kT, &eBEN6)
+var svWhZ = s(&ivWhZ, &mvWhZ, nil, kT, &evWhZ)
+var szztU = f("lastAccessed", &inIVj, nil, &t42, kt, &ezztU)
+var sq4RO = s(&iq4RO, &mq4RO, nil, kT, &eq4RO)
+var sbREz = f("accessKeyId", &pString, nil, nil, ks, &ebREz)
+var sEVpQ = f("lastAccessed", &inIVj, nil, &t42, kt, &eEVpQ)
+var sfxKQ = s(&ifxKQ, &mfxKQ, nil, kT, &efxKQ)
+var sYbj7 = f("lastAccessed", &inIVj, nil, &t42, kt, &eYbj7)
+var skVws = s(&ikVws, &mkVws, nil, kT, &ekVws)
+var sPIjX = f("actions", &iRtjd, &mRtjd, nil, kL, &ePIjX)
+var sZzQh = f("serviceNamespace", &pString, nil, nil, ks, &eZzQh)
+var sGNdv = f("lastAccessed", &inIVj, nil, &t42, kt, &eGNdv)
+var sCOGj = s(&iCOGj, &mCOGj, nil, kT, &eCOGj)
+var sS1RF = f("policyUpdatedAt", &inIVj, nil, &t42, kt, &eS1RF)
+var scO37 = f("recommendedAction", &iWDUw, nil, nil, ks, &ecO37)
+var snlMX = f("recommendedPolicy", &pString, nil, nil, ks, &enlMX)
+var sWCZU = f("existingPolicyId", &pString, nil, nil, ks, &eWCZU)
+var suGrY = s(&iuGrY, &muGrY, nil, kT, &euGrY)
+var sZgRC = f("findingDetails", &pString, nil, nil, ks, &eZgRC)
+var s9Q9w = f("findingType", &iszen, nil, nil, ks, &e9Q9w)
+var ssDKM = f("issueCode", &iRl9G, nil, nil, ks, &esDKM)
+var s36lA = f("learnMoreLink", &i1Ykg, nil, nil, ks, &e36lA)
+var sd6DG = f("locations", &ivnSc, &mvnSc, nil, kL, &ed6DG)
+var sDs8J = s(&iDs8J, &mDs8J, nil, kL, &eDs8J)
+var slfsz = f("member", &iuGrY, &muGrY, nil, kT, &elfsz)
+var sszen = s(&iszen, nil, nil, ks, &eszen)
+var sX3fh = s(&iX3fh, nil, nil, ks, &eX3fh)
+var sOfYK = s(&iOfYK, &mOfYK, &t46, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var soPJX = s(&ioPJX, &moPJX, nil, kL, &eoPJX)
+var syWij = f("member", &pString, nil, nil, ks, &eyWij)
+var sMaPT = s(&iMaPT, &mMaPT, nil, kT, &eMaPT)
+var sMVMc = f("vpcId", &ibhaQ, nil, nil, ks, &eMVMc)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var shs9A = s(&ihs9A, &mhs9A, nil, kT, &ehs9A)
+var snVNE = f("analyzerArn", &iVLpc, nil, nil, ks, &enVNE)
+var srq8m = f("ruleName", &iLDAO, nil, nil, ks, &erq8m)
+var sWgSl = f("clientToken", &pString, nil, nil, ks, &eWgSl)
+var sjyjd = s(&ijyjd, &mjyjd, nil, kT, &ejyjd)
+var sziU3 = f("jobId", &i00Ac, nil, &t52, ks, &eziU3)
+var sNQFi = s(&iNQFi, nil, nil, kT, &eNQFi)
+var sgqIy = s(&igqIy, &mgqIy, nil, kT, &egqIy)
+var snumY = f("policyDocument", &iUHAe, nil, &t53, ks, &enumY)
+var s5Ybt = f("access", &i46Pt, &m46Pt, nil, kL, &e5Ybt)
+var sD35I = f("policyType", &iFxzP, nil, nil, ks, &eD35I)
+var sSzOP = s(&iSzOP, &mSzOP, nil, kT, &eSzOP)
+var sGDea = f("result", &iY9c4, nil, nil, ks, &eGDea)
+var saazd = f("message", &pString, nil, nil, ks, &eaazd)
+var sGAmT = f("reasons", &ikEbR, &mkEbR, nil, kL, &eGAmT)
+var syeep = s(&iyeep, &myeep, nil, kT, &eyeep)
+var ssk9l = f("newPolicyDocument", &iUHAe, nil, &t53, ks, &esk9l)
+var snEO0 = f("existingPolicyDocument", &iUHAe, nil, &t53, ks, &enEO0)
+var s3wMC = f("policyType", &iFxzP, nil, nil, ks, &e3wMC)
+var sLIBp = s(&iLIBp, &mLIBp, nil, kT, &eLIBp)
+var s61H3 = f("result", &idUtQ, nil, nil, ks, &e61H3)
+var sZOAw = f("message", &pString, nil, nil, ks, &eZOAw)
+var sGxHR = f("reasons", &ikEbR, &mkEbR, nil, kL, &eGxHR)
+var st8la = s(&it8la, &mt8la, nil, kT, &et8la)
+var sND0V = f("policyDocument", &iUHAe, nil, &t53, ks, &eND0V)
+var s4tJp = f("resourceType", &iH0ko, nil, nil, ks, &e4tJp)
+var s0kj8 = s(&i0kj8, &m0kj8, nil, kT, &e0kj8)
+var sFD67 = f("result", &iFPwQ, nil, nil, ks, &eFD67)
+var sekZb = f("message", &pString, nil, nil, ks, &eekZb)
+var sfA60 = f("reasons", &ikEbR, &mkEbR, nil, kL, &efA60)
+var sD8dT = s(&iD8dT, &mD8dT, nil, kT, &eD8dT)
+var s00hh = f("analyzerArn", &iVLpc, nil, nil, ks, &e00hh)
+var ssC9S = f("configurations", &i1cY7, &m1cY7, nil, kM, &esC9S)
+var sw8tN = f("clientToken", &pString, nil, nil, ks, &ew8tN)
+var sQyw1 = s(&iQyw1, &mQyw1, nil, kT, &eQyw1)
+var sNSGc = f("id", &ihebA, nil, nil, ks, &eNSGc)
+var sIXXX = s(&iIXXX, &mIXXX, nil, kT, &eIXXX)
+var s7081 = f("analyzerName", &i77mG, nil, nil, ks, &e7081)
+var swynm = f("type", &ixmMB, nil, nil, ks, &ewynm)
+var sES2Z = f("archiveRules", &iUrXK, &mUrXK, nil, kL, &eES2Z)
+var sbU5N = f("tags", &iKRKN, &mKRKN, nil, kM, &ebU5N)
+var s4l5Y = f("clientToken", &pString, nil, nil, ks, &e4l5Y)
+var soELe = f("configuration", &i26hQ, &m26hQ, nil, kU, &eoELe)
+var soQYP = s(&ioQYP, &moQYP, nil, kT, &eoQYP)
+var sicwx = f("arn", &iVLpc, nil, nil, ks, &eicwx)
+var s4ztq = s(&i4ztq, &m4ztq, nil, kT, &e4ztq)
+var smmNl = f("analyzerName", &i77mG, nil, &t52, ks, &emmNl)
+var siIKp = f("ruleName", &iLDAO, nil, nil, ks, &eiIKp)
+var sX9Hi = f("filter", &iBBik, &mBBik, nil, kM, &eX9Hi)
+var sxYaW = f("clientToken", &pString, nil, nil, ks, &exYaW)
+var sJx3u = s(&iJx3u, &mJx3u, nil, kT, &eJx3u)
+var sqHZa = f("type", &ixmMB, nil, nil, ks, &eqHZa)
+var sD3dl = f("archiveRules", &iUrXK, &mUrXK, nil, kL, &eD3dl)
+var sQh0o = f("clientToken", &pString, nil, nil, ks, &eQh0o)
+var sGbnL = f("configuration", &i26hQ, &m26hQ, nil, kU, &eGbnL)
+var s543a = s(&i543a, &m543a, nil, kT, &e543a)
+var sjSRe = f("arn", &iVLpc, nil, nil, ks, &ejSRe)
+var sIdTl = s(&iIdTl, &mIdTl, nil, kT, &eIdTl)
+var svk1V = f("analyzerName", &i77mG, nil, &t52, ks, &evk1V)
+var sL1D9 = f("clientToken", &pString, nil, &t54, ks, &eL1D9)
+var sBOH9 = s(&iBOH9, &mBOH9, nil, kT, &eBOH9)
+var sbcxg = f("analyzerName", &i77mG, nil, &t52, ks, &ebcxg)
+var s48IN = f("ruleName", &iLDAO, nil, &t52, ks, &e48IN)
+var sbPOK = f("clientToken", &pString, nil, &t54, ks, &ebPOK)
+var so5h8 = s(&io5h8, &mo5h8, nil, kT, &eo5h8)
+var sGQuT = f("analyzerName", &i77mG, nil, &t52, ks, &eGQuT)
+var sYshx = f("clientToken", &pString, nil, &t54, ks, &eYshx)
+var sqW41 = s(&iqW41, &mqW41, nil, kT, &eqW41)
+var s4j0d = f("analyzerArn", &iVLpc, nil, &t55, ks, &e4j0d)
+var szmTz = f("id", &pString, nil, &t52, ks, &ezmTz)
+var sm7mA = s(&im7mA, &mm7mA, nil, kT, &em7mA)
+var s4WS4 = f("accessPreviewId", &ihebA, nil, &t52, ks, &e4WS4)
+var sODHn = f("analyzerArn", &iVLpc, nil, &t55, ks, &eODHn)
+var shD24 = s(&ihD24, &mhD24, nil, kT, &ehD24)
+var swTkt = f("accessPreview", &iOGLR, &mOGLR, nil, kT, &ewTkt)
+var s4x2N = s(&i4x2N, &m4x2N, nil, kT, &e4x2N)
+var sSyMu = f("analyzerArn", &iVLpc, nil, &t55, ks, &eSyMu)
+var s26Rl = f("resourceArn", &iL3Ec, nil, &t56, ks, &e26Rl)
+var soJVS = s(&ioJVS, &moJVS, nil, kT, &eoJVS)
+var sxnRM = f("resource", &iqaIM, &mqaIM, nil, kT, &exnRM)
+var sKrEj = s(&iKrEj, &mKrEj, nil, kT, &eKrEj)
+var suymh = f("analyzerName", &i77mG, nil, &t52, ks, &euymh)
+var sE26D = s(&iE26D, &mE26D, nil, kT, &eE26D)
+var sFSE5 = f("analyzer", &ildy7, &mldy7, nil, kT, &eFSE5)
+var sv7NV = s(&iv7NV, &mv7NV, nil, kT, &ev7NV)
+var sM5sw = f("analyzerName", &i77mG, nil, &t52, ks, &eM5sw)
+var syYc2 = f("ruleName", &iLDAO, nil, &t52, ks, &eyYc2)
+var scyAQ = s(&icyAQ, &mcyAQ, nil, kT, &ecyAQ)
+var sua2Y = f("archiveRule", &iRqQG, &mRqQG, nil, kT, &eua2Y)
+var snwO5 = s(&inwO5, &mnwO5, nil, kT, &enwO5)
+var sbPyh = f("analyzerArn", &iVLpc, nil, &t55, ks, &ebPyh)
+var sLput = f("id", &iELjV, nil, &t52, ks, &eLput)
+var sFNYs = s(&iFNYs, &mFNYs, nil, kT, &eFNYs)
+var s8RUc = f("finding", &iffV4, &mffV4, nil, kT, &e8RUc)
+var sJ6p4 = s(&iJ6p4, &mJ6p4, nil, kT, &eJ6p4)
+var s0VcU = f("analyzerArn", &iVLpc, nil, &t55, ks, &e0VcU)
+var sWAsF = f("id", &pString, nil, &t52, ks, &eWAsF)
+var shCkB = f("maxResults", &pInteger, nil, &t57, ki, &ehCkB)
+var sG96B = f("nextToken", &iu3R1, nil, &t58, ks, &eG96B)
+var sIile = s(&iIile, &mIile, nil, kT, &eIile)
+var shdQf = f("startedAt", &inIVj, nil, &t42, kt, &ehdQf)
+var sYeH8 = f("completedAt", &inIVj, nil, &t42, kt, &eYeH8)
+var s82yS = f("nextToken", &iu3R1, nil, nil, ks, &e82yS)
+var sSsWO = f("error", &iKtwb, &mKtwb, nil, kT, &eSsWO)
+var sujSP = f("resourceArn", &iL3Ec, nil, nil, ks, &eujSP)
+var sKoQo = f("recommendedSteps", &iaf5G, &maf5G, nil, kL, &eKoQo)
+var sueOG = f("recommendationType", &ikAfS, nil, nil, ks, &eueOG)
+var s5fEZ = f("status", &iMUhg, nil, nil, ks, &e5fEZ)
+var smnAN = s(&imnAN, &mmnAN, nil, kT, &emnAN)
+var so7Xh = f("analyzerArn", &iVLpc, nil, nil, ks, &eo7Xh)
+var se41m = s(&ie41m, &me41m, nil, kT, &ee41m)
+var sd0de = f("findingsStatistics", &iHZcO, &mHZcO, nil, kL, &ed0de)
+var svwXC = f("lastUpdatedAt", &inIVj, nil, &t42, kt, &evwXC)
+var spPNo = s(&ipPNo, &mpPNo, nil, kT, &epPNo)
+var sQht8 = f("analyzerArn", &iVLpc, nil, &t55, ks, &eQht8)
+var seyVC = f("id", &iELjV, nil, &t52, ks, &eeyVC)
+var sGlmw = f("maxResults", &pInteger, nil, &t57, ki, &eGlmw)
+var sJkmB = f("nextToken", &iu3R1, nil, &t58, ks, &eJkmB)
+var s6Pez = s(&i6Pez, &m6Pez, nil, kT, &e6Pez)
+var sb3n7 = f("analyzedAt", &inIVj, nil, &t42, kt, &eb3n7)
+var sBMyW = f("createdAt", &inIVj, nil, &t42, kt, &eBMyW)
+var sh3BD = f("error", &pString, nil, nil, ks, &eh3BD)
+var sn4D3 = f("id", &iELjV, nil, nil, ks, &en4D3)
+var syWNq = f("nextToken", &iu3R1, nil, nil, ks, &eyWNq)
+var s4kVV = f("resource", &pString, nil, nil, ks, &e4kVV)
+var sRDum = f("resourceType", &igfo9, nil, nil, ks, &eRDum)
+var syStM = f("resourceOwnerAccount", &pString, nil, nil, ks, &eyStM)
+var sdVQ0 = f("status", &iCAGV, nil, nil, ks, &edVQ0)
+var sS7ms = f("updatedAt", &inIVj, nil, &t42, kt, &eS7ms)
+var sI8BO = f("findingDetails", &iZyoO, &mZyoO, nil, kL, &eI8BO)
+var s813s = f("findingType", &irtaJ, nil, nil, ks, &e813s)
+var sysvo = s(&iysvo, &mysvo, nil, kT, &eysvo)
+var sK1Q5 = f("jobId", &i00Ac, nil, &t52, ks, &eK1Q5)
+var sMQHR = f("includeResourcePlaceholders", &pBoolean, nil, &t59, kz, &eMQHR)
+var sDFuT = f("includeServiceLevelTemplate", &pBoolean, nil, &t60, kz, &eDFuT)
+var sVLJV = s(&iVLJV, &mVLJV, nil, kT, &eVLJV)
+var shYSN = f("jobDetails", &iGwq7, &mGwq7, nil, kT, &ehYSN)
+var sZLxl = f("generatedPolicyResult", &iZpSb, &mZpSb, nil, kT, &eZLxl)
+var sRqIr = s(&iRqIr, &mRqIr, nil, kT, &eRqIr)
+var s2InS = f("accessPreviewId", &ihebA, nil, &t52, ks, &e2InS)
+var sWvGu = f("analyzerArn", &iVLpc, nil, nil, ks, &eWvGu)
+var sewro = f("filter", &iBBik, &mBBik, nil, kM, &eewro)
+var sb38l = f("nextToken", &iu3R1, nil, nil, ks, &eb38l)
+var sub2Y = f("maxResults", &pInteger, nil, nil, ki, &eub2Y)
+var sK7wk = s(&iK7wk, &mK7wk, nil, kT, &eK7wk)
+var srysm = f("findings", &i6Ag5, &m6Ag5, nil, kL, &erysm)
+var sl6xM = f("nextToken", &iu3R1, nil, nil, ks, &el6xM)
+var seNic = s(&ieNic, &meNic, nil, kT, &eeNic)
+var sohTf = f("analyzerArn", &iVLpc, nil, &t55, ks, &eohTf)
+var sDTyS = f("nextToken", &iu3R1, nil, &t58, ks, &eDTyS)
+var sMXis = f("maxResults", &pInteger, nil, &t57, ki, &eMXis)
+var sJF6D = s(&iJF6D, &mJF6D, nil, kT, &eJF6D)
+var sgnvk = f("accessPreviews", &iYfkz, &mYfkz, nil, kL, &egnvk)
+var sH99O = f("nextToken", &iu3R1, nil, nil, ks, &eH99O)
+var sfy1H = s(&ify1H, &mfy1H, nil, kT, &efy1H)
+var svf1K = f("analyzerArn", &iVLpc, nil, nil, ks, &evf1K)
+var sUPSB = f("resourceType", &igfo9, nil, nil, ks, &eUPSB)
+var savHM = f("nextToken", &iu3R1, nil, nil, ks, &eavHM)
+var sQj15 = f("maxResults", &pInteger, nil, nil, ki, &eQj15)
+var sWC70 = s(&iWC70, &mWC70, nil, kT, &eWC70)
+var sqzRF = f("analyzedResources", &iIqi7, &mIqi7, nil, kL, &eqzRF)
+var s9kfC = f("nextToken", &iu3R1, nil, nil, ks, &e9kfC)
+var se5ju = s(&ie5ju, &me5ju, nil, kT, &ee5ju)
+var seVJM = f("nextToken", &iu3R1, nil, &t58, ks, &eeVJM)
+var sFZR7 = f("maxResults", &pInteger, nil, &t57, ki, &eFZR7)
+var syq0K = f("type", &ixmMB, nil, &t61, ks, &eyq0K)
+var s3A30 = s(&i3A30, &m3A30, nil, kT, &e3A30)
+var s2tdD = f("analyzers", &iUKPC, &mUKPC, nil, kL, &e2tdD)
+var sidOu = f("nextToken", &iu3R1, nil, nil, ks, &eidOu)
+var snaJx = s(&inaJx, &mnaJx, nil, kT, &enaJx)
+var s4uBI = f("analyzerName", &i77mG, nil, &t52, ks, &e4uBI)
+var sRjJy = f("nextToken", &iu3R1, nil, &t58, ks, &eRjJy)
+var sRN41 = f("maxResults", &pInteger, nil, &t57, ki, &eRN41)
+var sqFXY = s(&iqFXY, &mqFXY, nil, kT, &eqFXY)
+var spZ0u = f("archiveRules", &ilaav, &mlaav, nil, kL, &epZ0u)
+var sYbdy = f("nextToken", &iu3R1, nil, nil, ks, &eYbdy)
+var sBjwR = s(&iBjwR, &mBjwR, nil, kT, &eBjwR)
+var saI6h = f("analyzerArn", &iVLpc, nil, nil, ks, &eaI6h)
+var sd0dq = f("filter", &iBBik, &mBBik, nil, kM, &ed0dq)
+var sc1JW = f("sort", &ipJbs, &mpJbs, nil, kT, &ec1JW)
+var sWfUR = f("nextToken", &iu3R1, nil, nil, ks, &eWfUR)
+var sIQaE = f("maxResults", &pInteger, nil, nil, ki, &eIQaE)
+var sNLJD = s(&iNLJD, &mNLJD, nil, kT, &eNLJD)
+var scsB7 = f("findings", &inl8h, &mnl8h, nil, kL, &ecsB7)
+var sSH8Q = f("nextToken", &iu3R1, nil, nil, ks, &eSH8Q)
+var swKtC = s(&iwKtC, &mwKtC, nil, kT, &ewKtC)
+var shx3J = f("analyzerArn", &iVLpc, nil, nil, ks, &ehx3J)
+var sIGiH = f("filter", &iBBik, &mBBik, nil, kM, &eIGiH)
+var sTiJk = f("maxResults", &pInteger, nil, nil, ki, &eTiJk)
+var swg9g = f("nextToken", &iu3R1, nil, nil, ks, &ewg9g)
+var s29nI = f("sort", &ipJbs, &mpJbs, nil, kT, &e29nI)
+var sv0H0 = s(&iv0H0, &mv0H0, nil, kT, &ev0H0)
+var so3LC = f("findings", &iWMA9, &mWMA9, nil, kL, &eo3LC)
+var sfY0d = f("nextToken", &iu3R1, nil, nil, ks, &efY0d)
+var s67Hn = s(&i67Hn, &m67Hn, nil, kT, &e67Hn)
+var sSRDr = f("principalArn", &iZeYj, nil, &t62, ks, &eSRDr)
+var sgwEG = f("maxResults", &pInteger, nil, &t57, ki, &egwEG)
+var sirIL = f("nextToken", &iu3R1, nil, &t58, ks, &eirIL)
+var sUKhV = s(&iUKhV, &mUKhV, nil, kT, &eUKhV)
+var sQ9IA = f("policyGenerations", &iak8j, &mak8j, nil, kL, &eQ9IA)
+var s4v2y = f("nextToken", &iu3R1, nil, nil, ks, &e4v2y)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &pString, nil, &t52, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iKRKN, &mKRKN, nil, kM, &eHWdi)
+var sYKIQ = s(&iYKIQ, &mYKIQ, nil, kT, &eYKIQ)
+var soxw5 = f("policyGenerationDetails", &iKt9K, &mKt9K, nil, kT, &eoxw5)
+var sfvgW = f("cloudTrailDetails", &ijdZD, &mjdZD, nil, kT, &efvgW)
+var sQF16 = f("clientToken", &pString, nil, nil, ks, &eQF16)
+var sEvvO = s(&iEvvO, &mEvvO, nil, kT, &eEvvO)
+var styHL = f("jobId", &i00Ac, nil, nil, ks, &etyHL)
+var srIIM = s(&irIIM, &mrIIM, nil, kT, &erIIM)
+var sk49E = f("analyzerArn", &iVLpc, nil, nil, ks, &ek49E)
+var sD1wL = f("resourceArn", &iL3Ec, nil, nil, ks, &eD1wL)
+var szeaL = f("resourceOwnerAccount", &pString, nil, nil, ks, &ezeaL)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &pString, nil, &t52, ks, &eyYnI)
+var sTwZT = f("tags", &iKRKN, &mKRKN, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &pString, nil, &t52, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t63, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sr6mv = s(&ir6mv, &mr6mv, nil, kT, &er6mv)
+var sZgoS = f("analyzerName", &i77mG, nil, &t52, ks, &eZgoS)
+var sfvBK = f("configuration", &i26hQ, &m26hQ, nil, kU, &efvBK)
+var sOSUC = s(&iOSUC, &mOSUC, nil, kT, &eOSUC)
+var s3VKd = f("configuration", &i26hQ, &m26hQ, nil, kU, &e3VKd)
+var sWf81 = s(&iWf81, &mWf81, nil, kT, &eWf81)
+var s1hJJ = f("analyzerName", &i77mG, nil, &t52, ks, &e1hJJ)
+var scP29 = f("ruleName", &iLDAO, nil, &t52, ks, &ecP29)
+var sELMh = f("filter", &iBBik, &mBBik, nil, kM, &eELMh)
+var si7K2 = f("clientToken", &pString, nil, nil, ks, &ei7K2)
+var sBY6r = s(&iBY6r, &mBY6r, nil, kT, &eBY6r)
+var sg5aC = f("analyzerArn", &iVLpc, nil, nil, ks, &eg5aC)
+var sN7FT = f("status", &iRglX, nil, nil, ks, &eN7FT)
+var stBNe = f("ids", &iZySW, &mZySW, nil, kL, &etBNe)
+var s8rY8 = f("resourceArn", &iL3Ec, nil, nil, ks, &e8rY8)
+var szyAi = f("clientToken", &pString, nil, nil, ks, &ezyAi)
+var s0P5C = s(&i0P5C, &m0P5C, nil, kT, &e0P5C)
+var sZ8Qq = f("locale", &iBcH3, nil, nil, ks, &eZ8Qq)
+var syhpm = f("maxResults", &pInteger, nil, &t57, ki, &eyhpm)
+var svA9p = f("nextToken", &iu3R1, nil, &t58, ks, &evA9p)
+var s5kO6 = f("policyDocument", &iYAeA, nil, nil, ks, &e5kO6)
+var skxlg = f("policyType", &imgcs, nil, nil, ks, &ekxlg)
+var sike4 = f("validatePolicyResourceType", &iX3fh, nil, nil, ks, &eike4)
+var shp6H = s(&ihp6H, &mhp6H, nil, kT, &ehp6H)
+var sPWYh = f("findings", &iDs8J, &mDs8J, nil, kL, &ePWYh)
+var sSoTd = f("nextToken", &iu3R1, nil, nil, ks, &eSoTd)
+
+var ApplyArchiveRule = &s4JQO
+
+var CancelPolicyGeneration = &sSUls
+
+var CheckAccessNotGranted = &sd1DK
+
+var CheckNoNewAccess = &sDdWl
+
+var CheckNoPublicAccess = &sZSph
+
+var CreateAccessPreview = &sKeaD
+
+var CreateAnalyzer = &sTAJv
+
+var CreateArchiveRule = &s37k2
+
+var CreateServiceLinkedAnalyzer = &sLMJd
+
+var DeleteAnalyzer = &sUi2R
+
+var DeleteArchiveRule = &sydin
+
+var DeleteServiceLinkedAnalyzer = &sNDxN
+
+var GenerateFindingRecommendation = &scsGt
+
+var GetAccessPreview = &shbfY
+
+var GetAnalyzedResource = &sCTYa
+
+var GetAnalyzer = &sRwrS
+
+var GetArchiveRule = &samiv
+
+var GetFinding = &snEX1
+
+var GetFindingRecommendation = &shEi4
+
+var GetFindingsStatistics = &sbBQC
+
+var GetFindingV2 = &sY6JQ
+
+var GetGeneratedPolicy = &sKG4y
+
+var ListAccessPreviewFindings = &sSFO4
+
+var ListAccessPreviews = &stFB2
+
+var ListAnalyzedResources = &sPpYS
+
+var ListAnalyzers = &s7DLk
+
+var ListArchiveRules = &sGdzT
+
+var ListFindings = &sIcfl
+
+var ListFindingsV2 = &sqeXn
+
+var ListPolicyGenerations = &sCTqY
+
+var ListTagsForResource = &sM9Sf
+
+var StartPolicyGeneration = &sEIow
+
+var StartResourceScan = &sGyru
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAnalyzer = &sOVZ8
+
+var UpdateArchiveRule = &s3GMR
+
+var UpdateFindings = &sw8OT
+
+var ValidatePolicy = &sLr5l
+
+var _AccessAnalyzer = &sg2Ap
+
+var Access = &sIXyf
+var Access_actions = &s4UDS
+var Access_resources = &s1FJq
+
+var _AccessCheckPolicyDocument = &sUHAe
+
+var _AccessCheckPolicyType = &sFxzP
+
+var _AccessCheckResourceType = &sH0ko
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccessList = &s46Pt
+var _AccessList_member = &s5hHu
+
+var _AccessPointArn = &shnfE
+
+var _AccessPointPolicy = &sIyn2
+
+var AccessPreview = &sOGLR
+var AccessPreview_id = &sMUOH
+var AccessPreview_analyzerArn = &s8POd
+var AccessPreview_configurations = &s9Xv4
+var AccessPreview_createdAt = &so6Tn
+var AccessPreview_status = &spwWO
+var AccessPreview_statusReason = &sj7JB
+
+var AccessPreviewFinding = &syeUe
+var AccessPreviewFinding_id = &suWec
+var AccessPreviewFinding_existingFindingId = &saad2
+var AccessPreviewFinding_existingFindingStatus = &soYzg
+var AccessPreviewFinding_principal = &saggF
+var AccessPreviewFinding_action = &sDmhH
+var AccessPreviewFinding_condition = &scWOJ
+var AccessPreviewFinding_resource = &sl3zt
+var AccessPreviewFinding_isPublic = &sA3Dm
+var AccessPreviewFinding_resourceType = &sEgLG
+var AccessPreviewFinding_createdAt = &sVpBJ
+var AccessPreviewFinding_changeType = &srMO4
+var AccessPreviewFinding_status = &sjXaf
+var AccessPreviewFinding_resourceOwnerAccount = &slUoK
+var AccessPreviewFinding_error = &sypYy
+var AccessPreviewFinding_sources = &sQal6
+var AccessPreviewFinding_resourceControlPolicyRestriction = &skSOI
+
+var _AccessPreviewFindingId = &s48Zl
+
+var _AccessPreviewFindingsList = &s6Ag5
+var _AccessPreviewFindingsList_member = &sb9dW
+
+var _AccessPreviewId = &shebA
+
+var _AccessPreviewsList = &sYfkz
+var _AccessPreviewsList_member = &so5tl
+
+var _AccessPreviewStatus = &siXt3
+
+var AccessPreviewStatusReason = &sB5xr
+var AccessPreviewStatusReason_code = &sdwfS
+
+var _AccessPreviewStatusReasonCode = &sZJKL
+
+var AccessPreviewSummary = &skua0
+var AccessPreviewSummary_id = &sMEGf
+var AccessPreviewSummary_analyzerArn = &sWQGq
+var AccessPreviewSummary_createdAt = &sIWmZ
+var AccessPreviewSummary_status = &sHMB6
+var AccessPreviewSummary_statusReason = &s99x0
+
+var _AccountAggregations = &sRLwu
+var _AccountAggregations_member = &sGnTT
+
+var _AccountIdsList = &snYic
+var _AccountIdsList_member = &swx9w
+
+var _AclCanonicalId = &s2LFX
+
+var AclGrantee = &sL8Iy
+var AclGrantee_id = &sOOtB
+var AclGrantee_uri = &s6Gnr
+
+var _AclPermission = &sxjAZ
+
+var _AclUri = &siqGJ
+
+var _Action = &smxr0
+
+var _ActionList = &slTWH
+var _ActionList_member = &s3IQv
+
+var _ActionsList = &sm9Ez
+var _ActionsList_member = &shDMX
+
+var AnalysisRule = &sI2JG
+var AnalysisRule_exclusions = &swZEq
+
+var AnalysisRuleCriteria = &sXGYY
+var AnalysisRuleCriteria_accountIds = &sxBNW
+var AnalysisRuleCriteria_resourceTags = &s8S5G
+
+var _AnalysisRuleCriteriaList = &soyiA
+var _AnalysisRuleCriteriaList_member = &sh6fg
+
+var AnalyzedResource = &sqaIM
+var AnalyzedResource_resourceArn = &sBNPi
+var AnalyzedResource_resourceType = &sfoWB
+var AnalyzedResource_createdAt = &sUZM2
+var AnalyzedResource_analyzedAt = &s7taM
+var AnalyzedResource_updatedAt = &sNrGg
+var AnalyzedResource_isPublic = &srznw
+var AnalyzedResource_actions = &s6LQr
+var AnalyzedResource_sharedVia = &sbUMa
+var AnalyzedResource_status = &shQW2
+var AnalyzedResource_resourceOwnerAccount = &sUWKT
+var AnalyzedResource_error = &sUhrS
+
+var _AnalyzedResourcesList = &sIqi7
+var _AnalyzedResourcesList_member = &sRBJt
+
+var AnalyzedResourceSummary = &sLW02
+var AnalyzedResourceSummary_resourceArn = &sLoVy
+var AnalyzedResourceSummary_resourceOwnerAccount = &sVq2B
+var AnalyzedResourceSummary_resourceType = &s2AlT
+
+var _AnalyzerArn = &sVLpc
+
+var AnalyzerConfiguration = &s26hQ
+var AnalyzerConfiguration_unusedAccess = &sGpo2
+var AnalyzerConfiguration_internalAccess = &sEGAa
+
+var _AnalyzerName = &s77mG
+
+var _AnalyzersList = &sUKPC
+var _AnalyzersList_member = &sfgt7
+
+var _AnalyzerStatus = &saPZO
+
+var AnalyzerSummary = &sldy7
+var AnalyzerSummary_arn = &sLUQe
+var AnalyzerSummary_name = &sSeDq
+var AnalyzerSummary_type = &sVPUj
+var AnalyzerSummary_createdAt = &sLdcC
+var AnalyzerSummary_lastResourceAnalyzed = &sI7aJ
+var AnalyzerSummary_lastResourceAnalyzedAt = &sMpPu
+var AnalyzerSummary_tags = &syrOf
+var AnalyzerSummary_status = &sP2nz
+var AnalyzerSummary_statusReason = &s4poZ
+var AnalyzerSummary_configuration = &stRqW
+var AnalyzerSummary_managedBy = &s3Fqa
+
+var _ArchiveRulesList = &slaav
+var _ArchiveRulesList_member = &sNxDW
+
+var ArchiveRuleSummary = &sRqQG
+var ArchiveRuleSummary_ruleName = &sWN9d
+var ArchiveRuleSummary_filter = &suuv1
+var ArchiveRuleSummary_createdAt = &s8qwf
+var ArchiveRuleSummary_updatedAt = &sYwh8
+
+var _CheckAccessNotGrantedResult = &sY9c4
+
+var _CheckNoNewAccessResult = &sdUtQ
+
+var _CheckNoPublicAccessResult = &sFPwQ
+
+var _CloudTrailArn = &stpkP
+
+var CloudTrailDetails = &sjdZD
+var CloudTrailDetails_trails = &s4KBn
+var CloudTrailDetails_accessRole = &sHiVr
+var CloudTrailDetails_startTime = &syzw1
+var CloudTrailDetails_endTime = &smVAW
+
+var CloudTrailProperties = &s2BfR
+var CloudTrailProperties_trailProperties = &sIkNc
+var CloudTrailProperties_startTime = &s0k5U
+var CloudTrailProperties_endTime = &sc12J
+
+var _ConditionKeyMap = &sIRZO
+var _ConditionKeyMap_key = &sm9kS
+var _ConditionKeyMap_value = &syDru
+
+var Configuration = &s50Se
+var Configuration_ebsSnapshot = &sLEPC
+var Configuration_ecrRepository = &sZvVR
+var Configuration_iamRole = &szy2R
+var Configuration_efsFileSystem = &sj8lv
+var Configuration_kmsKey = &soAzO
+var Configuration_rdsDbClusterSnapshot = &sSbvb
+var Configuration_rdsDbSnapshot = &srxFK
+var Configuration_secretsManagerSecret = &sEHL1
+var Configuration_s3Bucket = &sDHjT
+var Configuration_snsTopic = &sSFdR
+var Configuration_sqsQueue = &s8GR4
+var Configuration_s3ExpressDirectoryBucket = &sgLo8
+var Configuration_dynamodbStream = &sdeNb
+var Configuration_dynamodbTable = &s8QNU
+
+var _ConfigurationsMap = &s1cY7
+var _ConfigurationsMap_key = &shMC5
+var _ConfigurationsMap_value = &sFbg8
+
+var _ConfigurationsMapKey = &sDvpY
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var Criterion = &smfqL
+var Criterion_eq = &s94fb
+var Criterion_neq = &sd0xL
+var Criterion_contains = &ssF5u
+var Criterion_exists = &s46Ub
+
+var DynamodbStreamConfiguration = &sVyD0
+var DynamodbStreamConfiguration_streamPolicy = &sODAR
+
+var _DynamodbStreamPolicy = &sKmvg
+
+var DynamodbTableConfiguration = &s720j
+var DynamodbTableConfiguration_tablePolicy = &s3GBD
+
+var _DynamodbTablePolicy = &shgY6
+
+var _EbsGroup = &sZgk2
+
+var _EbsGroupList = &stRRl
+var _EbsGroupList_member = &s291c
+
+var EbsSnapshotConfiguration = &sOsa3
+var EbsSnapshotConfiguration_userIds = &sOrIC
+var EbsSnapshotConfiguration_groups = &sOcuj
+var EbsSnapshotConfiguration_kmsKeyId = &sA5Qr
+
+var _EbsSnapshotDataEncryptionKeyId = &sgRYf
+
+var _EbsUserId = &sZkgF
+
+var _EbsUserIdList = &sXwxZ
+var _EbsUserIdList_member = &slkX8
+
+var EcrRepositoryConfiguration = &szkfk
+var EcrRepositoryConfiguration_repositoryPolicy = &spjHX
+
+var _EcrRepositoryPolicy = &sKVOW
+
+var EfsFileSystemConfiguration = &s9uq7
+var EfsFileSystemConfiguration_fileSystemPolicy = &sCLsX
+
+var _EfsFileSystemPolicy = &stla7
+
+var ExternalAccessDetails = &sclRK
+var ExternalAccessDetails_action = &sT3lc
+var ExternalAccessDetails_condition = &ssgEr
+var ExternalAccessDetails_isPublic = &scy8e
+var ExternalAccessDetails_principal = &sQIpb
+var ExternalAccessDetails_sources = &sTSOt
+var ExternalAccessDetails_resourceControlPolicyRestriction = &s6k3x
+
+var ExternalAccessFindingsStatistics = &sf1YX
+var ExternalAccessFindingsStatistics_resourceTypeStatistics = &swg45
+var ExternalAccessFindingsStatistics_totalActiveFindings = &stZvj
+var ExternalAccessFindingsStatistics_totalArchivedFindings = &sXgyQ
+var ExternalAccessFindingsStatistics_totalResolvedFindings = &sfodw
+
+var _FilterCriteriaMap = &sBBik
+var _FilterCriteriaMap_key = &suEWP
+var _FilterCriteriaMap_value = &s7qdA
+
+var Finding = &sffV4
+var Finding_id = &surcx
+var Finding_principal = &sEvle
+var Finding_action = &sYV7f
+var Finding_resource = &sCthL
+var Finding_isPublic = &sIq6c
+var Finding_resourceType = &sSCmN
+var Finding_condition = &sGQDH
+var Finding_createdAt = &sG4Za
+var Finding_analyzedAt = &s0MEm
+var Finding_updatedAt = &sKX0q
+var Finding_status = &skvpb
+var Finding_resourceOwnerAccount = &sdYDF
+var Finding_error = &sk8AK
+var Finding_sources = &sEy78
+var Finding_resourceControlPolicyRestriction = &shMMx
+
+var FindingAggregationAccountDetails = &sjEV4
+var FindingAggregationAccountDetails_account = &shxOA
+var FindingAggregationAccountDetails_numberOfActiveFindings = &s4Zhx
+var FindingAggregationAccountDetails_details = &sb2Bv
+
+var _FindingAggregationAccountDetailsMap = &sP6lV
+var _FindingAggregationAccountDetailsMap_key = &sJ7jP
+var _FindingAggregationAccountDetailsMap_value = &sYlup
+
+var _FindingChangeType = &srprm
+
+var FindingDetails = &s6KDa
+var FindingDetails_internalAccessDetails = &se37p
+var FindingDetails_externalAccessDetails = &svWnp
+var FindingDetails_unusedPermissionDetails = &syHmJ
+var FindingDetails_unusedIamUserAccessKeyDetails = &s7hDn
+var FindingDetails_unusedIamRoleDetails = &sie3z
+var FindingDetails_unusedIamUserPasswordDetails = &s7Tor
+
+var _FindingDetailsList = &sZyoO
+var _FindingDetailsList_member = &sdjyK
+
+var _FindingId = &sELjV
+
+var _FindingIdList = &sZySW
+var _FindingIdList_member = &s5V67
+
+var _FindingsList = &snl8h
+var _FindingsList_member = &sy9T2
+
+var _FindingsListV2 = &sWMA9
+var _FindingsListV2_member = &sgW5P
+
+var FindingSource = &sIKog
+var FindingSource_type = &sQcMl
+var FindingSource_detail = &s6Pcz
+
+var FindingSourceDetail = &suT28
+var FindingSourceDetail_accessPointArn = &slUDV
+var FindingSourceDetail_accessPointAccount = &spanD
+
+var _FindingSourceList = &sjOjJ
+var _FindingSourceList_member = &s6pn0
+
+var _FindingSourceType = &sVL6W
+
+var FindingsStatistics = &srtI3
+var FindingsStatistics_externalAccessFindingsStatistics = &sNzqJ
+var FindingsStatistics_internalAccessFindingsStatistics = &sQwea
+var FindingsStatistics_unusedAccessFindingsStatistics = &sratc
+
+var _FindingsStatisticsList = &sHZcO
+var _FindingsStatisticsList_member = &sRt6N
+
+var _FindingStatus = &sCAGV
+
+var _FindingStatusUpdate = &sRglX
+
+var FindingSummary = &smmrx
+var FindingSummary_id = &sh6Lr
+var FindingSummary_principal = &snQ7k
+var FindingSummary_action = &syrS9
+var FindingSummary_resource = &sKJw0
+var FindingSummary_isPublic = &sccTL
+var FindingSummary_resourceType = &sgt5t
+var FindingSummary_condition = &sXKsY
+var FindingSummary_createdAt = &sqrob
+var FindingSummary_analyzedAt = &sjUnQ
+var FindingSummary_updatedAt = &sRL6l
+var FindingSummary_status = &ssvg8
+var FindingSummary_resourceOwnerAccount = &sNWHZ
+var FindingSummary_error = &s0HwI
+var FindingSummary_sources = &sxj4V
+var FindingSummary_resourceControlPolicyRestriction = &sYPJg
+
+var FindingSummaryV2 = &sCz7j
+var FindingSummaryV2_analyzedAt = &svzc2
+var FindingSummaryV2_createdAt = &sctsj
+var FindingSummaryV2_error = &s8TZp
+var FindingSummaryV2_id = &sM6U8
+var FindingSummaryV2_resource = &s3BZB
+var FindingSummaryV2_resourceType = &sqFLh
+var FindingSummaryV2_resourceOwnerAccount = &sXGFN
+var FindingSummaryV2_status = &sx8bt
+var FindingSummaryV2_updatedAt = &s8cQD
+var FindingSummaryV2_findingType = &sFOX9
+
+var _FindingType = &srtaJ
+
+var GeneratedPolicy = &sE2tB
+var GeneratedPolicy_policy = &sK6bi
+
+var _GeneratedPolicyList = &st7HQ
+var _GeneratedPolicyList_member = &s8CO2
+
+var GeneratedPolicyProperties = &sHjnd
+var GeneratedPolicyProperties_isComplete = &sIATv
+var GeneratedPolicyProperties_principalArn = &s5iCT
+var GeneratedPolicyProperties_cloudTrailProperties = &sXUFL
+
+var GeneratedPolicyResult = &sZpSb
+var GeneratedPolicyResult_properties = &sXNTj
+var GeneratedPolicyResult_generatedPolicies = &shXCx
+
+var _GranteePrincipal = &siBTH
+
+var IamRoleConfiguration = &seZQV
+var IamRoleConfiguration_trustPolicy = &sVaSe
+
+var _IamTrustPolicy = &stvHO
+
+var InlineArchiveRule = &sqPEi
+var InlineArchiveRule_ruleName = &sTMZ8
+var InlineArchiveRule_filter = &sDEXi
+
+var _InlineArchiveRulesList = &sUrXK
+var _InlineArchiveRulesList_member = &smX3S
+
+var InternalAccessAnalysisRule = &sDpvT
+var InternalAccessAnalysisRule_inclusions = &sVMnF
+
+var InternalAccessAnalysisRuleCriteria = &sQp3W
+var InternalAccessAnalysisRuleCriteria_accountIds = &soI6Q
+var InternalAccessAnalysisRuleCriteria_resourceTypes = &sWxnH
+var InternalAccessAnalysisRuleCriteria_resourceArns = &sy17E
+
+var _InternalAccessAnalysisRuleCriteriaList = &sNxIg
+var _InternalAccessAnalysisRuleCriteriaList_member = &sKfFb
+
+var InternalAccessConfiguration = &sDoVP
+var InternalAccessConfiguration_analysisRule = &sSmSe
+
+var InternalAccessDetails = &suczF
+var InternalAccessDetails_action = &skXT6
+var InternalAccessDetails_condition = &sS3gD
+var InternalAccessDetails_principal = &sJIIf
+var InternalAccessDetails_principalOwnerAccount = &sXKZc
+var InternalAccessDetails_accessType = &skRHy
+var InternalAccessDetails_principalType = &syidM
+var InternalAccessDetails_sources = &s6Pzs
+var InternalAccessDetails_resourceControlPolicyRestriction = &sNXcb
+var InternalAccessDetails_serviceControlPolicyRestriction = &sXM5E
+
+var InternalAccessFindingsStatistics = &sRTsN
+var InternalAccessFindingsStatistics_resourceTypeStatistics = &sjJzc
+var InternalAccessFindingsStatistics_totalActiveFindings = &s32fH
+var InternalAccessFindingsStatistics_totalArchivedFindings = &sd0Qx
+var InternalAccessFindingsStatistics_totalResolvedFindings = &sLvPm
+
+var InternalAccessResourceTypeDetails = &sbZfV
+var InternalAccessResourceTypeDetails_totalActiveFindings = &sjOMA
+var InternalAccessResourceTypeDetails_totalResolvedFindings = &sjzCY
+var InternalAccessResourceTypeDetails_totalArchivedFindings = &spPsz
+
+var _InternalAccessResourceTypeStatisticsMap = &sOAa0
+var _InternalAccessResourceTypeStatisticsMap_key = &sbNUT
+var _InternalAccessResourceTypeStatisticsMap_value = &skSvO
+
+var _InternalAccessType = &sKckB
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var InternetConfiguration = &sikil
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+
+var _IssueCode = &sRl9G
+
+var _IssuingAccount = &sFEsu
+
+var JobDetails = &sGwq7
+var JobDetails_jobId = &soPre
+var JobDetails_status = &sEj22
+var JobDetails_startedOn = &sXsRD
+var JobDetails_completedOn = &sDeho
+var JobDetails_jobError = &sqUm3
+
+var JobError = &s8Paw
+var JobError_code = &s4WWd
+var JobError_message = &sHrfh
+
+var _JobErrorCode = &su8fd
+
+var _JobId = &s00Ac
+
+var _JobStatus = &sK2Xb
+
+var _KmsConstraintsKey = &sPZkw
+
+var _KmsConstraintsMap = &sYYyV
+var _KmsConstraintsMap_key = &s3h6A
+var _KmsConstraintsMap_value = &s2oCS
+
+var _KmsConstraintsValue = &sjDgD
+
+var KmsGrantConfiguration = &shomy
+var KmsGrantConfiguration_operations = &sSxIP
+var KmsGrantConfiguration_granteePrincipal = &sOJLA
+var KmsGrantConfiguration_retiringPrincipal = &sBHDc
+var KmsGrantConfiguration_constraints = &s8y6G
+var KmsGrantConfiguration_issuingAccount = &sy2J1
+
+var _KmsGrantConfigurationsList = &s7IPF
+var _KmsGrantConfigurationsList_member = &sWWdE
+
+var KmsGrantConstraints = &sxfRn
+var KmsGrantConstraints_encryptionContextEquals = &se9dV
+var KmsGrantConstraints_encryptionContextSubset = &szcGb
+
+var _KmsGrantOperation = &sZDIo
+
+var _KmsGrantOperationsList = &slSLo
+var _KmsGrantOperationsList_member = &sSAOI
+
+var KmsKeyConfiguration = &sWLgg
+var KmsKeyConfiguration_keyPolicies = &sTzzI
+var KmsKeyConfiguration_grants = &sRSTW
+
+var _KmsKeyPoliciesMap = &sIypM
+var _KmsKeyPoliciesMap_key = &sGgZi
+var _KmsKeyPoliciesMap_value = &sX3P1
+
+var _KmsKeyPolicy = &subRz
+
+var _LearnMoreLink = &s1Ykg
+
+var _Locale = &sBcH3
+
+var Location = &ssUYP
+var Location_path = &suuCp
+var Location_span = &sh0ro
+
+var _LocationList = &svnSc
+var _LocationList_member = &sOI8p
+
+var _Name = &sLDAO
+
+var NetworkOriginConfiguration = &sQSf1
+var NetworkOriginConfiguration_vpcConfiguration = &sA3GD
+var NetworkOriginConfiguration_internetConfiguration = &soecU
+
+var _OrderBy = &skgj3
+
+var PathElement = &sRlGX
+var PathElement_index = &sGxEL
+var PathElement_key = &sl96n
+var PathElement_substring = &s81bx
+var PathElement_value = &sS2HA
+
+var _PathElementList = &slOPg
+var _PathElementList_member = &sxjRW
+
+var _PolicyDocument = &sYAeA
+
+var PolicyGeneration = &s7NWG
+var PolicyGeneration_jobId = &sb06R
+var PolicyGeneration_principalArn = &slkXS
+var PolicyGeneration_status = &sbHyi
+var PolicyGeneration_startedOn = &sBNl5
+var PolicyGeneration_completedOn = &s4Stb
+
+var PolicyGenerationDetails = &sKt9K
+var PolicyGenerationDetails_principalArn = &sTql8
+
+var _PolicyGenerationList = &sak8j
+var _PolicyGenerationList_member = &sg6Pk
+
+var _PolicyName = &s6xO3
+
+var _PolicyType = &smgcs
+
+var Position = &s6VY2
+var Position_line = &sIsjq
+var Position_column = &s0pH9
+var Position_offset = &sPXMK
+
+var _PrincipalArn = &sZeYj
+
+var _PrincipalMap = &sfYqW
+var _PrincipalMap_key = &sH2Yc
+var _PrincipalMap_value = &sFAPB
+
+var _PrincipalType = &sn7Jx
+
+var _RdsDbClusterSnapshotAccountId = &sBIfs
+
+var _RdsDbClusterSnapshotAccountIdsList = &s1SXr
+var _RdsDbClusterSnapshotAccountIdsList_member = &s0RhP
+
+var _RdsDbClusterSnapshotAttributeName = &s96Gy
+
+var _RdsDbClusterSnapshotAttributesMap = &sQYdR
+var _RdsDbClusterSnapshotAttributesMap_key = &sa790
+var _RdsDbClusterSnapshotAttributesMap_value = &s3stN
+
+var RdsDbClusterSnapshotAttributeValue = &sdArH
+var RdsDbClusterSnapshotAttributeValue_accountIds = &shGA0
+
+var RdsDbClusterSnapshotConfiguration = &spo6F
+var RdsDbClusterSnapshotConfiguration_attributes = &sw0Dm
+var RdsDbClusterSnapshotConfiguration_kmsKeyId = &syGYY
+
+var _RdsDbClusterSnapshotKmsKeyId = &shp66
+
+var _RdsDbSnapshotAccountId = &sz9rS
+
+var _RdsDbSnapshotAccountIdsList = &sIVbH
+var _RdsDbSnapshotAccountIdsList_member = &sv7qD
+
+var _RdsDbSnapshotAttributeName = &srhnw
+
+var _RdsDbSnapshotAttributesMap = &sh6HZ
+var _RdsDbSnapshotAttributesMap_key = &sqvZo
+var _RdsDbSnapshotAttributesMap_value = &snKMI
+
+var RdsDbSnapshotAttributeValue = &shWCo
+var RdsDbSnapshotAttributeValue_accountIds = &s9Hui
+
+var RdsDbSnapshotConfiguration = &ssANb
+var RdsDbSnapshotConfiguration_attributes = &skOGL
+var RdsDbSnapshotConfiguration_kmsKeyId = &sE7wE
+
+var _RdsDbSnapshotKmsKeyId = &sUEDw
+
+var _ReasonCode = &sG2T0
+
+var ReasonSummary = &shCBJ
+var ReasonSummary_description = &sqllG
+var ReasonSummary_statementIndex = &sLOak
+var ReasonSummary_statementId = &sn9au
+
+var _ReasonSummaryList = &skEbR
+var _ReasonSummaryList_member = &snVWb
+
+var RecommendationError = &sKtwb
+var RecommendationError_code = &sn2Pi
+var RecommendationError_message = &sERor
+
+var _RecommendationType = &skAfS
+
+var _RecommendedRemediationAction = &sWDUw
+
+var RecommendedStep = &spFJG
+var RecommendedStep_unusedPermissionsRecommendedStep = &sHjF0
+
+var _RecommendedStepList = &saf5G
+var _RecommendedStepList_member = &seFsz
+
+var _RegionList = &ssdQy
+var _RegionList_member = &sUvp0
+
+var _Resource = &syLCJ
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceArnsList = &sCXXr
+var _ResourceArnsList_member = &s6XoO
+
+var _ResourceControlPolicyRestriction = &snzNk
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _ResourcesList = &seFQd
+var _ResourcesList_member = &s6pZY
+
+var _ResourceType = &sgfo9
+
+var ResourceTypeDetails = &sJXTd
+var ResourceTypeDetails_totalActivePublic = &sxE8O
+var ResourceTypeDetails_totalActiveCrossAccount = &si0o2
+var ResourceTypeDetails_totalActiveErrors = &sT9m4
+
+var _ResourceTypeList = &sxM32
+var _ResourceTypeList_member = &snu4E
+
+var _ResourceTypeStatisticsMap = &s3HwA
+var _ResourceTypeStatisticsMap_key = &sIiVp
+var _ResourceTypeStatisticsMap_value = &spGAS
+
+var _RetiringPrincipal = &sFu5g
+
+var _RoleArn = &sRsV6
+
+var S3AccessPointConfiguration = &s4Gzj
+var S3AccessPointConfiguration_accessPointPolicy = &s8xET
+var S3AccessPointConfiguration_publicAccessBlock = &sBbdw
+var S3AccessPointConfiguration_networkOrigin = &slbQ3
+
+var _S3AccessPointConfigurationsMap = &suaU4
+var _S3AccessPointConfigurationsMap_key = &sPAXT
+var _S3AccessPointConfigurationsMap_value = &sHTwu
+
+var S3BucketAclGrantConfiguration = &sqFxV
+var S3BucketAclGrantConfiguration_permission = &svxwJ
+var S3BucketAclGrantConfiguration_grantee = &s2l3i
+
+var _S3BucketAclGrantConfigurationsList = &sYpxB
+var _S3BucketAclGrantConfigurationsList_member = &sC65Q
+
+var S3BucketConfiguration = &s6Bs1
+var S3BucketConfiguration_bucketPolicy = &skfwp
+var S3BucketConfiguration_bucketAclGrants = &s2b80
+var S3BucketConfiguration_bucketPublicAccessBlock = &s1qCQ
+var S3BucketConfiguration_accessPoints = &srbcv
+
+var _S3BucketPolicy = &sWXFR
+
+var _S3ExpressDirectoryAccessPointArn = &sFN43
+
+var S3ExpressDirectoryAccessPointConfiguration = &sDebV
+var S3ExpressDirectoryAccessPointConfiguration_accessPointPolicy = &sWAOz
+var S3ExpressDirectoryAccessPointConfiguration_networkOrigin = &s9rJw
+
+var _S3ExpressDirectoryAccessPointConfigurationsMap = &sEu7V
+var _S3ExpressDirectoryAccessPointConfigurationsMap_key = &swyRi
+var _S3ExpressDirectoryAccessPointConfigurationsMap_value = &sdsfp
+
+var S3ExpressDirectoryBucketConfiguration = &sytVG
+var S3ExpressDirectoryBucketConfiguration_bucketPolicy = &sdAfp
+var S3ExpressDirectoryBucketConfiguration_accessPoints = &sCqyK
+
+var _S3ExpressDirectoryBucketPolicy = &seC0O
+
+var S3PublicAccessBlockConfiguration = &sEaXb
+var S3PublicAccessBlockConfiguration_ignorePublicAcls = &s1Ndg
+var S3PublicAccessBlockConfiguration_restrictPublicBuckets = &swgey
+
+var SecretsManagerSecretConfiguration = &sf57U
+var SecretsManagerSecretConfiguration_kmsKeyId = &solKk
+var SecretsManagerSecretConfiguration_secretPolicy = &s8d2X
+
+var _SecretsManagerSecretKmsId = &smB0i
+
+var _SecretsManagerSecretPolicy = &swCnh
+
+var _ServiceControlPolicyRestriction = &ssB4w
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+
+var _SharedViaList = &s5SnE
+var _SharedViaList_member = &sJqot
+
+var SnsTopicConfiguration = &s6Mup
+var SnsTopicConfiguration_topicPolicy = &sAN80
+
+var _SnsTopicPolicy = &spvqA
+
+var SortCriteria = &spJbs
+var SortCriteria_attributeName = &s1GCS
+var SortCriteria_orderBy = &sFaW4
+
+var Span = &sBSgB
+var Span_start = &slWbV
+var Span_end = &sXksQ
+
+var SqsQueueConfiguration = &sFFQz
+var SqsQueueConfiguration_queuePolicy = &srAvP
+
+var _SqsQueuePolicy = &sH8Pr
+
+var _Status = &sMUhg
+
+var StatusReason = &s6WvQ
+var StatusReason_code = &s462T
+
+var Substring = &sGQJb
+var Substring_start = &sS0F5
+var Substring_length = &s848Z
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagsList = &sorst
+var _TagsList_member = &sDXoN
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _Timestamp = &snIVj
+
+var _Token = &su3R1
+
+var Trail = &sILKi
+var Trail_cloudTrailArn = &s0elA
+var Trail_regions = &sxVqY
+var Trail_allRegions = &s63sw
+
+var _TrailList = &snat9
+var _TrailList_member = &sGIaR
+
+var TrailProperties = &sx1BT
+var TrailProperties_cloudTrailArn = &sZDpk
+var TrailProperties_regions = &s4Y7E
+var TrailProperties_allRegions = &sDACK
+
+var _TrailPropertiesList = &sC0f6
+var _TrailPropertiesList_member = &sKsCc
+
+var _Type = &sxmMB
+
+var UnprocessableEntityException = &siLZG
+var UnprocessableEntityException_message = &sxeyk
+
+var UnusedAccessConfiguration = &sTv8x
+var UnusedAccessConfiguration_unusedAccessAge = &sGWua
+var UnusedAccessConfiguration_analysisRule = &sfvNy
+
+var UnusedAccessFindingsStatistics = &sBGxI
+var UnusedAccessFindingsStatistics_unusedAccessTypeStatistics = &sqHTk
+var UnusedAccessFindingsStatistics_topAccounts = &saTdO
+var UnusedAccessFindingsStatistics_totalActiveFindings = &szGPY
+var UnusedAccessFindingsStatistics_totalArchivedFindings = &sFW1W
+var UnusedAccessFindingsStatistics_totalResolvedFindings = &sBWQk
+
+var UnusedAccessTypeStatistics = &sUkvW
+var UnusedAccessTypeStatistics_unusedAccessType = &sVh0S
+var UnusedAccessTypeStatistics_total = &svUU7
+
+var _UnusedAccessTypeStatisticsList = &ssnfN
+var _UnusedAccessTypeStatisticsList_member = &s0XoC
+
+var UnusedAction = &sP8VU
+var UnusedAction_action = &s6zhY
+var UnusedAction_lastAccessed = &sgI4K
+
+var _UnusedActionList = &sRtjd
+var _UnusedActionList_member = &sBEN6
+
+var UnusedIamRoleDetails = &svWhZ
+var UnusedIamRoleDetails_lastAccessed = &szztU
+
+var UnusedIamUserAccessKeyDetails = &sq4RO
+var UnusedIamUserAccessKeyDetails_accessKeyId = &sbREz
+var UnusedIamUserAccessKeyDetails_lastAccessed = &sEVpQ
+
+var UnusedIamUserPasswordDetails = &sfxKQ
+var UnusedIamUserPasswordDetails_lastAccessed = &sYbj7
+
+var UnusedPermissionDetails = &skVws
+var UnusedPermissionDetails_actions = &sPIjX
+var UnusedPermissionDetails_serviceNamespace = &sZzQh
+var UnusedPermissionDetails_lastAccessed = &sGNdv
+
+var UnusedPermissionsRecommendedStep = &sCOGj
+var UnusedPermissionsRecommendedStep_policyUpdatedAt = &sS1RF
+var UnusedPermissionsRecommendedStep_recommendedAction = &scO37
+var UnusedPermissionsRecommendedStep_recommendedPolicy = &snlMX
+var UnusedPermissionsRecommendedStep_existingPolicyId = &sWCZU
+
+var ValidatePolicyFinding = &suGrY
+var ValidatePolicyFinding_findingDetails = &sZgRC
+var ValidatePolicyFinding_findingType = &s9Q9w
+var ValidatePolicyFinding_issueCode = &ssDKM
+var ValidatePolicyFinding_learnMoreLink = &s36lA
+var ValidatePolicyFinding_locations = &sd6DG
+
+var _ValidatePolicyFindingList = &sDs8J
+var _ValidatePolicyFindingList_member = &slfsz
+
+var _ValidatePolicyFindingType = &sszen
+
+var _ValidatePolicyResourceType = &sX3fh
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var _ValueList = &soPJX
+var _ValueList_member = &syWij
+
+var VpcConfiguration = &sMaPT
+var VpcConfiguration_vpcId = &sMVMc
+
+var _VpcId = &sbhaQ
+
+var ApplyArchiveRuleRequest = &shs9A
+var ApplyArchiveRuleRequest_analyzerArn = &snVNE
+var ApplyArchiveRuleRequest_ruleName = &srq8m
+var ApplyArchiveRuleRequest_clientToken = &sWgSl
+
+var CancelPolicyGenerationRequest = &sjyjd
+var CancelPolicyGenerationRequest_jobId = &sziU3
+
+var CancelPolicyGenerationResponse = &sNQFi
+
+var CheckAccessNotGrantedRequest = &sgqIy
+var CheckAccessNotGrantedRequest_policyDocument = &snumY
+var CheckAccessNotGrantedRequest_access = &s5Ybt
+var CheckAccessNotGrantedRequest_policyType = &sD35I
+
+var CheckAccessNotGrantedResponse = &sSzOP
+var CheckAccessNotGrantedResponse_result = &sGDea
+var CheckAccessNotGrantedResponse_message = &saazd
+var CheckAccessNotGrantedResponse_reasons = &sGAmT
+
+var CheckNoNewAccessRequest = &syeep
+var CheckNoNewAccessRequest_newPolicyDocument = &ssk9l
+var CheckNoNewAccessRequest_existingPolicyDocument = &snEO0
+var CheckNoNewAccessRequest_policyType = &s3wMC
+
+var CheckNoNewAccessResponse = &sLIBp
+var CheckNoNewAccessResponse_result = &s61H3
+var CheckNoNewAccessResponse_message = &sZOAw
+var CheckNoNewAccessResponse_reasons = &sGxHR
+
+var CheckNoPublicAccessRequest = &st8la
+var CheckNoPublicAccessRequest_policyDocument = &sND0V
+var CheckNoPublicAccessRequest_resourceType = &s4tJp
+
+var CheckNoPublicAccessResponse = &s0kj8
+var CheckNoPublicAccessResponse_result = &sFD67
+var CheckNoPublicAccessResponse_message = &sekZb
+var CheckNoPublicAccessResponse_reasons = &sfA60
+
+var CreateAccessPreviewRequest = &sD8dT
+var CreateAccessPreviewRequest_analyzerArn = &s00hh
+var CreateAccessPreviewRequest_configurations = &ssC9S
+var CreateAccessPreviewRequest_clientToken = &sw8tN
+
+var CreateAccessPreviewResponse = &sQyw1
+var CreateAccessPreviewResponse_id = &sNSGc
+
+var CreateAnalyzerRequest = &sIXXX
+var CreateAnalyzerRequest_analyzerName = &s7081
+var CreateAnalyzerRequest_type = &swynm
+var CreateAnalyzerRequest_archiveRules = &sES2Z
+var CreateAnalyzerRequest_tags = &sbU5N
+var CreateAnalyzerRequest_clientToken = &s4l5Y
+var CreateAnalyzerRequest_configuration = &soELe
+
+var CreateAnalyzerResponse = &soQYP
+var CreateAnalyzerResponse_arn = &sicwx
+
+var CreateArchiveRuleRequest = &s4ztq
+var CreateArchiveRuleRequest_analyzerName = &smmNl
+var CreateArchiveRuleRequest_ruleName = &siIKp
+var CreateArchiveRuleRequest_filter = &sX9Hi
+var CreateArchiveRuleRequest_clientToken = &sxYaW
+
+var CreateServiceLinkedAnalyzerRequest = &sJx3u
+var CreateServiceLinkedAnalyzerRequest_type = &sqHZa
+var CreateServiceLinkedAnalyzerRequest_archiveRules = &sD3dl
+var CreateServiceLinkedAnalyzerRequest_clientToken = &sQh0o
+var CreateServiceLinkedAnalyzerRequest_configuration = &sGbnL
+
+var CreateServiceLinkedAnalyzerResponse = &s543a
+var CreateServiceLinkedAnalyzerResponse_arn = &sjSRe
+
+var DeleteAnalyzerRequest = &sIdTl
+var DeleteAnalyzerRequest_analyzerName = &svk1V
+var DeleteAnalyzerRequest_clientToken = &sL1D9
+
+var DeleteArchiveRuleRequest = &sBOH9
+var DeleteArchiveRuleRequest_analyzerName = &sbcxg
+var DeleteArchiveRuleRequest_ruleName = &s48IN
+var DeleteArchiveRuleRequest_clientToken = &sbPOK
+
+var DeleteServiceLinkedAnalyzerRequest = &so5h8
+var DeleteServiceLinkedAnalyzerRequest_analyzerName = &sGQuT
+var DeleteServiceLinkedAnalyzerRequest_clientToken = &sYshx
+
+var GenerateFindingRecommendationRequest = &sqW41
+var GenerateFindingRecommendationRequest_analyzerArn = &s4j0d
+var GenerateFindingRecommendationRequest_id = &szmTz
+
+var GetAccessPreviewRequest = &sm7mA
+var GetAccessPreviewRequest_accessPreviewId = &s4WS4
+var GetAccessPreviewRequest_analyzerArn = &sODHn
+
+var GetAccessPreviewResponse = &shD24
+var GetAccessPreviewResponse_accessPreview = &swTkt
+
+var GetAnalyzedResourceRequest = &s4x2N
+var GetAnalyzedResourceRequest_analyzerArn = &sSyMu
+var GetAnalyzedResourceRequest_resourceArn = &s26Rl
+
+var GetAnalyzedResourceResponse = &soJVS
+var GetAnalyzedResourceResponse_resource = &sxnRM
+
+var GetAnalyzerRequest = &sKrEj
+var GetAnalyzerRequest_analyzerName = &suymh
+
+var GetAnalyzerResponse = &sE26D
+var GetAnalyzerResponse_analyzer = &sFSE5
+
+var GetArchiveRuleRequest = &sv7NV
+var GetArchiveRuleRequest_analyzerName = &sM5sw
+var GetArchiveRuleRequest_ruleName = &syYc2
+
+var GetArchiveRuleResponse = &scyAQ
+var GetArchiveRuleResponse_archiveRule = &sua2Y
+
+var GetFindingRequest = &snwO5
+var GetFindingRequest_analyzerArn = &sbPyh
+var GetFindingRequest_id = &sLput
+
+var GetFindingResponse = &sFNYs
+var GetFindingResponse_finding = &s8RUc
+
+var GetFindingRecommendationRequest = &sJ6p4
+var GetFindingRecommendationRequest_analyzerArn = &s0VcU
+var GetFindingRecommendationRequest_id = &sWAsF
+var GetFindingRecommendationRequest_maxResults = &shCkB
+var GetFindingRecommendationRequest_nextToken = &sG96B
+
+var GetFindingRecommendationResponse = &sIile
+var GetFindingRecommendationResponse_startedAt = &shdQf
+var GetFindingRecommendationResponse_completedAt = &sYeH8
+var GetFindingRecommendationResponse_nextToken = &s82yS
+var GetFindingRecommendationResponse_error = &sSsWO
+var GetFindingRecommendationResponse_resourceArn = &sujSP
+var GetFindingRecommendationResponse_recommendedSteps = &sKoQo
+var GetFindingRecommendationResponse_recommendationType = &sueOG
+var GetFindingRecommendationResponse_status = &s5fEZ
+
+var GetFindingsStatisticsRequest = &smnAN
+var GetFindingsStatisticsRequest_analyzerArn = &so7Xh
+
+var GetFindingsStatisticsResponse = &se41m
+var GetFindingsStatisticsResponse_findingsStatistics = &sd0de
+var GetFindingsStatisticsResponse_lastUpdatedAt = &svwXC
+
+var GetFindingV2Request = &spPNo
+var GetFindingV2Request_analyzerArn = &sQht8
+var GetFindingV2Request_id = &seyVC
+var GetFindingV2Request_maxResults = &sGlmw
+var GetFindingV2Request_nextToken = &sJkmB
+
+var GetFindingV2Response = &s6Pez
+var GetFindingV2Response_analyzedAt = &sb3n7
+var GetFindingV2Response_createdAt = &sBMyW
+var GetFindingV2Response_error = &sh3BD
+var GetFindingV2Response_id = &sn4D3
+var GetFindingV2Response_nextToken = &syWNq
+var GetFindingV2Response_resource = &s4kVV
+var GetFindingV2Response_resourceType = &sRDum
+var GetFindingV2Response_resourceOwnerAccount = &syStM
+var GetFindingV2Response_status = &sdVQ0
+var GetFindingV2Response_updatedAt = &sS7ms
+var GetFindingV2Response_findingDetails = &sI8BO
+var GetFindingV2Response_findingType = &s813s
+
+var GetGeneratedPolicyRequest = &sysvo
+var GetGeneratedPolicyRequest_jobId = &sK1Q5
+var GetGeneratedPolicyRequest_includeResourcePlaceholders = &sMQHR
+var GetGeneratedPolicyRequest_includeServiceLevelTemplate = &sDFuT
+
+var GetGeneratedPolicyResponse = &sVLJV
+var GetGeneratedPolicyResponse_jobDetails = &shYSN
+var GetGeneratedPolicyResponse_generatedPolicyResult = &sZLxl
+
+var ListAccessPreviewFindingsRequest = &sRqIr
+var ListAccessPreviewFindingsRequest_accessPreviewId = &s2InS
+var ListAccessPreviewFindingsRequest_analyzerArn = &sWvGu
+var ListAccessPreviewFindingsRequest_filter = &sewro
+var ListAccessPreviewFindingsRequest_nextToken = &sb38l
+var ListAccessPreviewFindingsRequest_maxResults = &sub2Y
+
+var ListAccessPreviewFindingsResponse = &sK7wk
+var ListAccessPreviewFindingsResponse_findings = &srysm
+var ListAccessPreviewFindingsResponse_nextToken = &sl6xM
+
+var ListAccessPreviewsRequest = &seNic
+var ListAccessPreviewsRequest_analyzerArn = &sohTf
+var ListAccessPreviewsRequest_nextToken = &sDTyS
+var ListAccessPreviewsRequest_maxResults = &sMXis
+
+var ListAccessPreviewsResponse = &sJF6D
+var ListAccessPreviewsResponse_accessPreviews = &sgnvk
+var ListAccessPreviewsResponse_nextToken = &sH99O
+
+var ListAnalyzedResourcesRequest = &sfy1H
+var ListAnalyzedResourcesRequest_analyzerArn = &svf1K
+var ListAnalyzedResourcesRequest_resourceType = &sUPSB
+var ListAnalyzedResourcesRequest_nextToken = &savHM
+var ListAnalyzedResourcesRequest_maxResults = &sQj15
+
+var ListAnalyzedResourcesResponse = &sWC70
+var ListAnalyzedResourcesResponse_analyzedResources = &sqzRF
+var ListAnalyzedResourcesResponse_nextToken = &s9kfC
+
+var ListAnalyzersRequest = &se5ju
+var ListAnalyzersRequest_nextToken = &seVJM
+var ListAnalyzersRequest_maxResults = &sFZR7
+var ListAnalyzersRequest_type = &syq0K
+
+var ListAnalyzersResponse = &s3A30
+var ListAnalyzersResponse_analyzers = &s2tdD
+var ListAnalyzersResponse_nextToken = &sidOu
+
+var ListArchiveRulesRequest = &snaJx
+var ListArchiveRulesRequest_analyzerName = &s4uBI
+var ListArchiveRulesRequest_nextToken = &sRjJy
+var ListArchiveRulesRequest_maxResults = &sRN41
+
+var ListArchiveRulesResponse = &sqFXY
+var ListArchiveRulesResponse_archiveRules = &spZ0u
+var ListArchiveRulesResponse_nextToken = &sYbdy
+
+var ListFindingsRequest = &sBjwR
+var ListFindingsRequest_analyzerArn = &saI6h
+var ListFindingsRequest_filter = &sd0dq
+var ListFindingsRequest_sort = &sc1JW
+var ListFindingsRequest_nextToken = &sWfUR
+var ListFindingsRequest_maxResults = &sIQaE
+
+var ListFindingsResponse = &sNLJD
+var ListFindingsResponse_findings = &scsB7
+var ListFindingsResponse_nextToken = &sSH8Q
+
+var ListFindingsV2Request = &swKtC
+var ListFindingsV2Request_analyzerArn = &shx3J
+var ListFindingsV2Request_filter = &sIGiH
+var ListFindingsV2Request_maxResults = &sTiJk
+var ListFindingsV2Request_nextToken = &swg9g
+var ListFindingsV2Request_sort = &s29nI
+
+var ListFindingsV2Response = &sv0H0
+var ListFindingsV2Response_findings = &so3LC
+var ListFindingsV2Response_nextToken = &sfY0d
+
+var ListPolicyGenerationsRequest = &s67Hn
+var ListPolicyGenerationsRequest_principalArn = &sSRDr
+var ListPolicyGenerationsRequest_maxResults = &sgwEG
+var ListPolicyGenerationsRequest_nextToken = &sirIL
+
+var ListPolicyGenerationsResponse = &sUKhV
+var ListPolicyGenerationsResponse_policyGenerations = &sQ9IA
+var ListPolicyGenerationsResponse_nextToken = &s4v2y
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var StartPolicyGenerationRequest = &sYKIQ
+var StartPolicyGenerationRequest_policyGenerationDetails = &soxw5
+var StartPolicyGenerationRequest_cloudTrailDetails = &sfvgW
+var StartPolicyGenerationRequest_clientToken = &sQF16
+
+var StartPolicyGenerationResponse = &sEvvO
+var StartPolicyGenerationResponse_jobId = &styHL
+
+var StartResourceScanRequest = &srIIM
+var StartResourceScanRequest_analyzerArn = &sk49E
+var StartResourceScanRequest_resourceArn = &sD1wL
+var StartResourceScanRequest_resourceOwnerAccount = &szeaL
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAnalyzerRequest = &sr6mv
+var UpdateAnalyzerRequest_analyzerName = &sZgoS
+var UpdateAnalyzerRequest_configuration = &sfvBK
+
+var UpdateAnalyzerResponse = &sOSUC
+var UpdateAnalyzerResponse_configuration = &s3VKd
+
+var UpdateArchiveRuleRequest = &sWf81
+var UpdateArchiveRuleRequest_analyzerName = &s1hJJ
+var UpdateArchiveRuleRequest_ruleName = &scP29
+var UpdateArchiveRuleRequest_filter = &sELMh
+var UpdateArchiveRuleRequest_clientToken = &si7K2
+
+var UpdateFindingsRequest = &sBY6r
+var UpdateFindingsRequest_analyzerArn = &sg5aC
+var UpdateFindingsRequest_status = &sN7FT
+var UpdateFindingsRequest_ids = &stBNe
+var UpdateFindingsRequest_resourceArn = &s8rY8
+var UpdateFindingsRequest_clientToken = &szyAi
+
+var ValidatePolicyRequest = &s0P5C
+var ValidatePolicyRequest_locale = &sZ8Qq
+var ValidatePolicyRequest_maxResults = &syhpm
+var ValidatePolicyRequest_nextToken = &svA9p
+var ValidatePolicyRequest_policyDocument = &s5kO6
+var ValidatePolicyRequest_policyType = &skxlg
+var ValidatePolicyRequest_validatePolicyResourceType = &sike4
+
+var ValidatePolicyResponse = &shp6H
+var ValidatePolicyResponse_findings = &sPWYh
+var ValidatePolicyResponse_nextToken = &sSoTd
+
+var AccessAnalyzer = &smithy.ServiceSchema{Schema: &sg2Ap, Version: "2019-11-01"}
